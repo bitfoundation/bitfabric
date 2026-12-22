@@ -15,11 +15,11 @@
             <BitText Typography="BitTypography.Subtitle2">@Localizer[quota.Name]</BitText>
             <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[quota.Description]</BitText>
 
-            <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="quota-inputs">
+            <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="quota-inputs app-field-row">
                 <BitNumberField TValue="int?"
                                 @bind-Value="input.Value"
                                 Immediate
-                                ShowClearButton
+                                ShowClearButton="@(Disabled is false && input.Unlimited is false)"
                                 Min="@quota.Min.ToString(CultureInfo.InvariantCulture)"
                                 Max="@quota.MaxIn(sharedSettings)?.ToString(CultureInfo.InvariantCulture)"
                                 Disabled="@(Disabled || input.Unlimited)"

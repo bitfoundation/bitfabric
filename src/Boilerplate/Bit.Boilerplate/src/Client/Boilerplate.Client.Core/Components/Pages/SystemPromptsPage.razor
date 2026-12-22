@@ -11,14 +11,14 @@
 
 <AppPageData Title="@Localizer[nameof(AppStrings.SystemPromptsTitle)]"
              SubTitle="@Localizer[nameof(AppStrings.SystemPromptsSubTitle)]" />
-<section>
+<section class="app-fill-page">
     @if (isLoading)
     {
         <BitEllipsisLoading CustomSize="32" />
     }
     else if (systemPrompts is not null)
     {
-        <BitPivot>
+        <BitPivot Classes="@(new() { Root = "app-fill", Body = "app-fill" })">
 
             @foreach (var systemPrompt in systemPrompts)
             {
@@ -30,7 +30,7 @@
                         </BitButton>
                     </BitSticky>
 
-                    <BitMarkdownEditor @bind-Value="systemPrompt.Markdown" Class="prompt-editor" Classes="@(new() { TextArea = "prompt-text", Preview = "prompt-text" })" />
+                    <BitMarkdownEditor @bind-Value="systemPrompt.Markdown" Class="prompt-editor app-fill" Classes="@(new() { TextArea = "prompt-text", Preview = "prompt-text" })" />
                 </BitPivotItem>
             }
 

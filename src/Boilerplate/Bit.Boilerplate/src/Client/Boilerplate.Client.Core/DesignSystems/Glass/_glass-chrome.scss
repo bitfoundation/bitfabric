@@ -18,9 +18,6 @@ $glass-chrome: ':root#{$glass-scope}';
 }
 
 #{$glass-chrome} {
-    // What the header and the page's bottom padding take beyond the other design systems', for the pages that fill the screen.
-    --app-taller-chrome: 2.75rem;
-
     .app-header {
         min-height: $glass-bar-height;
         padding: 0.3125rem 1rem;
@@ -206,10 +203,8 @@ $glass-chrome: ':root#{$glass-scope}';
 // (See app.scss).
 @include lt-md {
     #{$glass-chrome} {
-        --app-taller-chrome: 5rem;
-
         .main-body > .body {
-            padding-bottom: calc(#{$glass-above-tab-bar} + var(--app-chat-button-room, 0rem));
+            padding-bottom: calc(#{$glass-above-tab-bar} - #{$bit-env-inset-bottom} + 0.5rem + var(--app-chat-button-room, 0rem));
         }
     }
 

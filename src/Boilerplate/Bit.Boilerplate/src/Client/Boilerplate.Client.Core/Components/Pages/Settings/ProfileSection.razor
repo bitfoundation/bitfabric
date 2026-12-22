@@ -54,7 +54,7 @@
 
             @if (CurrentUser?.HasProfileImage is true)
             {
-                <BitButton Loading=@isSaving OnClick="WrapHandled(RemoveProfileImage)" Color="BitColor.Error">
+                <BitButton Loading=@isSaving OnClick="WrapHandled(RemoveProfileImage)" Variant="BitVariant.Outline" Color="BitColor.Error">
                     @Localizer[nameof(AppStrings.Remove)]
                 </BitButton>
             }

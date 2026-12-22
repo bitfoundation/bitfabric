@@ -1596,6 +1596,11 @@ $material-button-corner: 1.75rem;
         --bit-Button-padding: 0.5rem 0.75rem;
     }
 
+    // As tall as a field, a button is M3's medium one, with its wider padding.
+    .app-field-row {
+        --bit-Button-padding: 0.5rem 1.5rem;
+    }
+
     // An editor is an outlined field, its label following the field's.
     .m3-editor {
         --bit-clr-bg-dis: transparent;

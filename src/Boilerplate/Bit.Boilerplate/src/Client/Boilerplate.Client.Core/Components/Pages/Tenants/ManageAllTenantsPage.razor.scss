@@ -1,21 +1,7 @@
-@import '../../../Styles/abstracts/_media-queries.scss';
-@import '../../../Styles/abstracts/_bit-css-variables.scss';
-
-section {
-    width: 100%;
-}
-
 .grid-container {
+    flex: 1 1 0;
+    min-height: 0;
     overflow: auto;
-    height: calc(#{$bit-env-height-available} - 10rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
-
-    @include lt-md {
-        height: calc(#{$bit-env-height-available} - 17rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
-    }
-
-    @include lt-sm {
-        height: calc(#{$bit-env-height-available} - 16rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
-    }
 }
 
 ::deep .tenants-grid {

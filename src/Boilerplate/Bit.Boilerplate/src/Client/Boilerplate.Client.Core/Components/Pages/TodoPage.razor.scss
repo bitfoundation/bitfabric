@@ -2,10 +2,7 @@
 @import '../../Styles/abstracts/_bit-css-variables.scss';
 
 section {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
+    align-items: center;
 }
 
 ::deep {
@@ -23,15 +20,9 @@ section {
     }
 
     .todo-list {
+        flex: 1 1 0;
+        min-height: 0;
+        border-radius: $bit-shape-radius-surface;
         background-color: $bit-color-background-secondary;
-        height: calc(#{$bit-env-height-available} - 14.5rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
-
-        @include lt-md {
-            height: calc(#{$bit-env-height-available} - 19.25rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
-        }
-
-        @include lt-sm {
-            height: calc(#{$bit-env-height-available} - 22.25rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
-        }
     }
 }

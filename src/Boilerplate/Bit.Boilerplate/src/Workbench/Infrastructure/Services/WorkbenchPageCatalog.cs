@@ -436,7 +436,7 @@ public static class WorkbenchPageCatalog
         new("todo",
             nameof(WorkbenchStrings.AppTodoTitle),
             nameof(WorkbenchStrings.AppTodoDescription),
-            BitIconName.ToDoLogoInverse,
+            BitIconName.ToDoLogoOutline,
             typeof(ClientPages.TodoPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitTextField", "BitPivot", "BitDropdown", "BitButton"]),

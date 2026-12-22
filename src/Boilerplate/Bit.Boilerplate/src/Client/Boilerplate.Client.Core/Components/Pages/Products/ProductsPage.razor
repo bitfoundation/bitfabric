@@ -14,8 +14,8 @@
 
 <BitMediaQuery ScreenQuery="BitScreenQuery.LtSm" OnChange="isMatched => isSmallScreen = isMatched" />
 
-<section>
-    <BitStack>
+<section class="app-fill-page">
+    <BitStack Class="app-fill">
         <BitStack FitHeight
                   Gap="0.5rem"
                   Horizontal="isSmallScreen is false"
@@ -37,7 +37,7 @@
                           Style="@($"width:{(isSmallScreen ? 100 : 50)}%")"
                           Placeholder="@Localizer[nameof(AppStrings.SearchProductsPlaceholder)]" />
         </BitStack>
-        <BitStack Gap="0" FillContent>
+        <BitStack Gap="0" FillContent Class="app-fill">
             @if (loadFailed)
             {
                 <LoadFailedMessage OnRetry="WrapHandled(RefreshData)" />

@@ -101,6 +101,42 @@ html, body, #app-container {
 }
 //#endif
 
+// A field and the buttons beside it in one row: the buttons are as tall as the field, whose height is the design system's own.
+.app-field-row {
+    --bit-Button-min-height: var(--bit-TextField-min-height, #{$bit-size-control-md});
+}
+
+// A page whose list, grid or panes fill the screen marks its root app-fill-page, and each element between that root and the
+// one that scrolls app-fill: together they take exactly what the app's bars leave, whatever a design system's heights, and at
+// least 24rem on a low screen, where the page scrolls too.
+main:has(.app-fill-page) {
+    display: flex;
+    flex-direction: column;
+
+    > .main-container {
+        flex: 1 0 auto;
+    }
+
+    .main-body > .body {
+        display: flex;
+        flex: 1 0 0%;
+        flex-direction: column;
+    }
+}
+
+.app-fill-page,
+.app-fill {
+    width: 100%;
+    display: flex;
+    min-height: 0;
+    flex: 1 1 0%;
+    flex-direction: column;
+}
+
+.app-fill-page {
+    flex: 1 0 24rem;
+}
+
 // A page's own bar along the bottom of a phone's screen, such as a product's Buy, marks it app-bottom-dock: edge to edge with
 // the page's background, just above the bottom bar while that is there, and down to the screen's edge with it. Its buttons
 // and fields are large, for the thumb, and what floats in a corner sits --app-bottom-dock higher, above them.

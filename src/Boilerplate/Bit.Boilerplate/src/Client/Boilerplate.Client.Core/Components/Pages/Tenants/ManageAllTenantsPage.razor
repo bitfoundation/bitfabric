@@ -9,8 +9,8 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.ManageAllTenants)]"
              PageTitle="@Localizer[nameof(AppStrings.ManageAllTenantsPageTitle)]" />
 
-<section>
-    <BitStack>
+<section class="app-fill-page">
+    <BitStack Class="app-fill">
         <BitStack Horizontal FitHeight>
             <BitButton IconPlacement="BitPlacement.End"
                        OnClick="CreateTenant"
@@ -18,7 +18,7 @@
                 @Localizer[nameof(AppStrings.AddTenant)]
             </BitButton>
         </BitStack>
-        <BitStack Gap="0" FillContent>
+        <BitStack Gap="0" FillContent Class="app-fill">
             @if (loadFailed)
             {
                 <LoadFailedMessage OnRetry="WrapHandled(RefreshData)" />

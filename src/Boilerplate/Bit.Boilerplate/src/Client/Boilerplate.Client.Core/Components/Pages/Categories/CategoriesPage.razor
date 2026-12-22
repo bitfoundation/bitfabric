@@ -13,8 +13,8 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.Categories)]"
              PageTitle="@Localizer[nameof(AppStrings.CategoriesPageTitle)]" />
 
-<section>
-    <BitStack>
+<section class="app-fill-page">
+    <BitStack Class="app-fill">
         <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
             <BitStack Horizontal FitHeight>
                 <BitButton IconPlacement="BitPlacement.End"
@@ -24,7 +24,7 @@
                 </BitButton>
             </BitStack>
         </AuthorizeView>
-        <BitStack Gap="0" FillContent>
+        <BitStack Gap="0" FillContent Class="app-fill">
             @if (loadFailed)
             {
                 <LoadFailedMessage OnRetry="WrapHandled(RefreshData)" />

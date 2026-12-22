@@ -11,7 +11,7 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.UserGroups)]"
              PageTitle="@Localizer[nameof(AppStrings.RolesPageTitle)]" />
 
-<section class="roles-page @(selectedRole is null ? null : "has-selection")">
+<section class="app-fill-page roles-page @(selectedRole is null ? null : "has-selection")">
     <BitCard Class="list-pane" NoShadow>
         <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
             <BitSearchBox @ref="searchBox"
