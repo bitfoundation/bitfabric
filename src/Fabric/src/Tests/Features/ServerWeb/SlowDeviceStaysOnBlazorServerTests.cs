@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.ServerWeb;
 
 /// <summary>
 /// Under Blazor Auto, a device whose scripts take 50 ms or more of long animation frames to start a page stays on Blazor
-/// Server (See AppClientCoordinator and App.razor, and the landing page's LandingClientCoordinator and App.razor), though the
+/// Server (See AppClientCoordinator and blazorStart.ts, and the landing page's LandingClientCoordinator and landing.js), though the
 /// WebAssembly download Auto runs on each of its visits writes blazor-resource-hash back. The CPU is slowed down twentyfold,
 /// so the measure doesn't depend on the machine running the test.
 /// </summary>

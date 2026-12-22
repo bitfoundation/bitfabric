@@ -178,5 +178,13 @@ public class DashboardUITests : AppViewPageTest
         }
 
         await SwipeWithAFinger((startX, startY), (target.X + target.Width / 2, endY), holdMilliseconds: 300, beforeLettingGo);
+
+        // Outside editing the swipe scrolls the page, and a tap while it coasts only stops it.
+        await from.EvaluateAsync("""
+            () => new Promise(resolve => {
+                let still = setTimeout(resolve, 150);
+                document.addEventListener('scroll', () => { clearTimeout(still); still = setTimeout(resolve, 150); }, true);
+            })
+            """);
     }
 }

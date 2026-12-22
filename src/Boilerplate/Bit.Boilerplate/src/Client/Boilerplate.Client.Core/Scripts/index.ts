@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 
+import './blazorStart';
 import './bswup';
 import './theme';
 import './events';

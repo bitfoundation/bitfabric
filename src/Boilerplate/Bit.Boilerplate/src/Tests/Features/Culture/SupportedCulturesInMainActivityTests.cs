@@ -96,11 +96,11 @@ public partial class SupportedCulturesInMainActivityTests
 
         Assert.IsNotNull(indexHtmlFile, "No Client.Web wwwroot/index.html was found under src/Client - its cultures cannot be verified.");
 
-        var indexHtml = File.ReadAllText(indexHtmlFile);
+        var indexHtmlCultures = Regex.Match(File.ReadAllText(indexHtmlFile), "data-cultures=\"([^\"]*)\"").Groups[1].Value.Split(',');
 
         var missingCultures = CultureInfoManager.SupportedCultures
             .Select(sc => sc.Culture.Name)
-            .Where(cultureName => indexHtml.Contains($"'{cultureName}'", StringComparison.Ordinal) is false)
+            .Except(indexHtmlCultures)
             .ToArray();
 
         Assert.IsEmpty(missingCultures,

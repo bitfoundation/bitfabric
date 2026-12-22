@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.Layout;
 
 /// <summary>
 /// Under Blazor Auto, a device kept on Blazor Server has the WebAssembly app's blazor-resource-hash keys set aside with
-/// .bak before each start (See App.razor), so a page whose circuit can't start shows the error card. Its Reload puts the
+/// .bak before each start (See blazorStart.ts and landing.js), so a page whose circuit can't start shows the error card. Its Reload puts the
 /// keys back and removes the device's mark, and the page starts on WebAssembly, which needs no circuit (See reconnect.ts,
 /// and landing.js on the landing page).
 /// The test refuses every connection of a circuit; only its negotiation reaches the server.

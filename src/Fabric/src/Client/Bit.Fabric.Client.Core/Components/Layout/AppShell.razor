@@ -14,7 +14,7 @@
                     <IdentityHeader />
                 }
 
-                @if (IsIdentityPage is false)
+                @if (IsIdentityPage is false && ShowBars)
                 {
                     <Header Sections="MenuSections" />
                 }
@@ -32,7 +32,7 @@
             </div>
         </div>
 
-        @if (IsIdentityPage is false or null)
+        @if (IsIdentityPage is not true && ShowBars)
         {
             <NavBar />
         }

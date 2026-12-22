@@ -1,7 +1,6 @@
 @attribute [Route("/status/{Slug}")]
 @attribute [Route("{culture?}/status/{Slug}")]
 @attribute [AllowAnonymous]
-@attribute [ExcludeFromInteractiveRouting]
 @inherits AppPageBase
 
 <AppPageData Title="@(status is null ? Localizer[nameof(AppStrings.AppHomeStatus)] : Localizer[nameof(AppStrings.MonitoringAppStatus), status.Name ?? ""])"
@@ -26,7 +25,7 @@
                 @if (TeamLogoUrl is { } teamLogoUrl)
                 {
                     @* The team's own logo, linked to its website, in place of the app's icon (See Tenant.LogoId). *@
-                    <a class="team-logo" href="@(status.TeamWebsite ?? (OnOwnHost ? "/" : null))" target="@(status.TeamWebsite is null ? null : "_blank")" rel="noopener">
+                    <a class="team-logo" href="@status.TeamWebsite" target="@(status.TeamWebsite is null ? null : "_blank")" rel="noopener">
                         <BitImage Src="@teamLogoUrl" Alt="@status.Name" Height="2.5rem" ImageFit="BitImageFit.Contain" />
                     </a>
                 }
@@ -46,36 +45,43 @@
                 </span>
             </div>
             <div class="bar-actions">
-                <details class="languages">
-                    @* Its name starts with what it shows, as a control's name must contain its visible text. *@
-                    <summary aria-label="@($"{CultureInfo.CurrentUICulture.NativeName}{Localizer[nameof(AppStrings.MonitoringPartsSeparator)]}{Localizer[nameof(AppStrings.Language)]}")"><BitIcon IconName="@BitIconName.Globe" Size="BitSize.Small" /> @CultureInfo.CurrentUICulture.NativeName</summary>
-                    <ul>
-                        @foreach (var (displayName, culture) in CultureInfoManager.SupportedCultures)
-                        {
-                            <li><a href="@LanguageUrl(culture.Name)" lang="@culture.Name" hreflang="@culture.Name">@displayName</a></li>
-                        }
-                    </ul>
-                </details>
-                @if (status.PushPublicKey is not null)
+                <BitDropdown Items="cultures"
+                             FitWidth
+                             Title="@Localizer[nameof(AppStrings.SelectLanguage)]"
+                             AriaLabel="@Localizer[nameof(AppStrings.SelectLanguage)]"
+                             DefaultValue="@CultureInfo.CurrentUICulture.Name"
+                             OnChange="WrapHandled((string culture) => cultureService.ChangeCulture(culture))" />
+                @* The api takes a browser's push subscription, which a native app doesn't have. *@
+                @if (status.PushPublicKey is not null && AppPlatform.IsBlazorHybrid is false)
                 {
-                    <button type="button" class="follow" data-follow
-                            data-api="@FollowApi" data-slug="@Slug" data-key="@status.PushPublicKey" data-culture="@CultureInfo.CurrentUICulture.Name"
-                            data-follow-text="@Localizer[nameof(AppStrings.MonitoringGetNotified)]" data-following="@Localizer[nameof(AppStrings.MonitoringFollowing)]"
-                            data-unfollowed="@Localizer[nameof(AppStrings.MonitoringUnfollowed)]"
-                            data-failed="@Localizer[nameof(AppStrings.MonitoringBrowserDidNotAllowNotifications)]" data-ios="@Localizer[nameof(AppStrings.MonitoringAddToHomeScreenFirst)]">
-                        <BitIcon IconName="@BitIconName.Ringer" Size="BitSize.Small" /> <span>@Localizer[nameof(AppStrings.MonitoringGetNotified)]</span>
-                    </button>
-                    @* Shown by the script once this browser follows the page (See wwwroot/status-follow.js). *@
-                    <button type="button" class="unfollow" data-unfollow hidden>@Localizer[nameof(AppStrings.MonitoringStopFollowing)]</button>
+                    <BitButton AutoLoading
+                               Class="follow"
+                               Disabled="isFollowing"
+                               IconName="@BitIconName.Ringer"
+                               OnClick="WrapHandled(Follow)">
+                        @(isFollowing ? Localizer[nameof(AppStrings.MonitoringFollowing)] : Localizer[nameof(AppStrings.MonitoringGetNotified)])
+                    </BitButton>
+                    @if (isFollowing)
+                    {
+                        <BitButton AutoLoading
+                                   Class="unfollow"
+                                   Variant="BitVariant.Text"
+                                   Color="BitColor.SecondaryForeground"
+                                   OnClick="WrapHandled(Unfollow)">
+                            @Localizer[nameof(AppStrings.MonitoringStopFollowing)]
+                        </BitButton>
+                    }
                 }
                 @if (status.AppAddress is { } appAddress)
                 {
-                    <a class="to-app" href="@appAddress" target="_blank" rel="noopener">@Localizer[nameof(AppStrings.MonitoringGoTo), status.Name ?? ""]</a>
+                    <BitButton Variant="BitVariant.Outline" Href="@appAddress" Target="_blank" Rel="BitLinkRels.NoOpener">
+                        @Localizer[nameof(AppStrings.MonitoringGoTo), status.Name ?? ""]
+                    </BitButton>
                 }
             </div>
         </header>
 
-        <main class="site-main">
+        <div class="site-main">
             <section class="@($"banner {BannerTone}")" role="status">
                 <span class="banner-icon"><BitIcon IconName="@BannerIcon" /></span>
                 <div class="banner-text">
@@ -86,7 +92,10 @@
                     }
                 </div>
             </section>
-            <p class="follow-note" data-follow-note hidden></p>
+            @if (followNote is not null)
+            {
+                <p class="follow-note" role="status">@followNote</p>
+            }
 
             @foreach (var incident in status.Active)
             {
@@ -224,7 +233,7 @@
                     }
                 </ol>
             </section>
-        </main>
+        </div>
 
         <footer class="site-foot">
             <nav class="foot-links" aria-label="@Localizer[nameof(AppStrings.MonitoringOtherWaysToFollow)]">
@@ -244,8 +253,5 @@
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringWatchedBy)] <a href="https://bitfabric.co" target="_blank" rel="noopener">bit Fabric</a></BitText>
             }
         </footer>
-
-        @* The one script the page runs: following it by push (See wwwroot/status-follow.js). *@
-        @((MarkupString)"<script src=\"/status-follow.js\" defer></script>")
     }
 </div>

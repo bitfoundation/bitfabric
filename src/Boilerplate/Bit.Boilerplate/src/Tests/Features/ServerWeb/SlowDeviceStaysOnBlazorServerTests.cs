@@ -5,7 +5,7 @@ namespace Boilerplate.Tests.Features.ServerWeb;
 
 /// <summary>
 /// Under Blazor Auto, a device whose scripts take 50 ms or more of long animation frames to start a page stays on Blazor
-/// Server (See AppClientCoordinator and App.razor), though the WebAssembly download Auto runs on each of its visits writes
+/// Server (See AppClientCoordinator and blazorStart.ts), though the WebAssembly download Auto runs on each of its visits writes
 /// its blazor-resource-hash keys back. The CPU is slowed down twentyfold, so the measure doesn't depend on the machine running the test.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]

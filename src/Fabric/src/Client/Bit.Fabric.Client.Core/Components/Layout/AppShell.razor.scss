@@ -21,6 +21,10 @@ main {
         display: flex;
     }
 
+    &.bare .body {
+        width: 100%;
+    }
+
     &.identity {
         .main-container {
             width: 100%;

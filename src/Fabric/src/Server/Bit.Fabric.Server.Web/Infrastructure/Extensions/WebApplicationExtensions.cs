@@ -135,7 +135,7 @@ public static partial class WebApplicationExtensions
             {
                 context.Response.OnStarting(() =>
                 {
-                    if (context.Items.ContainsKey(StatusPageHostNamesExtensions.RewrittenKey) is false)
+                    if (context.Items.ContainsKey(StatusPageHostNamesExtensions.StatusPageHostKey) is false)
                     {
                         context.Response.Headers["X-Robots-Tag"] = "noindex";
                     }

@@ -208,7 +208,7 @@ public partial class ProjectMonitoringTests
     }
 
     [TestMethod]
-    public async Task ACustomersHostName_Should_ServeTheirPageAtItsHome_AndBitFabricKeepsItsOwn()
+    public async Task ACustomersHostName_Should_LeadToTheirPage_AndBitFabricKeepsItsOwn()
     {
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
@@ -234,20 +234,24 @@ public partial class ProjectMonitoringTests
 
         using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress };
 
-        async Task<(HttpStatusCode Status, Uri? Location, string Html)> Get(string path, string? host)
+        async Task<(HttpStatusCode Status, string? Location, string Html)> Get(string path, string? host)
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, path);
             request.Headers.Host = host;
             using var response = await http.SendAsync(request, TestContext.CancellationToken);
-            return (response.StatusCode, response.Headers.Location, await response.Content.ReadAsStringAsync(TestContext.CancellationToken));
+            return (response.StatusCode, response.Headers.Location?.ToString(), await response.Content.ReadAsStringAsync(TestContext.CancellationToken));
         }
 
-        var onTheirHost = await Get("/en-US/", hostname);
+        Assert.AreEqual($"/en-US/status/{page.Slug}", (await Get("/en-US/", hostname)).Location, "Their host's home page leads to the status page.");
+
+        var onTheirHost = await Get($"/en-US/status/{page.Slug}", hostname);
         Assert.AreEqual(HttpStatusCode.OK, onTheirHost.Status, $"Sent to {onTheirHost.Location}");
-        Assert.Contains("status-site", onTheirHost.Html, "Their host's home page is the status page.");
+        Assert.Contains("status-site", onTheirHost.Html);
         Assert.Contains("Customer app", onTheirHost.Html);
 
-        var inPersian = await Get("/fa-IR/", hostname);
+        Assert.AreEqual($"/fa-IR/status/{page.Slug}", (await Get("/fa-IR/", hostname)).Location);
+
+        var inPersian = await Get($"/fa-IR/status/{page.Slug}", hostname);
         Assert.AreEqual(HttpStatusCode.OK, inPersian.Status);
         Assert.Contains("dir=\"rtl\"", inPersian.Html);
 
@@ -255,8 +259,7 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(HttpStatusCode.OK, bitFabricsHome.Status);
         Assert.DoesNotContain("status-site", bitFabricsHome.Html, "bit Fabric's own home page stays its own.");
 
-        var elsewhereOnTheirHost = await Get("/en-US/projects", hostname);
-        Assert.DoesNotContain("status-site", elsewhereOnTheirHost.Html, "Only the home page of their host is the status page.");
+        Assert.AreEqual($"/en-US/status/{page.Slug}", (await Get("/en-US/projects", hostname)).Location, "No other page of bit Fabric's shows on their host.");
     }
 
     [TestMethod]

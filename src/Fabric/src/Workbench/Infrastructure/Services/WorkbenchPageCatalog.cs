@@ -812,8 +812,7 @@ public static class WorkbenchPageCatalog
                     new("none", "Not yet"),
                     new("following", "Following"),
                     new("unfollowed", "Stopped following"),
-                    new("denied", "The browser blocks it"),
-                    new("ios", "On an iPhone")
+                    new("denied", "The browser blocks it")
                 ])
             ]
         }

@@ -34,7 +34,7 @@ public partial class AppClientCoordinator : AppComponentBase
     [AutoInject] private LocalStorage localStorage = default!;
 
     /// <summary>
-    /// Set on a device too slow to boot Blazor WebAssembly quickly. App.razor reads it before Blazor Auto picks where a visit runs.
+    /// Set on a device too slow to boot Blazor WebAssembly quickly. blazorStart.ts reads it before Blazor Auto picks where a visit runs.
     /// </summary>
     public const string StayOnBlazorServerKey = "stay-on-blazor-server";
 

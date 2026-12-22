@@ -112,9 +112,8 @@ public partial class CultureService
     }
 
     /// <summary>
-    /// Blazor WebAssembly downloads only the ICU data of the culture the app starts in (See the Blazor.start options in
-    /// Server.Web's App.razor and Client.Web's index.html): icudt_EFIGS.dat for English, French, Italian, German and
-    /// Spanish, icudt_CJK.dat for Chinese, Japanese and Korean, icudt_no_CJK.dat for the rest. A runtime can't load more,
+    /// Blazor WebAssembly downloads only the ICU data of the culture the app starts in (See blazorStart.ts):
+    /// icudt_EFIGS.dat for English, French, Italian, German and Spanish, icudt_CJK.dat for Chinese, Japanese and Korean, icudt_no_CJK.dat for the rest. A runtime can't load more,
     /// and a culture outside that data formats dates, numbers and the text direction without it, so the switch to one
     /// is a full reload, which starts in that culture's data. A no-op everywhere else, where the platform's ICU data has
     /// every culture.
