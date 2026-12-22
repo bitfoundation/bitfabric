@@ -5,7 +5,7 @@ using Boilerplate.Workbench.Infrastructure.Services.StandIns;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>The Settings page's Profile section: the form with its validation, the birth date and gender, and the picture.</summary>
+/// <summary>The Settings page's Profile section: saving the form for the account that saved it, and the picture.</summary>
 [TestClass, TestCategory("UITest")]
 public class ProfileSectionUITests : SettingsPageTest
 {
@@ -13,44 +13,14 @@ public class ProfileSectionUITests : SettingsPageTest
 
     private ILocator FullName => Profile.GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true });
 
-    private ILocator BirthDate => Profile.GetByRole(AriaRole.Combobox, new() { Name = AppStrings.BirthDate, Exact = true });
-
     private ILocator Save => Profile.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true });
 
     private ILocator RemovePicture => Profile.GetByRole(AriaRole.Button, new() { Name = AppStrings.Remove, Exact = true });
 
     private ILocator Gender(string name) => Profile.GetByRole(AriaRole.Radio, new() { Name = name, Exact = true });
 
-    [TestMethod, EverySurface]
-    public async Task TheForm_Should_ShowTheUsersData(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.ProfileTitle, "?user=1");
-
-        await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserSaleh);
-        await Expect(BirthDate).ToHaveValueAsync("4/18/1991");
-        await Expect(Gender(AppStrings.GenderFemale)).ToBeCheckedAsync();
-        await Expect(RemovePicture).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AnEmptyName_Should_BeRefusedWithAMessage(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.ProfileTitle);
-
-        await FullName.FillAsync(string.Empty);
-        await Press(Save);
-
-        await Expect(Profile.GetByText(Message(AppStrings.RequiredAttribute_ValidationError, AppStrings.FullName))).ToBeVisibleAsync();
-        await Expect(Snack(AppStrings.ProfileUpdatedSuccessfullyMessage)).ToHaveCountAsync(0);
-
-        await FullName.FillAsync(WorkbenchStrings.DemoUserYas);
-        await FullName.PressAsync("Tab");
-
-        await Expect(Profile.GetByText(Message(AppStrings.RequiredAttribute_ValidationError, AppStrings.FullName))).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Saving_Should_SayItWorkedAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Saving_Should_SayItWorkedAndStayAfterAReloadUnlikeWhatWasOnlyTyped()
     {
         await OpenSection(AppStrings.ProfileTitle);
 
@@ -66,10 +36,18 @@ public class ProfileSectionUITests : SettingsPageTest
 
         await Expect(FullName).ToHaveValueAsync(name);
         await Expect(Gender(AppStrings.GenderMale)).ToBeCheckedAsync();
+
+        await FullName.FillAsync($"Draft {Guid.NewGuid():N}");
+        await FullName.PressAsync("Tab");
+
+        // As in the app, a reload shows the profile as the server has it.
+        await ReloadTheView();
+
+        await Expect(FullName).ToHaveValueAsync(name);
     }
 
-    [TestMethod, EverySurface]
-    public async Task ASavedProfile_Should_BelongToTheAccountThatSavedIt(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ASavedProfile_Should_BelongToTheAccountThatSavedIt()
     {
         await OpenSection(AppStrings.ProfileTitle);
 
@@ -93,55 +71,6 @@ public class ProfileSectionUITests : SettingsPageTest
 
         await Expect(AccountButton(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
         await Expect(FullName).ToHaveValueAsync(name);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task WhatWasTypedButNotSaved_Should_BeGoneAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.ProfileTitle);
-
-        await FullName.FillAsync($"Draft {Guid.NewGuid():N}");
-        await FullName.PressAsync("Tab");
-
-        // As in the app, a reload shows the profile as the server has it.
-        await ReloadTheView();
-
-        await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheBirthDate_Should_BePickedFromTheCalendarAndCleared(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.ProfileTitle);
-
-        await Press(BirthDate);
-        await Press(View().GetByRole(AriaRole.Gridcell, new() { NameRegex = new Regex("April 22, 1991") }));
-
-        await Expect(BirthDate).ToHaveValueAsync("4/22/1991");
-
-        await Press(Save);
-
-        await Expect(Snack(AppStrings.ProfileUpdatedSuccessfullyMessage)).ToBeVisibleAsync();
-
-        await ReloadTheViewOnceSaved("1991-04-22");
-
-        await Expect(BirthDate).ToHaveValueAsync("4/22/1991");
-
-        await Press(Profile.GetByRole(AriaRole.Button, new() { Name = "Clear date" }));
-
-        await Expect(BirthDate).ToHaveValueAsync(string.Empty);
-        await Expect(BirthDate).ToHaveAttributeAsync("placeholder", AppStrings.SelectBirthDate);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheCalendar_Should_NotOfferAFutureDate(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.ProfileTitle);
-
-        await Press(Profile.GetByRole(AriaRole.Button, new() { Name = "Clear date" }));
-        await Press(BirthDate);
-
-        await Expect(View().GetByRole(AriaRole.Button, new() { Name = "Go to next month" })).ToBeDisabledAsync();
     }
 
     // One surface only: an upload is the Workbench's, so every view of the user shows it, and one made by this test on

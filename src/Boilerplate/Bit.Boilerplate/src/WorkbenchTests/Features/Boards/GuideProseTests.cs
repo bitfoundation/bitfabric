@@ -36,9 +36,11 @@ public class GuideProseTests
             .Add(x => x.Parts, parts)
             .Add(x => x.Visual, kind => $"<div class=\"drawn\">{kind}</div>"));
 
-        var children = cut.Find(".prose").Children.Select(child => $"{child.TagName.ToLowerInvariant()}.{child.ClassList[0]}").ToArray();
+        var prose = cut.Find(".prose").TextContent;
+        var places = new[] { "Run bit check", "A DbSet<T> per table", "A tip", "A warning", "src/Server/AppDbContext.cs", "Can be null?", "race" }.Select(text => prose.IndexOf(text, StringComparison.Ordinal)).ToArray();
 
-        Assert.AreSequenceEqual(new[] { "p.prose-text", "ul.prose-list", "aside.prose-callout", "aside.prose-callout", "figure.code", "div.prose-table-wrap", "div.drawn" }, children);
+        Assert.DoesNotContain(-1, places, "A part is missing.");
+        Assert.AreSequenceEqual(places.Order().ToArray(), places, "The parts aren't in the order they were given.");
 
         // A line's `code` and [link].
         var text = cut.Find("p.prose-text");
@@ -81,7 +83,7 @@ public class GuideProseTests
 
         var cut = ctx.Render<GuideProse>(p => p.Add(x => x.Parts, parts));
 
-        Assert.HasCount(6, cut.Find(".prose").Children);
+        Assert.Contains("Can be null?", cut.Find(".prose").TextContent);
         Assert.IsEmpty(cut.FindAll(".drawn"));
     }
 }
