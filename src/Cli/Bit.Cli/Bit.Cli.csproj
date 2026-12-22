@@ -40,7 +40,7 @@
         <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
         <PackageReference Include="Net.Codecrete.QrCodeGenerator" Version="3.2.1" />
         <PackageReference Include="Tomlyn" Version="2.11.2" />
-        <PackageReference Include="YamlDotNet" Version="18.1.1" />
+        <PackageReference Include="YamlDotNet" Version="18.1.2" />
         <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
         <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
         <PackageReference Include="Bit.Belemetry" Version="11.2.0" />
