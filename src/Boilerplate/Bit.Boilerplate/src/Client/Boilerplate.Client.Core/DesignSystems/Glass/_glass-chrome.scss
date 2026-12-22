@@ -23,6 +23,11 @@ $glass-chrome: ':root#{$glass-scope}';
         padding: 0.3125rem 1rem;
         background: transparent;
 
+        // The account menu's glass holds its closed panel, which waits past the screen's edge on a phone.
+        @include lt-sm {
+            overflow-x: clip;
+        }
+
         // The scroll edge: what scrolls under the bar blurs and fades rather than meeting a band.
         &::before {
             content: "";

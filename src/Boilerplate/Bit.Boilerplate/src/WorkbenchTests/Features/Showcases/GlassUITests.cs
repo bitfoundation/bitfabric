@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
 /// <summary>

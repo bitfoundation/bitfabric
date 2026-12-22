@@ -147,21 +147,21 @@ public class ThemePageUITests : ShowcaseUITest
     [TestMethod]
     public async Task TheDensitySwitch_Should_ScaleTheSizes()
     {
-        const string height = "--bit-siz-ctrl-md";
+        const string size = "--bit-siz-sel-md"; // Glass keeps a control's height whatever the density.
 
         var sizes = Section(WorkbenchStrings.ThemeSizes);
 
-        async Task<double> ControlHeight() => double.Parse((await sizes.Locator(".size-row").Filter(new() { HasText = height["--bit-".Length..] }).Locator(".value").InnerTextAsync()).TrimEnd('p', 'x'), CultureInfo.InvariantCulture);
+        async Task<double> Size() => double.Parse((await sizes.Locator(".size-row").Filter(new() { HasText = size["--bit-".Length..] }).Locator(".value").InnerTextAsync()).TrimEnd('p', 'x'), CultureInfo.InvariantCulture);
 
         await OpenWorkbench(PageKey, "?sw-section=sizes");
 
         await WorkbenchTestReviewer.WaitFor(() => sizes.Locator(".value").First.InnerTextAsync(), value => value.Length > 0);
-        var normal = await ControlHeight();
+        var normal = await Size();
 
         await OpenWorkbench(PageKey, "?sw-section=sizes&sw-density=compact");
 
         await WorkbenchTestReviewer.WaitFor(() => sizes.Locator(".value").First.InnerTextAsync(), value => value.Length > 0);
-        Assert.IsLessThan(normal, await ControlHeight());
+        Assert.IsLessThan(normal, await Size());
     }
 
     //#if (IsInsideProjectTemplate == true)
