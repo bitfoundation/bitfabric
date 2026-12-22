@@ -14,7 +14,8 @@
     // A team's status page on its own host name brings its own icon and name (See StatusPublicPage).
     var onStatusPageHost = HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.RewrittenKey);
     var renderMode = noPrerender ? serverWebSettings.WebAppRender.NoPrerenderRenderMode : serverWebSettings.WebAppRender.RenderMode;
-    if (HttpContext.AcceptsInteractiveRouting() is false)
+    // None of bit Fabric's scripts run on a team's own host name (See the scripts below), so its status page is only prerendered.
+    if (onStatusPageHost || HttpContext.AcceptsInteractiveRouting() is false)
     {
         // https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-9.0?view=aspnetcore-9.0#add-static-server-side-rendering-ssr-pages-to-a-globally-interactive-blazor-web-app
         renderMode = null;

@@ -1,8 +1,7 @@
 namespace Bit.Fabric.Workbench.Components.Pages.Monitoring;
 
 /// <summary>
-/// Hosts the app's public status page, which the app serves as a plain server-rendered page on the customer's own host name:
-/// the project the Project switch picks, in the view's language, and following it by push in the case the Following switch
+/// Hosts the app's public status page, which has nothing of the app around it: the project the Project switch picks, in the view's language, and following it by push in the case the Following switch
 /// picks. The page's one script is stood in for by the Workbench's (See Scripts/statusFollow.ts), which a press of the
 /// page's own buttons brings into that case. Empty is an address with no status page.
 /// </summary>

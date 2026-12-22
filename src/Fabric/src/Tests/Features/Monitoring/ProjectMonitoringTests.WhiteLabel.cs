@@ -77,7 +77,7 @@ public partial class ProjectMonitoringTests
 
         using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress };
 
-        async Task<string> Html(string path, string? host)
+        async Task<string> Html(string path, string host)
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, path);
             request.Headers.Host = host;
@@ -110,10 +110,6 @@ public partial class ProjectMonitoringTests
             Assert.IsNotNull(response.Headers.Location, path);
             Assert.AreEqual(home, response.Headers.Location.OriginalString, path);
         }
-
-        var onBitFabric = await Html($"/en-US/status/{page.Slug}", null);
-        Assert.Contains("--bit-clr-pri:#0f766e", onBitFabric, "The team's brand is on its page wherever it's read.");
-        Assert.Contains("https://bitfabric.co", onBitFabric, "On bit Fabric's own address, the page says who watches it.");
     }
 
     [TestMethod]

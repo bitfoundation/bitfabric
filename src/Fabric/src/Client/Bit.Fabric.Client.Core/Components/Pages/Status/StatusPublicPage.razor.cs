@@ -6,19 +6,22 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 namespace Bit.Fabric.Client.Core.Components.Pages.Status;
 
 /// <summary>
-/// A project's public status page (bitfabric-internal/specs/monitoring.md, Status page), rendered on the server as a plain
-/// page, so a visitor on a slow phone during an outage gets it at once, without the app. The banner's words come from the
-/// components' states, so the page can't stay green while a part is down. Following it by push is the only script it runs.
+/// A project's public status page (bitfabric-internal/specs/monitoring.md, Status page). MainLayout puts none of bit Fabric's
+/// own parts around it, and on the team's own host name it is only prerendered, as none of bit Fabric's scripts run there
+/// (See App.razor). The banner's words come from the components' states, so the page can't stay green while a part is down.
 /// </summary>
 public partial class StatusPublicPage
 {
     /// <summary>The separator between the parts of a line, which in Persian isn't a middle dot (See MonitoringWords.Dot).</summary>
     private string Dot => MonitoringWords.Dot(Localizer);
 
+    private const string FollowScript = "/status-follow.js";
+
     [Parameter] public string? Slug { get; set; }
 
     [AutoInject] private IPublicStatusController publicStatusController = default!;
 
+    private bool followRestored;
     private PublicStatusDto? status;
     private (Guid Id, string Name, StatusDays.Day[] Days, double? Uptime)[] rows = [];
     private StatusDays.Day[] appDays = [];
@@ -37,7 +40,11 @@ public partial class StatusPublicPage
             return;
         }
 
-        SiteMetrics.StatusPageViewed();
+        // Once a visit: this runs again when the page turns interactive.
+        if (InPrerenderSession)
+        {
+            SiteMetrics.StatusPageViewed();
+        }
 
         var zone = TimeZoneService.CurrentTimeZone;
 
@@ -48,6 +55,25 @@ public partial class StatusPublicPage
         })];
 
         appDays = StatusDays.Of([.. status.Components.SelectMany(component => component.Stretches)], status.Maintenance, status.WatchedSince, zone);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        // A native app's WebView has no push of the browser's.
+        if (status?.PushPublicKey is null || followRestored || AppPlatform.IsBlazorHybrid) return;
+
+        followRestored = true;
+
+        await WrapHandled(RestoreFollow)();
+    }
+
+    /// <summary>Shows again whether this browser follows the page, on the buttons this render replaced the prerendered ones with.</summary>
+    private async Task RestoreFollow()
+    {
+        await using var script = await JSRuntime.InvokeAsync<IJSObjectReference>("import", CurrentCancellationToken, FollowScript);
+        await script.InvokeVoidAsync("restore", CurrentCancellationToken);
     }
 
     private string Banner => status!.State switch

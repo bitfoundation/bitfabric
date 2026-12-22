@@ -1,9 +1,8 @@
 // [mirror] the status page's follow buttons - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Web/wwwroot/status-follow.js
 /**
- * Stands in for the public status page's one script (src/Client/Bit.Fabric.Client.Web/wwwroot/status-follow.js), which
- * the app runs on its server-rendered page and the Workbench's interactive one never loads: following by push needs a
- * service worker and a real push subscription. A press of the page's own buttons changes the page as that script would,
+ * Stands in for the public status page's follow script (src/Client/Bit.Fabric.Client.Web/wwwroot/status-follow.js), which
+ * the Workbench serves as one that does nothing: following by push needs a service worker and a real push subscription. A press of the page's own buttons changes the page as that script would,
  * ending the way the view's Following switch says (sw-follow in the address): followed, unless the browser blocks it or
  * it's an iPhone's browser, where a page has to be on the Home Screen first.
  */

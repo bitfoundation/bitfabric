@@ -1,10 +1,11 @@
 @* The `MainLayout` does not support Blazor Static SSR.
    Therefore, `App.razor` passes this layout to `Routes.razor`, where `<LayoutView />` uses it whenever
-   `@rendermode` is null. That happens in two cases:
+   `@rendermode` is null. That happens in three cases:
+   - a team's status page on its own host name, where none of bit Fabric's scripts run (See StatusPageHostNamesExtensions).
    - `WebAppRender:BlazorMode` is `BlazorSsr`, which applies to the WHOLE app - every page renders with this
      layout, so the app has no header, nav or menu at all. That is what "no interactivity" costs.
    - a page is marked `@attribute [ExcludeFromInteractiveRouting]`, which is the supported way to add a
-     static SSR page to an otherwise interactive app. No page in this template uses it yet; this layout is
+     static SSR page to an otherwise interactive app. No page of the app uses it; this layout is
      what makes it work when one does. *@
 
 @inherits LayoutComponentBase
@@ -15,4 +16,6 @@
     <SectionOutlet SectionName="@AppPageData.HeadSectionName" />
 </HeadContent>
 
-@Body
+<main>
+    @Body
+</main>

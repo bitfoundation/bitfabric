@@ -1,7 +1,6 @@
 @attribute [Route("/status/{Slug}")]
 @attribute [Route("{culture?}/status/{Slug}")]
 @attribute [AllowAnonymous]
-@attribute [ExcludeFromInteractiveRouting]
 @inherits AppPageBase
 
 <AppPageData Title="@(status is null ? Localizer[nameof(AppStrings.AppHomeStatus)] : Localizer[nameof(AppStrings.MonitoringAppStatus), status.Name ?? ""])"
@@ -52,7 +51,8 @@
                     <ul>
                         @foreach (var (displayName, culture) in CultureInfoManager.SupportedCultures)
                         {
-                            <li><a href="@LanguageUrl(culture.Name)" lang="@culture.Name" hreflang="@culture.Name">@displayName</a></li>
+                            @* _top loads the page anew, as the app changes its language only then. *@
+                            <li><a href="@LanguageUrl(culture.Name)" target="_top" lang="@culture.Name" hreflang="@culture.Name">@displayName</a></li>
                         }
                     </ul>
                 </details>
@@ -75,7 +75,7 @@
             </div>
         </header>
 
-        <main class="site-main">
+        <div class="site-main">
             <section class="@($"banner {BannerTone}")" role="status">
                 <span class="banner-icon"><BitIcon IconName="@BannerIcon" /></span>
                 <div class="banner-text">
@@ -224,7 +224,7 @@
                     }
                 </ol>
             </section>
-        </main>
+        </div>
 
         <footer class="site-foot">
             <nav class="foot-links" aria-label="@Localizer[nameof(AppStrings.MonitoringOtherWaysToFollow)]">
@@ -245,7 +245,7 @@
             }
         </footer>
 
-        @* The one script the page runs: following it by push (See wwwroot/status-follow.js). *@
-        @((MarkupString)"<script src=\"/status-follow.js\" defer></script>")
+        @* For a team's own host name, where the app doesn't start; elsewhere the page imports the same module. *@
+        @((MarkupString)$"<script type=\"module\" src=\"{FollowScript}\"></script>")
     }
 </div>
