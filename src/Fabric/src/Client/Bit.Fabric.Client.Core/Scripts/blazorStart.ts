@@ -1,3 +1,5 @@
+// [mirror] which visits of Blazor Auto stay on Blazor Server - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/Components/App.razor
 /// <reference path="typings.d.ts" />
 
 import { setAsideSuffix, stayOnBlazorServerKey } from './reconnect';
@@ -11,7 +13,7 @@ const start = blazor?.start;
 
 if (start) {
     blazor.start = (options?: any) => {
-        // A page that calls NotFound() after its html started streaming leaves this message, on which Blazor.start fails (See specs/workarounds.md).
+        // A page that calls NotFound() after its html started streaming leaves this message, on which Blazor.start fails (See bitfabric-internal/specs/workarounds.md).
         document.querySelector('blazor-ssr template[type="not-found"]')?.remove();
 
         if (blazorAuto !== undefined && (localStorage.getItem(stayOnBlazorServerKey) !== null || canRunWebAssembly() === false)) {
@@ -37,8 +39,9 @@ function canRunWebAssembly() {
 
 /**
  * Without its blazor-resource-hash keys (blazor-resource-hash and blazor-resource-hash:<assembly>), Blazor Auto runs a visit
- * on Blazor Server. They are set aside before every start of a device AppClientCoordinator found too slow for WebAssembly, or
- * whose browser can't run it, since the download Auto still runs on such a visit writes them back. The error card's Reload puts them back (See reconnect.ts).
+ * on Blazor Server. They are set aside before every start of a device AppClientCoordinator found too slow for WebAssembly,
+ * or whose browser can't run it, since the download Auto still runs on such a visit writes them back. The error card's
+ * Reload puts them back (See reconnect.ts).
  */
 function keepOnBlazorServer() {
     for (const key of Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash') && key.endsWith(setAsideSuffix) === false)) {

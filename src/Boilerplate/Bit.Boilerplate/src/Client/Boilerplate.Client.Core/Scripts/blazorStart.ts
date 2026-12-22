@@ -1,4 +1,6 @@
 //+:cnd:noEmit
+// [mirror] which visits of Blazor Auto stay on Blazor Server - keep in sync with:
+// - src/LandingPage/Boilerplate.LandingPage.Server/Components/App.razor
 /// <reference path="typings.d.ts" />
 
 import { setAsideSuffix, stayOnBlazorServerKey } from './reconnect';
