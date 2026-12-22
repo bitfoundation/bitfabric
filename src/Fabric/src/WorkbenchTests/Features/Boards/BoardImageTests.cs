@@ -1,6 +1,6 @@
-using Bunit;
 using System.Globalization;
 using Bit.Fabric.Workbench.Components.Boards;
+using Bunit;
 
 namespace Bit.Fabric.WorkbenchTests.Features.Boards;
 

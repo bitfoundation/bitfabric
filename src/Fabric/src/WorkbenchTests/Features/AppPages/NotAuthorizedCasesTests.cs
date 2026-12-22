@@ -1,6 +1,6 @@
-using Bunit;
-using Bit.Fabric.Workbench.Components.Preview;
 using Bit.Fabric.Workbench.Components.Pages.AppPages;
+using Bit.Fabric.Workbench.Components.Preview;
+using Bunit;
 using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.WorkbenchTests.Features.AppPages;

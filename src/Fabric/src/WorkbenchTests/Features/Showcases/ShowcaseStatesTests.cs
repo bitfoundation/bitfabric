@@ -1,6 +1,6 @@
 using System.Diagnostics;
-using Bunit;
 using Bit.Fabric.Workbench.Components.Preview;
+using Bunit;
 using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.WorkbenchTests.Features.Showcases;

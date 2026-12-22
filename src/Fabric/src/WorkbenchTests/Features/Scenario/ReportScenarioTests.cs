@@ -1,6 +1,6 @@
+using Bit.Fabric.Workbench.Components;
 using Bunit;
 using Microsoft.JSInterop;
-using Bit.Fabric.Workbench.Components;
 
 namespace Bit.Fabric.WorkbenchTests.Features.Scenario;
 

@@ -1,5 +1,5 @@
-using Bunit;
 using Bit.Fabric.Workbench.Components.Boards;
+using Bunit;
 
 namespace Bit.Fabric.WorkbenchTests.Features.Boards;
 

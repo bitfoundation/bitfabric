@@ -1,8 +1,8 @@
-using Bunit;
 using Bit.Bcrdt;
+using Bunit;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Hosting.Server;
 
 namespace Bit.Fabric.WorkbenchTests.Infrastructure;
 
