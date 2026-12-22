@@ -176,7 +176,10 @@
     --bit-DropMenu-callout-shadow: none;
     --bit-DropMenu-callout-padding: 0.625rem;
     --bit-DropMenu-callout-color: var(--glass-on-glass);
-    --bit-Dropdown-callout-background: transparent;
+    // GlassDesignSystem's classes reach only the string dropdowns, so any other lists on opaque glass, as Reduce Transparency draws it.
+    --bit-Dropdown-callout-background: var(--glass-opaque-sm);
+    --bit-Dropdown-callout-radius: var(--glass-radius-menu);
+    --bit-Dropdown-callout-shadow: var(--glass-md-shadow);
     --bit-Dropdown-item-height: 2.625rem;
     --bit-Dropdown-item-font-size: #{glass-pt(17)};
     --bit-Dropdown-item-color: var(--glass-on-glass);
@@ -1172,6 +1175,10 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         border-radius: var(--glass-radius-menu);
         min-width: 15.625rem;
         border: none;
+    }
+
+    .glass-menu {
+        --bit-Dropdown-callout-background: transparent;
     }
 
     .glass-menu-item {

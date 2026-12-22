@@ -159,6 +159,7 @@ class Sweep {
         }
 
         violations.push(...iconsWithoutContrast(roots, this.measured));
+        violations.push(...textOverText(roots));
 
         for (const violation of violations) {
             for (const node of violation.nodes) {
@@ -630,6 +631,148 @@ function colorsOutsideTheme(roots: Element[] | null) {
     probe.remove();
 
     return found;
+}
+
+/** The most of the text beneath that may show through what is drawn over it. */
+const maximumShowThrough = 0.1;
+
+/** The input types whose value is text drawn in the field. */
+const textInputTypes = new Set(['text', 'search', 'email', 'url', 'tel', 'number', 'date', 'datetime-local', 'month', 'time', 'week']);
+
+/**
+ * The text drawn over other text that shows through, like the items of a list with no background over a form's labels,
+ * which axe-core leaves for a person to review as text whose background it can't tell. What lies between them hides the
+ * text beneath when its backgrounds together let less than a tenth of it through, or when one of them blurs it as glass
+ * does; an image or a gradient can't be measured, and counts as hiding it. Only text in sight is measured.
+ */
+function textOverText(roots: Element[] | null): AxeResult[] {
+    const elements = new Set<Element>();
+
+    for (const scope of roots ?? [document.body]) {
+        const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (node.textContent?.trim() && node.parentElement) elements.add(node.parentElement);
+        }
+    }
+
+    const found: AxeResult[] = [];
+
+    for (const element of elements) {
+        if (element.closest('.wb-layer, svg, select, script, style, noscript, template') || isReadable(element) === false) continue;
+
+        const beneath = textBeneath(element);
+        if (!beneath) continue;
+
+        const place = placeOf(element);
+
+        found.push({
+            id: 'text-over-text',
+            impact: 'serious',
+            help: 'Text must not be drawn over other text that shows through',
+            helpUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html',
+            nodes: [{ target: [place], ancestry: [place], html: element.outerHTML.slice(0, 300), failureSummary: `“${textOf(element)}” is drawn over “${beneath.text}”, which shows through at ${Math.round(beneath.shown * 100)}%.` }]
+        });
+    }
+
+    return found;
+}
+
+/** The text under an element's own text that shows through, and how much of it does, or null when none does. */
+function textBeneath(element: Element) {
+    for (const node of Array.from(element.childNodes)) {
+        if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
+
+        const range = document.createRange();
+        range.selectNodeContents(node);
+
+        for (const line of Array.from(range.getClientRects())) {
+            if (line.width < 2 || line.height < 2) continue;
+
+            for (const x of [line.left + line.width / 6, line.left + line.width / 2, line.right - line.width / 6]) {
+                const beneath = textBeneathAt(element, x, line.top + line.height / 2);
+                if (beneath) return beneath;
+            }
+        }
+    }
+
+    return null;
+}
+
+/** The text under an element's text at a point that shows through what lies between them, or null when none does. */
+function textBeneathAt(element: Element, x: number, y: number) {
+    const stack = document.elementsFromPoint(x, y);
+    const start = stack.indexOf(element);
+
+    // Out of sight, or something else is drawn over the text here.
+    if (start < 0 || stack.slice(0, start).some(layer => element.contains(layer) === false)) return null;
+
+    let shown = 1;
+
+    for (const layer of stack.slice(start)) {
+        if (layer !== element && layer.contains(element) === false) {
+            const text = textAt(layer, x, y);
+            if (text) return shown > maximumShowThrough ? { text, shown } : null;
+        }
+
+        shown *= 1 - coverOf(layer);
+        if (shown <= maximumShowThrough) return null;
+    }
+
+    return null;
+}
+
+/** How much of what is under an element its own painting hides, from 0 to 1. */
+function coverOf(layer: Element) {
+    if (layer.matches('img, video, canvas, iframe, svg, object, embed')) return 1;
+
+    for (const pseudo of [null, '::before', '::after']) {
+        const style = getComputedStyle(layer, pseudo);
+        if (pseudo && (style.content === 'none' || style.content === 'normal')) continue;
+
+        if (style.backdropFilter.includes('blur(') || style.backgroundImage !== 'none') return 1;
+    }
+
+    return parseColor(getComputedStyle(layer).backgroundColor)?.[3] ?? 0;
+}
+
+/** The text an element draws at a point: one of its own text nodes, or the value of a text field, which fills the field's content box. */
+function textAt(element: Element, x: number, y: number) {
+    if (isReadable(element) === false) return null;
+
+    if (element instanceof HTMLInputElement) {
+        if (textInputTypes.has(element.type) === false || !element.value.trim()) return null;
+
+        const style = getComputedStyle(element);
+        const box = element.getBoundingClientRect();
+        const isInside = x >= box.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft)
+            && x <= box.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight)
+            && y >= box.top + parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop)
+            && y <= box.bottom - parseFloat(style.borderBottomWidth) - parseFloat(style.paddingBottom);
+
+        return isInside ? element.value.trim().slice(0, 40) : null;
+    }
+
+    for (const node of Array.from(element.childNodes)) {
+        if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
+
+        const range = document.createRange();
+        range.selectNodeContents(node);
+
+        if (Array.from(range.getClientRects()).some(line => x >= line.left && x <= line.right && y >= line.top && y <= line.bottom)) return textOf(element);
+    }
+
+    return null;
+}
+
+/** Whether an element's text can be seen: it isn't hidden, faded out or drawn in a transparent color. */
+function isReadable(element: Element) {
+    return (element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true) && parseColor(getComputedStyle(element).color)?.[3] !== 0;
+}
+
+/** The start of an element's text. */
+function textOf(element: Element) {
+    return (element.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40);
 }
 
 /** The controls whose icons are measured, and the states they are held in besides at rest. */
