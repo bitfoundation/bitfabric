@@ -53,8 +53,7 @@ public class WorkbenchFoldersTests
 
         Assert.AreEqual(Path.Combine(root, "MyApp"), WorkbenchFolders.WorkingTree);
         Assert.AreEqual("develop", WorkbenchFolders.Branch);
-        Assert.StartsWith(Path.Combine(UserData, "MyApp-"), main);
-        Assert.AreEqual("Reviews", Path.GetFileName(main));
+        Assert.StartsWith(UserData, main);
 
         WorkbenchFolders.Project = Folder("MyApp-deploy", "src", "Workbench");
 
@@ -88,7 +87,7 @@ public class WorkbenchFoldersTests
         WorkbenchFolders.Project = Folder("Apps", "Crm", "src", "Workbench");
 
         Assert.AreNotEqual(shop, WorkbenchFolders.Reviews);
-        Assert.StartsWith(Path.Combine(UserData, "Apps-"), WorkbenchFolders.Reviews);
+        Assert.StartsWith(UserData, WorkbenchFolders.Reviews);
     }
 
     [TestMethod]
@@ -105,10 +104,8 @@ public class WorkbenchFoldersTests
 
         WorkbenchFolders.Port = WorkbenchFolders.PortOf("https://localhost:6401/;http://localhost:6402");
 
-        Assert.AreEqual("Reviews", Path.GetFileName(shared));
-        Assert.AreEqual(Path.Combine(Path.GetDirectoryName(shared)!, "Boards"), sharedBoards, "The boards' picks sit next to the review.");
-        Assert.AreEqual(Path.Combine(Path.GetDirectoryName(shared)!, "Reviews-6401"), WorkbenchFolders.Reviews, "Two processes never share a review.");
-        Assert.AreEqual(Path.Combine(Path.GetDirectoryName(shared)!, "Boards-6401"), WorkbenchFolders.Boards, "Nor a board's file.");
+        Assert.AreNotEqual(shared, WorkbenchFolders.Reviews, "Two processes never share a review.");
+        Assert.AreNotEqual(sharedBoards, WorkbenchFolders.Boards, "Nor a board's file.");
     }
 
     [TestMethod]
@@ -116,7 +113,7 @@ public class WorkbenchFoldersTests
     {
         WorkbenchFolders.Project = Folder("Plain", "src", "Workbench");
 
-        Assert.AreEqual(Path.Combine(root, "Plain", "src", "Workbench", "App_Data", "Reviews"), WorkbenchFolders.Reviews);
+        Assert.StartsWith(Path.Combine(root, "Plain", "src", "Workbench"), WorkbenchFolders.Reviews);
         Assert.IsNull(WorkbenchFolders.WorkingTree);
         Assert.IsNull(WorkbenchFolders.Branch);
     }

@@ -6,8 +6,8 @@ namespace Boilerplate.WorkbenchTests.Features.Chrome;
 [TestClass, TestCategory("UITest")]
 public class AiChatPanelUITests : AppViewPageTest
 {
-    [TestMethod, EverySurface]
-    public async Task TheChatPanel_Should_AnswerAQuestionWithTheSampleAnswer(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheChatPanel_Should_AnswerAQuestionWithTheSampleAnswer()
     {
         await OpenWorkbench("settings");
 

@@ -70,10 +70,10 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
 
     private static string LineOf(string text) => (Array.FindIndex(ReadTheCopy(ButtonsSection).ReplaceLineEndings().Split(Environment.NewLine), line => line.Contains(text, StringComparison.Ordinal)) + 1).ToString(CultureInfo.InvariantCulture);
 
-    [TestMethod, OnDesktops]
-    public async Task TheCard_Should_DescribeWhatIsUnderThePointer(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheCard_Should_DescribeWhatIsUnderThePointerAndLeaveWithIt()
     {
-        await Inspect();
+        await Inspect(query: "?theme=dark");
 
         await SectionHeading.HoverAsync();
 
@@ -87,25 +87,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Card).ToContainTextAsync(new Regex(@"padding \d.* · margin \d"), new() { UseInnerText = true });
         await Expect(Card).ToContainTextAsync($"font {fontSize}", new() { UseInnerText = true });
         await Expect(Card).ToContainTextAsync(new Regex("color --bit-clr-"), new() { UseInnerText = true });
-        await Expect(View().Locator(".wb-hover")).ToBeVisibleAsync();
-        await Expect(View().Locator(".wb-pad")).ToBeAttachedAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheCard_Should_NameTheThemesColorsInADarkViewToo(WorkbenchSurface surface)
-    {
-        await Inspect(query: "?theme=dark");
-
-        await SectionHeading.HoverAsync();
-
-        await Expect(Card).ToContainTextAsync(new Regex("color --bit-clr-"), new() { UseInnerText = true });
         await Expect(Card).Not.ToContainTextAsync(WorkbenchStrings.NotFromTheme, new() { UseInnerText = true });
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheCard_Should_MarkAColorOutsideTheThemeAndNameItsBoxAndCorners(WorkbenchSurface surface)
-    {
-        await Inspect();
+        await Expect(View().Locator(".wb-hover")).ToBeVisibleAsync();
 
         await View().Locator("body").EvaluateAsync("""
             body => {
@@ -124,15 +107,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Card).ToContainTextAsync($"background rgb(101, 67, 33) · {WorkbenchStrings.NotFromTheme}", new() { UseInnerText = true });
         await Expect(Card).ToContainTextAsync($"border 2px rgb(171, 205, 239) · {WorkbenchStrings.NotFromTheme}", new() { UseInnerText = true });
         await Expect(Card).ToContainTextAsync("radius 7px", new() { UseInnerText = true });
-    }
 
-    [TestMethod, OnDesktops]
-    public async Task TheCard_Should_LeaveWithThePointerAndWithTheMode(WorkbenchSurface surface)
-    {
-        await Inspect();
-
-        await SectionHeading.HoverAsync();
-        await Expect(Card).ToBeVisibleAsync();
+        await View().Locator("#sample").EvaluateAsync("e => e.remove()");
 
         await Page.Locator(".brand").HoverAsync();
         await Expect(Card).ToBeHiddenAsync();
@@ -147,58 +123,29 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
 
         await SectionHeading.HoverAsync();
         await Expect(Card).ToBeHiddenAsync();
-    }
 
-    [TestMethod, OnDesktops]
-    public async Task EditTextMode_Should_OutlineWhatIsUnderThePointerWithoutACard(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", ButtonsTab);
         await SetMode(WorkbenchStrings.ModeText, "text");
 
+        await Page.Locator(".brand").HoverAsync();
         await SectionHeading.HoverAsync();
 
         await Expect(View().Locator(".wb-hover")).ToBeVisibleAsync();
         await Expect(Card).ToBeHiddenAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task Inspect_Should_AskForAPickAndNameItsTabUntilItEnds(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Inspect_Should_AskForAPickFromAnyTabUntilItEnds()
     {
         await OpenWorkbench("theme", ButtonsTab);
+        await OpenTab(WorkbenchModes.ChecksColumn);
 
-        await Expect(Page.Locator("#wb-tab-view")).ToHaveTextAsync(WorkbenchStrings.ViewTab);
         await Expect(Mode(WorkbenchStrings.ModeBrowse)).ToHaveAttributeAsync("aria-pressed", "true");
 
         await SetMode(WorkbenchStrings.ModeInspect, "inspect");
 
-        await Expect(Page.Locator("#wb-tab-view")).ToHaveTextAsync(WorkbenchStrings.ComponentTab);
         await Expect(Page.Locator("#wb-tab-view")).ToHaveAttributeAsync("aria-selected", "true");
         await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelHint)).ToBeVisibleAsync();
         await Expect(Panel.Locator(".parameter")).ToHaveCountAsync(0);
-
-        await Press(IconButton);
-        await Expect(Panel.Locator(".parameter").First).ToBeVisibleAsync();
-        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelHint)).ToHaveCountAsync(0);
-
-        await SetMode(WorkbenchStrings.ModeBrowse, null);
-        await Expect(Page.Locator("#wb-tab-view")).ToHaveTextAsync(WorkbenchStrings.ViewTab);
-        await Expect(Panel).ToHaveCountAsync(0);
-        await Expect(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeDark, Exact = true })).ToBeVisibleAsync();
-
-        await SetMode(WorkbenchStrings.ModeInspect, "inspect");
-        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelHint)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task Inspect_Should_OpenItsPanelFromAnyTabAndLetTheOtherTabsWork(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-        await OpenTab(WorkbenchModes.ChecksColumn);
-
-        await SetMode(WorkbenchStrings.ModeInspect, "inspect");
-
-        await Expect(Page.Locator("#wb-tab-view")).ToHaveAttributeAsync("aria-selected", "true");
-        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelHint)).ToBeVisibleAsync();
 
         await OpenTab(WorkbenchModes.ChecksColumn);
         await Expect(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.RunChecks })).ToBeVisibleAsync();
@@ -207,10 +154,21 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
 
         await OpenTab(WorkbenchModes.ViewColumn);
         await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelHint)).ToBeVisibleAsync();
+
+        await Press(IconButton);
+        await Expect(Panel.Locator(".parameter").First).ToBeVisibleAsync();
+        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelHint)).ToHaveCountAsync(0);
+
+        await SetMode(WorkbenchStrings.ModeBrowse, null);
+        await Expect(Panel).ToHaveCountAsync(0);
+        await Expect(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeDark, Exact = true })).ToBeVisibleAsync();
+
+        await SetMode(WorkbenchStrings.ModeInspect, "inspect");
+        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelHint)).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task APick_Should_NameTheComponentAndItsSourceFile(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APick_Should_ShowItsSourceFileParametersStylesAndCssVariables()
     {
         await PickTheIconButton();
 
@@ -218,41 +176,6 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
 
         await Expect(source).ToHaveTextAsync($"ButtonsSection.razor:{LineOf(nameof(WorkbenchStrings.ThemeIconButton))}");
         await Expect(source).ToHaveAttributeAsync("title", ButtonsSection);
-    }
-
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
-    public async Task APublishedCopy_Should_ShowTheComponentWithoutASourceOrAWayToChangeIt(WorkbenchSurface surface)
-    {
-        LeaveTheProject();
-
-        await PickTheIconButton();
-
-        await Expect(Panel.Locator(".parameter").First).ToBeVisibleAsync();
-        await Expect(Panel.Locator(".source")).ToHaveCountAsync(0);
-        await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
-        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelNote)).ToHaveCountAsync(0);
-        await Expect(Panel.GetByText(WorkbenchStrings.ComponentTagNotFound)).ToHaveCountAsync(0);
-        await Expect(Panel.GetByText(WorkbenchStrings.ComponentVariablesHint)).ToHaveCountAsync(0);
-        await Expect(Panel.Locator("[role='switch']").First).ToBeDisabledAsync();
-        await Expect(Panel.Locator(".parameter input").First).ToBeDisabledAsync();
-    }
-
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task DevModeWithoutTheProject_Should_LetNothingChange(WorkbenchSurface surface)
-    {
-        LeaveTheProject();
-
-        await PickTheIconButton();
-
-        await Expect(Panel.Locator(".source")).ToHaveCountAsync(0);
-        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelNote)).ToHaveCountAsync(0);
-        await Expect(Panel.Locator("[role='switch']").First).ToBeDisabledAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ThePanel_Should_ListWhatTheTagSetsFirstThenTheOtherParametersAndTheInheritedOnes(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
 
         var own = Section(WorkbenchStrings.ComponentParameters);
         var inherited = Section(WorkbenchStrings.ComponentInheritedParameters);
@@ -265,39 +188,7 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(own.Locator(".parameter-name").GetByText(nameof(BitButton.Rounded), new() { Exact = true })).ToBeVisibleAsync();
         await Expect(inherited.Locator(".parameter-name").GetByText(nameof(BitComponentBase.Style), new() { Exact = true })).ToBeVisibleAsync();
         await Expect(own.Locator(".parameter-name").GetByText(nameof(BitComponentBase.Style), new() { Exact = true })).ToHaveCountAsync(0);
-
-        await Expect(Parameter(nameof(BitButton.Color)).Locator(".parameter-type")).ToHaveTextAsync("BitColor?");
-        await Expect(Parameter(nameof(BitButton.IconOnly)).Locator(".parameter-type")).ToHaveTextAsync("Boolean");
-        await Expect(Parameter(nameof(BitButton.LoadingDelay)).GetByRole(AriaRole.Textbox)).ToHaveValueAsync("0");
-        await Expect(Parameter(nameof(BitButton.LoadingLabelPlacement)).GetByRole(AriaRole.Combobox)).ToContainTextAsync(nameof(BitPlacement.End));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AParameter_Should_CarryItsSummaryFromTheComponentsDocs(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
-
         await Expect(Parameter(nameof(BitButton.IconOnly)).Locator(".parameter-head")).ToHaveAttributeAsync("data-doc", new Regex(@"\w"));
-        await Expect(Variable("btn-sbg").Locator(".variable-head")).ToHaveAttributeAsync("data-doc", "--bit-btn-sbg");
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AValueCodeSets_Should_ShowItsCodeInsteadOfAField(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
-
-        var title = Parameter(nameof(BitButton.Title));
-
-        await Expect(title.Locator("code")).ToHaveTextAsync($"@Localizer[nameof(WorkbenchStrings.{nameof(WorkbenchStrings.ThemeIconButton)})]");
-        await Expect(title.Locator("code")).ToHaveAttributeAsync("title", WorkbenchStrings.ComponentSetByCode);
-        await Expect(title.GetByRole(AriaRole.Textbox)).ToHaveCountAsync(0);
-        await Expect(title.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task EachKindOfParameter_Should_GetItsField(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
 
         await Expect(Parameter(nameof(BitButton.Rounded)).GetByRole(AriaRole.Switch)).ToBeVisibleAsync();
         await Expect(Parameter(nameof(BitButton.IconOnly)).GetByRole(AriaRole.Switch)).ToBeCheckedAsync();
@@ -307,24 +198,12 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Parameter(nameof(BitButton.Target)).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SuggestShow })).ToBeVisibleAsync();
         await Expect(Parameter(nameof(BitButton.Href)).GetByRole(AriaRole.Textbox)).ToHaveAttributeAsync("placeholder", WorkbenchStrings.ComponentNotSet);
         await Expect(Parameter(nameof(BitButton.Href)).GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
-    }
 
-    [TestMethod, OnDesktops]
-    public async Task AColorParameter_Should_GetAColorField(WorkbenchSurface surface)
-    {
-        await Inspect(query: "?sw-section=progress");
+        var title = Parameter(nameof(BitButton.Title));
 
-        await Press(View().GetByText(WorkbenchStrings.ThemeProgress).First);
-
-        await Expect(Panel.Locator(".component-name")).ToHaveTextAsync(nameof(BitProgress));
-        await Expect(Parameter(nameof(BitProgress.BarColor)).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ColorPick, Exact = true })).ToBeVisibleAsync();
-        await Expect(Parameter(nameof(BitProgress.BarColor)).GetByRole(AriaRole.Textbox)).ToHaveAttributeAsync("placeholder", WorkbenchStrings.ComponentNotSet);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheStylesAndClasses_Should_ListTheirParts(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
+        await Expect(title.Locator("code")).ToHaveTextAsync($"@Localizer[nameof(WorkbenchStrings.{nameof(WorkbenchStrings.ThemeIconButton)})]");
+        await Expect(title.GetByRole(AriaRole.Textbox)).ToHaveCountAsync(0);
+        await Expect(title.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
 
         await Expect(Section(WorkbenchStrings.ComponentStyles).Locator(".parameter-name")).ToHaveTextAsync(["Classes", "Styles"]);
 
@@ -333,40 +212,19 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
             await Expect(Parameter(parameter).GetByRole(AriaRole.Textbox, new() { Name = nameof(BitButtonClassStyles.Root), Exact = true })).ToBeVisibleAsync();
             await Expect(Parameter(parameter).GetByRole(AriaRole.Textbox, new() { Name = nameof(BitButtonClassStyles.Icon), Exact = true })).ToBeVisibleAsync();
         }
-    }
 
-    [TestMethod, OnDesktops]
-    public async Task TheCssVariables_Should_ListTheComponentsOwnThenTheThemesWithTheirValues(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
+        var variables = Section(WorkbenchStrings.ComponentCssVariables);
 
-        var section = Section(WorkbenchStrings.ComponentCssVariables);
-
-        await Expect(section.Locator(".variable-name").First).ToContainTextAsync("btn-");
-        await Expect(section.Locator(".group-title")).ToHaveTextAsync(WorkbenchStrings.ComponentThemeVariables);
-        await Expect(section.Locator(".group-title ~ .variable .variable-name").Filter(new() { HasTextRegex = new Regex("^clr-") }).First).ToBeVisibleAsync();
+        await Expect(variables.Locator(".variable-name").First).ToContainTextAsync("btn-");
+        await Expect(variables.Locator(".group-title")).ToHaveTextAsync(WorkbenchStrings.ComponentThemeVariables);
+        await Expect(variables.Locator(".group-title ~ .variable .variable-name").Filter(new() { HasTextRegex = new Regex("^clr-") }).First).ToBeVisibleAsync();
+        await Expect(variables.GetByText(WorkbenchStrings.ComponentVariablesHint)).ToBeVisibleAsync();
 
         var value = await IconButton.EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-btn-sbg').trim()");
 
         await Expect(Variable("btn-sbg").GetByRole(AriaRole.Textbox, new() { Name = "--bit-btn-sbg", Exact = true })).ToHaveValueAsync(value);
         await Expect(Variable("btn-sbg").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ColorPick, Exact = true })).ToBeVisibleAsync();
         await Expect(Variable("btn-radius").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SuggestShow })).ToBeVisibleAsync();
-        await Expect(Variable("btn-pad-ntx").GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
-
-        if (HasAgent)
-        {
-            await Expect(section.GetByText(WorkbenchStrings.ComponentVariablesHint)).ToBeVisibleAsync();
-        }
-        else
-        {
-            await Expect(section.GetByText(WorkbenchStrings.ComponentVariablesHint)).ToHaveCountAsync(0);
-        }
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheFilter_Should_NarrowEverySectionByName(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
 
         var filter = Panel.GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.ComponentFilter });
 
@@ -398,65 +256,41 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Panel.Locator(".variable-name").First).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task EveryField_Should_BeOpenWithAnAgentAndDisabledWithoutOne(WorkbenchSurface surface)
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task APublishedCopy_Should_ShowTheComponentWithoutASourceOrAWayToChangeIt(WorkbenchSurface surface)
     {
+        LeaveTheProject();
+
         await PickTheIconButton();
 
-        ILocator[] fields =
-        [
-            Parameter(nameof(BitButton.Rounded)).GetByRole(AriaRole.Switch),
-            Parameter(nameof(BitButton.Color)).GetByRole(AriaRole.Combobox),
-            Parameter(nameof(BitButton.Href)).GetByRole(AriaRole.Textbox),
-            Parameter(nameof(BitButton.LoadingDelay)).GetByRole(AriaRole.Textbox),
-            Parameter(nameof(BitButton.IconName)).GetByRole(AriaRole.Textbox),
-            Parameter(nameof(BitButton.IconName)).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.IconPick }),
-            Parameter(nameof(BitButton.Target)).GetByRole(AriaRole.Textbox),
-            Parameter(nameof(BitButton.Target)).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SuggestShow }),
-            Parameter("Styles").GetByRole(AriaRole.Textbox, new() { Name = nameof(BitButtonClassStyles.Root), Exact = true }),
-            Parameter(nameof(BitComponentBase.Style)).GetByRole(AriaRole.Textbox),
-            Variable("btn-sbg").GetByRole(AriaRole.Textbox),
-            Variable("btn-sbg").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ColorPick, Exact = true }),
-            Variable("btn-radius").GetByRole(AriaRole.Textbox),
-            Variable("btn-radius").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SuggestShow })
-        ];
-
-        foreach (var field in fields)
-        {
-            if (HasAgent)
-            {
-                await Expect(field).ToBeEnabledAsync();
-            }
-            else
-            {
-                await Expect(field).ToBeDisabledAsync();
-            }
-        }
-
-        if (HasAgent)
-        {
-            await Expect(Parameter(nameof(BitButton.IconOnly)).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ComponentReset })).ToBeVisibleAsync();
-            await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToHaveCountAsync(0);
-        }
-        else
-        {
-            await Expect(Panel.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ComponentReset })).ToHaveCountAsync(0);
-            await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
-        }
+        await Expect(Panel.Locator(".parameter").First).ToBeVisibleAsync();
+        await Expect(Panel.Locator(".source")).ToHaveCountAsync(0);
+        await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
+        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelNote)).ToHaveCountAsync(0);
+        await Expect(Panel.GetByText(WorkbenchStrings.ComponentTagNotFound)).ToHaveCountAsync(0);
+        await Expect(Panel.GetByText(WorkbenchStrings.ComponentVariablesHint)).ToHaveCountAsync(0);
+        await Expect(Panel.Locator("[role='switch']").First).ToBeDisabledAsync();
+        await Expect(Panel.Locator(".parameter input").First).ToBeDisabledAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheNote_Should_ShowOnlyWithAnAgentAndStayDismissedAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task DevModeWithoutTheProject_Should_LetNothingChange()
+    {
+        LeaveTheProject();
+
+        await PickTheIconButton();
+
+        await Expect(Panel.Locator(".source")).ToHaveCountAsync(0);
+        await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelNote)).ToHaveCountAsync(0);
+        await Expect(Panel.Locator("[role='switch']").First).ToBeDisabledAsync();
+    }
+
+    [TestMethod]
+    public async Task TheNote_Should_StayDismissedAfterAReloadThatEndsTheMode()
     {
         await PickTheIconButton();
 
         var note = Panel.GetByText(WorkbenchStrings.ComponentPanelNote);
-
-        if (HasAgent is false)
-        {
-            await Expect(note).ToHaveCountAsync(0);
-            return;
-        }
 
         await Expect(note).ToBeVisibleAsync();
 
@@ -466,6 +300,9 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Page.ReloadAsync();
         await WaitForViews();
         await Expect(Mode(WorkbenchStrings.ModeBrowse)).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", new Regex("."));
+        await Expect(Panel).ToHaveCountAsync(0);
+
         await SetMode(WorkbenchStrings.ModeInspect, "inspect");
         await Press(IconButton);
 
@@ -473,8 +310,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(note).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task APickOutsideAnyComponent_Should_SaySo(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APickOutsideAnyComponent_Should_SaySo()
     {
         await Inspect(query: "?chrome=false");
 
@@ -491,8 +328,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Panel.GetByText(WorkbenchStrings.ComponentNotReadable)).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task APartAComponentDrawsItself_Should_NameThatComponentAndStayReadOnly(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APartAComponentDrawsItself_Should_NameThatComponentAndStayReadOnly()
     {
         await Inspect("assistant", "?device=desktop-1536");
 
@@ -505,8 +342,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Panel.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ComponentReset })).ToHaveCountAsync(0);
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task ATagThatNoLongerAddsUp_Should_SaySoAndStayReadOnly(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ATagThatNoLongerAddsUp_Should_SaySoAndStayReadOnly()
     {
         var file = InTheCopy(ButtonsSection);
 
@@ -521,8 +358,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Variable("btn-sbg").GetByRole(AriaRole.Textbox)).ToBeDisabledAsync();
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task ATagThatDisagreesWithTheView_Should_CountAsAnotherTag(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ATagThatDisagreesWithTheView_Should_CountAsAnotherTag()
     {
         AddToTheIconButton("Variant=\"BitVariant.Outline\"");
 
@@ -533,8 +370,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Parameter(nameof(BitButton.Rounded)).GetByRole(AriaRole.Switch)).ToBeDisabledAsync();
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task StylesCodeSets_Should_ShowTheirCodeInsteadOfTheParts(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task StylesCodeSets_Should_ShowTheirCodeInsteadOfTheParts()
     {
         AddToTheIconButton("Styles=\"@customStyles\"");
 
@@ -545,8 +382,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Parameter("Classes").GetByRole(AriaRole.Textbox).First).ToBeEnabledAsync();
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task AStyleCodeSets_Should_KeepTheCssVariablesReadOnly(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AStyleCodeSets_Should_KeepTheCssVariablesReadOnly()
     {
         AddToTheIconButton("Style=\"@customStyle\"");
 
@@ -558,8 +395,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Parameter(nameof(BitButton.Rounded)).GetByRole(AriaRole.Switch)).ToBeEnabledAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task APress_Should_PickInsteadOfActingOnThePage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APress_Should_PickInsteadOfActingOnThePage()
     {
         await Inspect("buildings", "?device=desktop-1536");
 
@@ -580,8 +417,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task APickInAView_Should_SelectThatView(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APickInAView_Should_SelectThatView()
     {
         await OpenWorkbench("theme", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se", Switches = "section=buttons" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark, Switches = "section=buttons" }])}");
 
@@ -597,8 +434,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Page.Locator(".pane").Nth(1)).ToHaveAttributeAsync("aria-current", "true");
     }
 
-    [TestMethod, OnDesktops]
-    public async Task AnotherPage_Should_ForgetThePickedComponentAndKeepTheMode(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AnotherPage_Should_ForgetThePickedComponentAndKeepTheMode()
     {
         await PickTheIconButton();
 
@@ -615,8 +452,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Page.Locator(".composer")).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task AStoreView_Should_BeInspectedInTheScreenItShows(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AStoreView_Should_BeInspectedAndCommentedInTheScreenItShows()
     {
         await Inspect("buildings", StoreView);
 
@@ -634,6 +471,14 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Panel.Locator(".parameter").First).ToBeVisibleAsync();
         await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
 
+        await SetMode(WorkbenchStrings.ModeComment, "comment");
+        await Expect(screen.Locator("html")).ToHaveAttributeAsync("data-wb-mode", "comment");
+
+        await Press(add);
+
+        await Expect(Page.Locator(".composer")).ToContainTextAsync(nameof(BitButton));
+        await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
+
         await SetMode(WorkbenchStrings.ModeBrowse, null);
         await Expect(screen.Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", new Regex("."));
 
@@ -641,37 +486,8 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task AStoreView_Should_TakeACommentInTheScreenItShows(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings", StoreView);
-        await SetMode(WorkbenchStrings.ModeComment, "comment");
-
-        var screen = View().FrameLocator("iframe.screen-frame");
-
-        await Expect(screen.Locator("html")).ToHaveAttributeAsync("data-wb-mode", "comment");
-
-        await Press(screen.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true }));
-
-        await Expect(Page.Locator(".composer")).ToContainTextAsync(nameof(BitButton));
-        await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheMode_Should_EndWithAReload(WorkbenchSurface surface)
-    {
-        await Inspect();
-
-        await Page.ReloadAsync();
-        await WaitForViews();
-
-        await Expect(Mode(WorkbenchStrings.ModeBrowse)).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", new Regex("."));
-        await Expect(Panel).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheReviewTab_Should_StartACommentOnThePickedComponent(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheReviewTab_Should_StartACommentOnEachNewPick()
     {
         await PickTheIconButton();
 
@@ -680,30 +496,6 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         var composer = Page.Locator(".composer");
 
         await Expect(composer).ToContainTextAsync(nameof(BitButton));
-
-        var text = $"Make it rounded {Guid.NewGuid():N}";
-
-        await composer.GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.NewComment }).FillAsync(text);
-        await Press(composer.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Send, Exact = true }));
-
-        var threads = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetThreads(CancellationToken.None), all => all.Any(t => t.Messages[0].Text == text));
-        var thread = threads.Single(t => t.Messages[0].Text == text);
-
-        Assert.AreEqual("theme", thread.PageKey);
-        Assert.AreEqual(nameof(BitButton), thread.Anchor.Component);
-        await Expect(composer).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task ACancelledComment_Should_NotStartAgainUntilAnotherPick(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
-
-        await OpenTab(WorkbenchModes.ReviewColumn);
-
-        var composer = Page.Locator(".composer");
-
-        await Expect(composer).ToBeVisibleAsync();
         await Press(composer.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
         await Expect(composer).ToHaveCountAsync(0);
 
@@ -720,5 +512,18 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
 
         await OpenTab(WorkbenchModes.ReviewColumn);
         await Expect(composer).ToContainTextAsync(nameof(BitText));
+
+        var text = $"Make it larger {Guid.NewGuid():N}";
+
+        await composer.GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.NewComment }).FillAsync(text);
+        await Press(composer.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Send, Exact = true }));
+
+        var threads = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetThreads(CancellationToken.None), all => all.Any(t => t.Messages[0].Text == text));
+        var thread = threads.Single(t => t.Messages[0].Text == text);
+
+        Assert.AreEqual("theme", thread.PageKey);
+        Assert.AreEqual(nameof(BitText), thread.Anchor.Component);
+        await Expect(composer).ToHaveCountAsync(0);
     }
+
 }

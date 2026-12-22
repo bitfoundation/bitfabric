@@ -1,6 +1,6 @@
 namespace Boilerplate.WorkbenchTests.Features.Inspect;
 
-/// <summary>A visitor through a tunnel on a copy in dev mode, with the project on the machine: Inspect and Edit text let them look and change nothing, and what writes the files refuses them too.</summary>
+/// <summary>A visitor through a tunnel on a copy in dev mode, with the project on the machine: Inspect lets them look and change nothing, and what writes the code and the texts refuses them too.</summary>
 [TestClass, TestCategory("UITest")]
 public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
 {
@@ -12,8 +12,6 @@ public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
     private const string Texts = "Workbench/Resources/WorkbenchStrings.resx";
 
     private ILocator ComponentPanel => Page.Locator(".component-panel");
-
-    private ILocator TextPanel => Page.Locator(".text-panel");
 
     private ILocator IconButton => View().GetByLabel(WorkbenchStrings.ThemeIconButton, new() { Exact = true });
 
@@ -32,28 +30,12 @@ public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
         return options;
     }
 
-    /// <summary>Opens a page in a mode, on a phone turned sideways, as an upright one has no modes to pick.</summary>
-    private async Task OpenInMode(string pageKey, string mode, string frameMode, string query = "")
-    {
-        await OpenWorkbench(pageKey, query);
-
-        if (IsPhone)
-        {
-            var size = Page.ViewportSize!;
-
-            await Page.SetViewportSizeAsync(size.Height, size.Width);
-            await WaitForViews();
-        }
-
-        await Press(Mode(mode));
-
-        await Expect(Mode(mode)).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-mode", frameMode);
-    }
-
     private async Task PickTheIconButton()
     {
-        await OpenInMode("theme", WorkbenchStrings.ModeInspect, "inspect", "?sw-section=buttons");
+        await OpenWorkbench("theme", "?sw-section=buttons");
+
+        await Press(Mode(WorkbenchStrings.ModeInspect));
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-mode", "inspect");
 
         await Press(IconButton);
 
@@ -72,8 +54,8 @@ public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
         return services.BuildServiceProvider().GetRequiredService<T>();
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task Inspect_Should_ShowEveryFieldDisabled(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Inspect_Should_ShowEveryFieldDisabledAndChangeNoCodeWhenOneIsSwitchedBackOn()
     {
         await PickTheIconButton();
 
@@ -103,19 +85,13 @@ public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
         await Expect(ComponentPanel.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ComponentReset })).ToHaveCountAsync(0);
         await Expect(ComponentPanel.GetByText(WorkbenchStrings.ComponentPanelNote)).ToHaveCountAsync(0);
         await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task AFieldSwitchedBackOnInTheBrowser_Should_ChangeNoCode(WorkbenchSurface surface)
-    {
-        await PickTheIconButton();
 
         var before = ReadTheCopy(ButtonsSection);
-        var field = Parameter(nameof(BitButton.Href)).GetByRole(AriaRole.Textbox);
+        var href = Parameter(nameof(BitButton.Href)).GetByRole(AriaRole.Textbox);
 
-        await field.EvaluateAsync("e => { e.removeAttribute('disabled'); e.removeAttribute('aria-disabled'); }");
-        await field.FillAsync("https://example.com");
-        await field.BlurAsync();
+        await href.EvaluateAsync("e => { e.removeAttribute('disabled'); e.removeAttribute('aria-disabled'); }");
+        await href.FillAsync("https://example.com");
+        await href.BlurAsync();
 
         // The panel answers its filter only after the field's change, whatever became of it.
         await ComponentPanel.GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.ComponentFilter }).FillAsync(nameof(BitButton.Href));
@@ -126,41 +102,8 @@ public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
         Assert.AreEqual(before, ReadTheCopy(ButtonsSection));
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task EditText_Should_ShowEveryLanguageWithNoSaveAndNoAsk(WorkbenchSurface surface)
-    {
-        await OpenInMode("shifts", WorkbenchStrings.ModeText, "text");
-
-        await Press(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading, Exact = true }));
-
-        await Expect(TextPanel.Locator(".key")).ToHaveTextAsync($"{nameof(WorkbenchStrings)} · {nameof(WorkbenchStrings.ShiftsHeading)}");
-
-        foreach (var (displayName, culture) in CultureInfoManager.SupportedCultures)
-        {
-            var field = TextPanel.GetByLabel(displayName, new() { Exact = true });
-
-            await Expect(field).ToHaveValueAsync(InCulture(culture.Name, nameof(WorkbenchStrings.ShiftsHeading)));
-            await Expect(field).Not.ToBeEditableAsync();
-        }
-
-        await Expect(TextPanel.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
-        await Expect(TextPanel.GetByText(WorkbenchStrings.SaveTranslationsHint)).ToHaveCountAsync(0);
-        await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task ATextNotInTheTranslationFiles_Should_OfferNoAsk(WorkbenchSurface surface)
-    {
-        await OpenInMode("theme", WorkbenchStrings.ModeText, "text", "?sw-section=typography");
-
-        await Press(View().Locator(".type-name").First);
-
-        await Expect(TextPanel.GetByText(WorkbenchStrings.TextNotTranslated)).ToBeVisibleAsync();
-        await Expect(TextPanel.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task SavingATextWithThePagesGateBypassed_Should_BeRefusedExceptFromThisMachineInDevMode(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task SavingATextWithThePagesGateBypassed_Should_BeRefusedExceptFromThisMachineInDevMode()
     {
         var (culture, before) = (CultureInfoManager.DefaultCulture.Name, ReadTheCopy(Texts));
 
@@ -176,8 +119,8 @@ public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
         Assert.AreNotEqual(before, ReadTheCopy(Texts));
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task ChangingCodeWithThePagesGateBypassed_Should_BeRefusedExceptFromThisMachineInDevMode(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ChangingCodeWithThePagesGateBypassed_Should_BeRefusedExceptFromThisMachineInDevMode()
     {
         var before = ReadTheCopy(ThemePage);
 

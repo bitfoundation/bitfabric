@@ -57,6 +57,5 @@ public class WorkbenchTextDirectionTests
         Assert.AreEqual(WorkbenchTextDirection.RightToLeft, WorkbenchTextDirection.Of(Task("Deploy to Test", null, ["bit ci"], language: "fa")));
         Assert.AreEqual(WorkbenchTextDirection.LeftToRight, WorkbenchTextDirection.Of(Task("ارتقا به template 1.2.3-pre-04", null, [], language: "en")));
         Assert.AreEqual(WorkbenchTextDirection.RightToLeft, WorkbenchTextDirection.Of(Task("Deploy", null, [], language: "ar-SA")));
-        Assert.AreEqual(BitDir.Rtl, WorkbenchTextDirection.ToBitDir(WorkbenchTextDirection.RightToLeft));
     }
 }

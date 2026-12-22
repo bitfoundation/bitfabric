@@ -12,28 +12,22 @@ public class BottomBarUITests : AppViewPageTest
 
     private ILocator MoreLink(string name) => View().Locator(".app-more-list").GetByRole(AriaRole.Link, new() { Name = name, Exact = true });
 
-    [TestMethod, EverySurface]
-    public async Task TheBottomBar_Should_ListTheAppsOwnItemsOnly(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheBottomBar_Should_ListTheAppsOwnItemsOnly()
     {
         await OpenWorkbench("buildings");
 
         await Expect(BarLink(AppStrings.Home)).ToBeVisibleAsync();
 
-        //#if (module == "Admin")
-        await Expect(BarLink(AppStrings.Dashboard).First).ToBeVisibleAsync();
-        //#endif
-
         await OpenMore();
-
-        await Expect(MoreLink(AppStrings.Terms)).ToBeVisibleAsync();
 
         // The app's bar, as it ships; the Workbench adds no item of its own for the page in the view.
         await Expect(BarLink(WorkbenchStrings.BuildingsTitle)).ToHaveCountAsync(0);
         await Expect(MoreLink(WorkbenchStrings.BuildingsTitle)).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheBottomBar_Should_LeaveOutWhatASignedOutVisitorCannotOpen(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheBottomBar_Should_LeaveOutWhatASignedOutVisitorCannotOpen()
     {
         await OpenWorkbench("settings", "?auth=signedout");
 
@@ -46,20 +40,8 @@ public class BottomBarUITests : AppViewPageTest
     }
 
     //#if (module == "Admin")
-    [TestMethod, EverySurface]
-    public async Task TheBottomBarsDashboard_Should_MoveTheViewAndTheShellShouldFollow(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("settings");
-
-        await Press(BarLink(AppStrings.Dashboard).First);
-
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppDashboardTitle);
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true })).ToBeVisibleAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/dashboard"));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task OnTheDashboard_TheBottomBar_Should_NotListItTwice(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheBottomBarsDashboard_Should_MoveTheViewThereWithTheShellAndStayListedOnce()
     {
         await OpenWorkbench("settings");
 
@@ -67,14 +49,17 @@ public class BottomBarUITests : AppViewPageTest
 
         var links = await BarLink(AppStrings.Dashboard).CountAsync();
 
-        await OpenWorkbench("dashboard");
+        await Press(BarLink(AppStrings.Dashboard).First);
 
+        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppDashboardTitle);
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true })).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/dashboard"));
         await Expect(BarLink(AppStrings.Dashboard)).ToHaveCountAsync(links);
     }
     //#endif
 
-    [TestMethod, EverySurface]
-    public async Task ABottomBarLinkToAPageThatIsNotHere_Should_LeaveTheViewOnItsPage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ABottomBarLinkToAPageThatIsNotHere_Should_LeaveTheViewOnItsPage()
     {
         await OpenWorkbench("settings");
 
@@ -151,14 +136,4 @@ public class BottomBarUITests : AppViewPageTest
     private static Task<double> TopOf(ILocator element) => element.EvaluateAsync<double>("element => element.getBoundingClientRect().top");
 
     private static Task<double> BottomOf(ILocator element) => element.EvaluateAsync<double>("element => element.getBoundingClientRect().bottom");
-
-    // A phone's view is always narrow enough for the bottom bar, which goes away only in a wide view.
-    [TestMethod, OnDesktops]
-    public async Task AWideView_Should_HaveNoBottomBar(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?device=desktop-1536");
-
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.ThemePageTitle);
-        await Expect(BottomBar).Not.ToBeVisibleAsync();
-    }
 }

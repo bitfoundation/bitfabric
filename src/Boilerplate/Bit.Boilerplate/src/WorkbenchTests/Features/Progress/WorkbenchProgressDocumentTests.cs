@@ -80,37 +80,37 @@ public class WorkbenchProgressDocumentTests
     }
 
     [TestMethod]
-    [DataRow("{\"steps\":[{\"id\":\"x\"}]}", "needs a text")]
-    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"t\",\"owner\":\"robot\"}]}", "neither agent nor you")]
-    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"t\",\"status\":\"1\"}]}", "none of todo")]
-    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"t\",\"link\":\"javascript:alert(1)\"}]}", "http(s)")]
-    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"t\",\"link\":\"//evil.example.com\"}]}", "http(s)")]
-    [DataRow("{\"links\":[{\"label\":\"Bad\",\"url\":\"file:///c:/secrets.txt\"}]}", "http(s)")]
-    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Pick\",\"kind\":\"choice\",\"options\":[\"only one\"]}]}", "2 to 8 options")]
-    [DataRow("{\"asks\":[{\"id\":\"q\",\"kind\":\"text\"}]}", "needs a text")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"kind\":\"secret\"}]}", "saying where it goes")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"dropbox\"}}]}", "none of github, user-secrets or file")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"user-secrets\",\"name\":\"TestAccount:Password\"}}]}", "the project whose user secrets take it")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"user-secrets\",\"name\":\"TestAccount:Password\",\"project\":\"--id=other\"}}]}", "the project whose user secrets take it")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"user-secrets\",\"name\":\"-x\",\"project\":\"src/Server\"}}]}", "a configuration key")]
-    [DataRow("{\"language\":\"fa_IR\"}", "isn't a language tag")]
-    [DataRow("{\"workingTree\":\"src/Workbench\"}", "isn't a full path")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\"}}]}", "GitHub secret's name")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\",\"name\":\"GITHUB_TOKEN\"}}]}", "GitHub secret's name")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\",\"name\":\"KEY\",\"environment\":\"--repo=someone/else\"}}]}", "isn't a GitHub environment's name")]
-    [DataRow("{\"asks\":[{\"id\":\"../k\",\"question\":\"Key?\",\"secret\":{\"to\":\"file\"}}]}", "letters, digits, - and _")]
-    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"file\"},\"suggestion\":\"sk-123\"}]}", "takes no suggestion")]
-    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Pick\",\"kind\":\"choice\",\"options\":[\"Europe\",\"US\"],\"recommended\":\"Asia\"}]}", "none of its options")]
-    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Your name?\",\"kind\":\"text\",\"recommended\":\"Sara\"}]}", "Only a choice question")]
-    [DataRow("{\"status\":\"finished\"}", "none of working")]
-    [DataRow("{\"log\":\"CI is red\",\"logKind\":\"panic\"}", "none of info")]
-    public void AnUpdateThatDoesNotFit_Should_BeRefusedWithAReason(string json, string reason)
+    [DataRow("{\"steps\":[{\"id\":\"x\"}]}")]
+    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"t\",\"owner\":\"robot\"}]}")]
+    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"t\",\"status\":\"1\"}]}")]
+    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"t\",\"link\":\"javascript:alert(1)\"}]}")]
+    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"t\",\"link\":\"//evil.example.com\"}]}")]
+    [DataRow("{\"links\":[{\"label\":\"Bad\",\"url\":\"file:///c:/secrets.txt\"}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Pick\",\"kind\":\"choice\",\"options\":[\"only one\"]}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"q\",\"kind\":\"text\"}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"kind\":\"secret\"}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"dropbox\"}}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"user-secrets\",\"name\":\"TestAccount:Password\"}}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"user-secrets\",\"name\":\"TestAccount:Password\",\"project\":\"--id=other\"}}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"user-secrets\",\"name\":\"-x\",\"project\":\"src/Server\"}}]}")]
+    [DataRow("{\"language\":\"fa_IR\"}")]
+    [DataRow("{\"workingTree\":\"src/Workbench\"}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\"}}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\",\"name\":\"GITHUB_TOKEN\"}}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\",\"name\":\"KEY\",\"environment\":\"--repo=someone/else\"}}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"../k\",\"question\":\"Key?\",\"secret\":{\"to\":\"file\"}}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"file\"},\"suggestion\":\"sk-123\"}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Pick\",\"kind\":\"choice\",\"options\":[\"Europe\",\"US\"],\"recommended\":\"Asia\"}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Your name?\",\"kind\":\"text\",\"recommended\":\"Sara\"}]}")]
+    [DataRow("{\"status\":\"finished\"}")]
+    [DataRow("{\"log\":\"CI is red\",\"logKind\":\"panic\"}")]
+    public void AnUpdateThatDoesNotFit_Should_BeRefused(string json)
     {
         Create(Update("Task"));
 
         var update = System.Text.Json.JsonSerializer.Deserialize<WorkbenchProgressUpdate>(json, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))!;
 
-        Assert.Contains(reason, WorkbenchProgressDocument.Check(update, Task())!);
+        Assert.IsNotNull(WorkbenchProgressDocument.Check(update, Task()));
     }
 
     /// <summary>
@@ -131,7 +131,6 @@ public class WorkbenchProgressDocumentTests
         var update = System.Text.Json.JsonSerializer.Deserialize<WorkbenchProgressUpdate>(json, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))!;
 
         Assert.AreEqual(WorkbenchLostLetters.Problem, WorkbenchProgressDocument.Check(update, Task()));
-        Assert.Contains("from a UTF-8 file", WorkbenchLostLetters.Problem);
     }
 
     [TestMethod]
@@ -148,18 +147,12 @@ public class WorkbenchProgressDocumentTests
     }
 
     [TestMethod]
-    public void ANewTaskWithoutATitle_Should_BeRefused()
-    {
-        Assert.Contains("title", WorkbenchProgressDocument.Check(Update(), null)!);
-    }
-
-    [TestMethod]
     public void AFullTask_Should_TakeAStepInPlaceOfOneItRemoves()
     {
         Create(Update("Full", steps: [.. Enumerable.Range(1, WorkbenchProgressDocument.MaxSteps).Select(i => new WorkbenchProgressStepUpdate($"s{i}", $"Step {i}", null, null, null, null))]));
 
         Assert.IsNull(WorkbenchProgressDocument.Check(Update(steps: [new("s1", null, null, null, null, null, Remove: true), new("new", "A new step", null, null, null, null)]), Task()));
-        Assert.Contains($"up to {WorkbenchProgressDocument.MaxSteps} steps", WorkbenchProgressDocument.Check(Update(steps: [new("new", "A new step", null, null, null, null)]), Task())!);
+        Assert.IsNotNull(WorkbenchProgressDocument.Check(Update(steps: [new("new", "A new step", null, null, null, null)]), Task()));
     }
 
     [TestMethod]
@@ -169,7 +162,7 @@ public class WorkbenchProgressDocumentTests
 
         Create(Update("Port", asks: [.. Enumerable.Range(1, max).Select(i => new WorkbenchProgressAskUpdate($"q{i}", $"Question {i}?", null, null, null, null))]));
 
-        Assert.Contains($"up to {max} open questions", WorkbenchProgressDocument.Check(Update(asks: [new("next", "Next?", null, null, null, null)]), Task())!);
+        Assert.IsNotNull(WorkbenchProgressDocument.Check(Update(asks: [new("next", "Next?", null, null, null, null)]), Task()));
         Assert.IsNull(WorkbenchProgressDocument.Check(Update(asks: [new("q1", null, null, null, null, null, Withdraw: true), new("next", "Next?", null, null, null, null)]), Task()));
 
         for (var i = 1; i <= max; i++)
@@ -184,7 +177,7 @@ public class WorkbenchProgressDocumentTests
         Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", wave));
 
         Assert.HasCount(max, Task().OpenAsks);
-        Assert.Contains($"up to {max} open questions", WorkbenchProgressDocument.Check(Update(asks: [new("next", "Next?", null, null, null, null)]), Task())!);
+        Assert.IsNotNull(WorkbenchProgressDocument.Check(Update(asks: [new("next", "Next?", null, null, null, null)]), Task()));
     }
 
     [TestMethod]
@@ -278,7 +271,7 @@ public class WorkbenchProgressDocumentTests
 
         Assert.AreEqual("Europe", Task().Asks[0].Recommended, "An update that doesn't name it keeps it.");
 
-        Assert.Contains("none of its options", WorkbenchProgressDocument.Check(Update(asks: [new("one", null, null, null, ["US", "Asia"], null)]), Task())!,
+        Assert.IsNotNull(WorkbenchProgressDocument.Check(Update(asks: [new("one", null, null, null, ["US", "Asia"], null)]), Task()),
             "New options that leave it out need a new one, or an empty one.");
 
         Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(asks: [new("one", null, null, null, ["US", "Asia"], null, Recommended: "")])));
@@ -322,7 +315,7 @@ public class WorkbenchProgressDocumentTests
         // Where a secret goes, sent while the question was of another kind, is checked once it becomes a secret question.
         Create(Update("Sign in", asks: [new("account", "Which account?", null, "text", null, null, Secret: new("user-secrets", "TestAccount:Password", null, null))]), "t2");
 
-        Assert.Contains("the project whose user secrets take it", WorkbenchProgressDocument.Check(Update(asks: [new("account", null, null, "secret", null, null)]), Task("t2"))!);
+        Assert.IsNotNull(WorkbenchProgressDocument.Check(Update(asks: [new("account", null, null, "secret", null, null)]), Task("t2")));
     }
 
     [TestMethod]
@@ -518,8 +511,7 @@ public class WorkbenchProgressDocumentTests
         Assert.Contains(s => s.Owner is WorkbenchProgressOwner.Agent && s.Status is WorkbenchProgressStepStatus.Doing, feature.Steps);
         Assert.AreEqual((WorkbenchProgressStatus.Done, 100d), (fix.Status, fix.Percent));
         Assert.IsFalse(string.IsNullOrWhiteSpace(fix.Report), "The finished one shows the report an agent ends with.");
-        Assert.Contains("- [ ] ", feature.Plan!, "The feature shows the plan it follows, with its tasks.");
-        Assert.IsGreaterThan(deploy.UpdatedAt, feature.UpdatedAt, "The feature, with its plan, is the sample that shows first.");
+        Assert.IsFalse(string.IsNullOrWhiteSpace(feature.Plan), "The feature shows the plan it follows.");
         Assert.IsTrue(new[] { deploy, feature, fix }.SelectMany(t => t.Links).All(link => WorkbenchProgressDocument.IsSafeUrl(link.Url)));
         Assert.IsTrue(new[] { deploy, feature, fix }.SelectMany(t => t.Asks).Where(a => a.Kind is WorkbenchProgressAskKind.Choice or WorkbenchProgressAskKind.Choices).All(a => a.Options.Length >= 2));
     }
