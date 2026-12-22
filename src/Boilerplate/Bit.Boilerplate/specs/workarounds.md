@@ -77,7 +77,7 @@ Code that works around a defect in a library, a tool or the platform this app bu
 ## The sign-in form moves while the page loads
 
 - **Symptom:** on the sign-in page, the email field and everything under the subtitle move a few pixels down and back while the page turns interactive.
-- **Cause:** for one frame, the icon of an icon-only `BitButton` is drawn with another font, whose ascent and descent make its `1em` line taller, and `.bit-btn-icn` sets no height of its own, so the button grows from 24px to 27px. The info button beside the subtitle sits on the line's baseline, which moves with the icon's font too.
-- **Workaround:** in `SignInPanel.razor`, the info button's icon takes `height:1em` through `Styles`, and its `BitTooltip` sits at `vertical-align:middle`. `SignInHoldsStillWhileItLoadsTests` fails without them.
+- **Cause:** for one frame, the icon of an icon-only `BitButton` is drawn with another font, whose ascent and descent make its `1em` line taller, and `.bit-btn-icn` sets no height of its own, so the button grows from 24px to 27px. The info button beside the subtitle sits on the line's baseline, which moves with the icon's font too, or at its middle, which moves with the subtitle's font: on a device without Segoe UI, bit BlazorUI's own copy of it arrives after the first paint.
+- **Workaround:** in `SignInPanel.razor`, the info button's icon takes `height:1em` through `Styles`, and its `BitTooltip` sits at `vertical-align:top`. `SignInHoldsStillWhileItLoadsTests` fails without them.
 - **Upstream:** https://github.com/bitfoundation/bitplatform/issues/15940
 - **Remove when:** a bit BlazorUI release gives `.bit-btn-icn` the icon size as its height. To check, take `Styles` off the button and run `SignInHoldsStillWhileItLoadsTests` a few times: it must keep passing.
