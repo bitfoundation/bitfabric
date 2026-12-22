@@ -8,6 +8,8 @@ on:
     paths:
     - 'src/Fabric/src/Workbench/**'
     - 'src/Fabric/src/WorkbenchTests/**'
+    # A new landing page with no entry in the Workbench fails a test.
+    - 'src/Fabric/src/LandingPage/**'
     - '.github/workflows/ci-fabric-workbench.yml'
   workflow_dispatch:
 

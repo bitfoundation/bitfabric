@@ -79,7 +79,8 @@
                             </ItemTemplate>
                         </BitChoiceGroup>
                         <BitSeparator />
-                        <BitActionButton IconName="@BitIconName.Settings" FullWidth>
+                        <BitActionButton IconName="@BitIconName.Settings" FullWidth
+                                         OnClick="@(() => { showTenants = false; Shell.GoTo(Shell.PageUrl("my-tenants", "#manage-my-tenants")); })">
                             @AppLocalizer[nameof(AppStrings.ManageMyTenants)]
                         </BitActionButton>
                     </BitStack>

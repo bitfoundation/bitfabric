@@ -31,9 +31,11 @@ public class BottomBarUITests : AppViewPageTest
     {
         var bar = Page.Locator(".app-bottom-bar");
 
-        await OpenPreview("settings");
+        // A phone with a home indicator, which lifts the bar.
+        await OpenPreview("settings", "?device=iphone-18-pro");
 
         await Expect(bar).ToBeInViewportAsync(new() { Ratio = 1 });
+        Assert.IsLessThanOrEqualTo(await TopOf(bar), await BottomOf(Page.Locator(".open-panel-button")), "The AI chat's button sits above the bar.");
 
         await ScrollThePageTo(400);
 
@@ -45,4 +47,8 @@ public class BottomBarUITests : AppViewPageTest
     }
 
     private Task ScrollThePageTo(int top) => Page.EvaluateAsync($"top => document.getElementById('{BitAppShell.ContainerId}').scrollTo({{ top, behavior: 'instant' }})", top);
+
+    private static Task<double> TopOf(ILocator element) => element.EvaluateAsync<double>("element => element.getBoundingClientRect().top");
+
+    private static Task<double> BottomOf(ILocator element) => element.EvaluateAsync<double>("element => element.getBoundingClientRect().bottom");
 }

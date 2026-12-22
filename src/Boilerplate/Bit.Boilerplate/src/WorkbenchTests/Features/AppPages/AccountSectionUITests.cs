@@ -18,7 +18,7 @@ public class AccountSectionUITests : SettingsPageTest
     private ILocator TextField(ILocator panel, string name) => panel.GetByRole(AriaRole.Textbox, new() { Name = name, Exact = true });
 
     /// <summary>Opens a tab, which a narrow view may have moved into its More tabs menu.</summary>
-    private async Task OpenTab(string name)
+    private async Task OpenAccountTab(string name)
     {
         var tab = Account.GetByRole(AriaRole.Tab, new() { Name = name, Exact = true });
 
@@ -61,7 +61,7 @@ public class AccountSectionUITests : SettingsPageTest
     public async Task ChangingTheEmail_Should_AskForTheCodeAndThenTakeTheNewAddress()
     {
         await OpenSection(AppStrings.AccountTitle);
-        await OpenTab(AppStrings.Email);
+        await OpenAccountTab(AppStrings.Email);
 
         var panel = Panel(AppStrings.Email);
         var address = TextField(panel, AppStrings.Email);
@@ -92,7 +92,7 @@ public class AccountSectionUITests : SettingsPageTest
     public async Task ChangingThePhoneNumber_Should_AskForTheCodeAndThenTakeTheNewNumber()
     {
         await OpenSection(AppStrings.AccountTitle);
-        await OpenTab(AppStrings.Phone);
+        await OpenAccountTab(AppStrings.Phone);
 
         var panel = Panel(AppStrings.Phone);
 
@@ -121,7 +121,7 @@ public class AccountSectionUITests : SettingsPageTest
         foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
         {
             await OpenSection(AppStrings.AccountTitle, $"?design={design}");
-            await OpenTab(AppStrings.Password);
+            await OpenAccountTab(AppStrings.Password);
 
             var link = Panel(AppStrings.Password).GetByRole(AriaRole.Link, new() { Name = AppStrings.ForgotPasswordLink, Exact = true });
 
@@ -140,7 +140,7 @@ public class AccountSectionUITests : SettingsPageTest
     public async Task AValidPassword_Should_SayItChangedAndEmptyTheForm()
     {
         await OpenSection(AppStrings.AccountTitle);
-        await OpenTab(AppStrings.Password);
+        await OpenAccountTab(AppStrings.Password);
 
         var panel = Panel(AppStrings.Password);
 
@@ -161,7 +161,7 @@ public class AccountSectionUITests : SettingsPageTest
     public async Task DeletingTheAccount_Should_SignTheViewOut()
     {
         await OpenSection(AppStrings.AccountTitle);
-        await OpenTab(AppStrings.Delete);
+        await OpenAccountTab(AppStrings.Delete);
 
         await Press(ButtonIn(Panel(AppStrings.Delete), AppStrings.DeleteAccount));
 
@@ -172,7 +172,7 @@ public class AccountSectionUITests : SettingsPageTest
         await Expect(Panel(AppStrings.Passwordless)).ToBeVisibleAsync();
         await Expect(DeleteDialog).ToHaveCountAsync(0);
 
-        await OpenTab(AppStrings.Delete);
+        await OpenAccountTab(AppStrings.Delete);
         await Press(ButtonIn(Panel(AppStrings.Delete), AppStrings.DeleteAccount));
         await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogCancelText, Exact = true }));
 

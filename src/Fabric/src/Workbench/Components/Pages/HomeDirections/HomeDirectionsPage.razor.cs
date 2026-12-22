@@ -13,7 +13,7 @@ public partial class HomeDirectionsPage
 {
     public const string Key = "home-directions";
 
-    public const string TrustKey = "trust";
+    public new const string TrustKey = "trust";
 
     public const string AnswersKey = "answers";
 
