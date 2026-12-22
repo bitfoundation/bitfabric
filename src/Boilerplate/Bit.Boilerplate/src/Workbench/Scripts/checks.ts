@@ -658,21 +658,29 @@ function textOverText(roots: Element[] | null): AxeResult[] {
 
     const found: AxeResult[] = [];
 
-    for (const element of elements) {
-        if (element.closest('.wb-layer, svg, select, script, style, noscript, template') || isReadable(element) === false) continue;
+    // Text that lets taps through, like a field's label, is drawn all the same, so everything is hit while it is measured.
+    const hitAll = document.head.appendChild(document.createElement('style'));
+    hitAll.textContent = '* { pointer-events: auto !important; }';
 
-        const beneath = textBeneath(element);
-        if (!beneath) continue;
+    try {
+        for (const element of elements) {
+            if (element.closest('.wb-layer, svg, select, script, style, noscript, template') || isReadable(element) === false) continue;
 
-        const place = placeOf(element);
+            const beneath = textBeneath(element);
+            if (!beneath) continue;
 
-        found.push({
-            id: 'text-over-text',
-            impact: 'serious',
-            help: 'Text must not be drawn over other text that shows through',
-            helpUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html',
-            nodes: [{ target: [place], ancestry: [place], html: element.outerHTML.slice(0, 300), failureSummary: `“${textOf(element)}” is drawn over “${beneath.text}”, which shows through at ${Math.round(beneath.shown * 100)}%.` }]
-        });
+            const place = placeOf(element);
+
+            found.push({
+                id: 'text-over-text',
+                impact: 'serious',
+                help: 'Text must not be drawn over other text that shows through',
+                helpUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html',
+                nodes: [{ target: [place], ancestry: [place], html: element.outerHTML.slice(0, 300), failureSummary: `“${textOf(element)}” is drawn over “${beneath.text}”, which shows through at ${Math.round(beneath.shown * 100)}%.` }]
+            });
+        }
+    } finally {
+        hitAll.remove();
     }
 
     return found;
@@ -701,11 +709,12 @@ function textBeneath(element: Element) {
 
 /** The text under an element's text at a point that shows through what lies between them, or null when none does. */
 function textBeneathAt(element: Element, x: number, y: number) {
-    const stack = document.elementsFromPoint(x, y);
+    const stack = document.elementsFromPoint(x, y).filter(layer => layer.closest('.wb-layer') === null);
     const start = stack.indexOf(element);
 
-    // Out of sight, or something else is drawn over the text here.
-    if (start < 0 || stack.slice(0, start).some(layer => element.contains(layer) === false)) return null;
+    // Out of sight, or something else is drawn over the text here; a layer that draws nothing here, like a strip that lets
+    // taps through, doesn't count.
+    if (start < 0 || stack.slice(0, start).some(layer => element.contains(layer) === false && (coverOf(layer) > 0 || textAt(layer, x, y)))) return null;
 
     let shown = 1;
 
@@ -724,6 +733,7 @@ function textBeneathAt(element: Element, x: number, y: number) {
 
 /** How much of what is under an element its own painting hides, from 0 to 1. */
 function coverOf(layer: Element) {
+    if (layer.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return 0;
     if (layer.matches('img, video, canvas, iframe, svg, object, embed')) return 1;
 
     for (const pseudo of [null, '::before', '::after']) {

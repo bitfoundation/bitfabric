@@ -159,10 +159,11 @@ public class ChecksUITests : WorkbenchPageTest
     {
         await OpenChecks();
 
+        // Both texts let taps through, as a field's label does.
         await AddToTheView("""
             <style>
                 .overlap { position: relative; height: 3rem; }
-                .overlap > div { position: absolute; inset: 0; }
+                .overlap > div { position: absolute; inset: 0; pointer-events: none; }
             </style>
             <div class='overlap'><div>Beneath the list</div><div>Over it</div></div>
             <div class='overlap'><div>Beneath the list</div><div style='background: var(--bit-clr-bg-pri)'>Over it</div></div>
