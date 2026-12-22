@@ -45,10 +45,16 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
             // An api error reaches the snack bar: here, a sign-in with a wrong password.
             await page.GoToInApp(PageUrls.SignIn);
             await SignInPanelUtils.SubmitCredentials(page, user.Email, "not-the-password");
-            await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();
+            var invalidCredentials = BitSnackBarUtils.GetSnackBar(page, AppStrings.InvalidUserCredentials);
+            await Expect(invalidCredentials).ToBeVisibleAsync();
+            // Closed, since it covers the header's empty space, and a click held over it would stop its countdown.
+            await invalidCredentials.GetByRole(AriaRole.Button, new() { Name = "Close", Exact = true }).ClickAsync();
+            await Expect(invalidCredentials).ToHaveCountAsync(0);
 
             // Support walks a user into the dev tools with seven taps on the header's empty space; six open nothing.
             await page.GoToInApp(PageUrls.About);
+            // The sign-in page's header outlives its page for a moment, and a tap on it counts there.
+            await Expect(page.GetByText(AppStrings.BackToHome, new() { Exact = true })).ToHaveCountAsync(0);
             var devTools = page.Locator("button[title='Throw test error']");
             var headersEmptySpace = page.Locator("header .bit-spc").First;
 
