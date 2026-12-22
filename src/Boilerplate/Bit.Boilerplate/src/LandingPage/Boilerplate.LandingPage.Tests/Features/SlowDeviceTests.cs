@@ -60,7 +60,7 @@ public class SlowDeviceTests
         using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
         await using var chromium = await playwright.Chromium.LaunchAsync();
         var page = await chromium.NewPageAsync();
-        await page.AddInitScriptAsync("WebAssembly.validate = () => false;");
+        await page.AddInitScriptAsync("delete WebAssembly.Tag; WebAssembly.validate = () => false;");
 
         foreach (var visit in new[] { 1, 2, 3 })
         {

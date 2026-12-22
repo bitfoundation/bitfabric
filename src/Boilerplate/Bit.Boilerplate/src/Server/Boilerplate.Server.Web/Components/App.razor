@@ -159,7 +159,7 @@
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>
         <Script Src="_content/Bit.BlazorUI/scripts/bit.blazorui.js"></Script>
         @* Its blazorStart.ts sets the culture the app starts in and keeps a visit Blazor Auto shouldn't run on WebAssembly on Blazor Server. *@
-        <Script Src="_content/Boilerplate.Client.Core/scripts/app.js" data-cultures="@(CultureInfoManager.InvariantGlobalization ? null : string.Join(',', CultureInfoManager.SupportedCultures.Select(sc => sc.Culture.Name)))" data-blazor-auto="@(renderMode is InteractiveAutoRenderMode)"></Script>
+        <Script Src="_content/Boilerplate.Client.Core/scripts/app.js" data-cultures="@(CultureInfoManager.InvariantGlobalization ? null : string.Join(',', CultureInfoManager.SupportedCultures.Select(sc => sc.Culture.Name)))"></Script>
         <Script Src="_content/Bit.BlazorUI.Extras/scripts/bit.blazorui.extras.js"></Script>
         @*#if (signalR == true)*@
         <Script Src="_content/Bit.BlazorUI.AI/scripts/bit.blazorui.ai.js"></Script>

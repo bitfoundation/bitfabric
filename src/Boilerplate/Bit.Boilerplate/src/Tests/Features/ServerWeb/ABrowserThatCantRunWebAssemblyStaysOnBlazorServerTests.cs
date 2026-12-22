@@ -34,7 +34,7 @@ public class ABrowserThatCantRunWebAssemblyStaysOnBlazorServerTests : AppPageTes
                 circuits.Add(visit);
         };
 
-        await Page.AddInitScriptAsync("WebAssembly.validate = () => false;");
+        await Page.AddInitScriptAsync("delete WebAssembly.Tag; WebAssembly.validate = () => false;");
 
         foreach (var nextVisit in new[] { 1, 2, 3 })
         {

@@ -4,10 +4,10 @@
 
 import { setAsideSuffix, stayOnBlazorServerKey } from './reconnect';
 
-// Bswup calls Blazor.start itself, once the page has fully arrived, so what a start needs is added to it here. The page
-// passes what only it knows on this script's own tag: data-cultures, the app's cultures, and data-blazor-auto, set when
-// Blazor Auto picks where the visit runs.
-const { cultures = '', blazorAuto } = (document.currentScript as HTMLScriptElement | null)?.dataset ?? {};
+// The app's cultures, which the page passes on this script's own tag.
+const cultures = (document.currentScript as HTMLScriptElement | null)?.dataset.cultures?.split(',') ?? [];
+
+// Bswup calls Blazor.start itself, so what a start needs is added to it here.
 const blazor = (window as any).Blazor;
 const start = blazor?.start;
 
@@ -16,7 +16,7 @@ if (start) {
         // A page that calls NotFound() after its html started streaming leaves this message, on which Blazor.start fails (See bitfabric-internal/specs/workarounds.md).
         document.querySelector('blazor-ssr template[type="not-found"]')?.remove();
 
-        if (blazorAuto !== undefined && (localStorage.getItem(stayOnBlazorServerKey) !== null || canRunWebAssembly() === false)) {
+        if (localStorage.getItem(stayOnBlazorServerKey) !== null || canRunWebAssembly() === false) {
             keepOnBlazorServer();
         }
 
@@ -24,24 +24,15 @@ if (start) {
     };
 }
 
-/**
- * Whether the browser has what .NET's WebAssembly runtime needs, asked with the same small modules as the runtime's own
- * dotnet.js. Without it, a page Blazor Auto starts on WebAssembly never becomes interactive.
- */
+/** Whether the browser has the exception handling .NET's WebAssembly runtime needs. */
 function canRunWebAssembly() {
-    return typeof WebAssembly === 'object' && [
-        // SIMD
-        [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11],
-        // Exception handling with exnref: Chrome and Edge 137, Firefox 131, Safari 18.4
-        [0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 16, 1, 14, 0, 2, 105, 31, 64, 1, 3, 0, 0, 11, 0, 11, 26, 11],
-    ].every(module => WebAssembly.validate(new Uint8Array(module)));
+    // No browser API names it, so this asks with a tiny module that uses it, as .NET's dotnet.js does: Chrome and Edge 137, Firefox 131, Safari 18.4.
+    return typeof WebAssembly === 'object' && WebAssembly.validate(Uint8Array.from(atob('AGFzbQEAAAABBAFgAAADAgEAChABDgACaR9AAQMAAAsACxoL'), c => c.charCodeAt(0)));
 }
 
 /**
- * Without its blazor-resource-hash keys (blazor-resource-hash and blazor-resource-hash:<assembly>), Blazor Auto runs a visit
- * on Blazor Server. They are set aside before every start of a device AppClientCoordinator found too slow for WebAssembly,
- * or whose browser can't run it, since the download Auto still runs on such a visit writes them back. The error card's
- * Reload puts them back (See reconnect.ts).
+ * Blazor Auto starts WebAssembly when it finds its blazor-resource-hash keys, so they are set aside before every start: the
+ * download Auto still runs on such a visit writes them back. The error card's Reload puts them back (See reconnect.ts).
  */
 function keepOnBlazorServer() {
     for (const key of Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash') && key.endsWith(setAsideSuffix) === false)) {
@@ -51,44 +42,30 @@ function keepOnBlazorServer() {
 }
 
 /**
- * The culture the app starts in, so the browser downloads only that culture's ICU data (See CultureService.IsCultureDataLoaded).
- * It is read from the address and the culture cookie the way Client.Web's Program.cs reads it, rather than passed by the
- * page, since the service worker and a shared cache serve a page whichever culture it was rendered in.
- *
- * A circuit is told the same culture: its WebSocket request carries no culture in its path and no Referer, and would run in
- * whatever the culture cookie or the browser languages say, which a page served for a shared cache never sets.
- * QueryStringRequestCultureProvider reads it (See UseLocalization).
+ * The culture the app starts in, so the browser downloads only its ICU data (See CultureService.IsCultureDataLoaded). It is
+ * read here the way Client.Web's Program.cs reads it, since a cached page is served whichever culture it was rendered in.
  */
 function withCulture(options?: any) {
     const url = new URL(location.href);
-    const culture = supportedCulture(url.searchParams.get('culture')) ?? supportedCulture(url.pathname.split('/')[1]) ?? supportedCulture(cultureOfCookie());
+    const cookie = document.cookie.match(/\.AspNetCore\.Culture=[^;]*uic(?:=|%3D)([\w-]+)/i)?.[1];
+    const culture = [url.searchParams.get('culture'), url.pathname.split('/')[1], cookie]
+        .map(name => cultures.find(culture => culture.toLowerCase() === name?.toLowerCase()))
+        .find(culture => culture !== undefined);
+
     if (culture === undefined) return options;
 
     return {
         ...options,
         // blazor.webassembly.js reads this one, and blazor.web.js the two below.
         applicationCulture: culture,
+        webAssembly: { ...options?.webAssembly, applicationCulture: culture },
         circuit: {
             ...options?.circuit,
             configureSignalR: (builder: any) => {
                 options?.circuit?.configureSignalR?.(builder);
+                // A circuit's WebSocket request says nothing else of the page's culture (See UseLocalization).
                 builder.withUrl(`_blazor?culture=${culture}`);
             }
-        },
-        webAssembly: { ...options?.webAssembly, applicationCulture: culture }
+        }
     };
-}
-
-function supportedCulture(name?: string | null) {
-    return cultures.split(',').find(culture => culture !== '' && culture.toLowerCase() === name?.toLowerCase());
-}
-
-function cultureOfCookie() {
-    const cookie = document.cookie.split('; ').find(cookie => cookie.startsWith('.AspNetCore.Culture='));
-
-    try {
-        return decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1];
-    } catch {
-        return undefined;
-    }
 }
