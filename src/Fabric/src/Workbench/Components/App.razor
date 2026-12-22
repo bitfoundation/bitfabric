@@ -47,9 +47,6 @@
     <BelemetryScript />
     <link rel="icon" href="_content/Bit.Fabric.Client.Core/images/bit-logo.svg" type="image/svg+xml" />
     <HeadOutlet @rendermode="RenderMode" />
-</head>
-
-<body class="@BitCss.Class.Color.Background.Primary.Main @BitCss.Class.Color.Foreground.Primary.Main @(isPreview ? "wb-preview-body" : "wb-body") @(scenario is { Backdrop: null } && scenario.DevicePreset.IsHandheld ? "bit-blazor-hybrid wb-touch" : null)">
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI/styles/bit.blazorui.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Assets/styles/bit.blazorui.assets.css" />
@@ -63,6 +60,9 @@
     <Link rel="stylesheet" Href="_content/Bit.Bmotion/bit-bmotion.css" />
     <Link rel="stylesheet" Href="styles/workbench.css" />
     <Link rel="stylesheet" Href="Bit.Fabric.Workbench.styles.css" />
+</head>
+
+<body class="@BitCss.Class.Color.Background.Primary.Main @BitCss.Class.Color.Foreground.Primary.Main @(isPreview ? "wb-preview-body" : "wb-body") @(scenario is { Backdrop: null } && scenario.DevicePreset.IsHandheld ? "bit-blazor-hybrid wb-touch" : null)">
 
     <Routes @rendermode="RenderMode" />
 

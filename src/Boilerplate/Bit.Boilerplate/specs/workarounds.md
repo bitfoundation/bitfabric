@@ -73,3 +73,19 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** the project trims only in the Native AOT build, whose compiler doesn't have the defect: the Windows 7 build (`-p:PublishAot=false`) isn't trimmed, so it is bigger, and .NET's own assemblies keep their precompiled code and Microsoft's signatures.
 - **Upstream:** https://github.com/dotnet/runtime/issues/136766, with the fix in https://github.com/dotnet/runtime/pull/136767.
 - **Remove when:** an ILLink release has the fix; the Windows 7 build may then trim again (`PublishTrimmed` with `TrimMode` `partial`). To check, publish it with `-p:PublishTrimmed=true -p:TrimMode=partial`: the trimmer must finish in a few minutes.
+
+## The sign-in form moves while the page loads
+
+- **Symptom:** on the sign-in page, the email field and everything under the subtitle move a few pixels down and back while the page turns interactive.
+- **Cause:** for one frame, the icon of an icon-only `BitButton` is drawn with another font, whose ascent and descent make its `1em` line taller, and `.bit-btn-icn` sets no height of its own, so the button grows from 24px to 27px. The info button beside the subtitle sits on the line's baseline, which moves with the icon's font too, or at its middle, which moves with the subtitle's font: on a device without Segoe UI, bit BlazorUI's own copy of it arrives after the first paint.
+- **Workaround:** in `SignInPanel.razor`, the info button's icon takes `height:1em` through `Styles`, and the button sits at `vertical-align:top`. `SignInHoldsStillWhileItLoadsTests` fails without them.
+- **Upstream:** https://github.com/bitfoundation/bitplatform/issues/15940
+- **Remove when:** a bit BlazorUI release gives `.bit-btn-icn` the icon size as its height. To check, take `Styles` off the button and run `SignInHoldsStillWhileItLoadsTests` a few times: it must keep passing.
+
+## The sign-in hint stays open on a phone
+
+- **Symptom:** on a phone, a tap on the info button beside the sign-in subtitle shows its hint, and no later tap hides it, not even one on the button. On a narrow screen the hint also runs past the screen's edge in most languages.
+- **Cause:** `BitTooltip` takes a tap for a touch's hover rather than a click, and with `TouchHideDelay` 0 nothing hides a tooltip shown that way: a tap outside hides only one a click showed. Its surface is centered under its anchor and isn't kept inside the screen.
+- **Workaround:** in `SignInPanel.razor` the tooltip has `ShowOnHover="false"`, so a tap toggles it the way a click does, and it holds the whole subtitle with `Alignment="BitPlacement.Start"`, so it opens where the line starts. `SignInFitsAPhoneTests` fails without them.
+- **Upstream:** https://github.com/bitfoundation/bitplatform/issues/15941
+- **Remove when:** a bit BlazorUI release toggles a `ShowOnClick` tooltip at a tap and hides it at a tap outside. To check, take `ShowOnHover="false"` off and run `SignInFitsAPhoneTests`: it must pass.

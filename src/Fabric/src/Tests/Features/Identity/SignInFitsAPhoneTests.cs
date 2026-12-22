@@ -7,7 +7,8 @@ namespace Bit.Fabric.Tests.Features.Identity;
 /// dark: a hovered button fills with the primary color, which is where a logo drawn in the page's text color vanished.
 /// On a phone, the sign-in page, the sign-up page and the sign-in popup fit the screen: nothing scrolls sideways but the
 /// identity providers' row, the form stays inside its margins, and the providers' buttons stay square in that one row,
-/// which stays inside the screen and scrolls sideways when they don't all fit.
+/// which stays inside the screen and scrolls sideways when they don't all fit. The hint under the sign-in subtitle opens
+/// inside the screen at a tap, and a tap anywhere else or on its button again takes it away.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SignInFitsAPhoneTests : AppPageTest
@@ -20,6 +21,15 @@ public class SignInFitsAPhoneTests : AppPageTest
 
     // WCAG 2.2, SC 1.4.11: the parts of a graphic needed to understand it stand out from what is next to them at 3:1.
     private const double minimumContrast = 3;
+
+    public override BrowserNewContextOptions ContextOptions()
+    {
+        var options = base.ContextOptions();
+
+        options.HasTouch = true;
+
+        return options;
+    }
 
     [TestMethod]
     public async Task SignIn_Should_ShowEveryProvidersLogo_AndFitAPhone()
@@ -70,6 +80,11 @@ public class SignInFitsAPhoneTests : AppPageTest
             await Page.WaitForBlazorInteractive();
 
             await AssertFits(page);
+
+            if (page == PageUrls.SignIn)
+            {
+                await AssertTheHintFollowsATap();
+            }
         }
 
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
@@ -89,6 +104,28 @@ public class SignInFitsAPhoneTests : AppPageTest
         var problems = await Page.EvaluateAsync<string[]>(findWhatDoesNotFitScript, scope);
 
         Assert.IsEmpty(problems, $"On {what}, at {phoneWidth}px wide: {string.Join("; ", problems)}");
+    }
+
+    private async Task AssertTheHintFollowsATap()
+    {
+        var button = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.HowToCreateAccount, Exact = true });
+        var hint = Page.GetByRole(AriaRole.Tooltip).Filter(new() { HasText = AppStrings.SignInCreatesAccountHint });
+
+        await button.TapAsync();
+        await Expect(hint).ToBeVisibleAsync();
+
+        // The margin beside the form, where nothing takes a tap.
+        await Page.Touchscreen.TapAsync(2, phoneHeight / 2);
+        await Expect(hint).ToBeHiddenAsync();
+
+        await button.TapAsync();
+        await Expect(hint).ToBeVisibleAsync();
+        await hint.EvaluateAsync("hint => Promise.all(hint.parentElement.getAnimations({ subtree: true }).map(animation => animation.finished))");
+        var box = await hint.BoundingBoxAsync();
+        Assert.IsTrue(box!.X >= 0 && box.X + box.Width <= phoneWidth, $"The sign-in hint spans {box.X:0}..{box.X + box.Width:0}px of a {phoneWidth}px screen.");
+
+        await button.TapAsync();
+        await Expect(hint).ToBeHiddenAsync();
     }
 
     private const string findWhatDoesNotFitScript = """

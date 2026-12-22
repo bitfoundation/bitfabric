@@ -20,23 +20,25 @@
                             <BitStack Size="BitSize.Small">
                                 <BitText Typography="BitTypography.H4">@Localizer[nameof(AppStrings.SignInPanelTitle)]</BitText>
 
-                                <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">
-                                    @* With sign-up closed the code signs in only the accounts there are, so the page says no more than sign in. *@
-                                    @if (FeatureSwitches.SignUp)
-                                    {
-                                        @Localizer[nameof(AppStrings.SignInOrCreateAccount)]
-                                        @* Kept until a tap elsewhere on a phone: the sentence takes longer to read than a touch's tooltip stays. *@
-                                        <BitTooltip ShowOnClick TouchHideDelay="0" Placement="BitPlacement.Bottom" MaxWidth="16rem"
-                                                    Text="@Localizer[nameof(AppStrings.SignInCreatesAccountHint)]">
-                                            <BitButton IconOnly Variant="BitVariant.Text" Color="BitColor.Tertiary" Size="BitSize.Small" ButtonType="BitButtonType.Button"
+                                @* With sign-up closed the code signs in only the accounts there are, so the page says no more than sign in. *@
+                                @if (FeatureSwitches.SignUp)
+                                {
+                                    @* Toggled by a press on the line, as a tap's hover never lets go of it, and set under the line's start, where it fits a phone in every language. *@
+                                    <BitTooltip ShowOnClick ShowOnHover="false" Placement="BitPlacement.Bottom" Alignment="BitPlacement.Start" MaxWidth="16rem"
+                                                Text="@Localizer[nameof(AppStrings.SignInCreatesAccountHint)]">
+                                        <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">
+                                            @Localizer[nameof(AppStrings.SignInOrCreateAccount)]
+                                            @* At the line's top and at the icon's own height: the baseline and the middle move as the fonts load (bitfabric-internal/specs/workarounds.md). *@
+                                            <BitButton IconOnly Variant="BitVariant.Text" Color="BitColor.Tertiary" Size="BitSize.Small" ButtonType="BitButtonType.Button" Style="vertical-align:top"
+                                                       Styles="@(new() { Icon = "height:1em" })"
                                                        IconName="@BitIconName.Info" AriaLabel="@Localizer[nameof(AppStrings.HowToCreateAccount)]" />
-                                        </BitTooltip>
-                                    }
-                                    else
-                                    {
-                                        @Localizer[nameof(AppStrings.SignInPanelSubtitle)]
-                                    }
-                                </BitText>
+                                        </BitText>
+                                    </BitTooltip>
+                                }
+                                else
+                                {
+                                    <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.SignInPanelSubtitle)]</BitText>
+                                }
                             </BitStack>
 
                             <ExternalIdentityProviders Providers="externalProviders" IsWaiting="isWaiting" OnClick="ExternalSignIn" />
