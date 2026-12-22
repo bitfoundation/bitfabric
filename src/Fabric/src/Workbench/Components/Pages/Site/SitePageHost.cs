@@ -142,34 +142,37 @@ public abstract partial class SitePageHost : WorkbenchComponentBase
     /// <summary>The address the Page switch picks.</summary>
     protected string UrlOf(string pageKey, (string Value, string Url, string TextKey)[] pages) => pages.First(page => page.Value == PageOf(pageKey)).Url;
 
-    /// <summary>What a link of the landing page means here: one of its pages, with the switch that shows the address; null leaves it to others.</summary>
-    private Func<Task>? TranslateAppLink(Uri target)
+    /// <summary>Follows a link of the landing page to the page here that shows its address; null leaves it to others.</summary>
+    private Func<Task>? TranslateAppLink(Uri target) => FindPage(target) is { } found ? Go(found.PageKey, found.Page) : null;
+
+    /// <summary>The page here that shows an address of the landing page, and the value of its Page switch, if it has one.</summary>
+    public static (string PageKey, string? Page)? FindPage(Uri target)
     {
         var path = CultureSegmentRegex().Replace(target.AbsolutePath, string.Empty).TrimEnd('/');
 
         if (path.Length is 0)
-            return Go(HomeKey);
+            return (HomeKey, null);
 
         if (ComparePages.FirstOrDefault(page => Is(path, page.Url)) is { Value: { } compare })
-            return Go(CompareKey, compare);
+            return (CompareKey, compare);
 
         if (ForPages.FirstOrDefault(page => Is(path, page.Url)) is { Value: { } agent })
-            return Go(ForKey, agent);
+            return (ForKey, agent);
 
         if (Is(path, PageUrls.Releases))
-            return Go(ReleasesKey, EveryVersionPage);
+            return (ReleasesKey, EveryVersionPage);
 
         // An address of no sample version opens the not-found page, as the site does for a version it doesn't have.
         if (path.StartsWith($"{PageUrls.Releases}/", StringComparison.OrdinalIgnoreCase))
         {
             var version = path[(PageUrls.Releases.Length + 1)..];
 
-            return version == WorkbenchReleaseNotesController.Prerelease.Version ? Go(ReleasesKey, PrereleasePage)
-                : version == WorkbenchReleaseNotesController.Release.Version ? Go(ReleasesKey, ReleasePage)
-                : Go(NotFoundKey);
+            return version == WorkbenchReleaseNotesController.Prerelease.Version ? (ReleasesKey, PrereleasePage)
+                : version == WorkbenchReleaseNotesController.Release.Version ? (ReleasesKey, ReleasePage)
+                : (NotFoundKey, null);
         }
 
-        return pageKeys.TryGetValue(path, out var pageKey) ? Go(pageKey) : null;
+        return pageKeys.TryGetValue(path, out var pageKey) ? (pageKey, null) : null;
     }
 
     private static bool Is(string path, string url) => string.Equals(path, url, StringComparison.OrdinalIgnoreCase);

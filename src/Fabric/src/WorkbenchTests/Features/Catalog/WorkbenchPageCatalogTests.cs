@@ -1,0 +1,143 @@
+using System.Resources;
+using Microsoft.AspNetCore.Components.Routing;
+
+namespace Bit.Fabric.WorkbenchTests.Features.Catalog;
+
+/// <summary>
+/// A page is added to the Workbench through its catalog entry, so every entry must have texts to show and design
+/// options and switches that survive a link.
+/// </summary>
+[TestClass, TestCategory("UnitTest")]
+public class WorkbenchPageCatalogTests
+{
+    private static readonly ResourceManager strings = new(typeof(WorkbenchStrings));
+
+    private static readonly Regex token = new("^[a-z0-9-]{1,32}$");
+
+    [TestMethod]
+    public void EveryPage_Should_HaveAKeyOfItsOwnThatALinkCanCarry()
+    {
+        var keys = WorkbenchPageCatalog.Pages.Select(p => p.Key).ToArray();
+
+        Assert.AreAllDistinct(keys);
+
+        foreach (var key in keys)
+        {
+            Assert.MatchesRegex(token, key);
+            var found = WorkbenchPageCatalog.Find(key.ToUpperInvariant());
+
+            Assert.IsNotNull(found);
+            Assert.AreEqual(key, found.Key);
+        }
+
+        Assert.IsNull(WorkbenchPageCatalog.Find("missing"));
+        Assert.IsNull(WorkbenchPageCatalog.Find(null));
+    }
+
+    [TestMethod]
+    public void AfterAHotReload_TheCatalog_Should_BeBuiltAgain()
+    {
+        // A page added while the Workbench runs shows up because hot reload clears the list and the next read builds it
+        // from the edited code; an initializer would need a restart.
+        var before = WorkbenchPageCatalog.Pages;
+
+        Assert.AreSame(before, WorkbenchPageCatalog.Pages);
+
+        WorkbenchPageCatalog.ClearCache(null);
+        var after = WorkbenchPageCatalog.Pages;
+
+        Assert.AreNotSame(before, after);
+        Assert.AreSequenceEqual(before.Select(p => p.Key), after.Select(p => p.Key));
+    }
+
+    [TestMethod]
+    public void EveryText_Should_HaveSomethingToShow()
+    {
+        foreach (var page in WorkbenchPageCatalog.Pages)
+        {
+            string?[] texts = [page.TitleKey, page.DescriptionKey, page.CategoryKey, page.CaptionKey,
+                               .. page.Variants.Select(v => v.NameKey),
+                               .. page.Switches.Select(s => s.NameKey),
+                               .. page.Switches.SelectMany(s => s.Options).Select(o => o.TextKey)];
+
+            foreach (var text in texts.OfType<string>())
+            {
+                // An entry names a key of WorkbenchStrings or holds the text itself, which the localizer shows as it is.
+                Assert.IsFalse(string.IsNullOrWhiteSpace(strings.GetString(text, CultureInfoManager.DefaultCulture) ?? text), $"{page.Key} has a text with nothing to show.");
+            }
+        }
+    }
+
+    [TestMethod]
+    public void EveryDesignOptionAndSwitch_Should_SurviveALink()
+    {
+        foreach (var page in WorkbenchPageCatalog.Pages)
+        {
+            foreach (var variant in page.Variants)
+            {
+                Assert.AreEqual(variant.Key, WorkbenchScenario.Parse($"?variant={variant.Key}").Variant, $"{page.Key}'s {variant.Key} design option is dropped from links.");
+            }
+
+            Assert.AreAllDistinct(page.Switches.Select(s => s.Key).ToArray());
+
+            foreach (var pageSwitch in page.Switches)
+            {
+                Assert.AreAllDistinct(pageSwitch.Options.Select(o => o.Value).ToArray());
+
+                foreach (var option in pageSwitch.Options)
+                {
+                    var scenario = WorkbenchScenario.Parse($"?sw-{pageSwitch.Key}={option.Value}");
+
+                    Assert.AreEqual(option, pageSwitch.Resolve(scenario), $"{page.Key}'s {pageSwitch.Key}={option.Value} is dropped from links.");
+                }
+            }
+        }
+    }
+
+    [TestMethod]
+    public void AnUnknownDesignOptionOrSwitchValue_Should_ShowThePageAsALinkWithoutOne()
+    {
+        foreach (var page in WorkbenchPageCatalog.Pages)
+        {
+            Assert.AreEqual(page.ResolveVariant(new()), page.ResolveVariant(new() { Variant = "unknown" }), page.Key);
+
+            foreach (var pageSwitch in page.Switches)
+            {
+                Assert.AreEqual(pageSwitch.Resolve(new()), pageSwitch.Resolve(new WorkbenchScenario().WithSwitch(pageSwitch.Key, "unknown")), $"{page.Key}'s {pageSwitch.Key}");
+            }
+        }
+    }
+
+    [TestMethod]
+    public void EveryPage_Should_BeAComponentWithoutARouteOfItsOwn()
+    {
+        foreach (var page in WorkbenchPageCatalog.Pages)
+        {
+            Assert.IsTrue(typeof(IComponent).IsAssignableFrom(page.ComponentType), $"{page.Key} isn't a component.");
+
+            // The app's own pages keep their routes, which the Workbench's router never sees: it reads only the Workbench.
+            if (page.IsAppPage)
+                continue;
+
+            Assert.IsEmpty(page.ComponentType.GetCustomAttributes(typeof(RouteAttribute), inherit: false), $"{page.Key} has a route; pages are shown through /preview.");
+        }
+    }
+
+    [TestMethod]
+    public void EveryPageOfTheApp_Should_BeInTheCatalog()
+    {
+        // It shows nothing: it only sends the visitor to the projects or the sign-in page.
+        Type[] notShown = [typeof(Bit.Fabric.Client.Core.Components.Pages.StartPage)];
+
+        var shown = WorkbenchPageCatalog.Pages.Select(page => page.AppPageType).OfType<Type>().ToHashSet();
+
+        var missing = typeof(Bit.Fabric.Client.Core.Components.AppComponentBase).Assembly.GetTypes()
+            .Where(type => type.IsDefined(typeof(RouteAttribute), inherit: false))
+            .Except(notShown)
+            .Where(type => shown.Contains(type) is false)
+            .Select(type => type.Name)
+            .ToArray();
+
+        Assert.IsEmpty(missing, $"Add these pages of the app to WorkbenchPageCatalog: {string.Join(", ", missing)}.");
+    }
+}

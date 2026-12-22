@@ -131,7 +131,9 @@ public static class WorkbenchComponentSources
         return new(WorkbenchRazorFiles.Relative(path), rank, line);
     }
 
-    private static bool IsLibrary(Type type) => type.Assembly.GetName().Name is { } name && (name.StartsWith("Bit.", StringComparison.Ordinal) || name.StartsWith("Microsoft.", StringComparison.Ordinal));
+    // The project's own assemblies start with Bit. too.
+    private static bool IsLibrary(Type type) => type.Assembly.GetName().Name is { } name && name.StartsWith("Bit.Fabric.", StringComparison.Ordinal) is false
+                                                 && (name.StartsWith("Bit.", StringComparison.Ordinal) || name.StartsWith("Microsoft.", StringComparison.Ordinal));
 
     private static Dictionary<string, List<int>> SitesOf(Type type)
     {

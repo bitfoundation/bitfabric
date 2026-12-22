@@ -49,6 +49,9 @@
     <Project Path="src/Tests/Bit.Fabric.Tests.csproj">
       <Build Solution="DebugBlazorServer|*" Project="false" />
     </Project>
+    <Project Path="src/WorkbenchTests/Bit.Fabric.WorkbenchTests.csproj">
+      <Build Solution="DebugBlazorServer|*" Project="false" />
+    </Project>
   </Folder>
   <Folder Name="/LandingPage/">
     <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Shared/Bit.Fabric.LandingPage.Shared.csproj" />

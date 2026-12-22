@@ -162,17 +162,17 @@ public partial class ChromeShell
 
         if (manageRoles)
         {
-            management.Add(new(AppLocalizer[nameof(AppStrings.UserGroups)], "#roles", IconName: BitIconName.WorkforceManagement));
+            management.Add(new(AppLocalizer[nameof(AppStrings.UserGroups)], LinkTo(PageUrls.Roles), IconName: BitIconName.WorkforceManagement));
         }
 
         if (manageUsers)
         {
-            management.Add(new(AppLocalizer[nameof(AppStrings.Users)], "#users", IconName: BitIconName.SecurityGroup));
+            management.Add(new(AppLocalizer[nameof(AppStrings.Users)], LinkTo(PageUrls.Users), IconName: BitIconName.SecurityGroup));
         }
 
         if (manageAppSettings)
         {
-            management.Add(new(AppLocalizer[nameof(AppStrings.AppSettingsTitle)], "#app-settings", IconName: BitIconName.Settings));
+            management.Add(new(AppLocalizer[nameof(AppStrings.AppSettingsTitle)], LinkTo(PageUrls.AppSettings), IconName: BitIconName.Settings));
         }
 
         if (viewActivityLog)
@@ -182,7 +182,7 @@ public partial class ChromeShell
 
         if (manageOAuthClients)
         {
-            management.Add(new(AppLocalizer[nameof(AppStrings.OAuthClients)], "#oauth-clients", IconName: BitIconName.PlugConnected));
+            management.Add(new(AppLocalizer[nameof(AppStrings.OAuthClients)], LinkTo(PageUrls.OAuthClients), IconName: BitIconName.PlugConnected));
         }
 
         if (viewGrowth)
@@ -197,12 +197,12 @@ public partial class ChromeShell
 
         if (manageAiPrompt)
         {
-            management.Add(new(AppLocalizer[nameof(AppStrings.SystemPromptsTitle)], "#system-prompts", IconName: BitIconName.TextDocumentSettings));
+            management.Add(new(AppLocalizer[nameof(AppStrings.SystemPromptsTitle)], LinkTo(PageUrls.SystemPrompts), IconName: BitIconName.TextDocumentSettings));
         }
 
         if (manageTenantsGlobally)
         {
-            management.Add(new(AppLocalizer[nameof(AppStrings.ManageAllTenants)], "#tenants", IconName: BitIconName.Org));
+            management.Add(new(AppLocalizer[nameof(AppStrings.ManageAllTenants)], LinkTo(PageUrls.ManageAllTenants), IconName: BitIconName.Org));
         }
 
         var sections = AppMenuSections.Create(AppLocalizer, LinkTo, urls => [LinkTo(urls[0])], LinkTo, [.. management]);

@@ -1,0 +1,69 @@
+using Bit.Fabric.WorkbenchTests.Features.Chrome;
+
+namespace Bit.Fabric.WorkbenchTests.Features.AppPages;
+
+/// <summary>What the tests of the app's Settings page in the Workbench share: its sections, and text on an open one.</summary>
+public abstract class SettingsPageTest : AppViewPageTest
+{
+    /// <summary>The button that opens and closes a section.</summary>
+    protected ILocator SectionHeader(string title) => View().GetByRole(AriaRole.Heading, new() { Name = title, Exact = true }).GetByRole(AriaRole.Button);
+
+    /// <summary>An open section's content.</summary>
+    protected ILocator Section(string title) => View().GetByRole(AriaRole.Region, new() { Name = title, Exact = true });
+
+    /// <summary>The section of the app's address (PageUrls.SettingsSections) each title stands for, which the page's Section switch takes.</summary>
+    protected static string SectionKeyOf(string title) => title switch
+    {
+        _ when title == AppStrings.AccountTitle => PageUrls.SettingsSections.Account,
+        _ when title == AppStrings.TfaTitle => PageUrls.SettingsSections.Tfa,
+        _ when title == AppStrings.SessionsTitle => PageUrls.SettingsSections.Sessions,
+        _ when title == AppStrings.AuditActivityTitle => PageUrls.SettingsSections.Activity,
+        _ when title == AppStrings.PrivacyTitle => PageUrls.SettingsSections.Privacy,
+        _ => PageUrls.SettingsSections.Profile
+    };
+
+    /// <summary>
+    /// Opens the Settings page on a section through its Section switch, as a reviewer does, so a reload opens it again;
+    /// Profile, the page's own first section, needs no switch.
+    /// </summary>
+    protected async Task OpenSection(string title, string query = "")
+    {
+        if (title != AppStrings.ProfileTitle)
+        {
+            query = $"{(query.Length is 0 ? "?" : $"{query}&")}{WorkbenchScenario.SwitchQueryPrefix}section={SectionKeyOf(title)}";
+        }
+
+        await OpenWorkbench("settings", query);
+
+        await Expect(Section(title)).ToBeVisibleAsync();
+    }
+
+    /// <summary>Opens a preview alone on a snapshot of the view's sample account, for what nothing on the page can set.</summary>
+    protected async Task OpenSettingsStore(string settingsJson, string query = "")
+    {
+        var snapshot = Server.Services.GetRequiredService<WorkbenchSnapshots>().Add($$"""{"settings":{{settingsJson}}}""");
+
+        await OpenPreview("settings", $"?snapshot={snapshot}{query}");
+    }
+
+    /// <summary>
+    /// Enters a code into a BitOtpInput the way a person does: from its first box, one digit at a time into the box that has
+    /// the focus. The component moves the focus from the server, as it shows and after each digit, so a box filled before
+    /// the focus has come to it can have a focus call that arrives late put the next digit into the box before it, which
+    /// leaves the code a digit short.
+    /// </summary>
+    protected async Task TypeCode(ILocator group, string code = "123456")
+    {
+        var boxes = group.GetByRole(AriaRole.Textbox);
+
+        await Press(boxes.First);
+
+        foreach (var (digit, index) in code.Select((digit, index) => (digit, index)))
+        {
+            var box = boxes.Nth(index);
+
+            await Expect(box).ToBeFocusedAsync();
+            await box.FillAsync(digit.ToString());
+        }
+    }
+}

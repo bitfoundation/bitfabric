@@ -94,7 +94,8 @@ public partial class PreviewPage
     /// <summary>
     /// Keeps the view where it is when a link of the app's chrome names a page that isn't here, as the host page's base
     /// address makes it the Workbench's home page. A link of one of the app's own pages that another Workbench page stands
-    /// for opens that page instead (See WorkbenchAppLinks), and so does a link to any other of the app's pages the catalog has.
+    /// for opens that page instead (See WorkbenchAppLinks), and so does a link to any other page of the app or the site the
+    /// catalog has.
     /// </summary>
     private ValueTask StayInThePreview(LocationChangingContext context)
     {
@@ -104,7 +105,7 @@ public partial class PreviewPage
         {
             context.PreventNavigation();
 
-            if ((appLinks.Follow(target) ?? FollowToAppPage(target)) is { } follow)
+            if ((appLinks.Follow(target) ?? FollowToAppPage(target) ?? FollowToSitePage(target)) is { } follow)
             {
                 // Once this navigation is over, so the one it starts isn't taken for part of it. Left to run, so what goes wrong
                 // in it goes to the app's handler, as anything else the app's page does.
@@ -141,6 +142,23 @@ public partial class PreviewPage
         return () =>
         {
             NavigationManager.NavigateTo(WorkbenchUrls.Preview(page.Key, Scenario with { Switches = null, Variant = null }, PaneId));
+            return Task.CompletedTask;
+        };
+    }
+
+    /// <summary>Opens the site's page an app page links to, such as the sign-in page's way home, in the view's scenario.</summary>
+    private Func<Task>? FollowToSitePage(Uri target)
+    {
+        if (target.OriginalString.Contains('#') || SitePageHost.FindPage(target) is not { } found)
+            return null;
+
+        return () =>
+        {
+            var scenario = (Scenario with { Switches = null, Variant = null }).WithSwitch(SitePageHost.PageSwitch, found.Page);
+
+            // The page that opens reads its switches from the scenario, which a navigation in the same circuit doesn't parse again.
+            ScenarioState.Set(scenario);
+            NavigationManager.NavigateTo(WorkbenchUrls.Preview(found.PageKey, scenario, PaneId));
             return Task.CompletedTask;
         };
     }

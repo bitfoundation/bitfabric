@@ -15,6 +15,7 @@
       "src\\Server\\Bit.Fabric.Server.Web\\Bit.Fabric.Server.Web.csproj",
       "src\\Shared\\Bit.Fabric.Shared.csproj",
       "src\\Tests\\Bit.Fabric.Tests.csproj",
+      "src\\WorkbenchTests\\Bit.Fabric.WorkbenchTests.csproj",
       "src\\Workbench\\Bit.Fabric.Workbench.csproj"
     ]
   }
