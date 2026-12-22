@@ -7,21 +7,25 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Status;
 
 /// <summary>
 /// A project's public status page (bitfabric-internal/specs/monitoring.md, Status page). MainLayout puts none of bit Fabric's
-/// own parts around it, and on the team's own host name it is only prerendered, as none of bit Fabric's scripts run there
-/// (See App.razor). The banner's words come from the components' states, so the page can't stay green while a part is down.
+/// own parts around it. The banner's words come from the components' states, so the page can't stay green while a part is down.
 /// </summary>
 public partial class StatusPublicPage
 {
     /// <summary>The separator between the parts of a line, which in Persian isn't a middle dot (See MonitoringWords.Dot).</summary>
     private string Dot => MonitoringWords.Dot(Localizer);
 
-    private const string FollowScript = "/status-follow.js";
-
     [Parameter] public string? Slug { get; set; }
 
+    [AutoInject] private UserAgent userAgent = default!;
+    [AutoInject] private Notification notification = default!;
+    [AutoInject] private CultureService cultureService = default!;
     [AutoInject] private IPublicStatusController publicStatusController = default!;
+    [AutoInject] private IPushNotificationService pushNotificationService = default!;
 
-    private bool followRestored;
+    private readonly BitDropdownItem<string>[] cultures = [.. CultureInfoManager.SupportedCultures.Select(sc => new BitDropdownItem<string> { Value = sc.Culture.Name, Text = sc.DisplayName })];
+
+    private bool isFollowing;
+    private string? followNote;
     private PublicStatusDto? status;
     private (Guid Id, string Name, StatusDays.Day[] Days, double? Uptime)[] rows = [];
     private StatusDays.Day[] appDays = [];
@@ -57,23 +61,65 @@ public partial class StatusPublicPage
         appDays = StatusDays.Of([.. status.Components.SelectMany(component => component.Stretches)], status.Maintenance, status.WatchedSince, zone);
     }
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+    protected override async Task OnAfterFirstRenderAsync()
     {
-        await base.OnAfterRenderAsync(firstRender);
+        await base.OnAfterFirstRenderAsync();
 
-        // A native app's WebView has no push of the browser's.
-        if (status?.PushPublicKey is null || followRestored || AppPlatform.IsBlazorHybrid) return;
-
-        followRestored = true;
-
-        await WrapHandled(RestoreFollow)();
+        isFollowing = await StorageService.GetItem(FollowedKey) is not null && await pushNotificationService.IsAvailable(CurrentCancellationToken);
+        StateHasChanged();
     }
 
-    /// <summary>Shows again whether this browser follows the page, on the buttons this render replaced the prerendered ones with.</summary>
-    private async Task RestoreFollow()
+    /// <summary>
+    /// Which pages this browser follows. Its push subscription may serve other pages and a signed-in user's own alerts, so it
+    /// says nothing about this one.
+    /// </summary>
+    private string FollowedKey => $"bit-status-following:{Slug}";
+
+    private async Task Follow()
     {
-        await using var script = await JSRuntime.InvokeAsync<IJSObjectReference>("import", CurrentCancellationToken, FollowScript);
-        await script.InvokeVoidAsync("restore", CurrentCancellationToken);
+        await pushNotificationService.RequestPermission(CurrentCancellationToken);
+
+        if (await pushNotificationService.IsAvailable(CurrentCancellationToken) is false || await BuildFollowRequest() is not { } request)
+        {
+            // An iPhone or iPad has notifications only in a page added to the Home Screen.
+            followNote = await notification.IsSupported() is false && (await userAgent.Extract()).OsName is "iOS"
+                ? Localizer[nameof(AppStrings.MonitoringAddToHomeScreenFirst)]
+                : Localizer[nameof(AppStrings.MonitoringBrowserDidNotAllowNotifications)];
+            return;
+        }
+
+        await publicStatusController.Follow(request, CurrentCancellationToken);
+        await StorageService.SetItem(FollowedKey, "1");
+
+        (isFollowing, followNote) = (true, null);
+    }
+
+    /// <summary>Ends this page's pushes and keeps the browser's subscription, which other pages and the app's own alerts may use.</summary>
+    private async Task Unfollow()
+    {
+        if (await BuildFollowRequest() is { } request)
+        {
+            await publicStatusController.Unfollow(request, CurrentCancellationToken);
+        }
+
+        await StorageService.RemoveItem(FollowedKey);
+
+        (isFollowing, followNote) = (false, Localizer[nameof(AppStrings.MonitoringUnfollowed)]);
+    }
+
+    private async Task<FollowStatusPageRequestDto?> BuildFollowRequest()
+    {
+        if (await pushNotificationService.GetSubscription(CurrentCancellationToken) is not { } subscription)
+            return null;
+
+        return new()
+        {
+            Slug = Slug,
+            Endpoint = subscription.Endpoint,
+            P256dh = subscription.P256dh,
+            Auth = subscription.Auth,
+            Culture = CultureInfo.CurrentUICulture.Name
+        };
     }
 
     private string Banner => status!.State switch
@@ -194,14 +240,11 @@ public partial class StatusPublicPage
             var luminance = (0.299 * (rgb >> 16 & 0xFF) + 0.587 * (rgb >> 8 & 0xFF) + 0.114 * (rgb & 0xFF)) / 255;
             var text = luminance > 0.6 ? "#000000" : "#ffffff";
 
-            return $"{BitCss.Var.Color.Primary.Main}:{accent};{BitCss.Var.Color.Primary.Hover.Main}:color-mix(in srgb, {accent} 85%, {text});{BitCss.Var.Color.Primary.Text}:{text};";
+            var pressed = $"color-mix(in srgb, {accent} 85%, {text})";
+
+            return $"{BitCss.Var.Color.Primary.Main}:{accent};{BitCss.Var.Color.Primary.Hover.Main}:{pressed};{BitCss.Var.Color.Primary.Active.Main}:{pressed};{BitCss.Var.Color.Primary.Text}:{text};";
         }
     }
 
-    /// <summary>The page in another language, by the app's culture segment: on the team's own host name, that host's home in it.</summary>
-    private string LanguageUrl(string culture) => OnOwnHost ? $"/{culture}/" : $"/{culture}/status/{Slug}";
-
     private string Feed(string kind) => new Uri(AbsoluteServerAddress, $"api/v1/PublicStatus/{kind}/{Slug}?language={CultureInfo.CurrentUICulture.Name}").ToString();
-
-    private string FollowApi => new Uri(AbsoluteServerAddress, "api/v1/PublicStatus/").ToString();
 }

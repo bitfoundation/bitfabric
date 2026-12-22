@@ -86,22 +86,17 @@ public partial class ProjectMonitoringTests
             return await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
         }
 
-        var onTheirHost = await Html("/en-US/", hostname);
+        var home = $"/en-US/status/{page.Slug}";
+        var onTheirHost = await Html(home, hostname);
         Assert.Contains("status-site", onTheirHost);
         Assert.Contains("--bit-clr-pri:#0f766e", onTheirHost, "The team's color.");
         Assert.DoesNotContain("https://bitfabric.co", onTheirHost, "Nothing on their host names bit Fabric.");
         Assert.DoesNotContain("favicon.ico", onTheirHost);
         Assert.DoesNotContain("manifest.json", onTheirHost);
         Assert.DoesNotContain("content=\"bit Fabric\"", onTheirHost);
-        Assert.DoesNotContain("bit-bswup", onTheirHost, "No service worker of bit Fabric's installs on their host.");
-        Assert.DoesNotContain("bit.blazor.web", onTheirHost, "Their status page runs none of bit Fabric's scripts.");
-        Assert.DoesNotContain("bit-belemetry", onTheirHost, "Their visitors' browsers report nothing to bit Fabric.");
-
-        // The page under its own path too, which its canonical link names.
-        Assert.DoesNotContain("favicon.ico", await Html($"/en-US/status/{page.Slug}", hostname));
 
         // Any other page of bit Fabric's, another team's status page and the not-found page included, goes to theirs.
-        foreach (var (path, home) in new[] { ("/en-US/projects", "/en-US/"), ("/en-US/sign-in", "/en-US/"), ("/en-US/not-found", "/en-US/"), ($"/en-US/status/{squattersPage.Slug}", "/en-US/") })
+        foreach (var path in new[] { "/en-US/", "/en-US/projects", "/en-US/sign-in", "/en-US/not-found", $"/en-US/status/{squattersPage.Slug}" })
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, path);
             request.Headers.Host = hostname;

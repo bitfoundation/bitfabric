@@ -12,16 +12,16 @@
 @{
     var noPrerender = HttpContext.Request.Query["no-prerender"].Count > 0;
     // A team's status page on its own host name brings its own icon and name (See StatusPublicPage).
-    var onStatusPageHost = HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.RewrittenKey);
+    var onStatusPageHost = HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.StatusPageHostKey);
     var renderMode = noPrerender ? serverWebSettings.WebAppRender.NoPrerenderRenderMode : serverWebSettings.WebAppRender.RenderMode;
-    // None of bit Fabric's scripts run on a team's own host name (See the scripts below), so its status page is only prerendered.
-    if (onStatusPageHost || HttpContext.AcceptsInteractiveRouting() is false)
+    if (HttpContext.AcceptsInteractiveRouting() is false)
     {
         // https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-9.0?view=aspnetcore-9.0#add-static-server-side-rendering-ssr-pages-to-a-globally-interactive-blazor-web-app
         renderMode = null;
     }
     // Nothing of the page is produced on the server, so the scripts are the only thing that can ever fill it in.
     var noPrerenderedContent = renderMode is not null && (serverWebSettings.WebAppRender.PrerenderEnabled is false || noPrerender);
+    var isPrerenderStreamed = renderMode is not null && noPrerenderedContent is false && HttpContext.Request.IsStreamPrerenderingSuppressed() is false;
     var themePreference = HttpContext.Request.Cookies[BitThemeCookie.PreferenceCookieName];
     var themeOptions = new BitThemeSsrOptions
     {
@@ -47,11 +47,7 @@
     @* First after base and charset on purpose: the CSP has to be in force before anything else in the document runs. *@
     <AppHeadCoordinator @rendermode="null" InHead />
     @* And Belemetry has to be watching before blazor.web.js, so a crash while the app boots still gets reported. *@
-    @* Not on a team's own host name, whose visitors' browsers report nothing to bit Fabric. *@
-    @if (onStatusPageHost is false)
-    {
-        <Bit.Belemetry.BelemetryScript />
-    }
+    <Bit.Belemetry.BelemetryScript />
     @* [mirror] The PWA status bar / browser chrome color: BitThemeHead writes it for the theme painted first, and bit-theme-color-meta keeps it on the live --bit-clr-bg-pri. *@
     @* Keep in sync with: src/Client/Bit.Fabric.Client.Web/wwwroot/index.html, src/Client/Bit.Fabric.Client.Maui/wwwroot/index.html, src/Client/Bit.Fabric.Client.Web/wwwroot/manifest.json *@
     <BitThemeHead PersistedPreference="@themePreference" Options="@themeOptions" ThemeColors="@BitExtraThemeSurfaces.BackgroundPrimary" />
@@ -136,9 +132,7 @@
     @* A benchmark run and a crawler both want the pre-rendered html on its own: the scripts would only cost the
        benchmark its score and give the crawler a bundle it does not need. But that is only true when this response
        actually carries pre-rendered html - otherwise the caller gets a page with no content AND no way to fetch any. *@
-    @* A team's own host name runs none of them either: its status page needs only its follow button's script, and bit
-       Fabric's service worker would install there and download bit Fabric's whole app. *@
-    @if (onStatusPageHost is false && ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent))
+    @if ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent)
     {
         @* Only a Blazor Server circuit drops and reconnects, so the WebAssembly and native hosts' index.html have none, and a
            visit Blazor Auto runs on WebAssembly keeps them hidden (See Client.Web's Program.cs). *@

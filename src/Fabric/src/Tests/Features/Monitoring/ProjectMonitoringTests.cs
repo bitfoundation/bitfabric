@@ -491,6 +491,8 @@ public partial class ProjectMonitoringTests
 
             if (cloudflare is not null)
             {
+                // As deployed: the tests read the status page's html.
+                configuration["WebAppRender:PrerenderEnabled"] = "true";
                 configuration["Cloudflare:ApiToken"] = "test-token";
                 configuration["Monitoring:StatusPageZoneId"] = "test-zone";
                 configuration["Monitoring:StatusPageCnameTarget"] = "pages.bitfabric.test";

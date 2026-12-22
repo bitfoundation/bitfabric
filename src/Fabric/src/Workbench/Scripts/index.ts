@@ -1,7 +1,6 @@
 import { highlight, isSweepingNow, parseColor, reveal, runChecks } from './checks';
 import { anchorInView, connectFrames, inspectAgain, prepareFrame, setComponentNames, setMode, showPins } from './frames';
 import { forceStates } from './states';
-import { standInForStatusFollow } from './statusFollow';
 // The reconnect state's buttons and attempt number, shared with Server.Web's app.js (See AppReconnectIndicator.razor).
 import '../../Client/Bit.Fabric.Client.Core/Scripts/reconnect';
 // The one-tap button's Google button, as Server.Web's app.js exposes it (See OneTapSignInButton.razor.cs).
@@ -530,11 +529,6 @@ document.addEventListener('bit-theme-change', event => {
 // Touch emulation runs in handheld views without a backdrop, whose body the server marks with wb-touch.
 if (isPreview && document.body.classList.contains('wb-touch')) {
     emulateTouch();
-}
-
-// The public status page's follow button, whose own script the Workbench doesn't run.
-if (isPreview) {
-    standInForStatusFollow();
 }
 
 // Focuses a pressed map without scrolling, as Leaflet's own focus brings back only the window's scroll, and a page scrolling in a container would jump from under the press.

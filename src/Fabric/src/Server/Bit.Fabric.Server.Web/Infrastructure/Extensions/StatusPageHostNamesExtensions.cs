@@ -5,18 +5,13 @@ namespace Microsoft.AspNetCore.Builder;
 public static class StatusPageHostNamesExtensions
 {
     /// <summary>Set on a request a team's own host name serves its status page for, which carries none of bit Fabric's marks.</summary>
-    public const string RewrittenKey = "StatusPageHostName";
-
-    /// <summary>The key WebApplication keeps its endpoints under for UseRouting (See ASP.NET Core's RerouteHelper).</summary>
-    private const string GlobalEndpointRouteBuilderKey = "__GlobalEndpointRouteBuilder";
+    public const string StatusPageHostKey = "StatusPageHostName";
 
     extension(WebApplication app)
     {
         /// <summary>
-        /// A project's status page on the customer's own host name: that host's home page, in each of the app's
-        /// languages, is the page, and any other page of bit Fabric's goes to it. It comes after <c>UseCultureUrlRedirection</c>,
-        /// so a bare "/" has already become "/{culture}/", and routes the request again, because its endpoint was matched for
-        /// the home page before any middleware ran. Every other host, bit Fabric's own included, goes on as it came.
+        /// A customer's own host name shows its project's status page alone: any other page of bit Fabric's there, the home page
+        /// and the ones that ask for a sign-in included, goes to it. Every other host, bit Fabric's own included, goes on as it came.
         /// </summary>
         public WebApplication UseStatusPageHostNames()
         {
@@ -25,46 +20,24 @@ public static class StatusPageHostNamesExtensions
                 if (HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
                 {
                     var segments = (context.Request.Path.Value ?? "/").Split('/', StringSplitOptions.RemoveEmptyEntries);
+                    var culture = segments is [var first, ..] && CultureInfoManager.GetCultureInfo(first) is not null ? first : null;
+                    var isHome = segments.Length == (culture is null ? 0 : 1);
 
-                    string? culture = segments switch
+                    if ((isHome || context.IsBlazorPageContext()) && await SlugOf(context) is { Length: > 0 } slug)
                     {
-                        [] => "",
-                        [var first] when CultureInfoManager.GetCultureInfo(first) is not null => first,
-                        _ => null
-                    };
+                        context.Items[StatusPageHostKey] = true;
 
-                    if ((culture is not null || context.IsBlazorPageContext()) && await SlugOf(context) is { Length: > 0 } slug)
-                    {
-                        if (culture is not null)
+                        var path = culture is null ? $"/status/{slug}" : $"/{culture}/status/{slug}";
+
+                        if (string.Equals(context.Request.Path, path, StringComparison.OrdinalIgnoreCase) is false)
                         {
-                            context.Request.Path = culture is "" ? $"/status/{slug}" : $"/{culture}/status/{slug}";
-                            context.SetEndpoint(null);
-                            context.Request.RouteValues.Clear();
-                            context.Items[RewrittenKey] = true;
-                        }
-                        else if (segments is ["status", _] or [_, "status", _] && string.Equals(segments[^1], slug, StringComparison.OrdinalIgnoreCase))
-                        {
-                            // The page under its own path too, which its canonical link names.
-                            context.Items[RewrittenKey] = true;
-                        }
-                        else
-                        {
-                            context.Response.Redirect(segments is [var first, ..] && CultureInfoManager.GetCultureInfo(first) is not null ? $"/{first}/" : "/");
+                            context.Response.Redirect(path);
                             return;
                         }
                     }
                 }
 
                 await next(context);
-            });
-
-            // Routing again, over the app's own endpoints, for the status page's path. A branch has no routes of its own
-            // (WebApplication.New drops them), so they are handed back the way ASP.NET Core's RerouteHelper does for
-            // UseExceptionHandler and UseStatusCodePagesWithReExecute.
-            app.UseWhen(context => context.Items.ContainsKey(RewrittenKey), rerouted =>
-            {
-                rerouted.Properties[GlobalEndpointRouteBuilderKey] = app;
-                rerouted.UseRouting();
             });
 
             return app;

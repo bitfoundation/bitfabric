@@ -120,6 +120,8 @@ public static partial class Program
             });
 
 
+            app.UseStatusPageHostNames();
+
             app.UseAuthentication();
             app.UseAuthorization();
 
@@ -127,8 +129,6 @@ public static partial class Program
             app.UseCultureUrlRedirection();
 
             app.UseNoIndexHeader();
-
-            app.UseStatusPageHostNames();
 
             app.UseOutputCache();
 
