@@ -1,4 +1,3 @@
-
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
 /// <summary>

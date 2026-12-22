@@ -21,6 +21,8 @@ public class BottomBarUITests : AppViewPageTest
 
         await OpenMore();
 
+        await Expect(MoreLink(AppStrings.Terms)).ToBeVisibleAsync();
+
         // The app's bar, as it ships; the Workbench adds no item of its own for the page in the view.
         await Expect(BarLink(WorkbenchStrings.BuildingsTitle)).ToHaveCountAsync(0);
         await Expect(MoreLink(WorkbenchStrings.BuildingsTitle)).ToHaveCountAsync(0);

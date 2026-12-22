@@ -1,4 +1,3 @@
-
 namespace Boilerplate.WorkbenchTests.Features.Chrome;
 
 /// <summary>The app's header in a view and the device's status bar over it.</summary>

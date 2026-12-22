@@ -67,7 +67,7 @@ public class UpgradeSectionUITests : SettingsPageTest
         await PressInTheTools(WorkbenchStrings.DataLoading);
         await WaitForTheViewToReloadWith("data=loading");
 
-        await Expect(Upgrade).ToBeVisibleAsync();
+        await Expect(Upgrade.GetByRole(AriaRole.Status)).ToBeVisibleAsync();
         await Expect(Agree).ToHaveCountAsync(0);
         await Expect(Watch).ToHaveCountAsync(0);
         await Expect(Upgrade.GetByText(AppStrings.UpgradeAdNotAvailableMessage)).ToHaveCountAsync(0);

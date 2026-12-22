@@ -97,7 +97,7 @@ public class ReviewAgentUITests : ReviewPageTest
         await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.NoAgentListening);
     }
 
-    [TestMethod, WithAnAgent]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task ACommentAndAReply_Should_WakeTheWaitingAgent(WorkbenchSurface surface)
     {
         await ClearComments("shifts");

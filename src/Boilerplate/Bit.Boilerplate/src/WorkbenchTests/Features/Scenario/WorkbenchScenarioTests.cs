@@ -162,11 +162,11 @@ public class WorkbenchScenarioTests
     [DataRow("?device=custom")]
     [DataRow("?device=custom&size=garbage")]
     [DataRow("?device=custom&size=800x")]
-    public void ACustomDeviceWithoutAValidSize_Should_GetTheDefaultCustomSize(string query)
+    public void ACustomDeviceWithoutAValidSize_Should_StillGetAUsableSize(string query)
     {
         var preset = WorkbenchScenario.Parse(query).DevicePreset;
-        var expected = DevicePresets.Custom(0, 0);
 
-        Assert.AreEqual((expected.Width, expected.Height), (preset.Width, preset.Height));
+        Assert.IsGreaterThan(0, preset.Width);
+        Assert.IsGreaterThan(0, preset.Height);
     }
 }

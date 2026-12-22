@@ -1,4 +1,3 @@
-
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
 /// <summary>The shell around a view: opening a page in it, the page list, the view's settings and what the address and the browser remember of them.</summary>
@@ -583,6 +582,10 @@ public class ShellUITests : ShellPageTest
         await Expect(View(languages[2]).Locator("html")).Not.ToHaveAttributeAsync("lang", new Regex("^en"));
 
         await CompareBy(WorkbenchStrings.CompareSignIn, 3);
+
+        // As many views as the languages had, so the new ones are told apart by the ids only the new ones get.
+        await Expect(Page.Locator($"iframe[data-pane-id='{languages[2]}']")).ToHaveCountAsync(0);
+        await WaitForViews();
 
         var accounts = await PaneIds();
 

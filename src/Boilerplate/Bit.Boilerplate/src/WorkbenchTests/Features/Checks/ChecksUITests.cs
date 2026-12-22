@@ -71,7 +71,7 @@ public class ChecksUITests : WorkbenchPageTest
         var finding = Finding("critical");
 
         await Expect(finding.Locator(".impact")).ToHaveTextAsync(WorkbenchStrings.ImpactCritical);
-        await Expect(finding.Locator(".count")).ToContainTextAsync("2");
+        await Expect(finding.Locator(".count")).ToHaveTextAsync("× 2");
 
         var learnMore = finding.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.LearnMore });
 
@@ -137,7 +137,7 @@ public class ChecksUITests : WorkbenchPageTest
         var finding = Panel.Locator(".finding").Filter(new() { HasText = "Icons in controls" });
 
         await Expect(finding.Locator(".impact")).ToHaveTextAsync(WorkbenchStrings.ImpactSerious);
-        await Expect(finding.Locator(".count")).ToContainTextAsync("2");
+        await Expect(finding.Locator(".count")).ToHaveTextAsync("× 2");
         await Expect(finding.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.LearnMore })).ToHaveAttributeAsync("href", new Regex("non-text-contrast"));
     }
 
@@ -166,7 +166,7 @@ public class ChecksUITests : WorkbenchPageTest
 
         var text = findings.Filter(new() { HasText = "color rgb(255, 0, 255)" });
 
-        await Expect(text.Locator(".count")).ToContainTextAsync("2");
+        await Expect(text.Locator(".count")).ToHaveTextAsync("× 2");
         await Expect(text.Locator(".example")).ToContainTextAsync("Own text");
         await Expect(findings.Filter(new() { HasText = "background-color rgb(0, 255, 0)" })).ToHaveCountAsync(1);
         await Expect(findings.Filter(new() { HasText = "border-color rgb(0, 255, 255)" })).ToHaveCountAsync(1);

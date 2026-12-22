@@ -134,16 +134,32 @@ public class BuildingsUITests : ShowcaseUITest
         return last;
     }
 
-    /// <summary>Drags the map from a spot beside its marker.</summary>
+    /// <summary>Drags the map from a spot beside its marker: with the mouse on a desktop and a finger on a phone.</summary>
     private async Task PanTheMap(int byX, int byY)
     {
         var box = (await MapPane.BoundingBoxAsync())!;
         var (x, y) = (box.X + box.Width * 0.7, box.Y + box.Height * 0.3);
 
-        await Page.Mouse.MoveAsync((float)x, (float)y);
-        await Page.Mouse.DownAsync();
-        await Page.Mouse.MoveAsync((float)x + byX, (float)y + byY, new() { Steps = 8 });
-        await Page.Mouse.UpAsync();
+        if (IsPhone)
+        {
+            var cdp = await Page.Context.NewCDPSessionAsync(Page);
+
+            await Touch(cdp, "touchStart", x, y);
+
+            for (var step = 1; step <= 8; step++)
+            {
+                await Touch(cdp, "touchMove", x + byX * step / 8d, y + byY * step / 8d);
+            }
+
+            await Touch(cdp, "touchEnd", x + byX, y + byY);
+        }
+        else
+        {
+            await Page.Mouse.MoveAsync((float)x, (float)y);
+            await Page.Mouse.DownAsync();
+            await Page.Mouse.MoveAsync((float)x + byX, (float)y + byY, new() { Steps = 8 });
+            await Page.Mouse.UpAsync();
+        }
     }
 
     [TestMethod]
@@ -221,13 +237,15 @@ public class BuildingsUITests : ShowcaseUITest
         await Expect(Names).ToHaveCountAsync(InRotterdam);
         await Expect(MapMarkers).ToHaveCountAsync(InRotterdam);
 
-        // A province or a type by the name it is shown with.
+        // A province or a type by the name it is shown with; as each finds as many as the search before it, a building only it finds shows its result.
         await Search.FillAsync(WorkbenchStrings.ProvinceZeeland);
 
+        await Expect(Row("Watersnoodmuseum")).ToBeVisibleAsync();
         await Expect(MapMarkers).ToHaveCountAsync(seed.Count(building => building.Province is DutchProvince.Zeeland));
 
         await Search.FillAsync(WorkbenchStrings.BuildingTypeStadium);
 
+        await Expect(Row("Philips Stadion")).ToBeVisibleAsync();
         await Expect(MapMarkers).ToHaveCountAsync(seed.Count(building => building.Type is BuildingType.Stadium));
 
         await Search.FillAsync("Nowhere at all");
@@ -432,13 +450,19 @@ public class BuildingsUITests : ShowcaseUITest
         await Expect(Field(WorkbenchStrings.BuildingLongitude)).ToHaveValueAsync(new Regex(@"^[3-7]\.\d+$"));
     }
 
-    [TestMethod]
-    public async Task TheMapsPanAndZoom_Should_StayAfterAReload()
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task TheMapsPanAndZoom_Should_StayAfterAReload(WorkbenchSurface surface)
     {
-        await OpenWorkbench(PageKey, Wide);
+        await OpenWorkbench(PageKey, IsPhone ? string.Empty : Wide);
 
         await Search.FillAsync("Euromast");
         await Expect(Names).ToHaveCountAsync(1);
+
+        if (IsPhone)
+        {
+            await Press(MapButton);
+        }
+
         await Expect(MapPins).ToHaveCountAsync(1);
 
         var fitted = await SettledPin();
@@ -827,7 +851,7 @@ public class BuildingsUITests : ShowcaseUITest
 
         await OpenWorkbench(PageKey, "?variant=cards&sw-names=long");
 
-        await Expect(Cards.First).ToContainTextAsync("Rijksmuseum");
+        await Expect(Cards.First).ToContainTextAsync(BuildingSeed.Lengthen(seed[0]).Name);
 
         await ExpectNoSidewaysScroll();
     }

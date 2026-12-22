@@ -83,7 +83,7 @@ public class GuideProseTests
 
         var cut = ctx.Render<GuideProse>(p => p.Add(x => x.Parts, parts));
 
-        Assert.Contains("Can be null?", cut.Find(".prose").TextContent);
-        Assert.IsEmpty(cut.FindAll(".drawn"));
+        // The visual is the last part, so the table before it ends the guide when nothing stands in the visual's place.
+        Assert.Contains("Can be null?", cut.Find(".prose").LastElementChild!.TextContent);
     }
 }

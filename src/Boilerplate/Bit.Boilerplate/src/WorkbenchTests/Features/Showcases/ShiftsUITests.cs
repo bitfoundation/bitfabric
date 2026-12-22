@@ -103,13 +103,7 @@ public class ShiftsUITests : ShowcaseUITest
     private static string Short(DateTime date) => date.ToString("MMM d, yyyy", CultureInfo.CurrentCulture);
 
     /// <summary>Closes a dropdown's panel by pressing the page beside it.</summary>
-    private async Task PressBesideThePanel()
-    {
-        var overlay = View().Locator(".bit-drp-ovl").Locator("visible=true");
-        var beside = new Position { X = 8, Y = 300 };
-
-        await (IsPhone ? overlay.TapAsync(new() { Position = beside }) : overlay.ClickAsync(new() { Position = beside }));
-    }
+    private Task PressBesideThePanel() => View().Locator(".bit-drp-ovl").Locator("visible=true").ClickAsync(new() { Position = new() { X = 8, Y = 300 } });
 
     /// <summary>Changes a filter's choices in its panel, then closes the panel.</summary>
     private async Task ToggleInFilter(ILocator filter, params string[] options)
@@ -334,7 +328,6 @@ public class ShiftsUITests : ShowcaseUITest
 
         await Press(Slot(FreeToday, "10:00"));
 
-        // The slot's person, their role, its day and an hour from it.
         await Expect(NewShiftTitle).ToBeVisibleAsync();
         await Expect(StaffField).ToContainTextAsync(NameOf(FreeToday));
         await Expect(RoleField).ToContainTextAsync(RoleName(FreeToday.Role));
@@ -518,23 +511,24 @@ public class ShiftsUITests : ShowcaseUITest
 
         await AddAtTen(name);
 
+        // Before three, when the stocktake a week from now may close the store.
         await Press(ShiftAt(name, 10, 14));
-        await SetHour(Starts, 12);
-        await SetHour(Ends, 16);
+        await SetHour(Starts, 8);
+        await SetHour(Ends, 12);
         await Press(Save);
 
-        await Expect(ShiftAt(name, 12, 16)).ToBeVisibleAsync();
+        await Expect(ShiftAt(name, 8, 12)).ToBeVisibleAsync();
         await Expect(ShiftAt(name, 10, 14)).ToHaveCountAsync(0);
 
         await ReloadTheView();
 
-        await Expect(ShiftAt(name, 12, 16)).ToBeVisibleAsync();
+        await Expect(ShiftAt(name, 8, 12)).ToBeVisibleAsync();
 
-        await Press(ShiftAt(name, 12, 16));
+        await Press(ShiftAt(name, 8, 12));
         await PickDay(today.AddDays(7));
         await Press(Save);
 
-        await Expect(ShiftAt(name, 12, 16)).ToHaveCountAsync(0);
+        await Expect(ShiftAt(name, 8, 12)).ToHaveCountAsync(0);
 
         await Press(Tab(WorkbenchStrings.CalendarViewWeek));
         await Press(ViewButton(WorkbenchStrings.CalendarNextButtonTitle));

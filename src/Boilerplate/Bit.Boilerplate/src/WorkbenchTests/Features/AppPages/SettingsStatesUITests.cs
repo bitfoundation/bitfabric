@@ -77,6 +77,7 @@ public class SettingsStatesUITests : SettingsPageTest
 
         await Press(SectionHeader(AppStrings.SessionsTitle));
 
+        await Expect(Shimmers(AppStrings.SessionsTitle).First).ToBeVisibleAsync();
         await Expect(Section(AppStrings.SessionsTitle).GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToHaveCountAsync(0);
         await Expect(Section(AppStrings.SessionsTitle).GetByRole(AriaRole.Listitem)).ToHaveCountAsync(0);
 

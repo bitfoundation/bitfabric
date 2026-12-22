@@ -39,7 +39,7 @@ public class ShareUITests : WorkbenchPageTest
         Server.ReviewHost.EditAsync(WorkbenchReviewDocument.Id, document =>
             document.GetMap(WorkbenchShareDocument.MapName).Set(time, (DateTimeOffset.UtcNow - ago).ToString("O", CultureInfo.InvariantCulture)));
 
-    [TestMethod, WithAnAgent]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task TheLink_Should_ArriveForTheAddressesTheUserWrote(WorkbenchSurface surface)
     {
         await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);

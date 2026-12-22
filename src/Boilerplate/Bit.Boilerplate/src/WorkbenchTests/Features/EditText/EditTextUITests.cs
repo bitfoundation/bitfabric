@@ -48,13 +48,19 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-mode", "text");
     }
 
+    /// <summary>
+    /// Picks a text and waits until the panel shows it with nothing but what isn't a letter around it, like its quotes. Matched here, as
+    /// Playwright sends an expression to the browser without the u flag, so a \W there takes a Persian letter for something else.
+    /// </summary>
     private async Task Pick(ILocator text, string expected)
     {
+        var shown = new Regex($@"^\P{{L}}*{Regex.Escape(expected)}\P{{L}}*$");
+
         await Press(text);
-        await Expect(Panel.Locator(".picked")).ToHaveTextAsync(new Regex($"^\\W*{Regex.Escape(expected)}\\W*$"));
+        await WorkbenchTestReviewer.WaitFor(() => Panel.Locator(".picked").InnerTextAsync(), shown.IsMatch);
     }
 
-    private Task ExpectEntry(string key) => Expect(Key).ToContainTextAsync(key);
+    private Task ExpectEntry(string key) => Expect(Key).ToHaveTextAsync(new Regex($@"\b{Regex.Escape(key)}$"));
 
     [TestMethod]
     public async Task EditText_Should_TakeTheSideColumnUntilATabIsPressed()

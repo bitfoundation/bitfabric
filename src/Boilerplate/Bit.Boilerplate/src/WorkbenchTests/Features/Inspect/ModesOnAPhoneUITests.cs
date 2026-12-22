@@ -132,5 +132,4 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
         await Expect(Popover).ToHaveCountAsync(0);
         await ExpectThePageInUse();
     }
-
 }

@@ -26,6 +26,14 @@ public class ShowcaseStatesTests
     /// <summary>The buildings list's placeholders while it loads; its empty and error messages are centered instead.</summary>
     private const string BuildingsPlaceholders = ".list-pane .state:not(.center)";
 
+    /// <summary>Something of each showcase's sample data, which it shows only once the data has come.</summary>
+    private static string SampleOf(string pageKey) => pageKey switch
+    {
+        "buildings" => "Rijksmuseum",
+        "shifts" => WorkbenchStrings.ShiftsOpening,
+        _ => WorkbenchStrings.AssistantHistoryWeekly
+    };
+
     [TestMethod]
     [DataRow("buildings", nameof(WorkbenchStrings.BuildingsFailedTitle))]
     [DataRow("shifts", nameof(WorkbenchStrings.LoadFailed))]
@@ -78,6 +86,7 @@ public class ShowcaseStatesTests
         await Task.Delay(1000);
 
         Assert.IsNotEmpty(cut.FindAll(placeholders));
+        Assert.DoesNotContain(SampleOf(pageKey), cut.Markup);
         Assert.DoesNotContain(WorkbenchStrings.ResourceManager.GetString(failedKey)!, cut.Markup);
     }
 
@@ -94,6 +103,7 @@ public class ShowcaseStatesTests
 
         cut.WaitForAssertion(() => Assert.IsNotEmpty(cut.FindAll(placeholders)), timeout);
         cut.WaitForAssertion(() => Assert.IsEmpty(cut.FindAll(placeholders)), timeout);
+        cut.WaitForAssertion(() => Assert.Contains(SampleOf(pageKey), cut.Markup), timeout);
 
         Assert.IsGreaterThanOrEqualTo(PlaceholderTimer.SlowLoad, watch.Elapsed.TotalMilliseconds, "The data came as fast as without the slow state.");
         Assert.DoesNotContain(WorkbenchStrings.ResourceManager.GetString(failedKey)!, cut.Markup);

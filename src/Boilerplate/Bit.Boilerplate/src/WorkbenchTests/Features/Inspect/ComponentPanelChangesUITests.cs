@@ -384,5 +384,4 @@ public class ComponentPanelChangesUITests : WorkbenchCodeCopyPageTest
         await Expect(Status).ToHaveCountAsync(0);
         await Expect(rounded).Not.ToBeCheckedAsync();
     }
-
 }

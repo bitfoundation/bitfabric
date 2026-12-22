@@ -525,5 +525,4 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         Assert.AreEqual(nameof(BitText), thread.Anchor.Component);
         await Expect(composer).ToHaveCountAsync(0);
     }
-
 }

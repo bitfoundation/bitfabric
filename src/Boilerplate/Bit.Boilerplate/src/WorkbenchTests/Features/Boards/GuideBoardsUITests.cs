@@ -117,7 +117,6 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Expect(Check.GetByRole(AriaRole.Status)).ToContainTextAsync(RightAnswer.Why);
         await Expect(Check.GetByRole(AriaRole.Status)).Not.ToContainTextAsync(WrongAnswer.Why);
 
-        // A reload comes back to the same stop and answer.
         await WaitUntilSaved($"efcore/{EfCoreTourFacts.Version.Check.Id}={RightAnswer.Id}");
         await Page.ReloadAsync();
         await WaitUntilInteractive();

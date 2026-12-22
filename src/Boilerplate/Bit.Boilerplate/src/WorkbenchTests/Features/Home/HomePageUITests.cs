@@ -1,4 +1,3 @@
-
 namespace Boilerplate.WorkbenchTests.Features.Home;
 
 /// <summary>The home page: how it shows before it becomes interactive, the way into the pages, and its own language.</summary>

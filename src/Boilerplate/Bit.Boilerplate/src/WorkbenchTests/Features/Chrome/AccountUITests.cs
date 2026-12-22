@@ -243,7 +243,10 @@ public class AccountUITests : AppViewPageTest
 
         await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantHeadOffice);
 
+        // The view remembers whether its side menu is open, so the reload waits until the menu's closing is saved after its opening.
+        await WaitUntilSaved("\"IsNavPanelOpen\":true");
         await CloseSideMenu();
+        await WaitUntilSaved("\"IsNavPanelOpen\":false");
         await ReloadTheViewOnceSaved($"\"TenantKey\":\"{nameof(WorkbenchStrings.DemoTenantHeadOffice)}\"");
 
         await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantHeadOffice);

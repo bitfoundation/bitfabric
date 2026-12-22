@@ -258,5 +258,4 @@ public class ScreenshotsUITests : ReviewPageTest
         await card.ScrollIntoViewIfNeededAsync();
         await WorkbenchTestReviewer.WaitFor(() => dark.EvaluateAsync<int>("image => image.naturalWidth"), width => width > 0, TimeSpan.FromMinutes(1));
     }
-
 }

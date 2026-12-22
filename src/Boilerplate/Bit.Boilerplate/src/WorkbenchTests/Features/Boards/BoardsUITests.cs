@@ -43,7 +43,7 @@ public class BoardsUITests : WorkbenchPageTest
     private ILocator FlowButton(string name) => FlowBar.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
     [TestMethod]
-    public async Task TheBoards_Should_ListEveryBoardAndOpenEach()
+    public async Task TheBoards_Should_ListEveryBoardAndOpenOne()
     {
         await OpenBoards();
 
@@ -263,6 +263,11 @@ public class BoardsUITests : WorkbenchPageTest
         summary = await Summary.InnerTextAsync();
 
         await Press(Page.Locator("#one-sale label", new() { HasText = "One-off" }));
+
+        await Expect(Summary).Not.ToHaveTextAsync(summary);
+
+        summary = await Summary.InnerTextAsync();
+
         await Page.Locator("#one-sale [role='slider'], #one-sale input[type='range']").First.FocusAsync();
         await Page.Keyboard.PressAsync("Home");
 
@@ -341,7 +346,6 @@ public class BoardsUITests : WorkbenchPageTest
 
         await Expect(section.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeBoardsTitle, Level = 2 })).ToBeVisibleAsync();
 
-        // The ones that changed last.
         foreach (var board in WorkbenchBoardCatalog.Boards.OrderByDescending(board => board.Newest).Take(3))
         {
             await Expect(section.Locator($"a.board-card[href='{WorkbenchUrls.Board(board.Id)}']")).ToBeVisibleAsync();

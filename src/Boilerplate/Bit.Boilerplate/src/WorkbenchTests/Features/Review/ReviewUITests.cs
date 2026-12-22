@@ -25,7 +25,7 @@ public class ReviewUITests : ReviewPageTest
         await OpenWorkbench("shifts", query);
     }
 
-    [TestMethod, WithAnAgent]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task AComment_Should_BePinnedOnTheSpotItWasLeftOnAndReachTheAgent(WorkbenchSurface surface)
     {
         await OpenShiftsWithNoPins("?theme=dark");
@@ -373,7 +373,7 @@ public class ReviewUITests : ReviewPageTest
         await Expect(count).ToHaveTextAsync("1");
     }
 
-    [TestMethod, WithAnAgent]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task ShowTheView_Should_PutTheViewInTheCommentsScenarioAndState(WorkbenchSurface surface)
     {
         var text = Unique("About the editor in dark");
@@ -429,7 +429,7 @@ public class ReviewUITests : ReviewPageTest
         await Expect(BuildingEditor).ToBeVisibleAsync();
     }
 
-    [TestMethod, WithAnAgent]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task APinWhilePicking_Should_OpenItsThread(WorkbenchSurface surface)
     {
         var text = Unique("Pinned");

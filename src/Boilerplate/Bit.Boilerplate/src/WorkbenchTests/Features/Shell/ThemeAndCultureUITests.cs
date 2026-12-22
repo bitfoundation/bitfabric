@@ -1,4 +1,3 @@
-
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
 /// <summary>A view's theme, language and look, whichever way they are changed: from the tools, the shell's own switch or the app's menu in the view.</summary>
