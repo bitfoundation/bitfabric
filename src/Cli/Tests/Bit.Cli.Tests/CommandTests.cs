@@ -180,6 +180,17 @@ public class CommandTests
     }
 
     [TestMethod]
+    public async Task Setup_Should_TakeAnAppIdFromAnMSBuildProperty()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
+        File.WriteAllText(Path.Combine(folder, "Shop.Web.slnf"), "{}");
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Client", "Shop.Client.Maui")).FullName, "Shop.Client.Maui.csproj"), "<Project><PropertyGroup><ShopAppId>com.contoso.shop</ShopAppId><ApplicationId>$(ShopAppId)</ApplicationId></PropertyGroup></Project>");
+
+        Assert.AreEqual(0, await host.RunAsync("setup", folder, "--platforms", "android", "--yes", "--no-tools", "--no-workloads", "--no-restore", "--no-build", "--no-run", "--no-open"), host.Output);
+    }
+
+    [TestMethod]
     public async Task SetupOfTheLinuxAppAlone_Should_CheckTheLinuxAppsAppId()
     {
         using var host = new TestHost(HostOs.Linux);
