@@ -6,9 +6,11 @@
 }
 
 <BitModal @bind-IsOpen="isOpen"
+          Width="min(32rem, 100% - 2rem)"
           Alert="false" TitleAriaId="tenant-modal-title"
           Blocking="isChanged" NoDismissOnEscape="isChanged"
-          Draggable DragElementSelector=".header-stack">
+          Draggable DragElementSelector=".header-stack"
+          Classes="@(new() { Root = "modal", Overlay = "modal-overlay" })">
     <section>
         <BitStack Padding="1rem">
             <BitStack VerticalAlign="BitAlignment.Center" Gap="0.5rem" Class="header-stack" Horizontal>
@@ -31,7 +33,7 @@
                            AriaLabel="@Localizer[nameof(AppStrings.Close)]"
                            OnClick="() => isOpen = false" />
             </BitStack>
-            <EditForm @ref="editForm" Model="tenant" OnValidSubmit="WrapHandled(Save)" novalidate>
+            <EditForm @ref="editForm" Model="tenant" OnValidSubmit="WrapHandled(Save)" novalidate style="width:100%">
                 <AppDataAnnotationsValidator @ref="validatorRef" />
 
                 <BitStack Gap="0.25rem">
@@ -52,7 +54,7 @@
                         <BitToggle @bind-Value="tenant.IsActive" Label="@Localizer[nameof(AppStrings.Active)]" />
                         <br />
                     }
-                    <BitStack Horizontal>
+                    <BitStack Horizontal HorizontalAlign="BitAlignment.End">
                         <BitButton ButtonType="BitButtonType.Button" OnClick="(() => isOpen = false)" Variant="BitVariant.Outline">
                             @Localizer[nameof(AppStrings.Cancel)]
                         </BitButton>

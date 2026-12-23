@@ -1,4 +1,5 @@
 using System.Globalization;
+using Bit.Fabric.Shared.Features.Monitoring;
 
 namespace Bit.Fabric.Workbench.Components.Pages.ProjectTelemetry.Data;
 
@@ -105,7 +106,7 @@ public static class TelemetryDashboardData
         [
             new("p95", "speed", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardAnswerTime), N(420), "ms", nameof(WorkbenchStrings.TelemetryCardAnswerTimeLine), DashboardLevel.Watch, 0.11, LowerIsBetter: true, Series: Wave(1, 380, 60), DefaultSize: 2),
             new("median", "speed", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardTypicalTime), N(120), "ms", nameof(WorkbenchStrings.TelemetryCardTypicalTimeLine), DashboardLevel.Good, -0.04, LowerIsBetter: true, Series: Wave(2, 120, 20)),
-            new("errors", "speed", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardFailedRequests), N(0.3, "0.0"), "%", nameof(WorkbenchStrings.TelemetryCardFailedRequestsLine), DashboardLevel.Good, -0.2, LowerIsBetter: true, Series: Wave(3, 0.4, 0.3)),
+            new("errors", "speed", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardFailedRequests), N(0.3, "0.0"), PercentUnit, nameof(WorkbenchStrings.TelemetryCardFailedRequestsLine), DashboardLevel.Good, -0.2, LowerIsBetter: true, Series: Wave(3, 0.4, 0.3)),
             new("rpm", "speed", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardRequests), N(1240), nameof(WorkbenchStrings.TelemetryUnitPerMinute), nameof(WorkbenchStrings.TelemetryCardRequestsLine), DashboardLevel.Info, 0.08, Series: Wave(4, 1200, 300)),
             new("slowest", "speed", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardSlowestPages), "", "", nameof(WorkbenchStrings.TelemetryCardSlowestPagesLine), DashboardLevel.Info, DefaultSize: 2,
                 Rows: [new("/projects/{id}", $"{N(1.8, "0.0")} s", DashboardLevel.Bad), new("/settings", $"{N(760)} ms", DashboardLevel.Watch), new("/api/Chatbot", $"{N(690)} ms", DashboardLevel.Watch), new("/dashboard", $"{N(310)} ms", DashboardLevel.Good), new("/", $"{N(140)} ms", DashboardLevel.Good)]),
@@ -115,7 +116,7 @@ public static class TelemetryDashboardData
                 Rows: [new("api.openai.com", $"{N(1.2, "0.0")} s", DashboardLevel.Watch), new("api.twilio.com", $"{N(340)} ms", DashboardLevel.Good), new("s3.amazonaws.com", $"{N(95)} ms", DashboardLevel.Good)]),
             new("db", "speed", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardSlowQueries), "", "", nameof(WorkbenchStrings.TelemetryCardSlowQueriesLine), DashboardLevel.Info, IsEstimate: true,
                 Rows: [new("Products · search", $"{N(820)} ms", DashboardLevel.Watch), new("Orders · by user", $"{N(310)} ms", DashboardLevel.Good), new("Users · by email", $"{N(40)} ms", DashboardLevel.Good)]),
-            new("cache", "speed", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardCache), N(87), "%", nameof(WorkbenchStrings.TelemetryCardCacheLine), DashboardLevel.Good, 0.02, Series: Wave(5, 86, 3)),
+            new("cache", "speed", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardCache), N(87), PercentUnit, nameof(WorkbenchStrings.TelemetryCardCacheLine), DashboardLevel.Good, 0.02, Series: Wave(5, 86, 3)),
 
             new("online", "people", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardOnline), N(34), "", nameof(WorkbenchStrings.TelemetryCardOnlineLine), DashboardLevel.Info, IsLive: true, Series: Wave(6, 30, 12)),
             new("signins", "people", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardSignIns), N(212), "", nameof(WorkbenchStrings.TelemetryCardSignInsLine), DashboardLevel.Info, 0.05, Series: Wave(7, 18, 9)),
@@ -130,9 +131,9 @@ public static class TelemetryDashboardData
             new("ctas", "visitors", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardCallsToAction), "", "", nameof(WorkbenchStrings.TelemetryCardCallsToActionLine), DashboardLevel.Info, IsNew: true,
                 Rows: [new(nameof(WorkbenchStrings.TelemetryCtaGetStarted), N(386)), new(nameof(WorkbenchStrings.TelemetryCtaSeeItRunning), N(142)), new(nameof(WorkbenchStrings.TelemetryCtaPricing), N(97)), new(nameof(WorkbenchStrings.TelemetryCtaCompare), N(58))]),
             new("new-project", "visitors", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardNewProject), "", "", nameof(WorkbenchStrings.TelemetryCardNewProjectLine), DashboardLevel.Info, DefaultSize: 2, IsNew: true,
-                Rows: [new(nameof(WorkbenchStrings.TelemetryStepProduct), $"{N(412)} ({N(1, "P0")})"), new(nameof(WorkbenchStrings.TelemetryStepWhatItDoes), $"{N(268)} ({N(0.65, "P0")})"),
-                       new(nameof(WorkbenchStrings.TelemetryStepDevices), $"{N(191)} ({N(0.46, "P0")})"), new(nameof(WorkbenchStrings.TelemetryStepGetIt), $"{N(163)} ({N(0.4, "P0")})"),
-                       new(nameof(WorkbenchStrings.TelemetryStepLineCopied), $"{N(118)} ({N(0.29, "P0")})", DashboardLevel.Good)]),
+                Rows: [new(nameof(WorkbenchStrings.TelemetryStepProduct), $"{N(412)} ({Percent(1)})"), new(nameof(WorkbenchStrings.TelemetryStepWhatItDoes), $"{N(268)} ({Percent(0.65)})"),
+                       new(nameof(WorkbenchStrings.TelemetryStepDevices), $"{N(191)} ({Percent(0.46)})"), new(nameof(WorkbenchStrings.TelemetryStepGetIt), $"{N(163)} ({Percent(0.4)})"),
+                       new(nameof(WorkbenchStrings.TelemetryStepLineCopied), $"{N(118)} ({Percent(0.29)})", DashboardLevel.Good)]),
             new("trials", "visitors", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardTrials), N(84), "", nameof(WorkbenchStrings.TelemetryCardTrialsLine), DashboardLevel.Info, 0.18, Series: Wave(35, 3.5, 2), IsNew: true),
             new("licenses", "visitors", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardLicenses), "", "", nameof(WorkbenchStrings.TelemetryCardLicensesLine), DashboardLevel.Good, IsNew: true,
                 Rows: [new(nameof(WorkbenchStrings.TelemetryLicenseAfterTrial), N(6), DashboardLevel.Good), new(nameof(WorkbenchStrings.TelemetryLicenseWithoutTrial), N(2)), new(nameof(WorkbenchStrings.TelemetryLicenseAgain), N(1))]),
@@ -149,9 +150,9 @@ public static class TelemetryDashboardData
             new("incidents", "monitoring-use", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardIncidents), N(5), "", nameof(WorkbenchStrings.TelemetryCardIncidentsLine), DashboardLevel.Good, -0.29, LowerIsBetter: true, Series: Wave(33, 0.2, 0.4), IsNew: true),
 
             new("cli-commands", "cli", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardCliCommands), "", "", nameof(WorkbenchStrings.TelemetryCardCliCommandsLine), DashboardLevel.Info, DefaultSize: 2, IsNew: true,
-                Rows: [new("bit run", $"{N(1240)} ({N(0.97, "P0")})", DashboardLevel.Good), new("bit new", $"{N(163)} ({N(0.91, "P0")})", DashboardLevel.Good), new("bit setup", $"{N(58)} ({N(0.86, "P0")})", DashboardLevel.Watch),
-                       new("bit pipeline", $"{N(21)} ({N(0.81, "P0")})", DashboardLevel.Watch), new("bit keys", $"{N(17)} ({N(1, "P0")})", DashboardLevel.Good)]),
-            new("cli-new", "cli", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardCliNew), N(91), "%", nameof(WorkbenchStrings.TelemetryCardCliNewLine), DashboardLevel.Good, 0.03, Series: Wave(34, 90, 6), IsNew: true),
+                Rows: [new("bit run", $"{N(1240)} ({Percent(0.97)})", DashboardLevel.Good), new("bit new", $"{N(163)} ({Percent(0.91)})", DashboardLevel.Good), new("bit setup", $"{N(58)} ({Percent(0.86)})", DashboardLevel.Watch),
+                       new("bit pipeline", $"{N(21)} ({Percent(0.81)})", DashboardLevel.Watch), new("bit keys", $"{N(17)} ({Percent(1)})", DashboardLevel.Good)]),
+            new("cli-new", "cli", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardCliNew), N(91), PercentUnit, nameof(WorkbenchStrings.TelemetryCardCliNewLine), DashboardLevel.Good, 0.03, Series: Wave(34, 90, 6), IsNew: true),
             new("cli-failing", "cli", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardCliFailing), "", "", nameof(WorkbenchStrings.TelemetryCardCliFailingLine), DashboardLevel.Info, IsNew: true,
                 Rows: [new("restore", N(9), DashboardLevel.Watch), new("containers", N(5), DashboardLevel.Watch), new("github-login", N(3))]),
 
@@ -164,12 +165,12 @@ public static class TelemetryDashboardData
             new("failed-jobs", "jobs", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardFailedJobs), N(jobsFailing ? 7 : 1), "", nameof(WorkbenchStrings.TelemetryCardFailedJobsLine), jobsFailing ? DashboardLevel.Bad : DashboardLevel.Good, jobsFailing ? 2.5 : -0.5, LowerIsBetter: true, IsEstimate: true, Series: Wave(14, jobsFailing ? 0.6 : 0.1, 0.5)),
             new("jobs-done", "jobs", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardJobsDone), N(1820), "", nameof(WorkbenchStrings.TelemetryCardJobsDoneLine), DashboardLevel.Info, 0.04, IsEstimate: true, Series: Wave(15, 75, 20)),
             new("jobs-time", "jobs", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardJobTimes), "", "", nameof(WorkbenchStrings.TelemetryCardJobTimesLine), DashboardLevel.Info, IsEstimate: true, DefaultSize: 2,
-                Rows: [new("EmailJob.Send", $"{N(1.1, "0.0")} s · {N(9)} s", jobsFailing ? DashboardLevel.Bad : DashboardLevel.Good), new("ImageJob.Resize", $"{N(640)} ms · {N(2.4, "0.0")} s", DashboardLevel.Good), new("CleanupJob.Run", $"{N(14)} s · {N(31)} s", DashboardLevel.Good)]),
+                Rows: [new("EmailJob.Send", $"{N(1.1, "0.0")} s / {N(9)} s", jobsFailing ? DashboardLevel.Bad : DashboardLevel.Good), new("ImageJob.Resize", $"{N(640)} ms / {N(2.4, "0.0")} s", DashboardLevel.Good), new("CleanupJob.Run", $"{N(14)} s / {N(31)} s", DashboardLevel.Good)]),
 
             new("resize", "files", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardResize), N(640), "ms", nameof(WorkbenchStrings.TelemetryCardResizeLine), DashboardLevel.Good, -0.1, LowerIsBetter: true, Series: Wave(16, 600, 150)),
             new("uploads", "files", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardUploads), N(58), "", nameof(WorkbenchStrings.TelemetryCardUploadsLine), DashboardLevel.Info, 0.12, Series: Wave(17, 3, 3)),
 
-            new("cpu", "server", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardCpu), N(23), "%", nameof(WorkbenchStrings.TelemetryCardCpuLine), DashboardLevel.Good, IsLive: true, Series: Wave(20, 22, 12)),
+            new("cpu", "server", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardCpu), N(23), PercentUnit, nameof(WorkbenchStrings.TelemetryCardCpuLine), DashboardLevel.Good, IsLive: true, Series: Wave(20, 22, 12)),
             new("memory", "server", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardMemory), N(612), "MB", nameof(WorkbenchStrings.TelemetryCardMemoryLine), DashboardLevel.Good, IsLive: true, Series: Wave(21, 600, 40)),
             new("exceptions", "server", DashboardCardKind.Number, nameof(WorkbenchStrings.TelemetryCardErrors), N(3), "", nameof(WorkbenchStrings.TelemetryCardErrorsLine), DashboardLevel.Watch, 0.5, LowerIsBetter: true, Series: Wave(22, 0.3, 0.6)),
             new("instances", "server", DashboardCardKind.List, nameof(WorkbenchStrings.TelemetryCardInstances), "", "", nameof(WorkbenchStrings.TelemetryCardInstancesLine), DashboardLevel.Info,
@@ -194,6 +195,12 @@ public static class TelemetryDashboardData
 
     /// <summary>A number as the page's culture writes it.</summary>
     private static string N(double value, string format = "N0") => value.ToString(format, CultureInfo.CurrentCulture);
+
+    /// <summary>A share as the page's culture writes it.</summary>
+    public static string Percent(double share) => MonitoringWords.Percent(N(share * 100), CultureInfo.CurrentCulture);
+
+    /// <summary>The culture's percent sign, for a number whose unit stands beside it.</summary>
+    private static string PercentUnit => MonitoringWords.Percent("", CultureInfo.CurrentCulture);
 
     /// <summary>A day of a number: a smooth wave around its level, the same on every run.</summary>
     private static double[] Wave(int seed, double level, double spread)

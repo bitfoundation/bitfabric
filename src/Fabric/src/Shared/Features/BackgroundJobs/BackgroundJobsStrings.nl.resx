@@ -130,9 +130,6 @@
   <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
     <value>Automatisch vernieuwen</value>
   </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>De achtergrondtaken konden niet worden gelezen</value>
-  </data>
   <data name="BackgroundJobsByState" xml:space="preserve">
     <value>Taken per status</value>
   </data>

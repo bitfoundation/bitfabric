@@ -203,7 +203,7 @@
     <value>هنوز بررسی نشده</value>
   </data>
   <data name="MonitoringCacheIgnoresQueryString" xml:space="preserve">
-    <value>یک Cache، query string را نادیده می‌گیرد</value>
+    <value>یک Cache&#x200F;، query string را نادیده می‌گیرد</value>
   </data>
   <data name="MonitoringNeedsReconnecting" xml:space="preserve">
     <value>نیاز به اتصال دوباره</value>
@@ -269,7 +269,7 @@
     <value>نام پروژه</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>ادامه برای تأیید در اپ شما</value>
+    <value>تأیید در اپ شما</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>اپ شما از شما می‌خواهد با تأیید دومرحله‌ای وارد شوید و خواندن سلامتش را تأیید کنید. بنا به طراحی، داده‌ها و کاربرانش هرگز به bit Fabric نمی‌رسند.</value>
@@ -370,11 +370,14 @@
   <data name="MonitoringRestart" xml:space="preserve">
     <value>راه‌اندازی مجدد</value>
   </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>صفحهٔ اصلی</value>
+  </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
-    <value>صفحهٔ اصلی · {0}</value>
+    <value>صفحهٔ اصلی، {0}</value>
   </data>
   <data name="MonitoringHomePagePastCache" xml:space="preserve">
-    <value>صفحهٔ Home بدون Cache درخواست می‌شود، پس زمان‌هایش زمانِ خود سرور شماست.</value>
+    <value>صفحهٔ اصلی بدون Cache درخواست می‌شود، پس زمان‌هایش زمانِ خود سرور شماست.</value>
   </data>
   <data name="MonitoringHealthReport" xml:space="preserve">
     <value>Health report</value>
@@ -515,7 +518,7 @@
     <value>پاک کردن فیلترها</value>
   </data>
   <data name="MonitoringOfATimeout" xml:space="preserve">
-    <value>از timeout {0}</value>
+    <value>از timeout&#x200F; {0}</value>
   </data>
   <data name="MonitoringVerifiedHelp" xml:space="preserve">
     <value>اپ شما نتیجهٔ سالم این بخش را چند دقیقه دوباره استفاده می‌کند تا بررسی آن به یک فراخوانی پولی تبدیل نشود. این مدتی است که آخرین اجرای واقعی‌اش طول کشید.</value>
@@ -539,7 +542,7 @@
     <value>باز کردن دوباره</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} نشان نمی‌دهد که اپی ساخته‌شده با template bit platform است: چنین اپی در /.well-known/bit-app/v1.json می‌گوید سرورش کجاست.</value>
+    <value>{0} نشان نمی‌دهد که اپی ساخته‌شده با template bit platform است: چنین اپی در &#x2066;/.well-known/bit-app/v1.json&#x2069; می‌گوید سرورش کجاست.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} بخش</value>
@@ -590,7 +593,7 @@
     <value>آنچه هر درخواست به آن وابسته است: فضای ذخیره‌سازی، پایگاه داده، jobها و edge.</value>
   </data>
   <data name="MonitoringGroupMessagingAbout" xml:space="preserve">
-    <value>اینکه اپ چطور به افراد می‌رسد: ایمیل، SMS، Push و realtime.</value>
+    <value>اینکه اپ چطور به افراد می‌رسد: ایمیل، SMS&#x200F;، Push و realtime.</value>
   </data>
   <data name="MonitoringGroupIdentityAbout" xml:space="preserve">
     <value>ارائه‌دهنده‌های ورود خارجی و محافظت در برابر ربات‌ها.</value>
@@ -632,7 +635,7 @@
     <value>هنوز پایش نشده</value>
   </data>
   <data name="MonitoringUptimeValue" xml:space="preserve">
-    <value>Uptime {0}</value>
+    <value>Uptime&#x200F; {0}</value>
   </data>
   <data name="MonitoringNothingHappenedThatDay" xml:space="preserve">
     <value>آن روز اتفاقی نیفتاد: همهٔ بخش‌ها کار کردند.</value>
@@ -788,7 +791,7 @@
     <value>همراه مرحلهٔ {0}</value>
   </data>
   <data name="MonitoringWebhookHelp" xml:space="preserve">
-    <value>در کانال Slack، Discord یا Microsoft Teams خود یک incoming webhook بسازید و آدرسش را اینجا وارد کنید.</value>
+    <value>در کانال Slack&#x200F;، Discord یا Microsoft Teams خود یک incoming webhook بسازید و آدرسش را اینجا وارد کنید.</value>
   </data>
   <data name="MonitoringTeamsWebhookHelp" xml:space="preserve">
     <value>در کانال Teams خود Workflows را باز کنید، «Send webhook alerts to a channel» را انتخاب کنید و آدرسی را که می‌دهد اینجا وارد کنید.</value>
@@ -875,7 +878,7 @@
     <value>ذخیره شد.</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>هر {0}، {1}–{2}</value>
+    <value>هر {0}، {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} پیگیرش است.</value>
@@ -951,7 +954,7 @@
     <value>ارسال انجام نشد.</value>
   </data>
   <data name="MonitoringAlertProblemNoDevice" xml:space="preserve">
-    <value>هیچ‌کدام از دستگاه‌هایشان اجازه‌ی اعلان از bit Fabric را نمی‌دهد.</value>
+    <value>هیچ‌کدام از دستگاه‌هایشان اجازهٔ اعلان از bit Fabric را نمی‌دهد.</value>
   </data>
   <data name="MonitoringAlertProblemInvalidWebhook" xml:space="preserve">
     <value>آدرس webhook معتبر نیست.</value>
@@ -1011,10 +1014,10 @@
     <value>هنوز در یک ساعت گذشته اندازه‌گیری‌ای نرسیده است.</value>
   </data>
   <data name="MonitoringReadingFromDataCenter" xml:space="preserve">
-    <value>{0} از data center {1}، {2}</value>
+    <value>{0} از data center {1}&#x200F;، {2}</value>
   </data>
   <data name="MonitoringNoAnswerFromDataCenter" xml:space="preserve">
-    <value>بدون پاسخ از data center {0}، {1}</value>
+    <value>بدون پاسخ از data center {0}&#x200F;، {1}</value>
   </data>
   <data name="MonitoringNoSuchNetworkLocation" xml:space="preserve">
     <value>bitplatform Network چنین مکانی ندارد.</value>
@@ -1173,7 +1176,7 @@
     <value>رفتن به {0}</value>
   </data>
   <data name="MonitoringCheckedEveryMinuteLastAt" xml:space="preserve">
-    <value>هر دقیقه بررسی می‌شود · آخرین بار {0}</value>
+    <value>هر دقیقه بررسی می‌شود، آخرین بار {0}</value>
   </data>
   <data name="MonitoringEveryPartOf" xml:space="preserve">
     <value>همهٔ بخش‌های {0}</value>
@@ -1188,13 +1191,13 @@
     <value>۹۰ روز پیش</value>
   </data>
   <data name="MonitoringUptimePercent" xml:space="preserve">
-    <value>Uptime {0}</value>
+    <value>Uptime&#x200F; {0}</value>
   </data>
   <data name="MonitoringOperational" xml:space="preserve">
     <value>کار می‌کند</value>
   </data>
   <data name="MonitoringUptime90Days" xml:space="preserve">
-    <value>Uptime، ۹۰ روز</value>
+    <value>Uptime&#x200F;، ۹۰ روز</value>
   </data>
   <data name="MonitoringTypicalResponseTime" xml:space="preserve">
     <value>زمان پاسخ معمول</value>
@@ -1365,7 +1368,7 @@
     <value>اعتبار جبرانی</value>
   </data>
   <data name="MonitoringSlaCreditBack" xml:space="preserve">
-    <value>{0}٪ بازپرداخت</value>
+    <value>{0}&#x200F;٪ بازپرداخت</value>
   </data>
   <data name="MonitoringSlaBelowInYourContract" xml:space="preserve">
     <value>کمتر از {0} طبق قرارداد شما</value>
@@ -1470,7 +1473,7 @@
     <value>این ماه نگهداری‌ای نبوده است.</value>
   </data>
   <data name="MonitoringSlaMaintenanceLeftOut" xml:space="preserve">
-    <value>{0} تا {1} · {2} شمرده نشد</value>
+    <value>{0} تا {1}، {2} شمرده نشد</value>
   </data>
   <data name="MonitoringSlaNoReading" xml:space="preserve">
     <value>{0} بدون خواندن وضعیت سلامت اپ شما، مثلاً وقتی نیاز به اتصال دوباره داشت.</value>
@@ -1485,7 +1488,7 @@
     <value>{0}: گزارش SLA برای {1}</value>
   </data>
   <data name="MonitoringSlaPdfFooter" xml:space="preserve">
-    <value>ساخته‌شده با bit Fabric در {0}، {1} · bitfabric.co</value>
+    <value>ساخته‌شده با bit Fabric در {0}، {1}، bitfabric.co</value>
   </data>
   <data name="MonitoringSlaPdfPage" xml:space="preserve">
     <value>صفحهٔ {0}</value>
@@ -1530,7 +1533,7 @@
     <value>بیرون از شمارش</value>
   </data>
   <data name="MonitoringSlaPdfMaintenanceLeftOut" xml:space="preserve">
-    <value>{0} تا {1}، {2} · {3} شمرده نشد</value>
+    <value>{0} تا {1}، {2}، {3} شمرده نشد</value>
   </data>
   <data name="MonitoringSlaInvalidTarget" xml:space="preserve">
     <value>تعهد درصدی بیشتر از ۰ و کمتر از ۱۰۰ است.</value>
@@ -1624,9 +1627,6 @@
   </data>
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>اولین اسکن پس از اتصال</value>
-  </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}، {1}</value>
   </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>منقضی شده</value>
@@ -1773,10 +1773,10 @@
     <value>{0} ثانیه</value>
   </data>
   <data name="MonitoringScanMore" xml:space="preserve">
-    <value>+{0} مورد دیگر</value>
+    <value>&#x200E;+{0} مورد دیگر</value>
   </data>
   <data name="MonitoringScanMoreToFix" xml:space="preserve">
-    <value>+{0} مورد دیگر، {1} مورد برای اصلاح</value>
+    <value>&#x200E;+{0} مورد دیگر، {1} مورد برای اصلاح</value>
   </data>
   <data name="MonitoringScanRunScans" xml:space="preserve">
     <value>اجرای اسکن‌ها</value>
@@ -2154,7 +2154,7 @@
     <value>قطع‌شده</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>اتصال قطع شده است: bit Fabric تأیید را فراموش کرده و چیزی نمی‌خواند. تاریخچه‌اش تا وقتی دوباره وصلش کنید، نگه داشته می‌شود.</value>
+    <value>bit Fabric تأیید را فراموش کرده و چیزی نمی‌خواند. تاریخچه‌اش تا وقتی دوباره وصلش کنید، نگه داشته می‌شود.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>اتصال دوباره با فرد دیگری</value>
@@ -2601,7 +2601,7 @@
     <value>bit Fabric چه چیزی را می‌خواند</value>
   </data>
   <data name="MonitoringReadsWhetherEachPartWorks" xml:space="preserve">
-    <value>اینکه هر بخش اپ شما کار می‌کند یا نه: database، ایمیل، SMS، push، background jobها، AI و بقیه</value>
+    <value>اینکه هر بخش اپ شما کار می‌کند یا نه: database، ایمیل، SMS&#x200F;، push&#x200F;، background jobها، AI و بقیه</value>
   </data>
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>اینکه هر بخش چقدر طول می‌کشد تا جواب دهد</value>
@@ -2670,7 +2670,7 @@
     <value>عیب‌یابی با AI خودتان</value>
   </data>
   <data name="MonitoringTroubleshootHelp" xml:space="preserve">
-    <value>این prompt را در AIای که روی کد اپ‌تان کار می‌کند، مثل Claude Code، Codex یا Copilot، کپی کنید. به انگلیسی است تا هر AIای آن را بخواند.</value>
+    <value>این prompt را در AIای که روی کد اپ‌تان کار می‌کند، مثل Claude Code&#x200F;، Codex یا Copilot، کپی کنید. به انگلیسی است تا هر AIای آن را بخواند.</value>
   </data>
   <data name="MonitoringGroupWebsites" xml:space="preserve">
     <value>وب‌سایت‌ها</value>
@@ -2736,7 +2736,7 @@
     <value>License هر پروژه. bit یک ماه پیش از پایان هر License، لینک تمدید رایگانش را نشان می‌دهد.</value>
   </data>
   <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
-    <value>همه‌ی License های Team های شما</value>
+    <value>همهٔ License های Team های شما</value>
   </data>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>هنوز محیطی ندارد</value>
@@ -2757,7 +2757,7 @@
     <value>این محیط</value>
   </data>
   <data name="MonitoringEnvironmentExamples" xml:space="preserve">
-    <value>Production، Test یا Staging</value>
+    <value>Production&#x200F;، Test یا Staging</value>
   </data>
   <data name="MonitoringRemoveThisEnvironment" xml:space="preserve">
     <value>حذف این محیط</value>
@@ -2766,7 +2766,7 @@
     <value>bit Fabric پایش آن را متوقف و تاریخچه‌اش را حذف می‌کند. یک پروژه با آخرین محیطش حذف می‌شود، مگر این‌که License داشته باشد.</value>
   </data>
   <data name="MonitoringSwitchProject" xml:space="preserve">
-    <value>رفتن به پروژه‌ی دیگر</value>
+    <value>رفتن به پروژهٔ دیگر</value>
   </data>
   <data name="MonitoringFindAProject" xml:space="preserve">
     <value>پیدا کردن پروژه</value>
@@ -2775,7 +2775,7 @@
     <value>هیچ پروژه‌ای پیدا نشد.</value>
   </data>
   <data name="MonitoringAllProjects" xml:space="preserve">
-    <value>همه‌ی پروژه‌ها</value>
+    <value>همهٔ پروژه‌ها</value>
   </data>
   <data name="MonitoringAppNotWatchedYet" xml:space="preserve">
     <value>bit Fabric هنوز اپ آن را پایش نمی‌کند.</value>

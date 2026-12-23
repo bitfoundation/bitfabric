@@ -11,6 +11,12 @@
     }
 }
 
+// The buttons' text starts where the page does; their padding hangs outside.
+.back,
+::deep .add-environment {
+    margin-inline-start: -0.5625rem;
+}
+
 .loading {
     display: flex;
     flex-direction: column;
@@ -23,16 +29,36 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.75rem;
+
+    // Too narrow for the line under the name to share its row with the buttons: it takes the whole row under them.
+    @include gt-xs {
+        @include lt-lg {
+            display: grid;
+            gap: 0.25rem 0.75rem;
+            align-items: start;
+            grid-template-columns: minmax(0, 1fr) auto;
+
+            .head-text {
+                display: contents;
+            }
+
+            ::deep .head-meta {
+                grid-row: 2;
+                grid-column: 1 / -1;
+            }
+        }
+    }
 }
 
 .head-text {
+    flex: 1 1 20rem;
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
 }
 
-// Text that wraps between words, so a separator stays with the word before it: Persian's comma never starts a line.
+// Text that wraps between words, so a separator stays with the word before it and never starts a line.
 ::deep .head-meta {
     display: block;
 }
@@ -46,6 +72,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+
+    // In the middle of the name's taller button
+    @include gt-xs {
+        margin-top: 0.25rem;
+    }
 }
 
 .ltr {
@@ -95,13 +126,31 @@
     background-color: color-mix(in srgb, #{$bit-color-success} 12%, transparent);
 }
 
-// A banner's buttons: on one line, centered on the text rather than hugging the top edge; wrapped, on their own row. Spaced
-// apart either way.
+// A banner's buttons stay beside its text, centered on it, even when the text wraps; on a phone they go under it.
+::deep .banner {
+    @include gt-sm {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
 ::deep .banner-row {
+    flex: 1;
+    min-width: 0;
     align-items: center;
+}
+
+// A message measures how long its title may be against its text's own width, so without this a short text cuts a long title.
+::deep .banner-content {
+    flex: 1;
+    min-width: 0;
 }
 
 ::deep .banner-actions {
     gap: 0.5rem;
     margin-inline-end: 0.5rem;
+
+    @include gt-sm {
+        margin-block: 0;
+    }
 }

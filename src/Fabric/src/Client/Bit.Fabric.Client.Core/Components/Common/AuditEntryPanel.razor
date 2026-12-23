@@ -11,7 +11,7 @@
             <div class="panel-header">
                 <BitTag Text="@Text.ActionLabel(entry)" IconName="@AuditText.ActionIcon(entry.Action)" Color="AuditText.ActionColor(entry.Action)"
                         Variant="BitVariant.Outline" Size="BitSize.Small" />
-                <BitText Typography="BitTypography.Inherit" Element="h2" Class="app-latin-digits">@Text.KindLabel(entry.ItemType)@MonitoringWords.Dot(Localizer)@Text.ItemTitle(entry)</BitText>
+                <BitText Typography="BitTypography.Inherit" Element="h2">@Text.KindLabel(entry.ItemType)@MonitoringWords.Dot(Localizer)<bdi class="app-latin-digits">@Text.ItemTitle(entry)</bdi></BitText>
             </div>
         }
     </Header>
@@ -27,18 +27,18 @@
                 {
                     <BitPersona Size="BitPersonaSize.Size40" PrimaryText="@Text.WhoName(entry)" SecondaryText="@entry.UserEmail" />
                 }
-                <dl class="facts app-latin-digits">
+                <dl class="facts">
                     <dt>@Localizer[nameof(AppStrings.AuditWhen)]</dt>
                     <dd>@Text.Exact(entry.At)</dd>
                     @if (string.IsNullOrEmpty(entry.Device) is false)
                     {
                         <dt>@Localizer[nameof(AppStrings.AuditDevice)]</dt>
-                        <dd><bdi>@entry.Device</bdi></dd>
+                        <dd class="app-latin-digits"><bdi>@entry.Device</bdi></dd>
                     }
                     @if (string.IsNullOrEmpty(entry.Ip) is false)
                     {
                         <dt>@Localizer[nameof(AppStrings.AuditIpAddress)]</dt>
-                        <dd><bdi dir="ltr">@entry.Ip</bdi></dd>
+                        <dd class="app-latin-digits"><bdi dir="ltr">@entry.Ip</bdi></dd>
                     }
                 </dl>
                 @if (entry.Changes.Count > 0)

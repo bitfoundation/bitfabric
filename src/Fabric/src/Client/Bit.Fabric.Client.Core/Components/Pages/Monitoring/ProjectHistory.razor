@@ -3,7 +3,7 @@
 <div class="history">
     @if (history is null)
     {
-        <BitShimmer Height="12rem" Radius="0.75rem" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheHistory)]" />
+        <BitShimmer Height="12rem" Radius="var(--bit-shp-radius-surface)" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheHistory)]" />
     }
     else
     {
@@ -14,7 +14,7 @@
 
         <section class="panel" aria-labelledby="days-title">
             <div class="panel-head">
-                <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="days-title">@Localizer[nameof(AppStrings.MonitoringLast90Days)]</BitText>
+                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="days-title">@Localizer[nameof(AppStrings.MonitoringLast90Days)]</BitText>
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringBarADayHelp)]</BitText>
             </div>
 
@@ -24,15 +24,14 @@
                     <div @key="key" class="@($"row {(key == AppRow ? "is-app" : null)}")">
                         <BitText Typography="@(key == AppRow ? BitTypography.Subtitle2 : BitTypography.Body2)" Element="span" Class="row-title" title="@title">@title</BitText>
                         @* Time runs left to right in every language, as on any chart. *@
-                        <div class="bars" dir="ltr" role="group" aria-label="@title">
+                        <div class="bars" dir="ltr" role="slider" tabindex="0" aria-label="@title"
+                             aria-valuemin="1" aria-valuemax="@DayCount" aria-valuenow="@(SelectedIndex + 1)" aria-valuetext="@DayLabel(key, title, rowDays[SelectedIndex])"
+                             @onkeydown="OnKeyDown">
                             @foreach (var day in rowDays)
                             {
-                                <button type="button"
-                                        class="@($"bar {ToneClass(day.Tone)} {(selectedDay == day.Date ? "is-selected" : null)}")"
-                                        title="@DayLabel(key, title, day)"
-                                        aria-label="@DayLabel(key, title, day)"
-                                        aria-pressed="@(selectedDay == day.Date ? "true" : "false")"
-                                        @onclick="() => Select(day)"></button>
+                                <span class="@($"bar {ToneClass(day.Tone)} {(selectedDay == day.Date ? "is-selected" : null)}")"
+                                      title="@DayLabel(key, title, day)"
+                                      @onclick="WrapHandled(() => Select(day))"></span>
                             }
                         </div>
                         <BitText Typography="BitTypography.Caption1" Numeric Class="row-uptime">@Percent(uptime)</BitText>
@@ -55,10 +54,21 @@
             var starts = history.Starts.Where(start => start.At >= picked.Start && start.At < picked.End).ToArray();
             var periods = history.Periods.Where(period => period.StartedAt < picked.End && (period.EndedAt ?? DateTimeOffset.UtcNow) > picked.Start && IsAboutTheShownPart(period)).ToArray();
 
-            <section class="panel" aria-labelledby="day-title" aria-live="polite">
-                <div class="panel-head">
-                    <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="day-title">@picked.Date.ToString("D", CultureInfo.CurrentUICulture)</BitText>
-                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringUptimeValue), Percent(rows[0].Days.First(d => d.Date == picked.Date).Uptime)]</BitText>
+            <section @ref="dayPanel" class="panel day" aria-labelledby="day-title" aria-live="polite">
+                <div class="day-head">
+                    <div class="panel-head">
+                        <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="day-title">@LongDate(picked)</BitText>
+                        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringUptimeValue), Percent(rows[0].Days.First(d => d.Date == picked.Date).Uptime)]</BitText>
+                    </div>
+                    @* A finger can land a day or two off on a phone's narrow bars. *@
+                    <div class="day-steps" dir="ltr">
+                        @foreach (var (by, icon) in new[] { (-1, BitIconName.ChevronLeft), (1, BitIconName.ChevronRight) })
+                        {
+                            var other = days.ElementAtOrDefault(SelectedIndex + by);
+                            <BitButton @key="by" IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@icon" Disabled="other is null"
+                                       Title="@(other is null ? null : LongDate(other))" AriaLabel="@LongDate(other ?? picked)" OnClick="() => Step(by)" />
+                        }
+                    </div>
                 </div>
 
                 @if (incidents.Length is 0 && starts.Length is 0 && periods.Length is 0)
@@ -68,14 +78,14 @@
 
                 @if (incidents.Length > 0)
                 {
-                    <BitText Typography="BitTypography.Subtitle2" Element="h4">@Localizer[nameof(AppStrings.MonitoringIncidents)]</BitText>
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.MonitoringIncidents)]</BitText>
                     <ul class="events">
                         @foreach (var incident in incidents)
                         {
                             <li class="@(incident.Impact is ProjectHealth.Down ? "tone-down" : "tone-degraded")">
                                 <span class="dot" aria-hidden="true"></span>
                                 <BitText Typography="BitTypography.Body2" Element="span">
-                                    <strong>@incident.Title</strong>@Dot@LocalTime(incident.StartedAt, "t")–@(incident.EndedAt is { } ended ? LocalTime(ended, "t") : Localizer[nameof(AppStrings.MonitoringNow)])
+                                    <strong><bdi>@incident.Title</bdi></strong>@Dot<span class="stretch"><bdi>@LocalTime(incident.StartedAt, "t")</bdi> – <bdi>@(incident.EndedAt is { } ended ? LocalTime(ended, "t") : Localizer[nameof(AppStrings.MonitoringNow)])</bdi></span>
                                 </BitText>
                             </li>
                         }
@@ -84,14 +94,14 @@
 
                 @if (starts.Length > 0)
                 {
-                    <BitText Typography="BitTypography.Subtitle2" Element="h4">@Localizer[nameof(AppStrings.MonitoringDeploysAndRestarts)]</BitText>
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.MonitoringDeploysAndRestarts)]</BitText>
                     <ul class="events">
                         @foreach (var start in starts)
                         {
                             <li class="tone-maintenance">
                                 <span class="dot" aria-hidden="true"></span>
                                 <BitText Typography="BitTypography.Body2" Element="span">
-                                    @LocalTime(start.At, "t")@Dot@(start.IsDeploy ? Localizer[nameof(AppStrings.MonitoringDeployed)] : Localizer[nameof(AppStrings.MonitoringRestarted)]) <span class="ltr app-latin-digits">@start.ApplicationVersion</span>
+                                    <bdi>@LocalTime(start.At, "t")</bdi>@Dot@(start.IsDeploy ? Localizer[nameof(AppStrings.MonitoringDeployed)] : Localizer[nameof(AppStrings.MonitoringRestarted)]) <span class="ltr app-latin-digits">@start.ApplicationVersion</span>
                                 </BitText>
                             </li>
                         }
@@ -100,17 +110,17 @@
 
                 @if (periods.Length > 0)
                 {
-                    <BitText Typography="BitTypography.Subtitle2" Element="h4">@Localizer[nameof(AppStrings.MonitoringPartsThatDidNotWork)]</BitText>
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.MonitoringPartsThatDidNotWork)]</BitText>
                     <ul class="events">
                         @foreach (var period in periods)
                         {
                             <li class="@(period.Status is HealthCheckStatus.Unhealthy ? "tone-down" : "tone-degraded")">
                                 <span class="dot" aria-hidden="true"></span>
                                 <BitText Typography="BitTypography.Body2" Element="span">
-                                    <strong>@(period.Title ?? period.CheckKey)</strong>@Dot@LocalTime(period.StartedAt, "t")–@(period.EndedAt is { } ended ? LocalTime(ended, "t") : Localizer[nameof(AppStrings.MonitoringNow)])
+                                    <strong><bdi>@(period.Title ?? period.CheckKey)</bdi></strong>@Dot<span class="stretch"><bdi>@LocalTime(period.StartedAt, "t")</bdi> – <bdi>@(period.EndedAt is { } ended ? LocalTime(ended, "t") : Localizer[nameof(AppStrings.MonitoringNow)])</bdi></span>
                                     @if (string.IsNullOrWhiteSpace(period.Description) is false)
                                     {
-                                        <text>@Dot@period.Description</text>
+                                        <text>@Dot<bdi>@period.Description</bdi></text>
                                     }
                                 </BitText>
                             </li>

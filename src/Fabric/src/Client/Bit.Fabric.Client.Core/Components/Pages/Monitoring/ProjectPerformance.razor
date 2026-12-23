@@ -8,20 +8,26 @@
 <section class="panel" aria-labelledby="performance-title">
     <div class="panel-head">
         <div class="panel-text">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="performance-title">@Localizer[nameof(AppStrings.MonitoringEveryPartEveryMinute)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="performance-title">@Localizer[nameof(AppStrings.MonitoringEveryPartEveryMinute)]</BitText>
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringTimelineHelp)]</BitText>
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringHomePagePastCache)]</BitText>
         </div>
         <div class="zoom" role="group" aria-label="@Localizer[nameof(AppStrings.MonitoringHowMuchToShow)]">
-            @foreach (var (days, label) in Ranges())
-            {
-                <BitButton Size="BitSize.Small" Variant="@(shownDays == days ? BitVariant.Fill : BitVariant.Outline)" OnClick="WrapHandled(() => Show(days))">@label</BitButton>
-            }
-            <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.ZoomOut" OnClick="WrapHandled(ZoomOut)" AriaLabel="@Localizer[nameof(AppStrings.MonitoringZoomOut)]" />
-            <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.ZoomIn" OnClick="WrapHandled(ZoomIn)" AriaLabel="@Localizer[nameof(AppStrings.MonitoringZoomIn)]" />
-            <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.EventDate" OnClick="WrapHandled(GoToNow)">@Localizer[nameof(AppStrings.AppHomeNow)]</BitButton>
+            <div>
+                @foreach (var (days, label) in Ranges())
+                {
+                    <BitButton Size="BitSize.Small" Variant="@(shownDays == days ? BitVariant.Fill : BitVariant.Outline)" OnClick="WrapHandled(() => Show(days))">@label</BitButton>
+                }
+            </div>
+            <div>
+                <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.ZoomOut" OnClick="WrapHandled(ZoomOut)" AriaLabel="@Localizer[nameof(AppStrings.MonitoringZoomOut)]" />
+                <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.ZoomIn" OnClick="WrapHandled(ZoomIn)" AriaLabel="@Localizer[nameof(AppStrings.MonitoringZoomIn)]" />
+                <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.EventDate" OnClick="WrapHandled(GoToNow)">@Localizer[nameof(AppStrings.AppHomeNow)]</BitButton>
+            </div>
         </div>
     </div>
+
+    <BitMediaQuery ScreenQuery="BitScreenQuery.LtMd" OnChange="(bool narrow) => options = OptionsFor(narrow)" NoWrapper />
 
     @* Time runs left to right in every language, as on any chart. *@
     <div class="timeline-box" dir="ltr" style="@($"height:{TimelineHeight}px")">

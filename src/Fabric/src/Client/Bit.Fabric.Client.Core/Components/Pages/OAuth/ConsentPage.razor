@@ -20,7 +20,7 @@
             }
             else if (error is not null)
             {
-                <BitIcon IconName="@BitIconName.BlockedSite" Size="BitSize.Large" Color="BitColor.Error" />
+                <BitIcon IconName="@BitIconName.BlockedSite" Size="BitSize.Large" Color="BitColor.Error" Style="width:auto" />
 
                 <BitText Typography="BitTypography.H5" Align="BitTextAlign.Center">
                     @Localizer[nameof(AppStrings.OAuthConsentRequestCannotBeAuthorized)]
@@ -34,13 +34,13 @@
                     @Localizer[nameof(AppStrings.OAuthConsentNothingShared)]
                 </BitText>
 
-                <BitLink Href="@PageUrls.Home">@Localizer[nameof(AppStrings.GoToHomePage)]</BitLink>
+                <BitLink Href="@PageUrls.Home" Style="width:auto">@Localizer[nameof(AppStrings.GoToHomePage)]</BitLink>
             }
             else if (twoFactorRequired)
             {
                 @* Not the generic error above: this one has a way out, and the user takes it from here, then comes back to
                    this same request - the client is still waiting on it. *@
-                <BitIcon IconName="@BitIconName.Lock" Size="BitSize.Large" Color="BitColor.Warning" />
+                <BitIcon IconName="@BitIconName.Lock" Size="BitSize.Large" Color="BitColor.Warning" Style="width:auto" />
 
                 <BitText Typography="BitTypography.H5" Align="BitTextAlign.Center">
                     @Localizer[nameof(AppStrings.OAuthConsentTwoFactorRequiredTitle)]
@@ -58,7 +58,7 @@
             {
                 @* Hybrid only: the result went to another app, so this page cannot navigate away and would otherwise
                    still be showing the buttons the user just pressed. *@
-                <BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Large" Color="BitColor.Success" />
+                <BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Large" Color="BitColor.Success" Style="width:auto" />
 
                 <BitText Typography="BitTypography.H5" Align="BitTextAlign.Center">
                     @Localizer[nameof(AppStrings.OAuthConsentLeftForApp)]
@@ -79,31 +79,31 @@
                 </BitText>
 
                 <BitStack FillContent Gap="0.75rem" Class="consent-facts">
-                    <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
+                    <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Baseline" Gap="0 1rem">
                         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.OAuthConsentApplication)]</BitText>
-                        <BitText Typography="BitTypography.Subtitle2">@consent.ClientOrigin</BitText>
+                        <BitText Typography="BitTypography.Subtitle2" Class="consent-fact"><bdi dir="ltr"><BreakableAddress Value="@consent.ClientOrigin" /></bdi></BitText>
                     </BitStack>
 
-                    <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
+                    <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Baseline" Gap="0 1rem">
                         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.OAuthConsentCanAccess)]</BitText>
-                        <BitText Typography="BitTypography.Subtitle2">@consent.Resource</BitText>
+                        <BitText Typography="BitTypography.Subtitle2" Class="consent-fact"><bdi dir="ltr"><BreakableAddress Value="@consent.Resource" /></bdi></BitText>
                     </BitStack>
 
-                    <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
+                    <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Baseline" Gap="0 1rem">
                         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.OAuthConsentSendsYouBackTo)]</BitText>
-                        <BitText Typography="BitTypography.Subtitle2">@consent.RedirectUri</BitText>
+                        <BitText Typography="BitTypography.Subtitle2" Class="consent-fact"><bdi dir="ltr"><BreakableAddress Value="@consent.RedirectUri" /></bdi></BitText>
                     </BitStack>
 
-                    <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
+                    <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Baseline" Gap="0 1rem">
                         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.AccountTitle)]</BitText>
-                        <BitText Typography="BitTypography.Subtitle2" Class="app-latin-digits">@consent.UserName</BitText>
+                        <BitText Typography="BitTypography.Subtitle2" Class="consent-fact app-latin-digits">@consent.UserName</BitText>
                     </BitStack>
 
                     @if (string.IsNullOrEmpty(consent.TenantName) is false)
                     {
-                        <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
+                        <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Baseline" Gap="0 1rem">
                             <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.OAuthConsentWorkspace)]</BitText>
-                            <BitText Typography="BitTypography.Subtitle2">@consent.TenantName</BitText>
+                            <BitText Typography="BitTypography.Subtitle2" Class="consent-fact">@consent.TenantName</BitText>
                         </BitStack>
                     }
                 </BitStack>

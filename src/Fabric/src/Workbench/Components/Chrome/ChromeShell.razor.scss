@@ -43,6 +43,9 @@ main {
 }
 
 .page-title {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
     padding: 1rem 1rem 0;
 
     @include gt-sm {
@@ -62,6 +65,10 @@ main {
     max-width: $bit-env-width-available;
     background-color: $bit-color-background-primary;
     border-top: 1px solid $bit-color-border-tertiary;
+    // An item's icon and text fit the bar's height, under its hairline.
+    --bit-NavBar-icon-size: 1.25rem;
+    --bit-NavBar-text-size: 0.75rem;
+    --bit-NavBar-item-padding: 0.25rem;
 
     // The bottom bar is for phone widths only.
     @include gt-sm {
@@ -74,7 +81,7 @@ main {
     .nav-bar {
         animation: leave linear both;
         animation-timeline: --app-scroll;
-        animation-range: 0 10rem;
+        animation-range: var(--app-bottom-bar-range);
     }
 }
 

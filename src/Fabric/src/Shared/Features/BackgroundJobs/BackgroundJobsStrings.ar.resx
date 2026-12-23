@@ -130,9 +130,6 @@
   <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
     <value>تحديث تلقائي</value>
   </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>تعذّرت قراءة المهام الخلفية</value>
-  </data>
   <data name="BackgroundJobsByState" xml:space="preserve">
     <value>المهام حسب الحالة</value>
   </data>

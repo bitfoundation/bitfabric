@@ -33,7 +33,7 @@
                     @foreach (var environment in parent.Monitorings)
                     {
                         <BitTag @key="environment.Id" Size="BitSize.Small" Shape="BitShape.Pill" Variant="@(environment.Id == Project.Id ? BitVariant.Outline : BitVariant.Text)"
-                                Href="@PageUrls.ProjectEnvironment(environment.ProjectId, environment.Id)">
+                                Href="@PageUrls.ProjectEnvironment(environment.ProjectId, environment.Id)" Class="environment">
                             <ProjectEnvironmentLabel Environment="environment" />
                         </BitTag>
                     }
@@ -90,7 +90,7 @@
                 }
             </a>
             <div class="history-legend">
-                <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringCard30Days)]</BitText>
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringCard30Days)]</BitText>
                 <BitText Typography="BitTypography.Caption1" Weight="BitFontWeight.Semibold">@Localizer[nameof(AppStrings.MonitoringUptimeValue), Project.Uptime30Days is { } uptime ? FormatPercent(uptime) : "—"]</BitText>
             </div>
         </div>
@@ -115,10 +115,7 @@
         </div>
     </dl>
 
-    @if (Project.ResponseLast24Hours.Any(ms => ms > 0))
-    {
-        <MonitoringSparkline Values="Project.ResponseLast24Hours" AriaLabel="@Localizer[nameof(AppStrings.MonitoringResponseTimeLast24Hours)]" />
-    }
+    <MonitoringSparkline Values="Project.ResponseLast24Hours" AriaLabel="@Localizer[nameof(AppStrings.MonitoringResponseTimeLast24Hours)]" />
 
     @if (Project.Scans.Length > 0)
     {
@@ -133,7 +130,7 @@
                     <a class="@($"scan {ScanTone(scan)}")" title="@ScanTitle(scan)" href="@ScansHref">
                         <BitIcon IconName="@ProjectScanWords.KindIcon(scan.Kind)" Size="BitSize.Small" Class="scan-icon" />
                         <span class="scan-name">@ProjectScanWords.KindName(Localizer, scan.Kind)</span>
-                        <span class="scan-value">@ScanValue(scan)</span>
+                        <bdi class="scan-value">@ScanValue(scan)</bdi>
                     </a>
                 </li>
             }
@@ -142,7 +139,7 @@
                 var toFix = otherScans.Count(scan => scan.Verdict is ProjectScanVerdict.NeedsWork or ProjectScanVerdict.Poor);
                 <li>
                     <a class="@($"scan more {(toFix > 0 ? "tone-degraded" : "tone-nodata")}")" href="@ScansHref"
-                       title="@string.Join(" · ", otherScans.Select(scan => $"{ProjectScanWords.KindName(Localizer, scan.Kind)}: {ScanValue(scan)}"))">
+                       title="@string.Join(MonitoringWords.Dot(Localizer), otherScans.Select(scan => $"{ProjectScanWords.KindName(Localizer, scan.Kind)}: {ScanValue(scan)}"))">
                         <span class="scan-value">@(toFix > 0 ? Localizer[nameof(AppStrings.MonitoringScanMoreToFix), otherScans.Length, toFix] : Localizer[nameof(AppStrings.MonitoringScanMore), otherScans.Length])</span>
                     </a>
                 </li>
@@ -154,13 +151,13 @@
         <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
             @(Project.LastCheckedAt is { } checkedAt ? Localizer[nameof(AppStrings.MonitoringCheckedAt), TimeZoneService.ToLocalTime(checkedAt).ToString("g", CultureInfo.CurrentUICulture)] : Localizer[nameof(AppStrings.MonitoringNotCheckedYet)])
         </BitText>
-        @if (Project.HasCacheWarning)
-        {
-            <BitText Typography="BitTypography.Caption1" Class="cache-warning">@Localizer[nameof(AppStrings.MonitoringCacheIgnoresQueryString)]</BitText>
-        }
         @if (Project.Scans.Length > 0 && Project.Scans.All(scan => scan.FinishedAt is null && scan.IsRunning is false))
         {
             <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Play" AutoLoading Class="run-scans" OnClick="WrapHandled(RunScans)">@Localizer[nameof(AppStrings.MonitoringScanRunScans)]</BitButton>
+        }
+        @if (Project.HasCacheWarning)
+        {
+            <BitText Typography="BitTypography.Caption1" Class="cache-warning">@Localizer[nameof(AppStrings.MonitoringCacheIgnoresQueryString)]</BitText>
         }
     </footer>
 </article>

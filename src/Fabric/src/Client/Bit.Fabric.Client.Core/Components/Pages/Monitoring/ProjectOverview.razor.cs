@@ -53,6 +53,7 @@ public partial class ProjectOverview
         await base.OnParamsSetAsync();
 
         var shown = Stats().Where(stat => Count(stat.Filter) > 0).ToArray();
+        string[] colors = [.. shown.Select(stat => $"var({ToneCssVar(stat.Tone)})")];
 
         ringChart.Data = new()
         {
@@ -62,8 +63,10 @@ public partial class ProjectOverview
                 new()
                 {
                     Data = [.. shown.Select(stat => (double?)Count(stat.Filter))],
-                    BackgroundColors = [.. shown.Select(stat => $"var({ToneCssVar(stat.Tone)})")],
-                    BorderWidth = 0,
+                    BackgroundColors = [.. colors],
+                    // A full circle's border closes the hairline the chart leaves where it starts and ends.
+                    BorderColors = [.. colors],
+                    BorderWidth = shown.Length > 1 ? 0 : 1,
                     SpacingArc = shown.Length > 1 ? 3 : 0
                 }
             ]
@@ -169,7 +172,7 @@ public partial class ProjectOverview
     private static double? TimeoutUsage(ProjectCheckDto check)
         => check.TimeoutMs is > 0 and var timeout ? Math.Min(100, 100.0 * check.DurationMs / timeout) : null;
 
-    private string LocalTime(DateTimeOffset at, string format) => TimeZoneService.ToLocalTime(at).ToString(format, CultureInfo.CurrentUICulture);
+    private string LocalTime(DateTimeOffset at, string format) => ProjectText.Time(TimeZoneService.ToLocalTime(at), format);
 
     private string Ago(DateTimeOffset at)
     {

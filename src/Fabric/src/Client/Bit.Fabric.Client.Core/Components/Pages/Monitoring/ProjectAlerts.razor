@@ -3,15 +3,13 @@
 <div class="alerts">
     @if (alertSettings is null)
     {
-        <BitShimmer Height="10rem" Radius="0.75rem" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheAlerts)]" />
+        <BitShimmer Height="10rem" Radius="var(--bit-shp-radius-surface)" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheAlerts)]" />
     }
     else
     {
         <section class="panel" aria-labelledby="steps-title">
-            <div class="panel-head">
-                <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="steps-title">@Localizer[nameof(AppStrings.MonitoringWhoHearsAboutAnIncident)]</BitText>
-                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAlertStepsHelp)]</BitText>
-            </div>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="steps-title">@Localizer[nameof(AppStrings.MonitoringWhoHearsAboutAnIncident)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAlertStepsHelp)]</BitText>
 
             @if (routes.Count is 0)
             {
@@ -25,7 +23,7 @@
                         <div class="step-when">
                             @if (step.Key is 0)
                             {
-                                <BitText Typography="BitTypography.Subtitle2" Element="span">@Localizer[nameof(AppStrings.MonitoringAtOnce)]</BitText>
+                                <BitText Typography="BitTypography.Subtitle2" Element="span" Class="at-once">@Localizer[nameof(AppStrings.MonitoringAtOnce)]</BitText>
                             }
                             else
                             {
@@ -41,14 +39,14 @@
                                     <BitIcon IconName="@ChannelIcon(route.Channel)" Color="BitColor.Primary" />
                                     <span class="route-text">
                                         <BitText Typography="BitTypography.Body2" Element="span">
-                                            @ChannelText(route.Channel)
+                                            <bdi>@ChannelText(route.Channel)</bdi>@Dot
                                             @if (route.Channel is ProjectAlertChannel.Webhook)
                                             {
-                                                <text> · @FormatText(route.WebhookFormat) · </text><span class="ltr app-latin-digits">@Host(route.Address)</span>
+                                                <bdi>@FormatText(route.WebhookFormat)</bdi>@Dot<span class="ltr app-latin-digits">@Host(route.Address)</span>
                                             }
                                             else
                                             {
-                                                <text> · </text><span class="app-latin-digits">@(route.UserName ?? MemberOf(route.UserId)?.Name)</span>
+                                                <bdi class="app-latin-digits">@(route.UserName ?? MemberOf(route.UserId)?.Name)</bdi>
                                             }
                                         </BitText>
                                         @if (Problem(route) is { } problem)
@@ -67,9 +65,9 @@
         </section>
 
         <section class="panel" aria-labelledby="add-title">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="add-title">@Localizer[nameof(AppStrings.MonitoringAddSomeone)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="add-title">@Localizer[nameof(AppStrings.MonitoringAddSomeone)]</BitText>
             <div class="add-form">
-                <BitDropdown TItem="BitDropdownItem<ProjectAlertChannel>" TValue="ProjectAlertChannel" @bind-Value="newChannel" Label="@Localizer[nameof(AppStrings.MonitoringHow)]" FitWidth
+                <BitDropdown TItem="BitDropdownItem<ProjectAlertChannel>" TValue="ProjectAlertChannel" @bind-Value="newChannel" Label="@Localizer[nameof(AppStrings.MonitoringHow)]" FitWidth Styles="ProjectStyles.FitDropdown"
                              Items="@([new() { Text = ChannelText(ProjectAlertChannel.Push), Value = ProjectAlertChannel.Push },
                                        new() { Text = ChannelText(ProjectAlertChannel.Email), Value = ProjectAlertChannel.Email },
                                        new() { Text = ChannelText(ProjectAlertChannel.Sms), Value = ProjectAlertChannel.Sms },
@@ -77,17 +75,17 @@
 
                 @if (newChannel is ProjectAlertChannel.Webhook)
                 {
-                    <BitDropdown TItem="BitDropdownItem<ProjectWebhookFormat>" TValue="ProjectWebhookFormat" @bind-Value="newFormat" Label="@Localizer[nameof(AppStrings.MonitoringTo)]" FitWidth
+                    <BitDropdown TItem="BitDropdownItem<ProjectWebhookFormat>" TValue="ProjectWebhookFormat" @bind-Value="newFormat" Label="@Localizer[nameof(AppStrings.MonitoringTo)]" FitWidth Styles="ProjectStyles.FitDropdown"
                                  Items="@([.. Enum.GetValues<ProjectWebhookFormat>().Select(format => new BitDropdownItem<ProjectWebhookFormat> { Text = FormatText(format), Value = format })])" />
-                    <BitTextField @bind-Value="newAddress" Immediate Label="@Localizer[nameof(AppStrings.MonitoringWebhookAddress)]" Placeholder="https://hooks.slack.com/services/…" Dir="BitDir.Ltr" Class="address" />
+                    <BitTextField @bind-Value="newAddress" Immediate Label="@Localizer[nameof(AppStrings.MonitoringWebhookAddress)]" Placeholder="https://hooks.slack.com/services/…" Styles="ProjectStyles.LeftToRight" Class="address" />
                 }
                 else
                 {
-                    <BitDropdown TItem="BitDropdownItem<Guid?>" TValue="Guid?" @bind-Value="newUserId" Label="@Localizer[nameof(AppStrings.MonitoringWho)]" FitWidth
+                    <BitDropdown TItem="BitDropdownItem<Guid?>" TValue="Guid?" @bind-Value="newUserId" Label="@Localizer[nameof(AppStrings.MonitoringWho)]" FitWidth Styles="ProjectStyles.FitDropdown"
                                  Items="@([.. alertSettings.Members.Select(member => new BitDropdownItem<Guid?> { Text = member.Name ?? "", Value = member.UserId })])" />
                 }
 
-                <BitDropdown TItem="BitDropdownItem<int>" TValue="int" @bind-Value="newStep" Label="@Localizer[nameof(AppStrings.MonitoringWhen)]" FitWidth
+                <BitDropdown TItem="BitDropdownItem<int>" TValue="int" @bind-Value="newStep" Label="@Localizer[nameof(AppStrings.MonitoringWhen)]" FitWidth Styles="ProjectStyles.FitDropdown"
                              Items="@([.. Enumerable.Range(0, NextStep + 1).Select(step => new BitDropdownItem<int> { Text = step is 0 ? Localizer[nameof(AppStrings.MonitoringAtOnce)] : step == NextStep ? Localizer[nameof(AppStrings.MonitoringANewLaterStep)] : Localizer[nameof(AppStrings.MonitoringWithStep), step + 1], Value = step })])" />
 
                 @if (newStep > 0 && newStep == NextStep)
@@ -116,7 +114,7 @@
                     <li>
                         <BitIcon IconName="@(result.Succeeded ? BitIconName.CompletedSolid : BitIconName.StatusErrorFull)" Color="@(result.Succeeded ? BitColor.Success : BitColor.Error)" Size="BitSize.Small" />
                         <BitText Typography="BitTypography.Body2" Element="span">
-                            @ChannelText(result.Channel) · <span class="ltr app-latin-digits">@result.Target</span> · @(result.Succeeded ? Localizer[nameof(AppStrings.MonitoringSent)] : ProblemText(Localizer, result))
+                            <bdi>@ChannelText(result.Channel)</bdi>@Dot<span class="ltr app-latin-digits">@result.Target</span>@Dot@ProjectText.WithCode(result.Succeeded ? Localizer[nameof(AppStrings.MonitoringSent)] : ProblemText(Localizer, result))
                         </BitText>
                     </li>
                 }

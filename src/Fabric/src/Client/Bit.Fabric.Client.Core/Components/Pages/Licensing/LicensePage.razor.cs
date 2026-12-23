@@ -48,6 +48,7 @@ public partial class LicensePage
     public string? Options { get; set; }
 
     private bool isLoading = true;
+    private bool loadFailed;
     private bool redirectToSignIn;
     private bool isIssuing;
     private string? missing;
@@ -92,20 +93,31 @@ public partial class LicensePage
 
         if (missing is null && redirectToSignIn is false)
         {
-            try
-            {
-                // The first team the account joined is picked; with one there is nothing to ask.
-                teams = await licenseController.GetTeams(CurrentCancellationToken);
-                selectedTeamId = teams.FirstOrDefault()?.Id.ToString();
-            }
-            finally
-            {
-                isLoading = false;
-            }
+            await Load();
         }
         else
         {
             isLoading = redirectToSignIn;
+        }
+    }
+
+    private async Task Load()
+    {
+        try
+        {
+            // The first team the account joined is picked; with one there is nothing to ask.
+            teams = await licenseController.GetTeams(CurrentCancellationToken);
+            selectedTeamId = teams.FirstOrDefault()?.Id.ToString();
+            loadFailed = false;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
+        finally
+        {
+            isLoading = false;
         }
     }
 

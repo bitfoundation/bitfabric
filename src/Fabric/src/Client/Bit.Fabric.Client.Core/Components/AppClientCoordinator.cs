@@ -339,7 +339,7 @@ public partial class AppClientCoordinator : AppComponentBase
             }
             else
             {
-                SnackBarService.Show("Bit.Fabric", message);
+                SnackBarService.Show("bit Fabric", message);
 
                 return data is null;  // Snack bar service does not support payload data. It would be a good idea to return false to the server so server knows that the message was not shown properly.
             }

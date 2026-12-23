@@ -18,6 +18,9 @@ public partial class ProjectIncidents
     [AutoInject] private IProjectIncidentsController incidentsController = default!;
     [AutoInject] private Clipboard clipboard = default!;
 
+    /// <summary>The updates take the whole width, each with its time beside its phase rather than across the line from it.</summary>
+    private static readonly BitTimelineClassStyles timelineClasses = new() { PrimaryContent = "update-side", SecondaryContent = "update-main" };
+
     private ProjectIncidentDto[]? incidents;
     private Guid? openId;
     private Guid? copiedId;
@@ -120,7 +123,7 @@ public partial class ProjectIncidents
         _ => Localizer[nameof(AppStrings.MonitoringWebhook)]
     };
 
-    private string LocalTime(DateTimeOffset at, string format) => TimeZoneService.ToLocalTime(at).ToString(format, CultureInfo.CurrentUICulture);
+    private string LocalTime(DateTimeOffset at, string format) => ProjectText.Time(TimeZoneService.ToLocalTime(at), format);
 
     private string Duration(TimeSpan duration) => MonitoringWords.Duration(Localizer, duration);
 

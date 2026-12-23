@@ -8,10 +8,14 @@
 <div class="projects-page">
     @if (isLoading)
     {
+        @* As tall as the tabs, the toolbar and the filters, so the cards don't move once they are read. *@
+        <BitShimmer Width="12rem" Height="2.75rem" />
+        <BitShimmer Width="14rem" Height="2rem" />
+        <BitShimmer Width="14rem" Height="2rem" />
         <div class="grid" aria-busy="true">
-            @for (var i = 0; i < 3; i++)
+            @for (var i = 0; i < 4; i++)
             {
-                <BitShimmer Height="14rem" Radius="0.75rem" Label="@(i is 0 ? Localizer[nameof(AppStrings.MonitoringLoadingYourProjects)].Value : null)" />
+                <BitShimmer Height="26rem" Radius="var(--bit-shp-radius-surface)" Label="@(i is 0 ? Localizer[nameof(AppStrings.MonitoringLoadingYourProjects)].Value : null)" />
             }
         </div>
     }
@@ -27,6 +31,10 @@
                            OnClick="WrapHandled(CreateTeam)">@Localizer[nameof(AppStrings.MonitoringCreateTheTeam)]</BitButton>
             </div>
         </section>
+    }
+    else if (loadFailed)
+    {
+        <LoadFailedMessage OnRetry="WrapHandled(Load)" />
     }
     else if (projects.Count is 0)
     {
@@ -47,7 +55,7 @@
         var visible = Visible().ToArray();
 
         @* The tabs' headers only; the page draws the open one below, in the address so it can be shared. *@
-        <BitPivot HeaderOnly SelectedKey="@SelectedTab" SelectedKeyChanged="@((string? key) => OpenTab(key))" Class="tabs">
+        <BitPivot HeaderOnly SelectedKey="@SelectedTab" SelectedKeyChanged="@((string? key) => OpenTab(key))" Class="tabs" Styles="ProjectStyles.Tabs">
             <BitPivotItem Key="@ProjectsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringProjects)]" IconName="@BitIconName.Health" />
             <BitPivotItem Key="@LicensesTab" HeaderText="@Localizer[nameof(AppStrings.Licenses)]" IconName="@BitIconName.Certificate" />
         </BitPivot>
@@ -87,11 +95,9 @@
                 }
                 @if (visible.Length is 0)
                 {
-                    <BitStack HorizontalAlign="BitAlignment.Center" Gap="0.5rem" Padding="3rem 1rem">
-                        <BitIcon IconName="@BitIconName.Search" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
-                        <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.MonitoringNoProjectMatches)]</BitText>
-                        <BitButton Variant="BitVariant.Text" OnClick="ShowAll">@Localizer[nameof(AppStrings.MonitoringShowAllProjects)]</BitButton>
-                    </BitStack>
+                    <BitEmptyState IconName="@BitIconName.SearchIssue" Title="@Localizer[nameof(AppStrings.MonitoringNoProjectMatches)]">
+                        <BitButton Variant="BitVariant.Outline" OnClick="ShowAll">@Localizer[nameof(AppStrings.MonitoringShowAllProjects)]</BitButton>
+                    </BitEmptyState>
                 }
                 else
                 {

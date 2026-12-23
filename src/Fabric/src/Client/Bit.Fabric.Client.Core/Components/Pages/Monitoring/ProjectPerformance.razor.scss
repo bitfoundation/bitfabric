@@ -3,10 +3,7 @@
 @include tones;
 
 .panel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-top: 0.75rem;
+    @include panel;
 }
 
 .panel-head {
@@ -24,7 +21,8 @@
     max-width: 42rem;
 }
 
-.zoom {
+.zoom,
+.zoom > div {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -54,14 +52,15 @@
 
     .hint {
         margin-inline-start: auto;
+
+        @include lt-sm {
+            margin-inline-start: 0;
+        }
     }
 }
 
 .swatch {
-    width: 0.875rem;
-    height: 0.5rem;
-    border-radius: 2px;
-    background-color: var(--tone);
+    @include swatch;
 
     // A deploy or restart is a moment, so its swatch is a tick rather than a bar.
     &.is-deploy,

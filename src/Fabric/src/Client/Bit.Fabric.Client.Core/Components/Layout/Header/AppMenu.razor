@@ -4,6 +4,7 @@
 
 <section>
     <BitDropMenu Transparent @bind-IsOpen="isOpen" Responsive LazyRender
+                 Alignment="BitPlacement.End"
                  Width="20rem"
                  MaxWidth="calc(100vw - 1rem)"
                  OnDismiss="OnDropMenuDismiss"
@@ -11,15 +12,14 @@
                  AriaLabel="@AccountMenuLabel"
                  Classes="@(new() { Callout = "app-menu-callout", Overlay = "app-menu-overlay" })">
         <Template>
-            <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.SecondaryForeground" Class="menu-chevron" />
             <AuthorizeView>
                 <Authorized>
                     @* The team the user is signed into, under their name *@
                     <span class="menu-names">
-                        <BitText Class="menu-displayname app-latin-digits">@CurrentUser?.DisplayName</BitText>
+                        <BitText Typography="BitTypography.Subtitle2" Class="menu-displayname app-latin-digits">@CurrentUser?.DisplayName</BitText>
                         @if (CurrentTenant is not null)
                         {
-                            <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Class="current-tenant app-latin-digits">@CurrentTenantName</BitText>
+                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="current-tenant app-latin-digits">@CurrentTenantName</BitText>
                         }
                     </span>
                     <BitPersona Class="persona"
@@ -41,6 +41,7 @@
                     </BitPersona>
                 </NotAuthorized>
             </AuthorizeView>
+            <BitIcon IconName="@BitIconName.ChevronDown" Color="BitColor.SecondaryForeground" Class="menu-chevron" />
         </Template>
         <Body>
             <BitCard FullSize Class="app-menu-card">
@@ -128,7 +129,9 @@
                                                NoBorder
                                                Background="BitColorKind.Transparent"
                                                Class="time-zone-picker"
-                                               Styles="@(new() { Field = "min-height:var(--bit-TimeZonePicker-min-height)" })"
+                                               Classes="@(new() { Caret = "time-zone-caret" })"
+                                               Label="@Localizer[nameof(AppStrings.TimeZone)]"
+                                               Styles="@(new() { Field = "min-height:var(--bit-TimeZonePicker-min-height);box-shadow:none", Label = "display:none" })"
                                                Value="@TimeZoneService.CurrentTimeZone.Id"
                                                ValueChanged="WrapHandled((string? timeZoneId) => OnTimeZoneChanged(timeZoneId))"
                                                Title="@Localizer[nameof(AppStrings.TimeZone)]"
@@ -184,7 +187,6 @@
 
                             <BitActionButton FullWidth
                                              Class="sign-out"
-                                             Color="BitColor.Error"
                                              IconName="@BitIconName.SignOut"
                                              OnClick="() => { isSignOutConfirmRendered = isSignOutConfirmOpen = true; CloseMenu(); }">
                                 @Localizer[nameof(AppStrings.SignOut)]
@@ -193,7 +195,7 @@
 
                         @* The app's version, which updates the app when clicked *@
                         <BitActionButton FullWidth Class="app-version" OnClick="WrapHandled(UpdateApp)" Title="@Localizer[nameof(AppStrings.AppVersion)]">
-                            <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary">
+                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
                                 @Localizer[nameof(AppStrings.AppVersion)] <span class="app-latin-digits">@TelemetryContext.AppVersion</span>
                             </BitText>
                         </BitActionButton>
@@ -210,12 +212,12 @@
 
                         <BitSeparator />
 
-                        <BitChoiceGroup Items="cultures" NoCircle FullWidth StretchItemLabel
+                        <BitChoiceGroup Items="cultures" NoCircle FullWidth StretchItemLabel Class="menu-choices"
                                         AriaLabel="@Localizer[nameof(AppStrings.SelectLanguage)]"
                                         DefaultValue="@CultureInfo.CurrentUICulture.Name"
                                         OnChange="WrapHandled((string? c) => OnCultureChanged(c))">
                             <ItemTemplate Context="item">
-                                <BitStack Horizontal VerticalAlign="BitAlignment.Center">
+                                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.625rem">
                                     <BitFlag Iso2="@CultureInfoManager.FindRegionIso2(item.Value)" />
                                     <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
                                         @item.Text
@@ -239,12 +241,12 @@
                         {
                             <BitSeparator />
 
-                            <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel
+                            <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel Class="menu-choices"
                                             AriaLabel="@Localizer[nameof(AppStrings.SwitchTenant)]"
                                             DefaultValue="@currentTenantId"
                                             OnChange="WrapHandled((string? t) => OnTenantChanged(t))">
                                 <ItemTemplate Context="item">
-                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center">
+                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.625rem">
                                         <BitIcon Size="BitSize.Small"
                                                  IconName="@(IsPendingInvitation(item.Value) ? BitIconName.Mail : BitIconName.Org)"
                                                  Color="@(IsPendingInvitation(item.Value) ? BitColor.Warning : BitColor.Info)" />

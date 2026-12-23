@@ -19,11 +19,25 @@ public partial class ProjectSwitcher
     private bool isOpen;
     private string? search;
     private List<ProjectDto>? projects;
+    private bool showCurrent;
+    private readonly Dictionary<Guid, ElementReference> rows = [];
 
     private async Task Load()
     {
         projects ??= [.. (await projectsController.GetProjects(TimeZoneService.CurrentTimeZone.Id, CurrentCancellationToken))
             .OrderBy(project => project.Name, StringComparer.CurrentCultureIgnoreCase)];
+        showCurrent = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (showCurrent && isOpen && rows.TryGetValue(Current.Id, out var row))
+        {
+            showCurrent = false;
+            await row.ScrollIntoView(new ScrollIntoViewOptions { Block = ScrollLogicalPosition.Nearest });
+        }
     }
 
     /// <summary>By the project's name, or by one of its environments' names or addresses.</summary>

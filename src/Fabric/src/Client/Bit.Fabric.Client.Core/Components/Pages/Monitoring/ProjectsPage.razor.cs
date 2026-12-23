@@ -13,6 +13,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 public partial class ProjectsPage
 {
     private bool isLoading = true;
+    private bool loadFailed;
     private bool hasTeam;
     private bool isCreatingTeam;
     private string? teamName;
@@ -72,11 +73,22 @@ public partial class ProjectsPage
             return;
         }
 
+        await Load();
+    }
+
+    private async Task Load()
+    {
         try
         {
             // The cards' days run from the viewer's midnights (bitfabric-internal/specs/monitoring.md, Times follow the
             // viewer's time zone).
             projects = await projectsController.GetProjects(TimeZoneService.CurrentTimeZone.Id, CurrentCancellationToken);
+            loadFailed = false;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
         finally
         {

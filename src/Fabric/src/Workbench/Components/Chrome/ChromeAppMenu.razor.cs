@@ -27,9 +27,9 @@ public partial class ChromeAppMenu
         ? AppLocalizer[nameof(AppStrings.SwitchToLightThemeTitle)]
         : AppLocalizer[nameof(AppStrings.SwitchToDarkThemeTitle)];
 
-    /// <summary>The menu button's accessible name: the signed-in user's name, or the account menu's title.</summary>
+    /// <summary>The menu button's accessible name: the signed-in user's name and the team under it, or the account menu's title.</summary>
     private string AccountMenuLabel => Shell.IsSignedIn
-        ? Localizer[Shell.ActiveUser.NameKey]
+        ? $"{Localizer[Shell.ActiveUser.NameKey]}, {Localizer[Shell.TenantKey]}"
         : AppLocalizer[nameof(AppStrings.AccountMenuTitle)];
 
     protected override void OnInitialized()

@@ -138,7 +138,7 @@ public partial class ProjectDeployments
         };
     }
 
-    private string LocalTime(DateTimeOffset at) => TimeZoneService.ToLocalTime(at).ToString("g", CultureInfo.CurrentUICulture);
+    private string LocalTime(DateTimeOffset at) => ProjectText.Time(TimeZoneService.ToLocalTime(at), "g");
 
     private string Sentence(ProjectSettingChangeDto change) => ProjectSettingWords.Sentence(Localizer, change);
 

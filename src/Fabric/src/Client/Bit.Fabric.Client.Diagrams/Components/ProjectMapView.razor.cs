@@ -5,7 +5,7 @@ public partial class ProjectMapView
     // Sizes in canvas pixels; the canvas fits them to the pane, never larger than they are.
     private const double AppWidth = 210;
     private const double AppHeight = 150;
-    private const double GroupWidth = 236;
+    private const double GroupWidth = 280;
     private const double GroupHead = 46;
     private const double PartHeight = 40;
     /// <summary>A part with what lies behind it under its name.</summary>

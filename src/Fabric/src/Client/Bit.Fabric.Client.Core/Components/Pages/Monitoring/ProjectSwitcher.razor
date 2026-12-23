@@ -7,7 +7,7 @@
              Width="22rem" MaxWidth="calc(100vw - 1rem)"
              OnOpen="WrapHandled(Load)"
              Title="@Localizer[nameof(AppStrings.MonitoringSwitchProject)]"
-             Classes="@(new() { Root = "project-switcher", Callout = "project-switcher-callout" })">
+             Classes="@(new() { Root = "project-switcher", Overlay = "switcher-overlay" })">
     <Template>
         <BitText Typography="BitTypography.H5" Element="span" Class="switcher-name">@Current.Name</BitText>
         <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.SecondaryForeground" />
@@ -27,7 +27,7 @@
                     @foreach (var project in matches)
                     {
                         var isCurrent = project.Id == Current.Id;
-                        <li @key="project.Id">
+                        <li @key="project.Id" @ref="rows[project.Id]">
                             @* TertiaryBackground: a hovered or focused row takes a quiet tint of the menu, not the primary color, under the row's own text colors. *@
                             <BitButton Variant="BitVariant.Text" Color="BitColor.TertiaryBackground" FullWidth Href="@HrefOf(project)" OnClick="() => isOpen = false"
                                        aria-current="@(isCurrent ? "page" : null)" Class="@(isCurrent ? "switcher-item current" : "switcher-item")">

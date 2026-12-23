@@ -1,15 +1,25 @@
 @import '../../../../Styles/abstracts/_bit-css-variables.scss';
 
+// Its label and the rest of it take a row each of the grid it stands in, so the numbers beside each other line up when a
+// label wraps.
 .tile {
     gap: 0.35rem;
     height: 100%;
-    display: flex;
+    display: grid;
     min-width: 0;
-    flex-direction: column;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
     padding: 1rem 1.125rem 0.75rem;
     border-radius: $bit-shape-radius-surface;
     border: 1px solid $bit-color-border-secondary;
     background-color: $bit-color-background-primary;
+}
+
+.tile-body {
+    gap: 0.35rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
 }
 
 .tile-value {

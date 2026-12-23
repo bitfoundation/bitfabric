@@ -5,18 +5,22 @@
     // Every surface below tints itself from its status.
     .tone-healthy {
         --tone: #{$bit-color-success};
+        --tone-text: #{$bit-color-success-foreground};
     }
 
     .tone-degraded {
         --tone: #{$bit-color-warning};
+        --tone-text: #{$bit-color-warning-foreground};
     }
 
     .tone-failing {
         --tone: #{$bit-color-error};
+        --tone-text: #{$bit-color-error-foreground};
     }
 
     .tone-notconfigured {
         --tone: #{$bit-color-info};
+        --tone-text: #{$bit-color-info-foreground};
     }
 
     .tone-neutral {
@@ -26,6 +30,12 @@
     .hero {
         border: 1px solid color-mix(in srgb, var(--tone) 35%, #{$bit-color-border-secondary});
         background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 12%, transparent), transparent 55%), #{$bit-color-background-primary};
+    }
+
+    .hero-ring {
+        @include lt-sm {
+            margin-inline: auto;
+        }
     }
 
     // A stack is full width by default, which would wrap each part of the hero.
@@ -40,6 +50,12 @@
         display: grid;
         grid-auto-rows: 1fr;
         grid-template-columns: repeat(2, 10rem);
+
+        // Under the summary, where there's no room beside it
+        @include sm {
+            width: 100%;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
 
         @include xs {
             width: 100%;
@@ -74,6 +90,10 @@
         display: grid;
         grid-auto-rows: 1fr;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+
+        @include lt-sm {
+            grid-auto-rows: auto;
+        }
     }
 
     .check-card {
@@ -90,22 +110,15 @@
     }
 
     .check-icon {
-        width: 2.5rem;
-        height: 2.5rem;
-        display: flex;
-        flex-shrink: 0;
+        @include icon-tile;
         font-size: 1.125rem;
-        align-items: center;
-        border-radius: 0.625rem;
-        justify-content: center;
-        color: var(--tone);
-        background-color: color-mix(in srgb, var(--tone) 14%, transparent);
     }
 
     // A report key is code, left to right in every language.
     .key {
+        width: fit-content;
+        max-width: 100%;
         direction: ltr;
-        text-align: start;
         unicode-bidi: isolate;
     }
 
@@ -114,7 +127,12 @@
     }
 
     .check-description {
-        color: var(--tone);
+        color: var(--tone-text);
+    }
+
+    // The app's report comes in its own language, often English in a Persian page, whose digits then stay Latin.
+    .report-text:dir(ltr) {
+        font-family: "Vazirmatn", var(--app-preset-font-family);
     }
 
     // A part's last results, oldest first; time runs left to right in every language.
@@ -123,11 +141,11 @@
         height: 1rem;
         display: flex;
         direction: ltr;
+        margin-top: auto;
     }
 
     .round {
         flex: 1;
-        max-width: 0.625rem;
         border-radius: 3px;
         background-color: var(--tone);
     }

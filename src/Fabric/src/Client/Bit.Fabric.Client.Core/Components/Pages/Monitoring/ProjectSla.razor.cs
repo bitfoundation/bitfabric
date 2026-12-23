@@ -119,7 +119,7 @@ public partial class ProjectSla
     private BitDropdownItem<double>[] Choices(double[] values, double current, bool weight = false)
         => [.. values.Append(current).Distinct().Order().Select(value => new BitDropdownItem<double>
         {
-            Text = weight ? $"{Number(value * 100)}%" : Percent(value),
+            Text = weight ? MonitoringWords.Percent(Number(value * 100), CultureInfo.CurrentUICulture) : Percent(value),
             Value = value
         })];
 
@@ -137,7 +137,7 @@ public partial class ProjectSla
 
     /// <summary>"99.95%", never rounded up to a promise it didn't meet.</summary>
     private static string Percent(double? value)
-        => value is { } percent ? $"{(Math.Floor(percent * 1000) / 1000).ToString("0.0##", CultureInfo.CurrentUICulture)}%" : "—";
+        => value is { } percent ? MonitoringWords.Percent((Math.Floor(percent * 1000) / 1000).ToString("0.0##", CultureInfo.CurrentUICulture), CultureInfo.CurrentUICulture) : "—";
 
     private static string Number(double value) => value.ToString("0.##", CultureInfo.CurrentUICulture);
 
@@ -154,5 +154,13 @@ public partial class ProjectSla
         };
     }
 
-    private string LocalTime(DateTimeOffset at) => TimeZoneService.ToLocalTime(at).ToString("g", CultureInfo.CurrentUICulture);
+    /// <summary>When it ended, with its date only when that isn't the day it started.</summary>
+    private string EndTime(ProjectSlaMaintenanceDto maintenance)
+    {
+        var end = TimeZoneService.ToLocalTime(maintenance.EndsAt);
+
+        return ProjectText.Time(end, end.Date == TimeZoneService.ToLocalTime(maintenance.StartsAt).Date ? "t" : "g");
+    }
+
+    private string LocalTime(DateTimeOffset at) => ProjectText.Time(TimeZoneService.ToLocalTime(at), "g");
 }

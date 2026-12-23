@@ -19,7 +19,7 @@
                 <BitNumberField TValue="int?"
                                 @bind-Value="input.Value"
                                 Immediate
-                                ShowClearButton
+                                ShowClearButton="@(Disabled is false && input.Unlimited is false)"
                                 Min="@quota.Min.ToString(CultureInfo.InvariantCulture)"
                                 Max="@quota.MaxIn(sharedSettings)?.ToString(CultureInfo.InvariantCulture)"
                                 Disabled="@(Disabled || input.Unlimited)"
@@ -43,7 +43,7 @@
 
             @if (fromGroups is { } given)
             {
-                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="app-latin-digits">
+                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
                     @Localizer[nameof(AppStrings.QuotaFromUserGroups), ShowValue(quota, given.Value), string.Join(", ", given.RoleNames)]
                 </BitText>
             }

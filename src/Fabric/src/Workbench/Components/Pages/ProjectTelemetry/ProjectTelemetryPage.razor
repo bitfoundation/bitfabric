@@ -4,24 +4,20 @@
 <div class="telemetry @(store.IsEditing ? "editing" : null)">
     <header class="page-head">
         <div class="head-text">
-            <BitText Element="@PageHeadingElement" Typography="BitTypography.H4" Class="page-title">@Localizer[nameof(WorkbenchStrings.TelemetryTitle)]</BitText>
+            @if (Scenario.Chrome is false)
+            {
+                <BitText Element="@PageHeadingElement" Typography="BitTypography.H4" Class="page-title">@Localizer[nameof(WorkbenchStrings.TelemetryTitle)]</BitText>
+            }
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.TelemetryLead)]</BitText>
         </div>
         <div class="head-actions">
-            <div class="segments" role="group" aria-label="@Localizer[nameof(WorkbenchStrings.TelemetryEnvironment)]">
+            <BitButtonGroup TItem="BitButtonGroupOption" Toggle FixedToggle Rounded Size="BitSize.Small" Variant="BitVariant.Outline"
+                            AriaLabel="@Localizer[nameof(WorkbenchStrings.TelemetryEnvironment)]" ToggleKey="@store.Environment" ToggleKeyChanged="(string? environment) => store.SetEnvironment(environment!)">
                 @foreach (var environment in Environments)
                 {
-                    <BitButton Size="BitSize.Small" Variant="@(store.Environment == environment ? BitVariant.Fill : BitVariant.Outline)"
-                               aria-pressed="@(store.Environment == environment ? "true" : "false")" OnClick="() => store.SetEnvironment(environment)">@environment</BitButton>
+                    <BitButtonGroupOption Key="@environment" Text="@environment" />
                 }
-            </div>
-            <div class="segments" role="group" aria-label="@Localizer[nameof(WorkbenchStrings.TelemetryPeriod)]">
-                @foreach (var (range, label) in Ranges)
-                {
-                    <BitButton Size="BitSize.Small" Variant="@(store.Range == range ? BitVariant.Fill : BitVariant.Outline)"
-                               aria-pressed="@(store.Range == range ? "true" : "false")" OnClick="() => store.SetRange(range)">@Localizer[label]</BitButton>
-                }
-            </div>
+            </BitButtonGroup>
             <div class="tools">
                 @if (store.IsTipClosed)
                 {
@@ -32,6 +28,13 @@
                     @Localizer[store.IsEditing ? nameof(WorkbenchStrings.TelemetryDone) : nameof(WorkbenchStrings.TelemetryArrange)]
                 </BitButton>
             </div>
+            <BitButtonGroup TItem="BitButtonGroupOption" Toggle FixedToggle Rounded Size="BitSize.Small" Variant="BitVariant.Outline" Class="periods"
+                            AriaLabel="@Localizer[nameof(WorkbenchStrings.TelemetryPeriod)]" ToggleKey="@store.Range" ToggleKeyChanged="(string? range) => store.SetRange(range!)">
+                @foreach (var (range, label) in Ranges)
+                {
+                    <BitButtonGroupOption Key="@range" Text="@Localizer[label]" />
+                }
+            </BitButtonGroup>
         </div>
     </header>
 
@@ -53,7 +56,7 @@
     else if (isFailed)
     {
         <div class="state" role="alert">
-            <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(WorkbenchStrings.TelemetryErrorTitle)]"
+            <BitEmptyState Style="text-wrap: balance" IconName="@BitIconName.Error" Title="@Localizer[nameof(WorkbenchStrings.TelemetryErrorTitle)]"
                            Description="@Localizer[nameof(WorkbenchStrings.TelemetryErrorLine)]">
                 <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Refresh" OnClick="Load">@Localizer[nameof(WorkbenchStrings.TelemetryTryAgain)]</BitButton>
             </BitEmptyState>
@@ -184,7 +187,7 @@
                 <div class="tray-head">
                     <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(WorkbenchStrings.TelemetryHiddenCards)]</BitText>
                     <BitSpacer />
-                    <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Refresh" OnClick="store.Reset">@Localizer[nameof(WorkbenchStrings.TelemetryPutBack)]</BitButton>
+                    <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Refresh" OnClick="store.Reset" Class="put-back">@Localizer[nameof(WorkbenchStrings.TelemetryPutBack)]</BitButton>
                 </div>
                 @if (HiddenCards.Count == 0)
                 {

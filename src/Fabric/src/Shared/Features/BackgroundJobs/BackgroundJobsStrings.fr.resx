@@ -130,9 +130,6 @@
   <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
     <value>Actualisation automatique</value>
   </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>Impossible de lire les tâches en arrière-plan</value>
-  </data>
   <data name="BackgroundJobsByState" xml:space="preserve">
     <value>Tâches par état</value>
   </data>

@@ -3,14 +3,14 @@
 <div class="settings">
     @if (settings is null)
     {
-        <BitShimmer Height="10rem" Radius="0.75rem" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheSettings)]" />
+        <BitShimmer Height="10rem" Radius="var(--bit-shp-radius-surface)" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheSettings)]" />
     }
     else
     {
         var project = Details.Monitoring!;
 
         <section class="panel" aria-labelledby="connection-title">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="connection-title">@Localizer[nameof(AppStrings.MonitoringTheConnection)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="connection-title">@Localizer[nameof(AppStrings.MonitoringTheConnection)]</BitText>
             <dl class="facts">
                 <div><dt>@Localizer[nameof(AppStrings.MonitoringApprovedBy)]</dt><dd class="app-latin-digits">@(settings.ApprovedBy ?? "—")</dd></div>
                 @if (settings.ApprovedOn is { } approvedOn)
@@ -49,7 +49,7 @@
                     }
                     else
                     {
-                        <BitButton Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.PlugDisconnected" OnClick="() => isConfirmingDisconnect = true">@Localizer[nameof(AppStrings.MonitoringDisconnect)]</BitButton>
+                        <BitButton Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.PlugDisconnected" Class="disconnect" OnClick="() => isConfirmingDisconnect = true">@Localizer[nameof(AppStrings.MonitoringDisconnect)]</BitButton>
                     }
                 </div>
                 @if (isConfirmingDisconnect)
@@ -60,7 +60,7 @@
         </section>
 
         <section class="panel" aria-labelledby="checking-title">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="checking-title">@Localizer[nameof(AppStrings.MonitoringCheckingTitle)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="checking-title">@Localizer[nameof(AppStrings.MonitoringCheckingTitle)]</BitText>
             <dl class="facts">
                 <div><dt>@Localizer[nameof(AppStrings.MonitoringHowOften)]</dt><dd>@(project.ConnectionStatus is ProjectConnectionStatus.Disconnected ? Localizer[nameof(AppStrings.MonitoringDisconnected)] : Localizer[nameof(AppStrings.MonitoringEveryMinute)])</dd></div>
                 <div><dt>@Localizer[nameof(AppStrings.MonitoringFromWhere)]</dt><dd>@CheckedFrom(project)</dd></div>
@@ -72,7 +72,7 @@
         </section>
 
         <section class="panel" aria-labelledby="project-title">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="project-title">@Localizer[nameof(AppStrings.MonitoringTheProject)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="project-title">@Localizer[nameof(AppStrings.MonitoringTheProject)]</BitText>
             <EditForm Model="settings" OnValidSubmit="WrapHandled(Save)" class="form">
                 <AppDataAnnotationsValidator />
                 <BitTextField @bind-Value="settings.Name" Label="@Localizer[nameof(AppStrings.MonitoringProjectName)]" MaxLength="100" />
@@ -87,6 +87,8 @@
                                    SearchBoxAriaLabel="@Localizer[nameof(AppStrings.FindTimeZone)]"
                                    NoResultsText="@Localizer[nameof(AppStrings.NoTimeZoneMatchesSearchMessage)]"
                                    ResponsiveCloseButtonAriaLabel="@Localizer[nameof(AppStrings.Close)]"
+                                   Styles="ProjectStyles.TimeZone"
+                                   Classes="@(new() { Offset = "app-latin-digits" })"
                                    Responsive />
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringTimeZoneHelp)]</BitText>
                 <div class="actions">
@@ -96,7 +98,7 @@
         </section>
 
         <section class="panel" aria-labelledby="windows-title">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="windows-title">@Localizer[nameof(AppStrings.MonitoringMaintenanceWindows)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="windows-title">@Localizer[nameof(AppStrings.MonitoringMaintenanceWindows)]</BitText>
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringMaintenanceWindowsHelp)]</BitText>
 
             @if (windows.Length > 0)
@@ -119,14 +121,14 @@
 
             <div class="window-form">
                 <BitTextField @bind-Value="windowTitle" Immediate Label="@Localizer[nameof(AppStrings.MonitoringWhatTheWorkIs)]" MaxLength="200" Class="window-title" />
-                <BitDateRangePicker @bind-Value="windowRange" ShowTimePicker TimeZone="TimeZoneService.CurrentTimeZone" Label="@Localizer[nameof(AppStrings.MonitoringWhen)]" Class="window-range" />
-                <BitCheckbox @bind-Value="windowRepeatsWeekly" Label="@Localizer[nameof(AppStrings.MonitoringEveryWeek)]" />
+                <BitDateRangePicker @bind-Value="windowRange" ShowTimePicker TimeZone="TimeZoneService.CurrentTimeZone" Label="@Localizer[nameof(AppStrings.MonitoringWhen)]" Class="window-range" Styles="ProjectStyles.DateRange" />
+                <BitCheckbox @bind-Value="windowRepeatsWeekly" Label="@Localizer[nameof(AppStrings.MonitoringEveryWeek)]" Class="window-weekly" />
                 <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Add" Loading="isAddingWindow" Disabled="@(CanAddWindow is false)" OnClick="WrapHandled(AddWindow)">@Localizer[nameof(AppStrings.MonitoringAddAWindow)]</BitButton>
             </div>
         </section>
 
         <section class="panel" aria-labelledby="history-title">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="history-title">@Localizer[nameof(AppStrings.MonitoringYourHistory)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="history-title">@Localizer[nameof(AppStrings.MonitoringYourHistory)]</BitText>
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringYourHistoryHelp)]</BitText>
             <div class="actions">
                 <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Download" AutoLoading OnClick="WrapHandled(() => Export(CsvFormat))">CSV</BitButton>
@@ -135,7 +137,7 @@
         </section>
 
         <section class="panel danger" aria-labelledby="remove-title">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="remove-title">@Localizer[nameof(AppStrings.MonitoringRemoveThisEnvironment)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="remove-title">@Localizer[nameof(AppStrings.MonitoringRemoveThisEnvironment)]</BitText>
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringRemoveThisEnvironmentHelp)]</BitText>
             <div class="actions">
                 @if (isConfirmingRemove)

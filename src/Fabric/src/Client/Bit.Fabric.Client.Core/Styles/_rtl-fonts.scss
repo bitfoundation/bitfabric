@@ -30,10 +30,21 @@
     --bit-tpg-font-family: "Vazirmatn", var(--app-preset-font-family);
 }
 
+// Vazirmatn's line is 22px tall at 14px, which would make a button 2px taller than the field beside it.
+:root:lang(fa) body, :root:lang(ar) body {
+    --bit-siz-ctrl-pad-y-sm: 0.125rem;
+    --bit-siz-ctrl-pad-y-md: 0.25rem;
+}
+
 // Sets the variable bit BlazorUI's components read and the font the rest inherit, so a part with a font of its own, such
 // as code in a monospace font, keeps it. Vazirmatn covers only Arabic script (its unicode-range), so 0-9 and Latin letters
 // take the preset's font while Persian letters in the same text, such as a Persian product name with X3 in it, keep Vazirmatn.
 :root:lang(fa) :is(.app-latin-digits, input[type="email"], input[type="url"], input[type="password"], input[type="tel"]) {
     --bit-tpg-font-family: "Vazirmatn", var(--app-preset-font-family);
+}
+
+// Stronger than one class, such as a search box's input that inherits its box's font, and weaker than a component's own style,
+// so an address or an Id with a monospace font keeps it.
+html:where(:lang(fa)) :is(.app-latin-digits, input[type="email"], input[type="url"], input[type="password"], input[type="tel"]) {
     font-family: var(--bit-tpg-font-family);
 }

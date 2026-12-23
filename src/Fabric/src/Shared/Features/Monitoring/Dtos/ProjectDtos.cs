@@ -48,7 +48,7 @@ public partial class ProbeAddressRequestDto
     /// <summary>The app's address, as the customer typed it: <c>myapp.com</c> or <c>https://myapp.com</c>.</summary>
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(300, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "Your app's address")]
+    [Display(Name = nameof(AppStrings.MonitoringYourAppAddress))]
     public string? Address { get; set; }
 }
 
@@ -92,7 +92,7 @@ public partial class StartConnectRequestDto
     public string? Address { get; set; }
 
     [MaxLength(100, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "Project name")]
+    [Display(Name = nameof(AppStrings.MonitoringProjectName))]
     public string? Name { get; set; }
 
     /// <summary>
@@ -103,7 +103,7 @@ public partial class StartConnectRequestDto
 
     /// <summary>Production, Test, Staging or a name the team gives; when empty, the one the app says it is, else Production.</summary>
     [MaxLength(50, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "Environment")]
+    [Display(Name = nameof(AppStrings.MonitoringEnvironment))]
     public string? Environment { get; set; }
 
     /// <summary>The native app's local server, which the approval's answer goes back to (See ILocalHttpServer); null on the web.</summary>

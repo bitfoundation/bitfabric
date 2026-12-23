@@ -269,7 +269,7 @@
     <value>Projektname</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>Weiter zur Freigabe in deiner App</value>
+    <value>In deiner App freigeben</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>Deine App bittet dich, dich mit Zwei-Faktor-Authentifizierung anzumelden und das Lesen ihres Zustands freizugeben. Ihre Daten und ihre Benutzer erreichen bit Fabric grundsätzlich nie.</value>
@@ -369,6 +369,9 @@
   </data>
   <data name="MonitoringRestart" xml:space="preserve">
     <value>Neustart</value>
+  </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>Startseite</value>
   </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
     <value>Startseite · {0}</value>
@@ -875,7 +878,7 @@
     <value>Gespeichert.</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>Jeden {0}, {1}–{2}</value>
+    <value>Jeden {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} kümmert sich darum.</value>
@@ -941,7 +944,7 @@
     <value>1 Tag {0} Std.</value>
   </data>
   <data name="MonitoringDot" xml:space="preserve">
-    <value> · </value>
+    <value>&#xA0;· </value>
   </data>
   <data name="MonitoringPartsSeparator" xml:space="preserve">
     <value>, </value>
@@ -1624,9 +1627,6 @@
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>erster Scan nach dem Verbinden</value>
   </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}, {1}</value>
-  </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>Abgelaufen</value>
   </data>
@@ -2153,7 +2153,7 @@
     <value>Getrennt</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>Getrennt: bit Fabric hat seine Freigabe vergessen und liest nichts. Der Verlauf bleibt erhalten, bis du die App wieder verbindest.</value>
+    <value>bit Fabric hat seine Freigabe vergessen und liest nichts. Der Verlauf bleibt erhalten, bis du die App wieder verbindest.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Als jemand anderes neu verbinden</value>

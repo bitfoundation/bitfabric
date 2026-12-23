@@ -25,7 +25,7 @@
         <BitSpacer />
         @if (IsEditing is false)
         {
-            <BitMenuButton TItem="BitMenuButtonItem" IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.More"
+            <BitMenuButton TItem="BitMenuButtonItem" IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.More" Class="end-button"
                            Title="@Localizer[nameof(WorkbenchStrings.TelemetryMore)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.TelemetryMore)]" Items="menuItems" />
         }
     </header>
@@ -39,16 +39,17 @@
     }
     else if (Card.Kind is DashboardCardKind.List && Card.Rows is { } rows)
     {
+        var hasLevels = rows.Any(row => row.Level is not DashboardLevel.Info);
         <ol class="rows">
             @foreach (var row in rows.Take(Size == 1 ? 3 : 5))
             {
                 <li class="row level-@row.Level.ToString().ToLowerInvariant()">
-                    @if (row.Level is not DashboardLevel.Info)
+                    @if (hasLevels)
                     {
                         <span class="row-dot" aria-hidden="true"></span>
                     }
-                    <span class="row-name" dir="auto">@Localizer[row.Name]</span>
-                    <span class="row-value" dir="ltr">@row.Value</span>
+                    <span class="row-name app-latin-digits"><bdi>@Localizer[row.Name]</bdi></span>
+                    <span class="row-value" dir="@(row.Value.Any(char.IsAsciiLetter) ? "ltr" : null)">@row.Value</span>
                 </li>
             }
         </ol>
@@ -65,7 +66,7 @@
             @if (Card.Change is { } change)
             {
                 <span class="change @(IsBetter(change) ? "better" : "worse")" title="@Localizer[nameof(WorkbenchStrings.TelemetryComparedWithBefore)]">
-                    <BitIcon IconName="@(change >= 0 ? BitIconName.SortUp : BitIconName.SortDown)" Size="BitSize.Small" /><span dir="ltr">@FormatChange(change)</span>
+                    <BitIcon IconName="@(change >= 0 ? BitIconName.SortUp : BitIconName.SortDown)" Size="BitSize.Small" />@FormatChange(change)
                 </span>
             }
         </div>
@@ -91,7 +92,7 @@
                 }
             </div>
             <BitSpacer />
-            <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Hide3"
+            <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Hide3" Class="end-button"
                        Title="@Localizer[nameof(WorkbenchStrings.TelemetryHide)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.TelemetryHide)]" OnClick="OnHide" />
         </footer>
     }
@@ -102,7 +103,7 @@
             <span class="asked"><BitIcon IconName="@BitIconName.Robot" Size="BitSize.Small" Class="asked-icon" />@Localizer[nameof(WorkbenchStrings.TelemetryAskedAs), Localizer[askedKey]]</span>
             <BitPopConfirm Title="@Localizer[nameof(WorkbenchStrings.TelemetryDeleteCardTitle)]" Message="@Localizer[nameof(WorkbenchStrings.TelemetryDeleteCardMessage)]"
                            ConfirmText="@Localizer[nameof(WorkbenchStrings.TelemetryDelete)]" CancelText="@Localizer[nameof(WorkbenchStrings.TelemetryCancel)]"
-                           ConfirmColor="BitColor.Error" OnConfirm="OnDelete">
+                           ConfirmColor="BitColor.Error" OnConfirm="OnDelete" Class="end-button">
                 <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.Error" IconName="@BitIconName.Delete"
                            Title="@Localizer[nameof(WorkbenchStrings.TelemetryDelete)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.TelemetryDelete)]" />
             </BitPopConfirm>

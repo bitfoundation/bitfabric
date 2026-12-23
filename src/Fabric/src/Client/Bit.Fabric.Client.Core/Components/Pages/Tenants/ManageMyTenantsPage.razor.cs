@@ -8,6 +8,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Tenants;
 public partial class ManageMyTenantsPage
 {
     private bool isLoading;
+    private bool loadFailed;
     private bool isSaving;
     private bool isInviting;
     private bool isUploadingLogo;
@@ -52,6 +53,12 @@ public partial class ManageMyTenantsPage
             tenants = await userController.GetTenants(CurrentCancellationToken);
             currentTenant = tenants.FirstOrDefault(t => t.Id == user.GetTenantId());
             ResetEditingTenant();
+            loadFailed = false;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
         finally
         {

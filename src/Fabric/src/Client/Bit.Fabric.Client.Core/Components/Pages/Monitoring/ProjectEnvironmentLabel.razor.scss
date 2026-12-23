@@ -18,6 +18,8 @@
 }
 
 .environment-name {
+    // The tag's own line height of 1 would cut the bottom of a g.
+    line-height: 1.4;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

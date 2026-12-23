@@ -15,15 +15,18 @@
     }
 }
 
+// The button's text starts where the panels do; its padding hangs outside.
+.back {
+    margin-inline-start: -0.5625rem;
+}
+
 .panel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    @include panel;
     padding: 1.25rem;
-    border-radius: $bit-shape-radius-surface;
-    border: 1px solid $bit-color-border-secondary;
-    background-color: $bit-color-background-primary;
-    box-shadow: $bit-box-shadow-card;
+
+    @include lt-sm {
+        padding: 1rem;
+    }
 }
 
 .address-form {
@@ -45,6 +48,11 @@
     border-radius: $bit-shape-radius-md;
     border-inline-start: 3px solid var(--tone);
     background-color: color-mix(in srgb, var(--tone) 7%, transparent);
+
+    @include lt-sm {
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
 }
 
 span.mark {
@@ -104,7 +112,12 @@ span.mark {
     gap: 0.75rem;
     padding: 1.25rem;
     border-radius: $bit-shape-radius-surface;
+    border: 1px solid transparent;
     background-color: $bit-color-background-secondary;
+
+    @include lt-sm {
+        padding: 1rem;
+    }
 }
 
 .reads {
@@ -114,12 +127,18 @@ span.mark {
     display: grid;
     gap: 0.625rem;
     font-size: $bit-typography-fs-sm;
+    line-height: $bit-typography-body2-line-height;
 
     li {
         display: grid;
         grid-template-columns: 1.25rem 1fr;
         gap: 0.5rem;
         align-items: start;
+    }
+
+    // Level with the first line beside it.
+    ::deep .mark {
+        margin-top: 0.125rem;
     }
 
     .yes {
@@ -143,4 +162,9 @@ span.mark {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+
+    // 24px inside its border, the smallest target WCAG 2.5.8 allows
+    ::deep .environment-choice {
+        min-height: 1.625rem;
+    }
 }
