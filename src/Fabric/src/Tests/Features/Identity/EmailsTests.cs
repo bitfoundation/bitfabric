@@ -1,5 +1,6 @@
 using Bit.Fabric.Server.Api.Features.Identity.Components;
 using Bit.Fabric.Server.Api.Features.Monitoring.Components;
+using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace Bit.Fabric.Tests.Features.Identity;
@@ -51,7 +52,7 @@ public class EmailsTests
                     DisplayName = "Sara",
                     TeamName = "Bluebird",
                     WebAppUrl = webAppUrl,
-                    Projects = [new("Bluebird", "bluebird.app", link, [new("Security", "B+, needs work", "#8A5A00"), new("Performance", "92, good", "#107C10")], ["The background jobs dashboard is open to everyone"])]
+                    Projects = [new("Bluebird", "bluebird.app", link, [new("Security", "B+, needs work", ProjectScanVerdict.NeedsWork), new("Performance", "92, good", ProjectScanVerdict.Good)], ["The background jobs dashboard is open to everyone"])]
                 }), false, link)
             ];
 

@@ -277,7 +277,7 @@
         <value>Markér som rent</value>
     </data>
     <data name="DeskMarkCleanLabel" xml:space="preserve">
-        <value>Markér værelse {0} som rent</value>
+        <value>Markér som rent, værelse {0}</value>
     </data>
     <data name="DeskMessageIn" xml:space="preserve">
         <value>{0} er tjekket ind på værelse {1}. Dørkoden er sendt på e-mail.</value>

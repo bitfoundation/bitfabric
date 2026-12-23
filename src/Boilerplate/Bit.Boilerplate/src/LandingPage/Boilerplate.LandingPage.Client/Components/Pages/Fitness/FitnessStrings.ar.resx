@@ -520,7 +520,7 @@
         <value>iPhone</value>
     </data>
     <data name="DeviceIphoneBody" xml:space="preserve">
-        <value>التطبيق الكامل: كل الجلسات، والعادات، والتذكيرات، وخطواتك من Apple Health. iOS 16 أو أحدث.</value>
+        <value>التطبيق الكامل: كل الجلسات، والعادات، والتذكيرات، وخطواتك من Apple Health.&#x200F; iOS 16 أو أحدث.</value>
     </data>
     <data name="DeviceWeb" xml:space="preserve">
         <value>تطبيق الويب</value>
@@ -895,6 +895,6 @@
         <value>المكتب</value>
     </data>
     <data name="AboutAddress" xml:space="preserve">
-        <value>Vesterbrogade 41، 1620 Copenhagen V، الدنمارك</value>
+        <value>Vesterbrogade 41،&#x200F; 1620 Copenhagen V، الدنمارك</value>
     </data>
 </root>

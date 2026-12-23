@@ -6,6 +6,7 @@
 <div id="top" class="home">
     <ShellHeader Section="WorkbenchSection.Home" />
 
+    <main>
     <section class="hero">
         <div class="hero-text">
             <Bmotion Initial="Bm.To(opacity: 0, y: 16)" Animate="Bm.To(opacity: 1, y: 0)" Transition="Enter(0)">
@@ -158,8 +159,8 @@
                         <a class="board-card wb-reveal tone-@board.Tone" href="@WorkbenchUrls.Board(board.Id)">
                             <span class="board-art" aria-hidden="true"><span class="board-icon"><BitIcon IconName="@board.IconName" /></span></span>
                             <span class="board-body">
-                                <span class="board-title">@Localizer[board.TitleKey]</span>
-                                <span class="board-summary">@Localizer[board.SummaryKey]</span>
+                                <span class="board-title" dir="auto">@Localizer[board.TitleKey]</span>
+                                <span class="board-summary" dir="auto">@Localizer[board.SummaryKey]</span>
                             </span>
                         </a>
                     </Bmotion>
@@ -311,6 +312,8 @@
             </figure>
         </div>
     </section>
+
+    </main>
 
     <footer class="home-footer">
         <div class="footer-grid">

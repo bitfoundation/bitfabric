@@ -361,7 +361,7 @@
         <value>{0} یورو در ساعت</value>
     </data>
     <data name="SavingsBasis" xml:space="preserve">
-        <value>بر پایه‌ی نظرسنجی سال 2026 از 1٬120 مشتری که بعد از سه ماه کار با Sumwise، 70% وقت کمتری صرف کارهای اداری می‌کنند.</value>
+        <value>بر پایه‌ی نظرسنجی سال 2026 از 1٬120 مشتری که بعد از سه ماه کار با Sumwise،&#x200F; 70% وقت کمتری صرف کارهای اداری می‌کنند.</value>
     </data>
     <data name="SavingsLead" xml:space="preserve">
         <value>با Sumwise، حساب تقریباً این می‌شود</value>
@@ -373,7 +373,7 @@
         <value>ارزش وقت شما در سال، بعد از کم کردن هزینه‌ی Solo</value>
     </data>
     <data name="SavingsMath" xml:space="preserve">
-        <value>{0} ساعت در ماه، 70% کمتر، در 12 ماه: {1} ساعت. {1} ساعت با نرخ {2}، منهای {3} هزینه‌ی Solo: {4}.</value>
+        <value>{0} ساعت در ماه، 70% کمتر، در 12 ماه: {1} ساعت. {1} ساعت با نرخ {2}، منهای {3} هزینه‌ی Solo:&#x200F; {4}.</value>
     </data>
     <data name="FeaturesEyebrow" xml:space="preserve">
         <value>چه چیزهایی دارد</value>

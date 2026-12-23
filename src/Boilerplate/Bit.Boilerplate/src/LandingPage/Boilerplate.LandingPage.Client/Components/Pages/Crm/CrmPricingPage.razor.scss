@@ -156,8 +156,8 @@
 .crm-plan {
     position: relative;
     display: grid;
-    grid-template-rows: auto auto auto auto 1fr;
-    align-content: start;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
     gap: 14px;
     padding: 24px 22px;
     border: 1px solid var(--lp-line);
@@ -383,6 +383,7 @@
     }
 
     ::deep .crm-yes {
+        margin-top: 3px;
         color: var(--lp-fg);
         font-size: 1rem;
     }

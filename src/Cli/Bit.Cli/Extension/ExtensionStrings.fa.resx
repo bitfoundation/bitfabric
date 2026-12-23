@@ -380,7 +380,7 @@
     <value>bitfabric.co هم ظاهرش رو همین‌طوری گرفت</value>
   </data>
   <data name="Port my old shop in ./legacy into this project, same features" xml:space="preserve">
-    <value>فروشگاه قدیمیم توی ./legacy رو با همون قابلیت‌ها بیار توی این پروژه</value>
+    <value>فروشگاه قدیمیم توی ‎./legacy رو با همون قابلیت‌ها بیار توی این پروژه</value>
   </data>
   <data name="I suggest a shop app for customers and an admin app for staff" xml:space="preserve">
     <value>پیشنهادم یه اپ فروشگاه برای مشتری‌ها و یه اپ مدیریت برای کارمندهاست</value>
@@ -482,7 +482,7 @@
     <value>همه‌ی حالت‌ها بررسی شد، کنتراست اندازه‌گیری شد</value>
   </data>
   <data name="read ./legacy: 18 screens, 9 tables, 4 reports" xml:space="preserve">
-    <value>./legacy خوانده شد: 18 صفحه، 9 جدول، 4 گزارش</value>
+    <value>‎./legacy خوانده شد: 18 صفحه، 9 جدول، 4 گزارش</value>
   </data>
   <data name="Products works like the old one, shown side by side" xml:space="preserve">
     <value>«محصولات» مثل نسخه‌ی قدیمی کار می‌کند، کنار هم نشان داده شد</value>

@@ -77,7 +77,7 @@
                                             <li class="item">
                                                 <button type="button" class="row @(entry.Running is null ? "faded" : null)" title="@entry.Detail" @onclick="() => Pick(entry)">
                                                     <BitIcon IconName="@(copied ? BitIconName.CheckMark : entry.IconName)" Class="@(copied ? "icon copied" : entry.Waits ? "icon waits" : "icon")" />
-                                                    <span class="row-title"><bdi>@entry.Title</bdi></span>
+                                                    <span class="row-title" dir="auto">@entry.Title</span>
                                                     @if (entry.Meta is { } meta)
                                                     {
                                                         <span class="row-meta @(entry.Waits ? "waits" : null)">@meta</span>

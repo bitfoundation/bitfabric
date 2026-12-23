@@ -43,6 +43,7 @@
     color: var(--daylight-fg);
     font-size: .875rem;
     font-weight: 600;
+    --bit-Icon-color: var(--daylight-fg);
 }
 
 .restaurant-launch {
@@ -155,8 +156,10 @@
 .restaurant-hero-caption {
     position: absolute;
     bottom: 0;
+    inset-inline: 0;
     color: var(--lp-fg-muted);
     font-size: .8125rem;
+    text-align: center;
 }
 
 .restaurant-ask {
@@ -244,7 +247,7 @@
     border-radius: var(--lp-radius);
     background: var(--lp-surface);
     color: var(--lp-fg);
-    box-shadow: 0 0 0 1px var(--porcelain-line), 0 30px 60px -40px color-mix(in oklab, var(--lp-fg) 40%, transparent);
+    box-shadow: 0 0 0 1px var(--porcelain-line), 0 30px 60px -40px color-mix(in oklab, var(--lp-shade) 40%, transparent);
 
     &::before {
         content: "";
@@ -334,7 +337,8 @@
     display: grid;
     gap: 10px;
     max-width: 420px;
-    padding: 32px 32px 32px 56px;
+    padding: 32px;
+    padding-inline-start: 56px;
     border-radius: 20px;
     background:
         radial-gradient(circle at 0 50%, var(--lp-bg-alt) var(--punch), transparent calc(var(--punch) + 1px)),
@@ -394,7 +398,7 @@
     height: 64px;
     border-radius: 50%;
     background: var(--lp-surface);
-    box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--lp-fg) 60%, transparent);
+    box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--lp-shade) 60%, transparent);
     transform: rotate(14deg);
 
     @include lt-sm {

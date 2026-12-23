@@ -3,12 +3,22 @@
 @* A respectful nod to the products this app is built with, doubling as the third-party license notice. *@
 @{
     RenderFragment<Dependency[]> cards = deps =>
-    @<BitStack Horizontal Wrap Gap="0.6rem" VerticalAlign="BitAlignment.Stretch" Class="deps-wrap">
+    @<div class="deps-wrap">
         @foreach (var dep in deps)
         {
             <div class="dep-card" @key="dep.Name">
                 <BitStack Horizontal AutoHeight Gap="0.5rem" VerticalAlign="BitAlignment.Center" HorizontalAlign="BitAlignment.SpaceBetween">
-                    <BitLink Class="dep-name" Href="@(dep.Url ?? dep.Repo)" Target="_blank">@dep.Name</BitLink>
+                    <BitLink Class="dep-name" Href="@(dep.Url ?? dep.Repo)" Target="_blank">
+                        @* A long name wraps after a dot *@
+                        @foreach (var (part, i) in dep.Name.Split('.').Select((part, i) => (part, i)))
+                        {
+                            if (i > 0)
+                            {
+                                <text>.<wbr /></text>
+                            }
+                            @part
+                        }
+                    </BitLink>
                     @if (dep.Repo is not null)
                     {
                         <BitLink Class="dep-source" Href="@dep.Repo" Target="_blank" AriaLabel="@($"{dep.Name} source repository")">
@@ -24,7 +34,7 @@
                         Variant="BitVariant.Outline" />
             </div>
         }
-    </BitStack>;
+    </div>;
 
     var sections = new[]
     {
@@ -40,7 +50,7 @@
     <section class="acknowledgements app-latin-digits">
         <BitStack Gap="1.25rem">
             <BitStack Gap="0.25rem">
-                <BitText Typography="BitTypography.H4">Standing on the shoulders of giants</BitText>
+                <BitText Typography="BitTypography.H4" Element="h2">Standing on the shoulders of giants</BitText>
                 <BitText Class="ack-intro" Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
                     Hats off to the open-source projects, tools, and services this app is built with, and to the people
                     and communities behind them. Each links to its home and shows the license it ships under, both to honor
@@ -54,7 +64,7 @@
                 {
                     <BitStack AutoHeight Class="ack-section" Gap="0.6rem">
                         <BitStack Horizontal Wrap AutoHeight Class="ack-section-head" Gap="0.5rem" VerticalAlign="BitAlignment.Baseline">
-                            <BitText Weight="BitFontWeight.Semibold" Typography="BitTypography.Subtitle1">@s.Title</BitText>
+                            <BitText Weight="BitFontWeight.Semibold" Typography="BitTypography.Subtitle1" Element="h3">@s.Title</BitText>
                             <span class="ack-count">@s.Items.Length</span>
                             <BitText Class="ack-section-sub" Typography="BitTypography.Caption2" Color="BitColor.SecondaryForeground">@s.Subtitle</BitText>
                         </BitStack>

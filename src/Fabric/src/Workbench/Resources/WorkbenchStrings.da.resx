@@ -222,6 +222,12 @@
     <data name="AppChromeHint" xml:space="preserve">
         <value>Appens navigationspanel, sidehoved, kontomenu og bundbjælke.</value>
     </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>Samtykkebanner</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>Appens spørgsmål om privatliv, som ved et første besøg.</value>
+    </data>
     <data name="SignInState" xml:space="preserve">
         <value>Log-ind</value>
     </data>

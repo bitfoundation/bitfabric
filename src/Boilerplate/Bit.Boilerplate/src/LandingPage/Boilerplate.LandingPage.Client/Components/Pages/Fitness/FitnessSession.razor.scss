@@ -71,6 +71,10 @@
     font-size: .8125rem;
     line-height: 1.4;
 
+    @media (min-width: 600px) and (max-width: 1179px) {
+        gap: 8px;
+    }
+
     p {
         margin: 0;
     }
@@ -107,7 +111,8 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 10px 4px 8px;
+    padding-block: 4px;
+    padding-inline: 8px 10px;
     border-radius: 999px;
     background: var(--fit-lemon);
     color: var(--fit-on-lemon);
@@ -234,16 +239,22 @@
     }
 }
 
+// Gives up its height first, so the buttons under it stay on the screen in every language
 .fit-ring {
     position: relative;
     display: grid;
+    flex: 0 1 188px;
     place-items: center;
-    width: 188px;
+    min-height: 0;
+    aspect-ratio: 1;
     margin: auto;
+    container-type: size;
 
     svg {
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: auto;
+        height: 100%;
     }
 }
 
@@ -271,7 +282,7 @@
 
 .fit-ring-time {
     font-family: var(--lp-stack-display);
-    font-size: 2.625rem;
+    font-size: clamp(1.25rem, 22cqi, 2.625rem);
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     letter-spacing: -.02em;
@@ -297,11 +308,12 @@
 
 .fit-move-now {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px;
+    gap: 0 6px;
 
     strong {
-        flex: 1;
+        flex: 1 1 50%;
         min-width: 0;
         font-size: .875rem;
     }
@@ -336,11 +348,15 @@
 }
 
 .fit-controls {
+    --bit-Button-min-height: 36px;
+    --bit-Button-padding: 4px 10px;
+    --bit-Button-gap: 6px;
+    --bit-Button-font-size: .8125rem;
     display: flex;
     gap: 8px;
 
     ::deep > * {
-        flex: 1;
+        flex: 1 1 auto;
     }
 }
 

@@ -1,8 +1,11 @@
 @import '../../../../Styles/abstracts/_media-queries.scss';
 @import '../../../../Styles/abstracts/_bit-css-variables.scss';
+@import '../_card-rows.scss';
 
 // Four tiles across at the page's widest, two by two, then one under the other
 .aht {
+    @include no-lone-card(4, 2, var(--aht-min));
+    @include no-lone-card(5, 3, var(--aht-min));
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(var(--aht-min), 100%), 1fr));
     gap: 1rem;
@@ -47,6 +50,7 @@
 }
 
 .aht-value {
+    align-self: flex-start;
     font-size: $bit-typography-fs-lg;
     font-weight: $bit-typography-fw-semibold;
 }

@@ -1,4 +1,6 @@
+using Bit.Fabric.Server.Api.Infrastructure.Emails;
 using Bit.Fabric.Server.Api.Resources;
+using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Microsoft.AspNetCore.Components;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring.Components;
@@ -14,6 +16,22 @@ public partial class ProjectScansEmailTemplate
     [AutoInject] public IStringLocalizer<AppStrings> Localizer { get; set; } = default!;
 
     [AutoInject] public IStringLocalizer<ApiStrings> EmailLocalizer { get; set; } = default!;
+
+    private static string ColorOf(ProjectScanVerdict? verdict) => verdict switch
+    {
+        ProjectScanVerdict.Good => EmailStyles.Good,
+        ProjectScanVerdict.NeedsWork => EmailStyles.Warning,
+        ProjectScanVerdict.Poor => EmailStyles.Bad,
+        _ => EmailStyles.Muted
+    };
+
+    private static string ClassOf(ProjectScanVerdict? verdict) => verdict switch
+    {
+        ProjectScanVerdict.Good => "bf-good",
+        ProjectScanVerdict.NeedsWork => "bf-warning",
+        ProjectScanVerdict.Poor => "bf-bad",
+        _ => "bf-muted"
+    };
 }
 
 public sealed class ProjectScansEmailModel
@@ -37,5 +55,5 @@ public sealed record ProjectScansEmailProject(string Name, string Host, Uri Scan
 
 /// <param name="Kind">The scan's name, such as "Security".</param>
 /// <param name="Result">"B+, needs work", or why there is none.</param>
-/// <param name="Color">Its verdict's color, written into the email, which reads no style sheet.</param>
-public sealed record ProjectScansEmailScan(string Kind, string Result, string Color);
+/// <param name="Verdict">What colors the result; none when the scan couldn't reach the app.</param>
+public sealed record ProjectScansEmailScan(string Kind, string Result, ProjectScanVerdict? Verdict);

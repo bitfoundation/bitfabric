@@ -37,9 +37,10 @@
 }
 
 .np-choice-badge {
-    padding: 1px 8px;
+    padding: 0 8px;
+    border: $bit-shape-border-width solid $bit-color-border-secondary;
     border-radius: $bit-shape-radius-full;
-    background: $bit-color-background-tertiary;
+    background: $bit-color-background-primary;
     font-size: $bit-typography-fs-2xs;
     font-weight: $bit-typography-fw-semibold;
     white-space: nowrap;

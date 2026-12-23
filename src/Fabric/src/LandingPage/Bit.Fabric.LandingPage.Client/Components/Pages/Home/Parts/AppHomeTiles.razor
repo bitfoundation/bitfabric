@@ -12,9 +12,9 @@
                 @if (tile.Value is not null)
                 {
                     @* Isolated, so a right-to-left page keeps "$10" and "€4" the way they're written *@
-                    <bdi class="aht-value">@tile.Value</bdi>
+                    <bdi class="aht-value app-latin-digits">@tile.Value</bdi>
                 }
-                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@tile.Text</BitText>
+                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@tile.Text@tile.Refs</BitText>
                 @tile.More
             </div>
         </li>

@@ -84,7 +84,8 @@ public sealed record AppHomeFilmScene(string Caption, AppHomeFilmPart[] Parts, A
     /// <summary>Whose screen this is: their face and name over the device, so a change of person is seen at once.</summary>
     public AppHomePerson? Person { get; init; }
 
-    public bool Rtl { get; init; }
+    /// <summary>Which way the app on the device reads, when it is in a language of its own; without it, the visitor's.</summary>
+    public bool? Rtl { get; init; }
 
     /// <summary>The app in another brand's look, for Rebrand.</summary>
     public bool Restyled { get; init; }
@@ -199,8 +200,8 @@ public sealed record FilmFrame(AppHomeDevice Device, string Label)
     /// <summary>The page in the dark theme, or in the light one when false, whichever theme the film is in; without it, in the film's.</summary>
     public bool? Dark { get; init; }
 
-    /// <summary>The page right to left.</summary>
-    public bool Rtl { get; init; }
+    /// <summary>Which way the page reads, when it is in a language of its own; without it, as the app around it.</summary>
+    public bool? Rtl { get; init; }
 
     /// <summary>A store screenshot's caption: the device then sits under it, on a colored background.</summary>
     public string? Caption { get; init; }

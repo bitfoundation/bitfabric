@@ -85,7 +85,7 @@
     gap: 26px;
     padding: clamp(22px, 3vw, 36px);
     --bit-Slider-color: var(--lp-fg);
-    --bit-Slider-rail-color: var(--lp-bg-alt);
+    --bit-Slider-rail-color: color-mix(in oklab, var(--lp-fg) 18%, transparent);
     --bit-Slider-thumb-size: 22px;
     --bit-Slider-font-size: .9375rem;
 
@@ -119,9 +119,9 @@
     transition: background-color .15s, color .15s;
 
     &.is-selected {
-        border-color: var(--hs-board);
-        background: var(--hs-board);
-        color: var(--hs-board-fg);
+        border-color: var(--lp-accent);
+        background: var(--lp-accent);
+        color: var(--lp-accent-fg);
     }
 }
 
@@ -238,6 +238,10 @@
         border-top-color: var(--lp-fg);
         background: transparent;
 
+        ul {
+            padding-bottom: 10px;
+        }
+
         ::deep .hs-plan-cta {
             margin-top: auto;
         }
@@ -245,7 +249,7 @@
 }
 
 .hs-plan-summary {
-    min-height: 3em;
+    min-height: 3.2em;
     color: var(--lp-fg-muted);
     font-size: .9375rem;
 }

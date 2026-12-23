@@ -277,13 +277,13 @@
 }
 
 .fa-pill-has {
-    border-color: $bit-color-success;
-    color: $bit-color-success;
+    border-color: $bit-color-success-foreground;
+    color: $bit-color-success-foreground;
 }
 
 .fa-pill-missing {
-    border-color: $bit-color-error;
-    color: $bit-color-error;
+    border-color: $bit-color-error-foreground;
+    color: $bit-color-error-foreground;
 }
 
 ::deep .fa-report-label {

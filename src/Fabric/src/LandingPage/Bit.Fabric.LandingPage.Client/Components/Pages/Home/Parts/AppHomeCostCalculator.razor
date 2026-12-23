@@ -3,7 +3,7 @@
 
 <div class="ahc">
     <p class="ahc-total" aria-live="polite">
-        <bdi class="ahc-total-number">€@Total</bdi>
+        <bdi class="ahc-total-number app-latin-digits">€@Total</bdi>
         <span>@Localizer[nameof(LandingStrings.AppHomeCostPerMonth)]</span>
     </p>
 
@@ -13,7 +13,7 @@
         {
             <div @key="row.Id" class="ahc-part" style="flex-grow:@(IsOn(row) ? row.Euros : 0);--ahc-shade:@(row.Shade)%">
                 <span class="ahc-fill"></span>
-                <bdi class="ahc-part-price">€@row.Euros</bdi>
+                <bdi class="ahc-part-price app-latin-digits">€@row.Euros</bdi>
             </div>
         }
     </div>
@@ -33,7 +33,7 @@
                     </span>
                     <BitToggle Size="BitSize.Small" Color="BitColor.Success" AriaLabel="@row.Title" ReadOnly="row.IsRequired" DefaultValue="IsOn(row)" OnChange="on => Set(row, on)" />
                 </div>
-                <bdi class="ahc-price">€@row.Euros</bdi>
+                <bdi class="ahc-price app-latin-digits">€@row.Euros</bdi>
                 @if (row.Spec is not null)
                 {
                     <span class="ahc-note">@row.Spec</span>
@@ -52,7 +52,7 @@
             @foreach (var (title, text) in Free)
             {
                 <li>
-                    <BitIcon IconName="@BitIconName.CheckMark" Color="BitColor.Success" />
+                    <BitIcon Class="ahc-free-icon" IconName="@BitIconName.CheckMark" Color="BitColor.Success" />
                     <span class="ahc-free-words">
                         <strong>@title</strong>
                         @if (text is not null)

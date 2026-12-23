@@ -4,8 +4,7 @@
 @inherits LandingPageBase
 @using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts
 
-<LandingPageData Title="@Localizer[nameof(LandingStrings.NewProjectSetUpTitle)]"
-             PageTitle="@Localizer[nameof(LandingStrings.NewProjectPageTitle)]"
+<LandingPageData PageTitle="@Localizer[nameof(LandingStrings.NewProjectPageTitle)]"
              Description="@Localizer[nameof(LandingStrings.NewProjectPageDescription)]" />
 
 @* The parts read the answers from the page's state; the app's shell already shows the brand, so the page's bar keeps only the
@@ -21,7 +20,7 @@
     <div class="np-split">
         <div class="np-split-main">
             <div class="np-intro">
-                <BitText Typography="BitTypography.H3" Element="h2" Class="np-title">@Localizer[nameof(LandingStrings.NewProjectSetUpTitle)]</BitText>
+                <BitText Typography="BitTypography.H3" Element="h1" Class="np-title">@Localizer[nameof(LandingStrings.NewProjectSetUpTitle)]</BitText>
                 <nav class="np-stepper" aria-label="@Localizer[nameof(LandingStrings.NewProjectSteps)]">
                     <ol>
                         @for (var i = 0; i < StepTitles.Length; i++)

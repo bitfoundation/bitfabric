@@ -10,9 +10,9 @@
     @if (FullScreen is false)
     {
     <div class="pane-header">
-        <BitIcon IconName="@GetDeviceIconName(device)" Size="BitSize.Small" Color="BitColor.SecondaryForeground" />
-        <BitText Typography="BitTypography.Body2" Class="pane-device" NoWrap>@deviceName</BitText>
-        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="pane-size" NoWrap>@SizeText</BitText>
+        <BitIcon IconName="@GetDeviceIconName(device)" Size="BitSize.Small" Color="BitColor.SecondaryForeground" Class="pane-icon" />
+        <BitText Typography="BitTypography.Body2" Class="pane-device app-latin-digits" NoWrap Dir="BitDir.Auto">@deviceName</BitText>
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="pane-size app-latin-digits" NoWrap Dir="BitDir.Ltr">@SizeText</BitText>
         @if (GetChips().ToArray() is { Length: > 0 } chips)
         {
             <div class="pane-chips">
@@ -26,29 +26,31 @@
         {
             <BitSpacer />
         }
-        <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" StopPropagation
-                   IconName="@BitIconName.Rotate"
-                   Title="@Localizer[nameof(WorkbenchStrings.Rotate)]"
-                   AriaLabel="@Localizer[nameof(WorkbenchStrings.Rotate)]"
-                   OnClick="() => OnRotate.InvokeAsync(Pane)" />
-        <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" StopPropagation
-                   IconName="@BitIconName.Camera"
-                   Title="@Localizer[nameof(WorkbenchStrings.ScreenshotThisView)]"
-                   AriaLabel="@Localizer[nameof(WorkbenchStrings.ScreenshotThisView)]"
-                   OnClick="() => OnScreenshot.InvokeAsync(Pane)" />
-        <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" StopPropagation
-                   IconName="@BitIconName.OpenInNewTab"
-                   Href="@previewUrl" Target="_blank"
-                   Title="@Localizer[nameof(WorkbenchStrings.OpenInNewTab)]"
-                   AriaLabel="@Localizer[nameof(WorkbenchStrings.OpenInNewTab)]" />
-        @if (CanRemove)
-        {
+        <div class="pane-tools">
             <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" StopPropagation
-                       IconName="@BitIconName.Cancel"
-                       Title="@Localizer[nameof(WorkbenchStrings.RemoveView)]"
-                       AriaLabel="@Localizer[nameof(WorkbenchStrings.RemoveView)]"
-                       OnClick="() => OnRemove.InvokeAsync(Pane)" />
-        }
+                       IconName="@BitIconName.Rotate"
+                       Title="@Localizer[nameof(WorkbenchStrings.Rotate)]"
+                       AriaLabel="@Localizer[nameof(WorkbenchStrings.Rotate)]"
+                       OnClick="() => OnRotate.InvokeAsync(Pane)" />
+            <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" StopPropagation
+                       IconName="@BitIconName.Camera"
+                       Title="@Localizer[nameof(WorkbenchStrings.ScreenshotThisView)]"
+                       AriaLabel="@Localizer[nameof(WorkbenchStrings.ScreenshotThisView)]"
+                       OnClick="() => OnScreenshot.InvokeAsync(Pane)" />
+            <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" StopPropagation
+                       IconName="@BitIconName.OpenInNewTab"
+                       Href="@previewUrl" Target="_blank"
+                       Title="@Localizer[nameof(WorkbenchStrings.OpenInNewTab)]"
+                       AriaLabel="@Localizer[nameof(WorkbenchStrings.OpenInNewTab)]" />
+            @if (CanRemove)
+            {
+                <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" StopPropagation
+                           IconName="@BitIconName.Cancel"
+                           Title="@Localizer[nameof(WorkbenchStrings.RemoveView)]"
+                           AriaLabel="@Localizer[nameof(WorkbenchStrings.RemoveView)]"
+                           OnClick="() => OnRemove.InvokeAsync(Pane)" />
+            }
+        </div>
     </div>
     }
 

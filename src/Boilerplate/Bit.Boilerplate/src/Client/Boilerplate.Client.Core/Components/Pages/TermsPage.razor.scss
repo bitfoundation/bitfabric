@@ -18,21 +18,21 @@ article {
     }
 
     ::deep {
-        .bit-txt:not(h3, h5) {
+        .bit-txt:not(h2, h3) {
             line-height: 1.75;
         }
 
-        h3.bit-txt {
+        h2.bit-txt {
             margin-top: 2.5rem;
         }
 
-        h5.bit-txt {
+        h3.bit-txt {
             margin-top: 2rem;
             margin-bottom: 0.25rem;
         }
 
         /* The first heading opens the page - the space above it belongs to the card, not to the heading. */
-        h3.bit-txt:first-of-type {
+        h2.bit-txt:first-of-type {
             margin-top: 0;
         }
     }

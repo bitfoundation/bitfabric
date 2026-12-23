@@ -33,6 +33,13 @@ $breakpoint-lg: 1280px;
     --lp-fg-muted: #{$fg-muted};
     --lp-line: #{$line};
 
+    // A shadow mixed from --lp-fg would glow on a dark page
+    @if $scheme == dark {
+        --lp-shade: #000000;
+    } @else {
+        --lp-shade: #{$fg};
+    }
+
     // Bit.BlazorUI's own variables follow the sample's palette, so its components match without styles of their own
     --bit-clr-pri: var(--lp-accent);
     --bit-clr-pri-hover: color-mix(in oklab, var(--lp-accent), var(--lp-fg) 12%);
@@ -84,6 +91,8 @@ $breakpoint-lg: 1280px;
     --bit-shp-radius-control: #{$control-radius};
     --bit-shp-radius-button: #{$control-radius};
     --bit-shp-radius-surface: #{$radius};
+    // A rounder checkbox reads as a radio button
+    --bit-Checkbox-radius: min(#{$control-radius}, 5px);
 }
 
 @mixin stacks {

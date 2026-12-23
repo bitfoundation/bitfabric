@@ -158,16 +158,23 @@
 .gallery-tile-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 0;
+    gap: 2px 20px;
+    overflow: hidden;
     margin: 0;
     padding: 0;
     list-style: none;
     font-size: .8125rem;
     color: var(--lp-fg);
 
-    li:not(:last-child)::after {
+    li {
+        position: relative;
+    }
+
+    // Sits in the gap before each tag, so the list clips the one that starts a line
+    li::before {
         content: "\00B7";
-        margin-inline: 8px;
+        position: absolute;
+        inset-inline-start: -12px;
         color: var(--lp-fg-muted);
     }
 }

@@ -105,10 +105,13 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    // The language button's own padding, less the links', so its icon starts where their text does
+    margin-inline-start: -9px;
     padding-block: 8px 20px;
 }
 
 .lp-nav-panel-actions {
     display: grid;
     gap: 10px;
+    --bit-siz-ctrl-sm: 40px;
 }

@@ -65,7 +65,7 @@
 
 .ecommerce-window {
     position: absolute;
-    inset: 0 8% 32px;
+    inset: 0 8% 52px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
@@ -74,16 +74,16 @@
     background: color-mix(in oklab, var(--lp-line), var(--lp-surface) 40%);
 
     span {
-        border-radius: inherit;
+        border-radius: 0 0 18px 18px;
         background: linear-gradient(180deg, color-mix(in oklab, #BFDDF2, var(--lp-bg) 35%), color-mix(in oklab, var(--lp-sun), var(--lp-bg) 70%));
     }
 
     span:first-child {
-        border-radius: 999px 0 18px 18px;
+        border-start-start-radius: 999px;
     }
 
     span:last-child {
-        border-radius: 0 999px 18px 18px;
+        border-start-end-radius: 999px;
     }
 }
 
@@ -195,7 +195,8 @@
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: 14px 14px 14px 4px;
+    border-radius: 14px;
+    border-end-start-radius: 4px;
     background: var(--lp-accent-soft);
     color: var(--lp-accent);
     font-size: 1.25rem;
@@ -228,7 +229,7 @@
     border: 1px solid var(--lp-line);
     border-radius: var(--lp-radius);
     background: var(--lp-surface);
-    box-shadow: 0 24px 60px -40px color-mix(in oklab, var(--lp-fg) 50%, transparent);
+    box-shadow: 0 24px 60px -40px color-mix(in oklab, var(--lp-shade) 50%, transparent);
 }
 
 .ecommerce-care-week {

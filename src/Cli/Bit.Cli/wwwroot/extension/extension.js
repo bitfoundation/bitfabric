@@ -1,5 +1,7 @@
 // The theme of the VS Code window, posted in by the webview that frames this page each time it changes.
 (() => {
+    const known = new Set(document.head.querySelector('style')?.textContent.match(/--vscode-[\w-]+/g));
+
     window.addEventListener('message', event => {
         const message = event.data;
 
@@ -9,10 +11,12 @@
 
         const root = document.documentElement;
 
-        for (const [name, value] of Object.entries(message.vars || {})) {
-            if (name.startsWith('--vscode-')) {
-                root.style.setProperty(name, value);
-            }
+        const vars = message.vars || {};
+        Object.keys(vars).filter(name => name.startsWith('--vscode-')).forEach(name => known.add(name));
+
+        // A color the new theme leaves out has to go, or the last theme's stays.
+        for (const name of known) {
+            root.style.setProperty(name, vars[name] ?? 'initial');
         }
 
         const kinds = ['vscode-light', 'vscode-dark', 'vscode-high-contrast', 'vscode-high-contrast-light'];

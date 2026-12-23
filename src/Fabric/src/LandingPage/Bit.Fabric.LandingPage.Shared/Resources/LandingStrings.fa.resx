@@ -3696,7 +3696,7 @@
     <value>داخلی</value>
   </data>
     <data name="NewProjectOptionFramework" xml:space="preserve">
-    <value>نسخهٔ C# .NET</value>
+    <value>نسخهٔ ⁦C# .NET⁩</value>
   </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>میزبانی API</value>
@@ -3714,7 +3714,7 @@
     <value>آنچه پروژه علاوه بر قابلیت‌های شما با خودش دارد.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
-    <value>نسخه‌ای از C# .NET که پروژه روی آن ساخته می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
+    <value>نسخه‌ای از ⁦C# .NET⁩ که پروژه روی آن ساخته می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و ⁦C# .NET⁩ هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>اینکه API در صورت نیاز جدا از وب‌اپ منتشر شود یا نه.</value>
@@ -4353,7 +4353,7 @@
     <value>همین حالا روی این کامپیوتر است</value>
   </data>
     <data name="SetupProjectOnThisComputerHint" xml:space="preserve">
-    <value>ترمینال را در پوشهٔ پروژه‌تان باز کنید، همان که فایل .slnx آن را دارد، و خط را آنجا بچسبانید.</value>
+    <value>ترمینال را در پوشهٔ پروژه‌تان باز کنید، همان که فایل ⁦.slnx⁩ آن را دارد، و خط را آنجا بچسبانید.</value>
   </data>
     <data name="SetupProjectRepositoryLabel" xml:space="preserve">
     <value>نشانی مخزن‌تان</value>
@@ -5016,7 +5016,7 @@
     <value>هزینهٔ bit Fabric</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>لایسنس پروژه اولتان رایگان است؛ ماهی €10 تا سه پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، و ماهی €80 همه پروژه‌ها را. اجرای اپ شما یک سرور Linux، حدود ماهی {0}، و یک دامنه هزینه دارد، و پلن AI که همین حالا دارید هم رویش می‌آید، از ماهی $10. از ما هیچ Credit در کار نیست.</value>
+    <value>لایسنس پروژه اولتان رایگان است؛ ماهی ⁦€10⁩ تا سه پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، و ماهی ⁦€80⁩ همه پروژه‌ها را. اجرای اپ شما یک سرور Linux، حدود ماهی {0}، و یک دامنه هزینه دارد، و پلن AI که همین حالا دارید هم رویش می‌آید، از ماهی ⁦$10⁩. از ما هیچ Credit در کار نیست.</value>
   </data>
   <data name="CompareCostLink" xml:space="preserve">
     <value>همهٔ هزینه‌ها، به‌تفصیل</value>
@@ -5085,7 +5085,7 @@
     <value>وب، Android، iOS، Windows و macOS، از یک codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
-    <value>پروژه اولتان رایگان؛ ماهی €10 تا سه پروژه، و ماهی €80 برای همه پروژه‌ها. سرور شما حدود ماهی {0}، و پلن AI شما از ماهی $10؛ بدون Credit از ما</value>
+    <value>پروژه اولتان رایگان؛ ماهی ⁦€10⁩ تا سه پروژه، و ماهی ⁦€80⁩ برای همه پروژه‌ها. سرور شما حدود ماهی {0}، و پلن AI شما از ماهی ⁦$10⁩؛ بدون Credit از ما</value>
   </data>
   <data name="CompareOursAi" xml:space="preserve">
     <value>به انتخاب خودتان: Copilot، Codex، Claude، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان. خود bit Fabric هرگز promptهای شما را نمی‌بیند</value>
@@ -5103,7 +5103,7 @@
     <value>برای هر پروژه یک لایسنس، و لایسنس پروژه اولتان رایگان. مشتری‌ای که پروژه‌ای را به او تحویل می‌دهید، با همین قواعد لایسنس خودش را می‌گیرد</value>
   </data>
   <data name="CompareOursUpdates" xml:space="preserve">
-    <value>هر نسخهٔ تازه، با 500+ بهبود در ماه، به دست AI شما به پروژه می‌آید و تغییرهایی که داده‌اید می‌ماند</value>
+    <value>هر نسخهٔ تازه، با ⁦500+⁩ بهبود در ماه، به دست AI شما به پروژه می‌آید و تغییرهایی که داده‌اید می‌ماند</value>
   </data>
   <data name="CompareGapPreviewTitle" xml:space="preserve">
     <value>اپ شما اول روی کامپیوتر خودتان اجرا می‌شود</value>
@@ -5226,7 +5226,7 @@
     <value>وب. اپ‌های خودش برای iOS، Android و دسکتاپ برای ساختن‌اند؛ انتشار اپ شما در storeها در مستنداتش پیدا نشد</value>
   </data>
   <data name="CompareLovableCost" xml:space="preserve">
-    <value>یک پلن رایگان با روزی 5 Credit. پلن Pro از ماهی $25 برای 100 Credit، تا $2,250 برای 10,000؛ همین Creditها هزینهٔ ساختن، میزبانی، پایگاه دادهٔ اپ و AI داخل اپتان را می‌دهند</value>
+    <value>یک پلن رایگان با روزی 5 Credit. پلن Pro از ماهی ⁦$25⁩ برای 100 Credit، تا ⁦$2,250⁩ برای 10,000؛ همین Creditها هزینهٔ ساختن، میزبانی، پایگاه دادهٔ اپ و AI داخل اپتان را می‌دهند</value>
   </data>
   <data name="CompareLovableAi" xml:space="preserve">
     <value>خود agent سرویس Lovable، با Credit برای هر پیام، پس promptهای شما به Lovable می‌روند؛ AI داخل اپتان از AI gateway خود Lovable عبور می‌کند</value>
@@ -5277,7 +5277,7 @@
     <value>وب، و موبایل از راه Expo برای App Store و Google Play. اپ دسکتاپ برای کاربرانتان در مستنداتش پیدا نشد</value>
   </data>
   <data name="CompareBoltCost" xml:space="preserve">
-    <value>یک پلن رایگان با ماهی 1M توکن. پلن Pro از ماهی $25، با شروع از 10M توکن؛ پروژه‌های بزرگ‌تر برای هر پیام توکن بیشتری خرج می‌کنند، چون Bolt فایل‌هایتان را می‌خواند و همگام می‌کند</value>
+    <value>یک پلن رایگان با ماهی 1M توکن. پلن Pro از ماهی ⁦$25⁩، با شروع از 10M توکن؛ پروژه‌های بزرگ‌تر برای هر پیام توکن بیشتری خرج می‌کنند، چون Bolt فایل‌هایتان را می‌خواند و همگام می‌کند</value>
   </data>
   <data name="CompareBoltAi" xml:space="preserve">
     <value>خود agent سرویس Bolt، که برای کار فایل‌های پروژه‌تان را می‌خواند، پس promptهای شما به Bolt می‌روند</value>
@@ -5307,7 +5307,7 @@
     <value>کنار هم: bit Fabric و Base44</value>
   </data>
   <data name="CompareBase44Answer" xml:space="preserve">
-    <value>اگر می‌خواهید پایگاه داده، حساب‌های کاربران و فضای ذخیرهٔ فایل اپتان در یک پلن برایتان اجرا شود، از ماهی $16 با پرداخت سالانه، Base44 انتخاب بهتری است. اگر همهٔ این‌ها را روی سرور خودتان می‌خواهید، با اپ برای همهٔ دستگاه‌ها، bit Fabric انتخاب بهتری است.</value>
+    <value>اگر می‌خواهید پایگاه داده، حساب‌های کاربران و فضای ذخیرهٔ فایل اپتان در یک پلن برایتان اجرا شود، از ماهی ⁦$16⁩ با پرداخت سالانه، Base44 انتخاب بهتری است. اگر همهٔ این‌ها را روی سرور خودتان می‌خواهید، با اپ برای همهٔ دستگاه‌ها، bit Fabric انتخاب بهتری است.</value>
   </data>
   <data name="CompareBase44Card" xml:space="preserve">
     <value>همه چیز در یک پلن برایتان اجرا می‌شود، کنار همه چیز روی سرور خودتان</value>
@@ -5328,7 +5328,7 @@
     <value>وب، و یک اپ موبایل که اپ منتشرشدهٔ شما را نشان می‌دهد، با فایل‌های storeها در پلن Builder. اپ دسکتاپ برای کاربرانتان در مستنداتش پیدا نشد</value>
   </data>
   <data name="CompareBase44Cost" xml:space="preserve">
-    <value>یک پلن رایگان با 25 Credit پیام. پلن Starter ماهی $16 با پرداخت سالانه، با 100 Credit پیام؛ همگام‌سازی با GitHub از پلن Builder، ماهی $40 با پرداخت سالانه</value>
+    <value>یک پلن رایگان با 25 Credit پیام. پلن Starter ماهی ⁦$16⁩ با پرداخت سالانه، با 100 Credit پیام؛ همگام‌سازی با GitHub از پلن Builder، ماهی ⁦$40⁩ با پرداخت سالانه</value>
   </data>
   <data name="CompareBase44Ai" xml:space="preserve">
     <value>خود agent سرویس Base44، پس promptهای شما به Base44 می‌روند</value>
@@ -5379,7 +5379,7 @@
     <value>وب، و اپ‌های موبایل با Expo، با مستندات ارسال به TestFlight و App Store. اپ دسکتاپ برای کاربرانتان در مستنداتش پیدا نشد</value>
   </data>
   <data name="CompareReplitCost" xml:space="preserve">
-    <value>یک پلن رایگان با سهمیهٔ روزانهٔ AI. پلن Core ماهی $20 با $20 Credit که به ماه بعد منتقل نمی‌شود؛ و پلن Pro با $100. هزینهٔ AI داخل اپتان با نرخ سرویس‌دهنده از Creditهایتان کم می‌شود</value>
+    <value>یک پلن رایگان با سهمیهٔ روزانهٔ AI. پلن Core ماهی ⁦$20⁩ با ⁦$20⁩ Credit که به ماه بعد منتقل نمی‌شود؛ و پلن Pro با ⁦$100⁩. هزینهٔ AI داخل اپتان با نرخ سرویس‌دهنده از Creditهایتان کم می‌شود</value>
   </data>
   <data name="CompareReplitAi" xml:space="preserve">
     <value>خود agent سرویس Replit، پس promptهای شما به Replit می‌روند؛ هزینهٔ AI داخل اپتان هم از راه Replit حساب می‌شود</value>
@@ -5430,7 +5430,7 @@
     <value>وب. اپ iOS خودش برای ساختن است؛ ساخت اپ برای کاربرانتان در مستنداتش پیدا نشد</value>
   </data>
   <data name="CompareV0Cost" xml:space="preserve">
-    <value>یک پلن رایگان با روزی 7 پیام. پلن Plus ماهی $30 برای هر کاربر، با $30 Credit برای هر نفر و روزی $2 Credit برای وارد شدن؛ توکن‌ها با نرخ هر مدل حساب می‌شوند</value>
+    <value>یک پلن رایگان با روزی 7 پیام. پلن Plus ماهی ⁦$30⁩ برای هر کاربر، با ⁦$30⁩ Credit برای هر نفر و روزی ⁦$2⁩ Credit برای وارد شدن؛ توکن‌ها با نرخ هر مدل حساب می‌شوند</value>
   </data>
   <data name="CompareV0Ai" xml:space="preserve">
     <value>مدل‌های خود v0، پس promptهای شما به Vercel می‌روند</value>
@@ -5484,7 +5484,7 @@
     <value>هر پلتفرم اپ دیگری است که AI شما باید بسازد و تست کند</value>
   </data>
   <data name="CompareEmptyCost" xml:space="preserve">
-    <value>پلن AI شما: Copilot Pro ماهی $10، Claude Pro یا ChatGPT Plus ماهی $20؛ و یک سرور وقتی اپتان آنلاین شد</value>
+    <value>پلن AI شما: Copilot Pro ماهی ⁦$10⁩، Claude Pro یا ChatGPT Plus ماهی ⁦$20⁩؛ و یک سرور وقتی اپتان آنلاین شد</value>
   </data>
   <data name="CompareEmptyAi" xml:space="preserve">
     <value>همان agentی که انتخاب می‌کنید؛ سازنده‌اش promptهای شما را با شرایط پلنش می‌بیند</value>
@@ -5532,7 +5532,7 @@
     <value>چیزی متوقف نمی‌شود: یک بار پرداخت کرده‌اید</value>
   </data>
   <data name="CompareKitsCost" xml:space="preserve">
-    <value>یک بار: ShipFast از $199، Makerkit با $349 برای یک کاربر یا $649 برای پنج کاربر، supastarter از €349 برای یک صندلی تا €1,499 برای ده صندلی</value>
+    <value>یک بار: ShipFast از ⁦$199⁩، Makerkit با ⁦$349⁩ برای یک کاربر یا ⁦$649⁩ برای پنج کاربر، supastarter از ⁦€349⁩ برای یک صندلی تا ⁦€1,499⁩ برای ده صندلی</value>
   </data>
   <data name="CompareKitsTerms" xml:space="preserve">
     <value>لایسنس Makerkit و supastarter به ازای هر کاربر یا صندلی است. فروش دوبارهٔ کد در ShipFast و supastarter ممنوع است؛ در Makerkit، مشتری‌ای که کد را دریافت می‌کند به لایسنس خودش نیاز دارد</value>
@@ -5574,7 +5574,7 @@
     <value>به‌روزرسانی‌هایی که تغییرهای شما را نگه می‌دارند</value>
   </data>
   <data name="CompareKitsMoreUpgradesText" xml:space="preserve">
-    <value>هر نسخهٔ تازه، با 500+ بهبود در ماه، به دست AI شما به پروژه می‌آید و آنچه تغییر داده‌اید می‌ماند.</value>
+    <value>هر نسخهٔ تازه، با ⁦500+⁩ بهبود در ماه، به دست AI شما به پروژه می‌آید و آنچه تغییر داده‌اید می‌ماند.</value>
   </data>
   <data name="CompareKitsMoreWatchedTitle" xml:space="preserve">
     <value>اپ منتشرشدهٔ شما، زیر نظر</value>
@@ -5619,7 +5619,7 @@
     <value>کد kit، برای ساختن روی آن</value>
   </data>
   <data name="CompareHubHostedWhere" xml:space="preserve">
-    <value>کد در هر پنج تا با Git همگام می‌شود، در Base44 از پلن ماهی $40 با پرداخت سالانه؛ اپ شما روی پلتفرم builder اجرا می‌شود</value>
+    <value>کد در هر پنج تا با Git همگام می‌شود، در Base44 از پلن ماهی ⁦$40⁩ با پرداخت سالانه؛ اپ شما روی پلتفرم builder اجرا می‌شود</value>
   </data>
   <data name="CompareHubEmptyWhere" xml:space="preserve">
     <value>هر جا که شما و AI‌تان بگذاریدش</value>
@@ -5646,13 +5646,13 @@
     <value>این‌جا مقایسه نشده</value>
   </data>
   <data name="CompareHubHostedCost" xml:space="preserve">
-    <value>پلن‌های پولی از ماهی $16 تا $30 برای شروع؛ در Lovable، همان Creditها هزینهٔ اجرای اپ شما را هم می‌دهند</value>
+    <value>پلن‌های پولی از ماهی ⁦$16⁩ تا ⁦$30⁩ برای شروع؛ در Lovable، همان Creditها هزینهٔ اجرای اپ شما را هم می‌دهند</value>
   </data>
   <data name="CompareHubEmptyCost" xml:space="preserve">
-    <value>پلن AI شما، از ماهی $10</value>
+    <value>پلن AI شما، از ماهی ⁦$10⁩</value>
   </data>
   <data name="CompareHubKitCost" xml:space="preserve">
-    <value>از $199 تا €1,499، یک بار</value>
+    <value>از ⁦$199⁩ تا ⁦€1,499⁩، یک بار</value>
   </data>
   <data name="CompareHubHostedLeaving" xml:space="preserve">
     <value>داده‌های اپ شما دستی بیرون می‌روند: در Lovable فقط به Supabase، در پلن Pro سرویس Bolt به Supabase خودتان، و eject در Base44 هیچ داده‌ای را کپی نمی‌کند</value>
@@ -5760,16 +5760,16 @@
     <value>اولین قابلیت را بخواهید</value>
   </data>
   <data name="ForStepAskText" xml:space="preserve">
-    <value>{0} را بنویسید و بگویید چه می‌خواهید، با زبان خودتان.</value>
+    <value>⁦{0}⁩ را بنویسید و بگویید چه می‌خواهید، با زبان خودتان.</value>
   </data>
   <data name="ForStepAskPlainText" xml:space="preserve">
-    <value>با زبان خودتان بگویید چه می‌خواهید و اینکه باید از skill {0} پیروی کند.</value>
+    <value>با زبان خودتان بگویید چه می‌خواهید و اینکه باید از skill ⁦{0}⁩ پیروی کند.</value>
   </data>
   <data name="ForCostTitle" xml:space="preserve">
     <value>هزینه‌اش</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>پروژه اولتان رایگان است، ماهی €10 تا سه پروژه را پوشش می‌دهد و ماهی €80 همه پروژه‌ها را، و bit Fabric هیچ Credit برای AI نمی‌فروشد.</value>
+    <value>پروژه اولتان رایگان است، ماهی ⁦€10⁩ تا سه پروژه را پوشش می‌دهد و ماهی ⁦€80⁩ همه پروژه‌ها را، و bit Fabric هیچ Credit برای AI نمی‌فروشد.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>سرور شما</value>
@@ -5862,7 +5862,7 @@
     <value>اگر agent من این‌جا نباشد چه؟</value>
   </data>
   <data name="ForAnswerNotListed" xml:space="preserve">
-    <value>بیشتر agentها AGENTS.md را می‌خوانند، قالب باز دستورالعمل‌های agent، و هر پروژه یکی دارد. agent خودتان را به آن و به skillهای پوشهٔ .agents/skills راهنمایی کنید.</value>
+    <value>بیشتر agentها AGENTS.md را می‌خوانند، قالب باز دستورالعمل‌های agent، و هر پروژه یکی دارد. agent خودتان را به آن و به skillهای پوشهٔ ⁦.agents/skills⁩ راهنمایی کنید.</value>
   </data>
   <data name="ForQuestionWhich" xml:space="preserve">
     <value>کدام را انتخاب کنم؟</value>
@@ -5898,16 +5898,16 @@
     <value>پوشهٔ پروژه را باز کنید و بعد Copilot Chat را. Visual Studio، JetBrains IDEها، Copilot CLI و Copilot در GitHub.com هم همین skillها را به کار می‌برند.</value>
   </data>
   <data name="ForCopilotCostValue" xml:space="preserve">
-    <value>از ماهی $0</value>
+    <value>از ماهی ⁦$0⁩</value>
   </data>
   <data name="ForCopilotCostText" xml:space="preserve">
-    <value>Copilot Free برای شروع؛ Pro ماهی $10 است.</value>
+    <value>Copilot Free برای شروع؛ Pro ماهی ⁦$10⁩ است.</value>
   </data>
   <data name="ForCopilotQuestionPlan" xml:space="preserve">
     <value>به پلن پولی Copilot نیاز دارم؟</value>
   </data>
   <data name="ForCopilotAnswerPlan" xml:space="preserve">
-    <value>نه. Copilot Free کار می‌کند و مدلی که با کلید خودتان اضافه کنید حتی بدون پلن Copilot هم کار می‌کند. Pro ماهی $10 است.</value>
+    <value>نه. Copilot Free کار می‌کند و مدلی که با کلید خودتان اضافه کنید حتی بدون پلن Copilot هم کار می‌کند. Pro ماهی ⁦$10⁩ است.</value>
   </data>
   <data name="ForCopilotQuestionModels" xml:space="preserve">
     <value>Copilot می‌تواند DeepSeek، Qwen یا مدلی روی کامپیوتر من را به کار بگیرد؟</value>
@@ -5946,10 +5946,10 @@
     <value>دستور claude را در پوشهٔ پروژه اجرا کنید، یا پوشه را در VS Code با افزونهٔ Claude Code باز کنید.</value>
   </data>
   <data name="ForClaudeCostValue" xml:space="preserve">
-    <value>از ماهی $20</value>
+    <value>از ماهی ⁦$20⁩</value>
   </data>
   <data name="ForClaudeCostText" xml:space="preserve">
-    <value>Claude Pro، همراه با Claude Code؛ با پرداخت سالانه ماهی $17.</value>
+    <value>Claude Pro، همراه با Claude Code؛ با پرداخت سالانه ماهی ⁦$17⁩.</value>
   </data>
   <data name="ForClaudeQuestionModels" xml:space="preserve">
     <value>Claude Code می‌تواند مدل دیگری را به کار بگیرد؟</value>
@@ -5973,7 +5973,7 @@
     <value>ابزارهایش، وقتی پروژه را مورد اعتماد اعلام کنید.</value>
   </data>
   <data name="ForCodexSkillLine" xml:space="preserve">
-    <value>یک $ و نام skill را بنویسید، یا ‎/skills را برای انتخاب یکی.</value>
+    <value>یک $ و نام skill را بنویسید، یا ⁦/skills⁩ را برای انتخاب یکی.</value>
   </data>
   <data name="ForCodexStepTitle" xml:space="preserve">
     <value>آن را در Codex باز کنید</value>
@@ -5982,10 +5982,10 @@
     <value>در اپ Codex، ویرایشگرتان یا ترمینال. وقتی Codex پرسید، پروژه را مورد اعتماد اعلام کنید تا ابزارهای پروژه را بار کند.</value>
   </data>
   <data name="ForCodexCostValue" xml:space="preserve">
-    <value>از ماهی $20</value>
+    <value>از ماهی ⁦$20⁩</value>
   </data>
   <data name="ForCodexCostText" xml:space="preserve">
-    <value>ChatGPT Plus، همراه با Codex؛ Go با ماهی $8 برای کارهای سبک‌تر است.</value>
+    <value>ChatGPT Plus، همراه با Codex؛ Go با ماهی ⁦$8⁩ برای کارهای سبک‌تر است.</value>
   </data>
   <data name="ForCodexQuestionLocal" xml:space="preserve">
     <value>Codex می‌تواند مدلی روی کامپیوتر من را به کار بگیرد؟</value>
@@ -6015,10 +6015,10 @@
     <value>پوشهٔ پروژه را باز کنید و بعد Agent chat را.</value>
   </data>
   <data name="ForCursorCostValue" xml:space="preserve">
-    <value>از ماهی $8</value>
+    <value>از ماهی ⁦$8⁩</value>
   </data>
   <data name="ForCursorCostText" xml:space="preserve">
-    <value>Plus با مدل‌های خود Cursor؛ Premium با ماهی $30 مدل‌های سازندگان دیگر را هم اضافه می‌کند.</value>
+    <value>Plus با مدل‌های خود Cursor؛ Premium با ماهی ⁦$30⁩ مدل‌های سازندگان دیگر را هم اضافه می‌کند.</value>
   </data>
   <data name="ForCursorQuestionModels" xml:space="preserve">
     <value>کدام پلن Cursor مدل‌های Claude و GPT را دارد؟</value>
@@ -6039,7 +6039,7 @@
     <value>Antigravity چند agent را هم‌زمان در پس‌زمینه اجرا می‌کند، از اپ، CLI و افزونه‌های ویرایشگرش.</value>
   </data>
   <data name="ForAntigravityTools" xml:space="preserve">
-    <value>ابزارها در خود Antigravity اضافه می‌شوند: ‎/mcp را بنویسید تا MCP manager آن باز شود.</value>
+    <value>ابزارها در خود Antigravity اضافه می‌شوند: ⁦/mcp⁩ را بنویسید تا MCP manager آن باز شود.</value>
   </data>
   <data name="ForAntigravitySkillLine" xml:space="preserve">
     <value>Antigravity در هر نوبت نام و توضیح هر skill را می‌خواند و از همانی پیروی می‌کند که درخواست شما به آن بخورد.</value>
@@ -6051,7 +6051,7 @@
     <value>در اپ، یا دستور agy را در پوشهٔ پروژه اجرا کنید.</value>
   </data>
   <data name="ForAntigravityCostValue" xml:space="preserve">
-    <value>از ماهی $0</value>
+    <value>از ماهی ⁦$0⁩</value>
   </data>
   <data name="ForAntigravityCostText" xml:space="preserve">
     <value>یک پلن رایگان برای شروع؛ Google AI Pro و Ultra سقف‌ها را بالا می‌برند.</value>
@@ -6171,7 +6171,7 @@
     <value>Windsurf را به کار می‌بردم. چه چیزی عوض شده؟</value>
   </data>
   <data name="ForDevinAnswerWindsurf" xml:space="preserve">
-    <value>windsurf.com حالا به Devin Desktop می‌رسد که هنوز پوشهٔ قدیمی .windsurf/skills پروژه را هم می‌خواند.</value>
+    <value>windsurf.com حالا به Devin Desktop می‌رسد که هنوز پوشهٔ قدیمی ⁦.windsurf/skills⁩ پروژه را هم می‌خواند.</value>
   </data>
   <data name="ForLocalName" xml:space="preserve">
     <value>مدلی روی کامپیوتر شما</value>
@@ -6300,13 +6300,13 @@
     <value>آن‌طور که هر سازنده در 21 نوامبر 2026 اعلام کرده بود. قیمت‌ها، تخفیف‌ها و شرایط از آنِ خود سازنده است.</value>
   </data>
   <data name="ForChineseDeepSeekValue" xml:space="preserve">
-    <value>$0.30 و $1.20</value>
+    <value>⁦$0.30⁩ و ⁦$1.20⁩</value>
   </data>
   <data name="ForChineseDeepSeekText" xml:space="preserve">
     <value>برای هر میلیون token ورودی و خروجی deepseek-flash در ساعت‌های اوج، و نصف آن در ساعت‌های دیگر.</value>
   </data>
   <data name="ForChineseGlmValue" xml:space="preserve">
-    <value>از ماهی $18</value>
+    <value>از ماهی ⁦$18⁩</value>
   </data>
   <data name="ForChineseGlmText" xml:space="preserve">
     <value>پلن GLM Coding، برای Claude Code و ابزارهای برنامه‌نویسی دیگر.</value>
@@ -6717,7 +6717,7 @@
     <value>بابت چه چیزهایی پول می‌دهم؟</value>
   </data>
   <data name="CostAnswerPay" xml:space="preserve">
-    <value>پلن AI شما، مستقیم از سازنده‌اش؛ یک سرور، مستقیم از یک میزبان، حدود ماهی {0}؛ و یک دامنه. لایسنس bit Fabric برای پروژه اولتان رایگان است، و برای پروژه‌های بیشتر ماهی €10 یا €80. صفحهٔ قیمت‌ها همهٔ هزینه‌ها را نوشته است.</value>
+    <value>پلن AI شما، مستقیم از سازنده‌اش؛ یک سرور، مستقیم از یک میزبان، حدود ماهی {0}؛ و یک دامنه. لایسنس bit Fabric برای پروژه اولتان رایگان است، و برای پروژه‌های بیشتر ماهی ⁦€10⁩ یا ⁦€80⁩. صفحهٔ قیمت‌ها همهٔ هزینه‌ها را نوشته است.</value>
   </data>
   <data name="CostSourcesIntro" xml:space="preserve">
     <value>صفحه‌های خودِ Anthropic، هر کدام خوانده‌شده در {0}. شماره‌های این صفحه به این‌جا می‌رسند.</value>
@@ -6945,13 +6945,13 @@
     <value>یک تغییر را پیش از pull request آن بررسی می‌کند: formatting، این‌که api هنوز با نسخه‌های اپ که کاربرانتان دارند کار می‌کند، و testهایی که آن تغییر را پوشش می‌دهند.</value>
   </data>
   <data name="CliRefHook" xml:space="preserve">
-    <value>بررسی‌های git hookهای پروژه را اجرا می‌کند، که جلوی commit یا pushی را می‌گیرند که فایل .env، کلید، token یا فایلی بزرگ‌تر از 10 MB دارد.</value>
+    <value>بررسی‌های git hookهای پروژه را اجرا می‌کند، که جلوی commit یا pushی را می‌گیرند که فایل ⁦.env⁩، کلید، token یا فایلی بزرگ‌تر از 10 MB دارد.</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>database توسعه را از نو می‌سازد، تا اجرای بعدی اپ آن را دوباره بسازد و داده‌های اولیه را بریزد، یا آن را در DbGate باز می‌کند.</value>
   </data>
   <data name="CliRefOutdated" xml:space="preserve">
-    <value>نسخه‌هایی را که پروژه‌تان ثابت کرده و نسخهٔ تازه‌تری دارند فهرست می‌کند، packageها، GitHub Actions و SDK برای C# .NET، هر کدام با فایل و خطش، و آن‌هایی را که عمداً نگه داشته شده‌اند با دلیلشان.</value>
+    <value>نسخه‌هایی را که پروژه‌تان ثابت کرده و نسخهٔ تازه‌تری دارند فهرست می‌کند، packageها، GitHub Actions و SDK برای ⁦C# .NET⁩، هر کدام با فایل و خطش، و آن‌هایی را که عمداً نگه داشته شده‌اند با دلیلشان.</value>
   </data>
   <data name="CliRefCodespace" xml:space="preserve">
     <value>پروژه را روی GitHub Codespaces اجرا می‌کند، در codespace همان branch که دوباره به کارش می‌گیرد و فقط وقتی نباشد آن را می‌سازد، و نشانی‌های اپ روی همین کامپیوتر کار می‌کنند.</value>
@@ -7029,7 +7029,7 @@
     <value>وقتی ابزارهای برنامه‌نویسی Microsoft از قبل نصب است</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به C# .NET. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
+    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به ⁦C# .NET⁩. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و ⁦C# .NET⁩ هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>بعد یک terminal تازه باز کنید: {0} همهٔ فرمان‌ها را فهرست می‌کند.</value>
@@ -7245,7 +7245,7 @@
         <value>نه فقط مال ما: AI شما هر کتابخانهٔ به‌دردبخوری را می‌آورد، در وب، روی سرور و در همهٔ اپ‌ها.</value>
     </data>
     <data name="AppHomeAnyLibraryLead" xml:space="preserve">
-        <value>UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac. همین حالا هم JavaScript خودش را در مرورگر و WebView اجرا می‌کند، و کتابخانهٔ بومی خود Firebase را برای اعلان‌های Push در Android. هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
+        <value>UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و ⁦C# .NET⁩ هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac. همین حالا هم JavaScript خودش را در مرورگر و WebView اجرا می‌کند، و کتابخانهٔ بومی خود Firebase را برای اعلان‌های Push در Android. هر کتابخانهٔ دیگری را هم می‌پذیرد:</value>
     </data>
     <data name="AppHomeAnyLibraryCSharp" xml:space="preserve">
         <value>هر package، مستقیم از NuGet</value>

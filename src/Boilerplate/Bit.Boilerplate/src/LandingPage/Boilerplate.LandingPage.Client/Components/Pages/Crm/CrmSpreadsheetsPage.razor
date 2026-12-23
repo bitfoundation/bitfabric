@@ -22,7 +22,7 @@
                 var (company, amount, stage, next, flag) = sheetRows[row];
                 <span class="is-row">@((row + 1).ToString(CurrentCulture))</span>
                 <span dir="ltr">@company</span>
-                <span class="crm-sheet-num @(flag == "ref" ? "is-error" : null)">@(amount is null ? "#REF!" : amount.Value.ToString("N0", CurrentCulture))</span>
+                <span class="crm-sheet-num @(flag == "ref" ? "is-error" : null)">@if (amount is null) { <bdi dir="ltr">#REF!</bdi> } else { @amount.Value.ToString("N0", CurrentCulture) }</span>
                 <span class="@(flag == "conflict" ? "is-conflict" : null)">@R[stage]</span>
                 <span class="@(next is null ? "is-empty" : null)">@(next is null ? null : R[next].Value)</span>
             }

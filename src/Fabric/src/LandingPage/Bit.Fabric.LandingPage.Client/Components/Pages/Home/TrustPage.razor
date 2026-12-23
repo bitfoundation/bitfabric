@@ -13,11 +13,12 @@
     RenderFragment installers = @<span class="tr-links">
         @foreach (var (name, url) in Installers)
         {
-            <BitLink @key="name" Href="@url" Target="_blank" IconName="@BitIconName.OpenInNewWindow"><bdi dir="ltr">@name</bdi></BitLink>
+            <BitLink @key="name" Href="@url" Target="_blank" IconName="@BitIconName.OpenInNewWindow"><bdi dir="ltr" class="app-latin-digits">@name</bdi></BitLink>
         }
     </span>;
 
-    RenderFragment verify = @<code class="tr-command" dir="ltr">@AttestationLine</code>;
+    // The line the wizard's green shield gives to check a build's attestation (See NewProjectLineSteps), --repo kept whole
+    RenderFragment verify = @<code class="tr-command" dir="ltr">gh attestation verify &lt;bit.dll&gt; <span class="tr-option">--repo</span> bitfoundation/bitfabric</code>;
 }
 
 <LandingPageData PageTitle="@Localizer[nameof(LandingStrings.TrustPageTitle)]"

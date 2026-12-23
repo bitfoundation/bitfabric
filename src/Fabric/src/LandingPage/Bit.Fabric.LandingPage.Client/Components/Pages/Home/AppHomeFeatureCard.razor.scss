@@ -94,7 +94,9 @@
     display: inline-flex;
     align-items: center;
     gap: .35rem;
-    margin-top: auto;
+    margin-block: auto -.25rem;
+    // Tall enough for a finger, in the room the card leaves around it
+    padding-block: .25rem;
     font-size: $bit-typography-fs-sm;
     font-weight: $bit-typography-fw-semibold;
 }

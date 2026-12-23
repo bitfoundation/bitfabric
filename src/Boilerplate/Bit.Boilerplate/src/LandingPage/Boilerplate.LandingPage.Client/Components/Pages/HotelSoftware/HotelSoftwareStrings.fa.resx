@@ -199,16 +199,16 @@
         <value>خروجی‌های امروز</value>
     </data>
     <data name="DeskArrival1" xml:space="preserve">
-        <value>2 شب · ساعت 14:30</value>
+        <value>2 شب، ساعت 14:30</value>
     </data>
     <data name="DeskArrival2" xml:space="preserve">
-        <value>1 شب · ساعت 16:00</value>
+        <value>1 شب، ساعت 16:00</value>
     </data>
     <data name="DeskArrival3" xml:space="preserve">
-        <value>3 شب · خانواده‌ی 4 نفره · 17:15</value>
+        <value>3 شب، خانواده‌ی 4 نفره، 17:15</value>
     </data>
     <data name="DeskArrival4" xml:space="preserve">
-        <value>2 شب · ورود دیرهنگام، 21:00</value>
+        <value>2 شب، ورود دیرهنگام، 21:00</value>
     </data>
     <data name="DeskDeparture1" xml:space="preserve">
         <value>تسویه‌شده</value>
@@ -277,7 +277,7 @@
         <value>تمیز شد</value>
     </data>
     <data name="DeskMarkCleanLabel" xml:space="preserve">
-        <value>علامت تمیز برای اتاق {0}</value>
+        <value>تمیز شد، اتاق {0}</value>
     </data>
     <data name="DeskMessageIn" xml:space="preserve">
         <value>{0} در اتاق {1} پذیرش شد. کد در با ایمیل ارسال شد.</value>
@@ -547,7 +547,7 @@
         <value>هنریک آلتو</value>
     </data>
     <data name="Review1Place" xml:space="preserve">
-        <value>ویلا Saaristo، 18 اتاق، تورکو</value>
+        <value>ویلا Saaristo،&#x200F; 18 اتاق، تورکو</value>
     </data>
     <data name="Review2Quote" xml:space="preserve">
         <value>ساعت دو بامداد که کارت‌خوانمان قفل کرد، پشتیبانی جواب داد. فقط همین ارزش قیمتش را دارد.</value>
@@ -556,7 +556,7 @@
         <value>جولیا فِری</value>
     </data>
     <data name="Review2Place" xml:space="preserve">
-        <value>اقامتگاه Casa Ferri، 6 اتاق، لوکا</value>
+        <value>اقامتگاه Casa Ferri،&#x200F; 6 اتاق، لوکا</value>
     </data>
     <data name="AwardsTitle" xml:space="preserve">
         <value>جایزه‌ها</value>
@@ -976,7 +976,7 @@
         <value>لیوبلیانا</value>
     </data>
     <data name="OfficeLjubljanaAddress" xml:space="preserve">
-        <value>Trubarjeva cesta 42، 1000 لیوبلیانا، اسلوونی</value>
+        <value>Trubarjeva cesta 42،&#x200F; 1000 لیوبلیانا، اسلوونی</value>
     </data>
     <data name="OfficeLjubljanaNote" xml:space="preserve">
         <value>مهندسی و پشتیبانی شبانه.</value>

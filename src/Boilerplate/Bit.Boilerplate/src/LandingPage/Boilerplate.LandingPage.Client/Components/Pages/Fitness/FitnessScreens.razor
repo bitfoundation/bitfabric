@@ -77,7 +77,7 @@
                             @foreach (var bar in weekBars)
                             {
                                 <li class="@(bar.IsFuture ? "is-future" : bar.IsRest ? "is-rest" : null)">
-                                    <span class="fit-bar" style="height: @(bar.Minutes * 100 / 16)%" aria-hidden="true"></span>
+                                    <span class="fit-bar" style="@(bar.IsFuture || bar.IsRest ? null : $"height: {bar.Minutes * 100 / 16}%")" aria-hidden="true"></span>
                                     <span class="fit-bar-label" aria-hidden="true">@bar.Label</span>
                                     <span class="lp-visually-hidden">@bar.Name: @(bar.IsFuture ? F[nameof(FitnessStrings.DayUpcoming)] : bar.IsRest ? F[nameof(FitnessStrings.DayRest)] : F[nameof(FitnessStrings.ScreenProgressMinutes), bar.Minutes])</span>
                                 </li>

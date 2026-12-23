@@ -519,6 +519,22 @@ public class ExtensionTests
         Assert.IsTrue(CliSettings.Load(host.Environment).WorkbenchCopyNoteHidden, "It is kept on this computer, for every project.");
     }
 
+    [TestMethod]
+    public async Task ARightToLeftPromptWithAPath_Should_BeCopiedWithoutItsDirectionMark()
+    {
+        using var host = new TestHost();
+        var output = new LineWriter();
+        var vsCode = new VsCodeHost(output);
+        var project = new ExtensionProject(host.Services, Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName);
+        var actions = new ExtensionActions(host.Services, vsCode, project, null!);
+
+        var copying = actions.CopyAsync("پوشه‌ی \u200E./legacy رو بخون");
+        var request = await AnswerAsync(output, vsCode, """{"copied":true}""");
+        await copying;
+
+        Assert.AreEqual("پوشه‌ی ./legacy رو بخون", request.GetProperty("params").GetProperty("text").GetString());
+    }
+
     /// <summary>Answers the next request bit sends VS Code with <paramref name="result"/>, and returns that request.</summary>
     private async Task<JsonElement> AnswerAsync(LineWriter output, VsCodeHost vsCode, string result)
     {

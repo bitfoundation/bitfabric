@@ -68,6 +68,10 @@
             border-bottom: 1px solid $bit-color-border-secondary;
         }
 
+        tbody tr:first-child {
+            padding-top: 0;
+        }
+
         tbody th,
         td {
             width: auto;

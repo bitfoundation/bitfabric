@@ -48,16 +48,13 @@
     justify-content: center;
     gap: .5rem;
     container-type: inline-size;
-
-    // A phone's height, kept while the film moves to a computer's screen
-    &.is-tall {
-        min-height: 27rem;
-    }
 }
 
 .ah-device {
     box-sizing: border-box;
     color: $bit-color-foreground-primary;
+    // An icon on a filled button or a dark picture is the color of the words there
+    --bit-Icon-color: currentColor;
     font-size: .8rem;
     line-height: 1.35;
 
@@ -469,11 +466,20 @@
 }
 
 .ah-film-caption {
+    display: grid;
     min-height: 3em;
     color: $bit-color-foreground-primary;
     font-weight: $bit-typography-fw-medium;
     text-align: center;
     text-wrap: balance;
+
+    span {
+        grid-area: 1 / 1;
+    }
+
+    .is-unseen {
+        visibility: hidden;
+    }
 }
 
 @keyframes ah-in {

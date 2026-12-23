@@ -277,7 +277,7 @@
         <value>Marquer comme propre</value>
     </data>
     <data name="DeskMarkCleanLabel" xml:space="preserve">
-        <value>Marquer la chambre {0} comme propre</value>
+        <value>Marquer comme propre, chambre {0}</value>
     </data>
     <data name="DeskMessageIn" xml:space="preserve">
         <value>Arrivée de {0} enregistrée en chambre {1}. Le code de la porte a été envoyé par e-mail.</value>

@@ -45,7 +45,7 @@
     RenderFragment<string[]> refs = sources => @<AppHomeSourceRefs PageIds="ids" Ids="sources" />;
 
     // A path, a command or a skill's call, kept left to right in a right-to-left page
-    RenderFragment<string> chip = text => @<bdi dir="ltr"><code class="for-code">@text</code></bdi>;
+    RenderFragment<string> chip = text => @<bdi dir="ltr" class="for-chip"><code class="for-code">@text</code></bdi>;
 
     // Under a skill's line: how this agent calls it, and for the deploy skill how it reaches any cloud or host
     RenderFragment<(string Skill, string Icon, string Title, string Text, string? How)> skillMore = skill => @<text>
@@ -71,9 +71,12 @@
         }
         @if (value.Text is not null)
         {
-            <span>@value.Text</span>
+            <span>@value.Text@refs(value.Sources)</span>
         }
-        @refs(value.Sources)
+        else
+        {
+            @refs(value.Sources)
+        }
     </div>;
 }
 

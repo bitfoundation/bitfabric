@@ -1,4 +1,5 @@
 @import '../_app-home-page.scss';
+@import '../_card-rows.scss';
 
 // The way back to the hub, small, above the hero
 .for-crumbs {
@@ -18,6 +19,11 @@
 
 .for ::deep .for-forward-icon {
     margin-inline-start: .25rem;
+}
+
+// As wide as its words, so in a right-to-left page it starts where the lines above it do
+.for-chip {
+    align-self: flex-start;
 }
 
 // A path, a command or a skill's call
@@ -127,6 +133,8 @@
 
 // How to start, numbered
 .for-steps {
+    @include no-lone-card(4, 2, 12rem);
+    @include no-lone-card(5, 3, 12rem);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
     gap: 1rem;

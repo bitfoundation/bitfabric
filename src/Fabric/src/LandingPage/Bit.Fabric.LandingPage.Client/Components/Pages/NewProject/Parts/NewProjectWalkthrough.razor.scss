@@ -584,6 +584,11 @@
 }
 
 // What opens by itself: the app
+.np-mv-app-screen,
+.np-mv-checkout {
+    text-align: start;
+}
+
 .np-mv-app-screen {
     gap: .8em;
     height: 100%;
@@ -659,7 +664,7 @@
 
 .np-mv-ask {
     position: absolute;
-    right: 1.2em;
+    inset-inline-end: 1.2em;
     bottom: 1em;
     padding: .35em 1em;
     border-radius: 9999px;

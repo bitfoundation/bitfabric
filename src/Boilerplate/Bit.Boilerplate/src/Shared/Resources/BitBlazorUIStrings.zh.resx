@@ -634,4 +634,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>未通过</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>交互式图表。使用左右箭头键在系列中移动，使用上下箭头键在系列之间切换，按 Home 和 End 跳到第一个和最后一个值，按 Escape 退出。</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>图表</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>图表图例</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>系列</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>第 {0} 个，共 {1} 个</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>第 {0} 个系列，共 {1} 个</value>
+  </data>
 </root>

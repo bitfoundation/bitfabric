@@ -182,6 +182,13 @@
         font-stretch: 64%;
         font-weight: 700;
         line-height: 1;
+        white-space: nowrap;
+
+        // Their fonts have no condensed width
+        &:is(:lang(fa), :lang(ar), :lang(hi)) {
+            font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+            line-height: 1.3;
+        }
     }
 
     @include lt-md {
@@ -199,9 +206,9 @@
 }
 
 ::deep .hs-pivot {
-    --bit-Pivot-color: var(--hs-board);
-    --bit-Pivot-item-selected-color: var(--hs-board-fg);
-    --bit-Pivot-item-selected-background: var(--hs-board);
+    --bit-Pivot-color: var(--lp-accent);
+    --bit-Pivot-item-selected-color: var(--lp-accent-fg);
+    --bit-Pivot-item-selected-background: var(--lp-accent);
     --bit-Pivot-item-color: var(--lp-fg);
     --bit-Pivot-font-size: .9375rem;
     --bit-Pivot-item-height: 44px;
@@ -389,6 +396,11 @@
     text-align: center;
 
     padding: 28px;
+
+    @include lt-md {
+        width: 100%;
+        max-height: 320px;
+    }
 
     span {
         font-family: var(--lp-stack-display);

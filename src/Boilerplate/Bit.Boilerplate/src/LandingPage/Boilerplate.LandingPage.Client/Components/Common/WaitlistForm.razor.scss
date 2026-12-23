@@ -16,6 +16,7 @@
     }
 
     @include lt-sm {
+        ::deep .lp-waitlist-name,
         ::deep .lp-waitlist-submit {
             flex: 1 1 100%;
         }

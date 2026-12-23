@@ -1,4 +1,5 @@
 @import '_app-home-page.scss';
+@import '_card-rows.scss';
 
 ::deep .ah-hero-fine {
     text-wrap: balance;
@@ -81,6 +82,7 @@
 
 // The four steps, numbered, side by side on a wide screen
 .ah-how {
+    @include no-lone-card(4, 2, 14rem);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 1rem;

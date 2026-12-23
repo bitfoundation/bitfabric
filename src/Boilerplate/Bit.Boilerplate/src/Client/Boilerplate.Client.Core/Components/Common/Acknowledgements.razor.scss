@@ -17,12 +17,17 @@
     background-color: $bit-color-background-tertiary;
 }
 
+.deps-wrap {
+    gap: 0.6rem;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+}
+
 .dep-card {
     gap: 0.5rem;
     display: flex;
     min-width: 0;
-    // Wrap-panel item: grow to fill the row, wrap to the next line when out of room, shrink on small screens.
-    flex: 1 1 15rem;
     flex-direction: column;
     padding: 0.7rem 0.85rem;
     border-radius: 0.5rem;

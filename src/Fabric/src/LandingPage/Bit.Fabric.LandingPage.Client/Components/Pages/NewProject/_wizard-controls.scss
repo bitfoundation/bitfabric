@@ -1,0 +1,17 @@
+// What the wizard's two pages, /new and /setup, share: a page imports it and includes it on its root.
+// Through bit BlazorUI's own public variables; they inherit down to every part of the page and its panels.
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+@mixin wizard-controls {
+    // The quiet buttons (the steps, "Help me choose", "Technical choices", Back) get a soft tint under the pointer
+    // instead of a Text button's full ink fill, which left their grey texts on a white pill in dark (the user's review).
+    --bit-Button-text-hover-background: #{$bit-color-background-primary-hover};
+    --bit-Button-text-hover-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-active-background: #{$bit-color-background-primary-active};
+    --bit-Button-text-active-color: #{$bit-color-foreground-primary};
+
+    // Only the picked card shows a dot, also with another one under the pointer
+    --bit-ChoiceGroup-dot-hover-color: transparent;
+    // Light enough for a description's grey to keep 4.5:1 on the picked card
+    --bit-ChoiceGroup-item-checked-background: color-mix(in srgb, #{$bit-color-primary} 6%, transparent);
+}

@@ -12,12 +12,13 @@
 
     .ah-dots {
         display: flex;
-        gap: .375rem;
+        gap: 1rem;
         margin: 0;
         padding: 0;
         list-style: none;
 
         button {
+            position: relative;
             width: .5rem;
             height: .5rem;
             padding: 0;
@@ -25,6 +26,13 @@
             border-radius: $bit-shape-radius-full;
             background: $bit-color-border-primary;
             cursor: pointer;
+
+            // A finger's room around the dot
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -.5rem;
+            }
 
             &.is-current {
                 width: 1.25rem;

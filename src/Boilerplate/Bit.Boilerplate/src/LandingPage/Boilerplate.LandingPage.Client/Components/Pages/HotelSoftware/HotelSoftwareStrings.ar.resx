@@ -277,7 +277,7 @@
         <value>تعليم كنظيفة</value>
     </data>
     <data name="DeskMarkCleanLabel" xml:space="preserve">
-        <value>تعليم الغرفة {0} كنظيفة</value>
+        <value>تعليم كنظيفة، الغرفة {0}</value>
     </data>
     <data name="DeskMessageIn" xml:space="preserve">
         <value>تم تسجيل وصول {0} إلى الغرفة {1}. أُرسل رمز الباب بالبريد الإلكتروني.</value>
@@ -547,7 +547,7 @@
         <value>Henrik Aalto</value>
     </data>
     <data name="Review1Place" xml:space="preserve">
-        <value>Villa Saaristo، 18 غرفة، Turku</value>
+        <value>Villa Saaristo،&#x200F; 18 غرفة، Turku</value>
     </data>
     <data name="Review2Quote" xml:space="preserve">
         <value>أجاب الدعم في الثانية فجرًا حين تجمّد جهاز الدفع بالبطاقة. وهذا وحده يستحق السعر.</value>
@@ -556,7 +556,7 @@
         <value>Giulia Ferri</value>
     </data>
     <data name="Review2Place" xml:space="preserve">
-        <value>Casa Ferri B&amp;B، 6 غرف، Lucca</value>
+        <value>Casa Ferri B&amp;B،&#x200F; 6 غرف، Lucca</value>
     </data>
     <data name="AwardsTitle" xml:space="preserve">
         <value>الجوائز</value>
@@ -976,7 +976,7 @@
         <value>ليوبليانا</value>
     </data>
     <data name="OfficeLjubljanaAddress" xml:space="preserve">
-        <value>Trubarjeva cesta 42، 1000 Ljubljana، سلوفينيا</value>
+        <value>Trubarjeva cesta 42،&#x200F; 1000 Ljubljana، سلوفينيا</value>
     </data>
     <data name="OfficeLjubljanaNote" xml:space="preserve">
         <value>الهندسة والدعم الليلي.</value>

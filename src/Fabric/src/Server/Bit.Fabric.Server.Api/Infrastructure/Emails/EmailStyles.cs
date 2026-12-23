@@ -19,6 +19,14 @@ public static class EmailStyles
     /// <summary>The brand's blue, the logo's own.</summary>
     public const string Primary = "#0065EF";
 
+    public const string Good = "#107C10";
+
+    public const string Warning = "#8A5A00";
+
+    public const string Bad = "#A4262C";
+
+    public const string Muted = "#5F6773";
+
     public static bool IsRightToLeft => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
 
     /// <summary>The reading direction's start, as text-align takes it: Outlook's Word engine reads no "start".</summary>

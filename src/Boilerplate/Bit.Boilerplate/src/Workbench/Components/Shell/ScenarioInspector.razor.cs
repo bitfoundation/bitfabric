@@ -59,13 +59,12 @@ public partial class ScenarioInspector
             deviceItems.AddRange(group.Select(device =>
             {
                 var (width, height) = device.GetPixels(rotated: false);
-                var name = PreviewPane.GetDeviceName(device, Localizer);
+                var name = WorkbenchTextDirection.Isolate(PreviewPane.GetDeviceName(device, Localizer));
+                var size = WorkbenchTextDirection.Isolate(device.IsStorePreset ? FormattableString.Invariant($"{width}×{height}") : FormattableString.Invariant($"{device.Width}×{device.Height}"));
                 return new BitDropdownItem<string>
                 {
                     Value = device.Key,
-                    Text = device.IsStorePreset
-                        ? FormattableString.Invariant($"{device.Store} · {name} · {width}×{height}")
-                        : FormattableString.Invariant($"{name} · {device.Width}×{device.Height}")
+                    Text = device.IsStorePreset ? $"{device.Store} · {name} · {size}" : $"{name} · {size}"
                 };
             }));
         }

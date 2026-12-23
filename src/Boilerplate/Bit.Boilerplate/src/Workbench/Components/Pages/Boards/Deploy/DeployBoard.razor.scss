@@ -469,7 +469,7 @@
 
     &.healthy {
         color: var(--tone);
-        background-color: color-mix(in srgb, var(--tone) 11%, transparent);
+        background-color: color-mix(in srgb, var(--tone) 8%, transparent);
     }
 }
 

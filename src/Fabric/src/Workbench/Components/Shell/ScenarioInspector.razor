@@ -9,6 +9,7 @@
                          Value="@Value.Device"
                          ValueChanged="(string? device) => SelectDevice(device)"
                          AriaLabel="@Localizer[nameof(WorkbenchStrings.Device)]"
+                         Classes="@(new() { Root = "app-latin-digits", Callout = "app-latin-digits" })"
                          Responsive
                          FitWidth />
             @if (Value.Device == DevicePresets.CustomKey)
@@ -112,8 +113,8 @@
             @* Only where the app has something to ask about, as its banner shows nothing otherwise (See AppConsentBanner). *@
             @if (ConsentService.AskableCategories.Length > 0)
             {
-                <BitCheckbox Label="@Localizer["Consent banner"]" Value="Value.Consent" ValueChanged="(bool consent) => Update(Value with { Consent = consent })" />
-                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer["The app's privacy question, as on a first visit."]</BitText>
+                <BitCheckbox Label="@Localizer[nameof(WorkbenchStrings.ConsentBanner)]" Value="Value.Consent" ValueChanged="(bool consent) => Update(Value with { Consent = consent })" />
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.ConsentBannerHint)]</BitText>
             }
         }
 

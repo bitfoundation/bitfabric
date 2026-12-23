@@ -1,16 +1,13 @@
 .copy-button {
     display: inline-flex;
     flex-shrink: 0;
-}
-
-.copy-button ::deep .copy {
-    opacity: 0.55;
-}
-
-.copy-button ::deep .copy:hover,
-.copy-button ::deep .copy:focus-visible,
-.copy-button ::deep .copied {
-    opacity: 1;
+    --bit-Button-padding: 5px;
+    --bit-Button-icon-size: 12px;
+    --bit-Button-min-height: 24px;
+    --bit-Button-text-color: var(--bit-clr-fg-sec);
+    --bit-Button-text-hover-color: var(--bit-clr-fg-pri);
+    --bit-Button-text-hover-background: var(--x-hover);
+    --bit-Button-text-active-background: var(--x-hover);
 }
 
 .copy-button ::deep .copied {

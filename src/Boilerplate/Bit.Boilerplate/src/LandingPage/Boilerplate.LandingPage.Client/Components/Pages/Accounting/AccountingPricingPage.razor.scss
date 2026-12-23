@@ -113,8 +113,9 @@
 
 .acc-plan {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
     gap: 12px;
     padding: 26px 22px 24px;
     border: 1px solid var(--lp-line);
@@ -180,6 +181,7 @@
 
 .acc-plan-features {
     display: grid;
+    align-content: start;
     gap: 9px;
     margin: 8px 0 0;
     padding: 0;

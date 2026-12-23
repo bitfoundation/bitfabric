@@ -90,7 +90,7 @@
 
 .np-line-safety {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 6px;
     font-size: $bit-typography-fs-xs;
 }
@@ -131,8 +131,11 @@
     margin-top: 4px;
     color: $bit-color-foreground-primary;
     font-family: $bit-typography-font-family-mono;
-    // Between words first, so an option such as --repo stays whole
     overflow-wrap: break-word;
+}
+
+.np-safe-option {
+    white-space: nowrap;
 }
 
 ::deep .np-explain {

@@ -9,6 +9,7 @@
     font-size: .8125rem;
 
     --bit-ChoiceGroup-label-font-weight: 600;
+    --bit-ChoiceGroup-padding: 8px 0;
     --bit-Toggle-checked-background: var(--lp-accent);
     --bit-Toggle-checked-border-color: var(--lp-accent);
 }
@@ -54,7 +55,7 @@
     display: inline-flex;
     align-items: center;
     padding: 4px 11px;
-    border: 1px solid var(--lp-line);
+    border: 1px solid var(--bit-clr-brd-pri);
     border-radius: 999px;
     background: var(--lp-surface);
     font-weight: 600;
@@ -65,7 +66,6 @@
         border-color: var(--lp-accent);
         background: var(--lp-accent);
         color: var(--lp-accent-fg);
-
     }
 
     &.is-off {

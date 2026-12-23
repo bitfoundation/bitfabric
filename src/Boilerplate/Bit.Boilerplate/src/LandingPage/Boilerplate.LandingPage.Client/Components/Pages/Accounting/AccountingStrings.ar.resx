@@ -373,7 +373,7 @@
         <value>قيمة الوقت الذي تستعيده سنويًا، بعد دفع اشتراك Solo</value>
     </data>
     <data name="SavingsMath" xml:space="preserve">
-        <value>{0} ساعة شهريًا، أقل بنسبة 70%، على مدى 12 شهرًا: {1} ساعة. {1} ساعة بسعر {2}، ناقص {3} لخطة Solo: {4}.</value>
+        <value>{0} ساعة شهريًا، أقل بنسبة 70%، على مدى 12 شهرًا: {1} ساعة. {1} ساعة بسعر {2}، ناقص {3} لخطة Solo:&#x200F; {4}.</value>
     </data>
     <data name="FeaturesEyebrow" xml:space="preserve">
         <value>ما يتضمنه</value>

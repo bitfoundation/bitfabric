@@ -634,4 +634,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>fail</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>Interactive chart. Use the left and right arrow keys to move through a series, the up and down arrow keys to move between series, Home and End for the first and last value, and Escape to leave.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>chart</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>Chart legend</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>series {0} of {1}</value>
+  </data>
 </root>

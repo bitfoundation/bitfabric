@@ -87,6 +87,23 @@ public class WaitlistTests
     }
 
     [TestMethod]
+    public async Task Enter_Should_SendTheAddressJustTyped()
+    {
+        using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
+        await using var chromium = await playwright.Chromium.LaunchAsync();
+        var page = await chromium.NewPageAsync();
+
+        await page.RunAndWaitForWebSocketAsync(() => page.GotoAsync(new Uri(server.Address, site!.Path).ToString()));
+        await page.WaitForLoadStateAsync(Microsoft.Playwright.LoadState.NetworkIdle);
+
+        var address = page.Locator(".lp-waitlist-email input").First;
+        await address.PressSequentiallyAsync("enter@example.com", new() { Delay = 50 });
+        await address.PressAsync("Enter");
+
+        await Microsoft.Playwright.Assertions.Expect(page.Locator(".lp-waitlist-done")).ToBeVisibleAsync(new() { Timeout = 30_000 });
+    }
+
+    [TestMethod]
     public async Task JoiningAgain_Should_SendTheConfirmationAtMostEveryTenMinutes()
     {
         (await Join("ben@example.com")).Dispose();

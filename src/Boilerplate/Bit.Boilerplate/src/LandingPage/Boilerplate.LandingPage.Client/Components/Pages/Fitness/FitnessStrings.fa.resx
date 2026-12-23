@@ -322,7 +322,7 @@
         <value>در Chrome منو (سه نقطه) را باز کنید و Install app یا Add to Home screen را بزنید. تا وقتی اپ اندروید منتشر شود، راه استفاده از Pulsepath روی اندروید همین است.</value>
     </data>
     <data name="InstallComputer" xml:space="preserve">
-        <value>Windows، Linux و ChromeOS</value>
+        <value>Windows،&#x200F; Linux و ChromeOS</value>
     </data>
     <data name="InstallComputerSteps" xml:space="preserve">
         <value>در Chrome یا Edge روی نماد نصب در انتهای نوار نشانی کلیک کنید، یا گزینه‌ی Install را در منوی مرورگر پیدا کنید.</value>
@@ -520,7 +520,7 @@
         <value>iPhone</value>
     </data>
     <data name="DeviceIphoneBody" xml:space="preserve">
-        <value>اپ کامل: همه‌ی تمرین‌ها، عادت‌ها، یادآورها و قدم‌هایتان از Apple Health. iOS 16 یا جدیدتر.</value>
+        <value>اپ کامل: همه‌ی تمرین‌ها، عادت‌ها، یادآورها و قدم‌هایتان از Apple Health.&#x200F; iOS 16 یا جدیدتر.</value>
     </data>
     <data name="DeviceWeb" xml:space="preserve">
         <value>نسخه‌ی وب</value>
@@ -895,6 +895,6 @@
         <value>دفتر</value>
     </data>
     <data name="AboutAddress" xml:space="preserve">
-        <value>Vesterbrogade 41، 1620 کپنهاگ، دانمارک</value>
+        <value>Vesterbrogade 41،&#x200F; 1620 کپنهاگ، دانمارک</value>
     </data>
 </root>

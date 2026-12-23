@@ -1,3 +1,5 @@
+@import '../../Styles/tokens';
+
 .site-bar {
     display: flex;
     align-items: center;
@@ -5,6 +7,10 @@
     gap: 16px;
     min-height: var(--lp-nav-height);
     padding-top: var(--lp-inset-top);
+
+    @include lt-sm {
+        gap: 8px;
+    }
 }
 
 .site-brand {
@@ -13,13 +19,24 @@
     gap: 10px;
     color: var(--lp-fg);
     font-weight: 600;
+    line-height: 1.25;
     text-decoration: none;
+
+    @include lt-sm {
+        gap: 8px;
+        font-size: .9375rem;
+    }
 }
 
 .site-tools {
     display: flex;
+    flex: none;
     align-items: center;
     gap: 4px;
+
+    @include lt-sm {
+        gap: 0;
+    }
 
     ::deep .lp-lang {
         --bit-MenuButton-font-size: .875rem;
@@ -32,13 +49,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px 24px;
-    padding-block: 28px calc(28px + var(--lp-inset-bottom));
+    // The bottom leaves room to scroll the last line clear of the floating chat button
+    padding-block: 28px calc(88px + var(--lp-inset-bottom));
     border-top: 1px solid var(--lp-line);
     color: var(--lp-fg-muted);
     font-size: .875rem;
 
     button {
-        padding: 0;
+        padding: 4px 0;
         border: 0;
         background: none;
         color: var(--lp-fg);

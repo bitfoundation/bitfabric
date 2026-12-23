@@ -9,7 +9,7 @@
         <div class="crm-board-forecast">
             <p class="crm-board-forecast-label">@R[nameof(CrmStrings.DemoForecast)]</p>
             <p class="crm-board-forecast-value crm-figure">@Money(Forecast)</p>
-            <BitProgress Percent="ForecastPercent" AriaValueText="@R[nameof(CrmStrings.DemoTarget), Money(Forecast), Money(Target)]" Class="crm-board-progress" />
+            <BitProgress Percent="ForecastPercent" AriaLabel="@R[nameof(CrmStrings.DemoForecast)]" AriaValueText="@R[nameof(CrmStrings.DemoTarget), Money(Forecast), Money(Target)]" Class="crm-board-progress" />
             <p class="crm-board-target">@R[nameof(CrmStrings.DemoTarget), ForecastPercent.ToString("0", CurrentCulture) + "%", Money(Target)]</p>
         </div>
     </div>
@@ -48,6 +48,7 @@
                                            IconOnly
                                            IconName="@(IsRtl ? BitIconName.ChevronRight : BitIconName.ChevronLeft)"
                                            Disabled="deal.Stage == 0"
+                                           aria-hidden="@(deal.Stage == 0 ? "true" : null)"
                                            AriaLabel="@MoveLabel(deal, -1)"
                                            Title="@MoveLabel(deal, -1)"
                                            TabIndex="-1"
@@ -58,6 +59,7 @@
                                            IconOnly
                                            IconName="@(IsRtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight)"
                                            Disabled="deal.Stage == stages.Length - 1"
+                                           aria-hidden="@(deal.Stage == stages.Length - 1 ? "true" : null)"
                                            AriaLabel="@MoveLabel(deal, 1)"
                                            Title="@MoveLabel(deal, 1)"
                                            TabIndex="-1"

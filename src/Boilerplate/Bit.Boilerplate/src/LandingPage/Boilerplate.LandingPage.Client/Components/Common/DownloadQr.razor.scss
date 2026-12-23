@@ -1,3 +1,5 @@
+@import '../../Styles/tokens';
+
 .lp-qr {
     display: flex;
     align-items: center;
@@ -16,5 +18,10 @@
         max-width: 22ch;
         color: var(--lp-fg-muted);
         font-size: .875rem;
+    }
+
+    // A phone can't scan its own screen
+    @include lt-sm {
+        display: none;
     }
 }

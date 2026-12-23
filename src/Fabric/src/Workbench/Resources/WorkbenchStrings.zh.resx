@@ -222,6 +222,12 @@
     <data name="AppChromeHint" xml:space="preserve">
         <value>应用的导航面板、页眉、账户菜单和底部栏。</value>
     </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>同意横幅</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>应用的隐私询问，就像首次访问时一样。</value>
+    </data>
     <data name="SignInState" xml:space="preserve">
         <value>登录状态</value>
     </data>

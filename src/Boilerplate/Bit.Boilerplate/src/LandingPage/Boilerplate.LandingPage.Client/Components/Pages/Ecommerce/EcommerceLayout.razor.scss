@@ -24,7 +24,8 @@
         color: var(--lp-accent-fg);
         font-weight: 600;
         text-decoration: none;
-        box-shadow: 0 12px 30px -12px color-mix(in oklab, var(--lp-accent) 70%, transparent);
+        // The ring keeps it apart from the sections in its own color
+        box-shadow: 0 0 0 3px var(--lp-bg), 0 12px 30px -12px color-mix(in oklab, var(--lp-accent) 70%, transparent);
     }
 }
 

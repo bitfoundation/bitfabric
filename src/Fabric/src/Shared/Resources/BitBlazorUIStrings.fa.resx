@@ -616,4 +616,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>رد</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>نمودار تعاملی. با کلیدهای جهت چپ و راست در یک سری حرکت کنید، با کلیدهای بالا و پایین بین سری‌ها جابه‌جا شوید، با Home و End به اولین و آخرین مقدار بروید و با Escape خارج شوید.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>نمودار</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>راهنمای نمودار</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>سری</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} از {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>سری {0} از {1}</value>
+  </data>
 </root>

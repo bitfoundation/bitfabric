@@ -616,4 +616,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>راسب</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>مخطط تفاعلي. استخدم مفتاحي السهمين الأيسر والأيمن للتنقل داخل السلسلة، ومفتاحي السهمين لأعلى ولأسفل للتنقل بين السلاسل، وHome وEnd للقيمة الأولى والأخيرة، وEscape للخروج.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>مخطط</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>وسيلة إيضاح المخطط</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>السلسلة</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>السلسلة {0} من {1}</value>
+  </data>
 </root>

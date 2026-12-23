@@ -1,8 +1,10 @@
 @import '_app-home-page.scss';
+@import '_card-rows.scss';
 
 // A figure's source numbers, small and up, as on the comparison pages
 .cs-refs {
     margin-inline-start: .125rem;
+    unicode-bidi: isolate;
     white-space: nowrap;
 }
 
@@ -115,6 +117,7 @@
     counter-reset: cs-step;
 
     @include lt-lg {
+        @include no-lone-card(5, 3, 12rem);
         grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
     }
 }
@@ -174,24 +177,28 @@
 }
 
 .cs-bars {
-    display: flex;
-    flex-direction: column;
-    gap: .875rem;
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    gap: .875rem .75rem;
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-// The model's name, its bar and its figure on one line; on a phone the name goes above them
-.cs-bar-row {
-    display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr) auto;
-    align-items: center;
-    gap: .75rem;
 
     @include lt-sm {
         grid-template-columns: minmax(0, 1fr) auto;
+    }
+}
 
+// The model's name, its bar and its figure on one line; on a phone the name goes above them. The rows share the list's
+// columns, so every bar is measured against the same length
+.cs-bar-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    row-gap: .75rem;
+
+    @include lt-sm {
         .cs-bar-name {
             grid-column: 1 / -1;
         }
@@ -201,6 +208,7 @@
 .cs-bar-name {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     line-height: 1.25;
 }
 
@@ -282,7 +290,6 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: .2rem;
     min-width: 0;
 }
 
@@ -294,6 +301,7 @@
 // A long address wraps anywhere rather than widening the page
 ::deep .cs-source-url {
     max-width: 100%;
+    padding-block: .3rem;
     font-size: $bit-typography-fs-xs;
     overflow-wrap: anywhere;
 }

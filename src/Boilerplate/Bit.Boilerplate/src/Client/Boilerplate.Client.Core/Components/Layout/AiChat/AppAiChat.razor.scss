@@ -27,12 +27,12 @@ $space: calc(#{$bit-spacing-scaling-factor} * #{$bit-layout-density-scale});
         flex: 1;
         min-height: 0;
         gap: calc(#{$bit-spacing-scaling-factor} * 3);
-        padding: $bit-spacing-card-md;
     }
 
+    // Where the greeting and the composer come, so nothing jumps once the chat is there
     .chat-starting-greeting {
         flex: 1;
-        justify-content: center;
+        padding-top: calc(#{$bit-spacing-scaling-factor} * 6);
     }
 
     // The tags of what a step of an answer called: the step's title already says it, in the user's language, where the

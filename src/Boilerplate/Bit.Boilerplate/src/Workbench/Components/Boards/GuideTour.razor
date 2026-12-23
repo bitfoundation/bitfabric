@@ -16,7 +16,8 @@
                     <li @ref="railItems[index]">
                         <BitButton Variant="BitVariant.Text"
                                    Class="@($"rail-stop {(index == Current ? "current" : null)} {(answered ? "done" : null)}")"
-                                   AriaLabel="@stop.Title" OnClick="() => store.GoToStop(Guide, index)">
+                                   aria-current="@(index == Current ? "step" : null)"
+                                   AriaLabel="@($"{index + 1} {stop.RailLabel}: {stop.Title}")" OnClick="() => store.GoToStop(Guide, index)">
                             <span class="rail-in">
                                 <span class="rail-dot">
                                     @if (answered)

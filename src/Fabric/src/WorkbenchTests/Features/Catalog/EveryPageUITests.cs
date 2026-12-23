@@ -37,7 +37,7 @@ public class EveryPageUITests : AppViewPageTest
 
         await Expect(reject).ToHaveCountAsync(0);
 
-        await Press(Tools.GetByText("Consent banner", new() { Exact = true }));
+        await Press(Tools.GetByText(WorkbenchStrings.ConsentBanner, new() { Exact = true }));
         await WaitForTheViewToReloadWith("consent=ask");
 
         await Expect(reject).ToBeVisibleAsync();

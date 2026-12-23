@@ -90,7 +90,7 @@
     border: 1px solid color-mix(in oklab, var(--lp-line), var(--lp-fg) 18%);
     border-radius: 4px;
     background: var(--lp-surface);
-    box-shadow: 0 30px 60px -40px color-mix(in oklab, var(--lp-fg) 60%, transparent);
+    box-shadow: 0 30px 60px -40px color-mix(in oklab, var(--lp-shade) 60%, transparent);
     font-family: var(--crm-figures);
     font-size: .8125rem;
 
@@ -183,7 +183,7 @@
         padding-block: 18px;
         padding-inline-start: 18px;
         border-bottom: 1px solid var(--lp-line);
-        border-inline-start: 3px solid var(--crm-ink);
+        border-inline-start: 3px solid var(--crm-strong);
     }
 
     &.is-costs li {
@@ -279,7 +279,7 @@
 
         th,
         td {
-            padding: 4px 0;
+            padding: 4px 0 8px;
             border: 0;
         }
 
@@ -291,7 +291,7 @@
         td {
             display: grid;
             grid-template-columns: 7.5rem minmax(0, 1fr);
-            gap: 12px;
+            gap: 0 12px;
 
             &::before {
                 content: attr(data-label);
@@ -324,6 +324,7 @@
 
     @include lt-md {
         justify-self: start;
+        margin-block-start: 4px;
         margin-inline-start: 0;
     }
 }
@@ -467,7 +468,7 @@
     border: 1px solid var(--lp-line);
     border-radius: var(--lp-radius);
     background: var(--lp-surface);
-    box-shadow: 0 30px 60px -44px color-mix(in oklab, var(--lp-fg) 60%, transparent);
+    box-shadow: 0 30px 60px -44px color-mix(in oklab, var(--lp-shade) 60%, transparent);
     font-size: .875rem;
 }
 

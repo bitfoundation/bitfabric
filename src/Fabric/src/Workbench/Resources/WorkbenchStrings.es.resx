@@ -222,6 +222,12 @@
     <data name="AppChromeHint" xml:space="preserve">
         <value>Panel de navegación, encabezado, menú de la cuenta y barra inferior de la app.</value>
     </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>Banner de consentimiento</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>La pregunta de privacidad de la app, como en una primera visita.</value>
+    </data>
     <data name="SignInState" xml:space="preserve">
         <value>Inicio de sesión</value>
     </data>

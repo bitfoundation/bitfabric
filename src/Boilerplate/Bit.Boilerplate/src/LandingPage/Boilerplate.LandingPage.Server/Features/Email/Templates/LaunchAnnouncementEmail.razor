@@ -5,9 +5,12 @@
         @foreach (var link in Links)
         {
             <tr>
-                <td style="padding:0 0 10px">
-                    <a href="@link.Url" style="display:inline-block;min-width:200px;padding:12px 20px;border-radius:10px;background:@AccentColor;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none">@link.Label</a>
+                <td align="center" width="240" bgcolor="@AccentColor" style="border-radius:10px;background:@AccentColor;mso-padding-alt:12px 20px">
+                    <a href="@link.Url" style="display:block;padding:12px 20px;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none">@link.Label</a>
                 </td>
+            </tr>
+            <tr>
+                <td height="10" style="font-size:0;line-height:10px">&nbsp;</td>
             </tr>
         }
     </table>

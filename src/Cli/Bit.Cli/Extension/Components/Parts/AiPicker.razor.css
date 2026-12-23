@@ -89,7 +89,8 @@ button.name {
     align-items: center;
     gap: 0.25rem;
     align-self: flex-start;
-    padding: 0;
+    margin: -0.25rem 0;
+    padding: 0.25rem 0;
     font: inherit;
     font-weight: 600;
     color: inherit;
@@ -144,7 +145,7 @@ button.name:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    color: var(--x-accent);
+    color: var(--x-accent-text);
     font-weight: 600;
 }
 
@@ -165,7 +166,12 @@ button.name:focus-visible {
 
 .current {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
     padding: 0.25rem 0;
+}
+
+.current .text {
+    flex-basis: 7rem;
 }

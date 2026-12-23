@@ -18,7 +18,7 @@
             <p>@($"Northside Market {R[SelectedShop.NameKey]}")</p>
             <div class="slot-demo-code">
                 <span>@R[nameof(RetailStrings.DemoCode)]</span>
-                <strong dir="ltr">@Code.ToString(CurrentCulture)</strong>
+                <strong><bdi dir="ltr">@Code.ToString(CurrentCulture)</bdi></strong>
             </div>
             <ol class="slot-demo-steps">
                 <li class="is-done">@R[nameof(RetailStrings.DemoStepBooked)]</li>
@@ -44,8 +44,7 @@
                         Value="day"
                         ValueChanged="(int value) => SelectDay(value)"
                         Horizontal
-                        NoCircle
-                        Classes="@(new() { Container = "slot-demo-days" })">
+                        NoCircle>
             <ItemTemplate Context="item">
                 <span class="slot-demo-chip @(item.Value == day ? "is-selected" : null) @(item.IsDisabled ? "is-off" : null)">@item.Text</span>
             </ItemTemplate>
@@ -54,9 +53,10 @@
         <BitChoiceGroup Label="@R[nameof(RetailStrings.DemoTime)]"
                         Items="slotItems"
                         @bind-Value="slot"
-                        Horizontal
+                        Columns="4"
                         NoCircle
-                        Classes="@(new() { Container = "slot-demo-grid" })">
+                        FullWidth
+                        StretchItemLabel>
             <ItemTemplate Context="item">
                 <span class="slot-demo-slot @(item.Value == slot ? "is-selected" : null) @(item.IsDisabled ? "is-off" : null)">
                     <span>@item.Text</span>

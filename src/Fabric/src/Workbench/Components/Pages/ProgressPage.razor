@@ -14,7 +14,7 @@
                         CurrentKey="@(TaskId is null ? null : SelectedTask?.Id)" />
     </SidePanel>
     <Actions>
-        <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Help"
+        <BitButton IconOnly Variant="BitVariant.Text" IconName="@BitIconName.Help"
                    Title="@Localizer[nameof(WorkbenchStrings.TourStart)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.TourStart)]"
                    OnClick="StartGuide" />
     </Actions>
@@ -66,7 +66,7 @@
     }
     else
     {
-            <main class="task-detail">
+            <div class="task-detail">
                 @if (SelectedTask is { } task)
                 {
                     var canAnswer = reviewSession.CanAnswer(task);
@@ -76,7 +76,7 @@
                     <article class="task" @key="task.Id" data-task-id="@task.Id" dir="@textDir" lang="@task.Language">
                         <header class="task-head" data-bonboarding-anchor="progress-head">
                             <div class="title-row">
-                                <h2 class="task-title as-written" dir="@Dir(task.Title, textDir)">@task.Title</h2>
+                                <h1 class="task-title as-written" dir="@Dir(task.Title, textDir)">@task.Title</h1>
                                 <ProgressStatusTag ProgressTask="task" Size="BitSize.Medium" />
                             </div>
                             @if (string.IsNullOrWhiteSpace(task.Summary) is false)
@@ -90,18 +90,20 @@
                                     <span dir="auto">@task.Agent</span>
                                     @if (task.IsFinished is false)
                                     {
-                                        <span class="agent-state">· @(task.IsAgentActive ? Localizer[nameof(WorkbenchStrings.ProgressAgentActive)].Value : Localizer[nameof(WorkbenchStrings.ProgressAgentLastSeen), WorkbenchTimes.Ago(task.SeenAt ?? task.UpdatedAt, Localizer)].Value)</span>
+                                        <span class="agent-state" dir="@WorkbenchTextDirection.OfWorkbench">@(task.IsAgentActive ? Localizer[nameof(WorkbenchStrings.ProgressAgentActive)].Value : Localizer[nameof(WorkbenchStrings.ProgressAgentLastSeen), WorkbenchTimes.Ago(task.SeenAt ?? task.UpdatedAt, Localizer)].Value)</span>
                                     }
                                 </span>
-                                <span class="meta-item">@Localizer[nameof(WorkbenchStrings.ProgressStarted), WorkbenchTimes.Ago(task.CreatedAt, Localizer)]</span>
-                                <span class="meta-item">@Localizer[nameof(WorkbenchStrings.ProgressUpdated), WorkbenchTimes.Ago(task.UpdatedAt, Localizer)]</span>
+                                <span class="meta-item" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressStarted), WorkbenchTimes.Ago(task.CreatedAt, Localizer)]</span>
+                                <span class="meta-item" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressUpdated), WorkbenchTimes.Ago(task.UpdatedAt, Localizer)]</span>
                             </div>
                             <div class="overall">
                                 <BitProgress Percent="task.Percent" Thickness="8" Rounded
                                              Color="@(task.Status is WorkbenchProgressStatus.Done ? BitColor.Success : task.Status is WorkbenchProgressStatus.Failed ? BitColor.Error : BitColor.Primary)"
+                                             AriaLabel="@Localizer[nameof(WorkbenchStrings.ProgressSteps)]"
                                              AriaValueText="@Localizer[nameof(WorkbenchStrings.ProgressStepsDone), task.CompletedCount, task.Steps.Length]"
+                                             Dir="@WorkbenchTextDirection.ToBitDir(textDir)"
                                              Class="overall-bar" />
-                                <span class="overall-text">@Localizer[nameof(WorkbenchStrings.ProgressStepsDone), task.CompletedCount, task.Steps.Length]</span>
+                                <span class="overall-text" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressStepsDone), task.CompletedCount, task.Steps.Length]</span>
                             </div>
                         </header>
 
@@ -110,12 +112,12 @@
                                 @if (task.NeedsYouCount > 0)
                                 {
                                     <section class="your-turn" aria-labelledby="your-turn-title" data-bonboarding-anchor="progress-your-turn">
-                                        <h3 id="your-turn-title" class="section-title">
+                                        <h2 id="your-turn-title" class="section-title">
                                             <BitIcon IconName="@BitIconName.Ringer" Color="BitColor.Warning" />
                                             @Localizer[nameof(WorkbenchStrings.ProgressYourTurn)]
                                             <span class="turn-count">@task.NeedsYouCount.ToString(CultureInfo.CurrentCulture)</span>
-                                        </h3>
-                                        <p class="turn-hint">@Localizer[nameof(WorkbenchStrings.ProgressYourTurnHint), task.Agent]</p>
+                                        </h2>
+                                        <p class="turn-hint" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressYourTurnHint), task.Agent]</p>
 
                                         @foreach (var step in task.StepsForYou)
                                         {
@@ -132,9 +134,9 @@
                                                 <div class="todo-actions">
                                                     @if (step.Link is { Length: > 0 } link)
                                                     {
-                                                        <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" IconName="@BitIconName.OpenInNewWindow" Href="@link" Target="@LinkTarget(link)">@Localizer[nameof(WorkbenchStrings.ProgressOpenLink)]</BitButton>
+                                                        <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.OpenInNewWindow" Href="@link" Target="@LinkTarget(link)">@Localizer[nameof(WorkbenchStrings.ProgressOpenLink)]</BitButton>
                                                     }
-                                                    <BitButton Size="BitSize.Small" IconName="@BitIconName.CheckMark" Disabled="canAnswer is false" OnClick="() => CompleteStep(task, step)">@Localizer[nameof(WorkbenchStrings.ProgressDidIt)]</BitButton>
+                                                    <BitButton IconName="@BitIconName.CheckMark" Disabled="canAnswer is false" OnClick="() => CompleteStep(task, step)">@Localizer[nameof(WorkbenchStrings.ProgressDidIt)]</BitButton>
                                                 </div>
                                             </div>
                                         }
@@ -150,7 +152,7 @@
                                 {
                                     <div class="nothing-for-you" role="status">
                                         <BitIcon IconName="@BitIconName.CompletedSolid" Color="BitColor.Success" />
-                                        <span>@Localizer[nameof(WorkbenchStrings.ProgressNothingForYou), task.Agent]</span>
+                                        <span dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressNothingForYou), task.Agent]</span>
                                     </div>
                                 }
 
@@ -164,18 +166,18 @@
                                 @if (string.IsNullOrWhiteSpace(task.Report) is false)
                                 {
                                     <section class="report" aria-labelledby="report-title">
-                                        <h3 id="report-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressReport)]</h3>
+                                        <h2 id="report-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressReport)]</h2>
                                         <div class="report-body as-written" dir="@Dir(task.Report, textDir)">
-                                            <BitMarkdownViewer Markdown="@task.Report" Pipeline="BitMarkdownPipelines.Advanced" HeadingLevelOffset="3" HeadingIdPrefix="report-" Dir="@BitDirOf(task.Report, textDir)" />
+                                            <BitMarkdownViewer Markdown="@task.Report" Pipeline="BitMarkdownPipelines.Advanced" HeadingLevelOffset="2" HeadingIdPrefix="report-" Dir="@BitDirOf(task.Report, textDir)" />
                                         </div>
                                     </section>
                                 }
 
                                 <section class="steps" aria-labelledby="steps-title" data-bonboarding-anchor="progress-steps">
-                                    <h3 id="steps-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressSteps)]</h3>
+                                    <h2 id="steps-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressSteps)]</h2>
                                     @if (task.Steps.Length == 0)
                                     {
-                                        <p class="empty">@Localizer[nameof(WorkbenchStrings.ProgressNoSteps)]</p>
+                                        <p class="empty" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressNoSteps)]</p>
                                     }
                                     else
                                     {
@@ -208,7 +210,7 @@
                                                         }
                                                         @if (step.Link is { Length: > 0 } stepLink)
                                                         {
-                                                            <a class="step-link" href="@stepLink" target="@LinkTarget(stepLink)" rel="noopener"><BitIcon IconName="@BitIconName.Link" Size="BitSize.Small" /> @LinkText(stepLink)</a>
+                                                            <a class="step-link" href="@stepLink" target="@LinkTarget(stepLink)" rel="noopener"><BitIcon IconName="@BitIconName.Link" Size="BitSize.Small" /><bdi dir="ltr">@LinkText(stepLink)</bdi></a>
                                                         }
                                                     </div>
                                                 </li>
@@ -222,7 +224,7 @@
                                 @if (task.Notes.Length > 0)
                                 {
                                     <section class="notes" aria-labelledby="notes-title" data-bonboarding-anchor="progress-notes">
-                                        <h3 id="notes-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressKeepInMind)]</h3>
+                                        <h2 id="notes-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressKeepInMind)]</h2>
                                         @foreach (var note in task.Notes)
                                         {
                                             @* Its dismiss button takes it off the task, which tells the agent not to add it again. *@
@@ -239,18 +241,18 @@
                                 @if (task.Links.Length > 0)
                                 {
                                     <section class="links" aria-labelledby="links-title">
-                                        <h3 id="links-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressLinks)]</h3>
+                                        <h2 id="links-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressLinks)]</h2>
                                         <div class="link-list">
                                             @foreach (var link in task.Links)
                                             {
-                                                <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" IconName="@BitIconName.OpenInNewWindow" Href="@link.Url" Target="@LinkTarget(link.Url)" Title="@link.Url">@link.Label</BitButton>
+                                                <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" IconName="@BitIconName.OpenInNewWindow" Href="@link.Url" Target="@LinkTarget(link.Url)" Title="@link.Url" Class="task-link">@link.Label</BitButton>
                                             }
                                         </div>
                                     </section>
                                 }
 
                                 <section class="activity" aria-labelledby="activity-title" data-bonboarding-anchor="progress-activity">
-                                    <h3 id="activity-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressActivity)]</h3>
+                                    <h2 id="activity-title" class="section-title">@Localizer[nameof(WorkbenchStrings.ProgressActivity)]</h2>
                                     @if (canAnswer)
                                     {
                                         <div class="composer">
@@ -264,8 +266,8 @@
                                                           AriaLabel="@Localizer[nameof(WorkbenchStrings.ProgressMessagePlaceholder), task.Agent]"
                                                           MaxLength="WorkbenchProgressDocument.MaxTextLength" />
                                             <div class="composer-actions">
-                                                <BitButton Size="BitSize.Small" IconName="@BitIconName.Send" Title="Ctrl+Enter" Disabled="isSendingMessage || string.IsNullOrWhiteSpace(Draft(task))" OnClick="() => SendMessage(task)">@Localizer[nameof(WorkbenchStrings.Send)]</BitButton>
-                                                <DictationButton Size="BitSize.Small" Value="@Draft(task)" ValueChanged="(string? heard) => SetDraft(task, heard)" Class="composer-dictation" />
+                                                <BitButton IconName="@BitIconName.Send" Title="Ctrl+Enter" Disabled="isSendingMessage || string.IsNullOrWhiteSpace(Draft(task))" OnClick="() => SendMessage(task)">@Localizer[nameof(WorkbenchStrings.Send)]</BitButton>
+                                                <DictationButton Value="@Draft(task)" ValueChanged="(string? heard) => SetDraft(task, heard)" Class="composer-dictation" />
                                             </div>
                                         </div>
                                     }
@@ -274,15 +276,15 @@
                                         {
                                             <li class="entry @(entry.FromYou ? "from-you" : "from-agent") kind-@entry.Kind.ToString().ToLowerInvariant() @(entry.Tone is { } tone ? $"tone-{tone.ToString().ToLowerInvariant()}" : null)" data-entry-id="@entry.Id">
                                                 <span class="entry-meta">
-                                                    <span class="entry-author as-written" dir="auto">
+                                                    <span class="entry-author">
                                                         @if (entry.Tone is { } toned)
                                                         {
                                                             <span class="tone-dot" role="img" aria-label="@Localizer[$"ProgressNote{toned}"]" title="@Localizer[$"ProgressNote{toned}"]"></span>
                                                         }
-                                                        @(entry.FromYou ? entry.Author : task.Agent)
+                                                        <span class="as-written" dir="auto">@(entry.FromYou ? entry.Author : task.Agent)</span>
                                                     </span>
                                                     <span class="entry-end">
-                                                        <time datetime="@entry.At.ToString("O", CultureInfo.InvariantCulture)">@WorkbenchTimes.Ago(entry.At, Localizer)</time>
+                                                        <time dir="@WorkbenchTextDirection.OfWorkbench" datetime="@entry.At.ToString("O", CultureInfo.InvariantCulture)">@WorkbenchTimes.Ago(entry.At, Localizer)</time>
                                                         @if (canRemove)
                                                         {
                                                             <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.TertiaryForeground" IconName="@BitIconName.Cancel" Class="entry-remove"
@@ -325,10 +327,11 @@
                 {
                     <div class="gone">
                         <BitIcon IconName="@BitIconName.TimelineProgress" />
-                        <BitText Typography="BitTypography.Body1">@Localizer[reviewSession.CanSeeTasks ? nameof(WorkbenchStrings.ProgressTaskGone) : nameof(WorkbenchStrings.ProgressVisitorText)]</BitText>
+                        <BitText Typography="BitTypography.Body1" Element="h1">@Localizer[reviewSession.CanSeeTasks ? nameof(WorkbenchStrings.ProgressTaskGone) : nameof(WorkbenchStrings.ProgressVisitorText)]</BitText>
+                        <BitButton Variant="BitVariant.Outline" Href="@Overview.Href">@Overview.Title</BitButton>
                     </div>
                 }
-            </main>
+            </div>
     }
     </div>
     </ChildContent>

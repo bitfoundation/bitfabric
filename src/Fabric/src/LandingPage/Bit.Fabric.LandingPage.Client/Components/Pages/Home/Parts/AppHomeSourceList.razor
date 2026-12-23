@@ -11,7 +11,7 @@
         <li @key="source.Id" id="@AnchorOf(source.Id)" class="cmp-source">
             <span class="cmp-source-number" aria-hidden="true">@(i + 1)</span>
             <div class="cmp-source-words">
-                <bdi class="cmp-source-name" dir="ltr">@source.Name</bdi>
+                <span class="cmp-source-name"><bdi dir="ltr">@source.Name</bdi></span>
                 @foreach (var url in source.Urls)
                 {
                     <BitLink @key="url" Href="@url" Target="_blank" Class="cmp-source-url"><bdi dir="ltr">@Shown(url)</bdi></BitLink>

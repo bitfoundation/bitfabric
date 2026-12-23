@@ -13,7 +13,7 @@
                        Title="@Localizer[nameof(WorkbenchStrings.PreviousScreen)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.PreviousScreen)]"
                        OnClick="() => Show(currentIndex - 1)" />
             <span class="flow-step" role="status">
-                <b>@Localizer[nameof(WorkbenchStrings.ScreenOf), currentIndex + 1, shown.Length]</b>
+                <b dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ScreenOf), currentIndex + 1, shown.Length]</b>
                 <span class="flow-step-note" dir="auto">@(current.Note ?? TitleOf(current))</span>
             </span>
             <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" IconName="@(IsRtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight)" Disabled="currentIndex >= shown.Length - 1"

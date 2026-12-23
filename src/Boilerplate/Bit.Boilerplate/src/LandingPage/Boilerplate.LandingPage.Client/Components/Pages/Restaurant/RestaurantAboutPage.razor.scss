@@ -94,6 +94,11 @@
         border-radius: var(--lp-radius);
         background: var(--lp-surface);
         box-shadow: 0 0 0 1px var(--lp-line);
+
+        @include gt-md {
+            grid-row: span 4;
+            grid-template-rows: subgrid;
+        }
     }
 
     h3 {

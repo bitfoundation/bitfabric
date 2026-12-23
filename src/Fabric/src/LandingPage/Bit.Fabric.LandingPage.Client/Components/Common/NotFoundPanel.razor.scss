@@ -3,16 +3,25 @@
 
 .lp-not-found {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 48px;
     min-height: 64vh;
-    padding-block: 72px;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 72px 1.5rem;
+
+    &:has(> .lp-not-found-art) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
 
     @include lt-md {
-        grid-template-columns: minmax(0, 1fr);
         gap: 28px;
         min-height: auto;
+        padding-inline: 1rem;
+
+        &:has(> .lp-not-found-art) {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 }
 
@@ -30,6 +39,10 @@
     display: grid;
     justify-items: start;
     gap: 16px;
+
+    p {
+        color: $bit-color-foreground-secondary;
+    }
 
     h1 {
         font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);

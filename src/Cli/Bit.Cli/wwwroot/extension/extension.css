@@ -40,8 +40,8 @@
 
     --bit-clr-inf: var(--x-accent);
     --bit-clr-inf-fg: var(--x-accent-text);
-    --bit-clr-suc: var(--vscode-testing-iconPassed, #3fb950);
-    --bit-clr-wrn: var(--vscode-editorWarning-foreground, #cca700);
+    --bit-clr-suc: var(--vscode-gitDecoration-untrackedResourceForeground, var(--vscode-testing-iconPassed, #3fb950));
+    --bit-clr-wrn: var(--vscode-list-warningForeground, var(--vscode-editorWarning-foreground, #cca700));
     --bit-clr-err: var(--vscode-errorForeground, #f85149);
 
     --bit-tpg-font-family: var(--vscode-font-family, system-ui, sans-serif);
@@ -53,6 +53,9 @@
     --bit-Button-padding: 4px 12px;
     --bit-Button-icon-size: 14px;
     --bit-Button-gap: 6px;
+    --bit-Button-text-color: var(--x-accent-text);
+    --bit-Button-outline-color: var(--x-accent-text);
+    --bit-Button-outline-border-color: var(--x-accent-text);
 }
 
 /* High contrast themes leave buttons without a fill of their own, so the accent is the theme's own contrasting border color. */
@@ -67,10 +70,12 @@
     --bit-clr-pri-active: var(--x-accent);
     --bit-clr-pri-text: var(--x-bg);
     --bit-clr-brd-sec: var(--vscode-contrastBorder, var(--x-fg));
+    --bit-Button-text-color: var(--x-accent);
+    --bit-Button-outline-color: var(--x-accent);
+    --bit-Button-outline-border-color: var(--x-accent);
 }
 
-:root[data-vscode].vscode-high-contrast .option,
-:root[data-vscode].vscode-high-contrast-light .option {
+:root[data-vscode]:is(.vscode-high-contrast, .vscode-high-contrast-light) :is(.option, .you, .ai) {
     outline: 1px solid var(--vscode-contrastBorder);
 }
 

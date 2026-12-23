@@ -3,6 +3,8 @@
 // The numbers of a fact's sources, small and close to the words they back
 .ahr-refs {
     margin-inline-start: .125rem;
+    // Apart from the words before it, or in Persian the number of a Latin word's source lands on the word's other side
+    unicode-bidi: isolate;
     white-space: nowrap;
 }
 
@@ -12,8 +14,8 @@
     text-decoration: none;
 }
 
-// The comma between two numbers sits up with them
-::deep .cmp-ref + .cmp-ref::before {
+// The comma between two numbers sits up with them, right after the first
+::deep .cmp-ref:not(:last-child)::after {
     content: ",";
     color: $bit-color-foreground-secondary;
     font-size: $bit-typography-fs-xs;

@@ -203,8 +203,8 @@ public class BoardsUITests : WorkbenchPageTest
         await Expect(Screen("list").GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.BuildingsHeading })).ToBeVisibleAsync();
         await Expect(Screen("list").GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
         await Expect(Screen("form").GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Screen("map").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsMapView, Exact = true })).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(Screen("list").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsMapView, Exact = true })).Not.ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Screen("map").GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.BuildingsMapView, Exact = true })).ToBeCheckedAsync();
+        await Expect(Screen("list").GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.BuildingsMapView, Exact = true })).Not.ToBeCheckedAsync();
 
         // It opens on the first screen and steps to the next.
         await Expect(FlowButton(WorkbenchStrings.PreviousScreen)).ToBeDisabledAsync();

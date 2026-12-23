@@ -32,13 +32,10 @@
         gap: calc(#{$bit-spacing-scaling-factor} * 3);
     }
 
-    .chat-starting {
-        padding: $bit-spacing-card-md;
-    }
-
+    // Where the greeting and the composer come, so nothing jumps once the chat is there
     .chat-starting-greeting {
         flex: 1;
-        justify-content: center;
+        padding-top: calc(#{$bit-spacing-scaling-factor} * 6);
     }
 
     // Floats in the composer beside the call button, with the time left written on it.

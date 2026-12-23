@@ -2,10 +2,10 @@
 
 <section class="plan" aria-labelledby="plan-title" data-bonboarding-anchor="progress-plan">
     <div class="plan-head">
-        <h3 id="plan-title" class="plan-title">
+        <h2 id="plan-title" class="plan-title">
             <BitIcon IconName="@BitIconName.ClipboardList" Color="BitColor.Primary" />
             @Localizer[nameof(WorkbenchStrings.ProgressPlan)]
-        </h3>
+        </h2>
         <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" IconName="@BitIconName.FullScreen" OnClick="Open" Class="plan-open">
             @Localizer[nameof(WorkbenchStrings.ProgressPlanRead)]
         </BitButton>
@@ -15,13 +15,14 @@
     {
         <div class="plan-tasks">
             <BitProgress Percent="@Percent" Thickness="6" Rounded Color="@(doneCount == taskCount ? BitColor.Success : BitColor.Primary)"
-                         AriaValueText="@TasksDoneText" Class="plan-bar" />
-            <span class="plan-count">@TasksDoneText</span>
+                         AriaLabel="@Localizer[nameof(WorkbenchStrings.ProgressPlan)]" AriaValueText="@TasksDoneText"
+                         Dir="@WorkbenchTextDirection.ToBitDir(TaskDirection)" Class="plan-bar" />
+            <span class="plan-count" dir="@WorkbenchTextDirection.OfWorkbench">@TasksDoneText</span>
         </div>
     }
 
     <div class="plan-preview as-written @(IsLong && isExpanded is false ? "is-collapsed" : null)" dir="@Direction">
-        <BitMarkdownViewer Markdown="@Markdown" Pipeline="pipeline" HeadingLevelOffset="3" HeadingIdPrefix="plan-" OnParsed="ReadDocument" Dir="@BitDirection" />
+        <BitMarkdownViewer Markdown="@Markdown" Pipeline="pipeline" HeadingLevelOffset="2" HeadingIdPrefix="plan-" OnParsed="ReadDocument" Dir="@BitDirection" />
     </div>
 
     @if (IsLong)
@@ -41,7 +42,7 @@
             <h2 id="plan-reader-title" class="reader-title as-written">@(title ?? Localizer[nameof(WorkbenchStrings.ProgressPlan)].Value)</h2>
             @if (taskCount > 0)
             {
-                <span class="reader-count">@TasksDoneText</span>
+                <span class="reader-count" dir="@WorkbenchTextDirection.OfWorkbench">@TasksDoneText</span>
             }
             <BitButton IconOnly Variant="BitVariant.Text" IconName="@BitIconName.Cancel" OnClick="() => isOpen = false"
                        Title="@Localizer[nameof(WorkbenchStrings.ProgressPlanClose)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.ProgressPlanClose)]" />

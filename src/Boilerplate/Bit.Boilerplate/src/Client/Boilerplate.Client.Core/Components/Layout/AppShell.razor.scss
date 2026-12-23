@@ -106,6 +106,13 @@ main {
             padding-bottom: calc(1rem + var(--app-chat-button-room, 0rem));
             background-color: $bit-color-background-primary;
 
+            //#if (module == "Sales")
+            // In line with the bar above it and the page's title.
+            @include gt-sm {
+                padding-inline: 1.5rem;
+            }
+            //#endif
+
             @include lt-md {
                 height: unset;
                 padding-bottom: calc(4.5rem + var(--app-chat-button-room, 0rem));

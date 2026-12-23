@@ -419,7 +419,7 @@
     }
 }
 
-.boards-prompt {
+.prompt.boards-prompt {
     gap: 0.625rem;
     padding: 1.25rem;
     box-shadow: none;
@@ -602,7 +602,7 @@
 
     &.you {
         color: $bit-color-primary;
-        background-color: color-mix(in srgb, #{$bit-color-primary} 12%, transparent);
+        background-color: color-mix(in srgb, #{$bit-color-primary} 8%, transparent);
     }
 }
 

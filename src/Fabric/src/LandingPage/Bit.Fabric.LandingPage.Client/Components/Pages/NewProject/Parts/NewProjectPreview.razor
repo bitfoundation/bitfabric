@@ -14,7 +14,7 @@
             <div class="np-app">
                 <div class="np-app-top">
                     <span class="np-app-logo">@Initial(answers)</span>
-                    <span class="np-app-name">@answers.DisplayName</span>
+                    <span class="np-app-name" dir="ltr">@answers.DisplayName</span>
                     @if (answers.IsMultiTenant)
                     {
                         <span class="np-app-tenant">@Localizer[nameof(LandingStrings.NewProjectSampleCompany)] <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" /></span>
@@ -79,7 +79,7 @@
             <span class="np-phone-notch"></span>
             <div class="np-app-top is-phone">
                 <span class="np-app-logo">@Initial(answers)</span>
-                <span class="np-app-name">@answers.DisplayName</span>
+                <span class="np-app-name" dir="ltr">@answers.DisplayName</span>
             </div>
             <div class="np-phone-body">
                 @if (answers.Start is NewProjectStart.Admin)

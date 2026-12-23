@@ -36,7 +36,7 @@
                             <span class="np-mv-line"></span>
                             <span class="np-mv-line is-short"></span>
                             <div class="np-mv-linebox">
-                                <code>@Line</code>
+                                <code class="app-latin-digits">@Line</code>
                                 <span class="np-mv-copy"><span class="is-before">@Localizer[nameof(LandingStrings.NewProjectCopy)]</span><span class="is-after">✓ @Localizer[nameof(LandingStrings.NewProjectCopied)]</span>@if (Current.Key is "copy")
                                     {
                                         <span class="np-mv-cursor" style="--from-x:-18cqw;--from-y:22cqw"><svg viewBox="0 0 16 22"><path d="M1 1v16.5l4.2-4.1 2.9 6.9 2.9-1.2-2.9-6.8h5.9Z" /></svg><i class="np-mv-ripple"></i></span>
@@ -102,7 +102,7 @@
                         <div class="np-mv-window-bar">@(Os switch { "windows" => "Windows PowerShell", _ => "Terminal" })</div>
                         <div class="np-mv-window-body">
                             <span class="np-mv-prompt">@(Os switch { "windows" => @"PS C:\Users\you>", "mac" => "you@Mac ~ %", _ => "you@linux:~$" })</span>
-                            <span class="np-mv-pasted @(Current.Key.StartsWith("paste", StringComparison.Ordinal) ? "is-arriving" : null)">@Line</span>
+                            <span class="np-mv-pasted app-latin-digits @(Current.Key.StartsWith("paste", StringComparison.Ordinal) ? "is-arriving" : null)">@Line</span>
                             @if (Current.Key is "paste-click")
                             {
                                 <span class="np-mv-spot"><span class="np-mv-cursor" style="--from-x:-4cqw;--from-y:24cqw"><svg viewBox="0 0 16 22"><path d="M1 1v16.5l4.2-4.1 2.9 6.9 2.9-1.2-2.9-6.8h5.9Z" /></svg><i class="np-mv-ripple"></i><span class="np-mv-cursor-label">@Localizer[nameof(LandingStrings.NewProjectFilmRightClick)]</span></span></span>
@@ -148,7 +148,7 @@
                 case "app":
                     <div class="np-mv-window is-browser is-arriving">
                         <div class="np-mv-window-bar"><i></i><i></i><i></i><span class="np-mv-url">@Name · @Localizer[nameof(LandingStrings.NewProjectFilmApp)]</span></div>
-                        <div class="np-mv-window-body np-mv-app-screen">
+                        <div class="np-mv-window-body np-mv-app-screen" dir="@(IsRtl ? "rtl" : "ltr")">
                             <div class="np-mv-app-top">
                                 <span class="np-mv-logo">@Initial</span><b>@Name</b>
                                 <span class="np-mv-tenant">@Localizer[nameof(LandingStrings.NewProjectSampleCompany)] ⌄</span>
@@ -171,7 +171,7 @@
                     <div class="np-mv-yours">
                         <div class="np-mv-window is-browser is-arriving">
                             <div class="np-mv-window-bar"><i></i><i></i><i></i><span class="np-mv-url">@Name · @Localizer[nameof(LandingStrings.NewProjectFilmCheckout)]</span></div>
-                            <div class="np-mv-window-body np-mv-checkout">
+                            <div class="np-mv-window-body np-mv-checkout" dir="@(IsRtl ? "rtl" : "ltr")">
                                 <b dir="auto">@Localizer[nameof(LandingStrings.NewProjectFilmCheckout)]</b>
                                 <div class="np-mv-item" style="--at:0"><span class="np-mv-thumb"></span><span class="np-mv-line"></span><span class="np-mv-price"></span></div>
                                 <div class="np-mv-item" style="--at:1"><span class="np-mv-thumb"></span><span class="np-mv-line is-short"></span><span class="np-mv-price"></span></div>

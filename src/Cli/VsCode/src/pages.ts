@@ -287,7 +287,7 @@ h2 { font-size: 1.15em; margin: 0.5rem 0; }
 p { line-height: 1.5; color: var(--vscode-descriptionForeground); }
 .small { font-size: 0.9em; }
 pre { white-space: pre-wrap; padding: 0.75rem; border-radius: 4px; background: var(--vscode-textCodeBlock-background); max-height: 14rem; overflow: auto; }
-button { font: inherit; color: var(--vscode-button-foreground); background: var(--vscode-button-background); border: 0; border-radius: 4px; padding: 0.4rem 0.9rem; cursor: pointer; }
+button { font: inherit; margin-block-end: 0.5rem; color: var(--vscode-button-foreground); background: var(--vscode-button-background); border: 1px solid var(--vscode-button-border, transparent); border-radius: 4px; padding: 0.4rem 0.9rem; cursor: pointer; }
 button:hover { background: var(--vscode-button-hoverBackground); }
 </style>
 </head>

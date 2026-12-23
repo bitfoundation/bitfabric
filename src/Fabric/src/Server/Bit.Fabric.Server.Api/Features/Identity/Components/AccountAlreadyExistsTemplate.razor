@@ -11,7 +11,7 @@
     <EmailGreeting Name="@Model.DisplayName" />
     <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.AccountExistsBody)]</EmailParagraph>
     <EmailButton Href="@Model.SignInLink" Text="@EmailLocalizer[nameof(ApiStrings.SignInButton)]" WithFallback="false" />
-    <p class="bf-muted" style="@EmailStyles.Small padding-top:20px;">
+    <p class="bf-muted" style="@EmailStyles.Small margin-top:20px;">
         @EmailLocalizer[nameof(ApiStrings.AccountExistsForgotLead)]
         <a href="@Model.ForgotPasswordLink.AbsoluteUri" target="_blank" class="bf-link" style="@EmailStyles.Link">@EmailLocalizer[nameof(ApiStrings.AccountExistsForgotLink)]</a>
     </p>

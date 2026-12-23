@@ -52,6 +52,7 @@ ul {
 }
 
 .ahc-part-price {
+    align-self: flex-start;
     color: $bit-color-foreground-secondary;
     font-size: $bit-typography-fs-xs;
     white-space: nowrap;
@@ -109,7 +110,7 @@ ul {
 
     small {
         color: $bit-color-foreground-secondary;
-        font-size: $bit-typography-fs-2xs;
+        font-size: $bit-typography-fs-xs;
     }
 }
 
@@ -127,6 +128,7 @@ ul {
 }
 
 .ahc-price {
+    align-self: flex-start;
     font-size: $bit-typography-fs-2xl;
     font-weight: $bit-typography-fw-semibold;
 }
@@ -164,8 +166,12 @@ ul {
 
     li {
         display: flex;
-        align-items: baseline;
+        align-items: flex-start;
         gap: .5rem;
+    }
+
+    ::deep .ahc-free-icon {
+        margin-top: .0625rem;
     }
 }
 

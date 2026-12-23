@@ -114,7 +114,7 @@ public partial class AppHomePictureView
             // On a phone the line runs along the edge of the screen, where its label would be cut in half
             Label = isNarrow ? null : line.Label,
             LabelStyle = $"fill:{StrokeOf(line.Tone)};font-weight:600;font-size:13px",
-            LabelBgStyle = $"fill:var({BitCss.Var.Color.Background.Primary.Main})",
+            LabelBgStyle = $"fill:var({BitCss.Var.Color.Background.Primary.Main});fill-opacity:1",
             LabelBgPaddingX = 6,
             LabelBgPaddingY = 3
         })];

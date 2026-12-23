@@ -334,7 +334,7 @@
         <value>صندوق ایمیل و تقویم کاری‌تان را وصل کنید. هر رشته‌ی ایمیل و هر جلسه با یک مخاطب، بدون ترفند BCC، کنار معامله‌ی درستش می‌نشیند.</value>
     </data>
     <data name="Cap2Detail" xml:space="preserve">
-        <value>Google Workspace، Microsoft 365 یا هر سرور IMAP</value>
+        <value>Google Workspace،&#x200F; Microsoft 365 یا هر سرور IMAP</value>
     </data>
     <data name="Cap3Tag" xml:space="preserve">
         <value>پیش‌بینی</value>
@@ -406,7 +406,7 @@
         <value>مدیر فروش، Nordvik Industrial</value>
     </data>
     <data name="CaseCompany" xml:space="preserve">
-        <value>پمپ و شیر صنعتی · 22 فروشنده</value>
+        <value>پمپ و شیر صنعتی، 22 فروشنده</value>
     </data>
     <data name="CaseNumber1Value" xml:space="preserve">
         <value>±6%</value>
@@ -964,7 +964,7 @@
         <value>Enterprise همان Business است، به‌اضافه‌ی کاغذبازی‌ای که شرکت‌های بزرگ لازم دارند: قراردادی که می‌شود سرش مذاکره کرد، فاکتور به‌جای کارت، و کسی در Brightlane که حساب شما را با اسم می‌شناسد.</value>
     </data>
     <data name="Enterprise1" xml:space="preserve">
-        <value>ورود یکپارچه با SAML، SCIM و دسترسی تا سطح یک فیلد</value>
+        <value>ورود یکپارچه با SAML،&#x200F; SCIM و دسترسی تا سطح یک فیلد</value>
     </data>
     <data name="Enterprise2" xml:space="preserve">
         <value>گزارش ممیزی همه‌ی تغییرها، با نگهداری هفت‌ساله</value>
@@ -1411,7 +1411,7 @@
         <value>دفتر لیسبون</value>
     </data>
     <data name="CompanyLisbonAddress" xml:space="preserve">
-        <value>Rua da Prata 80، 1100-420 لیسبون، پرتغال</value>
+        <value>Rua da Prata 80،&#x200F; 1100-420 لیسبون، پرتغال</value>
     </data>
     <data name="NotFoundTitle" xml:space="preserve">
         <value>این معامله از پایپ‌لاین افتاد</value>

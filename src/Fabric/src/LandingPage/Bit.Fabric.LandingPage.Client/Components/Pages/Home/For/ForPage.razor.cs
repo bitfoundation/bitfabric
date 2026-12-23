@@ -87,7 +87,7 @@ public partial class ForPage
     /// </summary>
     private AppHomeTile[] CostTiles(AgentPage page, RenderFragment<string[]> refs) =>
     [
-        new(page.CardIcon, page.Name, page.Cost.Text, page.Cost.Value, page.Cost.Sources.Length > 0 ? refs(page.Cost.Sources) : null),
+        new(page.CardIcon, page.Name, page.Cost.Text, page.Cost.Value, Refs: refs(page.Cost.Sources)),
         new(BitIconName.Savings, "bit Fabric", Localizer[nameof(LandingStrings.ForCostFabricText)]),
         new(BitIconName.Server, Localizer[nameof(LandingStrings.ForCostServerTitle)], Localizer[nameof(LandingStrings.ForCostServerText)], Localizer[nameof(LandingStrings.ForCostServerValue), AppPricing.Server])
     ];

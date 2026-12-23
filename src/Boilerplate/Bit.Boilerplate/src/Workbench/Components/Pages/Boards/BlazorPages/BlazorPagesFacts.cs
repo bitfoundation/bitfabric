@@ -340,12 +340,12 @@ public static class BlazorPagesFacts
     public static readonly GuideExcerpt WebAbout = new(WebAboutFile, """
         if (InPrerenderSession)
         {
-            platform = "Generic Server";
+            showAcknowledgements = true;
         }
         else
         {
             var userAgentData = await userAgent.Extract();
-            oem = userAgentData.Manufacturer ?? "?";
+            oem = userAgentData.Manufacturer;
             // ...
         }
         """, [1, 7]);
@@ -439,7 +439,7 @@ public static class BlazorPagesFacts
     [
         ["`Client.Maui` (Android, iOS, macOS, Windows, and Linux through Client.Linux)", "MAUI's `AppInfo` and `DeviceInfo`, the WebView, Android's version code"],
         ["`Client.Windows` (the Windows Forms app)", "the assembly's title and the signer of the running exe"],
-        ["`Client.Web`", "the browser's user agent through bit Butil; \"Generic Server\" while pre-rendering"]
+        ["`Client.Web`", "the browser's user agent through bit Butil; nothing while pre-rendering, where the only device is the server"]
     ];
 
     //#if (module == "Admin")

@@ -168,7 +168,7 @@ public partial class ProjectScansEmailJobRunner
         };
 
         if (scan.Outcome is not ProjectScanOutcome.Completed)
-            return new(name, localizer[nameof(AppStrings.MonitoringScanCouldNotReach)], "#605E5C");
+            return new(name, localizer[nameof(AppStrings.MonitoringScanCouldNotReach)], Verdict: null);
 
         string? figure = scan.Kind switch
         {
@@ -179,14 +179,14 @@ public partial class ProjectScansEmailJobRunner
             _ => scan.Score?.ToString(CultureInfo.CurrentCulture)
         };
 
-        var (verdict, color) = scan.Verdict switch
+        string verdict = scan.Verdict switch
         {
-            ProjectScanVerdict.Good => (localizer[nameof(AppStrings.MonitoringScanVerdictGood)].Value, "#107C10"),
-            ProjectScanVerdict.NeedsWork => (localizer[nameof(AppStrings.MonitoringScanVerdictNeedsWork)].Value, "#8A5A00"),
-            _ => (localizer[nameof(AppStrings.MonitoringScanVerdictPoor)].Value, "#A4262C")
+            ProjectScanVerdict.Good => localizer[nameof(AppStrings.MonitoringScanVerdictGood)],
+            ProjectScanVerdict.NeedsWork => localizer[nameof(AppStrings.MonitoringScanVerdictNeedsWork)],
+            _ => localizer[nameof(AppStrings.MonitoringScanVerdictPoor)]
         };
 
-        return new(name, figure is null ? verdict : localizer[nameof(AppStrings.MonitoringScansEmailResult), figure, verdict], color);
+        return new(name, figure is null ? verdict : localizer[nameof(AppStrings.MonitoringScansEmailResult), figure, verdict], scan.Verdict ?? ProjectScanVerdict.Poor);
     }
 
     /// <summary>The project's Scans tab, under the reader's language, so it opens in the language the email is in.</summary>
