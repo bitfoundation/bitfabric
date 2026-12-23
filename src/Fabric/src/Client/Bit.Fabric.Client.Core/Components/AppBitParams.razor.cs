@@ -65,6 +65,7 @@ public partial class AppBitParams
             new BitDeferredParams(BitEmptyStateParams.ParamName, () => new BitEmptyStateParams { Styles = new() { Root = "width:100%" } }),
             // What a screen reader says after a link that opens a new tab, in the user's language
             new BitDeferredParams(BitLinkParams.ParamName, () => new BitLinkParams { NewTabHint = bitBlazorUILocalizer[nameof(AppStrings.LinkNewTabHint)] }),
+            new BitDeferredParams(BitPivotParams.ParamName, () => new BitPivotParams { Classes = new() { Header = "app-tabs" } }),
             new BitDeferredParams(BitMessageParams.ParamName, () => new BitMessageParams
             {
                 CollapseAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageCollapseAriaLabel)],

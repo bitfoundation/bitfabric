@@ -193,6 +193,30 @@ p {
     }
 }
 
+// Tabs that scroll fade at their end until they are scrolled, or the last ones could be out of sight without a sign.
+.app-tabs {
+    --app-tabs-fade: to left;
+
+    &:dir(rtl) {
+        --app-tabs-fade: to right;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        animation: app-tabs-fade linear both;
+        animation-timeline: scroll(self inline);
+    }
+}
+
+@keyframes app-tabs-fade {
+    from {
+        mask-image: linear-gradient(var(--app-tabs-fade), transparent, #000 3rem);
+    }
+
+    50%, to {
+        mask-image: none;
+    }
+}
+
 // The content of a tag with no surface of its own, such as an action in a list: its icon stands in line with the text over it.
 .app-bare-tag {
     // The room keeps the last letter whole where a tight letter spacing pulls it over the tag's cut edge
