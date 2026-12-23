@@ -1,5 +1,85 @@
 [
     {
+        "version": "11.3.0-pre-02",
+        "releasedOn": "2026-12-23",
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "TVMonitor",
+                        "title": { "en": "Every page of your app opens in your Workbench", "fa": "همهٔ صفحه‌های اپ شما در Workbench باز می‌شوند" },
+                        "text": {
+                            "en": "See any page on sample data, on every device, theme and language, without signing in or running the server.",
+                            "fa": "هر صفحه را با دادهٔ نمونه، روی هر دستگاه، تم و زبانی ببینید، بدون ورود و بدون اجرای سرور."
+                        }
+                    },
+                    {
+                        "icon": "CheckList",
+                        "title": { "en": "More of your project is tested from day one", "fa": "بخش بیشتری از پروژه از روز اول تست دارد" },
+                        "text": {
+                            "en": "Your project now also comes with the tests of its Workbench and its landing page.",
+                            "fa": "پروژهٔ شما حالا تست‌های Workbench و صفحهٔ landing خودش را هم همراه دارد."
+                        }
+                    },
+                    {
+                        "icon": "Broom",
+                        "title": { "en": "Free up disk space in any folder", "fa": "در هر فولدری فضای دیسک را آزاد کنید" },
+                        "text": {
+                            "en": "bit clean works in any project, whatever it's built with. It deletes only what can be made again, such as build outputs and downloaded packages, and keeps your own files.",
+                            "fa": "bit clean در هر پروژه‌ای کار می‌کند، با هر چیزی که ساخته شده باشد. فقط چیزی را پاک می‌کند که دوباره ساخته می‌شود، مثل خروجی‌های build و packageهای دانلودشده، و فایل‌های خودتان را نگه می‌دارد."
+                        }
+                    },
+                    {
+                        "icon": "Shield",
+                        "title": { "en": "Remove protected folders too", "fa": "فولدرهای محافظت‌شده را هم پاک کنید" },
+                        "text": {
+                            "en": "When a folder needs administrator rights, such as an app's folder in Program Files, bit remove asks for them once and deletes it.",
+                            "fa": "وقتی پاک کردن فولدری دسترسی administrator می‌خواهد، مثل فولدر یک اپ در Program Files، bit remove یک بار آن را می‌گیرد و فولدر را پاک می‌کند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "Signin",
+                        "title": { "en": "An easier sign-in", "fa": "ورود آسان‌تر" },
+                        "text": {
+                            "en": "People sign in with a code first and switch to a password if they want one. On a phone, the one-tap button sits right under the thumb, and nothing jumps while the page loads.",
+                            "fa": "کاربران اول با کد وارد می‌شوند و اگر بخواهند سراغ رمز عبور می‌روند. روی گوشی، دکمهٔ ورود با یک لمس درست زیر انگشت شست است و هنگام باز شدن صفحه چیزی جابه‌جا نمی‌شود."
+                        }
+                    },
+                    {
+                        "icon": "Color",
+                        "title": { "en": "A more polished app in every design system", "fa": "اپی مرتب‌تر در هر design system" },
+                        "text": {
+                            "en": "Every page was reviewed in Glass, Fluent 2 and Material, on phone and desktop, in light and dark. Text and buttons are easier to read, a button that deletes something is red and says so, and a list that couldn't load offers Try again.",
+                            "fa": "همهٔ صفحه‌ها در Glass، Fluent 2 و Material، روی گوشی و دسکتاپ، در حالت روشن و تیره بررسی شدند. متن‌ها و دکمه‌ها خواناترند، دکمه‌ای که چیزی را حذف می‌کند قرمز است و همین را می‌گوید، و فهرستی که باز نشده باشد دکمهٔ تلاش دوباره دارد."
+                        }
+                    },
+                    {
+                        "icon": "Robot",
+                        "title": { "en": "A chat button that shows what your AI chat is doing", "fa": "دکمهٔ چتی که نشان می‌دهد چت AI مشغول چیست" },
+                        "text": {
+                            "en": "It ripples while an answer is on its way, and in a voice call it shows the call's time and moves as someone speaks.",
+                            "fa": "وقتی جواب در راه است موج می‌زند، و در تماس صوتی زمان تماس را نشان می‌دهد و با صحبت کردن حرکت می‌کند."
+                        }
+                    },
+                    {
+                        "icon": "Globe",
+                        "title": { "en": "Works in more browsers", "fa": "در مرورگرهای بیشتری کار می‌کند" },
+                        "text": {
+                            "en": "A browser too old to run the app by itself now runs it from your server.",
+                            "fa": "مرورگری که برای اجرای مستقل اپ قدیمی است، حالا آن را از روی سرور شما اجرا می‌کند."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "11.3.0-pre-01",
         "releasedOn": "2026-12-21",
         "groups": [
