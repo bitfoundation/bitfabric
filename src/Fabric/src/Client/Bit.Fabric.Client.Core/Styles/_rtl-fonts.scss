@@ -43,7 +43,8 @@
     --bit-tpg-font-family: "Vazirmatn", var(--app-preset-font-family);
 }
 
-// Weaker than any class, so an address or an Id with a monospace font of its own keeps it.
-html:where(:lang(fa)) :where(.app-latin-digits, input[type="email"], input[type="url"], input[type="password"], input[type="tel"]) {
+// Stronger than one class, such as a search box's input that inherits its box's font, and weaker than a component's own style,
+// so an address or an Id with a monospace font keeps it.
+html:where(:lang(fa)) :is(.app-latin-digits, input[type="email"], input[type="url"], input[type="password"], input[type="tel"]) {
     font-family: var(--bit-tpg-font-family);
 }
