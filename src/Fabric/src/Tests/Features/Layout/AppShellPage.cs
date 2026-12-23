@@ -32,13 +32,21 @@ public static class AppShellPage
     /// </summary>
     public static ILocator Tile(ILocator scope, string text) => scope.GetByRole(AriaRole.Link).Filter(new() { Has = scope.Page.GetByText(text, new() { Exact = true }) });
 
-    /// <summary>The middle of a page's name is level with the middle of its icon.</summary>
+    /// <summary>
+    /// The middle of a page's name is level with the middle of its icon. Both are read at once, since the menu moves
+    /// while it opens.
+    /// </summary>
     public static async Task ExpectTheNameLevelWithItsIcon(ILocator tile, string text)
     {
-        var icon = (await tile.Locator(".mark").BoundingBoxAsync())!;
-        var name = (await tile.GetByText(text, new() { Exact = true }).BoundingBoxAsync())!;
+        var name = await tile.GetByText(text, new() { Exact = true }).ElementHandleAsync();
+        var distance = await tile.Locator(".mark").EvaluateAsync<double>("""
+            (icon, name) => {
+                const middle = element => { const box = element.getBoundingClientRect(); return box.top + box.height / 2; };
+                return middle(name) - middle(icon);
+            }
+            """, name);
 
-        Assert.AreEqual(icon.Y + icon.Height / 2, name.Y + name.Height / 2, 1, $"{text} is off its icon's middle.");
+        Assert.AreEqual(0, distance, 1, $"{text} is off its icon's middle.");
     }
 
     /// <summary>Opens a section's menu the way a mouse does, by pointing at it, and gives the page in it.</summary>
