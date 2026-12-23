@@ -72,7 +72,7 @@ public static class CleanCommand
 
                 return Task.FromResult(deletion.Failures.Count == 0
                     ? StepResult.Succeeded(done is null ? "Found no build outputs to delete" : "Deleted the build outputs", done)
-                    : StepResult.Failed("Couldn't delete some build outputs", done is null ? null : $"deleted {done}", "Close the IDEs and apps that use the folder, then run bit clean again."));
+                    : StepResult.Failed("Couldn't delete some build outputs", done is null ? null : $"deleted {done}", RemoveCommand.Advice(cli, deletion.Failures, holders.Holders, "bit clean")));
             }, cancellationToken);
 
             if (result.Status is StepStatus.Failed)

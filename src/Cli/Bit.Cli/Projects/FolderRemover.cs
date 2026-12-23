@@ -42,7 +42,7 @@ public static class FolderRemover
         if (unfinished)
             return new(failures, false, true) { Bytes = bytes };
 
-        return HasFiles(folder) ? new(failures, false, false) { Bytes = bytes } : new([], true, false) { Bytes = bytes };
+        return HasFiles(folder) || failures.Any(failure => failure.Cause is FailureCause.NoRights) ? new(failures, false, false) { Bytes = bytes } : new([], true, false) { Bytes = bytes };
     }
 
     private static void DeleteTree(DirectoryInfo folder, List<PathFailure> failures, Deadline? deadline, ref bool unfinished, ref long bytes)
@@ -57,7 +57,7 @@ public static class FolderRemover
         }
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
         {
-            failures.Add(new PathFailure(folder.FullName, exp.Message));
+            failures.Add(new PathFailure(folder.FullName, exp.Message, exp is UnauthorizedAccessException ? FailureCause.NoRights : FailureCause.Unknown));
             return;
         }
 
@@ -99,15 +99,28 @@ public static class FolderRemover
         }
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
         {
-            failures.Add(new PathFailure(entry.FullName, exp.Message));
+            failures.Add(new PathFailure(entry.FullName, exp.Message, CauseOf(exp, entry.FullName)));
         }
+    }
+
+    internal static FailureCause CauseOf(Exception exp, string path)
+    {
+        if (OperatingSystem.IsWindows())
+            return DeleteProbe.Check(path);
+
+        return exp is UnauthorizedAccessException ? FailureCause.NoRights : FailureCause.Unknown;
+    }
+
+    internal static string ExtendedPath(string path)
+    {
+        return OperatingSystem.IsWindows() is false || path.StartsWith(@"\\?\", StringComparison.Ordinal) || path.StartsWith(@"\\.\", StringComparison.Ordinal) ? path
+            : path.StartsWith(@"\\", StringComparison.Ordinal) ? $@"\\?\UNC\{path[2..]}"
+            : $@"\\?\{path}";
     }
 
     private static void Delete(FileSystemInfo entry)
     {
-        var path = OperatingSystem.IsWindows() is false || entry.FullName.StartsWith(@"\\?\", StringComparison.Ordinal) || entry.FullName.StartsWith(@"\\.\", StringComparison.Ordinal) ? entry.FullName
-            : entry.FullName.StartsWith(@"\\", StringComparison.Ordinal) ? $@"\\?\UNC\{entry.FullName[2..]}"
-            : $@"\\?\{entry.FullName}";
+        var path = ExtendedPath(entry.FullName);
 
         if (entry is DirectoryInfo)
         {

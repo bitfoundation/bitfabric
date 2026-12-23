@@ -55,6 +55,8 @@ public sealed class TestHost : IDisposable
         Services.ResolvesHost = (_, _) => Task.FromResult(true);
         // No test downloads a tool, such as the cloudflared bit setup installs, unless it answers the download itself
         Services.Http = new Offline();
+        // No test opens Windows' administrator prompt: a test that needs the permission gives it itself
+        Services.StartAdministrator = _ => Task.FromResult<(Bit.Cli.Tools.AdministratorSession?, bool)>((null, true));
     }
 
     private sealed class Offline : HttpMessageHandler

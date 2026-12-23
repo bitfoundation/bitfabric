@@ -1,6 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
+using Bit.Cli.Infrastructure;
 
 namespace Bit.Cli.Projects;
 
@@ -8,13 +9,37 @@ namespace Bit.Cli.Projects;
 public static class FileHolders
 {
     private const int MaxFiles = 1000;
+    private const int FilesAtOnce = 10;
     private const int ErrorMoreData = 234;
 
-    public static IReadOnlyList<int> Find(IEnumerable<string> files)
+    /// <summary>
+    /// Finds the apps that hold the files. Windows is slow to answer for many files, so it's asked about a few at a time until the
+    /// deadline: first the ones that are surely in use, and never the ones the account has no rights to delete.
+    /// </summary>
+    public static IReadOnlyList<int> Find(IEnumerable<string> files, Deadline? deadline = null)
     {
-        var paths = files.SelectMany(Expand).Distinct(StringComparer.OrdinalIgnoreCase).Take(MaxFiles).ToArray();
+        var paths = files.SelectMany(Expand).Distinct(StringComparer.OrdinalIgnoreCase).Take(MaxFiles)
+            .Select(path => (Path: path, Cause: DeleteProbe.Check(path)))
+            .Where(file => file.Cause is not FailureCause.NoRights)
+            .OrderByDescending(file => file.Cause is FailureCause.InUse)
+            .Select(file => file.Path);
 
-        if (paths.Length == 0 || RmStartSession(out var session, 0, new StringBuilder(33)) != 0)
+        var ids = new HashSet<int>();
+
+        foreach (var some in paths.Chunk(FilesAtOnce))
+        {
+            if (deadline?.IsOver is true)
+                break;
+
+            ids.UnionWith(HoldersOf(some));
+        }
+
+        return [.. ids];
+    }
+
+    private static IReadOnlyList<int> HoldersOf(string[] paths)
+    {
+        if (RmStartSession(out var session, 0, new StringBuilder(33)) != 0)
             return [];
 
         try

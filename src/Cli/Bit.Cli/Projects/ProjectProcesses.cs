@@ -77,7 +77,7 @@ public static class ProjectProcesses
         if (cli.Environment.IsWindows is false)
             return FreedFiles.None;
 
-        return Free(cli, OperatingSystem.IsWindows() ? FileHolders.Find(paths) : [], stopBuildProcesses ? Builds(stoppedBuilds) : None, "it held the project's files", deadline);
+        return Free(cli, OperatingSystem.IsWindows() ? FileHolders.Find(paths, deadline) : [], stopBuildProcesses ? Builds(stoppedBuilds) : None, "it held the project's files", deadline);
     }
 
     public static FreedFiles FreeFolder(CliServices cli, string folder, IReadOnlySet<int>? stoppedBuilds = null, Deadline? deadline = null)
@@ -97,7 +97,9 @@ public static class ProjectProcesses
         if (cli.Environment.IsWindows is false)
             return FreedFiles.None;
 
-        List<int> ids = OperatingSystem.IsWindows() ? [.. FileHolders.Find(paths).Concat(FolderHolders.Find(folder)).Distinct()] : [];
+        // The other half of the time is for stopping them and deleting what they held
+        var search = deadline?.Earlier(deadline.Left / 2);
+        List<int> ids = OperatingSystem.IsWindows() ? [.. FileHolders.Find(paths, search).Concat(FolderHolders.Find(folder)).Distinct()] : [];
 
         return Free(cli, ids, (name, _, _) => neverStopped.Contains(name) is false, "it still used the folder when bit was done waiting", deadline);
     }

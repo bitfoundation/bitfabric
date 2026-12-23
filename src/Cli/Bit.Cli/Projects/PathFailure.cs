@@ -1,3 +1,10 @@
 ﻿namespace Bit.Cli.Projects;
 
-public sealed record PathFailure(string Path, string Reason);
+public enum FailureCause
+{
+    Unknown,
+    NoRights,
+    InUse
+}
+
+public sealed record PathFailure(string Path, string Reason, FailureCause Cause = FailureCause.Unknown);
