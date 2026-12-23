@@ -67,10 +67,15 @@ public partial class ImageEditorService
     {
         await using var services = new ServiceCollection().AddSingleton(jsRuntime).AddBitBmageServices().BuildServiceProvider();
 
+        // Read before anything else: on Blazor Server, a call to the browser waits forever behind a stream nobody reads.
+        using MemoryStream photo = new();
+        await image.CopyToAsync(photo, cancellationToken);
+        photo.Position = 0;
+
         try
         {
             // The browser scales the photo down as it opens it, far faster than .NET code in the browser would
-            using var original = await services.GetRequiredService<BmageImageLoader>().LoadAsync(BmageImageSource.FromStream(image, fileName),
+            using var original = await services.GetRequiredService<BmageImageLoader>().LoadAsync(BmageImageSource.FromStream(photo, fileName),
                 new BmageDecodeOptions { MaxSize = new(1920, 1920) }, cancellationToken);
 
             using var shrunk = await BmageImagePipeline.Create().MaxSize(1920, 1920).ExecuteAsync(original);

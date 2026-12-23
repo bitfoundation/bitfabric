@@ -4,7 +4,8 @@ using Boilerplate.Shared.Features.Todo;
 namespace Boilerplate.Tests.Features.Todo;
 
 /// <summary>
-/// The offline to-do page in Blazor WebAssembly mode, the only one of the web app's modes that works without internet.
+/// The offline to-do page in Blazor WebAssembly mode, the only one of the web app's modes that works without internet, and
+/// in Blazor Server mode, which development runs in.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public partial class OfflineTodoSyncTests : AppPageTest
@@ -12,17 +13,14 @@ public partial class OfflineTodoSyncTests : AppPageTest
     [TestMethod]
     public async Task WhatIsAddedAndChangedOffline_Should_ReachTheServer()
     {
-        var onlineTitle = $"Online {Guid.NewGuid()}";
-        var offlineTitle = $"Offline {Guid.NewGuid()}";
+        var run = Guid.NewGuid().ToString("N");
+        var onlineTitle = $"Online {run}";
+        var offlineTitle = $"Offline {run}";
 
         await using var server = new AppTestServer(Context);
 
-        await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly))
-            .Start(TestContext.CancellationToken);
-
-        // The seeded global admin, since a new user of a multi-tenant app belongs to no tenant and has no to-do feature.
-        await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
-        await GoToOfflineTodoPage(server.WebAppAddress);
+        await OpenOfflineTodoPage(server, BlazorWebAppMode.BlazorWebAssembly);
+        await SearchTodoItems(run);
 
         // The first photo downloads the image editor, which only a published app has on the device beforehand.
         await AddTodoItem(onlineTitle);
@@ -38,12 +36,14 @@ public partial class OfflineTodoSyncTests : AppPageTest
         // Loading the page again reads the item and its photo back from the device.
         await Context.SetOfflineAsync(offline: false);
         await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+        await SearchTodoItems(run);
         await Expect(TodoItem(offlineTitle).Locator(".todo-photos img")).ToBeVisibleAsync();
         await WaitForTodoItemOnServer(server, offlineTitle, photosCount: 1);
 
         // Renamed here while offline and on another device meanwhile: the page asks which title to keep.
-        var titleHere = $"Here {Guid.NewGuid()}";
-        var titleThere = $"There {Guid.NewGuid()}";
+        var titleHere = $"Renamed here {run}";
+        var titleThere = $"Renamed elsewhere {run}";
 
         await Context.SetOfflineAsync(offline: true);
         await TodoItem(offlineTitle).GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit }).ClickAsync();
@@ -65,9 +65,31 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Expect(Page.GetByText(AppStrings.OfflineTodoSynced)).ToBeVisibleAsync();
     }
 
-    private async Task GoToOfflineTodoPage(Uri serverAddress)
+    [TestMethod]
+    public async Task APhotoAddedOnBlazorServer_Should_ReachTheServer()
     {
-        await Page.GotoAsync(new Uri(serverAddress, PageUrls.OfflineTodo).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        var run = Guid.NewGuid().ToString("N");
+        var title = $"Photo {run}";
+
+        await using var server = new AppTestServer(Context);
+
+        await OpenOfflineTodoPage(server, BlazorWebAppMode.BlazorServer);
+        await SearchTodoItems(run);
+
+        await AddTodoItem(title);
+        await AddPhoto(title, TestImageFactory.Red);
+        await WaitForTodoItemOnServer(server, title, photosCount: 1);
+    }
+
+    private async Task OpenOfflineTodoPage(AppTestServer server, BlazorWebAppMode blazorMode)
+    {
+        await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = blazorMode.ToString())
+            .Start(TestContext.CancellationToken);
+
+        // The seeded global admin, since a new user of a multi-tenant app belongs to no tenant and has no to-do feature.
+        await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.OfflineTodo).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
         await Expect(Page).ToHaveTitleAsync(AppStrings.OfflineTodoTitle);
         await Expect(Page.GetByPlaceholder(AppStrings.TodoAddPlaceholder)).ToBeVisibleAsync();
@@ -78,6 +100,9 @@ public partial class OfflineTodoSyncTests : AppPageTest
 
         await Expect(Page.Locator(".todo-list")).ToBeVisibleAsync();
     }
+
+    /// <summary>The list renders only the items that fit on the screen, and earlier runs left theirs in it.</summary>
+    private Task SearchTodoItems(string text) => Page.GetByPlaceholder(AppStrings.TodoSearchPlaceholder).FillEnsuringStable(text);
 
     private async Task AddTodoItem(string title)
     {
@@ -98,7 +123,8 @@ public partial class OfflineTodoSyncTests : AppPageTest
     {
         var fileChooser = await Page.RunAndWaitForFileChooserAsync(() => TodoItem(title).GetByRole(AriaRole.Button, new() { Name = AppStrings.OfflineTodoAddPhotos }).ClickAsync());
 
-        await fileChooser.SetFilesAsync(new FilePayload { Name = "photo.png", MimeType = "image/png", Buffer = TestImageFactory.Solid(color, 320, 240) });
+        // A bitmap, to be as big as a photo: a small file crosses a circuit in one go, which hides a read that never ends.
+        await fileChooser.SetFilesAsync(new FilePayload { Name = "photo.bmp", MimeType = "image/bmp", Buffer = TestImageFactory.Solid(color, 800, 600, Bit.Bmage.BmageImageFormat.Bmp) });
 
         await Expect(TodoItem(title).Locator(".todo-photos img")).ToBeVisibleAsync();
     }
