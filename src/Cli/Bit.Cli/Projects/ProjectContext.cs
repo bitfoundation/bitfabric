@@ -77,9 +77,9 @@ public sealed partial class ProjectContext
     public string? AppId => AppIdOf(MauiProject);
 
     /// <summary>The app id as it is written in the project, or null when it has none or has an MSBuild expression there (<see cref="ReadAppIdAsync"/>).</summary>
-    public string? AppIdOf(string project) => AppIdRegex().Match(ReadText(FullProjectPath(project))) is { Success: true } match ? match.Groups["id"].Value.Trim() : null;
+    public string? AppIdOf(string project) => AppIdRegex().Match(ReadText(FullProjectPath(project))) is { Success: true } match && match.Groups["id"].Value.Contains("$(", StringComparison.Ordinal) is false ? match.Groups["id"].Value.Trim() : null;
 
-    /// <summary>The app id, asking MSBuild for one that is an expression, such as <c>$(ShopAppId)</c>.</summary>
+    /// <summary>The published app's id, asking MSBuild for one that is an expression, such as <c>$(ShopAppId)</c>.</summary>
     public async Task<string?> ReadAppIdAsync(IProcessRunner runner, CancellationToken cancellationToken)
     {
         if (AppId is { } appId)
@@ -88,7 +88,7 @@ public sealed partial class ProjectContext
         if (ReadText(FullProjectPath(MauiProject)).Contains("<ApplicationId", StringComparison.Ordinal) is false)
             return null;
 
-        var evaluation = await runner.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = ["msbuild", MauiProject, "-getProperty:ApplicationId"], WorkingDirectory = Directory, Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
+        var evaluation = await runner.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = ["msbuild", MauiProject, "-getProperty:ApplicationId", "-p:Configuration=Release"], WorkingDirectory = Directory, Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
 
         return evaluation.Succeeded ? evaluation.OutputLines.LastOrDefault()?.Trim() : null;
     }
@@ -350,7 +350,7 @@ public sealed partial class ProjectContext
     [GeneratedRegex(@"<TargetFramework>(?<tfm>net\d+\.\d+)</TargetFramework>")]
     private static partial Regex TargetFrameworkRegex();
 
-    [GeneratedRegex(@"<ApplicationId>(?<id>[^<$]*)</ApplicationId>")]
+    [GeneratedRegex(@"<ApplicationId>(?<id>[^<]*)</ApplicationId>")]
     private static partial Regex AppIdRegex();
 
     [GeneratedRegex(@"<WasmBuildNative[^>]*>\s*true\s*</WasmBuildNative>", RegexOptions.IgnoreCase)]

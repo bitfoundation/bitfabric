@@ -150,13 +150,14 @@ public class KeysTests
     [TestMethod]
     [DataRow("<ApplicationId>$(ShopAppId)</ApplicationId>")]
     [DataRow("<ApplicationId Condition=\"'$(ShopAppId)' != ''\">$(ShopAppId)</ApplicationId>")]
+    [DataRow("<ApplicationId>$(ShopAppId)</ApplicationId></PropertyGroup><PropertyGroup Condition=\"$([MSBuild]::IsOSPlatform('windows'))\"><ApplicationId>com.contoso.windows</ApplicationId>")]
     public async Task KeysAndroid_Should_AskMSBuildForAnAppIdThatIsAnExpression(string applicationId)
     {
         using var host = new TestHost();
         Project(host, "Contoso");
         var maui = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "src", "Client", "Contoso.Client.Maui")).FullName;
         File.WriteAllText(Path.Combine(maui, "Contoso.Client.Maui.csproj"), $"<Project><PropertyGroup>{applicationId}</PropertyGroup></Project>");
-        host.Runner.On("dotnet", "msbuild src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj -getProperty:ApplicationId", 0, "com.contoso.shop\n");
+        host.Runner.On("dotnet", "msbuild src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj -getProperty:ApplicationId -p:Configuration=Release", 0, "com.contoso.shop\n");
         var wellKnown = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "src", "Client", "Contoso.Client.Web", "wwwroot", ".well-known")).FullName;
         File.WriteAllText(Path.Combine(wellKnown, "assetlinks.json"), "[]");
 

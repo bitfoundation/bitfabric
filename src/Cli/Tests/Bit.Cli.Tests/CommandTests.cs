@@ -167,15 +167,17 @@ public class CommandTests
     }
 
     [TestMethod]
-    public async Task Setup_Should_RefuseAnAppIdTheNativeAppsCantHave()
+    [DataRow("com.companyname.")]
+    [DataRow("com.contoso.$shop")]
+    public async Task Setup_Should_RefuseAnAppIdTheNativeAppsCantHave(string appId)
     {
         using var host = new TestHost(HostOs.Linux);
         var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
         File.WriteAllText(Path.Combine(folder, "Shop.Web.slnf"), "{}");
-        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Client", "Shop.Client.Maui")).FullName, "Shop.Client.Maui.csproj"), "<Project>\n  <PropertyGroup>\n    <ApplicationId>com.companyname.</ApplicationId>\n  </PropertyGroup>\n</Project>\n");
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Client", "Shop.Client.Maui")).FullName, "Shop.Client.Maui.csproj"), $"<Project>\n  <PropertyGroup>\n    <ApplicationId>{appId}</ApplicationId>\n  </PropertyGroup>\n</Project>\n");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", folder, "--platforms", "android", "--yes"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "com.companyname.");
+        StringAssert.Contains(host.FlatOutput, appId);
         Assert.IsEmpty(host.Runner.Calls);
     }
 
