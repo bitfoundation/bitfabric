@@ -136,7 +136,8 @@ public class PhoneCodeByWhatsAppOrTelegramTests
         Assert.AreEqual(HealthStatus.Healthy, report.Entries["telegram"].Status, report.Entries["telegram"].Description);
 
         // A number Meta limits still sends the codes, and one it blocks doesn't. Both reports say why.
-        var whatsAppHealthCheck = ActivatorUtilities.CreateInstance<WhatsAppHealthCheck>(server.ApiApp.Services);
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var whatsAppHealthCheck = ActivatorUtilities.CreateInstance<WhatsAppHealthCheck>(scope.ServiceProvider);
         foreach (var (healthStatus, expected, reason) in new[]
         {
             ("""{ "can_send_message": "LIMITED", "entities": [{ "additional_info": ["The display name isn't approved yet."] }] }""", HealthStatus.Healthy, "The display name isn't approved yet."),
