@@ -1,0 +1,22 @@
+@using Boilerplate.Client.Core.Components.Layout
+@using Boilerplate.Client.Core.Components.Layout.AiChat
+@inherits WorkbenchComponentBase
+
+<div class="states">
+    <figure>
+        <div class="corner"><AppAiChatButton Status="new()" /></div>
+        <figcaption>@Localizer[nameof(WorkbenchStrings.AiChatButtonResting)]</figcaption>
+    </figure>
+    <figure>
+        <div class="corner"><AppAiChatButton Status="new(IsAnswering: true)" /></div>
+        <figcaption>@Localizer[nameof(WorkbenchStrings.AiChatButtonAnswering)]</figcaption>
+    </figure>
+    <figure>
+        <div class="corner"><AppAiChatButton Status="@(isInCall ? new(VoiceCallTime: callTime, IsVoiceHeard: IsVoiceHeard) : new())" OnClick="ToggleCall" /></div>
+        <figcaption>@Localizer[nameof(WorkbenchStrings.AiChatButtonInCall)]</figcaption>
+    </figure>
+    <figure>
+        <div class="corner"><AppAiChatButton Status="new(NeedsAnswer: true)" /></div>
+        <figcaption>@Localizer[nameof(WorkbenchStrings.AiChatButtonNeedsAnswer)]</figcaption>
+    </figure>
+</div>

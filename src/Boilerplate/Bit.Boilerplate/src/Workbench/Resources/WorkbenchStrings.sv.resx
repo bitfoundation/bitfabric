@@ -784,6 +784,27 @@
     <data name="AssistantCaption" xml:space="preserve">
         <value>Fråga bara</value>
     </data>
+    <data name="AiChatButtonTitle" xml:space="preserve">
+        <value>AI-chattens knapp</value>
+    </data>
+    <data name="AiChatButtonDescription" xml:space="preserve">
+        <value>AI-chattens flytande knapp i vart och ett av sina lägen: i vila, med ett svar på väg, i ett röstsamtal och i väntan på ett godkännande.</value>
+    </data>
+    <data name="AiChatButtonCaption" xml:space="preserve">
+        <value>Din assistent, ett tryck bort</value>
+    </data>
+    <data name="AiChatButtonResting" xml:space="preserve">
+        <value>I vila</value>
+    </data>
+    <data name="AiChatButtonAnswering" xml:space="preserve">
+        <value>Ett svar är på väg</value>
+    </data>
+    <data name="AiChatButtonInCall" xml:space="preserve">
+        <value>I ett röstsamtal med panelen stängd. Klicka för att lägga på eller ringa igen.</value>
+    </data>
+    <data name="AiChatButtonNeedsAnswer" xml:space="preserve">
+        <value>Väntar på ditt godkännande</value>
+    </data>
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>

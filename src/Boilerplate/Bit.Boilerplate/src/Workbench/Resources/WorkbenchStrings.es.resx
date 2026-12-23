@@ -784,6 +784,27 @@
     <data name="AssistantCaption" xml:space="preserve">
         <value>Solo pregunta</value>
     </data>
+    <data name="AiChatButtonTitle" xml:space="preserve">
+        <value>Botón del chat de IA</value>
+    </data>
+    <data name="AiChatButtonDescription" xml:space="preserve">
+        <value>El botón flotante del chat de IA en cada uno de sus estados: en reposo, con una respuesta en camino, en una llamada de voz y a la espera de una aprobación.</value>
+    </data>
+    <data name="AiChatButtonCaption" xml:space="preserve">
+        <value>Tu asistente, a un toque</value>
+    </data>
+    <data name="AiChatButtonResting" xml:space="preserve">
+        <value>En reposo</value>
+    </data>
+    <data name="AiChatButtonAnswering" xml:space="preserve">
+        <value>Una respuesta está en camino</value>
+    </data>
+    <data name="AiChatButtonInCall" xml:space="preserve">
+        <value>En una llamada de voz, con el panel cerrado. Haz clic para colgar o volver a llamar.</value>
+    </data>
+    <data name="AiChatButtonNeedsAnswer" xml:space="preserve">
+        <value>A la espera de tu aprobación</value>
+    </data>
     <data name="CategoryAi" xml:space="preserve">
         <value>IA</value>
     </data>

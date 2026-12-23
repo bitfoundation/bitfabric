@@ -14,6 +14,9 @@ public class EveryShowcaseUITests : ShowcaseUITest
         ("shifts", InCulture("fa-IR", nameof(WorkbenchStrings.ShiftsHeading))),
         //#endif
         ("assistant", InCulture("fa-IR", nameof(WorkbenchStrings.AssistantWelcomeTitle))),
+        //#if (signalR == true)
+        ("ai-chat-button", InCulture("fa-IR", nameof(WorkbenchStrings.AiChatButtonNeedsAnswer))),
+        //#endif
         ("landing-minimal", InCulture<MinimalStrings>("fa-IR", nameof(MinimalStrings.HeroTitle)))
     ];
 

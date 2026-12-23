@@ -97,3 +97,15 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** in `SignInPanel.razor` the tooltip has `ShowOnHover="false"`, so a tap toggles it the way a click does, and it holds the whole subtitle with `Alignment="BitPlacement.Start"`, so it opens where the line starts. `SignInFitsAPhoneTests` fails without them.
 - **Upstream:** https://github.com/bitfoundation/bitplatform/issues/15941
 - **Remove when:** a bit BlazorUI release toggles a `ShowOnClick` tooltip at a tap and hides it at a tap outside. To check, take `ShowOnHover="false"` off and run `SignInFitsAPhoneTests`: it must pass.
+
+<!--#if (signalR == true)-->
+
+## The AI chat's button can't be dragged by a finger any more
+
+- **Symptom:** on a phone, once the AI chat's floating button had shown an answer or a call, a finger that drags it scrolls the page instead.
+- **Cause:** a `Draggable` `BitButton` (bit BlazorUI 11.2.0) gets its `touch-action: none` from a class its script adds to the element (`bit-nta` in `Draggables.ts`). Blazor writes the whole `class` attribute each time the button's classes change, which drops it.
+- **Workaround:** `AppAiChatButton.razor.scss` sets `touch-action: none` on the button itself. `Dragged_TheButton_Should_StayThereAsACallEndsAndStarts` fails without it.
+- **Upstream:** not reported yet.
+- **Remove when:** a bit BlazorUI release sets it in the component's own styles or classes. To check, take the line out and run `AiChatPanelUITests` in `src/WorkbenchTests`: it must pass.
+
+<!--#endif-->

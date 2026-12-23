@@ -96,10 +96,10 @@ html, body, #app-container {
 
 // The room the end of a page leaves under it for the AI chat's button (See AppShell.razor.scss).
 :root:has(.open-panel-button) {
-    --app-chat-button-room: 4rem;
+    --app-chat-button-room: 5rem;
 
     @include lt-md {
-        --app-chat-button-room: 3rem;
+        --app-chat-button-room: 3.5rem;
     }
 }
 //#endif

@@ -8,7 +8,8 @@ public class EveryShowcaseUITests : ShowcaseUITest
     private static readonly (string Key, string TextKey)[] pages =
     [
         ("theme", nameof(WorkbenchStrings.ThemeHeading)),
-        ("assistant", nameof(WorkbenchStrings.AssistantWelcomeTitle))
+        ("assistant", nameof(WorkbenchStrings.AssistantWelcomeTitle)),
+        ("ai-chat-button", nameof(WorkbenchStrings.AiChatButtonNeedsAnswer))
     ];
 
     [TestMethod]

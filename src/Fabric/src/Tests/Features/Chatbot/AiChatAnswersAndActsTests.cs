@@ -12,6 +12,7 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
     private const string Preamble = "Let me switch it for you.";
     private const string ThemeAnswer = "Done, the theme is switched.";
     private const string ClearFilesQuestion = "the app keeps crashing, please fix it";
+    private const string LongQuestion = "tell me everything you know";
     private const string MoveOnQuestion = "never mind, what can you do?";
     private const string MoveOnAnswer = "All kinds of things.";
 
@@ -120,6 +121,23 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
 
         var answers = panel.Locator("[data-message-id][data-role=assistant]");
         await Expect(answers).ToHaveCountAsync(2);
+
+        // ---- With the panel closed, its button shows an answer on its way until it has come ----
+        chatClient.PauseAfterFirstChunk = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        await SendFollowUpMessage(panel, LongQuestion, chatClient);
+        await panel.GetByRole(AriaRole.Button, new() { Name = "Close", Exact = true }).ClickAsync();
+
+        await Expect(panel).ToBeHiddenAsync();
+        await Expect(Page.Locator(".open-panel-button.answering")).ToBeVisibleAsync();
+
+        chatClient.PauseAfterFirstChunk.SetResult();
+
+        await Expect(Page.Locator(".open-panel-button.answering")).ToHaveCountAsync(0);
+
+        panel = await OpenChatPanel();
+
+        await Expect(panel.GetByText($"The answer to '{LongQuestion}'.")).ToBeVisibleAsync();
 
         // ---- Clearing the app's files waits for the user's tap, through closing the panel, and declined clears nothing ----
         await SendFollowUpMessage(panel, ClearFilesQuestion, chatClient);

@@ -1060,9 +1060,11 @@
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Configurations/UserSessionConfiguration.cs",
                         "src/Server/Boilerplate.Server.Api/Infrastructure/Extensions/IClientProxyExtensions.cs",
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AppAiChatPanel.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Layout/AppAiChatButton.*",
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AiChat/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/SystemPromptsPage.*",
                         "src/Workbench/Components/Pages/AppPages/Chatbot/**",
+                        "src/Workbench/Components/Pages/AppPages/AiChatButton/**",
                         "src/WorkbenchTests/Features/Chrome/AiChatPanelUITests.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/SignalRInfiniteRetryPolicy.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/AppHubConnection.cs"

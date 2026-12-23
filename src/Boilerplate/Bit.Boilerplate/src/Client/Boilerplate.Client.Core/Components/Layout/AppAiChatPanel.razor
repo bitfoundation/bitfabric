@@ -6,17 +6,7 @@
 @* A plain root element, so the scoped ::deep styles apply. The chat starts downloading the moment the pointer, a finger or the
    focus is on its button (See Prepare), so it's mostly there by the click. *@
 <section @onpointerenter="Prepare" @onfocusin="Prepare" @ontouchstart="Prepare">
-    <BitButton Float
-               Rounded
-               Draggable
-               FloatOffset="2rem"
-               OnClick="WrapHandled(Open)"
-               FloatPosition="BitPosition.BottomEnd"
-               Color="@(status.IsInVoiceCall ? BitColor.Error : null)"
-               IconName="@(status.IsInVoiceCall ? BitIconName.Phone : BitIconName.ChatBot)"
-               Class="@($"open-panel-button{(status.IsInVoiceCall ? " in-call" : null)}{(status.NeedsAnswer ? " needs-answer" : null)}")"
-               Title="@(status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelTitle)])"
-               AriaLabel="@(status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelTitle)])" />
+    <AppAiChatButton Status="status" OnClick="WrapHandled(Open)" />
 
     @* Built the first time it opens rather than with every page (See Open), then kept mounted, so what is typed survives
        closing the panel, and a voice call and an answer go on behind it. *@

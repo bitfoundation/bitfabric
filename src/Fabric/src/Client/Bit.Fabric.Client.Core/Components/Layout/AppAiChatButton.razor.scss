@@ -1,0 +1,246 @@
+// [mirror] the AI chat's floating button - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/LandingAssistantButton.razor.scss
+@import '../../Styles/abstracts/_media-queries.scss';
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+::deep {
+    .open-panel-button {
+        // For a finger to drag it: the library's own class for this is lost each time the button's classes change.
+        touch-action: none;
+        --size: 3.5rem;
+        --columns: 9;
+        // The space from one dot to the next.
+        --dot: calc(var(--size) / 9.8);
+        --bit-Button-padding: 0;
+        --bit-Button-border-width: 0;
+        --bit-Button-min-width: var(--size);
+        --bit-Button-min-height: var(--size);
+        --bit-Button-radius: calc(var(--size) * 0.28);
+        --bit-Button-float-shadow: none;
+
+        // Just above the phone's bottom bar while it is there, and down to its corner with the bar as the bar slides away (See app.scss).
+        @include lt-md {
+            --size: 3rem;
+            inset-inline-end: 1rem;
+            bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem));
+        }
+
+        // By its margin: a translate, even of 0, would keep the display's fixed position (below) inside the button.
+        @supports (animation-timeline: scroll()) and (timeline-scope: --app-scroll) {
+            animation: ai-chat-button-drop linear both;
+            animation-timeline: --app-scroll;
+            animation-range: var(--app-bottom-bar-range);
+        }
+
+        @supports not (animation-timeline: scroll()) {
+            margin-bottom: calc(-1 * var(--app-bottom-bar-drop, 0rem));
+            transition: margin-bottom $bit-motion-duration-long $bit-motion-easing;
+        }
+
+        // A tool waits for the user's approval.
+        &.needs-answer::after {
+            top: 0;
+            content: "";
+            width: 0.75rem;
+            height: 0.75rem;
+            position: absolute;
+            border-radius: 50%;
+            inset-inline-end: 0;
+            background: $bit-color-warning;
+            box-shadow: 0 0 0 2px $bit-color-background-primary;
+        }
+
+        &:focus-visible .display {
+            box-shadow: inherit;
+        }
+    }
+
+    // During a call the display widens over the page while the button keeps its box, so it never moves where it was dragged to.
+    .display {
+        inset-block: 0;
+        overflow: hidden;
+        position: absolute;
+        inset-inline-end: 0;
+        background: inherit;
+        border-radius: inherit;
+        justify-content: left;
+        box-shadow: $bit-box-shadow-card;
+        width: calc((var(--columns) + 0.8) * var(--dot));
+        transition: width $bit-motion-duration-long $bit-motion-easing;
+
+        svg {
+            flex: none;
+            height: 100%;
+            width: calc((var(--columns) + 0.8) * var(--dot));
+        }
+
+        path {
+            stroke-width: 8.6;
+            stroke: currentColor;
+            stroke-linecap: round;
+        }
+
+        .unlit {
+            opacity: 0.16;
+            stroke-width: 6;
+            stroke-dasharray: 0 10;
+        }
+    }
+
+    // Dragged to where the display has no room to widen, it widens the other way.
+    @supports (position-try-fallbacks: flip-inline) {
+        .in-call {
+            anchor-name: --ai-chat-button;
+        }
+
+        .in-call .display {
+            position: fixed;
+            inset-block: auto;
+            top: anchor(top, 0px);
+            height: anchor-size(height, 100%);
+            position-anchor: --ai-chat-button;
+            inset-inline-end: anchor(end, 0px);
+            position-try-fallbacks: flip-inline;
+        }
+    }
+
+    .bubble {
+        transition: opacity $bit-motion-duration-long $bit-motion-easing;
+    }
+
+    .typing {
+        opacity: 0;
+        --duration: calc(3s * #{$bit-motion-loop-factor});
+        animation: ai-chat-button-typing var(--duration) infinite;
+
+        &:nth-child(3) {
+            animation-delay: calc(var(--duration) * 0.22);
+        }
+
+        &:nth-child(4) {
+            animation-delay: calc(var(--duration) * 0.44);
+        }
+    }
+
+    .open-panel-button:hover .typing {
+        --duration: calc(1s * #{$bit-motion-loop-factor});
+    }
+
+    .ripple {
+        opacity: 0;
+        transition: opacity $bit-motion-duration-long $bit-motion-easing;
+    }
+
+    .answering {
+        .bubble {
+            opacity: 0;
+        }
+
+        .ripple {
+            opacity: 1;
+        }
+
+        .ripple path {
+            opacity: 0;
+            animation: ai-chat-button-ripple calc(0.8s * #{$bit-motion-loop-factor}) linear infinite;
+
+            @for $ring from 1 through 6 {
+                &:nth-child(#{$ring}) {
+                    animation-delay: calc(#{($ring - 1) * 0.16s} * #{$bit-motion-loop-factor});
+                }
+            }
+        }
+    }
+
+    // Six columns of nine dots, each showing more of them around its middle as someone speaks.
+    .voice {
+        display: flex;
+        position: absolute;
+        top: calc(0.4 * var(--dot));
+        left: calc(1.4 * var(--dot));
+        height: calc(9 * var(--dot));
+
+        i {
+            height: 100%;
+            width: var(--dot);
+            clip-path: inset(44.4% 0);
+            background: radial-gradient(circle, currentColor calc(0.4 * var(--dot)), transparent calc(0.46 * var(--dot))) 0 0 / var(--dot) var(--dot);
+        }
+    }
+
+    .voice-heard .voice i {
+        animation: ai-chat-button-voice 0.7s steps(5, jump-none) infinite alternate;
+
+        @each $column, $duration, $delay in (1, 0.52s, -0.3s), (2, 0.38s, -0.1s), (3, 0.46s, -0.4s), (4, 0.34s, -0.2s), (5, 0.42s, -0.5s), (6, 0.56s, -0.15s) {
+            &:nth-child(#{$column}) {
+                animation-delay: $delay;
+                animation-duration: calc(#{$duration} * #{$bit-motion-loop-factor});
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .typing,
+        .answering .ripple path,
+        .voice-heard .voice i {
+            animation: none;
+        }
+
+        .answering .ripple path:nth-child(odd) {
+            opacity: 1;
+        }
+
+        .voice-heard .voice i:nth-child(even) {
+            clip-path: inset(22.2% 0);
+        }
+    }
+
+    @keyframes ai-chat-button-drop {
+        to {
+            margin-bottom: calc(-1 * var(--app-bottom-bar-lift, 0rem));
+        }
+    }
+
+    @keyframes ai-chat-button-typing {
+        15% {
+            opacity: 0.6;
+        }
+
+        30% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes ai-chat-button-ripple {
+        25% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes ai-chat-button-voice {
+        from {
+            clip-path: inset(44.4% 0);
+        }
+
+        to {
+            clip-path: inset(0);
+        }
+    }
+}
+
+// While a popup of the modal service is open, such as the sign-in popup a phone shows full screen, the button would cover what it
+// shows. MainLayout gives each one the modal class: [aria-modal] alone also matches the closed calendar a date picker keeps in the page.
+:root:has(.modal:not([inert])) .ai-chat-button ::deep .open-panel-button {
+    visibility: hidden;
+}
+
+// On a phone, the sign-in and sign-up pages keep their one-tap bar at the bottom of the screen, which the button would cover.
+@include lt-sm {
+    :root:has(.one-tap-bar .one-tap) .ai-chat-button ::deep .open-panel-button {
+        visibility: hidden;
+    }
+}

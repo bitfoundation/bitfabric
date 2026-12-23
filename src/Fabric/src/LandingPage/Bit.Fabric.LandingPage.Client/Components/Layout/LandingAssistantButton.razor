@@ -1,0 +1,49 @@
+@* [mirror] the AI chat's floating button - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Layout/AppAiChatButton.razor *@
+@using Bit.Fabric.LandingPage.Client.Components.Layout.Assistant
+@inherits LandingComponentBase
+
+@* A plain root element, so the scoped ::deep styles apply. The columns are set on the display, since a change of the button's own
+   style would undo where it was dragged to. *@
+<div class="ai-chat-button">
+    <BitButton Float
+               Draggable
+               FloatOffset="2rem"
+               OnClick="OnClick"
+               Color="BitColor.Primary"
+               FloatPosition="BitPosition.BottomEnd"
+               Classes="@(new() { Icon = "display" })"
+               Styles="@(Status.IsInVoiceCall ? new() { Icon = $"--columns:{CallColumns}" } : null)"
+               Class="@($"open-panel-button{(Status.IsInVoiceCall ? " in-call" : Status.IsAnswering ? " answering" : null)}{(Status.IsVoiceHeard ? " voice-heard" : null)}")"
+               Title="@(Status.IsInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelTitle)])"
+               AriaLabel="@(Status.IsInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelTitle)])">
+        <IconTemplate>
+            @if (Status.IsInVoiceCall)
+            {
+                <svg viewBox="-9 -9 @(CallColumns * 10 + 8) 98">
+                    <path class="unlit" d="@UnlitDots(CallColumns)" />
+                    <path d="@CallTimeDots()" />
+                </svg>
+                <span class="voice"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            }
+            else
+            {
+                <svg viewBox="-9 -9 98 98">
+                    <path class="unlit" d="@UnlitDots(Rows)" />
+                    <g class="bubble">
+                        <path d="@bubbleDots" />
+                        <path class="typing" d="M20 30h.1" />
+                        <path class="typing" d="M40 30h.1" />
+                        <path class="typing" d="M60 30h.1" />
+                    </g>
+                    <g class="ripple">
+                        @foreach (var ring in rippleRings)
+                        {
+                            <path d="@ring" />
+                        }
+                    </g>
+                </svg>
+            }
+        </IconTemplate>
+    </BitButton>
+</div>

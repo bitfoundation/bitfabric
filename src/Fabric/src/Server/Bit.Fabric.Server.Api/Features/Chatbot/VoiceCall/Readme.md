@@ -77,7 +77,7 @@ The client ends its side when:
 - the countdown runs out, in case the client never notices the hang-up
 - the peer connection reports `failed` or `closed`
 
-The last three also show *"The voice call ended."* Closing the panel doesn't end the call: the floating chat button turns into a call button that leads back to it.
+The last three also show *"The voice call ended."* Closing the panel doesn't end the call: the floating chat button widens to show the call's time and who is heard, and leads back to it.
 
 Closing the connection ends the call at OpenAI, which closes the sideband.
 

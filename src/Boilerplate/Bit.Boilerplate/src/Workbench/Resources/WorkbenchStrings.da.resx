@@ -784,6 +784,27 @@
     <data name="AssistantCaption" xml:space="preserve">
         <value>Bare spørg</value>
     </data>
+    <data name="AiChatButtonTitle" xml:space="preserve">
+        <value>AI-chattens knap</value>
+    </data>
+    <data name="AiChatButtonDescription" xml:space="preserve">
+        <value>AI-chattens flydende knap i hver af dens tilstande: i hvile, med et svar på vej, i et taleopkald og mens den venter på en godkendelse.</value>
+    </data>
+    <data name="AiChatButtonCaption" xml:space="preserve">
+        <value>Din assistent, et tryk væk</value>
+    </data>
+    <data name="AiChatButtonResting" xml:space="preserve">
+        <value>I hvile</value>
+    </data>
+    <data name="AiChatButtonAnswering" xml:space="preserve">
+        <value>Et svar er på vej</value>
+    </data>
+    <data name="AiChatButtonInCall" xml:space="preserve">
+        <value>I et taleopkald med panelet lukket. Klik for at lægge på eller ringe igen.</value>
+    </data>
+    <data name="AiChatButtonNeedsAnswer" xml:space="preserve">
+        <value>Venter på din godkendelse</value>
+    </data>
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>

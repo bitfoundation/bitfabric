@@ -492,6 +492,27 @@
     <data name="AssistantCaption" xml:space="preserve">
         <value>Just ask</value>
     </data>
+    <data name="AiChatButtonTitle" xml:space="preserve">
+        <value>AI chat button</value>
+    </data>
+    <data name="AiChatButtonDescription" xml:space="preserve">
+        <value>The AI chat's floating button in each of its states: resting, with an answer on its way, in a voice call and waiting for an approval.</value>
+    </data>
+    <data name="AiChatButtonCaption" xml:space="preserve">
+        <value>Your assistant, one tap away</value>
+    </data>
+    <data name="AiChatButtonResting" xml:space="preserve">
+        <value>Resting</value>
+    </data>
+    <data name="AiChatButtonAnswering" xml:space="preserve">
+        <value>An answer is on its way</value>
+    </data>
+    <data name="AiChatButtonInCall" xml:space="preserve">
+        <value>In a voice call, with the panel closed. Click to hang up or call again.</value>
+    </data>
+    <data name="AiChatButtonNeedsAnswer" xml:space="preserve">
+        <value>Waiting for your approval</value>
+    </data>
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>

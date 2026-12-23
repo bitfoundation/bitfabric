@@ -784,6 +784,27 @@
     <data name="AssistantCaption" xml:space="preserve">
         <value>Einfach fragen</value>
     </data>
+    <data name="AiChatButtonTitle" xml:space="preserve">
+        <value>Schaltfläche des KI-Chats</value>
+    </data>
+    <data name="AiChatButtonDescription" xml:space="preserve">
+        <value>Die schwebende Schaltfläche des KI-Chats in jedem ihrer Zustände: in Ruhe, während eine Antwort kommt, im Sprachanruf und wartend auf eine Freigabe.</value>
+    </data>
+    <data name="AiChatButtonCaption" xml:space="preserve">
+        <value>Ihr Assistent, einen Fingertipp entfernt</value>
+    </data>
+    <data name="AiChatButtonResting" xml:space="preserve">
+        <value>In Ruhe</value>
+    </data>
+    <data name="AiChatButtonAnswering" xml:space="preserve">
+        <value>Eine Antwort ist unterwegs</value>
+    </data>
+    <data name="AiChatButtonInCall" xml:space="preserve">
+        <value>Im Sprachanruf bei geschlossenem Panel. Klicken, um aufzulegen oder erneut anzurufen.</value>
+    </data>
+    <data name="AiChatButtonNeedsAnswer" xml:space="preserve">
+        <value>Wartet auf Ihre Freigabe</value>
+    </data>
     <data name="CategoryAi" xml:space="preserve">
         <value>KI</value>
     </data>
