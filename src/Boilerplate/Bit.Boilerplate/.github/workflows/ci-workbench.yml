@@ -35,7 +35,7 @@ jobs:
 
     # It builds the web app, the Workbench among it, and installs Playwright's browsers.
     - name: Set up and build with bit setup
-      uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.3.0-pre-01
+      uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.3.0-pre-02
       timeout-minutes: 25
 
     - name: Test the Workbench
