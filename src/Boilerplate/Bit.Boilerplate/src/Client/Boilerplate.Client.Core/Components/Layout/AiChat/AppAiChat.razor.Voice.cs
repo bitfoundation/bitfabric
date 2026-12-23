@@ -32,6 +32,9 @@ public partial class AppAiChat
     /// <summary>The model's audio is still playing, which can outlast its response.</summary>
     private bool isVoiceCallSpeaking;
 
+    private bool isVoiceCallUserSpeaking;
+    private TimeSpan voiceCallTime;
+
     /// <summary>Transcript messages, keyed by the provider's item id (user) or response id (assistant).</summary>
     private readonly Dictionary<string, BitAiMessage> voiceCallMessages = [];
 
@@ -217,8 +220,10 @@ public partial class AppAiChat
                     // Already reset by whoever cancelled.
                     if (cancellationToken.IsCancellationRequested) return;
 
+                    voiceCallTime = elapsed;
                     speechTimeLeft = maxDuration - elapsed;
                     speechPercent = elapsed / maxDuration * 100;
+                    RaiseStatusChanged();
                     StateHasChanged();
                 });
             }
@@ -271,10 +276,22 @@ public partial class AppAiChat
 
             case "output_audio_buffer.started":
                 isVoiceCallSpeaking = true;
+                RaiseStatusChanged();
                 break;
 
             case "output_audio_buffer.stopped" or "output_audio_buffer.cleared":
                 isVoiceCallSpeaking = false;
+                RaiseStatusChanged();
+                break;
+
+            case "input_audio_buffer.speech_started":
+                isVoiceCallUserSpeaking = true;
+                RaiseStatusChanged();
+                break;
+
+            case "input_audio_buffer.speech_stopped":
+                isVoiceCallUserSpeaking = false;
+                RaiseStatusChanged();
                 break;
 
             case "conversation.item.input_audio_transcription.delta" when ReadString(root, "item_id") is { } itemId:
@@ -541,6 +558,8 @@ public partial class AppAiChat
     {
         isInVoiceCall = false;
         isVoiceCallSpeaking = false;
+        isVoiceCallUserSpeaking = false;
+        voiceCallTime = TimeSpan.Zero;
         speechPercent = 0;
 
         var interrupted = voiceCallMessages.Values.Where(message => message.IsBusy).ToArray();

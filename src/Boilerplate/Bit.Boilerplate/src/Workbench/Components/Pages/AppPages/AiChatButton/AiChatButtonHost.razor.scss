@@ -1,0 +1,28 @@
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+.states {
+    gap: 2rem;
+    display: grid;
+    padding: 2rem 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+figure {
+    margin: 0;
+}
+
+// Holds the floating button, which would go to the corner of the screen, with no phone's home indicator or bottom bar under it.
+.corner {
+    --app-bottom-bar-lift: 0rem;
+    --bit-env-inset-bottom: 0px;
+
+    height: 7.5rem;
+    transform: translateZ(0);
+}
+
+figcaption {
+    text-align: end;
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+    color: $bit-color-foreground-secondary;
+}

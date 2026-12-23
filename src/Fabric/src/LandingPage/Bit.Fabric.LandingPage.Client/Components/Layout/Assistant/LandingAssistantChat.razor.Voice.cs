@@ -36,6 +36,9 @@ public partial class LandingAssistantChat
     /// <summary>The model's audio is still playing, which can outlast its response.</summary>
     private bool isVoiceCallSpeaking;
 
+    private bool isVoiceCallUserSpeaking;
+    private TimeSpan voiceCallTime;
+
     /// <summary>Transcript messages, keyed by the provider's item id (user) or response id (assistant).</summary>
     private readonly Dictionary<string, BitAiMessage> voiceCallMessages = [];
 
@@ -160,7 +163,7 @@ public partial class LandingAssistantChat
             if (await HungUp()) return;
 
             isInVoiceCall = true;
-            await OnVoiceCallChanged.InvokeAsync(true);
+            RaiseStatusChanged();
 
             _ = CountDownVoiceCall(answer.MaxDuration, connection, callCts.Token);
         }
@@ -226,8 +229,10 @@ public partial class LandingAssistantChat
                     // Already reset by whoever cancelled.
                     if (cancellationToken.IsCancellationRequested) return;
 
+                    voiceCallTime = elapsed;
                     speechTimeLeft = maxDuration - elapsed;
                     speechPercent = elapsed / maxDuration * 100;
+                    RaiseStatusChanged();
                     StateHasChanged();
                 });
             }
@@ -283,10 +288,22 @@ public partial class LandingAssistantChat
 
             case "output_audio_buffer.started":
                 isVoiceCallSpeaking = true;
+                RaiseStatusChanged();
                 break;
 
             case "output_audio_buffer.stopped" or "output_audio_buffer.cleared":
                 isVoiceCallSpeaking = false;
+                RaiseStatusChanged();
+                break;
+
+            case "input_audio_buffer.speech_started":
+                isVoiceCallUserSpeaking = true;
+                RaiseStatusChanged();
+                break;
+
+            case "input_audio_buffer.speech_stopped":
+                isVoiceCallUserSpeaking = false;
+                RaiseStatusChanged();
                 break;
 
             case "conversation.item.input_audio_transcription.delta" when ReadString(root, "item_id") is { } itemId:
@@ -490,10 +507,10 @@ public partial class LandingAssistantChat
     /// <summary>Closing the connection ends the call at the provider, and the server's side with it.</summary>
     private async Task EndVoiceCall()
     {
-        var wasInCall = isInVoiceCall;
-
         isInVoiceCall = false;
         isVoiceCallSpeaking = false;
+        isVoiceCallUserSpeaking = false;
+        voiceCallTime = TimeSpan.Zero;
         speechPercent = 0;
 
         foreach (var spoken in voiceCallMessages.Values.Where(message => message.IsBusy))
@@ -547,9 +564,6 @@ public partial class LandingAssistantChat
             await microphone.DisposeAsync();
         }
 
-        if (wasInCall)
-        {
-            await OnVoiceCallChanged.InvokeAsync(false);
-        }
+        RaiseStatusChanged();
     }
 }

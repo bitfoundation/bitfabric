@@ -46,8 +46,8 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     /// <summary>Whether <see cref="InitialPrompt"/> starts an evaluation (See <see cref="Evaluate"/>).</summary>
     [Parameter] public bool InitialEvaluation { get; set; }
 
-    /// <summary>Whether a voice call is going on, for the floating button to show while the panel is closed.</summary>
-    [Parameter] public EventCallback<bool> OnVoiceCallChanged { get; set; }
+    /// <summary>For the floating button to show while the panel is closed.</summary>
+    [Parameter] public EventCallback<LandingAssistantStatus> OnStatusChanged { get; set; }
 
     /// <summary>
     /// Whether this conversation evaluates bit Fabric for the visitor's business, opened from the home page's fact-check band:
@@ -70,6 +70,7 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     private string[] suggestions = [];
     private LandingChatFeatures features = LandingChatFeatures.Defaults;
     private bool hasFailed;
+    private LandingAssistantStatus status = new();
 
     protected override async Task OnInitAsync()
     {
@@ -150,6 +151,8 @@ public partial class LandingAssistantChat : ILandingAssistantChat
             // A message sent while an answer is still coming stops that answer and is answered instead
             InterruptOnSubmit = true
         });
+
+        session.StateChanged += OnSessionStateChanged;
 
         await InitializeVoiceCall();
 
@@ -438,12 +441,29 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     private const string ReplaySignatureKey = "replaySignature";
     private const string AttachmentIdKey = "attachmentId";
 
+    private void OnSessionStateChanged() => _ = InvokeAsync(RaiseStatusChanged);
+
+    /// <summary>Tells the panel when what the floating button shows has changed, and only then: this runs on every streamed event.</summary>
+    private void RaiseStatusChanged()
+    {
+        var current = new LandingAssistantStatus(IsAnswering: session?.IsGenerating is true,
+                                                 VoiceCallTime: isInVoiceCall ? TimeSpan.FromSeconds((int)voiceCallTime.TotalSeconds) : null,
+                                                 IsVoiceHeard: isVoiceCallSpeaking || isVoiceCallUserSpeaking);
+
+        if (current == status) return;
+
+        status = current;
+
+        _ = OnStatusChanged.InvokeAsync(current);
+    }
+
     protected override async ValueTask DisposeAsync(bool disposing)
     {
         await EndVoiceCall();
 
         if (session is not null)
         {
+            session.StateChanged -= OnSessionStateChanged;
             await session.DisposeAsync();
         }
 
@@ -464,4 +484,12 @@ internal sealed class LandingApiException(string? title, HttpStatusCode statusCo
     public string? Title { get; } = title;
 
     public HttpStatusCode StatusCode { get; } = statusCode;
+}
+
+/// <summary>What the floating button shows of the assistant while its panel is closed (See LandingAssistantChat.OnStatusChanged).</summary>
+/// <param name="VoiceCallTime">How long the voice call has been going on, in whole seconds, or null outside a call.</param>
+/// <param name="IsVoiceHeard">The visitor or the assistant is speaking in the voice call.</param>
+public sealed record LandingAssistantStatus(bool IsAnswering = false, TimeSpan? VoiceCallTime = null, bool IsVoiceHeard = false)
+{
+    public bool IsInVoiceCall => VoiceCallTime is not null;
 }

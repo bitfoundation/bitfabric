@@ -141,6 +141,17 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAi),
             ["BitAiChat", "BitAiConversationList", "BitAiToolCallView", "BitAiGenerativeUiView", "BitAiArtifactView"],
             nameof(WorkbenchStrings.AssistantCaption)),
+        //#if (signalR == true)
+        // The app's own button, on a status of its own for each of its states.
+        new("ai-chat-button",
+            nameof(WorkbenchStrings.AiChatButtonTitle),
+            nameof(WorkbenchStrings.AiChatButtonDescription),
+            BitIconName.ChatBot,
+            typeof(Components.Pages.AppPages.AiChatButton.AiChatButtonHost),
+            nameof(WorkbenchStrings.CategoryAi),
+            ["BitButton"],
+            nameof(WorkbenchStrings.AiChatButtonCaption)),
+        //#endif
         //#if (IsInsideProjectTemplate == true)
         new("shifts",
             nameof(WorkbenchStrings.ShiftsTitle),

@@ -41,7 +41,7 @@ public partial class AppAiChat : IAppAiChat
     /// <summary>A prompt of the app's own the chat sends as it opens, once it has read its conversation back (See AppAiChatPanel.OpenAndSend).</summary>
     [Parameter] public string? InitialPrompt { get; set; }
 
-    /// <summary>What the floating button shows of the chat while the panel is closed: a call going on, a question waiting.</summary>
+    /// <summary>What the floating button shows of the chat while the panel is closed: an answer on its way, a call going on, a question waiting.</summary>
     [Parameter] public EventCallback<AppAiChatStatus> OnStatusChanged { get; set; }
 
     /// <summary>
@@ -62,7 +62,7 @@ public partial class AppAiChat : IAppAiChat
     private readonly BitAiRendererRegistry renderers = new();
     private string[] suggestions = [];
     private BitAiSlashCommand[] commands = [];
-    private AppAiChatStatus status = new(IsInVoiceCall: false, NeedsAnswer: false);
+    private AppAiChatStatus status = new();
 
     private string GreetingText
         => Localizer[nameof(AppStrings.AiChatPanelInitialResponse), string.IsNullOrWhiteSpace(CurrentUser?.DisplayName) ? string.Empty : $" {CurrentUser.DisplayName}"];
@@ -491,8 +491,10 @@ public partial class AppAiChat : IAppAiChat
     /// <summary>Tells the panel when what the floating button shows has changed, and only then: this runs on every streamed event.</summary>
     private void RaiseStatusChanged()
     {
-        var current = new AppAiChatStatus(IsInVoiceCall: isInVoiceCall,
-                                          NeedsAnswer: session?.Conversation.LastMessage?.PartsOf<BitAiToolCallPart>().Any(call => call.Status is BitAiToolCallStatus.AwaitingApproval) is true);
+        var current = new AppAiChatStatus(IsAnswering: session?.IsGenerating is true,
+                                          NeedsAnswer: session?.Conversation.LastMessage?.PartsOf<BitAiToolCallPart>().Any(call => call.Status is BitAiToolCallStatus.AwaitingApproval) is true,
+                                          VoiceCallTime: isInVoiceCall ? TimeSpan.FromSeconds((int)voiceCallTime.TotalSeconds) : null,
+                                          IsVoiceHeard: isVoiceCallSpeaking || isVoiceCallUserSpeaking);
 
         if (current == status) return;
 
@@ -530,4 +532,9 @@ public partial class AppAiChat : IAppAiChat
 }
 
 /// <summary>What the floating button shows of the AI chat while its panel is closed (See AppAiChat.OnStatusChanged).</summary>
-public sealed record AppAiChatStatus(bool IsInVoiceCall, bool NeedsAnswer);
+/// <param name="VoiceCallTime">How long the voice call has been going on, in whole seconds, or null outside a call.</param>
+/// <param name="IsVoiceHeard">The user or the assistant is speaking in the voice call.</param>
+public sealed record AppAiChatStatus(bool IsAnswering = false, bool NeedsAnswer = false, TimeSpan? VoiceCallTime = null, bool IsVoiceHeard = false)
+{
+    public bool IsInVoiceCall => VoiceCallTime is not null;
+}

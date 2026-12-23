@@ -117,6 +117,20 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAi),
             ["BitAiChat", "BitAiConversationList", "BitAiToolCallView", "BitAiGenerativeUiView", "BitAiArtifactView"],
             nameof(WorkbenchStrings.AssistantCaption)),
+        // The app's own button, on a status of its own for each of its states.
+        new("ai-chat-button",
+            nameof(WorkbenchStrings.AiChatButtonTitle),
+            nameof(WorkbenchStrings.AiChatButtonDescription),
+            BitIconName.ChatBot,
+            typeof(Components.Pages.AppPages.AiChatButton.AiChatButtonHost),
+            nameof(WorkbenchStrings.CategoryAi),
+            ["BitButton"],
+            nameof(WorkbenchStrings.AiChatButtonCaption))
+        {
+            HasAppShell = false,
+            HasDeviceStatusBar = false,
+            DefaultViews = "device=custom&size=640x480&frame=false"
+        },
         // The app's own settings page, rendered from Client.Core on the view's sample account (Pages/AppPages/Settings/Data).
         new("settings",
             nameof(WorkbenchStrings.SettingsTitle),

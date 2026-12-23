@@ -57,9 +57,9 @@ public sealed class TestChatClient : IChatClient
     public Func<int, ChatMessage[], ChatResponseUpdate[]>? StreamingUpdates { get; set; }
 
     /// <summary>
-    /// When set, the stream stops after its first chunk and waits here. Tests never complete this task - they stop the
-    /// answer instead, which cancels its <see cref="CancellationToken"/> exactly as the panel's stop button does, or a
-    /// new question sent while the answer is still streaming.
+    /// When set, the stream stops after its first chunk and waits here. Completing it lets the answer finish; stopping the
+    /// answer cancels its <see cref="CancellationToken"/> exactly as the panel's stop button does, or a new question sent
+    /// while the answer is still streaming.
     /// </summary>
     public TaskCompletionSource? PauseAfterFirstChunk { get; set; }
 

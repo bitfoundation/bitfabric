@@ -492,6 +492,27 @@
     <data name="AssistantCaption" xml:space="preserve">
         <value>Vraag het gewoon</value>
     </data>
+    <data name="AiChatButtonTitle" xml:space="preserve">
+        <value>Knop van de AI-chat</value>
+    </data>
+    <data name="AiChatButtonDescription" xml:space="preserve">
+        <value>De zwevende knop van de AI-chat in elk van zijn toestanden: in rust, met een antwoord onderweg, in een spraakgesprek en wachtend op goedkeuring.</value>
+    </data>
+    <data name="AiChatButtonCaption" xml:space="preserve">
+        <value>Je assistent, één tik verderop</value>
+    </data>
+    <data name="AiChatButtonResting" xml:space="preserve">
+        <value>In rust</value>
+    </data>
+    <data name="AiChatButtonAnswering" xml:space="preserve">
+        <value>Er is een antwoord onderweg</value>
+    </data>
+    <data name="AiChatButtonInCall" xml:space="preserve">
+        <value>In een spraakgesprek, met het paneel dicht. Klik om op te hangen of opnieuw te bellen.</value>
+    </data>
+    <data name="AiChatButtonNeedsAnswer" xml:space="preserve">
+        <value>Wacht op je goedkeuring</value>
+    </data>
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>

@@ -784,6 +784,27 @@
     <data name="AssistantCaption" xml:space="preserve">
         <value>Demandez, tout simplement</value>
     </data>
+    <data name="AiChatButtonTitle" xml:space="preserve">
+        <value>Bouton du chat IA</value>
+    </data>
+    <data name="AiChatButtonDescription" xml:space="preserve">
+        <value>Le bouton flottant du chat IA dans chacun de ses états : au repos, quand une réponse arrive, en appel vocal et en attente d'une approbation.</value>
+    </data>
+    <data name="AiChatButtonCaption" xml:space="preserve">
+        <value>Votre assistant, à portée de doigt</value>
+    </data>
+    <data name="AiChatButtonResting" xml:space="preserve">
+        <value>Au repos</value>
+    </data>
+    <data name="AiChatButtonAnswering" xml:space="preserve">
+        <value>Une réponse arrive</value>
+    </data>
+    <data name="AiChatButtonInCall" xml:space="preserve">
+        <value>En appel vocal, panneau fermé. Cliquez pour raccrocher ou rappeler.</value>
+    </data>
+    <data name="AiChatButtonNeedsAnswer" xml:space="preserve">
+        <value>En attente de votre approbation</value>
+    </data>
     <data name="CategoryAi" xml:space="preserve">
         <value>IA</value>
     </data>

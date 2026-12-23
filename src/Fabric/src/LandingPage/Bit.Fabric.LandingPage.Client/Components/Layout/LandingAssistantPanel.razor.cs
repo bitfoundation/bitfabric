@@ -37,7 +37,6 @@ public partial class LandingAssistantPanel
     [AutoInject] private ILogger<LandingAssistantPanel> logger = default!;
 
     private bool isOpen;
-    private bool isInVoiceCall;
 
     /// <summary>
     /// The panel is first built when it first opens, not with the page: until then only its button can be seen, and the
@@ -53,6 +52,7 @@ public partial class LandingAssistantPanel
     private DynamicComponent? chatComponent;
     private string? initialPrompt;
     private bool initialEvaluation;
+    private LandingAssistantStatus status = new();
 
     /// <summary>
     /// The panel is widened to the whole viewport, for a long answer or a wide code block. It outlives a close and a
@@ -175,7 +175,7 @@ public partial class LandingAssistantPanel
     {
         [nameof(LandingAssistantChat.InitialPrompt)] = initialPrompt,
         [nameof(LandingAssistantChat.InitialEvaluation)] = initialEvaluation,
-        [nameof(LandingAssistantChat.OnVoiceCallChanged)] = EventCallback.Factory.Create<bool>(this, HandleOnVoiceCallChanged)
+        [nameof(LandingAssistantChat.OnStatusChanged)] = EventCallback.Factory.Create<LandingAssistantStatus>(this, HandleOnStatusChanged)
     };
 
     private async Task ClearChat()
@@ -186,9 +186,9 @@ public partial class LandingAssistantPanel
         }
     }
 
-    private void HandleOnVoiceCallChanged(bool isInVoiceCall)
+    private void HandleOnStatusChanged(LandingAssistantStatus status)
     {
-        this.isInVoiceCall = isInVoiceCall;
+        this.status = status;
     }
 
     /// <summary>Stops only what's read aloud: a voice call and a streaming answer go on with the panel closed.</summary>

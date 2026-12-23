@@ -33,7 +33,7 @@ public partial class AppAiChatPanel
     private Task<bool>? loading;
     private IAppAiChat? chat;
     private string? initialPrompt;
-    private AppAiChatStatus status = new(IsInVoiceCall: false, NeedsAnswer: false);
+    private AppAiChatStatus status = new();
 
     /// <summary>
     /// The panel is widened to the whole viewport, for a long answer or a wide code block. It outlives a close and a

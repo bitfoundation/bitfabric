@@ -784,6 +784,27 @@
     <data name="AssistantCaption" xml:space="preserve">
         <value>尽管问</value>
     </data>
+    <data name="AiChatButtonTitle" xml:space="preserve">
+        <value>AI 聊天按钮</value>
+    </data>
+    <data name="AiChatButtonDescription" xml:space="preserve">
+        <value>AI 聊天的悬浮按钮的每种状态：静止、回答即将到来、语音通话中以及等待批准。</value>
+    </data>
+    <data name="AiChatButtonCaption" xml:space="preserve">
+        <value>您的助手，一触即达</value>
+    </data>
+    <data name="AiChatButtonResting" xml:space="preserve">
+        <value>静止</value>
+    </data>
+    <data name="AiChatButtonAnswering" xml:space="preserve">
+        <value>回答即将到来</value>
+    </data>
+    <data name="AiChatButtonInCall" xml:space="preserve">
+        <value>语音通话中，面板已关闭。点击可挂断或重新拨打。</value>
+    </data>
+    <data name="AiChatButtonNeedsAnswer" xml:space="preserve">
+        <value>等待您的批准</value>
+    </data>
     <data name="CategoryAi" xml:space="preserve">
         <value>AI</value>
     </data>
