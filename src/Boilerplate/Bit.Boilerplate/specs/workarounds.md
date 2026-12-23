@@ -109,3 +109,14 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Remove when:** a bit BlazorUI release sets it in the component's own styles or classes. To check, take the line out and run `AiChatPanelUITests` in `src/WorkbenchTests`: it must pass.
 
 <!--#endif-->
+<!--#if (offlineDb == true)-->
+
+## What a device changed offline is never saved, on a database that retries
+
+- **Symptom:** the server answers every push of a device with `503`, so the device keeps its changes and says it's offline. The log says `Sync push for 'todo-items' failed in the authority`, with an `ObjectDisposedException` of `AppDbContext`.
+- **Cause:** `InTransactionAsync` of Bit.Bsync.Server.EntityFrameworkCore 11.3.0 takes the execution strategy of a context it disposes before running it. A strategy that retries (`EnableRetryOnFailure`) reads that context when it starts; the default one doesn't, so SQLite is not affected.
+- **Workaround:** `GetDbContextFactory` in `src/Server/Boilerplate.Server.Api/Features/OfflineSync/OfflineSyncExtensions.cs` gives the sync contexts whose strategy doesn't retry. Nothing is lost by it: a device sends again what failed. `OfflineTodoDevicesTests` fails without it on every database but SQLite.
+- **Upstream:** not reported yet.
+- **Remove when:** a Bit.Bsync.Server.EntityFrameworkCore release keeps that context until the strategy ends. To check, leave the strategy as it is in `GetDbContextFactory` and run `OfflineTodoDevicesTests` on PostgreSQL: it must pass.
+
+<!--#endif-->

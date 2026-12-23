@@ -1,5 +1,7 @@
 using Bit.Bsync;
 using FluentStorage.Storage;
+using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Boilerplate.Shared.Features.Todo;
 using Boilerplate.Shared.Features.OfflineSync;
 using Boilerplate.Server.Api.Features.Todo;
@@ -14,19 +16,17 @@ public static class OfflineSyncExtensions
 {
     public static IServiceCollection AddOfflineSync(this IServiceCollection services)
     {
-        IServiceProvider serviceProvider = default!;
+        Func<AppDbContext> createDbContext = default!;
 
         services.AddBitBsyncServerServices(bsync => bsync
-            .UseEntityFrameworkCore<AppDbContext>(sp =>
-            {
-                serviceProvider = sp;
-                return sp.GetRequiredService<IDbContextFactory<AppDbContext>>().CreateDbContext;
-            })
+            .UseEntityFrameworkCore<AppDbContext>(sp => createDbContext = GetDbContextFactory(sp.GetRequiredService<DbContextOptions<AppDbContext>>()))
             .AddCollection<OfflineTodoItemDto>(OfflineSyncRoutes.TodoItems, OfflineSyncJsonContext.Default, configure: collection => collection with
             {
-                // Not a pooled context: it runs on the connection and in the transaction of the sync, which it must not keep.
-                WriteHandler = new OfflineTodoItemWriteHandler(() => new AppDbContext(serviceProvider.GetRequiredService<DbContextOptions<AppDbContext>>()))
+                WriteHandler = new OfflineTodoItemWriteHandler(() => createDbContext())
             }));
+
+        // What server code changes in an item reaches the devices through it (See OfflineTodoItemWriteHandler).
+        services.AddSingleton(sp => (IBsyncPublisher<OfflineTodoItemDto>)sp.GetRequiredService<IBsyncAuthority<OfflineTodoItemDto>>());
 
         services.AddSingleton<IBsyncBlobAccess, SyncedFilesAccess>();
         services.AddSingleton<IBsyncBlobStore>(sp =>
@@ -39,6 +39,20 @@ public static class OfflineSyncExtensions
         services.AddScoped<OfflineSyncRetentionJobRunner>();
 
         return services;
+    }
+
+    /// <summary>
+    /// The sync's contexts share one connection and transaction, so they aren't pooled ones, which would keep it. They don't
+    /// retry either: a device sends again what failed (See specs/workarounds.md).
+    /// </summary>
+    private static Func<AppDbContext> GetDbContextFactory(DbContextOptions<AppDbContext> options)
+    {
+        var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>(options);
+
+        ((IDbContextOptionsBuilderInfrastructure)optionsBuilder).AddOrUpdateExtension(RelationalOptionsExtension.Extract(options)
+            .WithExecutionStrategyFactory(dependencies => new NonRetryingExecutionStrategy(dependencies)));
+
+        return () => new AppDbContext(optionsBuilder.Options);
     }
 
     public static IEndpointRouteBuilder MapOfflineSync(this IEndpointRouteBuilder app)
