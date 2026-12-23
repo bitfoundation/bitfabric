@@ -97,8 +97,8 @@ public class GlassUITests : ShowcaseUITest
 
     //#if (IsInsideProjectTemplate == true)
     /// <summary>
-    /// GlassDesignSystem's classes reach only the dropdowns of string values, so the Buildings editor's Province list, of an
-    /// enum, lists on opaque glass, the card color Reduce Transparency draws a menu on, instead of over the form's fields.
+    /// GlassDesignSystem's classes reach only the dropdowns of string values, so a list without them, as an enum's dropdown has,
+    /// is on opaque glass, the card color Reduce Transparency draws a menu on, instead of over the form's fields.
     /// </summary>
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task ADropdownOfAnotherValueThanAString_Should_ListOnOpaqueGlass(WorkbenchSurface surface)
@@ -111,6 +111,7 @@ public class GlassUITests : ShowcaseUITest
         var list = Page.Locator(".bit-drp-cal").Filter(new() { Has = Page.GetByRole(AriaRole.Option, new() { Name = WorkbenchStrings.ProvinceLimburg, Exact = true }) });
 
         await Expect(list).ToBeVisibleAsync();
+        await list.EvaluateAsync("list => list.classList.remove(...[...list.classList].filter(name => name.startsWith('glass-')))");
         Assert.AreEqual("rgb(28, 28, 30) | none", await list.EvaluateAsync<string>(Material));
         Assert.AreEqual("32px", await list.EvaluateAsync<string>("list => getComputedStyle(list).borderTopLeftRadius"));
     }

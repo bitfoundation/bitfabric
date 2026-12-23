@@ -64,7 +64,8 @@ public class DashboardUITests : AppViewPageTest
     [TestMethod]
     public async Task AHiddenOrResizedWidget_Should_StayThatWayAfterAReload()
     {
-        await OpenWorkbench("dashboard");
+        // A phone shows the widgets in one column, so it has no Resize.
+        await OpenWorkbench("dashboard", "?device=desktop-1536");
 
         await Press(EditButton);
 
