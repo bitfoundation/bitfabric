@@ -1,6 +1,7 @@
 @include site(lp-minimal) {
     --notch-mark: #FFD43B;
     --notch-highlight: var(--notch-mark);
+    --bit-clr-sec: var(--notch-highlight);
     --lp-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
 
     @include type((ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif), (ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif));
