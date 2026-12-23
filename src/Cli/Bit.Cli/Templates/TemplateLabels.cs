@@ -17,7 +17,7 @@ public static class TemplateLabels
         ["sentry"] = "Sentry",
         ["appInsights"] = "Azure Application Insights",
         ["signalR"] = "SignalR",
-        ["offlineDb"] = "Offline database (EF Core in the client)",
+        ["offlineDb"] = "Offline data and files",
         ["cloudflare"] = "Cloudflare CDN",
         ["ads"] = "Google Ads",
         ["brouter"] = "bit Brouter instead of the Blazor router",
