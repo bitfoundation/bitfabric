@@ -3,7 +3,7 @@
 <div class="hs-desk">
     <div class="hs-desk-top">
         <div>
-            <p class="hs-desk-hotel">Hotel Brana <span>@H[nameof(HotelSoftwareStrings.DeskRooms)]</span></p>
+            <p class="hs-desk-hotel"><bdi>Hotel Brana</bdi> <span>@H[nameof(HotelSoftwareStrings.DeskRooms)]</span></p>
             <p class="hs-desk-date">@today</p>
         </div>
         <ul class="hs-desk-counts" aria-label="@H[nameof(HotelSoftwareStrings.DeskToday)]">
@@ -72,7 +72,7 @@
                             }
                             @if (room.Status is RoomStatus.Dirty)
                             {
-                                <BitButton Size="BitSize.Small" Variant="BitVariant.Text" Color="BitColor.PrimaryForeground" IconName="@BitIconName.Broom" AriaLabel="@H[nameof(HotelSoftwareStrings.DeskMarkCleanLabel), room.Number]" OnClick="() => MarkClean(room)" Class="hs-room-action">@H[nameof(HotelSoftwareStrings.DeskMarkClean)]</BitButton>
+                                <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Broom" AriaLabel="@H[nameof(HotelSoftwareStrings.DeskMarkCleanLabel), room.Number]" OnClick="() => MarkClean(room)" Class="hs-room-action">@H[nameof(HotelSoftwareStrings.DeskMarkClean)]</BitButton>
                             }
                         </li>
                     }

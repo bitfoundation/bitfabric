@@ -18,6 +18,6 @@ public partial class AppHomeTiles
 
 /// <summary>
 /// One tile: an icon, a short title and one line, with an amount when it has one, such as "From $10 a month", and anything
-/// it needs under its line, such as a link.
+/// it needs under its line, such as a link, or right after it, such as its sources' numbers.
 /// </summary>
-public sealed record AppHomeTile(string Icon, string Title, string Text, string? Value = null, RenderFragment? More = null);
+public sealed record AppHomeTile(string Icon, string Title, string Text, string? Value = null, RenderFragment? More = null, RenderFragment? Refs = null);

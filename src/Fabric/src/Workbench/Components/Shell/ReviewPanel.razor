@@ -42,7 +42,7 @@
     {
         <section class="composer">
             <BitText Typography="BitTypography.Subtitle2" Class="section-title">@Localizer[nameof(WorkbenchStrings.NewComment)]</BitText>
-            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@DescribeAnchor(pendingAnchor)</BitText>
+            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary"><bdi>@DescribeAnchor(pendingAnchor)</bdi></BitText>
             <BitTextField Label="@Localizer[nameof(WorkbenchStrings.YourName)]"
                           Value="@ReviewerName"
                           ValueChanged="(string? name) => ReviewerNameChanged.InvokeAsync(name)"
@@ -89,7 +89,7 @@
                     <span class="number status-@thread.Status.ToString().ToLowerInvariant()">@thread.Number</span>
                     <span class="thread-title">
                         <span class="thread-element" dir="auto">@DescribeAnchor(thread.Anchor)</span>
-                        <span class="thread-view">@DescribeView(thread.Scenario)</span>
+                        <span class="thread-view app-latin-digits">@DescribeView(thread.Scenario)</span>
                     </span>
                     <span class="thread-status">@Localizer[$"ReviewStatus{thread.Status}"]</span>
                 </button>

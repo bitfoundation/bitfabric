@@ -124,8 +124,9 @@ html, body, #app-container {
 
 // A page whose list, grid or panes fill the screen marks its root app-fill-page, and each element between that root and the
 // one that scrolls app-fill: together they take exactly what the app's bars leave, whatever a design system's heights, and at
-// least 24rem on a low screen, where the page scrolls too.
-main:has(.app-fill-page) {
+// least 24rem on a low screen, where the page scrolls too. A KeepAlive route's page is in a div of Brouter's, which stays in
+// the document, hidden, once another page is open.
+main:has(.body > .app-fill-page, .body > :not([hidden]) > .app-fill-page) {
     display: flex;
     flex-direction: column;
 
@@ -137,6 +138,10 @@ main:has(.app-fill-page) {
         display: flex;
         flex: 1 0 0%;
         flex-direction: column;
+
+        > :not([hidden]):has(> .app-fill-page) {
+            display: contents;
+        }
     }
 }
 

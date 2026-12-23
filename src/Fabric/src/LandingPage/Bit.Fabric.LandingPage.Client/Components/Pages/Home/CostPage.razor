@@ -227,7 +227,7 @@
                 <li @key="source.Id" id="source-@(i + 1)" class="cs-source">
                     <span class="cs-source-number" aria-hidden="true">@(i + 1)</span>
                     <div class="cs-source-words">
-                        <bdi class="cs-source-name" dir="ltr">@source.Name</bdi>
+                        <span class="cs-source-name"><bdi dir="ltr">@source.Name</bdi></span>
                         <BitLink Href="@source.Url" Target="_blank" Class="cs-source-url"><bdi dir="ltr">@Shown(source.Url)</bdi></BitLink>
                         @if (source.PublishedOn is not null)
                         {

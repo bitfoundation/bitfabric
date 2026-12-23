@@ -1,18 +1,12 @@
 @import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
+@import '_wizard-controls.scss';
 
 .np-page {
+    @include wizard-controls;
     min-height: 100%;
     background: $bit-color-background-primary;
     color: $bit-color-foreground-primary;
-
-    // The page's quiet buttons (the steps, "Help me choose", "Technical choices", Back) get a soft tint under the pointer
-    // instead of a Text button's full ink fill, which left their grey texts on a white pill in dark (the user's review).
-    // Through bit BlazorUI's own public variables; they inherit down to every Text button of the page and its panels.
-    --bit-Button-text-hover-background: #{$bit-color-background-primary-hover};
-    --bit-Button-text-hover-color: #{$bit-color-foreground-primary};
-    --bit-Button-text-active-background: #{$bit-color-background-primary-active};
-    --bit-Button-text-active-color: #{$bit-color-foreground-primary};
 }
 
 // Their own grey texts turn full ink under the pointer, as the rest of the button does. The current step's number keeps
@@ -41,24 +35,7 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
 
 // The help stays at the bar's end, also when a phone puts it under the release's news
 ::deep .np-bar-help {
-    margin-inline-start: auto;
-}
-
-// Shared by the questions of every design option.
-::deep .np-recommended {
-    margin-inline-start: 8px;
-    padding: 1px 8px;
-    border-radius: $bit-shape-radius-full;
-    background: $bit-color-background-tertiary;
-    color: $bit-color-foreground-primary;
-    font-size: $bit-typography-fs-2xs;
-    font-weight: $bit-typography-fw-semibold;
-    white-space: nowrap;
-}
-
-::deep .np-switches {
-    display: grid;
-    gap: 14px;
+    margin-inline: auto -8px;
 }
 
 .np-intro {
@@ -202,6 +179,10 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
     padding-inline: 6px;
 }
 
+li:first-child ::deep .np-stepper-step {
+    margin-inline-start: -6px;
+}
+
 .np-stepper-number {
     display: inline-grid;
     flex: none;
@@ -259,12 +240,6 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
     min-width: 0;
 }
 
-.np-step-summary {
-    padding: 18px 20px;
-    border-radius: $bit-shape-radius-surface;
-    background: $bit-color-background-secondary;
-}
-
 .np-nav {
     display: flex;
     flex-wrap: wrap;
@@ -273,7 +248,7 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
     border-top: $bit-shape-border-width solid $bit-color-border-secondary;
 }
 
-.np-more {
+::deep .np-more {
     display: grid;
     gap: 20px;
     justify-items: start;

@@ -31,9 +31,10 @@
                     Items="roomItems"
                     Value="room"
                     ValueChanged="(string? value) => SelectRoom(value)"
-                    Horizontal
+                    Columns="2"
                     NoCircle
-                    Classes="@(new() { Container = "stay-demo-rooms" })">
+                    FullWidth
+                    StretchItemLabel>
         <ItemTemplate Context="item">
             <span class="stay-demo-room @(item.Value == room ? "is-selected" : null)">
                 <strong>@item.Text</strong>

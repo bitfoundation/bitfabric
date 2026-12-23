@@ -25,6 +25,7 @@
 
     // What waits for the user leans out of the list with the warning color on its edge.
     &.needs-you {
+        padding-inline-start: calc(1rem - 3px);
         border-inline-start: 4px solid $bit-color-warning;
     }
 
@@ -72,6 +73,7 @@
 }
 
 .card-time {
+    margin-inline-start: 0.25rem;
     color: $bit-color-foreground-tertiary;
 }
 

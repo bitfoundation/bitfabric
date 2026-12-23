@@ -33,6 +33,9 @@ public partial class AppHomeFilmParts
 
     private static string Seconds(double value) => value.ToString("0.##", CultureInfo.InvariantCulture) + "s";
 
+    /// <summary>A phone number or a channel's name keeps its order in an app that reads right to left.</summary>
+    private static string? LatinDir(string text) => text.Any(c => c is >= '\u0590' and <= '\u08FF') ? null : "ltr";
+
     private static string ToneOf(AppHomeTone tone) => tone switch
     {
         AppHomeTone.Good => "is-good",

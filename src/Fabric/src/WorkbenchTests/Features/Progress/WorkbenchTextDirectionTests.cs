@@ -58,4 +58,22 @@ public class WorkbenchTextDirectionTests
         Assert.AreEqual(WorkbenchTextDirection.LeftToRight, WorkbenchTextDirection.Of(Task("ارتقا به template 1.2.3-pre-04", null, [], language: "en")));
         Assert.AreEqual(WorkbenchTextDirection.RightToLeft, WorkbenchTextDirection.Of(Task("Deploy", null, [], language: "ar-SA")));
     }
+
+    [TestMethod]
+    [DataRow("fa-IR", WorkbenchTextDirection.RightToLeft, "\u20681536×864\u2069")]
+    [DataRow("en-US", WorkbenchTextDirection.LeftToRight, "1536×864")]
+    public void TheWorkbenchsOwnWords_Should_ReadTheWayItsLanguageDoes(string culture, string direction, string size)
+    {
+        var current = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+            Assert.AreEqual(direction, WorkbenchTextDirection.OfWorkbench);
+            Assert.AreEqual(size, WorkbenchTextDirection.Isolate("1536×864"));
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = current;
+        }
+    }
 }

@@ -277,7 +277,7 @@
         <value>Markera som städat</value>
     </data>
     <data name="DeskMarkCleanLabel" xml:space="preserve">
-        <value>Markera rum {0} som städat</value>
+        <value>Markera som städat, rum {0}</value>
     </data>
     <data name="DeskMessageIn" xml:space="preserve">
         <value>{0} har checkat in i rum {1}. Dörrkoden skickades via e-post.</value>

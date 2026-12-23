@@ -23,7 +23,7 @@ public class GuideBoardsUITests : WorkbenchPageTest
 
     private ILocator Rail => Page.GetByRole(AriaRole.List, new() { Name = "Stops", Exact = true });
 
-    private ILocator RailStop(GuideStop stop) => Rail.GetByRole(AriaRole.Button, new() { Name = stop.Title, Exact = true });
+    private ILocator RailStop(GuideStop stop) => Rail.GetByRole(AriaRole.Button, new() { Name = $"{Array.IndexOf(Stops, stop) + 1} {stop.RailLabel}: {stop.Title}", Exact = true });
 
     private ILocator StopTitle => Page.Locator(".stop .stop-title");
 

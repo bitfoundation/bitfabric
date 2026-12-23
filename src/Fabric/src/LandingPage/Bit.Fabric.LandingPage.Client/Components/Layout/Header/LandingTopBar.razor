@@ -38,7 +38,6 @@
                     {
                         var key = section.Key;
                         <BitDropMenu Text="@section.Text"
-                                     Alignment="BitPlacement.Center"
                                      Width="@(section.IsWide ? "40rem" : "22rem")"
                                      MaxWidth="calc(100vw - 2rem)"
                                      IsOpen="openSection == key"
@@ -90,7 +89,6 @@
           ShowCloseButton
           Placement="BitPlacement.Bottom"
           AriaLabel="@Localizer[nameof(LandingStrings.AppMenuTitle)]"
-          CloseButtonTitle="@Localizer[nameof(LandingStrings.Close)]"
           Style="--bit-Panel-padding:1rem">
     <Header>
         <span class="sheet-logo">

@@ -8,10 +8,17 @@
 
 @if (pageInfo is null)
 {
-    <div class="not-found">
-        <BitText Typography="BitTypography.H5">@Localizer[nameof(WorkbenchStrings.PageNotFound)]</BitText>
-        <BitLink Href="/">@Localizer[nameof(WorkbenchStrings.BackToHome)]</BitLink>
-    </div>
+    <WorkbenchFrame Section="WorkbenchSection.Pages">
+        <SidePanel>
+            <PageNavigator Query="@store.QueryString" />
+        </SidePanel>
+        <ChildContent>
+            <div class="not-found">
+                <BitText Typography="BitTypography.H5" Element="h1">@Localizer[nameof(WorkbenchStrings.PageNotFound)]</BitText>
+                <BitLink Href="/">@Localizer[nameof(WorkbenchStrings.BackToHome)]</BitLink>
+            </div>
+        </ChildContent>
+    </WorkbenchFrame>
 }
 else if (isSmallScreen && IsTouring is false)
 {
@@ -20,7 +27,7 @@ else if (isSmallScreen && IsTouring is false)
     <div class="phone-layout @(store.IsSidePanelOpen ? "wb-side-open" : null)">
         <ShellHeader Section="WorkbenchSection.Pages" Title="@Localizer[pageInfo.TitleKey]" HasSidePanel>
             <End>
-                <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" Class="tools-button"
+                <BitButton IconOnly Variant="BitVariant.Text" Class="tools-button"
                            IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.OpenPaneMirrored : BitIconName.OpenPane)"
                            Title="@Localizer[nameof(WorkbenchStrings.Tools)]"
                            AriaLabel="@Localizer[nameof(WorkbenchStrings.Tools)]"
@@ -33,12 +40,12 @@ else if (isSmallScreen && IsTouring is false)
             <PageNavigator CurrentKey="@pageInfo.Key" Query="@store.QueryString" />
         </aside>
 
-        <div class="phone-view">
+        <main class="phone-view @(WorkbenchTextDirection.IsRightToLeftLanguage(store.SelectedPane.Scenario.Culture) is true ? "reads-rtl" : null)">
             @if (isRestored)
             {
                 <PreviewPane @key="store.SelectedPane.Id" Pane="store.SelectedPane" Page="pageInfo" SnapshotId="@SnapshotOf(store.SelectedPane)" FullScreen />
             }
-        </div>
+        </main>
 
         @if (store.Mode == WorkbenchModes.Comment)
         {
@@ -148,11 +155,11 @@ else
             </End>
         </ShellHeader>
 
-        <aside class="sidebar navigator-column wb-side">
+        <div class="sidebar navigator-column wb-side">
             <PageNavigator CurrentKey="@pageInfo.Key" Query="@store.QueryString" />
-        </aside>
+        </div>
 
-        <section class="canvas @(store.Panes.Length > 1 ? "multi" : "single")">
+        <main class="canvas @(store.Panes.Length > 1 ? "multi" : "single")">
             @if (isRestored)
             {
                 @foreach (var pane in store.Panes)
@@ -179,7 +186,7 @@ else
                     <BitRingLoading />
                 </div>
             }
-        </section>
+        </main>
 
         @* Edit text mode takes the column over from whichever tab is open. *@
         <aside id="wb-inspector" class="sidebar inspector-column">

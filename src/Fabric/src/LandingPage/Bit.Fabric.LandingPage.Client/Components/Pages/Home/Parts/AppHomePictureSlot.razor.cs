@@ -39,8 +39,6 @@ public partial class AppHomePictureSlot
 
     [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
 
-    [CascadingParameter] public BitDir? CurrentDir { get; set; }
-
     /// <summary>Which picture: going-live, protection or ai-dlc.</summary>
     [Parameter, EditorRequired] public string Picture { get; set; } = default!;
 
@@ -59,7 +57,7 @@ public partial class AppHomePictureSlot
     {
         await base.OnParamsSetAsync();
 
-        // A picture already in follows a change of its parameters, the page's direction among them
+        // A picture already in follows a change of its parameters
         if (pictureType is not null)
         {
             pictureParameters = PictureParameters();
@@ -184,7 +182,7 @@ public partial class AppHomePictureSlot
                 "protection" => pictures.Protection(),
                 _ => pictures.AiDlc()
             },
-            ["Dir"] = CurrentDir
+            ["Dir"] = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null
         };
     }
 

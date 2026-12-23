@@ -28,11 +28,15 @@
 
 // A page with one other column gives its topics room; the hub's four columns leave them a narrower one
 .cmp-table tbody th {
-    width: 14rem;
+    @include gt-sm {
+        width: 14rem;
+    }
 }
 
 .cmp-table-wide tbody th {
-    width: 10rem;
+    @include gt-sm {
+        width: 10rem;
+    }
 }
 
 // The products a column stands for, under its name

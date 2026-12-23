@@ -6,7 +6,7 @@
         <BitStack Gap="1rem">
             <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.85rem" Wrap>
                 <div class="app-monogram">@Monogram</div>
-                <BitStack Gap="0" Grows>
+                <BitStack Gap="0" Grows AutoWidth>
                     <BitText Typography="BitTypography.H5">@AppName</BitText>
                     <BitText Class="app-latin-digits" Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">Version @AppVersion</BitText>
                 </BitStack>
@@ -15,7 +15,7 @@
 
             <BitSeparator />
 
-            <div class="info-grid">
+            <div class="info-grid app-latin-digits">
                 @if (string.IsNullOrWhiteSpace(Platform) is false)
                 {
                     <div class="info-item">

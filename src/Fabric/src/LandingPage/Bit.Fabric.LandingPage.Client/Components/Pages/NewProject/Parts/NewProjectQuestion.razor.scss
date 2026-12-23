@@ -21,8 +21,9 @@
     font-weight: $bit-typography-fw-semibold;
 }
 
+// Its words line up with the edges, at the row's end and under a long title alike
 ::deep .np-question-help {
-    margin-inline-end: -8px;
+    margin-inline: -8px;
     // Through the button's own variable, so its hover color still applies
     --bit-Button-text-color: #{$bit-color-foreground-secondary};
 }
@@ -37,4 +38,9 @@
     gap: 12px;
     margin-top: 4px;
     min-width: 0;
+}
+
+::deep .np-switches {
+    display: grid;
+    gap: 14px;
 }

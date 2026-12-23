@@ -61,19 +61,19 @@
 }
 
 .plan-preview {
-    ::deep :is(h4, h5, h6) {
+    ::deep :is(h3, h4, h5, h6) {
         font-weight: 700;
     }
 
-    ::deep h4 {
+    ::deep h3 {
         font-size: 18px;
     }
 
-    ::deep h5 {
+    ::deep h4 {
         font-size: 16px;
     }
 
-    ::deep h6 {
+    ::deep :is(h5, h6) {
         font-size: 14px;
     }
 
@@ -85,8 +85,17 @@
     }
 }
 
+// Its icon starts where the plan's text does.
 ::deep .plan-toggle {
+    --bit-Button-min-width: 0;
     align-self: flex-start;
+    margin-inline-start: -0.5rem;
+}
+
+::deep :is(.plan-open, .plan-toggle) {
+    @include lt-sm {
+        min-height: 2.5rem;
+    }
 }
 
 .plan-reader {

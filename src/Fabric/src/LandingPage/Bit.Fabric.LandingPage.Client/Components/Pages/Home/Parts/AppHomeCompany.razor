@@ -5,7 +5,7 @@
 <div class="ahco">
     <div class="ahco-card">
         <BitText Typography="BitTypography.H6" Element="@HeadingElement" Id="ahco-company-title">@Localizer[nameof(LandingStrings.TrustCompany)]</BitText>
-        <dl class="ahco-facts" aria-labelledby="ahco-company-title">
+        <dl class="ahco-facts app-latin-digits" aria-labelledby="ahco-company-title">
             @foreach (var (term, detail, url) in Company)
             {
                 <div @key="term" class="ahco-fact">

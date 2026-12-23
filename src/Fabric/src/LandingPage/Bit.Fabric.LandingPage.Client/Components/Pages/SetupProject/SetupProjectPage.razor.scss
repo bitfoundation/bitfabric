@@ -1,8 +1,10 @@
 @import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
+@import '../NewProject/_wizard-controls.scss';
 
 // One column of questions, then the line; the wizard's parts bring their own styles
 .sp-page {
+    @include wizard-controls;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -11,6 +13,9 @@
     margin-inline: auto;
     padding: 24px 16px 48px;
     line-height: $bit-typography-body1-line-height;
+    // The field's hint, as the wizard's other hints are
+    --bit-TextField-footer-font-size: #{$bit-typography-fs-sm};
+    --bit-TextField-description-color: #{$bit-color-foreground-secondary};
 
     @include lt-sm {
         gap: 24px;

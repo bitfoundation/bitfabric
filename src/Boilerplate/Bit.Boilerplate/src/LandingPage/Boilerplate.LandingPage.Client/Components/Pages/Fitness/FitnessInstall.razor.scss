@@ -47,6 +47,7 @@
 
     > div {
         display: grid;
+        align-content: start;
         gap: 2px;
         padding: 10px 12px;
         border-inline-start: 3px solid var(--lp-line);

@@ -2,7 +2,9 @@
 @import 'fonts';
 @import 'vazirmatn';
 
-:root {
+// The second selector outranks Bit.BlazorUI's own :root[bit-theme="light"]
+:root,
+:root[bit-theme] {
     --lp-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --lp-max-width: 1180px;
     --lp-gutter: clamp(16px, 4vw, 40px);
@@ -14,6 +16,9 @@
     --lp-inset-right: env(safe-area-inset-right, 0px);
     --lp-ease: cubic-bezier(.2, .7, .2, 1);
     --bit-tpg-font-family: var(--lp-stack-body);
+    --bit-siz-ctrl-sm: 32px;
+    --bit-siz-ctrl-md: 40px;
+    --bit-siz-ctrl-lg: 48px;
 
     @include stacks;
     @include gallery-theme;
@@ -94,6 +99,11 @@ button {
     outline-offset: 3px;
 }
 
+// The frame around a text field draws the focus ring
+:is(input, textarea):read-write:focus-visible {
+    outline: none;
+}
+
 h1:focus {
     outline: none;
 }
@@ -106,6 +116,12 @@ h1:focus {
 :is(:lang(fa), :lang(ar)) :is(h1, h2, h3, h4, .lp-eyebrow, .lp-caps) {
     letter-spacing: 0;
     text-transform: none;
+}
+
+// Codes, addresses and phone numbers keep their Latin digits on a Persian page. No specificity, so a font of the element's own wins.
+:where(:root:lang(fa) :is(bdi, [dir="ltr"])) {
+    --lp-font-mono: "Vazirmatn", var(--lp-font-body), system-ui, sans-serif;
+    font-family: var(--lp-font-mono);
 }
 
 .lp-container {

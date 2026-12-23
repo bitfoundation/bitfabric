@@ -634,4 +634,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>nicht bestanden</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>Interaktives Diagramm. Mit den Pfeiltasten links und rechts bewegen Sie sich durch eine Datenreihe, mit den Pfeiltasten oben und unten wechseln Sie zwischen den Datenreihen, mit Pos1 und Ende springen Sie zum ersten und letzten Wert, und mit Escape verlassen Sie das Diagramm.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>Diagramm</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>Diagrammlegende</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>Datenreihe</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>Datenreihe {0} von {1}</value>
+  </data>
 </root>

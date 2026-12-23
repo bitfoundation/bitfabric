@@ -616,4 +616,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>no aprobado</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>Gráfico interactivo. Usa las flechas izquierda y derecha para recorrer una serie, las flechas arriba y abajo para cambiar de serie, Inicio y Fin para ir al primer y al último valor, y Escape para salir.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>gráfico</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>Leyenda del gráfico</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>Serie</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>serie {0} de {1}</value>
+  </data>
 </root>

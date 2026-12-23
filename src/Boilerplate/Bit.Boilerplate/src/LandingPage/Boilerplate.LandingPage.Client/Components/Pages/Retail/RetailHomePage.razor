@@ -161,7 +161,7 @@
                 <li>
                     <div class="retail-review-head">
                         <span class="retail-review-avatar" aria-hidden="true">@R[name].ToString()[..1]</span>
-                        <p><strong>@R[name]</strong><br /><span>@R[shop] · @R[when]</span></p>
+                        <p><strong>@R[name]</strong><br /><span>@R[shop]@(IsRtl ? "، " : " · ")@R[when]</span></p>
                     </div>
                     <BitRating Value="stars" Max="5" ReadOnly Size="BitSize.Small" AriaLabel="@R[nameof(RetailStrings.ReviewsStarsAlt), stars.ToString(CurrentCulture)]" Class="retail-stars" />
                     <blockquote>@R[text]</blockquote>

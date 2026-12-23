@@ -64,8 +64,16 @@ public static class AppPricing
     /// <summary>The server's price, the way the pages write it.</summary>
     public static string Server => Euros(ServerMonthly);
 
-    /// <summary>An amount the way the page writes it in every language: €10, €2,000, €4.40.</summary>
-    public static string Euros(decimal euros) => "€" + euros.ToString(euros == decimal.Truncate(euros) ? "N0" : "N2", CultureInfo.InvariantCulture);
+    /// <summary>
+    /// An amount the way the page writes it in every language: €10, €2,000, €4.40. Isolated left to right where the language
+    /// is right to left, as its texts write theirs, or the € lands on the number's other side.
+    /// </summary>
+    public static string Euros(decimal euros)
+    {
+        var amount = "€" + euros.ToString(euros == decimal.Truncate(euros) ? "N0" : "N2", CultureInfo.InvariantCulture);
+
+        return CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? $"\u2066{amount}\u2069" : amount;
+    }
 
     public static AppPricingPlan[] Plans(IStringLocalizer<LandingStrings> l) =>
     [

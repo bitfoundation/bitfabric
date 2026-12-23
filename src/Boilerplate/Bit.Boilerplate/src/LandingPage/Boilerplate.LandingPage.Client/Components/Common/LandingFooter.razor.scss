@@ -8,6 +8,13 @@
     font-size: .9375rem;
 }
 
+// Room to scroll the last lines clear of the floating chat button
+:root:has(.lp-chat-bubble-root, .lp-chat-concierge) .lp-footer {
+    @include lt-md {
+        padding-bottom: calc(88px + var(--lp-inset-bottom));
+    }
+}
+
 .lp-footer-grid {
     display: grid;
     grid-template-columns: minmax(0, 2fr) repeat(auto-fit, minmax(150px, 1fr));

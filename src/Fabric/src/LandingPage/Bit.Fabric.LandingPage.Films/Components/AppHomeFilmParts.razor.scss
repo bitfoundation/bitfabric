@@ -38,6 +38,10 @@ $radius: var(--ah-radius, #{$bit-shape-radius-control});
         font-size: .75em;
     }
 
+    .ah-field-value {
+        align-self: flex-start;
+    }
+
     // Typed in from the start side, letter by letter
     &.is-typing .ah-field-value {
         clip-path: inset(0 100% 0 0);
@@ -45,7 +49,7 @@ $radius: var(--ah-radius, #{$bit-shape-radius-control});
     }
 }
 
-[dir="rtl"] .ah-field.is-typing .ah-field-value {
+[dir="rtl"] .ah-field.is-typing .ah-field-value:not([dir="ltr"]) {
     clip-path: inset(0 0 0 100%);
 }
 
@@ -86,6 +90,7 @@ $radius: var(--ah-radius, #{$bit-shape-radius-control});
 
 .ah-code {
     display: flex;
+    direction: ltr;
     gap: .35rem;
 
     i {
@@ -216,6 +221,8 @@ $radius: var(--ah-radius, #{$bit-shape-radius-control});
 
 .ah-row-end {
     flex: none;
+    max-width: 40%;
+    text-align: end;
     font-size: .85em;
     font-weight: $bit-typography-fw-medium;
 
@@ -240,12 +247,14 @@ $radius: var(--ah-radius, #{$bit-shape-radius-control});
     align-self: flex-start;
     max-width: 82%;
     padding: .5em .75em;
-    border-radius: 1em 1em 1em .25em;
+    border-radius: 1em;
+    border-end-start-radius: .25em;
     background: $bit-color-background-secondary;
 
     &.is-mine {
         align-self: flex-end;
-        border-radius: 1em 1em .25em 1em;
+        border-end-start-radius: 1em;
+        border-end-end-radius: .25em;
         background: $accent;
         color: $accent-text;
     }
@@ -406,6 +415,15 @@ $radius: var(--ah-radius, #{$bit-shape-radius-control});
         font-size: .8em;
     }
 
+    // Written on a photo, a size stays readable whatever the photo shows
+    &.is-photo small {
+        width: fit-content;
+        margin-inline: auto;
+        padding: .1em .65em;
+        border-radius: $bit-shape-radius-full;
+        background: $bit-color-background-primary;
+    }
+
     &.is-scan,
     &.is-video {
         background: $bit-color-foreground-primary;
@@ -428,7 +446,8 @@ $radius: var(--ah-radius, #{$bit-shape-radius-control});
 
 .ah-corners {
     position: absolute;
-    inset: 16%;
+    // Clear of the words under it
+    inset: 16% 16% 26%;
     border: 3px solid currentColor;
     border-radius: .4em;
     mask: conic-gradient(at 1.2em 1.2em, transparent 75%, #000 0) 0 0 / calc(100% - 1.2em) calc(100% - 1.2em);
@@ -1276,7 +1295,7 @@ $radius: var(--ah-radius, #{$bit-shape-radius-control});
 
 @keyframes ah-scan {
     to {
-        top: 80%;
+        top: 72%;
     }
 }
 

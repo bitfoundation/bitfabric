@@ -44,6 +44,8 @@ public static class VsCodeTheme
         ("--vscode-panel-border", "#2b2b2b"),
         ("--vscode-errorForeground", "#f85149"),
         ("--vscode-editorWarning-foreground", "#cca700"),
+        ("--vscode-list-warningForeground", "#cca700"),
+        ("--vscode-gitDecoration-untrackedResourceForeground", "#73c991"),
         ("--vscode-testing-iconPassed", "#73c991"),
         ("--vscode-editor-selectionBackground", "#264f78")
     ];
@@ -65,6 +67,8 @@ public static class VsCodeTheme
         ("--vscode-panel-border", "#e5e5e5"),
         ("--vscode-errorForeground", "#f85149"),
         ("--vscode-editorWarning-foreground", "#bf8803"),
+        ("--vscode-list-warningForeground", "#855f00"),
+        ("--vscode-gitDecoration-untrackedResourceForeground", "#007100"),
         ("--vscode-testing-iconPassed", "#73c991"),
         ("--vscode-editor-selectionBackground", "#add6ff")
     ];

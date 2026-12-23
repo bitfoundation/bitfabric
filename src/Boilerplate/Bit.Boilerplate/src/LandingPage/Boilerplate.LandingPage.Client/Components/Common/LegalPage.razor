@@ -22,11 +22,11 @@
             }
             @if (Site.Company.RegistrationNumber is not null)
             {
-                <div><dt>@Localizer[nameof(LandingStrings.LegalImprintRegistration)]</dt><dd dir="ltr">@Site.Company.RegistrationNumber</dd></div>
+                <div><dt>@Localizer[nameof(LandingStrings.LegalImprintRegistration)]</dt><dd><span dir="ltr">@Site.Company.RegistrationNumber</span></dd></div>
             }
             @if (Site.Company.VatId is not null)
             {
-                <div><dt>@Localizer[nameof(LandingStrings.LegalImprintVat)]</dt><dd dir="ltr">@Site.Company.VatId</dd></div>
+                <div><dt>@Localizer[nameof(LandingStrings.LegalImprintVat)]</dt><dd><span dir="ltr">@Site.Company.VatId</span></dd></div>
             }
             <div><dt>@Localizer[nameof(LandingStrings.LegalImprintEmail)]</dt><dd><a href="mailto:@Site.Company.Email" dir="ltr">@Site.Company.Email</a></dd></div>
             @if (Site.Company.Phone is not null)

@@ -616,4 +616,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>फ़ेल</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>इंटरैक्टिव चार्ट। किसी शृंखला में आगे-पीछे जाने के लिए बाएँ और दाएँ तीर कुंजियों का, शृंखलाओं के बीच जाने के लिए ऊपर और नीचे तीर कुंजियों का, पहले और आख़िरी मान के लिए Home और End का, और बाहर निकलने के लिए Escape का उपयोग करें।</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>चार्ट</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>चार्ट की सूची</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>शृंखला</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{1} में से {0}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>शृंखला {1} में से {0}</value>
+  </data>
 </root>

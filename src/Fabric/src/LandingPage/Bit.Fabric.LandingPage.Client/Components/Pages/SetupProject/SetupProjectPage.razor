@@ -7,15 +7,14 @@
     var answers = Answers;
 }
 
-<LandingPageData Title="@Localizer[nameof(LandingStrings.SetupProjectTitle)]"
-             PageTitle="@Localizer[nameof(LandingStrings.SetupProjectPageTitle)]"
+<LandingPageData PageTitle="@Localizer[nameof(LandingStrings.SetupProjectPageTitle)]"
              Description="@Localizer[nameof(LandingStrings.SetupProjectPageDescription)]" />
 
 @* The wizard's parts read the computer, the apps and the help from this state, as on the new project page *@
 <CascadingValue Value="state" IsFixed="true">
 <div class="sp-page">
     <div class="sp-intro">
-        <BitText Typography="BitTypography.H3" Element="h2" Class="sp-title">@Localizer[nameof(LandingStrings.SetupProjectTitle)]</BitText>
+        <BitText Typography="BitTypography.H3" Element="h1" Class="sp-title">@Localizer[nameof(LandingStrings.SetupProjectTitle)]</BitText>
         <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
             @Localizer[nameof(LandingStrings.SetupProjectLede)]
         </BitText>
@@ -23,6 +22,7 @@
 
     <NewProjectQuestion Title="@Localizer[nameof(LandingStrings.SetupProjectWhereTitle)]">
         <BitChoiceGroup TItem="BitChoiceGroupOption<bool>" TValue="bool"
+                        AriaLabel="@Localizer[nameof(LandingStrings.SetupProjectWhereTitle)]"
                         Variant="BitVariant.Outline" Horizontal FullWidth
                         Value="@isOnThisComputer"
                         OnChange="(bool isHere) => PickWhere(isHere)">

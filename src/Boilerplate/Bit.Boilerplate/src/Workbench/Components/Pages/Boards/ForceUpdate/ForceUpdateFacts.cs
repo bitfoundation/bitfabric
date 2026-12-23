@@ -261,7 +261,7 @@ public static class ForceUpdateFacts
             </TitleTemplate>
             <BodyTemplate>
                 <BitText Typography="BitTypography.Body1">@Localizer[nameof(AppStrings.ForceUpdateBody)]</BitText>
-                <BitButton Color="BitColor.Tertiary" OnClick="WrapHandled(Update)" IconName="@BitIconName.Download">
+                <BitButton Color="BitColor.PrimaryBackground" OnClick="WrapHandled(Update)" IconName="@BitIconName.Download">
                     @Localizer[nameof(AppStrings.Update)]
                 </BitButton>
             </BodyTemplate>

@@ -481,7 +481,7 @@
         <value>زر الدفيئة</value>
     </data>
     <data name="VisitBody" xml:space="preserve">
-        <value>مفتوحة أيام السبت، من 10:00 إلى 16:00. Legmeerdijk 313، Aalsmeer.</value>
+        <value>مفتوحة أيام السبت، من 10:00 إلى 16:00. Legmeerdijk 313،&#x200F; Aalsmeer.</value>
     </data>
     <data name="NotFoundTitle" xml:space="preserve">
         <value>نُقلت هذه الصفحة إلى أصيص آخر</value>

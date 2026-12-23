@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Bit.Fabric.LandingPage.Films.Components;
 
 /// <summary>
@@ -32,11 +34,23 @@ public partial class AppHomeFilm
 
     private AppHomeFilmScene Current => Scenes[Math.Min(index, Scenes.Length - 1)];
 
-    /// <summary>A phone or a tablet is taller than a screen, so a film with one keeps its height from scene to scene.</summary>
-    private bool IsTall => Scenes.Any(s => s.Device is AppHomeDevice.Phone or AppHomeDevice.Tablet);
+    /// <summary>The tallest scene's height, kept from scene to scene, so nothing under the drawing moves as the film plays.</summary>
+    private string StageHeight => string.Create(CultureInfo.InvariantCulture, $"min-height:{Scenes.Max(HeightOf)}rem");
 
     /// <summary>A phone in a film that has a tablet too is drawn smaller, so the two are told apart at a glance.</summary>
     private bool HasTablet => Scenes.Any(s => s.Device is AppHomeDevice.Tablet) && Scenes.Any(s => s.Device is AppHomeDevice.Phone);
+
+    /// <summary>A scene's height in rem, from the sizes AppHomeFilm.razor.scss gives the devices, the person and the label.</summary>
+    private double HeightOf(AppHomeFilmScene scene) =>
+        scene.Device switch
+        {
+            AppHomeDevice.Phone => HasTablet ? 21 : 25.2,
+            AppHomeDevice.Tablet => 23.4,
+            AppHomeDevice.Browser => 17.8,
+            AppHomeDevice.Laptop => 15.75,
+            AppHomeDevice.Editor => 16.8,
+            _ => 15.6
+        } + (scene.Person is null ? 0 : 2.75) + (scene.Label is null ? 0 : 1.95);
 
     private AppHomeFilmPart[] Flow => [.. Current.Parts.Where(p => p is not AppHomeFilmOverlay)];
 

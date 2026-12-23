@@ -61,7 +61,7 @@
 
     &.active {
         color: $bit-color-primary;
-        background-color: color-mix(in srgb, #{$bit-color-primary} 10%, transparent);
+        background-color: color-mix(in srgb, #{$bit-color-primary} 8%, transparent);
     }
 
     &.overview {
@@ -112,6 +112,12 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
+
+    // An English title in a Persian list starts beside its icon, as the others do.
+    > * {
+        text-align: -webkit-match-parent;
+        text-align: match-parent;
+    }
 }
 
 .item-title {
@@ -121,8 +127,11 @@
     overflow-wrap: anywhere;
 }
 
-// Two lines at most, so every item keeps a size the list can be scanned at.
+// Two lines at most, so every item keeps a size the list can be scanned at. A cut English text in a Persian list ends at
+// the icon, where its ellipsis would be clipped without the padding.
 .item-meta {
+    padding-inline-end: 0.75rem;
+    margin-inline-end: -0.75rem;
     font-size: 12px;
     overflow: hidden;
     line-height: 1.35;
@@ -174,7 +183,7 @@
     }
 
     &:has(.item.active) {
-        background-color: color-mix(in srgb, #{$bit-color-primary} 10%, transparent);
+        background-color: color-mix(in srgb, #{$bit-color-primary} 8%, transparent);
     }
 
     ::deep .item-delete {
@@ -195,9 +204,11 @@
     }
 }
 
+// Its text starts where the items' titles do.
 ::deep .show-all {
+    --bit-Button-min-width: 0;
     align-self: flex-start;
-    margin-inline-start: 2.75rem;
+    margin-inline-start: 2.5rem;
 }
 
 // Custom content gets none of the inset the dialog gives its title and buttons, so it takes the same one.

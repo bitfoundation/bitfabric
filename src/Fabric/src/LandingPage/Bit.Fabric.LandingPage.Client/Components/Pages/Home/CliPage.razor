@@ -30,14 +30,17 @@
         }
     </text>;
 
-    // A line to paste, with its copy button. It wraps between its words, never inside an option such as --global
+    // A line's words, each whole: it wraps between them, never inside an option such as --global
+    RenderFragment<string> words = text => @<text>
+        @foreach (var (word, i) in text.Split(' ').Select((word, i) => (word, i)))
+        {
+            @(i > 0 ? " " : null)<span class="cli-word">@word</span>
+        }
+    </text>;
+
+    // A line to paste, with its copy button
     RenderFragment<string> paste = text => @<div class="cli-paste">
-        <code class="cli-paste-text" dir="ltr">
-            @foreach (var (word, i) in text.Split(' ').Select((word, i) => (word, i)))
-            {
-                @(i > 0 ? " " : null)<span class="cli-word">@word</span>
-            }
-        </code>
+        <code class="cli-paste-text" dir="ltr">@words(text)</code>
         <BitButton Size="BitSize.Small" Variant="BitVariant.Outline"
                    IconName="@(copied == text ? BitIconName.CheckMark : BitIconName.Copy)"
                    OnClick="WrapHandled(() => Copy(text))" Class="cli-paste-copy">
@@ -52,7 +55,7 @@
 
     RenderFragment verify = @<span class="cli-verify">
         @chip("bit about")
-        <code class="cli-command" dir="ltr">@AppCliGuide.AttestationLine</code>
+        <code class="cli-command" dir="ltr">@words(AppCliGuide.AttestationLine)</code>
     </span>;
 
     RenderFragment telemetry = @<span>@chip(AppCliGuide.TelemetryOffLine)</span>;

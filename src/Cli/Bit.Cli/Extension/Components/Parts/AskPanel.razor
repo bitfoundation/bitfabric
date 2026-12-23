@@ -23,8 +23,8 @@
                 <article class="row" title="@prompt">
                     <span class="dot" style="background-color:@idea.Color"></span>
                     <div class="row-text">
-                        <span class="row-title" dir="auto">@L[idea.Title]</span>
-                        <span class="row-words" dir="auto">@prompt</span>
+                        <span class="row-title">@L[idea.Title]</span>
+                        <span class="row-words">@prompt</span>
                     </div>
                     @if (Ai is { } ai)
                     {
@@ -51,7 +51,7 @@
             <div class="start">
                 <h3><span class="dot" style="background-color:@Shown.Color"></span>@L[Shown.Title]</h3>
                 <div class="prompt-box">
-                    <p class="prompt" dir="auto">@ShownPrompt</p>
+                    <p class="prompt">@ShownPrompt</p>
                     <CopyButton Text="@ShownPrompt" />
                 </div>
                 @if (Ai is { } ai)
@@ -77,22 +77,22 @@
                     @switch (beat)
                     {
                         case YouSay you:
-                            <li class="you @(isNewSpeaker ? null : "same")" dir="auto">
+                            <li class="you @(isNewSpeaker ? null : "same")">
                                 @if (isNewSpeaker) { <span class="who">@L["You"]</span> }
                                 @L[you.Text]
                             </li>
                             break;
                         case AgentSays says:
-                            <li class="ai @(says.Done ? "done" : null) @(isNewSpeaker ? null : "same")" dir="auto">
+                            <li class="ai @(says.Done ? "done" : null) @(isNewSpeaker ? null : "same")">
                                 @if (isNewSpeaker) { <span class="who">@AiName</span> }
                                 @L[says.Text]
                             </li>
                             break;
                         case AgentWorks works:
-                            <li class="work" dir="auto"><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Class="check" />@L[works.Done]</li>
+                            <li class="work"><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Class="check" />@L[works.Done]</li>
                             break;
                         case IdeaNote note:
-                            <li class="note" dir="auto">@L[note.Text]</li>
+                            <li class="note">@L[note.Text]</li>
                             break;
                     }
                 }

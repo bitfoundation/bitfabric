@@ -9,6 +9,8 @@
     font-size: .8125rem;
 
     --bit-ChoiceGroup-label-font-weight: 700;
+    --bit-ChoiceGroup-padding: 8px 0;
+    --bit-ChoiceGroup-gap: 6px;
 }
 
 .slot-demo-top {
@@ -32,6 +34,7 @@
     border-radius: 4px;
     background: var(--retail-label);
     color: var(--retail-label-fg);
+    --bit-Icon-color: var(--retail-label-fg);
     font-size: .75rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -53,7 +56,7 @@
 .slot-demo-chip {
     display: block;
     padding: 5px 11px;
-    border: 1.5px solid var(--lp-line);
+    border: 1.5px solid var(--bit-clr-brd-pri);
     border-radius: 6px;
     font-weight: 600;
     white-space: nowrap;
@@ -71,24 +74,13 @@
     }
 }
 
-::deep .slot-demo-days {
-    gap: 6px;
-}
-
-::deep .slot-demo-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-}
-
 .slot-demo-slot {
     display: grid;
     place-items: center;
     width: 100%;
-    min-width: 52px;
     min-height: 40px;
-    padding: 4px 2px;
-    border: 1.5px solid var(--lp-line);
+    padding: 4px 0;
+    border: 1.5px solid var(--bit-clr-brd-pri);
     border-radius: 6px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -98,12 +90,6 @@
     small {
         font-size: .625rem;
         font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: .04em;
-
-        &:is(:lang(fa), :lang(ar)) {
-            letter-spacing: 0;
-        }
     }
 
     &.is-selected {
@@ -180,7 +166,7 @@
             inset-inline-start: 0;
             width: 10px;
             height: 10px;
-            border: 2px solid var(--lp-line);
+            border: 2px solid var(--bit-clr-brd-pri);
             border-radius: 50%;
             background: var(--lp-surface);
         }
@@ -190,9 +176,9 @@
             position: absolute;
             top: 16px;
             bottom: 0;
-            inset-inline-start: 5px;
+            inset-inline-start: 4px;
             width: 2px;
-            background: var(--lp-line);
+            background: color-mix(in oklab, var(--lp-fg) 18%, transparent);
         }
 
         &:last-child {
@@ -219,6 +205,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    --bit-Icon-color: var(--retail-open);
     color: var(--retail-open) !important;
     font-size: .9375rem;
     font-weight: 700;

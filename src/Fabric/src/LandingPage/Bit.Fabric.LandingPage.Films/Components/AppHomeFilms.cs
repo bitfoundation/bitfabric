@@ -371,7 +371,7 @@ public sealed class AppHomeFilms(IStringLocalizer<LandingStrings> localizer)
         "rtl" =>
         [
             new(localizer[nameof(LandingStrings.AppHomeInEnglishTheAppReadsFromLeftToRight)],
-                [new FilmTitle("Welcome"), new FilmText("Handmade mugs, shipped in a day."), new FilmRow(BitIconName.ShoppingCart, "Blue mug", End: "$24"), new FilmButton("Shop now")]) { Label = "English" },
+                [new FilmTitle("Welcome"), new FilmText("Handmade mugs, shipped in a day."), new FilmRow(BitIconName.ShoppingCart, "Blue mug", End: "$24"), new FilmButton("Shop now")]) { Label = "English", Rtl = false },
             new(localizer[nameof(LandingStrings.AppHomeInPersianAndArabicTheWholeAppTurns)],
                 [new FilmTitle("خوش آمدید"), new FilmText("ماگ‌های دست‌ساز، با ارسال یک‌روزه."), new FilmRow(BitIconName.ShoppingCart, "ماگ آبی", End: "۲۴ دلار"), new FilmButton("همین حالا بخرید")]) { Label = "فارسی", Rtl = true }
         ],
@@ -393,12 +393,12 @@ public sealed class AppHomeFilms(IStringLocalizer<LandingStrings> localizer)
             new(localizer[nameof(LandingStrings.AppHomeInMoments)],
                 [new FilmTitle(localizer[nameof(LandingStrings.AppHomeLanguages)]), English, new FilmRow(BitIconName.LocaleLanguage, "Français", End: "100%", EndTone: Good)], Browser) { Url = "yourapp.com/admin/languages" },
             new(localizer[nameof(LandingStrings.AppHomeAndYourAppSpeaksIt)],
-                [new FilmTitle("Bienvenue"), new FilmText("Des tasses faites main, livrées en un jour."), new FilmButton("Acheter")]) { Label = "Français" }
+                [new FilmTitle("Bienvenue"), new FilmText("Des tasses faites main, livrées en un jour."), new FilmButton("Acheter")]) { Label = "Français", Rtl = false }
         ],
         "found" =>
         [
             new(localizer[nameof(LandingStrings.AppHomeEachLanguageHasPagesOfItsOwnWhich)],
-                [new FilmField("tasses faites main"), new FilmRow(BitIconName.Globe, "Tasses faites main, livrées en un jour", "yourapp.com/fr", Mark: New) { At = .8 }], Browser) { Url = "google.com" },
+                [new FilmField("tasses faites main"), new FilmRow(BitIconName.Globe, "Tasses faites main, livrées en un jour", "yourapp.com/fr", Mark: New) { At = .8 }], Browser) { Url = "google.com", Rtl = false },
             new(localizer[nameof(LandingStrings.AppHomeSoPeopleFindYouInTheirOwnLanguage)],
                 [new FilmField("ماگ دست‌ساز"), new FilmRow(BitIconName.Globe, "ماگ‌های دست‌ساز، با ارسال یک‌روزه", "yourapp.com/fa", Mark: New) { At = .8 }], Browser) { Url = "google.com", Rtl = true }
         ],
@@ -434,7 +434,7 @@ public sealed class AppHomeFilms(IStringLocalizer<LandingStrings> localizer)
             new(localizer[nameof(LandingStrings.AppHomeTheWorkbenchShowsOnePageOnAPhoneA)],
                 [new FilmFrames([new(Phone, "iPhone"), new(Tablet, "iPad"), new(Desktop, "Windows")])], Browser) { Url = "localhost/pages/orders" },
             new(localizer[nameof(LandingStrings.AppHomeInLightDarkAndRightToLeftTooSoA)],
-                [new FilmFrames([new(Phone, localizer[nameof(LandingStrings.ThemeLight)]) { Dark = false }, new(Phone, localizer[nameof(LandingStrings.Dark)]) { Dark = true }, new(Phone, "فارسی") { Dark = false, Rtl = true },
+                [new FilmFrames([new(Phone, localizer[nameof(LandingStrings.ThemeLight)]) { Dark = false, Rtl = false }, new(Phone, localizer[nameof(LandingStrings.Dark)]) { Dark = true, Rtl = false }, new(Phone, "فارسی") { Dark = false, Rtl = true },
                      new(Desktop, $"{localizer[nameof(LandingStrings.Dark)]} · فارسی") { Dark = true, Rtl = true }], ChangeAt: 1.6)], Browser) { Url = "localhost/pages/orders" }
         ],
         "screenshots" =>

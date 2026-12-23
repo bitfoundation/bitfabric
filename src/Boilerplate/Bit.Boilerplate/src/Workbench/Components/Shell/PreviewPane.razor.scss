@@ -56,6 +56,24 @@
     }
 }
 
+// The buttons stay on one line, below the view's name where it leaves them no room.
+.pane-tools {
+    gap: 0.375rem;
+    display: flex;
+    margin-inline-start: auto;
+}
+
+// A view as narrow as a phone between wider ones has room for its name or its icon.
+@container pane-header (max-width: 8rem) {
+    .pane-tools {
+        gap: 0;
+    }
+
+    .pane-header ::deep .pane-icon {
+        display: none;
+    }
+}
+
 .pane-chip {
     min-width: 0;
     font-size: 11px;

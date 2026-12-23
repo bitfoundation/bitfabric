@@ -154,7 +154,8 @@ public sealed class ExtensionActions(CliServices cli, VsCodeHost host, Extension
     /// <summary>Copies <paramref name="text"/> at the user's click; the button that asked says Copied for a moment.</summary>
     public async Task CopyAsync(string text)
     {
-        await host.RequestAsync("copy", new { text });
+        // The mark that keeps a path left to right on a Persian or an Arabic page isn't part of the prompt.
+        await host.RequestAsync("copy", new { text = text.Replace("\u200E", "") });
     }
 
     /// <summary>Runs one of the VS Code commands the extension lets the pages run, such as picking a theme.</summary>

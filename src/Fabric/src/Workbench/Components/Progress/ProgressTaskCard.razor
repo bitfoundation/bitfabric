@@ -14,7 +14,7 @@
     <span class="card-agent">
         <span class="agent-dot @(ProgressTask.IsAgentActive && ProgressTask.IsFinished is false ? "active" : null)" aria-hidden="true"></span>
         <span dir="auto">@ProgressTask.Agent</span>
-        <span class="card-time">· @WorkbenchTimes.Ago(ProgressTask.UpdatedAt, Localizer)</span>
+        <span class="card-time">@WorkbenchTimes.Ago(ProgressTask.UpdatedAt, Localizer)</span>
     </span>
     <span class="card-bottom">
         <span class="card-bar" style="@FormattableString.Invariant($"--wb-done: {ProgressTask.Percent}%")" aria-hidden="true"><span></span></span>

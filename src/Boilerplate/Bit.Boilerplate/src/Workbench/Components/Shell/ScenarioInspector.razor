@@ -9,6 +9,7 @@
                          Value="@Value.Device"
                          ValueChanged="(string? device) => SelectDevice(device)"
                          AriaLabel="@Localizer[nameof(WorkbenchStrings.Device)]"
+                         Classes="@(new() { Root = "app-latin-digits", Callout = "app-latin-digits" })"
                          Responsive
                          FitWidth />
             @if (Value.Device == DevicePresets.CustomKey)

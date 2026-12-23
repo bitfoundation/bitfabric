@@ -5,7 +5,7 @@
              Why="@EmailLocalizer[nameof(ApiStrings.NewSignInWhy)]">
     <EmailGreeting Name="@Model.DisplayName" />
     <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.NewSignInBody)]</EmailParagraph>
-    <EmailParagraph><strong>@Model.Device · @Model.Ip · @Model.At</strong></EmailParagraph>
+    <EmailParagraph><strong>@Model.Device<br />@Model.Ip<br /><span dir="ltr">@Model.At</span></strong></EmailParagraph>
     <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.NewSignInIfNotYou)]</EmailParagraph>
     <EmailButton Href="@Model.SessionsLink" Text="@EmailLocalizer[nameof(ApiStrings.NewSignInButton)]" WithFallback="false" />
 </EmailLayout>

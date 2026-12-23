@@ -634,4 +634,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>échec</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>Graphique interactif. Utilisez les flèches gauche et droite pour parcourir une série, les flèches haut et bas pour passer d’une série à l’autre, Origine et Fin pour la première et la dernière valeur, et Échap pour quitter.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>graphique</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>Légende du graphique</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>Série</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} sur {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>série {0} sur {1}</value>
+  </data>
 </root>

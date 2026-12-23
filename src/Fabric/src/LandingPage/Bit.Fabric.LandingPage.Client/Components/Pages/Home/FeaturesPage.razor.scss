@@ -99,19 +99,6 @@
     text-align: center;
 }
 
-.ah-score-badge {
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    width: 84px;
-    height: 84px;
-    border: 6px solid $bit-color-success;
-    border-radius: 50%;
-    color: $bit-color-success-dark;
-    font-size: $bit-typography-fs-xl;
-    font-weight: $bit-typography-fw-semibold;
-}
-
 ::deep .ah-scores-source {
     display: flex;
     flex-wrap: wrap;
@@ -124,18 +111,18 @@
 }
 
 .ah-picture-going-live {
-    min-height: 330px;
+    min-height: 370px;
 
     @include lt-md {
-        min-height: 880px;
+        min-height: 640px;
     }
 }
 
 .ah-picture-protection {
-    min-height: 590px;
+    min-height: 440px;
 
     @include lt-md {
-        min-height: 800px;
+        min-height: 1070px;
     }
 }
 

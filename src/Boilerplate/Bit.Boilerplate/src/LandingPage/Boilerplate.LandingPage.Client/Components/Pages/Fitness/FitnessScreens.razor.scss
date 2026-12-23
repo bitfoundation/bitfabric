@@ -107,6 +107,9 @@
 .fit-mini-app .fit-mini-note {
     --bit-Icon-color: var(--fit-accent-text);
     --bit-Icon-size: .75rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
     margin-top: auto;
     color: var(--lp-fg-muted);
     font-size: .6875rem;
@@ -137,10 +140,11 @@
     --bit-Checkbox-box-size: 18px;
     --bit-Checkbox-radius: 6px;
     --bit-Checkbox-gap: 10px;
-    --bit-Checkbox-min-height: 36px;
+    --bit-Checkbox-min-height: 24px;
+    --bit-Checkbox-description-gap: 0px;
 
     ::deep .fit-habit {
-        padding: 4px 8px;
+        padding: 6px 8px;
         border-radius: 10px;
         background: var(--fit-screen-alt);
     }
@@ -309,6 +313,7 @@
 
     li {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr) auto;
         align-items: end;
         justify-items: center;
@@ -346,8 +351,17 @@
     background: var(--lp-accent);
 }
 
+// The dates are wider than their bars: the first and the last keep to the chart's edges
+.fit-bars.is-weeks li:first-child .fit-bar-label {
+    justify-self: start;
+}
+
+.fit-bars.is-weeks li:last-child .fit-bar-label {
+    justify-self: end;
+}
+
 .fit-bar-label {
-    min-height: 1.2em;
+    min-height: 1.4em;
     color: var(--lp-fg-muted);
     font-size: .5625rem;
     font-weight: 600;

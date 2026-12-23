@@ -16,7 +16,7 @@
         case FilmAppBar bar:
             <span class="ah-appbar @Late(part)" style="@Times(part, bar.Tap)">
                 <i class="ah-appbar-menu"></i>
-                <b>@bar.Title</b>
+                <b><bdi dir="@LatinDir(bar.Title)">@bar.Title</bdi></b>
                 @if (bar.Person is { } person)
                 {
                     <span class="ah-appbar-me">
@@ -39,7 +39,7 @@
                 {
                     <small>@field.Label</small>
                 }
-                <span class="ah-field-value">@field.Value</span>
+                <span class="ah-field-value" dir="@LatinDir(field.Value)">@field.Value</span>
             </span>
             break;
         case FilmButton button:
@@ -138,7 +138,7 @@
             </span>
             break;
         case FilmStat stat:
-            <span class="ah-stat @Late(part)" style="@Times(part)"><b>@stat.Number</b><small>@stat.Label</small></span>
+            <span class="ah-stat @Late(part)" style="@Times(part)"><b><bdi dir="@LatinDir(stat.Number)">@stat.Number</bdi></b><small>@stat.Label</small></span>
             break;
         case FilmScore score:
             <span class="ah-ring @RingOf(score.Value) @Late(part)" style="--v:@score.Value;@Times(part)">
@@ -293,7 +293,7 @@
                         {
                             <b class="ah-frame-caption">@frame.Caption</b>
                         }
-                        <span class="ah-frame-screen" dir="@(frame.Rtl ? "rtl" : null)">
+                        <span class="ah-frame-screen" dir="@(frame.Rtl switch { true => "rtl", false => "ltr", _ => null })">
                             <i class="is-bar"></i><i class="is-head"></i><i></i><i class="is-short"></i><i class="is-added"></i><i class="is-button"></i>
                         </span>
                         <small>@frame.Label</small>

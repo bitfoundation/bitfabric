@@ -78,7 +78,7 @@
     padding: 30px 28px;
     border-radius: 2px;
     background-color: var(--acc-paper);
-    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--acc-card-rule) 31px 32px);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, color-mix(in oklab, var(--acc-paper-ink) 8%, transparent) 31px 32px);
     background-position: 0 22px;
     color: var(--acc-paper-ink);
     box-shadow: 0 30px 60px -40px rgb(20 26 36 / .5);

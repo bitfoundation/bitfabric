@@ -34,6 +34,11 @@
     display: flex;
     font-size: 14px;
     align-items: baseline;
+
+    b {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
 }
 
 .flow-canvas {

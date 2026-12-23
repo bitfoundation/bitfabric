@@ -380,7 +380,7 @@
     <value>هكذا حصل bitfabric.co على مظهره</value>
   </data>
   <data name="Port my old shop in ./legacy into this project, same features" xml:space="preserve">
-    <value>انقل متجري القديم الموجود في ./legacy إلى هذا المشروع، بالميزات نفسها</value>
+    <value>انقل متجري القديم الموجود في ‎./legacy إلى هذا المشروع، بالميزات نفسها</value>
   </data>
   <data name="I suggest a shop app for customers and an admin app for staff" xml:space="preserve">
     <value>أقترح تطبيق متجر للعملاء وتطبيق إدارة للموظفين</value>
@@ -482,7 +482,7 @@
     <value>فحصت كل حالة، وقست التباين</value>
   </data>
   <data name="read ./legacy: 18 screens, 9 tables, 4 reports" xml:space="preserve">
-    <value>قرأت ./legacy: 18 شاشة، 9 جداول، 4 تقارير</value>
+    <value>قرأت ‎./legacy: 18 شاشة، 9 جداول، 4 تقارير</value>
   </data>
   <data name="Products works like the old one, shown side by side" xml:space="preserve">
     <value>«المنتجات» تعمل مثل القديمة، معروضة جنبًا إلى جنب</value>

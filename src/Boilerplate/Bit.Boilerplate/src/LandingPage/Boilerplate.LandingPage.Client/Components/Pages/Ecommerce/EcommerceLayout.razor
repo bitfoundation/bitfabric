@@ -16,6 +16,7 @@
 
     <main id="main">
         @Body
+        <a class="ecommerce-sticky-cta" href="@($"{EcommerceSite.Path.TrimStart('/')}/download?utm_source=landing&utm_medium=sticky")">@E[nameof(EcommerceStrings.StickyCta)]</a>
     </main>
 
     <LandingFooter Site="EcommerceSite.Info" Tagline="@E[nameof(EcommerceStrings.FooterTagline)]">
@@ -33,8 +34,6 @@
             </div>
         </Columns>
     </LandingFooter>
-
-    <a class="ecommerce-sticky-cta" href="@($"{EcommerceSite.Path.TrimStart('/')}/download?utm_source=landing&utm_medium=sticky")">@E[nameof(EcommerceStrings.StickyCta)]</a>
 
     <LandingChat Site="EcommerceSite.Info"
                  Variant="LandingChatVariant.Bubble"

@@ -37,7 +37,7 @@
                     <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" IconName="@BitIconName.Download" Href="https://dotnet.microsoft.com/download" Target="_blank">@Localizer[nameof(LandingStrings.NewProjectGetDeveloperTools)]</BitButton>
                 </div>
                 <div class="np-line-box">
-                    <code class="np-line-text">@Tokens(ManualLines)</code>
+                    <code class="np-line-text" dir="ltr">@Tokens(ManualLines)</code>
                     <BitButton Size="BitSize.Small" IconName="@(copiedText == ManualLines ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(ManualLines))" Class="np-line-copy">
                         @(copiedText == ManualLines ? Localizer[nameof(LandingStrings.NewProjectCopied)] : Localizer[nameof(LandingStrings.NewProjectCopy)])
                     </BitButton>
@@ -46,7 +46,7 @@
             else
             {
                 <div class="np-line-box">
-                    <code class="np-line-text">@Tokens(InstallLine)</code>
+                    <code class="np-line-text" dir="ltr">@Tokens(InstallLine)</code>
                     <BitButton Size="BitSize.Small" IconName="@(copiedText == InstallLine ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(InstallLine))" Class="np-line-copy">
                         @(copiedText == InstallLine ? Localizer[nameof(LandingStrings.NewProjectCopied)] : Localizer[nameof(LandingStrings.NewProjectCopy)])
                     </BitButton>
@@ -80,7 +80,7 @@
                         <li>@Localizer[nameof(LandingStrings.NewProjectSafeSigned)]</li>
                         <li>
                             @Localizer[nameof(LandingStrings.NewProjectSafeVerify), "⁨bit about⁩"]
-                            <code class="np-safe-command" dir="ltr">gh attestation verify &lt;bit.dll&gt; --repo bitfoundation/bitfabric</code>
+                            <code class="np-safe-command" dir="ltr">gh attestation verify &lt;bit.dll&gt; <span class="np-safe-option">--repo</span> bitfoundation/bitfabric</code>
                         </li>
                     </ul>
                 }

@@ -616,4 +616,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>niet geslaagd</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>Interactieve grafiek. Gebruik de pijltjestoetsen links en rechts om door een reeks te gaan, omhoog en omlaag om van reeks te wisselen, Home en End voor de eerste en laatste waarde, en Escape om de grafiek te verlaten.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>grafiek</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>Legenda van de grafiek</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>Reeks</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>reeks {0} van {1}</value>
+  </data>
 </root>

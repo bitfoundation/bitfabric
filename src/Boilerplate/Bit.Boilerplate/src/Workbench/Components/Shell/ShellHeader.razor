@@ -7,7 +7,7 @@
 <header class="shell-header @Class">
     @if (HasSidePanel)
     {
-        <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" Class="side-toggle"
+        <BitButton IconOnly Variant="BitVariant.Text" Class="side-toggle"
                    IconName="@SideToggleIcon"
                    Title="@Localizer[WorkbenchSections.TextKeyOf(Section)]"
                    AriaLabel="@Localizer[WorkbenchSections.TextKeyOf(Section)]"
@@ -36,13 +36,13 @@
 
     @Actions
 
-    <ShareButton Size="BitSize.Small" />
+    <ShareButton />
 
-    <LanguageMenu Size="BitSize.Small" />
+    <LanguageMenu />
 
-    <SoundToggle Size="BitSize.Small" />
+    <SoundToggle />
 
-    <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small"
+    <BitButton IconOnly Variant="BitVariant.Text"
                IconName="@BitIconName.Contrast"
                Title="@Localizer[nameof(WorkbenchStrings.ToggleWorkbenchTheme)]"
                AriaLabel="@Localizer[nameof(WorkbenchStrings.ToggleWorkbenchTheme)]"

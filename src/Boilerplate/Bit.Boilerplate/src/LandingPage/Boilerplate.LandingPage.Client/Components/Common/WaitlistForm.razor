@@ -5,11 +5,13 @@
     {
         <div class="lp-waitlist-fields">
             <BitTextField @bind-Value="email"
+                          Immediate
                           Type="BitInputType.Email"
                           Label="@Localizer[nameof(LandingStrings.WaitlistEmailLabel)]"
                           Placeholder="you@example.com"
                           AutoComplete="email"
                           Required
+                          Invalid="isEmailInvalid"
                           Disabled="isSubmitting"
                           OnEnter="Submit"
                           Class="lp-waitlist-email" />
@@ -19,7 +21,8 @@
                               Label="@Localizer[nameof(LandingStrings.WaitlistNameLabel)]"
                               AutoComplete="given-name"
                               MaxLength="100"
-                              Disabled="isSubmitting" />
+                              Disabled="isSubmitting"
+                              Class="lp-waitlist-name" />
             }
             <BitButton Class="lp-waitlist-submit" OnClick="Submit" Loading="isSubmitting" LoadingLabel="@Localizer[nameof(LandingStrings.WaitlistSubmitting)]">
                 @(SubmitText ?? Localizer[nameof(LandingStrings.WaitlistSubmit)])

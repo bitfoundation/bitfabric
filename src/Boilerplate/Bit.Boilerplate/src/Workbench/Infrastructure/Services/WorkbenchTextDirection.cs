@@ -13,6 +13,12 @@ public static class WorkbenchTextDirection
     public const string RightToLeft = "rtl";
     public const string LeftToRight = "ltr";
 
+    /// <summary>The direction of the Workbench's own words, whichever way the task or the board around them reads.</summary>
+    public static string OfWorkbench => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? RightToLeft : LeftToRight;
+
+    /// <summary>A name or a size kept in its own direction in a right-to-left sentence, where 1536×864 would read 864×1536 and 11" end up "11.</summary>
+    public static string Isolate(string text) => OfWorkbench is RightToLeft ? $"\u2068{text}\u2069" : text;
+
     /// <summary>The direction of the task as a whole: its language's, or else that of the words of its title, summary and steps.</summary>
     public static string Of(WorkbenchProgressTask task)
     {

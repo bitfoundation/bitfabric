@@ -222,6 +222,12 @@
     <data name="AppChromeHint" xml:space="preserve">
         <value>ऐप का नेविगेशन पैनल, हेडर, खाता मेनू और बॉटम बार।</value>
     </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>सहमति बैनर</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>ऐप का गोपनीयता प्रश्न, जैसे पहली बार आने पर।</value>
+    </data>
     <data name="SignInState" xml:space="preserve">
         <value>साइन इन</value>
     </data>

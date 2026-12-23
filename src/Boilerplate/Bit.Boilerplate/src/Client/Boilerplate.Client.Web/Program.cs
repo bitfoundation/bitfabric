@@ -11,6 +11,9 @@ public static partial class Program
 {
     public static async Task Main(string[] args)
     {
+        // Before any HttpClient is made: an external api's request then goes out without the trace context (See TraceContextPropagator).
+        System.Diagnostics.DistributedContextPropagator.Current = new TraceContextPropagator(System.Diagnostics.DistributedContextPropagator.Current);
+
         var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
         var js = (IJSInProcessRuntime)builder.Services.BuildServiceProvider().GetRequiredService<IJSRuntime>();

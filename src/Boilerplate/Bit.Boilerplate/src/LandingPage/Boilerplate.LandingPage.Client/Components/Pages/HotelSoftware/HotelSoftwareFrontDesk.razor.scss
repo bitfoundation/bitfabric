@@ -278,7 +278,9 @@
     margin-top: 4px;
     margin-inline-start: -6px;
     --bit-Button-min-height: 24px;
+    --bit-Button-min-width: 0;
     --bit-Button-padding: 0 6px;
+    --bit-Button-gap: 4px;
     --bit-Button-font-size: .6875rem;
     --bit-Button-icon-size: .75rem;
     --bit-Button-color: var(--hs-dirty-fg);

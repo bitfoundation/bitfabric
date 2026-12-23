@@ -3,6 +3,7 @@
 @{
     var scene = Current;
     var device = scene.Device.ToString().ToLowerInvariant();
+    var dir = (scene.Rtl ?? CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft) ? "rtl" : "ltr";
 }
 
 <CascadingValue Value="Logo" Name="@nameof(Logo)" IsFixed="true">
@@ -15,13 +16,13 @@
 
     <div class="ah-stage-frame">
     @* A drawing: the caption says what it shows. @key restarts each scene's animations, and the face's when the person changes *@
-    <div class="ah-stage @(IsTall ? "is-tall" : null) @(HasTablet ? "has-tablet" : null)" aria-hidden="true">
+    <div class="ah-stage @(HasTablet ? "has-tablet" : null)" style="@StageHeight" aria-hidden="true">
         @if (scene.Person is { } person)
         {
             <span class="ah-person" @key="person"><span class="ah-person-face"><AppHomeFace Person="person" /></span><b>@person</b></span>
         }
 
-        <div class="ah-device is-@device @(scene.Restyled ? "is-restyled" : null)" dir="@(scene.Rtl ? "rtl" : "ltr")" @key="index">
+        <div class="ah-device is-@device @(scene.Restyled ? "is-restyled" : null)" dir="@(scene.Device is AppHomeDevice.Editor ? "ltr" : dir)" @key="index">
             @switch (scene.Device)
             {
                 case AppHomeDevice.Phone:
@@ -33,7 +34,7 @@
                         }
                         @if (scene.Url is not null)
                         {
-                            <span class="ah-phone-url">@scene.Url</span>
+                            <span class="ah-phone-url app-latin-digits">@scene.Url</span>
                         }
                         <div class="ah-screen"><AppHomeFilmParts Parts="Flow" /></div>
                         <AppHomeFilmParts Parts="Overlays" />
@@ -45,7 +46,7 @@
                         <i></i><i></i><i></i>
                         @if (scene.Url is not null)
                         {
-                            <span class="ah-url">@scene.Url</span>
+                            <span class="ah-url app-latin-digits">@scene.Url</span>
                         }
                     </div>
                     <div class="ah-display">
@@ -74,8 +75,8 @@
                             <i style="--w:30%;--x:1"></i><i class="is-key" style="--w:55%"></i><i class="is-text" style="--w:66%;--x:1"></i><i style="--w:44%;--x:2"></i>
                         </span>
                         <div class="ah-editor-chat">
-                            <span class="ah-editor-chat-title">@Localizer[nameof(LandingStrings.AppHomeChat)]</span>
-                            <div class="ah-screen"><AppHomeFilmParts Parts="Flow" /></div>
+                            <span class="ah-editor-chat-title" dir="@dir">@Localizer[nameof(LandingStrings.AppHomeChat)]</span>
+                            <div class="ah-screen" dir="@dir"><AppHomeFilmParts Parts="Flow" /></div>
                         </div>
                         <AppHomeFilmParts Parts="Overlays" />
                     </div>
@@ -117,7 +118,14 @@
     }
     </div>
 
-    <figcaption class="ah-film-caption" aria-live="polite">@scene.Caption</figcaption>
+    @* Every scene's caption lies under the shown one, unseen, so the longest keeps the player under it in its place *@
+    <figcaption class="ah-film-caption">
+        <span aria-live="polite">@scene.Caption</span>
+        @foreach (var other in Scenes)
+        {
+            <span class="is-unseen" aria-hidden="true">@other.Caption</span>
+        }
+    </figcaption>
 
     <div class="ah-player">
         <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@(isPaused ? BitIconName.Play : BitIconName.Pause)"

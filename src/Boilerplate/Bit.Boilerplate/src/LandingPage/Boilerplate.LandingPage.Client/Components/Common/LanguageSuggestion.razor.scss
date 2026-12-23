@@ -11,7 +11,7 @@
     border: 1px solid var(--lp-line);
     border-radius: 999px;
     background: var(--lp-surface);
-    box-shadow: 0 10px 30px -16px color-mix(in oklab, var(--lp-fg) 45%, transparent);
+    box-shadow: 0 10px 30px -16px color-mix(in oklab, var(--lp-shade) 45%, transparent);
     font-size: .875rem;
 
     &[dir="rtl"] {

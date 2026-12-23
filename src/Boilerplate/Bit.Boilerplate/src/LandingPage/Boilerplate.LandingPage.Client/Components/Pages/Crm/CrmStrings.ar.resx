@@ -520,7 +520,7 @@
         <value>Priya Raman</value>
     </data>
     <data name="Review1Role" xml:space="preserve">
-        <value>مديرة المبيعات، Tessera Labs، 14 مندوب مبيعات</value>
+        <value>مديرة المبيعات، Tessera Labs،&#x200F; 14 مندوب مبيعات</value>
     </data>
     <data name="Review2Quote" xml:space="preserve">
         <value>استغرق استيراد جدولنا المكوّن من 6,000 صف عشرين دقيقة، ووجد 340 جهة اتصال مكررة كنا نتصل بها مرتين.</value>
@@ -1315,7 +1315,7 @@
         <value>عن Brightlane</value>
     </data>
     <data name="AboutDescription" xml:space="preserve">
-        <value>تصنع Brightlane نظام CRM لفرق المبيعات الأكبر من جدول بيانات والأصغر من مشروع CRM. 46 شخصًا في دبلن ولشبونة.</value>
+        <value>تصنع Brightlane نظام CRM لفرق المبيعات الأكبر من جدول بيانات والأصغر من مشروع CRM.&#x200F; 46 شخصًا في دبلن ولشبونة.</value>
     </data>
     <data name="AboutLede" xml:space="preserve">
         <value>نصنع نظام CRM لفرق المبيعات الأكبر من أن يكفيها جدول بيانات والأصغر من أن تحتاج إلى مشروع CRM. نحن 46 شخصًا، في دبلن ولشبونة، نعمل لـ 1,400 فريق من هذه الفرق.</value>
@@ -1411,7 +1411,7 @@
         <value>مكتب لشبونة</value>
     </data>
     <data name="CompanyLisbonAddress" xml:space="preserve">
-        <value>Rua da Prata 80، 1100-420 Lisbon، البرتغال</value>
+        <value>Rua da Prata 80،&#x200F; 1100-420 Lisbon، البرتغال</value>
     </data>
     <data name="NotFoundTitle" xml:space="preserve">
         <value>سقطت هذه الصفقة من مسار المبيعات</value>

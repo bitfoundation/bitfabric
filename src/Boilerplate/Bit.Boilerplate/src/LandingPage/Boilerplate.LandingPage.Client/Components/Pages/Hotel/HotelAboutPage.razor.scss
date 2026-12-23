@@ -103,6 +103,7 @@
 
     li {
         display: grid;
+        align-content: start;
         gap: 4px;
 
         span:last-child {

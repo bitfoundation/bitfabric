@@ -362,6 +362,7 @@
 // --- Check what you run ---
 
 .cli-links {
+    --bit-Link-icon-gap: .375rem;
     display: flex;
     flex-wrap: wrap;
     gap: .25rem 1rem;
@@ -384,6 +385,5 @@
     font-family: $bit-typography-font-family-mono;
     font-size: $bit-typography-fs-xs;
     text-align: left;
-    // Between words first, so an option such as --repo stays whole
     overflow-wrap: break-word;
 }

@@ -115,7 +115,19 @@ public partial class AppBitParams
                 MinSizeErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.FileUploadMinSizeErrorMessage)],
                 NotAllowedExtensionErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.FileUploadNotAllowedExtensionErrorMessage)]
             }),
-            new BitDeferredParams(BitChartParams.ParamName, () => new BitChartParams { LoadingLabel = bitBlazorUILocalizer[nameof(AppStrings.DataGridLoadingText)] }),
+            new BitDeferredParams(BitChartParams.ParamName, () => new BitChartParams
+            {
+                LoadingLabel = bitBlazorUILocalizer[nameof(AppStrings.DataGridLoadingText)],
+                NavigationHint = bitBlazorUILocalizer[nameof(AppStrings.ChartNavigationHint)],
+                Strings = new()
+                {
+                    LegendAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.ChartLegendAriaLabel)],
+                    PositionFormat = bitBlazorUILocalizer[nameof(AppStrings.ChartPositionFormat)],
+                    RoleDescription = bitBlazorUILocalizer[nameof(AppStrings.ChartRoleDescription)],
+                    Series = bitBlazorUILocalizer[nameof(AppStrings.ChartSeries)],
+                    SeriesPositionFormat = bitBlazorUILocalizer[nameof(AppStrings.ChartSeriesPositionFormat)]
+                }
+            }),
             // Its technical labels, like HEX, RGB, R, G and B, read the same in every language
             new BitDeferredParams(BitColorPickerParams.ParamName, () => new BitColorPickerParams
             {

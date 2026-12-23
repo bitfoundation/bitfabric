@@ -35,7 +35,6 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: .2rem;
     min-width: 0;
 }
 
@@ -47,6 +46,7 @@
 // A long address wraps anywhere rather than widening the page
 ::deep .cmp-source-url {
     max-width: 100%;
+    padding-block: .3rem;
     font-size: $bit-typography-fs-xs;
     overflow-wrap: anywhere;
 }

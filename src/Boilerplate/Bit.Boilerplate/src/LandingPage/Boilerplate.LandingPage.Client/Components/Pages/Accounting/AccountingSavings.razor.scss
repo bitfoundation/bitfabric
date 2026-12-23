@@ -25,7 +25,7 @@
     gap: 28px;
     padding: clamp(22px, 3vw, 36px);
     --bit-Slider-color: var(--lp-accent);
-    --bit-Slider-rail-color: var(--lp-bg-alt);
+    --bit-Slider-rail-color: color-mix(in oklab, var(--lp-fg) 18%, transparent);
     --bit-Slider-font-size: .9375rem;
     --bit-Slider-value-color: var(--lp-fg);
     --bit-Slider-thumb-size: 20px;
@@ -76,6 +76,7 @@
     }
 
     .is-money dd {
+        padding-bottom: 10px;
         color: var(--lp-accent);
         text-decoration: underline double;
         text-decoration-thickness: 2px;

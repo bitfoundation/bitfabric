@@ -104,6 +104,7 @@
 
     div {
         display: grid;
+        align-content: start;
         gap: 2px;
         padding-block: 10px;
         border-top: 1px solid var(--lp-line);
@@ -220,9 +221,9 @@
     --bit-Carousel-height: clamp(280px, 50vw, 600px);
     --bit-Carousel-button-width: 64px;
     --bit-Carousel-button-background: transparent;
-    --bit-Carousel-button-hover-background: color-mix(in oklab, var(--hotel-ink) 12%, transparent);
-    --bit-Carousel-button-color: var(--hotel-ink);
-    --bit-Carousel-button-hover-color: var(--hotel-ink);
+    --bit-Carousel-button-hover-background: color-mix(in oklab, var(--lp-fg) 12%, transparent);
+    --bit-Carousel-button-color: var(--lp-fg);
+    --bit-Carousel-button-hover-color: var(--lp-fg);
     --bit-Carousel-dot-current-color: var(--lp-accent);
 }
 
@@ -233,7 +234,7 @@
 
 .hotel-slide {
     position: relative;
-    height: clamp(280px, 50vw, 600px);
+    height: 100%;
     margin: 0;
     overflow: hidden;
     border-radius: var(--lp-radius);

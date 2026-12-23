@@ -5,6 +5,18 @@
     color: var(--lp-fg);
 }
 
+// The near-black body can't be told from a dark screen
+:root[bit-theme="dark"] .lp-device {
+    --lp-device-body: #2C2D31;
+}
+
+// The app on the screen keeps Bit.BlazorUI's own control sizes, which are smaller than the page's
+.lp-device-screen {
+    --bit-siz-ctrl-sm: 26px;
+    --bit-siz-ctrl-md: 32px;
+    --bit-siz-ctrl-lg: 40px;
+}
+
 .lp-device-phone {
     width: var(--lp-device-width, 300px);
     max-width: 100%;
@@ -12,7 +24,7 @@
     padding: 10px;
     border-radius: 46px;
     background: var(--lp-device-body, #111214);
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--lp-fg) 18%, transparent), 0 40px 80px -40px color-mix(in oklab, var(--lp-fg) 55%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--lp-fg) 18%, transparent), 0 40px 80px -40px color-mix(in oklab, var(--lp-shade) 55%, transparent);
 
     .lp-device-screen {
         height: 100%;
@@ -37,7 +49,7 @@
 .lp-device-browser {
     width: 100%;
     border-radius: 14px;
-    box-shadow: 0 0 0 1px var(--lp-line), 0 40px 80px -48px color-mix(in oklab, var(--lp-fg) 50%, transparent);
+    box-shadow: 0 0 0 1px var(--lp-line), 0 40px 80px -48px color-mix(in oklab, var(--lp-shade) 50%, transparent);
 
     .lp-device-screen {
         overflow: hidden;

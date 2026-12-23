@@ -634,4 +634,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>underkänd</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>Interaktivt diagram. Använd vänster- och högerpilen för att gå genom en serie, upp- och nedpilen för att byta serie, Home och End för det första och sista värdet och Escape för att lämna diagrammet.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>diagram</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>Diagramförklaring</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>Serie</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} av {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>serie {0} av {1}</value>
+  </data>
 </root>

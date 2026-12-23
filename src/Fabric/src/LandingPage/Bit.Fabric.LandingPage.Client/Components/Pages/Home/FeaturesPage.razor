@@ -284,7 +284,8 @@ else
                         </div>
                     }
                     <div class="ah-score">
-                        <span class="ah-score-badge">3/3</span>
+                        <BitProgress Circular Meter Value="3" Max="3" Color="BitColor.Success" Thickness="6" Diameter="84"
+                                     ShowPercentNumber PercentNumberFormat="3/3" AriaLabel="@($"{Localizer[nameof(LandingStrings.AppHomeAgenticBrowsing)]} 3/3")" />
                         <span>@Localizer[nameof(LandingStrings.AppHomeAgenticBrowsing)]</span>
                     </div>
                 </div>

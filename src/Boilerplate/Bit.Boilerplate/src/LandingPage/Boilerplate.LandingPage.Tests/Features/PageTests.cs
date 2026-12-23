@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using System.Reflection;
 using System.Xml.Linq;
+using Bit.Bonboarding;
 using Microsoft.AspNetCore.Components;
 using Boilerplate.LandingPage.Client.Infrastructure.Services;
 using Microsoft.Extensions.Logging;
@@ -164,6 +165,14 @@ public class PageTests
         var html = await client.GetStringAsync(LandingRoutes.Home);
 
         Assert.DoesNotContain("Bonboarding", html);
+    }
+
+    [TestMethod]
+    public void TheTour_Should_StartOnTheServerToo()
+    {
+        using var scope = server.Services.CreateScope();
+
+        Assert.IsNotNull(scope.ServiceProvider.GetBonboardingService());
     }
 
     [TestMethod]

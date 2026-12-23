@@ -53,7 +53,14 @@ public static class ExtensionLanguage
     /// </summary>
     public static void Apply(string code)
     {
-        var culture = CultureInfo.GetCultureInfo(code is "zh" ? "zh-Hans" : code);
+        var culture = new CultureInfo(code is "zh" ? "zh-Hans" : code, useUserOverride: false);
+
+        // .NET writes a long Persian date from its year to its weekday.
+        if (code is "fa")
+        {
+            culture.DateTimeFormat.LongDatePattern = "dddd d MMMM yyyy";
+        }
+
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
     }

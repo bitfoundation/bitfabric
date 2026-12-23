@@ -1,3 +1,4 @@
+@import '../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_media-queries.scss';
 @import '../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
 
 .ask {
@@ -10,12 +11,17 @@
     background-color: $bit-color-background-primary;
     // A placeholder, or the suggestion shown in its place, reads as gray hint text, apart from what the user typed.
     --bit-TextField-placeholder-color: #{$bit-color-foreground-tertiary};
+    --bit-ChoiceGroup-item-color: #{$bit-color-foreground-primary};
 }
 
 // The mark beside the option the agent recommends.
 .ask ::deep .ask-recommended {
     vertical-align: middle;
-    margin-inline-start: 0.5rem;
+}
+
+// The room before the mark, which a mark that wraps to a line of its own leaves behind.
+.ask-option {
+    margin-inline-end: 0.25rem;
 }
 
 .ask-head {
@@ -74,6 +80,10 @@
 // The suggestion's button sits at the far end of the answer's buttons.
 .ask-actions ::deep .ask-suggestion {
     margin-inline-start: auto;
+
+    @include lt-sm {
+        min-height: 2.5rem;
+    }
 }
 
 .ask-suggestion kbd {
@@ -88,6 +98,7 @@
 
 .ask-where {
     margin: 0;
+    align-self: flex-start;
     font-size: 14px;
     line-height: 1.5;
     color: $bit-color-foreground-secondary;

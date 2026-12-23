@@ -6,7 +6,10 @@
 </HeadContent>
 
 <section class="lp-container lp-not-found @Class">
-    <div class="lp-not-found-art" aria-hidden="true">@Art</div>
+    @if (Art is not null)
+    {
+        <div class="lp-not-found-art" aria-hidden="true">@Art</div>
+    }
     <div class="lp-not-found-text">
         <p class="lp-eyebrow">404</p>
         <h1>@(Title ?? Localizer[nameof(LandingStrings.NotFoundTitle)])</h1>

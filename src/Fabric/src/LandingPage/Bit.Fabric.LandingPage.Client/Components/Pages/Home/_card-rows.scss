@@ -1,0 +1,7 @@
+// A row that fits every card but the last would leave that one alone under it: $count cards go $columns to a row there instead.
+// The 999 turns the room that is missing for all of them into a width no card can have, and the room left over into none
+@mixin no-lone-card($count, $columns, $min, $gap: 1rem) {
+    &:has(> :nth-child(#{$count}):last-child) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, max(#{$min}, min(calc((100% - #{$columns - 1} * #{$gap}) / #{$columns} - 1px), calc((#{$count} * #{$min} + #{$count - 1} * #{$gap} - 100%) * 999)))), 1fr));
+    }
+}

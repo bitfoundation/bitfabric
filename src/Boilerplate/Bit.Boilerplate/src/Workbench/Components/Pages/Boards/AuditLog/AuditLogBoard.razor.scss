@@ -13,6 +13,7 @@ code {
     gap: 0.5rem;
     display: grid;
     list-style: none;
+    grid-auto-rows: 1fr;
     grid-template-columns: repeat(6, minmax(0, 1fr));
 
     @include lt-md {
@@ -26,7 +27,7 @@ code {
 
 .row-part {
     gap: 0.25rem;
-    height: 6.5rem;
+    min-height: 6.5rem;
     display: flex;
     padding: 0.75rem;
     flex-direction: column;
@@ -42,6 +43,7 @@ code {
 
 .part-value {
     font-weight: 600;
+    text-align: end;
     overflow-wrap: anywhere;
     font-family: var(--app-preset-font-family);
 }

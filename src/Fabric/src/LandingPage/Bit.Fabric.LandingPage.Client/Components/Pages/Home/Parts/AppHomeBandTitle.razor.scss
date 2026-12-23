@@ -13,6 +13,8 @@
 .ahb-link ::deep .ahb-icon {
     opacity: .4;
     font-size: .75em;
+    // Takes no room of the line, so a title that just fits doesn't leave its icon alone on the next one
+    margin-inline-end: -1em;
     transition: opacity $bit-motion-duration $bit-motion-easing;
 }
 

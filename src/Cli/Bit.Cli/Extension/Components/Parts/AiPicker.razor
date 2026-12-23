@@ -7,7 +7,7 @@
             <img src="@current.Icon" alt="" class="icon" />
             <div class="text">
                 <span class="name">@current.Name</span>
-                <span class="meta">@L["Your AI"]</span>
+                <span id="ai-title" class="meta">@L["Your AI"]</span>
             </div>
             <BitButton Variant="BitVariant.Text" OnClick="() => Actions.OpenChatAsync(current)">@L["Open"]</BitButton>
             <BitButton Variant="BitVariant.Text" OnClick="() => isChanging = true">@L["Change"]</BitButton>

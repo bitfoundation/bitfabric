@@ -14,17 +14,17 @@
 
 <CascadingValue Value="BitDir.Ltr">
     <BitParams Parameters="linkParams">
-        <article>
+        <article lang="en" class="app-latin-digits">
             <BitStack>
                 <BitCard FullSize>
 
                     @* The company is FabricSite's. State the log retention left open below, keep "Who else receives
                        your data" in step with what is switched on, and the date above with every change. *@
 
-                    <BitText Typography="BitTypography.H3">Privacy Notice and Terms of Use</BitText>
+                    <BitText Typography="BitTypography.H3" Element="h2">Privacy Notice and Terms of Use</BitText>
                     <BitText Typography="BitTypography.Body2">Last updated: 12 December 2026</BitText>
 
-                    <BitText Typography="BitTypography.H5">Who is responsible for your data</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Who is responsible for your data</BitText>
                     <BitText Typography="BitTypography.Body1">
                         The controller of the personal data described here is @FabricSite.LegalName, @FabricSite.Address,
                         registered with the Dutch Chamber of Commerce (KvK) under number @FabricSite.KvkNumber, VAT number
@@ -35,7 +35,7 @@
                         it. You also have the right to lodge a complaint with your data protection supervisory authority.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">What we hold, why, and for how long</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">What we hold, why, and for how long</BitText>
                     <ul>
                         <li>
                             <BitText Typography="BitTypography.Body1">
@@ -177,7 +177,7 @@
                         or similarly significant effects on you.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">Who else receives your data</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Who else receives your data</BitText>
                     <BitText Typography="BitTypography.Body1">
                         Running this service means other companies process parts of your data on our behalf. Each of them is
                         bound by a contract that limits what they may do with it. Some are based outside the EEA, in which
@@ -194,7 +194,7 @@
                         <li><BitText Typography="BitTypography.Body1"><b>Azure Application Insights (Microsoft)</b> - stores the technical logs described above, with the IP address of a request that failed, and how long pages and requests take, and bit CLI's error reports. Only if you agree to usage analytics, it also receives telemetry about how the app is used.</BitText></li>
                     </ul>
 
-                    <BitText Typography="BitTypography.H5">Cookies and what we store on your device</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Cookies and what we store on your device</BitText>
                     <BitText Typography="BitTypography.Body1">
                         Some of what we store on your device is required for the app to work at all, and needs no
                         permission. Everything else waits until you agree to it.
@@ -212,7 +212,7 @@
                         was in place.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">Your rights</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Your rights</BitText>
                     <ul>
                         <li>
                             <BitText Typography="BitTypography.Body1">
@@ -245,14 +245,14 @@
                         we may need to establish that it really is your account before we act on it.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">Changes to this notice</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Changes to this notice</BitText>
                     <BitText Typography="BitTypography.Body1">
                         When this notice changes we update the date at the top. If a change matters to you - a new recipient
                         of your data, a new purpose, a longer retention - we tell you before it takes effect rather than
                         leaving you to notice.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H3">End-User License Agreement</BitText>
+                    <BitText Typography="BitTypography.H3" Element="h2">End-User License Agreement</BitText>
                     <BitText Typography="BitTypography.Body1">
                         This agreement is between you (the "user") and @FabricSite.LegalName, @FabricSite.Address,
                         phone <BitLink Href="tel:+31684207362">+31684207362</BitLink>, for the use of bit Fabric's
@@ -264,7 +264,7 @@
                        LICENSE.md, not this agreement. Say only what LICENSE.md grants. Its Grant of Future License is said
                        once, quietly, in the home page's questions (bitfabric-internal/specs/product.md, Decisions,
                        2026-11-29). *@
-                    <BitText Typography="BitTypography.H5">Your project's code</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Your project's code</BitText>
                     <BitText Typography="BitTypography.Body1">
                         This agreement doesn't cover your project. The code you and your AI write is yours, and this
                         agreement gives us no right to it. The code that comes into your project from bit Fabric, when you
@@ -283,19 +283,19 @@
                         functionality no longer limits it.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">License grant</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">License grant</BitText>
                     <BitText Typography="BitTypography.Body1">
                         You are granted a non-exclusive, non-transferable licence to use the Software for the term of this
                         agreement.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">Ownership</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Ownership</BitText>
                     <BitText Typography="BitTypography.Body1">
                         @FabricSite.LegalName retains all rights, title and interest in the Software, including all intellectual
                         property rights in it.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">Restrictions</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Restrictions</BitText>
                     <BitText Typography="BitTypography.Body1">
                         Except where LICENSE.md allows it for the source code it covers, you may not: (a) copy the
                         Software, except as necessary to use it as intended; (b) distribute, rent, loan, lease, sell,
@@ -304,27 +304,27 @@
                         derivative works from it; or (d) remove any proprietary notices or labels.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">No warranty</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">No warranty</BitText>
                     <BitText Typography="BitTypography.Body1">
                         The Software is provided "AS IS", without warranty of any kind, express or implied, including the
                         warranties of merchantability, fitness for a particular purpose and non-infringement. We do not
                         warrant that the Software will be error-free or that its use will be uninterrupted.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">Limitation of liability</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Limitation of liability</BitText>
                     <BitText Typography="BitTypography.Body1">
                         We are not liable for any damages arising out of the use of, or inability to use, the Software,
                         including direct, indirect, incidental, special or consequential damages, even if we were advised of
                         the possibility of them. Nothing here limits liability that cannot be limited by law.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">Termination</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Termination</BitText>
                     <BitText Typography="BitTypography.Body1">
                         This agreement remains in effect until terminated. Upon termination you must stop using the Software
                         and destroy any copies in your possession. Your rights over your personal data survive termination.
                     </BitText>
 
-                    <BitText Typography="BitTypography.H5">Contact</BitText>
+                    <BitText Typography="BitTypography.H5" Element="h3">Contact</BitText>
                     <BitText Typography="BitTypography.Body1">
                         Questions about this notice, this agreement, or your data:
                         <BitLink Href="@($"mailto:{FabricSite.Email}")">@FabricSite.Email</BitLink>,

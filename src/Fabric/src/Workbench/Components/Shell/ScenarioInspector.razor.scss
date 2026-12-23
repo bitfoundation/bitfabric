@@ -1,6 +1,14 @@
 @import '../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import '../../../Client/Bit.Fabric.Client.Core/Styles/abstracts/_media-queries.scss';
 
 .inspector {
+    --bit-Toggle-text-font-size: #{$bit-typography-fs-sm};
+    --bit-Dropdown-label-color: #{$bit-color-foreground-secondary};
+    --bit-Dropdown-label-font-size: #{$bit-typography-fs-xs};
+    --bit-TextField-label-color: #{$bit-color-foreground-secondary};
+    --bit-TextField-label-font-size: #{$bit-typography-fs-xs};
+    --bit-NumberField-label-color: #{$bit-color-foreground-secondary};
+    --bit-NumberField-label-font-size: #{$bit-typography-fs-xs};
     display: flex;
     flex-direction: column;
 }
@@ -49,7 +57,12 @@ section {
     // The segments are BitButtons; this lets them shrink to equal columns.
     ::deep .segment {
         min-width: 0;
+        text-align: center;
         padding-inline: 0.25rem;
+
+        @include lt-sm {
+            min-height: 2.25rem;
+        }
     }
 
     &.many {

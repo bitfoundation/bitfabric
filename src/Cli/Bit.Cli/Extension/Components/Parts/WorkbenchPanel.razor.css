@@ -85,8 +85,13 @@ h3 {
 
 .open {
     display: inline-flex;
-    margin-inline-start: auto;
-    padding: 0.125rem;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-block: -0.375rem;
+    margin-inline: auto -0.375rem;
+    padding: 0;
     background: none;
     border: 0;
     border-radius: 4px;
@@ -138,7 +143,6 @@ h4 {
     --bit-Icon-color: var(--x-accent-text);
 }
 
-
 .row-title {
     flex: 1;
     min-width: 0;
@@ -147,19 +151,25 @@ h4 {
     white-space: nowrap;
 }
 
+.rows:dir(rtl) .row-title {
+    text-align: right;
+}
+
 .row-meta {
     color: var(--bit-clr-fg-sec);
     font-size: 0.9em;
     white-space: nowrap;
 }
 
+.row.faded,
+.row.faded .row-meta {
+    color: color-mix(in srgb, var(--x-fg) 75%, var(--x-bg));
+}
+
 .row.faded {
-    color: var(--bit-clr-fg-sec);
     --bit-Icon-color: var(--bit-clr-fg-sec);
 }
 
-.row.faded .row-title,
-.row.faded .row-meta,
 .row.faded ::deep .icon {
     opacity: 0.6;
 }
@@ -183,7 +193,7 @@ h4 {
 }
 
 .more {
-    padding: 0.125rem 0.375rem;
+    padding: 0.3125rem 0.375rem;
     padding-inline-start: 1.875rem;
     font: inherit;
     font-size: 0.9em;
@@ -214,7 +224,8 @@ h4 {
     flex: none;
     align-items: center;
     height: calc(1lh + 0.5rem);
-    padding: 0 0.375rem;
+    margin-inline-start: -0.125rem;
+    padding: 0 0.4375rem;
     font: inherit;
     line-height: inherit;
     background: none;
@@ -242,4 +253,11 @@ h4 {
 .compact .tasks .row-meta {
     flex-basis: 100%;
     padding-inline-start: 1.5rem;
+}
+
+@media (max-width: 760px) {
+    .wide .lists,
+    .wide .tasks .rows {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

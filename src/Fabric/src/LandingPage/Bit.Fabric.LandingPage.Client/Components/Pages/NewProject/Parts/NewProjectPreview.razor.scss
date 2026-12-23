@@ -91,13 +91,16 @@
 
 .np-app-tenant {
     display: inline-flex;
-    flex: none;
+    flex: 0 3 auto;
+    overflow: hidden;
+    min-width: 0;
     align-items: center;
     gap: 2px;
     padding: 2px 8px;
     border: $bit-shape-border-width solid $bit-color-border-secondary;
     border-radius: $bit-shape-radius-full;
     color: $bit-color-foreground-secondary;
+    white-space: nowrap;
 }
 
 .np-app-gap {
@@ -273,6 +276,7 @@
     border-radius: $bit-shape-radius-full;
     background: $bit-color-primary;
     color: $bit-color-primary-text;
+    --bit-Icon-color: currentColor;
     font-size: $bit-typography-fs-2xs;
     box-shadow: $bit-box-shadow-sm;
 }

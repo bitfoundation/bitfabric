@@ -39,7 +39,7 @@
         <div class="group">
             <h3>bit</h3>
 
-            <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Label="@L["Language of these pages"]" Items="Languages" Value="ExtensionLanguage.Current" ValueChanged="Project.SetLanguage" FitWidth />
+            <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Label="@L["Language of these pages"]" Styles="@(new() { Label = "font-weight: 400;" })" Items="Languages" Value="ExtensionLanguage.Current" ValueChanged="Project.SetLanguage" FitWidth />
 
             <div class="report">
                 <BitToggle Label="@L["Send bit's reports"]" Value="IsOn" ValueChanged="Toggle" Disabled="CanChange is false" />

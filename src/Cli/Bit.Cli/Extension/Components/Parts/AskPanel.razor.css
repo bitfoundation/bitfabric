@@ -46,7 +46,7 @@
     background: none;
     border: 1px solid var(--bit-clr-brd-sec);
     border-radius: 999px;
-    padding: 0.125rem 0.625rem;
+    padding: 0.1875rem 0.625rem;
     cursor: pointer;
 }
 

@@ -52,9 +52,9 @@
         <h3>@E[nameof(EcommerceStrings.VisitTitle)]</h3>
         <p>@E[nameof(EcommerceStrings.VisitBody)]</p>
         <dl>
-            <div><dt>@L[nameof(LandingStrings.LegalImprintCompany)]</dt><dd>@EcommerceSite.Info.Company.LegalName</dd></div>
-            <div><dt>@L[nameof(LandingStrings.LegalImprintAddress)]</dt><dd>@EcommerceSite.Info.Company.Address</dd></div>
-            <div><dt>@L[nameof(LandingStrings.LegalImprintRegistration)]</dt><dd dir="ltr">@EcommerceSite.Info.Company.RegistrationNumber</dd></div>
+            <div><dt>@L[nameof(LandingStrings.LegalImprintCompany)]</dt><dd><bdi>@EcommerceSite.Info.Company.LegalName</bdi></dd></div>
+            <div><dt>@L[nameof(LandingStrings.LegalImprintAddress)]</dt><dd><bdi>@EcommerceSite.Info.Company.Address</bdi></dd></div>
+            <div><dt>@L[nameof(LandingStrings.LegalImprintRegistration)]</dt><dd><span dir="ltr">@EcommerceSite.Info.Company.RegistrationNumber</span></dd></div>
         </dl>
     </div>
 </section>

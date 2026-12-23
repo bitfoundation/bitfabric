@@ -137,7 +137,7 @@ public partial class PreviewPane
         foreach (var (prefix, textKey) in genericDeviceNames)
         {
             if (device.Name.StartsWith(prefix, StringComparison.Ordinal))
-                return localizer[textKey, device.Name[prefix.Length..]];
+                return localizer[textKey, WorkbenchTextDirection.Isolate(device.Name[prefix.Length..])];
         }
 
         return device.Name.EndsWith(OpenSuffix, StringComparison.Ordinal)
@@ -169,7 +169,7 @@ public partial class PreviewPane
             yield return Localizer[nameof(WorkbenchStrings.NoChrome)];
 
         if (scenario.Consent && Page.HasAppShell)
-            yield return Localizer["Consent banner"];
+            yield return Localizer[nameof(WorkbenchStrings.ConsentBanner)];
 
         if (scenario.Backdrop is { } backdrop)
             yield return Localizer[$"Backdrop{backdrop}"];

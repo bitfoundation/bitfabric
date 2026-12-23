@@ -127,6 +127,7 @@
     background: var(--lp-surface);
 
     --bit-Slider-color: var(--lp-accent);
+    --bit-Slider-rail-color: color-mix(in oklab, var(--lp-fg) 18%, transparent);
 }
 
 .loyalty-results {
@@ -184,6 +185,7 @@
     border-radius: 4px;
     background: var(--retail-label);
     color: var(--retail-label-fg);
+    --bit-Icon-color: var(--retail-label-fg);
     font-size: .875rem;
     font-weight: 600;
 }

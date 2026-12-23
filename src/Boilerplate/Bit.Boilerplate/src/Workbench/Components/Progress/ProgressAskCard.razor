@@ -18,14 +18,18 @@
                             Value="@picked.FirstOrDefault()"
                             ValueChanged="(string? value) => Pick(value)"
                             AriaLabelledBy="@HeadingId"
+                            Dir="@WorkbenchTextDirection.ToBitDir(TaskDirection)"
                             Disabled="CanAnswer is false"
                             Class="ask-options">
-                <ItemSuffixTemplate Context="item">
-                    @if (IsRecommended(item.Value))
-                    {
-                        <BitTag Text="@RecommendedText" Size="BitSize.Small" Color="BitColor.Success" Variant="BitVariant.Outline" Class="ask-recommended" />
-                    }
-                </ItemSuffixTemplate>
+                <ItemLabelTemplate Context="item">
+                    <span>
+                        <span class="ask-option">@item.Text</span>
+                        @if (IsRecommended(item.Value))
+                        {
+                            <BitTag Text="@RecommendedText" Size="BitSize.Small" Color="BitColor.Success" Variant="BitVariant.Outline" Class="ask-recommended" />
+                        }
+                    </span>
+                </ItemLabelTemplate>
             </BitChoiceGroup>
             break;
 
@@ -36,9 +40,10 @@
                     <BitCheckbox @key="option"
                                  Value="picked.Contains(option)"
                                  ValueChanged="(bool on) => Toggle(option, on)"
+                                 Dir="@WorkbenchTextDirection.ToBitDir(TaskDirection)"
                                  Disabled="CanAnswer is false">
                         <LabelTemplate>
-                            @option
+                            <span class="ask-option">@option</span>
                             @if (IsRecommended(option))
                             {
                                 <BitTag Text="@RecommendedText" Size="BitSize.Small" Color="BitColor.Success" Variant="BitVariant.Outline" Class="ask-recommended" />
@@ -52,7 +57,7 @@
 
     @if (Ask.Kind is WorkbenchProgressAskKind.Secret)
     {
-        <p class="ask-where">@Where</p>
+        <p class="ask-where" dir="@WorkbenchTextDirection.OfWorkbench">@Where</p>
 
         @if (CanAnswer && CanStoreSecret)
         {
@@ -71,7 +76,7 @@
         }
         else if (CanAnswer)
         {
-            <p class="ask-where">@Localizer[nameof(WorkbenchStrings.ProgressSecretOnlyHere)]</p>
+            <p class="ask-where" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressSecretOnlyHere)]</p>
         }
     }
     else if (CanAnswer)

@@ -616,4 +616,22 @@
   <data name="ColorPickerContrastFailLabel" xml:space="preserve">
     <value>ikke bestået</value>
   </data>
+  <data name="ChartNavigationHint" xml:space="preserve">
+    <value>Interaktivt diagram. Brug venstre og højre piletast til at gå gennem en serie, pil op og pil ned til at skifte mellem serier, Home og End til den første og sidste værdi og Escape for at forlade diagrammet.</value>
+  </data>
+  <data name="ChartRoleDescription" xml:space="preserve">
+    <value>diagram</value>
+  </data>
+  <data name="ChartLegendAriaLabel" xml:space="preserve">
+    <value>Diagramforklaring</value>
+  </data>
+  <data name="ChartSeries" xml:space="preserve">
+    <value>Serie</value>
+  </data>
+  <data name="ChartPositionFormat" xml:space="preserve">
+    <value>{0} af {1}</value>
+  </data>
+  <data name="ChartSeriesPositionFormat" xml:space="preserve">
+    <value>serie {0} af {1}</value>
+  </data>
 </root>

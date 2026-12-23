@@ -253,10 +253,17 @@
         border-top-color: var(--lp-accent);
     }
 
-    td.is-us ::deep i {
-        margin-inline-end: 4px;
-        color: var(--lp-accent);
-        font-size: .8125rem;
+    td.is-us {
+        position: relative;
+        padding-inline-start: 30px;
+
+        ::deep i {
+            position: absolute;
+            inset-inline-start: 10px;
+            margin-top: .3em;
+            color: var(--lp-accent);
+            font-size: .8125rem;
+        }
     }
 
     @include lt-sm {
@@ -265,6 +272,10 @@
         th,
         td {
             padding: 12px 8px;
+        }
+
+        td.is-us {
+            padding-inline-start: 30px;
         }
     }
 }
@@ -491,7 +502,9 @@
 ::deep .hotel-bubbles {
     --bit-Rating-color: var(--lp-accent);
     --bit-Rating-unselected-color: var(--lp-accent);
-    --bit-Rating-gap: 3px;
+    --bit-Rating-target-size: 0px;
+    --bit-Rating-padding: 0px;
+    --bit-Rating-gap: 9px;
 }
 
 .hotel-trip-categories {
@@ -527,11 +540,12 @@
 
 ::deep .hotel-trip-bar {
     --bit-Progress-bar-color: var(--lp-accent);
-    --bit-Progress-track-color: var(--lp-bg-alt);
+    --bit-Progress-track-color: color-mix(in oklab, var(--lp-fg) 18%, transparent);
 }
 
 ::deep .hotel-trip-link {
     justify-self: start;
+    margin-inline-start: -16px;
 }
 
 .hotel-awards {

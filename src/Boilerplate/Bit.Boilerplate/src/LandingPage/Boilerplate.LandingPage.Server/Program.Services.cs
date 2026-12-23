@@ -2,6 +2,7 @@
 using System.IO.Compression;
 using System.Threading.RateLimiting;
 using Bit.Belemetry;
+using Bit.Bonboarding;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.ResponseCompression;
@@ -35,6 +36,8 @@ public static partial class Program
 
             // The client's services, for prerendering; the server registers its direct clients after it
             services.AddLandingPageClientServices(configuration);
+            // The client loads Bonboarding only once a tour starts, so it can't register this itself, and a first visit runs here
+            services.AddBitBonboardingServices();
 
             // The page's script gets the browser's endpoint too, as it can't post to the server's gRPC one. Without the OTEL_
             // variables, which Aspire sets, the server posts there as well, rather than to Belemetry's localhost:4318.

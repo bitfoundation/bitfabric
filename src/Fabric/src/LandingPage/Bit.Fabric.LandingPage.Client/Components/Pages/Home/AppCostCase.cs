@@ -105,7 +105,7 @@ public static class AppCostCase
         new(BitIconName.Comment, l[nameof(LandingStrings.CostWayPlan)], l[nameof(LandingStrings.CostWayPlanText)]),
         new(BitIconName.Devices2, l[nameof(LandingStrings.CostWayShow)], l[nameof(LandingStrings.CostWayShowText)]),
         new(BitIconName.Code, l[nameof(LandingStrings.CostWayBuild)], l[nameof(LandingStrings.CostWayBuildText)]),
-        new(BitIconName.CheckListCheck, l[nameof(LandingStrings.CostWayCheck)], l[nameof(LandingStrings.CostWayCheckText)]),
+        new(BitIconName.CheckList, l[nameof(LandingStrings.CostWayCheck)], l[nameof(LandingStrings.CostWayCheckText)]),
         new(BitIconName.CompletedSolid, l[nameof(LandingStrings.CostWayDone)], l[nameof(LandingStrings.CostWayDoneText)])
     ];
 

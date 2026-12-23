@@ -368,7 +368,9 @@
 
     p {
         display: grid;
+        align-content: end;
         justify-items: end;
+        min-height: 2.7em;
         color: #3F424A;
         font-size: .75rem;
         line-height: 1.35;
@@ -586,6 +588,9 @@
 
 ::deep .retail-stars {
     --bit-Rating-color: #E09B00;
+    --bit-Rating-target-size: 0px;
+    --bit-Rating-padding: 0px;
+    --bit-Rating-gap: 6px;
 }
 
 .retail-score-bars {
@@ -619,6 +624,7 @@
 ::deep .retail-score-link {
     grid-column: 1 / -1;
     justify-self: start;
+    margin-inline-start: -16px;
 }
 
 .retail-review-list {
@@ -654,7 +660,7 @@
         line-height: 1.35;
     }
 
-    span {
+    p span {
         color: var(--lp-fg-muted);
         font-size: .8125rem;
     }

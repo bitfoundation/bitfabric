@@ -277,7 +277,7 @@
         <value>Mark clean</value>
     </data>
     <data name="DeskMarkCleanLabel" xml:space="preserve">
-        <value>Mark room {0} clean</value>
+        <value>Mark clean, room {0}</value>
     </data>
     <data name="DeskMessageIn" xml:space="preserve">
         <value>{0} checked in to room {1}. The door code went out by email.</value>

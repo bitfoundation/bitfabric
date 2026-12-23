@@ -3603,7 +3603,7 @@
     <value>مدمج</value>
   </data>
     <data name="NewProjectOptionFramework" xml:space="preserve">
-    <value>إصدار .NET</value>
+    <value>إصدار ⁦.NET⁩</value>
   </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>استضافة API</value>
@@ -3621,7 +3621,7 @@
     <value>ما يأتي مع المشروع إلى جانب ميزاتك.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
-    <value>إصدار .NET الذي يُبنى عليه المشروع.</value>
+    <value>إصدار ⁦.NET⁩ الذي يُبنى عليه المشروع.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>هل يمكن نشر API بشكل منفصل عن تطبيق الويب عند الحاجة.</value>
@@ -4155,7 +4155,7 @@
     <value>موجود بالفعل على هذا الحاسوب</value>
   </data>
     <data name="SetupProjectOnThisComputerHint" xml:space="preserve">
-    <value>افتح الطرفية في مجلد مشروعك، المجلد الذي فيه ملف .slnx، والصق السطر هناك.</value>
+    <value>افتح الطرفية في مجلد مشروعك، المجلد الذي فيه ملف ⁦.slnx⁩، والصق السطر هناك.</value>
   </data>
     <data name="SetupProjectRepositoryLabel" xml:space="preserve">
     <value>عنوان مستودعك</value>
@@ -4614,13 +4614,13 @@
     <value>خطط bit Fabric: مشروعك الأول مجاني، وما تدفعه لغيرنا</value>
   </data>
   <data name="PricingPageDescription" xml:space="preserve">
-    <value>مشروعك الأول مجاني، و€10 شهريًا لما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و€80 شهريًا لكل المشاريع. يبدأ كل مشروع جديد بفترة تجريبية، ولا يبيع bit Fabric أي رصيد للذكاء الاصطناعي. وما تدفعه لغيرنا، مكتوب بالتفصيل.</value>
+    <value>مشروعك الأول مجاني، و⁦€10⁩ شهريًا لما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و⁦€80⁩ شهريًا لكل المشاريع. يبدأ كل مشروع جديد بفترة تجريبية، ولا يبيع bit Fabric أي رصيد للذكاء الاصطناعي. وما تدفعه لغيرنا، مكتوب بالتفصيل.</value>
   </data>
   <data name="PricingTitle" xml:space="preserve">
-    <value>مشروعك الأول مجاني. أبقِه تحت المراقبة بدءًا من €10 شهريًا.</value>
+    <value>مشروعك الأول مجاني. أبقِه تحت المراقبة بدءًا من ⁦€10⁩ شهريًا.</value>
   </data>
   <data name="PricingLead" xml:space="preserve">
-    <value>ترخيص مشروعك الأول مجاني، مع شهر من المراقبة لتجربته متى كنت مستعدًا. €10 شهريًا تغطي ما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و€80 شهريًا تغطي كل المشاريع. أما الذكاء الاصطناعي والخادم والنطاق، فتدفع ثمنها للشركات التي تختارها.</value>
+    <value>ترخيص مشروعك الأول مجاني، مع شهر من المراقبة لتجربته متى كنت مستعدًا. ⁦€10⁩ شهريًا تغطي ما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و⁦€80⁩ شهريًا تغطي كل المشاريع. أما الذكاء الاصطناعي والخادم والنطاق، فتدفع ثمنها للشركات التي تختارها.</value>
   </data>
   <data name="PricingNoCreditsTitle" xml:space="preserve">
     <value>لا رصيد للذكاء الاصطناعي</value>
@@ -4659,10 +4659,10 @@
     <value>خطة الذكاء الاصطناعي لديك</value>
   </data>
   <data name="PricingAiPlanValue" xml:space="preserve">
-    <value>بدءًا من $10 شهريًا</value>
+    <value>بدءًا من ⁦$10⁩ شهريًا</value>
   </data>
   <data name="PricingAiPlanText" xml:space="preserve">
-    <value>الخطة التي لديك بالفعل مع الذكاء الاصطناعي الذي اخترته: Copilot Pro بسعر $10 شهريًا وClaude Pro بسعر $20، كما أدرجتها مواقعها في 19 نوفمبر 2026.</value>
+    <value>الخطة التي لديك بالفعل مع الذكاء الاصطناعي الذي اخترته: Copilot Pro بسعر ⁦$10⁩ شهريًا وClaude Pro بسعر ⁦$20⁩، كما أدرجتها مواقعها في 19 نوفمبر 2026.</value>
   </data>
   <data name="PricingAiFreedomTitle" xml:space="preserve">
     <value>اختر أفضل عرض للذكاء الاصطناعي، في أي وقت</value>
@@ -4992,7 +4992,7 @@
     <value>ما يكلفه bit Fabric</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>ترخيص مشروعك الأول مجاني؛ و€10 شهريًا تغطي ما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و€80 شهريًا تغطي كل المشاريع. يكلف تشغيل تطبيقك خادم Linux، بنحو {0} شهريًا، ونطاقًا، إضافةً إلى خطة الذكاء الاصطناعي التي لديك بالفعل، بدءًا من $10 شهريًا. لا يوجد أي رصيد نبيعه.</value>
+    <value>ترخيص مشروعك الأول مجاني؛ و⁦€10⁩ شهريًا تغطي ما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و⁦€80⁩ شهريًا تغطي كل المشاريع. يكلف تشغيل تطبيقك خادم Linux، بنحو {0} شهريًا، ونطاقًا، إضافةً إلى خطة الذكاء الاصطناعي التي لديك بالفعل، بدءًا من ⁦$10⁩ شهريًا. لا يوجد أي رصيد نبيعه.</value>
   </data>
   <data name="CompareCostLink" xml:space="preserve">
     <value>كل ما يكلفه، مكتوبًا بالتفصيل</value>
@@ -5061,7 +5061,7 @@
     <value>الويب وAndroid وiOS وWindows وmacOS، من قاعدة كود واحدة</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
-    <value>مشروعك الأول مجاني؛ و€10 شهريًا لما يصل إلى 3 مشاريع، و€80 لكل المشاريع. خادمك بنحو {0} شهريًا، وخطة الذكاء الاصطناعي بدءًا من $10 شهريًا؛ ولا رصيد نبيعه</value>
+    <value>مشروعك الأول مجاني؛ و⁦€10⁩ شهريًا لما يصل إلى 3 مشاريع، و⁦€80⁩ لكل المشاريع. خادمك بنحو {0} شهريًا، وخطة الذكاء الاصطناعي بدءًا من ⁦$10⁩ شهريًا؛ ولا رصيد نبيعه</value>
   </data>
   <data name="CompareOursAi" xml:space="preserve">
     <value>اختيارك: Copilot أو Codex أو Claude أو Gemini أو Antigravity أو Cursor، أو نموذج على حاسوبك. لا يرى bit Fabric مطالباتك أبدًا</value>
@@ -5202,7 +5202,7 @@
     <value>الويب. تطبيقاته الخاصة لـ iOS وAndroid وسطح المكتب مخصصة للبناء؛ ولم يُعثر في وثائقه على نشر تطبيقك في المتاجر</value>
   </data>
   <data name="CompareLovableCost" xml:space="preserve">
-    <value>خطة مجانية بـ 5 أرصدة يوميًا. Pro بدءًا من $25 شهريًا مقابل 100 رصيد، وحتى $2,250 مقابل 10,000؛ والأرصدة نفسها تدفع ثمن البناء والاستضافة وقاعدة بيانات تطبيقك والذكاء الاصطناعي في تطبيقك</value>
+    <value>خطة مجانية بـ 5 أرصدة يوميًا. Pro بدءًا من ⁦$25⁩ شهريًا مقابل 100 رصيد، وحتى ⁦$2,250⁩ مقابل 10,000؛ والأرصدة نفسها تدفع ثمن البناء والاستضافة وقاعدة بيانات تطبيقك والذكاء الاصطناعي في تطبيقك</value>
   </data>
   <data name="CompareLovableAi" xml:space="preserve">
     <value>وكيل Lovable الخاص، يُدفع ثمنه بالرصيد لكل رسالة، لذا تذهب مطالباتك إلى Lovable؛ ويعمل الذكاء الاصطناعي في تطبيقك عبر بوابة الذكاء الاصطناعي في Lovable</value>
@@ -5253,7 +5253,7 @@
     <value>الويب، والهاتف عبر Expo لـ App Store وGoogle Play. ولم يُعثر في وثائقه على تطبيقات سطح مكتب لمستخدميك</value>
   </data>
   <data name="CompareBoltCost" xml:space="preserve">
-    <value>خطة مجانية بمليون رمز شهريًا. Pro بدءًا من $25 شهريًا، بدءًا من 10 ملايين رمز؛ والمشاريع الأكبر تستهلك رموزًا أكثر لكل رسالة، إذ يقرأ Bolt ملفاتك ويزامنها</value>
+    <value>خطة مجانية بمليون رمز شهريًا. Pro بدءًا من ⁦$25⁩ شهريًا، بدءًا من 10 ملايين رمز؛ والمشاريع الأكبر تستهلك رموزًا أكثر لكل رسالة، إذ يقرأ Bolt ملفاتك ويزامنها</value>
   </data>
   <data name="CompareBoltAi" xml:space="preserve">
     <value>وكيل Bolt الخاص، الذي يقرأ ملفات مشروعك ليعمل، لذا تذهب مطالباتك إلى Bolt</value>
@@ -5283,7 +5283,7 @@
     <value>bit Fabric وBase44، جنبًا إلى جنب</value>
   </data>
   <data name="CompareBase44Answer" xml:space="preserve">
-    <value>Base44 هو الخيار الأفضل إذا أردت أن تُشغَّل لك قاعدة بيانات تطبيقك وحسابات مستخدميه وتخزين ملفاته بخطة واحدة، بدءًا من $16 شهريًا تُدفع سنويًا. وbit Fabric هو الخيار الأفضل إذا أردت كل ذلك على خادمك الخاص، مع تطبيقات لكل جهاز.</value>
+    <value>Base44 هو الخيار الأفضل إذا أردت أن تُشغَّل لك قاعدة بيانات تطبيقك وحسابات مستخدميه وتخزين ملفاته بخطة واحدة، بدءًا من ⁦$16⁩ شهريًا تُدفع سنويًا. وbit Fabric هو الخيار الأفضل إذا أردت كل ذلك على خادمك الخاص، مع تطبيقات لكل جهاز.</value>
   </data>
   <data name="CompareBase44Card" xml:space="preserve">
     <value>كل شيء يُشغَّل لك بخطة واحدة، بجانب كل شيء على خادمك الخاص</value>
@@ -5304,7 +5304,7 @@
     <value>الويب، وتطبيق هاتف يعرض تطبيقك المنشور، مع ملفات للمتاجر في Builder. ولم يُعثر في وثائقه على تطبيقات سطح مكتب لمستخدميك</value>
   </data>
   <data name="CompareBase44Cost" xml:space="preserve">
-    <value>خطة مجانية بـ 25 رصيد رسائل. Starter بسعر $16 شهريًا تُدفع سنويًا، مع 100 رصيد رسائل؛ ومزامنة GitHub بدءًا من Builder، بسعر $40 شهريًا تُدفع سنويًا</value>
+    <value>خطة مجانية بـ 25 رصيد رسائل. Starter بسعر ⁦$16⁩ شهريًا تُدفع سنويًا، مع 100 رصيد رسائل؛ ومزامنة GitHub بدءًا من Builder، بسعر ⁦$40⁩ شهريًا تُدفع سنويًا</value>
   </data>
   <data name="CompareBase44Ai" xml:space="preserve">
     <value>وكيل Base44 الخاص، لذا تذهب مطالباتك إلى Base44</value>
@@ -5355,7 +5355,7 @@
     <value>الويب، وتطبيقات الهاتف باستخدام Expo، مع توثيق TestFlight والإرسال إلى App Store. ولم يُعثر في وثائقه على تطبيقات سطح مكتب لمستخدميك</value>
   </data>
   <data name="CompareReplitCost" xml:space="preserve">
-    <value>خطة مجانية بحصة يومية من الذكاء الاصطناعي. Core بسعر $20 شهريًا مع $20 من الرصيد لا تُرحَّل؛ وPro بسعر $100. ويُحاسَب الذكاء الاصطناعي في تطبيقك من رصيدك بسعر المزوّد</value>
+    <value>خطة مجانية بحصة يومية من الذكاء الاصطناعي. Core بسعر ⁦$20⁩ شهريًا مع ⁦$20⁩ من الرصيد لا تُرحَّل؛ وPro بسعر ⁦$100⁩. ويُحاسَب الذكاء الاصطناعي في تطبيقك من رصيدك بسعر المزوّد</value>
   </data>
   <data name="CompareReplitAi" xml:space="preserve">
     <value>وكيل Replit الخاص، لذا تذهب مطالباتك إلى Replit؛ ويُحاسَب الذكاء الاصطناعي في تطبيقك عبر Replit أيضًا</value>
@@ -5406,7 +5406,7 @@
     <value>الويب. تطبيقه الخاص لـ iOS مخصص للبناء؛ ولم يُعثر في وثائقه على بناء تطبيقات لمستخدميك</value>
   </data>
   <data name="CompareV0Cost" xml:space="preserve">
-    <value>خطة مجانية بـ 7 رسائل يوميًا. Plus بسعر $30 لكل مستخدم شهريًا، مع $30 من الرصيد لكل منهم و$2 يوميًا من الرصيد مقابل تسجيل الدخول؛ وتُحاسَب الرموز بسعر كل نموذج</value>
+    <value>خطة مجانية بـ 7 رسائل يوميًا. Plus بسعر ⁦$30⁩ لكل مستخدم شهريًا، مع ⁦$30⁩ من الرصيد لكل منهم و⁦$2⁩ يوميًا من الرصيد مقابل تسجيل الدخول؛ وتُحاسَب الرموز بسعر كل نموذج</value>
   </data>
   <data name="CompareV0Ai" xml:space="preserve">
     <value>نماذج v0 الخاصة، لذا تذهب مطالباتك إلى Vercel</value>
@@ -5460,7 +5460,7 @@
     <value>كل منصة هي تطبيق آخر على الذكاء الاصطناعي لديك أن يبنيه ويختبره</value>
   </data>
   <data name="CompareEmptyCost" xml:space="preserve">
-    <value>خطة الذكاء الاصطناعي: Copilot Pro بسعر $10 شهريًا، وClaude Pro أو ChatGPT Plus بسعر $20؛ ثم خادم بمجرد إطلاق تطبيقك</value>
+    <value>خطة الذكاء الاصطناعي: Copilot Pro بسعر ⁦$10⁩ شهريًا، وClaude Pro أو ChatGPT Plus بسعر ⁦$20⁩؛ ثم خادم بمجرد إطلاق تطبيقك</value>
   </data>
   <data name="CompareEmptyAi" xml:space="preserve">
     <value>الوكيل الذي تختاره؛ ويرى صانعه مطالباتك، وفق شروط خطته</value>
@@ -5508,7 +5508,7 @@
     <value>لا شيء يتوقف: لقد دفعت مرة واحدة</value>
   </data>
   <data name="CompareKitsCost" xml:space="preserve">
-    <value>مرة واحدة: ShipFast بدءًا من $199، وMakerkit بسعر $349 لمستخدم واحد أو $649 لخمسة، وsupastarter من €349 لمقعد واحد إلى €1,499 لعشرة</value>
+    <value>مرة واحدة: ShipFast بدءًا من ⁦$199⁩، وMakerkit بسعر ⁦$349⁩ لمستخدم واحد أو ⁦$649⁩ لخمسة، وsupastarter من ⁦€349⁩ لمقعد واحد إلى ⁦€1,499⁩ لعشرة</value>
   </data>
   <data name="CompareKitsTerms" xml:space="preserve">
     <value>Makerkit وsupastarter حسب المستخدم أو المقعد. ويمنع ShipFast وsupastarter إعادة بيع الكود؛ ومع Makerkit، يحتاج العميل الذي يتلقى الكود إلى ترخيص خاص به</value>
@@ -5595,7 +5595,7 @@
     <value>كود الحزمة، لتبني عليه</value>
   </data>
   <data name="CompareHubHostedWhere" xml:space="preserve">
-    <value>يُزامَن الكود مع Git في الخمسة كلها، وفي Base44 بدءًا من خطته بسعر $40 شهريًا تُدفع سنويًا؛ ويعمل تطبيقك على منصة أداة البناء</value>
+    <value>يُزامَن الكود مع Git في الخمسة كلها، وفي Base44 بدءًا من خطته بسعر ⁦$40⁩ شهريًا تُدفع سنويًا؛ ويعمل تطبيقك على منصة أداة البناء</value>
   </data>
   <data name="CompareHubEmptyWhere" xml:space="preserve">
     <value>حيثما تضعه أنت والذكاء الاصطناعي لديك</value>
@@ -5622,13 +5622,13 @@
     <value>غير مقارَن هنا</value>
   </data>
   <data name="CompareHubHostedCost" xml:space="preserve">
-    <value>خطط مدفوعة من $16 إلى $30 شهريًا للبدء؛ وفي Lovable، الرصيد نفسه يدفع ثمن تشغيل تطبيقك</value>
+    <value>خطط مدفوعة من ⁦$16⁩ إلى ⁦$30⁩ شهريًا للبدء؛ وفي Lovable، الرصيد نفسه يدفع ثمن تشغيل تطبيقك</value>
   </data>
   <data name="CompareHubEmptyCost" xml:space="preserve">
-    <value>خطة الذكاء الاصطناعي، بدءًا من $10 شهريًا</value>
+    <value>خطة الذكاء الاصطناعي، بدءًا من ⁦$10⁩ شهريًا</value>
   </data>
   <data name="CompareHubKitCost" xml:space="preserve">
-    <value>من $199 إلى €1,499، مرة واحدة</value>
+    <value>من ⁦$199⁩ إلى ⁦€1,499⁩، مرة واحدة</value>
   </data>
   <data name="CompareHubHostedLeaving" xml:space="preserve">
     <value>تغادر بيانات تطبيقك يدويًا: إلى Supabase فقط في Lovable، وإلى Supabase الخاص بك في خطة Pro من Bolt، والإخراج في Base44 لا ينسخ أي بيانات</value>
@@ -5736,16 +5736,16 @@
     <value>اطلب ميزتك الأولى</value>
   </data>
   <data name="ForStepAskText" xml:space="preserve">
-    <value>اكتب {0} وقل ما تريده، بكلماتك الخاصة.</value>
+    <value>اكتب ⁦{0}⁩ وقل ما تريده، بكلماتك الخاصة.</value>
   </data>
   <data name="ForStepAskPlainText" xml:space="preserve">
-    <value>قل ما تريده، بكلماتك الخاصة، وأنه يجب أن يتبع مهارة {0}.</value>
+    <value>قل ما تريده، بكلماتك الخاصة، وأنه يجب أن يتبع مهارة ⁦{0}⁩.</value>
   </data>
   <data name="ForCostTitle" xml:space="preserve">
     <value>ما يكلفه</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>مشروعك الأول مجاني، و€10 شهريًا تغطي ما يصل إلى 3 مشاريع و€80 تغطي كل المشاريع، ولا يبيع bit Fabric أي رصيد للذكاء الاصطناعي.</value>
+    <value>مشروعك الأول مجاني، و⁦€10⁩ شهريًا تغطي ما يصل إلى 3 مشاريع و⁦€80⁩ تغطي كل المشاريع، ولا يبيع bit Fabric أي رصيد للذكاء الاصطناعي.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>خادمك</value>
@@ -5838,7 +5838,7 @@
     <value>ماذا لو لم يكن وكيلي هنا؟</value>
   </data>
   <data name="ForAnswerNotListed" xml:space="preserve">
-    <value>تقرأ معظم الوكلاء AGENTS.md، وهو الصيغة المفتوحة لتعليمات الوكيل، ويحتوي كل مشروع على واحد. وجّه وكيلك إليه، وإلى المهارات في .agents/skills.</value>
+    <value>تقرأ معظم الوكلاء AGENTS.md، وهو الصيغة المفتوحة لتعليمات الوكيل، ويحتوي كل مشروع على واحد. وجّه وكيلك إليه، وإلى المهارات في ⁦.agents/skills⁩.</value>
   </data>
   <data name="ForQuestionWhich" xml:space="preserve">
     <value>أيها يجب أن أختار؟</value>
@@ -5874,16 +5874,16 @@
     <value>افتح مجلد المشروع، ثم Copilot Chat. ويستخدم Visual Studio وبيئات JetBrains وCopilot CLI وCopilot على GitHub.com المهارات نفسها.</value>
   </data>
   <data name="ForCopilotCostValue" xml:space="preserve">
-    <value>بدءًا من $0 شهريًا</value>
+    <value>بدءًا من ⁦$0⁩ شهريًا</value>
   </data>
   <data name="ForCopilotCostText" xml:space="preserve">
-    <value>Copilot Free للبدء؛ وPro بسعر $10 شهريًا.</value>
+    <value>Copilot Free للبدء؛ وPro بسعر ⁦$10⁩ شهريًا.</value>
   </data>
   <data name="ForCopilotQuestionPlan" xml:space="preserve">
     <value>هل أحتاج إلى خطة Copilot مدفوعة؟</value>
   </data>
   <data name="ForCopilotAnswerPlan" xml:space="preserve">
-    <value>لا. يعمل Copilot Free، والنموذج الذي تضيفه بمفتاحك الخاص يعمل حتى دون خطة Copilot. وPro بسعر $10 شهريًا.</value>
+    <value>لا. يعمل Copilot Free، والنموذج الذي تضيفه بمفتاحك الخاص يعمل حتى دون خطة Copilot. وPro بسعر ⁦$10⁩ شهريًا.</value>
   </data>
   <data name="ForCopilotQuestionModels" xml:space="preserve">
     <value>هل يمكن لـ Copilot استخدام DeepSeek أو Qwen أو نموذج على حاسوبي؟</value>
@@ -5922,10 +5922,10 @@
     <value>شغّل claude في مجلد المشروع، أو افتح المجلد في VS Code مع إضافة Claude Code.</value>
   </data>
   <data name="ForClaudeCostValue" xml:space="preserve">
-    <value>بدءًا من $20 شهريًا</value>
+    <value>بدءًا من ⁦$20⁩ شهريًا</value>
   </data>
   <data name="ForClaudeCostText" xml:space="preserve">
-    <value>Claude Pro، مع Claude Code؛ $17 شهريًا عند الدفع سنويًا.</value>
+    <value>Claude Pro، مع Claude Code؛ ⁦$17⁩ شهريًا عند الدفع سنويًا.</value>
   </data>
   <data name="ForClaudeQuestionModels" xml:space="preserve">
     <value>هل يمكن لـ Claude Code استخدام نموذج آخر؟</value>
@@ -5949,7 +5949,7 @@
     <value>أدواته، بمجرد أن تثق بالمشروع.</value>
   </data>
   <data name="ForCodexSkillLine" xml:space="preserve">
-    <value>اكتب $ واسم المهارة، أو /skills لاختيار واحدة.</value>
+    <value>اكتب $ واسم المهارة، أو ⁦/skills⁩ لاختيار واحدة.</value>
   </data>
   <data name="ForCodexStepTitle" xml:space="preserve">
     <value>افتحه في Codex</value>
@@ -5958,10 +5958,10 @@
     <value>في تطبيق Codex أو محررك أو الطرفية. ثق بالمشروع عندما يسألك Codex، ليحمّل أدوات المشروع.</value>
   </data>
   <data name="ForCodexCostValue" xml:space="preserve">
-    <value>بدءًا من $20 شهريًا</value>
+    <value>بدءًا من ⁦$20⁩ شهريًا</value>
   </data>
   <data name="ForCodexCostText" xml:space="preserve">
-    <value>ChatGPT Plus، مع Codex؛ وGo، بسعر $8 شهريًا، للمهام الأخف.</value>
+    <value>ChatGPT Plus، مع Codex؛ وGo، بسعر ⁦$8⁩ شهريًا، للمهام الأخف.</value>
   </data>
   <data name="ForCodexQuestionLocal" xml:space="preserve">
     <value>هل يمكن لـ Codex استخدام نموذج على حاسوبي؟</value>
@@ -5991,10 +5991,10 @@
     <value>افتح مجلد المشروع، ثم Agent chat.</value>
   </data>
   <data name="ForCursorCostValue" xml:space="preserve">
-    <value>بدءًا من $8 شهريًا</value>
+    <value>بدءًا من ⁦$8⁩ شهريًا</value>
   </data>
   <data name="ForCursorCostText" xml:space="preserve">
-    <value>Plus، مع نماذج Cursor الخاصة؛ وPremium، بسعر $30 شهريًا، يضيف نماذج من صانعين آخرين.</value>
+    <value>Plus، مع نماذج Cursor الخاصة؛ وPremium، بسعر ⁦$30⁩ شهريًا، يضيف نماذج من صانعين آخرين.</value>
   </data>
   <data name="ForCursorQuestionModels" xml:space="preserve">
     <value>أي خطة في Cursor تتضمن نماذج Claude وGPT؟</value>
@@ -6015,7 +6015,7 @@
     <value>يشغّل Antigravity الوكلاء بالتوازي في الخلفية، من تطبيقه وCLI الخاص به وإضافات المحرر الخاصة به.</value>
   </data>
   <data name="ForAntigravityTools" xml:space="preserve">
-    <value>تُضاف الأدوات في Antigravity نفسه: اكتب /mcp لفتح مدير MCP الخاص به.</value>
+    <value>تُضاف الأدوات في Antigravity نفسه: اكتب ⁦/mcp⁩ لفتح مدير MCP الخاص به.</value>
   </data>
   <data name="ForAntigravitySkillLine" xml:space="preserve">
     <value>يقرأ Antigravity اسم كل مهارة ووصفها في كل دور، ويتبع المهارة التي يناسبها طلبك.</value>
@@ -6027,7 +6027,7 @@
     <value>في التطبيق، أو شغّل agy في مجلد المشروع.</value>
   </data>
   <data name="ForAntigravityCostValue" xml:space="preserve">
-    <value>بدءًا من $0 شهريًا</value>
+    <value>بدءًا من ⁦$0⁩ شهريًا</value>
   </data>
   <data name="ForAntigravityCostText" xml:space="preserve">
     <value>خطة مجانية للبدء؛ وترفع Google AI Pro وUltra الحدود.</value>
@@ -6147,7 +6147,7 @@
     <value>كنت أستخدم Windsurf. ما الذي تغيّر؟</value>
   </data>
   <data name="ForDevinAnswerWindsurf" xml:space="preserve">
-    <value>يقود windsurf.com الآن إلى Devin Desktop، الذي لا يزال يقرأ مجلد .windsurf/skills القديم في المشروع.</value>
+    <value>يقود windsurf.com الآن إلى Devin Desktop، الذي لا يزال يقرأ مجلد ⁦.windsurf/skills⁩ القديم في المشروع.</value>
   </data>
   <data name="ForLocalName" xml:space="preserve">
     <value>نموذج على حاسوبك</value>
@@ -6276,13 +6276,13 @@
     <value>كما أدرجها كل صانع في 21 نوفمبر 2026. والأسعار والعروض والشروط خاصة بالصانع.</value>
   </data>
   <data name="ForChineseDeepSeekValue" xml:space="preserve">
-    <value>$0.30 و$1.20</value>
+    <value>⁦$0.30⁩ و⁦$1.20⁩</value>
   </data>
   <data name="ForChineseDeepSeekText" xml:space="preserve">
     <value>لكل مليون رمز داخل وخارج لـ deepseek-flash في ساعات الذروة، ونصف ذلك خارجها.</value>
   </data>
   <data name="ForChineseGlmValue" xml:space="preserve">
-    <value>بدءًا من $18 شهريًا</value>
+    <value>بدءًا من ⁦$18⁩ شهريًا</value>
   </data>
   <data name="ForChineseGlmText" xml:space="preserve">
     <value>GLM Coding Plan، لـ Claude Code وأدوات البرمجة الأخرى.</value>
@@ -6693,7 +6693,7 @@
     <value>مقابل ماذا أدفع؟</value>
   </data>
   <data name="CostAnswerPay" xml:space="preserve">
-    <value>خطة الذكاء الاصطناعي، مباشرة من صانعها، وخادم مباشرة من مستضيف، بنحو {0} شهريًا، ونطاق. وترخيص bit Fabric مجاني لمشروعك الأول، و€10 أو €80 شهريًا لأكثر من ذلك. وتسرد صفحة الأسعار كل تكلفة.</value>
+    <value>خطة الذكاء الاصطناعي، مباشرة من صانعها، وخادم مباشرة من مستضيف، بنحو {0} شهريًا، ونطاق. وترخيص bit Fabric مجاني لمشروعك الأول، و⁦€10⁩ أو ⁦€80⁩ شهريًا لأكثر من ذلك. وتسرد صفحة الأسعار كل تكلفة.</value>
   </data>
   <data name="CostSourcesIntro" xml:space="preserve">
     <value>صفحات Anthropic نفسها، وقُرئت كل منها في {0}. وتقود الأرقام في هذه الصفحة إلى هنا.</value>
@@ -6918,7 +6918,7 @@
     <value>يعرض ما تغيّر في نقطة بداية المشروع بين نسختين، كتعديل (commit) واحد يُدخله الذكاء الاصطناعي لديك إلى مشروعك.</value>
   </data>
   <data name="CliRefDoctor" xml:space="preserve">
-    <value>يفحص هذا الكمبيوتر بحثًا عن الأدوات التي يحتاجها المشروع، ويثبّت الناقص باستخدام --fix.</value>
+    <value>يفحص هذا الكمبيوتر بحثًا عن الأدوات التي يحتاجها المشروع، ويثبّت الناقص باستخدام ⁦--fix⁩.</value>
   </data>
   <data name="CliRefTrust" xml:space="preserve">
     <value>يضع علامة على مجلد المشروع كموثوق لـ VS Code وClaude Code وCopilot CLI وCodex وGemini CLI.</value>
@@ -6987,7 +6987,7 @@
     <value>مع وجود أدوات المطورين من Microsoft بالفعل</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>الإصدار 10 أو أحدث من SDK الخاص بـ C# .NET. يُثبَّت bit CLI من nuget.org كأداة لمستخدمك. تعمل واجهة تطبيقك في المتصفح، وفي تطبيقاته داخل WebView، لذا يعمل هناك HTML وCSS وJavaScript، وكذلك C# .NET: عبر WebAssembly في المتصفح وبشكل أصلي في التطبيقات. وخارج المتصفح يعمل كوده بشكل أصلي، لذا تعمل مكتبات Java وKotlin على Android، ومكتبات Swift وObjective-C على iPhone وiPad وMac.</value>
+    <value>الإصدار 10 أو أحدث من SDK الخاص بـ ⁦C# .NET⁩. يُثبَّت bit CLI من nuget.org كأداة لمستخدمك. تعمل واجهة تطبيقك في المتصفح، وفي تطبيقاته داخل WebView، لذا يعمل هناك HTML وCSS وJavaScript، وكذلك ⁦C# .NET⁩: عبر WebAssembly في المتصفح وبشكل أصلي في التطبيقات. وخارج المتصفح يعمل كوده بشكل أصلي، لذا تعمل مكتبات Java وKotlin على Android، ومكتبات Swift وObjective-C على iPhone وiPad وMac.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>ثم افتح طرفية جديدة: يسرد {0} كل الأوامر.</value>
@@ -7038,7 +7038,7 @@
     <value>ما الذي يغيّره على حاسوبي؟</value>
   </data>
   <data name="CliAnswerChanges" xml:space="preserve">
-    <value>ما يحتاجه مشروعك وتوافق عليه: يسرد الأدوات التي سيثبّتها، ويثبّت ما تحدده. ويحتفظ بملفاته الخاصة في مجلد .bitplatform داخل مجلد المستخدم الخاص بك. وحيث تحتاج خطوة إلى صلاحيات المسؤول، يسألك حاسوبك مرة واحدة.</value>
+    <value>ما يحتاجه مشروعك وتوافق عليه: يسرد الأدوات التي سيثبّتها، ويثبّت ما تحدده. ويحتفظ بملفاته الخاصة في مجلد ⁦.bitplatform⁩ داخل مجلد المستخدم الخاص بك. وحيث تحتاج خطوة إلى صلاحيات المسؤول، يسألك حاسوبك مرة واحدة.</value>
   </data>
   <data name="CliQuestionBitPlatform" xml:space="preserve">
     <value>هل هذا هو bit CLI من bit platform؟</value>
@@ -7203,7 +7203,7 @@
     <value>ليس مكتباتنا فقط: يمكن للذكاء الاصطناعي لديك إحضار أي مكتبة مفيدة، على الويب والخادم وكل تطبيق.</value>
   </data>
   <data name="AppHomeAnyLibraryLead" xml:space="preserve">
-    <value>تعمل واجهة تطبيقك في المتصفح، وفي تطبيقاته داخل WebView، لذا يعمل هناك HTML وCSS وJavaScript، وكذلك C# .NET: عبر WebAssembly في المتصفح وبشكل أصلي في التطبيقات. وخارج المتصفح يعمل كوده بشكل أصلي، لذا تعمل مكتبات Java وKotlin على Android، ومكتبات Swift وObjective-C على iPhone وiPad وMac. وهو يشغّل بالفعل JavaScript الخاص به في المتصفح وWebView، ومكتبة Firebase الأصلية للإشعارات الفورية على Android. ويقبل أي مكتبة أخرى أيضًا:</value>
+    <value>تعمل واجهة تطبيقك في المتصفح، وفي تطبيقاته داخل WebView، لذا يعمل هناك HTML وCSS وJavaScript، وكذلك ⁦C# .NET⁩: عبر WebAssembly في المتصفح وبشكل أصلي في التطبيقات. وخارج المتصفح يعمل كوده بشكل أصلي، لذا تعمل مكتبات Java وKotlin على Android، ومكتبات Swift وObjective-C على iPhone وiPad وMac. وهو يشغّل بالفعل JavaScript الخاص به في المتصفح وWebView، ومكتبة Firebase الأصلية للإشعارات الفورية على Android. ويقبل أي مكتبة أخرى أيضًا:</value>
   </data>
   <data name="AppHomeAnyLibraryCSharp" xml:space="preserve">
     <value>أي حزمة، مباشرة من NuGet</value>
@@ -7251,13 +7251,13 @@
     <value>يفحص التغيير قبل طلب السحب (pull request) الخاص به: التنسيق، وما إذا كانت الـ api لا تزال تعمل مع إصدارات التطبيق التي يشغّلها مستخدموك، والاختبارات التي تغطي التغيير.</value>
   </data>
   <data name="CliRefHook" xml:space="preserve">
-    <value>يشغّل فحوص git hooks الخاصة بالمشروع، التي توقف أي commit أو push يحمل ملف .env أو مفتاحًا أو token أو ملفًا أكبر من 10 MB.</value>
+    <value>يشغّل فحوص git hooks الخاصة بالمشروع، التي توقف أي commit أو push يحمل ملف ⁦.env⁩ أو مفتاحًا أو token أو ملفًا أكبر من 10 MB.</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>يعيد تعيين قاعدة بيانات التطوير، فيُنشئها التطبيق ويملؤها بالبيانات الأولية من جديد عند تشغيله التالي، أو يفتحها في DbGate.</value>
   </data>
   <data name="CliRefOutdated" xml:space="preserve">
-    <value>يسرد الإصدارات المثبّتة في مشروعك التي صدر لها إصدار أحدث، من الحزم وGitHub Actions وSDK الخاص بـ C# .NET، مع ملف كلٍّ منها وسطره، والإصدارات المُبقاة عمدًا مع سبب إبقائها.</value>
+    <value>يسرد الإصدارات المثبّتة في مشروعك التي صدر لها إصدار أحدث، من الحزم وGitHub Actions وSDK الخاص بـ ⁦C# .NET⁩، مع ملف كلٍّ منها وسطره، والإصدارات المُبقاة عمدًا مع سبب إبقائها.</value>
   </data>
   <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
     <value>Windows (PowerShell)</value>

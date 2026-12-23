@@ -1,6 +1,6 @@
 <svg class="restaurant-machine @Class" viewBox="0 0 360 320" role="img" aria-label="@Label">
     <ellipse cx="180" cy="300" rx="150" ry="10" class="rm-shadow" />
-    <rect x="40" y="250" width="280" height="40" rx="8" class="rm-counter" />
+    <rect x="40" y="266" width="280" height="30" rx="8" class="rm-counter" />
     <path d="M110 70C110 40 250 40 250 70Z" class="rm-copper-dark" />
     <rect x="172" y="22" width="16" height="22" rx="4" class="rm-copper-dark" />
     <circle cx="180" cy="18" r="9" class="rm-copper" />
@@ -12,15 +12,17 @@
     <rect x="80" y="186" width="200" height="22" rx="6" class="rm-chrome" />
     @foreach (var x in groups)
     {
+        var side = x < 180 ? -1 : 1;
+
         <g transform="@FormattableString.Invariant($"translate({x} 208)")">
             <rect x="-14" y="0" width="28" height="14" rx="3" class="rm-chrome" />
-            <path d="M0 0L-26 -96" class="rm-lever" />
-            <circle cx="-27" cy="-100" r="8" class="rm-knob" />
+            <path d="@FormattableString.Invariant($"M0 0L{side * 26} -96")" class="rm-lever" />
+            <circle cx="@FormattableString.Invariant($"{side * 27}")" cy="-100" r="8" class="rm-knob" />
             <rect x="-22" y="14" width="44" height="8" rx="4" class="rm-handle" />
-            <path d="M-4 22V36M4 22V36" class="rm-pour" />
-            <path d="M-16 38H16L13 56Q12 60 8 60H-8Q-12 60 -13 56Z" class="rm-cup" />
-            <path d="M16 42q8 0 8 6t-8 6" class="rm-cup-handle" />
+            <path d="M-4 22V30M4 22V30" class="rm-pour" />
+            <path d="M-16 30H16L13 48Q12 52 8 52H-8Q-12 52 -13 48Z" class="rm-cup" />
+            <path d="M16 34q8 0 8 6t-8 6" class="rm-cup-handle" />
         </g>
     }
-    <rect x="70" y="244" width="220" height="8" rx="3" class="rm-tray" />
+    <rect x="70" y="260" width="220" height="8" rx="3" class="rm-tray" />
 </svg>

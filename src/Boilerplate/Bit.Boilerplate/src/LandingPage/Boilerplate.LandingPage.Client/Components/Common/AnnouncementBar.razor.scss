@@ -10,6 +10,7 @@
     justify-content: center;
     gap: 8px;
     min-height: 40px;
+    --bit-Button-text-color: var(--lp-announcement-fg, var(--lp-bg));
 
     p {
         flex: 1;

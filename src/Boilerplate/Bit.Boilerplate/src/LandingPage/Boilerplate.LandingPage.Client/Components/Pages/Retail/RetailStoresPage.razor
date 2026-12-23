@@ -62,7 +62,7 @@
 
                             <tr class="@(isToday ? "is-today" : null)" aria-current="@(isToday ? "date" : null)">
                                 <th scope="row">
-                                    @DaysLabel(days)
+                                    @($"{DaysLabel(days)} ")
                                     @if (isToday)
                                     {
                                         <span class="retail-store-today">@R[nameof(RetailStrings.StoresToday)]</span>

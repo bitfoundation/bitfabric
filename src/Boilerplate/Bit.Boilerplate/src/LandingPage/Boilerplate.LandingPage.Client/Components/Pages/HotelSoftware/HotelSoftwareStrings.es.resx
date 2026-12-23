@@ -277,7 +277,7 @@
         <value>Marcar como limpia</value>
     </data>
     <data name="DeskMarkCleanLabel" xml:space="preserve">
-        <value>Marcar la habitación {0} como limpia</value>
+        <value>Marcar como limpia, habitación {0}</value>
     </data>
     <data name="DeskMessageIn" xml:space="preserve">
         <value>{0} ha hecho el check-in en la habitación {1}. El código de la puerta se ha enviado por correo.</value>

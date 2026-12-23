@@ -28,6 +28,7 @@ public partial class WaitlistForm
     private bool wantsUpdates;
     private bool isSubmitting;
     private string? error;
+    private bool isEmailInvalid;
     private WaitlistJoinResult? result;
     private List<LandingPlatform> offeredPlatforms = [];
     private readonly HashSet<LandingPlatform> selectedPlatforms = [];
@@ -75,8 +76,9 @@ public partial class WaitlistForm
             return;
 
         error = null;
+        isEmailInvalid = string.IsNullOrWhiteSpace(email) || email.Contains('@') is false;
 
-        if (string.IsNullOrWhiteSpace(email) || email.Contains('@') is false)
+        if (isEmailInvalid)
         {
             error = Localizer[nameof(LandingStrings.WaitlistInvalidEmail)];
             return;
@@ -94,7 +96,7 @@ public partial class WaitlistForm
             result = await waitlistClient.JoinAsync(new()
             {
                 Site = Site.Key,
-                Email = email.Trim(),
+                Email = email!.Trim(),
                 Name = name,
                 Platforms = [.. selectedPlatforms.Select(p => p.ToString())],
                 WantsUpdates = wantsUpdates,
