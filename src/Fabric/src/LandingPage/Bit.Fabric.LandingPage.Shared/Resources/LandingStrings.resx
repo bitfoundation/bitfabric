@@ -954,10 +954,10 @@
     <value>Working without internet</value>
   </data>
     <data name="NewProjectHelpOfflineLead" xml:space="preserve">
-    <value>Your app normally reads and saves its data on your server, so it needs internet. With this, it also keeps a copy of its data on each phone, computer and browser: people go on working offline, and what they change is sent to your server once they're back online.</value>
+    <value>Your app normally reads and saves everything on your server, so it needs internet. With this, it also keeps a copy of each person's data and files, such as photos, on their phone, computer and browser: people go on working offline, and what they change is sent to your server once they're back online.</value>
   </data>
     <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
-    <value>Keep it off unless people really must work without internet, like in a warehouse or out in the field. It makes the web app a few MB bigger and slower to start.</value>
+    <value>Keep it off unless people really must work without internet, like in a warehouse or out in the field. It makes the business side of your project more complicated, and the web app about 2 MB bigger.</value>
   </data>
     <data name="NewProjectHelpOfflineLater" xml:space="preserve">
     <value>Add the offline database</value>
@@ -969,19 +969,25 @@
     <value>How does the app catch up with the server?</value>
   </data>
     <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
-    <value>It keeps a small database on the device, in the browser too. What people change offline is sent to your server once they're back online. The sample to-do list shows how; your own data needs the same setup, which your AI can do.</value>
+    <value>What people do offline, photos and other files included, is saved on their device and sent to your server once they're back online. The phone apps do this in the background too. The sample to-do list already works this way, and your AI sets up your own data the same way.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>What if two people change the same thing?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>If it's the same field, such as a phone number, the app asks the user which one to keep. If someone else should decide, like a manager for a price, tell your AI.</value>
   </data>
     <data name="NewProjectFaqOfflineSize" xml:space="preserve">
     <value>How much heavier does it make the web app?</value>
   </data>
     <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
-    <value>About 2 MB more for the web app to download, and a slower first start.</value>
+    <value>About 2 MB more to download. The first visit also takes longer to open, because the whole web app downloads first, so it can open offline later.</value>
   </data>
     <data name="NewProjectFaqOfflineLater" xml:space="preserve">
     <value>Can I add it later?</value>
   </data>
     <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
-    <value>Yes. Ask your AI to add the offline database.</value>
+    <value>Yes. Ask your AI to add the offline database. If you already know people need it, starting with it is less work.</value>
   </data>
     <data name="NewProjectHelpLineTitle" xml:space="preserve">
     <value>About the line you paste</value>
@@ -1215,10 +1221,10 @@
     <value>Works offline</value>
   </data>
     <data name="NewProjectOfflineText" xml:space="preserve">
-    <value>Keeps a copy of its data on each phone, computer and browser, so people can go on working without internet. Most apps don't need it.</value>
+    <value>Keeps a copy of each person's data and files, such as photos, on their phone, computer and browser, so they can go on working without internet. Most apps don't need it.</value>
   </data>
     <data name="NewProjectOfflineWarning" xml:space="preserve">
-    <value>Pick this only if people really must work offline. It puts a database on every device, so the web app downloads a few MB more and starts noticeably slower.</value>
+    <value>Working offline is built into your project, for data and for files such as photos. But it also makes the business side of your project more complicated, and there's no way around that: when two people change the same thing while offline, someone has to decide which change counts. If you don't need it, we really recommend turning it back off.</value>
   </data>
     <data name="NewProjectGitHubTitle" xml:space="preserve">
     <value>Where should your code be kept?</value>

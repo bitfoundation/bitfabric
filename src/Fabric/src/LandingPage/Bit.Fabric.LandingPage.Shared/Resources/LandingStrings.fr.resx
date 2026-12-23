@@ -924,10 +924,10 @@
     <value>Travailler sans connexion Internet</value>
   </data>
     <data name="NewProjectHelpOfflineLead" xml:space="preserve">
-    <value>Normalement, votre application lit et enregistre ses données sur votre serveur : elle a donc besoin d’Internet. Avec cette option, elle conserve aussi une copie de ses données sur chaque téléphone, ordinateur et navigateur. Les utilisateurs peuvent continuer à travailler hors connexion, puis leurs modifications sont envoyées à votre serveur dès qu’ils se reconnectent.</value>
+    <value>Normalement, votre application lit et enregistre tout sur votre serveur : elle a donc besoin d’Internet. Avec cette option, elle conserve aussi une copie des données et des fichiers de chaque utilisateur, comme ses photos, sur son téléphone, son ordinateur et dans son navigateur. Les utilisateurs peuvent continuer à travailler hors connexion, puis leurs modifications sont envoyées à votre serveur dès qu’ils se reconnectent.</value>
   </data>
     <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
-    <value>Laissez cette option désactivée, sauf si les utilisateurs doivent vraiment travailler sans Internet, par exemple dans un entrepôt ou sur le terrain. Elle alourdit l’application web de quelques Mo et ralentit son démarrage.</value>
+    <value>Laissez cette option désactivée, sauf si les utilisateurs doivent vraiment travailler sans Internet, par exemple dans un entrepôt ou sur le terrain. Elle complique le côté métier de votre projet et alourdit l’application web d’environ 2 Mo.</value>
   </data>
     <data name="NewProjectHelpOfflineLater" xml:space="preserve">
     <value>Ajouter la base de données hors connexion</value>
@@ -939,19 +939,25 @@
     <value>Comment l’application se synchronise-t-elle avec le serveur ?</value>
   </data>
     <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
-    <value>Elle conserve une petite base de données sur l’appareil, y compris dans le navigateur. Les modifications effectuées hors connexion sont envoyées à votre serveur dès que l’appareil se reconnecte. La liste de tâches d’exemple montre comment faire ; vos propres données nécessitent la même configuration, que votre IA peut mettre en place.</value>
+    <value>Ce que les utilisateurs font hors connexion, photos et autres fichiers compris, est enregistré sur leur appareil et envoyé à votre serveur dès qu’ils se reconnectent. Les applications mobiles le font aussi en arrière-plan. La liste de tâches d’exemple fonctionne déjà ainsi, et votre IA configure vos propres données de la même façon.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>Et si deux personnes modifient la même chose ?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>S’il s’agit du même champ, par exemple un numéro de téléphone, l’application demande à l’utilisateur lequel garder. Si quelqu’un d’autre doit décider, comme un responsable pour un prix, dites-le à votre IA.</value>
   </data>
     <data name="NewProjectFaqOfflineSize" xml:space="preserve">
     <value>De combien l’application web est-elle alourdie ?</value>
   </data>
     <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
-    <value>Environ 2 Mo supplémentaires à télécharger pour l’application web, avec un premier démarrage plus lent.</value>
+    <value>Environ 2 Mo de plus à télécharger. La première visite est aussi plus longue à s’ouvrir, car toute l’application web est d’abord téléchargée pour pouvoir s’ouvrir ensuite hors connexion.</value>
   </data>
     <data name="NewProjectFaqOfflineLater" xml:space="preserve">
     <value>Puis-je l’ajouter plus tard ?</value>
   </data>
     <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
-    <value>Oui. Demandez à votre IA d’ajouter la base de données hors connexion.</value>
+    <value>Oui. Demandez à votre IA d’ajouter la base de données hors connexion. Si vous savez déjà qu’elle sera utile, commencer avec elle demande moins de travail.</value>
   </data>
     <data name="NewProjectHelpLineTitle" xml:space="preserve">
     <value>À propos de la commande à coller</value>
@@ -1176,10 +1182,10 @@
     <value>Fonctionne hors ligne</value>
   </data>
     <data name="NewProjectOfflineText" xml:space="preserve">
-    <value>Conserve une copie de vos données sur chaque téléphone, ordinateur et navigateur, afin de pouvoir continuer à travailler sans Internet. La plupart des apps n’en ont pas besoin.</value>
+    <value>Conserve une copie des données et des fichiers de chaque utilisateur, comme ses photos, sur son téléphone, son ordinateur et dans son navigateur, afin qu’il puisse continuer à travailler sans Internet. La plupart des apps n’en ont pas besoin.</value>
   </data>
     <data name="NewProjectOfflineWarning" xml:space="preserve">
-    <value>Choisissez cette option uniquement si le travail hors ligne est vraiment indispensable. Une base de données est installée sur chaque appareil : l’app web télécharge donc quelques Mo supplémentaires et démarre nettement plus lentement.</value>
+    <value>Le travail hors ligne est intégré à votre projet, pour les données comme pour les fichiers, par exemple les photos. Mais il complique aussi le côté métier de votre projet, et c’est inévitable : quand deux personnes modifient la même chose hors ligne, quelqu’un doit décider quelle modification compte. Si vous n’en avez pas besoin, nous vous recommandons vraiment de le désactiver à nouveau.</value>
   </data>
     <data name="NewProjectGitHubTitle" xml:space="preserve">
     <value>Où votre code doit-il être conservé ?</value>

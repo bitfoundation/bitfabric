@@ -924,10 +924,10 @@
     <value>Ohne Internet arbeiten</value>
   </data>
     <data name="NewProjectHelpOfflineLead" xml:space="preserve">
-    <value>Deine App liest und speichert ihre Daten normalerweise auf deinem Server und benötigt daher Internet. Mit dieser Option wird außerdem eine Kopie der Daten auf jedem Telefon, Computer und in jedem Browser gespeichert: Die Benutzer können offline weiterarbeiten, und ihre Änderungen werden an deinen Server gesendet, sobald sie wieder online sind.</value>
+    <value>Deine App liest und speichert normalerweise alles auf deinem Server und benötigt daher Internet. Mit dieser Option speichert sie außerdem eine Kopie der Daten und Dateien jedes Benutzers, etwa Fotos, auf dessen Telefon und Computer und im Browser: Die Benutzer können offline weiterarbeiten, und ihre Änderungen werden an deinen Server gesendet, sobald sie wieder online sind.</value>
   </data>
     <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
-    <value>Lass es deaktiviert, sofern die Benutzer nicht wirklich ohne Internet arbeiten müssen, etwa in einem Lager oder im Außendienst. Dadurch wird die Web-App einige MB größer und startet langsamer.</value>
+    <value>Lass es deaktiviert, sofern die Benutzer nicht wirklich ohne Internet arbeiten müssen, etwa in einem Lager oder im Außendienst. Es macht die geschäftliche Seite deines Projekts komplizierter und die Web-App etwa 2 MB größer.</value>
   </data>
     <data name="NewProjectHelpOfflineLater" xml:space="preserve">
     <value>Offline-Datenbank hinzufügen</value>
@@ -936,22 +936,28 @@
     <value>Offline-App live anzeigen</value>
   </data>
     <data name="NewProjectFaqOfflineSync" xml:space="preserve">
-    <value>Wie holt die App die Daten mit dem Server ab?</value>
+    <value>Wie gleicht sich die App mit dem Server ab?</value>
   </data>
     <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
-    <value>Sie speichert eine kleine Datenbank auf dem Gerät, auch im Browser. Änderungen, die Benutzer offline vornehmen, werden an deinen Server gesendet, sobald sie wieder online sind. Die Beispiel-To-do-Liste zeigt, wie das funktioniert; deine eigenen Daten benötigen dieselbe Einrichtung, die deine KI vornehmen kann.</value>
+    <value>Was Benutzer offline tun, auch Fotos und andere Dateien, wird auf ihrem Gerät gespeichert und an deinen Server gesendet, sobald sie wieder online sind. Die Handy-Apps erledigen das auch im Hintergrund. Die Beispiel-To-do-Liste funktioniert von Anfang an so, und deine KI richtet deine eigenen Daten genauso ein.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>Was passiert, wenn zwei Personen dasselbe ändern?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>Ist es dasselbe Feld, etwa eine Telefonnummer, fragt die App den Benutzer, welcher Wert bleiben soll. Soll jemand anderes entscheiden, etwa der Chef bei einem Preis, sag es deiner KI.</value>
   </data>
     <data name="NewProjectFaqOfflineSize" xml:space="preserve">
     <value>Wie viel größer wird die Web-App dadurch?</value>
   </data>
     <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
-    <value>Etwa 2 MB mehr zum Herunterladen und ein langsamerer erster Start.</value>
+    <value>Etwa 2 MB mehr zum Herunterladen. Auch der erste Besuch dauert länger, weil zuerst die ganze Web-App heruntergeladen wird, damit sie später auch offline startet.</value>
   </data>
     <data name="NewProjectFaqOfflineLater" xml:space="preserve">
     <value>Kann ich das später hinzufügen?</value>
   </data>
     <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
-    <value>Ja. Bitte deine KI, die Offline-Datenbank hinzuzufügen.</value>
+    <value>Ja. Bitte deine KI, die Offline-Datenbank hinzuzufügen. Wenn du schon weißt, dass sie gebraucht wird, macht es weniger Arbeit, gleich damit zu starten.</value>
   </data>
     <data name="NewProjectHelpLineTitle" xml:space="preserve">
     <value>Über die eingefügte Zeile</value>
@@ -1176,10 +1182,10 @@
     <value>Funktioniert offline</value>
   </data>
     <data name="NewProjectOfflineText" xml:space="preserve">
-    <value>Auf jedem Smartphone, Computer und in jedem Browser wird eine Kopie Ihrer Daten gespeichert, sodass die Arbeit auch ohne Internet fortgesetzt werden kann. Die meisten Apps benötigen das nicht.</value>
+    <value>Speichert eine Kopie der Daten und Dateien jedes Benutzers, etwa Fotos, auf dessen Telefon und Computer und im Browser, sodass die Arbeit auch ohne Internet weitergehen kann. Die meisten Apps brauchen das nicht.</value>
   </data>
     <data name="NewProjectOfflineWarning" xml:space="preserve">
-    <value>Wählen Sie dies nur, wenn Benutzer wirklich offline arbeiten müssen. Auf jedem Gerät wird eine Datenbank eingerichtet, daher lädt die Web-App einige MB mehr herunter und startet deutlich langsamer.</value>
+    <value>Offline zu arbeiten ist in deinem Projekt eingebaut, für Daten und für Dateien wie Fotos. Es macht aber auch die geschäftliche Seite deines Projekts komplizierter, und das lässt sich nicht vermeiden: Wenn zwei Personen offline dasselbe ändern, muss jemand entscheiden, welche Änderung gilt. Wenn du es nicht brauchst, empfehlen wir dir wirklich, es wieder auszuschalten.</value>
   </data>
     <data name="NewProjectGitHubTitle" xml:space="preserve">
     <value>Wo soll Ihr Code gespeichert werden?</value>
