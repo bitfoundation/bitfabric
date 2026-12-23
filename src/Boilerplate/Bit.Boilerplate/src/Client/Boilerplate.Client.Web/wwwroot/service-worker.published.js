@@ -82,6 +82,7 @@ self.assetsExclude = [
     // The standalone app's css bundle; Server.Web serves that css inside its own bundle below instead.
     ...(isServerHosted ? [/Boilerplate\.Client\.Web\.styles\.css$/, /^_framework\/blazor\.webassembly\.js$/] : [])
 ];
+// Once Client.Web has a .razor.scss, its Boilerplate.Client.Web.bundle.scp.css is built and belongs in this list too.
 self.externalAssets = [
     {
         "url": "/"
@@ -92,9 +93,6 @@ self.externalAssets = [
         },
         {
             "url": "Boilerplate.Server.Web.styles.css"
-        },
-        {
-            "url": "Boilerplate.Client.Web.bundle.scp.css"
         }
     ] : [])
 ];
