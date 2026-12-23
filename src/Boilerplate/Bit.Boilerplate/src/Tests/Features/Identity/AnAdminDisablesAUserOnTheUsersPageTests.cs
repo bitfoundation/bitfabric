@@ -41,6 +41,7 @@ public class AnAdminDisablesAUserOnTheUsersPageTests : AppPageTest
 
         await Expect(row.GetByText(AppStrings.Disabled, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(Page.GetByText(AppStrings.AccountDisabled, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.GetByText(AppStrings.NoActiveSession, new() { Exact = true }).First).ToBeVisibleAsync();
         await Expect(DisableButton(Page)).ToHaveCountAsync(0);
 
         await using var usersContext = await NewBrowserContext(server);

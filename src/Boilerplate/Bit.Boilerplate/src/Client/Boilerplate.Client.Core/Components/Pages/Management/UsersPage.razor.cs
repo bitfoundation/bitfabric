@@ -290,6 +290,8 @@ public partial class UsersPage
 
         await userManagementController.Disable(user.Id, CurrentCancellationToken);
 
+        user.LastSeenOn = null; // Their sessions ended.
+
         if (canDisableAccounts)
         {
             user.DisabledOn = TimeProvider.GetUtcNow();

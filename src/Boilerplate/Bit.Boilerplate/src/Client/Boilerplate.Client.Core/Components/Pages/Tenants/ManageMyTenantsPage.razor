@@ -185,11 +185,14 @@
                                 </BitStack>
 
                                 @* IsActive is read-only here; it can only be toggled from the tenant management page. *@
-                                <BitTag Variant="BitVariant.Outline"
-                                        Size="BitSize.Small"
-                                        Style="flex-shrink:0"
-                                        Color="@(tenant.IsActive ? BitColor.Success : BitColor.Error)"
-                                        Text="@Localizer[tenant.IsActive ? nameof(AppStrings.Active) : nameof(AppStrings.Inactive)]" />
+                                @if (IsDisabledIn(tenant) is false)
+                                {
+                                    <BitTag Variant="BitVariant.Outline"
+                                            Size="BitSize.Small"
+                                            Style="flex-shrink:0"
+                                            Color="@(tenant.IsActive ? BitColor.Success : BitColor.Error)"
+                                            Text="@Localizer[tenant.IsActive ? nameof(AppStrings.Active) : nameof(AppStrings.Inactive)]" />
+                                }
                             </BitStack>
 
                             <BitStack Horizontal HorizontalAlign="BitAlignment.End" VerticalAlign="BitAlignment.Center" Gap="0.5rem" Wrap FitHeight>

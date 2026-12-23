@@ -28,6 +28,7 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
         //#if (multitenant == true)
         user.DisabledInTenantOn = disabledInTenant.Contains(user.Id) ? DateTimeOffset.UtcNow : null;
         //#endif
+        user.LastSeenOn = IsDisabled(user.Id) ? null : user.LastSeenOn;
         return user;
     });
 
@@ -39,7 +40,7 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
 
     public Task<List<UserSessionDto>> GetUserSessions(Guid userId, CancellationToken cancellationToken)
         => Load("sessions", () => SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions
-                                                       .Where(session => revokedSessions.Contains(SessionId(userId, session.Id)) is false)
+                                                       .Where(session => IsDisabled(userId) is false && revokedSessions.Contains(SessionId(userId, session.Id)) is false)
                                                        .Select(session => { session.Id = SessionId(userId, session.Id); return session; })
                                                        .ToList(),
                 () => [], cancellationToken);
@@ -71,6 +72,12 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
             //#endif
             disabledAccounts.Remove(userId);
         }, cancellationToken);
+
+    private bool IsDisabled(Guid userId) => disabledAccounts.Contains(userId)
+        //#if (multitenant == true)
+        || disabledInTenant.Contains(userId)
+        //#endif
+        ;
 
     //#if (multitenant == true)
     private bool IsGlobalAdmin => WorkbenchDemoUsers.Find(ScenarioState.Scenario.User).Role is AppRoles.GlobalAdmin;

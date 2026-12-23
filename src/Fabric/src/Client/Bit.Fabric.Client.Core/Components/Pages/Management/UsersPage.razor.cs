@@ -49,9 +49,7 @@ public partial class UsersPage
 
         canManageUsers = user.HasFeature(AppFeatures.Management.Users_Manage);
         // Under multitenancy, without Users_Manage_Global one disables a user in the current tenant only (See UserManagementController.Disable).
-        canDisableAccounts = canManageUsers
-            && user.HasFeature(AppFeatures.Management.Users_Manage_Global)
-            ;
+        canDisableAccounts = canManageUsers && user.HasFeature(AppFeatures.Management.Users_Manage_Global);
         canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
         // Under multitenancy an export spans every tenant of the account, so only Users_Manage_Global may take one.
         canExportPersonalData = user.HasFeature(AppFeatures.Management.PersonalData_Export)
@@ -244,17 +242,11 @@ public partial class UsersPage
         await RefreshData();
     }
 
-    private static bool IsDisabled(UserDto user) => user.DisabledOn is not null
-        || user.DisabledInTenantOn is not null
-        ;
+    private static bool IsDisabled(UserDto user) => user.DisabledOn is not null || user.DisabledInTenantOn is not null;
 
-    private bool CanDisable(UserDto user) => canDisableAccounts ? user.DisabledOn is null : canManageUsers
-        && user.DisabledInTenantOn is null
-        ;
+    private bool CanDisable(UserDto user) => canDisableAccounts ? user.DisabledOn is null : canManageUsers && user.DisabledInTenantOn is null;
 
-    private bool CanEnable(UserDto user) => (canDisableAccounts && user.DisabledOn is not null)
-        || (canManageUsers && user.DisabledInTenantOn is not null)
-        ;
+    private bool CanEnable(UserDto user) => (canDisableAccounts && user.DisabledOn is not null) || (canManageUsers && user.DisabledInTenantOn is not null);
 
     private string DisableUserMessage
     {
@@ -276,6 +268,8 @@ public partial class UsersPage
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         await userManagementController.Disable(user.Id, CurrentCancellationToken);
+
+        user.LastSeenOn = null; // Their sessions ended.
 
         if (canDisableAccounts)
         {
