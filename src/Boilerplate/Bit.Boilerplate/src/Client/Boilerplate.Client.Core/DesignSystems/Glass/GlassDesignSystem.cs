@@ -55,7 +55,7 @@ public static class GlassDesignSystem
             new BitDropMenuParams { Classes = new() { Callout = "glass-md glass-menu" } },
             new BitToggleParams { Classes = new() { Root = "glass-switch", Checked = "glass-switch-on", Thumb = "glass-switch-knob" } },
             new BitSliderParams { Classes = new() { Root = "glass-slider", Thumb = "glass-slider-knob" } },
-            new BitPivotParams { Classes = new() { Header = "glass-segmented", HeaderItem = "glass-segment" } },
+            new BitPivotParams { Classes = new() { Header = "glass-segmented app-tabs", HeaderItem = "glass-segment" } },
             new BitNavBarParams { Indicator = BitNavBarIndicator.None, Classes = new() { Root = "glass-sm glass-tab-bar", ItemWrapper = "glass-tab-wrapper", Item = "glass-tab", SelectedItem = "glass-tab-selected bit-icon-filled" } },
             new BitNavParams { Classes = navClasses },
             new BitNavPanelParams { NavClasses = navClasses, Classes = new() { Root = "glass-sidebar" }, SearchBoxClasses = new() { InputContainer = "glass-sidebar-search" } },

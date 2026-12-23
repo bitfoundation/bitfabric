@@ -73,7 +73,7 @@ public static class MaterialDesignSystem
             new BitNavBarParams { Indicator = BitNavBarIndicator.Pill, Classes = new() { ItemIconContainer = "m3-navbar-icon", ItemText = "m3-navbar-text", SelectedItem = "m3-navbar-selected bit-icon-filled" } },
             new BitNavParams { Classes = navClasses },
             new BitNavPanelParams { ToggleIconName = BitIconName.CollapseMenu, NavClasses = navClasses, Classes = new() { ToggleButton = "m3-nav-button", ToggleSearchButton = "m3-nav-button", CloseButton = "m3-nav-button" } },
-            new BitPivotParams { Classes = new() { HeaderItem = "m3-tab" } },
+            new BitPivotParams { Classes = new() { Header = "app-tabs", HeaderItem = "m3-tab" } },
             new BitSliderParams { Classes = new() { Root = "m3-slider", SliderBox = "m3-slider-box", Thumb = "m3-slider-thumb" } },
             new BitProgressParams { Classes = new() { Root = "m3-progress", BarContainer = "m3-progress-bars", Bar = "m3-progress-bar" } },
             new BitCardParams { Classes = new() { Root = "m3-surface-low" } },

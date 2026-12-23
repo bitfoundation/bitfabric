@@ -77,7 +77,7 @@ public static class Fluent2DesignSystem
             },
             new BitNavParams { Classes = navClasses },
             new BitNavPanelParams { NavClasses = navClasses },
-            new BitPivotParams { Classes = new() { HeaderItem = "fluent2-tab" } },
+            new BitPivotParams { Classes = new() { Header = "app-tabs", HeaderItem = "fluent2-tab" } },
             new BitOtpInputParams { Classes = new() { Input = "fluent2-input" } },
             new BitColorPickerParams
             {
