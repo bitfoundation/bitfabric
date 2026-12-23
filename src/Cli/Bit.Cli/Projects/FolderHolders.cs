@@ -78,7 +78,10 @@ public static class FolderHolders
         return string.Equals(Path.TrimEndingDirectorySeparator(current), root, StringComparison.OrdinalIgnoreCase) || ProjectProcesses.IsUnder(current, root);
     }
 
-    public static int? ParentOf(int id)
+    /// <summary>The process's parent. Its id stays with the process once the parent exits, and Windows may have given it to a newer process since.</summary>
+    public static int? ParentOf(int id) => ParentOf(id, StartOf);
+
+    internal static int? ParentOf(int id, Func<int, long?> startOf)
     {
         var handle = OpenProcess(ProcessQueryLimitedInformation, false, id);
 
@@ -89,7 +92,29 @@ public static class FolderHolders
         {
             var info = new ProcessBasicInformation();
 
-            return NtQueryInformationProcess(handle, 0, ref info, Marshal.SizeOf<ProcessBasicInformation>(), out _) == 0 ? (int)info.InheritedFromUniqueProcessId : null;
+            if (NtQueryInformationProcess(handle, 0, ref info, Marshal.SizeOf<ProcessBasicInformation>(), out _) != 0)
+                return null;
+
+            var parent = (int)info.InheritedFromUniqueProcessId;
+
+            return startOf(parent) > startOf(id) ? null : parent;
+        }
+        finally
+        {
+            CloseHandle(handle);
+        }
+    }
+
+    private static long? StartOf(int id)
+    {
+        var handle = OpenProcess(ProcessQueryLimitedInformation, false, id);
+
+        if (handle == 0)
+            return null;
+
+        try
+        {
+            return GetProcessTimes(handle, out var start, out _, out _, out _) ? start : null;
         }
         finally
         {
@@ -153,6 +178,9 @@ public static class FolderHolders
 
     [DllImport("kernel32.dll")]
     private static extern bool CloseHandle(nint handle);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool GetProcessTimes(nint process, out long creation, out long exit, out long kernel, out long user);
 
     [DllImport("kernel32.dll")]
     private static extern bool ReadProcessMemory(nint process, nint baseAddress, byte[] buffer, int size, out nint bytesRead);
