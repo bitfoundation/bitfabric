@@ -188,6 +188,7 @@ public class ChecksUITests : WorkbenchPageTest
             <div style='--data-color: #0000ff; background-color: #0000ff'>A chart's color</div>
             <div style='color: var(--bit-clr-pri)'>The theme's color</div>
             <div style='background-color: color-mix(in srgb, var(--bit-clr-pri) 30%, white)'>A mix of the theme's color</div>
+            <div style='background-color: color-mix(in oklab, var(--bit-clr-pri) 86%, transparent)'>The theme's color, see-through</div>
             """);
 
         await RunTheChecks();

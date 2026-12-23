@@ -978,7 +978,27 @@ export function parseColor(value: string): Rgba | null {
         return [r, g, b, a];
     }
 
+    // What a color-mix(in oklab, ...) computes to.
+    const oklab = value.match(/^oklab\(([^)]+)\)$/);
+    if (oklab) {
+        const [l, x, y, a = 1] = oklab[1].split(/[\s/]+/).filter(Boolean).map(Number);
+        return [...oklabToSrgb(l, x, y), a];
+    }
+
     return null;
+}
+
+function oklabToSrgb(l: number, x: number, y: number): [number, number, number] {
+    const long = (l + 0.3963377774 * x + 0.2158037573 * y) ** 3;
+    const medium = (l - 0.1055613458 * x - 0.0638541728 * y) ** 3;
+    const short = (l - 0.0894841775 * x - 1.291485548 * y) ** 3;
+    const encode = (value: number) => value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055;
+
+    return [
+        encode(4.0767416621 * long - 3.3077115913 * medium + 0.2309699292 * short),
+        encode(-1.2684380046 * long + 2.6097574011 * medium - 0.3413193965 * short),
+        encode(-0.0041960863 * long - 0.7034186147 * medium + 1.707614701 * short)
+    ];
 }
 
 /** Whether a color is a theme color, or a theme color mixed with white, black or a theme background or foreground. */
