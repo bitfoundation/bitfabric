@@ -131,7 +131,7 @@ public class TourCommentUITests : ReviewPageTest
         await Page.WaitForTimeoutAsync(4000);
 
         await Expect(View().Locator(".shifts")).ToHaveCountAsync(0);
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsAdd, new() { Exact = true })).ToBeAttachedAsync();
+        await Expect(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true })).ToBeAttachedAsync();
     }
     //#endif
 
