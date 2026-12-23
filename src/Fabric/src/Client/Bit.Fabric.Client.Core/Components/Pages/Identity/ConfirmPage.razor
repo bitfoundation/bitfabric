@@ -64,7 +64,7 @@
                                     @Localizer[nameof(AppStrings.EmailConfirmationSuccessTitle), emailModel.Email!]
                                 </BitText>
 
-                                <BitText Typography="BitTypography.Subtitle1" Gutter>
+                                <BitText Typography="BitTypography.Body1" Gutter>
                                     @Localizer[nameof(AppStrings.EmailConfirmationSuccessMessage)]
                                 </BitText>
 
@@ -130,7 +130,7 @@
                                     @Localizer[nameof(AppStrings.PhoneConfirmationSuccessTitle), phoneModel.PhoneNumber!]
                                 </BitText>
 
-                                <BitText Typography="BitTypography.Subtitle1" Gutter>
+                                <BitText Typography="BitTypography.Body1" Gutter>
                                     @Localizer[nameof(AppStrings.PhoneConfirmationSuccessMessage)]
                                 </BitText>
 
@@ -145,7 +145,7 @@
                 <BitLink Href="@($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">@Localizer[nameof(AppStrings.SignIn)]</BitLink>
                 @if (FeatureSwitches.SignUp)
                 {
-                    <BitText>@Localizer[nameof(AppStrings.Or)]</BitText>
+                    <BitText Typography="BitTypography.Body1">@Localizer[nameof(AppStrings.Or)]</BitText>
                     <BitLink Href="@($"{PageUrls.SignUp}?return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">@Localizer[nameof(AppStrings.SignUp)]</BitLink>
                 }
             </BitStack>

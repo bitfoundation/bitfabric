@@ -154,9 +154,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} rad</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>Aktivitetsloggen kunde inte läsas in.</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>Inget har hänt än</value>
   </data>

@@ -130,9 +130,6 @@
   <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
     <value>Automatisch aktualisieren</value>
   </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>Die Hintergrundjobs konnten nicht gelesen werden</value>
-  </data>
   <data name="BackgroundJobsByState" xml:space="preserve">
     <value>Jobs nach Status</value>
   </data>

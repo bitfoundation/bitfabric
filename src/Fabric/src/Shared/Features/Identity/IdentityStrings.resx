@@ -972,7 +972,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>External applications your users have authorized over OAuth.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>No application has been authorized yet.</value>
+    <value>No application has been authorized yet</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>Applications appear here once someone authorizes one; nothing needs registering in advance.</value>
@@ -1080,22 +1080,22 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Done</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Everyone is in this user group already.</value>
+    <value>Everyone is in this user group already</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>No one is in this user group yet.</value>
+    <value>No one is in this user group yet</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Nothing matches "{0}".</value>
+    <value>Nothing matches "{0}"</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>Notify</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>Pick a user group to see its members, features and quota.</value>
+    <value>Pick a user group to see its members, features and quota</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>Pick a user to see their profile, sessions, features and quota.</value>
+    <value>Pick a user to see their profile, sessions, features and quota</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>Rename</value>
@@ -1174,9 +1174,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>Everything</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>Your activity could not be loaded.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>Nothing here yet</value>

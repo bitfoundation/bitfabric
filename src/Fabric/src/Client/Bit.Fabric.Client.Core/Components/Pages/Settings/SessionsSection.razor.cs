@@ -10,6 +10,7 @@ public partial class SessionsSection
     [CascadingParameter(Name = BitAppShell.Container)] public ElementReference? PageScroller { get; set; }
 
     private bool isLoading;
+    private bool loadFailed;
     private Guid? currentSessionId;
     private UserSessionDto? currentSession;
     private int currentPrivilegedSessionsCount;
@@ -39,6 +40,8 @@ public partial class SessionsSection
             isLoading = true;
         }
 
+        loadFailed = false;
+
         try
         {
             var user = (await AuthenticationStateTask).User;
@@ -60,9 +63,10 @@ public partial class SessionsSection
                 AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS.ToString(CultureInfo.InvariantCulture));
             currentPrivilegedSessionsCount = userSessions.Count(us => us.Privileged);
         }
-        catch (KnownException e)
+        catch (Exception exp) when (exp is not OperationCanceledException)
         {
-            SnackBarService.Error(e.Message);
+            loadFailed = currentSession is null; // A failed refresh leaves the sessions shown
+            ExceptionHandler.Handle(exp, loadFailed ? ExceptionDisplayKind.None : ExceptionDisplayKind.Default);
         }
         finally
         {

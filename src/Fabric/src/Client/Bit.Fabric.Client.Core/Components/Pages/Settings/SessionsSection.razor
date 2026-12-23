@@ -14,6 +14,10 @@
                     </BitStack>
                 </BitStack>
             }
+            @if (loadFailed)
+            {
+                <LoadFailedMessage OnRetry="WrapHandled(() => LoadSessions())" />
+            }
             @if (currentSession is not null)
             {
                 @if (hasUnlimitedPrivilegedSessions is false)

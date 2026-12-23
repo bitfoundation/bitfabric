@@ -174,7 +174,7 @@
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.SessionsTitle)]" ItemCount="@(allUserSessions.Count == 0 ? null : allUserSessions.Count)" Key="sessions">
                         @if (isLoadingSessions)
                         {
-                            <BitRollingSquareLoading Size="BitSize.Small" />
+                            <SectionLoading />
                         }
                         else if (allUserSessions.Count == 0)
                         {

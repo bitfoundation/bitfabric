@@ -154,9 +154,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} صف</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>تعذّر تحميل سجل النشاط.</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>لم يحدث شيء بعد</value>
   </data>

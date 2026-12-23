@@ -154,9 +154,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} ligne</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>Le journal d'activité n'a pas pu être chargé.</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>Rien ne s'est encore passé</value>
   </data>

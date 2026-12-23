@@ -112,7 +112,7 @@ public static class WorkbenchPageCatalog
         new("assistant",
             nameof(WorkbenchStrings.AssistantTitle),
             nameof(WorkbenchStrings.AssistantDescription),
-            BitIconName.Robot,
+            BitIconName.ChatBot,
             typeof(AssistantPage),
             nameof(WorkbenchStrings.CategoryAi),
             ["BitAiChat", "BitAiConversationList", "BitAiToolCallView", "BitAiGenerativeUiView", "BitAiArtifactView"],

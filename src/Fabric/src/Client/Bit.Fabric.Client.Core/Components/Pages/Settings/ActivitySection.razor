@@ -37,9 +37,7 @@
             </BitCard>
             break;
         case AuditListStatus.Failed:
-            <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditMineFailed)]" Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
-                <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(Reload)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
-            </BitEmptyState>
+            <LoadFailedMessage OnRetry="WrapHandled(Reload)" />
             break;
         case AuditListStatus.Empty:
             <BitEmptyState IconName="@BitIconName.History" Title="@Localizer[nameof(AppStrings.AuditMineEmpty)]" Description="@Localizer[nameof(AppStrings.AuditMineEmptyDescription)]" />

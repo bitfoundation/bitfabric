@@ -972,7 +972,7 @@
     <value>您的用户通过 OAuth 授权过的外部应用。</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>尚未授权任何应用。</value>
+    <value>尚未授权任何应用</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>一旦有人授权某个应用，它就会出现在这里；无需提前注册任何内容。</value>
@@ -1080,22 +1080,22 @@
     <value>完成</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>所有人都已在此用户组中。</value>
+    <value>所有人都已在此用户组中</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>此用户组中还没有任何人。</value>
+    <value>此用户组中还没有任何人</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>没有与“{0}”匹配的结果。</value>
+    <value>没有与“{0}”匹配的结果</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>通知</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>选择一个用户组，查看其成员、功能和配额。</value>
+    <value>选择一个用户组，查看其成员、功能和配额</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>选择一个用户，查看其个人资料、会话、功能和配额。</value>
+    <value>选择一个用户，查看其个人资料、会话、功能和配额</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>重命名</value>
@@ -1174,9 +1174,6 @@
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>全部</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>无法加载您的活动。</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>暂无内容</value>

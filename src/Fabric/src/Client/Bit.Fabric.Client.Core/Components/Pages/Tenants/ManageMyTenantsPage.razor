@@ -36,9 +36,11 @@
 
         @if (isLoading)
         {
-            <BitStack HorizontalAlign="BitAlignment.Center" Padding="3rem">
-                <BitRippleLoading />
-            </BitStack>
+            <SectionLoading />
+        }
+        else if (loadFailed)
+        {
+            <LoadFailedMessage OnRetry="WrapHandled(LoadTenants)" />
         }
         else
         {
@@ -182,12 +184,7 @@
 
             <BitBasicList Items="tenants" FullWidth FitHeight Style="overflow:visible">
                 <EmptyTemplate>
-                    <BitStack HorizontalAlign="BitAlignment.Center" Gap="1rem" Padding="3rem 1rem">
-                        <BitIcon IconName="@BitIconName.Org" Color="BitColor.Primary" FontSize="3rem" />
-                        <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center">
-                            @Localizer[nameof(AppStrings.SelectTenantMessage)]
-                        </BitText>
-                    </BitStack>
+                    <BitEmptyState IconName="@BitIconName.Org" Description="@Localizer[nameof(AppStrings.SelectTenantMessage)]" Styles="@(new() { Title = "display:none" })" />
                 </EmptyTemplate>
                 <RowTemplate Context="tenant">
                     <BitCard role="listitem" FullWidth Class="tenant-card" @key="tenant.Id">
@@ -259,6 +256,8 @@
 <BitDialog OnOk="WrapHandled(LeaveTenant)"
            @bind-IsOpen="isLeaveTenantDialogOpen"
            Title="@Localizer[tenantToLeave is not null && IsDecliningInvitation(tenantToLeave) ? nameof(AppStrings.DeclineInvitation) : nameof(AppStrings.LeaveTenant)]"
+           OkText="@Localizer[tenantToLeave is not null && IsDecliningInvitation(tenantToLeave) ? nameof(AppStrings.DeclineInvitation) : nameof(AppStrings.LeaveTenant)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Message="@(tenantToLeave is null
                       ? ""
                       : IsDecliningInvitation(tenantToLeave)

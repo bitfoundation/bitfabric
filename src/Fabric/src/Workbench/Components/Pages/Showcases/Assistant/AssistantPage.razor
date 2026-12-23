@@ -43,7 +43,7 @@
                     }
                     else
                     {
-                        <BitAiEmptyState IconName="@BitIconName.Robot"
+                        <BitAiEmptyState IconName="@BitIconName.ChatBot"
                                          Title="@Localizer[nameof(WorkbenchStrings.AssistantWelcomeTitle)]"
                                          Description="@Localizer[nameof(WorkbenchStrings.AssistantWelcomeText)]"
                                          Suggestions="suggestions"
@@ -56,7 +56,8 @@
                                       Value="@(store.Prompt ?? string.Empty)"
                                       ValueChanged="store.Write"
                                       Disabled="IsBlocked"
-                                      Placeholder="@Localizer[nameof(WorkbenchStrings.AssistantPromptPlaceholder)]">
+                                      Placeholder="@Localizer[nameof(WorkbenchStrings.AssistantPromptPlaceholder)]"
+                                      Styles="@(BitAiContextMeter.Measure(session.Conversation).Window is null ? new() { Footer = "display:none" } : null)">
                         <HintTemplate>
                             <BitAiContextMeter Conversation="session.Conversation" />
                         </HintTemplate>

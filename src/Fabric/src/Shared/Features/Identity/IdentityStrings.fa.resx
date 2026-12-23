@@ -972,7 +972,7 @@
     <value>برنامه‌های بیرونی که کاربران شما با OAuth به آن‌ها اجازه داده‌اند.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>هنوز به هیچ برنامه‌ای اجازه داده نشده است.</value>
+    <value>هنوز به هیچ برنامه‌ای اجازه داده نشده است</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>به محض اینکه کسی به برنامه‌ای اجازه بدهد اینجا ظاهر می‌شود؛ لازم نیست چیزی از قبل ثبت شود.</value>
@@ -1080,22 +1080,22 @@
     <value>تمام</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>همه از قبل در این گروه کاربری هستند.</value>
+    <value>همه از قبل در این گروه کاربری هستند</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>هنوز کسی در این گروه کاربری نیست.</value>
+    <value>هنوز کسی در این گروه کاربری نیست</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>چیزی با «{0}» پیدا نشد.</value>
+    <value>چیزی با «{0}» پیدا نشد</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>ارسال اعلان</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>یک گروه کاربری انتخاب کنید تا اعضا، امکانات و ظرفیت آن را ببینید.</value>
+    <value>یک گروه کاربری انتخاب کنید تا اعضا، امکانات و ظرفیت آن را ببینید</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>یک کاربر انتخاب کنید تا پروفایل، نشست‌ها، امکانات و ظرفیتش را ببینید.</value>
+    <value>یک کاربر انتخاب کنید تا پروفایل، نشست‌ها، امکانات و ظرفیتش را ببینید</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>تغییر نام</value>
@@ -1174,9 +1174,6 @@
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>همه</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>فعالیت شما بارگذاری نشد.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>هنوز چیزی اینجا نیست</value>

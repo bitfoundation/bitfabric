@@ -68,6 +68,11 @@ html, body, #app-container {
     }
 }
 
+// Never at a phone's edges.
+:root {
+    --bit-MessageBox-max-width: min(#{$bit-size-dialog-max-width}, calc(100vw - 2rem));
+}
+
 // The room the end of a page leaves under it for the AI chat's button (See AppShell.razor.scss).
 :root:has(.open-panel-button) {
     --app-chat-button-room: 4rem;
@@ -188,6 +193,12 @@ p {
     }
 }
 
+// The content of a tag with no surface of its own, such as an action in a list: its icon stands in line with the text over it.
+.app-bare-tag {
+    // The room keeps the last letter whole where a tight letter spacing pulls it over the tag's cut edge
+    --app-tag-padding: 0 0.125rem;
+}
+
 // The button of a dialog that deletes or revokes. The dialog's Color would paint its Cancel red too.
 .app-danger-button {
     --bit-Dialog-ok-button-color: #{$bit-color-error-text};
@@ -219,6 +230,11 @@ p {
     bottom: $bit-env-inset-bottom;
     width: $bit-env-width-available;
     height: $bit-env-height-available;
+}
+
+// The dialog keeps off the bars of a phone's safe areas; what dims the page behind it dims them too.
+.modal-overlay {
+    inset: calc(-1 * #{$bit-env-inset-top}) calc(-1 * #{$bit-env-inset-right}) calc(-1 * #{$bit-env-inset-bottom}) calc(-1 * #{$bit-env-inset-left});
 }
 
 .selectable, .selectable * {

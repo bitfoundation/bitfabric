@@ -26,17 +26,17 @@
 
         @if (isLoading)
         {
-            <BitRollingSquareLoading Size="BitSize.Small" />
+            <SectionLoading />
+        }
+        else if (loadFailed)
+        {
+            <LoadFailedMessage OnRetry="WrapHandled(LoadClients)" />
         }
         else if (clients.Count is 0)
         {
-            <BitStack HorizontalAlign="BitAlignment.Center" Gap="0.5rem" Padding="3rem 1rem" Self="BitAlignment.Center" Class="empty-state">
-                <BitIcon IconName="@BitIconName.PlugDisconnected" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
-                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.OAuthClientsEmptyTitle)]</BitText>
-                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">
-                    @Localizer[nameof(AppStrings.OAuthClientsEmptyMessage)]
-                </BitText>
-            </BitStack>
+            <BitEmptyState IconName="@BitIconName.PlugDisconnected"
+                           Title="@Localizer[nameof(AppStrings.OAuthClientsEmptyTitle)]"
+                           Description="@Localizer[nameof(AppStrings.OAuthClientsEmptyMessage)]" />
         }
         else
         {

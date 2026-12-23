@@ -972,7 +972,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Aplicaciones externas que sus usuarios han autorizado mediante OAuth.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Todavía no se ha autorizado ninguna aplicación.</value>
+    <value>Todavía no se ha autorizado ninguna aplicación</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>Las aplicaciones aparecen aquí en cuanto alguien autoriza una; no hace falta registrar nada de antemano.</value>
@@ -1080,22 +1080,22 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Listo</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Todos ya están en este grupo de usuarios.</value>
+    <value>Todos ya están en este grupo de usuarios</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>Todavía no hay nadie en este grupo de usuarios.</value>
+    <value>Todavía no hay nadie en este grupo de usuarios</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Nada coincide con "{0}".</value>
+    <value>Nada coincide con "{0}"</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>Notificar</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>Elige un grupo de usuarios para ver sus miembros, características y cuota.</value>
+    <value>Elige un grupo de usuarios para ver sus miembros, características y cuota</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>Elige un usuario para ver su perfil, sesiones, características y cuota.</value>
+    <value>Elige un usuario para ver su perfil, sesiones, características y cuota</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>Renombrar</value>
@@ -1174,9 +1174,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>Todo</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>No se pudo cargar tu actividad.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>Aún no hay nada</value>

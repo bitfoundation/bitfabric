@@ -130,9 +130,6 @@
   <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
     <value>अपने-आप रीफ़्रेश</value>
   </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>बैकग्राउंड जॉब पढ़े नहीं जा सके</value>
-  </data>
   <data name="BackgroundJobsByState" xml:space="preserve">
     <value>स्थिति के अनुसार जॉब</value>
   </data>

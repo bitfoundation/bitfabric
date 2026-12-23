@@ -62,6 +62,7 @@ public partial class AppBitParams
                 StripBidiControlCharacters = true,
                 Pipeline = BitMarkdownPipelines.Advanced
             }),
+            new BitDeferredParams(BitEmptyStateParams.ParamName, () => new BitEmptyStateParams { Styles = new() { Root = "width:100%" } }),
             // What a screen reader says after a link that opens a new tab, in the user's language
             new BitDeferredParams(BitLinkParams.ParamName, () => new BitLinkParams { NewTabHint = bitBlazorUILocalizer[nameof(AppStrings.LinkNewTabHint)] }),
             new BitDeferredParams(BitMessageParams.ParamName, () => new BitMessageParams
@@ -309,7 +310,7 @@ public partial class AppBitParams
                 ValueFormat = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerValueFormat)]
             }),
             // A tag's own size leaves its text almost at its border
-            new BitDeferredParams(BitTagParams.ParamName, () => new BitTagParams { Styles = new() { Content = "padding-inline:0.5rem" } }),
+            new BitDeferredParams(BitTagParams.ParamName, () => new BitTagParams { Styles = new() { Content = "padding-inline:var(--app-tag-padding,0.5rem)" } }),
             new BitDeferredParams(BitTimePickerParams.ParamName, () => new BitTimePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimePickerCalloutAriaLabel)],

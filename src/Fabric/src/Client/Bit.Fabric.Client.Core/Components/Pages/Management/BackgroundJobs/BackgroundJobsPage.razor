@@ -15,10 +15,13 @@
             @Localizer[nameof(AppStrings.BackgroundJobsSubtitle)]
         </BitText>
         <div class="live">
-            <span class="live-dot @(autoRefresh && overviewFailed is false ? "on" : null)" aria-hidden="true"></span>
-            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="updated">
-                @(updatedAt is null ? Localizer[nameof(AppStrings.BackgroundJobsLoading)] : Localizer[nameof(AppStrings.BackgroundJobsUpdated), Text.Relative(updatedAt)])
-            </BitText>
+            @if (overviewFailed is false || updatedAt is not null)
+            {
+                <span class="live-dot @(autoRefresh && overviewFailed is false ? "on" : null)" aria-hidden="true"></span>
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="updated">
+                    @(updatedAt is null ? Localizer[nameof(AppStrings.BackgroundJobsLoading)] : Localizer[nameof(AppStrings.BackgroundJobsUpdated), Text.Relative(updatedAt)])
+                </BitText>
+            }
             <BitToggle Value="autoRefresh" ValueChanged="WrapHandled<bool>(SetAutoRefresh)" Inline
                        Label="@Localizer[nameof(AppStrings.BackgroundJobsAutoRefresh)]" Class="auto-refresh" />
             <BitButton IconOnly AutoLoading Variant="BitVariant.Text" IconName="@BitIconName.Refresh"
@@ -28,10 +31,7 @@
 
     @if (overviewFailed && overview is null)
     {
-        <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.BackgroundJobsLoadFailed)]"
-                       Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
-            <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(RefreshAll)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
-        </BitEmptyState>
+        <LoadFailedMessage OnRetry="WrapHandled(RefreshAll)" />
     }
     else
     {
@@ -99,7 +99,7 @@
                     @if (overview is not null)
                     {
                         <BitTag Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.ServerProcesses" Color="BitColor.SecondaryForeground"
-                                Text="@Localizer[nameof(AppStrings.BackgroundJobsWorkersCount), overview.Servers.Sum(s => s.Workers)]" Styles="@(new() { Content = "padding-inline:0" })" />
+                                Text="@Localizer[nameof(AppStrings.BackgroundJobsWorkersCount), overview.Servers.Sum(s => s.Workers)]" Classes="@(new() { Content = "app-bare-tag" })" />
                     }
                 </div>
                 @if (overview is null)
@@ -175,10 +175,10 @@
                                 <Template Context="job">
                                     <div class="job-name">
                                         <bdi dir="ltr" class="job-method">@job.Id</bdi>
-                                        <small><bdi dir="ltr">@job.Name</bdi></small>
+                                        <small dir="ltr">@job.Name</small>
                                         @if (string.IsNullOrEmpty(job.Error) is false)
                                         {
-                                            <BitTag Color="BitColor.Error" Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.ErrorBadge" Text="@job.Error" Class="job-error" Styles="@(new() { Content = "padding-inline:0" })" />
+                                            <BitTag Color="BitColor.Error" Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.ErrorBadge" Text="@job.Error" Class="job-error" Classes="@(new() { Content = "app-bare-tag" })" />
                                         }
                                     </div>
                                 </Template>
@@ -187,7 +187,7 @@
                                 <Template Context="job">
                                     <div class="job-name">
                                         <span>@(Text.Schedule(job.Cron) ?? job.Cron)</span>
-                                        <small class="app-latin-digits"><bdi dir="ltr">@job.Cron</bdi> · @job.TimeZone</small>
+                                        <small dir="ltr" class="app-latin-digits">@job.Cron · @job.TimeZone</small>
                                     </div>
                                 </Template>
                             </BitDataGridColumn>
@@ -202,7 +202,7 @@
                                         @if (job.LastJobState is { Length: > 0 } lastState)
                                         {
                                             <BitTag Variant="BitVariant.Text" Size="BitSize.Small" Color="BackgroundJobsText.StateColor(lastState)"
-                                                    IconName="@BackgroundJobsText.StateIcon(lastState)" Text="@Text.StateLabel(lastState)" Styles="@(new() { Content = "padding-inline:0" })" />
+                                                    IconName="@BackgroundJobsText.StateIcon(lastState)" Text="@Text.StateLabel(lastState)" Classes="@(new() { Content = "app-bare-tag" })" />
                                         }
                                         <small title="@(job.LastExecution is { } last ? Text.Exact(last) : null)">@Text.Relative(job.LastExecution)</small>
                                     </div>
@@ -284,7 +284,7 @@
                                     }
                                     <div class="job-name">
                                         <bdi dir="ltr" class="job-method">@method</bdi>
-                                        <small class="app-latin-digits"><bdi dir="ltr">@type</bdi> · #@job.Id</small>
+                                        <small dir="ltr" class="app-latin-digits">@type · #@job.Id</small>
                                     </div>
                                 </Template>
                             </BitDataGridColumn>

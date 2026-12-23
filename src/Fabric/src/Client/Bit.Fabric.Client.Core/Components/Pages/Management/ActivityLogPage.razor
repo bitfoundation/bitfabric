@@ -43,9 +43,7 @@
 
     @if (status is AuditListStatus.Failed)
     {
-        <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditLogFailed)]" Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
-            <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(Refresh)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
-        </BitEmptyState>
+        <LoadFailedMessage OnRetry="WrapHandled(Refresh)" />
     }
     else if (status is AuditListStatus.Empty)
     {
@@ -93,7 +91,7 @@
                                ExportValue="@(e => Text.ActionLabel(e))">
                 <Template Context="entry">
                     <BitTag Text="@Text.ActionLabel(entry)" IconName="@AuditText.ActionIcon(entry.Action)" Color="AuditText.ActionColor(entry.Action)"
-                            Variant="BitVariant.Text" Size="BitSize.Small" Styles="@(new() { Content = "padding-inline:0" })" />
+                            Variant="BitVariant.Text" Size="BitSize.Small" Classes="@(new() { Content = "app-bare-tag" })" />
                 </Template>
             </BitDataGridColumn>
             <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.ItemTitle)" Title="@Localizer[nameof(AppStrings.AuditItem)]" Width="240px" Sortable="false"
@@ -115,9 +113,12 @@
                     {
                         var before = Text.Value(change.Field, change.Before);
                         var after = Text.Value(change.Field, change.After);
-                        <div class="summary @(AuditText.HasLatinDigits(change.Field) ? "app-latin-digits" : null)" title="@Text.Summary(entry)">
+                        // Two values too long to be read side by side are told in a word.
+                        var isLong = AuditText.IsLongText(change) || before?.Length + after?.Length > 40;
+                        var digits = AuditText.HasLatinDigits(change.Field) ? "app-latin-digits" : null;
+                        <div class="summary" title="@Text.Summary(entry)">
                             <span>@Text.FieldLabel(change.Field)@(before is null && after is null ? null : ":")</span>
-                            @if (AuditText.IsLongText(change))
+                            @if (isLong)
                             {
                                 <span>@Text.LongTextChange(change)</span>
                             }
@@ -125,7 +126,7 @@
                             {
                                 @if (before is not null)
                                 {
-                                    <bdi>@before</bdi>
+                                    <bdi class="@digits">@before</bdi>
                                 }
                                 @if (before is not null && after is not null)
                                 {
@@ -133,7 +134,7 @@
                                 }
                                 @if (after is not null)
                                 {
-                                    <bdi>@after</bdi>
+                                    <bdi class="@digits">@after</bdi>
                                 }
                             }
                             @if (entry.Changes.Count > 1)
