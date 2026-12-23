@@ -105,7 +105,7 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Symptom:** on a phone, once the AI chat's floating button had shown an answer or a call, a finger that drags it scrolls the page instead.
 - **Cause:** a `Draggable` `BitButton` (bit BlazorUI 11.2.0) gets its `touch-action: none` from a class its script adds to the element (`bit-nta` in `Draggables.ts`). Blazor writes the whole `class` attribute each time the button's classes change, which drops it.
 - **Workaround:** `AppAiChatButton.razor.scss` sets `touch-action: none` on the button itself. `Dragged_TheButton_Should_StayThereAsACallEndsAndStarts` fails without it.
-- **Upstream:** not reported yet.
+- **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16000
 - **Remove when:** a bit BlazorUI release sets it in the component's own styles or classes. To check, take the line out and run `AiChatPanelUITests` in `src/WorkbenchTests`: it must pass.
 
 <!--#endif-->
