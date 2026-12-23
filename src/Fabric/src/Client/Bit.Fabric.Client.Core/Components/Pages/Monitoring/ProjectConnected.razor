@@ -31,7 +31,7 @@
                 <li @key="location.Name" class="@(location.Answered is null ? "tone-nodata" : location.Answered.Value ? "tone-ok" : "tone-down")">
                     @if (location.Answered is null)
                     {
-                        <BitRingLoading Size="BitSize.Small" AriaLabel="@Localizer[nameof(AppStrings.MonitoringCheckingFrom), location.Name]" />
+                        <BitRingLoading CustomSize="18" AriaLabel="@Localizer[nameof(AppStrings.MonitoringCheckingFrom), location.Name]" />
                     }
                     else
                     {
@@ -46,7 +46,7 @@
         @if (details.Checks.Length > 0)
         {
             <div class="parts">
-                <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.MonitoringPartsFound), details.Checks.Length]</BitText>
+                <BitText Typography="BitTypography.Subtitle1" Element="h3">@Localizer[nameof(AppStrings.MonitoringPartsFound), details.Checks.Length]</BitText>
                 <div class="part-chips">
                     @foreach (var check in details.Checks.OrderBy(check => ProjectChecks.TitleOf(check), StringComparer.CurrentCultureIgnoreCase))
                     {

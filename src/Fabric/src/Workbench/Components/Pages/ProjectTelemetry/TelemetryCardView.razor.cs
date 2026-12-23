@@ -55,7 +55,7 @@ public partial class TelemetryCardView
 
     private bool IsBetter(double change) => Card.LowerIsBetter ? change <= 0 : change >= 0;
 
-    private static string FormatChange(double change) => Math.Abs(change).ToString("P0", CultureInfo.CurrentCulture);
+    private static string FormatChange(double change) => TelemetryDashboardData.Percent(Math.Abs(change));
 
     private static string SizeIcon(int size) => size switch { 1 => BitIconName.BackToWindow, 2 => BitIconName.MiniExpand, _ => BitIconName.FullScreen };
 

@@ -23,7 +23,7 @@
         <ItemTemplate Context="project">
             <article class="project" aria-labelledby="@($"project-{project.Id:N}")">
                 <div class="project-head">
-                    <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="@($"project-{project.Id:N}")" Class="project-name" title="@project.Name">
+                    <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="@($"project-{project.Id:N}")" Class="project-name app-latin-digits" title="@project.Name">
                         <bdi>@project.Name</bdi>
                     </BitText>
                     @{ var look = Look(project); }
@@ -52,21 +52,21 @@
                     {
                         <div>
                             <dt>@Localizer[project.Teams.Length is 1 ? nameof(AppStrings.GrowthProjectTeam) : nameof(AppStrings.GrowthTeamsSection)]</dt>
-                            <dd><bdi>@string.Join(", ", project.Teams)</bdi></dd>
+                            <dd class="app-latin-digits"><bdi>@string.Join(", ", project.Teams)</bdi></dd>
                         </div>
                     }
                     @if (project.CliVersion is { } cliVersion)
                     {
                         <div>
                             <dt>bit CLI</dt>
-                            <dd><bdi>@cliVersion</bdi></dd>
+                            <dd class="app-latin-digits"><bdi>@cliVersion</bdi></dd>
                         </div>
                     }
                     @if (project.TemplateVersion is { } templateVersion)
                     {
                         <div>
                             <dt>bit Boilerplate</dt>
-                            <dd><bdi>@templateVersion</bdi></dd>
+                            <dd class="app-latin-digits"><bdi>@templateVersion</bdi></dd>
                         </div>
                     }
                     @if (project.Country is { } country)
@@ -80,7 +80,7 @@
 
                 @if (Choices(project) is { Length: > 0 } choices)
                 {
-                    <div class="choices" role="list" aria-label="@Localizer[nameof(AppStrings.GrowthProjectOptions)]">
+                    <div class="choices app-latin-digits" role="list" aria-label="@Localizer[nameof(AppStrings.GrowthProjectOptions)]">
                         @foreach (var choice in choices)
                         {
                             <span role="listitem" class="choice" title="@choice.Title"><bdi>@choice.Text</bdi></span>

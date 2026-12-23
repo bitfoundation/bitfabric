@@ -3,7 +3,7 @@
 <div class="sla">
     @if (report is null || settings is null)
     {
-        <BitShimmer Height="18rem" Radius="0.75rem" Label="@Localizer[nameof(AppStrings.MonitoringSlaLoading)]" />
+        <BitShimmer Height="18rem" Radius="var(--bit-shp-radius-surface)" Label="@Localizer[nameof(AppStrings.MonitoringSlaLoading)]" />
     }
     else
     {
@@ -19,7 +19,7 @@
                              Items="@Choices(targets, settings.TargetPercent)"
                              Value="@settings.TargetPercent"
                              ValueChanged="@(WrapHandled((double value) => Save(edited => edited.TargetPercent = value)))"
-                             FitWidth />
+                             FitWidth Styles="ProjectStyles.FitDropdown" />
             </div>
             <div class="exports">
                 <BitButton AutoLoading Variant="BitVariant.Outline" IconName="@BitIconName.PDF" OnClick="WrapHandled(ExportPdf)">@Localizer[nameof(AppStrings.MonitoringSlaPdfOf), monthName]</BitButton>
@@ -30,7 +30,7 @@
         <section class="kpis" aria-label="@monthName">
             <div class="@($"kpi big {tone}")">
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@(report.IsCurrent ? Localizer[nameof(AppStrings.MonitoringSlaAvailabilityInSoFar), monthName] : Localizer[nameof(AppStrings.MonitoringSlaAvailabilityIn), monthName])</BitText>
-                <BitText Typography="BitTypography.H3" Element="span" Numeric>@Percent(availability)</BitText>
+                <BitText Typography="BitTypography.H3" Element="span" Numeric Class="availability">@Percent(availability)</BitText>
                 <BitText Typography="BitTypography.Body2" Class="verdict">
                     @if (availability is null)
                     {
@@ -72,7 +72,7 @@
 
         <div class="sla-split">
             <section class="panel" aria-labelledby="months-title">
-                <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="months-title">@Localizer[nameof(AppStrings.MonitoringSlaLast12Months)]</BitText>
+                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="months-title">@Localizer[nameof(AppStrings.MonitoringSlaLast12Months)]</BitText>
                 @* Time runs left to right in every language, as on any chart. *@
                 <div class="months" dir="ltr" role="group" aria-label="@Localizer[nameof(AppStrings.MonitoringSlaMonthsAriaLabel)]">
                     <span class="target-line" style="@($"--at:{Height(settings.TargetPercent)}")" title="@Percent(settings.TargetPercent)"></span>
@@ -96,23 +96,23 @@
             </section>
 
             <section class="panel" aria-labelledby="formula-title">
-                <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="formula-title">@Localizer[nameof(AppStrings.MonitoringSlaHowItsCounted)]</BitText>
+                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="formula-title">@Localizer[nameof(AppStrings.MonitoringSlaHowItsCounted)]</BitText>
                 <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringSlaHowItsCountedHelp), report.TimeZoneId ?? ""]</BitText>
                 <ul class="rules">
-                    <li><span class="rule-mark tone-down"></span>@Localizer[nameof(AppStrings.MonitoringSlaAppDownCountsInFull)]</li>
+                    <li><span class="rule-mark tone-down"></span><span class="rule-text">@Localizer[nameof(AppStrings.MonitoringSlaAppDownCountsInFull)]</span></li>
                     <li>
                         <span class="rule-mark tone-partial"></span>
                         <span class="rule-text">@Localizer[nameof(AppStrings.MonitoringSlaPartFailingCountsAs)]</span>
                         <BitDropdown TItem="BitDropdownItem<double>" TValue="double" Items="@Choices(partialWeights, settings.PartialWeight, weight: true)" Value="@settings.PartialWeight"
-                                     ValueChanged="@(WrapHandled((double value) => Save(edited => edited.PartialWeight = value)))" FitWidth AriaLabel="@Localizer[nameof(AppStrings.MonitoringSlaPartialWeightAriaLabel)]" />
+                                     ValueChanged="@(WrapHandled((double value) => Save(edited => edited.PartialWeight = value)))" FitWidth Styles="ProjectStyles.FitDropdown" AriaLabel="@Localizer[nameof(AppStrings.MonitoringSlaPartialWeightAriaLabel)]" />
                     </li>
                     <li>
                         <span class="rule-mark tone-degraded"></span>
                         <span class="rule-text">@Localizer[nameof(AppStrings.MonitoringSlaSlowCountsAs)]</span>
                         <BitDropdown TItem="BitDropdownItem<double>" TValue="double" Items="@Choices(degradedWeights, settings.DegradedWeight, weight: true)" Value="@settings.DegradedWeight"
-                                     ValueChanged="@(WrapHandled((double value) => Save(edited => edited.DegradedWeight = value)))" FitWidth AriaLabel="@Localizer[nameof(AppStrings.MonitoringSlaDegradedWeightAriaLabel)]" />
+                                     ValueChanged="@(WrapHandled((double value) => Save(edited => edited.DegradedWeight = value)))" FitWidth Styles="ProjectStyles.FitDropdown" AriaLabel="@Localizer[nameof(AppStrings.MonitoringSlaDegradedWeightAriaLabel)]" />
                     </li>
-                    <li><span class="rule-mark tone-maintenance"></span>@Localizer[nameof(AppStrings.MonitoringSlaMaintenanceDoesntCount)]</li>
+                    <li><span class="rule-mark tone-maintenance"></span><span class="rule-text">@Localizer[nameof(AppStrings.MonitoringSlaMaintenanceDoesntCount)]</span></li>
                 </ul>
                 @* In the page's direction, as the PDF draws it: its words are the viewer's language. *@
                 <div class="formula">@Localizer[nameof(AppStrings.MonitoringSlaFormula), Number(settings.PartialWeight), Number(settings.DegradedWeight)]</div>
@@ -124,7 +124,7 @@
         </div>
 
         <section class="panel" aria-labelledby="parts-title">
-            <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="parts-title">@Localizer[nameof(AppStrings.MonitoringSlaEachPartIn), monthName]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="parts-title">@Localizer[nameof(AppStrings.MonitoringSlaEachPartIn), monthName]</BitText>
             <div class="rows" role="table" aria-labelledby="parts-title">
                 <div class="row head" role="row">
                     <span role="columnheader">@Localizer[nameof(AppStrings.MonitoringSlaPartAsYourAppCallsIt)]</span>
@@ -148,7 +148,7 @@
 
         <div class="sla-split">
             <section class="panel" aria-labelledby="credits-title">
-                <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="credits-title">@Localizer[nameof(AppStrings.MonitoringSlaServiceCreditsInYourContract)]</BitText>
+                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="credits-title">@Localizer[nameof(AppStrings.MonitoringSlaServiceCreditsInYourContract)]</BitText>
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringSlaServiceCreditsHelp)]</BitText>
 
                 @if (credits is not null)
@@ -160,14 +160,14 @@
                                 <BitNumberField TValue="double" @bind-Value="credit.BelowPercent" Min="1" Max="100" Step="0.01" Label="@Localizer[nameof(AppStrings.MonitoringSlaBelowInPercent)]" />
                                 <BitNumberField TValue="double" @bind-Value="credit.CreditPercent" Min="1" Max="100" Step="1" Label="@Localizer[nameof(AppStrings.MonitoringSlaBackInPercent)]" />
                                 <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Delete" Title="@Localizer[nameof(AppStrings.Delete)]"
-                                           AriaLabel="@Localizer[nameof(AppStrings.Delete)]" OnClick="() => credits!.Remove(credit)" />
+                                           AriaLabel="@Localizer[nameof(AppStrings.Delete)]" OnClick="() => credits!.Remove(credit)" Class="remove" />
                             </li>
                         }
                     </ul>
                     <div class="actions">
-                        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Add" OnClick="AddCredit">@Localizer[nameof(AppStrings.MonitoringSlaAddATier)]</BitButton>
-                        <BitButton AutoLoading Size="BitSize.Small" IconName="@BitIconName.Save" OnClick="WrapHandled(SaveCredits)">@Localizer[nameof(AppStrings.Save)]</BitButton>
-                        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" OnClick="() => credits = null">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
+                        <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Add" OnClick="AddCredit">@Localizer[nameof(AppStrings.MonitoringSlaAddATier)]</BitButton>
+                        <BitButton AutoLoading IconName="@BitIconName.Save" OnClick="WrapHandled(SaveCredits)">@Localizer[nameof(AppStrings.Save)]</BitButton>
+                        <BitButton Variant="BitVariant.Text" OnClick="() => credits = null">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
                     </div>
                 }
                 else
@@ -189,14 +189,14 @@
                             }
                         </ul>
                     }
-                    <div class="actions">
+                    <div class="actions is-text">
                         <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Edit" OnClick="EditCredits">@Localizer[nameof(AppStrings.MonitoringSlaChangeTheCredits)]</BitButton>
                     </div>
                 }
             </section>
 
             <section class="panel" aria-labelledby="excluded-title">
-                <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="excluded-title">@Localizer[nameof(AppStrings.MonitoringSlaLeftOutOf), monthName]</BitText>
+                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="excluded-title">@Localizer[nameof(AppStrings.MonitoringSlaLeftOutOf), monthName]</BitText>
                 @if (report.Maintenance.Length is 0)
                 {
                     <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringSlaNoMaintenanceThisMonth)]</BitText>
@@ -207,7 +207,7 @@
                         <BitIcon IconName="@BitIconName.ConstructionCone" Color="BitColor.Info" />
                         <span>
                             <BitText Typography="BitTypography.Body2" Weight="BitFontWeight.Semibold" Element="span">@maintenance.Title</BitText>
-                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Element="span">@Localizer[nameof(AppStrings.MonitoringSlaMaintenanceLeftOut), LocalTime(maintenance.StartsAt), LocalTime(maintenance.EndsAt), Minutes(maintenance.Minutes)]</BitText>
+                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Element="span">@Localizer[nameof(AppStrings.MonitoringSlaMaintenanceLeftOut), LocalTime(maintenance.StartsAt), EndTime(maintenance), Minutes(maintenance.Minutes)]</BitText>
                         </span>
                     </div>
                 }

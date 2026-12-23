@@ -1,12 +1,8 @@
 @inherits AppComponentBase
 
 <section class="network" aria-labelledby="network-title">
-    <BitStack Gap="0.25rem">
-        <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="network-title">@Localizer[nameof(AppStrings.MonitoringWhereYourAppIsCheckedFrom)]</BitText>
-        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
-            @Localizer[nameof(AppStrings.MonitoringNetworkAbout)]
-        </BitText>
-    </BitStack>
+    <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="network-title">@Localizer[nameof(AppStrings.MonitoringWhereYourAppIsCheckedFrom)]</BitText>
+    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringNetworkAbout)]</BitText>
 
     <BitCard FullWidth NoShadow NoPadding Outlined Border="BitColorKind.Secondary">
         <div class="location">

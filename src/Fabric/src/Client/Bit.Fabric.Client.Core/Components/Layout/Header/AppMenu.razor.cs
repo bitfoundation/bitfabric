@@ -55,7 +55,10 @@ public partial class AppMenu
 
     private string? CurrentTenantName => string.IsNullOrWhiteSpace(CurrentTenant?.Title) ? CurrentTenant?.Name : CurrentTenant.Title;
 
-    private string AccountMenuLabel => CurrentUser?.DisplayName ?? Localizer[nameof(AppStrings.AccountMenuTitle)].Value;
+    /// <summary>What the button shows: the user's name, and the team's under it.</summary>
+    private string AccountMenuLabel => CurrentUser?.DisplayName is not { } name ? Localizer[nameof(AppStrings.AccountMenuTitle)].Value
+        : string.IsNullOrWhiteSpace(CurrentTenantName) ? name
+        : $"{name}, {CurrentTenantName}";
 
     private string ThemeToggleLabel => CurrentTheme == AppThemeType.Light
         ? Localizer[nameof(AppStrings.SwitchToDarkThemeTitle)]

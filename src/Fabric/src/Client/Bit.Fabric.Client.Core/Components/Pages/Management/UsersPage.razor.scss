@@ -1,138 +1,14 @@
-@import '../../../Styles/abstracts/_media-queries.scss';
-@import '../../../Styles/abstracts/_bit-css-variables.scss';
-
-.users-page {
-    gap: 1rem;
-    width: 100%;
-    display: flex;
-    height: calc(#{$bit-env-height-available} - 9rem - var(--app-chat-button-room, 0rem));
-
-    @include lt-md {
-        height: calc(#{$bit-env-height-available} - 12.25rem - var(--app-chat-button-room, 0rem));
-    }
-
-    @include lt-sm {
-        height: calc(#{$bit-env-height-available} - 12rem - var(--app-chat-button-room, 0rem));
-    }
-}
-
-::deep {
-    .list-pane {
-        gap: 0.5rem;
-        flex: 0 0 22rem;
-        min-width: 0;
-        padding: 0.75rem;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .list {
-        flex: 1;
-        min-height: 0;
-    }
-
-    .list-count {
-        min-height: 1.25rem;
-        padding-inline: 0.25rem;
-    }
-
-    .row {
-        display: flex;
-        align-items: center;
-        padding-inline: 0.5rem;
-        border-radius: $bit-shape-radius-md;
-    }
-
-    .row[role=option] {
-        cursor: pointer;
-
-        &:hover {
-            background-color: $bit-color-background-secondary;
-        }
-
-        &[aria-selected=true] {
-            background-color: $bit-color-primary-tint;
-        }
-    }
-
-    .row-placeholder {
-        height: 100%;
-    }
-
-    .details-pane {
-        flex: 1;
-        min-width: 0;
-        overflow: auto;
-    }
-
-    .no-selection {
-        height: 100%;
-        justify-content: center;
-    }
-
-    .back-button {
-        display: none;
-    }
-}
-
-@include lt-md {
-    ::deep {
-        .list-pane {
-            flex: 1;
-        }
-
-        .details-pane {
-            display: none;
-        }
-
-        .back-button {
-            display: inline-flex;
-        }
-    }
-
-    .has-selection ::deep {
-        .list-pane {
-            display: none;
-        }
-
-        .details-pane {
-            display: block;
-        }
-    }
-}
+@import 'list-details';
+@import '../../Common/session-card';
 
 .online-count {
     margin-inline-start: 0.75rem;
 }
 
 ::deep {
-    .list-persona,
-    .list-persona-details {
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    // Each name reads in its own direction, yet all line up on the page's edge: under plaintext, start would follow the name's own.
-    .user-text {
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-        unicode-bidi: plaintext;
-        text-align: left;
-    }
-
-    .details-persona {
-        min-width: 0;
-    }
-
-    .details-tabs {
-        width: 100%;
-    }
-
     .facts {
         gap: 1.25rem 2rem;
         display: grid;
-        padding-block: 1rem;
         grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
     }
 
@@ -157,37 +33,10 @@
         flex-shrink: 0;
     }
 
-    .session-card {
-        position: relative;
-        margin-bottom: 1rem;
-    }
-
-    .session-persona {
-        // Without this the persona refuses to shrink below its texts and pushes the card into a horizontal scroll.
-        min-width: 0;
-
-        @include lt-sm {
-            max-width: calc(100% - 60px);
-        }
-    }
-
-    .session-address {
-        font-size: 1rem;
-        white-space: normal;
-        overflow-wrap: anywhere;
-    }
-
-    // An IPv6 address is far longer than the place name above it and matters less, so it gets its own quiet line.
-    .session-ip,
-    .session-client-id {
-        direction: ltr;
-        overflow: hidden;
-        line-height: 1.25;
-        white-space: nowrap;
-        font-family: $bit-typography-font-family-mono;
-        text-overflow: ellipsis;
-        font-size: 0.75rem;
-        color: $bit-color-foreground-secondary;
+    .session-list {
+        gap: 1rem;
+        display: flex;
+        flex-direction: column;
     }
 
     .session-details {
@@ -195,9 +44,4 @@
         margin-top: 0.5rem;
         border-top: 1px solid $bit-color-border-secondary;
     }
-}
-
-// The page's dir attribute, not :dir(), which Safari has only from 16.4 and the apps run on iOS 15.
-[dir="rtl"] * ::deep :is(.user-text, .session-ip, .session-client-id) {
-    text-align: right;
 }

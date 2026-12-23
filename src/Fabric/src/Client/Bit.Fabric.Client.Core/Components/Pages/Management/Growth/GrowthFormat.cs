@@ -1,5 +1,6 @@
 using System.Globalization;
 using Bit.Fabric.Shared.Features.Growth;
+using Bit.Fabric.Shared.Features.Monitoring;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Management.Growth;
@@ -15,7 +16,7 @@ public static class GrowthFormat
 {
     public static string Count(int value) => value.ToString("N0", CultureInfo.CurrentCulture);
 
-    public static string Share(double value) => (value * 100).ToString("0", CultureInfo.CurrentCulture) + "%";
+    public static string Share(double value) => MonitoringWords.Percent((value * 100).ToString("0", CultureInfo.CurrentCulture), CultureInfo.CurrentCulture);
 
     public static string Decimal(double value) => value.ToString("0.0", CultureInfo.CurrentCulture);
 
@@ -25,8 +26,8 @@ public static class GrowthFormat
     /// <summary>A number of days, with a half when there is one.</summary>
     public static string Days(double value) => value.ToString("0.#", CultureInfo.CurrentCulture);
 
-    /// <summary>"+212", or nothing when nothing was added.</summary>
-    public static string? Added(GrowthChange change) => change.Now > 0 ? "+" + Count(change.Now) : null;
+    /// <summary>"+212", or nothing when nothing was added or all of the total was. The mark keeps the sign before the number in Persian.</summary>
+    public static string? Added(GrowthChange change, int total) => change.Now > 0 && change.Now != total ? "\u200E+" + Count(change.Now) : null;
 
     /// <summary>The change of a count against the period before, in percent; New when there was none before.</summary>
     public static GrowthDelta? Change(GrowthChange change, IStringLocalizer localizer)
@@ -46,7 +47,7 @@ public static class GrowthFormat
 
         var percent = Math.Round(Math.Abs(ratio) * 100);
 
-        return new(percent.ToString("0", CultureInfo.CurrentCulture) + "%", percent is 0 ? GrowthTone.Flat : ratio > 0 ? GrowthTone.Up : GrowthTone.Down);
+        return new(MonitoringWords.Percent(percent.ToString("0", CultureInfo.CurrentCulture), CultureInfo.CurrentCulture), percent is 0 ? GrowthTone.Flat : ratio > 0 ? GrowthTone.Up : GrowthTone.Down);
     }
 
     /// <summary>The change of a share against the period before, in percentage points.</summary>

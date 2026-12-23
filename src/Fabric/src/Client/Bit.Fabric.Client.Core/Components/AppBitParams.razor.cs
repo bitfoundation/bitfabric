@@ -6,6 +6,12 @@ public partial class AppBitParams
 {
     private IBitComponentParams[] parameters = [];
 
+    // The search box and the rows of the pickers' lists: a hairline between the two, one height for Latin and Persian text, and
+    // names cut at their own end in either direction, a time zone's country before its city.
+    private static readonly string pickerSearchBoxStyle = $"border-block-end-color:var({BitCss.Var.Color.Border.Tertiary.Main})";
+    private const string PickerTextStyle = "line-height:1.5";
+    private const string PickerNameStyle = "unicode-bidi:plaintext";
+
     [AutoInject] private IStringLocalizer<AppStrings> bitBlazorUILocalizer = default!;
 
 
@@ -44,7 +50,12 @@ public partial class AppBitParams
                 FullWidth = true,
                 Class = "app-latin-digits",
                 DefaultCountry = BitCountries.Current,
-                Styles = new() { DropdownText = "direction:ltr", ItemCode = "direction:ltr" }
+                SearchBoxPlaceholder = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSearchButtonAriaLabel)],
+                Styles = new() { DropdownText = "direction:ltr", ItemCode = PickerNameStyle, SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = PickerNameStyle }
+            }),
+            new BitDeferredParams(BitTimeZonePickerParams.ParamName, () => new BitTimeZonePickerParams
+            {
+                Styles = new() { Text = PickerTextStyle, SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = $"{PickerNameStyle};flex-shrink:0.01", ItemCountry = PickerNameStyle }
             }),
             new BitDeferredParams(BitMarkdownViewerParams.ParamName, () => new BitMarkdownViewerParams
             {
@@ -57,7 +68,14 @@ public partial class AppBitParams
             {
                 CollapseAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageCollapseAriaLabel)],
                 DismissAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageDismissAriaLabel)],
-                ExpandAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageExpandAriaLabel)]
+                ExpandAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageExpandAriaLabel)],
+                // The icon beside the middle of the first line
+                Styles = new() { IconContainer = "height:1lh;align-items:center;margin-block:0.5rem" }
+            }),
+            // Left to wrap, a long title pushes its description under it while a short one keeps it beside
+            new BitDeferredParams(BitAccordionListParams.ParamName, () => new BitAccordionListParams
+            {
+                Styles = new() { ItemHeaderContent = "gap:0.125rem;flex-direction:column;align-items:flex-start" }
             }),
             new BitDeferredParams(BitPullToRefreshParams.ParamName, () => new BitPullToRefreshParams
             {
@@ -95,6 +113,7 @@ public partial class AppBitParams
                 MinSizeErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.FileUploadMinSizeErrorMessage)],
                 NotAllowedExtensionErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.FileUploadNotAllowedExtensionErrorMessage)]
             }),
+            new BitDeferredParams(BitChartParams.ParamName, () => new BitChartParams { LoadingLabel = bitBlazorUILocalizer[nameof(AppStrings.DataGridLoadingText)] }),
             // Its technical labels, like HEX, RGB, R, G and B, read the same in every language
             new BitDeferredParams(BitColorPickerParams.ParamName, () => new BitColorPickerParams
             {
@@ -129,13 +148,17 @@ public partial class AppBitParams
             }),
             new BitDeferredParams(BitDialogParams.ParamName, () => new BitDialogParams
             {
+                ShowCloseButton = false,
                 AutoFocusButton = BitDialogButton.Cancel,
                 OkText = bitBlazorUILocalizer[nameof(AppStrings.DialogOkText)],
                 CancelText = bitBlazorUILocalizer[nameof(AppStrings.DialogCancelText)],
-                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)]
+                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)],
+                // The buttons' own margin would keep the last one off the text's edge
+                Styles = new() { ButtonsContainer = "gap:0.5rem", OkButton = "margin-inline:0", CancelButton = "margin-inline:0" }
             }),
             new BitDeferredParams(BitMessageBoxParams.ParamName, () => new BitMessageBoxParams
             {
+                ShowCloseButton = false,
                 OkText = bitBlazorUILocalizer[nameof(AppStrings.Ok)],
                 CancelText = bitBlazorUILocalizer[nameof(AppStrings.Cancel)],
                 YesText = bitBlazorUILocalizer[nameof(AppStrings.DialogOkText)],
@@ -147,6 +170,7 @@ public partial class AppBitParams
             new BitDeferredParams(BitSnackBarParams.ParamName, () => new BitSnackBarParams { DismissAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
             new BitDeferredParams(BitDataGridParams.ParamName, () => new BitDataGridParams
             {
+                Classes = new() { Row = "app-grid-row", Pager = "app-grid-pager", Empty = "app-grid-message", Loading = "app-grid-message", ReadError = "app-grid-message" },
                 Pageable = true,
                 Filterable = true,
                 Resizable = true,
@@ -284,6 +308,8 @@ public partial class AppBitParams
                 EndTimeMinuteInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerEndMinuteLabel)],
                 ValueFormat = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerValueFormat)]
             }),
+            // A tag's own size leaves its text almost at its border
+            new BitDeferredParams(BitTagParams.ParamName, () => new BitTagParams { Styles = new() { Content = "padding-inline:0.5rem" } }),
             new BitDeferredParams(BitTimePickerParams.ParamName, () => new BitTimePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimePickerCalloutAriaLabel)],

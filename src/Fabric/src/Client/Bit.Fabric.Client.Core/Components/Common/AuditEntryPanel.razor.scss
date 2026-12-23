@@ -21,8 +21,10 @@
     margin: 0;
     display: grid;
     row-gap: 0.375rem;
-    column-gap: 1rem;
-    grid-template-columns: auto 1fr;
+    column-gap: 0.5rem;
+    // As the changes under it (See AuditChanges.razor.scss), so all the values stand in one column.
+    grid-template-columns: min(9rem, 45%) 1fr;
+    font-size: $bit-typography-body2-font-size;
 
     dt {
         color: $bit-color-foreground-secondary;

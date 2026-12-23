@@ -248,7 +248,7 @@
     <value>Made with bit Fabric, version {0}.</value>
   </data>
   <data name="MonitoringMadeWithBitFabricUnknownVersion" xml:space="preserve">
-    <value>Made with bit Fabric, a version it can't tell.</value>
+    <value>Made with bit Fabric, version unknown.</value>
   </data>
   <data name="MonitoringHealthReportIsOnItsServer" xml:space="preserve">
     <value>Its health report is on its server,</value>
@@ -269,7 +269,7 @@
     <value>Project name</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>Continue to your app's approval</value>
+    <value>Approve in your app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>Your app asks you to sign in with two-step verification and approve reading its health. By design, its data and its users never reach bit Fabric.</value>
@@ -369,6 +369,9 @@
   </data>
   <data name="MonitoringRestart" xml:space="preserve">
     <value>Restart</value>
+  </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>Home page</value>
   </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
     <value>Home page · {0}</value>
@@ -875,7 +878,7 @@
     <value>Saved.</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>Every {0}, {1}–{2}</value>
+    <value>Every {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} is on it.</value>
@@ -941,7 +944,7 @@
     <value>1 day {0} h</value>
   </data>
   <data name="MonitoringDot" xml:space="preserve">
-    <value> · </value>
+    <value>&#xA0;· </value>
     <comment>Separates the parts of a line, such as a time and a duration. Persian takes its comma: a middle dot beside Persian digits reads as a zero.</comment>
   </data>
   <data name="MonitoringPartsSeparator" xml:space="preserve">
@@ -1625,9 +1628,6 @@
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>first scan after connecting</value>
   </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}, {1}</value>
-  </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>Expired</value>
   </data>
@@ -2154,7 +2154,7 @@
     <value>Disconnected</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>Disconnected: bit Fabric has forgotten its approval and reads nothing. Its history is kept until you reconnect it.</value>
+    <value>bit Fabric has forgotten its approval and reads nothing. Its history is kept until you reconnect it.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Reconnect as someone else</value>

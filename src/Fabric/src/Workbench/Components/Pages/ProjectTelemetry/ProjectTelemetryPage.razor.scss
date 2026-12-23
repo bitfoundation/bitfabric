@@ -5,10 +5,13 @@
     gap: 1.25rem;
     display: flex;
     margin: 0 auto;
-    max-width: 82rem;
+    max-width: 78rem;
     flex-direction: column;
-    box-sizing: border-box;
-    padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem;
+    padding-block: 1.25rem 3rem;
+
+    @include lt-md {
+        padding-top: 0.75rem;
+    }
 }
 
 .page-head {
@@ -36,7 +39,12 @@
     align-items: center;
 }
 
-.segments,
+::deep .periods {
+    @include lt-sm {
+        width: 100%;
+    }
+}
+
 .tools,
 .areas {
     gap: 0.25rem;
@@ -53,7 +61,15 @@
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: none;
-        padding-bottom: 0.125rem;
+        // To the screen's edges, where what is left to scroll goes on.
+        margin-inline: -1rem;
+        padding: 0 1rem 0.125rem;
+        scroll-padding-inline: 1rem;
+
+        ::deep > * {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
     }
 }
 
@@ -85,8 +101,8 @@
 
 .summary-icon {
     --bit-Icon-color: var(--level);
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
     display: grid;
     flex-shrink: 0;
     place-items: center;
@@ -111,6 +127,25 @@
     flex-wrap: wrap;
 }
 
+// On a phone the links take the card's whole width, under the icon and the title.
+.summary:not(.good, .skeleton) {
+    @include lt-sm {
+        gap: 0.75rem;
+        padding: 1rem;
+        display: grid;
+        align-items: center;
+        grid-template-columns: auto minmax(0, 1fr);
+
+        .summary-text {
+            display: contents;
+        }
+
+        .summary-links {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
 .summary-link {
     --level: #{$bit-color-warning};
     gap: 0.375rem;
@@ -131,6 +166,11 @@
 
     &:hover {
         border-color: var(--level);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $bit-color-primary-focus;
+        outline-offset: 2px;
     }
 }
 
@@ -157,17 +197,20 @@
     cursor: pointer;
     text-align: start;
     align-items: center;
+    // Its icons stand in line with the cards' edges; the hover shows a little around them.
+    margin-inline: -0.25rem;
     padding: 0.375rem 0.25rem;
     background: none;
     border-radius: 10px;
     color: $bit-color-foreground-primary;
 
     &:hover {
-        background-color: $bit-color-background-secondary-hover;
+        background-color: $bit-color-background-secondary;
     }
 
     &:focus-visible {
-        outline: 2px solid $bit-color-primary;
+        outline: 2px solid $bit-color-primary-focus;
+        outline-offset: 2px;
     }
 
     ::deep .chevron {
@@ -358,6 +401,11 @@
 .tray-head {
     display: flex;
     align-items: center;
+}
+
+// The button's text ends where the tray's content does; its padding hangs outside.
+::deep .put-back {
+    margin-inline-end: -0.5625rem;
 }
 
 .tray-chips {

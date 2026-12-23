@@ -10,7 +10,7 @@
     // The greeting is two sentences of welcome, not a page heading.
     --bit-AiEmptyState-icon-size: #{$bit-typography-fs-2xl};
     --bit-AiEmptyState-title-font-size: #{$bit-typography-fs-md};
-    --bit-AiEmptyState-title-font-weight: #{$bit-typography-fw-medium};
+    --bit-AiEmptyState-title-font-weight: #{$bit-typography-fw-semibold};
 }
 
 ::deep {
@@ -18,6 +18,11 @@
         flex: 1;
         min-height: 0;
         --bit-AiChat-background: transparent;
+        // The panel insets the chat already, so its messages and composer start where the panel's title does.
+        --bit-AiChat-footer-padding: 0;
+        --bit-AiMessageList-padding: 0 0 #{$bit-spacing-card-md};
+        // The panel is almost the bubble's own color.
+        --bit-AiChatMessage-user-background: #{$bit-color-background-tertiary};
     }
 
     .chat-starting,

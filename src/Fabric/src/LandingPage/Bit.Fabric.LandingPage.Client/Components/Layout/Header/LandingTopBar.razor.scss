@@ -9,9 +9,10 @@
     gap: 0.25rem;
     width: 100%;
     display: flex;
+    min-height: 3.5rem;
     position: sticky;
     align-items: center;
-    z-index: $bit-zindex-base;
+    z-index: calc(#{$bit-zindex-base} + 1);
     padding: 0.5rem;
     background-color: $bit-color-background-primary;
     transition: box-shadow $bit-motion-duration $bit-motion-easing;
@@ -25,22 +26,24 @@
 
     @include gt-sm {
         gap: 0.5rem;
+        min-height: 4rem;
         padding: 0.625rem 1.5rem;
     }
 
     @include md {
-        padding: 0.625rem 1rem;
+        gap: 0.25rem;
     }
 }
 
-// It stays at the top as the page scrolls, and lifts once the page leaves its top (BitAppShell's TrackScrollState)
+// It stays at the top as the page scrolls, and a hairline parts it from the page once the page leaves its top (BitAppShell's TrackScrollState)
 [data-bit-ash-scrolled] .top-bar {
-    box-shadow: $bit-box-shadow-appbar-top;
+    box-shadow: 0 1px 0 $bit-color-border-secondary;
 }
 
-// The mark's foot stands on the word's baseline, so "bit" and "Fabric" read as one line
+// The mark's foot stands on the word's baseline, so "bit" and "Fabric" read as one line, in that order in Persian too
 ::deep .logo {
     gap: 0.375rem;
+    direction: ltr;
     flex: 0 0 auto;
     display: inline-flex;
     align-items: baseline;
@@ -65,7 +68,9 @@
 .sections {
     gap: 0.125rem;
     display: flex;
-    align-items: center;
+    // One line of text, although Persian and Latin names stand at different heights in their fonts.
+    align-items: baseline;
+    --bit-DropMenu-icon-size: 0.75rem;
 
     @include lt-md {
         display: none;
@@ -105,6 +110,12 @@
         --bit-Button-min-height: 2rem;
         --bit-Button-padding: 0.25rem 0.75rem;
         --bit-Button-font-size: #{$bit-typography-body2-font-size};
+    }
+
+    // On the narrowest phones its icon's room keeps the account's button on the screen.
+    @media (max-width: 359px) {
+        --bit-Button-gap: 0;
+        --bit-Button-icon-size: 0;
     }
 }
 

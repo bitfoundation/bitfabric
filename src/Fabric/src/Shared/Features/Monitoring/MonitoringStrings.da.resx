@@ -269,7 +269,7 @@
     <value>Projektnavn</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>Fortsæt til din apps godkendelse</value>
+    <value>Godkend i din app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>Din app beder dig logge ind med totrinsbekræftelse og godkende, at dens tilstand læses. Det er designet, så dens data og dens brugere aldrig når bit Fabric.</value>
@@ -369,6 +369,9 @@
   </data>
   <data name="MonitoringRestart" xml:space="preserve">
     <value>Genstart</value>
+  </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>Forside</value>
   </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
     <value>Forside · {0}</value>
@@ -875,7 +878,7 @@
     <value>Gemt.</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>Hver {0}, {1}–{2}</value>
+    <value>Hver {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} tager sig af det.</value>
@@ -941,7 +944,7 @@
     <value>1 dag {0} t</value>
   </data>
   <data name="MonitoringDot" xml:space="preserve">
-    <value> · </value>
+    <value>&#xA0;· </value>
   </data>
   <data name="MonitoringPartsSeparator" xml:space="preserve">
     <value>, </value>
@@ -1624,9 +1627,6 @@
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>første scanning efter tilslutning</value>
   </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}, {1}</value>
-  </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>Udløbet</value>
   </data>
@@ -2153,7 +2153,7 @@
     <value>Afbrudt</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>Afbrudt: bit Fabric har glemt sin godkendelse og læser intet. Historikken gemmes, indtil du forbinder den igen.</value>
+    <value>bit Fabric har glemt sin godkendelse og læser intet. Historikken gemmes, indtil du forbinder den igen.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Forbind igen som en anden</value>

@@ -32,6 +32,17 @@ public static class MonitoringWords
         _ => localizer[nameof(AppStrings.MonitoringPartsAnd), string.Join(localizer[nameof(AppStrings.MonitoringPartsSeparator)], names.Take(names.Count - 1)), names[^1]]
     };
 
+    /// <summary>A name that keeps its own direction, so two English ones in a row don't swap places in Persian.</summary>
+    public static string Isolated(string? name) => $"\u2068{name}\u2069";
+
+    /// <summary>Names one after another, with the language's own comma, each in its own direction.</summary>
+    public static string List(IStringLocalizer localizer, IEnumerable<string?> names)
+        => string.Join(localizer[nameof(AppStrings.MonitoringPartsSeparator)], names.Select(Isolated));
+
+    /// <summary>A number with its percent sign. Persian and Arabic have their own, and the mark before it keeps it after the number wherever the number stands.</summary>
+    public static string Percent(string number, CultureInfo culture)
+        => culture.TwoLetterISOLanguageName is "fa" or "ar" ? $"{number}\u200F٪" : $"{number}%";
+
     /// <summary>
     /// Where a round ran from, in the reader's language: bit Fabric's own server's "Germany", or a location of the bitplatform
     /// Network by the English name its readings carry (See NetworkLocations). Any other region keeps the name it came with.

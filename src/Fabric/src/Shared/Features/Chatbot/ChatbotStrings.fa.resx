@@ -119,7 +119,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
   <data name="SystemPromptsSubTitle" xml:space="preserve">
-    <value>این‌جا می‌تونید پرامپت‌های سیستمی مورد استفاده چت‌بات رو مشاهده کنید</value>
+    <value>پرامپت‌های سیستمی چت‌بات را اینجا ببینید.</value>
   </data>
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>تحلیل تصویر محصول</value>

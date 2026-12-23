@@ -170,9 +170,9 @@ public partial class ProjectSettings
         var end = TimeZoneService.ToLocalTime(window.EndsAt);
 
         return window.RepeatsWeekly
-            ? Localizer[nameof(AppStrings.MonitoringEveryWeekday), start.ToString("dddd", CultureInfo.CurrentUICulture), start.ToString("t", CultureInfo.CurrentUICulture), end.ToString("t", CultureInfo.CurrentUICulture)]
-            : $"{start.ToString("g", CultureInfo.CurrentUICulture)} – {end.ToString(start.Date == end.Date ? "t" : "g", CultureInfo.CurrentUICulture)}";
+            ? Localizer[nameof(AppStrings.MonitoringEveryWeekday), start.ToString("dddd", CultureInfo.CurrentUICulture), ProjectText.Time(start, "t"), ProjectText.Time(end, "t")]
+            : $"{ProjectText.Time(start, "g")} – {ProjectText.Time(end, start.Date == end.Date ? "t" : "g")}";
     }
 
-    private string LocalTime(DateTimeOffset at) => TimeZoneService.ToLocalTime(at).ToString("g", CultureInfo.CurrentUICulture);
+    private string LocalTime(DateTimeOffset at) => ProjectText.Time(TimeZoneService.ToLocalTime(at), "g");
 }

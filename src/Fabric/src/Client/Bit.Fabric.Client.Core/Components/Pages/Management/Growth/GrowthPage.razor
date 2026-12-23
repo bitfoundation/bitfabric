@@ -17,6 +17,11 @@
                 @* Every figure built on projects counts real ones only (bitfabric-internal/specs/growth.md). *@
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.GrowthRealOnly)]</BitText>
             }
+            else if (report is null && loadFailed is false)
+            {
+                <BitShimmer Width="17rem" Height="1.25rem" />
+                <BitShimmer Width="12rem" Height="1rem" />
+            }
         </div>
         @* Nothing to pick a period of before there is a project. *@
         @if (loadFailed is false && report is not { IsEmpty: true })
@@ -66,7 +71,7 @@
                             {
                                 <span class="hero-value">@GrowthFormat.Count(r.Projects)</span>
                                 <span class="tile-change">
-                                    @if (GrowthFormat.Added(r.ProjectsMade) is { } added)
+                                    @if (GrowthFormat.Added(r.ProjectsMade, r.Projects) is { } added)
                                     {
                                         <span class="tile-added">@added</span>
                                     }
@@ -81,10 +86,14 @@
                             }
                         </div>
                         @* A first day is one point, not yet a curve. *@
-                        @if (r is null || overTimeData.Labels.Count > 1)
+                        @if (r is null)
+                        {
+                            <BitShimmer Width="100%" Height="15rem" />
+                        }
+                        else if (overTimeData.Labels.Count > 1)
                         {
                             <div class="hero-chart">
-                                <BitChart Dir="ChartDir" Type="BitChartType.Line" Data="overTimeData" Options="lineOptions" Height="15rem" Loading="@(r is null)"
+                                <BitChart Dir="ChartDir" Type="BitChartType.Line" Data="overTimeData" Options="lineOptions" Height="15rem"
                                           AriaLabel="@Localizer[nameof(AppStrings.GrowthOverTime)]" Description="@OverTimeDescription" />
                             </div>
                         }
@@ -93,7 +102,7 @@
                     <div class="tiles">
                         <GrowthStatTile Label="@Localizer[nameof(AppStrings.GrowthLicensedProjects)]" HeadingElement="@CardHeading" IsLoading="@(r is null)"
                                         Value="@(r is null ? null : GrowthFormat.Count(r.LicensedProjects))"
-                                        Added="@(r is null ? null : GrowthFormat.Added(r.ProjectsLicensed))"
+                                        Added="@(r is null ? null : GrowthFormat.Added(r.ProjectsLicensed, r.LicensedProjects))"
                                         Delta="@(r is null || r.HasBefore is false ? null : GrowthFormat.Change(r.ProjectsLicensed, Localizer))"
                                         Series="@Line(r, r?.LicensedTotal)"
                                         Color="@LicensedColor" />
@@ -107,13 +116,13 @@
 
                         <GrowthStatTile Label="@Localizer[nameof(AppStrings.GrowthTeamsWithLicense)]" HeadingElement="@CardHeading" IsLoading="@(r is null)"
                                         Value="@(r is null ? null : GrowthFormat.Count(r.TeamsWithLicense))"
-                                        Added="@(r is null ? null : GrowthFormat.Added(r.NewTeamsWithLicense))"
+                                        Added="@(r is null ? null : GrowthFormat.Added(r.NewTeamsWithLicense, r.TeamsWithLicense))"
                                         Delta="@(r is null || r.HasBefore is false ? null : GrowthFormat.Change(r.NewTeamsWithLicense, Localizer))"
                                         Series="@Line(r, r?.TeamsWithLicenseTotal)" />
 
                         <GrowthStatTile Label="@Localizer[nameof(AppStrings.GrowthInProduction)]" HeadingElement="@CardHeading" IsLoading="@(r is null)"
                                         Value="@(r is null ? null : GrowthFormat.Count(r.InProduction))"
-                                        Added="@(r is null ? null : GrowthFormat.Added(r.NewInProduction))"
+                                        Added="@(r is null ? null : GrowthFormat.Added(r.NewInProduction, r.InProduction))"
                                         Delta="@(r is null || r.HasBefore is false ? null : GrowthFormat.Change(r.NewInProduction, Localizer))"
                                         Note="@InProductionNote"
                                         Series="@Line(r, r?.InProductionTotal)"
@@ -122,8 +131,15 @@
 
                     <section class="card" aria-labelledby="growth-each">
                         <BitText Typography="BitTypography.H6" Element="@SectionHeading" id="growth-each" Class="card-title">@EachTitle</BitText>
-                        <BitChart Dir="ChartDir" Type="BitChartType.Bar" Data="eachData" Options="barOptions" Height="15rem" Loading="@(r is null)"
-                                  AriaLabel="@EachTitle" Description="@EachDescription" />
+                        @if (r is null)
+                        {
+                            <BitShimmer Width="100%" Height="15rem" />
+                        }
+                        else
+                        {
+                            <BitChart Dir="ChartDir" Type="BitChartType.Bar" Data="eachData" Options="barOptions" Height="15rem"
+                                      AriaLabel="@EachTitle" Description="@EachDescription" />
+                        }
                     </section>
 
                     <BitText Typography="BitTypography.H5" Element="@SectionHeading" Class="band-title">@Localizer[nameof(AppStrings.GrowthTrialSection)]</BitText>
@@ -132,7 +148,7 @@
                             <BitText Typography="BitTypography.H6" Element="@CardHeading" id="growth-trials-now" Class="card-title">@Localizer[nameof(AppStrings.GrowthTrialsNow)]</BitText>
                             @if (r is null)
                             {
-                                <BitShimmer Width="100%" Height="1.75rem" />
+                                <BitShimmer Width="100%" Height="15rem" />
                             }
                             else
                             {
@@ -170,11 +186,18 @@
                             @if (r?.MedianDaysToLicense is { } median)
                             {
                                 <span class="card-figure">@MedianText(median)</span>
-                                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.GrowthHalfWithin)]</BitText>
+                                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="card-note">@Localizer[nameof(AppStrings.GrowthHalfWithin)]</BitText>
                             }
-                            <BitChart Dir="ChartDir" Type="BitChartType.Bar" Data="daysData" Options="daysOptions" Height="12rem" Loading="@(r is null)"
-                                      EmptyText="@Localizer[nameof(AppStrings.GrowthNoLicensesInPeriod)]"
-                                      AriaLabel="@Localizer[nameof(AppStrings.GrowthDaysToLicense)]" />
+                            @if (r is null)
+                            {
+                                <BitShimmer Width="100%" Height="15rem" />
+                            }
+                            else
+                            {
+                                <BitChart Dir="ChartDir" Type="BitChartType.Bar" Data="daysData" Options="daysOptions" Height="12rem"
+                                          EmptyText="@Localizer[nameof(AppStrings.GrowthNoLicensesInPeriod)]"
+                                          AriaLabel="@Localizer[nameof(AppStrings.GrowthDaysToLicense)]" />
+                            }
                             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.GrowthReminders)]</BitText>
                         </section>
                     </div>
@@ -183,18 +206,25 @@
                     <div class="pair">
                         <section class="card" aria-labelledby="growth-teams">
                             <BitText Typography="BitTypography.H6" Element="@CardHeading" id="growth-teams" Class="card-title">@Localizer[nameof(AppStrings.GrowthTeamsByProjects)]</BitText>
-                            <div class="figures">
-                                <div class="figure">
-                                    <span class="figure-value">@(r?.ProjectsPerTeam is { } perTeam ? GrowthFormat.Decimal(perTeam) : "–")</span>
-                                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.GrowthProjectsPerTeam)]</BitText>
+                            @if (r is null)
+                            {
+                                <BitShimmer Width="100%" Height="15rem" />
+                            }
+                            else
+                            {
+                                <div class="figures">
+                                    <div class="figure">
+                                        <span class="figure-value">@(r.ProjectsPerTeam is { } perTeam ? GrowthFormat.Decimal(perTeam) : "–")</span>
+                                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.GrowthProjectsPerTeam)]</BitText>
+                                    </div>
+                                    <div class="figure">
+                                        <span class="figure-value">@(r.MoreThanOneShare is { } more ? GrowthFormat.Share(more) : "–")</span>
+                                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.GrowthMoreThanOne)]</BitText>
+                                    </div>
                                 </div>
-                                <div class="figure">
-                                    <span class="figure-value">@(r?.MoreThanOneShare is { } more ? GrowthFormat.Share(more) : "–")</span>
-                                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.GrowthMoreThanOne)]</BitText>
-                                </div>
-                            </div>
-                            <BitChart Dir="ChartDir" Type="BitChartType.Bar" Data="teamsData" Options="teamsOptions" Height="11rem" Loading="@(r is null)"
-                                      AriaLabel="@Localizer[nameof(AppStrings.GrowthTeamsByProjects)]" />
+                                <BitChart Dir="ChartDir" Type="BitChartType.Bar" Data="teamsData" Options="teamsOptions" Height="11rem"
+                                          AriaLabel="@Localizer[nameof(AppStrings.GrowthTeamsByProjects)]" />
+                            }
                         </section>
 
                         <div class="stack">
@@ -204,7 +234,7 @@
 
                             <GrowthStatTile Label="@Localizer[nameof(AppStrings.GrowthAccountsCreated)]" HeadingElement="@CardHeading" IsLoading="@(r is null)"
                                             Value="@(r is null ? null : GrowthFormat.Count(r.Accounts))"
-                                            Added="@(r is null ? null : GrowthFormat.Added(r.NewAccounts))"
+                                            Added="@(r is null ? null : GrowthFormat.Added(r.NewAccounts, r.Accounts))"
                                             Delta="@(r is null || r.HasBefore is false ? null : GrowthFormat.Change(r.NewAccounts, Localizer))"
                                             Note="@Localizer[nameof(AppStrings.GrowthAccountsCreatedNote)]" />
                         </div>

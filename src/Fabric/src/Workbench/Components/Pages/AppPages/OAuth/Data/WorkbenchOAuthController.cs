@@ -21,6 +21,7 @@ public sealed class WorkbenchOAuthController(WorkbenchScenarioState scenarioStat
             ClientName = "bit Fabric",
             ClientOrigin = "https://bitfabric.co",
             RedirectUri = "https://bitfabric.co/oauth/callback",
+            Resource = "https://api.bitfabric.co/mcp",
             IsPreRegistered = true,
             Scopes = [OAuthScopes.BitFabric],
             UserId = WorkbenchClaims.UserIdOf(user),

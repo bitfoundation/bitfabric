@@ -3,7 +3,7 @@
 @attribute [Authorize]
 @inherits AppPageBase
 
-<AppPageData Title="@Localizer[nameof(AppStrings.Licenses)]" PageTitle="@Localizer[nameof(AppStrings.LicensesYourTeams)]" />
+<AppPageData Title="@Localizer[nameof(AppStrings.LicensesYourTeams)]" PageTitle="@Localizer[nameof(AppStrings.LicensesYourTeams)]" />
 
 <section class="licenses-page">
     <div class="back">
@@ -11,7 +11,6 @@
     </div>
 
     <header class="head">
-        <BitText Typography="BitTypography.H5" Element="h1">@Localizer[nameof(AppStrings.LicensesYourTeams)]</BitText>
         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.LicensesEveryLicenseHelp)]</BitText>
     </header>
 
@@ -20,9 +19,13 @@
         <div class="list" aria-busy="true">
             @for (var i = 0; i < 3; i++)
             {
-                <BitShimmer Height="6rem" Radius="0.75rem" Label="@(i is 0 ? Localizer[nameof(AppStrings.LicensesLoading)].Value : null)" />
+                <BitShimmer Height="9rem" Radius="var(--bit-shp-radius-surface)" Label="@(i is 0 ? Localizer[nameof(AppStrings.LicensesLoading)].Value : null)" />
             }
         </div>
+    }
+    else if (loadFailed)
+    {
+        <LoadFailedMessage OnRetry="WrapHandled(Load)" />
     }
     else if (licenses.Count is 0)
     {

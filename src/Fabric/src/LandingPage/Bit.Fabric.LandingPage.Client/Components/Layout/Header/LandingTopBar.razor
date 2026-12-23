@@ -14,7 +14,7 @@
                Title="@Localizer[nameof(LandingStrings.OpenNavigationMenuTitle)]"
                AriaLabel="@Localizer[nameof(LandingStrings.OpenNavigationMenuTitle)]" />
 
-    <BitLink Href="@HomeUrl" Class="logo" AriaLabel="@Localizer[nameof(LandingStrings.Home)]">
+    <BitLink Href="@HomeUrl" Class="logo" AriaLabel="@($"bit Fabric, {Localizer[nameof(LandingStrings.Home)]}")">
         <BitImage Src="images/bit-logo.svg" Alt="" Height="20px" Class="logo-image" />
         <span class="logo-word">Fabric</span>
     </BitLink>

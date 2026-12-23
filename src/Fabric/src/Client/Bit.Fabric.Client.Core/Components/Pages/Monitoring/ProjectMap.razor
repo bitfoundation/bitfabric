@@ -10,7 +10,7 @@
 
 @if (map is null)
 {
-    <BitShimmer Height="22rem" Width="100%" />
+    <BitShimmer Height="22rem" Width="100%" Radius="var(--bit-shp-radius-surface)" />
 }
 else if (map.Parts.Length is 0)
 {
@@ -42,7 +42,7 @@ else
             }
             else
             {
-                <BitShimmer Height="22rem" Width="100%" />
+                <BitShimmer Height="22rem" Width="100%" Radius="var(--bit-shp-radius-surface)" />
             }
         </div>
 
@@ -57,7 +57,8 @@ else
     @if (isNarrow)
     {
         @* On a phone the map is tall: a part's details slide up over it rather than wait at its far end *@
-        <BitPanel IsOpen="isSheetOpen && selected is not null" IsOpenChanged="WrapHandled<bool>(SheetChanged)" Placement="BitPlacement.Bottom" ShowCloseButton>
+        <BitPanel IsOpen="isSheetOpen && selected is not null" IsOpenChanged="WrapHandled<bool>(SheetChanged)" Placement="BitPlacement.Bottom" ShowCloseButton
+                  AriaLabel="@(selected is null ? null : ProjectMapTones.TitleOf(selected))" Styles="sheetStyles">
             <ProjectMapDetails Part="selected" Parts="map.Parts" AppTone="AppTone" OnOpenTab="OnOpenTab" />
         </BitPanel>
     }

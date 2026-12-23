@@ -399,13 +399,13 @@
     <value>ارسال دوباره ایمیل</value>
   </data>
   <data name="ResetPasswordPageTitle" xml:space="preserve">
-    <value>ریست رمز عبور</value>
+    <value>بازنشانی رمز عبور</value>
   </data>
   <data name="ResetPassword" xml:space="preserve">
-    <value>ریست رمز عبور</value>
+    <value>بازنشانی رمز عبور</value>
   </data>
   <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>ریست رمز عبور</value>
+    <value>بازنشانی رمز عبور</value>
   </data>
   <data name="ResetPasswordSubtitle" xml:space="preserve">
     <value>ما یک توکن به تلفن یا ایمیل شما ارسال کرده‌ایم.</value>
@@ -474,7 +474,7 @@
     <value>امروز آغاز کنید</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>یک اکانت جدید بسازید با</value>
+    <value>ساخت حساب جدید با</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>ارسال</value>
@@ -492,7 +492,7 @@
     <value>زن</value>
   </data>
   <data name="RememberMe" xml:space="preserve">
-    <value>من رو به خاطر بسپار؟</value>
+    <value>مرا به خاطر بسپار</value>
   </data>
   <data name="TfaTitle" xml:space="preserve">
     <value>احراز هویت دو عاملی</value>
@@ -534,7 +534,7 @@
     <value>دانلود یک برنامه احراز هویت دو مرحله‌ای مانند Google Authenticator برای {0} و {1}.</value>
   </data>
   <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>کد QR را اسکن یا کلیک کنید یا کلید زیر را در برنامه احراز هویت دو عاملی خود وارد کنید (فضاها و بدنه مهم نیستند):</value>
+    <value>کد QR را اسکن یا کلیک کنید یا کلید زیر را در برنامه احراز هویت دو عاملی خود وارد کنید (فاصله‌ها و بزرگی و کوچکی حروف مهم نیستند):</value>
   </data>
   <data name="TfaConfigureAutAppStep3" xml:space="preserve">
     <value>هنگامی که کد QR را اسکن کردید یا کلید بالا را وارد کردید، برنامه احراز هویت دو عاملی شما یک کد منحصر به فرد را در اختیار شما قرار می‌دهد. کد را در کادر تایید زیر وارد کنید.</value>
@@ -987,13 +987,13 @@
     <value>کاربران را برمی‌گرداند به:</value>
   </data>
   <data name="OAuthClientRevokeAccess" xml:space="preserve">
-    <value>لغو دسترسی</value>
+    <value>قطع دسترسی</value>
   </data>
   <data name="OAuthClientRevokeConfirmMessage" xml:space="preserve">
-    <value>{0} در حال حاضر {1} اجازه فعال دارد. با لغو، برای همه کسانی که به آن اجازه داده‌اند خارج می‌شود؛ می‌توانند دوباره اجازه بدهند.</value>
+    <value>{0} در حال حاضر {1} اجازه فعال دارد. با قطع دسترسی، برای همه کسانی که به آن اجازه داده‌اند خارج می‌شود؛ می‌توانند دوباره اجازه بدهند.</value>
   </data>
   <data name="OAuthClientRevokedMessage" xml:space="preserve">
-    <value>{0} اجازه لغو شد.</value>
+    <value>{0} دسترسی قطع شد.</value>
   </data>
   <data name="OAuthClientKindConfigured" xml:space="preserve">
     <value>از پیش پیکربندی‌شده</value>
@@ -1035,10 +1035,10 @@
     <value>برنامه‌های مجاز شده</value>
   </data>
   <data name="OAuthSessionsHint" xml:space="preserve">
-    <value>این‌ها دستگاه نیستند، پس جزو دستگاه‌های با دسترسی کامل حساب نمی‌شوند. هر کدام جداگانه لغو می‌شود.</value>
+    <value>این‌ها دستگاه نیستند، پس جزو دستگاه‌های با دسترسی کامل حساب نمی‌شوند. دسترسی هر کدام جداگانه قطع می‌شود.</value>
   </data>
   <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
-    <value>دسترسی {0} لغو شود؟ تا وقتی دوباره به آن اجازه داده نشود کار نمی‌کند.</value>
+    <value>دسترسی {0} قطع شود؟ تا وقتی دوباره به آن اجازه داده نشود کار نمی‌کند.</value>
   </data>
   <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
     <value>ورود دو مرحله‌ای لازم است</value>

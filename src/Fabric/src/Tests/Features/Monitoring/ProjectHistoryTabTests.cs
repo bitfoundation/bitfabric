@@ -43,7 +43,7 @@ public class ProjectHistoryTabTests
         cut.WaitForAssertion(() => Assert.Contains("Apple push", cut.Markup));
         Assert.DoesNotContain(">apns<", cut.Markup);
 
-        var search = cut.FindAll("div[role=group][aria-label='Search'] button").Select(bar => bar.GetAttribute("aria-label")!).ToArray();
+        var search = cut.FindAll("[role=slider][aria-label='Search'] .bar").Select(bar => bar.GetAttribute("title")!).ToArray();
         Assert.HasCount(90, search);
         Assert.Contains(label => label.Contains("not in the app's report that day", StringComparison.Ordinal), search, "The days between the project's first and the part's.");
         Assert.Contains(label => label.Contains("not watched yet", StringComparison.Ordinal), search, "The days before the project was watched.");

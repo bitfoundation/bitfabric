@@ -55,13 +55,13 @@
                     </div>
                 }
 
-                <dl class="facts app-latin-digits">
+                <dl class="facts">
                     <dt>@Localizer[nameof(AppStrings.BackgroundJobsJob)]</dt>
-                    <dd>#@job.Id</dd>
+                    <dd class="app-latin-digits">#@job.Id</dd>
                     @if (string.IsNullOrEmpty(job.Queue) is false)
                     {
                         <dt>@Localizer[nameof(AppStrings.BackgroundJobsQueue)]</dt>
-                        <dd><bdi dir="ltr">@job.Queue</bdi></dd>
+                        <dd class="app-latin-digits"><bdi dir="ltr">@job.Queue</bdi></dd>
                     }
                     @if (job.CreatedAt is { } createdAt)
                     {
@@ -90,8 +90,9 @@
                     </BitMessage>
                     @if (Data(failure, "ExceptionDetails") is { Length: > 0 } details)
                     {
-                        <BitAccordion Title="@Localizer[nameof(AppStrings.BackgroundJobsStackTrace)]" LazyContent Size="BitSize.Small" MaxHeight="20rem">
-                            <pre class="code" dir="ltr">@details</pre>
+                        <BitAccordion Title="@Localizer[nameof(AppStrings.BackgroundJobsStackTrace)]" LazyContent Size="BitSize.Small" MaxHeight="20rem" Border="BitColorKind.Secondary"
+                                      Styles="@(new() { Header = "padding-inline:0.75rem", Content = "padding:0" })">
+                            <pre class="code trace" dir="ltr">@details</pre>
                         </BitAccordion>
                     }
                 }
@@ -127,15 +128,15 @@
                                     <div class="change">
                                         <div class="change-head">
                                             <span class="change-state">@Text.StateLabel(change.State)</span>
-                                            <small class="app-latin-digits" title="@Text.Exact(change.At)">@Text.Relative(change.At)</small>
+                                            <small title="@Text.Exact(change.At)">@Text.Relative(change.At)</small>
                                         </div>
                                         @if (string.IsNullOrEmpty(change.Reason) is false)
                                         {
                                             <span class="change-reason app-latin-digits"><bdi>@change.Reason</bdi></span>
                                         }
-                                        @foreach (var (label, value) in Facts(change))
+                                        @foreach (var (label, value, isWords) in Facts(change))
                                         {
-                                            <small class="change-fact app-latin-digits">@label: <bdi dir="ltr">@value</bdi></small>
+                                            <small class="change-fact">@label: <bdi class="@(isWords ? null : "app-latin-digits")" dir="@(isWords ? "auto" : "ltr")">@value</bdi></small>
                                         }
                                     </div>
                                 </PrimaryContent>

@@ -24,6 +24,8 @@ public partial class StatusPublicPage
 
     private readonly BitDropdownItem<string>[] cultures = [.. CultureInfoManager.SupportedCultures.Select(sc => new BitDropdownItem<string> { Value = sc.Culture.Name, Text = sc.DisplayName })];
 
+    private bool isLoading = true;
+    private bool loadFailed;
     private bool isFollowing;
     private string? followNote;
     private PublicStatusDto? status;
@@ -34,14 +36,30 @@ public partial class StatusPublicPage
     {
         await base.OnInitAsync();
 
+        await Load();
+    }
+
+    private async Task Load()
+    {
         try
         {
             status = await publicStatusController.Get(Slug!, CultureInfo.CurrentUICulture.Name, CurrentCancellationToken);
+            loadFailed = false;
         }
         catch (ResourceNotFoundException)
         {
             NavigationManager.NotFound();
             return;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+            return;
+        }
+        finally
+        {
+            isLoading = false;
         }
 
         // Once a visit: this runs again when the page turns interactive.
@@ -142,8 +160,8 @@ public partial class StatusPublicPage
     {
         ProjectHealth.Down => BitIconName.StatusErrorFull,
         ProjectHealth.Degraded => BitIconName.WarningSolid,
-        ProjectHealth.NoData => BitIconName.Unknown,
-        _ => status.InMaintenance ? BitIconName.ConstructionCone : BitIconName.CompletedSolid
+        ProjectHealth.NoData => BitIconName.UnknownSolid,
+        _ => status.InMaintenance ? BitIconName.ConstructionConeSolid : BitIconName.CompletedSolid
     };
 
     private string StateText(ProjectHealth state) => state switch
@@ -195,21 +213,24 @@ public partial class StatusPublicPage
     {
         var zone = TimeZoneService.CurrentTimeZone;
         var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, zone).DateTime);
-        var byDay = status!.History.ToLookup(incident => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(incident.StartedAt, zone).DateTime));
+        DateOnly DayOf(PublicIncidentDto incident) => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(incident.StartedAt, zone).DateTime);
+        var byDay = status!.History.ToLookup(DayOf);
+        var ongoingSince = status.Active.Select(DayOf).DefaultIfEmpty(DateOnly.MaxValue).Min();
 
-        // The last week day by day, quiet days included, then the days with something to tell.
+        // The last week day by day, quiet days included, then the days with something to tell. No day is quiet while an
+        // incident goes on.
         return Enumerable.Range(0, 7).Select(index => today.AddDays(-index))
                          .Concat(byDay.Select(group => group.Key).Where(day => day < today.AddDays(-6)).OrderDescending())
+                         .Where(day => day < ongoingSince || byDay.Contains(day))
                          .Select(day => (day, byDay[day].ToArray()));
     }
 
     private string LocalTime(DateTimeOffset at, string format) => TimeZoneService.ToLocalTime(at).ToString(format, CultureInfo.CurrentUICulture);
 
-    private string Duration(PublicIncidentDto incident)
-    {
-        var duration = (incident.EndedAt ?? DateTimeOffset.UtcNow) - incident.StartedAt;
-        return duration.TotalHours < 1 ? Localizer[nameof(AppStrings.MonitoringDurationMinutes), Math.Max(1, (int)duration.TotalMinutes)] : Localizer[nameof(AppStrings.MonitoringDurationHoursMinutes), (int)duration.TotalHours, duration.Minutes];
-    }
+    private CultureInfo LanguageOf(PublicIncidentUpdateDto update)
+        => CultureInfo.GetCultureInfo((update.IsFallback ? status!.Languages.FirstOrDefault() : status!.Culture) ?? CultureInfo.CurrentUICulture.Name);
+
+    private static string DirOf(CultureInfo language) => language.TextInfo.IsRightToLeft ? "rtl" : "ltr";
 
     private static string DateText(DateOnly date) => date.ToString("d", CultureInfo.CurrentUICulture);
 

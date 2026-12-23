@@ -8,13 +8,14 @@
     @if (session is not null)
     {
         <CascadingValue Value="renderers" IsFixed="true">
+            @* Without the app's direction, which the chat would give what is written in it too: a message reads in its own language's. *@
+            <CascadingValue Value="default(BitDir?)" IsFixed="true">
             <BitParams Parameters="parameters">
                 @* Keyed so a change of hands gets a composer of its own, without the draft and the images of the one before (See SyncHistoryOwner). *@
                 <BitAiChat @key="chatGeneration"
                            @ref="chat"
                            Session="session"
                            UiOptions="uiOptions"
-                           Dir="CurrentDir"
                            EmptyTitle="@GreetingText"
                            EmptyDescription=""
                            Suggestions="suggestions"
@@ -62,7 +63,7 @@
                                            OnClick="WrapHandled(ToggleVoiceCall)"
                                            Class="voice-call-button"
                                            IconName="@(isInVoiceCall ? BitIconName.DeclineCall : BitIconName.Phone)"
-                                           Color="@(isInVoiceCall ? BitColor.Error : isVoiceCallConnecting ? BitColor.Primary : BitColor.SecondaryForeground)"
+                                           Color="@(isInVoiceCall ? BitColor.Error : isVoiceCallConnecting ? BitColor.Primary : BitColor.PrimaryForeground)"
                                            Title="@(isInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelStartVoiceCall)])"
                                            AriaLabel="@(isInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelStartVoiceCall)])" />
                             </FeatureView>
@@ -70,6 +71,7 @@
                     </ComposerSuffixTemplate>
                 </BitAiChat>
             </BitParams>
+            </CascadingValue>
         </CascadingValue>
     }
     else

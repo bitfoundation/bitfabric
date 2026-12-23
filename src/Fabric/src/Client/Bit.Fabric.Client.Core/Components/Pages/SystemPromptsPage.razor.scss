@@ -1,16 +1,8 @@
-@import '../../Styles/abstracts/_media-queries.scss';
-@import '../../Styles/abstracts/_bit-css-variables.scss';
-
-section {
-    width: 100%;
-}
-
 ::deep .prompt-editor {
-    --bit-MarkdownEditor-height: max(20rem, calc(#{$bit-env-height-available} - 20rem - var(--app-chat-button-room, 0rem)));
-
-    @include lt-md {
-        --bit-MarkdownEditor-height: max(20rem, calc(#{$bit-env-height-available} - 27.25rem - var(--app-chat-button-room, 0rem)));
-    }
+    // More than there is, so the text shrinks to what the page leaves it.
+    --bit-MarkdownEditor-height: 100vh;
+    --bit-MarkdownEditor-padding: 1rem;
+    --bit-MarkdownEditor-preview-padding: 1rem;
 }
 
 // A prompt reads in its own language's direction, not the page's.

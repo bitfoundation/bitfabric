@@ -15,6 +15,10 @@ section {
     max-width: $bit-env-width-available;
     background-color: $bit-color-background-primary;
     border-top: 1px solid $bit-color-border-tertiary;
+    // An item's icon and text fit the bar's height, under its hairline.
+    --bit-NavBar-icon-size: 1.25rem;
+    --bit-NavBar-text-size: 0.75rem;
+    --bit-NavBar-item-padding: 0.25rem;
 
     @include gt-sm {
         display: none;
@@ -22,14 +26,14 @@ section {
 }
 
 // It is there only at the top of the page: it slides away as the page scrolls down, following the scroll over its first
-// 10rem, and comes back as the page returns to its top (bitfabric-internal/specs/app-shell.md, Horizon). The scroll timeline
+// 10rem (See app.scss), and comes back as the page returns to its top (bitfabric-internal/specs/app-shell.md, Horizon). The scroll timeline
 // is BitAppShell's scroller (See AppShell.razor); a browser without scroll-driven animations slides it away once the page
 // leaves its top (BitAppShell's TrackScrollState).
 @supports (animation-timeline: scroll()) {
     section {
         animation: leave linear both;
         animation-timeline: --app-scroll;
-        animation-range: 0 10rem;
+        animation-range: var(--app-bottom-bar-range);
     }
 }
 

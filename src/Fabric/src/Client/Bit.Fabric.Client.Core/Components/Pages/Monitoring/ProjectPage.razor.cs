@@ -17,8 +17,8 @@ public partial class ProjectPage
     private bool isLoadFailed;
     private bool isTroubleshootOpen;
 
-    /// <summary>The banners' buttons, centered on a one-line banner and spaced apart (See ProjectPage.razor.scss).</summary>
-    private static readonly BitMessageClassStyles bannerClasses = new() { RootContainer = "banner-row", Actions = "banner-actions" };
+    /// <summary>A banner's text takes the banner's width, with its buttons beside it, or under it on a phone (See ProjectPage.razor.scss).</summary>
+    private static readonly BitMessageClassStyles bannerClasses = new() { Root = "banner", RootContainer = "banner-row", ContentContainer = "banner-content", Actions = "banner-actions" };
     private ProjectDto? parent;
     private MonitoringDetailsDto? details;
 
@@ -144,5 +144,5 @@ public partial class ProjectPage
 
     /// <summary>Where the last rounds ran from, each in the reader's language, with the language's own comma.</summary>
     private string RegionsText(string[] regions)
-        => string.Join(Localizer[nameof(AppStrings.MonitoringPartsSeparator)], regions.Select(region => MonitoringWords.Region(Localizer, region)));
+        => MonitoringWords.List(Localizer, regions.Select(region => MonitoringWords.Region(Localizer, region)));
 }

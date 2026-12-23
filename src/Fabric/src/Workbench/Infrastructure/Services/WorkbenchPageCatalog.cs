@@ -794,7 +794,7 @@ public static class WorkbenchPageCatalog
             "Your customers know before they ask")
         {
             AppPageType = typeof(StatusPublicPage),
-            // Served on the customer's status subdomain, so the app's shell is never around it.
+            // Served on the customer's status subdomain, so the app's bars are never around it (See StatusPageHost).
             HasAppShell = false,
             Switches =
             [

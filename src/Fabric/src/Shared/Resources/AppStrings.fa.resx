@@ -429,7 +429,7 @@
     <value>آنلاین</value>
   </data>
     <data name="Recently" xml:space="preserve">
-    <value>اخیرا</value>
+    <value>اخیراً</value>
   </data>
     <data name="Update" xml:space="preserve">
     <value>بروز رسانی</value>
@@ -900,7 +900,7 @@
     <value>سلام {0}،</value>
   </data>
   <data name="MonitoringLabelWithCount" xml:space="preserve">
-    <value>{0} ({1})</value>
+    <value>{0}&#x200F; ({1})</value>
     <comment>A filter chip with its count. Persian takes parentheses: a middle dot beside Persian digits reads as a zero.</comment>
   </data>
   <data name="AiChatRetry" xml:space="preserve">

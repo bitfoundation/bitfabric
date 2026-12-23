@@ -1,0 +1,36 @@
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+// A device's or an app's session, on its owner's Settings and on the Users page.
+::deep {
+    // Without this the persona refuses to shrink below its texts and pushes the card into a horizontal scroll.
+    .session-persona {
+        min-width: 0;
+    }
+
+    .session-text,
+    .session-address {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .session-address {
+        font-size: 1rem;
+    }
+
+    // An IPv6 address is far longer than the place name above it and matters less, so it gets its own quiet line.
+    .session-ip,
+    .session-client-id {
+        direction: ltr;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-family: $bit-typography-font-family-mono;
+        font-size: 0.75rem;
+        color: $bit-color-foreground-secondary;
+    }
+}
+
+// The page's dir attribute, not :dir(), which Safari has only from 16.4 and the apps run on iOS 15.
+[dir="rtl"] * ::deep :is(.session-ip, .session-client-id) {
+    text-align: right;
+}

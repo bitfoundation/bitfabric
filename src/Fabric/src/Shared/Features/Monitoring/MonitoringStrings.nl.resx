@@ -269,7 +269,7 @@
     <value>Projectnaam</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>Verder naar de goedkeuring in je app</value>
+    <value>Goedkeuren in je app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>Je app vraagt je om je aan te melden met tweestapsverificatie en het lezen van de status goed te keuren. Door het ontwerp bereiken de gegevens en gebruikers ervan bit Fabric nooit.</value>
@@ -369,6 +369,9 @@
   </data>
   <data name="MonitoringRestart" xml:space="preserve">
     <value>Herstart</value>
+  </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>Startpagina</value>
   </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
     <value>Startpagina · {0}</value>
@@ -875,7 +878,7 @@
     <value>Opgeslagen.</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>Elke {0}, {1}–{2}</value>
+    <value>Elke {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} pakt het op.</value>
@@ -941,7 +944,7 @@
     <value>1 dag {0} u</value>
   </data>
   <data name="MonitoringDot" xml:space="preserve">
-    <value> · </value>
+    <value>&#xA0;· </value>
   </data>
   <data name="MonitoringPartsSeparator" xml:space="preserve">
     <value>, </value>
@@ -1624,9 +1627,6 @@
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>eerste scan na het koppelen</value>
   </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}, {1}</value>
-  </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>Verlopen</value>
   </data>
@@ -2153,7 +2153,7 @@
     <value>Ontkoppeld</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>Ontkoppeld: bit Fabric is zijn goedkeuring vergeten en leest niets. De geschiedenis blijft bewaard totdat je opnieuw koppelt.</value>
+    <value>bit Fabric is zijn goedkeuring vergeten en leest niets. De geschiedenis blijft bewaard totdat je opnieuw koppelt.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Opnieuw koppelen als iemand anders</value>

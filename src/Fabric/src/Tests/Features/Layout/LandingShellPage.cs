@@ -61,7 +61,7 @@ public static class LandingShellPage
     /// </summary>
     public static async Task ExpectTheSitesShell(IPage page, Uri appAddress)
     {
-        await Assertions.Expect(TopBarLink(page, LandingStrings.Home)).ToBeVisibleAsync();
+        await Assertions.Expect(TopBarLink(page, $"bit Fabric, {LandingStrings.Home}")).ToBeVisibleAsync();
         await Assertions.Expect(Section(page, LandingStrings.AppMenuProduct)).ToBeVisibleAsync();
         await Assertions.Expect(SectionLink(page, LandingStrings.Pricing)).ToBeVisibleAsync();
         await Assertions.Expect(Section(page, "Workbench")).ToBeVisibleAsync();

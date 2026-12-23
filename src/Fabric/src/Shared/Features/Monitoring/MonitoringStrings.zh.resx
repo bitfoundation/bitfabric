@@ -269,7 +269,7 @@
     <value>项目名称</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>前往您应用中的批准页面</value>
+    <value>在您的应用中批准</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>您的应用会要求您通过双重验证登录，并批准读取其运行状况。按照设计，它的数据和用户绝不会到达 bit Fabric。</value>
@@ -369,6 +369,9 @@
   </data>
   <data name="MonitoringRestart" xml:space="preserve">
     <value>重启</value>
+  </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>首页</value>
   </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
     <value>首页 · {0}</value>
@@ -875,7 +878,7 @@
     <value>已保存。</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>每{0} {1}–{2}</value>
+    <value>每{0} {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} 正在处理。</value>
@@ -941,7 +944,7 @@
     <value>1 天 {0} 小时</value>
   </data>
   <data name="MonitoringDot" xml:space="preserve">
-    <value> · </value>
+    <value>&#xA0;· </value>
   </data>
   <data name="MonitoringPartsSeparator" xml:space="preserve">
     <value>、</value>
@@ -1624,9 +1627,6 @@
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>连接后的首次扫描</value>
   </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}，{1}</value>
-  </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>已过期</value>
   </data>
@@ -2153,7 +2153,7 @@
     <value>已断开连接</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>已断开连接：bit Fabric 已忘记其批准，不再读取任何内容。在您重新连接之前，历史记录会一直保留。</value>
+    <value>bit Fabric 已忘记其批准，不再读取任何内容。在您重新连接之前，历史记录会一直保留。</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>以其他人身份重新连接</value>

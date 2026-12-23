@@ -67,8 +67,15 @@
     --bit-shp-radius-surface: 1.125rem;
     --bit-shp-radius-popup: 1rem;
     --bit-shp-radius-dialog: 1.25rem;
+    --bit-shp-radius-sheet: 1.25rem;
     --bit-shp-radius-progress: var(--bit-shp-radius-full);
     --bit-shp-focus-ring-offset: 0.125rem;
+
+    // A dialog keeps a gap from a phone's edges, a code's label is as large as any other field's, and a list of choices
+    // starts on the edge of the text above it.
+    --bit-Dialog-margin: 1rem;
+    --bit-OtpInput-label-font-size: 0.875rem;
+    --bit-ChoiceGroup-padding: 0;
 
     --bit-clr-pri-focus: #1084FE;
     --bit-clr-sec-focus: #1084FE;
@@ -193,6 +200,10 @@
     --bit-SearchBox-background: var(--bit-clr-bg-pri-light);
     --bit-SearchBox-icon-color: var(--bit-clr-fg-sec);
     --bit-SearchBox-hover-icon-color: var(--bit-clr-fg-pri);
+
+    // Their lists' edge is their shadow's, as every other menu's.
+    --bit-PhoneInput-callout-border-color: transparent;
+    --bit-TimeZonePicker-callout-border-color: transparent;
 
     // Links stay grok's blue, read at the tone that clears 4.5:1 on every surface, and underline on hover.
     --bit-Link-color: var(--bit-clr-inf-fg);

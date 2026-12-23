@@ -9,13 +9,14 @@
              PageTitle="@Localizer[nameof(AppStrings.OAuthClientsPageTitle)]" />
 
 <section>
-    <BitStack>
+    <BitStack Class="clients">
         <BitStack Horizontal FitHeight VerticalAlign="BitAlignment.Center">
-            <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
                 @Localizer[nameof(AppStrings.OAuthClientsSubtitle)]
             </BitText>
             <BitSpacer />
             <BitButton AutoLoading IconOnly
+                       Variant="BitVariant.Text"
                        IconName="@BitIconName.Refresh"
                        Disabled="isLoading"
                        OnClick="WrapHandled(LoadClients)"
@@ -39,10 +40,10 @@
         }
         else
         {
-            <BitStack FillContent Gap="1rem" Class="clients-list">
+            <BitStack FillContent Gap="1rem">
                 @foreach (var client in clients)
                 {
-                    <BitCard FullWidth NoShadow Class="client-card">
+                    <BitCard FullWidth>
                         <BitStack Gap="0.75rem">
 
                             <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem">
@@ -64,16 +65,13 @@
                                 </BitStack>
                             </BitStack>
 
-                            <BitText Typography="BitTypography.Caption1" NoWrap Monospace Dir="BitDir.Ltr" Class="one-line" title="@client.ClientId">
-                                @client.ClientId
-                            </BitText>
+                            <BitText Typography="BitTypography.Caption1" Monospace Dir="BitDir.Ltr" Class="address"><BreakableAddress Value="@client.ClientId" /></BitText>
 
                             @if (client.RedirectUris.Any())
                             {
-                                var redirectUris = string.Join(" · ", client.RedirectUris);
-                                <BitStack Horizontal Wrap Gap="0 0.25rem">
+                                <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Baseline" Gap="0 0.25rem">
                                     <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap>@Localizer[nameof(AppStrings.OAuthClientRedirectUris)]</BitText>
-                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap Monospace Dir="BitDir.Ltr" Class="one-line app-latin-digits" title="@redirectUris">@redirectUris</BitText>
+                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Monospace Dir="BitDir.Ltr" Class="address"><BreakableAddress Value="@string.Join(" · ", client.RedirectUris)" /></BitText>
                                 </BitStack>
                             }
 
@@ -81,7 +79,7 @@
                                 <BitSpacer />
 
                                 <BitButton Variant="BitVariant.Outline"
-                                           Color="BitColor.Warning"
+                                           Color="BitColor.Error"
                                            Disabled="@(client.ActiveGrants is 0)"
                                            Loading="@(busyClientId == client.ClientId && busyAction is Busy.Revoking)"
                                            OnClick="WrapHandled(() => AskToRevokeGrants(client))">

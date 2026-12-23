@@ -37,10 +37,15 @@
 
 .kinds {
     display: grid;
-    gap: 0.875rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-    @include lt-md {
+    @include lt-lg {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include lt-sm {
         grid-template-columns: 1fr;
     }
 }
@@ -51,17 +56,18 @@
     border-top: 3px solid var(--tone);
     background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 10%, transparent), transparent 55%), #{$bit-color-background-primary};
 
-    // Performance holds the Core Web Vitals, so it takes two of the three columns.
+    // Performance holds the Core Web Vitals, so it takes a row of its own, under the others.
     &.wide {
-        grid-column: span 2;
-
-        @include lt-md {
-            grid-column: auto;
-        }
+        grid-column: 1 / -1;
     }
 }
 
+.trigger {
+    white-space: nowrap;
+}
+
 .vitals {
+    align-self: stretch;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -73,6 +79,10 @@
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
+
+    @include xs {
+        gap: 0.75rem;
+    }
 }
 
 .vitals-row {
@@ -101,7 +111,7 @@
 
     // A phone: the page on a line of its own, its five numbers below it, each saying what it is.
     @include xs {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr);
 
         &.head {
             display: none;
@@ -109,6 +119,11 @@
 
         .vitals-page {
             grid-column: 1 / -1;
+        }
+
+        .vital {
+            justify-content: flex-start;
+            padding-inline: 0.25rem;
         }
 
         .vital::before {
@@ -155,24 +170,19 @@
     .verdict {
         font-size: $bit-typography-fs-xs;
         font-weight: $bit-typography-fw-regular;
-        color: var(--tone);
+        color: var(--tone-text);
     }
 }
 
 .kind-icon {
-    width: 2.25rem;
-    height: 2.25rem;
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    border-radius: $bit-shape-radius-md;
-    color: var(--tone);
-    background-color: color-mix(in srgb, var(--tone) 14%, transparent);
+    @include icon-tile;
 }
 
+// Two lines of it are as tall as the icon beside it, so the cards of a row stay level.
 ::deep .kind-name {
     flex: 1;
     min-width: 0;
+    line-height: 1.25rem;
 }
 
 ::deep .kind-value {
@@ -184,24 +194,18 @@
 }
 
 .panel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    min-width: 0;
-    padding: 1rem 1.125rem;
-    border-radius: $bit-shape-radius-surface;
-    border: 1px solid $bit-color-border-secondary;
-    background-color: $bit-color-background-primary;
+    @include panel;
 }
 
-.split {
+.scan-settings {
     display: grid;
-    gap: 1rem;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.25rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
 
-    @include lt-lg {
-        grid-template-columns: 1fr;
-    }
+// On a row of its own on a phone, its icon starts where the button above does.
+::deep .report-wrong {
+    margin-inline-start: -0.5625rem;
 }
 
 .fix-everything {
@@ -216,7 +220,7 @@
 }
 
 ::deep .fix-everything-text {
-    flex: 1 1 18rem;
+    flex: 1 1 12rem;
     width: auto;
 }
 
@@ -227,6 +231,7 @@
 }
 
 ::deep .finding {
+    --bit-Accordion-border-color: #{$bit-color-border-secondary};
     border-inline-start: 3px solid var(--severity);
 
     &.severity-urgent {
@@ -281,11 +286,13 @@
     gap: 0.75rem;
     align-items: center;
     padding: 0.5rem 0;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1.3fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    min-height: calc(#{$bit-size-control-sm} + 1rem);
     font-size: $bit-typography-fs-sm;
     border-bottom: 1px solid $bit-color-border-secondary;
 
     &.head {
+        min-height: 0;
         font-size: $bit-typography-fs-xs;
         color: $bit-color-foreground-secondary;
     }

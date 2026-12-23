@@ -16,7 +16,7 @@
                 @Localizer[nameof(AppStrings.TfaConfigureAutAppSubtitle)]
             </BitText>
 
-            <ol style="padding-inline-start:1rem;max-width:100%">
+            <ol>
                 <li>
                     @(new MarkupString(Localizer[nameof(AppStrings.TfaConfigureAutAppStep1),
                         "<a href=\"https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&amp;hl=en\">Android</a>",
@@ -35,7 +35,7 @@
                         {
                             <a href="@authenticatorUri" aria-label="@Localizer[nameof(AppStrings.TfaOpenInAuthenticatorAppTitle)]">
                                 <img src="data:image/png;base64,@qrCode"
-                                     style="width:256px"
+                                     class="qr-code"
                                      alt="@Localizer[nameof(AppStrings.TfaQrCodeAlt)]" />
                             </a>
                             <BitCard FullWidth>

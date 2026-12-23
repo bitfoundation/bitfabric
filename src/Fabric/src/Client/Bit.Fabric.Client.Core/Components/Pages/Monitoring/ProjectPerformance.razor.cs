@@ -35,10 +35,11 @@ public partial class ProjectPerformance
     [AutoInject] private IMonitoringsController monitoringsController = default!;
 
     private const string StartsRow = "starts";
+    private const string HomePageGroup = "group:$home";
 
     private BitResourceTimeline? timeline;
     private BitResourceTimelineConfig? config;
-    private BitResourceTimelineOptions options = new();
+    private BitResourceTimelineOptions options = default!;
     private HashSet<string> rows = [];
 
     /// <summary>The bar width the zoom asks for, and the one on screen (the server may widen it).</summary>
@@ -58,7 +59,6 @@ public partial class ProjectPerformance
     private void Build()
     {
         var now = DateTimeOffset.UtcNow;
-        var regions = Regions;
 
         List<BitResourceTimelineResource> resources = OnlyPart is { } onlyPart
         ?
@@ -68,9 +68,10 @@ public partial class ProjectPerformance
         ]
         :
         [
-            .. regions.Select(region => new BitResourceTimelineResource { Id = $"{ProjectRollupKeys.HomePage}|{region}", Name = Localizer[nameof(AppStrings.MonitoringHomePageRegion), MonitoringWords.Region(Localizer, region)] }),
+            new() { Id = HomePageGroup, Name = Localizer[nameof(AppStrings.MonitoringHomePage)] },
             // Through the cache in front of the app, a row only when a cache answers the home page (See MonitoringDto.MedianVisitorMs).
-            .. Project.MedianVisitorMs is null ? Array.Empty<BitResourceTimelineResource>() : [new BitResourceTimelineResource { Id = ProjectRollupKeys.HomePageForVisitors, Name = Localizer[nameof(AppStrings.MonitoringHomePageForVisitors)] }],
+            .. Project.MedianVisitorMs is null ? Array.Empty<BitResourceTimelineResource>() : [new BitResourceTimelineResource { Id = ProjectRollupKeys.HomePageForVisitors, Name = Localizer[nameof(AppStrings.MonitoringForVisitors)], ParentId = HomePageGroup }],
+            .. Regions.Select(region => new BitResourceTimelineResource { Id = $"{ProjectRollupKeys.HomePage}|{region}", Name = MonitoringWords.Region(Localizer, region), ParentId = HomePageGroup }),
             new() { Id = ProjectRollupKeys.Report, Name = Localizer[nameof(AppStrings.MonitoringHealthReport)] },
             // Right under the timings, so a slower stretch that starts at a deployment reads as its likely cause.
             new() { Id = StartsRow, Name = Localizer[nameof(AppStrings.MonitoringDeploysAndRestarts)] }
@@ -91,36 +92,41 @@ public partial class ProjectPerformance
             }
         }
 
+        // The timeline is left to right in every language, so each name keeps its own direction.
+        resources.ForEach(resource => resource.Name = MonitoringWords.Isolated(resource.Name));
+
         rows = [.. resources.Select(resource => resource.Id)];
 
         // The project's whole kept history, a day at least: rollups reach 13 months back.
         var start = new DateTimeOffset(Min(Project.CreatedOn, now.AddDays(-1)).UtcDateTime.Date, TimeSpan.Zero);
         config = new() { Resources = resources, StartDate = Max(start, now.AddDays(-395)), EndDate = now.AddHours(1), Allocations = [] };
 
-        options = new()
-        {
-            // Html, since the bars take the theme's colors through its CSS variables, which a canvas can't read.
-            Renderer = BitResourceTimelineRendererType.Html,
-            TimeZone = IanaId(TimeZoneService.CurrentTimeZone),
-            Locale = CultureInfo.CurrentUICulture.Name,
-            ResourceAxisWidth = 190,
-            ResourceAxisMinWidth = 120,
-            ResourceHeight = 30,
-            BarHeight = 14,
-            MinBarWidth = 2,
-            // A row is one series: two rounds in a minute show as one bar, never as a second lane.
-            MaxStackLanes = 1,
-            StackOnLabelCollision = false,
-            StackLabelClearance = false,
-            NonWorkingDays = [],
-            MaxPixelsPerHour = 2400,
-            AutoScrollToNow = true,
-            PreserveScrollOnReload = true,
-            WindowBufferFactor = 0.5,
-            ShowTooltips = true,
-            TooltipDelayMs = 150
-        };
+        options = OptionsFor(isNarrow: false);
     }
+
+    private BitResourceTimelineOptions OptionsFor(bool isNarrow) => new()
+    {
+        // Html, since the bars take the theme's colors through its CSS variables, which a canvas can't read.
+        Renderer = BitResourceTimelineRendererType.Html,
+        TimeZone = IanaId(TimeZoneService.CurrentTimeZone),
+        Locale = CultureInfo.CurrentUICulture.Name,
+        ResourceAxisWidth = isNarrow ? 180 : 220,
+        ResourceAxisMinWidth = 120,
+        ResourceHeight = 30,
+        BarHeight = TallestBar, // So a row with tall bars stays as tall as the others.
+        MinBarWidth = 2,
+        // A row is one series: two rounds in a minute show as one bar, never as a second lane.
+        MaxStackLanes = 1,
+        StackOnLabelCollision = false,
+        StackLabelClearance = false,
+        NonWorkingDays = [],
+        MaxPixelsPerHour = 2400,
+        AutoScrollToNow = true,
+        PreserveScrollOnReload = true,
+        WindowBufferFactor = 0.5,
+        ShowTooltips = true,
+        TooltipDelayMs = 150
+    };
 
     /// <summary>The bars of a window, at the width the zoom asked for (See OnViewChanged).</summary>
     private async Task<IReadOnlyList<BitResourceTimelineAllocation>> Load(BitResourceTimelineWindow window)
@@ -172,7 +178,7 @@ public partial class ProjectPerformance
             // Secondary: the one theme color no state uses, so a deploy never reads as a failure.
             Color = start.IsDeploy ? $"var({BitCss.Var.Color.Secondary.Main})" : $"color-mix(in srgb, var({BitCss.Var.Color.Secondary.Main}) 45%, transparent)",
             Height = 18,
-            Tooltip = $"{(start.IsDeploy ? Localizer[nameof(AppStrings.MonitoringDeploy)] : Localizer[nameof(AppStrings.MonitoringRestart)])} · {Format(start.At, "g")}\n{start.ApplicationVersion}",
+            Tooltip = $"{(start.IsDeploy ? Localizer[nameof(AppStrings.MonitoringDeploy)] : Localizer[nameof(AppStrings.MonitoringRestart)])}{Dot}{Format(start.At, "g")}\n{start.ApplicationVersion}",
             Locked = true
         }));
 
@@ -189,9 +195,9 @@ public partial class ProjectPerformance
         var when = step is 1 ? Format(point.Start, "t") : $"{Format(point.Start, "g")} – {Format(end, "t")}";
 
         string[] lines = step is 1
-            ? [$"{title} · {when}", point.AverageMs is { } ms ? Localizer[nameof(AppStrings.MonitoringBarMsState), ms, state] : Localizer[nameof(AppStrings.MonitoringBarNoAnswerState), state]]
+            ? [$"{title}{Dot}{when}", point.AverageMs is { } ms ? Localizer[nameof(AppStrings.MonitoringBarMsState), ms, state] : Localizer[nameof(AppStrings.MonitoringBarNoAnswerState), state]]
             : [
-                $"{title} · {when}",
+                $"{title}{Dot}{when}",
                 point.AverageMs is { } average ? Localizer[nameof(AppStrings.MonitoringBarAverageAndSlowest), average, point.MaxMs ?? average] : Localizer[nameof(AppStrings.MonitoringBarNoAnswer)],
                 point.Failed + point.Degraded > 0
                     ? Localizer[nameof(AppStrings.MonitoringBarChecksFailedSlow), point.Count, point.Failed, point.Degraded]
@@ -212,8 +218,10 @@ public partial class ProjectPerformance
         };
     }
 
-    /// <summary>4 to 24 pixels on a log scale up to 10 seconds: 10 ms and 100 ms still look different, and so do 1 s and 5 s.</summary>
-    private static int HeightOf(int ms) => (int)Math.Round(4 + 20 * Math.Min(1, Math.Log10(1 + ms) / 4));
+    private const int TallestBar = 24;
+
+    /// <summary>From 4 pixels to the tallest, on a log scale up to 10 seconds: 10 ms and 100 ms still look different, and so do 1 s and 5 s.</summary>
+    private static int HeightOf(int ms) => (int)Math.Round(4 + (TallestBar - 4) * Math.Min(1, Math.Log10(1 + ms) / 4));
 
     /// <summary>The bar width a scale can draw at three pixels or more: a minute, 15 minutes, an hour or six.</summary>
     private static int StepFor(double pixelsPerHour) => pixelsPerHour switch
@@ -297,7 +305,10 @@ public partial class ProjectPerformance
         _ => Localizer[nameof(AppStrings.MonitoringBarIsHours), shownStep / 60]
     };
 
-    private string Format(DateTimeOffset at, string format) => TimeZoneService.ToLocalTime(at).ToString(format, CultureInfo.CurrentUICulture);
+    /// <summary>The separator between the parts of a line, which in Persian isn't a middle dot (See MonitoringWords.Dot).</summary>
+    private string Dot => MonitoringWords.Dot(Localizer);
+
+    private string Format(DateTimeOffset at, string format) => ProjectText.Time(TimeZoneService.ToLocalTime(at), format);
 
     /// <summary>The timeline draws in an IANA zone; a Blazor Server circuit on Windows holds a Windows id.</summary>
     private static string IanaId(TimeZoneInfo zone)

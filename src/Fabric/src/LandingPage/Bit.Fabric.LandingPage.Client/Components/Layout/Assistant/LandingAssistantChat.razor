@@ -10,7 +10,6 @@
             <BitAiChat @ref="chat"
                        Session="session"
                        UiOptions="uiOptions"
-                       Dir="@(CurrentCulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null)"
                        EmptyTitle="@Localizer[nameof(LandingStrings.AiChatPanelInitialResponse), string.Empty]"
                        EmptyDescription=""
                        Suggestions="suggestions"
@@ -53,7 +52,7 @@
                                    OnClick="WrapHandled(ToggleVoiceCall)"
                                    Class="voice-call-button"
                                    IconName="@(isInVoiceCall ? BitIconName.DeclineCall : BitIconName.Phone)"
-                                   Color="@(isInVoiceCall ? BitColor.Error : isVoiceCallConnecting ? BitColor.Primary : BitColor.SecondaryForeground)"
+                                   Color="@(isInVoiceCall ? BitColor.Error : isVoiceCallConnecting ? BitColor.Primary : BitColor.PrimaryForeground)"
                                    Title="@(isInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelStartVoiceCall)])"
                                    AriaLabel="@(isInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelStartVoiceCall)])" />
                     }

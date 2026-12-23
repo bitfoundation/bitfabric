@@ -15,6 +15,7 @@ public partial class LicensesPage
     [AutoInject] private Clipboard clipboard = default!;
 
     private bool isLoading = true;
+    private bool loadFailed;
     private List<LicenseDto> licenses = [];
     private Guid? copied;
 
@@ -24,9 +25,20 @@ public partial class LicensesPage
     {
         await base.OnInitAsync();
 
+        await Load();
+    }
+
+    private async Task Load()
+    {
         try
         {
             licenses = await licenseController.GetLicenses(CurrentCancellationToken);
+            loadFailed = false;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
         finally
         {

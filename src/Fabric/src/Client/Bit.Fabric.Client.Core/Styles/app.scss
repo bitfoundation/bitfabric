@@ -32,9 +32,40 @@ html, body, #app-container {
     }
 }
 
+// The phone's bottom bar slides away over this range of the page's scroll, or over the whole of a shorter one's, so it is
+// never left half away at the end of a short page. What floats just above it - the AI chat's button and the reconnect card - sits
+// --app-bottom-bar-lift above its own corner, and goes down to the corner with the bar rather than floating over the room it
+// leaves; the timeline-scope lets it follow the app shell's scroller from outside the shell.
 :root {
+    timeline-scope: --app-scroll;
+    --app-bottom-bar-range: 0 min(10rem, 100%);
     // Nothing scrolls behind the bars of a phone's safe areas, so what dims the page dims them too.
     --bit-AppShell-inset-background: transparent;
+}
+
+// The public status page's own background goes on under the phone's home bar.
+:root:has(.status-site) {
+    --bit-AppShell-inset-bottom-background: #{$bit-color-background-secondary};
+}
+
+@include lt-md {
+    :root:has(.app-bottom-bar) {
+        // The bar's 3.5rem and half a rem over it, less the corner's 1rem.
+        --app-bottom-bar-lift: 3rem;
+    }
+}
+
+// Without scroll-driven animations the bar goes once the page leaves its top, and what floats above it with it.
+@supports not (animation-timeline: scroll()) {
+    :root:has([data-bit-ash-scrolled]) {
+        --app-bottom-bar-drop: var(--app-bottom-bar-lift, 0rem);
+    }
+}
+
+@keyframes app-bottom-bar-drop {
+    to {
+        translate: 0 var(--app-bottom-bar-lift, 0rem);
+    }
 }
 
 // The room the end of a page leaves under it for the AI chat's button (See AppShell.razor.scss).
@@ -43,6 +74,46 @@ html, body, #app-container {
 
     @include lt-md {
         --app-chat-button-room: 3rem;
+    }
+}
+
+// A page whose list, grid or panes fill the screen marks its root app-fill-page, and each element between that root and the
+// one that scrolls app-fill: together they take exactly what the app's bars leave, and at least 24rem on a low screen, where
+// the page scrolls too.
+main:has(.app-fill-page) {
+    display: flex;
+    flex-direction: column;
+
+    > .main-container {
+        flex: 1 0 auto;
+    }
+
+    .main-body > .body {
+        display: flex;
+        flex: 1 0 0%;
+        flex-direction: column;
+    }
+}
+
+.app-fill-page,
+.app-fill {
+    width: 100%;
+    display: flex;
+    min-height: 0;
+    flex: 1 1 0%;
+    flex-direction: column;
+}
+
+.app-fill-page {
+    flex: 1 0 24rem;
+}
+
+// The snack bar comes under the top bar (See AppTopBar.razor.scss), whose menus and links it would cover.
+:root:has(.top-bar) .snackbar {
+    margin-top: 3.5rem;
+
+    @include gt-sm {
+        margin-top: 4rem;
     }
 }
 
@@ -92,6 +163,31 @@ p {
     mask: var(--session-os) center / contain no-repeat;
 }
 
+// A data grid's last row: the pager's line closes it.
+.app-grid-row:last-child {
+    border-bottom: none;
+}
+
+// What stands in for a data grid's rows: in the middle of the screen, not of the wider grid under it, and closed as they are.
+.app-grid-message {
+    position: sticky;
+    box-sizing: border-box;
+    inset-inline-start: 0;
+    width: min(100%, 100vw - var(--app-grid-margins, 2rem));
+}
+
+[role="row"]:has(> .app-grid-message) {
+    border-bottom: none;
+}
+
+// A phone's width fits the range and the next and previous pages in one row, without the first and the last one and the choice of
+// how many rows a page has.
+.app-grid-pager :is(select, button:first-of-type, button:last-of-type) {
+    @include lt-sm {
+        display: none;
+    }
+}
+
 // The button of a dialog that deletes or revokes. The dialog's Color would paint its Cancel red too.
 .app-danger-button {
     --bit-Dialog-ok-button-color: #{$bit-color-error-text};
@@ -107,6 +203,8 @@ p {
     --bit-Button-min-height: #{$bit-size-control-lg};
     --bit-TextField-min-height: #{$bit-size-control-lg};
     --bit-PhoneInput-min-height: #{$bit-size-control-lg};
+    // The code's six boxes end on the column's edge.
+    --bit-OtpInput-gap: 0.8rem;
 
     form, .identity-column {
         width: 304px;

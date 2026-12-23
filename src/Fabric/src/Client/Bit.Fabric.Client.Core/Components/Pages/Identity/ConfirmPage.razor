@@ -18,7 +18,7 @@
                         <BitStack FillContent Size="BitSize.Large">
                             @if (isEmailConfirmed is false)
                             {
-                                <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">
+                                <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
                                     @Localizer[nameof(AppStrings.ConfirmEmailSubtitle)]
                                     @Localizer[nameof(AppStrings.ConfirmEmailMessage)]
                                 </BitText>
@@ -81,7 +81,7 @@
                         <BitStack FillContent Size="BitSize.Large">
                             @if (isPhoneConfirmed is false)
                             {
-                                <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">
+                                <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
                                     @Localizer[nameof(AppStrings.ConfirmPhoneSubtitle)]
                                     @Localizer[nameof(AppStrings.ConfirmPhoneMessage)]
                                 </BitText>
@@ -141,7 +141,7 @@
                 }
             </BitPivot>
 
-            <BitStack Horizontal AutoHeight HorizontalAlign="BitAlignment.Center" VerticalAlign="BitAlignment.Center">
+            <BitStack Horizontal AutoHeight HorizontalAlign="BitAlignment.Center" VerticalAlign="BitAlignment.Baseline">
                 <BitLink Href="@($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">@Localizer[nameof(AppStrings.SignIn)]</BitLink>
                 @if (FeatureSwitches.SignUp)
                 {

@@ -97,7 +97,7 @@ public partial class ProjectNetwork
         {
             < 60 => Localizer[nameof(AppStrings.MonitoringJustNow)],
             < 3600 => Localizer[nameof(AppStrings.MonitoringMinutesAgo), (int)elapsed.TotalMinutes],
-            _ => TimeZoneService.ToLocalTime(at).ToString("t", CultureInfo.CurrentUICulture)
+            _ => ProjectText.Time(TimeZoneService.ToLocalTime(at), "t")
         };
     }
 

@@ -19,8 +19,12 @@ public partial class ChromeShell
     /// <summary>The view's own address, so a link to this page leads back to it with its settings.</summary>
     private string currentPageUrl = string.Empty;
     private AppMenuSection[] menuSections = [];
+    private string? appPageTitle;
+    private string? appPageSubtitle;
+    private Action? unsubscribePageData;
 
     [AutoInject] private ChromeStore chromeStore = default!;
+    [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
     [AutoInject] private AuthenticationStateProvider authenticationStateProvider = default!;
 
@@ -35,6 +39,11 @@ public partial class ChromeShell
     private bool ShowsTitle => Page.Key is not (SitePageHost.HomeKey or SitePageHost.FeaturesKey or SitePageHost.CostKey or SitePageHost.CliKey or SitePageHost.FeatureAuditKey
         or SitePageHost.PricingKey or SitePageHost.CompareKey or SitePageHost.ForKey or SitePageHost.TrustKey or SitePageHost.AboutKey
         or SitePageHost.ReleasesKey or SitePageHost.NotFoundKey or SitePageHost.ContentsKey or Pages.HomeDirections.HomeDirectionsPage.Key);
+
+    /// <summary>The title one of the app's pages gives the app's header, in the view's language, or the catalog's for a design.</summary>
+    private string Title => Page.AppPageType is not null && appPageTitle is { Length: > 0 } ? appPageTitle : Localizer[Page.TitleKey];
+
+    private string? Subtitle => Page.AppPageType is not null ? appPageSubtitle : null;
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
@@ -57,6 +66,12 @@ public partial class ChromeShell
         currentPageUrl = new Uri(NavigationManager.Uri).PathAndQuery;
         Subscribe(chromeStore);
         ScenarioState.Changed += OnScenarioChanged;
+        unsubscribePageData = pubSubService.Subscribe(ClientAppMessages.PAGE_DATA_CHANGED, async payload =>
+        {
+            (appPageTitle, appPageSubtitle, _) = ((string?, string?, bool))payload!;
+
+            await InvokeAsync(StateHasChanged);
+        });
 
         await SetMenuItems();
     }
@@ -224,6 +239,7 @@ public partial class ChromeShell
 
     public override async ValueTask DisposeAsync()
     {
+        unsubscribePageData?.Invoke();
         ScenarioState.Changed -= OnScenarioChanged;
 
         await base.DisposeAsync();

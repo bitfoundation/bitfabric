@@ -14,6 +14,8 @@ public partial class Routes
         new BitDeferredParams(BitMarkdownViewerParams.ParamName, () => new BitMarkdownViewerParams { StripBidiControlCharacters = true, Pipeline = BitMarkdownPipelines.Advanced }),
         // What a screen reader says after a link that opens a new tab, in the visitor's language
         new BitDeferredParams(BitLinkParams.ParamName, () => new BitLinkParams { NewTabHint = localizer[nameof(LandingStrings.LinkNewTabHint)] }),
+        // A tag's own size leaves its text almost at its border
+        new BitDeferredParams(BitTagParams.ParamName, () => new BitTagParams { Styles = new() { Content = "padding-inline:0.5rem" } }),
         new BitDeferredParams(BitCarouselParams.ParamName, () => new BitCarouselParams
         {
             DotAriaLabel = localizer[nameof(LandingStrings.CarouselDotAriaLabel)],

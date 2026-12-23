@@ -15,7 +15,11 @@ public partial class StatusPageHost
 
     [AutoInject] private WorkbenchPushNotificationService pushNotificationService = default!;
 
-    private string Slug => (World.Find(Scenario.GetSwitch(ProjectSwitch) ?? DefaultProject) ?? World.Find(DefaultProject))!.StatusPage.Slug!;
+    private SampleProject Project => (World.Find(Scenario.GetSwitch(ProjectSwitch) ?? DefaultProject) ?? World.Find(DefaultProject))!;
+
+    private string Slug => Project.StatusPage.Slug!;
+
+    private bool HasStatusPage => Project.StatusPage.IsPublished && Scenario.Data is not WorkbenchDataState.Empty;
 
     protected override Task OnBeforeAppPage()
     {

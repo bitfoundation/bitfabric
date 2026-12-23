@@ -374,7 +374,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     };
 
     /// <summary>From a value to the next, in the direction the reader reads.</summary>
-    private static string Arrow => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "←" : "→";
+    public static string Arrow => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "←" : "→";
 
     public DateTimeOffset Local(DateTimeOffset at) => timeZone.ToLocalTime(at);
 

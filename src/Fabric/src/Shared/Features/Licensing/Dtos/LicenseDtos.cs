@@ -13,13 +13,13 @@ public partial class TrialLicenseRequestDto
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(100, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "Project name")]
+    [Display(Name = nameof(AppStrings.MonitoringProjectName))]
     public string? Name { get; set; }
 
     /// <summary>The full sha of the project's first git commit.</summary>
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(64, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "First commit")]
+    [Display(Name = nameof(AppStrings.LicenseFirstCommit))]
     public string? Commit { get; set; }
 
     /// <summary>
@@ -51,12 +51,12 @@ public partial class IssueLicenseRequestDto
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(100, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "Project name")]
+    [Display(Name = nameof(AppStrings.MonitoringProjectName))]
     public string? Name { get; set; }
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(64, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "First commit")]
+    [Display(Name = nameof(AppStrings.LicenseFirstCommit))]
     public string? Commit { get; set; }
 
     /// <summary>
