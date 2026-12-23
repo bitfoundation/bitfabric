@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Shared.Features.Identity.Dtos;
 using Boilerplate.Server.Api;
 using Boilerplate.Server.Api.Infrastructure.Services;
+using Boilerplate.Server.Api.Infrastructure.HealthChecks;
 using Boilerplate.Client.Core.Components.Common;
 using Boilerplate.Client.Core.Components.Pages.Identity;
 
@@ -133,6 +134,21 @@ public class PhoneCodeByWhatsAppOrTelegramTests
         var report = await server.ApiApp.Services.GetRequiredService<HealthCheckService>().CheckHealthAsync(registration => registration.Name is "whatsapp" or "telegram", cancellationToken);
         Assert.AreEqual(HealthStatus.Healthy, report.Entries["whatsapp"].Status, report.Entries["whatsapp"].Description);
         Assert.AreEqual(HealthStatus.Healthy, report.Entries["telegram"].Status, report.Entries["telegram"].Description);
+
+        // A number Meta limits still sends the codes, and one it blocks doesn't. Both reports say why.
+        var whatsAppHealthCheck = ActivatorUtilities.CreateInstance<WhatsAppHealthCheck>(server.ApiApp.Services);
+        foreach (var (healthStatus, expected, reason) in new[]
+        {
+            ("""{ "can_send_message": "LIMITED", "entities": [{ "additional_info": ["The display name isn't approved yet."] }] }""", HealthStatus.Healthy, "The display name isn't approved yet."),
+            ("""{ "can_send_message": "BLOCKED", "entities": [{ "errors": [{ "error_description": "The template is paused." }] }] }""", HealthStatus.Degraded, "The template is paused."),
+        })
+        {
+            whatsApp.HealthStatus = healthStatus;
+            var result = await whatsAppHealthCheck.CheckHealthAsync(new() { Registration = new("whatsapp", whatsAppHealthCheck, HealthStatus.Degraded, tags: null) }, cancellationToken);
+
+            Assert.AreEqual(expected, result.Status, result.Description);
+            Assert.Contains(reason, result.Description!);
+        }
 
         // On the page, a few seconds after the text both links show, disabled and counting down, then a tap sends the code
         // and says where it went.
@@ -325,10 +341,12 @@ public class PhoneCodeByWhatsAppOrTelegramTests
 
     private sealed class WhatsAppStandIn : CodeStandIn
     {
+        public string HealthStatus { get; set; } = """{ "can_send_message": "AVAILABLE" }""";
+
         protected override string Answer(HttpRequestMessage request, JsonObject? body)
         {
             if (request.Method == HttpMethod.Get)
-                return """{ "health_status": { "can_send_message": "AVAILABLE" } }""";
+                return $$"""{ "health_status": {{HealthStatus}} }""";
 
             Keep((string)body!["to"]!, (string)body["template"]!["components"]![0]!["parameters"]![0]!["text"]!);
 

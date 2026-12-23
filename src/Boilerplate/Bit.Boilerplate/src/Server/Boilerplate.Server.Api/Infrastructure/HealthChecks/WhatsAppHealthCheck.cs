@@ -26,11 +26,19 @@ public partial class WhatsAppHealthCheck : IHealthCheck
             using var response = await httpClientFactory.CreateClient(WhatsAppCodeSender.HttpClientName).SendAsync(request, cancellationToken);
             response.EnsureSuccessStatusCode();
 
-            var canSendMessage = (string?)JsonNode.Parse(await response.Content.ReadAsStringAsync(cancellationToken))?["health_status"]?["can_send_message"];
+            var healthStatus = JsonNode.Parse(await response.Content.ReadAsStringAsync(cancellationToken))?["health_status"];
+            var canSendMessage = (string?)healthStatus?["can_send_message"];
 
-            return canSendMessage is "AVAILABLE"
-                ? HealthCheckResult.Healthy("The WhatsApp business number can send.")
-                : new HealthCheckResult(context.Registration.FailureStatus, $"The WhatsApp business number's sending is {canSendMessage}.");
+            // Meta gives a limited entity's reasons in additional_info, and a blocked one's in errors.
+            var entities = healthStatus?["entities"]?.AsArray() ?? [];
+            string?[] reasons = [.. entities.SelectMany(entity => entity?["additional_info"]?.AsArray() ?? []).Select(info => (string?)info),
+                                 .. entities.SelectMany(entity => entity?["errors"]?.AsArray() ?? []).Select(error => (string?)error?["error_description"])];
+            var description = $"The WhatsApp business number's sending is {canSendMessage}. {string.Join(' ', reasons)}".TrimEnd();
+
+            // A LIMITED number still sends, such as fewer messages a day until Meta approves its display name.
+            return canSendMessage is "AVAILABLE" or "LIMITED"
+                ? HealthCheckResult.Healthy(description)
+                : new HealthCheckResult(context.Registration.FailureStatus, description);
         }
         catch (Exception exp)
         {
