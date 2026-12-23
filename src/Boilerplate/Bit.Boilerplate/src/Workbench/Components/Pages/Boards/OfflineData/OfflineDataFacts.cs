@@ -113,8 +113,10 @@ public static class OfflineDataFacts
             // ...
             await account.TodoItems.SaveAsync(new() { Title = newTodoTitle }, CurrentCancellationToken);
             // ...
-            photos.Add(await account!.Files.ImportAsync(new MemoryStream(photo.Content!), photo.FileName!, photo.ContentType!, CurrentCancellationToken));
-            """, [2, 4, 6])),
+            var savedPhoto = await account!.Files.ImportAsync(new MemoryStream(photo.Content!), photo.FileName!, photo.ContentType!, CurrentCancellationToken);
+            // ...
+            await UpdateTodoItem(addingPhotosToId, item => item.Photos.Add(savedPhoto));
+            """, [2, 4, 6, 8])),
         new(Device, "OfflineDb", "Opens the data of whoever is signed in, and closes it when they sign out.", new(OfflineDbFile, """
             if (account?.UserId == userId)
                 return account;
