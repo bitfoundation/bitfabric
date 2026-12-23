@@ -112,4 +112,4 @@ All settings are under `AI:OpenAI`:
 
 Spelling hints for words the transcriber wouldn't know go in `keywords` in `VoiceCallRunner.CreateSession`.
 
-The web app also needs `Permissions-Policy: microphone=(self)`. Android needs `AppWebChromeClient` to grant microphone access to the WebView, and iOS/macOS need `NSMicrophoneUsageDescription`.
+The web app also needs `Permissions-Policy: microphone=(self)`. Android needs `AppWebChromeClient` to grant microphone access to the WebView, and iOS/macOS need `NSMicrophoneUsageDescription`. The published macOS app also needs the `com.apple.security.device.audio-input` entitlement.
