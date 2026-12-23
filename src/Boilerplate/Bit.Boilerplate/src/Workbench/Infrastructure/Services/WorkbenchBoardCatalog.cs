@@ -163,7 +163,13 @@ public static class WorkbenchBoardCatalog
         },
         new("efcore", "Entity Framework Core", "How the project's data reaches the database: the context, entities, Version, nullability, configurations and migrations, stop by stop.", BitIconName.Database, typeof(EfCoreTourBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T15:05:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T15:05:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                //#if (offlineDb == true)
+                new(2, "2026-12-23T18:55:00+01:00", "Migrations are for the server's database only; what a device keeps is in the Offline data guide.")
+                //#endif
+            ]
         },
         new("dtos-mapperly", "DTOs and Mapperly", "What crosses the wire between client and server: DTOs, AppJsonContext, Mapperly's Project, Map and Patch, stop by stop.", BitIconName.Switch, typeof(MapperlyBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
@@ -195,7 +201,13 @@ public static class WorkbenchBoardCatalog
         },
         new("identity", "ASP.NET Core Identity", "How users sign in and what they may do: the two ways in, JWTs and sessions, roles, features and policies, one-time codes, external providers, Keycloak and OAuth, stop by stop.", BitIconName.Permissions, typeof(IdentityBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T19:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T19:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                //#if (offlineDb == true)
+                new(2, "2026-12-23T18:55:00+01:00", "Deleting the account deletes the user's offline data on the device too.")
+                //#endif
+            ]
         },
         new("blazor-pages", "Blazor pages, components, styling and navigation", "How a page is built, routed, titled, put in the menus and styled to the theme: the three files, the base classes, PageUrls, AppPageData, scoped SCSS and bit BlazorUI, stop by stop.", BitIconName.Page, typeof(BlazorPagesBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
@@ -255,13 +267,22 @@ public static class WorkbenchBoardCatalog
                 //#if (IsInsideProjectTemplate == true)
                 /*
                 //#endif
-                new(7, "2026-12-17T20:00:00+01:00", "The store ships pre-rendered, with the service worker in AlwaysPrerender.")
+                new(7, "2026-12-17T20:00:00+01:00", "The store ships pre-rendered, with the service worker in AlwaysPrerender."),
+                new(8, "2026-12-23T18:55:00+01:00", "Offline use: data the app keeps on the device, whichever library keeps it.")
                 //#if (IsInsideProjectTemplate == true)
                 */
                 //#endif
+                //#else
+                new(7, "2026-12-23T18:55:00+01:00", "Offline use: data the app keeps on the device, whichever library keeps it.")
                 //#endif
             ]
         },
+        //#if (offlineDb == true)
+        new("offline-data", OfflineDataFacts.Title, OfflineDataFacts.Summary, BitIconName.CloudNotSynced, typeof(OfflineDataBoard), new(2026, 12, 23), "primary", WorkbenchBoardKind.Guide)
+        {
+            Versions = [new(1, "2026-12-23T18:55:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+        },
+        //#endif
         new("force-update", "Force update", "How an app too old for the server is made to update on its very next request: the headers, ForceUpdateMiddleware, SupportedAppVersions, the snack bar and each platform's update, stop by stop.", BitIconName.Download, typeof(ForceUpdateBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions =
@@ -321,7 +342,8 @@ public static class WorkbenchBoardCatalog
             Versions =
             [
                 new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-13T18:10:00+01:00", "Adds Fast tests: the FastTest category, what goes in it, and running it alone after every edit.")
+                new(2, "2026-12-13T18:10:00+01:00", "Adds Fast tests: the FastTest category, what goes in it, and running it alone after every edit."),
+                new(3, "2026-12-23T18:55:00+01:00", "The first test server migrates the database before it configures the middlewares.")
             ]
         },
         new("agent-skills", "Available Agent Skills", "Which of the project's skills fits a task, how the agent picks one, ai-dlc and the skills its phases call, and where a skill lives, stop by stop.", BitIconName.Robot, typeof(AgentSkillsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
@@ -368,7 +390,10 @@ public static class WorkbenchBoardCatalog
             Versions =
             [
                 new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps.")
+                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps."),
+                //#if (offlineDb == true)
+                new(3, "2026-12-23T18:55:00+01:00", "Clear app files sends the offline changes that wait, then deletes everyone's offline data on the device.")
+                //#endif
             ]
         },
         new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, the apps' native passkey apis, your domain's asset links, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)

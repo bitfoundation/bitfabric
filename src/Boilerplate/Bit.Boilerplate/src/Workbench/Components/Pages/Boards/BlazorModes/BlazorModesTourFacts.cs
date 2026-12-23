@@ -59,7 +59,7 @@ public static class BlazorModesTourFacts
             new GuideTable(["Mode", "Where the UI runs", "Offline", "Use it for"],
             [
                 ["`BlazorServer`", "on the server; each click goes over a live SignalR connection", "no", "development, where the project runs it"],
-                ["`BlazorWebAssembly`", "in the browser, on .NET's WebAssembly runtime", "yes, with the service worker", "deploying with the offline database, which runs in the browser"],
+                ["`BlazorWebAssembly`", "in the browser, on .NET's WebAssembly runtime", "yes, with the service worker", "deploying an app that works offline, on data it keeps in the browser"],
                 //#if (offlineDb != true)
                 ["`BlazorAuto`", "on the server on a first visit; in the browser on later ones, once it has the WebAssembly files, on a device fast enough for it (below)", "only once it has moved to the browser", "deploying: a first visit drawn at once by the server, the later ones in the browser where the device can take it"],
                 //#else
@@ -171,7 +171,7 @@ public static class BlazorModesTourFacts
             new GuideCode(BlazorModesFacts.WorkerModeLines),
             new GuideVisual(BlazorModesVisuals.WorkerModes),
             new GuideList(
-                "`FullOffline` guarantees offline use: no page breaks when the network drops mid-way, and every load after the first is as fast. It costs a long first load, with every file downloaded while the user waits. Choose it when the app must work with no network: field service, medical apps, a local database (IndexedDB, or SQLite through bit Bsqlite).",
+                "`FullOffline` guarantees offline use: no page breaks when the network drops mid-way, and every load after the first is as fast. It costs a long first load, with every file downloaded while the user waits. Choose it when the app must work with no network: field service, medical apps, data the app keeps on the device.",
                 "`NoPrerender` starts at once and downloads little. A page whose files weren't fetched yet breaks if the network drops. Choose it when the app needs the network anyway and the PWA is there for install and push: admin panels, internal tools.",
                 "`InitialPrerender` shows a new visitor content at once and lets search engines read it, then leaves the server alone on later visits. Choose it for public apps whose first impression matters.",
                 "`AlwaysPrerender` fetches the pre-rendered page on every load: the WebAssembly runtime can take a while on low-end phones, so a refresh or a new page shows the server's HTML meanwhile. It costs a pre-render on every load, which response caching cuts down."),

@@ -149,6 +149,9 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<ResponseCachingBoardStore>();
             services.AddBitBlexStore<CiCdBoardStore>();
             services.AddBitBlexStore<BlazorHybridBoardStore>();
+            //#if (offlineDb == true)
+            services.AddBitBlexStore<OfflineDataBoardStore>();
+            //#endif
             //#if (database == "PostgreSQL" || database == "SqlServer")
             //#if (module == "Admin" || module == "Sales")
             services.AddBitBlexStore<SemanticSearchBoardStore>();

@@ -58,7 +58,7 @@ public static class EfCoreTourFacts
                 "A save whose Version no longer matches throws, and the user gets a conflict to reload."),
             new GuideCallout(true, "Add it to every entity that's updated", "And to its DTO, or the client has nothing to send back."),
             //#if (offlineDb == true)
-            new GuideCallout(true, "Except on a table that syncs offline", "`TodoItem` and `TodoItemDto` get their `Version` from `RepositoryControlledEntityTableData` and `BaseDtoTableData`, the one Datasync checks; a `long Version` of your own would hide it and break the sync.")
+            new GuideCallout(false, "Except on a table that syncs with the devices", "`TodoItem` has no `Version`: bit Bsync knows which version each device last saw, and merges or asks when two of them changed the same item. The Offline data board, `/boards/offline-data`, shows how.")
             //#endif
         ],
         new("version", "Two admins open the same record and both save. What happens to the second save?",
@@ -135,7 +135,10 @@ public static class EfCoreTourFacts
                 "No bit CLI yet? `dotnet tool install --global Bit.Cli --version 11.3.0-pre-02`, or run it once without installing: `dnx Bit.Cli --version 11.3.0-pre-02 -- migration add Initial`."),
             new GuideText("Wherever the code runs, something applies the migrations before the data is used:"),
             new GuideVisual(EfCoreVisuals.Places),
-            new GuideCallout(true, "Changed the model and forgot the migration?", "The app stops at start with a \"pending model changes\" error until you add it.")
+            new GuideCallout(true, "Changed the model and forgot the migration?", "The app stops at start with a \"pending model changes\" error until you add it."),
+            //#if (offlineDb == true)
+            new GuideCallout(false, "Migrations are for the server's database only", "What a device keeps offline is JSON, so a new field needs no migration there. The Offline data board, `/boards/offline-data`, has a stop about it.")
+            //#endif
         ],
         new("pending", "You renamed a property, and now the app stops at start with \"pending model changes\". What fixes it?",
         [
@@ -196,41 +199,6 @@ public static class EfCoreTourFacts
         ]));
     //#endif
 
-    //#if (offlineDb == true)
-    public static readonly GuideStop Offline = new("offline", "Offline database", BitIconName.CellPhone, "A database on every device",
-        "Each client keeps its own database, so the app works offline; only migrations change it.",
-        [
-            new GuideText("Each client, a browser, a phone or a desktop app, keeps its own database on the device, independent of the server's. It's `AppOfflineDbContext`, on [bit Bsqlite](https://bsqlite.bitplatform.dev), EF Core over SQLite in the browser."),
-            new GuideCode(EfCoreFacts.OfflineDbContext),
-            new GuideCallout(true, "As many databases as devices", "Nobody can fix millions of them by hand, so never `EnsureCreatedAsync()`: only migrations change them, applied as the app starts, and users keep their data."),
-            new GuideCode(new("Terminal, in any folder of the project", """
-                bit migration add AddNotes --offline     # also rebuilds the compiled model
-                bit migration remove --offline
-                bit migration optimize                   # the compiled model alone
-                """, [1])),
-            new GuideList(
-                "Outside Development the app needs the context's compiled model, and refuses to start without it; `--offline` regenerates it with each migration.",
-                "In Visual Studio instead: `Server.Web` as the startup project, `Client.Core` as the default project, then `Add-Migration Name -OutputDir Infrastructure\\Data\\Migrations -Context AppOfflineDbContext`, then `Optimize-DbContext`.",
-                "Build the solution first, and never run `Update-Database` for it."),
-            new GuideText("`SyncService` keeps the device's rows in step with the server's, through CommunityToolkit.Datasync. A table that syncs has four parts:"),
-            new GuideTable(["Part", "What it must be", "Example"],
-            [
-                ["Entity", "inherits `RepositoryControlledEntityTableData`", "`Features/Todo/TodoItem.cs`"],
-                ["DTO", "inherits `BaseDtoTableData`", "`Shared/Features/Todo/TodoItemDto.cs`"],
-                ["Controller", "inherits `TableController`", "`Features/Todo/TodoItemTableController.cs`"],
-                ["Repository", "implements `IRepository<TDto>`, wrapping an `EntityTableRepository<TEntity>` and mapping at the boundary", "`TodoItemTableRepository`, in the same file"]
-            ]),
-            new GuideCallout(true, "Who owns a row", "The controller's by-id reads, replaces and deletes go straight to the repository and skip `AsQueryableAsync`, the only place that filters on `UserId`. The shipped repository leaves it so on purpose: a device may push changes queued while another user had it. If your app has no such case, add the ownership check in the wrapper, the only place it can live."),
-            new GuideText("Advanced configuration, compiled models, and debugging or downloading the database in the browser are in `Client.Core/Infrastructure/Data/README.md`.")
-        ],
-        new("offline", "You add a column to TodoItemDto for the offline database. What do you run?",
-        [
-            new("offline", "bit migration add AddNotes --offline", true, "It adds the migration to AppOfflineDbContext and rebuilds its compiled model.", IsCode: true),
-            new("server", "bit migration add AddNotes", false, "That one changes the server's AppDbContext."),
-            new("ensure", "Nothing: EnsureCreated rebuilds it", false, "Each device keeps its data; only a migration changes it without losing any.")
-        ]));
-    //#endif
-
     /// <summary>The whole guide, in the order each stop builds on the last.</summary>
     public static readonly GuideStop[] Stops =
     [
@@ -242,9 +210,6 @@ public static class EfCoreTourFacts
         Migrations,
         //#if (database != "Sqlite")
         Deployed,
-        //#endif
-        //#if (offlineDb == true)
-        Offline,
         //#endif
     ];
 

@@ -124,7 +124,7 @@ public static class BlazorModesFacts
     ];
 
     /// <summary>
-    /// The mode the service worker ships with: FullOffline, which the offline database needs, AlwaysPrerender in a store made
+    /// The mode the service worker ships with: FullOffline, which offline data needs, AlwaysPrerender in a store made
     /// with the Sales module, which ships pre-rendered, or NoPrerender.
     /// </summary>
     //#if (offlineDb == true)
@@ -167,7 +167,7 @@ public static class BlazorModesFacts
     [
         new("FullOffline", "Traditional PWA: downloads everything, then runs",
             "Shows its download progress until every file is cached, then starts", "Starts from the cache",
-            "Every page", "Apps that must work offline, with a local database", "todo-offline.bitfabric.co/offline-todo", ShipsWith("FullOffline")),
+            "Every page", "Apps that must work offline, on data the device keeps", "todo-offline.bitfabric.co/offline-todo", ShipsWith("FullOffline")),
         new("NoPrerender", "Modern PWA: starts at once, caches as it goes",
             "Starts at once and loads files as pages need them", "Starts from the cache; files fill in as pages are visited",
             "Only pages visited before", "Installability and push; pre-rendering off", "adminpanel.bitfabric.co", ShipsWith("NoPrerender")),
@@ -232,7 +232,7 @@ public static class BlazorModesFacts
         }
         """, [3, 4, 6, 9]);
 
-    /// <summary>The mode every deployed environment runs: Blazor Auto, or WebAssembly, which the offline database needs.</summary>
+    /// <summary>The mode every deployed environment runs: Blazor Auto, or WebAssembly, which offline data needs.</summary>
     //#if (offlineDb == true)
     //#if (IsInsideProjectTemplate == true)
     /*
