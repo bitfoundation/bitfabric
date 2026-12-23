@@ -1220,8 +1220,10 @@
                     ]
                 },
                 {
+                    // In a browser that can't run WebAssembly, .NET 10's download fails, so Blazor Auto stays on Blazor Server by itself.
                     "condition": "(framework != 'net11.0')",
                     "exclude": [
+                        "src/Tests/Features/ServerWeb/ABrowserThatCantRunWebAssemblyStaysOnBlazorServerTests.cs",
                         "src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsKioskGuard.cs"
                     ]
                 }
