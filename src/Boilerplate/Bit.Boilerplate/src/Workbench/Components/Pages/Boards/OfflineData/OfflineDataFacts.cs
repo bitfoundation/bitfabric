@@ -236,7 +236,7 @@ public static class OfflineDataFacts
         new("", "3. The server", "A Note table with its migration, and a handler that checks and saves each note.", new("OfflineSyncExtensions.cs", """
             .AddCollection<NoteDto>(OfflineSyncRoutes.Notes, OfflineSyncJsonContext.Default, configure: collection => collection with
             {
-                WriteHandler = new NoteWriteHandler(() => new AppDbContext(serviceProvider.GetRequiredService<DbContextOptions<AppDbContext>>()))
+                WriteHandler = new NoteWriteHandler(() => createDbContext())
             })
             """, [1, 3])),
         new("", "4. The device", "A second collection beside the to-do items. Sync, pause, resume and delete it wherever they are.", new("OfflineAccount.cs", """
