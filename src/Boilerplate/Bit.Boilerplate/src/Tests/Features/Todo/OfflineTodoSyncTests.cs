@@ -6,7 +6,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
     /// <summary>
     /// Verifies the offline-first sync flow of <c>OfflineTodoPage</c> while running the app in Blazor WebAssembly mode:
     /// <list type="number">
-    /// <item>Sign in a new user and open the offline todo page.</item>
+    /// <item>Sign in and open the offline todo page.</item>
     /// <item>Take the browser offline and add a todo item whose title is a random Guid. It is stored only in the client-side offline database.</item>
     /// <item>Bring the browser back online and add another todo item whose title is a second random Guid. Being online again, the client pushes every pending change to the server.</item>
     /// <item>Resolve the server's <see cref="AppDbContext"/> and assert both random Guids were synced into the database.</item>
@@ -25,7 +25,8 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly))
             .Start(TestContext.CancellationToken);
 
-        await TestUser.CreateAndSignIn(Page, server, TestContext.CancellationToken);
+        // The seeded global admin, since a new user of a multi-tenant app belongs to no tenant and has no to-do feature.
+        await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
         await GoToOfflineTodoPage(serverAddress);
 
         // Take the browser offline, then add a todo item; it lives only in the client-side offline database.
