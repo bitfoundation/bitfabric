@@ -8,16 +8,23 @@ namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Management.Data;
 /// <summary>
 /// The stand-in for the app's <see cref="IUserManagementController"/>: the sample users (See ManagementSamples), the devices
 /// each is signed in on, and the features and quotas each has, of their own and through their groups. What a view deletes,
-/// signs out, gives or takes away stays there.
+/// disables, signs out, gives or takes away stays there.
 /// </summary>
 public sealed class WorkbenchUserManagementController(WorkbenchScenarioState scenarioState, IStringLocalizer<WorkbenchStrings> localizer)
     : WorkbenchQueryStandIn(scenarioState, "users"), IUserManagementController
 {
     private readonly HashSet<Guid> deleted = [];
+    private readonly HashSet<Guid> disabledAccounts = [WorkbenchClaims.UserIdOf(5)];
+    private readonly HashSet<Guid> disabledInTenant = [WorkbenchClaims.UserIdOf(4)];
     private readonly HashSet<Guid> revokedSessions = [];
     private readonly Dictionary<Guid, List<ClaimDto>> claims = [];
 
-    private IEnumerable<UserDto> Users => ManagementSamples.Users(key => localizer[key]).Where(user => deleted.Contains(user.Id) is false);
+    private IEnumerable<UserDto> Users => ManagementSamples.Users(key => localizer[key]).Where(user => deleted.Contains(user.Id) is false).Select(user =>
+    {
+        user.DisabledOn = disabledAccounts.Contains(user.Id) ? DateTimeOffset.UtcNow : null;
+        user.DisabledInTenantOn = disabledInTenant.Contains(user.Id) ? DateTimeOffset.UtcNow : null;
+        return user;
+    });
 
     public Task<PagedResponse<UserDto>> GetUsers(CancellationToken cancellationToken)
         => Load("list", () => Paged(Users), NoRows<UserDto>, cancellationToken);
@@ -33,6 +40,30 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
                 () => [], cancellationToken);
 
     public Task Delete(Guid userId, CancellationToken cancellationToken) => Save(() => deleted.Add(userId), cancellationToken);
+
+    public async Task Disable(Guid userId, CancellationToken cancellationToken)
+    {
+        await RevokeAllUserSessions(userId, cancellationToken);
+        if (IsGlobalAdmin is false)
+        {
+            disabledInTenant.Add(userId);
+            return;
+        }
+        disabledAccounts.Add(userId);
+    }
+
+    public Task Enable(Guid userId, CancellationToken cancellationToken)
+        => Save(() =>
+        {
+            if (IsGlobalAdmin is false || disabledAccounts.Contains(userId) is false)
+            {
+                disabledInTenant.Remove(userId);
+                return;
+            }
+            disabledAccounts.Remove(userId);
+        }, cancellationToken);
+
+    private bool IsGlobalAdmin => WorkbenchDemoUsers.Find(ScenarioState.Scenario.User).Role is AppRoles.GlobalAdmin;
 
     public Task RevokeUserSession(Guid id, CancellationToken cancellationToken) => Save(() => revokedSessions.Add(id), cancellationToken);
 

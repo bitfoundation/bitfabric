@@ -232,4 +232,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Sie sind bereits Admin von {0} Mandanten, mehr können Sie nicht haben.</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>In diesem Mandanten deaktiviert</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie {0} in diesem Mandanten deaktivieren möchten? {0} wird sofort daraus abgemeldet und kann ihn erst nach erneuter Aktivierung wieder öffnen. Andere Mandanten sind nicht betroffen.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>Ihr Zugang ist deaktiviert</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>Ihr Zugang zu {0} ist deaktiviert. Bitten Sie dort einen Admin, ihn wieder zu aktivieren.</value>
+  </data>
 </root>

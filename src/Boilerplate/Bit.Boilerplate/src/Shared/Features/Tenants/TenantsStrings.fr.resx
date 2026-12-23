@@ -232,4 +232,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Vous êtes déjà l'administrateur de {0} locataires, soit le maximum autorisé.</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>Désactivé dans ce locataire</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Voulez-vous vraiment désactiver {0} dans ce locataire ? Cette personne en est déconnectée dès maintenant et ne pourra plus l'ouvrir tant qu'elle n'est pas réactivée. Ses autres locataires ne sont pas concernés.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>Votre accès est désactivé</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>Votre accès à {0} est désactivé. Demandez à l'un de ses administrateurs de le réactiver.</value>
+  </data>
 </root>

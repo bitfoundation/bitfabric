@@ -302,7 +302,7 @@ public static class IdentityTourFacts
             new GuideText("A user can belong to several tenants and switch between them; switching issues a new token with another tenant claim."),
             new GuideList(
                 "`Tenant`: its `Name` must be a valid sub-domain label, since that's how anonymous requests find it, `IsActive` decides whether it can be used at all, and an optional `Domain` is its own host.",
-                "`TenantMembership`: `AcceptedOn` is null while the user is only invited, or once they left.",
+                "`TenantMembership`: `AcceptedOn` is null while the user is only invited, or once they left. `DisabledOn` is set while an admin of the tenant keeps them out of it.",
                 "A seeded default tenant, `store`, owns the sample data and is the fallback."),
             new GuideText("An entity opts in by implementing `ITenantAware`, a `TenantId` and a `Tenant` navigation. `AppDbContext` then gives every such entity the same query filter and the same `OnDelete(NoAction)` relationship, by reflection, so you never write the filter. There's no other global filter in the model to combine with. A foreign key between two such entities also gets `TenantId` on both sides, so the database refuses a row pointing at another tenant's."),
             new GuideCode(IdentityFacts.TenantFilter),

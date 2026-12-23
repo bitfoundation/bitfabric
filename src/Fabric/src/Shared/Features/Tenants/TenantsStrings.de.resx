@@ -205,4 +205,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Sie sind bereits Admin von {0} Teams, mehr können Sie nicht haben.</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>In diesem Team deaktiviert</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie {0} in diesem Team deaktivieren möchten? {0} wird sofort daraus abgemeldet und kann es erst nach erneuter Aktivierung wieder öffnen. Andere Teams sind nicht betroffen.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>Ihr Zugang ist deaktiviert</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>Ihr Zugang zu {0} ist deaktiviert. Bitten Sie dort einen Admin, ihn wieder zu aktivieren.</value>
+  </data>
 </root>

@@ -205,4 +205,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>شما همین حالا مدیر {0} تیم هستید، که بیشترین تعداد مجاز برای شماست.</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>غیرفعال در این تیم</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید {0} را در این تیم غیرفعال کنید؟ همین حالا از آن خارج می‌شود و تا دوباره فعال نشود نمی‌تواند بازش کند. تیم‌های دیگرش تغییری نمی‌کنند.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>دسترسی شما غیرفعال است</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>دسترسی شما به {0} غیرفعال شده است. از یکی از مدیران آن بخواهید دوباره فعالش کند.</value>
+  </data>
 </root>

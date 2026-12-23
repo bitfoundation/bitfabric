@@ -1244,4 +1244,31 @@
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>اگر دعوت شده‌اید، با همان ایمیل یا شماره تلفنی وارد شوید که دعوت‌نامه به آن ارسال شده است.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>حساب غیرفعال است</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>غیرفعال کردن</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>غیرفعال کردن کاربر</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید {0} را غیرفعال کنید؟ همین حالا از همه‌جا خارج می‌شود و تا دوباره فعال نشود نمی‌تواند وارد شود.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>فعال کردن</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>فقط یک مدیر کل می‌تواند یک مدیر کل را غیرفعال یا فعال کند</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>شما نمی‌توانید کاربر خود را غیرفعال یا فعال کنید</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>حساب شما غیرفعال شده است. برای فعال شدن دوباره‌ی آن با پشتیبانی تماس بگیرید.</value>
+  </data>
 </root>

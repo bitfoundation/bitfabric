@@ -215,15 +215,16 @@ public partial class ProjectIncidentsController : AppControllerBase, IProjectInc
     {
         var members = await DbContext.TenantMemberships.AsNoTracking()
             .Where(member => member.TenantId == tenantId && member.AcceptedOn != null)
-            .Select(member => member.User!)
+            .Select(member => new { User = member.User!, IsDisabled = member.DisabledOn != null || member.User!.DisabledOn != null })
             .ToListAsync(cancellationToken);
 
-        return [.. members.Select(user => new ProjectTeamMemberDto
+        return [.. members.Select(member => new ProjectTeamMemberDto
         {
-            UserId = user.Id,
-            Name = user.DisplayName,
-            HasEmail = string.IsNullOrEmpty(user.Email) is false && user.EmailConfirmed,
-            HasPhoneNumber = string.IsNullOrEmpty(user.PhoneNumber) is false && user.PhoneNumberConfirmed
+            UserId = member.User.Id,
+            Name = member.User.DisplayName,
+            HasEmail = string.IsNullOrEmpty(member.User.Email) is false && member.User.EmailConfirmed,
+            HasPhoneNumber = string.IsNullOrEmpty(member.User.PhoneNumber) is false && member.User.PhoneNumberConfirmed,
+            IsDisabled = member.IsDisabled
         }).OrderBy(member => member.Name)];
     }
 }

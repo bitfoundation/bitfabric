@@ -264,7 +264,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     private async Task<Guid?> GetTenantId(Guid userId, CancellationToken cancellationToken)
     {
         return await DbContext.TenantMemberships
-            .Where(tm => tm.UserId == userId && tm.AcceptedOn != null && tm.Tenant!.IsActive)
+            .Where(tm => tm.UserId == userId && tm.AcceptedOn != null && tm.DisabledOn == null && tm.Tenant!.IsActive)
             .OrderBy(tm => tm.AcceptedOn)
             .Select(tm => (Guid?)tm.TenantId)
             .FirstOrDefaultAsync(cancellationToken);
@@ -369,7 +369,16 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             var currentSessionId = refreshTicket.Principal.GetSessionId();
             userSession = await DbContext.UserSessions
                 .Include(us => us.User)
-                .FirstOrDefaultAsync(us => us.Id == currentSessionId, cancellationToken) ?? throw new UnauthorizedException().WithData("UserSessionId", currentSessionId); // User session has been deleted.
+                .FirstOrDefaultAsync(us => us.Id == currentSessionId, cancellationToken);
+
+            // Before the missing session, as disabling the user is what deleted it.
+            var user = userSession?.User ?? await userManager.FindByIdAsync(refreshTicket.Principal.GetUserId().ToString());
+
+            if (user?.DisabledOn is not null)
+                throw new UnauthorizedException(Localizer[nameof(AppStrings.UserDisabled)]).WithData("UserId", user.Id);
+
+            if (userSession is null || user is null)
+                throw new UnauthorizedException().WithData("UserSessionId", currentSessionId); // User session has been deleted.
 
             if ((refreshTicket.Properties.ExpiresUtc ?? DateTimeOffset.MinValue) < TimeProvider.GetUtcNow())
                 throw new UnauthorizedException().WithData("Reason", "Refresh token is expired.");
@@ -389,9 +398,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             if (difference > 30 && isRetryOfPreviousToken is false)
                 throw new UnauthorizedException().WithData("Reason", "Refresh token rotation detected.");
 
-            var user = userSession.User!;
-
-            if (await signInManager.ValidateSecurityStampAsync(userSession.User, securityStamp) is false)
+            if (await signInManager.ValidateSecurityStampAsync(user, securityStamp) is false)
                 throw new UnauthorizedException().WithData("Reason", "Security stamp has been updated (for example after 2fa configuration)");
 
             var elevatedSessionExpiresOn = refreshTicket.Principal.GetElevatedSessionExpiresOn();
@@ -429,10 +436,27 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             }
 
             // The tenant claim gets read from the user session (not from the passed refresh token), which is kept in sync
-            // by the sign-in, tenant switches and UserController.LeaveTenant, so there's no need to re-check the user's
-            // membership here. Note: There's also no need to check the tenant's IsActive, because deactivating a tenant
+            // by the sign-in, tenant switches and UserController.LeaveTenant, so there's no need to re-check here that the
+            // user is still a member. Note: There's also no need to check the tenant's IsActive, because deactivating a tenant
             // revokes all of its signed-in sessions immediately (See TenantManagementController.Update).
             var tenantId = userSession.TenantId;
+
+            if ((request.RequestedTenantId ?? tenantId) is Guid tenantToEnter && refreshTicket.Principal.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
+            {
+                var disabledIn = await DbContext.TenantMemberships
+                    .Where(tm => tm.UserId == user.Id && tm.TenantId == tenantToEnter && tm.DisabledOn != null)
+                    .Select(tm => tm.Tenant!.Title ?? tm.Tenant.Name)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                if (disabledIn is not null)
+                {
+                    var message = Localizer[nameof(AppStrings.UserDisabledInTenant), disabledIn];
+
+                    // Someone asking to switch keeps the session they are in. Otherwise this session is in the tenant itself, saved
+                    // by a sign-in or a switch while the tenant was disabling them, so it ends like the others did.
+                    throw request.RequestedTenantId is null ? new UnauthorizedException(message) : new BadRequestException(message);
+                }
+            }
 
             if (request.RequestedTenantId is Guid requestedTenantId)
             {

@@ -48,6 +48,7 @@ public partial class IdentityPersonalDataSource : IPersonalDataSource
                 user.Gender,
                 user.BirthDate,
                 user.CreatedOn,
+                user.DisabledOn,
                 user.TwoFactorEnabled,
                 user.HasProfileImage,
                 user.LockoutEnd,

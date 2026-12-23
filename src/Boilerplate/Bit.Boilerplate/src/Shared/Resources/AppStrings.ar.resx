@@ -1891,4 +1891,16 @@
   <data name="Date" xml:space="preserve">
     <value>التاريخ</value>
   </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>عطّل</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>فعّل</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>عطّل وصولك</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>فعّل وصولك</value>
+  </data>
 </root>

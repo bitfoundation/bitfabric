@@ -196,7 +196,7 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         var userId = User.GetUserId();
         var now = TimeProvider.GetUtcNow();
 
-        var teams = DbContext.TenantMemberships.Where(membership => membership.UserId == userId && membership.AcceptedOn != null && membership.Tenant!.IsActive)
+        var teams = DbContext.TenantMemberships.Where(membership => membership.UserId == userId && membership.AcceptedOn != null && membership.DisabledOn == null && membership.Tenant!.IsActive)
                                                .Select(membership => membership.TenantId);
 
         var licenses = await DbContext.IssuedLicenses.IgnoreQueryFilters().AsNoTracking()
@@ -270,7 +270,7 @@ public partial class LicenseController : AppControllerBase, ILicenseController
     /// <summary>The active teams <paramref name="userId"/> has joined, the one joined first first, with what a license names them by.</summary>
     private IQueryable<LicenseTeamDto> TeamsOf(Guid userId)
         => DbContext.TenantMemberships
-            .Where(membership => membership.UserId == userId && membership.AcceptedOn != null && membership.Tenant!.IsActive)
+            .Where(membership => membership.UserId == userId && membership.AcceptedOn != null && membership.DisabledOn == null && membership.Tenant!.IsActive)
             .OrderBy(membership => membership.AcceptedOn)
             .ThenBy(membership => membership.Tenant!.Name)
             .Select(membership => new LicenseTeamDto

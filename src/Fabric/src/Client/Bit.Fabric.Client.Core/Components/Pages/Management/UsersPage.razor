@@ -55,6 +55,11 @@
                             ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                             Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
                             Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
+                @if (IsDisabled(user))
+                {
+                    <BitSpacer />
+                    <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Error" Style="flex-shrink:0">@Localizer[nameof(AppStrings.Disabled)]</BitTag>
+                }
             </ItemTemplate>
             <PlaceholderTemplate>
                 <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="row-placeholder">
@@ -100,6 +105,14 @@
                                 ImageUrl="@selectedUser.GetProfileImageUrl(AbsoluteServerAddress)"
                                 Presence="@selectedUser.GetPresence(TimeProvider.GetUtcNow())"
                                 Classes="@(new() { PrimaryTextContainer = "name-text details-text app-latin-digits", SecondaryTextContainer = "name-text details-text app-latin-digits", TertiaryTextContainer = "details-text" })" />
+                    @if (selectedUser.DisabledOn is not null)
+                    {
+                        <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Error">@Localizer[nameof(AppStrings.AccountDisabled)]</BitTag>
+                    }
+                    @if (selectedUser.DisabledInTenantOn is not null)
+                    {
+                        <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Error">@Localizer[nameof(AppStrings.DisabledInTenant)]</BitTag>
+                    }
                     <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center" Class="details-actions">
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
@@ -115,6 +128,24 @@
                                        OnClick="WrapHandled(ExportUserPersonalData)"
                                        Title="@Localizer[nameof(AppStrings.ExportUserDataTitle)]">
                                 @Localizer[nameof(AppStrings.ExportUserData)]
+                            </BitButton>
+                        }
+                        @if (CanEnable(selectedUser))
+                        {
+                            <BitButton AutoLoading
+                                       Variant="BitVariant.Outline"
+                                       IconName="@BitIconName.Accept"
+                                       OnClick="WrapHandled(EnableUser)">
+                                @Localizer[nameof(AppStrings.Enable)]
+                            </BitButton>
+                        }
+                        @if (CanDisable(selectedUser))
+                        {
+                            <BitButton Variant="BitVariant.Outline"
+                                       Color="BitColor.Error"
+                                       IconName="@BitIconName.BlockContact"
+                                       OnClick="WrapHandled(() => { isDisableUserDialogOpen = true; })">
+                                @Localizer[nameof(AppStrings.Disable)]
                             </BitButton>
                         }
                         @if (canManageUsers)
@@ -381,6 +412,14 @@
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.DeleteUser)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUser?.DisplayName ?? "")"
+           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
+
+<BitDialog OnOk="WrapHandled(DisableUser)"
+           @bind-IsOpen="isDisableUserDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Disable)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Title="@Localizer[nameof(AppStrings.DisableUser)]"
+           Message="@DisableUserMessage"
            Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RevokeAllSessions)"

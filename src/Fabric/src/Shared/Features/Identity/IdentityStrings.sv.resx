@@ -1190,4 +1190,31 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AuditMineEnd" xml:space="preserve">
     <value>Det är allt från det senaste året.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Kontot inaktiverat</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Inaktivera</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Inaktiverad</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>Inaktivera användare</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>Är du säker på att du vill inaktivera {0}? Användaren loggas ut överallt nu och kan inte logga in förrän hen aktiveras igen.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Aktivera</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>Endast en global administratör kan inaktivera eller aktivera en global administratör</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>Du kan inte inaktivera eller aktivera din egen användare</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Ditt konto är inaktiverat. Kontakta supporten för att få det aktiverat igen.</value>
+  </data>
 </root>

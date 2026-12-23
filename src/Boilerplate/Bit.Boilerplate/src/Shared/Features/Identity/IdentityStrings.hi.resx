@@ -1244,4 +1244,31 @@
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>अगर आपको आमंत्रित किया गया है, तो उसी ईमेल या फ़ोन नंबर से साइन इन करें जिस पर आमंत्रण भेजा गया था।</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>खाता अक्षम</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>अक्षम करें</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>उपयोगकर्ता को अक्षम करें</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>क्या आप वाकई {0} को अक्षम करना चाहते हैं? उन्हें अभी हर जगह से साइन आउट कर दिया जाएगा और फिर से सक्षम किए जाने तक वे साइन इन नहीं कर पाएंगे।</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>सक्षम करें</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>केवल ग्लोबल एडमिन ही किसी ग्लोबल एडमिन को अक्षम या सक्षम कर सकता है</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>आप अपना खुद का उपयोगकर्ता अक्षम या सक्षम नहीं कर सकते</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>आपका खाता अक्षम है। इसे फिर से सक्षम कराने के लिए सहायता टीम से संपर्क करें।</value>
+  </data>
 </root>

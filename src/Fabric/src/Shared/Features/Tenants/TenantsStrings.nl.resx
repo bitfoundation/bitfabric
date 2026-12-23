@@ -205,4 +205,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Je bent al beheerder van {0} teams, het maximum dat je kunt hebben.</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>Uitgeschakeld in dit team</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Weet je zeker dat je {0} in dit team wilt uitschakelen? Deze gebruiker wordt er nu uitgelogd en kan het pas weer openen na opnieuw inschakelen. Andere teams van deze gebruiker veranderen niet.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>Je toegang is uitgeschakeld</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>Je toegang tot {0} is uitgeschakeld. Vraag een van de beheerders daar om die weer in te schakelen.</value>
+  </data>
 </root>

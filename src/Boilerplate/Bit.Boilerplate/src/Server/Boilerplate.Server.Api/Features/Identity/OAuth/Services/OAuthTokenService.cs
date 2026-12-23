@@ -62,6 +62,9 @@ public partial class OAuthTokenService(AppDbContext dbContext,
         var user = await userManager.FindByIdAsync(stored.UserId.ToString())
                    ?? throw new BadRequestException().WithData("Reason", "invalid_grant");
 
+        if (user.DisabledOn is not null)
+            throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The user is disabled.");
+
         if (await userManager.IsLockedOutAsync(user))
             throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The user is locked out.");
 
@@ -172,6 +175,9 @@ public partial class OAuthTokenService(AppDbContext dbContext,
         if (string.Equals(await userManager.GetSecurityStampAsync(user), securityStamp, StringComparison.Ordinal) is false)
             throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The user's security changed since the approval, such as a new password.");
 
+        if (user.DisabledOn is not null)
+            throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The user is disabled.");
+
         if (await userManager.IsLockedOutAsync(user))
             throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The user is locked out.");
 
@@ -215,7 +221,7 @@ public partial class OAuthTokenService(AppDbContext dbContext,
         if (tenantId is null)
             return;
 
-        if (await dbContext.TenantMemberships.AnyAsync(tm => tm.UserId == userId && tm.TenantId == tenantId && tm.AcceptedOn != null && tm.Tenant!.IsActive, cancellationToken) is false)
+        if (await dbContext.TenantMemberships.AnyAsync(tm => tm.UserId == userId && tm.TenantId == tenantId && tm.AcceptedOn != null && tm.DisabledOn == null && tm.Tenant!.IsActive, cancellationToken) is false)
             throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The user is no longer an active member of the team the approval was given in.");
     }
     //#endif
