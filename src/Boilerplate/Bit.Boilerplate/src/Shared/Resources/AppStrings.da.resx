@@ -1262,9 +1262,6 @@
   <data name="AuditChangesSinceOne" xml:space="preserve">
     <value>{0} ændring siden {1}</value>
   </data>
-  <data name="AuditHistoryFailed" xml:space="preserve">
-    <value>Historikken kunne ikke indlæses.</value>
-  </data>
   <data name="AuditHistoryEmpty" xml:space="preserve">
     <value>Ingen historik endnu</value>
   </data>

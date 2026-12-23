@@ -4,7 +4,8 @@
 .kpis {
     gap: 1rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    // Four in a row or two by two, never three and one left over.
+    grid-template-columns: repeat(auto-fit, minmax(clamp(13rem, (55rem - 100%) * 999, 50% - 0.5rem), 1fr));
 }
 
 .kpi-icon {

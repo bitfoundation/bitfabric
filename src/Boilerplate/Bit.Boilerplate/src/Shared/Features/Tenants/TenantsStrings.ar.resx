@@ -170,7 +170,7 @@
     <value>أدخل عنوان المستأجر</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>أدخل النطاق المخصص للمستأجر (مثل myapp.com)</value>
+    <value>مثل myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>يجب أن يكون {0} اسم نطاق صالحًا بدون مخطط أو مسار (مثل myapp.com).</value>

@@ -538,6 +538,12 @@
   <data name="FileUploadUploadAllText" xml:space="preserve">
     <value>Cargar todo</value>
   </data>
+  <data name="NavPanelNoResultsText" xml:space="preserve">
+    <value>No se han encontrado resultados</value>
+  </data>
+  <data name="NavPanelSearchAnnouncement" xml:space="preserve">
+    <value>Resultados encontrados: {0}</value>
+  </data>
   <data name="LinkNewTabHint" xml:space="preserve">
     <value>(se abre en una pestaña nueva)</value>
   </data>

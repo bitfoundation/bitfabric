@@ -1,3 +1,4 @@
+@import 'setting-card';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
 .app-settings-page {
@@ -5,15 +6,6 @@
     display: flex;
     max-width: 52rem;
     flex-direction: column;
-}
-
-.setting {
-    gap: 0.25rem;
-    display: flex;
-    padding: 1rem;
-    flex-direction: column;
-    border: 1px solid $bit-color-border-secondary;
-    border-radius: $bit-shape-radius-surface;
 }
 
 ::deep {
@@ -26,15 +18,8 @@
         padding-top: 0.5rem;
     }
 
-    .inputs {
-        margin-block: 0.5rem 0.25rem;
-    }
-
-    .save {
-        margin-inline-start: auto;
-    }
-
     .hint-link {
+        white-space: nowrap;
         margin-inline-start: 0.5rem;
     }
 }

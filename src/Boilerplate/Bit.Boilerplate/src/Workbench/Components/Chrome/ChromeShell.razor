@@ -64,6 +64,7 @@
                              ToggledChanged="chromeStore.ToggleNavPanel"
                              IconNavUrl="#"
                              Class="nav-panel"
+                             Classes="@(new() { ToggleButton = "nav-panel-toggle" })"
                              Items="navPanelItems"
                              IconUrl="_content/Boilerplate.Client.Core/images/bit-logo.svg">
                     <Footer>
@@ -108,12 +109,12 @@
                                 @if (IsSignedIn)
                                 {
                                     <BitActionButton Class="current-tenant" IconName="@BitIconName.Org" Title="@AppLocalizer[nameof(AppStrings.CurrentTenant)]" NoWrap>
-                                        <BitText Typography="BitTypography.Caption2">@Localizer[TenantKey]</BitText>
+                                        <BitText Typography="BitTypography.Caption1">@Localizer[TenantKey]</BitText>
                                     </BitActionButton>
                                 }
                                 @*#endif*@
                                 <BitActionButton Class="app-version">
-                                    <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">0.0.1</BitText>
+                                    <BitText Class="app-latin-digits" Typography="BitTypography.Caption1">0.0.1</BitText>
                                 </BitActionButton>
                             }
                         </BitStack>

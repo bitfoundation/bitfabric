@@ -1,11 +1,11 @@
 .grid-container {
     flex: 1 1 0;
     min-height: 0;
-    overflow: auto;
 }
 
 ::deep .categories-grid {
     width: 100%;
+    max-height: 100%;
 
     .color-box {
         width: 24px;

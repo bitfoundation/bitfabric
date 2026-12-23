@@ -6,10 +6,10 @@
 }
 
 // The picture sits on a neutral tile, so a picture with a transparent or white background, the placeholder's too,
-// reads as a product shot rather than a hole in the card. A tint of the text color stands apart from the card in every
-// design system, where a background color may be the page's own.
+// reads as a product shot rather than a hole in the card. A tint of the text color stands apart from the card and from the
+// page in every design system, where a background color may be the page's own.
 ::deep .cover {
-    background-color: color-mix(in srgb, $bit-color-foreground-primary 5%, transparent);
+    background-color: color-mix(in srgb, $bit-color-foreground-primary 10%, transparent);
 }
 
 ::deep .name {

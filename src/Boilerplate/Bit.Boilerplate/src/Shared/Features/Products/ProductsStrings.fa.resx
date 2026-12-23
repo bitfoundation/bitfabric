@@ -128,7 +128,7 @@
     <value>افزودن محصول</value>
   </data>
   <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>نام محصول، دسته‌بندی و توضیحات را در اینجا جستجو کنید...</value>
+    <value>جستجوی محصولات</value>
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>انتخاب دسته</value>

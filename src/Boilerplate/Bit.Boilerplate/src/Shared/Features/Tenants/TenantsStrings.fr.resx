@@ -170,7 +170,7 @@
     <value>Saisissez le titre du locataire</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Saisissez le domaine personnalisé du locataire (par ex. myapp.com)</value>
+    <value>par ex. myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} doit être un nom de domaine valide sans schéma ni chemin (par ex. myapp.com).</value>

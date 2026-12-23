@@ -8,6 +8,7 @@ section {
 // Remember me and the link beside it read at one size, on one line height: a script whose fallback font stands taller,
 // such as Persian, otherwise sets the link, whose line height is the font's own, higher than the label.
 ::deep .sign-in-options {
+    font-size: $bit-typography-body2-font-size;
     line-height: $bit-typography-body1-line-height;
     --bit-Checkbox-font-size: 1em;
 }
@@ -26,6 +27,7 @@ section {
 
 ::deep .forgot-password {
     width: auto;
+    font-size: $bit-typography-body2-font-size;
     margin-top: 0.25rem;
     align-self: flex-end;
 }

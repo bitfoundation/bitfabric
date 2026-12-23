@@ -14,7 +14,11 @@
 <section class="app-fill-page">
     @if (isLoading)
     {
-        <BitEllipsisLoading CustomSize="32" />
+        <SectionLoading />
+    }
+    else if (loadFailed)
+    {
+        <LoadFailedMessage OnRetry="WrapHandled(LoadSystemPrompts)" />
     }
     else if (systemPrompts is not null)
     {

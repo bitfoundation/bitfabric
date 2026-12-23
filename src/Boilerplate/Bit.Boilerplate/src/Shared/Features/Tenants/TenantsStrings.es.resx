@@ -170,7 +170,7 @@
     <value>Introduce el título del inquilino</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Introduce el dominio personalizado del inquilino (p. ej. myapp.com)</value>
+    <value>p. ej. myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} debe ser un nombre de dominio válido sin esquema ni ruta (p. ej. myapp.com).</value>

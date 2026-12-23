@@ -1035,7 +1035,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Externe applicaties die uw gebruikers via OAuth hebben geautoriseerd.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Er is nog geen applicatie geautoriseerd.</value>
+    <value>Er is nog geen applicatie geautoriseerd</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>Applicaties verschijnen hier zodra iemand er een autoriseert; niets hoeft vooraf te worden geregistreerd.</value>
@@ -1134,22 +1134,22 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Klaar</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Iedereen zit al in deze gebruikersgroep.</value>
+    <value>Iedereen zit al in deze gebruikersgroep</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>Er zit nog niemand in deze gebruikersgroep.</value>
+    <value>Er zit nog niemand in deze gebruikersgroep</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Niets komt overeen met "{0}".</value>
+    <value>Niets komt overeen met "{0}"</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>Melding sturen</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>Kies een gebruikersgroep om de leden, functies en quota te zien.</value>
+    <value>Kies een gebruikersgroep om de leden, functies en quota te zien</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>Kies een gebruiker om het profiel, de sessies, de functies en de quota te zien.</value>
+    <value>Kies een gebruiker om het profiel, de sessies, de functies en de quota te zien</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>Naam wijzigen</value>
@@ -1222,9 +1222,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>Alles</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>Uw activiteit kon niet worden geladen.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>Nog niets hier</value>

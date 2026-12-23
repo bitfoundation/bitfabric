@@ -1262,9 +1262,6 @@
   <data name="AuditChangesSinceOne" xml:space="preserve">
     <value>{0} Änderung seit {1}</value>
   </data>
-  <data name="AuditHistoryFailed" xml:space="preserve">
-    <value>Der Verlauf konnte nicht geladen werden.</value>
-  </data>
   <data name="AuditHistoryEmpty" xml:space="preserve">
     <value>Noch kein Verlauf</value>
   </data>

@@ -15,10 +15,13 @@
             @Localizer[nameof(AppStrings.BackgroundJobsSubtitle)]
         </BitText>
         <div class="live">
-            <span class="live-dot @(autoRefresh && overviewFailed is false ? "on" : null)" aria-hidden="true"></span>
-            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">
-                @(updatedAt is null ? Localizer[nameof(AppStrings.BackgroundJobsLoading)] : Localizer[nameof(AppStrings.BackgroundJobsUpdated), Text.Relative(updatedAt)])
-            </BitText>
+            @if (overviewFailed is false || updatedAt is not null)
+            {
+                <span class="live-dot @(autoRefresh && overviewFailed is false ? "on" : null)" aria-hidden="true"></span>
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="updated">
+                    @(updatedAt is null ? Localizer[nameof(AppStrings.BackgroundJobsLoading)] : Localizer[nameof(AppStrings.BackgroundJobsUpdated), Text.Relative(updatedAt)])
+                </BitText>
+            }
             <BitToggle Value="autoRefresh" ValueChanged="WrapHandled<bool>(SetAutoRefresh)" Inline
                        Label="@Localizer[nameof(AppStrings.BackgroundJobsAutoRefresh)]" Class="auto-refresh" />
             <BitButton IconOnly AutoLoading Variant="BitVariant.Text" IconName="@BitIconName.Refresh"
@@ -28,10 +31,7 @@
 
     @if (overviewFailed && overview is null)
     {
-        <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.BackgroundJobsLoadFailed)]"
-                       Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
-            <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(RefreshAll)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
-        </BitEmptyState>
+        <LoadFailedMessage OnRetry="WrapHandled(RefreshAll)" />
     }
     else
     {
@@ -40,50 +40,47 @@
             {
                 var count = overview?.CountOf(state);
                 var isAlert = state is BackgroundJobState.Failed && count > 0;
-                <BitButton @key="state" Variant="BitVariant.Outline" Classes="TileClasses"
-                           Class="@($"tile {(selected == state && showRecurring is false ? "selected" : null)} {(isAlert ? "alert" : null)}")"
-                           Style="@($"--tile-accent:var({BackgroundJobsText.StateColorVar(state)})")"
-                           AriaLabel="@($"{Text.StateLabel(state)}: {count}")"
-                           OnClick="WrapHandled(() => SelectState(state))">
+                <BitCard @key="state" FullWidth Class="tile" Selected="@(selected == state && showRecurring is false)"
+                         Color="@(isAlert ? BitColor.Error : null)" Variant="BitVariant.Text"
+                         Style="@($"--tile-accent:var({BackgroundJobsText.StateColorVar(state)})")"
+                         OnClick="WrapHandled(() => SelectState(state))">
                     <span class="tile-top">
                         <BitIcon IconName="@BackgroundJobsText.StateIcon(state)" Class="tile-icon" />
                         <span class="tile-label">@Text.StateLabel(state)</span>
                     </span>
                     @if (overview is null)
                     {
-                        <BitShimmer Width="3.5rem" Height="2rem" />
+                        <span class="tile-value"><BitShimmer Width="3.5rem" Height="1.1em" /></span>
                     }
                     else
                     {
-                        <span class="tile-value app-latin-digits">@count?.ToString("N0", CultureInfo.CurrentCulture)</span>
+                        <span class="tile-value">@count?.ToString("N0", CultureInfo.CurrentCulture)</span>
                     }
-                </BitButton>
+                </BitCard>
             }
-            <BitButton Variant="BitVariant.Outline" Classes="TileClasses"
-                       Class="@($"tile {(showRecurring ? "selected" : null)}")"
-                       Style="@($"--tile-accent:var({BackgroundJobsText.RecurringColorVar})")"
-                       AriaLabel="@($"{Localizer[nameof(AppStrings.BackgroundJobsRecurring)]}: {overview?.Recurring}")"
-                       OnClick="WrapHandled(SelectRecurring)">
+            <BitCard FullWidth Class="tile" Selected="showRecurring"
+                     Style="@($"--tile-accent:var({BackgroundJobsText.RecurringColorVar})")"
+                     OnClick="WrapHandled(SelectRecurring)">
                 <span class="tile-top">
                     <BitIcon IconName="@BitIconName.RecurringTask" Class="tile-icon" />
                     <span class="tile-label">@Localizer[nameof(AppStrings.BackgroundJobsRecurring)]</span>
                 </span>
                 @if (overview is null)
                 {
-                    <BitShimmer Width="3.5rem" Height="2rem" />
+                    <span class="tile-value"><BitShimmer Width="3.5rem" Height="1.1em" /></span>
                 }
                 else
                 {
-                    <span class="tile-value app-latin-digits">@overview.Recurring.ToString("N0", CultureInfo.CurrentCulture)</span>
+                    <span class="tile-value">@overview.Recurring.ToString("N0", CultureInfo.CurrentCulture)</span>
                 }
-            </BitButton>
+            </BitCard>
         </div>
 
         <div class="insights">
-            <section class="card activity" aria-labelledby="jobs-activity">
+            <BitCard Element="section" FullWidth Class="card" aria-labelledby="jobs-activity">
                 <div class="card-head">
                     <BitText Typography="BitTypography.Subtitle1" Element="h2" id="jobs-activity">@Localizer[nameof(AppStrings.BackgroundJobsSucceededAndFailed)]</BitText>
-                    <BitButtonGroup TItem="BitButtonGroupOption" Toggle FixedToggle Rounded Size="BitSize.Small" Variant="BitVariant.Outline"
+                    <BitButtonGroup TItem="BitButtonGroupOption" Toggle FixedToggle Size="BitSize.Small" Variant="BitVariant.Outline"
                                     AriaLabel="@Localizer[nameof(AppStrings.AuditPeriod)]" ToggleKey="@period.ToString()" ToggleKeyChanged="WrapHandled<string?>(PickPeriod)">
                         <BitButtonGroupOption Key="@nameof(BackgroundJobsPeriod.Day)" Text="@Localizer[nameof(AppStrings.BackgroundJobsPeriodDay)]" />
                         <BitButtonGroupOption Key="@nameof(BackgroundJobsPeriod.Week)" Text="@Localizer[nameof(AppStrings.BackgroundJobsPeriodWeek)]" />
@@ -93,15 +90,15 @@
                     <BitChart Dir="ChartDir" Type="BitChartType.Line" Data="historyData" Options="historyOptions" Height="14rem" Loading="@(history is null)"
                               AriaLabel="@Localizer[nameof(AppStrings.BackgroundJobsSucceededAndFailed)]" Description="@HistoryDescription" />
                 </div>
-            </section>
+            </BitCard>
 
-            <section class="card servers" aria-labelledby="jobs-servers">
+            <BitCard Element="section" FullWidth Class="card" aria-labelledby="jobs-servers">
                 <div class="card-head">
                     <BitText Typography="BitTypography.Subtitle1" Element="h2" id="jobs-servers">@Localizer[nameof(AppStrings.BackgroundJobsServersAndQueues)]</BitText>
                     @if (overview is not null)
                     {
                         <BitTag Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.ServerProcesses" Color="BitColor.SecondaryForeground"
-                                Text="@Localizer[nameof(AppStrings.BackgroundJobsWorkersCount), overview.Servers.Sum(s => s.Workers)]" Class="app-latin-digits" />
+                                Text="@Localizer[nameof(AppStrings.BackgroundJobsWorkersCount), overview.Servers.Sum(s => s.Workers)]" Classes="@(new() { Content = "app-bare-tag" })" />
                     }
                 </div>
                 @if (overview is null)
@@ -125,7 +122,7 @@
                                 <span class="server-dot @(isStale ? "stale" : null)" aria-hidden="true"></span>
                                 <div class="server-text">
                                     <bdi class="server-name app-latin-digits" dir="ltr">@server.Name</bdi>
-                                    <small class="app-latin-digits">
+                                    <small>
                                         @Localizer[nameof(AppStrings.BackgroundJobsServerFacts), server.Workers, Text.Relative(server.StartedAt), Text.Relative(server.Heartbeat)]
                                     </small>
                                 </div>
@@ -139,15 +136,15 @@
                         @foreach (var queue in overview.Queues)
                         {
                             <BitTag @key="queue.Name" Variant="BitVariant.Outline" Size="BitSize.Small" Color="@(queue.Length > 0 ? BitColor.Info : BitColor.SecondaryForeground)"
-                                    Class="app-latin-digits" Text="@($"{queue.Name} · {queue.Length:N0}")"
+                                    Text="@($"{queue.Name} ({queue.Length:N0})")"
                                     Title="@Localizer[nameof(AppStrings.BackgroundJobsQueueLength), queue.Length, queue.Fetched]" />
                         }
                     </div>
                 }
-            </section>
+            </BitCard>
         </div>
 
-        <section class="card list" aria-labelledby="jobs-list">
+        <BitCard Element="section" FullWidth Class="card" aria-labelledby="jobs-list">
             @if (showRecurring)
             {
                 <div class="list-head">
@@ -173,14 +170,14 @@
                             <BitEmptyState IconName="@BitIconName.RecurringTask" Title="@Localizer[nameof(AppStrings.BackgroundJobsNoRecurringJobs)]" />
                         </EmptyTemplate>
                         <ChildContent>
-                            <BitDataGridColumn ColumnId="@nameof(RecurringJobDto.Id)" Title="@Localizer[nameof(AppStrings.BackgroundJobsJob)]" Width="260px" Sortable="false">
+                            <BitDataGridColumn ColumnId="@nameof(RecurringJobDto.Id)" Title="@Localizer[nameof(AppStrings.BackgroundJobsJob)]" MinWidth="260" Sortable="false">
                                 <Template Context="job">
                                     <div class="job-name">
                                         <bdi dir="ltr" class="job-method">@job.Id</bdi>
-                                        <small><bdi dir="ltr">@job.Name</bdi></small>
+                                        <small dir="ltr">@job.Name</small>
                                         @if (string.IsNullOrEmpty(job.Error) is false)
                                         {
-                                            <BitTag Color="BitColor.Error" Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.ErrorBadge" Text="@job.Error" Class="job-error" />
+                                            <BitTag Color="BitColor.Error" Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.ErrorBadge" Text="@job.Error" Class="job-error" Classes="@(new() { Content = "app-bare-tag" })" />
                                         }
                                     </div>
                                 </Template>
@@ -189,13 +186,13 @@
                                 <Template Context="job">
                                     <div class="job-name">
                                         <span>@(Text.Schedule(job.Cron) ?? job.Cron)</span>
-                                        <small class="app-latin-digits"><bdi dir="ltr">@job.Cron</bdi> · @job.TimeZone</small>
+                                        <small dir="ltr" class="app-latin-digits">@job.Cron · @job.TimeZone</small>
                                     </div>
                                 </Template>
                             </BitDataGridColumn>
                             <BitDataGridColumn ColumnId="@nameof(RecurringJobDto.NextExecution)" Title="@Localizer[nameof(AppStrings.BackgroundJobsNextRun)]" Width="130px" Sortable="false">
                                 <Template Context="job">
-                                    <span class="app-latin-digits" title="@(job.NextExecution is { } next ? Text.Exact(next) : null)">@Text.Relative(job.NextExecution)</span>
+                                    <span title="@(job.NextExecution is { } next ? Text.Exact(next) : null)">@Text.Relative(job.NextExecution)</span>
                                 </Template>
                             </BitDataGridColumn>
                             <BitDataGridColumn ColumnId="@nameof(RecurringJobDto.LastExecution)" Title="@Localizer[nameof(AppStrings.BackgroundJobsLastRun)]" Width="170px" Sortable="false">
@@ -204,9 +201,9 @@
                                         @if (job.LastJobState is { Length: > 0 } lastState)
                                         {
                                             <BitTag Variant="BitVariant.Text" Size="BitSize.Small" Color="BackgroundJobsText.StateColor(lastState)"
-                                                    IconName="@BackgroundJobsText.StateIcon(lastState)" Text="@Text.StateLabel(lastState)" />
+                                                    IconName="@BackgroundJobsText.StateIcon(lastState)" Text="@Text.StateLabel(lastState)" Classes="@(new() { Content = "app-bare-tag" })" />
                                         }
-                                        <small class="app-latin-digits" title="@(job.LastExecution is { } last ? Text.Exact(last) : null)">@Text.Relative(job.LastExecution)</small>
+                                        <small title="@(job.LastExecution is { } last ? Text.Exact(last) : null)">@Text.Relative(job.LastExecution)</small>
                                     </div>
                                 </Template>
                             </BitDataGridColumn>
@@ -232,7 +229,7 @@
                                 @Text.StateLabel(selected)
                                 @if (overview is not null)
                                 {
-                                    <span class="list-count app-latin-digits">@overview.CountOf(selected).ToString("N0", CultureInfo.CurrentCulture)</span>
+                                    <span class="list-count">@overview.CountOf(selected).ToString("N0", CultureInfo.CurrentCulture)</span>
                                 }
                             </BitText>
                             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Text.StateDescription(selected)</BitText>
@@ -241,7 +238,7 @@
                     @if (selectedJobs.Count > 0)
                     {
                         <div class="bulk" aria-live="polite">
-                            <BitText Typography="BitTypography.Body2" Class="app-latin-digits">@Localizer[nameof(AppStrings.BackgroundJobsSelectedCount), selectedJobs.Count]</BitText>
+                            <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.BackgroundJobsSelectedCount), selectedJobs.Count]</BitText>
                             @if (Text.RequeueLabel(selected) is { } requeue)
                             {
                                 <BitButton Size="BitSize.Small" AutoLoading IconName="@BitIconName.PlayResume"
@@ -279,14 +276,14 @@
                                            Description="@(selected is BackgroundJobState.Failed ? Localizer[nameof(AppStrings.BackgroundJobsNoneFailed)].Value : null)" />
                         </EmptyTemplate>
                         <ChildContent>
-                            <BitDataGridColumn ColumnId="@nameof(BackgroundJobDto.Name)" Title="@Localizer[nameof(AppStrings.BackgroundJobsJob)]" Width="280px" Sortable="false" RowHeader>
+                            <BitDataGridColumn ColumnId="@nameof(BackgroundJobDto.Name)" Title="@Localizer[nameof(AppStrings.BackgroundJobsJob)]" Width="@(selected is BackgroundJobState.Failed ? "280px" : null)" MinWidth="280" Sortable="false" RowHeader>
                                 <Template Context="job">
                                     @{
                                         var (method, type) = BackgroundJobsText.SplitName(job.Name);
                                     }
                                     <div class="job-name">
                                         <bdi dir="ltr" class="job-method">@method</bdi>
-                                        <small class="app-latin-digits"><bdi dir="ltr">@type</bdi> · #@job.Id</small>
+                                        <small dir="ltr" class="app-latin-digits">@type · #@job.Id</small>
                                     </div>
                                 </Template>
                             </BitDataGridColumn>
@@ -300,7 +297,7 @@
                             </BitDataGridColumn>
                             <BitDataGridColumn ColumnId="@nameof(BackgroundJobDto.At)" Title="@WhenTitle" Width="140px" Sortable="true" ServerSortable>
                                 <Template Context="job">
-                                    <div class="job-name app-latin-digits" title="@(job.At is { } exact ? Text.Exact(exact) : null)">
+                                    <div class="job-name" title="@(job.At is { } exact ? Text.Exact(exact) : null)">
                                         <span>@Text.Relative(job.At)</span>
                                         @if (job.At is { } at)
                                         {
@@ -313,7 +310,7 @@
                             {
                                 <BitDataGridColumn ColumnId="@nameof(BackgroundJobDto.Duration)" Title="@Localizer[nameof(AppStrings.BackgroundJobsTook)]" Width="110px" Sortable="false">
                                     <Template Context="job">
-                                        <span class="app-latin-digits">@Text.Duration(job.Duration)</span>
+                                        <span>@Text.Duration(job.Duration)</span>
                                     </Template>
                                 </BitDataGridColumn>
                             }
@@ -329,7 +326,7 @@
                     </BitDataGrid>
                 </div>
             }
-        </section>
+        </BitCard>
     }
 </section>
 

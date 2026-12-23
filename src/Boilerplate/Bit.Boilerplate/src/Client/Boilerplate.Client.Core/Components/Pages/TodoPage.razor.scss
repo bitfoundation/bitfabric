@@ -7,7 +7,12 @@ section {
 
 ::deep {
     .stack {
-        max-width: 45rem;
+        max-width: 50rem;
+    }
+
+    // The tabs share their line with the search and the sort, so a divider under them alone would stop short.
+    .todo-filter {
+        --bit-Pivot-divider-color: transparent;
     }
 
     .todo-search {
@@ -24,5 +29,30 @@ section {
         min-height: 0;
         border-radius: $bit-shape-radius-surface;
         background-color: $bit-color-background-secondary;
+
+        // What stands in for the rows sits in the middle of the card.
+        &:not(:has(.todo-item)) {
+            align-content: center;
+        }
+    }
+
+    .todo-item {
+        width: auto;
+        margin-inline: 1rem;
+        padding-block: 1rem;
+        overflow-wrap: anywhere;
+
+        + .todo-item {
+            border-top: 1px solid $bit-color-border-tertiary;
+        }
+    }
+
+    // A long title wraps: the box stays beside its first line, whose height is 1.25rem.
+    .todo-check {
+        align-items: flex-start;
+    }
+
+    .todo-check-box {
+        margin-block-start: calc((1.25rem - var(--bit-Checkbox-box-size, #{$bit-size-selection-md})) / 2);
     }
 }

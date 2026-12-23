@@ -27,7 +27,7 @@
 
         <BitStack Gap="0.25rem" Class="app-fill">
             <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0.5rem 0.25rem" AutoHeight>
-                <BitPivot SelectedKey="@selectedFilter" SelectedKeyChanged="FilterTodoItems" HeaderOnly>
+                <BitPivot SelectedKey="@selectedFilter" SelectedKeyChanged="FilterTodoItems" HeaderOnly Class="todo-filter">
                     <BitPivotItem Key="@nameof(AppStrings.All)" HeaderText="@Localizer[nameof(AppStrings.All)]" />
                     <BitPivotItem Key="@nameof(AppStrings.Active)" HeaderText="@Localizer[nameof(AppStrings.Active)]" />
                     <BitPivotItem Key="@nameof(AppStrings.Completed)" HeaderText="@Localizer[nameof(AppStrings.Completed)]" />
@@ -66,7 +66,7 @@
 
             @if (isLoading)
             {
-                <BitStack Alignment="BitAlignment.Center">
+                <BitStack Alignment="BitAlignment.Center" Class="todo-list">
                     <BitRingLoading />
                 </BitStack>
             }
@@ -81,69 +81,65 @@
                             }
                             else
                             {
-                                <BitStack Alignment="BitAlignment.Center" Padding="1rem">
-                                    <BitImage Src="/_content/Boilerplate.Client.Core/images/backgrounds/empty-todo-list-bg.svg" />
-                                    <BitLabel Element="div">@Localizer[nameof(AppStrings.NoTodos)]</BitLabel>
-                                </BitStack>
+                                <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.ToDoLogoOutline : BitIconName.SearchIssue)"
+                                               Title="@(string.IsNullOrWhiteSpace(searchText) ? Localizer[nameof(AppStrings.NoTodos)] : Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()])" />
                             }
                         </EmptyTemplate>
                         <RowTemplate Context="todo">
-                            <BitStack role="listitem" Alignment="BitAlignment.Center" Padding="1rem 1rem 0" AutoHeight>
-                                <BitStack Horizontal @key=@todo.Id VerticalAlign="BitAlignment.Center">
-                                    @if (todo.IsInEditMode is false)
-                                    {
-                                        <BitStack Grows Gap="0">
-                                            <BitCheckbox AutoLoading
-                                                         Label="@todo.Title"
-                                                         Description="@TimeZoneService.ToLocalTime(todo.UpdatedAt!.Value).ToString("g")"
-                                                         Styles="@(new() { Label = todo.IsDone ? "text-decoration:line-through" : "" })"
-                                                         @bind-Value="todo.IsDone"
-                                                         OnChange="WrapHandled(async () => await UpdateTodoItem(todo))" />
-                                        </BitStack>
+                            <BitStack Horizontal AutoHeight @key="todo.Id" role="listitem" VerticalAlign="BitAlignment.Center" Class="todo-item">
+                                @if (todo.IsInEditMode is false)
+                                {
+                                    <BitStack Grows Gap="0">
+                                        <BitCheckbox AutoLoading
+                                                     Label="@todo.Title"
+                                                     Description="@TimeZoneService.ToLocalTime(todo.UpdatedAt!.Value).ToString("g")"
+                                                     Styles="@(new() { Label = todo.IsDone ? "text-decoration:line-through" : "" })"
+                                                     Classes="@(new() { Container = "todo-check", Box = "todo-check-box" })"
+                                                     @bind-Value="todo.IsDone"
+                                                     OnChange="WrapHandled(async () => await UpdateTodoItem(todo))" />
+                                    </BitStack>
 
-                                        <BitStack Horizontal AutoWidth Gap="0.5rem">
-                                            <BitButton Variant="BitVariant.Text"
-                                                       IconName="@BitIconName.Edit"
-                                                       Color="BitColor.SecondaryForeground"
-                                                       Title="@Localizer[nameof(AppStrings.Edit)]"
-                                                       AriaLabel="@Localizer[nameof(AppStrings.Edit)]"
-                                                       OnClick="WrapHandled(() => EnterEditMode(todo))" />
+                                    <BitStack Horizontal AutoWidth Gap="0.5rem">
+                                        <BitButton Variant="BitVariant.Text"
+                                                   IconName="@BitIconName.Edit"
+                                                   Color="BitColor.SecondaryForeground"
+                                                   Title="@Localizer[nameof(AppStrings.Edit)]"
+                                                   AriaLabel="@Localizer[nameof(AppStrings.Edit)]"
+                                                   OnClick="WrapHandled(() => EnterEditMode(todo))" />
 
-                                            <BitButton Color="BitColor.Error"
-                                                       Variant="BitVariant.Text"
-                                                       IconName="@BitIconName.Delete"
-                                                       Title="@Localizer[nameof(AppStrings.Remove)]"
-                                                       AriaLabel="@Localizer[nameof(AppStrings.Remove)]"
-                                                       OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingTodoItem = todo; })" />
-                                        </BitStack>
-                                    }
-                                    else
-                                    {
-                                        <BitTextField Immediate
-                                                      AutoFocus
-                                                      Style="flex-grow:1"
-                                                      @bind-Value="underEditTodoItemTitle"
-                                                      AriaLabel="@Localizer[nameof(AppStrings.Title)]"
-                                                      OnEnter="WrapHandled(() => SaveTodoItem(todo))"
-                                                      OnEscape="WrapHandled(() => ExitEditMode(todo))" />
+                                        <BitButton Color="BitColor.Error"
+                                                   Variant="BitVariant.Text"
+                                                   IconName="@BitIconName.Delete"
+                                                   Title="@Localizer[nameof(AppStrings.Remove)]"
+                                                   AriaLabel="@Localizer[nameof(AppStrings.Remove)]"
+                                                   OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingTodoItem = todo; })" />
+                                    </BitStack>
+                                }
+                                else
+                                {
+                                    <BitTextField Immediate
+                                                  AutoFocus
+                                                  Style="flex-grow:1"
+                                                  @bind-Value="underEditTodoItemTitle"
+                                                  AriaLabel="@Localizer[nameof(AppStrings.Title)]"
+                                                  OnEnter="WrapHandled(() => SaveTodoItem(todo))"
+                                                  OnEscape="WrapHandled(() => ExitEditMode(todo))" />
 
-                                        <BitStack Horizontal AutoWidth Gap="0.5rem">
-                                            <BitButton Variant="BitVariant.Text"
-                                                       IconName="@BitIconName.Cancel"
-                                                       Color="BitColor.SecondaryForeground"
-                                                       Title="@Localizer[nameof(AppStrings.Cancel)]"
-                                                       AriaLabel="@Localizer[nameof(AppStrings.Cancel)]"
-                                                       OnClick="WrapHandled(() => ExitEditMode(todo))" />
+                                    <BitStack Horizontal AutoWidth Gap="0.5rem">
+                                        <BitButton Variant="BitVariant.Text"
+                                                   IconName="@BitIconName.Cancel"
+                                                   Color="BitColor.SecondaryForeground"
+                                                   Title="@Localizer[nameof(AppStrings.Cancel)]"
+                                                   AriaLabel="@Localizer[nameof(AppStrings.Cancel)]"
+                                                   OnClick="WrapHandled(() => ExitEditMode(todo))" />
 
-                                            <BitButton Variant="BitVariant.Text"
-                                                       IconName="@BitIconName.CheckMark"
-                                                       Title="@Localizer[nameof(AppStrings.Save)]"
-                                                       AriaLabel="@Localizer[nameof(AppStrings.Save)]"
-                                                       OnClick="WrapHandled(() => SaveTodoItem(todo))" />
-                                        </BitStack>
-                                    }
-                                </BitStack>
-                                <BitSeparator Decorative Border="BitColorKind.Tertiary" />
+                                        <BitButton Variant="BitVariant.Text"
+                                                   IconName="@BitIconName.CheckMark"
+                                                   Title="@Localizer[nameof(AppStrings.Save)]"
+                                                   AriaLabel="@Localizer[nameof(AppStrings.Save)]"
+                                                   OnClick="WrapHandled(() => SaveTodoItem(todo))" />
+                                    </BitStack>
+                                }
                             </BitStack>
                         </RowTemplate>
                     </BitBasicList>

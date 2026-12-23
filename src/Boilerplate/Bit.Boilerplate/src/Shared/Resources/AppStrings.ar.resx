@@ -1262,9 +1262,6 @@
   <data name="AuditChangesSinceOne" xml:space="preserve">
     <value>{0} تغيير منذ {1}</value>
   </data>
-  <data name="AuditHistoryFailed" xml:space="preserve">
-    <value>تعذّر تحميل السجل.</value>
-  </data>
   <data name="AuditHistoryEmpty" xml:space="preserve">
     <value>لا يوجد سجل بعد</value>
   </data>

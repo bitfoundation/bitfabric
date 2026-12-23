@@ -6,7 +6,8 @@
                   Size="BitSize.Small"
                   IconName="@BitIconName.Lightbulb"
                   NoBorder
-                  LazyContent>
+                  LazyContent
+                  Styles="@(new() { Header = "padding-inline:1rem", Content = "padding-inline:1rem" })">
         <BitStack Gap="0.75rem" AutoHeight FillContent>
             <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[Note]</BitText>
 

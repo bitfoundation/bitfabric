@@ -128,7 +128,7 @@
     <value>添加产品</value>
   </data>
   <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>在此搜索产品名称、类别和描述...</value>
+    <value>搜索产品</value>
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>选择类别</value>

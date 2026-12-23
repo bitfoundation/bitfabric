@@ -1035,7 +1035,7 @@
     <value>التطبيقات الخارجية التي صرّح لها مستخدموك عبر OAuth.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>لم يتم التصريح لأي تطبيق بعد.</value>
+    <value>لم يتم التصريح لأي تطبيق بعد</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>تظهر التطبيقات هنا بمجرد أن يصرّح أحدهم لأحدها؛ لا حاجة لتسجيل أي شيء مسبقًا.</value>
@@ -1134,22 +1134,22 @@
     <value>تم</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>الجميع في مجموعة المستخدمين هذه بالفعل.</value>
+    <value>الجميع في مجموعة المستخدمين هذه بالفعل</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>لا يوجد أحد في مجموعة المستخدمين هذه بعد.</value>
+    <value>لا يوجد أحد في مجموعة المستخدمين هذه بعد</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>لا شيء يطابق «{0}».</value>
+    <value>لا شيء يطابق «{0}»</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>إرسال إشعار</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>اختر مجموعة مستخدمين لعرض أعضائها وميزاتها وحصتها.</value>
+    <value>اختر مجموعة مستخدمين لعرض أعضائها وميزاتها وحصتها</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته وميزاته وحصته.</value>
+    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته وميزاته وحصته</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>إعادة تسمية</value>
@@ -1222,9 +1222,6 @@
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>الكل</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>تعذّر تحميل نشاطك.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>لا شيء هنا بعد</value>

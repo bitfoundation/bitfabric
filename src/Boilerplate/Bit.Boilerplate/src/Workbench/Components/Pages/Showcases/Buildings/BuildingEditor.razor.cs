@@ -15,8 +15,8 @@ public partial class BuildingEditor
     private Building? model;
     private EditContext? editContext;
     private ValidationMessageStore? messages;
-    private List<BitDropdownItem<DutchProvince>> provinceItems = [];
-    private List<BitDropdownItem<BuildingType>> typeItems = [];
+    private List<BitDropdownItem<string>> provinceItems = [];
+    private List<BitDropdownItem<string>> typeItems = [];
 
     [AutoInject] private BuildingsStore store = default!;
     [AutoInject] private BuildingsService buildingsService = default!;
@@ -25,8 +25,8 @@ public partial class BuildingEditor
 
     protected override void OnInitialized()
     {
-        provinceItems = [.. Enum.GetValues<DutchProvince>().Select(p => new BitDropdownItem<DutchProvince> { Value = p, Text = Localizer[$"Province{p}"] }).OrderBy(i => i.Text)];
-        typeItems = [.. Enum.GetValues<BuildingType>().Select(t => new BitDropdownItem<BuildingType> { Value = t, Text = Localizer[$"BuildingType{t}"] })];
+        provinceItems = [.. Enum.GetValues<DutchProvince>().Select(p => new BitDropdownItem<string> { Value = p.ToString(), Text = Localizer[$"Province{p}"] }).OrderBy(i => i.Text)];
+        typeItems = [.. Enum.GetValues<BuildingType>().Select(t => new BitDropdownItem<string> { Value = t.ToString(), Text = Localizer[$"BuildingType{t}"] })];
 
         // Reopens the dialog a reload or a screenshot found open.
         if (store.Draft is { } draft)

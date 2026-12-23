@@ -1,9 +1,9 @@
 .grid-container {
     flex: 1 1 0;
     min-height: 0;
-    overflow: auto;
 }
 
 ::deep .tenants-grid {
     width: 100%;
+    max-height: 100%;
 }

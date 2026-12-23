@@ -128,7 +128,7 @@
     <value>Tilføj produkt</value>
   </data>
   <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>Søg i produkternes navn, kategori og beskrivelse her...</value>
+    <value>Søg efter produkter</value>
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>Vælg kategori</value>

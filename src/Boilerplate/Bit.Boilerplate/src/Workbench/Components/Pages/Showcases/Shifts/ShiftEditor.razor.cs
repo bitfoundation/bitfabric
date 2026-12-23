@@ -18,7 +18,7 @@ public partial class ShiftEditor
     private TimeSpan? end;
     private string? error;
     private List<BitDropdownItem<string>> staffItems = [];
-    private List<BitDropdownItem<ShiftRole>> roleItems = [];
+    private List<BitDropdownItem<string>> roleItems = [];
 
     [AutoInject] private ShiftsStore store = default!;
 
@@ -35,7 +35,7 @@ public partial class ShiftEditor
     protected override async Task OnInitializedAsync()
     {
         staffItems = [.. ShiftsService.Staff.Select(member => new BitDropdownItem<string> { Value = member.NameKey, Text = Localizer[member.NameKey] })];
-        roleItems = [.. Enum.GetValues<ShiftRole>().Select(value => new BitDropdownItem<ShiftRole> { Value = value, Text = Localizer[$"ShiftsRole{value}"] })];
+        roleItems = [.. Enum.GetValues<ShiftRole>().Select(value => new BitDropdownItem<string> { Value = value.ToString(), Text = Localizer[$"ShiftsRole{value}"] })];
 
         // The draft is read once the store holds what the browser saved.
         await WhenStateRestored();

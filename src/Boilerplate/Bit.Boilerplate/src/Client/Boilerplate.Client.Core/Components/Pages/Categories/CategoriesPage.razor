@@ -17,8 +17,7 @@
     <BitStack Class="app-fill">
         <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
             <BitStack Horizontal FitHeight>
-                <BitButton IconPlacement="BitPlacement.End"
-                           OnClick="CreateCategory"
+                <BitButton OnClick="CreateCategory"
                            IconName="@BitIconName.Add">
                     @Localizer[nameof(AppStrings.AddCategory)]
                 </BitButton>

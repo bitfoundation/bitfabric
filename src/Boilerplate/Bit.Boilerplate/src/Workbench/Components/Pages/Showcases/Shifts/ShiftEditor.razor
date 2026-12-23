@@ -1,7 +1,7 @@
 @inherits WorkbenchComponentBase
 
 @* Blocking, so only Close, Cancel, Save or Delete close it and a stray tap keeps the draft. *@
-<BitModal @bind-IsOpen="isOpen" Blocking MaxWidth="30rem" Classes="@(new() { Content = "editor-modal" })">
+<BitModal @bind-IsOpen="isOpen" Blocking Style="--bit-Modal-max-width:30rem;--bit-Modal-offset:1rem" Classes="@(new() { Content = "editor-modal" })">
     @if (isOpen)
     {
         <div class="editor">
@@ -9,7 +9,7 @@
                 <span class="editor-icon"><BitIcon IconName="@(isNew ? BitIconName.Add : BitIconName.Edit)" /></span>
                 <BitText Typography="BitTypography.H6">@Localizer[isNew ? nameof(WorkbenchStrings.ShiftsAddTitle) : nameof(WorkbenchStrings.ShiftsEditTitle)]</BitText>
                 <BitSpacer />
-                <BitButton IconOnly Variant="BitVariant.Text" IconName="@BitIconName.Cancel" OnClick="Close"
+                <BitButton IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.Cancel" OnClick="Close"
                            Title="@Localizer[nameof(WorkbenchStrings.Close)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.Close)]" />
             </header>
 
@@ -28,9 +28,9 @@
                                   Placeholder="@Localizer[nameof(WorkbenchStrings.ShiftsNamePlaceholder)]" />
                 </div>
                 <div class="field full">
-                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.ShiftsRoleLabel)]" Items="roleItems" Value="role" ValueChanged="(ShiftRole value) => Update(() => role = value)" Responsive>
+                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.ShiftsRoleLabel)]" Items="roleItems" Value="@role.ToString()" ValueChanged="(string? value) => Update(() => role = Enum.Parse<ShiftRole>(value!))" Responsive>
                         <ItemTemplate Context="item">
-                            <span class="role-item"><span class="role-dot" style="--data-color:@(ShiftsPage.RoleColor(item.Value))"></span>@item.Text</span>
+                            <span class="role-item"><span class="role-dot" style="--data-color:@(ShiftsPage.RoleColor(Enum.Parse<ShiftRole>(item.Value!)))"></span>@item.Text</span>
                         </ItemTemplate>
                     </BitDropdown>
                 </div>

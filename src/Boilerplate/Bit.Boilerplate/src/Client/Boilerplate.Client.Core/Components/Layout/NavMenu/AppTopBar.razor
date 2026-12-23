@@ -117,12 +117,12 @@
                                  Href="@PageUrls.ManageMyTenants"
                                  Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
                                  NoWrap>
-                    <BitText Typography="BitTypography.Caption2">@TenantName</BitText>
+                    <BitText Typography="BitTypography.Caption1">@TenantName</BitText>
                 </BitActionButton>
             }
             @*#endif*@
             <BitActionButton Class="sheet-version" OnClick="WrapHandled(UpdateApp)">
-                <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
+                <BitText Class="app-latin-digits" Typography="BitTypography.Caption1">@TelemetryContext.AppVersion</BitText>
             </BitActionButton>
         </div>
     </Footer>

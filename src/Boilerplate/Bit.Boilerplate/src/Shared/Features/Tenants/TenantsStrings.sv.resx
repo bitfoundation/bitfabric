@@ -170,7 +170,7 @@
     <value>Ange tenanttitel</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Ange tenantens anpassade domän (t.ex. myapp.com)</value>
+    <value>t.ex. myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} måste vara ett giltigt domännamn utan schema eller sökväg (t.ex. myapp.com).</value>

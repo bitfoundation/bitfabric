@@ -454,7 +454,7 @@
     <value>آنلاین</value>
   </data>
     <data name="Recently" xml:space="preserve">
-    <value>اخیرا</value>
+    <value>اخیراً</value>
   </data>
     <data name="Update" xml:space="preserve">
     <value>بروز رسانی</value>
@@ -1261,9 +1261,6 @@
   </data>
   <data name="AuditChangesSinceOne" xml:space="preserve">
     <value>{0} تغییر از {1}</value>
-  </data>
-  <data name="AuditHistoryFailed" xml:space="preserve">
-    <value>تاریخچه بارگذاری نشد.</value>
   </data>
   <data name="AuditHistoryEmpty" xml:space="preserve">
     <value>هنوز تاریخچه‌ای نیست</value>

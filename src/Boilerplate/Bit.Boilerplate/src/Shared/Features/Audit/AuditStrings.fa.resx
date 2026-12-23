@@ -157,9 +157,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} ردیف</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>گزارش فعالیت بارگذاری نشد.</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>هنوز اتفاقی نیفتاده است</value>
   </data>

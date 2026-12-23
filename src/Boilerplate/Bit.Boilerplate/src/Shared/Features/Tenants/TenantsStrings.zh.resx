@@ -170,7 +170,7 @@
     <value>输入租户标题</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>输入租户自定义域名（例如 myapp.com）</value>
+    <value>例如 myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} 必须是不含协议或路径的有效域名（例如 myapp.com）。</value>

@@ -1,6 +1,6 @@
 @inherits WorkbenchComponentBase
 
-<BitModal @bind-IsOpen="isOpen" OnDismiss="Close" Blocking MaxWidth="34rem" Classes="@(new() { Content = "editor-modal" })">
+<BitModal @bind-IsOpen="isOpen" OnDismiss="Close" Blocking Style="--bit-Modal-max-width:34rem;--bit-Modal-offset:1rem" Classes="@(new() { Content = "editor-modal" })">
     @if (model is not null && editContext is not null)
     {
         <div class="editor">
@@ -9,7 +9,7 @@
                 <span class="editor-icon"><BitIcon IconName="@(isNew ? BitIconName.Add : BitIconName.Edit)" /></span>
                 <BitText Typography="BitTypography.H6">@Localizer[isNew ? nameof(WorkbenchStrings.BuildingsAddTitle) : nameof(WorkbenchStrings.BuildingsEditTitle)]</BitText>
                 <BitSpacer />
-                <BitButton IconOnly Variant="BitVariant.Text" ButtonType="BitButtonType.Button" IconName="@BitIconName.Cancel" OnClick="Close"
+                <BitButton IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" ButtonType="BitButtonType.Button" IconName="@BitIconName.Cancel" OnClick="Close"
                            Title="@Localizer[nameof(WorkbenchStrings.Close)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.Close)]" />
             </header>
 
@@ -23,10 +23,10 @@
                     <ValidationMessage For="() => model.City" />
                 </div>
                 <div class="field">
-                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.BuildingProvince)]" Items="provinceItems" @bind-Value="model.Province" Responsive />
+                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.BuildingProvince)]" Items="provinceItems" Value="@model.Province.ToString()" ValueChanged="(string? value) => model.Province = Enum.Parse<DutchProvince>(value!)" Responsive />
                 </div>
                 <div class="field">
-                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.BuildingType)]" Items="typeItems" @bind-Value="model.Type" Responsive />
+                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.BuildingType)]" Items="typeItems" Value="@model.Type.ToString()" ValueChanged="(string? value) => model.Type = Enum.Parse<BuildingType>(value!)" Responsive />
                 </div>
                 <div class="field">
                     <BitNumberField Label="@Localizer[nameof(WorkbenchStrings.BuildingYear)]" @bind-Value="model.Year" />

@@ -56,6 +56,8 @@
 }
 
 body {
+    // No paragraph ends in a line of one word.
+    text-wrap: pretty;
     font-family: $bit-typography-font-family;
 }
 
@@ -72,13 +74,14 @@ html, body, #app-container {
     }
 }
 
-// The phone's bottom bar slides away over this range of the page's scroll (See NavBar.razor.scss). What floats just above
+// The phone's bottom bar slides away over this range of the page's scroll, or over the whole of a shorter one's, so it's
+// never left half away at the end of a short page (See NavBar.razor.scss). What floats just above
 // it - the reconnect card and the AI chat's button - sits --app-bottom-bar-lift above its own corner, and goes down to the
 // corner with the bar rather than floating over the room it leaves; the timeline-scope lets it follow AppShell's scroller
 // from outside the shell.
 :root {
     timeline-scope: --app-scroll, --app-page-title;
-    --app-bottom-bar-range: 0 10rem;
+    --app-bottom-bar-range: 0 min(10rem, 100%);
     // Nothing scrolls behind the bars of a phone's safe areas, so what dims the page dims them too.
     --bit-AppShell-inset-background: transparent;
 }
@@ -105,6 +108,19 @@ html, body, #app-container {
 .app-field-row {
     --bit-Button-min-height: var(--bit-TextField-min-height, #{$bit-size-control-md});
 }
+
+// No wider than a message reads well, unless a design system has its own width, and a message box never at a phone's edges.
+:where(:root) {
+    --bit-SnackBar-max-width: 40rem;
+    --bit-MessageBox-max-width: min(#{$bit-size-dialog-max-width}, calc(100vw - 2rem));
+}
+//#if (module == "Sales")
+
+// The snack bar comes under the bar above the page (See AppTopBar.razor.scss), whose menus and links it would cover.
+:root:has(.top-bar) .snackbar {
+    margin-top: 3.5rem;
+}
+//#endif
 
 // A page whose list, grid or panes fill the screen marks its root app-fill-page, and each element between that root and the
 // one that scrolls app-fill: together they take exactly what the app's bars leave, whatever a design system's heights, and at
@@ -217,6 +233,11 @@ main:has(.app-fill-page) {
     }
 }
 
+// The icon shows the column at its start, which is on the right in Persian and Arabic.
+.nav-panel-toggle:dir(rtl) i {
+    scale: -1 1;
+}
+
 // Past five pages the bottom bar shows the first four and More, which holds the rest (See NavBar.razor). Global rather than
 // scoped, as More's menu leaves the bar for the end of the body while it is open; each design system draws them its own way
 // over these.
@@ -235,6 +256,14 @@ main:has(.app-fill-page) {
             display: flex;
             flex: 0 0 20%;
         }
+    }
+
+    // More stands for the page the user is on when that is one it holds.
+    &:has(.app-bottom-bar-tab:nth-child(6)):has(.app-bottom-bar-tab:nth-child(n + 5) [aria-current]) .app-more {
+        --bit-DropMenu-color: var(--bit-NavBar-selected-color, #{$bit-color-primary});
+        --bit-DropMenu-font-weight: var(--bit-NavBar-selected-font-weight, #{$bit-typography-fw-semibold});
+        // What a design system marks the selected tab with, drawn on More by its own styles
+        --app-more-mark: var(--bit-NavBar-selected-background, var(--bit-NavBar-indicator-color));
     }
 }
 
@@ -276,6 +305,7 @@ main:has(.app-fill-page) {
     }
 
     .app-more-item {
+        gap: 0.75rem;
         justify-content: flex-start;
     }
 }
@@ -299,6 +329,11 @@ main:has(.app-fill-page) {
             translate: 0.5rem 0;
         }
     }
+}
+
+// The header layers under the bottom bar and the chat's button, and so would a dialog opened from its account menu.
+:is(.app-header, .top-bar):has([aria-modal="true"]) {
+    z-index: $bit-zindex-modal;
 }
 
 h1, h2, h3, h4, h5 {
@@ -338,6 +373,44 @@ p {
     margin-top: -0.75rem;
 }
 
+// A data grid's last row: the pager's line, or the grid's own edge, closes it. A Latin name in it, such as EQS 450+, reads and is
+// cut the Latin way on a right-to-left page too.
+.app-grid-row {
+    &:last-child {
+        border-bottom: none;
+    }
+
+    > .app-latin-digits > * {
+        unicode-bidi: plaintext;
+    }
+}
+
+// What stands in for a data grid's rows: in the middle of the screen, not of the wider grid under it, and closed as they are.
+.app-grid-message {
+    position: sticky;
+    box-sizing: border-box;
+    inset-inline-start: 0;
+    width: min(100%, 100vw - 2rem);
+}
+
+[role="row"]:has(> .app-grid-message) {
+    border-bottom: none;
+}
+
+// The title over a column of numbers ends where they do: its sort arrow, and the room kept for it, come before it.
+.app-grid-end.app-grid-end.app-grid-end > * {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+}
+
+// A phone's width fits the range and the next and previous pages in one row, without the first and the last one and the choice of
+// how many rows a page has.
+.app-grid-pager :is(select, button:first-of-type, button:last-of-type) {
+    @include lt-sm {
+        display: none;
+    }
+}
+
 // The system a session signed in from, on its persona: the drawing in the coin's own text color, which reads on every coin.
 .session-os {
     width: 50%;
@@ -347,12 +420,21 @@ p {
     mask: var(--session-os) center / contain no-repeat;
 }
 
-// The button of a dialog that deletes or revokes. The dialog's Color would paint its Cancel red too.
+// The content of a tag with no surface of its own, such as an action in a list: its icon stands in line with the text over it.
+.app-bare-tag {
+    // The room keeps the last letter whole where a design system's tight letter spacing pulls it over the tag's cut edge
+    padding-inline: 0 0.125rem;
+}
+
+// The button of a dialog that deletes or revokes, and the footer of such a message box. The dialog's Color would paint its
+// Cancel red too.
 .app-danger-button {
-    --bit-Dialog-ok-button-color: #{$bit-color-error-text};
-    --bit-Dialog-ok-button-background: #{$bit-color-error};
-    --bit-Dialog-ok-button-hover-background: #{$bit-color-error-hover};
-    --bit-Dialog-ok-button-active-background: #{$bit-color-error-active};
+    @each $button in 'Dialog-ok-button', 'Button-fill' {
+        --bit-#{$button}-color: #{$bit-color-error-text};
+        --bit-#{$button}-background: #{$bit-color-error};
+        --bit-#{$button}-hover-background: #{$bit-color-error-hover};
+        --bit-#{$button}-active-background: #{$bit-color-error-active};
+    }
 }
 
 // What an account is reached through - sign-in, on its page and in its dialog, sign-up, confirm, forgot and reset password:
@@ -376,6 +458,11 @@ p {
     bottom: $bit-env-inset-bottom;
     width: $bit-env-width-available;
     height: $bit-env-height-available;
+}
+
+// The dialog keeps off the bars of a phone's safe areas; what dims the page behind it dims them too.
+.modal-overlay {
+    inset: calc(-1 * #{$bit-env-inset-top}) calc(-1 * #{$bit-env-inset-right}) calc(-1 * #{$bit-env-inset-bottom}) calc(-1 * #{$bit-env-inset-left});
 }
 
 .selectable, .selectable * {

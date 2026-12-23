@@ -35,17 +35,19 @@
     --bit-ButtonGroup-min-height: calc(#{$bit-size-control-md} - 2px);
 
     --bit-ToggleButton-icon-size: #{$bit-size-icon-md};
-    --bit-ToggleButton-outline-background: var(--bit-clr-bg-pri);
-    --bit-ToggleButton-outline-border-color: var(--bit-clr-brd-sec);
-    --bit-ToggleButton-outline-color: var(--bit-clr-fg-pri);
-    --bit-ToggleButton-outline-hover-background: var(--bit-clr-bg-pri-hover);
-    --bit-ToggleButton-outline-hover-border-color: var(--bit-clr-brd-sec-hover);
-    --bit-ToggleButton-outline-hover-color: var(--bit-clr-fg-pri);
-    --bit-ToggleButton-outline-active-background: var(--bit-clr-bg-pri-active);
-    --bit-ToggleButton-outline-active-border-color: var(--bit-clr-brd-sec-active);
-    --bit-ToggleButton-outline-active-color: var(--bit-clr-fg-pri);
-    --bit-ToggleButton-outline-disabled-background: var(--bit-clr-bg-dis);
-    --bit-ToggleButton-outline-disabled-border-color: var(--bit-clr-brd-dis);
+    @each $variant in (fill, outline) {
+        --bit-ToggleButton-#{$variant}-background: var(--bit-clr-bg-pri);
+        --bit-ToggleButton-#{$variant}-border-color: var(--bit-clr-brd-sec);
+        --bit-ToggleButton-#{$variant}-color: var(--bit-clr-fg-pri);
+        --bit-ToggleButton-#{$variant}-hover-background: var(--bit-clr-bg-pri-hover);
+        --bit-ToggleButton-#{$variant}-hover-border-color: var(--bit-clr-brd-sec-hover);
+        --bit-ToggleButton-#{$variant}-hover-color: var(--bit-clr-fg-pri);
+        --bit-ToggleButton-#{$variant}-active-background: var(--bit-clr-bg-pri-active);
+        --bit-ToggleButton-#{$variant}-active-border-color: var(--bit-clr-brd-sec-active);
+        --bit-ToggleButton-#{$variant}-active-color: var(--bit-clr-fg-pri);
+        --bit-ToggleButton-#{$variant}-disabled-background: var(--bit-clr-bg-dis);
+        --bit-ToggleButton-#{$variant}-disabled-border-color: var(--bit-clr-brd-dis);
+    }
     --bit-ToggleButton-text-color: var(--bit-clr-fg-sec);
     --bit-ToggleButton-text-hover-background: #{fluent2(colorSubtleBackgroundHover)};
     --bit-ToggleButton-text-hover-color: var(--bit-clr-fg-sec-hover);
@@ -192,6 +194,12 @@
     --bit-TagsInput-hover-border-color: var(--bit-clr-brd-sec-hover);
     --bit-TagsInput-placeholder-color: #{fluent2(colorNeutralForeground4)};
     --bit-TagsInput-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-TagsInput-tag-color: var(--bit-clr-fg-sec);
+    --bit-TagsInput-tag-background: var(--bit-clr-bg-ter);
+    --bit-TagsInput-tag-border-color: transparent;
+    --bit-TagsInput-tag-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-TagsInput-tag-hover-background: var(--bit-clr-bg-ter-hover);
+    --bit-TagsInput-tag-focus-color: var(--bit-clr-pri-focus);
 
     --bit-Label-color: var(--bit-clr-fg-pri);
 
@@ -217,6 +225,8 @@
     --bit-Toggle-thumb-size: 1.125rem;
     --bit-Slider-rail-color: #{fluent2(colorNeutralStrokeAccessible)};
     --bit-Slider-disabled-color: #{fluent2(colorNeutralForegroundDisabled)};
+    --bit-Slider-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-Stepper-error-color: #{fluent2(colorPaletteRedBorder2)};
 
     --bit-Pivot-item-color: var(--bit-clr-fg-sec);
     --bit-Pivot-item-hover-color: var(--bit-clr-fg-sec-hover);
@@ -231,7 +241,7 @@
 
     --bit-Nav-color: var(--bit-clr-fg-sec);
     --bit-Nav-icon-color: var(--bit-clr-fg-sec);
-    --bit-Nav-hover-background: #{fluent2(colorNeutralBackground4)};
+    --bit-Nav-hover-background: #{fluent2(colorSubtleBackgroundHover)};
     --bit-Nav-hover-color: var(--bit-clr-fg-sec-hover);
     --bit-Nav-hover-icon-color: var(--bit-clr-fg-sec-hover);
     --bit-Nav-pressed-color: var(--bit-clr-fg-sec-active);
@@ -242,6 +252,7 @@
     --bit-Nav-item-min-height: 2.5rem;
     --bit-Nav-item-radius: #{$bit-shape-radius-sm};
     --bit-NavPanel-toggled-width: 6.375rem;
+    --bit-NavPanel-background: var(--bit-clr-bg-sec);
 
     --bit-Card-background: var(--bit-clr-bg-pri);
     // A card has the page's own color, so its edge is what shows one without a shadow.
@@ -262,14 +273,17 @@
     --bit-Pagination-fill-button-background: var(--bit-clr-bg-ter);
     --bit-Pagination-fill-button-border-color: transparent;
     --bit-Pagination-fill-button-color: var(--bit-clr-fg-pri);
+    --bit-Pagination-selected-background: #{fluent2(colorBrandBackground)};
+    --bit-Pagination-button-hover-background: #{fluent2(colorNeutralBackground1Selected)};
+    --bit-Pagination-button-hover-color: var(--bit-clr-fg-pri);
+    --bit-Pagination-button-active-background: var(--bit-clr-bg-ter-active);
 
     --bit-SnackBar-text-background: var(--bit-clr-bg-pri);
     --bit-SnackBar-padding: 0.75rem;
     --bit-SnackBar-title-font-size: 0.875rem;
     --bit-SnackBar-title-font-weight: 600;
 
-    --bit-Tag-outline-background: var(--bit-clr-bg-ter);
-    --bit-Tag-outline-border-color: transparent;
+    --bit-Tag-outline-border-color: var(--bit-clr-brd-sec);
     --bit-Tag-outline-color: var(--bit-clr-fg-sec);
     --bit-Tag-font-weight: 400;
     --bit-Tag-min-height: 1.875rem;
@@ -338,10 +352,11 @@
     --bit-Accordion-icon-size: 1.25rem;
     --bit-Accordion-content-padding: 0.75rem;
     --bit-Accordion-disabled-background: transparent;
-    --bit-AccordionList-gap: 0px;
+    // The app fills its accordion lists (AppBitParams), so their items stand apart, as Windows' setting cards do.
+    --bit-AccordionList-gap: 0.25rem;
 
     // Fluent's dialog and drawer: a 20px semibold title, and in a message box an 8px gap and the body in regular body text.
-    --bit-Modal-border-width: 0;
+    --bit-Modal-border-width: 0px;
     --bit-Modal-header-font-size: 1.25rem;
     --bit-Panel-header-font-size: 1.25rem;
     --bit-MessageBox-gap: 0.5rem;
@@ -372,6 +387,8 @@
     --bit-PullToRefresh-refreshing-background: var(--bit-clr-bg-pri);
 
     // Each code cell is a Fluent input: its strokes and underline are drawn by .fluent2-input, so no ring.
+    // Six boxes fill the identity pages' column.
+    --bit-OtpInput-gap: 0.8rem;
     --bit-OtpInput-label-font-size: 0.875rem;
     --bit-OtpInput-border-color: var(--bit-clr-brd-sec);
     --bit-OtpInput-hover-border-color: var(--bit-clr-brd-sec-hover);
@@ -385,7 +402,8 @@
     // Fluent's color area, sliders and fields: the control stroke, shadow4 thumbs with a ring of the surface, subtle buttons.
     --bit-ColorPicker-border-color: var(--bit-clr-brd-sec);
     --bit-ColorPicker-thumb-shadow: #{$bit-box-shadow-card};
-    --bit-ColorPicker-thumb-ring-color: var(--bit-clr-bg-pri);
+    --bit-ColorPicker-thumb-ring-color: #FFFFFF;
+    --bit-ColorPicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
     --bit-ColorPicker-button-hover-background: #{fluent2(colorSubtleBackgroundHover)};
     --bit-ColorPicker-button-active-background: #{fluent2(colorSubtleBackgroundPressed)};
 
@@ -497,7 +515,8 @@
     --bit-Chart-tooltip-background: var(--bit-clr-bg-pri);
     --bit-Chart-tooltip-color: var(--bit-clr-fg-pri);
 
-    // The chat's composer is Fluent's large textarea, drawn by .fluent2-field.
+    // The person's own messages are on the brand's tint, as in Teams; the composer is Fluent's large textarea, drawn by .fluent2-field.
+    --bit-AiChatMessage-user-background: #{fluent2(colorBrandBackground2)};
     --bit-AiPromptInput-border-color: var(--bit-clr-brd-sec);
     --bit-AiPromptInput-placeholder-color: #{fluent2(colorNeutralForeground4)};
     --bit-AiPromptInput-menu-border-color: transparent;
@@ -521,13 +540,11 @@
         --bit-Button-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Button-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Button-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
-        --bit-ToggleButton-fill-background: var(--bit-clr-pri-dark);
-        --bit-ToggleButton-fill-hover-background: var(--bit-clr-pri-dark-hover);
-        --bit-ToggleButton-fill-active-background: var(--bit-clr-pri-dark-active);
-        --bit-ToggleButton-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
-        --bit-ToggleButton-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
-        --bit-ToggleButton-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Tag-fill-selected-background: var(--bit-clr-pri-dark);
+        --bit-SearchBox-search-button-background: var(--bit-clr-pri-dark);
+        --bit-SearchBox-search-button-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-SearchBox-search-button-active-background: var(--bit-clr-pri-dark-active);
+        --bit-SearchBox-search-button-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Dialog-ok-button-background: var(--bit-clr-pri-dark);
         --bit-Dialog-ok-button-hover-background: var(--bit-clr-pri-dark-hover);
         --bit-Dialog-ok-button-active-background: var(--bit-clr-pri-dark-active);
@@ -577,14 +594,13 @@
         --bit-DateRangePicker-hover-color: var(--bit-clr-pri-dark-hover);
         --bit-DateRangePicker-active-color: var(--bit-clr-pri-dark-active);
         --bit-DateRangePicker-text-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-CircularTimePicker-color: var(--bit-clr-pri-dark);
+        --bit-CircularTimePicker-text-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-FullCalendar-accent-color: var(--bit-clr-pri-dark);
         --bit-FullCalendar-accent-hover-color: var(--bit-clr-pri-dark-hover);
         --bit-FullCalendar-accent-text-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-FullCalendar-now-indicator-color: #{fluent2(colorPaletteRedForeground3)};
         --bit-Pagination-selected-color: #{fluent2(colorNeutralForegroundOnBrand)};
-        --bit-Pagination-button-hover-background: var(--bit-clr-pri-dark-hover);
-        --bit-Pagination-button-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
-        --bit-Pagination-button-active-background: var(--bit-clr-pri-dark-active);
-        --bit-Pagination-button-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
     }
 }
 
@@ -849,6 +865,11 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     }
 
     // A menu's popup is rounded all round, where bit squares the corners against its button.
+    // Lines between a table's rows only, and one around it.
+    .fluent2-grid {
+        border: 1px solid var(--bit-clr-brd-ter);
+    }
+
     .fluent2-menu-popup {
         border-radius: $bit-shape-radius-popup;
     }
@@ -856,6 +877,22 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     // A list's items: 4px from the popup's edge, 4px-rounded and regular.
     .fluent2-list {
         padding: 0.25rem;
+
+        // Its rows have a check box to show they are selected.
+        &:has([aria-multiselectable]) {
+            --bit-Dropdown-item-selected-background: transparent;
+        }
+    }
+
+    // As tall over every kind of field.
+    .fluent2-field-label {
+        min-height: 0;
+        line-height: 1.25rem;
+    }
+
+    .fluent2-list-title {
+        align-items: center;
+        padding-inline-start: 0.5625rem;
     }
 
     .fluent2-list-item {
@@ -868,7 +905,7 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     // Fluent's selected nav item: a 4x20px brand pill at its start, and semibold text.
     .fluent2-nav-selected {
         position: relative;
-        background-color: fluent2(colorNeutralBackground4);
+        background-color: fluent2(colorSubtleBackgroundSelected);
 
         &::after {
             content: "";
@@ -919,6 +956,25 @@ $fluent2-scope: '[data-design-system="fluent2"]';
 
     .fluent2-status-dismiss {
         color: var(--bit-clr-fg-sec);
+    }
+
+    .app-danger-button {
+        @each $button in 'Dialog-ok-button', 'Button-fill' {
+            --bit-#{$button}-color: #FFFFFF;
+            --bit-#{$button}-background: #{fluent2(colorStatusDangerBackground3)};
+            --bit-#{$button}-hover-background: #{fluent2(colorStatusDangerBackground3Hover)};
+            --bit-#{$button}-active-background: #{fluent2(colorStatusDangerBackground3Pressed)};
+        }
+    }
+
+    // In a group that toggles, the selected button is the filled one.
+    .fluent2-group:has(.fluent2-group-selected) {
+        --bit-ButtonGroup-fill-background: var(--bit-clr-bg-ter);
+        --bit-ButtonGroup-fill-border-color: transparent;
+        --bit-ButtonGroup-fill-color: var(--bit-clr-fg-sec);
+        --bit-ButtonGroup-fill-hover-background: var(--bit-clr-bg-ter-hover);
+        --bit-ButtonGroup-fill-hover-color: var(--bit-clr-fg-sec-hover);
+        --bit-ButtonGroup-fill-active-background: var(--bit-clr-bg-ter-active);
     }
 
     // A loader in a line of text takes the text's size, not the page spinner's.
@@ -979,25 +1035,35 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     --bit-Card-border-width: 0;
 }
 
+// The labels of a mobile tab bar are Fluent's caption 1.
+#{$fluent2-scope} .app-bottom-bar {
+    --bit-NavBar-item-padding: 0.25rem;
+    --bit-NavBar-text-size: #{$bit-typography-fs-xs};
+}
+
 // The bottom bar's More (See app.scss): a tab like the bar's, with their neutral line while hovered or pressed, and the pages
 // it holds in rows of a list, 48px with a 24px icon as Fluent's mobile lists draw them.
 #{$fluent2-scope} {
     .app-more .app-more-button {
         position: relative;
 
-        &:is(:hover, :active)::after {
+        &::after {
             content: "";
             position: absolute;
             inset-inline: 0.625rem;
             bottom: 0;
             height: 3px;
             border-radius: $bit-shape-radius-full;
-            background-color: var(--bit-clr-brd-sec-hover);
+            background-color: var(--app-more-mark, transparent);
             pointer-events: none;
         }
 
+        &:hover::after {
+            background-color: var(--app-more-mark, var(--bit-clr-brd-sec-hover));
+        }
+
         &:active::after {
-            background-color: var(--bit-clr-brd-sec-active);
+            background-color: var(--app-more-mark, var(--bit-clr-brd-sec-active));
         }
     }
 
@@ -1013,9 +1079,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         --bit-NavBar-selected-color: #{fluent2(colorBrandForeground1)};
         --bit-NavBar-selected-background: #{fluent2(colorSubtleBackgroundSelected)};
 
-        .app-more-item {
-            gap: 0.75rem;
-        }
     }
 }
 

@@ -120,13 +120,18 @@ main {
     .nav-panel {
         --bit-NavPanel-width: 300px;
 
+        // The drawer runs to the screen's edges, with its items inside the safe area.
         @include lt-md {
             --bit-NavPanel-width: min(20rem, 85vw);
+            --bit-NavPanel-padding: #{$bit-env-inset-top} 0 #{$bit-env-inset-bottom};
+            top: 0 !important;
+            bottom: 0;
         }
     }
 
     .footer-stack {
         position: relative;
+        min-height: $bit-size-control-md;
     }
 
     .app-version {

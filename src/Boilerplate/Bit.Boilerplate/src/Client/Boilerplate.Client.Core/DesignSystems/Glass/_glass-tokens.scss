@@ -94,7 +94,6 @@
         // What a hovered or pressed color moves toward, so both its label and its text gain contrast.
         --glass-shade: #000000;
         --glass-elevated: #FFFFFF;
-        --glass-sidebar: #FAFAFA;
         --glass-segment-selected: #FFFFFF;
         // A field on its own, as macOS 27 draws it, its line opaque so it shows on a white card too.
         --glass-field: #FFFFFF;
@@ -120,7 +119,6 @@
         --glass-pressed: rgb(255 255 255 / 0.1);
         --glass-shade: #FFFFFF;
         --glass-elevated: #2C2C2E;
-        --glass-sidebar: #1C1C1E;
         // Apple's Gray 3, a step darker than the kit's #636366, so a colored label on it reads 4.5:1 too.
         --glass-segment-selected: #48484A;
         --glass-field: rgb(255 255 255 / 0.05);
@@ -184,6 +182,8 @@
     // In dark the tint is light, so what sits on it is black; a prominent button keeps its white label on --glass-tint-fill.
     @include glass-bit-color-family(pri, glass(tint), glass(on-tint), glass(tint));
     @include glass-bit-color-family(sec, glass(fill-3), glass(tint), glass(label-2));
+    --bit-clr-sec-hover: #{glass(fill-2)} !important;
+    --bit-clr-sec-active: #{glass(fill)} !important;
     @include glass-bit-color-family(ter, glass(indigo-fill), glass(on-indigo), glass(indigo-text), #000000);
     @include glass-bit-color-family(err, glass(red-fill), glass(on-red), glass(red-text), #000000);
     @include glass-bit-color-family(suc, glass(green-fill), glass(on-green), glass(green-text));
@@ -213,13 +213,13 @@
     --bit-clr-tooltip-fg: #{glass(label)} !important;
 }
 
-// The system colors a white label sits on, in light and in dark; the others carry a black one, too light for white.
+// In light every fill carries a white label, these as dark as their text; in dark these carry a white one and the others, too
+// light for it, a black one.
 $glass-white-labels: ("red", "green", "indigo", "gray"), ("red", "indigo", "gray");
 
 // Each system color's text on a surface: its increased-contrast variant, moved until it reads 4.5:1 on every surface. Its
 // fill under a label, which bit also sets text and icons in: in light the increased-contrast variant, which stands 3:1
-// from the page, under black, and moved like the text under white; in dark the plain color, under white only as dark as the
-// label needs.
+// from the page, or the darker text; in dark the plain color, under white only as dark as the label needs.
 @mixin glass-status-text($theme) {
     @each $name, $values in $glass-system-colors {
         $text: glass-text(list.nth($values, $theme + 2), $theme);
@@ -234,7 +234,8 @@ $glass-white-labels: ("red", "green", "indigo", "gray"), ("red", "indigo", "gray
             }
         }
         @else if $theme == 1 {
-            $fill: list.nth($values, 3);
+            $fill: glass-text(list.nth($values, 3), 1, #FFFFFF);
+            $on: #FFFFFF;
         }
         --glass-#{$name}-fill: #{$fill};
         --glass-on-#{$name}: #{$on};

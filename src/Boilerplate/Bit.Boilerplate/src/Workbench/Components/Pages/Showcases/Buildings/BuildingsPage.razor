@@ -2,19 +2,25 @@
 @inherits WorkbenchComponentBase
 
 <BitMediaQuery ScreenQuery="BitScreenQuery.LtMd" OnChange="OnNarrowChanged" />
+<BitMediaQuery ScreenQuery="BitScreenQuery.LtSm" OnChange="isMatched => isPhone = isMatched" />
 
-<div class="buildings">
+<div class="buildings app-fill-page">
     <div class="buildings-header">
         <div class="titles">
             <BitText Typography="BitTypography.H5" Element="@PageHeadingElement" Class="title">@Localizer[nameof(WorkbenchStrings.BuildingsHeading)]</BitText>
-            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.BuildingsSubtitle), FilteredBuildings.Count(), FilteredBuildings.Select(b => b.Province).Distinct().Count()]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Style="min-height:1lh">
+                @if (status is BuildingsStatus.Ready or BuildingsStatus.Empty)
+                {
+                    @Localizer[nameof(WorkbenchStrings.BuildingsSubtitle), FilteredBuildings.Count(), FilteredBuildings.Select(b => b.Province).Distinct().Count()]
+                }
+            </BitText>
         </div>
-        <div class="actions">
+        <div class="actions app-field-row">
             <BitSearchBox Value="@SearchText" ValueChanged="Search" Immediate DebounceTime="250" Class="search"
                           Placeholder="@Localizer[nameof(WorkbenchStrings.BuildingsSearch)]"
                           AriaLabel="@Localizer[nameof(WorkbenchStrings.BuildingsSearch)]" />
             <AuthorizeView Policy="@WorkbenchPolicies.ManageBuildings">
-                <BitButton IconName="@BitIconName.Add" OnClick="OpenAdd" Disabled="status is not (BuildingsStatus.Ready or BuildingsStatus.Empty)">
+                <BitButton IconName="@BitIconName.Add" IconOnly="isPhone" AriaLabel="@Localizer[nameof(WorkbenchStrings.BuildingsAdd)]" OnClick="OpenAdd" Disabled="status is not (BuildingsStatus.Ready or BuildingsStatus.Empty)">
                     @Localizer[nameof(WorkbenchStrings.BuildingsAdd)]
                 </BitButton>
             </AuthorizeView>
@@ -24,10 +30,12 @@
     @* Phones show one pane at a time; these buttons pick which. *@
     @if (isNarrow)
     {
-        <div class="view-switch" role="group" aria-label="@Localizer[nameof(WorkbenchStrings.BuildingsViewSwitch)]">
-            <BitButton Size="BitSize.Small" Variant="@(store.IsMapShown ? BitVariant.Outline : BitVariant.Fill)" IconName="@BitIconName.BulletedList" OnClick="() => store.ShowMap(false)" aria-pressed="@(store.IsMapShown ? "false" : "true")">@Localizer[nameof(WorkbenchStrings.BuildingsListView)]</BitButton>
-            <BitButton Size="BitSize.Small" Variant="@(store.IsMapShown ? BitVariant.Fill : BitVariant.Outline)" IconName="@BitIconName.MapPin" OnClick="() => store.ShowMap(true)" aria-pressed="@(store.IsMapShown ? "true" : "false")">@Localizer[nameof(WorkbenchStrings.BuildingsMapView)]</BitButton>
-        </div>
+        <BitButtonGroup TItem="BitButtonGroupOption" Toggle FixedToggle FullWidth Variant="BitVariant.Outline" Styles="@(new() { Button = "flex:1 1 0" })"
+                        AriaLabel="@Localizer[nameof(WorkbenchStrings.BuildingsViewSwitch)]"
+                        ToggleKey="@(store.IsMapShown ? "map" : "list")" ToggleKeyChanged="@((string? key) => store.ShowMap(key is "map"))">
+            <BitButtonGroupOption Key="list" IconName="@BitIconName.BulletedList" Text="@Localizer[nameof(WorkbenchStrings.BuildingsListView)]" />
+            <BitButtonGroupOption Key="map" IconName="@BitIconName.MapPin" Text="@Localizer[nameof(WorkbenchStrings.BuildingsMapView)]" />
+        </BitButtonGroup>
     }
 
     <div class="split @(isNarrow ? (store.IsMapShown ? "narrow show-map" : "narrow show-list") : null)">
@@ -44,7 +52,7 @@
                     break;
                 case BuildingsStatus.Failed:
                     <div class="state center" role="alert">
-                        <span class="state-icon warning"><BitIcon IconName="@BitIconName.Warning" /></span>
+                        <span class="state-icon warning"><BitIcon IconName="@BitIconName.Warning" Color="BitColor.Warning" /></span>
                         <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(WorkbenchStrings.BuildingsFailedTitle)]</BitText>
                         <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.BuildingsFailedDescription)]</BitText>
                         <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.Refresh" OnClick="Reload">@Localizer[nameof(WorkbenchStrings.ShowcaseRetry)]</BitButton>
@@ -52,7 +60,7 @@
                     break;
                 case BuildingsStatus.Empty:
                     <div class="state center">
-                        <span class="state-icon"><BitIcon IconName="@BitIconName.MapPin" /></span>
+                        <span class="state-icon"><BitIcon IconName="@BitIconName.MapPin" Color="BitColor.SecondaryForeground" /></span>
                         <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(WorkbenchStrings.BuildingsEmptyTitle)]</BitText>
                         <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.BuildingsEmptyDescription)]</BitText>
                     </div>
@@ -122,8 +130,8 @@
                         <BitDataGridColumn TItem="Building" Property="b => b.Type" Title="@Localizer[nameof(WorkbenchStrings.BuildingType)]" Width="130px" Visible="isNarrow is false">
                             <Template Context="building">@Localizer[$"BuildingType{building.Type}"]</Template>
                         </BitDataGridColumn>
-                        <BitDataGridColumn TItem="Building" Property="b => b.Year" Title="@Localizer[nameof(WorkbenchStrings.BuildingYear)]" Align="BitTextAlign.End" Width="80px" Visible="isNarrow is false" />
-                        <BitDataGridColumn TItem="Building" Title="@AppLocalizer[nameof(AppStrings.Action)]" Width="92px" Sortable="false" Searchable="false" Exportable="false" Visible="canManage">
+                        <BitDataGridColumn TItem="Building" Property="b => b.Year" Title="@Localizer[nameof(WorkbenchStrings.BuildingYear)]" Align="BitTextAlign.End" HeaderClass="app-grid-end" Width="80px" Visible="isNarrow is false" />
+                        <BitDataGridColumn TItem="Building" Title="@AppLocalizer[nameof(AppStrings.Action)]" Align="BitTextAlign.Center" Width="92px" Sortable="false" Searchable="false" Exportable="false" Visible="canManage">
                             <Template Context="building">
                                 <span class="row-actions">
                                     <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.Edit"

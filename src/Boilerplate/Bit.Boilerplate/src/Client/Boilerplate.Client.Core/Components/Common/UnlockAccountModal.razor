@@ -3,7 +3,8 @@
 <section>
     <BitStack Gap="0">
         <BitStack Horizontal Gap="0.75rem" AutoHeight VerticalAlign="BitAlignment.Center" Class="header-stack">
-            <BitPersona Size="BitPersonaSize.Size40"
+            <BitPersona Class="account"
+                        Size="BitPersonaSize.Size40"
                         ImageUrl="@UserSession.GetProfileImageUrl(AbsoluteServerAddress)"
                         PrimaryText="@UserSession.DisplayName"
                         SecondaryText="@(UserSession.Email ?? UserSession.PhoneNumber)"
@@ -13,7 +14,7 @@
 
             <BitButton IconOnly
                        Variant="BitVariant.Text"
-                       Color="BitColor.Tertiary"
+                       Color="BitColor.SecondaryForeground"
                        IconName="@BitIconName.ChromeClose"
                        OnClick="() => OnResult?.Invoke(false)"
                        Title="@Localizer[nameof(AppStrings.Cancel)]"
@@ -44,7 +45,6 @@
 
             <BitStack Horizontal Wrap Gap="0.5rem" AutoHeight VerticalAlign="BitAlignment.Center" Class="actions-stack">
                 <BitButton Variant="@(isForgotten ? BitVariant.Fill : BitVariant.Text)"
-                           Color="@(isForgotten ? BitColor.Primary : BitColor.Tertiary)"
                            Disabled="isUnlocking"
                            ButtonType="BitButtonType.Button"
                            OnClick="() => OnSignInAgain?.Invoke()">

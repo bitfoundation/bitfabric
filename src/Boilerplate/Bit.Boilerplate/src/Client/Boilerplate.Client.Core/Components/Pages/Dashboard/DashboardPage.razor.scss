@@ -17,6 +17,12 @@ section {
     flex: 1 1 auto;
 }
 
+::deep .data-source-icon {
+    display: flex;
+    align-items: center;
+    height: calc(#{$bit-typography-body2-font-size} * #{$bit-typography-body2-line-height});
+}
+
 ::deep .widgets {
     gap: 1.5rem;
     width: 100%;
@@ -39,8 +45,11 @@ section {
     &.editing {
         > * {
             cursor: grab;
-            border-radius: 0.5rem;
-            outline: 1px dashed currentColor;
+            display: grid;
+            outline-offset: 0.5rem;
+            border-radius: $bit-shape-radius-surface;
+            outline: 1px dashed $bit-color-foreground-tertiary;
+            grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
         }
 
         .hidden-widget {

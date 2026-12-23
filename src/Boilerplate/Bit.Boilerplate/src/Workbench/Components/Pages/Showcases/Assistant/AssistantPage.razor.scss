@@ -3,24 +3,7 @@
 
 .assistant {
     gap: 1rem;
-    display: flex;
-    min-height: 26rem;
-    --chrome-height: 6.25rem;
-    // Fills the height the app's chrome leaves, so the messages scroll instead of the page.
-    height: calc(#{$bit-env-height-available} - var(--chrome-height) - var(--app-chat-button-room, 0rem));
-
-    @include lt-md {
-        --chrome-height: 10rem;
-    }
-}
-
-// Glass has a large title above the page, and its tab bar floats higher.
-:root[data-design-system="glass"] .assistant {
-    --chrome-height: 8.5rem;
-
-    @include lt-md {
-        --chrome-height: 14.25rem;
-    }
+    flex-direction: row;
 }
 
 .assistant.bare {

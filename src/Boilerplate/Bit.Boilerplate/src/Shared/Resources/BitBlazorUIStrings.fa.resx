@@ -538,6 +538,12 @@
   <data name="FileUploadUploadAllText" xml:space="preserve">
     <value>بارگذاری همه</value>
   </data>
+  <data name="NavPanelNoResultsText" xml:space="preserve">
+    <value>نتیجه‌ای پیدا نشد</value>
+  </data>
+  <data name="NavPanelSearchAnnouncement" xml:space="preserve">
+    <value>تعداد نتیجه‌ها: {0}</value>
+  </data>
   <data name="LinkNewTabHint" xml:space="preserve">
     <value>(در زبانهٔ جدید باز می‌شود)</value>
   </data>

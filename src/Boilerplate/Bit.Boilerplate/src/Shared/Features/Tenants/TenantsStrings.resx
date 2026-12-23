@@ -170,7 +170,7 @@
     <value>Enter tenant title</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Enter tenant custom domain (e.g. myapp.com)</value>
+    <value>e.g. myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} must be a valid domain name with no scheme or path (e.g. myapp.com).</value>

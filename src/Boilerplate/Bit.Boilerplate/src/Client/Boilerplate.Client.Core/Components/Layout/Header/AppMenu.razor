@@ -6,6 +6,7 @@
 <section class="app-menu">
     <BitDropMenu Transparent @bind-IsOpen="isOpen" Responsive LazyRender
                  Width="20rem"
+                 Alignment="BitPlacement.End"
                  MaxWidth="calc(100vw - 1rem)"
                  OnDismiss="OnDropMenuDismiss"
                  OnOpen="WrapHandled(OnDropMenuOpen)"
@@ -127,7 +128,9 @@
                                                NoBorder
                                                Background="BitColorKind.Transparent"
                                                Class="time-zone-picker"
-                                               Styles="@(new() { Field = "min-height:var(--bit-TimeZonePicker-min-height)" })"
+                                               Classes="@(new() { Caret = "time-zone-caret" })"
+                                               Label="@Localizer[nameof(AppStrings.TimeZone)]"
+                                               Styles="@(new() { Field = "min-height:var(--bit-TimeZonePicker-min-height);box-shadow:none", Label = "display:none" })"
                                                Value="@TimeZoneService.CurrentTimeZone.Id"
                                                ValueChanged="WrapHandled((string? timeZoneId) => OnTimeZoneChanged(timeZoneId))"
                                                Title="@Localizer[nameof(AppStrings.TimeZone)]"
@@ -189,7 +192,6 @@
 
                             <BitActionButton FullWidth
                                              Class="sign-out"
-                                             Color="BitColor.Error"
                                              IconName="@BitIconName.SignOut"
                                              OnClick="() => { isSignOutConfirmRendered = isSignOutConfirmOpen = true; CloseMenu(); }">
                                 @Localizer[nameof(AppStrings.SignOut)]
@@ -199,7 +201,7 @@
                         @*#if (module == "Sales")*@
                         @* Without the nav panel, whose footer shows it in the other modules *@
                         <BitActionButton Class="menu-version" OnClick="WrapHandled(UpdateApp)">
-                            <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
+                            <BitText Class="app-latin-digits" Typography="BitTypography.Caption1">@TelemetryContext.AppVersion</BitText>
                         </BitActionButton>
                         @*#endif*@
                     </BitStack>
@@ -215,12 +217,12 @@
 
                         <BitSeparator />
 
-                        <BitChoiceGroup Items="cultures" NoCircle FullWidth StretchItemLabel
+                        <BitChoiceGroup Items="cultures" NoCircle FullWidth StretchItemLabel Class="app-menu-choices"
                                         AriaLabel="@Localizer[nameof(AppStrings.SelectLanguage)]"
                                         DefaultValue="@CultureInfo.CurrentUICulture.Name"
                                         OnChange="WrapHandled((string? c) => OnCultureChanged(c))">
                             <ItemTemplate Context="item">
-                                <BitStack Horizontal VerticalAlign="BitAlignment.Center">
+                                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                     <BitFlag Iso2="@CultureInfoManager.FindRegionIso2(item.Value)" />
                                     <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
                                         @item.Text
@@ -245,14 +247,13 @@
                         {
                             <BitSeparator />
 
-                            <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel
+                            <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel Class="app-menu-choices"
                                             AriaLabel="@Localizer[nameof(AppStrings.SwitchTenant)]"
                                             DefaultValue="@currentTenantId"
                                             OnChange="WrapHandled((string? t) => OnTenantChanged(t))">
                                 <ItemTemplate Context="item">
-                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center">
-                                        <BitIcon Size="BitSize.Small"
-                                                 IconName="@(IsPendingInvitation(item.Value) ? BitIconName.Mail : BitIconName.Org)"
+                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                        <BitIcon IconName="@(IsPendingInvitation(item.Value) ? BitIconName.Mail : BitIconName.Org)"
                                                  Color="@(IsPendingInvitation(item.Value) ? BitColor.Warning : BitColor.Info)" />
                                         <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
                                             @item.Text

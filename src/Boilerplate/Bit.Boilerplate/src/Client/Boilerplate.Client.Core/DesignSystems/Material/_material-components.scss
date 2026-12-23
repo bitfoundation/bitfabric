@@ -11,6 +11,7 @@
     --bit-Button-outline-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
     --bit-Button-outline-active-color: #{md(on-surface-variant)};
     --bit-Button-outline-disabled-border-color: #{md-on-surface(12%)};
+    --bit-Button-fill-disabled-border-color: transparent;
     --bit-Button-text-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
     --bit-Button-text-hover-color: #{md(primary)};
     --bit-Button-text-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
@@ -68,6 +69,8 @@
     --bit-ButtonGroup-outline-hover-color: #{md(on-surface-variant)};
     --bit-ButtonGroup-outline-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
     --bit-ButtonGroup-outline-disabled-border-color: #{md-on-surface(12%)};
+    --bit-ButtonGroup-selected-background: #{md(primary)};
+    --bit-ButtonGroup-selected-hover-background: #{md-layer(md(on-primary), md(primary), 8%)};
     // The group's own border is outside its buttons.
     --bit-ButtonGroup-min-height: calc(#{$bit-size-control-md} - 2px);
 
@@ -342,6 +345,7 @@
     --bit-TagsInput-tag-background: transparent;
     --bit-TagsInput-tag-border-color: #{md(outline-variant)};
     --bit-TagsInput-tag-color: #{md(on-surface-variant)};
+    --bit-TagsInput-tag-focus-color: var(--bit-clr-pri-focus);
     --bit-TagsInput-tag-radius: #{$bit-shape-radius-sm};
     --bit-TagsInput-tag-min-height: 2rem;
     --bit-TagsInput-tag-font-size: 0.875rem;
@@ -596,11 +600,17 @@
     --bit-Progress-track-color: #{md(secondary-container)};
     --bit-Progress-bar-color: #{md(primary)};
     --bit-Progress-radius: #{$bit-shape-radius-full};
+    --bit-Progress-description-font-size: 0.75rem;
 
     // Only the current page is filled: the library fills every page of a Fill pagination in the brand.
     --bit-Pagination-fill-button-background: #{md(surface-container-high)};
     --bit-Pagination-fill-button-border-color: transparent;
     --bit-Pagination-fill-button-color: #{md(on-surface)};
+    --bit-Pagination-selected-background: #{md(primary)};
+    --bit-Pagination-selected-color: #{md(on-primary)};
+    --bit-Pagination-button-hover-background: #{md-layer(md(on-surface), md(surface-container-high), 8%)};
+    --bit-Pagination-button-hover-color: #{md(on-surface)};
+    --bit-Pagination-button-active-background: #{md-layer(md(on-surface), md(surface-container-high), 10%)};
 
     // The snackbar and the plain tooltip sit on the inverse surface.
     --bit-SnackBar-background: #{md(inverse-surface)};
@@ -625,6 +635,7 @@
     --bit-Tooltip-radius: 0.25rem;
     --bit-Tooltip-padding: 0.25rem 0.5rem;
     --bit-Tooltip-font-size: 0.75rem;
+    --bit-Tooltip-font-weight: 400;
     --bit-Tooltip-line-height: 1rem;
 
     // Dialogs on surface-container-high with a 32% scrim, their title in headline-small and their actions text buttons.
@@ -647,7 +658,7 @@
     --bit-Dialog-cancel-button-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
     --bit-Dialog-cancel-button-active-color: #{md(primary)};
     --bit-Modal-background: #{md(surface-container-high)};
-    --bit-Modal-border-width: 0;
+    --bit-Modal-border-width: 0px;
     --bit-Modal-header-font-size: 1.5rem;
     --bit-Modal-header-font-weight: 400;
 
@@ -678,6 +689,8 @@
     --bit-Accordion-hover-border-color: #{md(outline-variant)};
     --bit-Accordion-expanded-border-color: #{md(outline-variant)};
     --bit-Accordion-radius: #{$bit-shape-radius-md};
+    --bit-Accordion-header-padding: 0.75rem 1rem;
+    --bit-Accordion-content-padding: 1rem;
     --bit-Accordion-shadow: none;
     --bit-Accordion-hover-shadow: none;
     --bit-Accordion-expanded-shadow: none;
@@ -835,8 +848,8 @@
     --bit-ColorPicker-saturation-radius: #{$bit-shape-radius-md};
     --bit-ColorPicker-border-color: #{md(outline-variant)};
     --bit-ColorPicker-track-radius: #{$bit-shape-radius-full};
-    --bit-ColorPicker-thumb-color: #{md(surface)};
-    --bit-ColorPicker-thumb-ring-color: #{md(surface)};
+    --bit-ColorPicker-thumb-color: #FFFFFF;
+    --bit-ColorPicker-thumb-ring-color: #FFFFFF;
     --bit-ColorPicker-thumb-shadow: var(--md-sys-elevation-level1);
     --bit-ColorPicker-preview-radius: #{$bit-shape-radius-md};
     --bit-ColorPicker-field-background: transparent;
@@ -983,6 +996,8 @@
     --bit-RichTextEditor-mention-color: #{md(on-secondary-container)};
 
     // No Material counterpart: the composer is an outlined field, its suggestions suggestion chips and its actions icon buttons.
+    --bit-AiChatMessage-user-background: #{md(secondary-container)};
+    --bit-AiChatMessage-user-color: #{md(on-secondary-container)};
     --bit-AiPromptInput-background: transparent;
     --bit-AiPromptInput-border-color: #{md(outline)};
     --bit-AiPromptInput-radius: #{$bit-shape-radius-xs};
@@ -1355,6 +1370,11 @@ $material-button-corner: 1.75rem;
         }
     }
 
+    // Its focus ring follows the pill in an underlined box too, whose own is a line under it.
+    .m3-search.m3-search:focus-within:not(:has([aria-invalid="true"])) {
+        box-shadow: inset 0 0 0 2px var(--bit-SearchBox-focus-color);
+    }
+
     // The search icon's 56dp box ends 16dp after it, where the text starts.
     .m3-search-input {
         padding-inline: 0 1rem;
@@ -1369,18 +1389,48 @@ $material-button-corner: 1.75rem;
         --bit-Persona-surface-color: var(--m3-surface);
     }
 
+    // A selected row is filled with the coins' own color.
+    [aria-selected="true"] {
+        --bit-Persona-coin-background: #{md(primary)};
+        --bit-Persona-coin-color: #{md(on-primary)};
+    }
+
     .m3-surface-low {
         --m3-surface: #{md(surface-container-low)};
     }
 
     .m3-surface-high {
         --m3-surface: #{md(surface-container-high)};
+        --bit-SearchBox-background: #{md(surface-container-highest)};
+        --bit-SearchBox-clear-button-hover-background: #{md-layer(md(on-surface-variant), md(surface-container-highest), 8%)};
+        --bit-SearchBox-clear-button-active-background: #{md-layer(md(on-surface-variant), md(surface-container-highest), 10%)};
+    }
+
+    .m3-dialog-header {
+        padding-block: 1.5rem 0.5rem;
+    }
+
+    .m3-dialog-title {
+        line-height: 2rem;
+    }
+
+    // Half of the 16dp under the title: the body scrolls, which would cut a field's label raised over its outline.
+    .m3-dialog-body {
+        padding-top: 0.5rem;
+    }
+
+    .m3-dialog-actions > * {
+        padding-inline: 0.75rem;
     }
 
     // The template's accordion lists lie on surface-container-low, so a card inside one takes the next container.
     .m3-accordion-list {
         --m3-surface: #{md(surface-container-low)};
         --bit-Card-background: #{md(surface-container-high)};
+        --bit-Accordion-color: #{md(on-surface)};
+        --bit-Accordion-border-color: transparent;
+        --bit-Accordion-hover-border-color: transparent;
+        --bit-Accordion-expanded-border-color: transparent;
 
         .m3-surface-low {
             --m3-surface: #{md(surface-container-high)};
@@ -1394,6 +1444,15 @@ $material-button-corner: 1.75rem;
 
     .m3-nav-item {
         border-radius: #{$bit-shape-radius-full};
+    }
+
+    // The panel's own buttons are standard icon buttons, on-surface-variant.
+    .m3-nav-button {
+        --bit-Button-text-color: #{md(on-surface-variant)};
+        --bit-Button-text-hover-color: #{md(on-surface-variant)};
+        --bit-Button-text-active-color: #{md(on-surface-variant)};
+        --bit-Button-text-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+        --bit-Button-text-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
     }
 
     .m3-navbar-selected .m3-navbar-text {
@@ -1477,16 +1536,28 @@ $material-button-corner: 1.75rem;
 
     // M3's dialogs have text buttons, the one that deletes too.
     .app-danger-button {
-        --bit-Dialog-ok-button-background: transparent;
-        --bit-Dialog-ok-button-color: #{md(error)};
-        --bit-Dialog-ok-button-hover-background: color-mix(in srgb, #{md(error)} 8%, transparent);
-        --bit-Dialog-ok-button-hover-color: #{md(error)};
-        --bit-Dialog-ok-button-active-background: color-mix(in srgb, #{md(error)} 10%, transparent);
-        --bit-Dialog-ok-button-active-color: #{md(error)};
+        @each $button in 'Dialog-ok-button', 'Button-fill' {
+            --bit-#{$button}-background: transparent;
+            --bit-#{$button}-color: #{md(error)};
+            --bit-#{$button}-hover-background: color-mix(in srgb, #{md(error)} 8%, transparent);
+            --bit-#{$button}-hover-color: #{md(error)};
+            --bit-#{$button}-active-background: color-mix(in srgb, #{md(error)} 10%, transparent);
+            --bit-#{$button}-active-color: #{md(error)};
+        }
     }
 
     .m3-message {
         color: inherit;
+    }
+
+    // In a group that toggles, the selected button is the filled one.
+    .m3-group:has(.m3-group-selected) {
+        --bit-ButtonGroup-fill-background: #{md(surface-container-high)};
+        --bit-ButtonGroup-fill-border-color: transparent;
+        --bit-ButtonGroup-fill-color: #{md(on-surface-variant)};
+        --bit-ButtonGroup-fill-hover-background: #{md-layer(md(on-surface-variant), md(surface-container-high), 8%)};
+        --bit-ButtonGroup-fill-hover-color: #{md(on-surface-variant)};
+        --bit-ButtonGroup-fill-active-background: #{md-layer(md(on-surface-variant), md(surface-container-high), 10%)};
     }
 
     // A snack bar is the inverse surface whatever the item's Color: its title and icon say what kind it is.
@@ -1498,6 +1569,22 @@ $material-button-corner: 1.75rem;
 
     .m3-menu {
         padding: 0.25rem;
+
+        // Its rows have a check box to show they are selected.
+        &:has([aria-multiselectable]) {
+            --bit-Dropdown-item-selected-background: transparent;
+            --bit-Dropdown-item-selected-color: #{md(on-surface)};
+        }
+    }
+
+    // Its title and search text start where its items' text does.
+    .m3-menu-inset {
+        padding-inline: 0.5rem;
+    }
+
+    .m3-menu-title {
+        align-items: center;
+        padding-inline-start: 1.0625rem;
     }
 
     .m3-menu-popup {
@@ -1515,6 +1602,7 @@ $material-button-corner: 1.75rem;
         --bit-DataGrid-footer-background: var(--bit-DataGrid-background);
         --bit-DataGrid-stripe-background: var(--bit-DataGrid-background);
         --bit-DataGrid-hover-background: #{md-layer(md(on-surface), var(--bit-DataGrid-background), 8%)};
+        border: 1px solid #{md(outline-variant)};
     }
 
     // Its toolbar and pager start where its cells' text does.
@@ -1565,7 +1653,7 @@ $material-button-corner: 1.75rem;
         font-weight: 400;
 
         // Expressive sets a selected item in the emphasized body-large.
-        &:is([aria-selected="true"], [aria-checked="true"]) {
+        &:is([aria-selected="true"], [aria-checked="true"]):not([aria-multiselectable] *) {
             border-radius: #{$bit-shape-radius-md};
             font-weight: 500;
         }
@@ -1596,9 +1684,15 @@ $material-button-corner: 1.75rem;
         --bit-Button-padding: 0.5rem 0.75rem;
     }
 
-    // As tall as a field, a button is M3's medium one, with its wider padding.
+    // As tall as a field, a button is M3's medium one, with its padding and label, in its square shape: a short label's pill
+    // would be nearly a circle.
     .app-field-row {
         --bit-Button-padding: 0.5rem 1.5rem;
+        --bit-Button-font-size: 1rem;
+
+        .m3-button:not(:active) {
+            --bit-Button-radius: 1rem;
+        }
     }
 
     // An editor is an outlined field, its label following the field's.
@@ -1707,6 +1801,24 @@ $material-button-corner: 1.75rem;
     padding: 0.25rem 1rem;
 }
 
+// Its caret ends where the chevrons of the menu's other rows do, 16dp from the edge as in every button with an icon.
+#{$material-scope} .time-zone-row {
+    padding-inline-end: 0.5rem;
+}
+
+// The bottom bar is a navigation bar: as tall as its destinations, on surface-container down to the screen's edge.
+:root#{$material-scope} .app-bottom-bar {
+    height: auto;
+    border-top: none;
+    background-color: #{md(surface-container)};
+}
+
+@include lt-md {
+    :root#{$material-scope}:has(.app-bottom-bar) {
+        --app-bottom-bar-lift: 3.625rem;
+    }
+}
+
 // The bottom bar's More (See app.scss): a destination of the navigation bar, its state layer on the 56×32 pill around its
 // icon, and the pages it holds as the navigation drawer's rows: 56dp, a full pill and label-large, the current one on
 // secondary-container.
@@ -1720,15 +1832,16 @@ $material-button-corner: 1.75rem;
         box-sizing: content-box;
         padding: 0.25rem 1rem;
         border-radius: #{$bit-shape-radius-full};
+        background-color: var(--app-more-mark, transparent);
         transition: background-color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
     }
 
     .app-more-button:hover .app-more-icon {
-        background-color: #{md-on-surface(8%)};
+        background-color: var(--app-more-mark, #{md-on-surface(8%)});
     }
 
     .app-more-button:is(:active, [aria-expanded="true"]) .app-more-icon {
-        background-color: #{md-on-surface(10%)};
+        background-color: var(--app-more-mark, #{md-on-surface(10%)});
     }
 
     .app-more-sheet .app-more-list {
@@ -1739,7 +1852,6 @@ $material-button-corner: 1.75rem;
         --bit-NavBar-icon-size: 1.5rem;
 
         .app-more-item {
-            gap: 0.75rem;
             font-weight: 500;
         }
     }

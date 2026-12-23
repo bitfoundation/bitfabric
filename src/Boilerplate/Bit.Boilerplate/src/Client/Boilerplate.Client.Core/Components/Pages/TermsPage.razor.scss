@@ -1,6 +1,8 @@
 article {
     /* A legal notice is read in long paragraphs, not scanned, so it gets more air than the rest of the app. The
        rhythm lives here rather than in <br /> tags, which cannot be adjusted and double up around headings. */
+    // A line the eye can follow back on a wide screen.
+    max-width: 48rem;
 
     ul {
         margin: 0.25rem 0 1rem;

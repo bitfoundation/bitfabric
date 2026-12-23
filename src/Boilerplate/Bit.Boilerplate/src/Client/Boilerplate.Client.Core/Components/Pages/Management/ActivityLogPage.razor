@@ -41,8 +41,7 @@
             <BitTag Text="@Localizer[nameof(AppStrings.AuditOnlyItem), ItemTitle ?? ItemId]" IconName="@AuditText.KindIcon(ItemTypeFilter ?? AuditItemType.Account)"
                     Variant="BitVariant.Outline" Size="BitSize.Small" OnDismiss="WrapHandled(ClearItem)" />
         }
-        <BitSpacer />
-        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="count app-latin-digits" aria-live="polite">
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="count" aria-live="polite">
             @if (status is AuditListStatus.Ready)
             {
                 @Localizer[totalCount == 1 ? nameof(AppStrings.AuditRowsCountOne) : nameof(AppStrings.AuditRowsCount), totalCount]
@@ -52,9 +51,7 @@
 
     @if (status is AuditListStatus.Failed)
     {
-        <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditLogFailed)]" Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
-            <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(Refresh)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
-        </BitEmptyState>
+        <LoadFailedMessage OnRetry="WrapHandled(Refresh)" />
     }
     else if (status is AuditListStatus.Empty)
     {
@@ -76,7 +73,7 @@
             <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.At)" Title="@Localizer[nameof(AppStrings.AuditWhen)]" Width="110px" Sortable="false"
                                ExportValue="@(e => Text.Local(e.At).DateTime)" Format="yyyy-MM-dd HH:mm">
                 <Template Context="entry">
-                    <div class="when app-latin-digits">
+                    <div class="when">
                         <span>@Text.Time(entry.At)</span>
                         <small>@Text.Day(entry.At, brief: true)</small>
                     </div>
@@ -88,7 +85,7 @@
                     @if (entry.UserId is null)
                     {
                         <span class="who-other">
-                            <BitIcon IconName="@(AuditText.IsBySystem(entry) ? BitIconName.Robot : BitIconName.UserWarning)" />
+                            <BitIcon IconName="@(AuditText.IsBySystem(entry) ? BitIconName.Robot : BitIconName.UserWarning)" Class="who-icon" />
                             @Text.WhoName(entry)
                         </span>
                     }
@@ -102,10 +99,10 @@
                                ExportValue="@(e => Text.ActionLabel(e))">
                 <Template Context="entry">
                     <BitTag Text="@Text.ActionLabel(entry)" IconName="@AuditText.ActionIcon(entry.Action)" Color="AuditText.ActionColor(entry.Action)"
-                            Variant="BitVariant.Text" Size="BitSize.Small" />
+                            Variant="BitVariant.Text" Size="BitSize.Small" Classes="@(new() { Content = "app-bare-tag" })" />
                 </Template>
             </BitDataGridColumn>
-            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.ItemTitle)" Title="@Localizer[nameof(AppStrings.AuditItem)]" Width="210px" Sortable="false"
+            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.ItemTitle)" Title="@Localizer[nameof(AppStrings.AuditItem)]" Width="240px" Sortable="false"
                                ExportValue="@(e => $"{Text.KindLabel(e.ItemType)}: {Text.ItemTitle(e)}")">
                 <Template Context="entry">
                     <div class="item">
@@ -120,19 +117,43 @@
             <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.Changes)" Title="@Localizer[nameof(AppStrings.AuditChanges)]" Sortable="false"
                                ExportValue="@(e => string.Join("; ", e.Changes.Select(c => Text.Describe(c))))">
                 <Template Context="entry">
-                    <span class="summary" title="@Text.Summary(entry)">
-                        @if (entry.Changes.Count > 0)
-                        {
-                            <bdi class="@(AuditText.HasLatinDigits(entry.Changes[0].Field) ? "app-latin-digits" : null)">@Text.Describe(entry.Changes[0], isolated: true)</bdi>
-                        }
-                        @if (entry.Changes.Count > 1)
-                        {
-                            <span class="more">@Localizer[nameof(AppStrings.AuditMoreChanges), entry.Changes.Count - 1]</span>
-                        }
-                    </span>
+                    @if (entry.Changes.FirstOrDefault() is { } change)
+                    {
+                        var before = Text.Value(change.Field, change.Before);
+                        var after = Text.Value(change.Field, change.After);
+                        // Two values too long to be read side by side are told in a word.
+                        var isLong = AuditText.IsLongText(change) || before?.Length + after?.Length > 40;
+                        var digits = AuditText.HasLatinDigits(change.Field) ? "app-latin-digits" : null;
+                        <div class="summary" title="@Text.Summary(entry)">
+                            <span>@Text.FieldLabel(change.Field)@(before is null && after is null ? null : ":")</span>
+                            @if (isLong)
+                            {
+                                <span>@Text.LongTextChange(change)</span>
+                            }
+                            else
+                            {
+                                @if (before is not null)
+                                {
+                                    <bdi class="@digits">@before</bdi>
+                                }
+                                @if (before is not null && after is not null)
+                                {
+                                    <span>@AuditText.Arrow</span>
+                                }
+                                @if (after is not null)
+                                {
+                                    <bdi class="@digits">@after</bdi>
+                                }
+                            }
+                            @if (entry.Changes.Count > 1)
+                            {
+                                <span class="more">@Localizer[nameof(AppStrings.AuditMoreChanges), entry.Changes.Count - 1]</span>
+                            }
+                        </div>
+                    }
                 </Template>
             </BitDataGridColumn>
-            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.Device)" Title="@Localizer[nameof(AppStrings.AuditFrom)]" Width="170px" Sortable="false"
+            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.Device)" Title="@Localizer[nameof(AppStrings.AuditFrom)]" Width="190px" Sortable="false"
                                ExportValue="@(e => string.Join(" ", new[] { e.Device, e.Ip }.Where(part => string.IsNullOrEmpty(part) is false)))">
                 <Template Context="entry">
                     <div class="from app-latin-digits">

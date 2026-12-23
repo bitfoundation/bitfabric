@@ -170,7 +170,7 @@
     <value>Mandantentitel eingeben</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Benutzerdefinierte Domain des Mandanten eingeben (z. B. myapp.com)</value>
+    <value>z. B. myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} muss ein gültiger Domainname ohne Schema oder Pfad sein (z. B. myapp.com).</value>

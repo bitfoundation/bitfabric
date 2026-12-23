@@ -170,15 +170,7 @@
             <div class="shelf">
                 @foreach (var _ in Enumerable.Range(0, 4))
                 {
-                    <BitCard FullWidth Class="shelf-item">
-                        <BitStack>
-                            <div class="shelf-image">
-                                <BitShimmer Width="100%" Height="100%" Background="BitColor.PrimaryBackground" />
-                            </div>
-                            <BitShimmer Height="1rem" Background="BitColor.PrimaryBackground" />
-                            <BitShimmer Height="1rem" Width="50%" Background="BitColor.PrimaryBackground" />
-                        </BitStack>
-                    </BitCard>
+                    <div class="shelf-item"><ProductCard /></div>
                 }
             </div>
         </div>
@@ -193,17 +185,7 @@
                     @foreach (var prd in shelf.Products)
                     {
                         <li class="shelf-item">
-                            <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(prd.PageUrl)" NoUnderline Class="shelf-link">
-                                <BitCard FullSize>
-                                    <BitStack Gap="0.5rem">
-                                        <div class="shelf-image">
-                                            <ProductImage Src="@GetProductImageUrl(prd)" Alt="@prd.PrimaryImageAltText" Width="100%" />
-                                        </div>
-                                        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="shelf-name app-latin-digits"><bdi>@prd.Name</bdi></BitText>
-                                        <BitText Typography="BitTypography.Body2" Element="span">@prd.FormattedPrice</BitText>
-                                    </BitStack>
-                                </BitCard>
-                            </BitLink>
+                            <ProductCard Product="prd" />
                         </li>
                     }
                 </ul>

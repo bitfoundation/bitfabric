@@ -1262,9 +1262,6 @@
   <data name="AuditChangesSinceOne" xml:space="preserve">
     <value>自 {1} 以来 {0} 次更改</value>
   </data>
-  <data name="AuditHistoryFailed" xml:space="preserve">
-    <value>无法加载历史记录。</value>
-  </data>
   <data name="AuditHistoryEmpty" xml:space="preserve">
     <value>暂无历史记录</value>
   </data>

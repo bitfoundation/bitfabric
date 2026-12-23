@@ -96,6 +96,11 @@
     color: $bit-color-foreground-secondary;
 }
 
+// In the month's 40px events, two lines of Glass's 13px text need the padding's room; a list's rows are buttons.
+.shifts ::deep .shift:not(button) {
+    padding-block: 0.125rem;
+}
+
 // Today's labels in the timeline header use the primary text color.
 .shifts ::deep .today > .bit-bfc-tl-time-cell-label {
     color: $bit-color-foreground-primary;

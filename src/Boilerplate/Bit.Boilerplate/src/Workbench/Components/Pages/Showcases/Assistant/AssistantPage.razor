@@ -3,7 +3,7 @@
 
 <BitParams Parameters="aiChatParameters">
     <BitAiOptionsProvider UiOptions="uiOptions">
-        <div class="assistant @(Scenario.Chrome ? null : "bare")">
+        <div class="assistant app-fill-page @(Scenario.Chrome ? null : "bare")">
             @* The history beside the chat on wide screens; narrow ones open the same list in the side panel below. *@
             <aside class="history">
                 <AssistantHistory Conversations="Summaries" SelectedId="@session.Conversation.ConversationId" IsLoading="isLoading" IsFailed="isFailed" OnSelect="Select" OnNewChat="NewChat" OnDelete="Delete" />
@@ -44,7 +44,7 @@
                         }
                         else
                         {
-                            <BitAiEmptyState IconName="@BitIconName.Robot"
+                            <BitAiEmptyState IconName="@BitIconName.ChatBot"
                                              Title="@Localizer[nameof(WorkbenchStrings.AssistantWelcomeTitle)]"
                                              Description="@Localizer[nameof(WorkbenchStrings.AssistantWelcomeText)]"
                                              Suggestions="suggestions"
@@ -57,7 +57,8 @@
                                           Value="@(store.Prompt ?? string.Empty)"
                                           ValueChanged="store.Write"
                                           Disabled="IsBlocked"
-                                          Placeholder="@Localizer[nameof(WorkbenchStrings.AssistantPromptPlaceholder)]">
+                                          Placeholder="@Localizer[nameof(WorkbenchStrings.AssistantPromptPlaceholder)]"
+                                          Styles="@(BitAiContextMeter.Measure(session.Conversation).Window is null ? new() { Footer = "display:none" } : null)">
                             <HintTemplate>
                                 <BitAiContextMeter Conversation="session.Conversation" />
                             </HintTemplate>

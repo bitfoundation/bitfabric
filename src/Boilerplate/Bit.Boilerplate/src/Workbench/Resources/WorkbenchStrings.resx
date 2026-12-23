@@ -1247,7 +1247,7 @@
         <value>Today</value>
     </data>
     <data name="CalendarAddEventButton" xml:space="preserve">
-        <value>Add Event</value>
+        <value>Add event</value>
     </data>
     <data name="CalendarAddEventHoverHint" xml:space="preserve">
         <value>Add event</value>

@@ -18,6 +18,9 @@
 
 // On a phone the back button leads up; the trail is for a wider screen.
 ::deep .breadcrumb {
+    // Its first word on the page's edge, past the padding its hover fills.
+    margin-inline-start: -0.5rem;
+
     @include lt-sm {
         display: none;
     }
@@ -63,6 +66,10 @@
     display: flex;
     min-width: 0;
     flex-direction: column;
+    // Stars that are only read take their own size, so they start where the texts around them do.
+    --bit-Rating-gap: 0.25rem;
+    --bit-Rating-padding: 0;
+    --bit-Rating-target-size: 0;
 
     // A sheet over the end of the picture, which it covers as the page scrolls.
     @include lt-sm {
@@ -221,7 +228,8 @@
 }
 
 .specifications {
-    margin: 0;
+    // The card's padding is the first and last rows' own.
+    margin: -0.75rem 0;
     display: grid;
     column-gap: 2.5rem;
     overflow: hidden;
@@ -307,11 +315,17 @@
     overscroll-behavior-x: contain;
     grid-auto-columns: max(11rem, calc((100% - 3rem) / 4));
 
+    // Room for the cards' shadows, with the cards still on the page's edges.
+    @include gt-xs {
+        margin-inline: -0.125rem;
+    }
+
     // Out to the screen's edges, where the cards go on.
     @include lt-sm {
+        gap: 0.75rem;
         margin-inline: -1rem;
         padding-inline: 1rem;
-        grid-auto-columns: 44%;
+        grid-auto-columns: 46%;
         scroll-padding-inline: 1rem;
     }
 }
@@ -352,27 +366,4 @@
         opacity: 0;
         transform: translateY(2rem);
     }
-}
-
-::deep .shelf-link {
-    height: 100%;
-    display: block;
-}
-
-::deep .shelf-image {
-    width: 100%;
-    display: flex;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    align-items: center;
-    justify-content: center;
-    border-radius: $bit-shape-radius-md;
-    background-color: $bit-color-background-secondary;
-}
-
-::deep .shelf-name {
-    max-width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
 }

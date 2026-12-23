@@ -67,6 +67,9 @@ $fluent2-colors: (
     colorStatusWarningForeground1: (#BC4B09, #FAA06B),
     colorStatusDangerBackground1: (#FDF3F4, #3B0509),
     colorStatusDangerForeground1: (#B10E1C, #DC626D),
+    colorStatusDangerBackground3: (#C50F1F, #C50F1F),
+    colorStatusDangerBackground3Hover: (#B10E1C, #B10E1C),
+    colorStatusDangerBackground3Pressed: (#960B18, #960B18),
     colorPaletteRedBorder2: (#D13438, #E37D80),
     colorPaletteRedForeground3: (#D13438, #E37D80),
     colorPaletteRedBackground3: (#D13438, #D13438),
@@ -135,6 +138,11 @@ $fluent2-colors: (
         --bit-clr-err-fg: #{fluent2(colorStatusDangerForeground1)};
     }
     @else {
+        // A popup has the page's own color and its shadow barely shows on it, so a stroke draws its edge.
+        @each $shadow in cal, popup, snackbar {
+            --bit-shd-#{$shadow}: 0 0 0 1px #{fluent2(colorNeutralStroke2)}, 0 0 2px rgb(0 0 0 / 0.24), 0 8px 16px rgb(0 0 0 / 0.28);
+        }
+
         --bit-clr-pri-active: #{fluent2(colorCompoundBrandBackgroundPressed)};
         --bit-clr-pri-dark: #{fluent2(colorBrandBackground)};
         --bit-clr-pri-dark-hover: #{fluent2(colorBrandBackgroundHover)};

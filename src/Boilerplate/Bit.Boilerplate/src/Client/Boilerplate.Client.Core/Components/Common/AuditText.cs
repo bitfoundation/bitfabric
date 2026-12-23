@@ -246,7 +246,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     }
 
     /// <summary>Whether a field holds a name, an address, a device or a number Persian shows in Latin digits, like the app's other technical text.</summary>
-    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "Color" or "Name";
+    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "Color" or "Name" or "PrimaryImageAltText";
 
     public const string ItemTypeQueryKey = "itemType";
     public const string ItemIdQueryKey = "itemId";
@@ -365,7 +365,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     };
 
     /// <summary>From a value to the next, in the direction the reader reads.</summary>
-    private static string Arrow => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "←" : "→";
+    public static string Arrow => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "←" : "→";
 
     public DateTimeOffset Local(DateTimeOffset at) => timeZone.ToLocalTime(at);
 

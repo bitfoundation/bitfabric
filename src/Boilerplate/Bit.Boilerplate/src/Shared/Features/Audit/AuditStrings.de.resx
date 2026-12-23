@@ -157,9 +157,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} Zeile</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>Das Aktivitätsprotokoll konnte nicht geladen werden.</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>Noch ist nichts passiert</value>
   </data>

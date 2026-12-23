@@ -1262,9 +1262,6 @@
   <data name="AuditChangesSinceOne" xml:space="preserve">
     <value>{1} से {0} बदलाव</value>
   </data>
-  <data name="AuditHistoryFailed" xml:space="preserve">
-    <value>इतिहास लोड नहीं हो सका।</value>
-  </data>
   <data name="AuditHistoryEmpty" xml:space="preserve">
     <value>अभी कोई इतिहास नहीं</value>
   </data>

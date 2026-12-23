@@ -1,6 +1,8 @@
 ::deep .prompt-editor {
     // More than there is, so the text shrinks to what the page leaves it.
     --bit-MarkdownEditor-height: 100vh;
+    --bit-MarkdownEditor-padding: 1rem;
+    --bit-MarkdownEditor-preview-padding: 1rem;
 }
 
 // A prompt reads in its own language's direction, not the page's.

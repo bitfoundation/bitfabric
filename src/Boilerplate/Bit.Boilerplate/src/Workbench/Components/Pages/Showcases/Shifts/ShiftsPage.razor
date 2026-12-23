@@ -10,7 +10,10 @@
             <BitText Typography="BitTypography.H5" Element="@PageHeadingElement" Class="title">@Localizer[nameof(WorkbenchStrings.ShiftsHeading)]</BitText>
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="summary">
                 <span>@Localizer[nameof(WorkbenchStrings.PosStoreAmsterdam)]</span>
-                <span>@Localizer[nameof(WorkbenchStrings.ShiftsSummary), WeekShiftCount, WeekHours.ToString("0.#", CultureInfo.CurrentCulture)]</span>
+                @if (isLoading is false && isFailed is false)
+                {
+                    <span>@Localizer[nameof(WorkbenchStrings.ShiftsSummary), WeekShiftCount, WeekHours.ToString("0.#", CultureInfo.CurrentCulture)]</span>
+                }
             </BitText>
         </div>
         <div class="roles" aria-hidden="true">
@@ -35,11 +38,11 @@
         <BitDropdown Items="roleFilterItems" MultiSelect Responsive
                      AriaLabel="@Localizer[nameof(WorkbenchStrings.ShiftsRoleLabel)]"
                      Placeholder="@Localizer[nameof(WorkbenchStrings.ShiftsNoRoles)]"
-                     Values="store.RoleFilter ?? allRoles"
-                     ValuesChanged="(IEnumerable<ShiftRole> roles) => FilterRoles(roles)">
+                     Values="store.RoleFilter?.Select(role => role.ToString()) ?? allRoleKeys"
+                     ValuesChanged="(IEnumerable<string?> keys) => FilterRoles(keys)">
             <TextTemplate>@RoleFilterText</TextTemplate>
             <ItemTemplate Context="item">
-                <span class="role-item"><span class="role-dot" style="--data-color:@RoleColor(item.Value)"></span>@item.Text</span>
+                <span class="role-item"><span class="role-dot" style="--data-color:@RoleColor(Enum.Parse<ShiftRole>(item.Value!))"></span>@item.Text</span>
             </ItemTemplate>
         </BitDropdown>
     </div>
@@ -78,7 +81,8 @@
                      OnChange="OnChange"
                      OnAddClick="OpenNew"
                      OnEventClick="OpenExisting"
-                     Class="calendar">
+                     Class="calendar"
+                     Classes="@(new() { Event = "shift" })">
         <ResourceTemplate Context="resource">
             <span class="staff">
                 <BitPersona Size="BitPersonaSize.Size32" ImageUrl="@WorkbenchPhotos.Find(resource.Id)" PrimaryText="@resource.Title" HidePersonaDetails />

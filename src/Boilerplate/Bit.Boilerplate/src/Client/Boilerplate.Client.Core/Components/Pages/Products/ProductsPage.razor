@@ -22,16 +22,14 @@
                   VerticalAlign="BitAlignment.Center">
             <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
                 <BitStack Horizontal FitHeight>
-                    <BitButton IconPlacement="BitPlacement.End"
-                               IconName="@BitIconName.Add"
+                    <BitButton IconName="@BitIconName.Add"
                                OnClick="WrapHandled(CreateProduct)">
                         @Localizer[nameof(AppStrings.AddProduct)]
                     </BitButton>
                 </BitStack>
             </AuthorizeView>
             <BitSpacer />
-            <BitSearchBox Underlined
-                          ShowSearchButton
+            <BitSearchBox ShowSearchButton
                           OnSearch="HandleOnSearch"
                           OnClear="WrapHandled(() => HandleOnSearch(string.Empty))"
                           Style="@($"width:{(isSmallScreen ? 100 : 50)}%")"
@@ -62,6 +60,7 @@
 
                     <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Price)]"
                                        Align="BitTextAlign.End"
+                                       HeaderClass="app-grid-end"
                                        Property="p => p.Price"
                                        Width="160px"
                                        Filterable="false">

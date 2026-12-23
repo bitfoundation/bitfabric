@@ -5,16 +5,16 @@ section {
 }
 
 ::deep {
-    .clients-list {
+    .clients {
         max-width: 60rem;
     }
 
-    .empty-state {
-        max-width: 32rem;
+    .address {
+        max-width: 100%;
+        overflow-wrap: anywhere;
     }
 
-    // Cut short with an ellipsis at the card's edge, rather than widen the page past a phone's.
-    .one-line {
-        max-width: 100%;
+    [dir="rtl"] .address {
+        text-align: right;
     }
 }

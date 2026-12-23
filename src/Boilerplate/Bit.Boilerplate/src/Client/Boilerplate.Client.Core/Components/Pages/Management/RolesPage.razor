@@ -11,7 +11,7 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.UserGroups)]"
              PageTitle="@Localizer[nameof(AppStrings.RolesPageTitle)]" />
 
-<section class="app-fill-page roles-page @(selectedRole is null ? null : "has-selection")">
+<section class="app-fill-page list-details @(selectedRole is null ? null : "has-selection")">
     <BitCard Class="list-pane" NoShadow>
         <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
             <BitSearchBox @ref="searchBox"
@@ -60,7 +60,7 @@
                 <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem">
                     <BitPersona Size="BitPersonaSize.Size40"
                                 PrimaryText="@role.Name"
-                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits" })" />
+                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits" })" />
                     @if (AppRoles.IsBuiltInRole(role.Name))
                     {
                         <BitSpacer />
@@ -97,7 +97,7 @@
         {
             var isBuiltIn = AppRoles.IsBuiltInRole(selectedRole.Name);
             var isAdminRole = IsAdminRole(selectedRole.Name);
-            <BitStack Gap="1rem" Class="details">
+            <div class="details">
                 <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="details-header">
                     <BitButton IconOnly
                                Class="back-button"
@@ -108,11 +108,10 @@
                                AriaLabel="@Localizer[nameof(AppStrings.UserGroups)]" />
                     <BitPersona Size="BitPersonaSize.Size72"
                                 Class="details-persona"
-                                Classes="@(new() { PrimaryTextContainer = "app-latin-digits" })"
+                                Classes="@(new() { PrimaryTextContainer = "details-text app-latin-digits", SecondaryTextContainer = "details-text" })"
                                 PrimaryText="@selectedRole.Name"
                                 SecondaryText="@(isBuiltIn ? Localizer[nameof(AppStrings.BuiltInUserGroupHint)] : null)" />
-                    <BitSpacer />
-                    <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
+                    <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center" Class="details-actions">
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
                                    IconName="@BitIconName.Refresh"
@@ -131,8 +130,9 @@
                                        Color="BitColor.Error"
                                        IconName="@BitIconName.Delete"
                                        Disabled="isBuiltIn"
-                                       OnClick="WrapHandled(() => { isDeleteDialogOpen = true; })">
-                                @Localizer[nameof(AppStrings.DeleteRole)]
+                                       OnClick="WrapHandled(() => { isDeleteDialogOpen = true; })"
+                                       Title="@Localizer[nameof(AppStrings.DeleteRole)]">
+                                @Localizer[nameof(AppStrings.Delete)]
                             </BitButton>
                         }
                     </BitStack>
@@ -161,6 +161,7 @@
                                         @Localizer[nameof(AppStrings.AddMembers)]
                                     </BitButton>
                                     <BitButton IconOnly
+                                               Class="remove-all"
                                                Variant="BitVariant.Text"
                                                Color="BitColor.Error"
                                                IconName="@BitIconName.RemoveFrom"
@@ -193,7 +194,7 @@
                                                     SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                                                     ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                                                     Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
-                                                    Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits", SecondaryTextContainer = "role-text app-latin-digits" })" />
+                                                    Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
                                         <BitSpacer />
                                         <BitButton AutoLoading IconOnly
                                                    Variant="BitVariant.Text"
@@ -242,7 +243,7 @@
                     @*#if (notification == true || signalR == true)*@
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Notify)]" Key="notify">
                         <BitStack Class="tab-content">
-                            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.NotifyUserGroupHint)]</BitText>
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.NotifyUserGroupHint)]</BitText>
                             <BitTextField @bind-Value="@notificationMessage"
                                           FullWidth
                                           Multiline Rows="3"
@@ -264,7 +265,7 @@
                     </BitPivotItem>
                     @*#endif*@
                 </BitPivot>
-            </BitStack>
+            </div>
         }
     </BitCard>
 </section>
@@ -304,6 +305,7 @@
            Title="@Localizer[nameof(AppStrings.AddMembers)]"
            Subtitle="@selectedRole?.Name"
            Width="min(100%, 32rem)"
+           MinWidth="min(100%, 32rem)"
            Height="min(100%, 36rem)">
     <div class="dialog-body dialog-list">
         @if (selectedRole is not null)
@@ -332,10 +334,11 @@
                                 PrimaryText="@user.DisplayName"
                                 SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                                 ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
-                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits", SecondaryTextContainer = "role-text app-latin-digits" })" />
+                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
                     <BitSpacer />
                     <BitButton AutoLoading
                                Size="BitSize.Small"
+                               Style="--bit-Button-min-width:0"
                                Variant="@(isAdded ? BitVariant.Text : BitVariant.Outline)"
                                IconName="@(isAdded ? BitIconName.CheckMark : BitIconName.Add)"
                                Disabled="isAdded"

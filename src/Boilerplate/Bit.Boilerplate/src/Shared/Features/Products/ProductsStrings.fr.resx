@@ -128,7 +128,7 @@
     <value>Ajouter un produit</value>
   </data>
   <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>Rechercher par nom du produit, catégorie et description ici...</value>
+    <value>Rechercher des produits</value>
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>Sélectionner une catégorie</value>
@@ -140,7 +140,7 @@
     <value>Produits</value>
   </data>
   <data name="AreYouSureWannaDeleteProduct" xml:space="preserve">
-    <value>Êtes-vous sûr de vouloir supprimer le produit {0}</value>
+    <value>Êtes-vous sûr de vouloir supprimer le produit {0} ?</value>
   </data>
   <data name="DeleteProduct" xml:space="preserve">
     <value>Supprimer le produit</value>

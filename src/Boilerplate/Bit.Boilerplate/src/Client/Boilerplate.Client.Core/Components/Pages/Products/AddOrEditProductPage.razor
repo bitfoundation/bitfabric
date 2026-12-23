@@ -59,12 +59,13 @@
 
                     <BitNumberField @bind-Value="product.Price"
                                     Suffix="@(product.CurrencySymbol ?? product.CurrencyIso ?? "$")"
-                                    NumberFormat="N"
+                                    NumberFormat="N2"
                                     Label="@Localizer[(nameof(AppStrings.Price))]" />
                     <ValidationMessage For="() => product.Price" />
 
                     <BitRichTextEditor Toolbar="BitRichTextEditorToolbar.AllExtended"
-                                       Styles="@(new() { Group = "flex-wrap:wrap" })"
+                                       Styles="@(new() { Group = "border:none" })"
+                                       Classes="@(new() { Toolbar = "description-toolbar" })"
                                        Class="app-latin-digits"
                                        @bind-Value="product.DescriptionHTML"
                                        @ref="bitRichTextEditor"

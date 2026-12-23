@@ -130,9 +130,6 @@
   <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
     <value>自动刷新</value>
   </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>无法读取后台作业</value>
-  </data>
   <data name="BackgroundJobsByState" xml:space="preserve">
     <value>按状态分类的作业</value>
   </data>

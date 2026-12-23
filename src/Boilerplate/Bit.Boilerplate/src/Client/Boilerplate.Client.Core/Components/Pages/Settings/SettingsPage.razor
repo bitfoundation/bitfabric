@@ -9,7 +9,7 @@
 
 <section>
     <BitStack Class="stack">
-        <BitAccordionList TItem="BitAccordionListOption" HeadingLevel="2" @bind-ExpandedKey="expandedSection" LazyContent ScrollIntoViewOnExpand Background="BitColorKind.Secondary" Border="BitColorKind.Transparent">
+        <BitAccordionList TItem="BitAccordionListOption" HeadingLevel="2" @bind-ExpandedKey="expandedSection" LazyContent ScrollIntoViewOnExpand>
 
             <BitAccordionListOption Key="@PageUrls.SettingsSections.Profile" Title="@Localizer[nameof(AppStrings.ProfileTitle)]" Description="@Localizer[nameof(AppStrings.ProfileSubtitle)]">
                 <ProfileSection />
