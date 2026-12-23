@@ -1,5 +1,9 @@
+//+:cnd:noEmit
 using Bit.Bsync;
 using Boilerplate.Shared.Features.Todo;
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
 
 namespace Boilerplate.Tests.Features.Todo;
 
@@ -10,6 +14,9 @@ namespace Boilerplate.Tests.Features.Todo;
 [TestClass, TestCategory("UITest"), Retry(2)]
 public partial class OfflineTodoSyncTests : AppPageTest
 {
+    /// <summary>A new user of a multi-tenant app belongs to no tenant and has no to-do feature.</summary>
+    private static readonly TestUser globalAdmin = new(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword);
+
     [TestMethod]
     public async Task WhatIsAddedAndChangedOffline_Should_ReachTheServer()
     {
@@ -19,7 +26,9 @@ public partial class OfflineTodoSyncTests : AppPageTest
 
         await using var server = new AppTestServer(Context);
 
-        await OpenOfflineTodoPage(server, BlazorWebAppMode.BlazorWebAssembly);
+        await Start(server, BlazorWebAppMode.BlazorWebAssembly);
+        await globalAdmin.SignIn(Page, server);
+        await OpenOfflineTodoPage(server);
         await SearchTodoItems(run);
 
         // The first photo downloads the image editor, which only a published app has on the device beforehand.
@@ -73,7 +82,9 @@ public partial class OfflineTodoSyncTests : AppPageTest
 
         await using var server = new AppTestServer(Context);
 
-        await OpenOfflineTodoPage(server, BlazorWebAppMode.BlazorServer);
+        await Start(server, BlazorWebAppMode.BlazorServer);
+        await globalAdmin.SignIn(Page, server);
+        await OpenOfflineTodoPage(server);
         await SearchTodoItems(run);
 
         await AddTodoItem(title);
@@ -81,14 +92,91 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await WaitForTodoItemOnServer(server, title, photosCount: 1);
     }
 
-    private async Task OpenOfflineTodoPage(AppTestServer server, BlazorWebAppMode blazorMode)
+    /// <summary>From a page loaded anew, where the app hasn't downloaded what reads the data.</summary>
+    [TestMethod]
+    public async Task ClearingTheAppsFiles_Should_DeleteWhatTheDeviceKeeps()
+    {
+        var title = $"Cleared {Guid.NewGuid():N}";
+
+        await using var server = new AppTestServer(Context);
+
+        await Start(server, BlazorWebAppMode.BlazorWebAssembly);
+        await globalAdmin.SignIn(Page, server);
+        await KeepOnTheDevice(server, title);
+
+        await Page.EvaluateAsync("App.showDevTools()");
+        await Page.RunAndWaitForRequestFinishedAsync(() => Page.GetByRole(AriaRole.Button, new() { Name = "Clear app files" }).ClickAsync(),
+            new() { Predicate = request => request.IsNavigationRequest });
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        Assert.IsFalse(await IsOnTheDevice(title), "The item is still on the device.");
+    }
+
+    /// <inheritdoc cref="ClearingTheAppsFiles_Should_DeleteWhatTheDeviceKeeps"/>
+    [TestMethod]
+    public async Task DeletingTheAccount_Should_DeleteWhatTheDeviceKeeps()
+    {
+        var title = $"Deleted {Guid.NewGuid():N}";
+
+        await using var server = new AppTestServer(Context);
+
+        await Start(server, BlazorWebAppMode.BlazorWebAssembly);
+        var user = await TestUser.Create(server, TestContext.CancellationToken);
+        //#if (multitenant == true)
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = user.Id, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+        //#endif
+        await user.SignIn(Page, server);
+        await KeepOnTheDevice(server, title);
+
+        await Page.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Delete, Exact = true }).ClickAsync();
+        var stepUpCode = await server.WaitForCapturedEmail(user.Email, e => e.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
+        await BitOtpInputUtils.FillOtpInputs(Page.Locator(".elevated-access"), stepUpCode.Token!);
+        await Expect(Page).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
+
+        Assert.IsFalse(await IsOnTheDevice(title), "The item is still on the device.");
+    }
+
+    private async Task KeepOnTheDevice(AppTestServer server, string title)
+    {
+        await OpenOfflineTodoPage(server);
+        await AddTodoItem(title);
+        await WaitForTodoItemOnServer(server, title, photosCount: 0);
+        await Expect(Page.GetByText(AppStrings.OfflineTodoSynced)).ToBeVisibleAsync(); // Changes that wait make the app load it as it starts.
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        Assert.IsTrue(await IsOnTheDevice(title));
+    }
+
+    /// <summary>Looks for the text in every file of the origin's private file system, where bit BlazeDb keeps the items.</summary>
+    private Task<bool> IsOnTheDevice(string text) => Page.EvaluateAsync<bool>("""
+        async text => {
+            const isIn = async directory => {
+                for await (const entry of directory.values()) {
+                    if (entry.kind === 'directory' ? await isIn(entry) : (await (await entry.getFile()).text()).includes(text)) return true;
+                }
+                return false;
+            };
+            return await isIn(await navigator.storage.getDirectory());
+        }
+        """, text);
+
+    private async Task Start(AppTestServer server, BlazorWebAppMode blazorMode)
     {
         await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = blazorMode.ToString())
             .Start(TestContext.CancellationToken);
+    }
 
-        // The seeded global admin, since a new user of a multi-tenant app belongs to no tenant and has no to-do feature.
-        await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
-
+    private async Task OpenOfflineTodoPage(AppTestServer server)
+    {
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.OfflineTodo).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
         await Expect(Page).ToHaveTitleAsync(AppStrings.OfflineTodoTitle);

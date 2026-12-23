@@ -4,6 +4,7 @@ using System.IO.Compression;
 using FluentStorage.Storage;
 using Boilerplate.Shared.Features.Todo;
 using Boilerplate.Shared.Features.OfflineSync;
+using Boilerplate.Server.Api.Features.OfflineSync;
 using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
@@ -51,19 +52,26 @@ public class OfflineTodoDevicesTests
         Assert.AreEqual("Buy milk", onLaptop.Title);
         Assert.AreSequenceEqual(milkPhoto, (await laptop.ReadFile(onLaptop.Photos.Single(), TestContext.CancellationToken))!);
 
-        // Different parts of it changed on both: everything stays, and nobody is asked.
+        // Different parts of it changed on both: everything stays, more photos than one device may add included, and nobody is asked.
         phone.Pause();
         laptop.Pause();
+        var bluePhoto = TestImageFactory.Solid(TestImageFactory.Blue, 64, 64);
+        List<BsyncBlobReference> laptopPhotos = [];
+        while (laptopPhotos.Count < OfflineTodoItemDto.MaxPhotosCount - 1)
+        {
+            laptopPhotos.Add(await Import(laptop, bluePhoto));
+        }
         await Change(phone, id, item => item.IsDone = true, await Import(phone, TestImageFactory.Solid(TestImageFactory.Green, 64, 64)));
-        await Change(laptop, id, item => item.Title = "Buy oat milk", await Import(laptop, TestImageFactory.Solid(TestImageFactory.Blue, 64, 64)));
+        await Change(laptop, id, item => item.Title = "Buy oat milk", [.. laptopPhotos]);
         await SyncEach(laptop, phone, laptop);
+        const int photosCount = OfflineTodoItemDto.MaxPhotosCount + 1;
 
         foreach (var device in new[] { phone, laptop })
         {
             var item = (await device.TodoItems.GetAsync(id, TestContext.CancellationToken))!;
             Assert.IsTrue(item.IsDone);
             Assert.AreEqual("Buy oat milk", item.Title);
-            Assert.HasCount(3, item.Photos);
+            Assert.HasCount(photosCount, item.Photos);
 
             foreach (var photo in item.Photos)
             {
@@ -87,14 +95,14 @@ public class OfflineTodoDevicesTests
 
         onLaptop = (await laptop.TodoItems.GetAsync(id, TestContext.CancellationToken))!;
         Assert.AreEqual("Buy butter", onLaptop.Title);
-        Assert.HasCount(3, onLaptop.Photos);
+        Assert.HasCount(photosCount, onLaptop.Photos);
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             var item = await scope.ServiceProvider.GetRequiredService<AppDbContext>().TodoItems.IgnoreQueryFilters().Include(item => item.Photos).SingleAsync(item => item.Id == id, TestContext.CancellationToken);
             Assert.AreEqual(userId, item.UserId);
             Assert.AreEqual("Buy butter", item.Title);
-            Assert.HasCount(3, item.Photos);
+            Assert.HasCount(photosCount, item.Photos);
         }
 
         await laptop.TodoItems.DeleteAsync(id, TestContext.CancellationToken);
@@ -145,6 +153,28 @@ public class OfflineTodoDevicesTests
 
         await using var anonymous = server.CreateAppClient();
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => anonymous.HttpClient.GetAsync($"{OfflineSyncRoutes.Files}/{photo.Sha256}", TestContext.CancellationToken));
+    }
+
+    [TestMethod]
+    public async Task AUserWhoseSpaceIsFull_Should_UploadNoMore()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (_, userId) = await CreateUser(client);
+        var device = await Open(client);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await dbContext.SyncedFiles.AddAsync(new() { UserId = userId, Sha256 = new('0', 64), Size = SyncedFilesAccess.MaxSizePerUserBytes, LastUsedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
+        await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+
+        var id = (await device.TodoItems.SaveAsync(new() { Title = "Buy milk", Photos = [await Import(device, TestImageFactory.Solid(TestImageFactory.Red, 64, 64))] }, TestContext.CancellationToken)).Id;
+        await device.TodoItems.SyncAsync(BsyncGoal.Complete, budget: TimeSpan.FromSeconds(5), cancellationToken: TestContext.CancellationToken);
+
+        Assert.AreEqual(1, await dbContext.SyncedFiles.CountAsync(file => file.UserId == userId, TestContext.CancellationToken));
+        Assert.IsNotNull(await device.TodoItems.GetAsync(id, TestContext.CancellationToken), "What the server had no room for left the device.");
     }
 
     [TestMethod]
@@ -245,10 +275,10 @@ public class OfflineTodoDevicesTests
 
     private async Task Sync(OfflineAccount device)
     {
-        await device.TodoItems.SyncAsync(BsyncGoal.Complete, budget: TimeSpan.FromSeconds(20), cancellationToken: TestContext.CancellationToken);
+        var result = await device.TodoItems.SyncAsync(BsyncGoal.Complete, budget: TimeSpan.FromSeconds(20), cancellationToken: TestContext.CancellationToken);
 
         var status = device.TodoItems.Status;
-        Assert.IsLessThanOrEqualTo(status.Conflicts + status.Rejected, status.Pending, $"Some changes never reached the server: {status}");
+        Assert.IsTrue(result.Reached || status.Pending <= status.Conflicts + status.Rejected, $"Some changes never reached the server: {status}");
     }
 
     private async Task<byte[]> Read(ZipArchive archive, string file)

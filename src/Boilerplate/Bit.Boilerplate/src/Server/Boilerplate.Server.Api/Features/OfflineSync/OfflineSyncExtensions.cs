@@ -25,7 +25,7 @@ public static class OfflineSyncExtensions
                 WriteHandler = new OfflineTodoItemWriteHandler(() => createDbContext())
             }));
 
-        services.AddSingleton<IBsyncBlobAccess, SyncedFilesAccess>();
+        services.AddSingleton<SyncedFilesAccess>();
         services.AddSingleton<IBsyncBlobStore>(sp =>
         {
             var isRunningInsideDocker = Directory.Exists("/container_volume");
@@ -55,6 +55,7 @@ public static class OfflineSyncExtensions
     public static IEndpointRouteBuilder MapOfflineSync(this IEndpointRouteBuilder app)
     {
         BsyncEndpointOptions options = default!;
+        var filesAccess = app.ServiceProvider.GetRequiredService<SyncedFilesAccess>();
 
         app.MapBitBsync(schemas => options = new()
         {
@@ -64,10 +65,11 @@ public static class OfflineSyncExtensions
             .RequireAuthorization(AuthPolicies.PRIVILEGED_ACCESS, AppFeatures.Todo.Todo_Manage_Self)
             .ExcludeFromDescription();
 
-        app.MapBitBsyncBlobs(app.ServiceProvider.GetRequiredService<IBsyncBlobStore>(), app.ServiceProvider.GetRequiredService<IBsyncBlobAccess>(), options, new()
+        app.MapBitBsyncBlobs(app.ServiceProvider.GetRequiredService<IBsyncBlobStore>(), filesAccess, options, new()
         {
             RequireProtocolHeader = true,
-            MaxSize = OfflineTodoItemDto.MaxPhotoSizeBytes
+            MaxSize = OfflineTodoItemDto.MaxPhotoSizeBytes,
+            AuthorizeUploadAsync = (caller, _, size, cancellationToken) => filesAccess.HasRoomAsync(caller, size, cancellationToken)
         }, OfflineSyncRoutes.Files)
             .RequireAuthorization(AuthPolicies.PRIVILEGED_ACCESS, AppFeatures.Todo.Todo_Manage_Self)
             .ExcludeFromDescription();

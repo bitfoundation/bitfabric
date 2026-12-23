@@ -28,7 +28,14 @@ public partial class DeleteAccountTab
                 await userController.Delete(CurrentCancellationToken);
 
                 //#if (offlineDb == true)
-                await offlineDb.DeleteAccount();
+                try
+                {
+                    await offlineDb.DeleteAccount();
+                }
+                catch (Exception exp)
+                {
+                    ExceptionHandler.Handle(exp, ExceptionDisplayKind.None); // The account is gone already, so the user has to be signed out.
+                }
                 //#endif
 
                 await AuthManager.SignOut(CurrentCancellationToken);

@@ -1185,6 +1185,8 @@ partial class _20261116101143_Initial
 
                 b.HasKey("UserId", "Sha256");
 
+                b.HasIndex("Sha256");
+
                 b.ToTable("SyncedFiles");
             });
 
@@ -2282,6 +2284,8 @@ partial class _20261116101143_Initial
                     .HasColumnType("INTEGER");
 
                 b.HasKey("TodoItemId", "Id");
+
+                b.HasIndex("Sha256");
 
                 b.ToTable("TodoItemPhotos");
             });

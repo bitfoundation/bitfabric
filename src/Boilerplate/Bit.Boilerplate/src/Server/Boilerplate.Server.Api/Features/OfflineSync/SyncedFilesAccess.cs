@@ -7,6 +7,9 @@ namespace Boilerplate.Server.Api.Features.OfflineSync;
 /// </summary>
 public partial class SyncedFilesAccess : IBsyncBlobAccess
 {
+    /// <summary>What the files of one user may take, thousands of photos of the size the app sends.</summary>
+    public const long MaxSizePerUserBytes = 2L * 1024 * 1024 * 1024;
+
     [AutoInject] private TimeProvider timeProvider = default!;
     [AutoInject] private IDbContextFactory<AppDbContext> dbContextFactory = default!;
 
@@ -21,6 +24,15 @@ public partial class SyncedFilesAccess : IBsyncBlobAccess
 
     public Task<bool> CanReadAsync(BsyncCallContext caller, string sha256, CancellationToken cancellationToken = default)
         => HoldsAsync(caller, sha256, cancellationToken);
+
+    public async ValueTask<bool> HasRoomAsync(BsyncCallContext caller, long size, CancellationToken cancellationToken)
+    {
+        var userId = Guid.Parse(caller.Scope);
+
+        await using var dbContext = await dbContextFactory.CreateDbContextAsync(cancellationToken);
+
+        return await dbContext.SyncedFiles.Where(file => file.UserId == userId).SumAsync(file => file.Size, cancellationToken) + size <= MaxSizePerUserBytes;
+    }
 
     public async Task RecordAsync(BsyncCallContext caller, string sha256, long size, CancellationToken cancellationToken = default)
     {

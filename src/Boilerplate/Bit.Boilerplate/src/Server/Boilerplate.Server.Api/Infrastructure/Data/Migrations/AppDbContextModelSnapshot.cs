@@ -1187,6 +1187,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("UserId", "Sha256");
 
+                b.HasIndex("Sha256");
+
                 b.ToTable("SyncedFiles");
             });
 
@@ -2284,6 +2286,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("INTEGER");
 
                 b.HasKey("TodoItemId", "Id");
+
+                b.HasIndex("Sha256");
 
                 b.ToTable("TodoItemPhotos");
             });

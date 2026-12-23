@@ -84,7 +84,7 @@ public class OfflineTodoItemWriteHandler(Func<AppDbContext> createDbContext) : I
     {
         return dto.Deleted
             || (string.IsNullOrWhiteSpace(dto.Title) is false
-                && dto.Photos.Count <= OfflineTodoItemDto.MaxPhotosCount
+                && dto.Photos.Count <= OfflineTodoItemDto.MaxSyncedPhotosCount
                 && dto.Photos.DistinctBy(photo => photo.Id).Count() == dto.Photos.Count
                 && dto.Photos.TrueForAll(photo => photo.ContentType.StartsWith("image/", StringComparison.Ordinal)
                     && photo is { Id.Length: > 0 and <= 64, Sha256.Length: 64, ContentType.Length: <= 128, FileName.Length: <= 256 }));

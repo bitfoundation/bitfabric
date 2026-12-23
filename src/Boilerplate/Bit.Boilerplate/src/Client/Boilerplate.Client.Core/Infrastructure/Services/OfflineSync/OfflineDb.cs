@@ -121,7 +121,14 @@ public partial class OfflineDb : IAsyncDisposable
     /// <summary>Deletes what this device keeps of the signed-in user, changes that were never synced included.</summary>
     public async Task DeleteAccount()
     {
-        var deletingAccount = await Open();
+        await LoadAssemblies();
+
+        await DeleteSignedInAccount();
+    }
+
+    private async Task DeleteSignedInAccount()
+    {
+        var deletingAccount = await OpenAccount(default);
 
         await gate.WaitAsync();
 
@@ -144,7 +151,10 @@ public partial class OfflineDb : IAsyncDisposable
 
         try
         {
-            await CloseAccount();
+            if (account is not null)
+            {
+                await CloseAccount();
+            }
 
             if (AppPlatform.IsBrowser)
             {
@@ -158,14 +168,22 @@ public partial class OfflineDb : IAsyncDisposable
                     }
                 }
             }
-            else if (AppPlatform.IsBlazorHybrid && Directory.Exists(OfflineAccount.RootDirectory))
+            else if (AppPlatform.IsBlazorHybrid)
             {
-                Directory.Delete(OfflineAccount.RootDirectory, recursive: true);
+                DeleteRootDirectory();
             }
         }
         finally
         {
             gate.Release();
+        }
+    }
+
+    private static void DeleteRootDirectory()
+    {
+        if (Directory.Exists(OfflineAccount.RootDirectory))
+        {
+            Directory.Delete(OfflineAccount.RootDirectory, recursive: true);
         }
     }
 

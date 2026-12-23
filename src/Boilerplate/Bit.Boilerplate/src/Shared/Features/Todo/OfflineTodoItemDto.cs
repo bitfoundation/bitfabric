@@ -9,7 +9,13 @@ namespace Boilerplate.Shared.Features.Todo;
 [DtoResourceType(typeof(AppStrings))]
 public partial class OfflineTodoItemDto : IBsyncEntity
 {
+    /// <summary>
+    /// How many the page lets a user add. An item may have more, as it keeps the photos of both devices when two add some
+    /// while offline, so the server refuses it only above <see cref="MaxSyncedPhotosCount"/>.
+    /// </summary>
     public const int MaxPhotosCount = 10;
+
+    public const int MaxSyncedPhotosCount = 100;
 
     public const long MaxPhotoSizeBytes = 11 * 1024 * 1024;
 

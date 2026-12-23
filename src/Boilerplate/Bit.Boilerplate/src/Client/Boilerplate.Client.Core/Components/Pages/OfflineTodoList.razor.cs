@@ -37,6 +37,7 @@ public partial class OfflineTodoList
     private BitTextField newTodoInput = default!;
 
     private string? editingTitle;
+    private string? editedTitle;
     private string? editingTodoItemId;
     private readonly HashSet<string> removedPhotoIds = [];
 
@@ -201,7 +202,7 @@ public partial class OfflineTodoList
     private void EnterEditMode(OfflineTodoItemDto todoItem)
     {
         removedPhotoIds.Clear();
-        editingTitle = todoItem.Title;
+        editingTitle = editedTitle = todoItem.Title;
         editingTodoItemId = todoItem.Id;
     }
 
@@ -237,7 +238,12 @@ public partial class OfflineTodoList
 
         await UpdateTodoItem(editingTodoItemId, item =>
         {
-            item.Title = editingTitle;
+            // Another device may have renamed it since, which a title left as it was must not undo.
+            if (editingTitle != editedTitle)
+            {
+                item.Title = editingTitle;
+            }
+
             item.Photos.RemoveAll(photo => removedPhotoIds.Contains(photo.Id));
         });
 
@@ -282,8 +288,6 @@ public partial class OfflineTodoList
             if (photosCount + files.Length > OfflineTodoItemDto.MaxPhotosCount)
                 throw new BadRequestException(Localizer[nameof(AppStrings.OfflineTodoMaxPhotos), OfflineTodoItemDto.MaxPhotosCount]);
 
-            List<BsyncBlobReference> photos = [];
-
             foreach (var file in files)
             {
                 await using var stream = await photosInput.OpenReadStreamAsync(file, cancellationToken: CurrentCancellationToken)
@@ -291,10 +295,10 @@ public partial class OfflineTodoList
 
                 var photo = await imageEditorService.Shrink(stream, file.Name, CurrentCancellationToken);
 
-                photos.Add(await account!.Files.ImportAsync(new MemoryStream(photo.Content!), photo.FileName!, photo.ContentType!, CurrentCancellationToken));
-            }
+                var savedPhoto = await account!.Files.ImportAsync(new MemoryStream(photo.Content!), photo.FileName!, photo.ContentType!, CurrentCancellationToken);
 
-            await UpdateTodoItem(addingPhotosToId, item => item.Photos.AddRange(photos));
+                await UpdateTodoItem(addingPhotosToId, item => item.Photos.Add(savedPhoto));
+            }
         }
         finally
         {

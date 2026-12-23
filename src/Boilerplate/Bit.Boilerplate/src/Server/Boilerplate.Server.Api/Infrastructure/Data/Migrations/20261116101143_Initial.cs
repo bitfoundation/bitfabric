@@ -1287,6 +1287,11 @@ public partial class _20261116101143_Initial : Migration
             column: "NormalizedName");
 
         migrationBuilder.CreateIndex(
+            name: "IX_SyncedFiles_Sha256",
+            table: "SyncedFiles",
+            column: "Sha256");
+
+        migrationBuilder.CreateIndex(
             name: "IX_SystemPrompts_TenantId_PromptKind",
             table: "SystemPrompts",
             columns: new[] { "TenantId", "PromptKind" },
@@ -1321,6 +1326,11 @@ public partial class _20261116101143_Initial : Migration
             table: "Tenants",
             column: "Name",
             unique: true);
+
+        migrationBuilder.CreateIndex(
+            name: "IX_TodoItemPhotos_Sha256",
+            table: "TodoItemPhotos",
+            column: "Sha256");
 
         migrationBuilder.CreateIndex(
             name: "IX_TodoItems_UserId_UpdatedAt",

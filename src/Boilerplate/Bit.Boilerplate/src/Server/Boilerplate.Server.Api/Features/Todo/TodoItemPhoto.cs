@@ -3,6 +3,7 @@ namespace Boilerplate.Server.Api.Features.Todo;
 /// <summary>
 /// A photo attached to a to-do item. Its bytes are the user's <see cref="OfflineSync.SyncedFile"/> with the same <see cref="Sha256"/>.
 /// </summary>
+[Index(nameof(Sha256))]
 [PrimaryKey(nameof(TodoItemId), nameof(Id))]
 public partial class TodoItemPhoto
 {

@@ -4,6 +4,7 @@ namespace Boilerplate.Server.Api.Features.OfflineSync;
 /// A file one of the user's devices uploaded, such as a to-do item's photo. The bytes are in <see cref="SyncedFilesStore"/>,
 /// once per content, whoever uploaded them.
 /// </summary>
+[Index(nameof(Sha256))]
 [PrimaryKey(nameof(UserId), nameof(Sha256))]
 public partial class SyncedFile
 {
