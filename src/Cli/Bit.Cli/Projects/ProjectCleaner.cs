@@ -210,7 +210,7 @@ public static class ProjectCleaner
                 }
                 catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
                 {
-                    failures.Add(new PathFailure(output.Path, exp.Message));
+                    failures.Add(new PathFailure(output.Path, exp.Message, FolderRemover.CauseOf(exp, output.Path)));
                 }
             }
         }

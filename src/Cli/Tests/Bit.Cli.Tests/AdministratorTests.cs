@@ -125,6 +125,34 @@ public class AdministratorTests
     }
 
     [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task TheHelper_Should_AnswerADeletionThatFails_AndTakeTheNextOne()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows);
+        var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Installed")).FullName;
+        File.WriteAllText(Path.Combine(folder, "app.dll"), "x");
+        var (session, serving) = await ConnectAsync(host);
+
+        Assert.IsNull(await session.DeleteFolderAsync("", TimeSpan.FromSeconds(5), CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(10)));
+
+        var home = await session.DeleteFolderAsync(host.Home, TimeSpan.FromSeconds(5), CancellationToken.None);
+        Assert.IsNotNull(home);
+        Assert.HasCount(1, home.Deletion.Failures);
+        Assert.IsTrue(Directory.Exists(host.Home), "Administrator rights don't lift what bit remove never deletes.");
+
+        var deleted = await session.DeleteFolderAsync(folder, TimeSpan.FromSeconds(5), CancellationToken.None);
+        Assert.IsNotNull(deleted);
+        Assert.IsTrue(deleted.Deletion.IsGone);
+        Assert.IsFalse(Directory.Exists(folder));
+
+        await session.DisposeAsync();
+        Assert.AreEqual(CliApp.ExitOk, await serving.WaitAsync(TimeSpan.FromSeconds(10)));
+    }
+
+    [TestMethod]
     public async Task TheUpfrontPrompt_Should_ListTheAdministratorTools_OnlyOnWindowsWithATerminal()
     {
         var git = new ToolCheck(ToolCatalog.Find("git")!, ToolStatus.Missing(), true, "", new ToolAction { ToolId = "git", Title = "Install Git", Elevation = Elevation.Admin, Commands = [new ProcessSpec { FileName = "winget" }] }, null);
@@ -175,7 +203,7 @@ public class AdministratorTests
     }
 
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
-    private static async Task<(AdministratorSession Session, Task<int> Serving)> ConnectAsync(TestHost host)
+    internal static async Task<(AdministratorSession Session, Task<int> Serving)> ConnectAsync(TestHost host)
     {
         var (session, serving) = await ConnectAsync(host, parentId: null);
         Assert.IsNotNull(session);

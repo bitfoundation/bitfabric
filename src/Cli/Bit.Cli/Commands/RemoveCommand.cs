@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
+using Bit.Cli.Tools;
 using Spectre.Console;
 
 namespace Bit.Cli.Commands;
@@ -10,6 +11,8 @@ namespace Bit.Cli.Commands;
 public static class RemoveCommand
 {
     private const int ShownFailures = 3;
+    private const string InBackground = "the last of its files go in the background";
+    private const string TookLonger = "it took longer than bit waits";
 
     /// <summary>
     /// The longest bit remove waits, in all: for git, for the apps it stops and for the files they let go of. The time a person
@@ -59,7 +62,7 @@ public static class RemoveCommand
         var limit = WaitLimitOf(cli);
         var wait = Deadline.After(limit);
         var checks = new GitChecks(cli, wait.Earlier(limit * (1 - ChecksShare)));
-        var polite = wait.Earlier(limit / 2 < ForcingTime ? limit / 2 : ForcingTime);
+        var polite = Polite(wait, limit);
 
         if (Directory.Exists(folder) is false)
         {
@@ -122,11 +125,38 @@ public static class RemoveCommand
         var stoppedBuilds = await ProjectProcesses.StopAsync(cli, steps, folder, "the folder's files", cancellationToken, polite);
         LeaveFolder(folder);
 
+        var canAsk = cli.Environment.IsWindows && cli.Environment.IsElevated is false && cli.IsInteractive;
+
         var result = await steps.RunAsync("remove", "Deleting the folder", (progress, token) => Task.Run(() =>
         {
             removal = Delete(cli, folder, stoppedBuilds, polite, wait, progress, token);
-            return removal.Result;
+            return removal.NeedsAdministrator && canAsk ? StepResult.Warning("Some of the folder needs administrator rights", removal.Result.Detail) : removal.Result;
         }, token), cancellationToken);
+
+        if (canAsk && removal is { NeedsAdministrator: true })
+        {
+            using (wait.Pause())
+            {
+                await AdministratorNeeds.AskAsync(cli, cancellationToken);
+            }
+
+            try
+            {
+                result = await steps.RunAsync("remove-as-administrator", "Deleting the folder as administrator", async (_, token) =>
+                {
+                    if (cli.Administrator is { } administrator && await administrator.DeleteFolderAsync(folder, wait.Left, token) is { } deleted)
+                    {
+                        removal = AfterAdministrator(cli, folder, deleted, removal.Holders);
+                    }
+
+                    return removal.Result;
+                }, cancellationToken);
+            }
+            finally
+            {
+                await AdministratorNeeds.EndAsync(cli);
+            }
+        }
 
         if (git is { IsLinkedWorktree: true, IsRoot: true } && File.Exists(Path.Combine(folder, ".git")) is false && File.Exists(Path.Combine(git.TopLevel, ".git")) is false)
         {
@@ -138,7 +168,7 @@ public static class RemoveCommand
         if (result.Status is StepStatus.Failed)
         {
             cli.Console.Out.MarkupLine($"  [yellow bold]Some of {Markup.Escape(name)} is left[/]");
-            cli.Console.Out.MarkupLine($"    Close the apps that use these files, then run {Markup.Escape(command)} again.");
+            cli.Console.Out.MarkupLine($"    {Markup.Escape(Advice(cli, removal?.Left ?? [], removal?.Holders ?? [], command, removal is { AsAdministrator: true }))}");
 
             if (cli.Log.FilePath is { } logPath)
             {
@@ -150,7 +180,7 @@ public static class RemoveCommand
 
         cli.Console.Out.MarkupLine($"  [green bold]Removed {Markup.Escape(name)}[/]");
 
-        if (removal is { OnlyEmptyFoldersLeft: true, InFolder: var inFolder })
+        if (removal is { OnlyEmptyFoldersLeft: true, Holders: var inFolder })
         {
             var leave = removal.TerminalInFolder && inFolder.Count == 1 ? $"Run cd {ProcessSpec.ShellQuote(Path.GetDirectoryName(folder)!, cli.Environment.Os)}" : $"Close {(inFolder.Count > 1 ? "them" : "it")}";
             cli.Console.Out.MarkupLine($"    [grey]{Markup.Escape(folder)} stays, empty, while {Markup.Escape(Describe(inFolder))} {(inFolder.Count > 1 ? "are" : "is")} in it. {leave}, then delete the folder.[/]");
@@ -159,6 +189,8 @@ public static class RemoveCommand
         return CliApp.ExitOk;
     }
 
+    private static Deadline Polite(Deadline wait, TimeSpan limit) => wait.Earlier(limit / 2 < ForcingTime ? limit / 2 : ForcingTime);
+
     private static TimeSpan WaitLimitOf(CliServices cli)
     {
         return double.TryParse(cli.Environment.GetVariable(WaitLimitVariable), NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds) && seconds >= 0 && TimeSpan.FromSeconds(seconds) < WaitLimit
@@ -166,8 +198,39 @@ public static class RemoveCommand
             : WaitLimit;
     }
 
-    /// <param name="InFolder">The apps that keep the empty folder, this terminal among them.</param>
-    private sealed record Removal(StepResult Result, bool OnlyEmptyFoldersLeft, bool TerminalInFolder, IReadOnlyList<string> InFolder);
+    private sealed record Removal(StepResult Result)
+    {
+        public bool OnlyEmptyFoldersLeft { get; init; }
+
+        public bool TerminalInFolder { get; init; }
+
+        /// <summary>The apps that keep what's left, and this terminal when it's in the empty folder.</summary>
+        public IReadOnlyList<string> Holders { get; init; } = [];
+
+        public IReadOnlyList<PathFailure> Left { get; init; } = [];
+
+        public bool AsAdministrator { get; init; }
+
+        public bool NeedsAdministrator => Left.Any(failure => failure.Cause is FailureCause.NoRights);
+    }
+
+    /// <summary>What to do about the files that couldn't be deleted, by what kept them.</summary>
+    internal static string Advice(CliServices cli, IReadOnlyList<PathFailure> left, IReadOnlyList<string> holders, string command, bool asAdministrator = false)
+    {
+        var inUse = holders.Count > 0 || left.Any(failure => failure.Cause is FailureCause.InUse);
+        var noRights = left.Any(failure => failure.Cause is FailureCause.NoRights);
+        var needsAdministrator = noRights && cli.Environment.IsWindows && asAdministrator is false && cli.Environment.IsElevated is false;
+
+        return (inUse, needsAdministrator, noRights) switch
+        {
+            (true, true, _) => $"Close the apps that use these files, then run {command} again in a terminal opened as administrator.",
+            (true, _, _) => $"Close the apps that use these files, then run {command} again.",
+            (_, true, _) => $"This folder needs administrator rights. Run {command} again in a terminal opened as administrator.",
+            (_, _, true) when cli.Environment.IsWindows => "Windows doesn't let even an administrator delete these files.",
+            (_, _, true) => "Your account isn't allowed to delete these files. Delete them with sudo.",
+            _ => $"An app may still use these files. Close it, then run {command} again."
+        };
+    }
 
     /// <summary>
     /// Deletes the folder. Until <paramref name="polite"/> is over, it stops only the build processes that hold its files, as
@@ -240,34 +303,72 @@ public static class RemoveCommand
             if (FinishInBackground(cli, folder) is { } aside)
             {
                 cli.Log.Write($"remove: moved {folder} to {aside}, which is deleted in the background");
-                return new(StepResult.Succeeded("Deleted the folder", string.Join("; ", new[] { after, "the last of its files go in the background" }.OfType<string>())), false, false, []);
+                return new(StepResult.Succeeded("Deleted the folder", string.Join("; ", new[] { after, InBackground }.OfType<string>())));
             }
 
-            lastFailures = lastFailures.Count > 0 ? lastFailures : [new PathFailure(folder, "it took longer than bit waits")];
+            lastFailures = lastFailures.Count > 0 ? lastFailures : [new PathFailure(folder, TookLonger)];
         }
         else if (deletion.IsGone)
         {
-            return new(StepResult.Succeeded("Deleted the folder", after), false, false, []);
+            return new(StepResult.Succeeded("Deleted the folder", after));
         }
 
-        if (deletion.OnlyEmptyFoldersLeft)
+        return deletion.OnlyEmptyFoldersLeft ? EmptyFoldersLeft(cli, folder, forced.Holders) : FilesLeft(cli, lastFailures, forced.Holders);
+    }
+
+    /// <summary>
+    /// Deletes the folder in the process that has administrator rights, for the bit that asked for them. It stops no app: only bit
+    /// itself knows which terminal it runs in.
+    /// </summary>
+    public static AdministratorDeletion DeleteAsAdministrator(CliServices cli, string folder, TimeSpan limit)
+    {
+        if (KeptFolder(cli, folder, RealPath.Of(folder)) is { } kept)
+            return new(new([new PathFailure(folder, $"it {kept}")], false, false), [], false);
+
+        var wait = Deadline.After(limit);
+        var deletion = FolderRemover.Delete(folder, Polite(wait, limit));
+
+        if (deletion is { Unfinished: true, Failures.Count: 0 })
         {
-            var terminalInFolder = OperatingSystem.IsWindows() && cli.Environment.IsWindows && FolderHolders.AncestorIsIn(folder);
-            IReadOnlyList<string> inFolder = terminalInFolder ? [.. forced.Holders, "this terminal"] : forced.Holders;
+            if (FinishInBackground(cli, folder) is not null)
+                return new(deletion, [], true);
 
-            return new(StepResult.Warning("Deleted everything in the folder", $"{Describe(inFolder)} {(inFolder.Count > 1 ? "are" : "is")} still in it"), true, terminalInFolder, inFolder);
+            deletion = deletion with { Failures = [new PathFailure(folder, TookLonger)] };
         }
 
-        foreach (var failure in lastFailures)
+        var holders = ProjectProcesses.Free(cli, deletion.Failures.Select(failure => failure.Path), stopBuildProcesses: false, deadline: wait).Holders;
+
+        return new(deletion, holders, false);
+    }
+
+    private static Removal AfterAdministrator(CliServices cli, string folder, AdministratorDeletion deleted, IReadOnlyList<string> inFolder)
+    {
+        if (deleted.InBackground || Directory.Exists(folder) is false)
+            return new(StepResult.Succeeded("Deleted the folder as administrator", deleted.InBackground ? InBackground : null));
+
+        return deleted.Deletion.OnlyEmptyFoldersLeft ? EmptyFoldersLeft(cli, folder, inFolder) : FilesLeft(cli, deleted.Deletion.Failures, deleted.Holders) with { AsAdministrator = true };
+    }
+
+    private static Removal EmptyFoldersLeft(CliServices cli, string folder, IReadOnlyList<string> holders)
+    {
+        var terminalInFolder = OperatingSystem.IsWindows() && cli.Environment.IsWindows && FolderHolders.AncestorIsIn(folder);
+        IReadOnlyList<string> inFolder = terminalInFolder ? [.. holders, "this terminal"] : holders;
+
+        return new(StepResult.Warning("Deleted everything in the folder", $"{Describe(inFolder)} {(inFolder.Count > 1 ? "are" : "is")} still in it")) { OnlyEmptyFoldersLeft = true, TerminalInFolder = terminalInFolder, Holders = inFolder };
+    }
+
+    private static Removal FilesLeft(CliServices cli, IReadOnlyList<PathFailure> left, IReadOnlyList<string> holders)
+    {
+        foreach (var failure in left)
         {
             cli.Log.Write($"remove: {failure.Path}: {failure.Reason}");
         }
 
-        var shown = string.Join('\n', lastFailures.Take(ShownFailures).Select(f => f.Path));
-        var more = lastFailures.Count > ShownFailures ? $"\nand {lastFailures.Count - ShownFailures} more" : "";
-        var inUseBy = forced.InUseBy is { } inUse ? $"\n{inUse}" : "";
+        var shown = string.Join('\n', left.Take(ShownFailures).Select(f => f.Path));
+        var more = left.Count > ShownFailures ? $"\nand {left.Count - ShownFailures} more" : "";
+        var inUseBy = new FreedFiles([], holders).InUseBy is { } inUse ? $"\n{inUse}" : "";
 
-        return new(StepResult.Failed("Couldn't delete everything", $"{lastFailures.Count} item{(lastFailures.Count == 1 ? "" : "s")} left", hint: shown + more + inUseBy), false, false, []);
+        return new(StepResult.Failed("Couldn't delete everything", $"{left.Count} item{(left.Count == 1 ? "" : "s")} left", hint: shown + more + inUseBy)) { Left = left, Holders = holders };
     }
 
     /// <summary>

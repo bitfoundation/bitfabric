@@ -1,4 +1,6 @@
 ﻿using System.Diagnostics;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Tests.Infrastructure;
@@ -700,6 +702,145 @@ public class RemoveTests
     }
 
     private static string[] Lines(string question) => question.Split('\n');
+
+    [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task Remove_Should_SayThatTheFolderNeedsAdministratorRights_WithoutATerminalToAskIn()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows);
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        var folder = CreateFiles(host, 20);
+
+        using (new OnlyAdministratorsDelete(folder))
+        {
+            Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("remove", folder, "--yes"), host.Output);
+        }
+
+        StringAssert.Contains(host.FlatOutput, "This folder needs administrator rights");
+        Assert.IsFalse(host.FlatOutput.Contains("Close the app", StringComparison.Ordinal), "No app uses the files: " + host.Output);
+    }
+
+    [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task Remove_Should_DeleteTheFolderAsAdministrator_OnceWindowsGivesThePermission()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, prompter: new ScriptedPrompter());
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        var folder = CreateFiles(host, 20);
+        using var rights = new OnlyAdministratorsDelete(folder);
+        var asked = 0;
+        Task<int>? serving = null;
+
+        host.Services.StartAdministrator = async _ =>
+        {
+            asked++;
+            rights.Dispose();
+            var connected = await AdministratorTests.ConnectAsync(host);
+            serving = connected.Serving;
+            return (connected.Session, false);
+        };
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("remove", folder, "--yes"), host.Output);
+
+        Assert.IsFalse(Directory.Exists(folder));
+        Assert.AreEqual(1, asked);
+        StringAssert.Contains(host.FlatOutput, "Removed Installed");
+        Assert.IsNotNull(serving);
+        Assert.AreEqual(CliApp.ExitOk, await serving.WaitAsync(TimeSpan.FromSeconds(10)), "The helper keeps administrator rights after bit is done.");
+    }
+
+    [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task Remove_Should_SayWhatIsLeft_WhenThePermissionIsDeclined()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, prompter: new ScriptedPrompter());
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        var folder = CreateFiles(host, 20);
+
+        using (new OnlyAdministratorsDelete(folder))
+        {
+            Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("remove", folder, "--yes"), host.Output);
+        }
+
+        Assert.HasCount(20, Directory.GetFiles(folder));
+        StringAssert.Contains(host.FlatOutput, "20 items left");
+        StringAssert.Contains(host.FlatOutput, "This folder needs administrator rights");
+    }
+
+    [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task Remove_Should_KeepToItsTime_WhenManyFilesAreInUse()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, variables: new Dictionary<string, string> { [RemoveCommand.WaitLimitVariable] = "3" });
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        var folder = CreateFiles(host, 400);
+        var held = Directory.GetFiles(folder).Select(file => new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read)).ToList();
+        var stopwatch = Stopwatch.StartNew();
+
+        try
+        {
+            Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("remove", folder, "--yes"), host.Output);
+        }
+        finally
+        {
+            held.ForEach(file => file.Dispose());
+        }
+
+        StringAssert.Contains(host.FlatOutput, "Close the apps that use these files");
+        Assert.IsLessThan(TimeSpan.FromSeconds(8), stopwatch.Elapsed, "bit remove waited more than its 3 seconds, with some time for itself.");
+    }
+
+    private static string CreateFiles(TestHost host, int count)
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Installed")).FullName;
+
+        for (var i = 0; i < count; i++)
+        {
+            File.WriteAllText(Path.Combine(folder, $"{i}.h"), "x");
+        }
+
+        return folder;
+    }
+
+    /// <summary>Lets this account read the folder but not delete anything in it, like an app's folder in Program Files, until it's disposed.</summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private sealed class OnlyAdministratorsDelete : IDisposable
+    {
+        private readonly DirectoryInfo folder;
+        private readonly FileSystemAccessRule denied = new(WindowsIdentity.GetCurrent().User!, FileSystemRights.Delete | FileSystemRights.DeleteSubdirectoriesAndFiles, InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Deny);
+
+        public OnlyAdministratorsDelete(string path)
+        {
+            folder = new DirectoryInfo(path);
+            var security = folder.GetAccessControl();
+            security.AddAccessRule(denied);
+            folder.SetAccessControl(security);
+        }
+
+        public void Dispose()
+        {
+            folder.Refresh();
+
+            if (folder.Exists is false)
+                return;
+
+            var security = folder.GetAccessControl();
+            security.RemoveAccessRule(denied);
+            folder.SetAccessControl(security);
+        }
+    }
 
     private static Process HoldFile(string shell, string file, int depth = 0)
     {

@@ -4,7 +4,9 @@ using System.IO.Pipes;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text.Json;
+using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 
 namespace Bit.Cli.Tools;
 
@@ -134,6 +136,27 @@ public sealed class AdministratorSession : IAsyncDisposable
         }
     }
 
+    /// <summary>Deletes the folder in the elevated process (See <see cref="RemoveCommand.DeleteAsAdministrator"/>). Null when that process failed or stopped.</summary>
+    public async Task<AdministratorDeletion?> DeleteFolderAsync(string folder, TimeSpan limit, CancellationToken cancellationToken)
+    {
+        await running.WaitAsync(cancellationToken);
+
+        try
+        {
+            await SendAsync(new AdministratorRequest { Delete = new AdministratorFolder(folder, limit) });
+
+            return await reader.ReadLineAsync(cancellationToken) is { } line ? JsonSerializer.Deserialize<AdministratorResponse>(line)?.Deletion : null;
+        }
+        catch (IOException)
+        {
+            return null;
+        }
+        finally
+        {
+            running.Release();
+        }
+    }
+
     public async ValueTask DisposeAsync()
     {
         try
@@ -209,6 +232,30 @@ public sealed class AdministratorSession : IAsyncDisposable
                 if (request.Cancel)
                 {
                     cancel?.Cancel();
+                }
+                else if (request.Delete is { } delete)
+                {
+                    if (current is not null)
+                    {
+                        await current;
+                    }
+
+                    current = Task.Run(() =>
+                    {
+                        AdministratorDeletion? deletion = null;
+
+                        try
+                        {
+                            deletion = RemoveCommand.DeleteAsAdministrator(cli, delete.Folder, delete.Limit);
+                        }
+                        catch (Exception exp)
+                        {
+                            cli.Log.Write($"admin-helper: {exp}");
+                        }
+
+                        // The bit that asked waits for an answer, whatever happened
+                        Send(new AdministratorResponse { Deletion = deletion });
+                    }, CancellationToken.None);
                 }
                 else if (request.Run is { } command)
                 {
@@ -326,9 +373,17 @@ public sealed class AdministratorSession : IAsyncDisposable
 
 public sealed record AdministratorCommand(string FileName, IReadOnlyList<string> Arguments, string? WorkingDirectory, IReadOnlyDictionary<string, string?>? Environment, int? TimeoutSeconds);
 
+public sealed record AdministratorFolder(string Folder, TimeSpan Limit);
+
+/// <param name="Holders">The apps that hold what's left.</param>
+/// <param name="InBackground">The folder is moved aside, and the rest of it is deleted after bit is done.</param>
+public sealed record AdministratorDeletion(FolderDeletion Deletion, IReadOnlyList<string> Holders, bool InBackground);
+
 public sealed record AdministratorRequest
 {
     public AdministratorCommand? Run { get; init; }
+
+    public AdministratorFolder? Delete { get; init; }
 
     public bool Cancel { get; init; }
 
@@ -340,6 +395,8 @@ public sealed record AdministratorResponse
     public bool Ready { get; init; }
 
     public string? Line { get; init; }
+
+    public AdministratorDeletion? Deletion { get; init; }
 
     public int? Exit { get; init; }
 

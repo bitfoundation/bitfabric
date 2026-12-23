@@ -18,6 +18,7 @@ public sealed class CliServices : IDisposable
         Settings = CliSettings.Load(environment);
         Telemetry = CliTelemetry.Disabled(TelemetryDecision.Resolve(environment, Settings, canSend: false));
         SelfUpdate = new SelfUpdate(this);
+        StartAdministrator = cancellationToken => Tools.AdministratorSession.StartAsync(this, cancellationToken);
     }
 
     public CliEnvironment Environment { get; }
@@ -65,6 +66,9 @@ public sealed class CliServices : IDisposable
     public Tools.AdministratorSession? Administrator { get; set; }
 
     public bool AdministratorDeclined { get; set; }
+
+    /// <summary>Asks Windows for administrator permission and starts bit's helper with it. The tests set it.</summary>
+    public Func<CancellationToken, Task<(Tools.AdministratorSession? Session, bool Declined)>> StartAdministrator { get; set; }
 
     public bool NonInteractive { get; private set; }
 

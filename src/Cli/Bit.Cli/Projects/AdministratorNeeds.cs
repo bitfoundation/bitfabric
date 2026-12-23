@@ -33,15 +33,17 @@ public static class AdministratorNeeds
         if (reasons.Count == 0)
             return;
 
-        var (session, declined) = await cli.Console.RunWithStatusAsync("Waiting for administrator permission (Windows asks once)", _ => AdministratorSession.StartAsync(cli, cancellationToken));
+        await AskAsync(cli, cancellationToken);
 
-        cli.Administrator = session;
-        cli.AdministratorDeclined = declined;
-
-        if (declined)
+        if (cli.AdministratorDeclined)
         {
             cli.Console.Out.MarkupLine($"  [yellow]{cli.Console.WarnSymbol}[/] Administrator permission was declined, so these steps run without it: {Markup.Escape(string.Join(", ", reasons))}.");
         }
+    }
+
+    public static async Task AskAsync(CliServices cli, CancellationToken cancellationToken)
+    {
+        (cli.Administrator, cli.AdministratorDeclined) = await cli.Console.RunWithStatusAsync("Waiting for administrator permission (Windows asks once)", _ => cli.StartAdministrator(cancellationToken));
     }
 
     public static async Task EndAsync(CliServices cli)
