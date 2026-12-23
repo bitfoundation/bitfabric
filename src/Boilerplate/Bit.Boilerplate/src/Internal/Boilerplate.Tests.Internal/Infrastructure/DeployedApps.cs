@@ -43,7 +43,7 @@ public static class DeployedApps
     /// <summary>Todo sample, Blazor WebAssembly Standalone published for the smallest download footprint (Azure Static Web App).</summary>
     public const string TodoSmall = "https://todo-small.bitfabric.co/";
 
-    /// <summary>Todo sample with the offline in-browser SQLite database and sync, full-offline bswup mode (Azure Static Web App).</summary>
+    /// <summary>Todo sample that keeps its data and photos in the browser and syncs them, full-offline bswup mode (Azure Static Web App).</summary>
     public const string TodoOffline = "https://todo-offline.bitfabric.co/";
 
     /// <summary>Sales module, prerendered PWA served by Server.Web with an integrated API (Azure Web App + Cloudflare CDN).</summary>

@@ -1,3 +1,4 @@
+using Bit.Bsync;
 using Microsoft.AspNetCore.Identity;
 using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Tests.Internal.Infrastructure.Services;
@@ -5,10 +6,10 @@ using Boilerplate.Tests.Internal.Infrastructure.Services;
 namespace Boilerplate.Tests.Internal.Features.Todo;
 
 /// <summary>
-/// <c>OfflineTodoTests</c>' scenario (Boilerplate.Tests) on the real thing: the offline todo demo is Blazor WebAssembly
-/// standalone, published in Release with EF Core's compiled model for its in-browser database and bswup's full offline
-/// mode - none of which a test server running the source tree exercises. A todo item added while offline has to live in
-/// the browser's database until the app is back online, and then reach the server's.
+/// <c>OfflineTodoSyncTests</c>' scenario (Boilerplate.Tests) on the real thing: the offline todo demo is Blazor WebAssembly
+/// standalone, trimmed, on another origin than its api and in bswup's full offline mode - none of which a test server running
+/// the source tree exercises. A todo item and its photo added while offline have to live in the browser until the app is back
+/// online, and then reach the server by themselves.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Web), Retry(2)]
 public partial class WebOfflineTodoSyncTests : AppTestBase
@@ -22,7 +23,7 @@ public partial class WebOfflineTodoSyncTests : AppTestBase
     /// which a user holding three already cannot get.
     /// </summary>
     [TestMethod]
-    public async Task ATodoItemAddedOffline_Should_ReachTheServer_OnceTheAppIsBackOnline()
+    public async Task ATodoItemAndItsPhotoAddedOffline_Should_ReachTheServer_OnceTheAppIsBackOnline()
     {
         await SkipWithoutGlobalAdminCredentials();
 
@@ -32,7 +33,6 @@ public partial class WebOfflineTodoSyncTests : AppTestBase
         var marker = Guid.NewGuid().ToString("N")[..10];
         var email = $"e2e-{marker}@bitfabric.co";
         var offlineTitle = $"added offline {marker}";
-        var onlineTitle = $"added online {marker}";
 
         var userId = await CreateTodoUser(dbContext, email);
 
@@ -48,31 +48,29 @@ public partial class WebOfflineTodoSyncTests : AppTestBase
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await Expect(page.Locator(".todo-list")).ToBeVisibleAsync();
 
-        // ---- Offline: the item lives only in the browser's database ----
+        // ---- Offline: the item and its photo live only in the browser, and are still there once the app starts again ----
         await Context.SetOfflineAsync(offline: true);
         await AddTodoItem(page, offlineTitle);
+        await AddPhoto(page, offlineTitle);
+        await page.ReloadAsync();
+        await Expect(TodoItem(page, offlineTitle).Locator(".todo-photos img")).ToBeVisibleAsync();
 
-        Assert.IsEmpty(await TitlesOnTheServer(dbContext, userId),
+        Assert.IsNull(await PhotosOnTheServer(dbContext, userId, offlineTitle),
             "The item added while offline is already on the server, so nothing was ever offline.");
 
-        // ---- Back online: the reload reconnects the app, and the next change pushes everything pending ----
+        // ---- Back online: what waits is sent without the user doing anything ----
         await Context.SetOfflineAsync(offline: false);
-        await page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Expect(page.GetByPlaceholder(AppStrings.TodoAddPlaceholder)).ToBeVisibleAsync();
-        await Expect(page.GetByText(offlineTitle)).ToBeVisibleAsync();
 
-        await AddTodoItem(page, onlineTitle);
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(60);
+        int? photos;
 
-        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
-        string[] synced;
-
-        while ((synced = await TitlesOnTheServer(dbContext, userId)).Length < 2 && DateTimeOffset.UtcNow < deadline)
+        while ((photos = await PhotosOnTheServer(dbContext, userId, offlineTitle)) is not 1 && DateTimeOffset.UtcNow < deadline)
         {
             await Task.Delay(TimeSpan.FromSeconds(1), TestContext.CancellationToken);
         }
 
-        Assert.Contains(offlineTitle, synced, "The item added while offline never reached the server's database.");
-        Assert.Contains(onlineTitle, synced, "The item added once back online never reached the server's database.");
+        Assert.AreEqual(1, photos, "The item added while offline never reached the server's database with its photo.");
+        await Expect(page.GetByText(AppStrings.OfflineTodoSynced)).ToBeVisibleAsync();
     }
 
     private async Task AddTodoItem(IPage page, string title)
@@ -84,12 +82,24 @@ public partial class WebOfflineTodoSyncTests : AppTestBase
         await Expect(page.GetByText(title)).ToBeVisibleAsync();
     }
 
-    private async Task<string[]> TitlesOnTheServer(AppDbContext dbContext, Guid userId)
+    private async Task AddPhoto(IPage page, string title)
     {
-        return await dbContext.TodoItems.IgnoreQueryFilters().AsNoTracking()
-            .Where(todoItem => todoItem.UserId == userId)
-            .Select(todoItem => todoItem.Title!)
-            .ToArrayAsync(TestContext.CancellationToken);
+        var fileChooser = await page.RunAndWaitForFileChooserAsync(() => TodoItem(page, title).GetByRole(AriaRole.Button, new() { Name = AppStrings.OfflineTodoAddPhotos }).ClickAsync());
+
+        await fileChooser.SetFilesAsync(new FilePayload { Name = "photo.png", MimeType = "image/png", Buffer = TestImages.ProfileImagePng() });
+
+        await Expect(TodoItem(page, title).Locator(".todo-photos img")).ToBeVisibleAsync();
+    }
+
+    private static ILocator TodoItem(IPage page, string title) => page.Locator(".todo-item", new() { HasText = title });
+
+    /// <returns>How many photos the item has on the server, null when it isn't there.</returns>
+    private async Task<int?> PhotosOnTheServer(AppDbContext dbContext, Guid userId, string title)
+    {
+        return await dbContext.TodoItems.IgnoreQueryFilters()
+            .Where(todoItem => todoItem.UserId == userId && todoItem.Title == title)
+            .Select(todoItem => (int?)todoItem.Photos.Count)
+            .FirstOrDefaultAsync(TestContext.CancellationToken);
     }
 
     /// <summary>A confirmed user in the store's members user-group, which carries Todo_Manage_Self.</summary>
@@ -130,7 +140,15 @@ public partial class WebOfflineTodoSyncTests : AppTestBase
         var globalApiClient = await DeployedApiClientProvider.GetGlobalApiClient(CancellationToken.None);
         await using var db = await globalApiClient.DbContextFactory!.CreateDbContextAsync(CancellationToken.None);
 
+        var scope = userId.ToString();
+        var feeds = db.Set<BsyncFeedRow>().Where(feed => feed.Scope == scope);
+
+        await db.Set<BsyncDocumentRow>().Where(row => feeds.Any(feed => feed.FeedId == row.FeedId)).ExecuteDeleteAsync(CancellationToken.None);
+        await db.Set<BsyncReceiptRow>().Where(row => feeds.Any(feed => feed.FeedId == row.FeedId)).ExecuteDeleteAsync(CancellationToken.None);
+        await feeds.ExecuteDeleteAsync(CancellationToken.None);
         await db.TodoItems.IgnoreQueryFilters().Where(todoItem => todoItem.UserId == userId).ExecuteDeleteAsync(CancellationToken.None);
+        // The demo's own OfflineSyncRetentionJobRunner deletes the photo's file, which no row names any more.
+        await db.SyncedFiles.Where(file => file.UserId == userId).ExecuteDeleteAsync(CancellationToken.None);
         await db.UserSessions.IgnoreQueryFilters().Where(session => session.UserId == userId).ExecuteDeleteAsync(CancellationToken.None);
         await db.UserRoles.IgnoreQueryFilters().Where(userRole => userRole.UserId == userId).ExecuteDeleteAsync(CancellationToken.None);
         await db.Users.IgnoreQueryFilters().Where(user => user.Id == userId).ExecuteDeleteAsync(CancellationToken.None);
