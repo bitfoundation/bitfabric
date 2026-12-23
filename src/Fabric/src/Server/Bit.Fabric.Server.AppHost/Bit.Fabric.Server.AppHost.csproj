@@ -16,6 +16,8 @@
         <PackageReference Include="Aspire.Hosting.AppHost" />
         <PackageReference Include="Shirubasoft.Aspire.CloudflareTunnels" />
         <PackageReference Include="Aspire.Hosting.Docker" />
+        <!-- Aspire.Hosting still brings 18.1.0, which NuGet reports as vulnerable. -->
+        <PackageReference Include="YamlDotNet" />
         <PackageReference Include="Aspire.Hosting.Redis" />
         <PackageReference Include="CommunityToolkit.Aspire.Hosting.MailPit" />
         <PackageReference Include="Aspire.Hosting.PostgreSQL" />
