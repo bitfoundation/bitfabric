@@ -55,6 +55,95 @@ window.landing = {
     }
 };
 
+// A link to another page of the site, and the browser's Back and Forward, fade into it. The page being left stays on screen
+// until the next one has its content and the pictures in sight: Blazor removes a page before the next one has read its
+// content, so an empty page, then empty picture frames, would flash between the two otherwise.
+(() => {
+    if (!document.startViewTransition) return;
+
+    // In milliseconds. The page takes no input while it waits, so a slow connection gets the next page as far as it is
+    const contentLimit = 800;
+    const picturesLimit = 400;
+
+    const wait = duration => new Promise(resolve => setTimeout(resolve, duration));
+
+    const nextPage = () => {
+        const heading = document.querySelector('main h1');
+        const text = heading?.textContent;
+        let observer;
+
+        const shown = new Promise(resolve => {
+            observer = new MutationObserver(() => {
+                const next = document.querySelector('main h1');
+                if (next && (next !== heading || next.textContent !== text)) resolve();
+            });
+            observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+        });
+
+        return Promise.race([shown, wait(contentLimit)]).finally(() => observer.disconnect());
+    };
+
+    const picturesInSight = () => {
+        const pictures = [...document.querySelectorAll('main img')].filter(picture => {
+            const box = picture.getBoundingClientRect();
+            return box.height > 0 && box.top < innerHeight && box.bottom > 0;
+        });
+
+        // A lazy picture starts loading only once it is about to be painted, and nothing is until the fade starts
+        for (const picture of pictures) picture.loading = 'eager';
+
+        return Promise.race([Promise.allSettled(pictures.map(picture => picture.decode())), wait(picturesLimit)]);
+    };
+
+    let isPassedOn = false;
+
+    // The event goes on, to the components and to Blazor, only once the browser has its picture of the page being left
+    const fade = (event, passOn, scroll) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const transition = document.startViewTransition(async () => {
+            const shown = nextPage();
+
+            isPassedOn = true;
+            try {
+                passOn();
+            } finally {
+                isPassedOn = false;
+            }
+
+            await shown;
+            scroll?.();
+            await picturesInSight();
+        });
+
+        // A fade the browser skips, as for a second click during the first one's, only loses the effect
+        for (const step of [transition.ready, transition.finished]) step.catch(() => { });
+    };
+
+    window.addEventListener('click', event => {
+        if (isPassedOn || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+        if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')
+            || link.origin !== location.origin || link.pathname === location.pathname || link.hash) return;
+
+        // Blazor's own scroll to the top is as smooth as the page's links to its sections, and would run after the fade
+        fade(event, () => event.target.dispatchEvent(new MouseEvent('click', event)), () => scrollTo({ top: 0, behavior: 'instant' }));
+    }, true);
+
+    // The address being left, which popstate doesn't tell: the browser raises this one first
+    let leftPath = null;
+    window.navigation?.addEventListener('currententrychange', ({ from }) => leftPath = from.url && new URL(from.url).pathname);
+
+    window.addEventListener('popstate', event => {
+        // A browser that animates the move itself, as an iPhone does for a swipe, needs no second fade
+        if (isPassedOn || !leftPath || leftPath === location.pathname || event.hasUAVisualTransition) return;
+
+        fade(event, () => window.dispatchEvent(new PopStateEvent('popstate', { state: event.state })));
+    }, true);
+})();
+
 // [mirror] the reconnect card's script - keep in sync with:
 // - src/Client/Boilerplate.Client.Core/Scripts/reconnect.ts
 // What CSS can't do for LandingReconnect.razor, the reconnect state of a Blazor Server circuit: Blazor sets the state's
