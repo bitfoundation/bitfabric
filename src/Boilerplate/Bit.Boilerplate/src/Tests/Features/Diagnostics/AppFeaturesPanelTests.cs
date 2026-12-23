@@ -36,7 +36,7 @@ public class AppFeaturesPanelTests
     }
 
     /// <summary>A bUnit context with the services the web app's client registers, on the configuration the test gives.</summary>
-    internal static BunitContext CreateContext(Action<IConfiguration> configure)
+    internal static BunitContext CreateContext(Action<IConfiguration> configure, Action<IServiceCollection>? configureServices = null)
     {
         var ctx = new BunitContext();
 
@@ -59,6 +59,7 @@ public class AppFeaturesPanelTests
         ctx.Services.AddScoped<ClientExceptionHandlerBase, WebClientExceptionHandler>();
         ctx.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri("http://localhost/") });
         ctx.Services.AddBrowserlessClientServices();
+        configureServices?.Invoke(ctx.Services);
 
         ctx.SetRendererInfo(new RendererInfo("WebAssembly", isInteractive: true));
 

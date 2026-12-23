@@ -140,7 +140,11 @@ public partial class TodoPage
             Title = newTodoTitle
         }, CurrentCancellationToken);
 
-        allTodoItems.Add(addedTodoItem!);
+        // A load that ended meanwhile already brought it.
+        if (allTodoItems.Exists(t => t.Id == addedTodoItem.Id) is false)
+        {
+            allTodoItems.Add(addedTodoItem);
+        }
 
         FilterViewTodoItems();
 

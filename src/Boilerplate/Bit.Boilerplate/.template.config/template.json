@@ -910,6 +910,7 @@
                     "exclude": [
                         "src/Shared/Features/Todo/**",
                         "src/Server/Boilerplate.Server.Api/Features/Todo/**",
+                        "src/Tests/Features/Todo/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/TodoPage.*",
                         "src/Workbench/Components/Pages/AppPages/Todo/**"
                     ]
@@ -919,6 +920,7 @@
                     "exclude": [
                         "src/Client/Boilerplate.Client.Core/Components/Pages/TodoPage.*",
                         "src/Workbench/Components/Pages/AppPages/Todo/**",
+                        "src/Tests/Features/Todo/TodoPageTests.cs",
                         "src/Tests/Features/ServerWeb/SlowDeviceStaysOnBlazorServerTests.cs",
                         "src/Tests/Features/Layout/ACircuitThatCantStartReloadsOnWebAssemblyTests.cs"
                     ]
@@ -926,7 +928,7 @@
                 {
                     "condition": "(offlineDb != true)",
                     "exclude": [
-                        "src/Tests/Features/Todo/**",
+                        "src/Tests/Features/Todo/OfflineTodoSyncTests.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Todo/TodoItemTableController.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Data/**",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/SyncService.cs",
