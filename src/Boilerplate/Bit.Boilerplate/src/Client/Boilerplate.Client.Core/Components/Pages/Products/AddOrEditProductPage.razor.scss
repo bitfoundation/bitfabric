@@ -1,12 +1,19 @@
+@import '../../../Styles/abstracts/_media-queries.scss';
+
 section {
-    width: 90vw;
-    max-width: 35rem;
-    border-radius: 4px;
-    padding-block: 1rem;
+    width: 100%;
+    max-width: 50rem;
 }
 
 ::deep {
     .loading-stack {
         height: calc(100vh / 2);
+    }
+
+    .description-toolbar {
+        @include lt-sm {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+        }
     }
 }

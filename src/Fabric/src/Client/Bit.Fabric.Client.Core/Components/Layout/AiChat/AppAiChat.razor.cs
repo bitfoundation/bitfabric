@@ -32,8 +32,6 @@ public partial class AppAiChat : IAppAiChat
     /// <summary>The voice reads slowly at 1; browsers keep its pitch.</summary>
     private const double ReadAloudPlaybackRate = 1.25;
 
-    [CascadingParameter] public BitDir? CurrentDir { get; set; }
-
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
     /// <summary>A prompt of the app's own the chat sends as it opens, once it has read its conversation back (See AppAiChatPanel.OpenAndSend).</summary>
@@ -100,9 +98,12 @@ public partial class AppAiChat : IAppAiChat
             // Accept only narrows the file dialog; the composer checks a drop and a paste against it too
             new BitAiPromptInputParams { Accept = ImageUploadContentTypes.Accept, MaxAttachments = MaxImagesPerMessage },
             new BitAiVoiceInputParams { MaxRecordingSize = MaxRecordingSize },
+            // At the start of the line, rather than after the room of actions that show only under the pointer
+            new BitAiMessageActionsParams { Styles = new() { Time = "order:-1" } },
             new BitAiToolApprovalParams { DetailTemplate = ApprovalDetails },
             // A step's title already says what it called, in the user's language; the tags would repeat it by the tool's name
             new BitAiAgentRunViewParams { Classes = new() { Step = new() { ToolCalls = "step-tool-calls" } } },
+            new BitAiJsonViewParams { Dir = BitDir.Ltr },
             // A line the size of a tool call's rather than a box: an answer that reasons between its calls shows several
             new BitAiReasoningPartViewParams
             {

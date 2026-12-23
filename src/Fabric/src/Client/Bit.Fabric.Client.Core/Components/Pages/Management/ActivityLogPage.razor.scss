@@ -1,3 +1,4 @@
+@import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
 .activity-log {
@@ -11,11 +12,15 @@
     gap: 0.75rem;
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
 
     ::deep .search {
         width: 18rem;
+
+        @include lt-sm {
+            width: 100%;
+        }
     }
 }
 
@@ -32,6 +37,21 @@
 
     ::deep .filter {
         width: 10.5rem;
+
+        // Two in a row, as wide as the search above them.
+        @include lt-sm {
+            width: auto;
+            flex: 1 1 10rem;
+        }
+    }
+
+    ::deep .count {
+        margin-inline-start: auto;
+
+        @include xs {
+            flex-basis: 100%;
+            margin-inline-start: 0;
+        }
     }
 }
 
@@ -53,8 +73,19 @@
 .from,
 .item-text {
     display: flex;
+    min-width: 0;
     line-height: 1.25;
     flex-direction: column;
+
+    span,
+    small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    [dir="rtl"] & :is(span, small) {
+        text-align: right;
+    }
 
     small {
         color: $bit-color-foreground-secondary;
@@ -67,10 +98,17 @@
     align-items: center;
     color: $bit-color-foreground-secondary;
     --bit-Icon-color: #{$bit-color-foreground-secondary};
+
+    // As wide as a persona's coin, so the names stand in one line
+    ::deep .who-icon {
+        width: 1.5rem;
+        text-align: center;
+    }
 }
 
 .item {
     gap: 0.5rem;
+    min-width: 0;
     display: flex;
     align-items: center;
 
@@ -81,17 +119,22 @@
 
 .item-title {
     font-weight: 600;
-    unicode-bidi: plaintext;
 }
 
 .summary {
-    display: block;
-    overflow: hidden;
+    gap: 0.25rem;
+    display: flex;
     white-space: nowrap;
-    text-overflow: ellipsis;
+
+    // A value is cut at its own end, in its own direction
+    bdi {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 
 .more {
-    margin-inline-start: 0.5rem;
+    margin-inline-start: 0.25rem;
     color: $bit-color-foreground-secondary;
 }

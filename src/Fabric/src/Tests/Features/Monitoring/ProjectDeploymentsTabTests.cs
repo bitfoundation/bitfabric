@@ -74,7 +74,7 @@ public class ProjectDeploymentsTabTests
         Assert.IsEmpty(cut.FindAll(".group"));
         cut.FindAll("li.deployment")[0].QuerySelectorAll("button").Single(button => button.TextContent.Contains(AppStrings.MonitoringShowItsSettings)).Click();
 
-        var groups = cut.FindAll(".group h4").Select(title => title.TextContent.Trim()).ToArray();
+        var groups = cut.FindAll(".group h3").Select(title => title.TextContent.Trim()).ToArray();
         Assert.AreSequenceEqual(new[] { AppStrings.MonitoringSettingsGroupTemplate, AppStrings.MonitoringSettingsGroupRendering, AppStrings.MonitoringSettingsGroupCaching, AppStrings.MonitoringSettingsGroupLanguages }, groups);
         Assert.HasCount(2, cut.FindAll(".setting.is-changed"));
         Assert.Contains("Blazor Server", cut.Find(".groups").TextContent, "A render mode by Microsoft's name for it.");

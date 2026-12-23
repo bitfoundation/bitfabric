@@ -538,6 +538,12 @@
   <data name="FileUploadUploadAllText" xml:space="preserve">
     <value>सभी अपलोड करें</value>
   </data>
+  <data name="NavPanelNoResultsText" xml:space="preserve">
+    <value>कोई परिणाम नहीं मिला</value>
+  </data>
+  <data name="NavPanelSearchAnnouncement" xml:space="preserve">
+    <value>मिले परिणाम: {0}</value>
+  </data>
   <data name="LinkNewTabHint" xml:space="preserve">
     <value>(नए टैब में खुलता है)</value>
   </data>

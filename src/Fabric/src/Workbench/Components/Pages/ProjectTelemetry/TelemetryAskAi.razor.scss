@@ -52,6 +52,10 @@
     }
 }
 
+::deep .close {
+    margin-inline-end: -0.5rem;
+}
+
 .ask-lead {
     margin: 0;
     font-size: 14px;

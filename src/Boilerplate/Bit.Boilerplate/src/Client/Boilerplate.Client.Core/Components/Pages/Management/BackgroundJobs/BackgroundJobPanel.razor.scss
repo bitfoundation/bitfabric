@@ -27,6 +27,7 @@
     row-gap: 0.375rem;
     column-gap: 1rem;
     grid-template-columns: auto 1fr;
+    font-size: $bit-typography-body2-font-size;
 
     dt {
         color: $bit-color-foreground-secondary;
@@ -79,6 +80,12 @@
     border: $bit-shape-border-width solid $bit-color-border-secondary;
 }
 
+// The accordion around it draws the box
+.trace {
+    border: none;
+    background-color: transparent;
+}
+
 .change {
     gap: 0.125rem;
     display: flex;
@@ -94,6 +101,7 @@
 
     small {
         color: $bit-color-foreground-secondary;
+        font-size: $bit-typography-caption1-font-size;
     }
 }
 
@@ -108,4 +116,5 @@
 
 .change-fact {
     color: $bit-color-foreground-secondary;
+    font-size: $bit-typography-caption1-font-size;
 }

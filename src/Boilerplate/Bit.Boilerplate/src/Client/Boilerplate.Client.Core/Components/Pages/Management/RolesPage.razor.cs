@@ -4,6 +4,8 @@ namespace Boilerplate.Client.Core.Components.Pages.Management;
 
 public partial class RolesPage
 {
+    [CascadingParameter] public BitDir? CurrentDir { get; set; }
+
     private RoleDto? selectedRole;
     private Guid? loadedRoleId;
     private string? newRoleName;
@@ -24,6 +26,9 @@ public partial class RolesPage
     private long? membersCount;
     private string? nonMembersSearchText;
     private long? nonMembersCount;
+    private bool loadFailed;
+    private bool membersLoadFailed;
+    private bool nonMembersLoadFailed;
     private BitSearchBox searchBox = default!;
     private BitVirtualize<RoleDto> rolesList = default!;
     private BitVirtualize<UserDto>? membersList;
@@ -75,13 +80,20 @@ public partial class RolesPage
 
             var page = await roleManagementController.WithQuery(query.ToString()).GetRoles(request.CancellationToken);
 
+            loadFailed = false;
             rolesCount = page.TotalCount;
 
             return new(page.Items, (int)page.TotalCount);
         }
-        catch (Exception exp)
+        catch (Exception) when (request.CancellationToken.IsCancellationRequested) // A newer read took its place
         {
-            ExceptionHandler.Handle(exp);
+            return new([], 0);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            rolesCount = null;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
             return new([], 0);
         }
         finally
@@ -105,13 +117,20 @@ public partial class RolesPage
             var page = await roleManagementController.WithQuery(UserDto.ListQuery(membersSearchText, request.StartIndex, request.Count))
                                                      .GetMembers(selectedRole.Id, request.CancellationToken);
 
+            membersLoadFailed = false;
             membersCount = page.TotalCount;
 
             return new(page.Items, (int)page.TotalCount);
         }
-        catch (Exception exp)
+        catch (Exception) when (request.CancellationToken.IsCancellationRequested) // A newer read took its place
         {
-            ExceptionHandler.Handle(exp);
+            return new([], 0);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            membersLoadFailed = true;
+            membersCount = null;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
             return new([], 0);
         }
         finally
@@ -143,13 +162,19 @@ public partial class RolesPage
                 else break;
             }
 
+            nonMembersLoadFailed = false;
             nonMembersCount = page.TotalCount + addedUsers.Count;
 
             return new(rows, (int)nonMembersCount);
         }
-        catch (Exception exp)
+        catch (Exception) when (request.CancellationToken.IsCancellationRequested) // A newer read took its place
         {
-            ExceptionHandler.Handle(exp);
+            return new([], 0);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            nonMembersLoadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
             return new([], 0);
         }
     }

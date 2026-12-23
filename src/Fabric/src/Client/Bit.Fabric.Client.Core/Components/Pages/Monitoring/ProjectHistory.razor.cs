@@ -1,5 +1,6 @@
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 
@@ -35,6 +36,7 @@ public partial class ProjectHistory
     private ProjectHistoryDay[] days = [];
     private (string Key, string Title, ProjectHistoryDay[] Days, double? Uptime)[] rows = [];
     private DateOnly? selectedDay;
+    private ElementReference dayPanel;
 
     /// <summary>The part the tab shows alone, when the history has it; null shows them all.</summary>
     private ProjectHistoryPartDto? onlyPart;
@@ -65,7 +67,28 @@ public partial class ProjectHistory
         ];
     }
 
-    private void Select(ProjectHistoryDay day) => selectedDay = selectedDay == day.Date ? null : day.Date;
+    private async Task Select(ProjectHistoryDay day)
+    {
+        selectedDay = selectedDay == day.Date ? null : day.Date;
+
+        if (selectedDay is null)
+            return;
+
+        // The panel is on the page once this render is done, below every part's row.
+        await Task.Yield();
+        await dayPanel.ScrollIntoView(new ScrollIntoViewOptions { Block = ScrollLogicalPosition.Nearest });
+    }
+
+    /// <summary>The picked day's place in <see cref="days"/>, today's when none is picked.</summary>
+    private int SelectedIndex => selectedDay is { } date ? Array.FindIndex(days, day => day.Date == date) : DayCount - 1;
+
+    private void Step(int by) => selectedDay = days[Math.Clamp(SelectedIndex + by, 0, DayCount - 1)].Date;
+
+    private void OnKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key is "ArrowLeft") Step(-1);
+        else if (args.Key is "ArrowRight") Step(1);
+    }
 
     /// <summary>On one part, a day's incidents are those about it, and its stretches its own.</summary>
     private bool IsAboutTheShownPart(ProjectIncidentDto incident) => onlyPart is null || incident.CheckKeys.Contains(onlyPart.Key);
@@ -82,7 +105,9 @@ public partial class ProjectHistory
             ? Localizer[nameof(AppStrings.MonitoringDayNotInTheReport), title, day.Date.ToString("d", CultureInfo.CurrentUICulture)]
             : ProjectDayWords.Label(Localizer, title, day.Tone, day.Date, day.DownMinutes, day.DegradedMinutes);
 
-    private string LocalTime(DateTimeOffset at, string format) => TimeZoneService.ToLocalTime(at).ToString(format, CultureInfo.CurrentUICulture);
+    private static string LongDate(ProjectHistoryDay day) => day.Date.ToString("D", CultureInfo.CurrentUICulture);
+
+    private string LocalTime(DateTimeOffset at, string format) => ProjectText.Time(TimeZoneService.ToLocalTime(at), format);
 
     private static string Percent(double? value) => value is { } percent ? ProjectCard.FormatPercent(percent) : "—";
 }

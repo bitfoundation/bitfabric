@@ -2,6 +2,8 @@
 
 <DashboardCard Title="@Localizer[nameof(AppStrings.DashboardRecentOrders)]"
                Subtitle="@Localizer[nameof(AppStrings.DashboardRecentOrdersSubtitle)]"
+               LoadFailed="LoadFailed"
+               OnRetry="WrapHandled(GetData)"
                IsLoading="Data is null">
     <Placeholder>
         <BitStack Gap="1rem">
@@ -25,13 +27,14 @@
                     <BitPersona PrimaryText="@order.Customer"
                                 SecondaryText="@order.Model"
                                 Size="BitPersonaSize.Size32"
-                                Classes="@(new() { Root = "customer" })" />
+                                Classes="@(new() { Root = "customer", SecondaryTextContainer = "app-latin-digits" })" />
                     <BitStack Gap="0.125rem" AutoSize HorizontalAlign="BitAlignment.End">
                         <BitText Typography="BitTypography.Body2" Class="amount"><bdi dir="ltr">@order.Amount.ToString("C0", DashboardSampleData.Currency)</bdi></BitText>
                         <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="@StatusColor(order.Status)" Text="@StatusText(order.Status)" />
                     </BitStack>
                     <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="placed-on">
-                        <bdi dir="ltr">@order.Number</bdi> · @TimeZoneService.ToLocalTime(order.PlacedOn).ToString("g", CultureInfo.CurrentCulture)
+                        <bdi dir="ltr" class="app-latin-digits">@order.Number</bdi>
+                        <span>@TimeZoneService.ToLocalTime(order.PlacedOn).ToString("g", CultureInfo.CurrentCulture)</span>
                     </BitText>
                 </li>
             }

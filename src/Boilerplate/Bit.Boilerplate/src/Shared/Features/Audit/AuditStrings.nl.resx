@@ -157,9 +157,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} rij</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>Het activiteitenlog kon niet worden geladen.</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>Er is nog niets gebeurd</value>
   </data>

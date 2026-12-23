@@ -7,6 +7,7 @@
              @bind-Toggled="isNavPanelToggled"
              IconNavUrl="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)"
              Class="nav-panel"
+             Classes="@(new() { ToggleButton = "nav-panel-toggle" })"
              Items="GetItems()"
              IconUrl="_content/Boilerplate.Client.Core/images/bit-logo.svg">
     <Footer>
@@ -36,14 +37,14 @@
                                      Href="@PageUrls.ManageMyTenants"
                                      Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
                                      NoWrap>
-                        <BitText Typography="BitTypography.Caption2">
+                        <BitText Typography="BitTypography.Caption1">
                             @(string.IsNullOrWhiteSpace(CurrentTenant.Title) ? CurrentTenant.Name : CurrentTenant.Title)
                         </BitText>
                     </BitActionButton>
                 }
                 @*#endif*@
                 <BitActionButton Class="app-version" OnClick="WrapHandled(UpdateApp)">
-                    <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
+                    <BitText Class="app-latin-digits" Typography="BitTypography.Caption1">@TelemetryContext.AppVersion</BitText>
                 </BitActionButton>
             }
         </BitStack>

@@ -84,15 +84,21 @@
         }
     }
 
+    // From edge to edge, and the whole of a phone's screen.
     .panel-cnt {
-        top: $bit-env-inset-top;
-        bottom: $bit-env-inset-bottom;
-        height: $bit-env-height-available;
+        padding-block: $bit-env-inset-top $bit-env-inset-bottom;
+
+        @include lt-sm {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 0;
+        }
     }
 
     .panel-cnt.maximized {
         width: 100%;
         max-width: 100%;
+        border-radius: 0;
 
         .body {
             width: 100%;
@@ -107,7 +113,8 @@
 
 // While a popup of the modal service is open, such as the sign-in popup a phone shows full screen, the button would cover what it
 // shows. MainLayout gives each one the modal class: [aria-modal] alone also matches the closed calendar a date picker keeps in the page.
-:root:has(.modal:not([inert])) section ::deep .open-panel-button {
+// It would also stick out from under the account menu and the bottom bar's More.
+:root:has(.modal:not([inert]), .app-menu [aria-expanded="true"], .app-more [aria-expanded="true"]) section ::deep .open-panel-button {
     visibility: hidden;
 }
 

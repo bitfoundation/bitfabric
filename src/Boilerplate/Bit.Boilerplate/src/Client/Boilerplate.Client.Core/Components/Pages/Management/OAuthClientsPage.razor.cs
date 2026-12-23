@@ -11,6 +11,7 @@ public partial class OAuthClientsPage
     private enum Busy { None, Revoking }
 
     private bool isLoading = true;
+    private bool loadFailed;
     private Busy busyAction;
     private string? busyClientId;
     private List<OAuthClientDto> clients = [];
@@ -29,6 +30,12 @@ public partial class OAuthClientsPage
         try
         {
             clients = await oauthClientManagementController.GetAllClients(CurrentCancellationToken);
+            loadFailed = false;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
         finally
         {

@@ -48,7 +48,7 @@ public partial class ProjectMapDetails
         _ => Localizer[nameof(AppStrings.MonitoringWorks)]
     };
 
-    private string LocalTime(DateTimeOffset at, string format) => TimeZoneService.ToLocalTime(at).ToString(format, CultureInfo.CurrentUICulture);
+    private string LocalTime(DateTimeOffset at, string format) => ProjectText.Time(TimeZoneService.ToLocalTime(at), format);
 
     private string Ago(DateTimeOffset at)
     {

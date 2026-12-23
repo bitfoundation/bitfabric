@@ -36,5 +36,7 @@
 }
 
 ::deep .placed-on {
+    gap: 0.75rem;
+    display: flex;
     grid-column: 1 / -1;
 }

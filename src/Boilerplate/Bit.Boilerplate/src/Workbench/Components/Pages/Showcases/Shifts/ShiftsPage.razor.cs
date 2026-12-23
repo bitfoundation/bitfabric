@@ -10,7 +10,7 @@ public partial class ShiftsPage
 
     private static readonly string[] allStaffKeys = [.. ShiftsService.Staff.Select(member => member.NameKey)];
 
-    private static readonly ShiftRole[] allRoles = Enum.GetValues<ShiftRole>();
+    private static readonly string[] allRoleKeys = Enum.GetNames<ShiftRole>();
 
     /// <summary>Each role's color, a data color for the calendar, the legend and the filters.</summary>
     private static readonly Dictionary<ShiftRole, string> roleColors = new()
@@ -33,7 +33,7 @@ public partial class ShiftsPage
     private IReadOnlyList<BitFullCalendarResource> resources = [];
     private IReadOnlyList<BitFullCalendarColorOption> roles = [];
     private List<BitDropdownItem<string>> staffFilterItems = [];
-    private List<BitDropdownItem<ShiftRole>> roleFilterItems = [];
+    private List<BitDropdownItem<string>> roleFilterItems = [];
     private BitFullCalendarStrings texts = new();
     // Shifts stay within opening hours and may not overlap.
     private readonly BitFullCalendarSettings settings = new()
@@ -75,7 +75,7 @@ public partial class ShiftsPage
         texts = CreateTexts();
         roles = [.. Enum.GetValues<ShiftRole>().Select(role => new BitFullCalendarColorOption { Id = ToColorId(role), Title = Localizer[$"ShiftsRole{role}"], Value = roleColors[role] })];
         staffFilterItems = [.. ShiftsService.Staff.Select(member => new BitDropdownItem<string> { Value = member.NameKey, Text = Localizer[member.NameKey] })];
-        roleFilterItems = [.. Enum.GetValues<ShiftRole>().Select(role => new BitDropdownItem<ShiftRole> { Value = role, Text = Localizer[$"ShiftsRole{role}"] })];
+        roleFilterItems = [.. Enum.GetValues<ShiftRole>().Select(role => new BitDropdownItem<string> { Value = role.ToString(), Text = Localizer[$"ShiftsRole{role}"] })];
         resources = CreateResources();
 
         Subscribe(store);
@@ -130,7 +130,7 @@ public partial class ShiftsPage
         : string.Join(", ", keys.Select(key => Localizer[key].Value));
 
     /// <summary>The role filter's text: all roles, or the chosen ones.</summary>
-    private string RoleFilterText => store.RoleFilter is not { } filter || filter.Length == allRoles.Length
+    private string RoleFilterText => store.RoleFilter is not { } filter || filter.Length == allRoleKeys.Length
         ? Localizer[nameof(WorkbenchStrings.ShiftsAllRoles)]
         : string.Join(", ", filter.Select(role => Localizer[$"ShiftsRole{role}"].Value));
 
@@ -140,7 +140,7 @@ public partial class ShiftsPage
 
     private void FilterStaff(IEnumerable<string?> keys) => store.FilterStaff([.. keys.OfType<string>()]);
 
-    private void FilterRoles(IEnumerable<ShiftRole> filter) => store.FilterRoles([.. filter]);
+    private void FilterRoles(IEnumerable<string?> keys) => store.FilterRoles([.. keys.OfType<string>().Select(Enum.Parse<ShiftRole>)]);
 
     /// <summary>Reloads the shifts when the store got them from elsewhere, like a reset; the page's own saves are skipped.</summary>
     private void OnStoredShiftsChanged(Shift[]? stored)

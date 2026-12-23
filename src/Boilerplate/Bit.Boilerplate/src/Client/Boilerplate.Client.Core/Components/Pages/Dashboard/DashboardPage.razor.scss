@@ -9,12 +9,18 @@ section {
     --bit-Chart-series-color-3: #{$bit-color-success};
     --bit-Chart-series-color-4: #{$bit-color-warning};
     --bit-Chart-series-color-5: #{$bit-color-severe-warning};
-    --bit-Chart-surface-color: #{$bit-color-background-primary};
+    --bit-Chart-surface-color: var(--bit-Card-background, #{$bit-color-background-primary});
 }
 
 ::deep .data-source {
     min-width: 0;
     flex: 1 1 auto;
+}
+
+::deep .data-source-icon {
+    display: flex;
+    align-items: center;
+    height: calc(#{$bit-typography-body2-font-size} * #{$bit-typography-body2-line-height});
 }
 
 ::deep .widgets {
@@ -39,8 +45,11 @@ section {
     &.editing {
         > * {
             cursor: grab;
-            border-radius: 0.5rem;
-            outline: 1px dashed currentColor;
+            display: grid;
+            outline-offset: 0.5rem;
+            border-radius: $bit-shape-radius-surface;
+            outline: 1px dashed $bit-color-foreground-tertiary;
+            grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
         }
 
         .hidden-widget {

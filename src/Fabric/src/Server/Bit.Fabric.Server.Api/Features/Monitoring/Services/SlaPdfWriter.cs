@@ -402,7 +402,7 @@ public sealed class SlaPdfWriter(ProjectSlaReportDto report, IStringLocalizer<Ap
     }
 
     /// <summary>"99.95%", never rounded up to a promise it didn't meet.</summary>
-    private string Percent(double? value) => value is { } percent ? $"{(Math.Floor(percent * 1000) / 1000).ToString("0.0##", culture)}%" : "—";
+    private string Percent(double? value) => value is { } percent ? MonitoringWords.Percent((Math.Floor(percent * 1000) / 1000).ToString("0.0##", culture), culture) : "—";
 
     private string Number(double value) => value.ToString("0.##", culture);
 

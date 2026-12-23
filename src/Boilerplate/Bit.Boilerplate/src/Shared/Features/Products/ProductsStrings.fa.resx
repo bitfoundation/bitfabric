@@ -128,7 +128,7 @@
     <value>افزودن محصول</value>
   </data>
   <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>نام محصول، دسته بندی و توضیحات را در اینجا جستجو کنید...</value>
+    <value>جستجوی محصولات</value>
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>انتخاب دسته</value>
@@ -140,7 +140,7 @@
     <value>محصولات</value>
   </data>
   <data name="AreYouSureWannaDeleteProduct" xml:space="preserve">
-    <value>آیا مطمئن هستید که می خواهید محصول {0} را حذف کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید محصول {0} را حذف کنید؟</value>
   </data>
   <data name="DeleteProduct" xml:space="preserve">
     <value>حذف محصول</value>

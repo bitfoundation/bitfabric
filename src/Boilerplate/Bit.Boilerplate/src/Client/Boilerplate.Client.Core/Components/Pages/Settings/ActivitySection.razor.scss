@@ -13,6 +13,7 @@
 }
 
 .filters {
+    --bit-Button-min-width: 0;
     gap: 0.5rem;
     display: flex;
     flex-wrap: wrap;
@@ -59,8 +60,8 @@
 }
 
 .action-icon {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
     flex: none;
     display: flex;
     border-radius: 50%;
@@ -70,7 +71,8 @@
     --bit-Icon-color: #{$bit-color-primary};
 
     &.account {
-        background-color: $bit-color-background-tertiary;
+        // A wash of the text's own color, which shows on every surface the rows lie on.
+        background-color: color-mix(in srgb, #{$bit-color-foreground-primary} 8%, transparent);
         --bit-Icon-color: #{$bit-color-foreground-secondary};
     }
 
@@ -82,8 +84,6 @@
 
 ::deep .actor {
     flex: none;
-    width: 2.25rem;
-    justify-content: center;
 }
 
 ::deep .alerted {
@@ -100,6 +100,13 @@
 
 .kind {
     color: $bit-color-foreground-secondary;
+}
+
+// A gap rather than a dot, which reads as a zero beside Persian digits.
+::deep .meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
 }
 
 ::deep .more {

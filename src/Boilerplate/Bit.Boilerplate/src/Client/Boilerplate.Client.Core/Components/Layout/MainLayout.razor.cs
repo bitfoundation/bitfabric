@@ -9,7 +9,7 @@ namespace Boilerplate.Client.Core.Components.Layout;
 
 public partial class MainLayout : IAsyncDisposable
 {
-    private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal" } };
+    private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal", Overlay = "modal-overlay" } };
 
     [CascadingParameter] public Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
 

@@ -56,7 +56,7 @@ public partial class ProjectSettingValue
                 break;
 
             case JsonValueKind.String when string.Equals(Path, ProjectSettingsJson.StartedAtPath, StringComparison.OrdinalIgnoreCase) && value.TryGetDateTimeOffset(out var at):
-                text = TimeZoneService.ToLocalTime(at).ToString("g", CultureInfo.CurrentUICulture);
+                text = ProjectText.Time(TimeZoneService.ToLocalTime(at), "g");
                 break;
 
             case JsonValueKind.String when string.Equals(Path, "rendering.blazorMode", StringComparison.OrdinalIgnoreCase):

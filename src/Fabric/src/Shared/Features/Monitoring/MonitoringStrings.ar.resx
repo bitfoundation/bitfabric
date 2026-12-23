@@ -191,7 +191,7 @@
     <value>زمن الاستجابة</value>
   </data>
   <data name="MonitoringSlowest5Percent" xml:space="preserve">
-    <value>أبطأ 5%</value>
+    <value>أبطأ 5٪</value>
   </data>
   <data name="MonitoringResponseTimeLast24Hours" xml:space="preserve">
     <value>زمن الاستجابة خلال آخر 24 ساعة</value>
@@ -269,7 +269,7 @@
     <value>اسم المشروع</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>المتابعة إلى الموافقة في تطبيقك</value>
+    <value>الموافقة في تطبيقك</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>يطلب منك تطبيقك تسجيل الدخول بالتحقق بخطوتين والموافقة على قراءة سلامته. وبحكم التصميم، لا تصل بياناته ولا مستخدموه أبدًا إلى bit Fabric.</value>
@@ -369,6 +369,9 @@
   </data>
   <data name="MonitoringRestart" xml:space="preserve">
     <value>إعادة تشغيل</value>
+  </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>الصفحة الرئيسية</value>
   </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
     <value>الصفحة الرئيسية · {0}</value>
@@ -539,7 +542,7 @@
     <value>افتحها مرة أخرى</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>لا يذكر {0} أنه تطبيق مصنوع باستخدام قالب bit platform: فمثل هذا التطبيق يخبر بمكان خادمه في /.well-known/bit-app/v1.json.</value>
+    <value>لا يذكر {0} أنه تطبيق مصنوع باستخدام قالب bit platform: فمثل هذا التطبيق يخبر بمكان خادمه في &#x2066;/.well-known/bit-app/v1.json&#x2069;.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} أجزاء</value>
@@ -875,7 +878,7 @@
     <value>تم الحفظ.</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>كل يوم {0}، {1}–{2}</value>
+    <value>كل يوم {0}، {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} يتولى الأمر.</value>
@@ -941,7 +944,7 @@
     <value>يوم واحد و{0} ساعة</value>
   </data>
   <data name="MonitoringDot" xml:space="preserve">
-    <value> · </value>
+    <value>&#xA0;· </value>
   </data>
   <data name="MonitoringPartsSeparator" xml:space="preserve">
     <value>، </value>
@@ -1010,10 +1013,10 @@
     <value>لا توجد قراءة في الساعة الأخيرة بعد.</value>
   </data>
   <data name="MonitoringReadingFromDataCenter" xml:space="preserve">
-    <value>{0} من مركز البيانات {1}، {2}</value>
+    <value>{0} من مركز البيانات {1}&#x200F;، {2}</value>
   </data>
   <data name="MonitoringNoAnswerFromDataCenter" xml:space="preserve">
-    <value>لا استجابة من مركز البيانات {0}، {1}</value>
+    <value>لا استجابة من مركز البيانات {0}&#x200F;، {1}</value>
   </data>
   <data name="MonitoringNoSuchNetworkLocation" xml:space="preserve">
     <value>لا يضم bitplatform Network موقعًا كهذا.</value>
@@ -1364,7 +1367,7 @@
     <value>رصيد الخدمة</value>
   </data>
   <data name="MonitoringSlaCreditBack" xml:space="preserve">
-    <value>استرداد {0}%</value>
+    <value>استرداد {0}٪</value>
   </data>
   <data name="MonitoringSlaBelowInYourContract" xml:space="preserve">
     <value>أقل من {0} وفق عقدك</value>
@@ -1418,7 +1421,7 @@
     <value>{0}: {1} محتسبة، {2} انقطاع، {3} انقطاع جزئي، {4} بطء.</value>
   </data>
   <data name="MonitoringSlaWeightsHelp" xml:space="preserve">
-    <value>يحتسب Atlassian Statuspage وGitHub الانقطاع الجزئي بنسبة 30%. لا يستطيع تقرير حالة تطبيقك بعدُ التمييز بين البطء والعمل الطبيعي، لذا لا يُحتسب شيء بطيئًا حاليًا. وأيًّا كان ما تختاره، فإنه يُطبع في كل تقرير.</value>
+    <value>يحتسب Atlassian Statuspage وGitHub الانقطاع الجزئي بنسبة 30٪. لا يستطيع تقرير حالة تطبيقك بعدُ التمييز بين البطء والعمل الطبيعي، لذا لا يُحتسب شيء بطيئًا حاليًا. وأيًّا كان ما تختاره، فإنه يُطبع في كل تقرير.</value>
   </data>
   <data name="MonitoringSlaEachPartIn" xml:space="preserve">
     <value>كل جزء من تطبيقك في {0}</value>
@@ -1445,10 +1448,10 @@
     <value>ما تعيده عندما يقصر شهر عن التزامك، كما ينص عقدك. يعرضه التقرير لعميلك.</value>
   </data>
   <data name="MonitoringSlaBelowInPercent" xml:space="preserve">
-    <value>أقل من (%)</value>
+    <value>أقل من (٪)</value>
   </data>
   <data name="MonitoringSlaBackInPercent" xml:space="preserve">
-    <value>الاسترداد (%)</value>
+    <value>الاسترداد (٪)</value>
   </data>
   <data name="MonitoringSlaAddATier" xml:space="preserve">
     <value>إضافة مستوى</value>
@@ -1508,7 +1511,7 @@
     <value>التوفّر = (المحتسب − الانقطاع − {0} × الانقطاع الجزئي − {1} × البطء) ÷ المحتسب</value>
   </data>
   <data name="MonitoringSlaPdfHowItsCounted" xml:space="preserve">
-    <value>تُحتسب كل دقيقة من الشهر، باستثناء الصيانة التي أعلنتها، والوقت الذي سبق مراقبة bit Fabric لتطبيقك، والوقت الذي تعذّرت فيه قراءة حالة تطبيقك. يُحتسب توقف التطبيق كاملًا؛ ويُحتسب تعطّل جزء بينما يعمل الباقي انقطاعًا بنسبة {0}%؛ ويُحتسب البطء مع استمرار العمل بنسبة {1}%.</value>
+    <value>تُحتسب كل دقيقة من الشهر، باستثناء الصيانة التي أعلنتها، والوقت الذي سبق مراقبة bit Fabric لتطبيقك، والوقت الذي تعذّرت فيه قراءة حالة تطبيقك. يُحتسب توقف التطبيق كاملًا؛ ويُحتسب تعطّل جزء بينما يعمل الباقي انقطاعًا بنسبة {0}٪؛ ويُحتسب البطء مع استمرار العمل بنسبة {1}٪.</value>
   </data>
   <data name="MonitoringSlaPdfThisMonth" xml:space="preserve">
     <value>هذا الشهر: {0} محتسبة، {1} انقطاع، {2} انقطاع جزئي، {3} بطء.</value>
@@ -1538,7 +1541,7 @@
     <value>يتراوح الوزن بين لا شيء من الدقيقة والدقيقة كاملة.</value>
   </data>
   <data name="MonitoringSlaInvalidCredits" xml:space="preserve">
-    <value>يعيد كل رصيد أكثر من 0% وبحدّ أقصى 100% تحت نسبة التوفّر الخاصة به، وبحدّ أقصى {0} أرصدة.</value>
+    <value>يعيد كل رصيد أكثر من 0٪ وبحدّ أقصى 100٪ تحت نسبة التوفّر الخاصة به، وبحدّ أقصى {0} أرصدة.</value>
   </data>
   <data name="MonitoringSlaMonthOutOfRange" xml:space="preserve">
     <value>يغطي تقرير SLA شهرًا واحدًا من آخر {0} شهرًا.</value>
@@ -1623,9 +1626,6 @@
   </data>
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>أول فحص بعد الاتصال</value>
-  </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}، {1}</value>
   </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>منتهية</value>
@@ -1772,10 +1772,10 @@
     <value>{0} ث</value>
   </data>
   <data name="MonitoringScanMore" xml:space="preserve">
-    <value>+{0} أخرى</value>
+    <value>&#x200E;+{0} أخرى</value>
   </data>
   <data name="MonitoringScanMoreToFix" xml:space="preserve">
-    <value>+{0} أخرى، {1} للإصلاح</value>
+    <value>&#x200E;+{0} أخرى، {1} للإصلاح</value>
   </data>
   <data name="MonitoringScanRunScans" xml:space="preserve">
     <value>شغّل الفحوصات</value>
@@ -2153,7 +2153,7 @@
     <value>غير متصل</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>غير متصل: نسي bit Fabric موافقته ولا يقرأ شيئًا. ويُحتفظ بسجله حتى تعيد توصيله.</value>
+    <value>نسي bit Fabric موافقته ولا يقرأ شيئًا. ويُحتفظ بسجله حتى تعيد توصيله.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>أعد التوصيل كشخص آخر</value>

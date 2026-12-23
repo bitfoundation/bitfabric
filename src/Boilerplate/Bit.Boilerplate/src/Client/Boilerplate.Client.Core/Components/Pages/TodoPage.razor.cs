@@ -10,6 +10,7 @@ public partial class TodoPage
     private ButilSubscription? searchShortcut;
 
     private bool isLoading;
+    private bool loadFailed;
     private string? searchText;
     private string? selectedSort;
     private bool isDescendingSort;
@@ -51,7 +52,13 @@ public partial class TodoPage
         {
             allTodoItems = await todoItemController.Get(CurrentCancellationToken);
 
+            loadFailed = false;
             FilterViewTodoItems();
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = allTodoItems.Count is 0;
+            ExceptionHandler.Handle(exp, loadFailed ? ExceptionDisplayKind.None : ExceptionDisplayKind.Default);
         }
         finally
         {

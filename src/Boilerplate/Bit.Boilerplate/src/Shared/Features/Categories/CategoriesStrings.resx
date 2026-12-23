@@ -146,7 +146,7 @@
     <value>Delete category</value>
   </data>
   <data name="AreYouSureWannaDeleteCategory" xml:space="preserve">
-    <value>Are you sure you want to delete category {0}</value>
+    <value>Are you sure you want to delete category {0}?</value>
   </data>
   <data name="PresetColors" xml:space="preserve">
     <value>Preset colors</value>

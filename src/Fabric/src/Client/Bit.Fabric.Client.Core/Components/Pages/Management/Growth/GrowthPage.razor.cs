@@ -214,6 +214,7 @@ public partial class GrowthPage
         {
             MaintainAspectRatio = false,
             Culture = culture,
+            Layout = new BitChartLayoutOptions { Padding = new BitChartPadding(4, 28, 4, 4) }, // The last month's label is centered on the curve's end
             Interaction = new BitChartInteractionOptions { Mode = BitChartInteractionMode.Index, Intersect = false },
             Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom } },
             Scales =
@@ -244,7 +245,7 @@ public partial class GrowthPage
             Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Display = false } },
             Scales =
             {
-                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = new BitChartTickOptions { MaxRotation = 0 } },
+                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = new BitChartTickOptions { MaxRotation = 0, AutoSkip = false } },
                 ["y"] = new BitChartScaleOptions { Id = "y", Type = BitChartScaleType.Linear, BeginAtZero = true, SuggestedMax = 4, Ticks = new BitChartTickOptions { MaxTicksLimit = 5, Precision = 0 } }
             }
         };

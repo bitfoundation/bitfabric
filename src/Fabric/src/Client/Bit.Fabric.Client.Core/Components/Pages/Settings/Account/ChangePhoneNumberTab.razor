@@ -7,10 +7,11 @@
             <EditForm Model="sendModel" OnValidSubmit="WrapHandled(SendToken)" novalidate class="max-width">
                 <AppDataAnnotationsValidator />
 
-                <BitStack FillContent>
+                <BitStack FillContent Class="app-fields">
                     @if (PhoneNumber is not null)
                     {
-                        <BitTextField Value="@PhoneNumber" Type="BitInputType.Tel" ReadOnly NoValidate Label="@Localizer[nameof(AppStrings.PhoneNumber)]" />
+                        <BitTextField Value="@PhoneNumber" Type="BitInputType.Tel" ReadOnly NoValidate Label="@Localizer[nameof(AppStrings.PhoneNumber)]"
+                                      Styles="@(CurrentDir is BitDir.Rtl ? new() { Input = "text-align:right" } : null)" />
                     }
 
                     <BitPhoneInput @bind-Value="sendModel.PhoneNumber"
@@ -30,22 +31,22 @@
                             @Localizer[nameof(AppStrings.Confirm)]
                         </BitButton>
                     </div>
-                    <br />
                 </BitStack>
             </EditForm>
         }
         else
         {
-            <BitText Typography="BitTypography.Subtitle1" Gutter>
+            <BitText Typography="BitTypography.Subtitle1">
                 @Localizer[nameof(AppStrings.ConfirmPhoneSubtitle)]
-                <br />
+            </BitText>
+            <BitText Typography="BitTypography.Body1">
                 @Localizer[nameof(AppStrings.ConfirmPhoneMessage)]
             </BitText>
 
             <EditForm Model="changeModel" OnValidSubmit="WrapHandled(ChangePhoneNumber)" novalidate class="max-width">
                 <AppDataAnnotationsValidator />
 
-                <BitStack FillContent>
+                <BitStack FillContent Class="app-fields">
                     <BitPhoneInput @bind-Value="changeModel.PhoneNumber"
                                    Disabled="isPhoneNumberUnavailable is false"
                                    Label="@Localizer[nameof(AppStrings.PhoneNumber)]"
@@ -70,7 +71,7 @@
                     <div>
                         <BitButton ButtonType="BitButtonType.Button"
                                    Variant="BitVariant.Text"
-                                   IconName="@BitIconName.Back"
+                                   IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBackMirrored : BitIconName.ChromeBack)"
                                    OnClick="GoBack">
                             @Localizer[nameof(AppStrings.GoBack)]
                         </BitButton>
@@ -91,7 +92,6 @@
                     @Localizer[nameof(AppStrings.ResendPhoneTokenButtonText)]
                 </BitButton>
             }
-            <br />
         }
     </BitStack>
 </section>

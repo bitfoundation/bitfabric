@@ -28,18 +28,13 @@
 }
 
 .badge {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    @include icon-tile;
     font-size: 1.125rem;
     color: var(--tone-text);
-    background: color-mix(in srgb, var(--tone) 14%, transparent);
-    border-radius: 50%;
 }
 
 .stats {
+    align-self: stretch;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: .5rem;
@@ -54,6 +49,22 @@
     white-space: nowrap;
     background: $bit-color-background-secondary;
     border-radius: $bit-shape-radius-control;
+}
+
+// Persian and Arabic write milliseconds in full, too long for a third of the panel beside the map: a row for each there.
+@include gt-sm {
+    .map-details[dir=rtl] {
+        .stats {
+            gap: .25rem;
+            grid-template-columns: 1fr;
+        }
+
+        .stat {
+            flex-direction: row;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+    }
 }
 
 .legend {

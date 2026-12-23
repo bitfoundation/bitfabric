@@ -44,7 +44,11 @@
 
     @if (isLoading)
     {
-        <BitRollingSquareLoading Size="BitSize.Small" />
+        <SectionLoading />
+    }
+    else if (loadFailed)
+    {
+        <LoadFailedMessage OnRetry="WrapHandled(Load)" />
     }
     else
     {
@@ -145,7 +149,7 @@
                         @if (row is not null)
                         {
                             <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.25rem 0.75rem">
-                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="app-latin-digits">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
                                     @Localizer[nameof(AppStrings.QuotaDefaultPlaceholder), Show(setting, Fallback(setting))]
                                 </BitText>
                                 <BitButton AutoLoading

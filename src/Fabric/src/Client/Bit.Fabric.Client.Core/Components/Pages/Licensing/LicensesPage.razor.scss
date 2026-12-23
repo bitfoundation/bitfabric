@@ -7,14 +7,19 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     width: 100%;
-    max-width: 760px;
+    max-width: 728px;
     margin-inline: auto;
-    padding: 16px 16px 48px;
+    padding-block: 16px 48px;
 
     @include lt-sm {
         gap: 16px;
         padding-top: 8px;
     }
+}
+
+// The button's text starts where the cards do; its padding hangs outside.
+.back {
+    margin-inline-start: -0.5625rem;
 }
 
 .head,
@@ -44,7 +49,6 @@
     border: $bit-shape-border-width solid $bit-color-border-secondary;
     border-radius: $bit-shape-radius-surface;
     background: $bit-color-background-primary;
-    box-shadow: $bit-box-shadow-card;
 }
 
 .license-head {
@@ -73,6 +77,8 @@
 
     dd {
         margin: 0;
+        font-size: $bit-typography-body2-font-size;
+        line-height: $bit-typography-body2-line-height;
         overflow-wrap: anywhere;
     }
 }

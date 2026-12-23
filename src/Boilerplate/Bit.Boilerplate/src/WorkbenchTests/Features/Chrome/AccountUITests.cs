@@ -148,6 +148,23 @@ public class AccountUITests : AppViewPageTest
     }
 
     [TestMethod]
+    public async Task SignOut_Should_BeReachedInAWindowShorterThanTheMenuInEveryDesignSystem()
+    {
+        var signOut = Page.Locator(".app-menu-card").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true });
+
+        await Page.SetViewportSizeAsync(1280, 500);
+
+        foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
+        {
+            await OpenPreview("theme", $"?design={design}");
+            await Press(Page.Locator("header .persona").First);
+            await signOut.ScrollIntoViewIfNeededAsync();
+
+            await Expect(signOut).ToBeInViewportAsync(new() { Ratio = 1 });
+        }
+    }
+
+    [TestMethod]
     public async Task SignInInAPreviewAlone_Should_OpenTheAppsSignInDialogAndPage()
     {
         var appMenu = Page.Locator(".app-menu-card");

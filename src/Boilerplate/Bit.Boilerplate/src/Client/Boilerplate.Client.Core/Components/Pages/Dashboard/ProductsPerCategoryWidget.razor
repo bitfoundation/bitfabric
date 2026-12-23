@@ -3,9 +3,11 @@
 
 <DashboardCard Title="@Localizer[nameof(AppStrings.DashboardProductsPerCategory)]"
                Subtitle="@Localizer[nameof(AppStrings.DashboardProductsPerCategorySubtitle)]"
+               LoadFailed="LoadFailed"
+               OnRetry="WrapHandled(GetData)"
                IsLoading="Data is null">
     <Placeholder>
-        <BitStack Alignment="BitAlignment.Center">
+        <BitStack Alignment="BitAlignment.Center" Style="min-height:18rem">
             <BitShimmer Circle Height="12rem" Width="12rem" />
         </BitStack>
     </Placeholder>

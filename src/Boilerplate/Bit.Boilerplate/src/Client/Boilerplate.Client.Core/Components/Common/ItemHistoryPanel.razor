@@ -6,10 +6,10 @@
           Size="420" ShowCloseButton ModeFull CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]">
     <Header>
         <div class="panel-header">
-            <BitText Typography="BitTypography.Inherit" Element="h2">@Localizer[nameof(AppStrings.AuditHistoryOf), ItemTitle ?? string.Empty]</BitText>
+            <BitText Typography="BitTypography.Inherit" Element="h2"><span class="app-latin-digits">@Localizer[nameof(AppStrings.AuditHistoryOf), ItemTitle ?? string.Empty]</span></BitText>
             @if (status is AuditListStatus.Ready)
             {
-                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
                     @Localizer[totalCount == 1 ? nameof(AppStrings.AuditChangesSinceOne) : nameof(AppStrings.AuditChangesSince), totalCount, Text.ShortDate(history[^1].At)]
                 </BitText>
             }
@@ -28,9 +28,7 @@
                 }
                 break;
             case AuditListStatus.Failed:
-                <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditHistoryFailed)]">
-                    <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(Load)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
-                </BitEmptyState>
+                <LoadFailedMessage OnRetry="WrapHandled(Load)" />
                 break;
             case AuditListStatus.Empty:
                 <BitEmptyState IconName="@BitIconName.History" Title="@Localizer[nameof(AppStrings.AuditHistoryEmpty)]" Description="@Localizer[nameof(AppStrings.AuditHistoryEmptyDescription)]" />
@@ -46,10 +44,11 @@
                                 @{ var (before, after) = Text.HistorySentence(entry); }
                                 <BitText Typography="BitTypography.Body2">@before<b>@Text.WhoName(entry)</b>@after</BitText>
                                 <AuditChanges Changes="entry.Changes" />
-                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">
-                                    @Text.Day(entry.At), @Text.Time(entry.At)@if (string.IsNullOrEmpty(entry.Device) is false)
+                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="when">
+                                    <span>@Text.Day(entry.At) @Text.Time(entry.At)</span>
+                                    @if (string.IsNullOrEmpty(entry.Device) is false)
                                     {
-                                        <text> · </text><bdi>@entry.Device</bdi>
+                                        <bdi class="app-latin-digits">@entry.Device</bdi>
                                     }
                                 </BitText>
                             </div>

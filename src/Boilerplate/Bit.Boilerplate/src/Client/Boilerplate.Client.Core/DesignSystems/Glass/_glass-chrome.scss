@@ -18,6 +18,11 @@ $glass-chrome: ':root#{$glass-scope}';
 }
 
 #{$glass-chrome} {
+    // The page's own color would lose these cards over it in dark.
+    :is(.app-reconnect, .app-circuit-error-card, .status-notice) {
+        background-color: var(--glass-opaque-sm);
+    }
+
     .app-header {
         min-height: $glass-bar-height;
         padding: 0.3125rem 1rem;
@@ -94,6 +99,23 @@ $glass-chrome: ':root#{$glass-scope}';
         min-height: 2.75rem;
         padding-inline: 0.25rem;
         border-radius: 9999px;
+        --bit-DropMenu-border-width: 0;
+    }
+
+    // Its menu is one pane, the rows straight on the glass, which floats 8pt from the edges of a phone's screen.
+    .app-menu-card {
+        --bit-Card-background: transparent;
+    }
+
+    .app-menu-callout {
+        @include lt-sm {
+            margin: calc(#{$bit-env-inset-top} + 0.5rem) 0.5rem calc(#{$bit-env-inset-bottom} + 0.5rem);
+            padding: 0;
+            border-radius: var(--glass-radius-menu);
+            // As tall as the screen, it takes the sheets' thicker glass.
+            --glass-md-background: var(--glass-lg-background);
+            --glass-blur-md: var(--glass-blur-lg);
+        }
     }
 
     // A page with a large title of its own leaves the bar's title to it (See app-page-title in app.scss).
@@ -109,6 +131,9 @@ $glass-chrome: ':root#{$glass-scope}';
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            // Room for the letters of Persian and Arabic that go below the line's box.
+            padding-bottom: 0.375rem;
+            margin-bottom: -0.375rem;
         }
     }
 
@@ -116,7 +141,8 @@ $glass-chrome: ':root#{$glass-scope}';
     // that gap and the scroll edge over it, which hides its shadow too.
     .app-bottom-bar {
         height: auto;
-        padding-inline: $glass-tab-bar-inset;
+        box-sizing: border-box;
+        padding: 0 $glass-tab-bar-inset;
         bottom: $glass-tab-bar-bottom;
         background: transparent;
         border-top: none;
@@ -152,6 +178,7 @@ $glass-chrome: ':root#{$glass-scope}';
         --bit-DropMenu-color: var(--glass-on-glass);
         --bit-DropMenu-hover-color: var(--glass-on-glass);
         --bit-DropMenu-active-color: #{glass(tint)};
+        --bit-DropMenu-background: var(--app-more-mark, transparent);
         --bit-DropMenu-hover-background: #{glass(fill-4)};
         --bit-DropMenu-active-background: rgb(120 120 128 / 0.16);
         --bit-DropMenu-radius: 1.6875rem;
@@ -184,13 +211,37 @@ $glass-chrome: ':root#{$glass-scope}';
         @include glass-menu-item;
     }
 
+    .app-more-selected {
+        color: #{glass(tint)};
+    }
+
     // The sidebar of iPadOS and macOS 27, which reaches the window's edges.
     .nav-panel {
-        --bit-NavPanel-padding: 0;
         --bit-NavPanel-radius: 0;
         --bit-NavPanel-container-padding: 0.75rem;
         --bit-NavPanel-border-width: 1px;
         --bit-NavPanel-border-color: #{glass(separator)};
+        --bit-NavPanel-toggled-width: 4.6875rem;
+
+        @include gt-sm {
+            --bit-NavPanel-padding: 0;
+        }
+    }
+}
+
+// The AI chat's sheet floats inside the safe areas, and meets the screen's sides and bottom once maximized.
+#{$glass-chrome} .panel-cnt {
+    height: auto;
+    padding-top: 0;
+    top: $bit-env-inset-top;
+
+    &:not(.maximized) {
+        top: 0;
+        bottom: 0;
+        padding-bottom: 0;
+        margin-block: max(0.5rem, #{$bit-env-inset-top}) max(0.5rem, #{$bit-env-inset-bottom});
+        max-width: calc(100% - 1rem);
+        border-radius: var(--glass-radius-alert);
     }
 }
 
@@ -199,7 +250,7 @@ $glass-chrome: ':root#{$glass-scope}';
 @include lt-md {
     #{$glass-chrome} {
         .main-body > .body {
-            padding-bottom: $glass-above-tab-bar;
+            padding-bottom: calc(#{$glass-above-tab-bar} - #{$bit-env-inset-bottom} + 0.5rem + var(--app-chat-button-room, 0rem));
         }
     }
 

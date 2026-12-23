@@ -40,6 +40,7 @@ public partial class BuildingsPage
     private bool canManage;
     private BuildingsStatus status = BuildingsStatus.Loading;
     private bool isRestored;
+    private bool isPhone;
     private bool isNarrow;
 
     [AutoInject] private BuildingsStore store = default!;
@@ -325,6 +326,7 @@ public partial class BuildingsPage
             Title = Localizer[nameof(WorkbenchStrings.BuildingsDeleteTitle)],
             Body = Localizer[nameof(WorkbenchStrings.BuildingsDeleteBody), building.Name],
             Buttons = BitMessageBoxButtons.OkCancel,
+            Classes = new() { Footer = "app-danger-button" },
             OkText = AppLocalizer[nameof(AppStrings.Delete)],
             CancelText = Localizer[nameof(WorkbenchStrings.Cancel)]
         });

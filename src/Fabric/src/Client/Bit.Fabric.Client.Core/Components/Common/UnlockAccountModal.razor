@@ -3,7 +3,8 @@
 <section>
     <BitStack Gap="0">
         <BitStack Horizontal Gap="0.75rem" AutoHeight VerticalAlign="BitAlignment.Center" Class="header-stack">
-            <BitPersona Size="BitPersonaSize.Size40"
+            <BitPersona Class="account"
+                        Size="BitPersonaSize.Size40"
                         ImageUrl="@UserSession.GetProfileImageUrl(AbsoluteServerAddress)"
                         PrimaryText="@UserSession.DisplayName"
                         SecondaryText="@(UserSession.Email ?? UserSession.PhoneNumber)"

@@ -269,7 +269,7 @@
     <value>Projektnamn</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>Fortsätt till godkännandet i din app</value>
+    <value>Godkänn i din app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>Din app ber dig logga in med tvåstegsverifiering och godkänna att dess hälsa läses. Det är byggt så att dess data och dess användare aldrig når bit Fabric.</value>
@@ -369,6 +369,9 @@
   </data>
   <data name="MonitoringRestart" xml:space="preserve">
     <value>Omstart</value>
+  </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>Startsida</value>
   </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
     <value>Startsida · {0}</value>
@@ -875,7 +878,7 @@
     <value>Sparat.</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>Varje {0}, {1}–{2}</value>
+    <value>Varje {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} tar det.</value>
@@ -941,7 +944,7 @@
     <value>1 dag {0} h</value>
   </data>
   <data name="MonitoringDot" xml:space="preserve">
-    <value> · </value>
+    <value>&#xA0;· </value>
   </data>
   <data name="MonitoringPartsSeparator" xml:space="preserve">
     <value>, </value>
@@ -1624,9 +1627,6 @@
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>första skanningen efter anslutning</value>
   </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}, {1}</value>
-  </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>Har gått ut</value>
   </data>
@@ -2153,7 +2153,7 @@
     <value>Frånkopplad</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>Frånkopplad: bit Fabric har glömt sitt godkännande och läser ingenting. Historiken sparas tills du ansluter igen.</value>
+    <value>bit Fabric har glömt sitt godkännande och läser ingenting. Historiken sparas tills du ansluter igen.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Anslut igen som någon annan</value>

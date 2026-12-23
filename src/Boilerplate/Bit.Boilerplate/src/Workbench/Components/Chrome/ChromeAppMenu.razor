@@ -7,10 +7,11 @@
 <section class="app-menu">
     <BitDropMenu Transparent IsOpen="chromeStore.IsMenuOpen" IsOpenChanged="chromeStore.OpenMenu" Responsive LazyRender
                  Width="20rem"
+                 Alignment="BitPlacement.End"
                  MaxWidth="calc(100vw - 1rem)"
                  OnDismiss="ResetMenu"
                  AriaLabel="@AccountMenuLabel"
-                 Classes="@(new() { Callout = "app-menu-callout" })">
+                 Classes="@(new() { Callout = "app-menu-callout", Overlay = "app-menu-overlay" })">
         @* The menu's button: the user's name and photo, or a contact icon when signed out *@
         <Template>
             <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.Info" Class="menu-chevron" />
@@ -46,12 +47,12 @@
                             @AppLocalizer[nameof(AppStrings.SelectLanguage)]
                         </BitActionButton>
                         <BitSeparator />
-                        <BitChoiceGroup Items="cultures" NoCircle FullWidth StretchItemLabel
+                        <BitChoiceGroup Items="cultures" NoCircle FullWidth StretchItemLabel Class="app-menu-choices"
                                         AriaLabel="@AppLocalizer[nameof(AppStrings.SelectLanguage)]"
                                         DefaultValue="@CultureInfo.CurrentUICulture.Name"
                                         OnChange="(string? culture) => ChangeCulture(culture)">
                             <ItemTemplate Context="item">
-                                <BitStack Horizontal VerticalAlign="BitAlignment.Center">
+                                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                     <BitFlag Iso2="@CultureInfoManager.FindRegionIso2(item.Value)" />
                                     <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">@item.Text</BitText>
                                 </BitStack>
@@ -67,13 +68,13 @@
                             @AppLocalizer[nameof(AppStrings.SwitchTenant)]
                         </BitActionButton>
                         <BitSeparator />
-                        <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel
+                        <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel Class="app-menu-choices"
                                         AriaLabel="@AppLocalizer[nameof(AppStrings.SwitchTenant)]"
                                         DefaultValue="@Shell.TenantKey"
                                         OnChange="(string? tenant) => { Shell.SwitchTenant(tenant!); showTenants = false; }">
                             <ItemTemplate Context="item">
-                                <BitStack Horizontal VerticalAlign="BitAlignment.Center">
-                                    <BitIcon Size="BitSize.Small" IconName="@BitIconName.Org" Color="BitColor.Info" />
+                                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                    <BitIcon IconName="@BitIconName.Org" Color="BitColor.Info" />
                                     <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">@item.Text</BitText>
                                 </BitStack>
                             </ItemTemplate>
@@ -170,12 +171,15 @@
                         @*#endif*@
 
                         <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0" Class="time-zone-row">
-                            <BitIcon IconName="@BitIconName.WorldClock" Color="BitColor.Primary" />
+                            <BitIcon IconName="@BitIconName.WorldClock" />
                             <BitTimeZonePicker TValue="string"
                                                Responsive
                                                NoBorder
                                                Background="BitColorKind.Transparent"
                                                Class="time-zone-picker"
+                                               Classes="@(new() { Caret = "time-zone-caret" })"
+                                               Label="@AppLocalizer[nameof(AppStrings.TimeZone)]"
+                                               Styles="@(new() { Field = "min-height:var(--bit-TimeZonePicker-min-height);box-shadow:none", Label = "display:none" })"
                                                Value="@(chromeStore.TimeZoneId ?? TimeZoneInfo.Local.Id)"
                                                ValueChanged="(string? timeZoneId) => chromeStore.PickTimeZone(timeZoneId)"
                                                Title="@AppLocalizer[nameof(AppStrings.TimeZone)]"
@@ -215,7 +219,7 @@
                                 @AppLocalizer[nameof(AppStrings.Lock)]
                             </BitActionButton>
 
-                            <BitActionButton FullWidth Color="BitColor.Error" IconName="@BitIconName.SignOut" OnClick="AskToSignOut">
+                            <BitActionButton FullWidth Class="sign-out" IconName="@BitIconName.SignOut" OnClick="AskToSignOut">
                                 @AppLocalizer[nameof(AppStrings.SignOut)]
                             </BitActionButton>
                         }
@@ -229,10 +233,8 @@
 @* Saying yes only changes the view's scenario, which the shell then shows as signed out *@
 <BitDialog Blocking
            @bind-IsOpen="isSignOutConfirmOpen"
-           ShowCloseButton="false"
            OnOk="SignOut"
            Title="@AppLocalizer[nameof(AppStrings.SignOut)]"
            OkText="@AppLocalizer[nameof(AppStrings.SignOut)]"
            CancelText="@AppLocalizer[nameof(AppStrings.Cancel)]"
-           Message="@AppLocalizer[nameof(AppStrings.SignOutPrompt)]"
-           Styles="@(new() { OkButton = "width:100%", CancelButton = "width:100%" })" />
+           Message="@AppLocalizer[nameof(AppStrings.SignOutPrompt)]" />

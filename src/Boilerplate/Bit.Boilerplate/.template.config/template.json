@@ -910,8 +910,7 @@
                         "src/Shared/Features/Todo/**",
                         "src/Server/Boilerplate.Server.Api/Features/Todo/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/TodoPage.*",
-                        "src/Workbench/Components/Pages/AppPages/Todo/**",
-                        "src/Client/Boilerplate.Client.Core/wwwroot/images/backgrounds/empty-todo-list-bg.svg"
+                        "src/Workbench/Components/Pages/AppPages/Todo/**"
                     ]
                 },
                 {

@@ -27,6 +27,7 @@ public partial class ResetPasswordPage
     private int phoneCodeSentCount;
     private string? phoneCodeSentTo;
     private ResetPasswordRequestDto model = new();
+    private AppDataAnnotationsValidator validatorRef = default!;
 
     private const string EmailKey = nameof(EmailKey);
     private const string PhoneKey = nameof(PhoneKey);
@@ -88,6 +89,21 @@ public partial class ResetPasswordPage
         isTokenEntered = true;
     }
 
+    private void Continue()
+    {
+        if (IsIdentifierGiven() is false) return;
+        if (validatorRef.Require(nameof(ResetPasswordRequestDto.Token), model.Token, AppStrings.Token) is false) return;
+
+        HandleContinue();
+    }
+
+    private bool IsIdentifierGiven()
+    {
+        return showPhone && (showEmail is false || selectedKey == PhoneKey)
+            ? validatorRef.Require(nameof(ResetPasswordRequestDto.PhoneNumber), model.PhoneNumber, AppStrings.PhoneNumber)
+            : validatorRef.Require(nameof(ResetPasswordRequestDto.Email), model.Email, AppStrings.Email);
+    }
+
     private async Task Submit()
     {
         if (isWaiting) return;
@@ -124,7 +140,7 @@ public partial class ResetPasswordPage
 
     private async Task Resend()
     {
-        if (isWaiting) return;
+        if (isWaiting || IsIdentifierGiven() is false) return;
 
         isWaiting = true;
 

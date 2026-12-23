@@ -66,6 +66,7 @@ public partial class ProjectCard
         (ProjectConnectionStatus.ReconnectNeeded, ProjectHealth.Down) => "tone-down",
         (ProjectConnectionStatus.ReconnectNeeded, _) => "tone-partial",
         (ProjectConnectionStatus.Disconnected, _) => "tone-nodata",
+        (ProjectConnectionStatus.FirstChecks, ProjectHealth.NoData) => "tone-maintenance",
         (_, ProjectHealth.Down) => "tone-down",
         (_, ProjectHealth.Degraded) => "tone-degraded",
         (_, ProjectHealth.Operational) => "tone-ok",
@@ -76,12 +77,12 @@ public partial class ProjectCard
     {
         (ProjectConnectionStatus.ReconnectNeeded, ProjectHealth.Down) => BitColor.Error,
         (ProjectConnectionStatus.ReconnectNeeded, _) => BitColor.SevereWarning,
-        (ProjectConnectionStatus.Disconnected, _) => BitColor.SecondaryBackground,
+        (ProjectConnectionStatus.Disconnected, _) => BitColor.SecondaryForeground,
         (ProjectConnectionStatus.FirstChecks, ProjectHealth.NoData) => BitColor.Info,
         (_, ProjectHealth.Down) => BitColor.Error,
         (_, ProjectHealth.Degraded) => BitColor.Warning,
         (_, ProjectHealth.Operational) => BitColor.Success,
-        _ => BitColor.SecondaryBackground
+        _ => BitColor.SecondaryForeground
     };
 
     private string StateIcon => (Project.ConnectionStatus, Project.Health) switch
@@ -107,11 +108,11 @@ public partial class ProjectCard
     };
 
     /// <summary>As many decimals as it takes to tell 99.9% from 99.99%.</summary>
-    public static string FormatPercent(double value) => value switch
+    public static string FormatPercent(double value) => MonitoringWords.Percent(value switch
     {
-        >= 100 => "100%",
-        >= 99.99 => $"{Math.Floor(value * 1000) / 1000:0.000}%",
-        >= 99 => $"{Math.Floor(value * 100) / 100:0.00}%",
-        _ => $"{value:0.0}%"
-    };
+        >= 100 => "100",
+        >= 99.99 => $"{Math.Floor(value * 1000) / 1000:0.000}",
+        >= 99 => $"{Math.Floor(value * 100) / 100:0.00}",
+        _ => $"{value:0.0}"
+    }, CultureInfo.CurrentUICulture);
 }

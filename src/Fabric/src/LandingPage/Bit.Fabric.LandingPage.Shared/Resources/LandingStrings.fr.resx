@@ -7712,6 +7712,9 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
     <data name="ReconnectReload" xml:space="preserve">
         <value>Recharger</value>
     </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Pages principales</value>
+  </data>
     <data name="ReconnectResume" xml:space="preserve">
         <value>Reprendre</value>
     </data>

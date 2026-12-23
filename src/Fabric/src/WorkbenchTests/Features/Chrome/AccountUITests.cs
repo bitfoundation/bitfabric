@@ -127,6 +127,19 @@ public class AccountUITests : AppViewPageTest
     }
 
     [TestMethod]
+    public async Task SignOut_Should_BeReachedInAWindowShorterThanTheMenu()
+    {
+        var signOut = Page.Locator(".app-menu-card").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true });
+
+        await Page.SetViewportSizeAsync(1280, 500);
+        await OpenPreview("theme");
+        await Press(Page.Locator("header .persona").First);
+        await signOut.ScrollIntoViewIfNeededAsync();
+
+        await Expect(signOut).ToBeInViewportAsync(new() { Ratio = 1 });
+    }
+
+    [TestMethod]
     public async Task SignInInAPreviewAlone_Should_OpenTheAppsSignInDialog()
     {
         await OpenPreview("theme", "?auth=signedout");

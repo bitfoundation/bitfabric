@@ -8,6 +8,17 @@ section {
     color: $bit-color-primary;
 }
 
+ol {
+    margin: 0;
+    max-width: 100%;
+    padding-inline-start: 1.25rem;
+}
+
 li + li {
     margin-block-start: 1.35em;
+}
+
+.qr-code {
+    width: 16rem;
+    border-radius: $bit-shape-radius-surface;
 }

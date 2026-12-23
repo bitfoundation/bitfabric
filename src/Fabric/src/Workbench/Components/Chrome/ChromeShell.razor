@@ -26,7 +26,11 @@
                     @if (ShowsTitle)
                     {
                         <div class="page-title">
-                            <BitText Typography="BitTypography.H5" Element="h1">@Localizer[Page.TitleKey]</BitText>
+                            <BitText Typography="BitTypography.H5" Element="h1">@Title</BitText>
+                            @if (Subtitle is { Length: > 0 } subtitle)
+                            {
+                                <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@subtitle</BitText>
+                            }
                         </div>
                     }
 
@@ -38,7 +42,7 @@
 
             @* Bottom bar for phone widths *@
             <section class="nav-bar app-bottom-bar">
-                <BitNavBar FullWidth TItem="BitNavBarOption">
+                <BitNavBar FullWidth Justified TItem="BitNavBarOption" AriaLabel="@AppLocalizer[nameof(AppStrings.MainPages)]">
                     @* As the app's NavBar: what it costs, what a project comes with, and what bit Fabric promises *@
                     <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Pricing)]" IconName="@BitIconName.Savings" Url="@PageUrl(SitePageHost.PricingKey, "#pricing")" />
 

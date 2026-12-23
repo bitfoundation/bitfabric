@@ -1,21 +1,50 @@
 @import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
+// The button's content ends where the page's does; its padding hangs outside.
+section {
+    margin-inline-end: -0.3125rem;
+    --bit-DropMenu-padding: 0.125rem 0.75rem;
+
+    @include gt-sm {
+        margin-inline-end: -0.8125rem;
+    }
+}
+
 ::deep {
     .app-menu-callout {
+        // Under the bar and inside a window shorter than the menu, where bit leaves a responsive menu past its end
+        @include gt-xs {
+            overflow-y: auto;
+            max-height: calc(100dvh - 5rem);
+        }
+
         @include lt-sm {
-            height: unset;
+            height: auto;
+            overflow-y: auto;
             box-shadow: none;
             width: min(20rem, 75vw);
-            top: $bit-env-inset-top !important;
-            bottom: $bit-env-inset-bottom !important;
-            inset-inline-end: $bit-env-inset-inline-end !important;
+            inset-block: 0 !important;
+            inset-inline-end: 0 !important;
+            padding-block: $bit-env-inset-top $bit-env-inset-bottom;
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
         }
     }
 
-    .app-menu-card {
+    .app-menu-overlay {
         @include lt-sm {
-            box-shadow: none;
+            --bit-DropMenu-overlay-background: #{$bit-color-background-overlay};
+        }
+    }
+
+    // The menu has the edge and the shadow.
+    .app-menu-card {
+        box-shadow: none;
+
+        @include lt-sm {
+            height: auto;
+            min-height: 100%;
         }
     }
 
@@ -47,6 +76,10 @@
         }
     }
 
+    .menu-chevron {
+        --bit-Icon-size: 0.75rem;
+    }
+
     // A long name, such as an email address, is cut short rather than pushing the bar past the screen, at its own end
     // whatever the page's direction
     .menu-displayname,
@@ -61,12 +94,58 @@
 
     .time-zone-row {
         width: 100%;
-        padding-inline-start: 8px;
+        padding-inline-start: $bit-size-control-padding-x-sm;
+        // The picker as one more of the menu's rows, which are action buttons.
+        --bit-Icon-color: var(--bit-ActionButton-icon-color, #{$bit-color-primary});
+        --bit-TimeZonePicker-padding: 0 0.25rem;
+        --bit-TimeZonePicker-border-width: 0;
+        --bit-TimeZonePicker-min-height: #{$bit-size-control-md};
+        --bit-TimeZonePicker-font-size: var(--bit-ActionButton-font-size, #{$bit-typography-fs-sm});
+        border-radius: var(--bit-ActionButton-radius, #{$bit-shape-radius-control});
+
+        &:hover {
+            background-color: var(--bit-ActionButton-hover-background, transparent);
+        }
+
+        &:has(:focus-visible) {
+            box-shadow: $bit-box-shadow-focus-ring;
+        }
+    }
+
+    // The languages and the teams are rows like the menu's others, which are action buttons.
+    .menu-choices {
+        --bit-ChoiceGroup-gap: 0;
+        --bit-ChoiceGroup-padding: 0;
+        --bit-ChoiceGroup-item-padding: 0 0.5rem;
+        --bit-ChoiceGroup-item-min-height: 2.5rem;
+
+        // Rows a finger can hit
+        @include lt-sm {
+            --bit-ChoiceGroup-item-min-height: 2.75rem;
+        }
+    }
+
+    .sign-out {
+        --bit-ActionButton-color: #{$bit-color-error-foreground};
+        --bit-ActionButton-icon-color: #{$bit-color-error-foreground};
+        --bit-ActionButton-hover-color: #{$bit-color-error-foreground};
+        --bit-ActionButton-active-color: #{$bit-color-error-foreground};
     }
 
     .time-zone-picker {
         min-width: 0;
         flex-grow: 1;
+        margin-inline: 0.25rem;
+    }
+
+    // The chevron of the rows around it, not a field's triangle.
+    .time-zone-caret {
+        width: 0.4375rem;
+        height: 0.4375rem;
+        margin: 0 0.25rem 0.1875rem;
+        border-width: 0 1px 1px 0;
+        border-color: $bit-color-foreground-secondary;
+        rotate: 45deg;
     }
 
     .push-blocked-hint {
@@ -87,9 +166,9 @@
         }
     }
 
+    // As large as the photo it stands for.
     .menu-icon {
-        width: 32px;
-        height: 32px;
+        --bit-Icon-padding: 0.5rem;
     }
 
     // An account's name and email read in their own direction, so each is cut at its own end, yet line up on the page's side

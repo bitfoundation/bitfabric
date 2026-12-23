@@ -18,6 +18,9 @@ public partial class ProjectMap
     /// <summary>What the drawing needs, downloaded the first time the tab opens.</summary>
     private static readonly string[] MapAssemblies = ["Bit.Fabric.Client.Diagrams.wasm", "Bit.Blow.wasm"];
 
+    /// <summary>The sheet's close button in its corner, beside the part's name, rather than on an empty row above it.</summary>
+    private static readonly BitPanelClassStyles sheetStyles = new() { HeaderContainer = "position:absolute;z-index:1;top:0.25rem;inset-inline-end:0" };
+
     [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
     [AutoInject] private IMonitoringsController monitoringsController = default!;
 

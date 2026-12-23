@@ -11,7 +11,7 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.Users)]"
              PageTitle="@Localizer[nameof(AppStrings.UsersPageTitle)]" />
 
-<section class="users-page @(selectedUser is null ? null : "has-selection")">
+<section class="app-fill-page list-details @(selectedUser is null ? null : "has-selection")">
     <BitCard Class="list-pane" NoShadow>
         <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
             <BitSearchBox @ref="searchBox"
@@ -57,34 +57,41 @@
                             SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                             ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                             Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
-                            Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "user-text app-latin-digits", SecondaryTextContainer = "user-text app-latin-digits" })" />
+                            Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
             </ItemTemplate>
             <PlaceholderTemplate>
-                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
+                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="row-placeholder">
                     <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
                     <BitShimmer Height="0.75rem" Width="60%" />
                 </BitStack>
             </PlaceholderTemplate>
             <EmptyTemplate>
-                <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.People : BitIconName.SearchIssue)"
-                               Title="@(string.IsNullOrWhiteSpace(searchText) ? Localizer[nameof(AppStrings.NoUserMessage)] : Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()])" />
+                @if (loadFailed)
+                {
+                    <LoadFailedMessage OnRetry="WrapHandled(RefreshData)" />
+                }
+                else
+                {
+                    <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.People : BitIconName.SearchIssue)"
+                                   Title="@(string.IsNullOrWhiteSpace(searchText) ? Localizer[nameof(AppStrings.NoUserMessage)] : Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()])" />
+                }
             </EmptyTemplate>
         </BitVirtualize>
     </BitCard>
 
-    <BitCard Class="details-pane" NoShadow>
+    <BitCard Class="details-pane" NoShadow ScrollableBody>
         @if (selectedUser is null)
         {
             <BitEmptyState IconName="@BitIconName.Contact" Title="@Localizer[nameof(AppStrings.PickAUser)]" Class="no-selection" />
         }
         else
         {
-            <BitStack Gap="1rem" Class="details">
+            <div class="details">
                 <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="details-header">
                     <BitButton IconOnly
                                Class="back-button"
                                Variant="BitVariant.Text"
-                               IconName="@BitIconName.Back"
+                               IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.Forward : BitIconName.Back)"
                                OnClick="WrapHandled(() => SelectUser(null))"
                                Title="@Localizer[nameof(AppStrings.Users)]"
                                AriaLabel="@Localizer[nameof(AppStrings.Users)]" />
@@ -95,9 +102,8 @@
                                 TertiaryText="@selectedUser.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)"
                                 ImageUrl="@selectedUser.GetProfileImageUrl(AbsoluteServerAddress)"
                                 Presence="@selectedUser.GetPresence(TimeProvider.GetUtcNow())"
-                                Classes="@(new() { PrimaryTextContainer = "user-text app-latin-digits", SecondaryTextContainer = "user-text app-latin-digits" })" />
-                    <BitSpacer />
-                    <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
+                                Classes="@(new() { PrimaryTextContainer = "name-text details-text app-latin-digits", SecondaryTextContainer = "name-text details-text app-latin-digits", TertiaryTextContainer = "details-text" })" />
+                    <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center" Class="details-actions">
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
                                    IconName="@BitIconName.Refresh"
@@ -119,14 +125,15 @@
                             <BitButton Variant="BitVariant.Outline"
                                        Color="BitColor.Error"
                                        IconName="@BitIconName.Delete"
-                                       OnClick="WrapHandled(() => { isDeleteUserDialogOpen = true; })">
-                                @Localizer[nameof(AppStrings.DeleteUser)]
+                                       OnClick="WrapHandled(() => { isDeleteUserDialogOpen = true; })"
+                                       Title="@Localizer[nameof(AppStrings.DeleteUser)]">
+                                @Localizer[nameof(AppStrings.Delete)]
                             </BitButton>
                         }
                     </BitStack>
                 </BitStack>
 
-                <BitPivot @key="selectedUser.Id">
+                <BitPivot @key="selectedUser.Id" Class="details-tabs" OverflowBehavior="BitPivotOverflowBehavior.Scroll">
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.ProfileTitle)]" Key="profile">
                         <div class="facts">
                             <div class="fact">
@@ -156,7 +163,7 @@
                             <div class="fact wide">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Id)]</BitText>
                                 <BitStack Horizontal Gap="0.25rem" VerticalAlign="BitAlignment.Center">
-                                    <BitText Class="user-id selectable app-latin-digits"><bdi>@selectedUser.Id</bdi></BitText>
+                                    <BitText Class="user-id selectable"><bdi>@selectedUser.Id</bdi></BitText>
                                     <BitButton IconOnly
                                                Size="BitSize.Small"
                                                Variant="BitVariant.Text"
@@ -171,7 +178,7 @@
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.SessionsTitle)]" ItemCount="@(allUserSessions.Count == 0 ? null : allUserSessions.Count)" Key="sessions">
                         @if (isLoadingSessions)
                         {
-                            <BitRollingSquareLoading Size="BitSize.Small" />
+                            <SectionLoading />
                         }
                         else if (allUserSessions.Count == 0)
                         {
@@ -180,22 +187,24 @@
                         else
                         {
                             <BitStack>
-                                <BitStack Horizontal FitHeight>
+                                <BitStack Horizontal Wrap FitHeight Gap="0.5rem" VerticalAlign="BitAlignment.Center">
+                                    <BitSearchBox @bind-Value="@sessionSearchText"
+                                                  OnChange="SearchSessions"
+                                                  Immediate DebounceTime="300"
+                                                  Styles="@(new() { Root = "flex:1 1 14rem;min-width:0" })"
+                                                  Placeholder="@Localizer[nameof(AppStrings.SearchUserSessionsPlaceholder)]"
+                                                  AriaLabel="@Localizer[nameof(AppStrings.SearchUserSessionsPlaceholder)]" />
                                     @if (canManageUsers)
                                     {
-                                        <BitButton Disabled="selectedUser is null"
+                                        <BitButton Variant="BitVariant.Outline"
+                                                   Color="BitColor.Error"
+                                                   Disabled="selectedUser is null"
                                                    OnClick="() => { isRevokeAllUserSessionsDialogOpen = true; }">
                                             @Localizer[nameof(AppStrings.RevokeAllSessions)]
                                         </BitButton>
                                     }
-                                    <BitSearchBox @bind-Value="@sessionSearchText"
-                                                  Underlined
-                                                  OnChange="SearchSessions"
-                                                  Immediate DebounceTime="300"
-                                                  Styles="@(new() { Root = "flex-grow:1" })"
-                                                  Placeholder="@Localizer[nameof(AppStrings.SearchUserSessionsPlaceholder)]" />
                                 </BitStack>
-                                <BitBasicList Items="filteredDeviceSessions" FullWidth FitHeight AriaLabel="@Localizer[nameof(AppStrings.SessionsTitle)]">
+                                <BitBasicList Items="filteredDeviceSessions" FullWidth FitHeight Class="sessions" Classes="@(new() { Items = "session-list" })" AriaLabel="@Localizer[nameof(AppStrings.SessionsTitle)]">
                                     <EmptyTemplate>
                                         @if (filteredApplicationSessions.Count == 0)
                                         {
@@ -203,27 +212,28 @@
                                         }
                                     </EmptyTemplate>
                                     <RowTemplate Context="session">
-                                        <BitCard role="listitem" NoShadow Class="session-card" FullWidth Background="BitColorKind.Tertiary">
-                                            <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0">
+                                        <BitCard role="listitem" NoShadow FullWidth Background="BitColorKind.Tertiary">
+                                            <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                                 <BitPersona PrimaryText="@session.DisplayAddress"
                                                             SecondaryText="@session.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)"
                                                             TertiaryText="@session.DeviceInfo"
+                                                            FullWidth
+                                                            Classes="@(new() { SecondaryTextContainer = "session-text", TertiaryTextContainer = "session-text app-latin-digits" })"
                                                             Size="BitPersonaSize.Size72"
-                                                            ImageUrl="@session.ImageUrl"
+                                                            CoinIcon="@BitIconInfo.Css("session-os")"
                                                             Class="session-persona"
-                                                            Styles="@(new() { Image = "width:50%;height:50%" })"
-                                                            ImageInitials="@(session.Privileged ? "✓" : "✘")"
+                                                            Styles="@(new() { CoinIcon = $"--session-os:url({session.ImageUrl})" })"
+                                                            CoinColor="@(session.Privileged ? null : BitColor.SecondaryForeground)"
                                                             Presence="@session.GetPresence(TimeProvider.GetUtcNow())"
                                                             CoinVariant="@(session.Privileged ? BitVariant.Fill : BitVariant.Outline)">
                                                     <PrimaryTextTemplate>
                                                         <div class="session-address app-latin-digits">@session.DisplayAddress</div>
                                                         @if (session.DisplayIP is not null)
                                                         {
-                                                            <div class="session-ip app-latin-digits" title="@session.DisplayIP">@session.DisplayIP</div>
+                                                            <div class="session-ip"><BreakableAddress Value="@session.DisplayIP" /></div>
                                                         }
                                                     </PrimaryTextTemplate>
                                                 </BitPersona>
-                                                <BitSpacer />
                                                 @*#if (signalR == true || notification == true)*@
                                                 <BitIcon Title="@session.GetNotificationStatusTitle(Localizer)"
                                                          IconName="@(session.NotificationStatus is UserSessionNotificationStatus.Allowed ? BitIconName.Ringer : BitIconName.RingerOff)"
@@ -243,35 +253,39 @@
                                             </BitStack>
                                             <BitStack Gap="0.25rem" Class="session-details">
                                                 <BitStack Horizontal Wrap Gap="0.25rem 1rem" VerticalAlign="BitAlignment.Center">
+                                                    @if (session.Privileged)
+                                                    {
+                                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Privileged)]</BitText>
+                                                    }
                                                     <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                                                        @Localizer[nameof(AppStrings.Privileged)]: @session.Privileged
+                                                        @Localizer[nameof(AppStrings.Language)]: <bdi>@session.CultureName</bdi>
                                                     </BitText>
+                                                    @if (string.IsNullOrWhiteSpace(session.AppVersion) is false)
+                                                    {
+                                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                                                            @Localizer[nameof(AppStrings.AppVersion)]: <span class="app-latin-digits">@session.AppVersion</span>
+                                                        </BitText>
+                                                    }
                                                     <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                                                        @Localizer[nameof(AppStrings.Culture)]: @session.CultureName
-                                                    </BitText>
-                                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                                                        @Localizer[nameof(AppStrings.AppVersion)]: <span class="app-latin-digits">@session.AppVersion</span>
-                                                    </BitText>
-                                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                                                        @Localizer[nameof(AppStrings.RenewedOn)]: @TimeZoneService.ToLocalTime(session.RenewedOnDateTimeOffset)
+                                                        @Localizer[nameof(AppStrings.RenewedOn)]: @TimeZoneService.ToLocalTime(session.RenewedOnDateTimeOffset).ToString("g")
                                                     </BitText>
                                                 </BitStack>
                                                 <BitStack Horizontal Wrap Gap="0.25rem 0.5rem" VerticalAlign="BitAlignment.Center">
                                                     <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
                                                         @Localizer[nameof(AppStrings.Id)]:
                                                     </BitText>
-                                                    <BitTag Color="BitColor.SecondaryBackground" Size="BitSize.Small" Class="selectable">@session.Id</BitTag>
+                                                    <BitTag Color="BitColor.SecondaryBackground" Size="BitSize.Small" Class="selectable app-latin-digits">@session.Id</BitTag>
                                                 </BitStack>
                                                 @*#if (signalR == true)*@
-                                                <BitStack Horizontal Wrap Gap="0.25rem 0.5rem" VerticalAlign="BitAlignment.Center">
-                                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                                                        @Localizer[nameof(AppStrings.SignalRConnectionId)]:
-                                                    </BitText>
-                                                    @if (string.IsNullOrWhiteSpace(session.SignalRConnectionId) is false)
-                                                    {
-                                                        <BitTag Color="BitColor.SecondaryBackground" Size="BitSize.Small" Class="selectable">@session.SignalRConnectionId</BitTag>
-                                                    }
-                                                </BitStack>
+                                                @if (string.IsNullOrWhiteSpace(session.SignalRConnectionId) is false)
+                                                {
+                                                    <BitStack Horizontal Wrap Gap="0.25rem 0.5rem" VerticalAlign="BitAlignment.Center">
+                                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                                                            @Localizer[nameof(AppStrings.SignalRConnectionId)]:
+                                                        </BitText>
+                                                        <BitTag Color="BitColor.SecondaryBackground" Size="BitSize.Small" Class="selectable app-latin-digits">@session.SignalRConnectionId</BitTag>
+                                                    </BitStack>
+                                                }
                                                 @*#endif*@
                                             </BitStack>
                                         </BitCard>
@@ -279,28 +293,30 @@
                                 </BitBasicList>
                                 @if (filteredApplicationSessions.Count > 0)
                                 {
-                                    <BitText>@Localizer[nameof(AppStrings.OAuthSessionsTitle)]</BitText>
-                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.OAuthSessionsHint)]</BitText>
-                                    <BitStack role="list" aria-label="@Localizer[nameof(AppStrings.OAuthSessionsTitle)]" Gap="0">
+                                    <BitStack AutoHeight Gap="0.25rem">
+                                        <BitText>@Localizer[nameof(AppStrings.OAuthSessionsTitle)]</BitText>
+                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.OAuthSessionsHint)]</BitText>
+                                    </BitStack>
+                                    <BitStack AutoHeight role="list" aria-label="@Localizer[nameof(AppStrings.OAuthSessionsTitle)]">
                                         @foreach (var session in filteredApplicationSessions)
                                         {
-                                            <BitCard role="listitem" NoShadow Class="session-card" FullWidth Background="BitColorKind.Tertiary">
-                                                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0">
+                                            <BitCard role="listitem" NoShadow FullWidth Background="BitColorKind.Tertiary">
+                                                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                                     <BitPersona PrimaryText="@session.ApplicationName"
                                                                 SecondaryText="@session.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)"
                                                                 TertiaryText="@session.DisplayAddress"
-                                                                Classes="@(new() { TertiaryTextContainer = "app-latin-digits" })"
+                                                                FullWidth
+                                                                Classes="@(new() { SecondaryTextContainer = "session-text", TertiaryTextContainer = "session-text app-latin-digits" })"
                                                                 Size="BitPersonaSize.Size72"
-                                                                ImageUrl="@session.ImageUrl"
+                                                                CoinIcon="@BitIconInfo.Css("session-os")"
                                                                 Class="session-persona"
-                                                                Styles="@(new() { Image = "width:50%;height:50%" })"
+                                                                Styles="@(new() { CoinIcon = $"--session-os:url({session.ImageUrl})" })"
                                                                 Presence="@session.GetPresence(TimeProvider.GetUtcNow())">
                                                         <PrimaryTextTemplate>
                                                             <div class="session-address">@session.ApplicationName</div>
-                                                            <div class="session-client-id" title="@session.OAuthClientId">@session.OAuthClientId</div>
+                                                            <div class="session-client-id"><BreakableAddress Value="@session.OAuthClientId" /></div>
                                                         </PrimaryTextTemplate>
                                                     </BitPersona>
-                                                    <BitSpacer />
                                                     @if (canManageUsers)
                                                     {
                                                         <BitButton IconOnly
@@ -323,14 +339,14 @@
                                                             @Localizer[nameof(AppStrings.IP)]: <span class="app-latin-digits" dir="ltr">@session.IP</span>
                                                         </BitText>
                                                         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                                                            @Localizer[nameof(AppStrings.RenewedOn)]: @TimeZoneService.ToLocalTime(session.RenewedOnDateTimeOffset)
+                                                            @Localizer[nameof(AppStrings.RenewedOn)]: @TimeZoneService.ToLocalTime(session.RenewedOnDateTimeOffset).ToString("g")
                                                         </BitText>
                                                     </BitStack>
                                                     <BitStack Horizontal Wrap Gap="0.25rem 0.5rem" VerticalAlign="BitAlignment.Center">
                                                         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
                                                             @Localizer[nameof(AppStrings.Id)]:
                                                         </BitText>
-                                                        <BitTag Color="BitColor.SecondaryBackground" Size="BitSize.Small" Class="selectable">@session.Id</BitTag>
+                                                        <BitTag Color="BitColor.SecondaryBackground" Size="BitSize.Small" Class="selectable app-latin-digits">@session.Id</BitTag>
                                                     </BitStack>
                                                 </BitStack>
                                             </BitCard>
@@ -362,26 +378,31 @@
                         </BitPivotItem>
                     }
                 </BitPivot>
-            </BitStack>
+            </div>
         }
     </BitCard>
 </section>
 
 <BitDialog OnOk="WrapHandled(DeleteUser)"
            @bind-IsOpen="isDeleteUserDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Delete)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.DeleteUser)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUser?.DisplayName ?? "")"
-           Classes="@(new() { Message = "app-latin-digits" })" />
+           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RevokeAllSessions)"
            @bind-IsOpen="isRevokeAllUserSessionsDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.RevokeAllSessions)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.RevokeAllSessions)]"
            Message="@Localizer.GetString(nameof(AppStrings.RevokeAllSessionsConfrimMessage), selectedUser?.DisplayName ?? "")"
-           Classes="@(new() { Message = "app-latin-digits" })" />
+           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RevokeApplication)"
            @bind-IsOpen="isRevokeApplicationDialogOpen"
            OkText="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
            Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            Message="@Localizer[nameof(AppStrings.OAuthSessionRevokeConfirmMessage), applicationToRevoke?.ApplicationName ?? ""]" />

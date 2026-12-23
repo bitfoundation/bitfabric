@@ -157,9 +157,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} पंक्ति</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>गतिविधि लॉग लोड नहीं हो सका।</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>अभी तक कुछ नहीं हुआ है</value>
   </data>

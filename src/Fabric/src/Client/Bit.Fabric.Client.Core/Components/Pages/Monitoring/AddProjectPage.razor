@@ -21,24 +21,24 @@
     else if (IsCallback)
     {
         @* The customer's app sent the browser back with its answer. *@
-        <section class="panel" aria-live="polite">
-            @if (connectError is null)
-            {
+        if (connectError is null)
+        {
+            <section class="panel" aria-live="polite">
                 <div class="waiting">
-                    <BitRingLoading Size="BitSize.Small" />
+                    <BitRingLoading CustomSize="24" />
                     <BitText Typography="BitTypography.Body1">@Localizer[nameof(AppStrings.MonitoringApprovedReadingHealthFirstTime)]</BitText>
                 </div>
-            }
-            else
-            {
-                <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" AutoMultiline Title="@Localizer[nameof(AppStrings.MonitoringProjectWasNotAdded)]">
-                    <ChildContent>@connectError</ChildContent>
-                    <Actions>
-                        <BitButton Size="BitSize.Small" Variant="BitVariant.Text" NoWrap Href="@PageUrls.AddProject">@Localizer[nameof(AppStrings.MonitoringAddItAgain)]</BitButton>
-                    </Actions>
-                </BitMessage>
-            }
-        </section>
+            </section>
+        }
+        else
+        {
+            <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Multiline Title="@Localizer[nameof(AppStrings.MonitoringProjectWasNotAdded)]">
+                <ChildContent>@connectError</ChildContent>
+                <Actions>
+                    <BitButton Variant="BitVariant.Text" NoWrap Href="@PageUrls.AddProject">@Localizer[nameof(AppStrings.MonitoringAddItAgain)]</BitButton>
+                </Actions>
+            </BitMessage>
+        }
     }
     else
     {
@@ -47,10 +47,11 @@
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringYourAppAddressHelp)]</BitText>
 
             <div class="address-form">
-                <BitTextField @bind-Value="address" Immediate Placeholder="yourapp.com" InputMode="BitInputMode.Url" Class="address"
+                <BitTextField @bind-Value="address" Immediate Placeholder="yourapp.com" InputMode="BitInputMode.Url" Dir="BitDir.Ltr" Class="address"
                               AutoCapitalize="none" AutoCorrect="false" SpellCheck="false" AriaLabel="@Localizer[nameof(AppStrings.MonitoringYourAppAddress)]"
                               OnEnter="WrapHandled(Find)" />
-                <BitButton IconName="@BitIconName.Search" Loading="isProbing" Disabled="@string.IsNullOrWhiteSpace(address)" OnClick="WrapHandled(Find)">@Localizer[nameof(AppStrings.MonitoringFindMyApp)]</BitButton>
+                @* Once the app is found, its approval is the step that leads. *@
+                <BitButton IconName="@BitIconName.Search" Variant="@(probe?.Outcome is AddressProbeOutcome.Found ? BitVariant.Outline : BitVariant.Fill)" Loading="isProbing" Disabled="@string.IsNullOrWhiteSpace(address)" OnClick="WrapHandled(Find)">@Localizer[nameof(AppStrings.MonitoringFindMyApp)]</BitButton>
             </div>
 
             @if (probe is not null)
@@ -86,6 +87,7 @@
                                         @foreach (var choice in environmentChoices)
                                         {
                                             <BitTag @key="choice" Size="BitSize.Small" Variant="BitVariant.Outline" Shape="BitShape.Pill" Color="BitColor.Primary" Text="@choice"
+                                                    Class="environment-choice" Disabled="isWaitingForApproval"
                                                     Selected="@string.Equals(environment, choice, StringComparison.OrdinalIgnoreCase)" SelectedChanged="@(_ => environment = choice)" />
                                         }
                                     </div>
@@ -99,7 +101,7 @@
                                 {
                                     @* The approval runs beside this page; its answer comes back here (See Complete). *@
                                     <div class="waiting" aria-live="polite">
-                                        <BitRingLoading Size="BitSize.Small" />
+                                        <BitRingLoading CustomSize="24" />
                                         <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.MonitoringApproveInTheWindow)]</BitText>
                                     </div>
                                     <div class="actions">
@@ -114,7 +116,7 @@
                                 }
                                 @if (connectError is not null)
                                 {
-                                    <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" AutoMultiline Title="@Localizer[nameof(AppStrings.MonitoringProjectWasNotAdded)]">@connectError</BitMessage>
+                                    <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Multiline Title="@Localizer[nameof(AppStrings.MonitoringProjectWasNotAdded)]">@connectError</BitMessage>
                                 }
                             </div>
                         </div>
@@ -125,13 +127,13 @@
                             <span class="mark" aria-hidden="true"><BitIcon IconName="@BitIconName.Unknown" /></span>
                             <div class="result-text">
                                 <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.MonitoringNoAppAnswered)]</BitText>
-                                <BitText Typography="BitTypography.Body2">
+                                <BitText Typography="BitTypography.Body2" Class="app-latin-digits">
                                     @Localizer[nameof(AppStrings.MonitoringNotABitApp), Isolate(Host(probe.Address))]
                                 </BitText>
                                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAnotherSiteOfYoursSuchAsAWordPress)]</BitText>
                                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringOlderAppUpdate)]</BitText>
                                 <div class="prompt">
-                                    <span class="prompt-text">@UpgradePrompt</span>
+                                    <span class="prompt-text" dir="ltr">@UpgradePrompt</span>
                                     <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@(copied == UpgradePrompt ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(UpgradePrompt))">@Localizer[nameof(AppStrings.Copy)]</BitButton>
                                 </div>
                             </div>

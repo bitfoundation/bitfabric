@@ -16,6 +16,10 @@
     {
         <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Tinted Multiline>@missing</BitMessage>
     }
+    else if (loadFailed)
+    {
+        <LoadFailedMessage OnRetry="WrapHandled(Load)" />
+    }
     else if (issued is null)
     {
         <div class="license-intro">
@@ -29,9 +33,9 @@
             <dt>@Localizer[nameof(AppStrings.MonitoringProject)]</dt>
             <dd>@ProjectName</dd>
             <dt>@Localizer[nameof(AppStrings.LicenseProjectId)]</dt>
-            <dd class="license-mono">@Id</dd>
+            <dd><bdi class="license-mono">@Id</bdi></dd>
             <dt>@Localizer[nameof(AppStrings.LicenseFirstCommit)]</dt>
-            <dd class="license-mono">@Commit</dd>
+            <dd><bdi class="license-mono">@Commit</bdi></dd>
         </dl>
 
         @* A license belongs to a team (bitfabric-internal/specs/product.md, A License belongs to a Team). *@
@@ -116,7 +120,7 @@
             </div>
         </div>
 
-        <div>
+        <div class="all-licenses">
             <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Certificate" Href="@PageUrls.Licenses">@Localizer[nameof(AppStrings.LicenseSeeYourTeamsLicenses)]</BitButton>
         </div>
 

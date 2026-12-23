@@ -663,7 +663,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Envoyer OTP</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Envoyer le lien magique et OTP</value>
+    <value>Envoyer le lien et le code</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Par mot de passe</value>
@@ -972,13 +972,16 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Applications externes que vos utilisateurs ont autorisées via OAuth.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Aucune application n'a encore été autorisée.</value>
+    <value>Aucune application n'a encore été autorisée</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>Les applications apparaissent ici dès que quelqu'un en autorise une ; rien n'a besoin d'être enregistré à l'avance.</value>
   </data>
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>autorisations actives</value>
+  </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>autorisation active</value>
   </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Renvoie les utilisateurs vers :</value>
@@ -1077,22 +1080,22 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Terminé</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Tout le monde fait déjà partie de ce groupe d'utilisateurs.</value>
+    <value>Tout le monde fait déjà partie de ce groupe d'utilisateurs</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>Personne ne fait encore partie de ce groupe d'utilisateurs.</value>
+    <value>Personne ne fait encore partie de ce groupe d'utilisateurs</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Aucun résultat pour « {0} ».</value>
+    <value>Aucun résultat pour « {0} »</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>Notifier</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>Choisissez un groupe d'utilisateurs pour voir ses membres, ses fonctionnalités et son quota.</value>
+    <value>Choisissez un groupe d'utilisateurs pour voir ses membres, ses fonctionnalités et son quota</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>Choisissez un utilisateur pour voir son profil, ses sessions, ses fonctionnalités et son quota.</value>
+    <value>Choisissez un utilisateur pour voir son profil, ses sessions, ses fonctionnalités et son quota</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>Renommer</value>
@@ -1171,9 +1174,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>Tout</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>Votre activité n'a pas pu être chargée.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>Rien pour l'instant</value>

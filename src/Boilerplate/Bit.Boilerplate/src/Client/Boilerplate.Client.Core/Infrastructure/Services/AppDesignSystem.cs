@@ -29,7 +29,12 @@ public sealed record AppDesignSystem(string Key, string Name)
     /// The defaults of the AI chat's own components, which AppAiChat sets on the chat rather than AppBitParams on the app:
     /// Bit.BlazorUI.AI loads only once the user reaches for the chat, so nothing that runs as the app starts can name its types.
     /// </summary>
-    public Func<IEnumerable<IBitComponentParams>> CreateAiChatParameters { get; init; } = () => [];
+    public Func<IEnumerable<IBitComponentParams>> CreateAiChatParameters
+    {
+        // JSON reads left to right in every language, which BitAiJsonView leaves to the page.
+        get => () => [.. field(), new BitAiJsonViewParams { Dir = BitDir.Ltr }];
+        init;
+    } = () => [];
     //#endif
 
     /// <summary>

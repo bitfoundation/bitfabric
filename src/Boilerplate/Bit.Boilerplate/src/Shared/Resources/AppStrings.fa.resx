@@ -147,13 +147,13 @@
     <value>هنگام ورود از طریق سرویس خارجی خطای ناشناخته رخ داده است</value>
   </data>
     <data name="UpdateConcurrencyException" xml:space="preserve">
-    <value>رکورد توسط یک کاربر دیگر پس از دریافت داده های اصلی تغییر یافته است. عملیات لغو شد.</value>
+    <value>رکورد توسط یک کاربر دیگر پس از دریافت داده‌های اصلی تغییر یافته است. عملیات لغو شد.</value>
   </data>
     <data name="ResourceNotFoundException" xml:space="preserve">
     <value>منبع یافت نشد</value>
   </data>
     <data name="TooManyRequestsException" xml:space="preserve">
-    <value>درخواست های بیش از حد</value>
+    <value>درخواست‌های بیش از حد</value>
   </data>
     <data name="TransientException" xml:space="preserve">
     <value>قادر به اتصال به سرور نیست.</value>
@@ -262,7 +262,7 @@
     <value>توضیحات</value>
   </data>
     <data name="Price" xml:space="preserve">
-    <value>قيمت</value>
+    <value>قیمت</value>
   </data>
     <data name="EitherProvideEmailOrPhoneNumber" xml:space="preserve">
     <value>یا ایمیل یا شماره تلفن را وارد کنید.</value>
@@ -274,7 +274,7 @@
     <value>عنوان</value>
   </data>
     <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>آیا مطمئن هستید که می خواهید {0} را حذف کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید {0} را حذف کنید؟</value>
   </data>
     <data name="Home" xml:space="preserve">
     <value>خانه</value>
@@ -397,7 +397,7 @@
     <value>خروج از سیستم</value>
   </data>
     <data name="SignOutPrompt" xml:space="preserve">
-    <value>آیا مطمئن هستید که می خواهید خارج شوید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید خارج شوید؟</value>
   </data>
     <data name="SignUp" xml:space="preserve">
     <value>ثبت نام</value>
@@ -436,7 +436,7 @@
     <value>ورود به سیستم به عنوان کاربر متفاوت</value>
   </data>
     <data name="YouAreSignedInAs" xml:space="preserve">
-    <value>شما به سیستم وارد شده اید با</value>
+    <value>شما به سیستم وارد شده‌اید با</value>
   </data>
     <data name="Copy" xml:space="preserve">
     <value>کپی</value>
@@ -454,7 +454,7 @@
     <value>آنلاین</value>
   </data>
     <data name="Recently" xml:space="preserve">
-    <value>اخیرا</value>
+    <value>اخیراً</value>
   </data>
     <data name="Update" xml:space="preserve">
     <value>بروز رسانی</value>
@@ -473,7 +473,7 @@
   </data>
     <!--#if (sample == true || offlineDb == true) -->
     <data name="Todo" xml:space="preserve">
-    <value>کار</value>
+    <value>کارها</value>
   </data>
     <!--#endif -->
     <!--#if (module == "Admin" || module == "Sales") -->
@@ -487,12 +487,27 @@
     <data name="TryAgain" xml:space="preserve">
     <value>تلاش مجدد</value>
   </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>این بخش بارگذاری نشد</value>
+  </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>صفحه‌های اصلی</value>
+  </data>
+  <data name="NavMenuMain" xml:space="preserve">
+    <value>منوی اصلی</value>
+  </data>
+  <data name="NavMenuSearch" xml:space="preserve">
+    <value>جستجو در منو</value>
+  </data>
+  <data name="NavMenuToggle" xml:space="preserve">
+    <value>باز یا جمع کردن منو</value>
+  </data>
     <!--#if (module == "Admin") -->
     <data name="AdminPanel" xml:space="preserve">
     <value>پنل ادمین</value>
   </data>
     <data name="Categories" xml:space="preserve">
-    <value>دسته ها</value>
+    <value>دسته‌ها</value>
   </data>
     <data name="Products" xml:space="preserve">
     <value>محصولات</value>
@@ -559,7 +574,7 @@
     <value>مدیریت</value>
   </data>
     <data name="UserGroups" xml:space="preserve">
-    <value>گروههای کاربری</value>
+    <value>گروه‌های کاربری</value>
   </data>
     <data name="NewRoleName" xml:space="preserve">
     <value>نام گروه کاربری جدید</value>
@@ -649,7 +664,7 @@
   </data>
   <!--#if (signalR == true) -->
   <data name="SignalRConnectionId" xml:space="preserve">
-    <value>SignalRConnectionId</value>
+    <value>SignalR connection ID</value>
   </data>
   <!--#endif -->
   <!--#if (multitenant == true) -->
@@ -1247,9 +1262,6 @@
   <data name="AuditChangesSinceOne" xml:space="preserve">
     <value>{0} تغییر از {1}</value>
   </data>
-  <data name="AuditHistoryFailed" xml:space="preserve">
-    <value>تاریخچه بارگذاری نشد.</value>
-  </data>
   <data name="AuditHistoryEmpty" xml:space="preserve">
     <value>هنوز تاریخچه‌ای نیست</value>
   </data>
@@ -1734,9 +1746,6 @@
   <!--#endif -->
     <!--#if (module == "Sales") -->
     <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
-    <data name="NavMenuMain" xml:space="preserve">
-    <value>منوی اصلی</value>
-  </data>
     <data name="NavMenuSoon" xml:space="preserve">
     <value>به‌زودی</value>
   </data>

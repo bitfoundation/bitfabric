@@ -11,6 +11,8 @@ public partial class ConfirmPage
     private string? phoneCodeSentTo;
     private readonly ConfirmEmailRequestDto emailModel = new();
     private readonly ConfirmPhoneRequestDto phoneModel = new();
+    private AppDataAnnotationsValidator emailValidatorRef = default!;
+    private AppDataAnnotationsValidator phoneValidatorRef = default!;
 
     [AutoInject] private ITelemetryContext telemetryContext = default!;
     [AutoInject] private IIdentityController identityController = default!;
@@ -101,7 +103,7 @@ public partial class ConfirmPage
 
     private async Task ResendEmailToken()
     {
-        if (isWaiting || string.IsNullOrWhiteSpace(emailModel.Email)) return;
+        if (isWaiting || emailValidatorRef.Require(nameof(ConfirmEmailRequestDto.Email), emailModel.Email, AppStrings.Email) is false) return;
 
         await WrapRequest(async () =>
         {
@@ -131,7 +133,7 @@ public partial class ConfirmPage
 
     private async Task ResendPhoneToken()
     {
-        if (isWaiting || string.IsNullOrWhiteSpace(phoneModel.PhoneNumber)) return;
+        if (isWaiting || phoneValidatorRef.Require(nameof(ConfirmPhoneRequestDto.PhoneNumber), phoneModel.PhoneNumber, AppStrings.PhoneNumber) is false) return;
 
         await WrapRequest(async () =>
         {

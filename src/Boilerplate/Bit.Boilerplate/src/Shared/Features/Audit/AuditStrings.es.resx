@@ -157,9 +157,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} fila</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>No se pudo cargar el registro de actividad.</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>Aún no ha pasado nada</value>
   </data>

@@ -2,4 +2,12 @@
 @attribute [Authorize(Policy = AppFeatures.System.Growth_View)]
 @inherits WorkbenchComponentBase
 
-<Bit.Fabric.Client.Core.Components.Pages.Management.Growth.GrowthPage />
+@* While it loads, the page would hold back the whole prerendered answer. *@
+@if (IsPrerendering)
+{
+    <AppPagePlaceholder />
+}
+else
+{
+    <Bit.Fabric.Client.Core.Components.Pages.Management.Growth.GrowthPage />
+}

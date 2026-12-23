@@ -31,9 +31,42 @@
     }
 
     .tone-nodata {
-        --tone: #{$bit-color-neutrals-gray60};
+        --tone: color-mix(in srgb, #{$bit-color-foreground-secondary} 45%, #{$bit-color-background-primary});
         --tone-text: #{$bit-color-foreground-secondary};
     }
+}
+
+// Every card of a project's page, whichever its tab.
+@mixin panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1rem;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-secondary;
+    background-color: $bit-color-background-primary;
+}
+
+// The square an icon sits in, both in its state's tone.
+@mixin icon-tile {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: $bit-shape-radius-md;
+    --bit-Icon-color: var(--tone);
+    background-color: color-mix(in srgb, var(--tone) 14%, transparent);
+}
+
+// The mark of a color in a legend.
+@mixin swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    border-radius: 3px;
+    background-color: var(--tone);
 }
 
 @mixin monogram($size: 2.75rem) {

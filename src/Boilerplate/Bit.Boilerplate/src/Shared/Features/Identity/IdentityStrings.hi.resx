@@ -1035,13 +1035,16 @@
     <value>बाहरी एप्लिकेशन जिन्हें आपके उपयोगकर्ताओं ने OAuth के ज़रिए अनुमति दी है।</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>अभी तक किसी एप्लिकेशन को अनुमति नहीं दी गई है।</value>
+    <value>अभी तक किसी एप्लिकेशन को अनुमति नहीं दी गई है</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>जैसे ही कोई किसी एप्लिकेशन को अनुमति देता है, वह यहाँ दिखने लगता है; पहले से कुछ पंजीकृत करने की ज़रूरत नहीं।</value>
   </data>
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>सक्रिय अनुमतियाँ</value>
+  </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>सक्रिय अनुमति</value>
   </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>उपयोगकर्ताओं को वापस भेजता है:</value>
@@ -1131,22 +1134,22 @@
     <value>हो गया</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>सभी पहले से इस उपयोगकर्ता समूह में हैं।</value>
+    <value>सभी पहले से इस उपयोगकर्ता समूह में हैं</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>इस उपयोगकर्ता समूह में अभी कोई नहीं है।</value>
+    <value>इस उपयोगकर्ता समूह में अभी कोई नहीं है</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>"{0}" से कुछ भी मेल नहीं खाता।</value>
+    <value>"{0}" से कुछ भी मेल नहीं खाता</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>सूचना भेजें</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>सदस्य, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता समूह चुनें।</value>
+    <value>सदस्य, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता समूह चुनें</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>प्रोफ़ाइल, सत्र, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता चुनें।</value>
+    <value>प्रोफ़ाइल, सत्र, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता चुनें</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>नाम बदलें</value>
@@ -1219,9 +1222,6 @@
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>सब कुछ</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>आपकी गतिविधि लोड नहीं हो सकी।</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>अभी यहाँ कुछ नहीं है</value>

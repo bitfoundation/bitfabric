@@ -25,7 +25,7 @@
                     @for (var i = 0; i < 5; i++)
                     {
                         <div class="row placeholder">
-                            <BitShimmer Circle Height="2.25rem" Width="2.25rem" />
+                            <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
                             <div class="placeholder-lines">
                                 <BitShimmer Height="0.875rem" Width="55%" />
                                 <BitShimmer Height="0.75rem" Width="35%" />
@@ -36,9 +36,7 @@
             </BitCard>
             break;
         case AuditListStatus.Failed:
-            <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditMineFailed)]" Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
-                <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(Reload)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
-            </BitEmptyState>
+            <LoadFailedMessage OnRetry="WrapHandled(Reload)" />
             break;
         case AuditListStatus.Empty:
             <BitEmptyState IconName="@BitIconName.History" Title="@Localizer[nameof(AppStrings.AuditMineEmpty)]" Description="@Localizer[nameof(AppStrings.AuditMineEmptyDescription)]" />
@@ -58,7 +56,7 @@
                                 <li @key="entry.Id" class="row">
                                     @if (byName)
                                     {
-                                        <BitPersona Size="BitPersonaSize.Size32" PrimaryText="@Text.WhoName(entry)" HidePersonaDetails Class="actor" />
+                                        <BitPersona Size="BitPersonaSize.Size40" PrimaryText="@Text.WhoName(entry)" HidePersonaDetails Class="actor" />
                                     }
                                     else
                                     {
@@ -70,7 +68,7 @@
                                             {
                                                 <b>@Text.WhoName(entry)</b>@(" ")@Text.DoneToYou(entry.Action)@if (isGroup)
                                                 {
-                                                    @(" ")<span class="kind">@Text.KindInSentence(entry.ItemType)</span>@(" ")<b>@Text.ItemTitle(entry)</b>
+                                                    @(" ")<span class="kind">@Text.KindInSentence(entry.ItemType)</span>@(" ")<b class="app-latin-digits">@Text.ItemTitle(entry)</b>
                                                 }
                                             }
                                             else if (AuditText.IsAccountEvent(entry))
@@ -80,17 +78,18 @@
                                             else
                                             {
                                                 var (before, after) = Text.YourSentence(entry);
-                                                <text>@before<span class="kind">@(before.Length == 0 ? Text.KindLabel(entry.ItemType) : Text.KindInSentence(entry.ItemType))</span>@(" ")<b>@Text.ItemTitle(entry)</b>@after</text>
+                                                <text>@before<span class="kind">@(before.Length == 0 ? Text.KindLabel(entry.ItemType) : Text.KindInSentence(entry.ItemType))</span>@(" ")<b class="app-latin-digits">@Text.ItemTitle(entry)</b>@after</text>
                                             }
                                         </BitText>
                                         @if (entry.Changes.Count > 0 && isSignIn is false && (byName && isGroup) is false)
                                         {
                                             <AuditChanges Changes="entry.Changes" />
                                         }
-                                        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="meta app-latin-digits">
-                                            @Text.Time(entry.At)@foreach (var part in MetaParts(entry, byName, isSignIn))
+                                        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="meta">
+                                            <span>@Text.Time(entry.At)</span>
+                                            @foreach (var part in MetaParts(entry, byName, isSignIn))
                                             {
-                                                <span> · <bdi dir="@(part == entry.Ip ? "ltr" : "auto")">@part</bdi></span>
+                                                <bdi class="app-latin-digits" dir="@(part == entry.Ip ? "ltr" : "auto")">@part</bdi>
                                             }
                                         </BitText>
                                         @if (entry.Alerted)

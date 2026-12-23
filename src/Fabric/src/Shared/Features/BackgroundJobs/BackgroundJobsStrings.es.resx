@@ -130,9 +130,6 @@
   <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
     <value>Actualización automática</value>
   </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>No se pudieron leer los trabajos en segundo plano</value>
-  </data>
   <data name="BackgroundJobsByState" xml:space="preserve">
     <value>Trabajos por estado</value>
   </data>

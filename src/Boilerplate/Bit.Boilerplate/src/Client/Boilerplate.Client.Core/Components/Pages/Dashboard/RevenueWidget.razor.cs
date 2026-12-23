@@ -13,11 +13,12 @@ public partial class RevenueWidget
             Culture = CultureInfo.CurrentCulture,
             Plugins = new BitChartPluginOptions
             {
-                Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom },
+                Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom, Labels = new() { UsePointStyle = true } },
                 Tooltip = new() { LabelFormatter = (_, value) => value.ToString("C0", DashboardSampleData.Currency) }
             },
             Scales =
             {
+                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new() { Display = false }, Ticks = new() { MaxRotation = 0, AutoSkip = false } },
                 ["y"] = new BitChartScaleOptions
                 {
                     Id = "y",
@@ -58,6 +59,9 @@ public partial class RevenueWidget
                 }
             ]
         };
+
+        // Every other month, counted from the latest: the axis itself keeps the last label at an uneven distance.
+        config.Options.Scales["x"].Ticks.Callback = (index, _) => (months.Length - 1 - (int)index) % 2 is 0 ? config.Data.Labels[(int)index] : string.Empty;
 
         var total = months.Sum(m => m.Revenue);
         var before = months.Sum(m => m.RevenueAYearBefore);

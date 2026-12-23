@@ -174,13 +174,13 @@ public class AccountSectionUITests : SettingsPageTest
 
         await OpenAccountTab(AppStrings.Delete);
         await Press(ButtonIn(Panel(AppStrings.Delete), AppStrings.DeleteAccount));
-        await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogCancelText, Exact = true }));
+        await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Cancel, Exact = true }));
 
         await Expect(DeleteDialog).ToHaveCountAsync(0);
         await Expect(AccountButton(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
 
         await Press(ButtonIn(Panel(AppStrings.Delete), AppStrings.DeleteAccount));
-        await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogOkText, Exact = true }));
+        await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Delete, Exact = true }));
 
         await Expect(View().GetByText(AppStrings.YouAreNotAuthorized)).ToBeVisibleAsync();
         await Expect(AccountButton(AppStrings.AccountMenuTitle)).ToBeVisibleAsync();

@@ -187,7 +187,7 @@ public partial class ChromeShell
             //#if (offlineDb == true)
             items.Add(new() { Text = AppLocalizer[nameof(AppStrings.OfflineTodoTitle)], IconName = BitIconName.ToDoLogoOutline, Url = PageUrl("offline-todo", "#offline-todo") });
             //#elseif (sample == true)
-            items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Todo)], IconName = BitIconName.ToDoLogoInverse, Url = PageUrl("todo", "#todo") });
+            items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Todo)], IconName = BitIconName.ToDoLogoOutline, Url = PageUrl("todo", "#todo") });
             //#endif
         }
         //#endif

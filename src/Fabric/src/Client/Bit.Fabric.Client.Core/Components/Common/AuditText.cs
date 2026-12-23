@@ -224,9 +224,9 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         };
     }
 
-    /// <summary>Whether a field holds an address, an id or a color Persian shows in Latin digits, like the app's other technical text.</summary>
+    /// <summary>Whether a field holds a name, an address, an id or a color Persian shows in Latin digits, like the app's other technical text.</summary>
     public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "AccentColor" or "Address" or "WebsiteUrl"
-        or "Slug" or "CustomHostname" or "SupportAddress" or "TimeZoneId" or "FirstCommit" or "LogoId";
+        or "Slug" or "CustomHostname" or "SupportAddress" or "TimeZoneId" or "FirstCommit" or "LogoId" or "Name";
 
     /// <summary>A field by the name the app shows it under: the label of the page that edits it, the AppStrings key of the same name, such as Email, or a quota's name key.</summary>
     public string FieldLabel(string field) => field switch
@@ -374,7 +374,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     };
 
     /// <summary>From a value to the next, in the direction the reader reads.</summary>
-    private static string Arrow => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "←" : "→";
+    public static string Arrow => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "←" : "→";
 
     public DateTimeOffset Local(DateTimeOffset at) => timeZone.ToLocalTime(at);
 
@@ -390,12 +390,12 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         if (day == today.AddDays(-1))
             return localizer[nameof(AppStrings.AuditYesterday)];
 
-        return Local(at).ToString(brief ? "ddd d MMM" : "dddd, d MMMM", CultureInfo.CurrentCulture);
+        return Local(at).ToString(brief ? "ddd d MMM" : "dddd d MMMM", CultureInfo.CurrentCulture);
     }
 
     public string Time(DateTimeOffset at) => Local(at).ToString("HH:mm", CultureInfo.CurrentCulture);
 
-    public string Exact(DateTimeOffset at) => Local(at).ToString("dddd, d MMMM yyyy, HH:mm", CultureInfo.CurrentCulture);
+    public string Exact(DateTimeOffset at) => $"{Local(at):D} {Time(at)}";
 
     /// <summary>The start of the day <paramref name="daysAgo"/> days before today in the user's time zone, for the period filters.</summary>
     public DateTimeOffset StartOfDay(int daysAgo)

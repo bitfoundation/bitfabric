@@ -6,7 +6,7 @@
     <NavigationLock OnBeforeInternalNavigation="HideTfaAndOtpPanels" />
 }
 
-<section>
+<section class="identity-form">
     <BitStack HorizontalAlign="BitAlignment.Center" FillContent>
         <EditForm Model="model" OnSubmit="WrapHandled(DoSignIn)" novalidate>
             <AppDataAnnotationsValidator @ref="validatorRef" />
@@ -29,7 +29,7 @@
                                         <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">
                                             @Localizer[nameof(AppStrings.SignInOrCreateAccount)]
                                             @* At the line's top and at the icon's own height: the baseline and the middle move as the fonts load (bitfabric-internal/specs/workarounds.md). *@
-                                            <BitButton IconOnly Variant="BitVariant.Text" Color="BitColor.Tertiary" Size="BitSize.Small" ButtonType="BitButtonType.Button" Style="vertical-align:top"
+                                            <BitButton IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" Size="BitSize.Small" ButtonType="BitButtonType.Button" Class="sign-in-info"
                                                        Styles="@(new() { Icon = "height:1em" })"
                                                        IconName="@BitIconName.Info" AriaLabel="@Localizer[nameof(AppStrings.HowToCreateAccount)]" />
                                         </BitText>
@@ -56,7 +56,6 @@
                                         {
                                             <BitTextField @ref="emailField"
                                                           @bind-Value="model.Email"
-                                                          TabIndex="1"
                                                           Type="BitInputType.Email"
                                                           AutoComplete="@BitAutoCompleteValue.UserName"
                                                           Immediate DebounceTime="500"
@@ -68,7 +67,7 @@
                                         {
                                             <BitPhoneInput @ref="phoneField"
                                                           @bind-Value="model.PhoneNumber"
-                                                          AutoFocus TabIndex="1"
+                                                          AutoFocus
                                                           Immediate DebounceTime="500"
                                                           Label="@Localizer[nameof(AppStrings.PhoneNumber)]"
                                                           Placeholder="@Localizer[nameof(AppStrings.PhoneNumberPlaceholder)]" />
@@ -77,30 +76,22 @@
                                     </BitStack>
                                     @if (internalSignInPanelType is SignInPanelType.Password)
                                     {
-                                        <BitStack Gap="0" FillContent>
+                                        <BitStack Gap="0" FillContent Class="sign-in-password">
                                             <BitTextField @bind-Value="model.Password"
-                                                          TabIndex="2"
                                                           CanRevealPassword
                                                           Type="BitInputType.Password"
-                                                          AriaLabel="@Localizer[nameof(AppStrings.Password)]"
+                                                          Label="@Localizer[nameof(AppStrings.Password)]"
                                                           AutoComplete="@BitAutoCompleteValue.CurrentPassword"
-                                                          Placeholder="@Localizer[nameof(AppStrings.PasswordPlaceholder)]">
-                                                <LabelTemplate>
-                                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center">
-                                                        <BitText Element="span" Typography="BitTypography.Inherit">@Localizer[nameof(AppStrings.Password)]</BitText>
-                                                        <BitSpacer />
-                                                        <BitLink Href="@ForgotPasswordUrl">@Localizer[nameof(AppStrings.ForgotPasswordLink)]</BitLink>
-                                                    </BitStack>
-                                                </LabelTemplate>
-                                            </BitTextField>
+                                                          Placeholder="@Localizer[nameof(AppStrings.PasswordPlaceholder)]" />
                                             <ValidationMessage For="@(() => model.Password)" />
+                                            @* After the field, so Tab goes from the email to the password; it is drawn beside this one's label. *@
+                                            <BitLink Href="@ForgotPasswordUrl" Class="forgot-password">@Localizer[nameof(AppStrings.ForgotPasswordLink)]</BitLink>
                                         </BitStack>
                                     }
                                 </BitStack>
 
-                                <BitStack Horizontal Wrap HorizontalAlign="BitAlignment.Center" VerticalAlign="BitAlignment.Center" Size="BitSize.Small" Class="sign-in-options">
+                                <BitStack Horizontal Wrap HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center" Size="BitSize.Small" Class="sign-in-options">
                                     <BitCheckbox @bind-Value="model.RememberMe" Label="@Localizer[nameof(AppStrings.RememberMe)]" Classes="@(new() { Label = "sign-in-option" })" />
-                                    <BitText Element="span" Typography="BitTypography.Inherit" Color="BitColor.SecondaryForeground" aria-hidden="true">|</BitText>
                                     @if (internalSignInPanelType is SignInPanelType.Otp)
                                     {
                                         <BitLink Class="sign-in-option" OnClick="() => ChangeSignInPanelType(SignInPanelType.Password)">@Localizer[nameof(AppStrings.SignInByPassword)]</BitLink>
@@ -111,7 +102,7 @@
                                     }
                                 </BitStack>
 
-                                <BitStack Horizontal Size="BitSize.Small">
+                                <BitStack Horizontal Size="BitSize.Small" VerticalAlign="BitAlignment.Center">
                                     @if (internalSignInPanelType is SignInPanelType.Password)
                                     {
                                         <BitButton Loading="isWaiting"

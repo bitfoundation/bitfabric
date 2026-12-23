@@ -3,11 +3,11 @@
 <div class="deployments">
     @if (deployments is null)
     {
-        <BitShimmer Height="8rem" Radius="0.75rem" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheDeployments)]" />
+        <BitShimmer Height="8rem" Radius="var(--bit-shp-radius-surface)" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheDeployments)]" />
     }
     else if (deployments.Count is 0 && IsCutOff)
     {
-        <BitEmptyState IconName="@BitIconName.PlugDisconnected" HeadingLevel="3" Class="empty"
+        <BitEmptyState IconName="@BitIconName.PlugDisconnected" HeadingLevel="2" Class="empty"
                        Title="@Localizer[nameof(AppStrings.MonitoringDeploymentsNeedConnection)]"
                        Description="@Localizer[nameof(AppStrings.MonitoringDeploymentsNeedConnectionHelp)]">
             <BitButton IconName="@BitIconName.Settings" OnClick="WrapHandled(OpenSettings)">@Localizer[nameof(AppStrings.MonitoringGoToSettings)]</BitButton>
@@ -15,7 +15,7 @@
     }
     else if (deployments.Count is 0)
     {
-        <BitEmptyState IconName="@BitIconName.Deploy" HeadingLevel="3" Class="empty"
+        <BitEmptyState IconName="@BitIconName.Deploy" HeadingLevel="2" Class="empty"
                        Title="@Localizer[nameof(AppStrings.MonitoringNoDeploymentYet)]"
                        Description="@Localizer[nameof(AppStrings.MonitoringNoDeploymentYetHelp)]" />
     }
@@ -48,7 +48,7 @@
                     <article class="card" aria-labelledby="@titleId">
                         <header class="card-head">
                             <div class="when">
-                                <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="@titleId">@Ago(deployment.At)</BitText>
+                                <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="@titleId">@Ago(deployment.At)</BitText>
                                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Element="span">
                                     <time datetime="@deployment.At.ToString("O", CultureInfo.InvariantCulture)">@LocalTime(deployment.At)</time>
                                 </BitText>
@@ -100,8 +100,8 @@
                         }
                         else
                         {
-                            <section class="changes" aria-label="@Localizer[nameof(AppStrings.MonitoringWhatChanged)]">
-                                <BitText Typography="BitTypography.Overline" Foreground="BitColorKind.Secondary" Element="h4">@Localizer[nameof(AppStrings.MonitoringWhatChanged)]</BitText>
+                            <section class="changes" aria-labelledby="@($"{titleId}-changes {titleId}")">
+                                <BitText Typography="BitTypography.Overline" Foreground="BitColorKind.Secondary" Element="h3" Id="@($"{titleId}-changes")">@Localizer[nameof(AppStrings.MonitoringWhatChanged)]</BitText>
                                 <ul>
                                     @foreach (var change in deployment.Changes)
                                     {
@@ -111,7 +111,7 @@
                                             <span class="change-icon" aria-hidden="true"><BitIcon IconName="@ProjectSettingWords.GroupIcon(group)" Size="BitSize.Small" /></span>
                                             <span class="change-text">
                                                 <BitText Typography="BitTypography.Body2" Element="span" Class="change-title">@Sentence(change)</BitText>
-                                                <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Element="span">@ProjectSettingWords.GroupTitle(Localizer, group)</BitText>
+                                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Primary" Element="span">@ProjectSettingWords.GroupTitle(Localizer, group)</BitText>
                                             </span>
                                             <span class="change-values">
                                                 <span class="before"><ProjectSettingValue Path="@change.Path" Json="@change.Before" /></span>
@@ -144,7 +144,7 @@
                                     <section @key="group.Key" class="group" aria-labelledby="@groupId">
                                         <div class="group-head">
                                             <span class="group-icon" aria-hidden="true"><BitIcon IconName="@ProjectSettingWords.GroupIcon(group.Key)" Size="BitSize.Small" /></span>
-                                            <BitText Typography="BitTypography.Subtitle2" Element="h4" Id="@groupId">@ProjectSettingWords.GroupTitle(Localizer, group.Key)</BitText>
+                                            <BitText Typography="BitTypography.Subtitle2" Element="h3" Id="@groupId">@ProjectSettingWords.GroupTitle(Localizer, group.Key)</BitText>
                                         </div>
                                         <dl>
                                             @foreach (var (value, isChanged) in group)

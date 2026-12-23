@@ -1,4 +1,5 @@
 //+:cnd:noEmit
+using Boilerplate.Shared.Features.Diagnostic;
 using Boilerplate.Shared.Features.Identity.OAuth;
 using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
 using Microsoft.Extensions.Localization;
@@ -23,6 +24,7 @@ public sealed class WorkbenchOAuthController(WorkbenchScenarioState scenarioStat
             ClientOrigin = "https://bitfabric.co",
             RedirectUri = "https://bitfabric.co/oauth/callback",
             IsPreRegistered = true,
+            Resource = $"https://app.example.com{BitFabricPaths.Prefix}",
             Scopes = [OAuthScopes.BitFabric],
             UserId = WorkbenchClaims.UserIdOf(user),
             UserName = WorkbenchDemoUsers.Find(user).Email,

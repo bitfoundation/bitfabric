@@ -1,3 +1,12 @@
-section {
-    width: 100%;
+::deep .prompt-editor {
+    // More than there is, so the text shrinks to what the page leaves it.
+    --bit-MarkdownEditor-height: 100vh;
+    --bit-MarkdownEditor-padding: 1rem;
+    --bit-MarkdownEditor-preview-padding: 1rem;
+}
+
+// A prompt reads in its own language's direction, not the page's.
+::deep .prompt-text,
+::deep .prompt-text :is(p, li, h1, h2, h3, h4, h5, h6, td, th) {
+    unicode-bidi: plaintext;
 }

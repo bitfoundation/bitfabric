@@ -14,30 +14,33 @@
 
 <BitMediaQuery ScreenQuery="BitScreenQuery.LtSm" OnChange="isMatched => isSmallScreen = isMatched" />
 
-<section>
-    <BitStack>
+<section class="app-fill-page">
+    <BitStack Class="app-fill">
         <BitStack FitHeight
                   Gap="0.5rem"
-                  Horizontal="isSmallScreen is false">
+                  Horizontal="isSmallScreen is false"
+                  VerticalAlign="BitAlignment.Center">
             <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
                 <BitStack Horizontal FitHeight>
-                    <BitButton IconPlacement="BitPlacement.End"
-                               IconName="@BitIconName.Add"
+                    <BitButton IconName="@BitIconName.Add"
                                OnClick="WrapHandled(CreateProduct)">
                         @Localizer[nameof(AppStrings.AddProduct)]
                     </BitButton>
                 </BitStack>
             </AuthorizeView>
             <BitSpacer />
-            <BitSearchBox Underlined
-                          ShowSearchButton
+            <BitSearchBox ShowSearchButton
                           OnSearch="HandleOnSearch"
                           OnClear="WrapHandled(() => HandleOnSearch(string.Empty))"
                           Style="@($"width:{(isSmallScreen ? 100 : 50)}%")"
                           Placeholder="@Localizer[nameof(AppStrings.SearchProductsPlaceholder)]" />
         </BitStack>
-        <BitStack Gap="0" FillContent>
-            <div class="grid-container">
+        <BitStack Gap="0" FillContent Class="app-fill">
+            @if (loadFailed)
+            {
+                <LoadFailedMessage OnRetry="WrapHandled(RefreshData)" />
+            }
+            <div class="grid-container" hidden="@loadFailed">
                 <BitDataGrid @ref="dataGrid"
                              TItem="ProductDto"
                              Class="products-grid"
@@ -55,18 +58,21 @@
                                        CellClass="app-latin-digits"
                                        Width="200px" />
 
-                    <BitDataGridColumn Title="@($"{Localizer[nameof(AppStrings.Price)]} ({CultureInfo.CurrentCulture.NumberFormat.CurrencySymbol})")"
+                    <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Price)]"
                                        Align="BitTextAlign.End"
+                                       HeaderClass="app-grid-end"
                                        Property="p => p.Price"
                                        Width="160px"
-                                       Filterable="false"
-                                       Format="@($"N{CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalDigits}")" />
+                                       Filterable="false">
+                        <Template Context="product">@product.FormattedPrice</Template>
+                    </BitDataGridColumn>
 
                     @if (canManage || canSeeHistory)
                     {
                         <BitDataGridColumn Title="@Localizer[(nameof(AppStrings.Action))]"
                                            Align="BitTextAlign.Center"
                                            Width="@(canManage ? (canSeeHistory ? "150px" : "110px") : "70px")"
+                                           FrozenEnd
                                            Sortable="false"
                                            Filterable="false">
                             <Template Context="product">
@@ -83,13 +89,13 @@
                                     <BitButton Variant="BitVariant.Text"
                                                IconName="@BitIconName.Edit"
                                                Title="@Localizer[(nameof(AppStrings.Edit))]"
-                                               AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
+                                               AriaLabel="@($"{Localizer[nameof(AppStrings.Edit)]}: {product.Name}")"
                                                Href="@($"{PageUrls.AddOrEditProduct}/{product.Id}")" />
                                     <BitButton Color="BitColor.Error"
                                                Variant="BitVariant.Text"
                                                IconName="@BitIconName.Delete"
                                                Title="@Localizer[(nameof(AppStrings.Delete))]"
-                                               AriaLabel="@Localizer[(nameof(AppStrings.Delete))]"
+                                               AriaLabel="@($"{Localizer[nameof(AppStrings.Delete)]}: {product.Name}")"
                                                OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingProduct = product; })" />
                                 }
                             </Template>
@@ -103,6 +109,9 @@
 
 <BitDialog OnOk="WrapHandled(DeleteProduct)"
            @bind-IsOpen="isDeleteDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Delete)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
            Title="@Localizer[nameof(AppStrings.DeleteProduct)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDeleteProduct), deletingProduct?.Name ?? "")" />
 

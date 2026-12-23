@@ -269,7 +269,7 @@
     <value>Nom du projet</value>
   </data>
   <data name="MonitoringContinueToApproval" xml:space="preserve">
-    <value>Continuer vers l'approbation de votre application</value>
+    <value>Passer à l'approbation</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
     <value>Votre application vous demande de vous connecter avec la vérification en deux étapes et d’approuver la lecture de son état de santé. Par conception, ses données et ses utilisateurs n’atteignent jamais bit Fabric.</value>
@@ -369,6 +369,9 @@
   </data>
   <data name="MonitoringRestart" xml:space="preserve">
     <value>Redémarrage</value>
+  </data>
+  <data name="MonitoringHomePage" xml:space="preserve">
+    <value>Page d'accueil</value>
   </data>
   <data name="MonitoringHomePageRegion" xml:space="preserve">
     <value>Page d'accueil · {0}</value>
@@ -875,7 +878,7 @@
     <value>Enregistré.</value>
   </data>
   <data name="MonitoringEveryWeekday" xml:space="preserve">
-    <value>Chaque {0}, {1}–{2}</value>
+    <value>Chaque {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
     <value>{0} s'en occupe.</value>
@@ -941,7 +944,7 @@
     <value>1 jour {0} h</value>
   </data>
   <data name="MonitoringDot" xml:space="preserve">
-    <value> · </value>
+    <value>&#xA0;· </value>
   </data>
   <data name="MonitoringPartsSeparator" xml:space="preserve">
     <value>, </value>
@@ -1624,9 +1627,6 @@
   <data name="MonitoringScanTriggerConnected" xml:space="preserve">
     <value>premier scan après la connexion</value>
   </data>
-  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
-    <value>{0}, {1}</value>
-  </data>
   <data name="MonitoringScanExpired" xml:space="preserve">
     <value>Expiré</value>
   </data>
@@ -2153,7 +2153,7 @@
     <value>Déconnecté</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>Déconnecté : bit Fabric a oublié son autorisation et ne lit plus rien. Son historique est conservé jusqu’à ce que vous le reconnectiez.</value>
+    <value>bit Fabric a oublié son autorisation et ne lit plus rien. Son historique est conservé jusqu’à ce que vous le reconnectiez.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Se reconnecter avec un autre compte</value>

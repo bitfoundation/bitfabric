@@ -8,8 +8,8 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     /// <summary>The title under the bar, which the app's own pages have and the site's don't.</summary>
     protected ILocator PageTitle => View().Locator(".page-title").GetByRole(AriaRole.Heading, new() { Level = 1 });
 
-    /// <summary>The account menu's button, named after the signed-in user, or after the menu when signed out.</summary>
-    protected ILocator AccountButton(string name) => Header.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
+    /// <summary>The account menu's button, named after the signed-in user and their team, or after the menu when signed out.</summary>
+    protected ILocator AccountButton(string name) => Header.GetByRole(AriaRole.Button, new() { NameRegex = new($"^{Regex.Escape(name)}(, .+)?$") });
 
     protected ILocator AccountMenu => View().Locator(".app-menu-card");
 

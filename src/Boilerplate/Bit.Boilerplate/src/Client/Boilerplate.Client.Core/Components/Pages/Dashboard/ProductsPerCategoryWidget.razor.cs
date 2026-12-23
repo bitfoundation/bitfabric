@@ -18,7 +18,7 @@ public partial class ProductsPerCategoryWidget
             Culture = CultureInfo.CurrentCulture,
             Plugins = new BitChartPluginOptions
             {
-                Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom }
+                Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom, Labels = new() { UsePointStyle = true, Padding = 4 } }
             }
         }
     };

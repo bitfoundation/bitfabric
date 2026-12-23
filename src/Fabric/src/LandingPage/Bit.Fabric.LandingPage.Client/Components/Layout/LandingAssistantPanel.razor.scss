@@ -19,8 +19,9 @@
         --bit-Button-min-height: 2.5rem;
         --bit-Button-icon-size: 1.5rem;
 
+        // Just above the phone's bottom bar while it is there, and down to its corner with the bar as the bar slides away (See landing.scss).
         @include lt-md {
-            bottom: calc(4rem + #{$bit-env-inset-bottom});
+            bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem));
             inset-inline-end: 1rem;
         }
 
@@ -38,6 +39,27 @@
                 animation: none;
             }
         }
+
+        @supports (animation-timeline: scroll()) and (timeline-scope: --app-scroll) {
+            animation: app-bottom-bar-drop linear both;
+            animation-timeline: --app-scroll;
+            animation-range: var(--app-bottom-bar-range);
+
+            &.in-call {
+                animation: open-panel-in-call calc(1.6s * #{$bit-motion-loop-factor}) $bit-motion-easing-decelerate infinite, app-bottom-bar-drop linear both;
+                animation-timeline: auto, --app-scroll;
+                animation-range: normal, var(--app-bottom-bar-range);
+
+                @media (prefers-reduced-motion: reduce) {
+                    animation-name: none, app-bottom-bar-drop;
+                }
+            }
+        }
+
+        @supports not (animation-timeline: scroll()) {
+            translate: 0 var(--app-bottom-bar-drop, 0rem);
+            transition: translate $bit-motion-duration-long $bit-motion-easing;
+        }
     }
 
     @keyframes open-panel-in-call {
@@ -50,15 +72,21 @@
         }
     }
 
+    // From edge to edge, and the whole of a phone's screen.
     .panel-cnt {
-        top: $bit-env-inset-top;
-        bottom: $bit-env-inset-bottom;
-        height: $bit-env-height-available;
+        padding-block: $bit-env-inset-top $bit-env-inset-bottom;
+
+        @include lt-sm {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 0;
+        }
     }
 
     .panel-cnt.maximized {
         width: 100%;
         max-width: 100%;
+        border-radius: 0;
 
         .body {
             width: 100%;

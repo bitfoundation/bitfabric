@@ -143,7 +143,7 @@ public class TopBarUITests : AppViewPageTest
     {
         await OpenWorkbench("settings");
 
-        await Press(Header.GetByRole(AriaRole.Link, new() { Name = AppStrings.Home, Exact = true }));
+        await Press(Header.GetByRole(AriaRole.Link, new() { Name = $"bit Fabric, {AppStrings.Home}", Exact = true }));
 
         await ExpectTheViewOn("app-home");
 

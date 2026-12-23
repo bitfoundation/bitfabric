@@ -39,7 +39,7 @@
             <EditForm Model="product" OnValidSubmit="WrapHandled(Save)" novalidate>
                 <AppDataAnnotationsValidator @ref="validatorRef" />
 
-                <BitStack FillContent>
+                <BitStack FillContent Class="app-fields">
                     <BitTextField @bind-Value="product.Name"
                                   Class="app-latin-digits"
                                   AutoComplete="@BitAutoCompleteValue.Off"
@@ -50,19 +50,22 @@
                     <BitDropdown @bind-Value="selectedCategoryId"
                                  Responsive
                                  Items="allCategoryList"
+                                 Invalid="context.GetValidationMessages(() => product.CategoryId).Any()"
                                  Classes="@(new() { TextContainer = "app-latin-digits", ItemText = "app-latin-digits" })"
                                  Label="@Localizer[(nameof(AppStrings.Category))]"
                                  Placeholder="@Localizer[(nameof(AppStrings.SelectCategory))]"
-                                 OnSelectItem="((BitDropdownItem<string> item) => { product.CategoryId = Guid.Parse(item.Value!); product.CategoryName = item.Text; })" />
+                                 OnSelectItem="((BitDropdownItem<string> item) => { product.CategoryId = Guid.Parse(item.Value!); product.CategoryName = item.Text; context.NotifyFieldChanged(context.Field(nameof(product.CategoryId))); })" />
                     <ValidationMessage For="@(() => product.CategoryId)" />
 
                     <BitNumberField @bind-Value="product.Price"
                                     Suffix="@(product.CurrencySymbol ?? product.CurrencyIso ?? "$")"
-                                    NumberFormat="N"
+                                    NumberFormat="N2"
                                     Label="@Localizer[(nameof(AppStrings.Price))]" />
                     <ValidationMessage For="() => product.Price" />
 
                     <BitRichTextEditor Toolbar="BitRichTextEditorToolbar.AllExtended"
+                                       Styles="@(new() { Group = "border:none" })"
+                                       Classes="@(new() { Toolbar = "description-toolbar" })"
                                        Class="app-latin-digits"
                                        @bind-Value="product.DescriptionHTML"
                                        @ref="bitRichTextEditor"

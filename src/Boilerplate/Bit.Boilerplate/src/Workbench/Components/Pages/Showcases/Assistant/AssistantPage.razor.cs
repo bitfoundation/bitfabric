@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Workbench.Components.Pages.Showcases.Assistant;
 
 /// <summary>
@@ -15,6 +16,8 @@ public partial class AssistantPage
     private string[] suggestions = [];
     private bool isLoading = true;
     private bool isFailed;
+    // The design system's defaults for the AI components, which the app's chat sets on itself (See AppAiChat).
+    private IBitComponentParams[] aiChatParameters = [];
     private AssistantChat[]? readChats;
     private List<BitAiConversationSnapshot> keptChats = [];
 
@@ -55,6 +58,10 @@ public partial class AssistantPage
         uiOptions = BitAiUiOptions.Default with { Strings = strings, ShowUsage = true };
         loadError = new(Localizer[nameof(WorkbenchStrings.AssistantHistoryFailed)]) { IsRetryable = true };
         suggestions = [.. AssistantService.Topics.Select(topic => Localizer[topic.PromptKey].Value)];
+
+        //#if (signalR == true)
+        aiChatParameters = [.. CurrentDesignSystem.CreateAiChatParameters()];
+        //#endif
 
         // A blank chat first, so the page renders while prerendering and while the history loads.
         Open(new BitAiConversation());

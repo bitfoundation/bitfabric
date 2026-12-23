@@ -21,6 +21,7 @@ public partial class AppSettingsPage
     [AutoInject] private ILogger<AppSettingsPage> logger = default!;
 
     private bool isLoading = true;
+    private bool loadFailed;
     private bool canManageUserGroups;
     private bool canManageUsers;
     private List<EditableSettingDto> settings = [];
@@ -79,6 +80,12 @@ public partial class AppSettingsPage
             rows = fromServer.Rows;
 
             ResetInputs();
+            loadFailed = false;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
         finally
         {

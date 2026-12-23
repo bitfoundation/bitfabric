@@ -7712,6 +7712,9 @@
     <data name="ReconnectReload" xml:space="preserve">
         <value>重新加载</value>
     </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>主要页面</value>
+  </data>
     <data name="ReconnectResume" xml:space="preserve">
         <value>恢复</value>
     </data>

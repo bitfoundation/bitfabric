@@ -439,7 +439,7 @@ public partial class ExtrasSection
                 {
                     Label = Localizer[nameof(WorkbenchStrings.ThemeExtrasLastYear)],
                     Data = [.. ExtrasSamples.RevenueLastYear.Select(value => (double?)value)],
-                    BackgroundColor = ThemeColor(BitCss.Var.Color.Secondary.Main),
+                    BackgroundColor = ThemeColor(BitCss.Var.Color.Tertiary.Main),
                     BorderRadius = 6,
                     MaxBarThickness = 22
                 }

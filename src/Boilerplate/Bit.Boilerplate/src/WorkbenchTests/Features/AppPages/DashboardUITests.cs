@@ -22,7 +22,7 @@ public class DashboardUITests : AppViewPageTest
 
     private ILocator RecentOrders => Widgets.Filter(new() { HasText = AppStrings.DashboardRecentOrders });
 
-    private ILocator Unreachable => View().GetByText(AppStrings.TransientException, new() { Exact = true }).First;
+    private ILocator Unreachable => View().GetByText(AppStrings.LoadFailed, new() { Exact = true }).First;
 
     /// <summary>A widget's place in the layout the page keeps on the device, as the view saves it: its id, span and whether it's hidden.</summary>
     private static string SavedLayout(string widget, int span, bool hidden) => $"{widget}:{span}:{hidden}";
@@ -64,7 +64,8 @@ public class DashboardUITests : AppViewPageTest
     [TestMethod]
     public async Task AHiddenOrResizedWidget_Should_StayThatWayAfterAReload()
     {
-        await OpenWorkbench("dashboard");
+        // A phone shows the widgets in one column, so it has no Resize.
+        await OpenWorkbench("dashboard", "?device=desktop-1536");
 
         await Press(EditButton);
 

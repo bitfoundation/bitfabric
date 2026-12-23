@@ -10,6 +10,10 @@ public partial class DashboardCard
 
     [Parameter] public bool IsLoading { get; set; }
 
+    [Parameter] public bool LoadFailed { get; set; }
+
+    [Parameter] public EventCallback OnRetry { get; set; }
+
     [Parameter] public RenderFragment? Placeholder { get; set; }
 
     [Parameter] public RenderFragment? ChildContent { get; set; }

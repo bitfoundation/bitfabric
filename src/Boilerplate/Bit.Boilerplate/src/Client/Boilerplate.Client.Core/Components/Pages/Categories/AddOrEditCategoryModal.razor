@@ -8,7 +8,8 @@
 <BitModal @bind-IsOpen="isOpen"
           Alert="false" TitleAriaId="category-modal-title"
           Blocking="isChanged" NoDismissOnEscape="isChanged"
-          Draggable DragElementSelector=".header-stack">
+          Draggable DragElementSelector=".header-stack"
+          Classes="@(new() { Root = "modal", Overlay = "modal-overlay" })">
     <section>
         <BitStack Padding="1rem">
             <BitStack VerticalAlign="BitAlignment.Center" Gap="0.5rem" Class="header-stack" Horizontal>
@@ -31,58 +32,57 @@
                            AriaLabel="@Localizer[nameof(AppStrings.Close)]"
                            OnClick="() => isOpen = false" />
             </BitStack>
-            <BitCard FullSize>
-                <EditForm @ref="editForm" Model="category" OnValidSubmit="WrapHandled(Save)" novalidate>
-                    <AppDataAnnotationsValidator @ref="validatorRef" />
+            <EditForm @ref="editForm" Model="category" OnValidSubmit="WrapHandled(Save)" novalidate>
+                <AppDataAnnotationsValidator @ref="validatorRef" />
 
-                    <BitStack Gap="0.25rem">
-                        <BitTextField @bind-Value="category.Name" Immediate
-                                      Class="app-latin-digits"
-                                      Label="@Localizer[nameof(AppStrings.Name)]"
-                                      Placeholder="@Localizer[nameof(AppStrings.EnterCategoryName)]" />
-                        <ValidationMessage For="() => category.Name" />
-                        <br />
-                        <BitLabel Element="div" Id="category-color-label">@Localizer[nameof(AppStrings.Color)]</BitLabel>
+                <BitStack Gap="0.25rem">
+                    <BitTextField @bind-Value="category.Name" FullWidth Immediate
+                                  Class="app-latin-digits"
+                                  Label="@Localizer[nameof(AppStrings.Name)]"
+                                  Placeholder="@Localizer[nameof(AppStrings.EnterCategoryName)]" />
+                    <ValidationMessage For="() => category.Name" />
+                    <br />
+                    <BitLabel Element="div" Id="category-color-label">@Localizer[nameof(AppStrings.Color)]</BitLabel>
 
-                        <BitStack role="group" aria-labelledby="category-color-label">
-                            <BitColorPicker @bind-Value="category.Color"
-                                            ShowSaturationArea="false"
-                                            ShowHueSlider="false"
-                                            ShowPreview
-                                            Presets="presetColors"
-                                            Format="BitColorFormat.Hex"
-                                            AriaLabel="@Localizer[nameof(AppStrings.PresetColors)]" />
+                    @* A category's color is never see-through, and the grid that shows transparency would show through the borders. *@
+                    <BitStack role="group" aria-labelledby="category-color-label"
+                              Style="--bit-ColorPicker-checkerboard-color:transparent;--bit-ColorPicker-checkerboard-background:transparent">
+                        <BitColorPicker @bind-Value="category.Color"
+                                        ShowSaturationArea="false"
+                                        ShowHueSlider="false"
+                                        ShowPreview
+                                        Presets="presetColors"
+                                        Format="BitColorFormat.Hex"
+                                        AriaLabel="@Localizer[nameof(AppStrings.PresetColors)]" />
 
-                            <BitStack Horizontal>
-                                <BitToggleButton @bind-Checked="isColorPickerOpen"
-                                                 Variant="BitVariant.Outline"
-                                                 AriaMode="BitToggleButtonAriaMode.Expanded"
-                                                 AriaControls="category-color-picker">
-                                    @Localizer[(nameof(AppStrings.CustomColor))]
-                                </BitToggleButton>
-                            </BitStack>
-
-                            @if (isColorPickerOpen)
-                            {
-                                <div id="category-color-picker" class="color-picker-container">
-                                    <BitColorPicker @bind-Value="category.Color" ShowPreview Format="BitColorFormat.Hex" />
-                                </div>
-                            }
-                        </BitStack>
-                        <ValidationMessage For="() => category.Color" />
-                        <br />
                         <BitStack Horizontal>
-                            <BitButton ButtonType="BitButtonType.Button" OnClick="(() => isOpen = false)" Variant="BitVariant.Outline">
-                                @Localizer[nameof(AppStrings.Cancel)]
-                            </BitButton>
-
-                            <BitButton Loading=isSaving ButtonType="BitButtonType.Submit">
-                                @Localizer[nameof(AppStrings.Save)]
-                            </BitButton>
+                            <BitToggleButton @bind-Checked="isColorPickerOpen"
+                                             Variant="BitVariant.Outline"
+                                             Text="@Localizer[nameof(AppStrings.CustomColor)]"
+                                             AriaMode="BitToggleButtonAriaMode.Expanded"
+                                             AriaControls="category-color-picker" />
                         </BitStack>
+
+                        @if (isColorPickerOpen)
+                        {
+                            <div id="category-color-picker" class="color-picker-container">
+                                <BitColorPicker @bind-Value="category.Color" Format="BitColorFormat.Hex" />
+                            </div>
+                        }
                     </BitStack>
-                </EditForm>
-            </BitCard>
+                    <ValidationMessage For="() => category.Color" />
+                    <br />
+                    <BitStack Horizontal HorizontalAlign="BitAlignment.End">
+                        <BitButton ButtonType="BitButtonType.Button" OnClick="(() => isOpen = false)" Variant="BitVariant.Outline">
+                            @Localizer[nameof(AppStrings.Cancel)]
+                        </BitButton>
+
+                        <BitButton Loading=isSaving ButtonType="BitButtonType.Submit">
+                            @Localizer[nameof(AppStrings.Save)]
+                        </BitButton>
+                    </BitStack>
+                </BitStack>
+            </EditForm>
         </BitStack>
     </section>
 </BitModal>

@@ -11,6 +11,8 @@ public partial class SystemPromptsPage
 
     private bool isLoading = true;
 
+    private bool loadFailed;
+
     /// <summary>
     /// The tab header, localized rather than the raw enum member name - a tab that reads "AnalyzeProductImage" is
     /// neither spaced nor translatable. A new PromptKind falls back to its name until it gets its own key.
@@ -26,11 +28,24 @@ public partial class SystemPromptsPage
     {
         await base.OnAfterFirstRenderAsync();
 
+        await LoadSystemPrompts();
+    }
+
+    private async Task LoadSystemPrompts()
+    {
+        isLoading = true;
+
         try
         {
             systemPrompts = await chatbotController
                 .WithQuery($"$orderby={nameof(SystemPromptDto.PromptKind)}")
                 .GetSystemPrompts(CurrentCancellationToken);
+            loadFailed = false;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
         finally
         {

@@ -9,17 +9,20 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.ManageAllTenants)]"
              PageTitle="@Localizer[nameof(AppStrings.ManageAllTenantsPageTitle)]" />
 
-<section>
-    <BitStack>
+<section class="app-fill-page">
+    <BitStack Class="app-fill">
         <BitStack Horizontal FitHeight>
-            <BitButton IconPlacement="BitPlacement.End"
-                       OnClick="CreateTenant"
+            <BitButton OnClick="CreateTenant"
                        IconName="@BitIconName.Add">
                 @Localizer[nameof(AppStrings.AddTenant)]
             </BitButton>
         </BitStack>
-        <BitStack Gap="0" FillContent>
-            <div class="grid-container">
+        <BitStack Gap="0" FillContent Class="app-fill">
+            @if (loadFailed)
+            {
+                <LoadFailedMessage OnRetry="WrapHandled(RefreshData)" />
+            }
+            <div class="grid-container" hidden="@loadFailed">
                 <BitDataGrid @ref="dataGrid"
                              TItem="TenantDto"
                              Class="tenants-grid"
@@ -39,6 +42,7 @@
                                        ExportValue="t => t.IsActive"
                                        Align="BitTextAlign.Center"
                                        Width="150px"
+                                       FrozenEnd
                                        Sortable="false"
                                        Filterable="false">
                         <Template Context="tenant">
@@ -46,12 +50,12 @@
                                 @* Deactivating a tenant kicks out all of its accepted users immediately. *@
                                 <BitToggle AutoLoading
                                            Value="tenant.IsActive"
-                                           AriaLabel="@Localizer[nameof(AppStrings.Active)]"
+                                           AriaLabel="@($"{Localizer[nameof(AppStrings.Active)]}: {tenant.Name}")"
                                            OnChange="WrapHandled(() => ToggleIsActive(tenant))" />
                                 <BitButton Variant="BitVariant.Text"
                                            IconName="@BitIconName.Edit"
                                            Title="@Localizer[(nameof(AppStrings.Edit))]"
-                                           AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
+                                           AriaLabel="@($"{Localizer[nameof(AppStrings.Edit)]}: {tenant.Name}")"
                                            OnClick="WrapHandled(() => EditTenant(tenant))" />
                             </BitStack>
                         </Template>

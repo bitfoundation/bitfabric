@@ -137,7 +137,7 @@
     <value>ترک مستأجر</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>آیا مطمئن هستید که می خواهید مستأجر {0} را ترک کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید مستأجر {0} را ترک کنید؟</value>
   </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>دعوت کاربر به {0}</value>
@@ -170,7 +170,7 @@
     <value>عنوان مستأجر را وارد کنید</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>دامنه اختصاصی مستأجر را وارد کنید (مثلا myapp.com)</value>
+    <value>مثلا myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} باید یک نام دامنه معتبر بدون طرح (scheme) یا مسیر باشد (مثلا myapp.com).</value>

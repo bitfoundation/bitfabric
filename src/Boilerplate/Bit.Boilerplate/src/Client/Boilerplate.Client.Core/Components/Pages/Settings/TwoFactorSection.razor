@@ -16,7 +16,7 @@
                 @Localizer[nameof(AppStrings.TfaConfigureAutAppSubtitle)]
             </BitText>
 
-            <ol style="padding-inline-start: 1rem;">
+            <ol>
                 <li>
                     @(new MarkupString(Localizer[nameof(AppStrings.TfaConfigureAutAppStep1),
                         "<a href=\"https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&amp;hl=en\">Android</a>",
@@ -35,7 +35,7 @@
                         {
                             <a href="@authenticatorUri" aria-label="@Localizer[nameof(AppStrings.TfaOpenInAuthenticatorAppTitle)]">
                                 <img src="data:image/png;base64,@qrCode"
-                                     style="width:256px"
+                                     class="qr-code"
                                      alt="@Localizer[nameof(AppStrings.TfaQrCodeAlt)]" />
                             </a>
                             <BitCard FullWidth>
@@ -54,20 +54,17 @@
                     </BitStack>
                 </li>
                 <li>
-                    @Localizer[nameof(AppStrings.TfaConfigureAutAppStep3)]
-                    <br />
-                    <br />
-                    <div>
+                    <BitStack>
+                        @Localizer[nameof(AppStrings.TfaConfigureAutAppStep3)]
                         <BitOtpInput @bind-Value="verificationCode"
                                      Loading="isWaiting"
                                      AutoFocus
                                      OnFill="WrapHandled(EnableTwoFactorAuth)"
                                      Label="@Localizer[nameof(AppStrings.TfaConfigureAutAppVerificationCodeLabel)]" />
-                        <br />
                         <BitButton AutoLoading OnClick="WrapHandled(EnableTwoFactorAuth)">
                             @Localizer[nameof(AppStrings.TfaConfigureAutAppVerifyButtonText)]
                         </BitButton>
-                    </div>
+                    </BitStack>
                 </li>
             </ol>
         }

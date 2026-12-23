@@ -5,16 +5,17 @@ section {
 }
 
 ::deep {
-    .clients-list {
+    .clients {
         max-width: 60rem;
     }
 
-    .empty-state {
-        max-width: 32rem;
-    }
-
-    // Cut short with an ellipsis at the card's edge, rather than widen the page past a phone's.
-    .one-line {
+    .address {
         max-width: 100%;
+        overflow-wrap: anywhere;
     }
+}
+
+// The page's dir attribute, not :dir(), which Safari has only from 16.4 and the apps run on iOS 15.
+[dir="rtl"] * ::deep .address {
+    text-align: right;
 }

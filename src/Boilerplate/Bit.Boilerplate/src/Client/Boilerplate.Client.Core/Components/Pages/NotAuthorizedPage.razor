@@ -20,18 +20,18 @@ else
             <section>
                 @* NoShrinkContent: on a small screen the page scrolls instead of squeezing the image. *@
                 <BitStack NoShrinkContent HorizontalAlign="BitAlignment.Center" Style="--bit-Button-min-width:min(300px, 100%)">
-                    <BitImage Alt="" Src="_content/Boilerplate.Client.Core/images/403.svg" Width="100%" Style="max-width:600px" />
+                    <BitImage Alt="" Src="_content/Boilerplate.Client.Core/images/403.svg" Width="100%" Style="max-width:400px" />
 
                     <BitText Typography="BitTypography.H5" Element="h2" Color="BitColor.SevereWarning" Align="BitTextAlign.Center">
                         @Localizer[nameof(AppStrings.ForbiddenException)]
                     </BitText>
 
-                    <BitText>@Localizer[nameof(AppStrings.YouAreSignedInAs)] <b class="app-latin-digits">@context.User.GetDisplayName()</b></BitText>
+                    <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.YouAreSignedInAs)] <b class="app-latin-digits">@context.User.GetDisplayName()</b></BitText>
 
                     @*#if (multitenant == true)*@
                     @if (lacksSelectedTenant)
                     {
-                        <BitText Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.SelectTenantMessage)]</BitText>
+                        <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.SelectTenantMessage)]</BitText>
 
                         @if (tenants.Count > 0)
                         {
@@ -55,6 +55,7 @@ else
                     }
 
                     <BitButton AutoLoading
+                               Variant="BitVariant.Outline"
                                OnClick="WrapHandled(SignIn)">
                         @Localizer[nameof(AppStrings.SignInAsDifferentUser)]
                     </BitButton>
@@ -65,15 +66,14 @@ else
         <NotAuthorized>
             <section>
                 <BitStack Alignment="BitAlignment.Center">
-                    <BitImage Alt="" Src="_content/Boilerplate.Client.Core/images/401.svg" Width="100%" Style="max-width:600px" />
-                    <BitText Typography="BitTypography.H3" Element="h2" Align="BitTextAlign.Center">
+                    <BitImage Alt="" Src="_content/Boilerplate.Client.Core/images/401.svg" Width="100%" Style="max-width:400px" />
+                    <BitText Typography="BitTypography.H5" Element="h2" Align="BitTextAlign.Center">
                         @Localizer[nameof(AppStrings.YouAreNotAuthorized)]
                     </BitText>
-                    <BitText Typography="BitTypography.Subtitle1" Align="BitTextAlign.Center" Gutter>
+                    <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center" Gutter>
                         @Localizer[nameof(AppStrings.YouAreNotAuthorizedMessage)]
                     </BitText>
                     <BitButton AutoLoading
-                               Variant="BitVariant.Outline"
                                OnClick="WrapHandled(SignIn)"
                                IconName="@BitIconName.Signin">
                         @Localizer[nameof(AppStrings.SignIn)]

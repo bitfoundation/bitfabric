@@ -2,52 +2,57 @@
 @import '../../Styles/abstracts/_bit-css-variables.scss';
 
 section {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
+    align-items: center;
 }
 
 ::deep {
     .stack {
-        max-width: 45rem;
+        max-width: 50rem;
     }
 
-    .todo-header {
-        @include lt-sm {
-            gap: 0 !important;
-            position: relative;
-            align-items: flex-start !important;
-            flex-direction: column-reverse !important;
-        }
+    // The tabs share their line with the search and the sort, so a divider under them alone would stop short.
+    .todo-filter {
+        --bit-Pivot-divider-color: transparent;
     }
 
     .todo-search {
         width: 192px;
 
         @include lt-sm {
+            order: -1;
             width: 100%;
         }
     }
 
-    .todo-sort {
-        @include lt-sm {
-            bottom: 0;
-            position: absolute;
-            inset-inline-end: 0;
+    .todo-list {
+        flex: 1 1 0;
+        min-height: 0;
+        border-radius: $bit-shape-radius-surface;
+        background-color: $bit-color-background-secondary;
+
+        // What stands in for the rows sits in the middle of the card.
+        &:not(:has(.todo-item)) {
+            align-content: center;
         }
     }
 
-    .todo-list {
-        background-color: $bit-color-background-secondary;
-        height: calc(#{$bit-env-height-available} - 14rem);
+    .todo-item {
+        width: auto;
+        margin-inline: 1rem;
+        padding-block: 1rem;
+        overflow-wrap: anywhere;
 
-        @include lt-md {
-            height: calc(#{$bit-env-height-available} - 17rem);
+        + .todo-item {
+            border-top: 1px solid $bit-color-border-tertiary;
         }
+    }
 
-        @include lt-sm {
-            height: calc(#{$bit-env-height-available} - 18rem);
-        }
+    // A long title wraps: the box stays beside its first line, whose height is 1.25rem.
+    .todo-check {
+        align-items: flex-start;
+    }
+
+    .todo-check-box {
+        margin-block-start: calc((1.25rem - var(--bit-Checkbox-box-size, #{$bit-size-selection-md})) / 2);
     }
 }

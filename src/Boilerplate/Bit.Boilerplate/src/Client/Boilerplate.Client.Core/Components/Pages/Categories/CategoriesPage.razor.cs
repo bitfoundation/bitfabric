@@ -6,6 +6,7 @@ namespace Boilerplate.Client.Core.Components.Pages.Categories;
 public partial class CategoriesPage
 {
     private bool isLoading;
+    private bool loadFailed;
     private bool isDeleteDialogOpen;
     private CategoryDto? deletingCategory;
     private AddOrEditCategoryModal? modal;
@@ -49,11 +50,18 @@ public partial class CategoriesPage
             var data = await categoryController.WithQuery(query.ToString())
                                                .GetCategories(req.CancellationToken);
 
+            loadFailed = false;
+
             return new BitDataGridReadResult<CategoryDto>(data!.Items!, (int)data!.TotalCount);
         }
-        catch (Exception exp)
+        catch (Exception) when (req.CancellationToken.IsCancellationRequested) // A newer read took its place
         {
-            ExceptionHandler.Handle(exp);
+            return new([], 0);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = req.Take is not null; // A failed export leaves the rows shown
+            ExceptionHandler.Handle(exp, loadFailed ? ExceptionDisplayKind.None : ExceptionDisplayKind.Default);
             return new BitDataGridReadResult<CategoryDto>([], 0);
         }
         finally

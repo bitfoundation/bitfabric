@@ -22,55 +22,63 @@ public static class GlassDesignSystem
 
         return
         [
-            new BitButtonParams { Classes = new() { Root = "glass-button", Spinner = "glass-activity glass-activity-fit" } },
-            new BitActionButtonParams { Classes = new() { Root = "glass-plain-button" } },
-            new BitToggleButtonParams { Classes = new() { Root = "glass-button" } },
+            new BitButtonParams { Classes = new() { Root = "glass-button", Primary = "glass-control-text", Spinner = "glass-activity glass-activity-fit" } },
+            new BitActionButtonParams { Classes = new() { Root = "glass-plain-button", Content = "glass-control-text" } },
+            new BitToggleButtonParams { Classes = new() { Root = "glass-button", Text = "glass-control-text" } },
+            new BitButtonGroupParams { Classes = new() { Root = "glass-group", Text = "glass-control-text", ToggledButton = "glass-group-selected" } },
             new BitTextFieldParams { Classes = new() { FieldGroup = "glass-field" } },
-            new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "glass-search", Input = "glass-search-input", Callout = "glass-md glass-menu", SuggestItemButton = "glass-menu-item" } },
+            new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "glass-search", Input = "glass-search-input", ErrorMessageContainer = "glass-field-message", DescriptionContainer = "glass-field-message", Callout = "glass-md glass-menu", SuggestItemButton = "glass-menu-item" } },
             new BitNumberFieldParams
             {
                 IncrementIconName = BitIconName.Add,
                 DecrementIconName = BitIconName.Remove,
-                Classes = new() { InputContainer = "glass-field", DecrementButton = "glass-stepper-minus", IncrementButton = "glass-stepper-plus" }
+                Classes = new() { LabelContainer = "glass-field-label", InputContainer = "glass-field", DecrementButton = "glass-stepper-minus", IncrementButton = "glass-stepper-plus" }
             },
-            new BitPhoneInputParams { Classes = new() { FieldGroup = "glass-field", Callout = "glass-md glass-menu", Item = "glass-menu-item" } },
-            new BitTimeZonePickerParams { Classes = new() { Field = "glass-field", Callout = "glass-md glass-menu", Item = "glass-menu-item" } },
+            new BitPhoneInputParams { Classes = new() { FieldGroup = "glass-field", Callout = "glass-md glass-menu", ResponsiveLabel = "glass-list-inset", SearchBox = "glass-list-inset", List = "glass-list", Item = "glass-menu-item" } },
+            new BitTimeZonePickerParams { Classes = new() { Field = "glass-field", Callout = "glass-md glass-menu", ResponsiveLabel = "glass-list-inset", SearchBox = "glass-list-inset", List = "glass-list", Item = "glass-menu-item" } },
+            new BitCountryPickerParams { Classes = new() { Field = "glass-field", Callout = "glass-md glass-menu", ResponsiveLabel = "glass-list-inset", SearchBox = "glass-list-inset", List = "glass-list", Item = "glass-menu-item" } },
             new BitCheckboxParams { Classes = new() { Root = "glass-checkbox", Checked = "glass-checkbox-on", Indeterminate = "glass-checkbox-mixed", Box = "glass-checkbox-box", Icon = "glass-checkbox-icon" } },
             new BitChoiceGroupParams { Classes = new() { ItemChecked = "glass-radio-checked", ItemDisabled = "glass-radio-disabled", ItemRadioButton = "glass-radio" } },
             new BitFileUploadParams { Classes = new() { FileList = "glass-grouped", FileItem = "glass-grouped-row", FileSize = "glass-detail", StatusMessage = "glass-detail" } },
             new BitBasicListParams { Classes = new() { LoadingContent = "glass-spinner-host" } },
             new BitCarouselParams { Classes = new() { Buttons = "glass-carousel-button", ButtonIcons = "glass-sm glass-carousel-arrow" } },
-            new BitDatePickerParams { Classes = new() { InputContainer = "glass-field", Callout = "glass-md glass-popover" } },
-            new BitDateRangePickerParams { Classes = new() { InputContainer = "glass-field", Callout = "glass-md glass-popover" } },
+            new BitDatePickerParams { Classes = new() { InputContainer = "glass-field", ClearButton = "glass-field-clear", Callout = "glass-md glass-popover", SelectedDayButton = "glass-day-selected", MonthButton = "glass-month" } },
+            new BitDateRangePickerParams { Classes = new() { InputContainer = "glass-field", ClearButton = "glass-field-clear", ErrorMessageContainer = "glass-field-message", Callout = "glass-md glass-popover", MonthButton = "glass-month" } },
+            new BitCalendarParams { Classes = new() { SelectedDayButton = "glass-day-selected", MonthButton = "glass-month" } },
+            new BitTimePickerParams { Classes = new() { InputContainer = "glass-field", InputClearButton = "glass-field-clear", Callout = "glass-md glass-popover" } },
+            new BitCircularTimePickerParams { Classes = new() { InputContainer = "glass-field", Callout = "glass-md glass-popover" } },
+            new BitTagsInputParams { Classes = new() { InputContainer = "glass-field" } },
             DropdownParameters<BitDropdownItem<string>, string>(),
             DropdownParameters<BitDropdownOption<string>, string>(),
-            new BitMenuButtonParams { Classes = new() { Callout = "glass-md glass-menu", ItemButton = "glass-menu-item" } },
+            new BitMenuButtonParams { Classes = new() { Text = "glass-control-text glass-menu-button-text", OperatorButtonText = "glass-control-text glass-menu-button-text", Callout = "glass-md glass-menu", ItemButton = "glass-menu-item" } },
+            new BitCalloutParams { Classes = new() { Content = "glass-md glass-popover" } },
             new BitDropMenuParams { Classes = new() { Callout = "glass-md glass-menu" } },
             new BitToggleParams { Classes = new() { Root = "glass-switch", Checked = "glass-switch-on", Thumb = "glass-switch-knob" } },
             new BitSliderParams { Classes = new() { Root = "glass-slider", Thumb = "glass-slider-knob" } },
-            new BitPivotParams { Classes = new() { Header = "glass-segmented", HeaderItem = "glass-segment" } },
-            new BitNavBarParams { Indicator = BitNavBarIndicator.None, Justified = true, Classes = new() { Root = "glass-sm glass-tab-bar", ItemWrapper = "glass-tab-wrapper", Item = "glass-tab", SelectedItem = "glass-tab-selected bit-icon-filled" } },
+            new BitPivotParams { Classes = new() { Header = "glass-segmented app-tabs", HeaderItem = "glass-segment" } },
+            new BitNavBarParams { Indicator = BitNavBarIndicator.None, Classes = new() { Root = "glass-sm glass-tab-bar", ItemWrapper = "glass-tab-wrapper", Item = "glass-tab", SelectedItem = "glass-tab-selected bit-icon-filled" } },
             new BitNavParams { Classes = navClasses },
             new BitNavPanelParams { NavClasses = navClasses, Classes = new() { Root = "glass-sidebar" }, SearchBoxClasses = new() { InputContainer = "glass-sidebar-search" } },
-            new BitDialogParams { Classes = new() { Container = "glass-lg glass-alert", ButtonsContainer = "glass-alert-buttons" } },
+            new BitDialogParams { Classes = new() { Container = "glass-lg glass-alert", Header = "glass-alert-header", ButtonsContainer = "glass-alert-buttons" } },
             new BitPanelParams { Classes = new() { Container = "glass-lg glass-sheet glass-panel" } },
             new BitModalParams { Classes = new() { Content = "glass-lg glass-sheet" } },
-            new BitSnackBarParams { Classes = new() { Container = "glass-md glass-snackbar" } },
-            new BitScrollToTopParams { Classes = new() { Root = "glass-sm" } },
+            new BitSnackBarParams { Variant = BitVariant.Text, ShowIcon = true, Classes = new() { Container = "glass-md glass-snackbar", Title = "glass-snackbar-text", Body = "glass-snackbar-text", DismissButton = "glass-snackbar-text" } },
+            new BitScrollToTopParams { Classes = new() { Root = "glass-sm glass-round-button" } },
+            new BitTagParams { Classes = new() { Root = "glass-tag" } },
+            new BitStepperParams { Classes = new() { Text = "glass-step-text", CompactText = "glass-step-text" } },
             new BitMessageParams { Variant = BitVariant.Text, Tinted = true },
-            new BitAccordionParams { Classes = new() { Expanded = "glass-disclosure-open", ExpanderIconWrapper = "glass-disclosure", ExpanderIcon = "glass-disclosure-icon" } },
+            new BitAccordionParams { Classes = new() { Root = "glass-disclosure-group", Expanded = "glass-disclosure-open", ExpanderIconWrapper = "glass-disclosure", ExpanderIcon = "glass-disclosure-icon" } },
             new BitAccordionListParams
             {
                 Joined = true,
-                Classes = new() { ItemExpanded = "glass-disclosure-open", ItemExpanderIconWrapper = "glass-disclosure", ItemExpanderIcon = "glass-disclosure-icon" }
+                Classes = new() { Root = "glass-disclosure-group", ItemExpanded = "glass-disclosure-open", ItemExpanderIconWrapper = "glass-disclosure", ItemExpanderIcon = "glass-disclosure-icon" }
             },
-            new BitMessageBoxParams { Reversed = true, ShowCloseButton = false, Classes = new() { Root = "glass-alert-box", Footer = "glass-alert-buttons" } },
+            new BitMessageBoxParams { Reversed = true, Classes = new() { Root = "glass-alert-box", Footer = "glass-alert-buttons" } },
             new BitDataGridParams
             {
-                Bordered = false,
                 Striped = false,
                 RowHeight = 44,
-                Classes = new() { Toolbar = "glass-grid-toolbar", FilterRow = "glass-grid-filters", Pager = "glass-grid-pager", Loading = "glass-spinner-host" }
+                Classes = new() { Toolbar = "glass-grid-toolbar", FilterRow = "glass-grid-filters", Row = "app-grid-row", Pager = "glass-grid-pager app-grid-pager", Empty = "app-grid-message", Loading = "glass-spinner-host app-grid-message", ReadError = "app-grid-message" }
             },
             new BitChartParams { Classes = new() { Loading = "glass-spinner-host" } },
             new BitMarkdownEditorParams { Classes = new() { Root = "glass-editor", Label = "glass-editor-label", TextArea = "glass-editor-input" } },
@@ -92,11 +100,12 @@ public static class GlassDesignSystem
         new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestion = new() { Root = "glass-suggestion" } } } },
         new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "glass-suggestion" } } },
         new BitAiChatMessageParams { Classes = new() { FollowUpButton = new() { Root = "glass-suggestion" } } },
-        new BitAiPromptInputParams { Classes = new() { Menu = "glass-md glass-menu", MenuItem = "glass-menu-item" } }
+        new BitAiPromptInputParams { Classes = new() { Menu = "glass-md glass-menu", MenuItem = "glass-menu-item" } },
+        new BitAiToolApprovalParams { Classes = new() { Actions = "glass-own-colors" } }
     ];
     //#endif
 
     // A dropdown takes the params of its own item and value types, so only the string ones the template's dropdowns use get these.
     private static BitDropdownParams<TItem, TValue> DropdownParameters<TItem, TValue>() where TItem : class, new()
-        => new() { Classes = new() { Container = "glass-field", Callout = "glass-md glass-menu", ItemButton = "glass-menu-item" } };
+        => new() { Classes = new() { Label = "glass-field-label", Container = "glass-field", Callout = "glass-md glass-menu glass-list", ResponsiveLabelContainer = "glass-list-title", ItemButton = "glass-menu-item" } };
 }

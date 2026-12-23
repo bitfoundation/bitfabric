@@ -3,18 +3,11 @@
 
 .assistant {
     gap: 1rem;
-    display: flex;
-    min-height: 26rem;
-    // Fills the height the app's chrome leaves, so the messages scroll instead of the page.
-    height: calc(#{$bit-env-height-available} - 5.75rem);
+    flex-direction: row;
+}
 
-    @include lt-md {
-        height: calc(#{$bit-env-height-available} - 9.25rem);
-    }
-
-    &.bare {
-        height: calc(#{$bit-env-height-available} - 2rem);
-    }
+.assistant.bare {
+    height: calc(#{$bit-env-height-available} - 2rem);
 }
 
 .history {

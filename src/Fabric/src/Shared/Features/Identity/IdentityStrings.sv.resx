@@ -972,13 +972,16 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Externa applikationer som dina användare har auktoriserat via OAuth.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Ingen applikation har auktoriserats än.</value>
+    <value>Ingen applikation har auktoriserats än</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>Applikationer dyker upp här så fort någon auktoriserar en; ingenting behöver registreras i förväg.</value>
   </data>
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>aktiva behörigheter</value>
+  </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>aktiv behörighet</value>
   </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Skickar tillbaka användare till:</value>
@@ -1077,22 +1080,22 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Klar</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Alla är redan med i den här användargruppen.</value>
+    <value>Alla är redan med i den här användargruppen</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>Ingen är med i den här användargruppen ännu.</value>
+    <value>Ingen är med i den här användargruppen ännu</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Inget matchar ”{0}”.</value>
+    <value>Inget matchar ”{0}”</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>Skicka notis</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>Välj en användargrupp för att se dess medlemmar, funktioner och kvot.</value>
+    <value>Välj en användargrupp för att se dess medlemmar, funktioner och kvot</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>Välj en användare för att se profilen, sessionerna, funktionerna och kvoten.</value>
+    <value>Välj en användare för att se profilen, sessionerna, funktionerna och kvoten</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>Byt namn</value>
@@ -1171,9 +1174,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>Allt</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>Din aktivitet kunde inte läsas in.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>Inget här än</value>

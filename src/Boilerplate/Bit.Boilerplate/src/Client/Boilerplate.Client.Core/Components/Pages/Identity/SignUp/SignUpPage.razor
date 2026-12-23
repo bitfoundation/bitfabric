@@ -6,10 +6,10 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.SignUp)]"
              PageTitle="@Localizer[nameof(AppStrings.SignUpPageTitle)]" />
 
-<section>
+<section class="identity-form">
     <BitStack HorizontalAlign="BitAlignment.Center">
-        <BitStack HorizontalAlign="BitAlignment.Center" Class="max-width">
-            <BitStack AutoHeight>
+        <BitStack FillContent Class="identity-column">
+            <BitStack AutoHeight Size="BitSize.Small">
                 <BitText Typography="BitTypography.H4">@Localizer[nameof(AppStrings.SignUpPanelTitle)]</BitText>
 
                 @if (FeatureSwitches.SignUp)
@@ -27,12 +27,11 @@
                 <EditForm Model="signUpModel" OnValidSubmit="WrapHandled(DoSignUp)" novalidate>
                     <AppDataAnnotationsValidator @ref="validatorRef" />
 
-                    <BitStack FillContent Gap="2rem">
-                        <BitStack FillContent>
-                            <BitPivot Alignment="BitAlignment.Center" OnChange="CleanModel">
+                    <BitStack FillContent Size="BitSize.Large">
+                        <BitStack FillContent Class="app-fields">
+                            <BitPivot FullWidth OnChange="CleanModel">
                             @* <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.UserName)]">
                                 <BitTextField @bind-Value="signUpModel.UserName"
-                                              TabIndex="1"
                                               Type="BitInputType.Text"
                                               Label="@Localizer[nameof(AppStrings.UserName)]"
                                               Placeholder="@Localizer[nameof(AppStrings.UserName)]" />
@@ -41,7 +40,6 @@
 
                                 <BitPivotItem Key="@EmailTabKey" HeaderText="@Localizer[nameof(AppStrings.Email)]">
                                     <BitTextField @bind-Value="signUpModel.Email"
-                                                  TabIndex="1"
                                                   Type="BitInputType.Email"
                                                   AutoComplete="@BitAutoCompleteValue.Email"
                                                   Label="@Localizer[nameof(AppStrings.Email)]"
@@ -51,7 +49,7 @@
 
                                 <BitPivotItem Key="@PhoneNumberTabKey" HeaderText="@Localizer[nameof(AppStrings.Phone)]">
                                     <BitPhoneInput @bind-Value="signUpModel.PhoneNumber"
-                                                   AutoFocus TabIndex="1"
+                                                   AutoFocus
                                                   Label="@Localizer[nameof(AppStrings.PhoneNumber)]"
                                                   Placeholder="@Localizer[nameof(AppStrings.PhoneNumberPlaceholder)]" />
                                     <ValidationMessage For="@(() => signUpModel.PhoneNumber)" />
@@ -59,7 +57,6 @@
                             </BitPivot>
 
                             <BitTextField @bind-Value="signUpModel.Password" CanRevealPassword
-                                          TabIndex="2"
                                           Type="BitInputType.Password"
                                           Label="@Localizer[nameof(AppStrings.Password)]"
                                           AutoComplete="@BitAutoCompleteValue.NewPassword"
@@ -89,7 +86,7 @@
                     @*#endif*@
                 </BitMessage>
             }
-            <br />
+
             <BitText Typography="BitTypography.Body2">
                 @Localizer[nameof(AppStrings.SignInMessageInSignUp)]
                 <BitLink Underlined Href="@($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">@Localizer[nameof(AppStrings.SignIn)]</BitLink>

@@ -63,7 +63,7 @@ public partial class BackgroundJobPanel
     private static string? Data(BackgroundJobStateChangeDto change, string key) => change.Data.GetValueOrDefault(key);
 
     /// <summary>What a state change adds beyond its state, reason and time, with Hangfire's keys in words.</summary>
-    private IEnumerable<(string Label, string Value)> Facts(BackgroundJobStateChangeDto change)
+    private IEnumerable<(string Label, string Value, bool IsWords)> Facts(BackgroundJobStateChangeDto change)
     {
         foreach (var (key, value) in change.Data)
         {
@@ -73,25 +73,25 @@ public partial class BackgroundJobPanel
             switch (key)
             {
                 case "Queue":
-                    yield return (Localizer[nameof(AppStrings.BackgroundJobsQueue)], value);
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsQueue)], value, false);
                     break;
                 case "ServerId":
-                    yield return (Localizer[nameof(AppStrings.BackgroundJobsServer)], value);
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsServer)], value, false);
                     break;
                 case "EnqueueAt" when DateTimeOffset.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var runsAt):
-                    yield return (Localizer[nameof(AppStrings.BackgroundJobsRuns)], Text.Exact(runsAt));
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsRuns)], Text.Exact(runsAt), true);
                     break;
                 case "Latency" when long.TryParse(value, CultureInfo.InvariantCulture, out var waited):
-                    yield return (Localizer[nameof(AppStrings.BackgroundJobsWaited)], Text.Duration(TimeSpan.FromMilliseconds(waited)));
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsWaited)], Text.Duration(TimeSpan.FromMilliseconds(waited)), true);
                     break;
                 case "PerformanceDuration" when long.TryParse(value, CultureInfo.InvariantCulture, out var took):
-                    yield return (Localizer[nameof(AppStrings.BackgroundJobsTook)], Text.Duration(TimeSpan.FromMilliseconds(took)));
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsTook)], Text.Duration(TimeSpan.FromMilliseconds(took)), true);
                     break;
                 case "Result":
-                    yield return (Localizer[nameof(AppStrings.BackgroundJobsResult)], value);
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsResult)], value, false);
                     break;
                 case "ExceptionMessage" when change != LastFailure:
-                    yield return (Localizer[nameof(AppStrings.Error)], value);
+                    yield return (Localizer[nameof(AppStrings.Error)], value, false);
                     break;
             }
         }

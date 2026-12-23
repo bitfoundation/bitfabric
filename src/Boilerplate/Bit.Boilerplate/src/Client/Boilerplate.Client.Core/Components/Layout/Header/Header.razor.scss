@@ -22,6 +22,10 @@ header {
     padding-block: 0.5rem;
     z-index: $bit-zindex-base;
     background-color: $bit-color-background-primary;
+
+    @include gt-sm {
+        padding-inline: 1rem;
+    }
 }
 
 ::deep {

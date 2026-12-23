@@ -3,7 +3,9 @@
 // The project's name as the page's title, with its chevron: it opens the switcher
 .switcher {
     min-width: 0;
-    max-width: 100%;
+    // The name starts where the page does; the button's padding hangs outside.
+    margin-inline-start: -0.8125rem;
+    max-width: calc(100% + 0.8125rem);
 }
 
 ::deep .project-switcher {
@@ -22,6 +24,18 @@
     flex-direction: column;
     gap: 8px;
     padding: 12px;
+
+    // On a phone it is a panel as tall as the screen, under the status bar too.
+    @include lt-sm {
+        padding-top: calc(12px + #{$bit-env-inset-top});
+        padding-bottom: calc(12px + #{$bit-env-inset-bottom});
+    }
+}
+
+::deep .switcher-overlay {
+    @include lt-sm {
+        --bit-DropMenu-overlay-background: #{$bit-color-background-overlay};
+    }
 }
 
 ::deep .switcher-title {
@@ -31,11 +45,19 @@
 .switcher-list {
     display: grid;
     gap: 2px;
-    max-height: min(50vh, 22rem);
+    // Eight rows and half of the next, so a longer list shows that it scrolls
+    max-height: min(50vh, 25.5rem);
     overflow-y: auto;
     margin: 0;
     padding: 0;
     list-style: none;
+
+    @include lt-sm {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        align-content: start;
+    }
 }
 
 ::deep .switcher-item {

@@ -9,13 +9,11 @@
 <BitDialog Blocking
            @bind-IsOpen="IsOpen"
            OnDismiss="CloseModal"
-           ShowCloseButton="false"
            OnOk="WrapHandled(SignOut)"
            Title="@Localizer[nameof(AppStrings.SignOut)]"
            OkText="@Localizer[nameof(AppStrings.SignOut)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
-           Message="@Localizer[nameof(AppStrings.SignOutPrompt)]"
-           Styles="@(new() { OkButton = "width:100%", CancelButton = "width:100%" })">
+           Message="@Localizer[nameof(AppStrings.SignOutPrompt)]">
     @if (CanSignOutOfAllAccounts)
     {
         <div class="sign-out-all">

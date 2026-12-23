@@ -146,7 +146,7 @@ public partial class ProjectIncidentUpdateRequestDto
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(2000, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "Update")]
+    [Display(Name = nameof(AppStrings.Update))]
     public string? Text { get; set; }
 
     public long Version { get; set; }
@@ -221,7 +221,7 @@ public partial class ProjectMaintenanceWindowDto
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(200, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "What the work is")]
+    [Display(Name = nameof(AppStrings.MonitoringWhatTheWorkIs))]
     public string? Title { get; set; }
 
     public DateTimeOffset StartsAt { get; set; }
@@ -284,7 +284,7 @@ public partial class ProjectSettingsDto
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(100, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "Project name")]
+    [Display(Name = nameof(AppStrings.MonitoringProjectName))]
     public string? Name { get; set; }
 
     /// <summary>The project it is an environment of, whose name <see cref="Name"/> is.</summary>
@@ -293,7 +293,7 @@ public partial class ProjectSettingsDto
     /// <summary>This environment's name: Production, Test, Staging or one the team gives.</summary>
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MaxLength(50, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [Display(Name = "Environment")]
+    [Display(Name = nameof(AppStrings.MonitoringEnvironment))]
     public string? Environment { get; set; }
 
     /// <summary>The IANA time zone an SLA month follows.</summary>

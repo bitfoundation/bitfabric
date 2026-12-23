@@ -3,14 +3,14 @@
 <div class="incidents">
     @if (incidents is null)
     {
-        <BitShimmer Height="8rem" Radius="0.75rem" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheIncidents)]" />
+        <BitShimmer Height="8rem" Radius="var(--bit-shp-radius-surface)" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheIncidents)]" />
     }
     else if (incidents.Length is 0)
     {
         <BitStack HorizontalAlign="BitAlignment.Center" Gap="0.5rem" Padding="3rem 1rem">
             <BitIcon IconName="@BitIconName.CompletedSolid" Size="BitSize.Large" Color="BitColor.Success" />
-            <BitText Typography="BitTypography.Subtitle1" Element="h3">@Localizer[nameof(AppStrings.MonitoringNothingToReport)]</BitText>
-            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringNoIncidentsHelp)]</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="h2">@Localizer[nameof(AppStrings.MonitoringNothingToReport)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.MonitoringNoIncidentsHelp)]</BitText>
         </BitStack>
     }
     else
@@ -20,6 +20,7 @@
             {
                 var isOpen = openId == incident.Id;
                 var isOngoing = incident.EndedAt is null;
+                var otherChecks = incident.CheckTitles.Where(title => incident.Title?.Contains(title, StringComparison.CurrentCultureIgnoreCase) is not true).ToArray();
 
                 <li @key="incident.Id" class="@($"incident {ToneOf(incident)} {(isOpen ? "is-open" : null)}")">
                     <button type="button" class="incident-head" aria-expanded="@(isOpen ? "true" : "false")" @onclick="() => openId = isOpen ? null : incident.Id">
@@ -28,9 +29,9 @@
                             <BitText Typography="BitTypography.Subtitle2" Element="span">@incident.Title</BitText>
                             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Element="span">
                                 @LocalTime(incident.StartedAt, "g")@Dot@Duration((incident.EndedAt ?? DateTimeOffset.UtcNow) - incident.StartedAt)
-                                @if (incident.CheckTitles.Length > 0)
+                                @if (otherChecks.Length > 0)
                                 {
-                                    <text>@Dot@string.Join(", ", incident.CheckTitles)</text>
+                                    <text>@Dot@MonitoringWords.List(Localizer, otherChecks)</text>
                                 }
                             </BitText>
                         </span>
@@ -43,8 +44,8 @@
                                     Variant="@(isOngoing ? BitVariant.Fill : BitVariant.Outline)"
                                     Color="@(isOngoing ? (incident.Impact is ProjectHealth.Down ? BitColor.Error : BitColor.Warning) : BitColor.Success)"
                                     Text="@(isOngoing ? (incident.AcknowledgedBy is { } by ? Localizer[nameof(AppStrings.MonitoringIsOnIt), by] : Localizer[nameof(AppStrings.MonitoringOngoing)]) : Localizer[nameof(AppStrings.MonitoringResolved)])" />
-                            <BitIcon IconName="@(isOpen ? BitIconName.ChevronUp : BitIconName.ChevronDown)" Size="BitSize.Small" />
                         </span>
+                        <BitIcon IconName="@(isOpen ? BitIconName.ChevronUp : BitIconName.ChevronDown)" Size="BitSize.Small" />
                     </button>
 
                     @if (isOpen)
@@ -54,7 +55,7 @@
                             {
                                 <div class="after-deploy">
                                     <BitIcon IconName="@BitIconName.Deploy" Size="BitSize.Small" />
-                                    <BitText Typography="BitTypography.Body2" Element="span">@Localizer[nameof(AppStrings.MonitoringBeganAfterDeploymentAt), Duration(incident.StartedAt - deployedAt), LocalTime(deployedAt, "t")]</BitText>
+                                    <BitText Typography="BitTypography.Body2" Element="span" Class="after-deploy-text">@Localizer[nameof(AppStrings.MonitoringBeganAfterDeploymentAt), Duration(incident.StartedAt - deployedAt), LocalTime(deployedAt, "t")]</BitText>
                                 </div>
                             }
 
@@ -66,15 +67,18 @@
                                 </div>
                             }
 
-                            <BitTimeline TItem="BitTimelineOption" Class="updates">
+                            <BitTimeline TItem="BitTimelineOption" Classes="timelineClasses">
                                 @foreach (var update in incident.Updates)
                                 {
-                                    <BitTimelineOption PrimaryText="@LocalTime(update.At, "g")" Color="@PhaseColor(update.Phase)" IconName="@PhaseIcon(update.Phase)">
+                                    <BitTimelineOption Color="@PhaseColor(update.Phase)" IconName="@PhaseIcon(update.Phase)">
                                         <SecondaryContent>
                                             <div class="update">
-                                                <BitText Typography="BitTypography.Subtitle2">@PhaseText(update.Phase)</BitText>
-                                                @* A teammate may write in another language than the page's. *@
-                                                <BitText Typography="BitTypography.Body2" Dir="BitDir.Auto">@update.Text</BitText>
+                                                <div class="update-head">
+                                                    <BitText Typography="BitTypography.Subtitle2">@PhaseText(update.Phase)</BitText>
+                                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@LocalTime(update.At, "g")</BitText>
+                                                </div>
+                                                @* A teammate may write in another language than the page's; bit Fabric writes in the page's. *@
+                                                <BitText Typography="BitTypography.Body2" Dir="@(update.Author is null ? null : BitDir.Auto)">@update.Text</BitText>
                                                 <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary">
                                                     @(update.Author is null ? Localizer[nameof(AppStrings.MonitoringByBitFabricInEveryLanguage)] : Localizer[nameof(AppStrings.MonitoringBy), update.Author])
                                                 </BitText>
@@ -88,14 +92,14 @@
                             {
                                 <EditForm Model="update" OnValidSubmit="WrapHandled(() => PostUpdate(incident))" class="post-update">
                                     <AppDataAnnotationsValidator />
-                                    <BitTextField @bind-Value="update.Text" Multiline Rows="2" Label="@Localizer[nameof(AppStrings.MonitoringAddAnUpdate)]" Placeholder="@Localizer[nameof(AppStrings.MonitoringAddAnUpdatePlaceholder)]" />
+                                    <BitTextField @bind-Value="update.Text" Immediate Multiline Rows="2" Label="@Localizer[nameof(AppStrings.MonitoringAddAnUpdate)]" Placeholder="@Localizer[nameof(AppStrings.MonitoringAddAnUpdatePlaceholder)]" />
                                     <div class="post-actions">
                                         <BitChoiceGroup @bind-Value="update.Phase" Horizontal TItem="BitChoiceGroupOption<ProjectIncidentPhase>" TValue="ProjectIncidentPhase" AriaLabel="@Localizer[nameof(AppStrings.MonitoringWhereYouAre)]">
                                             <BitChoiceGroupOption Text="@PhaseText(ProjectIncidentPhase.Investigating)" Value="ProjectIncidentPhase.Investigating" />
                                             <BitChoiceGroupOption Text="@PhaseText(ProjectIncidentPhase.Identified)" Value="ProjectIncidentPhase.Identified" />
                                             <BitChoiceGroupOption Text="@PhaseText(ProjectIncidentPhase.Monitoring)" Value="ProjectIncidentPhase.Monitoring" />
                                         </BitChoiceGroup>
-                                        <BitButton ButtonType="BitButtonType.Submit" IconName="@BitIconName.Send" Loading="isSaving">@Localizer[nameof(AppStrings.MonitoringPost)]</BitButton>
+                                        <BitButton ButtonType="BitButtonType.Submit" IconName="@BitIconName.Send" Loading="isSaving" Disabled="string.IsNullOrWhiteSpace(update.Text)">@Localizer[nameof(AppStrings.MonitoringPost)]</BitButton>
                                     </div>
                                 </EditForm>
                             }
@@ -104,25 +108,25 @@
                             {
                                 <div class="prompt">
                                     <BitIcon IconName="@BitIconName.Robot" Size="BitSize.Small" />
-                                    <span class="prompt-text">@prompt</span>
-                                    <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@(copiedId == incident.Id ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(incident.Id, prompt))">@Localizer[nameof(AppStrings.Copy)]</BitButton>
+                                    <span class="prompt-text app-latin-digits">@prompt</span>
+                                    <BitButton Size="BitSize.Small" Variant="BitVariant.Text" Class="copy" IconName="@(copiedId == incident.Id ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(incident.Id, prompt))">@Localizer[nameof(AppStrings.Copy)]</BitButton>
                                 </div>
                             }
 
                             @if (incident.Alerts.Length > 0)
                             {
                                 <section class="alerts" aria-label="@Localizer[nameof(AppStrings.MonitoringWhoWasTold)]">
-                                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.MonitoringWhoWasTold)]</BitText>
+                                    <BitText Typography="BitTypography.Subtitle2" Element="h2">@Localizer[nameof(AppStrings.MonitoringWhoWasTold)]</BitText>
                                     <ul>
                                         @foreach (var alert in incident.Alerts)
                                         {
                                             <li>
                                                 <BitIcon IconName="@ChannelIcon(alert.Channel)" Size="BitSize.Small" Color="@(alert.Succeeded ? BitColor.Success : BitColor.Error)" />
                                                 <BitText Typography="BitTypography.Caption1" Element="span">
-                                                    @LocalTime(alert.SentAt, "t")@Dot@ChannelText(alert.Channel)@Dot<span class="ltr app-latin-digits">@alert.Target</span>
+                                                    <bdi>@LocalTime(alert.SentAt, "t")</bdi>@Dot<bdi>@ChannelText(alert.Channel)</bdi>@Dot<span class="ltr app-latin-digits">@alert.Target</span>
                                                     @if (ProblemText(alert) is { } problem)
                                                     {
-                                                        <text>@Dot@problem</text>
+                                                        <text>@Dot@ProjectText.WithCode(problem)</text>
                                                     }
                                                 </BitText>
                                             </li>

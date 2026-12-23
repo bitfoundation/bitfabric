@@ -162,6 +162,9 @@ public partial class ProjectScans
         openedRun = openedRun?.Id == run.Id ? null : await scansController.GetScan(run.Id, CurrentCancellationToken);
     }
 
+    /// <summary>The separator between the parts of a line, which in Persian isn't a middle dot (See MonitoringWords.Dot).</summary>
+    private string Dot => MonitoringWords.Dot(Localizer);
+
     private ProjectScanDto? LatestOf(ProjectScanKind kind) => scans?.Latest.FirstOrDefault(scan => scan.Kind == kind);
 
     private ProjectScanDto? PendingOf(ProjectScanKind kind) => scans?.Pending.FirstOrDefault(scan => scan.Kind == kind);
@@ -235,5 +238,5 @@ public partial class ProjectScans
     /// <summary>Minutes until "Run scans now" may be pressed again; null when it may now.</summary>
     private int? RunAgainInMinutes => scans?.CanRunAgainAt is { } at && at > DateTimeOffset.UtcNow ? (int)Math.Ceiling((at - DateTimeOffset.UtcNow).TotalMinutes) : null;
 
-    private string LocalTime(DateTimeOffset at, string format) => TimeZoneService.ToLocalTime(at).ToString(format, CultureInfo.CurrentUICulture);
+    private string LocalTime(DateTimeOffset at, string format) => ProjectText.Time(TimeZoneService.ToLocalTime(at), format);
 }

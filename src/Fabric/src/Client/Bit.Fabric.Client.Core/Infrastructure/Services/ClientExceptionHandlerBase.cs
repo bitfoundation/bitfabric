@@ -79,7 +79,7 @@ public abstract partial class ClientExceptionHandlerBase : SharedExceptionHandle
 
         if (displayKind is ExceptionDisplayKind.NonInterrupting)
         {
-            SnackBarService.Error("Bit.Fabric", exceptionMessageToShow);
+            SnackBarService.Error("bit Fabric", exceptionMessageToShow);
         }
         else if (displayKind is ExceptionDisplayKind.Interrupting)
         {

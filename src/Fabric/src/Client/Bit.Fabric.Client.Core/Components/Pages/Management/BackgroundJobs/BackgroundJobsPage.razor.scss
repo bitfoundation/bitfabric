@@ -21,6 +21,19 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+
+    // A phone gives it a row of its own: when it was read at the start, what reads it again at the end.
+    @include xs {
+        width: 100%;
+
+        ::deep .updated {
+            margin-inline-end: auto;
+        }
+    }
+}
+
+::deep .auto-refresh {
+    --bit-Toggle-label-font-size: #{$bit-typography-caption1-font-size};
 }
 
 .live-dot {
@@ -42,7 +55,7 @@
     }
 
     100% {
-        box-shadow: 0 0 0 0.5rem transparent;
+        box-shadow: 0 0 0 0.25rem transparent;
     }
 }
 
@@ -78,6 +91,13 @@
     --bit-Button-outline-border-color: #{$bit-color-border-secondary};
     --bit-Button-outline-hover-border-color: var(--tile-accent);
     --bit-Button-outline-active-border-color: var(--tile-accent);
+
+    // Seven of them: the last fills the row it would leave open.
+    @include lt-lg {
+        &:last-child {
+            grid-column: span 2;
+        }
+    }
 
     &.selected {
         --bit-Button-outline-border-color: var(--tile-accent);
@@ -126,6 +146,11 @@
     color: $bit-color-foreground-secondary;
 }
 
+// The secondary text is too faint on the tint of a chosen tile or an alert.
+::deep .tile:is(.selected, .alert) .tile-label {
+    color: $bit-color-foreground-primary;
+}
+
 .tile-value {
     line-height: 1.1;
     font-weight: $bit-typography-h4-font-weight;
@@ -147,14 +172,10 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    padding: 1rem 1.25rem;
+    padding: 1rem;
     border-radius: $bit-shape-radius-surface;
     border: 1px solid $bit-color-border-secondary;
     background-color: $bit-color-background-primary;
-
-    @include xs {
-        padding: 0.875rem;
-    }
 }
 
 .card-head {
@@ -167,6 +188,7 @@
 
 .chart {
     min-height: 14rem;
+    --bit-Chart-loading-background: color-mix(in srgb, #{$bit-color-background-primary} 70%, transparent);
 }
 
 .server-list {
@@ -210,6 +232,10 @@
 .server-name {
     overflow-wrap: anywhere;
     font-weight: $bit-typography-fw-semibold;
+}
+
+[dir="rtl"] .server-name {
+    text-align: right;
 }
 
 .queues {
@@ -260,6 +286,12 @@
     min-width: 0;
     overflow-x: auto;
 
+    // Without its toolbar the grid's first row is its header, which paints its square corners over the grid's round ones.
+    ::deep .jobs-grid {
+        overflow: clip;
+        --app-grid-margins: 4rem; // the page's and the card's
+    }
+
     ::deep .selected-row > * {
         color: var(--bit-DataGrid-selected-color, inherit);
         background-color: var(--bit-DataGrid-selected-background, #{$bit-color-primary-tint});
@@ -272,6 +304,12 @@
     line-height: 1.25;
     flex-direction: column;
     align-items: flex-start;
+
+    > * {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
     small {
         color: $bit-color-foreground-secondary;
@@ -291,7 +329,11 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    color: $bit-color-error;
+    color: $bit-color-error-foreground;
+}
+
+[dir="rtl"] .job-error-text {
+    text-align: right;
 }
 
 .last-run {

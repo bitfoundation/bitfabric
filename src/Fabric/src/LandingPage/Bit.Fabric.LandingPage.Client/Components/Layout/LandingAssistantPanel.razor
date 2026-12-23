@@ -32,7 +32,7 @@
                   Modeless="isSmallScreen is false"
                   Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
             <Header>
-                <BitStack Horizontal Alignment="BitAlignment.Center">
+                <BitStack Horizontal Alignment="BitAlignment.Center" Gap="0.5rem">
                     <BitText Id="ai-chat-panel-title" Typography="BitTypography.H5">@Localizer[nameof(LandingStrings.AiChatPanelTitle)]</BitText>
                     @if (isLoading)
                     {
@@ -49,14 +49,18 @@
                                Title="@Localizer[nameof(LandingStrings.Clear)]"
                                AriaLabel="@Localizer[nameof(LandingStrings.Clear)]" />
 
-                    <BitButton IconOnly
-                               FixedColor
-                               Variant="BitVariant.Text"
-                               Color="BitColor.SecondaryBackground"
-                               OnClick="() => isMaximized = !isMaximized"
-                               IconName="@(isMaximized ? BitIconName.BackToWindow : BitIconName.FullScreen)"
-                               Title="@(isMaximized ? Localizer[nameof(LandingStrings.AiChatPanelRestore)] : Localizer[nameof(LandingStrings.AiChatPanelMaximize)])"
-                               AriaLabel="@(isMaximized ? Localizer[nameof(LandingStrings.AiChatPanelRestore)] : Localizer[nameof(LandingStrings.AiChatPanelMaximize)])" />
+                    @* On a phone the panel is the whole screen already *@
+                    @if (isSmallScreen is false)
+                    {
+                        <BitButton IconOnly
+                                   FixedColor
+                                   Variant="BitVariant.Text"
+                                   Color="BitColor.SecondaryBackground"
+                                   OnClick="() => isMaximized = !isMaximized"
+                                   IconName="@(isMaximized ? BitIconName.BackToWindow : BitIconName.FullScreen)"
+                                   Title="@(isMaximized ? Localizer[nameof(LandingStrings.AiChatPanelRestore)] : Localizer[nameof(LandingStrings.AiChatPanelMaximize)])"
+                                   AriaLabel="@(isMaximized ? Localizer[nameof(LandingStrings.AiChatPanelRestore)] : Localizer[nameof(LandingStrings.AiChatPanelMaximize)])" />
+                    }
                 </BitStack>
             </Header>
             <Body>

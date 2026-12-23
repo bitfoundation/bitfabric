@@ -130,9 +130,6 @@
   <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
     <value>به‌روزرسانی خودکار</value>
   </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>کارهای پس‌زمینه خوانده نشد</value>
-  </data>
   <data name="BackgroundJobsByState" xml:space="preserve">
     <value>کارها بر اساس وضعیت</value>
   </data>

@@ -34,11 +34,11 @@ public class BuildingsUITests : ShowcaseUITest
 
     private ILocator AddBuilding => ViewButton(WorkbenchStrings.BuildingsAdd);
 
-    private ILocator ViewSwitch => View().GetByRole(AriaRole.Group, new() { Name = WorkbenchStrings.BuildingsViewSwitch });
+    private ILocator ViewSwitch => View().GetByRole(AriaRole.Radiogroup, new() { Name = WorkbenchStrings.BuildingsViewSwitch });
 
-    private ILocator ListButton => ViewSwitch.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsListView, Exact = true });
+    private ILocator ListButton => ViewSwitch.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.BuildingsListView, Exact = true });
 
-    private ILocator MapButton => ViewSwitch.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsMapView, Exact = true });
+    private ILocator MapButton => ViewSwitch.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.BuildingsMapView, Exact = true });
 
     private ILocator Editor => View().Locator(".bit-mdl-ctn.editor-modal");
 
@@ -201,20 +201,20 @@ public class BuildingsUITests : ShowcaseUITest
     {
         await OpenWorkbench(PageKey);
 
-        await Expect(ListButton).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(ListButton).ToBeCheckedAsync();
         await Expect(ListPane).ToBeVisibleAsync();
         await Expect(MapPane).Not.ToBeVisibleAsync();
 
         await Press(MapButton);
 
-        await Expect(MapButton).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(MapButton).ToBeCheckedAsync();
         await Expect(MapPane).ToBeVisibleAsync();
         await Expect(ListPane).Not.ToBeVisibleAsync();
         await Expect(MapPins.First).ToBeVisibleAsync();
 
         await ReloadTheView();
 
-        await Expect(MapButton).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(MapButton).ToBeCheckedAsync();
         await Expect(MapPane).ToBeVisibleAsync();
         await Expect(MapPins.First).ToBeVisibleAsync();
 

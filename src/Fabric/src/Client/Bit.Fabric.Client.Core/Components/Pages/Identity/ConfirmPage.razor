@@ -5,30 +5,29 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.Confirm)]"
              PageTitle="@Localizer[nameof(AppStrings.ConfirmPageTitle)]" />
 
-<section>
+<section class="identity-form">
     <BitStack HorizontalAlign="BitAlignment.Center">
-        <BitStack HorizontalAlign="BitAlignment.Center" Class="max-width">
-            <BitText Typography="BitTypography.H4" Gutter>@Localizer[nameof(AppStrings.ConfirmTitle)]</BitText>
+        <BitStack FillContent Size="BitSize.Large" Class="identity-column">
+            <BitText Typography="BitTypography.H4">@Localizer[nameof(AppStrings.ConfirmTitle)]</BitText>
 
-            <BitPivot Alignment="BitAlignment.Center">
+            <BitPivot FullWidth>
                 @if (showEmailConfirmation)
                 {
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.ConfirmEmailHeaderText)]"
                                   IconName="@(isEmailConfirmed ? BitIconName.CheckMark : null)">
-                        <BitStack FillContent>
+                        <BitStack FillContent Size="BitSize.Large">
                             @if (isEmailConfirmed is false)
                             {
-                                <BitText Typography="BitTypography.Subtitle1" Gutter>
+                                <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
                                     @Localizer[nameof(AppStrings.ConfirmEmailSubtitle)]
                                     @Localizer[nameof(AppStrings.ConfirmEmailMessage)]
                                 </BitText>
 
                                 <EditForm Model="emailModel" OnValidSubmit="WrapHandled(ConfirmEmail)" novalidate>
-                                    <AppDataAnnotationsValidator />
+                                    <AppDataAnnotationsValidator @ref="emailValidatorRef" />
 
-                                    <BitStack FillContent>
+                                    <BitStack FillContent Class="app-fields">
                                         <BitTextField @bind-Value="emailModel.Email"
-                                                      TabIndex="1"
                                                       Type="BitInputType.Email"
                                                       Label="@Localizer[nameof(AppStrings.Email)]"
                                                       Disabled="string.IsNullOrWhiteSpace(EmailQueryString) is false"
@@ -37,7 +36,6 @@
 
                                         <BitOtpInput @bind-Value="emailModel.Token"
                                                      Loading="isWaiting"
-                                                     TabIndex="2"
                                                      OnFill="WrapHandled(ConfirmEmail)"
                                                      Label="@Localizer[nameof(AppStrings.EmailToken)]" />
                                         <ValidationMessage For="@(() => emailModel.Token)" />
@@ -47,12 +45,9 @@
                                         </BitButton>
                                     </BitStack>
                                 </EditForm>
-                                <br />
-                                <BitText Typography="BitTypography.Body1" Gutter>
-                                    @Localizer[nameof(AppStrings.NotReceivedEmailMessage)]
-                                </BitText>
 
-                                <BitText Typography="BitTypography.Body1" Gutter>
+                                <BitText Typography="BitTypography.Body1">
+                                    @Localizer[nameof(AppStrings.NotReceivedEmailMessage)]
                                     @Localizer[nameof(AppStrings.CheckSpamMailMessage)]
                                 </BitText>
 
@@ -69,7 +64,7 @@
                                     @Localizer[nameof(AppStrings.EmailConfirmationSuccessTitle), emailModel.Email!]
                                 </BitText>
 
-                                <BitText Typography="BitTypography.Subtitle1" Gutter>
+                                <BitText Typography="BitTypography.Body1" Gutter>
                                     @Localizer[nameof(AppStrings.EmailConfirmationSuccessMessage)]
                                 </BitText>
 
@@ -83,20 +78,19 @@
                 {
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.ConfirmPhoneHeaderText)]"
                                   IconName="@(isPhoneConfirmed ? BitIconName.CheckMark : null)">
-                        <BitStack FillContent>
+                        <BitStack FillContent Size="BitSize.Large">
                             @if (isPhoneConfirmed is false)
                             {
-                                <BitText Typography="BitTypography.Subtitle1" Gutter>
+                                <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
                                     @Localizer[nameof(AppStrings.ConfirmPhoneSubtitle)]
                                     @Localizer[nameof(AppStrings.ConfirmPhoneMessage)]
                                 </BitText>
 
                                 <EditForm Model="phoneModel" OnValidSubmit="WrapHandled(ConfirmPhone)" novalidate>
-                                    <AppDataAnnotationsValidator />
+                                    <AppDataAnnotationsValidator @ref="phoneValidatorRef" />
 
-                                    <BitStack FillContent>
+                                    <BitStack FillContent Class="app-fields">
                                         <BitPhoneInput @bind-Value="phoneModel.PhoneNumber"
-                                                      TabIndex="1"
                                                       Label="@Localizer[nameof(AppStrings.PhoneNumber)]"
                                                       Disabled="string.IsNullOrWhiteSpace(PhoneNumberQueryString) is false"
                                                       Placeholder="@Localizer[nameof(AppStrings.PhoneNumberPlaceholder)]" />
@@ -118,8 +112,8 @@
                                         </BitButton>
                                     </BitStack>
                                 </EditForm>
-                                <br />
-                                <BitText Typography="BitTypography.Body1" Gutter>
+
+                                <BitText Typography="BitTypography.Body1">
                                     @Localizer[nameof(AppStrings.NotReceivedPhoneMessage)]
                                 </BitText>
 
@@ -136,7 +130,7 @@
                                     @Localizer[nameof(AppStrings.PhoneConfirmationSuccessTitle), phoneModel.PhoneNumber!]
                                 </BitText>
 
-                                <BitText Typography="BitTypography.Subtitle1" Gutter>
+                                <BitText Typography="BitTypography.Body1" Gutter>
                                     @Localizer[nameof(AppStrings.PhoneConfirmationSuccessMessage)]
                                 </BitText>
 
@@ -146,12 +140,12 @@
                     </BitPivotItem>
                 }
             </BitPivot>
-            <br />
-            <BitStack Horizontal HorizontalAlign="BitAlignment.Center">
+
+            <BitStack Horizontal AutoHeight HorizontalAlign="BitAlignment.Center" VerticalAlign="BitAlignment.Baseline">
                 <BitLink Href="@($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">@Localizer[nameof(AppStrings.SignIn)]</BitLink>
                 @if (FeatureSwitches.SignUp)
                 {
-                    <BitText>@Localizer[nameof(AppStrings.Or)]</BitText>
+                    <BitText Typography="BitTypography.Body1">@Localizer[nameof(AppStrings.Or)]</BitText>
                     <BitLink Href="@($"{PageUrls.SignUp}?return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">@Localizer[nameof(AppStrings.SignUp)]</BitLink>
                 }
             </BitStack>

@@ -9,13 +9,14 @@
              PageTitle="@Localizer[nameof(AppStrings.OAuthClientsPageTitle)]" />
 
 <section>
-    <BitStack>
+    <BitStack Class="clients">
         <BitStack Horizontal FitHeight VerticalAlign="BitAlignment.Center">
-            <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
                 @Localizer[nameof(AppStrings.OAuthClientsSubtitle)]
             </BitText>
             <BitSpacer />
             <BitButton AutoLoading IconOnly
+                       Variant="BitVariant.Text"
                        IconName="@BitIconName.Refresh"
                        Disabled="isLoading"
                        OnClick="WrapHandled(LoadClients)"
@@ -25,29 +26,29 @@
 
         @if (isLoading)
         {
-            <BitRollingSquareLoading Size="BitSize.Small" />
+            <SectionLoading />
+        }
+        else if (loadFailed)
+        {
+            <LoadFailedMessage OnRetry="WrapHandled(LoadClients)" />
         }
         else if (clients.Count is 0)
         {
-            <BitStack HorizontalAlign="BitAlignment.Center" Gap="0.5rem" Padding="3rem 1rem" Self="BitAlignment.Center" Class="empty-state">
-                <BitIcon IconName="@BitIconName.PlugDisconnected" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
-                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.OAuthClientsEmptyTitle)]</BitText>
-                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">
-                    @Localizer[nameof(AppStrings.OAuthClientsEmptyMessage)]
-                </BitText>
-            </BitStack>
+            <BitEmptyState IconName="@BitIconName.PlugDisconnected"
+                           Title="@Localizer[nameof(AppStrings.OAuthClientsEmptyTitle)]"
+                           Description="@Localizer[nameof(AppStrings.OAuthClientsEmptyMessage)]" />
         }
         else
         {
-            <BitStack FillContent Gap="1rem" Class="clients-list">
+            <BitStack FillContent Gap="1rem">
                 @foreach (var client in clients)
                 {
-                    <BitCard FullWidth NoShadow Class="client-card">
+                    <BitCard FullWidth>
                         <BitStack Gap="0.75rem">
 
                             <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem">
                                 <BitStack Gap="0.15rem" FillContent>
-                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                    <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0.25rem 0.5rem">
                                         <BitText Typography="BitTypography.Subtitle1">@client.ClientName</BitText>
                                         <BitTag Color="@KindColor(client.Kind)" Size="BitSize.Small">@KindLabel(client.Kind)</BitTag>
                                     </BitStack>
@@ -56,30 +57,29 @@
                                     </BitText>
                                 </BitStack>
 
-                                <BitStack HorizontalAlign="BitAlignment.End" Gap="0.15rem">
+                                <BitStack FitWidth NoShrink HorizontalAlign="BitAlignment.End" Gap="0.15rem">
                                     <BitText Typography="BitTypography.H6">@client.ActiveGrants.ToString("N0")</BitText>
                                     <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                                        @Localizer[nameof(AppStrings.OAuthClientActiveGrants)]
+                                        @(client.ActiveGrants is 1 ? Localizer[nameof(AppStrings.OAuthClientActiveGrant)] : Localizer[nameof(AppStrings.OAuthClientActiveGrants)])
                                     </BitText>
                                 </BitStack>
                             </BitStack>
 
-                            <BitText Typography="BitTypography.Caption1" NoWrap Monospace Dir="BitDir.Ltr" Class="one-line" title="@client.ClientId">
-                                @client.ClientId
-                            </BitText>
+                            <BitText Typography="BitTypography.Caption1" Monospace Dir="BitDir.Ltr" Class="address"><BreakableAddress Value="@client.ClientId" /></BitText>
 
                             @if (client.RedirectUris.Any())
                             {
-                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap Monospace Dir="BitDir.Ltr" Class="one-line">
-                                    @Localizer[nameof(AppStrings.OAuthClientRedirectUris)] <span class="app-latin-digits">@string.Join(" · ", client.RedirectUris)</span>
-                                </BitText>
+                                <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Baseline" Gap="0 0.25rem">
+                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap>@Localizer[nameof(AppStrings.OAuthClientRedirectUris)]</BitText>
+                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Monospace Dir="BitDir.Ltr" Class="address"><BreakableAddress Value="@string.Join(" · ", client.RedirectUris)" /></BitText>
+                                </BitStack>
                             }
 
                             <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="1rem">
                                 <BitSpacer />
 
                                 <BitButton Variant="BitVariant.Outline"
-                                           Color="BitColor.Warning"
+                                           Color="BitColor.Error"
                                            Disabled="@(client.ActiveGrants is 0)"
                                            Loading="@(busyClientId == client.ClientId && busyAction is Busy.Revoking)"
                                            OnClick="WrapHandled(() => AskToRevokeGrants(client))">
@@ -99,6 +99,7 @@
            @bind-IsOpen="isRevokeDialogOpen"
            OkText="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
            Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            Message="@Localizer[nameof(AppStrings.OAuthClientRevokeConfirmMessage),
                               pendingClient?.ClientName ?? "", (pendingClient?.ActiveGrants ?? 0).ToString("N0")]" />

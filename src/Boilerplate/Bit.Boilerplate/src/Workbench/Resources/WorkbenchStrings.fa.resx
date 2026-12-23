@@ -463,7 +463,7 @@
         <value>{0} ساختمان در {1} استان</value>
     </data>
     <data name="BuildingsSearch" xml:space="preserve">
-        <value>جست‌وجو بر اساس نام، شهر یا نوع</value>
+        <value>جستجوی نام، شهر یا نوع</value>
     </data>
     <data name="BuildingsAdd" xml:space="preserve">
         <value>افزودن ساختمان</value>

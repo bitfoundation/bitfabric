@@ -13,7 +13,7 @@
         </AuthorizeView>
         @*#elseif (sample == true)*@
         <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-            <BitNavBarOption Text="@Localizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoInverse" Url="@UrlOf(PageUrls.Todo)" AdditionalUrls="@AddressesOf(PageUrls.Todo)" />
+            <BitNavBarOption Text="@Localizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoOutline" Url="@UrlOf(PageUrls.Todo)" AdditionalUrls="@AddressesOf(PageUrls.Todo)" />
         </AuthorizeView>
         @*#endif*@
 
@@ -50,7 +50,7 @@
 @* app-bottom-bar: the reconnect card (AppReconnectIndicator) and the AI chat's button sit above it rather than over it, and
    go down with it as it slides away (See app.scss). *@
 <section class="app-bottom-bar">
-    <BitNavBar FullWidth TItem="BitNavBarOption" Classes="@(new() { ItemWrapper = "app-bottom-bar-tab", Footer = "app-bottom-bar-footer" })">
+    <BitNavBar FullWidth TItem="BitNavBarOption" AriaLabel="@Localizer[nameof(AppStrings.MainPages)]" Classes="@(new() { ItemWrapper = "app-bottom-bar-tab", Footer = "app-bottom-bar-footer" })">
         <Options>@options</Options>
         @* Past five pages, the bar shows four and a More tab with the rest (See app.scss): in a menu over the tab, or in a sheet
            that rises from the bottom of a phone's screen, as the design system has it. *@
@@ -67,7 +67,7 @@
                 <Body>
                     @* Rows of a list rather than tabs, so it takes none of the bar's classes. *@
                     <BitParams Parameters="moreListParameters">
-                        <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
+                        <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" AriaLabel="@Localizer[nameof(AppStrings.MoreTab)]" Indicator="BitNavBarIndicator.None"
                                    Classes="@(new() { Root = "app-more-list", ItemWrapper = "app-more-row", Item = "app-more-item", SelectedItem = "app-more-selected" })">
                             @options
                         </BitNavBar>

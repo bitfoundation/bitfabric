@@ -49,14 +49,7 @@
 }
 
 .card {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
-    border-radius: $bit-shape-radius-surface;
-    border: 1px solid $bit-color-border-secondary;
-    background-color: $bit-color-background-primary;
+    @include panel;
 
     .is-newest & {
         border-color: color-mix(in srgb, #{$bit-color-primary} 45%, #{$bit-color-border-secondary});
@@ -97,6 +90,7 @@
 
     dt {
         font-size: 0.75rem;
+        line-height: 1rem;
         color: $bit-color-foreground-secondary;
     }
 
@@ -106,6 +100,7 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 0.25rem 0.5rem;
+        min-height: 1.625rem;
     }
 }
 
@@ -240,6 +235,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.25rem 0.75rem;
+    // As tall as one with a tag, so the rows keep one pace.
+    min-height: 1.875rem;
     padding: 0.25rem 0.5rem;
     border-radius: $bit-shape-radius-sm;
     border-inline-start: 3px solid transparent;
@@ -253,7 +250,6 @@
         margin: 0;
         min-width: 0;
         max-width: 100%;
-        text-align: end;
     }
 
     &.is-changed {

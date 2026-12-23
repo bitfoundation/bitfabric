@@ -4,17 +4,17 @@
     margin: 0;
     display: grid;
     gap: 0.25rem;
+    font-size: $bit-typography-body2-font-size;
 }
 
 .change {
     display: grid;
     gap: 0.5rem;
     align-items: baseline;
-    grid-template-columns: min(9rem, 35%) 1fr;
+    grid-template-columns: min(9rem, 45%) 1fr;
 }
 
 dt {
-    font-size: 0.75rem;
     color: $bit-color-foreground-secondary;
 }
 

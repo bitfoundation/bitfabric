@@ -7712,6 +7712,9 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
     <data name="ReconnectReload" xml:space="preserve">
         <value>रीलोड करें</value>
     </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>मुख्य पेज</value>
+  </data>
     <data name="ReconnectResume" xml:space="preserve">
         <value>फिर से शुरू करें</value>
     </data>

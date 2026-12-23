@@ -101,7 +101,7 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
 
     public DateTimeOffset Local(DateTimeOffset at) => timeZone.ToLocalTime(at);
 
-    public string Exact(DateTimeOffset at) => Local(at).ToString("ddd d MMM yyyy, HH:mm:ss", CultureInfo.CurrentCulture);
+    public string Exact(DateTimeOffset at) => $"{Local(at):D} {Local(at):HH:mm:ss}";
 
     /// <summary>"3 min ago" or "in 5 min", from now.</summary>
     public string Relative(DateTimeOffset? at)

@@ -128,7 +128,7 @@
     <value>Product toevoegen</value>
   </data>
   <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>Zoek op productnaam, categorie en beschrijving hier...</value>
+    <value>Producten zoeken</value>
   </data>
   <data name="SelectCategory" xml:space="preserve">
     <value>Categorie selecteren</value>

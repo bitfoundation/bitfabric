@@ -11,13 +11,15 @@ namespace Boilerplate.Client.Core.Infrastructure.Services;
 /// </summary>
 public partial class SignInModalService : IAsyncDisposable
 {
-    public SignInModalService(BitModalService modalService, NavigationManager navigationManager)
+    public SignInModalService(BitModalService modalService, NavigationManager navigationManager, IStringLocalizer<AppStrings> localizer)
     {
+        this.localizer = localizer;
         this.modalService = modalService;
         this.navigationManager = navigationManager;
         this.navigationManager.LocationChanged += NavigationManager_LocationChanged;
     }
 
+    private IStringLocalizer<AppStrings> localizer;
     private BitModalService modalService;
     private NavigationManager navigationManager;
     private BitModalReference? modalReference = null;
@@ -45,6 +47,7 @@ public partial class SignInModalService : IAsyncDisposable
         };
         var modalParameters = new BitModalParameters()
         {
+            AriaLabel = localizer[nameof(AppStrings.SignIn)],
             Draggable = true,
             DragElementSelector = ".header-stack",
             OnDismiss = EventCallback.Factory.Create<MouseEventArgs>(this, () => currentTcs.TrySetResult(false))

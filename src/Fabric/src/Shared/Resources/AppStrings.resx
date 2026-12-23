@@ -372,7 +372,7 @@
     <value>Sign out</value>
   </data>
     <data name="SignOutPrompt" xml:space="preserve">
-    <value>Are you sure you want to Sign out?</value>
+    <value>Are you sure you want to sign out?</value>
   </data>
     <data name="SignUp" xml:space="preserve">
     <value>Sign up</value>
@@ -448,6 +448,12 @@
   </data>
     <data name="TryAgain" xml:space="preserve">
     <value>Try again</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>This couldn't be loaded</value>
+  </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Main pages</value>
   </data>
     <data name="Clear" xml:space="preserve">
     <value>Clear</value>
@@ -534,7 +540,7 @@
     <value>Privileged</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
-    <value>RenewedOn</value>
+    <value>Renewed on</value>
   </data>
     <data name="OnlineUsers" xml:space="preserve">
     <value>Online users: {0}</value>
@@ -573,7 +579,7 @@
     <value>Switch to the light theme</value>
   </data>
   <data name="SignalRConnectionId" xml:space="preserve">
-    <value>SignalRConnectionId</value>
+    <value>SignalR connection ID</value>
   </data>
     <data name="Tenant" xml:space="preserve">
     <value>Team</value>

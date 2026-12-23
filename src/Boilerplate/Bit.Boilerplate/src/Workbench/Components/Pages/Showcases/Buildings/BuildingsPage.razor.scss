@@ -3,8 +3,6 @@
 
 .buildings {
     gap: 1rem;
-    display: flex;
-    flex-direction: column;
 }
 
 .buildings-header {
@@ -25,44 +23,39 @@
 }
 
 .actions {
+    --bit-Button-min-height: var(--bit-SearchBox-height, #{$bit-size-control-md});
     gap: 0.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
 
     ::deep .search {
-        width: 16rem;
+        width: 20rem;
+        max-width: 100%;
     }
-}
 
-.view-switch {
-    gap: 0.5rem;
-    display: flex;
+    // The search takes what the button beside it leaves of the row.
+    @include lt-sm {
+        width: 100%;
+        flex-wrap: nowrap;
+
+        ::deep .search {
+            flex: 1;
+            width: auto;
+        }
+    }
 }
 
 .split {
     gap: 1rem;
     display: grid;
-    height: 34rem;
+    min-height: 0;
+    flex: 1 1 0%;
+    grid-template-rows: minmax(0, 1fr);
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 
     &.narrow {
-        height: auto;
         grid-template-columns: minmax(0, 1fr);
-
-        // A set height, so the list scrolls inside its pane and loads more rows as it does.
-        .list-pane,
-        .map-pane {
-            height: calc(#{$bit-env-height-available} - 18rem);
-        }
-
-        .list-pane {
-            min-height: 28rem;
-        }
-
-        .map-pane {
-            min-height: 22rem;
-        }
 
         // The pane the view switch hides.
         &.show-map .list-pane,
@@ -72,34 +65,37 @@
     }
 }
 
-.list-pane,
+.state,
 .map-pane {
     min-height: 0;
     overflow: hidden;
-    border-radius: 16px;
     position: relative;
+    border-radius: $bit-shape-radius-surface;
     border: 1px solid $bit-color-border-tertiary;
-    background-color: $bit-color-background-primary;
+    background-color: var(--bit-Card-background, #{$bit-color-background-primary});
 }
 
 .list-pane {
+    min-height: 0;
     display: flex;
     flex-direction: column;
 
     ::deep > .buildings-grid {
         flex: 1;
         min-height: 0;
+        // Its last row is cut to the grid's own corners.
+        overflow: hidden;
     }
 }
 
 .state {
+    flex: 1;
     gap: 0.625rem;
     padding: 1rem;
     display: flex;
     flex-direction: column;
 
     &.center {
-        flex: 1;
         gap: 0.375rem;
         text-align: center;
         align-items: center;
@@ -113,11 +109,9 @@
         border-radius: 50%;
         align-items: center;
         justify-content: center;
-        color: $bit-color-foreground-secondary;
         background-color: $bit-color-background-secondary;
 
         &.warning {
-            color: $bit-color-warning;
             background-color: color-mix(in srgb, #{$bit-color-warning} 14%, transparent);
         }
     }
@@ -137,15 +131,18 @@
     flex-direction: column;
 
     .name {
-        overflow: hidden;
         font-weight: 600;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        white-space: normal;
     }
 
     .city {
         font-size: 12px;
         color: $bit-color-foreground-secondary;
+    }
+
+    .facts {
+        gap: 0.75rem;
+        display: flex;
     }
 }
 
@@ -164,7 +161,6 @@
 .cards {
     flex: 1;
     gap: 0.5rem;
-    padding: 0.75rem;
     display: grid;
     min-height: 0;
     overflow-y: auto;
@@ -177,15 +173,21 @@
     display: flex;
     min-width: 0;
     align-items: flex-start;
-    border-radius: 12px;
+    border-radius: $bit-shape-radius-surface;
     padding-block: 0.25rem;
     padding-inline: 0 0.25rem;
     border: 1px solid $bit-color-border-tertiary;
-    background-color: $bit-color-background-primary;
+    background-color: var(--bit-Card-background, #{$bit-color-background-primary});
 
     &.selected {
         border-color: $bit-color-primary;
         background-color: color-mix(in srgb, #{$bit-color-primary} 8%, transparent);
+    }
+
+    // Level with the name, the first line of the text beside them.
+    .row-actions {
+        align-items: center;
+        height: calc(1rem + 1lh);
     }
 }
 
@@ -223,10 +225,17 @@
     filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
 }
 
+// Leaflet's own white background is stronger than the map's, and a design system's round corner would cut the credit's end.
+.map-pane ::deep .leaflet-control-attribution {
+    margin-right: calc(#{$bit-shape-radius-surface} / 2);
+    background-color: $bit-color-background-primary;
+}
+
 .map-hint {
     left: 0.75rem;
     right: 0.75rem;
-    bottom: 0.75rem;
+    // Above the map's credit.
+    bottom: 1.75rem;
     z-index: 500;
     gap: 0.5rem;
     display: flex;

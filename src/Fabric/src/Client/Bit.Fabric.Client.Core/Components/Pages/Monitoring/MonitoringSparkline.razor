@@ -1,8 +1,11 @@
 @inherits AppComponentBase
 
-<svg class="sparkline" viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="@AriaLabel">
-    @foreach (var segment in Segments())
-    {
-        <polyline points="@segment" />
-    }
-</svg>
+@if (Segments().ToArray() is { Length: > 0 } segments)
+{
+    <svg class="sparkline" viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="@AriaLabel">
+        @foreach (var segment in segments)
+        {
+            <polyline points="@segment" />
+        }
+    </svg>
+}

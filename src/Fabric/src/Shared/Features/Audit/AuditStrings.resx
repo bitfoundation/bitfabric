@@ -154,9 +154,6 @@
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} row</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>The activity log could not be loaded.</value>
-  </data>
   <data name="AuditLogEmpty" xml:space="preserve">
     <value>Nothing has happened yet</value>
   </data>

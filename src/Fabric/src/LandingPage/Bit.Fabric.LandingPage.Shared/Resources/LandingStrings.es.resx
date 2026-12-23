@@ -7712,6 +7712,9 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
     <data name="ReconnectReload" xml:space="preserve">
         <value>Recargar</value>
     </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Páginas principales</value>
+  </data>
     <data name="ReconnectResume" xml:space="preserve">
         <value>Reanudar</value>
     </data>

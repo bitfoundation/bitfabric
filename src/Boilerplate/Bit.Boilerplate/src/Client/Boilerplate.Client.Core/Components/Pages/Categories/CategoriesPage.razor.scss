@@ -1,25 +1,11 @@
-@import '../../../Styles/abstracts/_media-queries.scss';
-@import '../../../Styles/abstracts/_bit-css-variables.scss';
-
-section {
-    width: 100%;
-}
-
 .grid-container {
-    overflow: auto;
-    height: calc(#{$bit-env-height-available} - 12.1rem);
-
-    @include lt-md {
-        height: calc(#{$bit-env-height-available} - 17rem);
-    }
-
-    @include lt-sm {
-        height: calc(#{$bit-env-height-available} - 16rem);
-    }
+    flex: 1 1 0;
+    min-height: 0;
 }
 
 ::deep .categories-grid {
     width: 100%;
+    max-height: 100%;
 
     .color-box {
         width: 24px;

@@ -487,6 +487,21 @@
     <data name="TryAgain" xml:space="preserve">
     <value>Försök igen</value>
   </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Det här kunde inte läsas in</value>
+  </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Huvudsidor</value>
+  </data>
+  <data name="NavMenuMain" xml:space="preserve">
+    <value>Huvudmeny</value>
+  </data>
+  <data name="NavMenuSearch" xml:space="preserve">
+    <value>Sök i menyn</value>
+  </data>
+  <data name="NavMenuToggle" xml:space="preserve">
+    <value>Expandera eller minimera menyn</value>
+  </data>
   <!--#if (module == "Admin") -->
   <data name="AdminPanel" xml:space="preserve">
     <value>Adminpanel</value>
@@ -649,7 +664,7 @@
   </data>
   <!--#if (signalR == true) -->
   <data name="SignalRConnectionId" xml:space="preserve">
-    <value>SignalRConnectionId</value>
+    <value>SignalR connection ID</value>
   </data>
   <!--#endif -->
   <!--#if (multitenant == true) -->
@@ -1247,9 +1262,6 @@
   <data name="AuditChangesSinceOne" xml:space="preserve">
     <value>{0} ändring sedan {1}</value>
   </data>
-  <data name="AuditHistoryFailed" xml:space="preserve">
-    <value>Historiken kunde inte läsas in.</value>
-  </data>
   <data name="AuditHistoryEmpty" xml:space="preserve">
     <value>Ingen historik än</value>
   </data>
@@ -1734,9 +1746,6 @@
   <!--#endif -->
     <!--#if (module == "Sales") -->
     <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
-    <data name="NavMenuMain" xml:space="preserve">
-    <value>Huvudmeny</value>
-  </data>
     <data name="NavMenuSoon" xml:space="preserve">
     <value>Snart</value>
   </data>

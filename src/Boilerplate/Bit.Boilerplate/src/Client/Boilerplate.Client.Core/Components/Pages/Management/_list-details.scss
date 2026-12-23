@@ -1,0 +1,149 @@
+@import '../../../Styles/abstracts/_media-queries.scss';
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+// A list beside the picked row's details: the Users and User groups pages. A phone shows one or the other.
+.list-details {
+    gap: 1rem;
+    flex-direction: row;
+}
+
+// At least the pane's height, for a list to fill, and as tall as what it holds, so the pane's padding ends its scroll.
+.details {
+    gap: 1rem;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+}
+
+::deep {
+    .list-pane {
+        gap: 0.5rem;
+        flex: 0 0 22rem;
+        min-width: 0;
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    // From nothing up, not from its rows' height, which 0% stands for where the height around it follows the content.
+    .list {
+        flex: 1 1 0px;
+        min-height: 0;
+    }
+
+    .list-count {
+        min-height: 1.25rem;
+        padding-inline: 0.5rem;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        padding-inline: 0.5rem;
+        border-radius: $bit-shape-radius-md;
+    }
+
+    .row[role=option] {
+        cursor: pointer;
+
+        &:hover {
+            background-color: $bit-color-background-secondary;
+            --bit-Persona-surface-color: #{$bit-color-background-secondary};
+            --bit-Persona-presence-border-color: #{$bit-color-background-secondary};
+        }
+
+        &[aria-selected=true] {
+            background-color: $bit-color-primary-tint;
+            --bit-Persona-surface-color: #{$bit-color-primary-tint};
+            --bit-Persona-presence-border-color: #{$bit-color-primary-tint};
+        }
+    }
+
+    .row-placeholder {
+        height: 100%;
+    }
+
+    .details-pane {
+        flex: 1;
+        min-width: 0;
+        overflow: auto;
+    }
+
+    .no-selection {
+        height: 100%;
+        justify-content: center;
+    }
+
+    // The buttons go under the name where the two don't fit side by side. A borderless one's glyph, not its box, stands on the edge.
+    .details-persona {
+        min-width: 0;
+        flex: 1 1 12rem;
+        justify-content: flex-start;
+    }
+
+    .details-actions {
+        margin-inline-start: -0.5rem;
+    }
+
+    .back-button {
+        display: none;
+        margin-inline-start: -0.5rem;
+    }
+
+    .list-persona,
+    .list-persona-details {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    // Each name reads in its own direction, yet all line up on the page's edge: under plaintext, start would follow the name's own.
+    .name-text {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        unicode-bidi: plaintext;
+        text-align: left;
+    }
+
+    // The picked one's name and hint in full, where the list cuts them.
+    .details-text {
+        white-space: normal;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+    }
+
+    .details-tabs {
+        width: 100%;
+    }
+}
+
+@include lt-md {
+    ::deep {
+        .list-pane {
+            flex: 1;
+        }
+
+        .details-pane {
+            display: none;
+        }
+
+        .back-button {
+            display: inline-flex;
+        }
+    }
+
+    .has-selection ::deep {
+        .list-pane {
+            display: none;
+        }
+
+        .details-pane {
+            display: block;
+        }
+    }
+}
+
+// The page's dir attribute, not :dir(), which Safari has only from 16.4 and the apps run on iOS 15.
+[dir="rtl"] * ::deep .name-text {
+    text-align: right;
+}

@@ -7,13 +7,7 @@
 }
 
 .panel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
-    border-radius: $bit-shape-radius-surface;
-    border: 1px solid $bit-color-border-secondary;
-    background-color: $bit-color-background-primary;
+    @include panel;
 }
 
 .panel-head {
@@ -39,6 +33,7 @@
 .fields {
     display: grid;
     gap: 0.75rem;
+    align-items: end;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
 }
 
@@ -46,7 +41,19 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding-top: 0.5rem;
+}
+
+::deep .field-toggle {
+    gap: 0.3125rem;
+}
+
+::deep .field-toggle-label {
+    padding-top: 0.3125rem;
+    line-height: 1.25rem;
+}
+
+::deep .field-toggle-row {
+    min-height: $bit-size-control-md;
 }
 
 .components {
@@ -59,19 +66,42 @@
 
     li {
         display: flex;
-        align-items: flex-start;
+        align-items: flex-end;
         gap: 0.5rem;
         padding-bottom: 0.75rem;
         border-bottom: 1px solid $bit-color-border-secondary;
+
+        @include lt-sm {
+            align-items: flex-start;
+        }
+    }
+}
+
+// Beside the last field, in the middle of its height; on a phone, beside the first one's label.
+::deep .remove {
+    margin-bottom: calc((#{$bit-size-control-md} - #{$bit-size-control-sm}) / 2);
+
+    @include lt-sm {
+        margin-block: 0.1875rem 0;
     }
 }
 
 .component-fields {
     flex: 1;
+    min-width: 0;
     display: grid;
     gap: 0.5rem;
     align-items: end;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+
+    // Four of them make two rows of two on a tablet, rather than three and one alone.
+    &.in-pairs {
+        @include gt-xs {
+            @include lt-lg {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    }
 }
 
 ::deep .hostname {
@@ -96,6 +126,8 @@
         white-space: nowrap;
         padding: 0.5rem 0.75rem;
         border-radius: 0.5rem;
+        font-size: $bit-typography-fs-sm;
+        font-family: $bit-typography-font-family-mono;
         background-color: $bit-color-background-secondary;
     }
 }

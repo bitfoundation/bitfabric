@@ -972,13 +972,16 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Externe Anwendungen, die Ihre Benutzer über OAuth autorisiert haben.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Es wurde noch keine Anwendung autorisiert.</value>
+    <value>Es wurde noch keine Anwendung autorisiert</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>Anwendungen erscheinen hier, sobald jemand eine autorisiert; nichts muss vorab registriert werden.</value>
   </data>
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>aktive Berechtigungen</value>
+  </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>aktive Berechtigung</value>
   </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Schickt Benutzer zurück an:</value>
@@ -1077,22 +1080,22 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Fertig</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Alle sind bereits in dieser Benutzergruppe.</value>
+    <value>Alle sind bereits in dieser Benutzergruppe</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>In dieser Benutzergruppe ist noch niemand.</value>
+    <value>In dieser Benutzergruppe ist noch niemand</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Keine Treffer für „{0}“.</value>
+    <value>Keine Treffer für „{0}“</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>Benachrichtigen</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>Wählen Sie eine Benutzergruppe, um ihre Mitglieder, Funktionen und Quote zu sehen.</value>
+    <value>Wählen Sie eine Benutzergruppe, um ihre Mitglieder, Funktionen und Quote zu sehen</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>Wählen Sie einen Benutzer, um Profil, Sitzungen, Funktionen und Quote zu sehen.</value>
+    <value>Wählen Sie einen Benutzer, um Profil, Sitzungen, Funktionen und Quote zu sehen</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>Umbenennen</value>
@@ -1171,9 +1174,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>Alles</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>Ihre Aktivität konnte nicht geladen werden.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>Noch nichts hier</value>

@@ -1,0 +1,7 @@
+@using System.Text.RegularExpressions
+
+@* An address too long for its line breaks after a slash or a colon rather than inside a word; a copy of it has no break. *@
+@foreach (var part in Regex.Split(Value ?? "", "(?<=[/:])(?![/:])"))
+{
+    <text>@part</text><wbr />
+}

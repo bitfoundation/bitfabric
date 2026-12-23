@@ -20,7 +20,7 @@
 
             <BitButton IconOnly
                        Variant="BitVariant.Text"
-                       Color="BitColor.Tertiary"
+                       Color="BitColor.SecondaryForeground"
                        IconName="@BitIconName.ChromeClose"
                        OnClick="WrapHandled(() => Complete(false))"
                        Title="@Localizer[nameof(AppStrings.Cancel)]"
@@ -82,7 +82,6 @@
 
             <BitStack Horizontal Wrap Gap="0.5rem" AutoHeight VerticalAlign="BitAlignment.Center" Class="actions-stack">
                 <BitButton Variant="BitVariant.Text"
-                           Color="BitColor.Tertiary"
                            Loading="isSending"
                            Disabled="@(IsBusy || resendAvailableIn is not null)"
                            ButtonType="BitButtonType.Button"

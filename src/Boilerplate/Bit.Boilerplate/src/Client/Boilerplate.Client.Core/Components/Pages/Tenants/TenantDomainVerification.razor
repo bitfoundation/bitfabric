@@ -23,7 +23,7 @@
                         <BitStack Horizontal VerticalAlign="BitAlignment.Center">
                             <BitStack Gap="0" Grows>
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@label</BitText>
-                                <BitText Typography="BitTypography.Body2" Class="app-latin-digits" Style="word-break:break-all"><bdi dir="ltr">@value</bdi></BitText>
+                                <BitText Typography="BitTypography.Body2" Class="app-latin-digits" Style="overflow-wrap:anywhere"><bdi dir="ltr"><BreakableAddress Value="@value" /></bdi></BitText>
                             </BitStack>
                             <BitButton IconOnly Variant="BitVariant.Text"
                                        OnClick="WrapHandled(() => Copy(value))"

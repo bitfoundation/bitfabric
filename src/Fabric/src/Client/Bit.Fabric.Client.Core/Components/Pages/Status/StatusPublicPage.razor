@@ -18,7 +18,27 @@
 </AppPageData>
 
 <div class="status-site" style="@AccentStyle">
-    @if (status is not null)
+    @if (isLoading)
+    {
+        <div class="site-bar">
+            <div class="brand">
+                <BitShimmer Width="9rem" Height="2.5rem" Label="@Localizer[nameof(AppStrings.MonitoringLoadingTheStatusPage)]" />
+            </div>
+            <BitShimmer Width="16rem" Height="2rem" />
+        </div>
+        <div class="site-main" aria-busy="true">
+            <BitShimmer Height="5.5rem" Radius="var(--bit-shp-radius-surface)" Background="BitColor.PrimaryBackground" />
+            <BitShimmer Height="20rem" Radius="var(--bit-shp-radius-surface)" Background="BitColor.PrimaryBackground" />
+            <BitShimmer Height="10rem" Radius="var(--bit-shp-radius-surface)" Background="BitColor.PrimaryBackground" />
+        </div>
+    }
+    else if (loadFailed)
+    {
+        <div class="site-main">
+            <LoadFailedMessage OnRetry="WrapHandled(Load)" />
+        </div>
+    }
+    else if (status is not null)
     {
         <header class="site-bar">
             <div class="brand">
@@ -44,13 +64,14 @@
                     <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Element="span">@Localizer[nameof(AppStrings.AppHomeStatus)]</BitText>
                 </span>
             </div>
+            <BitDropdown Items="cultures"
+                         FitWidth
+                         Styles="Monitoring.ProjectStyles.FitDropdown"
+                         Title="@Localizer[nameof(AppStrings.SelectLanguage)]"
+                         AriaLabel="@Localizer[nameof(AppStrings.SelectLanguage)]"
+                         DefaultValue="@CultureInfo.CurrentUICulture.Name"
+                         OnChange="WrapHandled((string culture) => cultureService.ChangeCulture(culture))" />
             <div class="bar-actions">
-                <BitDropdown Items="cultures"
-                             FitWidth
-                             Title="@Localizer[nameof(AppStrings.SelectLanguage)]"
-                             AriaLabel="@Localizer[nameof(AppStrings.SelectLanguage)]"
-                             DefaultValue="@CultureInfo.CurrentUICulture.Name"
-                             OnChange="WrapHandled((string culture) => cultureService.ChangeCulture(culture))" />
                 @* The api takes a browser's push subscription, which a native app doesn't have. *@
                 @if (status.PushPublicKey is not null && AppPlatform.IsBlazorHybrid is false)
                 {
@@ -102,19 +123,20 @@
                 <article id="@incident.Id" class="@($"incident {(incident.Impact is ProjectHealth.Down ? "tone-down" : "tone-degraded")}")">
                     <BitText Typography="BitTypography.Subtitle1" Element="h2">@incident.Title</BitText>
                     <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
-                        @Localizer[nameof(AppStrings.MonitoringSince), LocalTime(incident.StartedAt, "g")]
-                        @if (ComponentNames(incident) is { Length: > 0 } names)
-                        {
-                            <text>@Dot@names</text>
-                        }
+                        <span class="since">
+                            <span>@Localizer[nameof(AppStrings.MonitoringSince), LocalTime(incident.StartedAt, "g")]</span>
+                            @if (ComponentNames(incident) is { Length: > 0 } names)
+                            {
+                                <span class="since-parts"><span class="dot">@Dot.TrimEnd()</span>@names</span>
+                            }
+                        </span>
                     </BitText>
                     <ol class="updates">
                         @foreach (var update in incident.Updates)
                         {
                             <li>
                                 <strong>@PhaseText(update.Phase)</strong>@Dot<time datetime="@update.At.ToString("o")">@LocalTime(update.At, "t")</time>
-                                @* In its own direction, as one not written in the visitor's language comes in the page's main one. *@
-                                <p lang="@(update.IsFallback ? status.Languages.FirstOrDefault() : null)" dir="auto">@update.Text</p>
+                                @UpdateText(update)
                             </li>
                         }
                     </ol>
@@ -159,9 +181,9 @@
                             </div>
                             @* Laid out the way the bars above run, left to right in every language, each label in its own direction. *@
                             <div class="part-foot" dir="ltr">
-                                <span dir="auto">@Localizer[nameof(AppStrings.Monitoring90DaysAgo)]</span>
-                                <span dir="auto" class="part-uptime">@Localizer[nameof(AppStrings.MonitoringUptimePercent), Percent(uptime)]</span>
-                                <span dir="auto">@Localizer[nameof(AppStrings.AssistantToday)]</span>
+                                <span dir="@DirOf(CultureInfo.CurrentUICulture)">@Localizer[nameof(AppStrings.Monitoring90DaysAgo)]</span>
+                                <span dir="@DirOf(CultureInfo.CurrentUICulture)">@Localizer[nameof(AppStrings.MonitoringUptimePercent), Percent(uptime)]</span>
+                                <span dir="@DirOf(CultureInfo.CurrentUICulture)">@Localizer[nameof(AppStrings.AssistantToday)]</span>
                             </div>
                         </li>
                     }
@@ -212,18 +234,25 @@
                             {
                                 <details id="@incident.Id" class="@($"past-incident {(incident.Kind is ProjectIncidentKind.Announcement ? "tone-ok" : incident.Impact is ProjectHealth.Down ? "tone-down" : "tone-degraded")}")">
                                     <summary>
-                                        <strong>@incident.Title</strong>
-                                        @if (incident.Kind is ProjectIncidentKind.Incident)
-                                        {
-                                            <span class="muted">@Dot@LocalTime(incident.StartedAt, "t")@Dot@Duration(incident)</span>
-                                        }
+                                        <span class="past-text">
+                                            <strong class="incident-title">@incident.Title</strong>
+                                            @if (incident.Kind is ProjectIncidentKind.Incident)
+                                            {
+                                                <span class="when">@LocalTime(incident.StartedAt, "t")@Dot@MonitoringWords.Duration(Localizer, (incident.EndedAt ?? DateTimeOffset.UtcNow) - incident.StartedAt)</span>
+                                            }
+                                        </span>
+                                        <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.SecondaryForeground" Class="chevron" />
                                     </summary>
                                     <ol class="updates">
                                         @foreach (var update in incident.Updates)
                                         {
                                             <li>
-                                                <strong>@PhaseText(update.Phase)</strong>@Dot<time datetime="@update.At.ToString("o")">@LocalTime(update.At, "g")</time>
-                                                <p lang="@(update.IsFallback ? status.Languages.FirstOrDefault() : null)" dir="auto">@update.Text</p>
+                                                @if (incident.Kind is ProjectIncidentKind.Incident)
+                                                {
+                                                    <strong>@PhaseText(update.Phase)</strong>@Dot
+                                                }
+                                                <time datetime="@update.At.ToString("o")">@LocalTime(update.At, "g")</time>
+                                                @UpdateText(update)
                                             </li>
                                         }
                                     </ol>
@@ -237,13 +266,13 @@
 
         <footer class="site-foot">
             <nav class="foot-links" aria-label="@Localizer[nameof(AppStrings.MonitoringOtherWaysToFollow)]">
-                <a href="@Feed("Rss")"><BitIcon IconName="@BitIconName.RssFeed" Size="BitSize.Small" /> RSS</a>
+                <a href="@Feed("Rss")">RSS</a>
                 <a href="@Feed("Atom")">Atom</a>
-                <a href="@Feed("Calendar")"><BitIcon IconName="@BitIconName.EventDate" Size="BitSize.Small" /> @Localizer[nameof(AppStrings.MonitoringMaintenanceCalendar)]</a>
+                <a href="@Feed("Calendar")">@Localizer[nameof(AppStrings.MonitoringMaintenanceCalendar)]</a>
                 <a href="@Feed("Summary")">summary.json</a>
                 @if (status.SupportAddress is { } support)
                 {
-                    <a href="@(support.Contains('@') ? $"mailto:{support}" : support)"><BitIcon IconName="@BitIconName.Mail" Size="BitSize.Small" /> @Localizer[nameof(AppStrings.MonitoringContactSupport)]</a>
+                    <a href="@(support.Contains('@') ? $"mailto:{support}" : support)">@Localizer[nameof(AppStrings.MonitoringContactSupport)]</a>
                 }
             </nav>
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringTimesAreIn), TimeZoneService.CurrentTimeZone.DisplayName]</BitText>
@@ -255,3 +284,12 @@
         </footer>
     }
 </div>
+
+@code {
+    // In its own language's direction, whichever the page's is: one not written in the visitor's language comes in the team's main one.
+    private RenderFragment UpdateText(PublicIncidentUpdateDto update)
+    {
+        var language = LanguageOf(update);
+        return @<p><bdi lang="@language.Name" dir="@DirOf(language)" class="@(language.TextInfo.IsRightToLeft ? null : "app-latin-digits")">@update.Text</bdi></p>;
+    }
+}

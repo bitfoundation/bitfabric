@@ -25,7 +25,7 @@ public class SignInOffersAWayInWithoutAPasswordTests : AppPageTest
 
         await sendMagicLink.ClickAsync();
 
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, string.Format(AppStrings.RequiredAttribute_ValidationError, AppStrings.Email))).ToBeVisibleAsync();
+        await Expect(Page.Locator(".validation-message", new() { HasText = string.Format(AppStrings.RequiredAttribute_ValidationError, AppStrings.Email) })).ToBeVisibleAsync();
         await Expect(emailField).ToBeFocusedAsync();
         await Expect(Page.Locator(".bit-otp-inp")).ToHaveCountAsync(0);
 

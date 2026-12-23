@@ -17,7 +17,7 @@
         </AuthorizeView>
         @*#elseif (sample == true)*@
         <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoInverse" Url="@PageUrl("todo", "#todo")" />
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrl("todo", "#todo")" />
         </AuthorizeView>
         @*#endif*@
 
@@ -64,6 +64,7 @@
                              ToggledChanged="chromeStore.ToggleNavPanel"
                              IconNavUrl="#"
                              Class="nav-panel"
+                             Classes="@(new() { ToggleButton = "nav-panel-toggle" })"
                              Items="navPanelItems"
                              IconUrl="_content/Boilerplate.Client.Core/images/bit-logo.svg">
                     <Footer>
@@ -108,12 +109,12 @@
                                 @if (IsSignedIn)
                                 {
                                     <BitActionButton Class="current-tenant" IconName="@BitIconName.Org" Title="@AppLocalizer[nameof(AppStrings.CurrentTenant)]" NoWrap>
-                                        <BitText Typography="BitTypography.Caption2">@Localizer[TenantKey]</BitText>
+                                        <BitText Typography="BitTypography.Caption1">@Localizer[TenantKey]</BitText>
                                     </BitActionButton>
                                 }
                                 @*#endif*@
                                 <BitActionButton Class="app-version">
-                                    <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">0.0.1</BitText>
+                                    <BitText Class="app-latin-digits" Typography="BitTypography.Caption1">0.0.1</BitText>
                                 </BitActionButton>
                             }
                         </BitStack>
@@ -158,7 +159,7 @@
 
             @* Bottom bar for phone widths *@
             <section class="nav-bar app-bottom-bar">
-                <BitNavBar FullWidth TItem="BitNavBarOption" Classes="@(new() { ItemWrapper = "app-bottom-bar-tab", Footer = "app-bottom-bar-footer" })">
+                <BitNavBar FullWidth TItem="BitNavBarOption" AriaLabel="@AppLocalizer[nameof(AppStrings.MainPages)]" Classes="@(new() { ItemWrapper = "app-bottom-bar-tab", Footer = "app-bottom-bar-footer" })">
                     <Options>@navBarOptions</Options>
                     @* Past five pages, four and a More tab with the rest, as the app's NavBar. *@
                     <FooterTemplate>
@@ -173,7 +174,7 @@
                                      Classes="@(new() { Root = "app-more", Button = "app-more-button", Icon = "app-more-icon", Overlay = "app-more-overlay", Callout = CurrentDesignSystem.MoreAsMenu ? "app-more-menu" : "app-more-sheet" })">
                             <Body>
                                 <BitParams Parameters="moreListParameters">
-                                    <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
+                                    <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" AriaLabel="@AppLocalizer[nameof(AppStrings.MoreTab)]" Indicator="BitNavBarIndicator.None"
                                                Classes="@(new() { Root = "app-more-list", ItemWrapper = "app-more-row", Item = "app-more-item", SelectedItem = "app-more-selected" })">
                                         @navBarOptions
                                     </BitNavBar>

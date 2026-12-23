@@ -8,8 +8,8 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.UserGroups)]"
              PageTitle="@Localizer[nameof(AppStrings.RolesPageTitle)]" />
 
-<section class="roles-page @(selectedRole is null ? null : "has-selection")">
-    <BitCard Class="list-pane" NoShadow>
+<section class="app-fill-page list-details @(selectedRole is null ? null : "has-selection")">
+    <BitCard Class="list-pane">
         <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
             <BitSearchBox @ref="searchBox"
                           @bind-Value="searchText"
@@ -58,7 +58,7 @@
                     <BitPersona Size="BitPersonaSize.Size40"
                                 PrimaryText="@role.Name"
                                 CoinVariant="BitVariant.Outline"
-                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits" })" />
+                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits" })" />
                     @if (AppRoles.IsBuiltInRole(role.Name))
                     {
                         <BitSpacer />
@@ -67,19 +67,26 @@
                 </BitStack>
             </ItemTemplate>
             <PlaceholderTemplate>
-                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
+                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="row-placeholder">
                     <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
                     <BitShimmer Height="0.75rem" Width="60%" />
                 </BitStack>
             </PlaceholderTemplate>
             <EmptyTemplate>
-                <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.Group : BitIconName.SearchIssue)"
-                               Title="@(string.IsNullOrWhiteSpace(searchText) ? Localizer[nameof(AppStrings.NoRoleMessage)] : Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()])" />
+                @if (loadFailed)
+                {
+                    <LoadFailedMessage OnRetry="WrapHandled(RefreshData)" />
+                }
+                else
+                {
+                    <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.Group : BitIconName.SearchIssue)"
+                                   Title="@(string.IsNullOrWhiteSpace(searchText) ? Localizer[nameof(AppStrings.NoRoleMessage)] : Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()])" />
+                }
             </EmptyTemplate>
         </BitVirtualize>
     </BitCard>
 
-    <BitCard Class="details-pane" NoShadow>
+    <BitCard Class="details-pane" ScrollableBody>
         @if (selectedRole is null)
         {
             <BitEmptyState IconName="@BitIconName.Group" Title="@Localizer[nameof(AppStrings.PickAUserGroup)]" Class="no-selection" />
@@ -88,23 +95,22 @@
         {
             var isBuiltIn = AppRoles.IsBuiltInRole(selectedRole.Name);
             var isAdminRole = IsAdminRole(selectedRole.Name);
-            <BitStack Gap="1rem" Class="details">
+            <div class="details">
                 <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="details-header">
                     <BitButton IconOnly
                                Class="back-button"
                                Variant="BitVariant.Text"
-                               IconName="@BitIconName.Back"
+                               IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.Forward : BitIconName.Back)"
                                OnClick="WrapHandled(() => SelectRole(null))"
                                Title="@Localizer[nameof(AppStrings.UserGroups)]"
                                AriaLabel="@Localizer[nameof(AppStrings.UserGroups)]" />
                     <BitPersona Size="BitPersonaSize.Size72"
                                 Class="details-persona"
-                                Classes="@(new() { PrimaryTextContainer = "app-latin-digits" })"
+                                Classes="@(new() { PrimaryTextContainer = "details-text app-latin-digits", SecondaryTextContainer = "details-text" })"
                                 CoinVariant="BitVariant.Outline"
                                 PrimaryText="@selectedRole.Name"
                                 SecondaryText="@(isBuiltIn ? Localizer[nameof(AppStrings.BuiltInUserGroupHint)] : null)" />
-                    <BitSpacer />
-                    <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center">
+                    <BitStack Horizontal FitWidth AutoHeight Wrap Gap="0.5rem" VerticalAlign="BitAlignment.Center" Class="details-actions">
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
                                    IconName="@BitIconName.Refresh"
@@ -135,24 +141,25 @@
                     <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.MembersUserGroupHint)]</BitText>
                 }
 
-                <BitPivot @key="selectedRole.Id" Classes="@(new() { Root = "details-tabs", Body = "details-tabs-body" })">
+                <BitPivot @key="selectedRole.Id" OverflowBehavior="BitPivotOverflowBehavior.Scroll" Classes="@(new() { Root = "details-tabs", Body = "details-tabs-body" })">
                     @if (canManageRoles)
                     {
                         <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Members)]" Key="members">
                             <div class="tab-list">
-                                <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                     <BitSearchBox @bind-Value="membersSearchText"
                                                   Immediate DebounceTime="300"
                                                   OnChange="WrapHandled(async (string? _) => await membersList!.RefreshFromStartAsync())"
                                                   Placeholder="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]"
                                                   AriaLabel="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]"
-                                                  Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
+                                                  Styles="@(new() { Root = "flex:1 1 14rem;min-width:0" })" />
                                     <BitButton Variant="BitVariant.Outline"
                                                IconName="@BitIconName.AddFriend"
                                                OnClick="WrapHandled(() => { isAddMembersDialogOpen = true; })">
                                         @Localizer[nameof(AppStrings.AddMembers)]
                                     </BitButton>
                                     <BitButton IconOnly
+                                               Class="remove-all"
                                                Variant="BitVariant.Text"
                                                Color="BitColor.Error"
                                                IconName="@BitIconName.RemoveFrom"
@@ -185,7 +192,7 @@
                                                     SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                                                     ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                                                     Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
-                                                    Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits", SecondaryTextContainer = "role-text app-latin-digits" })" />
+                                                    Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
                                         <BitSpacer />
                                         <BitButton AutoLoading IconOnly
                                                    Variant="BitVariant.Text"
@@ -195,14 +202,21 @@
                                                    AriaLabel="@removeLabel" />
                                     </ItemTemplate>
                                     <PlaceholderTemplate>
-                                        <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
+                                        <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="row-placeholder">
                                             <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
                                             <BitShimmer Height="0.75rem" Width="60%" />
                                         </BitStack>
                                     </PlaceholderTemplate>
                                     <EmptyTemplate>
-                                        <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(membersSearchText) ? BitIconName.People : BitIconName.SearchIssue)"
-                                                       Title="@(string.IsNullOrWhiteSpace(membersSearchText) ? Localizer[nameof(AppStrings.NoOneIsInThisUserGroup)] : Localizer[nameof(AppStrings.NothingMatchesSearch), membersSearchText.Trim()])" />
+                                        @if (membersLoadFailed)
+                                        {
+                                            <LoadFailedMessage OnRetry="WrapHandled(() => membersList!.RefreshDataAsync())" />
+                                        }
+                                        else
+                                        {
+                                            <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(membersSearchText) ? BitIconName.People : BitIconName.SearchIssue)"
+                                                           Title="@(string.IsNullOrWhiteSpace(membersSearchText) ? Localizer[nameof(AppStrings.NoOneIsInThisUserGroup)] : Localizer[nameof(AppStrings.NothingMatchesSearch), membersSearchText.Trim()])" />
+                                        }
                                     </EmptyTemplate>
                                 </BitVirtualize>
                             </div>
@@ -226,7 +240,7 @@
                     }
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Notify)]" Key="notify">
                         <BitStack Class="tab-content">
-                            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.NotifyUserGroupHint)]</BitText>
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.NotifyUserGroupHint)]</BitText>
                             <BitTextField @bind-Value="@notificationMessage"
                                           FullWidth
                                           Multiline Rows="3"
@@ -247,7 +261,7 @@
                         </BitStack>
                     </BitPivotItem>
                 </BitPivot>
-            </BitStack>
+            </div>
         }
     </BitCard>
 </section>
@@ -287,6 +301,7 @@
            Title="@Localizer[nameof(AppStrings.AddMembers)]"
            Subtitle="@selectedRole?.Name"
            Width="min(100%, 32rem)"
+           MinWidth="min(100%, 32rem)"
            Height="min(100%, 36rem)">
     <div class="dialog-body dialog-list">
         @if (selectedRole is not null)
@@ -315,13 +330,14 @@
                                 PrimaryText="@user.DisplayName"
                                 SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                                 ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
-                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits", SecondaryTextContainer = "role-text app-latin-digits" })" />
+                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
                     <BitSpacer />
                     <BitButton AutoLoading
                                Size="BitSize.Small"
                                Variant="@(isAdded ? BitVariant.Text : BitVariant.Outline)"
                                IconName="@(isAdded ? BitIconName.CheckMark : BitIconName.Add)"
                                Disabled="isAdded"
+                               Style="--bit-Button-min-width:0"
                                OnClick="WrapHandled(() => AddMember(user, row.Index))"
                                Title="@addLabel"
                                AriaLabel="@addLabel">
@@ -329,14 +345,21 @@
                     </BitButton>
                 </IndexedItemTemplate>
                 <PlaceholderTemplate>
-                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Class="row-placeholder">
+                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="row-placeholder">
                         <BitShimmer Circle Height="2.5rem" Width="2.5rem" />
                         <BitShimmer Height="0.75rem" Width="60%" />
                     </BitStack>
                 </PlaceholderTemplate>
                 <EmptyTemplate>
-                    <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(nonMembersSearchText) ? BitIconName.People : BitIconName.SearchIssue)"
-                                   Title="@(string.IsNullOrWhiteSpace(nonMembersSearchText) ? Localizer[nameof(AppStrings.EveryoneIsInThisUserGroup)] : Localizer[nameof(AppStrings.NothingMatchesSearch), nonMembersSearchText.Trim()])" />
+                    @if (nonMembersLoadFailed)
+                    {
+                        <LoadFailedMessage OnRetry="WrapHandled(() => nonMembersList!.RefreshDataAsync())" />
+                    }
+                    else
+                    {
+                        <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(nonMembersSearchText) ? BitIconName.People : BitIconName.SearchIssue)"
+                                       Title="@(string.IsNullOrWhiteSpace(nonMembersSearchText) ? Localizer[nameof(AppStrings.EveryoneIsInThisUserGroup)] : Localizer[nameof(AppStrings.NothingMatchesSearch), nonMembersSearchText.Trim()])" />
+                    }
                 </EmptyTemplate>
             </BitVirtualize>
         }
@@ -345,12 +368,16 @@
 
 <BitDialog OnOk="WrapHandled(DeleteRole)"
            @bind-IsOpen="isDeleteDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Delete)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.DeleteRole)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedRole?.Name ?? "")"
-           Classes="@(new() { Message = "app-latin-digits" })" />
+           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RemoveAllUsersFromRole)"
            @bind-IsOpen="isRemoveRoleFromAllUsersDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Remove)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]"
            Message="@Localizer.GetString(nameof(AppStrings.RemoveRoleFromAllUsersConfrimMessage), selectedRole?.Name ?? "")"
-           Classes="@(new() { Message = "app-latin-digits" })" />
+           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />

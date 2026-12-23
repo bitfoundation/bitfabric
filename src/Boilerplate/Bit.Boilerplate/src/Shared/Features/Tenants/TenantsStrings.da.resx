@@ -170,7 +170,7 @@
     <value>Indtast tenanttitel</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Indtast tenantens brugerdefinerede domæne (f.eks. myapp.com)</value>
+    <value>f.eks. myapp.com</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} skal være et gyldigt domænenavn uden skema eller sti (f.eks. myapp.com).</value>

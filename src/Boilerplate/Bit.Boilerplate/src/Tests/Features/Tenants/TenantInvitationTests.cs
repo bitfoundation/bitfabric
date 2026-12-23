@@ -125,7 +125,7 @@ public partial class TenantInvitationTests : AppPageTest
         await invitedPage.GoToInApp(PageUrls.ManageMyTenants);
         await invitedPage.WaitForBlazorInteractive();
         await invitedPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeclineInvitation }).ClickAsync();
-        await invitedPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogOkText }).ClickAsync();
+        await invitedPage.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.DeclineInvitation }).ClickAsync();
 
         await ElevateIfAsked(invitedPage, server, invitedEmail);
 
@@ -323,7 +323,7 @@ public partial class TenantInvitationTests : AppPageTest
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.LeaveTenant }).ClickAsync();
 
         // Confirmed before anything is sent.
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogOkText }).ClickAsync();
+        await page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.LeaveTenant }).ClickAsync();
 
         await ElevateIfAsked(page, server, email);
 

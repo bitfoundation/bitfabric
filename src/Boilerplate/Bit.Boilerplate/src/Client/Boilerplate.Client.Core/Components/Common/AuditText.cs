@@ -245,8 +245,8 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         return CultureInfoManager.GetCurrentCultureUrl($"{PageUrls.ActivityLog}?{query}");
     }
 
-    /// <summary>Whether a field holds an address, a device or a number Persian shows in Latin digits, like the app's other technical text.</summary>
-    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "Color";
+    /// <summary>Whether a field holds a name, an address, a device or a number Persian shows in Latin digits, like the app's other technical text.</summary>
+    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "Color" or "Name" or "PrimaryImageAltText";
 
     public const string ItemTypeQueryKey = "itemType";
     public const string ItemIdQueryKey = "itemId";
@@ -365,7 +365,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     };
 
     /// <summary>From a value to the next, in the direction the reader reads.</summary>
-    private static string Arrow => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "←" : "→";
+    public static string Arrow => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "←" : "→";
 
     public DateTimeOffset Local(DateTimeOffset at) => timeZone.ToLocalTime(at);
 
@@ -381,12 +381,12 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         if (day == today.AddDays(-1))
             return localizer[nameof(AppStrings.AuditYesterday)];
 
-        return Local(at).ToString(brief ? "ddd d MMM" : "dddd, d MMMM", CultureInfo.CurrentCulture);
+        return Local(at).ToString(brief ? "ddd d MMM" : "dddd d MMMM", CultureInfo.CurrentCulture);
     }
 
     public string Time(DateTimeOffset at) => Local(at).ToString("HH:mm", CultureInfo.CurrentCulture);
 
-    public string Exact(DateTimeOffset at) => Local(at).ToString("dddd, d MMMM yyyy, HH:mm", CultureInfo.CurrentCulture);
+    public string Exact(DateTimeOffset at) => $"{Local(at):D} {Time(at)}";
 
     public string ShortDate(DateTimeOffset at) => Local(at).ToString("d MMMM", CultureInfo.CurrentCulture);
 

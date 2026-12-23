@@ -89,7 +89,7 @@ public partial class SignInHost
             {
                 [nameof(SignInModal.ReturnUrl)] = "/",
                 [nameof(SignInModal.OnClose)] = (Action)(() => dialog?.Close())
-            }, new BitModalParameters { Draggable = true, DragElementSelector = ".header-stack" });
+            }, new BitModalParameters { AriaLabel = AppLocalizer[nameof(AppStrings.SignIn)], Draggable = true, DragElementSelector = ".header-stack" });
         }
     }
 

@@ -139,6 +139,9 @@ public partial class ProjectAlerts
         _ => null
     };
 
+    /// <summary>The separator between the parts of a line, which in Persian isn't a middle dot (See MonitoringWords.Dot).</summary>
+    private string Dot => MonitoringWords.Dot(Localizer);
+
     private static string ChannelIcon(ProjectAlertChannel channel) => channel switch
     {
         ProjectAlertChannel.Push => BitIconName.Ringer,

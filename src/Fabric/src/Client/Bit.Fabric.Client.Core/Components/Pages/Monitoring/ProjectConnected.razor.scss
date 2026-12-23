@@ -4,14 +4,13 @@
 @include tones;
 
 .panel {
-    display: flex;
-    flex-direction: column;
+    @include panel;
     gap: 1rem;
     padding: 1.25rem;
-    border-radius: $bit-shape-radius-surface;
-    border: 1px solid $bit-color-border-secondary;
-    background-color: $bit-color-background-primary;
-    box-shadow: $bit-box-shadow-card;
+
+    @include lt-sm {
+        padding: 1rem;
+    }
 }
 
 .connected-head {
@@ -48,7 +47,8 @@
     li {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
-        align-items: center;
+        align-items: start;
+        align-content: start;
         column-gap: 0.5rem;
         padding: 0.625rem 0.75rem;
         border-radius: $bit-shape-radius-md;

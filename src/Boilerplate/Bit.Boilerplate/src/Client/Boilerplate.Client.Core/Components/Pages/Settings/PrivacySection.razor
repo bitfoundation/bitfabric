@@ -1,14 +1,14 @@
 @inherits AppComponentBase
 
 <section>
-    <BitStack Padding="1px" Gap="1rem">
+    <BitStack Gap="1rem">
 
         @* Withdrawing has to be as easy as agreeing (Art. 7(3)), which a banner shown once cannot be. *@
         @if (ConsentService.AskableCategories.Length > 0)
         {
             <BitText Typography="BitTypography.H6" Element="h3">@Localizer[nameof(AppStrings.PrivacyChoicesTitle)]</BitText>
 
-            <BitStack Gap="0.5rem">
+            <BitStack Gap="1.25rem">
                 @foreach (var category in ConsentService.AskableCategories)
                 {
                     var isGranted = consents.GetValueOrDefault(category);
@@ -29,7 +29,7 @@
 
         <BitText Typography="BitTypography.H6" Element="h3">@Localizer[nameof(AppStrings.ExportPersonalDataTitle)]</BitText>
 
-        <BitText Typography="BitTypography.Body1">
+        <BitText Typography="BitTypography.Body2">
             @Localizer[nameof(AppStrings.ExportPersonalDataMessage)]
         </BitText>
 

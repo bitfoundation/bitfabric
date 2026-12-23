@@ -91,10 +91,10 @@ public static class AppShellPage
     public static ILocator PageHeading(IPage page) => page.Locator(".page-title").GetByRole(AriaRole.Heading, new() { Level = 1 });
 
     /// <summary>
-    /// The button that opens the account menu. Its name is the signed in user's display name, or
+    /// The button that opens the account menu. Its name is the signed in user's display name, with their team's after it, or
     /// <see cref="AppStrings.AccountMenuTitle"/> for a visitor.
     /// </summary>
-    public static ILocator AccountMenuButton(IPage page, string name) => TopBar(page).GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
+    public static ILocator AccountMenuButton(IPage page, string name) => TopBar(page).GetByRole(AriaRole.Button, new() { NameRegex = new($"^{Regex.Escape(name)}(, .+)?$") });
 
     public static ILocator AccountMenu(IPage page) => page.Locator(".app-menu-callout");
 
@@ -127,7 +127,7 @@ public static class AppShellPage
     {
         await Assertions.Expect(AccountMenuButton(page, AppStrings.AccountMenuTitle)).ToBeVisibleAsync();
 
-        await Assertions.Expect(TopBarLink(page, AppStrings.Home)).ToBeVisibleAsync();
+        await Assertions.Expect(TopBarLink(page, $"bit Fabric, {AppStrings.Home}")).ToBeVisibleAsync();
         await Assertions.Expect(Section(page, AppStrings.AppMenuProduct)).ToBeVisibleAsync();
         await Assertions.Expect(SectionLink(page, AppStrings.Pricing)).ToBeVisibleAsync();
         await Assertions.Expect(Section(page, "Workbench")).ToBeVisibleAsync();

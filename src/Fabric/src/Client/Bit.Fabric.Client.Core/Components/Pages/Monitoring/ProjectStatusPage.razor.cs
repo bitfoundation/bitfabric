@@ -37,6 +37,9 @@ public partial class ProjectStatusPage
     private bool notifiesFollowers = true;
     private string? editingLanguage;
 
+    /// <summary>A toggle in a row of fields: its label where theirs are, its switch in the middle of their height.</summary>
+    private static readonly BitToggleClassStyles fieldToggle = new() { Root = "field-toggle", Label = "field-toggle-label", Container = "field-toggle-row" };
+
     private static readonly (string Name, string DisplayName)[] cultures = [.. CultureInfoManager.SupportedCultures.Select(supported => (supported.Culture.Name, supported.DisplayName))];
 
     protected override async Task OnInitAsync()

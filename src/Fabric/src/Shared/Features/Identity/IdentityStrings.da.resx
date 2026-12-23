@@ -951,13 +951,16 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Eksterne applikationer, som dine brugere har godkendt via OAuth.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Ingen applikation er blevet godkendt endnu.</value>
+    <value>Ingen applikation er blevet godkendt endnu</value>
   </data>
   <data name="OAuthClientsEmptyMessage" xml:space="preserve">
     <value>Applikationer vises her, så snart nogen godkender en; intet skal registreres på forhånd.</value>
   </data>
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>aktive tilladelser</value>
+  </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>aktiv tilladelse</value>
   </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Sender brugere tilbage til:</value>
@@ -1056,22 +1059,22 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Færdig</value>
   </data>
   <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Alle er allerede i denne brugergruppe.</value>
+    <value>Alle er allerede i denne brugergruppe</value>
   </data>
   <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>Der er endnu ingen i denne brugergruppe.</value>
+    <value>Der er endnu ingen i denne brugergruppe</value>
   </data>
   <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Intet matcher "{0}".</value>
+    <value>Intet matcher "{0}"</value>
   </data>
   <data name="Notify" xml:space="preserve">
     <value>Send notifikation</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>Vælg en brugergruppe for at se dens medlemmer, funktioner og kvote.</value>
+    <value>Vælg en brugergruppe for at se dens medlemmer, funktioner og kvote</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>Vælg en bruger for at se profilen, sessionerne, funktionerne og kvoten.</value>
+    <value>Vælg en bruger for at se profilen, sessionerne, funktionerne og kvoten</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>Omdøb</value>
@@ -1150,9 +1153,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
   <data name="AuditFilterEverything" xml:space="preserve">
     <value>Alt</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>Din aktivitet kunne ikke indlæses.</value>
   </data>
   <data name="AuditMineEmpty" xml:space="preserve">
     <value>Intet her endnu</value>

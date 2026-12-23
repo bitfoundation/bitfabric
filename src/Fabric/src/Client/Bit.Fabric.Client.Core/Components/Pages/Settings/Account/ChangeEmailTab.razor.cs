@@ -10,6 +10,8 @@ public partial class ChangeEmailTab
     [Parameter, SupplyParameterFromQuery(Name = "emailToken")]
     public string? EmailTokenQueryString { get; set; }
 
+    [CascadingParameter] public BitDir? CurrentDir { get; set; }
+
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
 
