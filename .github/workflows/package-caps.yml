@@ -55,10 +55,11 @@ jobs:
         # A version cd-release.yml just pushed takes NuGet a while to index; a pull request takes the newest one. Only bit CLI
         # has to be on NuGet: bit new falls back to bit Boilerplate's GitHub release, which the merge below reads.
         for ($attempt = 1; $attempt -le 60; $attempt++) {
-          $cli = @((Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/bit.cli/index.json).versions)
           $version = if ($env:VERSION) { $env:VERSION } else { @((Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/bit.boilerplate/index.json).versions)[-1] }
 
-          if ($cli -contains $version) {
+          # Installed as the restore jobs do: NuGet lists a version in its other indexes minutes before this finds it.
+          dotnet tool install Bit.Cli --version $version --tool-path (Join-Path $env:RUNNER_TEMP 'bit-cli') --no-http-cache
+          if ($LASTEXITCODE -eq 0) {
             "version=$version" >> $env:GITHUB_OUTPUT
             Write-Host "bit CLI $version is on NuGet."
             exit 0
