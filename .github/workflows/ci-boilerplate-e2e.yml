@@ -274,7 +274,7 @@ jobs:
       uses: ./.github/actions/setup-bit-cli
 
     - name: Create project with bit new
-      run: bit new TestSqlServer --framework net11.0 --database SqlServer --module Admin --signalR --aspire false --api Standalone --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
+      run: bit new TestSqlServer --framework net11.0 --database SqlServer --module Admin --signalR --offlineDb --aspire false --api Standalone --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
 
     - name: Create appsettings.json for Client.Web
       run: |
