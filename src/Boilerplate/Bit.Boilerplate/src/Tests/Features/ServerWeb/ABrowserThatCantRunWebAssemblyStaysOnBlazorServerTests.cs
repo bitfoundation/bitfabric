@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Collections.Concurrent;
 using Boilerplate.Client.Core.Components;
 
@@ -44,8 +45,10 @@ public class ABrowserThatCantRunWebAssemblyStaysOnBlazorServerTests : AppPageTes
             Assert.Contains(visit, circuits, $"Visit {visit} runs on a circuit.");
             await Page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
 
+            //#if (offlineDb != true)
             // The mark of a slow device keeps it on Blazor Server too, and the machine running the test can be that slow.
             await Page.EvaluateAsync($"() => localStorage.removeItem('{AppClientCoordinator.StayOnBlazorServerKey}')");
+            //#endif
         }
     }
 }
