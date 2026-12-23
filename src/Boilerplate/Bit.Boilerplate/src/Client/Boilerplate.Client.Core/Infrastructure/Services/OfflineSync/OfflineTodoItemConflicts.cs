@@ -23,7 +23,7 @@ public static class OfflineTodoItemConflicts
 
         if (merge.Conflicts.Contains("/title"))
         {
-            // Two different titles: OfflineTodoPage asks the user which one to keep.
+            // Two different titles: OfflineTodoList asks the user which one to keep.
             // To keep the later one without asking, replace this return with:
             // if (mineIsLater) merge.Merged.Title = mine.Title;
             return BsyncConflictResolution<OfflineTodoItemDto>.Defer();
