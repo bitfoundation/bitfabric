@@ -652,4 +652,30 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>سری {0} از {1}</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="ImageViewerRoleDescription" xml:space="preserve">
+    <value>نمایشگر عکس</value>
+  </data>
+  <data name="ImageViewerInstructions" xml:space="preserve">
+    <value>کلیدهای + و - بزرگ و کوچک می‌کنند، کلیدهای جهت عکس بزرگ‌شده را جابه‌جا می‌کنند و 0 دوباره آن را اندازه می‌کند.</value>
+  </data>
+  <data name="ImageViewerToolbarAriaLabel" xml:space="preserve">
+    <value>بزرگ‌نمایی</value>
+  </data>
+  <data name="ImageViewerZoomIn" xml:space="preserve">
+    <value>بزرگ‌تر</value>
+  </data>
+  <data name="ImageViewerZoomOut" xml:space="preserve">
+    <value>کوچک‌تر</value>
+  </data>
+  <data name="ImageViewerReset" xml:space="preserve">
+    <value>اندازه‌ی صفحه</value>
+  </data>
+  <data name="ImageViewerEnterFullScreen" xml:space="preserve">
+    <value>تمام‌صفحه</value>
+  </data>
+  <data name="ImageViewerExitFullScreen" xml:space="preserve">
+    <value>خروج از تمام‌صفحه</value>
+  </data>
+  <!--#endif-->
 </root>

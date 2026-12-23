@@ -148,4 +148,54 @@
   <data name="SortDescending" xml:space="preserve">
     <value>Absteigend sortieren</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="OfflineTodoSynced" xml:space="preserve">
+    <value>Mit Ihren anderen Geräten synchronisiert.</value>
+  </data>
+  <data name="OfflineTodoSyncing" xml:space="preserve">
+    <value>Wird synchronisiert…</value>
+  </data>
+  <data name="OfflineTodoOffline" xml:space="preserve">
+    <value>Sie sind offline. Ihre Änderungen bleiben auf diesem Gerät und werden gesendet, sobald Sie wieder online sind.</value>
+  </data>
+  <data name="OfflineTodoSyncFailed" xml:space="preserve">
+    <value>Synchronisierung nicht möglich. Ihre Änderungen bleiben auf diesem Gerät.</value>
+  </data>
+  <data name="OfflineTodoNeedsDecision" xml:space="preserve">
+    <value>Einige Änderungen warten auf Ihre Entscheidung.</value>
+  </data>
+  <data name="OfflineTodoRenamedTwice" xml:space="preserve">
+    <value>Auf zwei Geräten umbenannt</value>
+  </data>
+  <data name="OfflineTodoChooseTitle" xml:space="preserve">
+    <value>Titel auswählen</value>
+  </data>
+  <data name="OfflineTodoWhichTitle" xml:space="preserve">
+    <value>Welchen Titel möchten Sie behalten?</value>
+  </data>
+  <data name="OfflineTodoOnThisDevice" xml:space="preserve">
+    <value>Auf diesem Gerät, {0}</value>
+  </data>
+  <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
+    <value>Auf einem anderen Gerät, {0}</value>
+  </data>
+  <data name="OfflineTodoConflictHint" xml:space="preserve">
+    <value>Sie möchten diese Frage nicht in Ihrer App? Bitten Sie Ihren KI-Agenten um eine andere Regel, zum Beispiel immer den neuesten Titel zu behalten.</value>
+  </data>
+  <data name="OfflineTodoRejected" xml:space="preserve">
+    <value>Der Server hat diese Änderung nicht angenommen.</value>
+  </data>
+  <data name="OfflineTodoAddPhotos" xml:space="preserve">
+    <value>Fotos hinzufügen</value>
+  </data>
+  <data name="OfflineTodoPhotoNotDownloaded" xml:space="preserve">
+    <value>Dieses Foto wird heruntergeladen, sobald Sie online sind.</value>
+  </data>
+  <data name="OfflineTodoMaxPhotos" xml:space="preserve">
+    <value>Eine Aufgabe kann bis zu {0} Fotos haben.</value>
+  </data>
+  <data name="OfflineTodoPhotoCouldNotBeOpened" xml:space="preserve">
+    <value>{0} kann nicht als Foto geöffnet werden.</value>
+  </data>
+  <!--#endif-->
 </root>

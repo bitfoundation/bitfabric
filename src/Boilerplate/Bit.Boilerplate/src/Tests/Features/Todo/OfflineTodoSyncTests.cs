@@ -1,48 +1,68 @@
+using Bit.Bsync;
+using Boilerplate.Shared.Features.Todo;
+
 namespace Boilerplate.Tests.Features.Todo;
 
+/// <summary>
+/// The offline to-do page in Blazor WebAssembly mode, the only one of the web app's modes that works without internet.
+/// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public partial class OfflineTodoSyncTests : AppPageTest
 {
-    /// <summary>
-    /// Verifies the offline-first sync flow of <c>OfflineTodoPage</c> while running the app in Blazor WebAssembly mode:
-    /// <list type="number">
-    /// <item>Sign in and open the offline todo page.</item>
-    /// <item>Take the browser offline and add a todo item whose title is a random Guid. It is stored only in the client-side offline database.</item>
-    /// <item>Bring the browser back online and add another todo item whose title is a second random Guid. Being online again, the client pushes every pending change to the server.</item>
-    /// <item>Resolve the server's <see cref="AppDbContext"/> and assert both random Guids were synced into the database.</item>
-    /// </list>
-    /// The whole scenario only makes sense in Blazor WebAssembly mode, because in Blazor Server mode going offline tears down the client's circuit, so the offline changes could not be made in the first place.
-    /// </summary>
     [TestMethod]
-    public async Task OfflineTodoSync()
+    public async Task WhatIsAddedAndChangedOffline_Should_ReachTheServer()
     {
-        var firstTodoTitle = Guid.NewGuid().ToString();
-        var secondTodoTitle = Guid.NewGuid().ToString();
+        var onlineTitle = $"Online {Guid.NewGuid()}";
+        var offlineTitle = $"Offline {Guid.NewGuid()}";
 
         await using var server = new AppTestServer(Context);
-        var serverAddress = server.WebAppAddress;
 
         await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly))
             .Start(TestContext.CancellationToken);
 
         // The seeded global admin, since a new user of a multi-tenant app belongs to no tenant and has no to-do feature.
         await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
-        await GoToOfflineTodoPage(serverAddress);
+        await GoToOfflineTodoPage(server.WebAppAddress);
 
-        // Take the browser offline, then add a todo item; it lives only in the client-side offline database.
+        // The first photo downloads the image editor, which only a published app has on the device beforehand.
+        await AddTodoItem(onlineTitle);
+        await AddPhoto(onlineTitle, TestImageFactory.Red);
+        await WaitForTodoItemOnServer(server, onlineTitle, photosCount: 1);
+
         await Context.SetOfflineAsync(offline: true);
-        await AddTodoItem(firstTodoTitle);
+        await AddTodoItem(offlineTitle);
+        await AddPhoto(offlineTitle, TestImageFactory.Green);
+        await Expect(Page.GetByText(AppStrings.OfflineTodoOffline)).ToBeVisibleAsync();
+        Assert.IsNull(await FindTodoItemOnServer(server, offlineTitle));
 
-        // Back online: reloading reconnects the app, then adding another item pushes every pending change to the server.
+        // Loading the page again reads the item and its photo back from the device.
         await Context.SetOfflineAsync(offline: false);
         await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Expect(Page.GetByPlaceholder(AppStrings.TodoAddPlaceholder)).ToBeVisibleAsync();
-        await AddTodoItem(secondTodoTitle);
+        await Expect(TodoItem(offlineTitle).Locator(".todo-photos img")).ToBeVisibleAsync();
+        await WaitForTodoItemOnServer(server, offlineTitle, photosCount: 1);
 
-        var syncedTitles = await GetTodoItemTitlesFromServerDatabase(server, [firstTodoTitle, secondTodoTitle]);
+        // Renamed here while offline and on another device meanwhile: the page asks which title to keep.
+        var titleHere = $"Here {Guid.NewGuid()}";
+        var titleThere = $"There {Guid.NewGuid()}";
 
-        Assert.Contains(firstTodoTitle, syncedTitles, "The todo item added while offline was not synced to the server database.");
-        Assert.Contains(secondTodoTitle, syncedTitles, "The todo item added while online was not synced to the server database.");
+        await Context.SetOfflineAsync(offline: true);
+        await TodoItem(offlineTitle).GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit }).ClickAsync();
+        var saveButton = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true });
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = AppStrings.Title }).FillEnsuringStable(titleHere, until: () => saveButton.IsEnabledAsync());
+        await saveButton.ClickAsync();
+        await Expect(TodoItem(titleHere)).ToBeVisibleAsync();
+
+        await RenameElsewhere(server, offlineTitle, titleThere);
+        await Context.SetOfflineAsync(offline: false);
+
+        await TodoItem(titleHere).GetByRole(AriaRole.Button, new() { Name = AppStrings.OfflineTodoChooseTitle }).ClickAsync();
+        await Expect(Page.GetByText(AppStrings.OfflineTodoConflictHint)).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Radio, new() { Name = titleThere })).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Dialog).GetByText(titleHere).ClickAsync();
+        await saveButton.ClickAsync();
+
+        await WaitForTodoItemOnServer(server, titleHere, photosCount: 1);
+        await Expect(Page.GetByText(AppStrings.OfflineTodoSynced)).ToBeVisibleAsync();
     }
 
     private async Task GoToOfflineTodoPage(Uri serverAddress)
@@ -74,24 +94,57 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Expect(Page.GetByText(title)).ToBeVisibleAsync();
     }
 
-    private async Task<List<string?>> GetTodoItemTitlesFromServerDatabase(AppTestServer server, string[] titles)
+    private async Task AddPhoto(string title, Bit.Bmage.BmageRgba32 color)
+    {
+        var fileChooser = await Page.RunAndWaitForFileChooserAsync(() => TodoItem(title).GetByRole(AriaRole.Button, new() { Name = AppStrings.OfflineTodoAddPhotos }).ClickAsync());
+
+        await fileChooser.SetFilesAsync(new FilePayload { Name = "photo.png", MimeType = "image/png", Buffer = TestImageFactory.Solid(color, 320, 240) });
+
+        await Expect(TodoItem(title).Locator(".todo-photos img")).ToBeVisibleAsync();
+    }
+
+    private ILocator TodoItem(string title) => Page.Locator(".todo-item", new() { HasText = title });
+
+    /// <summary>To the page, a change the server publishes is one of another device.</summary>
+    private async Task RenameElsewhere(AppTestServer server, string title, string newTitle)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        var item = await dbContext.TodoItems.IgnoreQueryFilters().Include(item => item.Photos).SingleAsync(item => item.Title == title, TestContext.CancellationToken);
+        item.Title = newTitle;
+        await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+
+        await ((IBsyncPublisher<OfflineTodoItemDto>)scope.ServiceProvider.GetRequiredService<IBsyncAuthority<OfflineTodoItemDto>>()).UpsertAsync(item.UserId.ToString(), new()
+        {
+            Id = item.Id,
+            Title = item.Title,
+            IsDone = item.IsDone,
+            Photos = [.. item.Photos.Select(photo => new BsyncBlobReference(photo.Id, photo.Sha256, photo.Size, photo.ContentType, photo.FileName))]
+        }, cancellationToken: TestContext.CancellationToken);
+    }
+
+    private async Task WaitForTodoItemOnServer(AppTestServer server, string title, int photosCount)
     {
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
 
-        while (true)
+        while (await FindTodoItemOnServer(server, title) != photosCount)
         {
-            await using var scope = server.ApiApp.Services.CreateAsyncScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            if (DateTimeOffset.UtcNow >= deadline)
+                Assert.Fail($"'{title}' didn't reach the server with its {photosCount} photo(s).");
 
-            var syncedTitles = await dbContext.TodoItems.AsNoTracking()
-                .Where(todoItem => titles.Contains(todoItem.Title))
-                .Select(todoItem => todoItem.Title)
-                .ToListAsync(TestContext.CancellationToken);
-
-            if (syncedTitles.Count >= titles.Length || DateTimeOffset.UtcNow >= deadline)
-                return syncedTitles;
-
-            await Task.Delay(TimeSpan.FromSeconds(1), TestContext.CancellationToken);
+            await Task.Delay(TimeSpan.FromMilliseconds(500), TestContext.CancellationToken);
         }
+    }
+
+    /// <returns>How many photos the item has on the server, null when it isn't there.</returns>
+    private async Task<int?> FindTodoItemOnServer(AppTestServer server, string title)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        return await scope.ServiceProvider.GetRequiredService<AppDbContext>().TodoItems.IgnoreQueryFilters()
+            .Where(item => item.Title == title)
+            .Select(item => (int?)item.Photos.Count)
+            .FirstOrDefaultAsync(TestContext.CancellationToken);
     }
 }

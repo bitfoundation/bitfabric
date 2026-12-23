@@ -11,9 +11,7 @@
         <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
         <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
         <StaticWebAssetPublishCompressAllAssets>true</StaticWebAssetPublishCompressAllAssets>
-<!--/+:msbuild-conditional:noEmit -->
-        <WasmStripILAfterAOT Condition=" '$(offlineDb)' == 'false'">true</WasmStripILAfterAOT>
-<!--/-:msbuild-conditional:noEmit -->
+        <WasmStripILAfterAOT>true</WasmStripILAfterAOT>
 
         <!-- Compiled ahead of time when given the profile bit aot-profile collects, as the CD's commented step does: the
              methods the app ran are compiled and the rest stay on the interpreter. That step passes WasmAotProfilePath to every
@@ -34,9 +32,7 @@
         <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
         <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
         <PackageReference Include="Bit.Bswup" />
-<!--/+:msbuild-conditional:noEmit -->
-        <PackageReference Condition=" '$(offlineDb)' != 'true' " Include="Bit.Minifier" PrivateAssets="all" />
-<!--/-:msbuild-conditional:noEmit -->
+        <PackageReference Include="Bit.Minifier" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>
@@ -49,18 +45,22 @@
         <Using Include="Boilerplate.Client.Core.Infrastructure.Services.Contracts" />
     </ItemGroup>
 
-<!--/+:msbuild-conditional:noEmit -->
-    <ItemGroup Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == '' ">
-        <BlazorWebAssemblyLazyLoad Include="System.Private.Xml.wasm" />
-    </ItemGroup>
-<!--/-:msbuild-conditional:noEmit -->
-
     <!-- Lazy loading can cause trouble in AOT builds, and next to the size of an AOT app it saves little. -->
     <ItemGroup Condition=" '$(RunAOTCompilation)' != 'true' AND '$(PublishAot)' != 'true' ">
         <BlazorWebAssemblyLazyLoad Include="Bit.Bmage.wasm" />
         <BlazorWebAssemblyLazyLoad Include="Bit.Bmage.Blazor.wasm" />
         <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.wasm" />
         <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.Belemetry.wasm" />
+        <!--#if (offlineDb == true)-->
+        <!-- What keeps the data on the device, downloaded the first time a page needs it (See OfflineDb.assemblies). -->
+        <BlazorWebAssemblyLazyLoad Include="Bit.Bsync.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.Bsync.Blazor.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.Bsync.Attachments.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.Bsync.Attachments.Browser.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.Bsync.Storage.BlazeDb.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.Bsync.Storage.IndexedDb.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.BlazeDb.wasm" />
+        <!--#endif-->
         <!--#if (signalR == true)-->
         <!-- The AI chat, downloaded the first time its panel is reached for (See AppAiChatPanel.lazyAssemblies). -->
         <BlazorWebAssemblyLazyLoad Include="Bit.BlazorUI.AI.wasm" />

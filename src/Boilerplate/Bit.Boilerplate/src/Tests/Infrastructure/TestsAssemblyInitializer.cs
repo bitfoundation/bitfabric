@@ -9,6 +9,7 @@ using Aspire.Hosting.ApplicationModel;
 //#if (database  == 'Sqlite')
 using Microsoft.Data.Sqlite;
 //#endif
+using Microsoft.AspNetCore.Builder;
 
 namespace Boilerplate.Tests.Infrastructure;
 
@@ -62,8 +63,6 @@ public partial class TestsAssemblyInitializer
         await using var testServer = new AppTestServer { WaitsForSharedStart = false };
 
         await testServer.Build().Start(CancellationToken.None);
-
-        await InitializeDatabase(testServer);
 
         ConnectionStrings = testServer.ApiApp.Configuration.GetSection("ConnectionStrings").GetChildren()
             .Where(connectionString => connectionString.Key is not "smtp" && connectionString.Value is not null)
@@ -138,11 +137,11 @@ public partial class TestsAssemblyInitializer
     // only as long as at least one connection to it stays open.
     private static SqliteConnection connection = null!;
     //#endif
-    private static async Task InitializeDatabase(AppTestServer testServer)
+    internal static async Task InitializeDatabase(WebApplication apiApp)
     {
-        if (testServer.ApiApp.Environment.IsDevelopment())
+        if (apiApp.Environment.IsDevelopment())
         {
-            await using var scope = testServer.ApiApp.Services.CreateAsyncScope();
+            await using var scope = apiApp.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             //#if (database  == 'Sqlite')
             //#if (IsInsideProjectTemplate == true)

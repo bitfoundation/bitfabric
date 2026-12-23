@@ -5,6 +5,10 @@ section {
     align-items: center;
 }
 
+.dialog-body {
+    padding: 0 $bit-spacing-dialog $bit-spacing-dialog;
+}
+
 ::deep {
     .stack {
         max-width: 50rem;
@@ -46,6 +50,18 @@ section {
         + .todo-item {
             border-top: 1px solid $bit-color-border-tertiary;
         }
+    }
+
+    .todo-photos {
+        padding-inline-start: 2rem;
+    }
+
+    .todo-choose {
+        white-space: nowrap;
+    }
+
+    .todo-sync {
+        padding-inline: 1rem;
     }
 
     // A long title wraps: the box stays beside its first line, whose height is 1.25rem.

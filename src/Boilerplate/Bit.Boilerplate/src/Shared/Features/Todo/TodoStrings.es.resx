@@ -148,4 +148,54 @@
   <data name="SortDescending" xml:space="preserve">
     <value>Orden descendente</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="OfflineTodoSynced" xml:space="preserve">
+    <value>Sincronizado con tus otros dispositivos.</value>
+  </data>
+  <data name="OfflineTodoSyncing" xml:space="preserve">
+    <value>Sincronizando…</value>
+  </data>
+  <data name="OfflineTodoOffline" xml:space="preserve">
+    <value>No tienes conexión. Tus cambios se guardan en este dispositivo y se envían cuando vuelvas a tenerla.</value>
+  </data>
+  <data name="OfflineTodoSyncFailed" xml:space="preserve">
+    <value>No se pudo sincronizar. Tus cambios se guardan en este dispositivo.</value>
+  </data>
+  <data name="OfflineTodoNeedsDecision" xml:space="preserve">
+    <value>Algunos cambios necesitan tu decisión.</value>
+  </data>
+  <data name="OfflineTodoRenamedTwice" xml:space="preserve">
+    <value>Renombrada en dos dispositivos</value>
+  </data>
+  <data name="OfflineTodoChooseTitle" xml:space="preserve">
+    <value>Elegir el título</value>
+  </data>
+  <data name="OfflineTodoWhichTitle" xml:space="preserve">
+    <value>¿Qué título quieres conservar?</value>
+  </data>
+  <data name="OfflineTodoOnThisDevice" xml:space="preserve">
+    <value>En este dispositivo, {0}</value>
+  </data>
+  <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
+    <value>En otro dispositivo, {0}</value>
+  </data>
+  <data name="OfflineTodoConflictHint" xml:space="preserve">
+    <value>¿No quieres esta pregunta en tu propia app? Pide a tu agente de IA otra regla, como conservar siempre el título más reciente.</value>
+  </data>
+  <data name="OfflineTodoRejected" xml:space="preserve">
+    <value>El servidor no aceptó este cambio.</value>
+  </data>
+  <data name="OfflineTodoAddPhotos" xml:space="preserve">
+    <value>Agregar fotos</value>
+  </data>
+  <data name="OfflineTodoPhotoNotDownloaded" xml:space="preserve">
+    <value>Esta foto se descarga cuando tengas conexión.</value>
+  </data>
+  <data name="OfflineTodoMaxPhotos" xml:space="preserve">
+    <value>Una tarea puede tener hasta {0} fotos.</value>
+  </data>
+  <data name="OfflineTodoPhotoCouldNotBeOpened" xml:space="preserve">
+    <value>{0} no se puede abrir como foto.</value>
+  </data>
+  <!--#endif-->
 </root>

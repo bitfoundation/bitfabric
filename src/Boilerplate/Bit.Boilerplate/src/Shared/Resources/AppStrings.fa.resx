@@ -212,15 +212,6 @@
     <data name="OfflineTodoTitle" xml:space="preserve">
     <value>کارها (آفلاین)</value>
   </data>
-    <data name="SyncPushFailed" xml:space="preserve">
-    <value>ارسال تغییرات به سرور به خطا خورد</value>
-  </data>
-    <data name="SyncPullFailed" xml:space="preserve">
-    <value>دریافت تغییرات از سرور به خطا خورد</value>
-  </data>
-    <data name="SyncPushSuccess" xml:space="preserve">
-    <value>ارسال {0} تغییر به سرور</value>
-  </data>
     <!--#endif-->
     <data name="FullName" xml:space="preserve">
     <value>نام کامل</value>

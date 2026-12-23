@@ -148,4 +148,54 @@
   <data name="SortDescending" xml:space="preserve">
     <value>Sortera fallande</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="OfflineTodoSynced" xml:space="preserve">
+    <value>Synkroniserat med dina andra enheter.</value>
+  </data>
+  <data name="OfflineTodoSyncing" xml:space="preserve">
+    <value>Synkroniserar…</value>
+  </data>
+  <data name="OfflineTodoOffline" xml:space="preserve">
+    <value>Du är offline. Dina ändringar sparas på den här enheten och skickas när du är online igen.</value>
+  </data>
+  <data name="OfflineTodoSyncFailed" xml:space="preserve">
+    <value>Det gick inte att synkronisera. Dina ändringar finns kvar på den här enheten.</value>
+  </data>
+  <data name="OfflineTodoNeedsDecision" xml:space="preserve">
+    <value>Vissa ändringar väntar på ditt beslut.</value>
+  </data>
+  <data name="OfflineTodoRenamedTwice" xml:space="preserve">
+    <value>Namnet ändrades på två enheter</value>
+  </data>
+  <data name="OfflineTodoChooseTitle" xml:space="preserve">
+    <value>Välj titel</value>
+  </data>
+  <data name="OfflineTodoWhichTitle" xml:space="preserve">
+    <value>Vilken titel vill du behålla?</value>
+  </data>
+  <data name="OfflineTodoOnThisDevice" xml:space="preserve">
+    <value>På den här enheten, {0}</value>
+  </data>
+  <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
+    <value>På en annan enhet, {0}</value>
+  </data>
+  <data name="OfflineTodoConflictHint" xml:space="preserve">
+    <value>Vill du inte ha den här frågan i din egen app? Be din AI-agent om en annan regel, till exempel att alltid behålla den senaste titeln.</value>
+  </data>
+  <data name="OfflineTodoRejected" xml:space="preserve">
+    <value>Servern godtog inte den här ändringen.</value>
+  </data>
+  <data name="OfflineTodoAddPhotos" xml:space="preserve">
+    <value>Lägg till foton</value>
+  </data>
+  <data name="OfflineTodoPhotoNotDownloaded" xml:space="preserve">
+    <value>Fotot laddas ned när du är online.</value>
+  </data>
+  <data name="OfflineTodoMaxPhotos" xml:space="preserve">
+    <value>En uppgift kan ha upp till {0} foton.</value>
+  </data>
+  <data name="OfflineTodoPhotoCouldNotBeOpened" xml:space="preserve">
+    <value>{0} kan inte öppnas som ett foto.</value>
+  </data>
+  <!--#endif-->
 </root>

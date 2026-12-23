@@ -26,7 +26,8 @@ using Boilerplate.Server.Api.Features.Attachments;
 using Boilerplate.Server.Api.Features.AppSettings;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 //#if (offlineDb == true)
-using CommunityToolkit.Datasync.Server.EntityFrameworkCore;
+using Bit.Bsync;
+using Boilerplate.Server.Api.Features.OfflineSync;
 //#endif
 
 namespace Boilerplate.Server.Api.Infrastructure.Data;
@@ -52,6 +53,10 @@ public partial class AppDbContext
 
     //#if (sample == true || offlineDb == true)
     public DbSet<TodoItem> TodoItems { get; set; } = default!;
+    //#endif
+    //#if (offlineDb == true)
+    public DbSet<TodoItemPhoto> TodoItemPhotos { get; set; } = default!;
+    public DbSet<SyncedFile> SyncedFiles { get; set; } = default!;
     //#endif
     //#if (module == "Admin" || module == "Sales")
     public DbSet<Category> Categories { get; set; } = default!;
@@ -161,6 +166,11 @@ public partial class AppDbContext
             //#if (database == "SqlServer")
             modelBuilder.Entity<Features.Audit.AuditEntry>().Property(e => e.Changes).HasColumnType("json");
         //#endif
+
+        //#if (offlineDb == true)
+        // After the loops above: these tables number their rows in a Version of their own.
+        modelBuilder.AddBitBsync();
+        //#endif
     }
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
@@ -211,7 +221,7 @@ public partial class AppDbContext
         {
             var versionProperty = entityEntry.Properties.FirstOrDefault(p => p.Metadata.Name == "Version");
 
-            if (versionProperty is null || entityEntry.CurrentValues["Version"] is not long currentVersion)
+            if (versionProperty is null || versionProperty.Metadata.IsConcurrencyToken is false || entityEntry.CurrentValues["Version"] is not long currentVersion)
                 continue;
 
             // https://github.com/dotnet/efcore/issues/35443
@@ -373,13 +383,6 @@ public partial class AppDbContext
     {
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
-            //#if (offlineDb == true)
-            if (typeof(BaseEntityTableData).IsAssignableFrom(entityType.ClrType))
-                // Datasync entities (BaseEntityTableData) manage their own byte[] Version through the toolkit's
-                // repository; the loop below only ever matches a long Version, so there is nothing to apply here.
-                continue;
-            //#endif
-
             foreach (var property in entityType.GetProperties()
                 .Where(p => p.Name is "Version" && p.PropertyInfo?.PropertyType == typeof(long)))
             {
@@ -400,13 +403,6 @@ public partial class AppDbContext
 
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
-            //#if (offlineDb == true)
-            if (typeof(BaseEntityTableData).IsAssignableFrom(entityType.ClrType))
-                // Datasync entities (BaseEntityTableData) manage their own byte[] Version through the toolkit's
-                // repository; the loop below only ever matches a long Version, so there is nothing to apply here.
-                continue;
-            //#endif
-
             foreach (var property in entityType.GetProperties()
                 .Where(p => p.Name is "Version" && p.PropertyInfo?.PropertyType == typeof(long)))
             {

@@ -1,6 +1,6 @@
 //+:cnd:noEmit
 //#if (offlineDb == true)
-using Bit.Bsqlite;
+using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 //#endif
 using Bit.BevTools;
 using Bit.Belemetry;
@@ -153,7 +153,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             });
 
             //#if (offlineDb == true)
-            services.AddOfflineDb();
+            services.AddSessioned<OfflineDb>();
             //#endif
 
             services.AddTypedHttpClients(); // See Boilerplate.Shared/Controllers/Readme.md
@@ -165,62 +165,6 @@ public static partial class IClientCoreServiceCollectionExtensions
 
             return services;
         }
-
-        //#if (offlineDb == true)
-        private void AddOfflineDb()
-        {
-            if (AppPlatform.IsBlazorHybridOrBrowser)
-            {
-                services.AddBitBsqliteServices(sqlite => sqlite
-                    .AddStorageProvider<BsqliteOpfsStorageProvider>()
-                    .AddStorageProvider<BsqliteIndexedDbStorageProvider>()
-                    .AddStorageProvider<BsqliteInMemoryStorageProvider>()
-                    .UseStorage(storage => storage
-                        .Prefer(BsqliteOpfsStorageProvider.ProviderName)
-                        .Fallback(BsqliteIndexedDbStorageProvider.ProviderName)
-                        .Fallback(BsqliteInMemoryStorageProvider.ProviderName)
-                        .AllowNonPersistentFallback())
-                    .BeforeFirstOpen(async (sp, _) =>
-                    {
-                        if (AppPlatform.IsBrowser)
-                        {
-                            await sp.GetRequiredService<LazyAssemblyLoader>().LoadAssembliesAsync(["System.Private.Xml.wasm"]);
-                        }
-                    })
-                    .AddDatabase("AppOffline.db"));
-
-                services.AddBitBsqliteDbContext<AppOfflineDbContext>(options =>
-                {
-                    options.Schema = BsqliteSchemaStrategy.None;
-                    options.Configure = (_, optionsBuilder) => optionsBuilder
-                        .EnableSensitiveDataLogging(AppEnvironment.IsDevelopment())
-                        .EnableDetailedErrors(AppEnvironment.IsDevelopment());
-                    options.OnFirstUse = (dbContext, cancellationToken) => dbContext.InitializeAsync(cancellationToken);
-                });
-            }
-            else
-            {
-                services.AddDbContextFactory<AppOfflineDbContext, AppOfflineDbContextFactory>(optionsBuilder =>
-                {
-                    var isRunningInsideDocker = Directory.Exists("/container_volume"); // Blazor Server - Docker (It's supposed to be a mounted volume named /container_volume)
-                    var dirPath = isRunningInsideDocker ? "/container_volume"
-                                                        : Directory.GetCurrentDirectory(); // Blazor server (Non docker Linux, macOS or Windows)
-
-                    dirPath = Path.Combine(dirPath, "App_Data");
-
-                    Directory.CreateDirectory(dirPath);
-
-                    var dbPath = Path.Combine(dirPath, "AppOffline.db");
-
-                    optionsBuilder.UseSqlite($"Data Source={dbPath}");
-
-                    optionsBuilder.EnableSensitiveDataLogging(AppEnvironment.IsDevelopment())
-                            .EnableDetailedErrors(AppEnvironment.IsDevelopment());
-                }, ServiceLifetime.Scoped);
-            }
-            services.AddScoped<SyncService>();
-        }
-        //#endif
 
         /// <summary>
         /// Blazor Server creates one scope for each connected user's client app.

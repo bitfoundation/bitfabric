@@ -14,6 +14,10 @@ using FluentStorage.Storage;
 using Boilerplate.Server.Api.Features.Attachments;
 using Boilerplate.Shared.Features.Attachments;
 //#endif
+//#if (offlineDb == true)
+using Boilerplate.Server.Api.Features.Todo;
+using Boilerplate.Server.Api.Features.OfflineSync;
+//#endif
 
 namespace Boilerplate.Tests.Features.Jobs;
 
@@ -31,7 +35,7 @@ public class RetentionJobsTests
     /// <summary>
     /// The retention jobs are all that remove what the privacy notice promises not to keep - accounts nobody confirmed,
     /// spent OAuth codes, old sessions with their ip and city, the activity log's rows past their year, expired push
-    /// subscriptions, the pictures sent to the chatbot - and a job that never runs, or deletes too much, shows nowhere.
+    /// subscriptions, the pictures sent to the chatbot, the photos no to-do item has any more - and a job that never runs, or deletes too much, shows nowhere.
     /// Every one is scheduled on the started host, and one run of each removes what expired and leaves what is still in use.
     /// </summary>
     [TestMethod]
@@ -51,6 +55,9 @@ public class RetentionJobsTests
             //#endif
             //#if (signalR == true)
             AiChatImagesRetentionJobRunner.RecurringJobId,
+            //#endif
+            //#if (offlineDb == true)
+            OfflineSyncRetentionJobRunner.RecurringJobId,
             //#endif
         ];
 
@@ -151,6 +158,32 @@ public class RetentionJobsTests
             await scope.ServiceProvider.GetRequiredService<IStore>().DeleteObject(blobLessImagePath, TestContext.CancellationToken);
         }
         //#endif
+        //#if (offlineDb == true)
+
+        // A photo no item has any more goes once no offline device can bring it back; one an item has stays, however old it is.
+        var (photoInUse, photoJustRemoved, photoRemovedLongAgo) = (NewSha256(), NewSha256(), NewSha256());
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var longAgo = now - OfflineSyncRetentionJobRunner.OfflineHorizon - TimeSpan.FromDays(1);
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            await dbContext.SyncedFiles.AddRangeAsync([
+                new() { UserId = codeOwnerId, Sha256 = photoInUse, Size = 1, LastUsedOn = longAgo },
+                new() { UserId = codeOwnerId, Sha256 = photoJustRemoved, Size = 1, LastUsedOn = now },
+                new() { UserId = codeOwnerId, Sha256 = photoRemovedLongAgo, Size = 1, LastUsedOn = longAgo }], TestContext.CancellationToken);
+
+            await dbContext.TodoItems.AddAsync(new()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Title = "Buy milk",
+                UserId = codeOwnerId,
+                Photos = [new() { Id = photoInUse, Sha256 = photoInUse, Size = 1, ContentType = "image/webp", FileName = "photo.webp" }]
+            }, TestContext.CancellationToken);
+
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+        //#endif
 
         try
         {
@@ -192,6 +225,10 @@ public class RetentionJobsTests
             Assert.AreEqual(HttpStatusCode.OK, await AttachmentStatus(server, freshImageId), "A chatbot picture inside its retention is no longer served.");
 
             Assert.IsFalse(await dbContext.Attachments.AnyAsync(attachment => attachment.Id == blobLessImageId, TestContext.CancellationToken), "A row whose blob was already gone is retried by every run.");
+            //#endif
+            //#if (offlineDb == true)
+
+            Assert.AreSequenceEqual(new[] { photoInUse, photoJustRemoved }, await dbContext.SyncedFiles.Where(file => file.UserId == codeOwnerId).Select(file => file.Sha256).ToArrayAsync(TestContext.CancellationToken), SequenceOrder.InAnyOrder);
             //#endif
         }
         finally
@@ -271,6 +308,11 @@ public class RetentionJobsTests
         UserId = userId,
         ExpiresOn = expiresOn
     };
+
+    //#if (offlineDb == true)
+
+    private static string NewSha256() => Convert.ToHexStringLower(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
+    //#endif
 
     private static AuditEntry NewAuditRow(DateTimeOffset at) => new()
     {

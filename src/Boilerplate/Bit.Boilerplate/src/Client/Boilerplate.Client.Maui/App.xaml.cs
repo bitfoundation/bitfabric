@@ -64,7 +64,17 @@ public partial class App
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(mainPage) { };
+        var window = new Window(mainPage);
+
+        //#if (offlineDb == true)
+        //-:cnd:noEmit
+#if Android || iOS || Mac
+        IPlatformApplication.Current!.Services.GetRequiredService<Infrastructure.Services.OfflineBackgroundSync>().Follow(window);
+#endif
+        //+:cnd:noEmit
+        //#endif
+
+        return window;
     }
 
     protected override async void OnStart()

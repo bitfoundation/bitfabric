@@ -148,4 +148,54 @@
   <data name="SortDescending" xml:space="preserve">
     <value>降序排序</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="OfflineTodoSynced" xml:space="preserve">
+    <value>已与您的其他设备同步。</value>
+  </data>
+  <data name="OfflineTodoSyncing" xml:space="preserve">
+    <value>正在同步…</value>
+  </data>
+  <data name="OfflineTodoOffline" xml:space="preserve">
+    <value>您已离线。更改会保存在此设备上，联网后自动发送。</value>
+  </data>
+  <data name="OfflineTodoSyncFailed" xml:space="preserve">
+    <value>无法同步。您的更改已保存在此设备上。</value>
+  </data>
+  <data name="OfflineTodoNeedsDecision" xml:space="preserve">
+    <value>部分更改需要您来决定。</value>
+  </data>
+  <data name="OfflineTodoRenamedTwice" xml:space="preserve">
+    <value>在两台设备上被重命名</value>
+  </data>
+  <data name="OfflineTodoChooseTitle" xml:space="preserve">
+    <value>选择标题</value>
+  </data>
+  <data name="OfflineTodoWhichTitle" xml:space="preserve">
+    <value>您想保留哪个标题？</value>
+  </data>
+  <data name="OfflineTodoOnThisDevice" xml:space="preserve">
+    <value>在此设备上，{0}</value>
+  </data>
+  <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
+    <value>在另一台设备上，{0}</value>
+  </data>
+  <data name="OfflineTodoConflictHint" xml:space="preserve">
+    <value>不想在自己的应用中出现这个问题？让您的 AI 代理换一条规则，例如始终保留最新的标题。</value>
+  </data>
+  <data name="OfflineTodoRejected" xml:space="preserve">
+    <value>服务器未接受此更改。</value>
+  </data>
+  <data name="OfflineTodoAddPhotos" xml:space="preserve">
+    <value>添加照片</value>
+  </data>
+  <data name="OfflineTodoPhotoNotDownloaded" xml:space="preserve">
+    <value>联网后将下载此照片。</value>
+  </data>
+  <data name="OfflineTodoMaxPhotos" xml:space="preserve">
+    <value>每个待办事项最多可有 {0} 张照片。</value>
+  </data>
+  <data name="OfflineTodoPhotoCouldNotBeOpened" xml:space="preserve">
+    <value>无法将 {0} 作为照片打开。</value>
+  </data>
+  <!--#endif-->
 </root>

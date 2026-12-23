@@ -360,7 +360,7 @@
             "datatype": "bool",
             "replaces": "bit-option-offlineDb",
             "defaultValue": "false",
-            "description": "Adds support for EF Core DbContext on the client side. If your app doesn't need offline data storage, we recommend not enabling this feature."
+            "description": "Keeps data and files on the user's device, so the app works without internet and syncs once it's back online. Working offline makes an app's own logic more complex, so if your app doesn't need it, we recommend not enabling this feature."
         },
         "cloudflare": {
             "displayName": "Add cloudflare CDN integration?",
@@ -920,6 +920,11 @@
                     "exclude": [
                         "src/Client/Boilerplate.Client.Core/Components/Pages/TodoPage.*",
                         "src/Workbench/Components/Pages/AppPages/Todo/**",
+                        "src/Shared/Features/Todo/TodoMapper.cs",
+                        "src/Shared/Features/Todo/TodoItemDto.cs",
+                        "src/Shared/Features/Todo/ITodoItemController.cs",
+                        "src/Server/Boilerplate.Server.Api/Features/Todo/TodoMapper.cs",
+                        "src/Server/Boilerplate.Server.Api/Features/Todo/TodoItemController.cs",
                         "src/Tests/Features/Todo/TodoPageTests.cs",
                         "src/Tests/Features/ServerWeb/SlowDeviceStaysOnBlazorServerTests.cs",
                         "src/Tests/Features/Layout/ACircuitThatCantStartReloadsOnWebAssemblyTests.cs"
@@ -928,12 +933,15 @@
                 {
                     "condition": "(offlineDb != true)",
                     "exclude": [
-                        "src/Tests/Features/Todo/OfflineTodoSyncTests.cs",
-                        "src/Server/Boilerplate.Server.Api/Features/Todo/TodoItemTableController.cs",
-                        "src/Client/Boilerplate.Client.Core/Infrastructure/Data/**",
-                        "src/Client/Boilerplate.Client.Core/Infrastructure/Services/SyncService.cs",
-                        "src/Client/Boilerplate.Client.Core/Components/Pages/OfflineTodoPage*",
-                        "src/Shared/Infrastructure/Dtos/BaseDtoTableData.cs"
+                        "src/Shared/Features/OfflineSync/**",
+                        "src/Shared/Features/Todo/OfflineTodoItemDto.cs",
+                        "src/Tests/Features/Todo/OfflineTodo*",
+                        "src/Server/Boilerplate.Server.Api/Features/OfflineSync/**",
+                        "src/Server/Boilerplate.Server.Api/Features/Todo/TodoItemPhoto.cs",
+                        "src/Server/Boilerplate.Server.Api/Features/Todo/OfflineTodoItemWriteHandler.cs",
+                        "src/Client/Boilerplate.Client.Core/Infrastructure/Services/OfflineSync/**",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/OfflineTodo*",
+                        "src/Client/Boilerplate.Client.Maui/Infrastructure/Services/OfflineBackgroundSync.cs"
                     ]
                 },
                 {

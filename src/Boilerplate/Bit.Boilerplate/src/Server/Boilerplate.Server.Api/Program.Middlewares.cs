@@ -13,6 +13,9 @@ using Boilerplate.Server.Api.Features.Attachments;
 //#if (notification == true)
 using Boilerplate.Server.Api.Features.PushNotification;
 //#endif
+//#if (offlineDb == true)
+using Boilerplate.Server.Api.Features.OfflineSync;
+//#endif
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
 //#endif
@@ -107,6 +110,13 @@ public static partial class Program
 
         app.MapOAuthEndpoints();
 
+        //#if (offlineDb == true)
+        if (WritesOpenApiDocument is false) // It reads the database as it is mapped.
+        {
+            app.MapOfflineSync();
+        }
+        //#endif
+
         app.MapControllers()
            .RequireAuthorization()
            .CacheOutput("AppResponseCachePolicy");
@@ -155,6 +165,13 @@ public static partial class Program
                                                                        runner => runner.EnforceRetention(CancellationToken.None),
                                                                        Cron.Hourly);
         scheduled.Add(AiChatImagesRetentionJobRunner.RecurringJobId);
+        //#endif
+
+        //#if (offlineDb == true)
+        recurringJobManager.AddOrUpdate<OfflineSyncRetentionJobRunner>(OfflineSyncRetentionJobRunner.RecurringJobId,
+                                                                      runner => runner.EnforceRetention(CancellationToken.None),
+                                                                      Cron.Daily);
+        scheduled.Add(OfflineSyncRetentionJobRunner.RecurringJobId);
         //#endif
 
         app.RemoveUnscheduledRecurringJobs(scheduled);
