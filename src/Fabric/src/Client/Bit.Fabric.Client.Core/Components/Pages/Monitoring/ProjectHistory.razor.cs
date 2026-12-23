@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Components.Web;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 

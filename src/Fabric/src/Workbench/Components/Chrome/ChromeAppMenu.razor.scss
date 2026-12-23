@@ -14,6 +14,12 @@ section {
 ::deep {
     // On phones the menu opens as a sheet along the screen's edge, its content inside the safe area.
     .app-menu-callout {
+        // Under the bar and inside a window shorter than the menu, where bit leaves a responsive menu past its end
+        @include gt-xs {
+            overflow-y: auto;
+            max-height: calc(100dvh - 5rem);
+        }
+
         @include lt-sm {
             height: auto;
             overflow-y: auto;

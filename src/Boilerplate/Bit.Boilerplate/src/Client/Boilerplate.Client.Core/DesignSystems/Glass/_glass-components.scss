@@ -435,7 +435,7 @@
     --bit-Pivot-indicator-color: transparent;
     --bit-Pivot-divider-thickness: 0;
     --bit-Pivot-item-radius: 9999px;
-    // Five segments fit a phone.
+    // Five segments fit a phone in English; in a longer language the track scrolls.
     --bit-Pivot-item-padding-inline: clamp(0.5rem, 2vw, 0.875rem);
     --bit-Pivot-gap: 0;
 
