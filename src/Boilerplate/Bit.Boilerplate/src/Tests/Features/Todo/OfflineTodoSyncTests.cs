@@ -115,7 +115,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
         item.Title = newTitle;
         await dbContext.SaveChangesAsync(TestContext.CancellationToken);
 
-        await scope.ServiceProvider.GetRequiredService<IBsyncPublisher<OfflineTodoItemDto>>().UpsertAsync(item.UserId.ToString(), new()
+        await ((IBsyncPublisher<OfflineTodoItemDto>)scope.ServiceProvider.GetRequiredService<IBsyncAuthority<OfflineTodoItemDto>>()).UpsertAsync(item.UserId.ToString(), new()
         {
             Id = item.Id,
             Title = item.Title,

@@ -25,9 +25,6 @@ public static class OfflineSyncExtensions
                 WriteHandler = new OfflineTodoItemWriteHandler(() => createDbContext())
             }));
 
-        // What server code changes in an item reaches the devices through it (See OfflineTodoItemWriteHandler).
-        services.AddSingleton(sp => (IBsyncPublisher<OfflineTodoItemDto>)sp.GetRequiredService<IBsyncAuthority<OfflineTodoItemDto>>());
-
         services.AddSingleton<IBsyncBlobAccess, SyncedFilesAccess>();
         services.AddSingleton<IBsyncBlobStore>(sp =>
         {

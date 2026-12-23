@@ -171,10 +171,10 @@ public static class OfflineDataFacts
     ];
 
     public static readonly GuideExcerpt Publish = new("In your own server code", """
-        [AutoInject] private IBsyncPublisher<OfflineTodoItemDto> publisher = default!;
+        [AutoInject] private IBsyncAuthority<OfflineTodoItemDto> authority = default!;
         // ...
         await dbContext.SaveChangesAsync(cancellationToken);
-        await publisher.UpsertAsync(item.UserId.ToString(), dto, cancellationToken: cancellationToken);
+        await ((IBsyncPublisher<OfflineTodoItemDto>)authority).UpsertAsync(item.UserId.ToString(), dto, cancellationToken: cancellationToken);
         """, [4]);
 
     // ---- What the user sees

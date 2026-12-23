@@ -39,7 +39,7 @@ It is also the sample of working offline: the list and its photos live on the de
 - **Photos go through `Bit.Bsync.Attachments`, not inside the item.** An item names a photo by its SHA-256, so the list stays small, a photo two items share is stored once, and the upload can stop and continue. The server keeps the files where it keeps the app's others.
 - **Two titles ask, the rest merges.** A title is the user's own words, so neither is dropped without a word. A project that would rather keep the last one changes one line of `OfflineTodoItemConflicts`, which the dialog mentions.
 - **What only offline devices need is kept for 45 days**: which items were deleted, by their id alone, and the photos no item has any more. A device that was offline for longer gets everything again.
-- **What the server itself changes in an item is published to the devices** with `IBsyncPublisher<OfflineTodoItemDto>`: a plain `SaveChanges` changes the table, and no device hears of it.
+- **What the server itself changes in an item is published to the devices** with `IBsyncPublisher<OfflineTodoItemDto>`, which the `IBsyncAuthority<OfflineTodoItemDto>` is: a plain `SaveChanges` changes the table, and no device hears of it.
 
 <!--#endif-->
 ## Open questions

@@ -7,7 +7,8 @@ namespace Boilerplate.Server.Api.Features.Todo;
 /// <summary>
 /// Saves the to-do items the devices push, in the transaction that records them for the user's other devices. Its answer
 /// decides what they get: an item it refuses stays on the device that sent it, with the reason.
-/// What the server itself changes has to be published to the devices too (See <see cref="IBsyncPublisher{TDocument}"/>).
+/// What the server itself changes has to be published to the devices too: the <see cref="IBsyncAuthority{TDocument}"/> is
+/// their <see cref="IBsyncPublisher{TDocument}"/>.
 /// </summary>
 public class OfflineTodoItemWriteHandler(Func<AppDbContext> createDbContext) : IBsyncWriteHandler<OfflineTodoItemDto>
 {
