@@ -34,7 +34,7 @@ public partial class WebAppDownloadSizeTests : AppPageTest
     /// them from the failure message whenever a deliberate change moves an app's size.
     /// </summary>
     [TestMethod]
-    [DataRow(DeployedApps.AdminPanel, 5.8, DisplayName = nameof(DeployedApps.AdminPanel))]
+    [DataRow(DeployedApps.AdminPanel, 6.4, DisplayName = nameof(DeployedApps.AdminPanel))]
     [DataRow(DeployedApps.AdminPanelWasmStandalone, 5.8, DisplayName = nameof(DeployedApps.AdminPanelWasmStandalone))]
 
     [DataRow(DeployedApps.Todo, 5.7, DisplayName = nameof(DeployedApps.Todo))]
@@ -42,7 +42,7 @@ public partial class WebAppDownloadSizeTests : AppPageTest
     [DataRow(DeployedApps.TodoSmall, 4.8, DisplayName = nameof(DeployedApps.TodoSmall))]
     [DataRow(DeployedApps.TodoOffline, 7.7, DisplayName = nameof(DeployedApps.TodoOffline))]
 
-    [DataRow(DeployedApps.Sales, 5.8, DisplayName = nameof(DeployedApps.Sales))]
+    [DataRow(DeployedApps.Sales, 6.6, DisplayName = nameof(DeployedApps.Sales))]
 
     [DataRow(DeployedApps.LandingPage, 3.8, DisplayName = nameof(DeployedApps.LandingPage))]
     public async Task FirstVisitDownloadSize_Should_NotRegress(string url, double expectedMegabytes)

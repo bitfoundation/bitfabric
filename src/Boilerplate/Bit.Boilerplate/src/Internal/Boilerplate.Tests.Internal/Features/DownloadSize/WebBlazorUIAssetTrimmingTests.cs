@@ -3,10 +3,11 @@ namespace Boilerplate.Tests.Internal.Features.DownloadSize;
 [TestClass, TestCategory(TestCategories.Web), Retry(2)]
 public partial class WebBlazorUIAssetTrimmingTests
 {
+    // Unused names only components without a default in a design system, which keeps its component (bitplatform#16051).
     private static readonly (string Path, string[] Used, string[] Unused)[] bundles =
     [
-        ("_content/Bit.BlazorUI/scripts/bit.blazorui.js", ["Callouts"], ["Splitter", "TagsInput", "CircularTimePicker"]),
-        ("_content/Bit.BlazorUI/styles/bit.blazorui.css", [".bit-btn"], [".bit-spl", ".bit-tgi", ".bit-ctp"]),
+        ("_content/Bit.BlazorUI/scripts/bit.blazorui.js", ["Callouts"], ["Splitter", "Swiper"]),
+        ("_content/Bit.BlazorUI/styles/bit.blazorui.css", [".bit-btn"], [".bit-spl", ".bit-swp", ".bit-pgn"]),
         ("_content/Bit.BlazorUI.Extras/scripts/bit.blazorui.extras.js", ["AppShell"], ["FullCalendar"]),
         ("_content/Bit.BlazorUI.Extras/styles/bit.blazorui.extras.css", [".bit-ash"], [".bit-bfc"])
     ];
