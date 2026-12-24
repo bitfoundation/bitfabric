@@ -31,12 +31,12 @@ public partial class WebOfflineTodoSyncTests : OfflineTodoSyncTestsBase
         await WaitUntilInteractive(page);
 
         await SignIn(page, email, Password);
-        await page.GoToInApp(PageUrls.OfflineTodo);
+        // Not GoToInApp: it waits for a quiet network, and a signed-in user's sync keeps a request open.
+        await page.GotoAsync(new Uri(new Uri(page.Url), PageUrls.OfflineTodo).ToString());
+        await WaitUntilInteractive(page);
 
         await Expect(page).ToHaveTitleAsync(AppStrings.OfflineTodoTitle);
         await Expect(page.GetByPlaceholder(AppStrings.TodoAddPlaceholder)).ToBeVisibleAsync();
-        // Full offline mode: every asset has to be in the service worker's cache before the network goes away.
-        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await Expect(page.Locator(".todo-list")).ToBeVisibleAsync();
 
         // ---- Offline: the item and its photo live only in the browser, and are still there once the app starts again ----
