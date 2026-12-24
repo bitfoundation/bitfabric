@@ -29,11 +29,22 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
     {
         var cancellationToken = TestContext.CancellationToken;
 
+        var keepsPages = true;
+        //#if (api == "Standalone" && redis != true)
+        //#if (IsInsideProjectTemplate)
+        /*
+        //#endif
+        keepsPages = false; // Server.Web would keep them in its own memory, where Server.Api can't purge them.
+        //#if (IsInsideProjectTemplate)
+        */
+        //#endif
+        //#endif
+
         await using var server = new AppTestServer();
         await server.Build(configureTestConfiguration: configuration =>
         {
             configuration["WebAppRender:PrerenderEnabled"] = "true";
-            configuration["ResponseCaching:EnableOutputCaching"] = "true";
+            configuration["ResponseCaching:EnableOutputCaching"] = keepsPages.ToString();
             configuration["TrustedOrigins:0"] = $"http://*.shops.localhost:{server.WebAppAddress.Port}";
         }).Start(cancellationToken);
 
@@ -47,7 +58,7 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         {
             Assert.IsFalse((await Visit(host)).FromCache);
             var (html, fromCache) = await Visit(host);
-            Assert.IsTrue(fromCache, "The page isn't cached, so this proves nothing about purging it.");
+            Assert.AreEqual(keepsPages, fromCache, "The page isn't cached, so this proves nothing about purging it.");
             Assert.DoesNotContain("--bit-clr-pri:", html, "A tenant without a color got one.");
             Assert.DoesNotContain(nameof(AttachmentKind.TenantLogo), html);
         }
@@ -74,10 +85,10 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         Assert.IsFalse(branded.FromCache, "The tenant's visitors keep getting the page from before the change.");
         Assert.Contains("--bit-clr-pri:#aa3366", branded.Html.ToLowerInvariant());
         Assert.Contains($"{logoId}/{AttachmentKind.TenantLogo}", branded.Html);
-        Assert.IsTrue((await Visit(tenant.Name!)).FromCache);
+        Assert.AreEqual(keepsPages, (await Visit(tenant.Name!)).FromCache);
 
         var other = await Visit(otherHost);
-        Assert.IsTrue(other.FromCache, "One tenant's change threw another host's pages out of the cache.");
+        Assert.AreEqual(keepsPages, other.FromCache, "One tenant's change threw another host's pages out of the cache.");
         Assert.DoesNotContain("--bit-clr-pri:", other.Html);
 
         // ---- Its users get them wherever they open the app ----
