@@ -32,7 +32,7 @@
         "git commit": true,
         "git fetch": true,
         "git pull": true,
-        "git push": true,
+        "git push --force-with-lease": true,
         "git switch": true,
         "git checkout": true,
         "git branch": true,

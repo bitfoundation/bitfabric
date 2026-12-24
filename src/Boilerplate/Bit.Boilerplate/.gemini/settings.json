@@ -18,7 +18,7 @@
             "run_shell_command(git commit)",
             "run_shell_command(git fetch)",
             "run_shell_command(git pull)",
-            "run_shell_command(git push)",
+            "run_shell_command(git push --force-with-lease)",
             "run_shell_command(git switch)",
             "run_shell_command(git checkout)",
             "run_shell_command(git branch)",
