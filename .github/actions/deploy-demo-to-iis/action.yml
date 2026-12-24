@@ -113,6 +113,15 @@ runs:
         # pwsh exits with $LASTEXITCODE, which robocopy leaves non-zero on success.
         exit 0
 
+    # An app pool may only read its site's folder, and the app keeps its own files under App_Data.
+    - name: Let the app write to its App_Data
+      shell: pwsh
+      run: |
+        $appData = Join-Path '${{ inputs.site-path }}' 'App_Data'
+        New-Item -ItemType Directory -Force -Path $appData | Out-Null
+        icacls $appData /grant 'IIS AppPool\${{ inputs.app-pool }}:(OI)(CI)M' /Q
+        if ($LASTEXITCODE -ne 0) { throw "icacls failed with exit code $LASTEXITCODE." }
+
     # The app purges a page from Cloudflare's cache once it is edited, with the token and zone this deployment purges
     # with below, rather than with a copy kept in the server's appsettings.json. web.config, which every deployment
     # replaces, hands them to the app as environment variables, which win over appsettings.json: the token lives in
