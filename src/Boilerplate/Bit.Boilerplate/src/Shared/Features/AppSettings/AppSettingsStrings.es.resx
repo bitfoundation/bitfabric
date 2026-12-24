@@ -164,10 +164,13 @@
     <value>Este inquilino</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>Se aplican a todos los inquilinos. Si un inquilino tiene su propio valor para un ajuste, ese valor tiene prioridad.</value>
+    <value>Se aplican a todos los inquilinos. Si un inquilino tiene su propio valor para un ajuste, ese valor tiene prioridad. En una función, solo cuenta si es más restrictivo.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>Se aplican solo a este inquilino, en lugar de los valores de toda la app.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>El valor de toda la app es {0}. Este inquilino solo puede restringirlo.</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>Usar el valor de toda la app</value>

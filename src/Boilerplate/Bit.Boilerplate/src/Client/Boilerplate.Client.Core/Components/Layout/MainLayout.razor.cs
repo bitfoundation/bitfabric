@@ -10,16 +10,17 @@ namespace Boilerplate.Client.Core.Components.Layout;
 public partial class MainLayout : IAsyncDisposable
 {
     private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal", Overlay = "modal-overlay" } };
+    //#if (multitenant == true)
+
+    /// <summary>How long a prerendered page waits for the tenant's profile, which a page such as Terms asks the api for alone.</summary>
+    private static readonly TimeSpan tenantProfilePrerenderTimeout = TimeSpan.FromSeconds(5);
+    //#endif
 
     [CascadingParameter] public Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
 
 
     [AutoInject] private Dom dom = default!;
     [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
-    //#if (signalR == true)
-    [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
-    private FeatureSwitches FeatureSwitches => clientCoreSettings.FeatureSwitches;
-    //#endif
     [AutoInject] private Document document = default!;
     [AutoInject] private Keyboard keyboard = default!;
     [AutoInject] private BevToolsLoader bevToolsLoader = default!;
@@ -41,12 +42,37 @@ public partial class MainLayout : IAsyncDisposable
     /// <inheritdoc cref="Parameters.IsOnline"/>
     /// </summary>
     [PersistentState] public bool? IsOnline { get; set; }
+    //#if (multitenant == true)
+
+    /// <summary>
+    /// The profile the page was prerendered with, so the first interactive render already has the tenant's logo and color
+    /// rather than the app's for a moment. Text, as a trimmed app reads no class from its state by reflection.
+    /// </summary>
+    [PersistentState] public string? PrerenderedTenantProfile { get; set; }
+    //#endif
 
     private BitDir? currentDir;
     private bool? isIdentityPage;
     private UserDto? currentUser;
     //#if (multitenant == true)
     private TenantDto? currentTenant;
+    private TenantProfileDto? TenantProfile
+    {
+        get;
+        set
+        {
+            if (value?.AccentColor != field?.AccentColor)
+            {
+                tenantAccentStyle = TenantAccentStyle.Build(value?.AccentColor);
+            }
+            field = value;
+        }
+    }
+    /// <summary>Built once for each color, as it takes a phone some milliseconds and the layout renders on every navigation.</summary>
+    private MarkupString? tenantAccentStyle;
+    /// <summary>The tenant claim <see cref="TenantProfile"/> was loaded under: null for a visitor, whose tenant is the host's.</summary>
+    private Guid? tenantProfileClaim;
+    private bool isTenantProfileLoaded;
     //#endif
     private AppThemeType? currentTheme;
     private RouteData? currentRouteData;
@@ -77,7 +103,7 @@ public partial class MainLayout : IAsyncDisposable
     {
         object state = (Body, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, partsDeferred
             //#if (multitenant == true)
-            , currentTenant
+            , currentTenant, TenantProfile
             //#endif
             );
 
@@ -92,6 +118,13 @@ public partial class MainLayout : IAsyncDisposable
     protected override async Task OnInitializedAsync()
     {
         partsDeferred = RendererInfo.IsInteractive;
+        //#if (multitenant == true)
+
+        if (PrerenderedTenantProfile is not null)
+        {
+            TenantProfile = JsonSerializer.Deserialize(PrerenderedTenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
+        }
+        //#endif
 
         await base.OnInitializedAsync();
 
@@ -144,6 +177,10 @@ public partial class MainLayout : IAsyncDisposable
                     await InvokeAsync(async () =>
                     {
                         var authUser = (await authManager.GetAuthenticationStateAsync()).User;
+                        //#if (multitenant == true)
+                        await LoadTenantProfile(authUser.GetTenantId(), getCurrentUserCts.Token);
+                        StateHasChanged();
+                        //#endif
                         if (authUser.IsAuthenticated() is false) return;
                         await Task.WhenAll(
                         [
@@ -174,6 +211,16 @@ public partial class MainLayout : IAsyncDisposable
                 await InvokeAsync(StateHasChanged);
             }));
 
+            //#if (multitenant == true)
+            unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.TENANT_UPDATED, _ => InvokeAsync(async () =>
+            {
+                // An address of its own, so no cache answers with the profile from before the change.
+                TenantProfile = await tenantController.WithQuery("updated", DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()).GetProfile(getCurrentUserCts.Token);
+                currentTenant = await tenantController.GetCurrentTenant(getCurrentUserCts.Token);
+                StateHasChanged();
+            })));
+
+            //#endif
             await Task.WhenAll(SetCurrentUser(AuthenticationStateTask), SetCurrentThemeAndRootCssClasses());
         }
         catch (Exception exp)
@@ -256,6 +303,7 @@ public partial class MainLayout : IAsyncDisposable
             currentUser = null;
             //#if (multitenant == true)
             currentTenant = null;
+            await LoadTenantProfile(tenantId: null, getCurrentUserCts.Token);
             //#endif
         }
         else
@@ -265,6 +313,7 @@ public partial class MainLayout : IAsyncDisposable
                 LoadCurrentUser(authUser, getCurrentUserCts.Token),
                 //#if (multitenant == true)
                 SetCurrentTenantIfNeeded(authUser.GetTenantId(), getCurrentUserCts.Token),
+                LoadTenantProfile(authUser.GetTenantId(), getCurrentUserCts.Token),
                 //#endif
             ];
 
@@ -299,6 +348,45 @@ public partial class MainLayout : IAsyncDisposable
         if (currentTenant?.Id == tenantId) return;
 
         currentTenant = await tenantController.GetCurrentTenant(cancellationToken);
+    }
+
+    /// <summary>
+    /// Loads what the tenant shows its visitors and users, again whenever signing in or out or switching tenants changes which
+    /// tenant that is. Without it the app keeps its own brand and the features a tenant may turn off stay hidden (See
+    /// FeatureView), so a failure isn't shown.
+    /// </summary>
+    private async Task LoadTenantProfile(Guid? tenantId, CancellationToken cancellationToken)
+    {
+        if (isTenantProfileLoaded && tenantProfileClaim == tenantId) return;
+
+        using var loadCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
+        try
+        {
+            if (RendererInfo.IsInteractive is false)
+            {
+                loadCts.CancelAfter(tenantProfilePrerenderTimeout);
+            }
+
+            // A tenant's users see what its visitors do, so the profile a visitor's cached page came with is theirs too.
+            if (tenantId is null || TenantProfile?.Id != tenantId)
+            {
+                TenantProfile = await tenantController.GetProfile(loadCts.Token);
+            }
+
+            tenantProfileClaim = tenantId;
+            isTenantProfileLoaded = true;
+
+            if (RendererInfo.IsInteractive is false)
+            {
+                PrerenderedTenantProfile = JsonSerializer.Serialize(TenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
+            }
+        }
+        catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
+        {
+            // The handler ignores a cancellation, and the caches would keep the page without the tenant's brand for days.
+            exceptionHandler.Handle(loadCts.IsCancellationRequested ? new TransientException(localizer[nameof(AppStrings.TransientException)]) : exp, ExceptionDisplayKind.None);
+        }
     }
     //#endif
 

@@ -7,6 +7,11 @@ public interface IAttachmentController : IAppController
     [HttpDelete]
     Task DeleteUserProfileImage(CancellationToken cancellationToken);
 
+    //#if (multitenant == true)
+    [HttpDelete]
+    Task DeleteTenantLogo(CancellationToken cancellationToken);
+    //#endif
+
     //#if (module == "Sales" || module == "Admin")
     [HttpDelete("{productId}")]
     Task DeleteProductPrimaryImage(Guid productId, CancellationToken cancellationToken);

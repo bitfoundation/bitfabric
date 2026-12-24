@@ -232,6 +232,24 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Ya eres administrador de {0} inquilinos, que es el máximo que puedes tener.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>Los visitantes y usuarios de tu inquilino ven su logotipo y su color en lugar de los de la app. Quien haya elegido su propio color de acento lo conserva.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>Logotipo</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>Subir logotipo</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>Color de acento</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>Elige un color, como #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>Usar el color predeterminado</value>
+  </data>
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Deshabilitado en este inquilino</value>
   </data>

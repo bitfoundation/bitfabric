@@ -22,11 +22,12 @@ Technical settings, such as connection strings, keys and the email and SMS servi
   - How many of a user's devices have admin access at once (`Identity:MaxPrivilegedSessionsCount`). It is the value of the tenant a session signs into, whatever domain the sign-in comes from.
 <!--#if (signalR == true)-->
   - How long a voice call with the AI lasts (`AI:OpenAI:RealtimeMaxCallDuration`).
+  - The AI chat's and the voice calls' switches, which a tenant only narrows (Feature switches, below).
 <!--#endif-->
   - A tenant admin sees and changes only their tenant's values of tenant settings. Only a global admin (`Tenant_Manage_Global`) sees the whole app's settings and changes the whole app's values, and with a tenant selected, they switch on the page between the whole app's values and the tenant's.
   - Acceptance: a tenant's value reaches that tenant alone, while another tenant keeps the whole app's, and a tenant admin's attempt to change a whole app's value is refused.
 <!--#endif-->
-- **Feature switches**, in the Features group, are the whole app's. A switch is a `bool`, on or off, or a `FeatureAccess`: Off, which keeps the feature from everyone, admins included; Signed-in users, who still need what their user group or user gives them, such as a call's minutes; or Everyone, visitors who aren't signed in included. `[AllowedValues]` on the property leaves out a state that makes no sense for it, on the page and on the server. The server enforces every switch, and the clients hide what a switch turns off, from the same values. A server action names a `FeatureAccess` switch in `[FeatureSwitch]`, which answers "This feature is turned off" while it is off and asks a visitor to sign in while it is for signed-in users, and a page wraps what it shows in `FeatureView`. Today's switches:
+- **Feature switches**, in the Features group. A switch is a `bool`, on or off, or a `FeatureAccess`: Off, which keeps the feature from everyone, admins included; Signed-in users, who still need what their user group or user gives them, such as a call's minutes; or Everyone, visitors who aren't signed in included. `[AllowedValues]` on the property leaves out a state that makes no sense for it, on the page and on the server. The server enforces every switch, and the clients hide what a switch turns off, from the same values. A server action names a `FeatureAccess` switch in `[FeatureSwitch]`, which answers "This feature is turned off" while it is off and asks a visitor to sign in while it is for signed-in users, and a page wraps what it shows in `FeatureView`. Today's switches:
 <!--#if (signalR == true)-->
   - **AI chat** (`FeatureSwitches:AiChat`, Everyone): Off hides the chat and the buttons that open it, and refuses its questions, images, dictation and read aloud; Signed-in users refuses visitors (`ai-chat.md`).
   - **Voice calls with the AI** (`FeatureSwitches:VoiceCalls`, Signed-in users; Off or Signed-in users only, since a visitor can't be given a call billed by the minute): The call button shows only to whom the switch lets call, so never to a visitor, and the server refuses anyone else a new call. The chat turned off turns calls off too. A call already under way isn't cut: it ends at its time limit.
@@ -37,13 +38,23 @@ Technical settings, such as connection strings, keys and the email and SMS servi
 <!--#if (signalR == true)-->
   - Acceptance: with voice calls off, a new call is refused and never reaches the AI provider, and with the AI chat for signed-in users, a visitor's question never reaches the model.
 <!--#endif-->
+<!--#if (multitenant == true && signalR == true)-->
+- **A tenant narrows the AI chat and voice calls for itself.** Of the whole app's value and the tenant's, the stricter applies, on the server, in prerendering and in every client. The page offers a tenant only the choices the whole app leaves open, and says so. Sign-up and Birthdate and gender are the whole app's alone: they are about an account, which belongs to no tenant.
+  - Acceptance: a tenant turns the chat off, and its visitors and users see no chat button and are refused by the server, while every other tenant keeps the chat; a tenant's Everyone changes nothing while the whole app keeps the chat to signed-in users.
+<!--#endif-->
 - **BevTools' Features tab** (`AppFeaturesPanel`) shows each switch and each feature of `AppFeatures`, and whether it is on for the signed-in user now, for whoever supports a user. The switches are the values the app read when it started.
+<!--#if (multitenant == true)-->
+  - The switches a tenant may narrow are shown as they apply in the user's tenant.
+<!--#endif-->
 - **Read-only examples.** The Quota tab of the User groups and Users pages, and the App settings page, for settings and for feature switches, each have a collapsed Examples area: a few ideas of what the page can hold, such as projects a user can create, a maintenance banner or guest checkout, with a line saying they are examples and that a developer adds real ones in code. They can't be changed or saved. They are one list, `CapabilityExamples`' `examples`: a project deletes its rows to take them away.
 - **A saved value applies at once on the server that saved it**, and within 5 minutes on every other instance of the server and on Server.Web. The web app picks it up from the next page it loads, and the apps on devices from their next start: a running session keeps the settings it started with.
+<!--#if (multitenant == true)-->
+  - What a client reads of a tenant's own values it asks for each time it opens and after a switch of tenants (`tenants.md`), so the tenant's change needs no restart.
+<!--#endif-->
   - Acceptance: after a change to a code's lifetime, the next email says the new lifetime, without a restart.
 - **A change to a whole app's value purges every cached response**, on the server and on the CDN's edge, and again once every instance has loaded it, since a page cached in between may carry the old value.
 <!--#if (multitenant == true)-->
-  - A tenant's value purges nothing: no tenant setting reaches a cached response.
+  - A tenant's value purges that tenant's cached responses alone, at the same two moments (`tenants.md`).
 <!--#endif-->
 - **Turning Prerender pages on or off** changes the pages at once, but whether the server checks sign-in before it renders a protected page follows it only from the server's next start (`Program.Middlewares`). In between, the page's own check (`AppRoutes`) still refuses a visitor who isn't signed in.
 
@@ -58,16 +69,14 @@ Technical settings, such as connection strings, keys and the email and SMS servi
 <!--#endif-->
 <!--#if (multitenant == true)-->
 - **A scope without a request gets the whole app's values**, such as a Hangfire job, or a SignalR call that doesn't set `IHttpContextAccessor`: a hub that reads a tenant setting sets it itself, as `AppHub.Chatbot` does.
-- **Only the server's own settings can be per tenant.** Server.Web and the clients read the whole app's values, so a test checks that none of the settings Server.Web reads, which include the ones it shares with the clients, is `Scope = Tenant`.
+- **A setting can be per tenant only where a tenant's value reaches who reads it**: on the server, or in `TenantProfileDto`, the one answer that carries a tenant's values to prerendering and the clients. Server.Web and the clients read every other setting as the whole app's, so a test checks that each `Scope = Tenant` setting they share is in that answer. `GetClientValues` stays the same for everyone.
 <!--#endif-->
 - **Server.Web**: with the api integrated, it shares the api's configuration source; with the api standalone, `ServerWebAppSettingsRefresher` fetches the anonymous `GetClientValues` when it starts and every 5 minutes. Nothing in them is secret: `GetClientValues` leaves out the server's own settings.
 - **The clients never wait for the values at startup.** They read a stored copy synchronously, where it overrides the built-in `appsettings.json`: the web app from local storage, which every page Server.Web serves writes before Blazor starts, and the apps on devices from their own storage, which `SavedAppSettingsService` fetches in the background for the next start. A copy a client can't read, whatever the reason, is written to its console, and the client starts with its built-in values. The copy holds configuration keys and values, so it needs no version.
 - **Feature switches are settings**, not a system of their own: a switch is one `[EditableSetting]` property of `SharedSettings.FeatureSwitches`, so it reaches the server, Server.Web and the clients the way every setting does, and a project adds one the same way. Who has a feature stays with the user groups and users (`users-and-groups.md`); a switch decides whether the feature runs at all, and whether visitors get it, which a user group can't say.
-- **No team values for switches.** A tenant's value overrides the whole app's, so a tenant could turn on what the whole app turned off. A switch that a tenant may only turn off would need a rule of its own.
+<!--#if (multitenant == true)-->
+- **A tenant's switch only narrows**. An ordinary tenant value overrides the whole app's, so a tenant could turn on what the whole app turned off, such as to stop a cost. `AppSettingsCatalog.OpensMore` is the one rule both the server and the page follow. A tenant's wider value is kept, not refused, so it counts again once the whole app opens the feature.
+<!--#endif-->
 - **No Azure App Configuration code.** `AppSettingsConfigurationProvider` is a plain configuration source, which a project that moves the whole app's values there replaces.
 
 ## Open questions
-
-<!--#if (multitenant == true)-->
-- **A tenant setting that a client or a cached page reads** would need its tenant's values in the page and its tenant's cached responses purged by a tag of their own. None exists today.
-<!--#endif-->

@@ -1,5 +1,6 @@
 using Bit.BevTools;
 using Bit.Fabric.Client.Core.Components.Pages.Status;
+using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
@@ -14,7 +15,6 @@ public partial class MainLayout : IAsyncDisposable
 
     [AutoInject] private Dom dom = default!;
     [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
-    private FeatureSwitches FeatureSwitches => clientCoreSettings.FeatureSwitches;
     [AutoInject] private Document document = default!;
     [AutoInject] private Keyboard keyboard = default!;
     [AutoInject] private BevToolsLoader bevToolsLoader = default!;
@@ -24,6 +24,8 @@ public partial class MainLayout : IAsyncDisposable
     [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private IUserController userController = default!;
     [AutoInject] private ITenantController tenantController = default!;
+    [AutoInject] private NavigationManager navigationManager = default!;
+    [AutoInject] private IPublicStatusController publicStatusController = default!;
     [AutoInject] private BitExtraServices bitExtraServices = default!;
     [AutoInject] private ClientExceptionHandlerBase exceptionHandler = default!;
     [AutoInject] private ITelemetryContext telemetryContext = default!;
@@ -35,12 +37,38 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     [PersistentState] public bool? IsOnline { get; set; }
 
+    /// <summary>
+    /// The profile the page was prerendered with, so neither a team's logo and color nor what it may turn off disappears for a
+    /// moment as the app takes the page over. Text, as a trimmed app reads no class from its state by reflection.
+    /// </summary>
+    [PersistentState] public string? PrerenderedTenantProfile { get; set; }
+
     private BitDir? currentDir;
     private bool? isIdentityPage;
     /// <summary>A customer's public status page, which has nothing of bit Fabric's own around it.</summary>
     private bool isStatusPage;
     private UserDto? currentUser;
     private TenantDto? currentTenant;
+    /// <summary>
+    /// The team on screen: a status page's own, whoever visits it, with the logo and color the layout wears there, else the
+    /// signed-in user's, whose profile brings no brand.
+    /// </summary>
+    private TenantProfileDto? TenantProfile
+    {
+        get;
+        set
+        {
+            if (value?.AccentColor != field?.AccentColor)
+            {
+                tenantAccentStyle = TenantAccentStyle.Build(value?.AccentColor);
+            }
+            field = value;
+        }
+    }
+    /// <summary>Built once for each color, as it takes a phone some milliseconds and the layout renders on every navigation.</summary>
+    private MarkupString? tenantAccentStyle;
+    /// <summary>The status page the address names, known before the router finds it; null on every other page.</summary>
+    private string? statusPageSlug;
     private AppThemeType? currentTheme;
     private RouteData? currentRouteData;
     private List<Action> unsubscribers = [];
@@ -72,7 +100,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentTenant, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
+        object state = (Body, currentTenant, TenantProfile, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
 
         if (Equals(state, renderedState))
             return false;
@@ -85,6 +113,12 @@ public partial class MainLayout : IAsyncDisposable
     protected override async Task OnInitializedAsync()
     {
         partsDeferred = RendererInfo.IsInteractive;
+        statusPageSlug = StatusPublicPage.SlugOf(navigationManager.GetUriPath());
+
+        if (PrerenderedTenantProfile is not null)
+        {
+            TenantProfile = JsonSerializer.Deserialize(PrerenderedTenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
+        }
 
         await base.OnInitializedAsync();
 
@@ -120,6 +154,17 @@ public partial class MainLayout : IAsyncDisposable
                 currentRouteData = (RouteData?)payload;
                 SetRouteData();
                 StateHasChanged();
+
+                var slug = StatusPublicPage.SlugOf(navigationManager.GetUriPath());
+
+                if (statusPageSlug == slug) return;
+
+                // Into, out of or between status pages: the look is another team's, or the app's own again.
+                statusPageSlug = slug;
+                TenantProfile = null;
+                await LoadStatusPageTeam();
+                await LoadTenantProfile((await authManager.GetAuthenticationStateAsync()).User.GetTenantId(), getCurrentUserCts.Token);
+                StateHasChanged();
             }));
 
             unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.IS_ONLINE_CHANGED, async payload =>
@@ -135,7 +180,7 @@ public partial class MainLayout : IAsyncDisposable
                 // From offline only, as the first answer at start comes while the profile is still on its way.
                 if (wasOffline && IsOnline is true)
                 {
-                    await InvokeAsync(ReloadCurrentUser);
+                    await InvokeAsync(() => Task.WhenAll(ReloadCurrentUser(), LoadStatusPageTeam()));
                 }
             }));
 
@@ -156,7 +201,13 @@ public partial class MainLayout : IAsyncDisposable
                 await InvokeAsync(StateHasChanged);
             }));
 
-            await Task.WhenAll(SetCurrentUser(AuthenticationStateTask), SetCurrentThemeAndRootCssClasses());
+            unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.TENANT_UPDATED, _ => InvokeAsync(async () =>
+            {
+                TenantProfile = await tenantController.GetProfile(getCurrentUserCts.Token);
+                StateHasChanged();
+            })));
+
+            await Task.WhenAll(LoadStatusPageTeam(), SetCurrentUser(AuthenticationStateTask), SetCurrentThemeAndRootCssClasses());
         }
         catch (Exception exp)
         {
@@ -295,6 +346,7 @@ public partial class MainLayout : IAsyncDisposable
         {
             currentUser = null;
             currentTenant = null;
+            await LoadTenantProfile(tenantId: null, getCurrentUserCts.Token);
         }
         else
         {
@@ -302,6 +354,7 @@ public partial class MainLayout : IAsyncDisposable
             [
                 LoadCurrentUser(authUser, getCurrentUserCts.Token),
                 SetCurrentTenantIfNeeded(authUser.GetTenantId(), getCurrentUserCts.Token),
+                LoadTenantProfile(authUser.GetTenantId(), getCurrentUserCts.Token),
             ];
 
             await (currentUserLoads = Task.WhenAll(loads));
@@ -334,6 +387,77 @@ public partial class MainLayout : IAsyncDisposable
         if (currentTenant?.Id == tenantId) return;
 
         currentTenant = await tenantController.GetCurrentTenant(cancellationToken);
+    }
+
+    /// <summary>
+    /// Loads the settings of the user's team that the app reads. Without them the features a team may turn off stay hidden
+    /// from its members (See FeatureView), so a failure isn't shown.
+    /// </summary>
+    private async Task LoadTenantProfile(Guid? tenantId, CancellationToken cancellationToken)
+    {
+        // The page's team, whoever visits it.
+        if (statusPageSlug is not null) return;
+
+        if (tenantId is null)
+        {
+            TenantProfile = null;
+            return;
+        }
+
+        if (TenantProfile?.Id == tenantId) return;
+
+        try
+        {
+            var profile = await tenantController.GetProfile(cancellationToken);
+
+            if (statusPageSlug is null)
+            {
+                SetTenantProfile(profile);
+            }
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            exceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
+    }
+
+    /// <summary>
+    /// Loads the team of the status page on screen, whose logo and color the layout wears around it. It waits for no sign-in
+    /// state, so prerendering asks for it along with the page's own data. Without it the page keeps the app's own look, so a
+    /// failure isn't shown.
+    /// </summary>
+    private async Task LoadStatusPageTeam()
+    {
+        if (statusPageSlug is not { } slug || TenantProfile is not null) return;
+
+        try
+        {
+            var profile = await publicStatusController.GetProfile(slug, default);
+
+            if (statusPageSlug == slug)
+            {
+                SetTenantProfile(profile);
+                StateHasChanged();
+            }
+        }
+        catch (ResourceNotFoundException)
+        {
+            // The status page itself answers an address no page has.
+        }
+        catch (Exception exp)
+        {
+            exceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
+    }
+
+    private void SetTenantProfile(TenantProfileDto profile)
+    {
+        TenantProfile = profile;
+
+        if (RendererInfo.IsInteractive is false)
+        {
+            PrerenderedTenantProfile = JsonSerializer.Serialize(profile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
+        }
     }
 
     private void SetCurrentDir()

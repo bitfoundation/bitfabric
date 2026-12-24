@@ -21,6 +21,12 @@ else
         {
             <AppHead />
         }
+        @if (TenantProfile?.GetLogoUrl(absoluteServerAddress) is { } tenantLogoUrl)
+        {
+            @* After the host page's own icon, so the browser tab takes this one. *@
+            <link rel="icon" href="@tenantLogoUrl" type="image/webp" />
+            <link rel="apple-touch-icon" href="@tenantLogoUrl" />
+        }
         <SectionOutlet SectionName="@AppPageData.HeadSectionName" />
     </HeadContent>
 }

@@ -2,12 +2,14 @@ using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Status;
 
 /// <summary>
 /// A project's public status page (bitfabric-internal/specs/monitoring.md, Status page). MainLayout puts none of bit Fabric's
-/// own parts around it. The banner's words come from the components' states, so the page can't stay green while a part is down.
+/// own parts around it, and gives it its team's color and icon. The banner's words come from the components' states, so the page
+/// can't stay green while a part is down.
 /// </summary>
 public partial class StatusPublicPage
 {
@@ -15,6 +17,13 @@ public partial class StatusPublicPage
     private string Dot => MonitoringWords.Dot(Localizer);
 
     [Parameter] public string? Slug { get; set; }
+
+    /// <summary>The page's team (See MainLayout.LoadStatusPageTeam).</summary>
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+
+    /// <summary>The slug in a status page's address, given without its culture; null for any other page's.</summary>
+    public static string? SlugOf(string path)
+        => path.Split('/', StringSplitOptions.RemoveEmptyEntries) is [var page, var slug] && page.Equals("status", StringComparison.OrdinalIgnoreCase) ? slug : null;
 
     [AutoInject] private UserAgent userAgent = default!;
     [AutoInject] private Notification notification = default!;
@@ -242,30 +251,10 @@ public partial class StatusPublicPage
     private string Monogram => string.Concat((status?.Name ?? "?").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(word => char.ToUpperInvariant(word[0])));
 
     /// <summary>The team's own logo (See Tenant.LogoId), shown in place of the app's icon.</summary>
-    private string? TeamLogoUrl => status?.TeamLogoId is { } id ? new Uri(AbsoluteServerAddress, $"api/v1/Attachment/GetAttachment/{id}/{AttachmentKind.TeamLogo}").ToString() : null;
+    private string? TeamLogoUrl => TenantProfile?.GetLogoUrl(AbsoluteServerAddress);
 
     /// <summary>Whether the visitor came by the team's own host name, where nothing on the page names bit Fabric.</summary>
     private bool OnOwnHost => status?.OwnHostName is { } host && string.Equals(new Uri(NavigationManager.BaseUri).Host, host, StringComparison.OrdinalIgnoreCase);
-
-    /// <summary>
-    /// The team's accent color in place of the theme's primary one, with a text color that reads on it. The server takes
-    /// only #rrggbb (See TenantDto.ACCENT_COLOR_REGEX_PATTERN), which is all that reaches the style.
-    /// </summary>
-    private string? AccentStyle
-    {
-        get
-        {
-            if (status?.AccentColor is not { Length: 7 } accent || accent[0] is not '#' || int.TryParse(accent[1..], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgb) is false)
-                return null;
-
-            var luminance = (0.299 * (rgb >> 16 & 0xFF) + 0.587 * (rgb >> 8 & 0xFF) + 0.114 * (rgb & 0xFF)) / 255;
-            var text = luminance > 0.6 ? "#000000" : "#ffffff";
-
-            var pressed = $"color-mix(in srgb, {accent} 85%, {text})";
-
-            return $"{BitCss.Var.Color.Primary.Main}:{accent};{BitCss.Var.Color.Primary.Hover.Main}:{pressed};{BitCss.Var.Color.Primary.Active.Main}:{pressed};{BitCss.Var.Color.Primary.Text}:{text};";
-        }
-    }
 
     private string Feed(string kind) => new Uri(AbsoluteServerAddress, $"api/v1/PublicStatus/{kind}/{Slug}?language={CultureInfo.CurrentUICulture.Name}").ToString();
 }

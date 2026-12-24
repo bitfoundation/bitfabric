@@ -84,6 +84,14 @@ public partial class ClientAppMessages
     /// </summary>
     public const string SOFT_RESTART = nameof(SOFT_RESTART);
 
+    //#if (multitenant == true)
+    /// <summary>
+    /// A publisher that publishes this message notifies that the current tenant's name, brand or settings changed, so what the
+    /// app shows of it follows without a restart (See MainLayout).
+    /// </summary>
+    public const string TENANT_UPDATED = nameof(TENANT_UPDATED);
+    //#endif
+
     /// <summary>
     /// A publisher that publishes this message notifies that the online status of the app has changed.
     /// <inheritdoc cref="Parameters.IsOnline"/>

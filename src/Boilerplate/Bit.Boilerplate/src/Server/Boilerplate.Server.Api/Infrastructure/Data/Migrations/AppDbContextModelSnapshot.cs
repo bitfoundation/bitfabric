@@ -2136,6 +2136,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("TEXT");
 
+                b.Property<string>("AccentColor")
+                    .HasMaxLength(7)
+                    .HasColumnType("TEXT");
+
                 b.Property<string>("Domain")
                     .HasMaxLength(253)
                     .HasColumnType("TEXT");
@@ -2149,6 +2153,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<bool>("IsActive")
                     .HasColumnType("INTEGER");
+
+                b.Property<Guid?>("LogoId")
+                    .HasColumnType("TEXT");
 
                 b.Property<string>("Name")
                     .IsRequired()

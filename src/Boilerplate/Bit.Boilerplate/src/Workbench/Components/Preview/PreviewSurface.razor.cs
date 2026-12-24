@@ -1,3 +1,8 @@
+//+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
+
 namespace Boilerplate.Workbench.Components.Preview;
 
 /// <summary>
@@ -9,4 +14,11 @@ public partial class PreviewSurface
 
     /// <summary>Draws the device's status bar over the top safe area, for previews of handheld devices.</summary>
     [Parameter] public bool ShowStatusBar { get; set; }
+    //#if (multitenant == true)
+
+    [AutoInject] private Boilerplate.Client.Core.ClientCoreSettings settings = default!;
+
+    /// <summary>The app's own brand and the whole app's switches, without which the app's components hide what a tenant may turn off.</summary>
+    private TenantProfileDto TenantProfile => field ??= new() { FeatureSwitches = settings.FeatureSwitches };
+    //#endif
 }

@@ -232,6 +232,24 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Sie sind bereits Admin von {0} Mandanten, mehr können Sie nicht haben.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>Besucher und Nutzer deines Mandanten sehen sein Logo und seine Farbe statt der der App. Wer selbst eine Akzentfarbe gewählt hat, behält sie.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>Logo hochladen</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>Akzentfarbe</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>Wähle eine Farbe, etwa #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>Standardfarbe verwenden</value>
+  </data>
   <data name="DisabledInTenant" xml:space="preserve">
     <value>In diesem Mandanten deaktiviert</value>
   </data>

@@ -4,7 +4,9 @@
 @inherits LayoutComponentBase
 
 @*#if (multitenant == true)*@
-<CascadingValue Value="currentTenant">
+@* In the body rather than the head, whose content the app takes over only after its first render: the color would blink. *@
+@tenantAccentStyle
+<CascadingValue Value="currentTenant"><CascadingValue Value="TenantProfile">
     @*#endif*@
     <CascadingValue Value="currentDir">
         <CascadingValue Value="currentUser">
@@ -211,7 +213,7 @@
                         <AppConsentBanner />
 
                         @*#if (signalR == true)*@
-                        <FeatureView Access="FeatureSwitches.AiChat">
+                        <FeatureView Access="switches => switches.AiChat">
                             <AppAiChatPanel />
                         </FeatureView>
                         @*#endif*@
@@ -222,5 +224,5 @@
         </CascadingValue>
     </CascadingValue>
     @*#if (multitenant == true)*@
-</CascadingValue>
+</CascadingValue></CascadingValue>
 @*#endif*@

@@ -232,6 +232,24 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Vous êtes déjà l'administrateur de {0} locataires, soit le maximum autorisé.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>Les visiteurs et les utilisateurs de votre locataire voient son logo et sa couleur à la place de ceux de l'app. Ceux qui ont choisi leur propre couleur d'accent la gardent.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>Téléverser le logo</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>Couleur d'accent</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>Choisissez une couleur, comme #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>Utiliser la couleur par défaut</value>
+  </data>
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Désactivé dans ce locataire</value>
   </data>

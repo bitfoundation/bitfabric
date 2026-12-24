@@ -28,6 +28,12 @@ public partial class TenantController : AppControllerBase, ITenantController
         return await DbContext.Tenants.Where(t => t.Id == tenantId).Project().FirstOrDefaultAsync(cancellationToken);
     }
 
+    [HttpGet, Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
+    public Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken)
+    {
+        return Task.FromResult(new TenantProfileDto { Id = User.GetTenantId()!.Value, FeatureSwitches = AppSettings.FeatureSwitches });
+    }
+
     /// <summary>
     /// Asks for no elevated access: it gives its maker an empty tenant and nothing of anyone else's. Renaming, inviting
     /// and leaving do ask.

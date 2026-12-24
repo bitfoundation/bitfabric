@@ -14,6 +14,10 @@ public interface ITenantController : IAppController
     [HttpGet]
     Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken);
 
+    /// <summary>Returns the settings of the current tenant that the clients read (See <see cref="TenantProfileDto"/>).</summary>
+    [HttpGet]
+    Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken);
+
     /// <summary>
     /// Creates a new tenant, its t-admin role and assigns the current user to it, so she can switch into it afterwards.
     /// </summary>

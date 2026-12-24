@@ -33,6 +33,9 @@ public static class AppDesignSystems
     {
         CreateParameters = MaterialDesignSystem.CreateParameters,
         ThemePresets = MaterialDesignSystem.ThemePresets,
+        //#if (multitenant == true)
+        CreateAccentVariables = MaterialDesignSystem.CreateAccentVariables,
+        //#endif
         IconSet = "material",
         FloatingLabels = true,
         PillButtons = true,
@@ -46,6 +49,9 @@ public static class AppDesignSystems
     {
         CreateParameters = GlassDesignSystem.CreateParameters,
         ThemePresets = GlassDesignSystem.ThemePresets,
+        //#if (multitenant == true)
+        CreateAccentVariables = GlassDesignSystem.CreateAccentVariables,
+        //#endif
         // Phosphor's line is the closest to SF Symbols that every platform can draw.
         IconSet = "phosphor",
         MoreAsMenu = true,

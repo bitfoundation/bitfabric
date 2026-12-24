@@ -15,6 +15,10 @@ public sealed class WorkbenchTenantController(WorkbenchScenarioState scenarioSta
     public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)
         => Task.FromResult<TenantDto?>(TenantSamples.All(key => localizer[key])[0]);
 
+    /// <summary>Not a read of a page either: the sample tenants keep the app's brand and narrow no feature.</summary>
+    public Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken)
+        => Task.FromResult(new TenantProfileDto { Id = WorkbenchClaims.TenantId });
+
     public Task<TenantDto> Create(TenantDto request, CancellationToken cancellationToken)
         => Save(() =>
         {

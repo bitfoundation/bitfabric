@@ -81,6 +81,7 @@
                                 case AppSettingKind.Boolean:
                                     <BitToggle @bind-Value="input.Boolean"
                                                AriaLabel="@name"
+                                               Disabled="@(IsTenantView && OpensMore(setting, "true"))"
                                                OnText="@Localizer[nameof(AppStrings.AppSettingsOn)]"
                                                OffText="@Localizer[nameof(AppStrings.AppSettingsOff)]" />
                                     break;
@@ -146,6 +147,12 @@
                             </BitButton>
                         </BitStack>
 
+                        @if (IsTenantView && setting.Group is AppSettingGroup.Features)
+                        {
+                            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                                @Localizer[nameof(AppStrings.AppSettingsFeatureCeiling), Show(setting, setting.WholeAppValue)]
+                            </BitText>
+                        }
                         @if (row is not null)
                         {
                             <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.25rem 0.75rem">

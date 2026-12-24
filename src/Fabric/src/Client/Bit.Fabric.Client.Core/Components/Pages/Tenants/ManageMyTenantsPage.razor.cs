@@ -193,15 +193,18 @@ public partial class ManageMyTenantsPage
         return new() { { "Authorization", $"Bearer {accessToken}" } };
     }
 
-    /// <summary>The server answers with the id it stored the logo under, a new one each time (See AttachmentController.UploadTeamLogo).</summary>
-    private void OnLogoUploaded(BitFileInfo file)
+    /// <summary>
+    /// The logo is saved on its own, so the team has a new version while the form may hold edits that aren't saved yet: the
+    /// form keeps them and takes the version, or saving them would conflict.
+    /// </summary>
+    private async Task OnLogoChanged()
     {
         isUploadingLogo = false;
 
-        if (currentTenant is not null && Guid.TryParse(file.Message?.Trim('"'), out var logoId))
-        {
-            currentTenant.LogoId = logoId;
-        }
+        if (await tenantController.GetCurrentTenant(CurrentCancellationToken) is not { } tenant || currentTenant is null) return;
+
+        currentTenant.LogoId = editingTenant.LogoId = tenant.LogoId;
+        currentTenant.Version = editingTenant.Version = tenant.Version;
     }
 
     private void OnLogoFailed(BitFileInfo file)
@@ -212,14 +215,14 @@ public partial class ManageMyTenantsPage
 
     private async Task RemoveLogo()
     {
-        if (isUploadingLogo || currentTenant is null) return;
+        if (isUploadingLogo) return;
 
         isUploadingLogo = true;
 
         try
         {
             await attachmentController.DeleteTeamLogo(CurrentCancellationToken);
-            currentTenant.LogoId = null;
+            await OnLogoChanged();
         }
         finally
         {

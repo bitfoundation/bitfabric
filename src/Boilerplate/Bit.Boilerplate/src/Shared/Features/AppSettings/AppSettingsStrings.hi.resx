@@ -164,10 +164,13 @@
     <value>यह टेनेंट</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>ये हर टेनेंट पर लागू होती हैं। अगर किसी सेटिंग का टेनेंट का अपना मान है, तो वही लागू होता है।</value>
+    <value>ये हर टेनेंट पर लागू होती हैं। अगर किसी सेटिंग का टेनेंट का अपना मान है, तो वही लागू होता है। किसी सुविधा के लिए वह तभी गिना जाता है जब वह ज़्यादा सीमित हो।</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>ये पूरे ऐप के मानों की जगह, सिर्फ़ इस टेनेंट पर लागू होती हैं।</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>पूरे ऐप का मान {0} है। यह टेनेंट इसे सिर्फ़ और सीमित कर सकता है।</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>पूरे ऐप का मान इस्तेमाल करें</value>

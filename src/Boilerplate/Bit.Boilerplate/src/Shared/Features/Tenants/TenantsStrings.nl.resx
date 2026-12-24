@@ -232,6 +232,24 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Je bent al beheerder van {0} tenants, het maximum dat je kunt hebben.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>Bezoekers en gebruikers van je tenant zien het logo en de kleur ervan in plaats van die van de app. Wie zelf een accentkleur heeft gekozen, houdt die.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>Logo uploaden</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>Accentkleur</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>Kies een kleur, zoals #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>Standaardkleur gebruiken</value>
+  </data>
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Uitgeschakeld in deze tenant</value>
   </data>

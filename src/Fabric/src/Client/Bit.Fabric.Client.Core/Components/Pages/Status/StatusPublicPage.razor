@@ -9,15 +9,16 @@
              ShareSiteName="@(OnOwnHost ? status?.Name : null)"
              ShareLogo="@(OnOwnHost ? TeamLogoUrl ?? IconUrl : null)">
     <Head>
-        @if (OnOwnHost && (TeamLogoUrl ?? IconUrl) is { } ownIcon)
+        @* A team with no logo of its own; the logo is the layout's to set (See AppHeadCoordinator). *@
+        @if (OnOwnHost && TeamLogoUrl is null && IconUrl is { } appIcon)
         {
-            <link rel="icon" href="@ownIcon" />
-            <link rel="apple-touch-icon" href="@ownIcon" />
+            <link rel="icon" href="@appIcon" />
+            <link rel="apple-touch-icon" href="@appIcon" />
         }
     </Head>
 </AppPageData>
 
-<div class="status-site" style="@AccentStyle">
+<div class="status-site">
     @if (isLoading)
     {
         <div class="site-bar">
@@ -45,7 +46,7 @@
                 @if (TeamLogoUrl is { } teamLogoUrl)
                 {
                     @* The team's own logo, linked to its website, in place of the app's icon (See Tenant.LogoId). *@
-                    <a class="team-logo" href="@status.TeamWebsite" target="@(status.TeamWebsite is null ? null : "_blank")" rel="noopener">
+                    <a class="team-logo" href="@TenantProfile?.WebsiteUrl" target="@(TenantProfile?.WebsiteUrl is null ? null : "_blank")" rel="noopener">
                         <BitImage Src="@teamLogoUrl" Alt="@status.Name" Height="2.5rem" ImageFit="BitImageFit.Contain" />
                     </a>
                 }

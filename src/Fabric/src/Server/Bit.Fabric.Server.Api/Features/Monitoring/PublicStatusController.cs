@@ -7,6 +7,7 @@ using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Microsoft.AspNetCore.Cors;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring;
@@ -36,6 +37,21 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
         var (page, project) = await Find(slug, cancellationToken);
 
         return await statusPages.BuildPublic(page, project, language, cancellationToken);
+    }
+
+    /// <summary>
+    /// The brand of the team a published page is of, which the app's layout wears around the page. Asked for by the page's slug,
+    /// so it is the same for every visitor and kept and purged with the page's other answers.
+    /// </summary>
+    [HttpGet("{slug}")]
+    [AppResponseCache(SharedMaxAge = 60, UserAgnostic = true, CacheTagTemplate = StatusPageService.PublicCacheTagTemplate)]
+    public async Task<TenantProfileDto> GetProfile(string slug, CancellationToken cancellationToken)
+    {
+        return await DbContext.StatusPages.IgnoreQueryFilters()
+            .Where(page => page.Slug == slug && page.IsPublished)
+            .Select(page => new TenantProfileDto { Id = page.TenantId, LogoId = page.Tenant!.LogoId, AccentColor = page.Tenant.AccentColor, WebsiteUrl = page.Tenant.WebsiteUrl })
+            .FirstOrDefaultAsync(cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
     }
 
     /// <summary>Not kept on the edge: Server.Web asks past it and keeps the answer a minute itself (See StatusPageHostNamesExtensions).</summary>

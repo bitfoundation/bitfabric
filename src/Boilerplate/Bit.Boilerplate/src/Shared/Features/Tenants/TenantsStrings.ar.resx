@@ -232,6 +232,24 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>أنت بالفعل مسؤول عن {0} من المستأجرين، وهو الحد الأقصى المسموح لك.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>يرى زوار مستأجرك ومستخدموه شعاره ولونه بدلًا من شعار التطبيق ولونه. ومن اختار لون تمييز خاصًا به يحتفظ به.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>الشعار</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>رفع الشعار</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>لون التمييز</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>اختر لونًا، مثل #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>استخدام اللون الافتراضي</value>
+  </data>
   <data name="DisabledInTenant" xml:space="preserve">
     <value>معطّل في هذا المستأجر</value>
   </data>

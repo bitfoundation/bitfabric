@@ -1,4 +1,8 @@
+//+:cnd:noEmit
 using System.Reflection;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Layout.Diagnostic;
 
@@ -10,6 +14,10 @@ namespace Boilerplate.Client.Core.Components.Layout.Diagnostic;
 /// </summary>
 public partial class AppFeaturesPanel
 {
+    //#if (multitenant == true)
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+
+    //#endif
     private Item[] switches = [];
     private Group[] groups = [];
 
@@ -18,13 +26,17 @@ public partial class AppFeaturesPanel
         await base.OnParamsSetAsync();
 
         var user = (await AuthenticationStateTask).User;
+        var current = FeatureSwitches;
+        //#if (multitenant == true)
+        current = TenantProfile?.FeatureSwitches ?? current;
+        //#endif
 
         switches = [.. typeof(FeatureSwitches).GetProperties()
             .Select(property => (Property: property, Setting: property.GetCustomAttribute<EditableSettingAttribute>()))
             .Where(s => s.Setting is not null)
             .Select(s =>
             {
-                var (value, isOn) = s.Property.GetValue(FeatureSwitches) switch
+                var (value, isOn) = s.Property.GetValue(current) switch
                 {
                     FeatureAccess access => (access.ToString(), access.Allows(user)),
                     bool on => (on ? "On" : "Off", on),

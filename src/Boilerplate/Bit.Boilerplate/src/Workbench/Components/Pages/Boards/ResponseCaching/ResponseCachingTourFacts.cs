@@ -133,7 +133,7 @@ public static class ResponseCachingTourFacts
         ]));
 
     public static readonly GuideStop Keys = new("keys", "Keys and Vary", BitIconName.Globe, "What tells two cached answers apart",
-        "The output cache keys on the path, the query, the host, Origin, X-Origin and a page's culture; the edge and the browser learn the same from the url and Vary.",
+        "The output cache keys on the path, the query, the host, Origin, X-Origin, the app's version and a page's culture; the edge and the browser learn the same from the url and Vary.",
         [
             new GuideCode(ResponseCachingFacts.VaryRules),
             new GuideList(
@@ -141,6 +141,7 @@ public static class ResponseCachingTourFacts
                 "`VaryByHost`: each host the app answers on.",
                 "`Origin`: the CORS middleware runs before the output cache and echoes the caller's origin in `Access-Control-Allow-Origin`. Without the rule, the first caller's would be replayed to every other origin, and their browsers would reject it.",
                 "`X-Origin`: the header a Blazor Hybrid or standalone WebAssembly client sends to say which web app url it runs under (`HttpRequestExtensions.GetWebAppUrl`), which can end up in the response.",
+                "The app's version, with its commit in a Release build: in Redis an entry outlives a deployment, and the new version may render the same url differently. The edge doesn't know the version, so the deploy workflow purges it.",
                 "Culture, for pages only: a page's text is translated and its direction flips, while an api answer carries data the client formats itself, so the api isn't split once per language."),
             new GuideText("The response tells shared caches the same with `Vary: Origin, X-Origin`."),
             new GuideCallout(true, "A CDN may ignore Vary", "Cloudflare keys every cached response on `Origin` by itself, but considers the rest of `Vary` only when the zone has a Cache Rules Vary setting. Give it `accept-encoding` and `x-origin` on Normalize values, and Normalize values as its default too. Leave `origin` out: Cloudflare refuses it there, and it's in the key already. Don't make Bypass caching the default: a response whose `Vary` names a header the setting doesn't list is then never cached, and the static files' `Vary: Content-Encoding` and the app's `Vary: Origin` are such headers. Without the setting, the edge keeps one copy per url and hands it to callers of every `X-Origin`. Configure it before turning `EnableCdnEdgeCaching` on."),
@@ -190,6 +191,10 @@ public static class ResponseCachingTourFacts
             new GuideText("`CacheTagTemplate` tags by something other than the path. An attachment is tagged `Attachment-{attachmentId}`, so every kind and every `?v=` of it goes with one purge:"),
             new GuideCode(ResponseCachingFacts.AttachmentGet),
             new GuideCode(ResponseCachingFacts.AttachmentPurge),
+            //#if (multitenant == true)
+            new GuideText("A tenant's logo, color and settings show on every page, so a change to one can't name the paths. Each copy also carries a tag of whose it is: the tenant of a signed-in caller, else the host the visitor came by, and its sub-domain. One purge then drops every page of that tenant and leaves the others' cached:"),
+            new GuideCode(ResponseCachingFacts.PurgeTenant),
+            //#endif
             new GuideText("Another CDN in front of the app honors `s-maxage` and `Vary` the same way, but nothing here purges it."),
             //#if (cloudflare == true)
             new GuideText("On the CDN it's Cloudflare's [purge by cache-tag](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/), on every plan including Free since 2025. Against a purge by url:"),

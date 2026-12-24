@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.Components;
 
 public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
@@ -53,7 +54,12 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
     /// </summary>
     [AutoInject] protected AbsoluteServerAddressProvider AbsoluteServerAddress { get; set; } = default!;
 
-    /// <summary>The features turned on or off on the App settings page, as this app started with them.</summary>
+    /// <summary>
+    /// The features turned on or off for the whole app on the App settings page, as this app started with them.
+    //#if (multitenant == true)
+    /// One a tenant may narrow, such as the AI chat, shows through <see cref="Common.FeatureView"/> instead.
+    //#endif
+    /// </summary>
     protected FeatureSwitches FeatureSwitches => field ??= serviceProvider.GetRequiredService<ClientCoreSettings>().FeatureSwitches;
 
 

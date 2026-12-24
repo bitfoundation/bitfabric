@@ -3,6 +3,9 @@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor *@
 @inherits WorkbenchComponentBase
 
+@*#if (multitenant == true)*@
+<CascadingValue Value="TenantProfile" IsFixed>
+@*#endif*@
 @if (ShowStatusBar && Scenario.BrowserBars == (0, 0) && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
 {
     <DeviceStatusBar Device="Scenario.DevicePreset" />
@@ -51,3 +54,6 @@ else
 
 @* The app's snack bars, which the page's messages show in. *@
 <ChromeSnackBar />
+@*#if (multitenant == true)*@
+</CascadingValue>
+@*#endif*@

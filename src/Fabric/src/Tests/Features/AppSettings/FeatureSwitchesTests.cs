@@ -1,7 +1,14 @@
+using Bit.Fabric.Client.Core.Components.Common;
 using Bit.Fabric.Server.Api.Features.Chatbot;
+using Bit.Fabric.Shared.Features.AppSettings;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Bit.Fabric.Tests.Features.Chatbot;
+using Bit.Fabric.Tests.Features.Diagnostics;
+using Bunit;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using static Bit.Fabric.Tests.Features.Chatbot.TestVoiceCall;
 
@@ -11,7 +18,7 @@ namespace Bit.Fabric.Tests.Features.AppSettings;
 [TestClass]
 public class FeatureSwitchesTests
 {
-    public TestContext TestContext { get; set; } = default!;
+    public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
     /// <summary>
     /// The chat and each of its pictures, dictation, read aloud and calls can be kept from everyone, kept to signed-in users
@@ -29,6 +36,105 @@ public class FeatureSwitchesTests
 
         Assert.AreEqual(AppSettingGroup.Features, setting.Group);
         Assert.AreSequenceEqual(["Off", "SignedIn", "Everyone"], setting.Choices);
+    }
+
+    /// <summary>
+    /// Of the whole app's value and a team's, the stricter applies to a feature: a team closes what the whole app opens, and
+    /// opens nothing it closes. A setting that is no feature has no stricter value, so the team's own applies.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow("FeatureSwitches:AiChat", "Off", "Everyone", false)]
+    [DataRow("FeatureSwitches:AiChat", "Everyone", "Everyone", false)]
+    [DataRow("FeatureSwitches:AiChat", "Everyone", "SignedIn", true)]
+    [DataRow("FeatureSwitches:VoiceCalls", "SignedIn", "Off", true)]
+    [DataRow("FeatureSwitches:SignUp", "true", "false", true)]
+    [DataRow("Identity:MaxPrivilegedSessionsCount", "9", "3", false)]
+    public void ATeamOnlyNarrowsAFeature(string key, string teamsValue, string wholeAppValue, bool opensMore)
+    {
+        var setting = AppSettingsCatalog.Find(typeof(Server.Api.ServerApiSettings), key);
+
+        Assert.AreEqual(opensMore, AppSettingsCatalog.OpensMore(setting!, teamsValue, wholeAppValue));
+    }
+
+    /// <summary>
+    /// A team's member sees a feature by the team's switches, and nothing before the app knows them, so one the team turned
+    /// off never shows for a moment. Whoever is in no team sees it by the whole app's.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
+    public async Task AFeatureShowsByTheTeamsSwitches()
+    {
+        await using var ctx = AppFeaturesPanelTests.CreateContext(configuration => configuration["FeatureSwitches:AiChat"] = nameof(FeatureAccess.Everyone));
+
+        var (team, anotherTeam) = (Guid.NewGuid(), Guid.NewGuid());
+        ClaimsPrincipal visitor = new(new ClaimsIdentity()), member = new(new ClaimsIdentity([new Claim(AppClaimTypes.TENANT_ID, team.ToString())], "Test"));
+
+        bool Shows(ClaimsPrincipal who, TenantProfileDto? profile) => ctx.Render<FeatureView>(parameters =>
+        {
+            parameters.Add(p => p.Access, switches => switches.AiChat)
+                .AddCascadingValue(Task.FromResult(new AuthenticationState(who)))
+                .AddChildContent("the chat");
+
+            if (profile is not null)
+            {
+                parameters.AddCascadingValue(profile);
+            }
+        }).Markup.Contains("the chat");
+
+        Assert.IsTrue(Shows(visitor, null));
+        Assert.IsFalse(Shows(member, null), "The chat shows before the app knows whether the team has it.");
+        Assert.IsFalse(Shows(member, new() { Id = anotherTeam, FeatureSwitches = { AiChat = FeatureAccess.Everyone } }), "The chat shows by the team she switched away from.");
+        Assert.IsTrue(Shows(member, new() { Id = team, FeatureSwitches = { AiChat = FeatureAccess.SignedIn } }));
+        Assert.IsFalse(Shows(member, new() { Id = team, FeatureSwitches = { AiChat = FeatureAccess.Off } }));
+    }
+
+    /// <summary>
+    /// A team's admin turns the AI chat off for the team alone: its members' apps hide it and the server refuses it, while
+    /// whoever is in another team or none keeps it. Opening it further than the whole app does changes nothing.
+    /// </summary>
+    [TestMethod]
+    public async Task ATeamTurnsTheAiChatOffForItselfAlone()
+    {
+        const string aiChat = "FeatureSwitches:AiChat";
+
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration => configuration[aiChat] = nameof(FeatureAccess.SignedIn)).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await TestAccountUtils.Elevate(client, email, cancellationToken);
+
+        var teams = client.GetController<ITenantController>();
+        var team = await teams.Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(team.Id, cancellationToken));
+
+        var appSettings = client.GetController<IAppSettingsController>();
+
+        var saved = await appSettings.Save(new() { Key = aiChat, Value = nameof(FeatureAccess.Everyone), IsTenantValue = true }, cancellationToken);
+        Assert.AreEqual(FeatureAccess.SignedIn, await TeamsChat(), "A team opened the chat to visitors, which the whole app doesn't.");
+        await UploadAiChatImage(client);
+
+        saved = await appSettings.Save(new() { Key = aiChat, Value = nameof(FeatureAccess.Off), IsTenantValue = true, Version = saved.Version }, cancellationToken);
+        Assert.AreEqual(FeatureAccess.Off, await TeamsChat());
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => UploadAiChatImage(client), "The server still answers a chat the team turned off.");
+
+        await using (var anotherClient = server.CreateAppClient())
+        {
+            await TestAccountUtils.CreateAndSignIn(anotherClient, cancellationToken);
+            await UploadAiChatImage(anotherClient);
+        }
+
+        await appSettings.Reset(saved, cancellationToken);
+        Assert.AreEqual(FeatureAccess.SignedIn, await TeamsChat());
+
+        async Task<FeatureAccess> TeamsChat() => (await teams.GetProfile(cancellationToken)).FeatureSwitches.AiChat;
+
+        async Task UploadAiChatImage(AppClient by)
+        {
+            using var form = Form(new ByteArrayContent(TestImageFactory.Solid(TestImageFactory.Red, 64, 64)), "image/png");
+            using var response = await by.HttpClient.PostAsync("api/v1/Attachment/UploadAiChatImage", form, cancellationToken);
+        }
     }
 
     /// <summary>With the chat or its pictures off, no image is taken, whatever an older app still sends.</summary>

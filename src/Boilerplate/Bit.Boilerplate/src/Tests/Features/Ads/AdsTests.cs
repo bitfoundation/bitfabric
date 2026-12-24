@@ -11,6 +11,9 @@ using Boilerplate.Client.Web;
 using Boilerplate.Client.Web.Infrastructure.Services;
 using Boilerplate.Client.Core.Components.Pages.Settings;
 //#endif
+//#if (signalR == true && multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Tests.Features.Ads;
 
@@ -133,6 +136,10 @@ public class AdsTests
         ctx.Services.AddLogging();
         ctx.Services.AddClientWebProjectServices(configuration);
         ctx.Services.AddCascadingAuthenticationState();
+        //#if (multitenant == true)
+        // As the layout does: the tenant's switches say whether the chat shows.
+        ctx.Services.AddCascadingValue(_ => new TenantProfileDto { FeatureSwitches = { AiChat = FeatureAccess.Everyone } });
+        //#endif
         ctx.Services.AddScoped<ClientExceptionHandlerBase, WebClientExceptionHandler>();
         ctx.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri("http://localhost/") });
         ctx.Services.AddBrowserlessClientServices();

@@ -14,7 +14,7 @@
                AriaLabel="@Localizer[nameof(AppStrings.OpenNavigationMenuTitle)]" />
 
     <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)" Class="logo" AriaLabel="@Localizer[nameof(AppStrings.Home)]">
-        <BitImage Src="_content/Boilerplate.Client.Core/images/bit-logo.svg" Alt="" Height="1.5rem" />
+        <BitImage Src="@LogoUrl" Alt="" Height="1.5rem" />
     </BitLink>
 
     @*#if (multitenant == true)*@
@@ -88,7 +88,7 @@
           CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]"
           Style="--bit-Panel-padding:1rem">
     <Header>
-        <BitImage Src="_content/Boilerplate.Client.Core/images/bit-logo.svg" Alt="" Height="1.5rem" />
+        <BitImage Src="@LogoUrl" Alt="" Height="1.5rem" />
     </Header>
     <Body>
         @* Built as it first opens, so a page loads without it. *@

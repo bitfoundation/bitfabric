@@ -47,7 +47,7 @@
         @*#if (signalR == true)*@
         @if (showTroubleButton)
         {
-            <FeatureView Access="FeatureSwitches.AiChat">
+            <FeatureView Access="switches => switches.AiChat">
                 <BitButton OnClick="WrapHandled(HandleAdTrouble)">
                     @Localizer[nameof(AppStrings.UpgradeAdHaveTrouble)]
                 </BitButton>

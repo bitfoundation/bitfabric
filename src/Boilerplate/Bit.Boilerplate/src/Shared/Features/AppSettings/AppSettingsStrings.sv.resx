@@ -164,10 +164,13 @@
     <value>Denna tenant</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>Dessa gäller för alla tenants. Har en tenant ett eget värde för en inställning går det före.</value>
+    <value>Dessa gäller för alla tenants. Har en tenant ett eget värde för en inställning går det före. För en funktion räknas det bara när det är snävare.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>Dessa gäller bara för denna tenant, i stället för hela appens värden.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>Hela appens värde är {0}. Denna tenant kan bara begränsa det.</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>Använd hela appens värde</value>

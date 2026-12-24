@@ -164,10 +164,13 @@
     <value>هذا المستأجر</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>تنطبق هذه على كل المستأجرين. إذا كانت للمستأجر قيمة خاصة به لإعداد ما، فالأولوية لها.</value>
+    <value>تنطبق هذه على كل المستأجرين. إذا كانت للمستأجر قيمة خاصة به لإعداد ما، فالأولوية لها. أما في الميزات فلا تُحتسب إلا إذا كانت أضيق.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>تنطبق هذه على هذا المستأجر فقط، بدلًا من قيم التطبيق كله.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>قيمة التطبيق كله هي {0}. لا يمكن لهذا المستأجر إلا تضييقها.</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>استخدام قيمة التطبيق كله</value>

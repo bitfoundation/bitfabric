@@ -143,15 +143,6 @@ public partial class PublicStatusDto
     /// <summary>The app's own icon, an attachment of its own (See MonitoringDto.IconId); null for none, and the page shows a monogram.</summary>
     public Guid? IconId { get; set; }
 
-    /// <summary>The team's logo (<c>TeamLogo</c> attachment), shown in place of the app's icon; null for none.</summary>
-    public Guid? TeamLogoId { get; set; }
-
-    /// <summary>The team's brand color, such as <c>#0065ef</c>, the page's accent; null for the theme's own.</summary>
-    public string? AccentColor { get; set; }
-
-    /// <summary>The team's own website, which the logo leads to.</summary>
-    public string? TeamWebsite { get; set; }
-
     /// <summary>
     /// The team's own host name for the page, such as <c>status.myapp.com</c>, once it serves it. A visit there shows the
     /// team's brand alone: none of bit Fabric's marks.

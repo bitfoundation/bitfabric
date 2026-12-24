@@ -21,6 +21,7 @@ public partial class TenantController : AppControllerBase, ITenantController
     [AutoInject] private IdentityEmailService emailService = default!;
     [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
+    [AutoInject] private ResponseCacheService responseCacheService = default!;
 
     [HttpGet]
     public async Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)
@@ -31,6 +32,25 @@ public partial class TenantController : AppControllerBase, ITenantController
             return null;
 
         return await DbContext.Tenants.Where(t => t.Id == tenantId).Project().FirstOrDefaultAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// <inheritdoc cref="ITenantController.GetProfile"/>
+    /// Kept by the shared caches alone: a browser's copy couldn't be purged (See ResponseCacheService.PurgeTenantResponses).
+    /// </summary>
+    [HttpGet, AllowAnonymous]
+    [AppResponseCache(SharedMaxAge = 60 * 5, UserAgnostic = true)]
+    public async Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken)
+    {
+        var tenantId = TenantProvider.GetCurrentTenantId();
+
+        var profile = await DbContext.Tenants.Where(t => t.Id == tenantId)
+            .Select(t => new TenantProfileDto { Id = t.Id, LogoId = t.LogoId, AccentColor = t.AccentColor })
+            .FirstOrDefaultAsync(cancellationToken) ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+
+        profile.FeatureSwitches = AppSettings.FeatureSwitches;
+
+        return profile;
     }
 
     [HttpPost, Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
@@ -107,6 +127,9 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
 
+        // Until now its sub domain showed the fallback tenant's pages.
+        await responseCacheService.PurgeTenantResponses(tenantToAdd);
+
         return tenantToAdd.Map();
     }
 
@@ -124,6 +147,7 @@ public partial class TenantController : AppControllerBase, ITenantController
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
         var isActive = entityToUpdate.IsActive;
+        var (previousName, previousDomain) = (entityToUpdate.Name, entityToUpdate.Domain);
 
         dto.Patch(entityToUpdate);
 
@@ -134,6 +158,8 @@ public partial class TenantController : AppControllerBase, ITenantController
         await DbContext.SaveChangesAsync(cancellationToken);
 
         await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
+
+        await responseCacheService.PurgeTenantResponses(entityToUpdate.Id, [previousName, entityToUpdate.Name], [previousDomain, entityToUpdate.Domain]);
 
         return entityToUpdate.Map();
     }
@@ -218,6 +244,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         // The custom domain is matched against the request host (case-insensitive), so it's stored as a lowercase host; a blank one becomes null.
         // It serves the tenant only once verified (See TenantDomains).
         tenant.Domain = string.IsNullOrWhiteSpace(tenant.Domain) ? null : tenant.Domain.Trim().ToLowerInvariant();
+        tenant.AccentColor = string.IsNullOrWhiteSpace(tenant.AccentColor) ? null : tenant.AccentColor.Trim().ToLowerInvariant();
 
         var entry = DbContext.Entry(tenant);
 

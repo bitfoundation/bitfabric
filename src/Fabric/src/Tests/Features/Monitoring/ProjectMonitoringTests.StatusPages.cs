@@ -3,6 +3,8 @@ using Bit.Fabric.Server.Api.Infrastructure.Data;
 using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Tests.Features.Identity;
 using Microsoft.AspNetCore.OutputCaching;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
@@ -325,7 +327,7 @@ public partial class ProjectMonitoringTests
         }
 
         var tag = await TagOf($"Get/{page.Slug}");
-        foreach (var path in new[] { $"Get/{page.Slug}?language=fa-IR", $"Rss/{page.Slug}", $"Atom/{page.Slug}", $"Summary/{page.Slug}", $"Calendar/{page.Slug}", $"Badge/{page.Slug}", $"Embed/{page.Slug}" })
+        foreach (var path in new[] { $"Get/{page.Slug}?language=fa-IR", $"GetProfile/{page.Slug}", $"Rss/{page.Slug}", $"Atom/{page.Slug}", $"Summary/{page.Slug}", $"Calendar/{page.Slug}", $"Badge/{page.Slug}", $"Embed/{page.Slug}" })
         {
             Assert.AreEqual(tag, await TagOf(path), $"{path} is kept under a tag of its own, which a purge of the page misses.");
         }
@@ -365,6 +367,14 @@ public partial class ProjectMonitoringTests
         var now = DateTimeOffset.UtcNow;
         var window = await Purged("A maintenance scheduled", () => incidents.AddMaintenanceWindow(new() { MonitoringId = project.Id, Title = "Moving the database", StartsAt = now.AddDays(1), EndsAt = now.AddDays(1).AddHours(1) }, TestContext.CancellationToken));
         await Purged("A maintenance cancelled", async () => { await incidents.DeleteMaintenanceWindow(window.Id, window.Version, TestContext.CancellationToken); return true; });
+
+        // The team's color, which the app's layout reads from GetProfile and wears around the page.
+        var admin = await client.GetController<IUserController>().GetCurrentUser(TestContext.CancellationToken);
+        await TestAccountUtils.Elevate(client, admin.Email!, TestContext.CancellationToken);
+        var tenants = client.GetController<ITenantController>();
+        var team = (await tenants.GetCurrentTenant(TestContext.CancellationToken))!;
+        team.AccentColor = "#c2410c";
+        await Purged("A new color of the team's", () => tenants.Update(team, TestContext.CancellationToken));
 
         page.Slug = $"moved-{Guid.NewGuid():N}";
         page = await Purged("Moving the page to a new address", () => statusPages.SaveStatusPage(page, TestContext.CancellationToken));
