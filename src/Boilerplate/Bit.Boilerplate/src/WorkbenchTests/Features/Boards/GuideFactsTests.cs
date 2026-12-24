@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Reflection;
 using Boilerplate.Workbench.Components.Boards;
 
@@ -6,6 +7,7 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 /// <summary>
 /// Every guide board's stops, as GuideStore keeps a reader's place and answers by them: a stop's key and its check's id
 /// are its own within the guide, and each check has one right option among options of their own, each saying why.
+/// And no board's facts miss a part, which would break the page only once a reader gets to it.
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
 public class GuideFactsTests
@@ -41,6 +43,54 @@ public class GuideFactsTests
                 Assert.HasCount(1, check.Options.Where(option => option.IsRight), $"{guide}'s check {check.Id} doesn't have one right option.");
                 Assert.IsEmpty(options, $"{guide}'s check {check.Id} has more than one option {string.Join(", ", options)}.");
                 Assert.DoesNotContain(option => string.IsNullOrWhiteSpace(option.Why), check.Options, $"An option of {guide}'s check {check.Id} doesn't say why.");
+            }
+        }
+    }
+
+    /// <summary>A static field that reads one declared below it gets null.</summary>
+    [TestMethod]
+    public void NoFact_Should_BeMissing()
+    {
+        NullabilityInfoContext nullability = new();
+        HashSet<object> seen = new(ReferenceEqualityComparer.Instance);
+        List<string> missing = [];
+
+        foreach (var field in typeof(GuideStop).Assembly.GetTypes()
+            .Where(type => type.Name.EndsWith("Facts", StringComparison.Ordinal) && type.ContainsGenericParameters is false)
+            .SelectMany(type => type.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)))
+        {
+            Look(field.GetValue(null), $"{field.DeclaringType!.Name}.{field.Name}");
+        }
+
+        Assert.IsNotEmpty(seen, "No fact was found to check.");
+        Assert.IsEmpty(missing, $"Missing: {string.Join(", ", missing)}.");
+
+        void Look(object? fact, string path)
+        {
+            if (fact is null or string || seen.Add(fact) is false) return;
+
+            if (fact is IEnumerable items)
+            {
+                var index = 0;
+
+                foreach (var item in items)
+                {
+                    Look(item, $"{path}[{index++}]");
+                }
+            }
+            else if (fact.GetType().Assembly == typeof(GuideStop).Assembly)
+            {
+                foreach (var property in fact.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance).Where(property => property.GetIndexParameters().Length is 0))
+                {
+                    var value = property.GetValue(fact);
+
+                    if (value is null && nullability.Create(property).ReadState is NullabilityState.NotNull)
+                    {
+                        missing.Add($"{path}.{property.Name}");
+                    }
+
+                    Look(value, $"{path}.{property.Name}");
+                }
             }
         }
     }

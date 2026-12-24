@@ -5,7 +5,7 @@ namespace Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Parts;
 
 /// <summary>
 /// The choices that are technical: the database (Q33), with the license and limit warnings of MySQL and SQL Server, file
-/// storage, working offline, the private GitHub repository and Cloudflare. File storage and Cloudflare are template options
+/// storage, the private GitHub repository and Cloudflare. File storage and Cloudflare are template options
 /// moved here from "Super technical". Each has a recommended answer, so the designs fold them away.
 /// </summary>
 public partial class NewProjectTechnicalQuestion

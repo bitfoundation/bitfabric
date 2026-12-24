@@ -26,5 +26,3 @@ dependency-update skill adds a row when a version fails, with what failed, and d
 | Microsoft.Extensions.* | 11.0.0 | net10.0 | The same, for the packages whose newest is 11.0.0. |
 | Microsoft.Agents.AI.Hosting | 1.29.0-preview.261207.1 | net10.0 | It asks for `Microsoft.Extensions.Hosting` 11.0.0 there, while the Bit packages for .NET 10 ask for `Microsoft.Extensions.*` [10.0.0, 11.0.0), and the restore of a project without Aspire fails with NU1107. |
 | Microsoft.Agents.AI | 1.29.0 | net10.0 | It moves with `Microsoft.Agents.AI.Hosting`. |
-| CommunityToolkit.Datasync.* | 10.2.0 | net10.0 | The client brings `SQLitePCLRaw.bundle_e_sqlite3` 3.0.5, while `Bit.Bsqlite` for .NET 10 asks for `SQLitePCLRaw.core` [2.1.13, 3.0.0), and the restore fails with NU1107. |
-| CommunityToolkit.Datasync.* | 10.2.1 | net10.0 | The client still brings `SQLitePCLRaw.bundle_e_sqlite3` 3.0.5, and the restore next to `Bit.Bsqlite` 11.2.0-pre-01 fails with NU1107, as with 10.2.0. |

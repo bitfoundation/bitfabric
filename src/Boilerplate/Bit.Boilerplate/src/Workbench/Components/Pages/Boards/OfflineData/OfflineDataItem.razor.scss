@@ -1,0 +1,69 @@
+@import '../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+
+.item {
+    gap: 0.625rem;
+    min-width: 0;
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+}
+
+.box {
+    --bit-Icon-size: 0.75rem;
+    --bit-Icon-color: var(--tone-text);
+    width: 1.125rem;
+    height: 1.125rem;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: $bit-shape-radius-sm;
+    border: 1px solid $bit-color-border-secondary;
+
+    &.ticked {
+        border-color: var(--tone);
+        background-color: var(--tone);
+    }
+}
+
+.item-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+
+    &.done {
+        text-decoration: line-through;
+        color: $bit-color-foreground-secondary;
+    }
+}
+
+.photos {
+    gap: 0.25rem;
+    display: flex;
+    flex-shrink: 0;
+}
+
+.photo {
+    --bit-Icon-size: 1.125rem;
+    --bit-Icon-color: var(--tone);
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: $bit-shape-radius-lg;
+    border: 1px solid transparent;
+    background-color: color-mix(in srgb, var(--tone) 16%, transparent);
+
+    &.named {
+        --bit-Icon-color: #{$bit-color-foreground-secondary};
+        border: 1px dashed $bit-color-border-secondary;
+        background-color: transparent;
+    }
+
+    &.moving {
+        border: 1px dashed var(--tone);
+        background: linear-gradient(to top, color-mix(in srgb, var(--tone) 22%, transparent) 50%, transparent 50%);
+    }
+}

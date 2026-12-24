@@ -25,59 +25,18 @@ public class MigrationTests
     }
 
     [TestMethod]
-    public async Task AddOffline_Should_AddItToClientCoreWithServerWebAsStartupAndThenRegenerateTheCompiledModel()
+    public async Task Remove_Should_NameTheMigrationItRemoved()
     {
         using var host = new TestHost();
-        var project = CreateProject(host, offline: true);
-
-        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddTodoTags", "--offline"), host.Output);
-
-        Assert.HasCount(2, host.Runner.Calls);
-        var (add, optimize) = (host.Runner.Calls[0], host.Runner.Calls[1]);
-
-        Assert.AreEqual(ServerWeb(project), add.WorkingDirectory);
-        CollectionAssert.AreEqual(Ef("migrations", "add", "AddTodoTags", "--output-dir", "Infrastructure/Data/Migrations", "--context", "AppOfflineDbContext", "--project", ClientCoreProject), add.Arguments.ToArray());
-        Assert.AreEqual(Path.Combine(project, "src", "Client", "Contoso.Client.Core", "Contoso.Client.Core.csproj"), Path.GetFullPath(Path.Combine(add.WorkingDirectory!, ClientCoreProject)));
-
-        Assert.AreEqual(ServerWeb(project), optimize.WorkingDirectory);
-        CollectionAssert.AreEqual(Ef("dbcontext", "optimize", "--output-dir", "Infrastructure/Data/CompiledModel", "--namespace", "Contoso.Client.Core.Infrastructure.Data", "--context", "AppOfflineDbContext", "--project", ClientCoreProject, "--no-build"), optimize.Arguments.ToArray());
-    }
-
-    [TestMethod]
-    public async Task Remove_Should_RegenerateTheCompiledModelOnlyForTheOfflineDatabase()
-    {
-        using var host = new TestHost();
-        var project = CreateProject(host, offline: true);
+        var project = CreateProject(host);
         host.Runner.On("dotnet", "dnx dotnet-ef@10.0.14 -- migrations remove", 0, "info:    Build succeeded.\ninfo:    Removing migration '20261028090000_AddTodoTags'.\ninfo:    Done.");
-
-        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "remove", "--offline"), host.Output);
-
-        Assert.HasCount(2, host.Runner.Calls);
-        Assert.AreEqual(ServerWeb(project), host.Runner.Calls[0].WorkingDirectory);
-        CollectionAssert.AreEqual(Ef("migrations", "remove", "--context", "AppOfflineDbContext", "--project", ClientCoreProject), host.Runner.Calls[0].Arguments.ToArray());
-        CollectionAssert.AreEqual(Ef("dbcontext", "optimize", "--output-dir", "Infrastructure/Data/CompiledModel", "--namespace", "Contoso.Client.Core.Infrastructure.Data", "--context", "AppOfflineDbContext", "--project", ClientCoreProject, "--no-build"), host.Runner.Calls[1].Arguments.ToArray());
-        StringAssert.Contains(host.FlatOutput, "20261028090000_AddTodoTags");
-
-        host.Runner.Calls.Clear();
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "remove"), host.Output);
 
-        var server = host.Runner.Calls.Single();
-        Assert.AreEqual(ServerApi(project), server.WorkingDirectory);
-        CollectionAssert.AreEqual(Ef("migrations", "remove", "--context", "AppDbContext"), server.Arguments.ToArray());
-    }
-
-    [TestMethod]
-    public async Task Optimize_Should_BuildBeforeItRegeneratesTheCompiledModel()
-    {
-        using var host = new TestHost();
-        var project = CreateProject(host, offline: true);
-
-        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "optimize"), host.Output);
-
         var call = host.Runner.Calls.Single();
-        Assert.AreEqual(ServerWeb(project), call.WorkingDirectory);
-        CollectionAssert.AreEqual(Ef("dbcontext", "optimize", "--output-dir", "Infrastructure/Data/CompiledModel", "--namespace", "Contoso.Client.Core.Infrastructure.Data", "--context", "AppOfflineDbContext", "--project", ClientCoreProject), call.Arguments.ToArray());
+        Assert.AreEqual(ServerApi(project), call.WorkingDirectory);
+        CollectionAssert.AreEqual(Ef("migrations", "remove", "--context", "AppDbContext"), call.Arguments.ToArray());
+        StringAssert.Contains(host.FlatOutput, "20261028090000_AddTodoTags");
     }
 
     [TestMethod]
@@ -100,25 +59,25 @@ public class MigrationTests
     }
 
     [TestMethod]
-    public async Task AFailedAdd_Should_ShowTheBuildErrorsAndTheCommandToRetryAndKeepTheCompiledModel()
+    public async Task AFailedAdd_Should_ShowTheBuildErrorsAndTheCommandToRetry()
     {
         using var host = new TestHost();
-        var project = CreateProject(host, offline: true);
-        var broken = Path.Combine(project, "src", "Client", "Contoso.Client.Core", "Broken.cs");
+        var project = CreateProject(host);
+        var broken = Path.Combine(project, "src", "Server", "Contoso.Server.Api", "Broken.cs");
         host.Runner.On("dotnet", "dnx dotnet-ef@10.0.14 -- migrations add", 1, $"""
             info:    Build started...
-            verbose: {broken}(1,35): error CS1002: ; expected [{Path.Combine(project, "src", "Client", "Contoso.Client.Core", "Contoso.Client.Core.csproj")}]
+            verbose: {broken}(1,35): error CS1002: ; expected [{Path.Combine(project, "src", "Server", "Contoso.Server.Api", "Contoso.Server.Api.csproj")}]
             verbose:     1 Error(s)
-            verbose: {broken}(1,35): error CS1002: ; expected [{Path.Combine(project, "src", "Client", "Contoso.Client.Core", "Contoso.Client.Core.csproj")}]
+            verbose: {broken}(1,35): error CS1002: ; expected [{Path.Combine(project, "src", "Server", "Contoso.Server.Api", "Contoso.Server.Api.csproj")}]
             error:   Build failed. Use dotnet build to see the errors.
             """);
 
-        Assert.AreEqual(CliApp.ExitFailed, await RunInAsync(host, project, "migration", "add", "AddTodoTags", "--offline"));
+        Assert.AreEqual(CliApp.ExitFailed, await RunInAsync(host, project, "migration", "add", "AddTodoTags"));
 
         Assert.HasCount(1, host.Runner.Calls);
-        StringAssert.Contains(host.FlatOutput, $"{Path.Combine("src", "Client", "Contoso.Client.Core", "Broken.cs")}(1,35): error CS1002: ; expected");
+        StringAssert.Contains(host.FlatOutput, $"{Path.Combine("src", "Server", "Contoso.Server.Api", "Broken.cs")}(1,35): error CS1002: ; expected");
         StringAssert.Contains(host.FlatOutput, "Build failed. Use dotnet build to see the errors.");
-        StringAssert.Contains(host.FlatOutput, $"dotnet dnx dotnet-ef@10.0.14 -- migrations add AddTodoTags --output-dir Infrastructure/Data/Migrations --context AppOfflineDbContext --project {ClientCoreProject} --verbose");
+        StringAssert.Contains(host.FlatOutput, "dotnet dnx dotnet-ef@10.0.14 -- migrations add AddTodoTags --output-dir Infrastructure/Data/Migrations --context AppDbContext --verbose");
         Assert.IsFalse(host.Output.Contains("--prefix-output", StringComparison.Ordinal), host.Output);
     }
 
@@ -209,15 +168,13 @@ public class MigrationTests
     public async Task AProjectCreatedWithDatabaseOther_Should_BeToldItHasNoProviderYet()
     {
         using var host = new TestHost();
-        var project = CreateProject(host, offline: true);
+        var project = CreateProject(host);
         File.Copy(TestHost.RepositoryFile("src", "Boilerplate", "Bit.Boilerplate", "src", "Server", "Boilerplate.Server.Api", "Program.Services.cs"), Path.Combine(ServerApi(project), "Program.Services.cs"), overwrite: true);
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, project, "migration", "add", "Initial"));
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, project, "migration", "bundle"));
         Assert.IsEmpty(host.Runner.Calls);
-
-        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddTodoTags", "--offline"));
     }
 
     [TestMethod]
@@ -233,49 +190,34 @@ public class MigrationTests
     }
 
     [TestMethod]
-    public async Task AProjectWithoutAnOfflineDatabase_Should_BeToldSo()
+    public async Task ADatabaseThatMovedToOtherProjects_Should_BeFoundByItsClass()
     {
         using var host = new TestHost();
         var project = CreateProject(host);
-
-        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, project, "migration", "add", "AddTodoTags", "--offline"));
-
-        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, project, "migration", "optimize"));
-        Assert.IsEmpty(host.Runner.Calls);
-    }
-
-    [TestMethod]
-    public async Task AnOfflineDatabaseThatMovedToOtherProjects_Should_BeFoundByItsClass()
-    {
-        using var host = new TestHost();
-        var project = CreateProject(host);
+        Directory.Delete(ServerApi(project), recursive: true);
         Directory.Delete(ServerWeb(project), recursive: true);
-        Directory.Delete(Path.Combine(project, "src", "Client", "Contoso.Client.Core"), recursive: true);
 
-        var data = Path.Combine(project, "src", "Client", "Contoso.Client.Data");
-        Write(Path.Combine(data, "Contoso.Client.Data.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
-        Write(Path.Combine(data, "Offline", "OfflineDatabase.cs"), "namespace Contoso.Client.Data.Offline;\n\npublic partial class AppOfflineDbContext(DbContextOptions<AppOfflineDbContext> options) : OfflineDbContext(options);");
-        Write(Path.Combine(data, "Offline", "History", "AppOfflineDbContextModelSnapshot.cs"), "namespace Contoso.Client.Data.Offline.History;");
-        Write(Path.Combine(data, "Offline", "Model", "AppOfflineDbContextModel.cs"), "namespace Contoso.Client.Data.Offline.Model;");
-        Write(Path.Combine(project, "src", "Client", "Contoso.Client.Web", "Contoso.Client.Web.csproj"), """<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly"><ItemGroup><ProjectReference Include="..\Contoso.Client.Data\Contoso.Client.Data.csproj" /></ItemGroup></Project>""");
-        Write(Path.Combine(project, "src", "Contoso.Host", "Contoso.Host.csproj"), """<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><ProjectReference Include="..\Client\Contoso.Client.Web\Contoso.Client.Web.csproj" /></ItemGroup></Project>""");
+        var data = Path.Combine(project, "src", "Server", "Contoso.Data");
+        Write(Path.Combine(data, "Contoso.Data.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\"><ItemGroup><PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" /></ItemGroup></Project>");
+        Write(Path.Combine(data, "Store", "Database.cs"), "namespace Contoso.Data.Store;\n\npublic partial class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options);");
+        Write(Path.Combine(data, "Store", "History", "AppDbContextModelSnapshot.cs"), "namespace Contoso.Data.Store.History;");
+        Write(Path.Combine(project, "src", "Contoso.Services", "Contoso.Services.csproj"), """<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="..\Server\Contoso.Data\Contoso.Data.csproj" /></ItemGroup></Project>""");
+        Write(Path.Combine(project, "src", "Contoso.Host", "Contoso.Host.csproj"), """<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><ProjectReference Include="..\Contoso.Services\Contoso.Services.csproj" /></ItemGroup></Project>""");
         Restore(data, Path.Combine(project, "src", "Contoso.Host"));
         host.Runner.On("dotnet", "dnx dotnet-ef@10.0.14 -- migrations add", spec =>
         {
-            File.WriteAllText(Path.Combine(data, "Offline", "History", "20261029000000_AddTodoTags.cs"), "");
+            File.WriteAllText(Path.Combine(data, "Store", "History", "20261029000000_AddTodoTags.cs"), "");
             return new ProcessResult { ExitCode = 0 };
         });
 
-        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddTodoTags", "--offline"), host.Output);
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddTodoTags"), host.Output);
 
-        const string dataProject = "../Client/Contoso.Client.Data/Contoso.Client.Data.csproj";
-        Assert.HasCount(3, host.Runner.Calls);
-        var (add, format, optimize) = (host.Runner.Calls[0], host.Runner.Calls[1], host.Runner.Calls[2]);
+        Assert.HasCount(2, host.Runner.Calls);
+        var (add, format) = (host.Runner.Calls[0], host.Runner.Calls[1]);
         Assert.AreEqual(Path.Combine(project, "src", "Contoso.Host"), add.WorkingDirectory);
-        CollectionAssert.AreEqual(Ef("migrations", "add", "AddTodoTags", "--output-dir", "Offline/History", "--context", "AppOfflineDbContext", "--project", dataProject), add.Arguments.ToArray());
+        CollectionAssert.AreEqual(Ef("migrations", "add", "AddTodoTags", "--output-dir", "Store/History", "--context", "AppDbContext", "--project", "../Server/Contoso.Data/Contoso.Data.csproj"), add.Arguments.ToArray());
         Assert.AreEqual(data, format.WorkingDirectory);
-        CollectionAssert.AreEqual(new[] { "format", "Contoso.Client.Data.csproj", "--no-restore", "--include", "Offline/History/20261029000000_AddTodoTags.cs" }, format.Arguments.ToArray());
-        CollectionAssert.AreEqual(Ef("dbcontext", "optimize", "--output-dir", "Offline/Model", "--namespace", "Contoso.Client.Data.Offline.Model", "--context", "AppOfflineDbContext", "--project", dataProject, "--no-build"), optimize.Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "format", "Contoso.Data.csproj", "--no-restore", "--include", "Store/History/20261029000000_AddTodoTags.cs" }, format.Arguments.ToArray());
     }
 
     [TestMethod]
@@ -304,15 +246,18 @@ public class MigrationTests
     }
 
     [TestMethod]
-    public async Task AnOfflineDatabaseNoAppReferences_Should_SayHowToRunEfCoreByHand()
+    public async Task ADatabaseNoAppReferences_Should_SayHowToRunEfCoreByHand()
     {
         using var host = new TestHost();
-        var project = CreateProject(host, offline: true);
-        File.WriteAllText(Path.Combine(ServerWeb(project), "Contoso.Server.Web.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.Web\" />");
+        var project = CreateProject(host);
+        File.Delete(Path.Combine(ServerApi(project), "Infrastructure", "Data", "AppDbContext.cs"));
+        var data = Path.Combine(project, "src", "Server", "Contoso.Server.Data");
+        Write(Path.Combine(data, "Contoso.Server.Data.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\"><ItemGroup><PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" /></ItemGroup></Project>");
+        Write(Path.Combine(data, "AppDbContext.cs"), "namespace Contoso.Server.Data;\n\npublic partial class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options);");
 
-        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, project, "migration", "add", "AddTodoTags", "--offline"));
+        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, project, "migration", "add", "AddTodoTags"));
 
-        StringAssert.Contains(host.FlatOutput, "dotnet dnx dotnet-ef@10.0.14 -- migrations add <name> --context AppOfflineDbContext --project src/Client/Contoso.Client.Core/Contoso.Client.Core.csproj --startup-project <the app's .csproj>");
+        StringAssert.Contains(host.FlatOutput, "dotnet dnx dotnet-ef@10.0.14 -- migrations add <name> --context AppDbContext --project src/Server/Contoso.Server.Data/Contoso.Server.Data.csproj --startup-project <the app's .csproj>");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -320,7 +265,7 @@ public class MigrationTests
     public async Task AProjectThatWasNeverRestored_Should_BeRestoredBeforeDotnetEfRuns()
     {
         using var host = new TestHost();
-        var project = CreateProject(host, offline: true, restored: false);
+        var project = CreateProject(host, restored: false);
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddProductRating"), host.Output);
 
@@ -329,15 +274,6 @@ public class MigrationTests
         Assert.AreEqual(project, restore.WorkingDirectory);
         CollectionAssert.AreEqual(new[] { "restore", "src/Server/Contoso.Server.Api" }, restore.Arguments.ToArray());
         CollectionAssert.AreEqual(Ef("migrations", "add", "AddProductRating", "--output-dir", "Infrastructure/Data/Migrations", "--context", "AppDbContext"), add.Arguments.ToArray());
-
-        host.Runner.Calls.Clear();
-        Restore(ServerApi(project), ServerWeb(project));
-
-        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "optimize"), host.Output);
-
-        Assert.HasCount(2, host.Runner.Calls);
-        CollectionAssert.AreEqual(new[] { "restore", "src/Server/Contoso.Server.Web" }, host.Runner.Calls[0].Arguments.ToArray());
-        Assert.AreEqual(ServerWeb(project), host.Runner.Calls[1].WorkingDirectory);
     }
 
     [TestMethod]
@@ -355,24 +291,17 @@ public class MigrationTests
     }
 
     [TestMethod]
-    public void TheTemplatesDatabaseContexts_Should_BeFoundWhereTheTemplateHasThem()
+    public void TheTemplatesDatabaseContext_Should_BeFoundWhereTheTemplateHasIt()
     {
         using var host = new TestHost();
         var template = Path.GetDirectoryName(TestHost.RepositoryFile("src", "Boilerplate", "Bit.Boilerplate", "Boilerplate.slnx"))!;
         var migrations = new Projects.ProjectMigrations(host.Services, new Projects.ProjectContext { Name = "Boilerplate", Directory = template, Platforms = new HashSet<Templates.Platform> { Templates.Platform.Web } });
 
-        var server = migrations.Find(offline: false).Target!;
+        var server = migrations.Find().Target!;
         Assert.AreEqual(Path.Combine(template, "src", "Server", "Boilerplate.Server.Api", "Boilerplate.Server.Api.csproj"), server.ProjectFile);
         Assert.IsTrue(server.StartsItself);
         Assert.IsTrue(server.ContextFound);
         Assert.AreEqual("Infrastructure/Data/Migrations", server.MigrationsFolder);
-
-        var offline = migrations.Find(offline: true).Target!;
-        Assert.AreEqual(Path.Combine(template, "src", "Client", "Boilerplate.Client.Core", "Boilerplate.Client.Core.csproj"), offline.ProjectFile);
-        Assert.AreEqual(Path.Combine(template, "src", "Server", "Boilerplate.Server.Web"), offline.StartupDirectory);
-        Assert.AreEqual("Infrastructure/Data/Migrations", offline.MigrationsFolder);
-        Assert.AreEqual("Infrastructure/Data/CompiledModel", offline.CompiledModelFolder);
-        Assert.AreEqual("Boilerplate.Client.Core.Infrastructure.Data", offline.Namespace);
     }
 
     [TestMethod]
@@ -386,13 +315,11 @@ public class MigrationTests
 
     private static string[] Ef(params string[] arguments) => ["dnx", "dotnet-ef@10.0.14", "--", .. arguments, .. diagnostics];
 
-    private const string ClientCoreProject = "../../Client/Contoso.Client.Core/Contoso.Client.Core.csproj";
-
     private static string ServerApi(string project) => Path.Combine(project, "src", "Server", "Contoso.Server.Api");
 
     private static string ServerWeb(string project) => Path.Combine(project, "src", "Server", "Contoso.Server.Web");
 
-    private static string CreateProject(TestHost host, bool offline = false, bool restored = true)
+    private static string CreateProject(TestHost host, bool restored = true)
     {
         var directory = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
         File.WriteAllText(Path.Combine(directory, "Contoso.slnx"), "<Solution />");
@@ -406,11 +333,6 @@ public class MigrationTests
 
         var core = Path.Combine(directory, "src", "Client", "Contoso.Client.Core");
         Write(Path.Combine(core, "Contoso.Client.Core.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.Razor\" />");
-
-        if (offline)
-        {
-            Write(Path.Combine(core, "Infrastructure", "Data", "AppOfflineDbContext.cs"), "namespace Contoso.Client.Core.Infrastructure.Data;\n\npublic partial class AppOfflineDbContext(DbContextOptions<AppOfflineDbContext> options) : OfflineDbContext(options);");
-        }
 
         File.WriteAllText(Path.Combine(directory, "src", "Directory.Packages.props"), """
             <Project>

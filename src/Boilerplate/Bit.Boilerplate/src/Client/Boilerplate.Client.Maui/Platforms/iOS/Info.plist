@@ -53,11 +53,22 @@
     </dict>
     <key>XSAppIconAssets</key>
     <string>Assets.xcassets/appicon.appiconset</string>
-    <!--#if (notification == true)-->
+    <!--#if (offlineDb == true)-->
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>Boilerplate.OfflineSync</string>
+    </array>
+    <!--#endif-->
+    <!--#if (notification == true || offlineDb == true)-->
     <key>UIBackgroundModes</key>
     <array>
+        <!--#if (notification == true)-->
         <string>fetch</string>
         <string>remote-notification</string>
+        <!--#endif-->
+        <!--#if (offlineDb == true)-->
+        <string>processing</string>
+        <!--#endif-->
     </array>
     <!--#endif-->
 </dict>

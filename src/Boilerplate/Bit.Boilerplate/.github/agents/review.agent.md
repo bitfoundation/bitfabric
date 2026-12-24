@@ -93,7 +93,7 @@ When a change touches sign-in, permissions, user input, uploaded files or data t
 ### DTOs
 - [ ] Has `[DtoResourceType(typeof(AppStrings))]`
 - [ ] Validation uses `nameof(AppStrings.X)` for error messages
-- [ ] Entity DTOs include `Id` and `long Version`. Offline-sync DTOs instead derive from `BaseDtoTableData`, which supplies its own `byte[] Version` - do **not** add a `long Version` there, it shadows the base member and breaks the Datasync concurrency token. Request/response DTOs need neither.
+- [ ] Entity DTOs include `Id` and `long Version`. DTOs that sync offline implement bit Bsync's `IBsyncEntity` instead: a string `Id` the device makes, `UpdatedAt` and `Deleted`, and no `long Version`. Request/response DTOs need neither.
 - [ ] Registered in the matching source-generated context: `AppJsonContext.cs`, `IdentityJsonContext.cs` for identity DTOs, or `ServerJsonContext.cs` for server-only types
 
 ### Tests

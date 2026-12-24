@@ -89,7 +89,7 @@ public static class TestingTourFacts
             */
             //#endif
             //#endif
-            new GuideText("Then it starts one test server and applies the migrations to the database, in the Development environment only. The seeded data, the test account among it, comes with them."),
+            new GuideText("Then it starts one test server, whose `Build` applies the migrations before it configures the middlewares, as the app's own `Program` does, in the Development environment only. The seeded data, the test account among it, comes with them."),
             new GuideCode(TestingFacts.InitializeDatabase),
             //#if (aspire == true)
             new GuideText("After the last test, `[AssemblyCleanup]` stops the AppHost, if a test server started it."),

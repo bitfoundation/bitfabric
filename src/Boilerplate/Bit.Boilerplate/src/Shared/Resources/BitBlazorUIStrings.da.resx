@@ -652,4 +652,30 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>serie {0} af {1}</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="ImageViewerRoleDescription" xml:space="preserve">
+    <value>billedfremviser</value>
+  </data>
+  <data name="ImageViewerInstructions" xml:space="preserve">
+    <value>Plus og minus zoomer, piletasterne flytter et zoomet billede, og 0 tilpasser det igen.</value>
+  </data>
+  <data name="ImageViewerToolbarAriaLabel" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="ImageViewerZoomIn" xml:space="preserve">
+    <value>Zoom ind</value>
+  </data>
+  <data name="ImageViewerZoomOut" xml:space="preserve">
+    <value>Zoom ud</value>
+  </data>
+  <data name="ImageViewerReset" xml:space="preserve">
+    <value>Tilpas til visning</value>
+  </data>
+  <data name="ImageViewerEnterFullScreen" xml:space="preserve">
+    <value>Fuld skærm</value>
+  </data>
+  <data name="ImageViewerExitFullScreen" xml:space="preserve">
+    <value>Afslut fuld skærm</value>
+  </data>
+  <!--#endif-->
 </root>

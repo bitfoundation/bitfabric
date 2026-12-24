@@ -40,18 +40,6 @@
 
 <NewProjectOptionQuestion Option="FilesStorage" DefaultBadge="@Localizer[nameof(LandingStrings.NewProjectRecommended)].Value" HeadingElement="@HeadingElement" />
 
-<NewProjectQuestion Title="@Localizer[nameof(LandingStrings.NewProjectOfflineTitle)]" Topic="@NewProjectHelpTopics.Offline" HeadingElement="@HeadingElement">
-    <BitToggle Inline FullWidth
-               Label="@Localizer[nameof(LandingStrings.NewProjectOfflineLabel)]"
-               Description="@Localizer[nameof(LandingStrings.NewProjectOfflineText)]"
-               Value="@Answers.IsOffline"
-               OnChange="(bool isOn) => Store.SwitchOffline(isOn)" />
-    @if (Answers.IsOffline)
-    {
-        <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Tinted Multiline>@Localizer[nameof(LandingStrings.NewProjectOfflineWarning)]</BitMessage>
-    }
-</NewProjectQuestion>
-
 <NewProjectQuestion Title="@Localizer[nameof(LandingStrings.NewProjectGitHubTitle)]" Topic="@NewProjectHelpTopics.GitHub" HeadingElement="@HeadingElement">
     <BitToggle Inline FullWidth
                Label="@Localizer[nameof(LandingStrings.NewProjectGitHubLabel)]"

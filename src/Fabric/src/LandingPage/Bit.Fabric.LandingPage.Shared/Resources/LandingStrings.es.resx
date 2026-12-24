@@ -924,10 +924,10 @@
     <value>Trabajar sin Internet</value>
   </data>
     <data name="NewProjectHelpOfflineLead" xml:space="preserve">
-    <value>Normalmente tu aplicación lee y guarda sus datos en tu servidor, por lo que necesita Internet. Con esta opción, también guarda una copia de sus datos en cada teléfono, ordenador y navegador: las personas pueden seguir trabajando sin conexión y los cambios se envían al servidor cuando vuelven a conectarse.</value>
+    <value>Normalmente tu aplicación lee y guarda todo en tu servidor, por lo que necesita Internet. Con esta opción, también guarda una copia de los datos y archivos de cada persona, como sus fotos, en su teléfono, ordenador y navegador: las personas pueden seguir trabajando sin conexión y sus cambios se envían a tu servidor cuando vuelven a conectarse.</value>
   </data>
     <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
-    <value>Déjalo desactivado salvo que realmente necesiten trabajar sin Internet, por ejemplo en un almacén o sobre el terreno. Hace que la aplicación web ocupe unos MB más y tarde más en iniciarse.</value>
+    <value>Déjalo desactivado salvo que realmente necesiten trabajar sin Internet, por ejemplo en un almacén o sobre el terreno. Complica la parte de negocio de tu proyecto y hace que la aplicación web ocupe alrededor de 2 MB más.</value>
   </data>
     <data name="NewProjectHelpOfflineLater" xml:space="preserve">
     <value>Añadir la base de datos sin conexión</value>
@@ -939,19 +939,25 @@
     <value>¿Cómo se pone al día la aplicación con el servidor?</value>
   </data>
     <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
-    <value>Mantiene una pequeña base de datos en el dispositivo, también en el navegador. Los cambios realizados sin conexión se envían al servidor cuando se vuelve a conectar. La lista de tareas de ejemplo muestra cómo funciona; tus propios datos necesitan la misma configuración, que tu IA puede realizar.</value>
+    <value>Lo que las personas hacen sin conexión, incluidas las fotos y otros archivos, se guarda en su dispositivo y se envía a tu servidor cuando vuelven a conectarse. Las aplicaciones del teléfono también lo hacen en segundo plano. La lista de tareas de ejemplo ya funciona así, y tu IA configura tus propios datos de la misma manera.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>¿Y si dos personas cambian lo mismo?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>Si es el mismo campo, como un número de teléfono, la aplicación pregunta al usuario cuál conservar. Si debe decidirlo otra persona, como un responsable en el caso de un precio, díselo a tu IA.</value>
   </data>
     <data name="NewProjectFaqOfflineSize" xml:space="preserve">
     <value>¿Cuánto hace más pesada la aplicación web?</value>
   </data>
     <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
-    <value>Aproximadamente 2 MB más para descargar la aplicación web y un primer inicio más lento.</value>
+    <value>Alrededor de 2 MB más de descarga. La primera visita también tarda más en abrirse, porque primero se descarga toda la aplicación web para que después pueda abrirse sin conexión.</value>
   </data>
     <data name="NewProjectFaqOfflineLater" xml:space="preserve">
     <value>¿Puedo añadirlo más adelante?</value>
   </data>
     <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
-    <value>Sí. Pídele a tu IA que añada la base de datos sin conexión.</value>
+    <value>Sí. Pídele a tu IA que añada la base de datos sin conexión. Si ya sabes que hará falta, empezar con ella da menos trabajo.</value>
   </data>
     <data name="NewProjectHelpLineTitle" xml:space="preserve">
     <value>Acerca de la línea que pegas</value>
@@ -1176,10 +1182,10 @@
     <value>Funciona sin conexión</value>
   </data>
     <data name="NewProjectOfflineText" xml:space="preserve">
-    <value>Guarda una copia de sus datos en cada teléfono, ordenador y navegador, para que la gente pueda seguir trabajando sin Internet. La mayoría de las aplicaciones no lo necesitan.</value>
+    <value>Guarda una copia de los datos y archivos de cada persona, como sus fotos, en su teléfono, ordenador y navegador, para que pueda seguir trabajando sin Internet. La mayoría de las aplicaciones no lo necesitan.</value>
   </data>
     <data name="NewProjectOfflineWarning" xml:space="preserve">
-    <value>Elige esto solo si la gente realmente debe trabajar sin conexión. Instala una base de datos en cada dispositivo, por lo que la aplicación web descarga unos MB más y se inicia notablemente más despacio.</value>
+    <value>Trabajar sin conexión ya viene incluido en tu proyecto, tanto para los datos como para archivos, por ejemplo fotos. Pero también complica la parte de negocio de tu proyecto, y eso no se puede evitar: cuando dos personas cambian lo mismo sin conexión, alguien tiene que decidir qué cambio vale. Si no lo necesitas, de verdad te recomendamos volver a desactivarlo.</value>
   </data>
     <data name="NewProjectGitHubTitle" xml:space="preserve">
     <value>¿Dónde debería guardarse tu código?</value>

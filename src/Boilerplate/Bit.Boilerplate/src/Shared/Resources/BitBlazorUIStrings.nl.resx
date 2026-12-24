@@ -652,4 +652,30 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>reeks {0} van {1}</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="ImageViewerRoleDescription" xml:space="preserve">
+    <value>afbeeldingsweergave</value>
+  </data>
+  <data name="ImageViewerInstructions" xml:space="preserve">
+    <value>Plus en min zoomen, de pijltoetsen verplaatsen een ingezoomde afbeelding, 0 past hem weer in.</value>
+  </data>
+  <data name="ImageViewerToolbarAriaLabel" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="ImageViewerZoomIn" xml:space="preserve">
+    <value>Inzoomen</value>
+  </data>
+  <data name="ImageViewerZoomOut" xml:space="preserve">
+    <value>Uitzoomen</value>
+  </data>
+  <data name="ImageViewerReset" xml:space="preserve">
+    <value>Aanpassen aan weergave</value>
+  </data>
+  <data name="ImageViewerEnterFullScreen" xml:space="preserve">
+    <value>Volledig scherm</value>
+  </data>
+  <data name="ImageViewerExitFullScreen" xml:space="preserve">
+    <value>Volledig scherm sluiten</value>
+  </data>
+  <!--#endif-->
 </root>

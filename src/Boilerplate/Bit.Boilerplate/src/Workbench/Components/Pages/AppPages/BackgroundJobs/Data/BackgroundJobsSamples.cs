@@ -109,6 +109,9 @@ public sealed class BackgroundJobsSamples
         //#if (signalR == true)
         ("AiChatImagesRetentionJobRunner", new("AiChatImagesRetentionJobRunner", "Features/Attachments", "EnforceRetention", 95, (_, _, _) => RecurringArgs), "0 * * * *"),
         //#endif
+        //#if (offlineDb == true)
+        ("OfflineSyncRetentionJobRunner", new("OfflineSyncRetentionJobRunner", "Features/OfflineSync", "EnforceRetention", 240, (_, _, _) => RecurringArgs), "0 0 * * *"),
+        //#endif
     ];
 
     /// <summary>What people do, one in so many minutes at the busiest hour.</summary>

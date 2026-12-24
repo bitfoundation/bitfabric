@@ -652,4 +652,30 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>शृंखला {1} में से {0}</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="ImageViewerRoleDescription" xml:space="preserve">
+    <value>छवि दर्शक</value>
+  </data>
+  <data name="ImageViewerInstructions" xml:space="preserve">
+    <value>प्लस और माइनस से ज़ूम करें, तीर वाली कुंजियों से बड़ी की गई छवि खिसकाएँ, 0 से फिर फ़िट करें।</value>
+  </data>
+  <data name="ImageViewerToolbarAriaLabel" xml:space="preserve">
+    <value>ज़ूम</value>
+  </data>
+  <data name="ImageViewerZoomIn" xml:space="preserve">
+    <value>ज़ूम इन करें</value>
+  </data>
+  <data name="ImageViewerZoomOut" xml:space="preserve">
+    <value>ज़ूम आउट करें</value>
+  </data>
+  <data name="ImageViewerReset" xml:space="preserve">
+    <value>व्यू में फ़िट करें</value>
+  </data>
+  <data name="ImageViewerEnterFullScreen" xml:space="preserve">
+    <value>पूर्ण स्क्रीन</value>
+  </data>
+  <data name="ImageViewerExitFullScreen" xml:space="preserve">
+    <value>पूर्ण स्क्रीन से बाहर निकलें</value>
+  </data>
+  <!--#endif-->
 </root>

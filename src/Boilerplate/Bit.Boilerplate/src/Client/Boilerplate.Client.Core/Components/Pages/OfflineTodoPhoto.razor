@@ -1,0 +1,41 @@
+@inherits AppComponentBase
+
+<div class="photo">
+    @if (url is not null)
+    {
+        <BitImage Src="@url"
+                  Rounded
+                  Width="3.5rem"
+                  Height="3.5rem"
+                  Alt="@Photo.FileName"
+                  ImageFit="BitImageFit.Cover"
+                  OnClick="WrapHandled(() => OnOpen.InvokeAsync((url, Photo.FileName)))" />
+    }
+    else if (isLoading)
+    {
+        <BitShimmer Width="3.5rem" Height="3.5rem" />
+    }
+    else
+    {
+        <BitButton IconOnly
+                   Class="missing-photo"
+                   Variant="BitVariant.Fill"
+                   Color="BitColor.TertiaryBackground"
+                   IconName="@BitIconName.CloudDownload"
+                   OnClick="WrapHandled(Load)"
+                   Title="@Localizer[nameof(AppStrings.OfflineTodoPhotoNotDownloaded)]"
+                   AriaLabel="@Localizer[nameof(AppStrings.OfflineTodoPhotoNotDownloaded)]" />
+    }
+
+    @if (OnRemove.HasDelegate)
+    {
+        <BitButton IconOnly
+                   Size="BitSize.Small"
+                   Class="remove-photo"
+                   Color="BitColor.Error"
+                   IconName="@BitIconName.Cancel"
+                   OnClick="WrapHandled(OnRemove.InvokeAsync)"
+                   Title="@Localizer[nameof(AppStrings.Remove)]"
+                   AriaLabel="@($"{Localizer[nameof(AppStrings.Remove)]} {Photo.FileName}")" />
+    }
+</div>

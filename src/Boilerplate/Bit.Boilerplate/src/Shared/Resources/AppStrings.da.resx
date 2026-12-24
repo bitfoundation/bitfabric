@@ -212,15 +212,6 @@
   <data name="OfflineTodoTitle" xml:space="preserve">
     <value>Opgaver (offline)</value>
   </data>
-  <data name="SyncPushFailed" xml:space="preserve">
-    <value>Det mislykkedes at sende ændringer til serveren</value>
-  </data>
-  <data name="SyncPullFailed" xml:space="preserve">
-    <value>Det mislykkedes at hente ændringer fra serveren</value>
-  </data>
-  <data name="SyncPushSuccess" xml:space="preserve">
-    <value>Sendte {0} ændringer til serveren</value>
-  </data>
   <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>Fulde navn</value>

@@ -66,7 +66,7 @@ using Azure.Storage.Blobs;
 //#endif
 using Medallion.Threading;
 //#if (offlineDb == true)
-using CommunityToolkit.Datasync.Server;
+using Boilerplate.Server.Api.Features.OfflineSync;
 //#endif
 using Boilerplate.Server.Api.Features.Statistics;
 using Boilerplate.Server.Api.Features.AppSettings;
@@ -465,9 +465,7 @@ public static partial class Program
         }
 
         //#if (offlineDb == true)
-        // Register CommunityToolkit.Datasync services and repositories
-        services.AddDatasyncServices();
-        services.AddScoped<Features.Todo.TodoItemTableRepository>();
+        services.AddOfflineSync();
         //#endif
 
         services.AddOptions<IdentityOptions>()
@@ -1075,6 +1073,9 @@ public static partial class Program
         //#endif
         //#if (sample == true || offlineDb == true)
         services.AddScoped<IPersonalDataSource, TodoItemsPersonalDataSource>();
+        //#endif
+        //#if (offlineDb == true)
+        services.AddScoped<IPersonalDataSource, OfflineSyncPersonalDataSource>();
         //#endif
 
         return services;

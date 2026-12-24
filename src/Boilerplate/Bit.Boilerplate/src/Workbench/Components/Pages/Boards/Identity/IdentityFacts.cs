@@ -263,6 +263,21 @@ public static class IdentityFacts
         }
         """, [4, 8, 10]);
 
+    //#if (offlineDb == true)
+    public static readonly GuideExcerpt DeleteAccount = new(DeleteAccountFile, """
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
+        {
+            await userController.Delete(CurrentCancellationToken);
+
+            await offlineDb.DeleteAccount();
+
+            await AuthManager.SignOut(CurrentCancellationToken);
+        }
+        """, [1, 3]);
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
     public static readonly GuideExcerpt DeleteAccount = new(DeleteAccountFile, """
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
         {
@@ -271,6 +286,10 @@ public static class IdentityFacts
             await AuthManager.SignOut(CurrentCancellationToken);
         }
         """, [1, 3]);
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
 
     // ---- One-time codes
 

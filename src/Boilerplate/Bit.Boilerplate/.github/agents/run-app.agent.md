@@ -65,6 +65,17 @@ For the app itself:
   folder, not in the project.
 - Reach a state the way a user does. A click leaves the pointer where it clicked, so what you see next is that element
   hovered until the pointer moves away. A state you expected and don't see is a finding, not a pass.
+<!--#if (offlineDb == true)-->
+<!--#if (aspire == true)-->
+- To test an offline scenario, prefer the standalone client (`src/Client/Boilerplate.Client.Web`, the `clientwebwasm`
+  resource, which starts only when asked): it runs in the browser and keeps its data there, as the published web app
+  does, while in Development the server's own site runs on Blazor Server, which stops working with the connection.
+<!--#else-->
+- To test an offline scenario, prefer the standalone client: run `src/Client/Boilerplate.Client.Web` beside the server.
+  It runs in the browser and keeps its data there, as the published web app does, while in Development the server's own
+  site runs on Blazor Server, which stops working with the connection.
+<!--#endif-->
+<!--#endif-->
 - Switch light and dark, the culture and the width the way the app does, and before the page loads for whatever the
   app reads only at start.
 

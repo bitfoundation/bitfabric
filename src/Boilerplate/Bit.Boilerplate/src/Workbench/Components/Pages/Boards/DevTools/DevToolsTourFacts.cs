@@ -173,7 +173,7 @@ public static class DevToolsTourFacts
                 "It also deletes the AI chat's conversation kept on the device.",
                 //#endif
                 //#if (offlineDb == true)
-                "With the offline database, it first pushes the changes it still holds, for up to 5 seconds, then deletes it.",
+                "It first sends the offline changes that still wait, for up to 5 seconds, then deletes the offline data and photos of everyone who signed in on this device.",
                 //#endif
                 "On the web it uninstalls the service worker and reloads, with `BitBswup.forceRefresh()`; a hybrid app reloads itself.",
                 //#if (signalR == true)

@@ -132,6 +132,17 @@ public static class TestAccountUtils
         }
     }
 
+    /// <summary>Takes the features every member has from <paramref name="userId"/>, from their next access token on.</summary>
+    public static async Task LeaveTheMembersUserGroup(AppTestServer server, Guid userId, CancellationToken cancellationToken)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        var membersRoleIds = await dbContext.Roles.IgnoreQueryFilters().Where(role => role.Name == AppRoles.Members).Select(role => role.Id).ToArrayAsync(cancellationToken);
+
+        await dbContext.UserRoles.Where(userRole => userRole.UserId == userId && membersRoleIds.Contains(userRole.RoleId)).ExecuteDeleteAsync(cancellationToken);
+    }
+
     /// <summary>
     /// Drives the real elevation flow - request the code, read it from the captured e-mail, refresh the token pair with
     /// it - so a test that needs <see cref="AuthPolicies.ELEVATED_ACCESS"/> obtains it the way a user would.

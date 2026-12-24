@@ -1,4 +1,8 @@
+//+:cnd:noEmit
 using Boilerplate.Server.Api.Infrastructure.Services;
+//#if (offlineDb == true)
+using Boilerplate.Shared.Features.OfflineSync;
+//#endif
 
 namespace Boilerplate.Tests.Features.Json;
 
@@ -6,7 +10,7 @@ namespace Boilerplate.Tests.Features.Json;
 public class JsonShapesAgreeTests
 {
     /// <summary>
-    /// The app's four json setups - <see cref="AppJsonContext"/>, <see cref="IdentityJsonContext"/>,
+    /// The app's json setups - <see cref="AppJsonContext"/>, <see cref="IdentityJsonContext"/>,
     /// <see cref="ServerJsonContext"/> and <c>ApplyDefaultOptions</c> - are kept in step by a comment alone, and the client
     /// and the server read each other's json only while they agree. None of them renames a dictionary's keys, which are
     /// data: a key policy rewrites them on write and never back on read, which is how the Windows app lost the user's
@@ -23,6 +27,9 @@ public class JsonShapesAgreeTests
             (nameof(AppJsonContext), AppJsonContext.Default.Options),
             (nameof(IdentityJsonContext), IdentityJsonContext.Default.Options),
             (nameof(ServerJsonContext), ServerJsonContext.Default.Options),
+            //#if (offlineDb == true)
+            (nameof(OfflineSyncJsonContext), OfflineSyncJsonContext.Default.Options),
+            //#endif
             ("ApplyDefaultOptions", applyDefaultOptions)
         ];
 

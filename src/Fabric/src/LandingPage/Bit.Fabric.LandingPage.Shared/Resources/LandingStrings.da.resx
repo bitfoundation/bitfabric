@@ -930,10 +930,10 @@
     <value>Arbejde uden internet</value>
   </data>
     <data name="NewProjectHelpOfflineLead" xml:space="preserve">
-    <value>Din app læser og gemmer normalt sine data på din server, så den kræver internet. Med dette gemmer den også en kopi af sine data på hver telefon, computer og browser: folk kan arbejde videre offline, og det, de ændrer, sendes til din server, når de er online igen.</value>
+    <value>Din app læser og gemmer normalt alt på din server, så den kræver internet. Med dette gemmer den også en kopi af hver brugers data og filer, f.eks. billeder, på deres telefon, computer og browser: folk kan arbejde videre offline, og det, de ændrer, sendes til din server, når de er online igen.</value>
   </data>
     <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
-    <value>Lad det være slået fra, medmindre folk virkelig skal kunne arbejde uden internet, f.eks. på et lager eller ude i marken. Det gør webappen et par MB større og langsommere at starte.</value>
+    <value>Lad det være slået fra, medmindre folk virkelig skal kunne arbejde uden internet, f.eks. på et lager eller ude i marken. Det gør forretningssiden af dit projekt mere kompliceret og webappen cirka 2 MB større.</value>
   </data>
     <data name="NewProjectHelpOfflineLater" xml:space="preserve">
     <value>Tilføj offlinedatabasen</value>
@@ -945,19 +945,25 @@
     <value>Hvordan indhenter appen serveren?</value>
   </data>
     <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
-    <value>Den har en lille database på enheden, også i browseren. Det, folk ændrer offline, sendes til din server, når de er online igen. Eksemplet med to-do-listen viser hvordan; dine egne data kræver samme opsætning, som din AI kan lave.</value>
+    <value>Det, folk laver offline, også billeder og andre filer, gemmes på deres enhed og sendes til din server, når de er online igen. Telefonappene gør det også i baggrunden. Eksemplet med to-do-listen virker allerede sådan, og din AI sætter dine egne data op på samme måde.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>Hvad hvis to personer ændrer det samme?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>Er det det samme felt, f.eks. et telefonnummer, spørger appen brugeren, hvilken værdi der skal beholdes. Skal en anden afgøre det, f.eks. en leder ved en pris, så sig det til din AI.</value>
   </data>
     <data name="NewProjectFaqOfflineSize" xml:space="preserve">
     <value>Hvor meget tungere gør det webappen?</value>
   </data>
     <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
-    <value>Cirka 2 MB mere for webappen at downloade og en langsommere første start.</value>
+    <value>Cirka 2 MB mere at downloade. Det første besøg er også længere om at åbne, fordi hele webappen downloades først, så den kan åbne offline senere.</value>
   </data>
     <data name="NewProjectFaqOfflineLater" xml:space="preserve">
     <value>Kan jeg tilføje det senere?</value>
   </data>
     <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
-    <value>Ja. Bed din AI om at tilføje offlinedatabasen.</value>
+    <value>Ja. Bed din AI om at tilføje offlinedatabasen. Ved du allerede, at folk får brug for den, er det mindre arbejde at starte med den.</value>
   </data>
     <data name="NewProjectHelpLineTitle" xml:space="preserve">
     <value>Om den linje, du indsætter</value>
@@ -1191,10 +1197,10 @@
     <value>Virker offline</value>
   </data>
     <data name="NewProjectOfflineText" xml:space="preserve">
-    <value>Gemmer en kopi af sine data på hver telefon, computer og browser, så folk kan arbejde videre uden internet. De fleste apps har ikke brug for det.</value>
+    <value>Gemmer en kopi af hver brugers data og filer, f.eks. billeder, på deres telefon, computer og browser, så de kan arbejde videre uden internet. De fleste apps har ikke brug for det.</value>
   </data>
     <data name="NewProjectOfflineWarning" xml:space="preserve">
-    <value>Vælg kun dette, hvis folk virkelig skal kunne arbejde offline. Det lægger en database på hver enhed, så webappen downloader et par MB mere og starter mærkbart langsommere.</value>
+    <value>Offlinearbejde er indbygget i dit projekt, både for data og for filer som billeder. Men det gør også forretningssiden af dit projekt mere kompliceret, og det kan ikke undgås: Når to personer ændrer det samme, mens de er offline, skal nogen afgøre, hvilken ændring der gælder. Har du ikke brug for det, anbefaler vi virkelig, at du slår det fra igen.</value>
   </data>
     <data name="NewProjectGitHubTitle" xml:space="preserve">
     <value>Hvor skal din kode opbevares?</value>

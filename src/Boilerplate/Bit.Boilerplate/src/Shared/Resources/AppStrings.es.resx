@@ -212,15 +212,6 @@
   <data name="OfflineTodoTitle" xml:space="preserve">
     <value>Por hacer (Sin conexión)</value>
   </data>
-  <data name="SyncPushFailed" xml:space="preserve">
-    <value>Error al enviar cambios al servidor</value>
-  </data>
-  <data name="SyncPullFailed" xml:space="preserve">
-    <value>Error al obtener cambios del servidor</value>
-  </data>
-  <data name="SyncPushSuccess" xml:space="preserve">
-    <value>Enviados {0} cambios al servidor</value>
-  </data>
   <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>Nombre completo</value>

@@ -1,0 +1,7 @@
+@inherits WorkbenchComponentBase
+
+@* The data the app keeps on the device and syncs, as a guided tour (GuideTour, the doc-boards skill). *@
+<GuideTour Title="@OfflineDataFacts.Title" IconName="@BitIconName.CloudNotSynced" Lead="@OfflineDataFacts.Lead"
+           Stops="OfflineDataTourFacts.Stops" Recap="OfflineDataTourFacts.Recap" Sources="OfflineDataFacts.Sources">
+    <Visual Context="kind"><OfflineDataVisualView Kind="@kind" /></Visual>
+</GuideTour>

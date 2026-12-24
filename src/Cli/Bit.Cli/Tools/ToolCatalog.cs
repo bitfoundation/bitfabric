@@ -1249,7 +1249,7 @@ public static partial class ToolCatalog
 
         public override bool AppliesTo(ToolContext context) => context.Environment.IsLinux && context.Needs.NativeWebAssembly;
 
-        public override string Why(ToolContext context) => "the native WebAssembly build of the offline database runs Emscripten, which needs it";
+        public override string Why(ToolContext context) => "the web app's Release build runs Emscripten, which needs it";
 
         public override bool IsNeeded(ToolContext context) => true;
 

@@ -83,6 +83,9 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Logging" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Messaging" />
+        <!--#if (offlineDb == true)-->
+        <Using Include="Boilerplate.Workbench.Components.Pages.Boards.OfflineData" />
+        <!--#endif-->
         <!--#if (IsInsideProjectTemplate == true)-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Payments" />
         <!--#endif-->

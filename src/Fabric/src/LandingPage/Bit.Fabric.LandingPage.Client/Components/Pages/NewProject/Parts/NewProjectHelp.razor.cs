@@ -94,6 +94,19 @@ public partial class NewProjectHelp
                 (Localizer[nameof(LandingStrings.NewProjectFaqPushCost)], Localizer[nameof(LandingStrings.NewProjectFaqPushCostAnswer)])
             ]),
 
+        NewProjectHelpTopics.Offline => new(
+            Localizer[nameof(LandingStrings.NewProjectHelpOfflineTitle)],
+            Localizer[nameof(LandingStrings.NewProjectHelpOfflineLead)],
+            Localizer[nameof(LandingStrings.NewProjectHelpOfflineAdvice)],
+            [Localizer[nameof(LandingStrings.NewProjectHelpOfflineLater)]],
+            [(Localizer[nameof(LandingStrings.NewProjectDemoOffline)], "https://todo-offline.bitfabric.co")],
+            [
+                (Localizer[nameof(LandingStrings.NewProjectFaqOfflineSync)], Localizer[nameof(LandingStrings.NewProjectFaqOfflineSyncAnswer)]),
+                (Localizer[nameof(LandingStrings.NewProjectFaqOfflineConflict)], Localizer[nameof(LandingStrings.NewProjectFaqOfflineConflictAnswer)]),
+                (Localizer[nameof(LandingStrings.NewProjectFaqOfflineSize)], Localizer[nameof(LandingStrings.NewProjectFaqOfflineSizeAnswer)]),
+                (Localizer[nameof(LandingStrings.NewProjectFaqOfflineLater)], Localizer[nameof(LandingStrings.NewProjectFaqOfflineLaterAnswer)])
+            ]),
+
         NewProjectHelpTopics.Errors => new(
             Localizer[nameof(LandingStrings.NewProjectHelpErrorsTitle)],
             Localizer[nameof(LandingStrings.NewProjectHelpErrorsLead)],
@@ -149,18 +162,6 @@ public partial class NewProjectHelp
             [
                 (Localizer[nameof(LandingStrings.NewProjectFaqWhoSeesCode)], Localizer[nameof(LandingStrings.NewProjectFaqWhoSeesCodeAnswer)]),
                 (Localizer[nameof(LandingStrings.NewProjectFaqGitLab)], Localizer[nameof(LandingStrings.NewProjectFaqGitLabAnswer)])
-            ]),
-
-        NewProjectHelpTopics.Offline => new(
-            Localizer[nameof(LandingStrings.NewProjectHelpOfflineTitle)],
-            Localizer[nameof(LandingStrings.NewProjectHelpOfflineLead)],
-            Localizer[nameof(LandingStrings.NewProjectHelpOfflineAdvice)],
-            [Localizer[nameof(LandingStrings.NewProjectHelpOfflineLater)]],
-            [(Localizer[nameof(LandingStrings.NewProjectDemoOffline)], "https://todo-offline.bitfabric.co")],
-            [
-                (Localizer[nameof(LandingStrings.NewProjectFaqOfflineSync)], Localizer[nameof(LandingStrings.NewProjectFaqOfflineSyncAnswer)]),
-                (Localizer[nameof(LandingStrings.NewProjectFaqOfflineSize)], Localizer[nameof(LandingStrings.NewProjectFaqOfflineSizeAnswer)]),
-                (Localizer[nameof(LandingStrings.NewProjectFaqOfflineLater)], Localizer[nameof(LandingStrings.NewProjectFaqOfflineLaterAnswer)])
             ]),
 
         NewProjectHelpTopics.Line => new(

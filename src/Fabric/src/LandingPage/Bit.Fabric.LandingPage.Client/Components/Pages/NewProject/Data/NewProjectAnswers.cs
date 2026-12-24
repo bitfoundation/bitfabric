@@ -43,7 +43,7 @@ public sealed record NewProjectAnswers
 
     public bool HasGitHubRepo { get; init; } = true;
 
-    /// <summary>A database on every device, so the app keeps working without internet; off unless the visitor asks, as it makes the app heavier.</summary>
+    /// <summary>The app's data and files on every device too, so it works without internet; off unless the visitor asks, as it makes the business side of the project more complicated.</summary>
     public bool IsOffline { get; init; }
 
     /// <summary>The template options the visitor changed, by their name in bit new (See <see cref="NewProjectTemplateOption"/>).</summary>

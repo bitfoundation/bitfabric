@@ -12,6 +12,9 @@ using Boilerplate.Server.Api.Features.Diagnostic;
 using Boilerplate.Server.Api.Features.Identity.OAuth;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 using Boilerplate.Server.Api.Infrastructure.RequestPipeline;
+//#if (offlineDb == true)
+using Boilerplate.Server.Api.Features.OfflineSync;
+//#endif
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
 //#endif
@@ -245,6 +248,10 @@ public static partial class Program
             app.MapOpenIdConfiguration();
 
             app.MapOAuthEndpoints();
+
+            //#if (offlineDb == true)
+            app.MapOfflineSync();
+            //#endif
 
             app.MapControllers()
                .RequireAuthorization()

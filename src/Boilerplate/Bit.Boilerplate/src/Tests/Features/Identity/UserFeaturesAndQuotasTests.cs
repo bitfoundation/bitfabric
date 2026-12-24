@@ -50,7 +50,7 @@ public class UserFeaturesAndQuotasTests
         //#endif
 
         // Out of the members group every new account joins, which manages the product catalog.
-        await LeaveTheMembersUserGroup(server, memberId);
+        await TestAccountUtils.LeaveTheMembersUserGroup(server, memberId, cancellationToken);
 
         // ---- Given to her, features and a quota reach her token at its next refresh ----
         string[] seeingFeatures = [AppFeatures.Management.Users_View, AppFeatures.AdminPanel.ProductCatalog_View];
@@ -259,16 +259,6 @@ public class UserFeaturesAndQuotasTests
         Assert.Contains(c => c.RoleName == AppRoles.TenantAdmin && c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS && c.ClaimValue == AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture),
             (await tenantAdminsUsers.GetClaims(tenantAdminId, cancellationToken)).GroupClaims, "The Users page doesn't show what her admin group holds.");
         //#endif
-    }
-
-    private async Task LeaveTheMembersUserGroup(AppTestServer server, Guid userId)
-    {
-        await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-        var membersRoleIds = await dbContext.Roles.IgnoreQueryFilters().Where(role => role.Name == AppRoles.Members).Select(role => role.Id).ToArrayAsync(TestContext.CancellationToken);
-
-        await dbContext.UserRoles.Where(userRole => userRole.UserId == userId && membersRoleIds.Contains(userRole.RoleId)).ExecuteDeleteAsync(TestContext.CancellationToken);
     }
 
     private static ClaimDto Feature(string feature) => new() { ClaimType = AppClaimTypes.FEATURES, ClaimValue = feature };

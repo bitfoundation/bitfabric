@@ -96,8 +96,8 @@
         <PackageReference Condition="'$(signalR)' == 'true' OR '$(signalR)' == ''" Include="Bit.BlazorUI.AI.ChatClient" />
         <PackageReference Include="ModelContextProtocol.AspNetCore" />
         <PackageReference Include="System.Linq.Dynamic.Core" />
-        <PackageReference Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="CommunityToolkit.Datasync.Server" />
-        <PackageReference Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="CommunityToolkit.Datasync.Server.EntityFrameworkCore" />
+        <PackageReference Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="Bit.Bsync.Server.AspNetCore" />
+        <PackageReference Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="Bit.Bsync.Server.EntityFrameworkCore" />
         <PackageReference Include="Bit.Belemetry.EntityFrameworkCore" />
         <PackageReference Include="Bit.Belemetry.Hangfire" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" PrivateAssets="all" />

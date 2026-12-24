@@ -123,7 +123,7 @@ self.serverRenderedUrls = [
 //
 // 'FullOffline': A traditional PWA app that **first** downloads all assets and **then** runs the app.
 // This ensures the app won't break if network connectivity is lost and the user navigates to a new page requiring lazy-loaded JS/WASM/image files.
-// Recommended if the app primarily uses PWA for offline support and has local/offline database such as IndexedDB or SQLite (check out Bit.Bsqlite)
+// Recommended if the app primarily uses PWA for offline support and keeps its data on the device (check out Bit.Bsync)
 // Demo: https://todo-offline.bitfabric.co/offline-todo
 //
 // 'NoPrerender': A modern PWA app that **starts immediately** and lazy-loads assets as needed.

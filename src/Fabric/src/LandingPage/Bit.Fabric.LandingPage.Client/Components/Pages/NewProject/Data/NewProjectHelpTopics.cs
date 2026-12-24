@@ -11,15 +11,15 @@ public static class NewProjectHelpTopics
     public const string Start = "start";
     public const string Customers = "customers";
     public const string Features = "features";
+    public const string Offline = "offline";
     public const string Errors = "errors";
     public const string Look = "look";
     public const string Devices = "devices";
     public const string Database = "database";
     public const string GitHub = "github";
-    public const string Offline = "offline";
     public const string Line = "line";
     public const string General = "general";
 
     /// <summary>Every topic, in the order the page asks its questions, which the page pre-renders hidden for crawlers.</summary>
-    public static readonly string[] All = [Name, Goal, Start, Customers, Features, Errors, Look, Devices, Database, GitHub, Offline, Line, General];
+    public static readonly string[] All = [Name, Goal, Start, Customers, Features, Offline, Errors, Look, Devices, Database, GitHub, Line, General];
 }

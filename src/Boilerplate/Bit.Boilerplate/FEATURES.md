@@ -139,12 +139,12 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Photo location data removed** (`specs/profile-and-privacy.md`): GPS and other metadata are stripped from uploaded photos.
 - **Your choice of database**: The app runs on PostgreSQL, SQL Server, MySQL or SQLite without rewriting.
 <!--#if (offlineDb == true)-->
-- **Offline database on the device** (`specs/todo.md`): The app keeps data on the device and works without a connection.
+- **Offline database on the device** (`specs/todo.md`): The app keeps data and photos on the device and works without a connection.
 - **Sync when back online** (`specs/todo.md`): Changes made offline reach the server, and the server's reach the device.
 - **Sync conflict handling** (`specs/todo.md`): The app decides what happens when one record changed in two places.
 - **Opens offline** (`specs/apps.md`): The app starts without a connection and shows what it has.
 <!--#else-->
-- **Offline database on the device**: The app keeps data on the device and works without a connection. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
+- **Offline database on the device**: The app keeps data and photos on the device and works without a connection. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
 - **Sync when back online**: Changes made offline reach the server, and the server's reach the device. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
 - **Sync conflict handling**: The app decides what happens when one record changed in two places. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
 - **Opens offline**: The app starts without a connection and shows what it has. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
