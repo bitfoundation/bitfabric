@@ -9,6 +9,9 @@ public sealed record FreedFiles(IReadOnlyList<string> Stopped, IReadOnlyList<str
 {
     public static FreedFiles None { get; } = new([], []);
 
+    /// <summary>The holders that stay for as long as WSL runs, and that bit never stops, so waiting for them doesn't help.</summary>
+    public IReadOnlyList<string> Staying { get; init; } = [];
+
     public string? InUseBy => Holders.Count == 0 ? null : $"In use by {string.Join(", ", Holders)}";
 }
 
@@ -17,8 +20,11 @@ public static class ProjectProcesses
     private static readonly HashSet<string> buildProcesses = new(["dotnet", "MSBuild", "VBCSCompiler", "XamlCompiler"], StringComparer.OrdinalIgnoreCase);
     private static readonly HashSet<string> projectHosts = new([.. buildProcesses, "aspire"], StringComparer.OrdinalIgnoreCase);
 
-    // Windows' own shell, which bit never stops: the taskbar and the desktop would go with it
-    private static readonly HashSet<string> neverStopped = new(["explorer"], StringComparer.OrdinalIgnoreCase);
+    // They stay in the folder `podman machine start` ran in, and the Podman machine stops with them, along with every container on it
+    private static readonly HashSet<string> wslProcesses = new(["wslhost", "win-sshproxy"], StringComparer.OrdinalIgnoreCase);
+
+    // Windows' own shell too, which the taskbar and the desktop would go with
+    private static readonly HashSet<string> neverStopped = new([.. wslProcesses, "explorer"], StringComparer.OrdinalIgnoreCase);
 
     private static readonly TimeSpan exitWait = TimeSpan.FromSeconds(5);
 
@@ -90,7 +96,7 @@ public static class ProjectProcesses
 
     /// <summary>
     /// Stops every app that still holds one of the files or is in the folder, build process or not, for bit remove once its time
-    /// to wait is up. It never stops bit itself, the terminal it runs in or Windows' own shell.
+    /// to wait is up. It never stops bit itself, the terminal it runs in, Windows' own shell or what WSL runs on.
     /// </summary>
     public static FreedFiles ForceFree(CliServices cli, string folder, IEnumerable<string> paths, Deadline? deadline = null)
     {
@@ -101,7 +107,7 @@ public static class ProjectProcesses
         var search = deadline?.Earlier(deadline.Left / 2);
         List<int> ids = OperatingSystem.IsWindows() ? [.. FileHolders.Find(paths, search).Concat(FolderHolders.Find(folder)).Distinct()] : [];
 
-        return Free(cli, ids, (name, _, _) => neverStopped.Contains(name) is false, "it still used the folder when bit was done waiting", deadline);
+        return Free(cli, ids, (_, _, _) => true, "it still used the folder when bit was done waiting", deadline);
     }
 
     private delegate bool StopRule(string name, int id, HashSet<int> ancestors);
@@ -114,6 +120,7 @@ public static class ProjectProcesses
     {
         var stopped = new List<string>();
         var holders = new List<string>();
+        var staying = new List<string>();
         var found = new List<(Process Process, string Name, int Id, bool Stops)>();
         var ancestors = Ancestors();
 
@@ -124,7 +131,7 @@ public static class ProjectProcesses
 
             if (TryGetName(process) is { } name)
             {
-                found.Add((process, name, id, stops(name, id, ancestors)));
+                found.Add((process, name, id, neverStopped.Contains(name) is false && stops(name, id, ancestors)));
             }
             else
             {
@@ -145,6 +152,11 @@ public static class ProjectProcesses
             else
             {
                 holders.Add($"{name} ({id})");
+
+                if (wslProcesses.Contains(name))
+                {
+                    staying.Add(holders[^1]);
+                }
             }
         }
 
@@ -155,7 +167,7 @@ public static class ProjectProcesses
             process.Dispose();
         }
 
-        return new(stopped, holders);
+        return new(stopped, holders) { Staying = staying };
     }
 
     private static bool IsStartedByABuild(int id, IReadOnlySet<int>? stoppedBuilds, HashSet<int> ancestors)

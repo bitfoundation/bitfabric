@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
+using System.Globalization;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using System.Text.RegularExpressions;
 using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Tests.Infrastructure;
@@ -317,6 +319,67 @@ public class RemoveTests
         }
     }
 
+    [TestMethod]
+    [DataRow("wslhost")]
+    [DataRow("win-sshproxy")]
+    public async Task Remove_Should_RemoveAWorktreeWithoutStoppingWhatWslRunsOn(string name)
+    {
+        if (OperatingSystem.IsWindows() is false || await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var (main, worktrees) = await CreateRepositoryAsync(host, "feature");
+
+        using var wsl = StartIn(host, name, worktrees[0]);
+
+        try
+        {
+            Assert.AreEqual(0, await host.RunAsync("remove", worktrees[0], "--yes"), host.Output);
+
+            Assert.IsFalse(wsl.HasExited, "The Podman machine and every container on it stop with it.");
+            Assert.IsEmpty(Directory.EnumerateFileSystemEntries(worktrees[0]));
+            StringAssert.Contains(host.FlatOutput, $"stays, empty, while {name} ({wsl.Id}) is in it");
+            CollectionAssert.AreEqual(new[] { "main" }, await WorktreesAsync(main));
+            var deleting = double.Parse(Regex.Match(host.FlatOutput, @"Deleted everything in the folder .*? (\d+\.\d)s").Groups[1].Value, CultureInfo.InvariantCulture);
+            Assert.IsLessThan(3, deleting, "bit waited for an app that stays for as long as WSL runs.");
+        }
+        finally
+        {
+            Stop(wsl);
+        }
+    }
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("src/Client")]
+    public async Task Remove_Should_LeaveWhatItHasNoTimeForToTheBackground_WhileWslIsInTheFolder(string subfolder)
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, variables: new Dictionary<string, string> { [RemoveCommand.WaitLimitVariable] = "0" });
+        var folder = CreateProject(host);
+
+        using var wsl = StartIn(host, "wslhost", Path.Combine(folder, subfolder));
+
+        try
+        {
+            Assert.AreEqual(0, await host.RunAsync("remove", folder, "--yes"), host.Output);
+
+            Assert.IsFalse(wsl.HasExited);
+            Assert.IsEmpty(Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories));
+
+            var delete = host.Runner.Detached.Single();
+            var aside = Path.Combine(delete.WorkingDirectory!, delete.Arguments[^1]);
+            Assert.IsTrue(File.Exists(Path.Combine(aside, "Contoso.slnx")), "The fake runner deletes nothing, so the files are where bit moved them.");
+            Assert.IsTrue(File.Exists(Path.Combine(aside, "src", "Client", "Contoso.Client.Core", "Program.cs")));
+        }
+        finally
+        {
+            Stop(wsl);
+        }
+    }
     [TestMethod]
     public async Task Remove_Should_StopATerminalThatStaysInTheFolderOnceItsDoneWaiting()
     {
@@ -856,6 +919,14 @@ public class RemoveTests
         return process;
     }
 
+    /// <summary>A process of that name whose current directory is the folder.</summary>
+    private static Process StartIn(TestHost host, string name, string folder)
+    {
+        var app = Path.Combine(Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "apps")).FullName, $"{name}.exe");
+        File.Copy(Path.Combine(Environment.SystemDirectory, "cmd.exe"), app);
+
+        return Process.Start(new ProcessStartInfo(app) { WorkingDirectory = folder, UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, CreateNoWindow = true })!;
+    }
     private static void Stop(Process process)
     {
         if (process.HasExited is false)

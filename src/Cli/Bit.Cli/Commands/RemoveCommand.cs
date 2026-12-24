@@ -146,7 +146,7 @@ public static class RemoveCommand
                 {
                     if (cli.Administrator is { } administrator && await administrator.DeleteFolderAsync(folder, wait.Left, token) is { } deleted)
                     {
-                        removal = AfterAdministrator(cli, folder, deleted, removal.Holders);
+                        removal = AfterAdministrator(cli, folder, deleted, new FreedFiles([], removal.Holders) { Staying = removal.Staying });
                     }
 
                     return removal.Result;
@@ -182,8 +182,10 @@ public static class RemoveCommand
 
         if (removal is { OnlyEmptyFoldersLeft: true, Holders: var inFolder })
         {
-            var leave = removal.TerminalInFolder && inFolder.Count == 1 ? $"Run cd {ProcessSpec.ShellQuote(Path.GetDirectoryName(folder)!, cli.Environment.Os)}" : $"Close {(inFolder.Count > 1 ? "them" : "it")}";
-            cli.Console.Out.MarkupLine($"    [grey]{Markup.Escape(folder)} stays, empty, while {Markup.Escape(Describe(inFolder))} {(inFolder.Count > 1 ? "are" : "is")} in it. {leave}, then delete the folder.[/]");
+            var leave = removal.Staying.Count > 0 ? $"WSL and its containers run on {(removal.Staying.Count > 1 ? "them" : "it")}, so delete the folder after the next restart."
+                : removal.TerminalInFolder && inFolder.Count == 1 ? $"Run cd {ProcessSpec.ShellQuote(Path.GetDirectoryName(folder)!, cli.Environment.Os)}, then delete the folder."
+                : $"Close {(inFolder.Count > 1 ? "them" : "it")}, then delete the folder.";
+            cli.Console.Out.MarkupLine($"    [grey]{Markup.Escape(folder)} stays, empty, while {Markup.Escape(Describe(inFolder))} {(inFolder.Count > 1 ? "are" : "is")} in it. {Markup.Escape(leave)}[/]");
         }
 
         return CliApp.ExitOk;
@@ -206,6 +208,9 @@ public static class RemoveCommand
 
         /// <summary>The apps that keep what's left, and this terminal when it's in the empty folder.</summary>
         public IReadOnlyList<string> Holders { get; init; } = [];
+
+        /// <inheritdoc cref="FreedFiles.Staying"/>
+        public IReadOnlyList<string> Staying { get; init; } = [];
 
         public IReadOnlyList<PathFailure> Left { get; init; } = [];
 
@@ -268,7 +273,7 @@ public static class RemoveCommand
                 continue;
 
             // Waiting helps only while an app holds the folder that bit can stop once it's done waiting
-            List<string> holders = [.. freed.Holders, .. inIt.Holders];
+            List<string> holders = [.. freed.Holders.Concat(inIt.Holders).Except(freed.Staying).Except(inIt.Staying)];
 
             if (holders.Count == 0)
                 break;
@@ -303,6 +308,10 @@ public static class RemoveCommand
             if (FinishInBackground(cli, folder) is { } aside)
             {
                 cli.Log.Write($"remove: moved {folder} to {aside}, which is deleted in the background");
+
+                if (Directory.Exists(folder))
+                    return EmptyFoldersLeft(cli, folder, forced, inBackground: true);
+
                 return new(StepResult.Succeeded("Deleted the folder", string.Join("; ", new[] { after, InBackground }.OfType<string>())));
             }
 
@@ -313,7 +322,7 @@ public static class RemoveCommand
             return new(StepResult.Succeeded("Deleted the folder", after));
         }
 
-        return deletion.OnlyEmptyFoldersLeft ? EmptyFoldersLeft(cli, folder, forced.Holders) : FilesLeft(cli, lastFailures, forced.Holders);
+        return deletion.OnlyEmptyFoldersLeft ? EmptyFoldersLeft(cli, folder, forced) : FilesLeft(cli, lastFailures, forced.Holders) with { Staying = forced.Staying };
     }
 
     /// <summary>
@@ -341,20 +350,27 @@ public static class RemoveCommand
         return new(deletion, holders, false);
     }
 
-    private static Removal AfterAdministrator(CliServices cli, string folder, AdministratorDeletion deleted, IReadOnlyList<string> inFolder)
+    private static Removal AfterAdministrator(CliServices cli, string folder, AdministratorDeletion deleted, FreedFiles inFolder)
     {
-        if (deleted.InBackground || Directory.Exists(folder) is false)
+        if (Directory.Exists(folder) is false)
             return new(StepResult.Succeeded("Deleted the folder as administrator", deleted.InBackground ? InBackground : null));
 
-        return deleted.Deletion.OnlyEmptyFoldersLeft ? EmptyFoldersLeft(cli, folder, inFolder) : FilesLeft(cli, deleted.Deletion.Failures, deleted.Holders) with { AsAdministrator = true };
+        return deleted.InBackground || deleted.Deletion.OnlyEmptyFoldersLeft ? EmptyFoldersLeft(cli, folder, inFolder, deleted.InBackground) : FilesLeft(cli, deleted.Deletion.Failures, deleted.Holders) with { AsAdministrator = true };
     }
 
-    private static Removal EmptyFoldersLeft(CliServices cli, string folder, IReadOnlyList<string> holders)
+    private static Removal EmptyFoldersLeft(CliServices cli, string folder, FreedFiles freed, bool inBackground = false)
     {
         var terminalInFolder = OperatingSystem.IsWindows() && cli.Environment.IsWindows && FolderHolders.AncestorIsIn(folder);
-        IReadOnlyList<string> inFolder = terminalInFolder ? [.. holders, "this terminal"] : holders;
+        IReadOnlyList<string> inFolder = terminalInFolder ? [.. freed.Holders, "this terminal"] : freed.Holders;
+        var stillIn = $"{Describe(inFolder)} {(inFolder.Count > 1 ? "are" : "is")} still in it";
 
-        return new(StepResult.Warning("Deleted everything in the folder", $"{Describe(inFolder)} {(inFolder.Count > 1 ? "are" : "is")} still in it")) { OnlyEmptyFoldersLeft = true, TerminalInFolder = terminalInFolder, Holders = inFolder };
+        return new(StepResult.Warning("Deleted everything in the folder", inBackground ? $"{stillIn}; {InBackground}" : stillIn))
+        {
+            OnlyEmptyFoldersLeft = true,
+            TerminalInFolder = terminalInFolder,
+            Holders = inFolder,
+            Staying = freed.Staying
+        };
     }
 
     private static Removal FilesLeft(CliServices cli, IReadOnlyList<PathFailure> left, IReadOnlyList<string> holders)
@@ -374,23 +390,18 @@ public static class RemoveCommand
     /// <summary>
     /// Moves the folder aside, to a hidden folder next to it with a name of bit's own, which is instant on the same drive, and
     /// starts deleting that in a process of its own that goes on after bit exits: rd on Windows, rm elsewhere. The name has only
-    /// letters, digits, a dot and dashes, so cmd reads it as it is. Null when the folder can't be moved, as while an app still
-    /// holds one of its files.
+    /// letters, digits, a dot and dashes, so cmd reads it as it is. While an app is in the folder, only what's in it can be moved,
+    /// and the empty folder stays. Null when something is left in it, as while an app still holds one of its files.
     /// </summary>
     private static string? FinishInBackground(CliServices cli, string folder)
     {
         var parent = Path.GetDirectoryName(folder)!;
         var aside = Path.Combine(parent, $".bit-remove-{Guid.NewGuid().ToString("N")[..8]}");
 
-        try
-        {
-            Directory.Move(folder, aside);
-        }
-        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
-        {
-            cli.Log.Write($"remove: couldn't move {folder} aside: {exp.Message}");
+        var isEmptied = MoveAside(cli, new DirectoryInfo(folder), aside);
+
+        if (Directory.Exists(aside) is false)
             return null;
-        }
 
         try
         {
@@ -410,7 +421,64 @@ public static class RemoveCommand
             cli.Log.Write($"remove: couldn't start deleting {aside} in the background");
         }
 
-        return aside;
+        return isEmptied ? aside : null;
+    }
+
+    /// <summary>
+    /// Whether no file is left in the folder. An app that is in a folder, unlike one that holds a file, keeps only that folder
+    /// itself, so what's in it is moved instead.
+    /// </summary>
+    private static bool MoveAside(CliServices cli, DirectoryInfo folder, string aside)
+    {
+        try
+        {
+            folder.MoveTo(aside);
+            return true;
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+            cli.Log.Write($"remove: couldn't move {folder.FullName} aside: {exp.Message}");
+        }
+
+        // What a link leads to isn't the folder's own
+        if (folder.Attributes.HasFlag(FileAttributes.ReparsePoint))
+            return false;
+
+        var isEmptied = true;
+
+        try
+        {
+            foreach (var entry in folder.EnumerateFileSystemInfos().ToList())
+            {
+                var target = Path.Combine(Directory.CreateDirectory(aside).FullName, entry.Name);
+                isEmptied &= entry is DirectoryInfo directory ? MoveAside(cli, directory, target) : MoveAside(cli, (FileInfo)entry, target);
+            }
+
+            if (isEmptied)
+            {
+                folder.Delete();
+            }
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+            cli.Log.Write($"remove: {folder.FullName}: {exp.Message}");
+        }
+
+        return isEmptied;
+    }
+
+    private static bool MoveAside(CliServices cli, FileInfo file, string aside)
+    {
+        try
+        {
+            file.MoveTo(aside);
+            return true;
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+            cli.Log.Write($"remove: couldn't move {file.FullName} aside: {exp.Message}");
+            return false;
+        }
     }
 
     private static string Describe(IReadOnlyList<string> holders) => holders.Count switch
