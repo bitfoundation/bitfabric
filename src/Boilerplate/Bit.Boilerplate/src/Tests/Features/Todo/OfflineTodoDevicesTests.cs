@@ -145,7 +145,7 @@ public class OfflineTodoDevicesTests
         await other.TodoItems.SaveAsync(new() { Id = id, Title = "Not yours" }, TestContext.CancellationToken);
         await Sync(other);
 
-        Assert.AreEqual(1, other.TodoItems.Status.Rejected);
+        Assert.AreEqual(BsyncItemState.Rejected, (await other.TodoItems.GetItemStatusAsync(id, TestContext.CancellationToken))!.State);
         Assert.AreEqual("Not yours", (await other.TodoItems.GetAsync(id, TestContext.CancellationToken))!.Title);
 
         await Sync(owner);
