@@ -105,11 +105,10 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await KeepOnTheDevice(server, title);
 
         await Page.EvaluateAsync("App.showDevTools()");
-        await Page.RunAndWaitForRequestFinishedAsync(() => Page.GetByRole(AriaRole.Button, new() { Name = "Clear app files" }).ClickAsync(),
-            new() { Predicate = request => request.IsNavigationRequest });
-        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Clear app files" }).ClickAsync();
 
-        Assert.IsFalse(await IsOnTheDevice(title), "The item is still on the device.");
+        // The page may load more than once meanwhile, which this wait goes on through.
+        await Page.WaitForFunctionAsync($"text => ({IsOnTheDeviceScript})(text).then(isOnTheDevice => !isOnTheDevice, () => false)", title, new() { PollingInterval = 500 });
     }
 
     /// <inheritdoc cref="ClearingTheAppsFiles_Should_DeleteWhatTheDeviceKeeps"/>
@@ -170,7 +169,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
     }
 
     /// <summary>Looks for the text in every file of the origin's private file system, where bit BlazeDb keeps the items.</summary>
-    private Task<bool> IsOnTheDevice(string text) => Page.EvaluateAsync<bool>("""
+    private const string IsOnTheDeviceScript = """
         async text => {
             const isIn = async directory => {
                 for await (const entry of directory.values()) {
@@ -180,7 +179,9 @@ public partial class OfflineTodoSyncTests : AppPageTest
             };
             return await isIn(await navigator.storage.getDirectory());
         }
-        """, text);
+        """;
+
+    private Task<bool> IsOnTheDevice(string text) => Page.EvaluateAsync<bool>(IsOnTheDeviceScript, text);
 
     private async Task Start(AppTestServer server, BlazorWebAppMode blazorMode)
     {
