@@ -1244,4 +1244,31 @@
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>如果你受到了邀请，请使用收到邀请的电子邮件或电话号码登录。</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>账户已禁用</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>禁用用户</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>确定要禁用 {0} 吗？该用户会立即在所有设备上退出登录，重新启用之前无法登录。</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>只有全局管理员才能禁用或启用全局管理员</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>您不能禁用或启用自己的用户</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>您的账户已被禁用。请联系支持团队重新启用。</value>
+  </data>
 </root>

@@ -39,6 +39,13 @@ public class PasskeysTests : AppPageTest
         // The passkey signs her in, with the step-up given too: starting to move to another e-mail address asks for nothing.
         await SignOut();
         await Page.GoToInApp(PageUrls.SignIn);
+
+        // Not while an admin has her account disabled, though, which the page tells her.
+        await SetDisabledOn(server, userId, DateTimeOffset.UtcNow);
+        await PasskeyButton.ClickAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.UserDisabled)).ToBeVisibleAsync();
+        await SetDisabledOn(server, userId, null);
+
         await PasskeyButton.ClickAsync();
         await Expect(Page).ToHaveURLAsync(server.WebAppAddress.ToString());
         await Expect(Page.Locator(".bit-prs.persona").First).ToContainTextAsync(email);
@@ -112,6 +119,15 @@ public class PasskeysTests : AppPageTest
         await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users
             .Where(u => u.Id == userId)
             .ExecuteUpdateAsync(u => u.SetProperty(x => x.EmailTokenRequestedOn, (DateTimeOffset?)null), TestContext.CancellationToken);
+    }
+
+    private async Task SetDisabledOn(AppTestServer server, Guid userId, DateTimeOffset? disabledOn)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users
+            .Where(u => u.Id == userId)
+            .ExecuteUpdateAsync(u => u.SetProperty(x => x.DisabledOn, disabledOn), TestContext.CancellationToken);
     }
 
     /// <summary>The sign-in page's passkey button, an icon only, shown once the browser knows of a passkey.</summary>

@@ -4,7 +4,7 @@ namespace Boilerplate.Tests.Internal.Features.ServiceWorker;
 /// Each demo shows one of bit Bswup's modes, and the Blazor modes board links each mode to its demo. Server.Web's App.razor
 /// hands the worker its mode in the worker's url, from WebAppRender:ServiceWorkerMode in the appsettings.json the demo's
 /// host keeps (cd-demo-*.yml never deploys one). TodoOffline, the standalone client, hands it none, so its worker runs the
-/// default service-worker.published.js gives a project made with the offline database: FullOffline. AdminPanel runs the
+/// default service-worker.published.js gives a project made to work offline: FullOffline. AdminPanel runs the
 /// NoPrerender every other project ships with, Sales the AlwaysPrerender a store made with the Sales module ships with,
 /// and Todo InitialPrerender.
 /// </summary>

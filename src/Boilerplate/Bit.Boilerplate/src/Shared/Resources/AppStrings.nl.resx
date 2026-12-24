@@ -212,15 +212,6 @@
   <data name="OfflineTodoTitle" xml:space="preserve">
     <value>Te doen (Offline)</value>
   </data>
-  <data name="SyncPushFailed" xml:space="preserve">
-    <value>Het pushen van wijzigingen naar de server is mislukt</value>
-  </data>
-  <data name="SyncPullFailed" xml:space="preserve">
-    <value>Het ophalen van wijzigingen van de server is mislukt</value>
-  </data>
-  <data name="SyncPushSuccess" xml:space="preserve">
-    <value>{0} wijzigingen naar de server gepusht</value>
-  </data>
   <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>Volledige naam</value>
@@ -1890,5 +1881,17 @@
   </data>
   <data name="Date" xml:space="preserve">
     <value>Datum</value>
+  </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>Uitgeschakeld</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>Ingeschakeld</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>heeft uw toegang uitgeschakeld</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>heeft uw toegang ingeschakeld</value>
   </data>
 </root>

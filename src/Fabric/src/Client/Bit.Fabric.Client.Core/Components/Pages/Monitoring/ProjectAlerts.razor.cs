@@ -134,6 +134,7 @@ public partial class ProjectAlerts
     /// <summary>Why a route can't reach its member, which the list says next to it.</summary>
     private string? Problem(ProjectAlertRouteDto route) => (route.Channel, MemberOf(route.UserId)) switch
     {
+        (not ProjectAlertChannel.Webhook, { IsDisabled: true }) => Localizer[nameof(AppStrings.MonitoringMemberDisabled)].Value,
         (ProjectAlertChannel.Email, { HasEmail: false }) => Localizer[nameof(AppStrings.MonitoringNoConfirmedEmail)].Value,
         (ProjectAlertChannel.Sms, { HasPhoneNumber: false }) => Localizer[nameof(AppStrings.MonitoringNoConfirmedPhoneNumber)].Value,
         _ => null

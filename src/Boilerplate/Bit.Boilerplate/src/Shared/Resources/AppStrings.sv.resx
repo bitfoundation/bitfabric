@@ -212,15 +212,6 @@
   <data name="OfflineTodoTitle" xml:space="preserve">
     <value>Att göra (Offline)</value>
   </data>
-  <data name="SyncPushFailed" xml:space="preserve">
-    <value>Misslyckades med att skicka ändringar till servern</value>
-  </data>
-  <data name="SyncPullFailed" xml:space="preserve">
-    <value>Misslyckades med att hämta ändringar från servern</value>
-  </data>
-  <data name="SyncPushSuccess" xml:space="preserve">
-    <value>Skickade {0} ändringar till servern</value>
-  </data>
   <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>Fullt namn</value>
@@ -1890,5 +1881,17 @@
   </data>
   <data name="Date" xml:space="preserve">
     <value>Datum</value>
+  </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>Inaktiverade</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>Aktiverade</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>inaktiverade din åtkomst</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>aktiverade din åtkomst</value>
   </data>
 </root>

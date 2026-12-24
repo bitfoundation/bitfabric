@@ -1,0 +1,22 @@
+@inherits WorkbenchComponentBase
+
+<div class="item">
+    @if (Title is not null)
+    {
+        <span class="box @(IsDone ? "ticked" : null)">
+            @if (IsDone)
+            {
+                <BitIcon IconName="@BitIconName.CheckMark" />
+            }
+        </span>
+        <span class="item-title @(IsDone ? "done" : null)">@Title</span>
+    }
+    <span class="photos">
+        @foreach (var photo in Photos.Where(photo => photo is not OfflinePhoto.None))
+        {
+            <span class="photo @photo.ToString().ToLowerInvariant()" role="img" aria-label="@GetPhotoLabel(photo)">
+                <BitIcon IconName="@(photo is OfflinePhoto.Named ? BitIconName.CloudDownload : BitIconName.Photo2)" />
+            </span>
+        }
+    </span>
+</div>

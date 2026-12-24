@@ -148,4 +148,54 @@
   <data name="SortDescending" xml:space="preserve">
     <value>مرتب‌سازی نزولی</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="OfflineTodoSynced" xml:space="preserve">
+    <value>با دستگاه‌های دیگرتان همگام است.</value>
+  </data>
+  <data name="OfflineTodoSyncing" xml:space="preserve">
+    <value>در حال همگام‌سازی…</value>
+  </data>
+  <data name="OfflineTodoOffline" xml:space="preserve">
+    <value>آفلاین هستید. تغییرهایتان روی همین دستگاه می‌ماند و وقتی آنلاین شوید فرستاده می‌شود.</value>
+  </data>
+  <data name="OfflineTodoSyncFailed" xml:space="preserve">
+    <value>همگام‌سازی انجام نشد. تغییرهایتان روی همین دستگاه مانده است.</value>
+  </data>
+  <data name="OfflineTodoNeedsDecision" xml:space="preserve">
+    <value>بعضی از تغییرها منتظر تصمیم شماست.</value>
+  </data>
+  <data name="OfflineTodoRenamedTwice" xml:space="preserve">
+    <value>عنوانش روی دو دستگاه عوض شده است</value>
+  </data>
+  <data name="OfflineTodoChooseTitle" xml:space="preserve">
+    <value>انتخاب عنوان</value>
+  </data>
+  <data name="OfflineTodoWhichTitle" xml:space="preserve">
+    <value>کدام عنوان بماند؟</value>
+  </data>
+  <data name="OfflineTodoOnThisDevice" xml:space="preserve">
+    <value>روی همین دستگاه، {0}</value>
+  </data>
+  <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
+    <value>روی دستگاه دیگر، {0}</value>
+  </data>
+  <data name="OfflineTodoConflictHint" xml:space="preserve">
+    <value>این سؤال را در اپ خودتان نمی‌خواهید؟ به AI agent خود بگویید قانون دیگری بگذارد، مثلاً همیشه آخرین عنوان بماند.</value>
+  </data>
+  <data name="OfflineTodoRejected" xml:space="preserve">
+    <value>سرور این تغییر را نپذیرفت.</value>
+  </data>
+  <data name="OfflineTodoAddPhotos" xml:space="preserve">
+    <value>افزودن عکس</value>
+  </data>
+  <data name="OfflineTodoPhotoNotDownloaded" xml:space="preserve">
+    <value>این عکس وقتی آنلاین شوید دانلود می‌شود.</value>
+  </data>
+  <data name="OfflineTodoMaxPhotos" xml:space="preserve">
+    <value>هر کار تا {0} عکس می‌تواند داشته باشد.</value>
+  </data>
+  <data name="OfflineTodoPhotoCouldNotBeOpened" xml:space="preserve">
+    <value>{0} به‌عنوان عکس باز نمی‌شود.</value>
+  </data>
+  <!--#endif-->
 </root>

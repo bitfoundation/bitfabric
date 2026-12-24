@@ -652,4 +652,30 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>serie {0} de {1}</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="ImageViewerRoleDescription" xml:space="preserve">
+    <value>visor de imágenes</value>
+  </data>
+  <data name="ImageViewerInstructions" xml:space="preserve">
+    <value>Más y menos cambian el zoom, las flechas mueven la imagen ampliada y 0 la ajusta de nuevo.</value>
+  </data>
+  <data name="ImageViewerToolbarAriaLabel" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="ImageViewerZoomIn" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="ImageViewerZoomOut" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="ImageViewerReset" xml:space="preserve">
+    <value>Ajustar a la vista</value>
+  </data>
+  <data name="ImageViewerEnterFullScreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
+  <data name="ImageViewerExitFullScreen" xml:space="preserve">
+    <value>Salir de pantalla completa</value>
+  </data>
+  <!--#endif-->
 </root>

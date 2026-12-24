@@ -26,6 +26,7 @@ public static class BitLibraries
         new("BbScanner", "a barcode scanner"),
         new("Bdnd", "drag and drop"),
         new("BlazeDb", "a browser database"),
+        new("Bsync", "syncing data and files between devices, online or not"),
         new("Blow", "a node-based editor"),
         new("Borm", "a schema-driven form"),
         new("Bcrdt", "real-time collaboration"),

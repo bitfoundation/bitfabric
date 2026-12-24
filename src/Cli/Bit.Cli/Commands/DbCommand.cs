@@ -81,8 +81,8 @@ public static class DbCommand
             {
                 var migrations = new ProjectMigrations(cli, project);
 
-                if (migrations.Find(offline: false).Target is not { } target)
-                    return cli.UsageError(migrations.Find(offline: false).Code, migrations.Find(offline: false).Problem);
+                if (migrations.Find().Target is not { } target)
+                    return cli.UsageError(migrations.Find().Code, migrations.Find().Problem);
 
                 if (await migrations.RestoreAsync(steps, target, cancellationToken))
                 {

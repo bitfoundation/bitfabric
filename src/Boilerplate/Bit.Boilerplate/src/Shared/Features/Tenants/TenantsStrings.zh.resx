@@ -250,4 +250,16 @@
   <data name="TenantAccentColorReset" xml:space="preserve">
     <value>使用默认颜色</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>在此租户中已禁用</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>确定要在此租户中禁用 {0} 吗？该用户会立即退出此租户，重新启用之前无法打开它。该用户的其他租户不受影响。</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>您的访问权限已被禁用</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>您对 {0} 的访问权限已被禁用。请联系其管理员重新启用。</value>
+  </data>
 </root>

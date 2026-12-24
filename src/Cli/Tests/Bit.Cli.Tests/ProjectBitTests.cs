@@ -163,7 +163,7 @@ public class ProjectBitTests
         var copy = InstallsCopy(host, "1.9.0-pre-01", executable);
         RunsCopy(host, 7);
 
-        Assert.AreEqual(7, await host.RunAsync("migration", "add", "AddRating", "--offline"), host.Output);
+        Assert.AreEqual(7, await host.RunAsync("migration", "add", "AddRating", "--project", "."), host.Output);
 
         var install = host.Runner.Calls[1];
         CollectionAssert.AreEqual(new[] { "tool", "install", "Bit.Cli", "--version", "1.9.0-pre-01", "--tool-path", copy }, install.Arguments.ToArray());
@@ -174,7 +174,7 @@ public class ProjectBitTests
         Assert.IsTrue(handOff.Interactive);
         Assert.IsTrue(handOff.TakesOver, "Ctrl+C is the other bit's to handle.");
         Assert.AreEqual(host.WorkingDirectory, handOff.WorkingDirectory);
-        CollectionAssert.AreEqual(new[] { "migration", "add", "AddRating", "--offline" }, handOff.Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "migration", "add", "AddRating", "--project", "." }, handOff.Arguments.ToArray());
         Assert.AreEqual("1.6.2", handOff.Environment![SelfUpdate.HandedOffVariable]);
         Assert.IsFalse(host.Runner.Calls.Skip(3).Any(c => c.Arguments is not ["--version"]), "The command itself is the other bit's to run.");
 

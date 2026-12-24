@@ -1,0 +1,281 @@
+@using Bit.Bsync
+@using Boilerplate.Shared.Features.Todo
+@using Boilerplate.Shared.Features.Attachments
+@inherits AppComponentBase
+
+<section class="app-fill-page">
+    <BitStack Class="stack app-fill">
+        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Class="app-field-row">
+            <BitTextField @ref="newTodoInput"
+                          Style="flex-grow:1"
+                          @bind-Value="newTodoTitle"
+                          Immediate
+                          Placeholder="@Localizer[nameof(AppStrings.TodoAddPlaceholder)]"
+                          OnEnter="WrapHandled(async (KeyboardEventArgs args) => await AddTodoItem())" />
+
+            <BitButton AutoLoading
+                       OnClick="WrapHandled(AddTodoItem)"
+                       Title="@Localizer[nameof(AppStrings.Add)]"
+                       Disabled="string.IsNullOrWhiteSpace(newTodoTitle) || account is null">
+                @Localizer[nameof(AppStrings.Add)]
+            </BitButton>
+        </BitStack>
+
+        <BitStack Gap="0.25rem" Class="app-fill">
+            <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0.5rem 0.25rem" AutoHeight>
+                <BitPivot SelectedKey="@selectedFilter" SelectedKeyChanged="FilterTodoItems" HeaderOnly Class="todo-filter">
+                    <BitPivotItem Key="@nameof(AppStrings.All)" HeaderText="@Localizer[nameof(AppStrings.All)]" />
+                    <BitPivotItem Key="@nameof(AppStrings.Active)" HeaderText="@Localizer[nameof(AppStrings.Active)]" />
+                    <BitPivotItem Key="@nameof(AppStrings.Completed)" HeaderText="@Localizer[nameof(AppStrings.Completed)]" />
+                </BitPivot>
+                <BitSpacer />
+                <BitSearchBox @ref="searchBox"
+                              NoBorder
+                              Class="todo-search app-latin-digits"
+                              OnChange="SearchTodoItems"
+                              Immediate DebounceTime="300"
+                              Background="BitColorKind.Secondary"
+                              OnClear="@(() => SearchTodoItems(""))"
+                              Placeholder="@Localizer[nameof(AppStrings.TodoSearchPlaceholder)]" />
+                <BitStack Gap="2px" Horizontal AutoSize VerticalAlign="BitAlignment.Center">
+                    <BitDropdown NoBorder FitWidth Transparent
+                                 DefaultValue="nameof(AppStrings.Alphabetical)"
+                                 TItem="BitDropdownOption<string>" TValue="string"
+                                 OnSelectItem="(BitDropdownOption<string> item) => SortTodoItems(item.Value)">
+                        <Options>
+                            <BitDropdownOption Text="@Localizer[nameof(AppStrings.Alphabetical)]" Value="nameof(AppStrings.Alphabetical)" />
+                            <BitDropdownOption Text="@Localizer[nameof(AppStrings.Date)]" Value="nameof(AppStrings.Date)" />
+                        </Options>
+                        <CaretDownTemplate>
+                            <BitIcon IconName="@BitIconName.Breadcrumb" />
+                        </CaretDownTemplate>
+                    </BitDropdown>
+                    <BitButton IconOnly
+                               Variant="BitVariant.Text"
+                               Color="BitColor.SecondaryForeground"
+                               Title="@(isDescendingSort ? Localizer[nameof(AppStrings.SortAscending)] : Localizer[nameof(AppStrings.SortDescending)])"
+                               AriaLabel="@(isDescendingSort ? Localizer[nameof(AppStrings.SortAscending)] : Localizer[nameof(AppStrings.SortDescending)])"
+                               OnClick="WrapHandled(() => { isDescendingSort = !isDescendingSort; FilterViewTodoItems(); })"
+                               IconName="@(isDescendingSort ? BitIconName.SortDown : BitIconName.SortUp)" />
+                </BitStack>
+            </BitStack>
+
+            @if (account is null)
+            {
+                <BitStack Alignment="BitAlignment.Center" Class="todo-loading">
+                    @if (openFailed)
+                    {
+                        <LoadFailedMessage OnRetry="WrapHandled(Open)" />
+                    }
+                    else
+                    {
+                        <BitRingLoading />
+                    }
+                </BitStack>
+            }
+            else
+            {
+                <BitPullToRefresh OnRefresh="WrapHandled(Sync)" ScrollerSelector=".todo-list" FullWidth Class="app-fill">
+                    <BitBasicList Items="viewTodoItems" Virtualize ItemSize="90" FullWidth Class="todo-list">
+                        <EmptyTemplate>
+                            <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.ToDoLogoOutline : BitIconName.SearchIssue)"
+                                           Title="@(string.IsNullOrWhiteSpace(searchText) ? Localizer[nameof(AppStrings.NoTodos)] : Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()])" />
+                        </EmptyTemplate>
+                        <RowTemplate Context="todo">
+                            @{
+                                var isEditing = todo.Id == editingTodoItemId;
+                                var conflict = conflicts.GetValueOrDefault(todo.Id);
+                                var isRejected = rejectedTodoItemIds.Contains(todo.Id);
+                            }
+                            <BitStack AutoHeight Gap="0.75rem" @key="todo.Id" role="listitem" Class="todo-item">
+                                <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center">
+                                    @if (isEditing)
+                                    {
+                                        <BitTextField Immediate
+                                                      AutoFocus
+                                                      Style="flex-grow:1"
+                                                      @bind-Value="editingTitle"
+                                                      AriaLabel="@Localizer[nameof(AppStrings.Title)]"
+                                                      OnEnter="WrapHandled(async (KeyboardEventArgs args) => await SaveTodoItem())"
+                                                      OnEscape="WrapHandled(ExitEditMode)" />
+
+                                        <BitStack Horizontal AutoWidth Gap="0.5rem">
+                                            <BitButton Variant="BitVariant.Text"
+                                                       IconName="@BitIconName.Cancel"
+                                                       Color="BitColor.SecondaryForeground"
+                                                       Title="@Localizer[nameof(AppStrings.Cancel)]"
+                                                       AriaLabel="@Localizer[nameof(AppStrings.Cancel)]"
+                                                       OnClick="WrapHandled(ExitEditMode)" />
+
+                                            <BitButton Variant="BitVariant.Text"
+                                                       IconName="@BitIconName.CheckMark"
+                                                       Title="@Localizer[nameof(AppStrings.Save)]"
+                                                       AriaLabel="@Localizer[nameof(AppStrings.Save)]"
+                                                       Disabled="string.IsNullOrWhiteSpace(editingTitle)"
+                                                       OnClick="WrapHandled(SaveTodoItem)" />
+                                        </BitStack>
+                                    }
+                                    else
+                                    {
+                                        <BitStack Grows Gap="0">
+                                            <BitCheckbox AutoLoading
+                                                         Label="@todo.Title"
+                                                         Disabled="conflict is not null"
+                                                         Description="@GetDate(todo)"
+                                                         Styles="@(new() { Label = todo.IsDone ? "text-decoration:line-through" : "" })"
+                                                         Classes="@(new() { Container = "todo-check", Box = "todo-check-box" })"
+                                                         @bind-Value="todo.IsDone"
+                                                         OnChange="WrapHandled(async (bool isDone) => await UpdateTodoItem(todo.Id, item => item.IsDone = isDone))" />
+                                        </BitStack>
+
+                                        @if (conflict is null)
+                                        {
+                                            <BitStack Horizontal AutoWidth Gap="0.5rem">
+                                                <BitButton Variant="BitVariant.Text"
+                                                           IconName="@BitIconName.Photo2Add"
+                                                           Color="BitColor.SecondaryForeground"
+                                                           Loading="todo.Id == addingPhotosToId"
+                                                           Title="@Localizer[nameof(AppStrings.OfflineTodoAddPhotos)]"
+                                                           AriaLabel="@Localizer[nameof(AppStrings.OfflineTodoAddPhotos)]"
+                                                           OnClick="WrapHandled(() => BrowsePhotos(todo))" />
+
+                                                <BitButton Variant="BitVariant.Text"
+                                                           IconName="@BitIconName.Edit"
+                                                           Color="BitColor.SecondaryForeground"
+                                                           Title="@Localizer[nameof(AppStrings.Edit)]"
+                                                           AriaLabel="@Localizer[nameof(AppStrings.Edit)]"
+                                                           OnClick="WrapHandled(() => EnterEditMode(todo))" />
+
+                                                <BitButton Color="BitColor.Error"
+                                                           Variant="BitVariant.Text"
+                                                           IconName="@BitIconName.Delete"
+                                                           Title="@Localizer[nameof(AppStrings.Remove)]"
+                                                           AriaLabel="@Localizer[nameof(AppStrings.Remove)]"
+                                                           OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingTodoItem = todo; })" />
+                                            </BitStack>
+                                        }
+                                    }
+                                </BitStack>
+
+                                @if (todo.Photos.Count > 0)
+                                {
+                                    <BitStack Horizontal Wrap AutoHeight Gap="0.5rem" Class="todo-photos">
+                                        @foreach (var photo in todo.Photos.Where(photo => isEditing is false || removedPhotoIds.Contains(photo.Id) is false))
+                                        {
+                                            <OfflineTodoPhoto @key="photo.Id"
+                                                              Photo="photo"
+                                                              Account="account"
+                                                              IsOffline="IsOffline"
+                                                              OnOpen="ViewPhoto"
+                                                              OnRemove="@(isEditing ? EventCallback.Factory.Create(this, () => removedPhotoIds.Add(photo.Id)) : default)" />
+                                        }
+                                    </BitStack>
+                                }
+
+                                @if (conflict is not null)
+                                {
+                                    <BitMessage AutoMultiline Color="BitColor.Warning">
+                                        <Content>@Localizer[nameof(AppStrings.OfflineTodoRenamedTwice)]</Content>
+                                        <Actions>
+                                            <BitButton Size="BitSize.Small"
+                                                       Color="BitColor.Warning"
+                                                       Class="todo-choose"
+                                                       Variant="BitVariant.Outline"
+                                                       OnClick="WrapHandled(() => OpenConflictDialog(conflict))">
+                                                @Localizer[nameof(AppStrings.OfflineTodoChooseTitle)]
+                                            </BitButton>
+                                        </Actions>
+                                    </BitMessage>
+                                }
+                                else if (isRejected)
+                                {
+                                    <BitMessage AutoMultiline Color="BitColor.Error">
+                                        <Content>@Localizer[nameof(AppStrings.OfflineTodoRejected)]</Content>
+                                        <Actions>
+                                            <BitStack Horizontal AutoSize Gap="0.5rem">
+                                                <BitButton AutoLoading
+                                                           Size="BitSize.Small"
+                                                           Color="BitColor.Error"
+                                                           Variant="BitVariant.Outline"
+                                                           OnClick="WrapHandled(() => account.TodoItems.RetryAsync(todo.Id, CurrentCancellationToken))">
+                                                    @Localizer[nameof(AppStrings.TryAgain)]
+                                                </BitButton>
+                                                <BitButton AutoLoading
+                                                           Size="BitSize.Small"
+                                                           Color="BitColor.Error"
+                                                           Variant="BitVariant.Text"
+                                                           OnClick="WrapHandled(() => account.TodoItems.RevertAsync(todo.Id, CurrentCancellationToken))">
+                                                    @Localizer[nameof(AppStrings.Undo)]
+                                                </BitButton>
+                                            </BitStack>
+                                        </Actions>
+                                    </BitMessage>
+                                }
+                            </BitStack>
+                        </RowTemplate>
+                    </BitBasicList>
+                </BitPullToRefresh>
+
+                <BitStack Horizontal AutoHeight Gap="0.5rem" VerticalAlign="BitAlignment.Center" role="status" Class="todo-sync">
+                    <BitIcon IconName="@SyncIcon" Color="BitColor.SecondaryForeground" Size="BitSize.Small" />
+                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@SyncText</BitText>
+                </BitStack>
+            }
+        </BitStack>
+    </BitStack>
+</section>
+
+<BitFileInput @ref="photosInput"
+              Multiple
+              AutoReset
+              HideLabel
+              HideFileList
+              AllowDrop="false"
+              MaxSize="1024 * 1024 * 50"
+              AnnouncementProvider="_ => null"
+              Accept="@ImageUploadContentTypes.Accept"
+              AllowedExtensions="ImageUploadContentTypes.All"
+              OnFilesChange="WrapHandled((BitFileInputInfo[] files) => AddPhotos(files))"
+              MaxSizeErrorMessage="@Localizer[nameof(AppStrings.ImageMaxSizeErrorMessage), "50 MB"]"
+              NotAllowedExtensionErrorMessage="@Localizer[nameof(AppStrings.OnlyImageFilesAllowedErrorMessage)]" />
+
+<BitImageViewer FullScreenOnly @bind-FullScreen="isPhotoViewerOpen" Src="@viewedPhoto.Url" Alt="@viewedPhoto.FileName" />
+
+<BitDialog OnOk="WrapHandled(DeleteTodoItem)"
+           @bind-IsOpen="isDeleteDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Delete)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
+           Title="@Localizer[nameof(AppStrings.DeleteTodoItem)]"
+           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), deletingTodoItem?.Title ?? "")" />
+
+<BitDialog MaxWidth="min(100%, 28rem)"
+           OnOk="WrapHandled(ResolveConflict)"
+           @bind-IsOpen="isConflictDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Save)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Title="@Localizer[nameof(AppStrings.OfflineTodoWhichTitle)]">
+    <div class="dialog-body">
+        @if (resolvingConflict is not null)
+        {
+            <BitStack AutoHeight>
+                <BitChoiceGroup FullWidth
+                                Variant="BitVariant.Outline"
+                                @bind-Value="keepsMyTitle"
+                                TItem="BitChoiceGroupOption<bool>" TValue="bool"
+                                AriaLabel="@Localizer[nameof(AppStrings.OfflineTodoWhichTitle)]">
+                    <BitChoiceGroupOption Value="true"
+                                          Text="@resolvingConflict.Local.Title"
+                                          Description="@Localizer[nameof(AppStrings.OfflineTodoOnThisDevice), GetDate(resolvingConflict.Local)]" />
+                    <BitChoiceGroupOption Value="false"
+                                          Text="@resolvingConflict.Server.Title"
+                                          Description="@Localizer[nameof(AppStrings.OfflineTodoOnAnotherDevice), GetDate(resolvingConflict.Server)]" />
+                </BitChoiceGroup>
+
+                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                    @Localizer[nameof(AppStrings.OfflineTodoConflictHint)]
+                </BitText>
+            </BitStack>
+        }
+    </div>
+</BitDialog>

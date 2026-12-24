@@ -14,7 +14,8 @@ public interface IAuthTokenProvider
     private const string RoleType = "role";
     private const string NameType = "unique_name";
 
-    public static ClaimsPrincipal ParseAccessToken(string? accessToken, bool validateExpiry)
+    /// <param name="minimumLifetime">With <paramref name="validateExpiry"/>, how much longer the token has to be valid.</param>
+    public static ClaimsPrincipal ParseAccessToken(string? accessToken, bool validateExpiry, TimeSpan minimumLifetime = default)
     {
         if (string.IsNullOrWhiteSpace(accessToken) is true)
             return Anonymous();
@@ -23,7 +24,7 @@ public interface IAuthTokenProvider
 
         try
         {
-            claims = ReadClaims(accessToken, validateExpiry);
+            claims = ReadClaims(accessToken, validateExpiry, minimumLifetime);
         }
         catch (Exception exp) when (exp is FormatException or JsonException or IndexOutOfRangeException or ArgumentException)
         {
@@ -40,7 +41,7 @@ public interface IAuthTokenProvider
         return claimPrinciple;
     }
 
-    private static IEnumerable<Claim>? ReadClaims(string accessToken, bool validateExpiry)
+    private static IEnumerable<Claim>? ReadClaims(string accessToken, bool validateExpiry, TimeSpan minimumLifetime)
     {
         var parsedClaims = DeserializeAccessToken(accessToken);
 
@@ -51,7 +52,7 @@ public interface IAuthTokenProvider
         {
             if (parsedClaims.TryGetValue("exp", out var exp) is false ||
                 long.TryParse(exp.ToString(), out var expSeconds) is false ||
-                DateTimeOffset.FromUnixTimeSeconds(expSeconds) <= TimeProvider.GetUtcNow())
+                DateTimeOffset.FromUnixTimeSeconds(expSeconds) <= TimeProvider.GetUtcNow() + minimumLifetime)
                 return null;
         }
 

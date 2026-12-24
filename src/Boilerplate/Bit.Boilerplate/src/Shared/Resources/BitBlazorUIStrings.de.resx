@@ -652,4 +652,30 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>Datenreihe {0} von {1}</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="ImageViewerRoleDescription" xml:space="preserve">
+    <value>Bildanzeige</value>
+  </data>
+  <data name="ImageViewerInstructions" xml:space="preserve">
+    <value>Plus und Minus zoomen, die Pfeiltasten bewegen ein vergrößertes Bild, 0 passt es wieder ein.</value>
+  </data>
+  <data name="ImageViewerToolbarAriaLabel" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="ImageViewerZoomIn" xml:space="preserve">
+    <value>Vergrößern</value>
+  </data>
+  <data name="ImageViewerZoomOut" xml:space="preserve">
+    <value>Verkleinern</value>
+  </data>
+  <data name="ImageViewerReset" xml:space="preserve">
+    <value>An Ansicht anpassen</value>
+  </data>
+  <data name="ImageViewerEnterFullScreen" xml:space="preserve">
+    <value>Vollbild</value>
+  </data>
+  <data name="ImageViewerExitFullScreen" xml:space="preserve">
+    <value>Vollbild beenden</value>
+  </data>
+  <!--#endif-->
 </root>

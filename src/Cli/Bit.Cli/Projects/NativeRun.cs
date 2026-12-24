@@ -237,7 +237,8 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
             ? new ProcessSpec { FileName = EmulatorPath, Arguments = arguments, Environment = SdkEnvironment }
             : new ProcessSpec { FileName = "/bin/sh", Arguments = ["-c", "nohup \"$0\" \"$@\" >/dev/null 2>&1 &", EmulatorPath, .. arguments], Environment = SdkEnvironment };
 
-        if (Runner.StartDetached(start) is false)
+        // It stays in the folder it starts in, and Windows keeps a project's folder for as long as the emulator is in it
+        if (Runner.StartDetached(start with { WorkingDirectory = cli.Environment.HomeDirectory }) is false)
             return StepResult.Failed("Couldn't start the Android emulator", $"{EmulatorPath} didn't start", followUp);
 
         progress($"Waiting for {name} to boot");

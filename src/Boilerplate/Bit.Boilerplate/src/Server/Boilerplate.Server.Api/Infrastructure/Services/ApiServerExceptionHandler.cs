@@ -15,7 +15,8 @@ public partial class ApiServerExceptionHandler : SharedExceptionHandler, IProble
 
     private static readonly Guid appSessionId = Guid.CreateVersion7();
 
-    public bool CanWrite(ProblemDetailsContext context) => true;
+    // An endpoint that answers with a problem of its own, such as Results.Problem, has it written as it is.
+    public bool CanWrite(ProblemDetailsContext context) => context.Exception is not null;
 
     public async ValueTask WriteAsync(ProblemDetailsContext context)
     {
@@ -24,10 +25,7 @@ public partial class ApiServerExceptionHandler : SharedExceptionHandler, IProble
         // Using the Request-Id header, one can find the log for server-related exceptions
         httpContext.Response.Headers.Append(HeaderNames.RequestId, httpContext.TraceIdentifier);
 
-        if (context.Exception is null)
-            return;
-
-        var exception = UnWrapException(context.Exception);
+        var exception = UnWrapException(context.Exception!);
 
         Handle(exception, null, httpContext, out var statusCode, out var problemDetail);
         httpContext.Response.StatusCode = statusCode;

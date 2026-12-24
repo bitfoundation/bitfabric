@@ -139,8 +139,6 @@ public static class TestingFacts
             await using var testServer = new AppTestServer { WaitsForSharedStart = false };
 
             await testServer.Build().Start(CancellationToken.None);
-
-            await InitializeDatabase(testServer);
             // ...
         }
 
@@ -156,7 +154,7 @@ public static class TestingFacts
 
         // ...and each connection string it hands out becomes an environment variable.
         Environment.SetEnvironmentVariable($"ConnectionStrings__{connectionString.Name}", await app.GetConnectionStringAsync(connectionString.Name, cancellationToken));
-        """, [1, 3, 7, 13, 20, 24, 28]);
+        """, [1, 3, 7, 11, 18, 22, 26]);
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*
@@ -171,8 +169,6 @@ public static class TestingFacts
             await using var testServer = new AppTestServer { WaitsForSharedStart = false };
 
             await testServer.Build().Start(CancellationToken.None);
-
-            await InitializeDatabase(testServer);
             // ...
         }
 
@@ -181,18 +177,18 @@ public static class TestingFacts
         {
             TestsAssemblyInitializer.EnsureStarted();
         }
-        """, [1, 3, 11, 18]);
+        """, [1, 3, 9, 16]);
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif
     //#endif
 
     public static readonly GuideExcerpt InitializeDatabase = new(AssemblyInitializerFile, """
-        private static async Task InitializeDatabase(AppTestServer testServer)
+        internal static async Task InitializeDatabase(WebApplication apiApp)
         {
-            if (testServer.ApiApp.Environment.IsDevelopment())
+            if (apiApp.Environment.IsDevelopment())
             {
-                await using var scope = testServer.ApiApp.Services.CreateAsyncScope();
+                await using var scope = apiApp.Services.CreateAsyncScope();
                 var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
                 // ...
                 await dbContext.Database.MigrateAsync();

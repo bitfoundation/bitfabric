@@ -1,0 +1,16 @@
+@inherits WorkbenchComponentBase
+
+<div class="picks" role="group" aria-label="@Label">
+    @if (ShowLabel)
+    {
+        <span class="label">@Label</span>
+    }
+    <span class="chips">
+        @for (var i = 0; i < Names.Count; i++)
+        {
+            var index = i;
+            <BitButton Size="BitSize.Small" Variant="@(Picked == index ? BitVariant.Fill : BitVariant.Outline)"
+                       aria-pressed="@(Picked == index ? "true" : "false")" OnClick="() => OnPick.InvokeAsync(index)">@Names[index]</BitButton>
+        }
+    </span>
+</div>

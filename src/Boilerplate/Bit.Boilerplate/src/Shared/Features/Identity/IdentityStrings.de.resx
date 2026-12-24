@@ -1244,4 +1244,31 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Wenn Sie eingeladen wurden, melden Sie sich mit der E-Mail-Adresse oder Telefonnummer an, an die die Einladung ging.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Konto deaktiviert</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>Benutzer deaktivieren</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie {0} deaktivieren möchten? {0} wird sofort überall abgemeldet und kann sich erst nach erneuter Aktivierung wieder anmelden.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Aktivieren</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>Nur ein globaler Admin kann einen globalen Admin deaktivieren oder aktivieren</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>Sie können Ihren eigenen Benutzer nicht deaktivieren oder aktivieren</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Ihr Konto ist deaktiviert. Wenden Sie sich an den Support, um es wieder aktivieren zu lassen.</value>
+  </data>
 </root>

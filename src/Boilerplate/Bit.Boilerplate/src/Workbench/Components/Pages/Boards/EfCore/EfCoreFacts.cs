@@ -10,7 +10,7 @@ public sealed record EfCoreMigrationPlace(string Key, string IconName, string Wh
 /// <summary>
 /// What the Entity Framework Core board shows, read from the code it points at.
 /// Each part is in the template's conditions of what it describes, as the guide is, so a project sees its own database,
-/// api, deployment and offline database. The excerpts are the project's code, trimmed to the lines a block is about.
+/// api and deployment. The excerpts are the project's code, trimmed to the lines a block is about.
 /// </summary>
 public static class EfCoreFacts
 {
@@ -276,22 +276,6 @@ public static class EfCoreFacts
         """, [1, 5]);
     //#endif
 
-    //#if (offlineDb == true)
-    public const string OfflineDbContextFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Data/AppOfflineDbContext.cs";
-
-    public static readonly GuideExcerpt OfflineDbContext = new(OfflineDbContextFile, """
-        public partial class AppOfflineDbContext(DbContextOptions<AppOfflineDbContext> options) : OfflineDbContext(options)
-        {
-            public virtual DbSet<TodoItemDto> TodoItems { get; set; }
-
-            public async Task InitializeAsync(CancellationToken cancellationToken)
-            {
-                await Database.MigrateAsync(cancellationToken);
-            }
-        }
-        """, [3, 7]);
-    //#endif
-
     /// <summary>Who moves an entity's Version on each save, which is what makes a stale save fail.</summary>
     //#if (database == "SqlServer")
     //#if (IsInsideProjectTemplate == true)
@@ -358,9 +342,6 @@ public static class EfCoreFacts
         */
         //#endif
         //#endif
-        //#if (offlineDb == true)
-        new("device", BitIconName.CellPhone, "A user's device", "The app on that device, as it starts", "AppOfflineDbContext.InitializeAsync, from its own migrations"),
-        //#endif
     ];
 
     public static readonly BoardSource[] Sources =
@@ -372,9 +353,6 @@ public static class EfCoreFacts
         //#endif
         new(ConfigurationFile),
         new(ProgramFile),
-        //#if (offlineDb == true)
-        new(OfflineDbContextFile),
-        //#endif
         new("bit migration --help")
     ];
 }

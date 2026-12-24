@@ -196,6 +196,65 @@ public partial class ProjectMonitoringTests
         Assert.HasCount(ownersRoutes, sent, "The owner's routes get it, and nothing reaches someone who left.");
     }
 
+    /// <summary>
+    /// A member the team disabled, or whose account is disabled, gets none of its alerts, and sees none of its licenses. Their
+    /// routes stay, for when they are enabled again, and the team is told why they reach no one.
+    /// </summary>
+    [TestMethod]
+    [DataRow(false, DisplayName = "Disabled in the team")]
+    [DataRow(true, DisplayName = "The account is disabled")]
+    public async Task ADisabledMember_Should_GetNoAlertsUntilEnabled(bool account)
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var owner = await SignInWithATeamOfTheirOwn(server);
+        var team = (await owner.GetController<ILicenseController>().GetTeams(TestContext.CancellationToken)).Single().Id;
+        var environment = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
+
+        var colleagueEmail = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        var colleagueId = await JoinTeam(server, colleagueEmail, team);
+        await using var colleague = server.CreateAppClient();
+        await colleague.AuthManager.SignIn(new() { Email = colleagueEmail, Password = TestUsers.Password }, TestContext.CancellationToken);
+        var licenses = colleague.GetController<ILicenseController>();
+        Assert.Contains(license => license.Id == team, await licenses.GetTeams(TestContext.CancellationToken), "The control: the team's licenses are theirs to see.");
+
+        var incidents = owner.GetController<IProjectIncidentsController>();
+        var alertSettings = await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken);
+        var ownersRoutes = alertSettings.Routes.Length;
+        alertSettings.Routes = [.. alertSettings.Routes, new() { Id = Guid.NewGuid(), Step = 0, Channel = ProjectAlertChannel.Email, UserId = colleagueId }];
+        await incidents.SaveAlertSettings(alertSettings, TestContext.CancellationToken);
+        Assert.HasCount(ownersRoutes + 1, await incidents.SendTestAlert(environment.Id, TestContext.CancellationToken), "The control: the colleague's route gets it too.");
+
+        await SetDisabledOn(DateTimeOffset.UtcNow);
+
+        Assert.HasCount(ownersRoutes, await incidents.SendTestAlert(environment.Id, TestContext.CancellationToken), "An alert reached a disabled member.");
+        alertSettings = await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken);
+        Assert.Contains(route => route.UserId == colleagueId, alertSettings.Routes, "Their route went.");
+        Assert.IsTrue(alertSettings.Members.Single(member => member.UserId == colleagueId).IsDisabled);
+
+        if (account is false)
+        {
+            Assert.DoesNotContain(license => license.Id == team, await licenses.GetTeams(TestContext.CancellationToken), "A team that disabled them still gives them its licenses.");
+        }
+
+        // Saving the others' routes keeps theirs.
+        await incidents.SaveAlertSettings(alertSettings, TestContext.CancellationToken);
+        await SetDisabledOn(null);
+
+        Assert.HasCount(ownersRoutes + 1, await incidents.SendTestAlert(environment.Id, TestContext.CancellationToken), "Enabled again, they get the alerts as before.");
+
+        async Task SetDisabledOn(DateTimeOffset? disabledOn)
+        {
+            await using var scope = server.ApiApp.Services.CreateAsyncScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            var changed = account
+                ? await dbContext.Users.Where(user => user.Id == colleagueId).ExecuteUpdateAsync(user => user.SetProperty(u => u.DisabledOn, disabledOn), TestContext.CancellationToken)
+                : await dbContext.TenantMemberships.Where(member => member.TenantId == team && member.UserId == colleagueId).ExecuteUpdateAsync(member => member.SetProperty(m => m.DisabledOn, disabledOn), TestContext.CancellationToken);
+
+            Assert.AreEqual(1, changed);
+        }
+    }
     /// <summary>A member of the team, as accepting an invitation makes one (inviting asks for an elevated session this test needn't show).</summary>
     private async Task<Guid> JoinTeam(AppTestServer server, string email, Guid team)
     {

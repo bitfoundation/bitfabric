@@ -58,6 +58,13 @@ public static partial class MauiProgram
             services.AddSingleton(ITelemetryContext.Current!);
             services.AddSingleton<ILocalHttpServer, MauiLocalHttpServer>();
 
+            //#if (offlineDb == true)
+            //-:cnd:noEmit
+#if Android || iOS || Mac
+            services.AddSingleton<OfflineBackgroundSync>();
+#endif
+            //+:cnd:noEmit
+            //#endif
             //-:cnd:noEmit
 #if !Linux
             services.AddMauiBlazorWebView();

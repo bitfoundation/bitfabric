@@ -4,5 +4,6 @@ public enum TenantMembershipStatus
 {
     None,
     Invited,
-    Member
+    Member,
+    Disabled
 }

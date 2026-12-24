@@ -1,6 +1,6 @@
 //+:cnd:noEmit
 //#if (offlineDb == true)
-using Bit.Bsqlite;
+using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 //#endif
 //#if (signalR == true)
 using Boilerplate.Client.Core.Components.Layout.AiChat;
@@ -24,8 +24,7 @@ public partial class ClearAppFilesService(Cookie cookie,
                                           IJSRuntime jsRuntime,
                                           NavigationManager navigationManager,
                                           //#if (offlineDb == true)
-                                          SyncService syncService,
-                                          IDbContextFactory<AppOfflineDbContext> dbContextFactory,
+                                          OfflineDb offlineDb,
                                           //#endif
                                           ILogger<ClearAppFilesService> logger)
 {
@@ -34,18 +33,11 @@ public partial class ClearAppFilesService(Cookie cookie,
         //#if (offlineDb == true)
         try
         {
-            // Try to push any pending changes before clearing the DB. This deliberately takes the overload that
-            // accepts a DbContext rather than SyncService.Push(), which returns without doing anything when the app
-            // believes it is offline - the state in which unpushed changes are most likely to exist.
-            using var pushCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            pushCts.CancelAfter(TimeSpan.FromSeconds(5));
-
-            await using var dbContext = await dbContextFactory.CreateDbContextAsync(pushCts.Token);
-            await syncService.Sync(dbContext, pullRecentChanges: false, pushCts.Token);
+            await offlineDb.SyncPendingChanges(TimeSpan.FromSeconds(5), cancellationToken); // They'd be lost with the files.
         }
         catch (Exception exp)
         {
-            logger.LogWarning(exp, "Failed to push Offline Database changes during ClearAppStorage.");
+            logger.LogWarning(exp, "Failed to sync the offline changes during ClearAppStorage.");
         }
         //#endif
 
@@ -72,20 +64,11 @@ public partial class ClearAppFilesService(Cookie cookie,
         //#if (offlineDb == true)
         try
         {
-            if (dbContextFactory is IBsqliteDbContextFactory<AppOfflineDbContext> bsqliteDbContextFactory)
-            {
-                await bsqliteDbContextFactory.Database.DeleteAsync(cancellationToken); // Blazor Hybrid stores the db outside webview's storage.
-            }
-            else
-            {
-                await using var dbContext = await dbContextFactory.CreateDbContextAsync(cancellationToken);
-                await dbContext.Database.EnsureDeletedAsync(cancellationToken);
-                await dbContext.Database.MigrateAsync(cancellationToken);
-            }
+            await offlineDb.DeleteAll();
         }
         catch (Exception exp)
         {
-            logger.LogWarning(exp, "Failed to reset Offline Database during ClearAppStorage.");
+            logger.LogWarning(exp, "Failed to delete the offline data during ClearAppStorage.");
         }
         //#endif
 

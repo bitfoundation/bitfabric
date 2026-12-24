@@ -250,4 +250,16 @@
   <data name="TenantAccentColorReset" xml:space="preserve">
     <value>Use the default color</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>Disabled in this tenant</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Are you sure you want to disable {0} in this tenant? They are signed out of it now and can't open it until they are enabled again. Their other tenants aren't affected.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>Your access is disabled</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>Your access to {0} is disabled. Ask one of its admins to enable it again.</value>
+  </data>
 </root>

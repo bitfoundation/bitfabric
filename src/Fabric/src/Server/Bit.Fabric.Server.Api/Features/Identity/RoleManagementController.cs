@@ -289,7 +289,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         {
             if (isGlobalAdminRole)
             {
-                var otherGlobalAdminsCount = await userManager.Users.CountAsync(u => u.Roles.Any(r => r.RoleId == role.Id) && u.Id != user.Id, cancellationToken);
+                var otherGlobalAdminsCount = await userManager.Users.CountAsync(u => u.Roles.Any(r => r.RoleId == role.Id) && u.Id != user.Id && u.DisabledOn == null, cancellationToken);
 
                 if (otherGlobalAdminsCount == 0)
                     throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);

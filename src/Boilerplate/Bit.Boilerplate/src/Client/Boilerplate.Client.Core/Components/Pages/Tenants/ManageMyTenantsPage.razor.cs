@@ -69,9 +69,12 @@ public partial class ManageMyTenantsPage
     // A pending invitation (Accept action) is only relevant for regular users; global admins always just switch.
     private bool IsPendingInvitation(TenantDto tenant) => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited && isGlobalAdmin is false;
 
-    // Whether the current user has a membership row for this tenant at all. None means she has none, which only happens
-    // for a global admin (she is listed every active tenant) - and leaving a tenant she never joined can only 404.
-    private bool IsMemberOf(TenantDto tenant) => tenant.CurrentUserMembershipStatus is not TenantMembershipStatus.None;
+    // The tenant disabled the user, who can neither switch into it nor leave it. A global admin enters any tenant all the same.
+    private bool IsDisabledIn(TenantDto tenant) => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled && isGlobalAdmin is false;
+
+    // Whether the current user has a membership row for this tenant that she can leave. None means she has none, which only
+    // happens for a global admin (she is listed every active tenant) - and leaving a tenant she never joined can only 404.
+    private bool IsMemberOf(TenantDto tenant) => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited or TenantMembershipStatus.Member;
 
     // Keyed off AcceptedOn exactly like the server: leaving a membership that was never accepted DELETES it (declining
     // the invitation) rather than resetting it, and that is irreversible without a fresh invite. Deliberately not

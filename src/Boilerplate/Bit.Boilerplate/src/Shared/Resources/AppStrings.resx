@@ -212,15 +212,6 @@
     <data name="OfflineTodoTitle" xml:space="preserve">
     <value>Todo (Offline)</value>
   </data>
-    <data name="SyncPushFailed" xml:space="preserve">
-    <value>Pushing changes to server failed</value>
-  </data>
-    <data name="SyncPullFailed" xml:space="preserve">
-    <value>Pulling changes from server failed</value>
-  </data>
-    <data name="SyncPushSuccess" xml:space="preserve">
-    <value>Pushed {0} changes to server</value>
-  </data>
     <!--#endif-->
     <data name="FullName" xml:space="preserve">
     <value>Full name</value>
@@ -1890,5 +1881,17 @@
   </data>
   <data name="Date" xml:space="preserve">
     <value>Date</value>
+  </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>disabled your access</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>enabled your access</value>
   </data>
 </root>

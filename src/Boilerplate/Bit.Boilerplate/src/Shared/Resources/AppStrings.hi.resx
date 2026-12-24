@@ -212,15 +212,6 @@
   <data name="OfflineTodoTitle" xml:space="preserve">
     <value>कार्य सूची (ऑफ़लाइन)</value>
   </data>
-  <data name="SyncPushFailed" xml:space="preserve">
-    <value>सर्वर पर परिवर्तन पुश करने में विफल</value>
-  </data>
-  <data name="SyncPullFailed" xml:space="preserve">
-    <value>सर्वर से परिवर्तन खींचने में विफल</value>
-  </data>
-  <data name="SyncPushSuccess" xml:space="preserve">
-    <value>सर्वर पर {0} परिवर्तन पुश किए गए</value>
-  </data>
   <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>पूरा नाम</value>
@@ -1890,5 +1881,17 @@
   </data>
   <data name="Date" xml:space="preserve">
     <value>तारीख</value>
+  </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>अक्षम किया</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>सक्षम किया</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>ने आपकी पहुँच अक्षम की</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>ने आपकी पहुँच सक्षम की</value>
   </data>
 </root>

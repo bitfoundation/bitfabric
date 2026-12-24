@@ -148,4 +148,54 @@
   <data name="SortDescending" xml:space="preserve">
     <value>अवरोही क्रम में क्रमबद्ध करें</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="OfflineTodoSynced" xml:space="preserve">
+    <value>आपके दूसरे डिवाइसों के साथ सिंक हो गया है।</value>
+  </data>
+  <data name="OfflineTodoSyncing" xml:space="preserve">
+    <value>सिंक हो रहा है…</value>
+  </data>
+  <data name="OfflineTodoOffline" xml:space="preserve">
+    <value>आप ऑफ़लाइन हैं। आपके बदलाव इस डिवाइस पर रहते हैं और ऑनलाइन होते ही भेज दिए जाते हैं।</value>
+  </data>
+  <data name="OfflineTodoSyncFailed" xml:space="preserve">
+    <value>सिंक नहीं हो सका। आपके बदलाव इस डिवाइस पर सुरक्षित हैं।</value>
+  </data>
+  <data name="OfflineTodoNeedsDecision" xml:space="preserve">
+    <value>कुछ बदलावों पर आपका फ़ैसला चाहिए।</value>
+  </data>
+  <data name="OfflineTodoRenamedTwice" xml:space="preserve">
+    <value>दो डिवाइसों पर नाम बदला गया</value>
+  </data>
+  <data name="OfflineTodoChooseTitle" xml:space="preserve">
+    <value>शीर्षक चुनें</value>
+  </data>
+  <data name="OfflineTodoWhichTitle" xml:space="preserve">
+    <value>आप कौन सा शीर्षक रखना चाहते हैं?</value>
+  </data>
+  <data name="OfflineTodoOnThisDevice" xml:space="preserve">
+    <value>इस डिवाइस पर, {0}</value>
+  </data>
+  <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
+    <value>दूसरे डिवाइस पर, {0}</value>
+  </data>
+  <data name="OfflineTodoConflictHint" xml:space="preserve">
+    <value>अपने ऐप में यह सवाल नहीं चाहिए? अपने AI एजेंट से कोई दूसरा नियम लगाने को कहें, जैसे हमेशा सबसे नया शीर्षक रखना।</value>
+  </data>
+  <data name="OfflineTodoRejected" xml:space="preserve">
+    <value>सर्वर ने यह बदलाव स्वीकार नहीं किया।</value>
+  </data>
+  <data name="OfflineTodoAddPhotos" xml:space="preserve">
+    <value>फ़ोटो जोड़ें</value>
+  </data>
+  <data name="OfflineTodoPhotoNotDownloaded" xml:space="preserve">
+    <value>ऑनलाइन होते ही यह फ़ोटो डाउनलोड हो जाएगी।</value>
+  </data>
+  <data name="OfflineTodoMaxPhotos" xml:space="preserve">
+    <value>एक कार्य में अधिकतम {0} फ़ोटो हो सकती हैं।</value>
+  </data>
+  <data name="OfflineTodoPhotoCouldNotBeOpened" xml:space="preserve">
+    <value>{0} को फ़ोटो के रूप में नहीं खोला जा सकता।</value>
+  </data>
+  <!--#endif-->
 </root>

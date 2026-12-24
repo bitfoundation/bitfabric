@@ -205,4 +205,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Ya eres administrador de {0} equipos, que es el máximo que puedes tener.</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>Deshabilitado en este equipo</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>¿Seguro que quieres deshabilitar a {0} en este equipo? Se cerrará su sesión en él ahora y no podrá abrirlo hasta que se le vuelva a habilitar. Sus otros equipos no se ven afectados.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>Tu acceso está deshabilitado</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>Tu acceso a {0} está deshabilitado. Pide a uno de sus administradores que lo vuelva a habilitar.</value>
+  </data>
 </root>

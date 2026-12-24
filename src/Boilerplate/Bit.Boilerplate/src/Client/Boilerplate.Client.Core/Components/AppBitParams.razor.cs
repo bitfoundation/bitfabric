@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.Components;
 
 public partial class AppBitParams
@@ -140,6 +141,22 @@ public partial class AppBitParams
                 MinSizeErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.FileUploadMinSizeErrorMessage)],
                 NotAllowedExtensionErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.FileUploadNotAllowedExtensionErrorMessage)]
             }),
+            //#if (offlineDb == true)
+            new BitDeferredParams(BitImageViewerParams.ParamName, () => new BitImageViewerParams
+            {
+                Strings = new()
+                {
+                    RoleDescription = bitBlazorUILocalizer[nameof(AppStrings.ImageViewerRoleDescription)],
+                    Instructions = bitBlazorUILocalizer[nameof(AppStrings.ImageViewerInstructions)],
+                    ToolbarAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.ImageViewerToolbarAriaLabel)],
+                    ZoomIn = bitBlazorUILocalizer[nameof(AppStrings.ImageViewerZoomIn)],
+                    ZoomOut = bitBlazorUILocalizer[nameof(AppStrings.ImageViewerZoomOut)],
+                    Reset = bitBlazorUILocalizer[nameof(AppStrings.ImageViewerReset)],
+                    EnterFullScreen = bitBlazorUILocalizer[nameof(AppStrings.ImageViewerEnterFullScreen)],
+                    ExitFullScreen = bitBlazorUILocalizer[nameof(AppStrings.ImageViewerExitFullScreen)]
+                }
+            }),
+            //#endif
             new BitDeferredParams(BitChartParams.ParamName, () => new BitChartParams
             {
                 LoadingLabel = bitBlazorUILocalizer[nameof(AppStrings.DataGridLoadingText)],

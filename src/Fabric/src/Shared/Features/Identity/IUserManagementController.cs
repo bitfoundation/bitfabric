@@ -16,6 +16,12 @@ public interface IUserManagementController : IAppController
     [HttpPost("{userId}")]
     Task Delete(Guid userId, CancellationToken cancellationToken);
 
+    [HttpPost("{userId}")]
+    Task Disable(Guid userId, CancellationToken cancellationToken);
+
+    [HttpPost("{userId}")]
+    Task Enable(Guid userId, CancellationToken cancellationToken);
+
     [HttpPost("{id}")]
     Task RevokeUserSession(Guid id, CancellationToken cancellationToken);
 

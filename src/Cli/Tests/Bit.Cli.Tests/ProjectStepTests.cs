@@ -665,6 +665,7 @@ public class ProjectStepTests
         await ProjectRun.RunProjectAsync(host.Services, new StepRunner(host.Services), project, projectSteps, ProjectRunMode.UntilClosed, aspire: false, CancellationToken.None);
 
         CollectionAssert.AreEqual(new[] { "url.dll,FileProtocolHandler", "http://localhost:5030" }, host.Runner.Detached.Single().Arguments.ToArray());
+        Assert.AreEqual(host.Home, host.Runner.Detached.Single().WorkingDirectory, "The browser would keep the project's folder from being deleted.");
 
         await projectSteps.Running!.StopAsync(false);
     }

@@ -2,7 +2,7 @@
 
 namespace Bit.Cli.Projects;
 
-public sealed record MigrationTarget(string Context, bool ContextFound, string ProjectFile, string StartupDirectory, string MigrationsFolder, string CompiledModelFolder, string Namespace)
+public sealed record MigrationTarget(string Context, bool ContextFound, string ProjectFile, string StartupDirectory, string MigrationsFolder)
 {
     public string ProjectDirectory => Path.GetDirectoryName(ProjectFile)!;
 
@@ -13,87 +13,66 @@ public sealed record MigrationLookup(MigrationTarget? Target, string Code = "", 
 
 public sealed partial class MigrationTargets(ProjectContext project, Func<string> tool)
 {
-    public const string ServerContext = "AppDbContext";
-
-    public const string OfflineContext = "AppOfflineDbContext";
+    private const string Context = "AppDbContext";
 
     private static readonly string[] skippedFolders = ["bin", "obj", "node_modules"];
 
-    private readonly Dictionary<bool, MigrationLookup> found = [];
+    private MigrationLookup? found;
 
     private List<string>? files;
 
     private Dictionary<string, (bool IsWeb, IReadOnlyList<string> References)>? projects;
 
-    public MigrationLookup Find(bool offline)
-    {
-        if (found.TryGetValue(offline, out var lookup) is false)
-        {
-            found[offline] = lookup = Resolve(offline);
-        }
+    public MigrationLookup Find() => found ??= Resolve();
 
-        return lookup;
-    }
-
-    private MigrationLookup Resolve(bool offline)
+    private MigrationLookup Resolve()
     {
-        var context = offline ? OfflineContext : ServerContext;
-        var usual = offline ? project.ClientCoreDirectory : project.ServerApiDirectory;
-        var file = ContextFile(context, usual);
+        var usual = project.ServerApiDirectory;
+        var file = ContextFile(usual);
 
         if (file is null)
         {
-            if (offline)
-                return new(null, "offline-db-missing", $"{project.Name} has no offline database: none of its .cs files declares the {context} class, which bit adds the offline database's migrations to. Only a project created with --offlineDb true has one.");
-
             if (Directory.Exists(usual))
-                return new(Target(context, contextFound: false, project.ServerApiProject, usual, Path.Combine(usual, "Infrastructure", "Data"), contextFile: null));
+                return new(Target(contextFound: false, project.ServerApiProject, usual, Path.Combine(usual, "Infrastructure", "Data")));
 
-            return new(null, "server-api-missing", $"{project.Name} has no {project.Relative(usual)} folder and none of its .cs files declares the {context} class, so bit doesn't know which project has the database's migrations. Pass that project's .csproj with --server-api. "
+            return new(null, "server-api-missing", $"{project.Name} has no {project.Relative(usual)} folder and none of its .cs files declares the {Context} class, so bit doesn't know which project has the database's migrations. Pass that project's .csproj with --server-api. "
                 + $"EF Core's tools can do it by hand, from the project's folder: dotnet dnx {tool()} -- migrations add <name> --context <your DbContext> --project <the .csproj that has it> --startup-project <the app's .csproj>");
         }
 
         if (OwningProject(file) is not { } projectFile)
-            return new(null, "context-project-missing", $"{Relative(file)} declares {context}, but none of the folders above it has a .csproj, so EF Core's tools have no project to add its migrations to.");
+            return new(null, "context-project-missing", $"{Relative(file)} declares {Context}, but none of the folders above it has a .csproj, so EF Core's tools have no project to add its migrations to.");
 
-        if (Startup(projectFile, offline ? project.ServerWebDirectory : usual) is not { } startup)
-            return new(null, "startup-project-missing", $"{context} is in {Relative(projectFile)}, but no ASP.NET Core project (Microsoft.NET.Sdk.Web) is it or references it, so EF Core's tools have no app to start it with. "
-                + $"Reference it from the app that registers {context}, or run EF Core's tools by hand with that app, from the project's folder: dotnet dnx {tool()} -- migrations add <name> --context {context} --project {Relative(projectFile).Replace('\\', '/')} --startup-project <the app's .csproj>");
+        if (Startup(projectFile, usual) is not { } startup)
+            return new(null, "startup-project-missing", $"{Context} is in {Relative(projectFile)}, but no ASP.NET Core project (Microsoft.NET.Sdk.Web) is it or references it, so EF Core's tools have no app to start it with. "
+                + $"Reference it from the app that registers {Context}, or run EF Core's tools by hand with that app, from the project's folder: dotnet dnx {tool()} -- migrations add <name> --context {Context} --project {Relative(projectFile).Replace('\\', '/')} --startup-project <the app's .csproj>");
 
-        return new(Target(context, contextFound: true, projectFile, startup, Path.GetDirectoryName(file)!, file));
+        return new(Target(contextFound: true, projectFile, startup, Path.GetDirectoryName(file)!));
     }
 
-    private MigrationTarget Target(string context, bool contextFound, string projectFile, string startup, string contextFolder, string? contextFile)
+    private MigrationTarget Target(bool contextFound, string projectFile, string startup, string contextFolder)
     {
         var projectDirectory = Path.GetDirectoryName(projectFile)!;
-        var snapshot = ProjectFiles(projectDirectory).FirstOrDefault(f => Path.GetFileName(f).Equals($"{context}ModelSnapshot.cs", StringComparison.OrdinalIgnoreCase));
-        var model = ProjectFiles(projectDirectory).FirstOrDefault(f => Path.GetFileName(f).Equals($"{context}Model.cs", StringComparison.OrdinalIgnoreCase));
+        var snapshot = ProjectFiles(projectDirectory).FirstOrDefault(f => Path.GetFileName(f).Equals($"{Context}ModelSnapshot.cs", StringComparison.OrdinalIgnoreCase));
         var relative = ProjectRelative(projectDirectory, contextFolder);
 
-        var codeNamespace = (model is null ? null : Namespace(model))
-            ?? (contextFile is null ? null : Namespace(contextFile))
-            ?? string.Join('.', new[] { Path.GetFileNameWithoutExtension(projectFile) }.Concat(relative.Split('/', StringSplitOptions.RemoveEmptyEntries)));
-
         return new MigrationTarget(
-            context,
+            Context,
             contextFound,
             projectFile,
             startup,
-            snapshot is null ? Join(relative, "Migrations") : ProjectRelative(projectDirectory, Path.GetDirectoryName(snapshot)!),
-            model is null ? Join(relative, "CompiledModel") : ProjectRelative(projectDirectory, Path.GetDirectoryName(model)!),
-            codeNamespace);
+            snapshot is null ? Join(relative, "Migrations") : ProjectRelative(projectDirectory, Path.GetDirectoryName(snapshot)!));
     }
 
-    private string? ContextFile(string context, string usual)
+    private string? ContextFile(string usual)
     {
-        var conventional = Path.Combine(usual, "Infrastructure", "Data", $"{context}.cs");
+        var conventional = Path.Combine(usual, "Infrastructure", "Data", $"{Context}.cs");
 
         if (File.Exists(conventional))
             return conventional;
 
-        var declaration = new Regex($@"\bclass\s+{Regex.Escape(context)}\b", RegexOptions.CultureInvariant);
+        var declaration = new Regex($@"\bclass\s+{Regex.Escape(Context)}\b", RegexOptions.CultureInvariant);
         var sources = Files().Where(f => f.EndsWith(".cs", StringComparison.OrdinalIgnoreCase)).ToList();
-        var named = sources.Where(f => Path.GetFileName(f).Equals($"{context}.cs", StringComparison.OrdinalIgnoreCase)).ToList();
+        var named = sources.Where(f => Path.GetFileName(f).Equals($"{Context}.cs", StringComparison.OrdinalIgnoreCase)).ToList();
 
         return named.FirstOrDefault(f => declaration.IsMatch(ReadText(f)))
             ?? sources.Except(named).FirstOrDefault(f => declaration.IsMatch(ReadText(f)))
@@ -232,8 +211,6 @@ public sealed partial class MigrationTargets(ProjectContext project, Func<string
 
     private static string Join(string folder, string name) => folder.Length == 0 ? name : $"{folder}/{name}";
 
-    private static string? Namespace(string file) => NamespaceRegex().Match(ReadText(file)) is { Success: true } match ? match.Groups["name"].Value : null;
-
     private static string ReadText(string path)
     {
         try
@@ -245,9 +222,6 @@ public sealed partial class MigrationTargets(ProjectContext project, Func<string
             return "";
         }
     }
-
-    [GeneratedRegex(@"^\s*namespace\s+(?<name>[A-Za-z_][\w.]*)", RegexOptions.Multiline | RegexOptions.CultureInvariant)]
-    private static partial Regex NamespaceRegex();
 
     [GeneratedRegex(@"<ProjectReference\b[^>]*\bInclude\s*=\s*""(?<path>[^""]+\.csproj)""", RegexOptions.CultureInvariant)]
     private static partial Regex ProjectReferenceRegex();

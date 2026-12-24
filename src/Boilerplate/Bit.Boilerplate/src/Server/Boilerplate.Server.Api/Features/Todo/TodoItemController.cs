@@ -1,12 +1,6 @@
-//+:cnd:noEmit
 using Boilerplate.Shared.Features.Todo;
 
 namespace Boilerplate.Server.Api.Features.Todo;
-
-// This controller is the plain REST surface over TodoItems. It is NOT emitted when offlineDb == true
-// (see .template.config/template.json), because the offline database syncs through
-// TodoItemTableController.cs instead, and a second non-Datasync-aware CRUD surface over the same table
-// would disagree with the sync contract (hard delete vs. tombstone, and no Deleted filter on reads).
 
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"),

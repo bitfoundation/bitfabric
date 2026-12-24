@@ -10,7 +10,7 @@ on web, Android, iOS, Windows, macOS and Linux, and the code, the database and t
 ###  Modern Web Apps
 - **Public facing Web Apps** Pre-render enabled, Ultra-fast, SEO-Friendly Websites using Blazor WebAssembly! [Demo](https://sales.bitfabric.co)
 - **AdminPanels** Realtime Dashboard, DataGrid etc. [Demo](https://adminpanel.bitfabric.co/dashboard)
-- **Offline-capable PWA** with client-side database and sync feature. [Demo](https://todo-offline.bitfabric.co/offline-todo)
+- **Offline-capable PWA** that keeps data and files on the device and syncs them. [Demo](https://todo-offline.bitfabric.co/offline-todo)
 - **Blazor WebAssembly standalone** For Azure Static Pages, GitHub Pages, Cloudflare Pages etc. [Demo](https://adminpanel-standalone.bitfabric.co)
 
 ### Cross-Platform Native Apps
@@ -18,8 +18,8 @@ Generate production-ready **Android**, **iOS**, **Windows**, and **macOS** appli
 
 [Demos on Google Play, Apple Store & Windows EXE](https://bitfabric.co/features)
 
-### Client-Side Offline Database
-Full **Entity Framework Core + SQLite** support on the client side with data synchronization across Web, Android, iOS, Windows, macOS and Linux platforms.
+### Offline Data and Files
+**Data and files kept on the device** with **bit Bsync** and **bit BlazeDb**, and synced across Web, Android, iOS, Windows, macOS and Linux, with conflicts merged or left to the user.
 
 ### Localization & Globalization
 Complete **multi-language support** with **RTL** (Right-to-Left) and **LTR** (Left-to-Right) layout capabilities built-in.

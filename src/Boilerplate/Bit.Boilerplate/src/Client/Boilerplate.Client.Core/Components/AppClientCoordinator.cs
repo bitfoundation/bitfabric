@@ -5,6 +5,9 @@ using Microsoft.AspNetCore.SignalR;
 //#endif
 using Bit.Belemetry;
 using Boilerplate.Client.Core.Infrastructure.Services.DiagnosticLog;
+//#if (offlineDb == true)
+using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
+//#endif
 
 namespace Boilerplate.Client.Core.Components;
 
@@ -41,6 +44,9 @@ public partial class AppClientCoordinator : AppComponentBase
     //#endif
     //#if (brouter == true)
     [AutoInject] private IBrouter brouter = default!;
+    //#endif
+    //#if (offlineDb == true)
+    [AutoInject] private OfflineDb offlineDb = default!;
     //#endif
     //#if (offlineDb != true)
     [AutoInject] private Performance performance = default!;
@@ -96,7 +102,10 @@ public partial class AppClientCoordinator : AppComponentBase
                 TelemetryContext.Platform = string.Join(' ', [userAgentData.Manufacturer, userAgentData.OsName, userAgentData.Name, "browser"]);
                 await cultureService.PersistCurrentCulture();
                 //#if (offlineDb != true)
-                _ = KeepSlowDevicesOnBlazorServer();
+                if (AppPlatform.IsWasmStandalone is false)
+                {
+                    _ = KeepSlowDevicesOnBlazorServer();
+                }
                 //#endif
             }
             if (AppPlatform.IsBlazorHybridOrBrowser)
@@ -308,6 +317,10 @@ public partial class AppClientCoordinator : AppComponentBase
             if (isAuthenticated)
             {
                 propagations.Add(UpdateUserSession());
+
+                //#if (offlineDb == true)
+                _ = SyncPendingOfflineChanges();
+                //#endif
             }
 
             await Task.WhenAll(propagations);
@@ -336,6 +349,20 @@ public partial class AppClientCoordinator : AppComponentBase
     {
         _ = PropagateAuthState(firstRun: false, task);
     }
+
+    //#if (offlineDb == true)
+    private async Task SyncPendingOfflineChanges()
+    {
+        try
+        {
+            await offlineDb.SyncPendingChanges(budget: TimeSpan.FromMinutes(1));
+        }
+        catch (Exception exp)
+        {
+            ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
+        }
+    }
+    //#endif
 
     //#if (signalR == true)
     private void SubscribeToSignalRSharedAppMessages()

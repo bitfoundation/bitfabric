@@ -25,6 +25,14 @@
         }
     }
 
+    @foreach (var tenant in disabledIn)
+    {
+        <BitStack @key="tenant.Id" Horizontal FitHeight VerticalAlign="BitAlignment.Center">
+            <BitIcon IconName="@BitIconName.Blocked" Color="BitColor.Error" />
+            <BitText BreakWord Style="flex-grow:1">@Localizer[nameof(AppStrings.UserDisabledInTenant), GetDisplayName(tenant) ?? ""]</BitText>
+        </BitStack>
+    }
+
     @if (switchTargets.Length > 0)
     {
         <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.SwitchTenant)]</BitText>

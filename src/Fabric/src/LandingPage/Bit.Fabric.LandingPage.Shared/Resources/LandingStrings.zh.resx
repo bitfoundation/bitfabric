@@ -924,10 +924,10 @@
     <value>离线工作</value>
   </data>
     <data name="NewProjectHelpOfflineLead" xml:space="preserve">
-    <value>您的应用通常会在服务器上读取和保存数据，因此需要互联网。启用此功能后，应用还会在每部手机、电脑和每个浏览器上保存一份数据副本：用户可以继续离线工作，重新联网后所做的更改会发送到服务器。</value>
+    <value>您的应用通常会在服务器上读取和保存所有内容，因此需要互联网。启用此功能后，应用还会在每位用户的手机、电脑和浏览器上保存一份其数据和文件（例如照片）的副本：用户可以继续离线工作，重新联网后所做的更改会发送到您的服务器。</value>
   </data>
     <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
-    <value>除非用户确实必须离线工作，例如在仓库或户外现场，否则请保持关闭。它会使 Web 应用增加几 MB，并且启动速度变慢。</value>
+    <value>除非用户确实必须离线工作，例如在仓库或户外现场，否则请保持关闭。它会让项目的业务层面更复杂，并使 Web 应用增加约 2 MB。</value>
   </data>
     <data name="NewProjectHelpOfflineLater" xml:space="preserve">
     <value>添加离线数据库</value>
@@ -939,19 +939,25 @@
     <value>应用如何与服务器同步？</value>
   </data>
     <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
-    <value>它会在设备上保存一个小型数据库，浏览器中也会保存。用户离线时所做的更改会在重新联网后发送到服务器。示例待办事项列表展示了工作方式；您自己的数据也需要同样的设置，您的 AI 可以完成这些设置。</value>
+    <value>用户离线时所做的一切，包括照片和其他文件，都会保存在其设备上，并在重新联网后发送到您的服务器。手机应用还会在后台完成这项工作。示例待办事项列表已经这样工作，您的 AI 会以同样的方式设置您自己的数据。</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>如果两个人修改了同一处内容怎么办？</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>如果是同一个字段，例如电话号码，应用会询问用户保留哪一个。如果应由其他人决定，例如价格由经理决定，请告诉您的 AI。</value>
   </data>
     <data name="NewProjectFaqOfflineSize" xml:space="preserve">
     <value>Web 应用会增加多少大小？</value>
   </data>
     <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
-    <value>Web 应用下载量大约增加 2 MB，首次启动速度也会变慢。</value>
+    <value>下载量增加约 2 MB。首次访问时打开也会更慢，因为要先下载整个 Web 应用，这样之后才能离线打开。</value>
   </data>
     <data name="NewProjectFaqOfflineLater" xml:space="preserve">
     <value>之后可以添加吗？</value>
   </data>
     <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
-    <value>可以。请让您的 AI 添加离线数据库。</value>
+    <value>可以。请让您的 AI 添加离线数据库。如果您现在就知道用户需要它，从一开始就启用会更省事。</value>
   </data>
     <data name="NewProjectHelpLineTitle" xml:space="preserve">
     <value>关于要粘贴的命令</value>
@@ -1176,10 +1182,10 @@
     <value>支持离线运行</value>
   </data>
     <data name="NewProjectOfflineText" xml:space="preserve">
-    <value>每台手机、电脑和浏览器都会保存一份数据副本，因此即使没有互联网，用户也能继续工作。大多数应用不需要此功能。</value>
+    <value>在每位用户的手机、电脑和浏览器上保存一份其数据和文件（例如照片）的副本，因此即使没有互联网，用户也能继续工作。大多数应用不需要此功能。</value>
   </data>
     <data name="NewProjectOfflineWarning" xml:space="preserve">
-    <value>只有在用户确实必须离线工作时才选择此项。它会在每台设备上安装数据库，因此 Web 应用需要多下载几 MB，启动速度也会明显变慢。</value>
+    <value>您的项目已内置离线工作功能，数据和照片等文件都支持。但它也会让项目的业务层面更复杂，而且无法避免：当两个人在离线时修改了同一处内容，就必须有人决定以哪个修改为准。如果您不需要它，我们真心建议您重新将其关闭。</value>
   </data>
     <data name="NewProjectGitHubTitle" xml:space="preserve">
     <value>你的代码应该存放在哪里？</value>

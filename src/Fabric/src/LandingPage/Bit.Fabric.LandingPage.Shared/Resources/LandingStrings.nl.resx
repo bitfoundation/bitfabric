@@ -924,10 +924,10 @@
     <value>Zonder internet werken</value>
   </data>
     <data name="NewProjectHelpOfflineLead" xml:space="preserve">
-    <value>Je app leest en bewaart gegevens normaal op je server en heeft daarom internet nodig. Met deze optie bewaart de app ook een kopie van de gegevens op elke telefoon, computer en in elke browser. Mensen kunnen offline blijven werken en hun wijzigingen worden naar de server gestuurd zodra ze weer online zijn.</value>
+    <value>Je app leest en bewaart normaal alles op je server en heeft daarom internet nodig. Met deze optie bewaart de app ook een kopie van ieders gegevens en bestanden, zoals foto's, op hun telefoon, op hun computer en in hun browser. Mensen kunnen offline blijven werken en hun wijzigingen worden naar je server gestuurd zodra ze weer online zijn.</value>
   </data>
     <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
-    <value>Laat dit uitgeschakeld tenzij mensen echt zonder internet moeten werken, bijvoorbeeld in een magazijn of op locatie. De webapp wordt hierdoor enkele MB groter en start langzamer.</value>
+    <value>Laat dit uitgeschakeld tenzij mensen echt zonder internet moeten werken, bijvoorbeeld in een magazijn of op locatie. Het maakt de zakelijke kant van je project ingewikkelder en de webapp ongeveer 2 MB groter.</value>
   </data>
     <data name="NewProjectHelpOfflineLater" xml:space="preserve">
     <value>De offline database toevoegen</value>
@@ -939,19 +939,25 @@
     <value>Hoe loopt de app weer gelijk met de server?</value>
   </data>
     <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
-    <value>De app houdt een kleine database bij op het apparaat, ook in de browser. Wijzigingen die mensen offline maken, worden naar je server gestuurd zodra ze weer online zijn. De voorbeeldlijst met taken laat zien hoe dit werkt; voor je eigen gegevens is dezelfde configuratie nodig, die je AI kan uitvoeren.</value>
+    <value>Wat mensen offline doen, ook foto's en andere bestanden, wordt op hun apparaat bewaard en naar je server gestuurd zodra ze weer online zijn. De telefoonapps doen dit ook op de achtergrond. De voorbeeldlijst met taken werkt al zo, en je AI stelt je eigen gegevens op dezelfde manier in.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>Wat als twee mensen hetzelfde wijzigen?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>Is het hetzelfde veld, zoals een telefoonnummer, dan vraagt de app de gebruiker welke waarde moet blijven. Moet iemand anders beslissen, zoals een manager over een prijs, zeg dat dan tegen je AI.</value>
   </data>
     <data name="NewProjectFaqOfflineSize" xml:space="preserve">
     <value>Hoeveel groter wordt de webapp?</value>
   </data>
     <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
-    <value>Ongeveer 2 MB extra om te downloaden voor de webapp, en een tragere eerste start.</value>
+    <value>Ongeveer 2 MB extra om te downloaden. Ook duurt het eerste bezoek langer, omdat eerst de hele webapp wordt gedownload, zodat die later offline kan openen.</value>
   </data>
     <data name="NewProjectFaqOfflineLater" xml:space="preserve">
     <value>Kan ik dit later toevoegen?</value>
   </data>
     <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
-    <value>Ja. Vraag je AI om de offline database toe te voegen.</value>
+    <value>Ja. Vraag je AI om de offline database toe te voegen. Weet je nu al dat mensen die nodig hebben, dan is het minder werk om ermee te beginnen.</value>
   </data>
     <data name="NewProjectHelpLineTitle" xml:space="preserve">
     <value>Over de regel die je plakt</value>
@@ -1176,10 +1182,10 @@
     <value>Werkt offline</value>
   </data>
     <data name="NewProjectOfflineText" xml:space="preserve">
-    <value>Er wordt een kopie van de gegevens op elke telefoon, computer en in elke browser bewaard, zodat mensen zonder internet kunnen blijven werken. De meeste apps hebben dit niet nodig.</value>
+    <value>Bewaart een kopie van ieders gegevens en bestanden, zoals foto's, op hun telefoon, op hun computer en in hun browser, zodat ze zonder internet kunnen blijven werken. De meeste apps hebben dit niet nodig.</value>
   </data>
     <data name="NewProjectOfflineWarning" xml:space="preserve">
-    <value>Kies dit alleen als mensen echt offline moeten kunnen werken. Er wordt een database op elk apparaat gezet, waardoor de webapp een paar MB meer downloadt en merkbaar langzamer start.</value>
+    <value>Offline werken zit in je project ingebouwd, voor gegevens en voor bestanden zoals foto's. Maar het maakt ook de zakelijke kant van je project ingewikkelder, en dat is niet te vermijden: als twee mensen offline hetzelfde wijzigen, moet iemand beslissen welke wijziging telt. Heb je het niet nodig, dan raden we je echt aan het weer uit te zetten.</value>
   </data>
     <data name="NewProjectGitHubTitle" xml:space="preserve">
     <value>Waar moet je code worden bewaard?</value>

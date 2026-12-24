@@ -31,6 +31,8 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.MemberAdded => localizer[nameof(AppStrings.AuditActionMemberAdded)],
         AuditAction.MemberRemoved => localizer[nameof(AppStrings.AuditActionMemberRemoved)],
         AuditAction.PersonalDataExported => localizer[nameof(AppStrings.AuditActionPersonalDataExported)],
+        AuditAction.Disabled => localizer[nameof(AppStrings.AuditActionDisabled)],
+        AuditAction.Enabled => localizer[nameof(AppStrings.AuditActionEnabled)],
         AuditAction.Viewed => localizer[nameof(AppStrings.AuditActionViewed)],
         _ => action.ToString()
     };
@@ -89,6 +91,8 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.Updated => localizer[nameof(AppStrings.AuditDoneToYouUpdated)],
         AuditAction.SessionRevoked => localizer[nameof(AppStrings.AuditDoneToYouSessionRevoked)],
         AuditAction.PersonalDataExported => localizer[nameof(AppStrings.AuditDoneToYouPersonalDataExported)],
+        AuditAction.Disabled => localizer[nameof(AppStrings.AuditDoneToYouDisabled)],
+        AuditAction.Enabled => localizer[nameof(AppStrings.AuditDoneToYouEnabled)],
         AuditAction.MemberAdded => localizer[nameof(AppStrings.AuditDoneToYouMemberAdded)],
         AuditAction.MemberRemoved => localizer[nameof(AppStrings.AuditDoneToYouMemberRemoved)],
         AuditAction.FeatureGranted => localizer[nameof(AppStrings.AuditDoneToYouFeatureGranted)],
@@ -136,6 +140,8 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.MemberAdded => BitIconName.AddFriend,
         AuditAction.MemberRemoved => BitIconName.UserRemove,
         AuditAction.PersonalDataExported => BitIconName.Download,
+        AuditAction.Disabled => BitIconName.BlockContact,
+        AuditAction.Enabled => BitIconName.Accept,
         AuditAction.Viewed => BitIconName.View,
         _ => BitIconName.History
     };
@@ -159,8 +165,8 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     /// <summary>The tag's color: an addition, a change, a removal or an account event.</summary>
     public static BitColor ActionColor(AuditAction action) => action switch
     {
-        AuditAction.Created or AuditAction.MemberAdded or AuditAction.FeatureGranted => BitColor.Success,
-        AuditAction.Deleted or AuditAction.SessionRevoked or AuditAction.MemberRemoved or AuditAction.FeatureRevoked => BitColor.Error,
+        AuditAction.Created or AuditAction.MemberAdded or AuditAction.FeatureGranted or AuditAction.Enabled => BitColor.Success,
+        AuditAction.Deleted or AuditAction.SessionRevoked or AuditAction.MemberRemoved or AuditAction.FeatureRevoked or AuditAction.Disabled => BitColor.Error,
         AuditAction.Updated or AuditAction.QuotaChanged or AuditAction.PersonalDataExported or AuditAction.Viewed => BitColor.Info,
         AuditAction.SignInFailed or AuditAction.TwoFactorDisabled => BitColor.Warning,
         _ => BitColor.Tertiary

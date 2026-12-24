@@ -5098,6 +5098,64 @@
         ]
       }
     },
+    "/api/v1/UserManagement/Disable/{userId}": {
+      "post": {
+        "tags": [
+          "UserManagement"
+        ],
+        "summary": "Keeps the user out until they are enabled again, and ends their sessions now, the ones their connected apps hold included.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/UserManagement/Enable/{userId}": {
+      "post": {
+        "tags": [
+          "UserManagement"
+        ],
+        "summary": "Lets a user Task UserManagementController.Disable(Guid userId, CancellationToken cancellationToken) kept out back in. Their ended sessions stay ended.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/UserManagement/ExportPersonalData/{userId}": {
       "get": {
         "tags": [
@@ -6822,6 +6880,8 @@
           "MemberAdded",
           "MemberRemoved",
           "PersonalDataExported",
+          "Disabled",
+          "Enabled",
           "Viewed"
         ],
         "description": "What a row of the activity log says was done. Stored by name, so a member can be added anywhere in the list."
@@ -12148,6 +12208,10 @@
           },
           "hasPhoneNumber": {
             "type": "boolean"
+          },
+          "isDisabled": {
+            "type": "boolean",
+            "description": "The team or a global admin disabled them, so no alert reaches them until they are enabled again."
           }
         },
         "description": "A member of the project's team, who an alert can reach."
@@ -13758,7 +13822,7 @@
             "type": "boolean"
           },
           "currentUserMembershipStatus": {
-            "description": "The current user's membership state for this tenant: TenantMembershipStatus.Member when she has\r\naccepted it, TenantMembershipStatus.Invited when she has been invited but hasn't accepted yet (See\r\n`TenantMembership.AcceptedOn`), and TenantMembershipStatus.None when she has no membership row\r\nat all - which only happens for a global admin, who is listed every active tenant whether or not she belongs to it.\r\nOnly populated by `UserController.GetTenants`.",
+            "description": "The current user's membership state for this tenant: TenantMembershipStatus.Member when she has\r\naccepted it, TenantMembershipStatus.Invited when she has been invited but hasn't accepted yet (See\r\n`TenantMembership.AcceptedOn`), TenantMembershipStatus.Disabled when the tenant disabled her (See\r\n`TenantMembership.DisabledOn`), and TenantMembershipStatus.None when she has no membership row\r\nat all - which only happens for a global admin, who is listed every active tenant whether or not she belongs to it.\r\nOnly populated by `UserController.GetTenants`.",
             "$ref": "#/components/schemas/TenantMembershipStatus"
           },
           "version": {
@@ -14093,6 +14157,22 @@
             ],
             "description": "The newest session's last renewal, in Unix seconds; only the lists of users set it.",
             "format": "int64"
+          },
+          "disabledOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the account was disabled: it can't sign in until it is enabled again. Null while it is enabled.",
+            "format": "date-time"
+          },
+          "disabledInTenantOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the tenant the reader is signed into disabled the user, which leaves their other tenants alone; only the Users page's list sets it.",
+            "format": "date-time"
           },
           "displayName": {
             "type": [

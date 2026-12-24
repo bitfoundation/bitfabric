@@ -1,5 +1,5 @@
 //+:cnd:noEmit
-//#if (sample == true || offlineDb == true)
+//#if (sample == true && offlineDb != true)
 using Boilerplate.Shared.Features.Todo;
 //#endif
 //#if (module == "Admin")
@@ -25,9 +25,6 @@ using Boilerplate.Shared.Features.BackgroundJobs.Dtos;
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
 //#endif
-//#if (offlineDb == true)
-using CommunityToolkit.Datasync.Server.Abstractions.Json;
-//#endif
 
 namespace Boilerplate.Shared.Infrastructure.Dtos;
 
@@ -35,15 +32,6 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 /// https://devblogs.microsoft.com/dotnet/try-the-new-system-text-json-source-generator/
 /// </summary>
 [JsonSourceGenerationOptions(
-
-  //#if (offlineDb == true)
-  Converters = [
-    typeof(DateTimeConverter),
-    typeof(DateTimeOffsetConverter),
-    typeof(TimeOnlyConverter)
-  ],
-  //#endif
-
   AllowTrailingCommas = true,
   PropertyNameCaseInsensitive = true,
   GenerationMode = JsonSourceGenerationMode.Default,
@@ -82,7 +70,7 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 //#if (notification == true)
 [JsonSerializable(typeof(PushNotificationSubscriptionDto))]
 //#endif
-//#if (sample == true || offlineDb == true)
+//#if (sample == true && offlineDb != true)
 [JsonSerializable(typeof(TodoItemDto))]
 [JsonSerializable(typeof(PagedResponse<TodoItemDto>))]
 [JsonSerializable(typeof(List<TodoItemDto>))]

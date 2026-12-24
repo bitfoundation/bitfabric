@@ -1,235 +1,40 @@
-using Boilerplate.Shared.Features.Todo;
+using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 
 namespace Boilerplate.Client.Core.Components.Pages;
 
+/// <summary>
+/// Shows <see cref="OfflineTodoList"/> once the app has what keeps the data on this device, which the web app downloads the
+/// first time it's needed. A prerendered page shows no item: the server has no device to read them from.
+/// </summary>
 public partial class OfflineTodoPage
 {
-    [AutoInject] SyncService syncService = default!;
-    [AutoInject] IDbContextFactory<AppOfflineDbContext> offlineDbContextFactory = default!;
+    [AutoInject] private OfflineDb offlineDb = default!;
 
-    [AutoInject] private Keyboard keyboard = default!;
-    private ButilSubscription? searchShortcut;
-
-    private bool isLoading;
-    private string? searchText;
-    private string? selectedSort;
-    private bool isDescendingSort;
-    private string? selectedFilter;
-    private bool isDeleteDialogOpen;
-    private TodoItemDto? deletingTodoItem;
-    private string? underEditTodoItemTitle;
-    private BitSearchBox searchBox = default!;
-    private string newTodoTitle = string.Empty;
-    private List<TodoItemDto> allTodoItems = [];
-    private List<TodoItemDto> viewTodoItems = [];
-    private BitTextField newTodoInput = default!;
-
-    protected override async Task OnInitAsync()
-    {
-        await base.OnInitAsync();
-
-        selectedFilter = nameof(AppStrings.All);
-        selectedSort = nameof(AppStrings.Alphabetical);
-
-        await LoadTodoItems();
-    }
+    private bool isReady;
+    private bool loadFailed;
 
     protected override async Task OnAfterFirstRenderAsync()
     {
-        searchShortcut = await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl);
-
         await base.OnAfterFirstRenderAsync();
+
+        await Load();
     }
 
-    private async Task LoadTodoItems(bool showLoading = true)
-    {
-        if (showLoading)
-        {
-            isLoading = true;
-        }
-
-        try
-        {
-            await using var dbContext = await offlineDbContextFactory.CreateDbContextAsync(CurrentCancellationToken);
-
-            await syncService.Pull(CurrentCancellationToken);
-
-            allTodoItems = await dbContext.TodoItems.ToListAsync(CurrentCancellationToken);
-
-            FilterViewTodoItems();
-        }
-        finally
-        {
-            if (showLoading)
-            {
-                isLoading = false;
-            }
-        }
-    }
-
-    private void FilterViewTodoItems()
-    {
-        var items = allTodoItems.Where(TodoItemIsVisible);
-        if (isDescendingSort)
-        {
-            items = items.OrderByDescendingIf(selectedSort == nameof(AppStrings.Alphabetical), t => t.Title!)
-                         .OrderByDescendingIf(selectedSort == nameof(AppStrings.Date), t => t.UpdatedAt!);
-        }
-        else
-        {
-            items = items.OrderByIf(selectedSort == nameof(AppStrings.Alphabetical), t => t.Title!)
-                         .OrderByIf(selectedSort == nameof(AppStrings.Date), t => t.UpdatedAt!);
-        }
-        viewTodoItems = items.ToList();
-    }
-
-    private bool TodoItemIsVisible(TodoItemDto todoItem)
-    {
-        var condition1 = string.IsNullOrWhiteSpace(searchText) || todoItem.Title!.Contains(searchText!, StringComparison.OrdinalIgnoreCase);
-
-        var condition2 = selectedFilter == nameof(AppStrings.Active) ? todoItem.IsDone is false
-            : selectedFilter == nameof(AppStrings.Completed) ? todoItem.IsDone
-            : true;
-
-        return condition1 && condition2;
-    }
-
-    private void SearchTodoItems(string text)
-    {
-        searchText = text;
-
-        FilterViewTodoItems();
-    }
-
-    private void SortTodoItems(string? sort)
-    {
-        selectedSort = sort;
-
-        FilterViewTodoItems();
-    }
-
-    private void FilterTodoItems(string filter)
-    {
-        selectedFilter = filter;
-
-        FilterViewTodoItems();
-    }
-
-    private void EnterEditMode(TodoItemDto todoItem)
-    {
-        allTodoItems.ForEach(t => t.IsInEditMode = false);
-        underEditTodoItemTitle = todoItem.Title;
-        todoItem.IsInEditMode = true;
-    }
-
-    private void ExitEditMode(TodoItemDto todoItem)
-    {
-        todoItem.IsInEditMode = false;
-        underEditTodoItemTitle = null;
-    }
-
-    private async Task AddTodoItem()
-    {
-        if (string.IsNullOrWhiteSpace(newTodoTitle)) return;
-
-        await using var dbContext = await offlineDbContextFactory.CreateDbContextAsync(CurrentCancellationToken);
-
-        var addedTodoItem = (await dbContext.TodoItems.AddAsync(new()
-        {
-            Id = Guid.CreateVersion7().ToString(),
-            Title = newTodoTitle
-        }, CurrentCancellationToken)).Entity;
-
-        await dbContext.SaveChangesAsync(CurrentCancellationToken);
-
-        await syncService.Push();
-
-        // A load that ended meanwhile already brought it.
-        if (allTodoItems.Exists(t => t.Id == addedTodoItem.Id) is false)
-        {
-            allTodoItems.Add(addedTodoItem);
-        }
-
-        FilterViewTodoItems();
-
-        newTodoTitle = "";
-        await newTodoInput.FocusAsync();
-    }
-
-    private async Task DeleteTodoItem()
-    {
-        if (isLoading || deletingTodoItem is null) return;
-
-        isLoading = true;
-
-        try
-        {
-            await using var dbContext = await offlineDbContextFactory.CreateDbContextAsync(CurrentCancellationToken);
-            dbContext.TodoItems.Remove(deletingTodoItem);
-            await dbContext.SaveChangesAsync(CurrentCancellationToken);
-
-            await syncService.Push();
-
-            allTodoItems.Remove(deletingTodoItem);
-            viewTodoItems.Remove(deletingTodoItem);
-        }
-        finally
-        {
-            isLoading = false;
-        }
-    }
-
-    private async Task SaveTodoItem(TodoItemDto todoItem)
-    {
-        if (isLoading) return;
-
-        isLoading = true;
-
-        // todoItem is the very instance the list renders, and the local write below commits before the push is
-        // accepted, so a title the server rejects would otherwise stay on screen and in the local database.
-        var previousTitle = todoItem.Title;
-
-        try
-        {
-            todoItem.Title = underEditTodoItemTitle;
-
-            await UpdateTodoItem(todoItem);
-        }
-        catch
-        {
-            todoItem.Title = previousTitle;
-            throw;
-        }
-        finally
-        {
-            isLoading = false;
-        }
-    }
-
-    private async Task UpdateTodoItem(TodoItemDto todoItem)
-    {
-        await using var dbContext = await offlineDbContextFactory.CreateDbContextAsync(CurrentCancellationToken);
-        dbContext.TodoItems.Update(todoItem);
-        await dbContext.SaveChangesAsync(CurrentCancellationToken);
-
-        await syncService.Push();
-
-        todoItem.IsInEditMode = false;
-
-        FilterViewTodoItems();
-    }
-
-    protected override async ValueTask DisposeAsync(bool disposing)
+    private async Task Load()
     {
         try
         {
-            if (searchShortcut is not null)
-            {
-                await searchShortcut.DisposeAsync();
-            }
-        }
-        catch (JSDisconnectedException) { }
+            await offlineDb.LoadAssemblies();
 
-        await base.DisposeAsync(disposing);
+            isReady = true;
+            loadFailed = false;
+        }
+        catch (Exception exp)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
+
+        StateHasChanged();
     }
 }

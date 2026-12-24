@@ -14,6 +14,9 @@ public partial class _20261116101143_Initial : Migration
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.EnsureSchema(
+            name: "sync");
+
+        migrationBuilder.EnsureSchema(
             name: "jobs");
 
         migrationBuilder.CreateTable(
@@ -31,6 +34,29 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "AuditEntries",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                TenantId = table.Column<Guid>(type: "TEXT", nullable: true),
+                At = table.Column<long>(type: "INTEGER", nullable: false),
+                UserId = table.Column<Guid>(type: "TEXT", nullable: true),
+                Action = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                ItemType = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                ItemId = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
+                ItemTitle = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                AboutUserId = table.Column<Guid>(type: "TEXT", nullable: true),
+                Changes = table.Column<string>(type: "TEXT", nullable: false),
+                Device = table.Column<string>(type: "TEXT", maxLength: 128, nullable: true),
+                Ip = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
+                Alerted = table.Column<bool>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_AuditEntries", x => x.Id);
+            });
+
+        migrationBuilder.CreateTable(
             name: "DataProtectionKeys",
             columns: table => new
             {
@@ -42,6 +68,60 @@ public partial class _20261116101143_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("PK_DataProtectionKeys", x => x.Id);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "DocumentAccess",
+            schema: "sync",
+            columns: table => new
+            {
+                feed_id = table.Column<long>(type: "INTEGER", nullable: false),
+                principal_key = table.Column<byte[]>(type: "BLOB", maxLength: 512, nullable: false),
+                version = table.Column<long>(type: "INTEGER", nullable: false),
+                principal = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                id_key = table.Column<byte[]>(type: "BLOB", maxLength: 512, nullable: false),
+                id = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                granted = table.Column<bool>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_DocumentAccess", x => new { x.feed_id, x.principal_key, x.version });
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Documents",
+            schema: "sync",
+            columns: table => new
+            {
+                feed_id = table.Column<long>(type: "INTEGER", nullable: false),
+                id_key = table.Column<byte[]>(type: "BLOB", maxLength: 512, nullable: false),
+                id = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                version = table.Column<long>(type: "INTEGER", nullable: false),
+                deleted = table.Column<bool>(type: "INTEGER", nullable: false),
+                document = table.Column<string>(type: "TEXT", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Documents", x => new { x.feed_id, x.id_key });
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Feeds",
+            schema: "sync",
+            columns: table => new
+            {
+                feed_id = table.Column<long>(type: "INTEGER", nullable: false)
+                    .Annotation("Sqlite:Autoincrement", true),
+                collection = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                collection_key = table.Column<byte[]>(type: "BLOB", maxLength: 512, nullable: false),
+                scope = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                scope_key = table.Column<byte[]>(type: "BLOB", maxLength: 512, nullable: false),
+                sequence = table.Column<long>(type: "INTEGER", nullable: false),
+                purged_through = table.Column<long>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Feeds", x => x.feed_id);
             });
 
         migrationBuilder.CreateTable(
@@ -135,6 +215,55 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "HeadSamples",
+            schema: "sync",
+            columns: table => new
+            {
+                feed_id = table.Column<long>(type: "INTEGER", nullable: false),
+                recorded_at = table.Column<long>(type: "INTEGER", nullable: false),
+                version = table.Column<long>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_HeadSamples", x => new { x.feed_id, x.recorded_at });
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Meta",
+            schema: "sync",
+            columns: table => new
+            {
+                key = table.Column<string>(type: "TEXT", maxLength: 128, nullable: false),
+                value = table.Column<string>(type: "TEXT", maxLength: 512, nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Meta", x => x.key);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Receipts",
+            schema: "sync",
+            columns: table => new
+            {
+                feed_id = table.Column<long>(type: "INTEGER", nullable: false),
+                operation_key = table.Column<byte[]>(type: "BLOB", maxLength: 512, nullable: false),
+                operation_id = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                fingerprint = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                kind = table.Column<short>(type: "INTEGER", nullable: false),
+                version = table.Column<long>(type: "INTEGER", nullable: true),
+                error_code = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                message = table.Column<string>(type: "TEXT", nullable: true),
+                document = table.Column<string>(type: "TEXT", nullable: true),
+                arguments = table.Column<string>(type: "TEXT", nullable: true),
+                created_at = table.Column<long>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Receipts", x => new { x.feed_id, x.operation_key });
+            });
+
+        migrationBuilder.CreateTable(
             name: "Tenants",
             columns: table => new
             {
@@ -155,26 +284,6 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "AppSettings",
-            columns: table => new
-            {
-                Id = table.Column<Guid>(type: "TEXT", nullable: false),
-                TenantId = table.Column<Guid>(type: "TEXT", nullable: true),
-                Key = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
-                Value = table.Column<string>(type: "TEXT", maxLength: 4096, nullable: true),
-                Version = table.Column<long>(type: "INTEGER", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_AppSettings", x => x.Id);
-                table.ForeignKey(
-                    name: "FK_AppSettings_Tenants_TenantId",
-                    column: x => x.TenantId,
-                    principalTable: "Tenants",
-                    principalColumn: "Id");
-            });
-
-        migrationBuilder.CreateTable(
             name: "Users",
             columns: table => new
             {
@@ -183,6 +292,7 @@ public partial class _20261116101143_Initial : Migration
                 Gender = table.Column<int>(type: "INTEGER", nullable: true),
                 BirthDate = table.Column<long>(type: "INTEGER", nullable: true),
                 CreatedOn = table.Column<long>(type: "INTEGER", nullable: false),
+                DisabledOn = table.Column<long>(type: "INTEGER", nullable: true),
                 EmailTokenRequestedOn = table.Column<long>(type: "INTEGER", nullable: true),
                 PhoneNumberTokenRequestedOn = table.Column<long>(type: "INTEGER", nullable: true),
                 ResetPasswordTokenRequestedOn = table.Column<long>(type: "INTEGER", nullable: true),
@@ -211,26 +321,23 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "AuditEntries",
+            name: "AppSettings",
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "TEXT", nullable: false),
                 TenantId = table.Column<Guid>(type: "TEXT", nullable: true),
-                At = table.Column<long>(type: "INTEGER", nullable: false),
-                UserId = table.Column<Guid>(type: "TEXT", nullable: true),
-                Action = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
-                ItemType = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
-                ItemId = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
-                ItemTitle = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
-                AboutUserId = table.Column<Guid>(type: "TEXT", nullable: true),
-                Changes = table.Column<string>(type: "TEXT", nullable: false),
-                Device = table.Column<string>(type: "TEXT", maxLength: 128, nullable: true),
-                Ip = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
-                Alerted = table.Column<bool>(type: "INTEGER", nullable: false)
+                Key = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                Value = table.Column<string>(type: "TEXT", maxLength: 4096, nullable: true),
+                Version = table.Column<long>(type: "INTEGER", nullable: false)
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_AuditEntries", x => x.Id);
+                table.PrimaryKey("PK_AppSettings", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_AppSettings_Tenants_TenantId",
+                    column: x => x.TenantId,
+                    principalTable: "Tenants",
+                    principalColumn: "Id");
             });
 
         migrationBuilder.CreateTable(
@@ -331,13 +438,34 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "SyncedFiles",
+            columns: table => new
+            {
+                UserId = table.Column<Guid>(type: "TEXT", nullable: false),
+                Sha256 = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                Size = table.Column<long>(type: "INTEGER", nullable: false),
+                LastUsedOn = table.Column<long>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_SyncedFiles", x => new { x.UserId, x.Sha256 });
+                table.ForeignKey(
+                    name: "FK_SyncedFiles_Users_UserId",
+                    column: x => x.UserId,
+                    principalTable: "Users",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "TenantMemberships",
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "TEXT", nullable: false),
                 TenantId = table.Column<Guid>(type: "TEXT", nullable: false),
                 UserId = table.Column<Guid>(type: "TEXT", nullable: false),
-                AcceptedOn = table.Column<long>(type: "INTEGER", nullable: true)
+                AcceptedOn = table.Column<long>(type: "INTEGER", nullable: true),
+                DisabledOn = table.Column<long>(type: "INTEGER", nullable: true)
             },
             constraints: table =>
             {
@@ -363,10 +491,8 @@ public partial class _20261116101143_Initial : Migration
                 Id = table.Column<string>(type: "TEXT", nullable: false),
                 Title = table.Column<string>(type: "TEXT", nullable: false),
                 IsDone = table.Column<bool>(type: "INTEGER", nullable: false),
-                UserId = table.Column<Guid>(type: "TEXT", nullable: false),
-                Deleted = table.Column<bool>(type: "INTEGER", nullable: false),
                 UpdatedAt = table.Column<long>(type: "INTEGER", nullable: true),
-                Version = table.Column<byte[]>(type: "BLOB", nullable: false)
+                UserId = table.Column<Guid>(type: "TEXT", nullable: false)
             },
             constraints: table =>
             {
@@ -600,6 +726,28 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "TodoItemPhotos",
+            columns: table => new
+            {
+                TodoItemId = table.Column<string>(type: "TEXT", nullable: false),
+                Id = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                Sha256 = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                Size = table.Column<long>(type: "INTEGER", nullable: false),
+                ContentType = table.Column<string>(type: "TEXT", maxLength: 128, nullable: false),
+                FileName = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_TodoItemPhotos", x => new { x.TodoItemId, x.Id });
+                table.ForeignKey(
+                    name: "FK_TodoItemPhotos_TodoItems_TodoItemId",
+                    column: x => x.TodoItemId,
+                    principalTable: "TodoItems",
+                    principalColumn: "Id",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
             name: "OAuthGrants",
             columns: table => new
             {
@@ -763,12 +911,12 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.InsertData(
             table: "Users",
-            columns: new[] { "Id", "AccessFailedCount", "BirthDate", "ConcurrencyStamp", "CreatedOn", "ElevatedAccessTokenRequestedOn", "Email", "EmailConfirmed", "EmailTokenRequestedOn", "FullName", "Gender", "HasProfileImage", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "OtpRequestedOn", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "PhoneNumberTokenRequestedOn", "ResetPasswordTokenRequestedOn", "SecurityStamp", "TwoFactorEnabled", "TwoFactorTokenRequestedOn", "UserName" },
+            columns: new[] { "Id", "AccessFailedCount", "BirthDate", "ConcurrencyStamp", "CreatedOn", "DisabledOn", "ElevatedAccessTokenRequestedOn", "Email", "EmailConfirmed", "EmailTokenRequestedOn", "FullName", "Gender", "HasProfileImage", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "OtpRequestedOn", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "PhoneNumberTokenRequestedOn", "ResetPasswordTokenRequestedOn", "SecurityStamp", "TwoFactorEnabled", "TwoFactorTokenRequestedOn", "UserName" },
             values: new object[,]
             {
-                { new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4"), 0, 1306790461440000000L, "435e1a26-5b3a-4544-8e91-2760cd28e229", 0L, null, "store-user@bitfabric.co", true, 1306790461440000000L, "Store tenant user", 0, false, true, null, "STORE-USER@BITFABRIC.CO", "STORE-USER", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", null, false, null, null, "469ff4a9-4b07-4cc1-8141-c5fc033daf84", false, null, "store-user" },
-                { new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5"), 0, 1306790461440000000L, "425e1a26-5b3a-4544-8e91-2760cd28e230", 0L, null, "store-admin@bitfabric.co", true, 1306790461440000000L, "Store tenant admin", 0, false, true, null, "STORE-ADMIN@BITFABRIC.CO", "STORE-ADMIN", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", null, false, null, null, "869ff4a9-4b07-4cc1-8141-c5fc033daf82", false, null, "store-admin" },
-                { new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"), 0, 1306790461440000000L, "315e1a26-5b3a-4544-8e91-2760cd28e231", 0L, null, "test@bitfabric.co", true, 1306790461440000000L, "Boilerplate test account", 0, false, true, null, "TEST@BITFABRIC.CO", "TEST", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", "+31684207362", true, null, null, "959ff4a9-4b07-4cc1-8141-c5fc033daf83", false, null, "test" }
+                { new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4"), 0, 1306790461440000000L, "435e1a26-5b3a-4544-8e91-2760cd28e229", 0L, null, null, "store-user@bitfabric.co", true, 1306790461440000000L, "Store tenant user", 0, false, true, null, "STORE-USER@BITFABRIC.CO", "STORE-USER", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", null, false, null, null, "469ff4a9-4b07-4cc1-8141-c5fc033daf84", false, null, "store-user" },
+                { new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5"), 0, 1306790461440000000L, "425e1a26-5b3a-4544-8e91-2760cd28e230", 0L, null, null, "store-admin@bitfabric.co", true, 1306790461440000000L, "Store tenant admin", 0, false, true, null, "STORE-ADMIN@BITFABRIC.CO", "STORE-ADMIN", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", null, false, null, null, "869ff4a9-4b07-4cc1-8141-c5fc033daf82", false, null, "store-admin" },
+                { new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"), 0, 1306790461440000000L, "315e1a26-5b3a-4544-8e91-2760cd28e231", 0L, null, null, "test@bitfabric.co", true, 1306790461440000000L, "Boilerplate test account", 0, false, true, null, "TEST@BITFABRIC.CO", "TEST", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", "+31684207362", true, null, null, "959ff4a9-4b07-4cc1-8141-c5fc033daf83", false, null, "test" }
             });
 
         migrationBuilder.InsertData(
@@ -781,6 +929,17 @@ public partial class _20261116101143_Initial : Migration
                 { new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"), "#4BC0C0", "Benz", new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1L },
                 { new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"), "#2B88D8", "Tesla", new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1L },
                 { new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"), "#FF9124", "BMW", new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1L }
+            });
+
+        migrationBuilder.InsertData(
+            table: "RoleClaims",
+            columns: new[] { "Id", "ClaimType", "ClaimValue", "RoleId" },
+            values: new object[,]
+            {
+                { -9, "features", "3.2", new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea") },
+                { -8, "mx-t", "-1", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -7, "mx-v-c", "10", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -6, "mx-p-s", "5", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") }
             });
 
         migrationBuilder.InsertData(
@@ -803,12 +962,12 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.InsertData(
             table: "TenantMemberships",
-            columns: new[] { "Id", "AcceptedOn", "TenantId", "UserId" },
+            columns: new[] { "Id", "AcceptedOn", "DisabledOn", "TenantId", "UserId" },
             values: new object[,]
             {
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1306790461440000000L, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"), 1306790461440000000L, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"), 1306790461440000000L, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7") }
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7") }
             });
 
         migrationBuilder.InsertData(
@@ -878,10 +1037,6 @@ public partial class _20261116101143_Initial : Migration
             columns: new[] { "Id", "ClaimType", "ClaimValue", "RoleId" },
             values: new object[,]
             {
-                { -9, "features", "3.2", new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea") },
-                { -8, "mx-t", "-1", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -7, "mx-v-c", "10", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -6, "mx-p-s", "5", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
                 { -5, "features", "4.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
                 { -4, "features", "3.3", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
                 { -3, "features", "3.2", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
@@ -906,16 +1061,16 @@ public partial class _20261116101143_Initial : Migration
             filter: "[TenantId] IS NULL");
 
         migrationBuilder.CreateIndex(
-            name: "IX_AppSettings_TenantId",
-            table: "AppSettings",
-            column: "TenantId");
-
-        migrationBuilder.CreateIndex(
             name: "IX_AppSettings_Key_TenantId",
             table: "AppSettings",
             columns: new[] { "Key", "TenantId" },
             unique: true,
             filter: "[TenantId] IS NOT NULL");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AppSettings_TenantId",
+            table: "AppSettings",
+            column: "TenantId");
 
         migrationBuilder.CreateIndex(
             name: "IX_AuditEntries_AboutUserId_At",
@@ -946,6 +1101,27 @@ public partial class _20261116101143_Initial : Migration
             name: "IX_Categories_TenantId_Name",
             table: "Categories",
             columns: new[] { "TenantId", "Name" },
+            unique: true);
+
+        migrationBuilder.CreateIndex(
+            name: "bs_document_access_document",
+            schema: "sync",
+            table: "DocumentAccess",
+            columns: new[] { "feed_id", "id_key", "principal_key" },
+            unique: true);
+
+        migrationBuilder.CreateIndex(
+            name: "bs_documents_feed",
+            schema: "sync",
+            table: "Documents",
+            columns: new[] { "feed_id", "version" },
+            unique: true);
+
+        migrationBuilder.CreateIndex(
+            name: "bs_feeds_scope",
+            schema: "sync",
+            table: "Feeds",
+            columns: new[] { "collection_key", "scope_key" },
             unique: true);
 
         migrationBuilder.CreateIndex(
@@ -1092,6 +1268,12 @@ public partial class _20261116101143_Initial : Migration
             filter: "[UserSessionId] IS NOT NULL");
 
         migrationBuilder.CreateIndex(
+            name: "bs_receipts_age",
+            schema: "sync",
+            table: "Receipts",
+            columns: new[] { "feed_id", "created_at" });
+
+        migrationBuilder.CreateIndex(
             name: "IX_RoleClaims_RoleId_ClaimType_ClaimValue",
             table: "RoleClaims",
             columns: new[] { "RoleId", "ClaimType", "ClaimValue" },
@@ -1120,6 +1302,11 @@ public partial class _20261116101143_Initial : Migration
             name: "RoleNameIndex",
             table: "Roles",
             column: "NormalizedName");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_SyncedFiles_Sha256",
+            table: "SyncedFiles",
+            column: "Sha256");
 
         migrationBuilder.CreateIndex(
             name: "IX_SystemPrompts_TenantId_PromptKind",
@@ -1156,6 +1343,11 @@ public partial class _20261116101143_Initial : Migration
             table: "Tenants",
             column: "Name",
             unique: true);
+
+        migrationBuilder.CreateIndex(
+            name: "IX_TodoItemPhotos_Sha256",
+            table: "TodoItemPhotos",
+            column: "Sha256");
 
         migrationBuilder.CreateIndex(
             name: "IX_TodoItems_UserId_UpdatedAt",
@@ -1262,22 +1454,34 @@ public partial class _20261116101143_Initial : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
-        migrationBuilder.DropTable(
-            name: "AppSettings");
-
-        migrationBuilder.DropTable(
-            name: "AuditEntries");
-
         migrationBuilder.DropForeignKey(
             name: "FK_HangfireJob_HangfireState_StateId",
             schema: "jobs",
             table: "HangfireJob");
 
         migrationBuilder.DropTable(
+            name: "AppSettings");
+
+        migrationBuilder.DropTable(
             name: "Attachments");
 
         migrationBuilder.DropTable(
+            name: "AuditEntries");
+
+        migrationBuilder.DropTable(
             name: "DataProtectionKeys");
+
+        migrationBuilder.DropTable(
+            name: "DocumentAccess",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
+            name: "Documents",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
+            name: "Feeds",
+            schema: "sync");
 
         migrationBuilder.DropTable(
             name: "HangfireCounter",
@@ -1312,6 +1516,14 @@ public partial class _20261116101143_Initial : Migration
             schema: "jobs");
 
         migrationBuilder.DropTable(
+            name: "HeadSamples",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
+            name: "Meta",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
             name: "OAuthAuthorizationCodes");
 
         migrationBuilder.DropTable(
@@ -1324,7 +1536,14 @@ public partial class _20261116101143_Initial : Migration
             name: "PushNotificationSubscriptions");
 
         migrationBuilder.DropTable(
+            name: "Receipts",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
             name: "RoleClaims");
+
+        migrationBuilder.DropTable(
+            name: "SyncedFiles");
 
         migrationBuilder.DropTable(
             name: "SystemPrompts");
@@ -1333,7 +1552,7 @@ public partial class _20261116101143_Initial : Migration
             name: "TenantMemberships");
 
         migrationBuilder.DropTable(
-            name: "TodoItems");
+            name: "TodoItemPhotos");
 
         migrationBuilder.DropTable(
             name: "UserClaims");
@@ -1355,6 +1574,9 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.DropTable(
             name: "UserSessions");
+
+        migrationBuilder.DropTable(
+            name: "TodoItems");
 
         migrationBuilder.DropTable(
             name: "Roles");

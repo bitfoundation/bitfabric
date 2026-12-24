@@ -652,4 +652,30 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>serie {0} av {1}</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="ImageViewerRoleDescription" xml:space="preserve">
+    <value>bildvisare</value>
+  </data>
+  <data name="ImageViewerInstructions" xml:space="preserve">
+    <value>Plus och minus zoomar, piltangenterna flyttar en zoomad bild och 0 anpassar den igen.</value>
+  </data>
+  <data name="ImageViewerToolbarAriaLabel" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="ImageViewerZoomIn" xml:space="preserve">
+    <value>Zooma in</value>
+  </data>
+  <data name="ImageViewerZoomOut" xml:space="preserve">
+    <value>Zooma ut</value>
+  </data>
+  <data name="ImageViewerReset" xml:space="preserve">
+    <value>Anpassa till vyn</value>
+  </data>
+  <data name="ImageViewerEnterFullScreen" xml:space="preserve">
+    <value>Helskärm</value>
+  </data>
+  <data name="ImageViewerExitFullScreen" xml:space="preserve">
+    <value>Avsluta helskärm</value>
+  </data>
+  <!--#endif-->
 </root>

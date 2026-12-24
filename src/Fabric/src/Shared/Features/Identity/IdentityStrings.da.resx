@@ -1169,4 +1169,31 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="AuditMineEnd" xml:space="preserve">
     <value>Det er alt fra det seneste år.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Konto deaktiveret</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Deaktiver</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Deaktiveret</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>Deaktiver bruger</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>Er du sikker på, at du vil deaktivere {0}? Brugeren logges ud overalt nu og kan ikke logge ind, før vedkommende aktiveres igen.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Aktivér</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>Kun en global administrator kan deaktivere eller aktivere en global administrator</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>Du kan ikke deaktivere eller aktivere din egen bruger</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Din konto er deaktiveret. Kontakt support for at få den aktiveret igen.</value>
+  </data>
 </root>

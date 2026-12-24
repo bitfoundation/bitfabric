@@ -1,3 +1,8 @@
+//+:cnd:noEmit
+//#if (offlineDb == true)
+using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
+//#endif
+
 namespace Boilerplate.Client.Core.Components.Pages.Settings.Account;
 
 public partial class DeleteAccountTab
@@ -5,6 +10,9 @@ public partial class DeleteAccountTab
     private bool isWaiting;
     private bool isDialogOpen;
 
+    //#if (offlineDb == true)
+    [AutoInject] OfflineDb offlineDb = default!;
+    //#endif
     [AutoInject] IUserController userController = default!;
 
     private async Task DeleteAccount()
@@ -18,6 +26,17 @@ public partial class DeleteAccountTab
             if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
             {
                 await userController.Delete(CurrentCancellationToken);
+
+                //#if (offlineDb == true)
+                try
+                {
+                    await offlineDb.DeleteAccount();
+                }
+                catch (Exception exp)
+                {
+                    ExceptionHandler.Handle(exp, ExceptionDisplayKind.None); // The account is gone already, so the user has to be signed out.
+                }
+                //#endif
 
                 await AuthManager.SignOut(CurrentCancellationToken);
             }

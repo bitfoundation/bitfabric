@@ -272,6 +272,10 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
         var app = webAppBuilder.Build();
 
+        //#if (api == "Integrated")
+        InitializeDatabase(app);
+
+        //#endif
         app.ConfigureMiddlewares();
         //#if (api == "Standalone" && signalR == true)
         //#if (IsInsideProjectTemplate)
@@ -289,6 +293,15 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         configureTestEndpoints?.Invoke(app);
 
         return app;
+    }
+
+    /// <summary>Migrates the database before the middlewares read it, as the app's own Program does.</summary>
+    private void InitializeDatabase(WebApplication app)
+    {
+        if (WaitsForSharedStart is false)
+        {
+            TestsAssemblyInitializer.InitializeDatabase(app).GetAwaiter().GetResult();
+        }
     }
 
     /// <summary>
@@ -310,8 +323,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /*
     //#endif
     /// <summary>
-    /// Builds Server.Api the way its own Program.Main does, minus the database initialization
-    /// (See <see cref="TestsAssemblyInitializer"/>).
+    /// Builds Server.Api the way its own Program.Main does.
     /// </summary>
     private WebApplication BuildApi(Action<IServiceCollection>? configureTestServices,
         Action<IServiceCollection>? configureTestApiAppServices,
@@ -347,6 +359,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         configureTestApiAppServices?.Invoke(apiAppBuilder.Services);
 
         var app = apiAppBuilder.Build();
+
+        InitializeDatabase(app);
 
         Server.Api.Program.ConfigureMiddlewares(app);
 

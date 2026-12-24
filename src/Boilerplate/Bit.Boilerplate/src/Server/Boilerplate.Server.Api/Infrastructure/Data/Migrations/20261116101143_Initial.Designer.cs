@@ -18,7 +18,237 @@ partial class _20261116101143_Initial
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder.HasAnnotation("ProductVersion", "11.0.0-rc.3.26522.148");
+        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
+
+        modelBuilder.Entity("Bit.Bsync.BsyncDocumentAccessRow", b =>
+            {
+                b.Property<long>("FeedId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("feed_id");
+
+                b.Property<byte[]>("PrincipalKey")
+                    .HasMaxLength(512)
+                    .HasColumnType("BLOB")
+                    .HasColumnName("principal_key");
+
+                b.Property<long>("Version")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("version");
+
+                b.Property<bool>("Granted")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("granted");
+
+                b.Property<string>("Id")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("id");
+
+                b.Property<byte[]>("IdKey")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("BLOB")
+                    .HasColumnName("id_key");
+
+                b.Property<string>("Principal")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("principal");
+
+                b.HasKey("FeedId", "PrincipalKey", "Version");
+
+                b.HasIndex("FeedId", "IdKey", "PrincipalKey")
+                    .IsUnique()
+                    .HasDatabaseName("bs_document_access_document");
+
+                b.ToTable("DocumentAccess", "sync");
+            });
+
+        modelBuilder.Entity("Bit.Bsync.BsyncDocumentRow", b =>
+            {
+                b.Property<long>("FeedId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("feed_id");
+
+                b.Property<byte[]>("IdKey")
+                    .HasMaxLength(512)
+                    .HasColumnType("BLOB")
+                    .HasColumnName("id_key");
+
+                b.Property<bool>("Deleted")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("deleted");
+
+                b.Property<string>("Document")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("document");
+
+                b.Property<string>("Id")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("id");
+
+                b.Property<long>("Version")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("version");
+
+                b.HasKey("FeedId", "IdKey");
+
+                b.HasIndex("FeedId", "Version")
+                    .IsUnique()
+                    .HasDatabaseName("bs_documents_feed");
+
+                b.ToTable("Documents", "sync");
+            });
+
+        modelBuilder.Entity("Bit.Bsync.BsyncFeedRow", b =>
+            {
+                b.Property<long>("FeedId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("feed_id");
+
+                b.Property<string>("Collection")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("collection");
+
+                b.Property<byte[]>("CollectionKey")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("BLOB")
+                    .HasColumnName("collection_key");
+
+                b.Property<long>("PurgedThrough")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("purged_through");
+
+                b.Property<string>("Scope")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("scope");
+
+                b.Property<byte[]>("ScopeKey")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("BLOB")
+                    .HasColumnName("scope_key");
+
+                b.Property<long>("Sequence")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("sequence");
+
+                b.HasKey("FeedId");
+
+                b.HasIndex("CollectionKey", "ScopeKey")
+                    .IsUnique()
+                    .HasDatabaseName("bs_feeds_scope");
+
+                b.ToTable("Feeds", "sync");
+            });
+
+        modelBuilder.Entity("Bit.Bsync.BsyncHeadSampleRow", b =>
+            {
+                b.Property<long>("FeedId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("feed_id");
+
+                b.Property<long>("RecordedAt")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("recorded_at");
+
+                b.Property<long>("Version")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("version");
+
+                b.HasKey("FeedId", "RecordedAt");
+
+                b.ToTable("HeadSamples", "sync");
+            });
+
+        modelBuilder.Entity("Bit.Bsync.BsyncMetaRow", b =>
+            {
+                b.Property<string>("Key")
+                    .HasMaxLength(128)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("key");
+
+                b.Property<string>("Value")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("value");
+
+                b.HasKey("Key");
+
+                b.ToTable("Meta", "sync");
+            });
+
+        modelBuilder.Entity("Bit.Bsync.BsyncReceiptRow", b =>
+            {
+                b.Property<long>("FeedId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("feed_id");
+
+                b.Property<byte[]>("OperationKey")
+                    .HasMaxLength(512)
+                    .HasColumnType("BLOB")
+                    .HasColumnName("operation_key");
+
+                b.Property<string>("Arguments")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("arguments");
+
+                b.Property<long>("CreatedAt")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("created_at");
+
+                b.Property<string>("Document")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("document");
+
+                b.Property<string>("ErrorCode")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("error_code");
+
+                b.Property<string>("Fingerprint")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("fingerprint");
+
+                b.Property<short>("Kind")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("kind");
+
+                b.Property<string>("Message")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("message");
+
+                b.Property<string>("OperationId")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("operation_id");
+
+                b.Property<long?>("Version")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("version");
+
+                b.HasKey("FeedId", "OperationKey");
+
+                b.HasIndex("FeedId", "CreatedAt")
+                    .HasDatabaseName("bs_receipts_age");
+
+                b.ToTable("Receipts", "sync");
+            });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.AppSettings.AppSetting", b =>
             {
@@ -301,20 +531,6 @@ partial class _20261116101143_Initial
                 b.HasData(
                     new
                     {
-                        Id = new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea"),
-                        ConcurrencyStamp = "5ff71674-a1d5-4f97-abb7-d87d6b47d5ea",
-                        Name = "early-adopters",
-                        NormalizedName = "EARLY-ADOPTERS"
-                    },
-                    new
-                    {
-                        Id = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9"),
-                        ConcurrencyStamp = "6ff71673-a1d5-4f97-abb7-d87d6b47d5e9",
-                        Name = "premium",
-                        NormalizedName = "PREMIUM"
-                    },
-                    new
-                    {
                         Id = new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"),
                         ConcurrencyStamp = "7ff71671-a1d6-5f97-abb9-d87d7b47d6e9",
                         Name = "t-admin",
@@ -335,6 +551,20 @@ partial class _20261116101143_Initial
                         Name = "members",
                         NormalizedName = "MEMBERS",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9"),
+                        ConcurrencyStamp = "6ff71673-a1d5-4f97-abb7-d87d6b47d5e9",
+                        Name = "premium",
+                        NormalizedName = "PREMIUM"
+                    },
+                    new
+                    {
+                        Id = new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea"),
+                        ConcurrencyStamp = "5ff71674-a1d5-4f97-abb7-d87d6b47d5ea",
+                        Name = "early-adopters",
+                        NormalizedName = "EARLY-ADOPTERS"
                     });
             });
 
@@ -443,6 +673,9 @@ partial class _20261116101143_Initial
                     .HasColumnType("TEXT");
 
                 b.Property<long>("CreatedOn")
+                    .HasColumnType("INTEGER");
+
+                b.Property<long?>("DisabledOn")
                     .HasColumnType("INTEGER");
 
                 b.Property<long?>("ElevatedAccessTokenRequestedOn")
@@ -936,6 +1169,28 @@ partial class _20261116101143_Initial
                 b.HasIndex("ClientId");
 
                 b.ToTable("OAuthGrants");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.OfflineSync.SyncedFile", b =>
+            {
+                b.Property<Guid>("UserId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Sha256")
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
+                b.Property<long>("LastUsedOn")
+                    .HasColumnType("INTEGER");
+
+                b.Property<long>("Size")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("UserId", "Sha256");
+
+                b.HasIndex("Sha256");
+
+                b.ToTable("SyncedFiles");
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.Product", b =>
@@ -1944,6 +2199,9 @@ partial class _20261116101143_Initial
                 b.Property<long?>("AcceptedOn")
                     .HasColumnType("INTEGER");
 
+                b.Property<long?>("DisabledOn")
+                    .HasColumnType("INTEGER");
+
                 b.Property<Guid>("TenantId")
                     .HasColumnType("TEXT");
 
@@ -1991,9 +2249,6 @@ partial class _20261116101143_Initial
                 b.Property<string>("Id")
                     .HasColumnType("TEXT");
 
-                b.Property<bool>("Deleted")
-                    .HasColumnType("INTEGER");
-
                 b.Property<bool>("IsDone")
                     .HasColumnType("INTEGER");
 
@@ -2007,15 +2262,45 @@ partial class _20261116101143_Initial
                 b.Property<Guid>("UserId")
                     .HasColumnType("TEXT");
 
-                b.Property<byte[]>("Version")
-                    .IsRequired()
-                    .HasColumnType("BLOB");
-
                 b.HasKey("Id");
 
                 b.HasIndex("UserId", "UpdatedAt");
 
                 b.ToTable("TodoItems");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Todo.TodoItemPhoto", b =>
+            {
+                b.Property<string>("TodoItemId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Id")
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ContentType")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("FileName")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Sha256")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
+                b.Property<long>("Size")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("TodoItemId", "Id");
+
+                b.HasIndex("Sha256");
+
+                b.ToTable("TodoItemPhotos");
             });
 
         modelBuilder.Entity("Hangfire.EntityFrameworkCore.HangfireCounter", b =>
@@ -2452,6 +2737,17 @@ partial class _20261116101143_Initial
                 b.Navigation("UserSession");
             });
 
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.OfflineSync.SyncedFile", b =>
+            {
+                b.HasOne("Boilerplate.Server.Api.Features.Identity.Models.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.Product", b =>
             {
                 b.HasOne("Boilerplate.Server.Api.Features.Tenants.Tenant", "Tenant")
@@ -2518,6 +2814,17 @@ partial class _20261116101143_Initial
                     .IsRequired();
 
                 b.Navigation("User");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Todo.TodoItemPhoto", b =>
+            {
+                b.HasOne("Boilerplate.Server.Api.Features.Todo.TodoItem", "TodoItem")
+                    .WithMany("Photos")
+                    .HasForeignKey("TodoItemId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("TodoItem");
             });
 
         modelBuilder.Entity("Hangfire.EntityFrameworkCore.HangfireJob", b =>
@@ -2603,6 +2910,11 @@ partial class _20261116101143_Initial
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Tenants.Tenant", b =>
             {
                 b.Navigation("Memberships");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Todo.TodoItem", b =>
+            {
+                b.Navigation("Photos");
             });
 
         modelBuilder.Entity("Hangfire.EntityFrameworkCore.HangfireJob", b =>

@@ -1,0 +1,172 @@
+@inherits WorkbenchComponentBase
+
+<div class="visual">
+    @switch (Kind)
+    {
+        case OfflineDataVisuals.Journey:
+            <OfflineDataPicks Label="The user is" Names="@(["Online", "Offline"])" Picked="@(store.IsOffline ? 1 : 0)" OnPick="index => store.SetIsOffline(index == 1)" />
+            <OfflineDataPicks Label="Step by step" Names="@([.. Steps.Select((step, index) => $"{index + 1}. {step.Name}")])" Picked="Step" OnPick="index => store.SetStep(index)" />
+
+            <div class="lanes">
+                @foreach (var (iconName, name, place, isSending) in Places)
+                {
+                    <div class="lane">
+                        <span class="lane-name"><BitIcon IconName="@iconName" />@name</span>
+                        <div class="lane-item">
+                            <OfflineDataItem Title="@(place.HasItem ? OfflineDataFacts.ItemTitle : null)" Photos="[place.Photo]" />
+                        </div>
+                        <span class="lane-says">@place.Says</span>
+                    </div>
+                    @if (isSending is not null)
+                    {
+                        <span class="hop @(isSending is true ? "on" : null)" aria-hidden="true"><BitIcon IconName="@BitIconName.ChevronRight" /></span>
+                    }
+                }
+            </div>
+
+            <div class="layers" aria-live="polite">
+                @foreach (var step in OfflineDataFacts.OnlineSteps.Concat(OfflineDataFacts.OfflineSteps))
+                {
+                    var isShown = step == Steps[Step];
+                    <div class="layer note @(isShown ? null : "off")" aria-hidden="@(isShown ? null : "true")">
+                        <p class="note-text">@step.Note</p>
+                        <code>@step.Code</code>
+                    </div>
+                }
+            </div>
+            break;
+
+        case OfflineDataVisuals.Pieces:
+        case OfflineDataVisuals.Recipe:
+            var isRecipe = Kind is OfflineDataVisuals.Recipe;
+            var pieces = isRecipe ? OfflineDataFacts.Recipe : OfflineDataFacts.Pieces;
+            var picked = isRecipe ? Recipe : Piece;
+
+            <div class="groups @(isRecipe ? "single" : null)">
+                @foreach (var group in pieces.Index().GroupBy(piece => piece.Item.Group))
+                {
+                    var indexes = group.Select(piece => piece.Index).ToList();
+                    <OfflineDataPicks Label="@group.Key" ShowLabel="isRecipe is false" Names="[.. group.Select(piece => piece.Item.Name)]" Picked="indexes.IndexOf(picked)"
+                                      OnPick="index => { if (isRecipe) store.SetRecipe(indexes[index]); else store.SetPiece(indexes[index]); }" />
+                }
+            </div>
+            <div class="layers" aria-live="polite">
+                @foreach (var (index, piece) in pieces.Index())
+                {
+                    <div class="layer excerpt @(index == picked ? null : "off")" aria-hidden="@(index == picked ? null : "true")">
+                        <p class="note-text">@piece.Does</p>
+                        <BoardCode Code="@piece.Excerpt.Code" File="@piece.Excerpt.File" Highlight="piece.Excerpt.Highlight" Compact />
+                    </div>
+                }
+            </div>
+            break;
+
+        case OfflineDataVisuals.Screens:
+            <OfflineDataPicks Label="The state" ShowLabel="false" Names="@([.. OfflineDataFacts.Screens.Select(screen => screen.Name)])" Picked="Screen" OnPick="index => store.SetScreen(index)" />
+            <div class="layers" aria-live="polite">
+                @foreach (var (index, screen) in OfflineDataFacts.Screens.Index())
+                {
+                    <div class="layer screen-row @(index == Screen ? null : "off")" aria-hidden="@(index == Screen ? null : "true")">
+                        <div class="screen">
+                            <div class="screen-item">
+                                <OfflineDataItem Title="@OfflineDataFacts.ItemTitle" Photos="[screen.PhotoIsMissing ? OfflinePhoto.Named : OfflinePhoto.Here]" />
+                                @if (screen.Message is not null)
+                                {
+                                    <div class="message @(screen.IsError ? "error" : screen.PhotoIsMissing ? "quiet" : null)">
+                                        <span>@GetAppText(screen.Message)</span>
+                                        @foreach (var action in screen.Actions ?? [])
+                                        {
+                                            <span class="message-action">@GetAppText(action)</span>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                            <div class="screen-sync"><BitIcon IconName="@screen.IconName" /><span>@GetAppText(screen.SyncText)</span></div>
+                        </div>
+                        <p class="note-text">@screen.Means</p>
+                    </div>
+                }
+            </div>
+            break;
+
+        case OfflineDataVisuals.Conflict:
+            <div class="choices">
+                <OfflineDataPicks Label="This device, offline" Names="OfflineDataFacts.Changes" Picked="Mine" OnPick="index => store.SetMine(index)" />
+                <OfflineDataPicks Label="The other device" Names="OfflineDataFacts.Changes" Picked="Other" OnPick="index => store.SetOther(index)" />
+                <OfflineDataPicks Label="The later change is" Names="@(["This device's", "The other's"])" Picked="@(store.OtherIsLater ? 1 : 0)" OnPick="index => store.SetOtherIsLater(index == 1)" />
+                <OfflineDataPicks Label="The rule for two titles" Names="@(["Ask the user", "Keep the latest"])" Picked="@(store.KeepsLatestTitle ? 1 : 0)" OnPick="index => store.SetKeepsLatestTitle(index == 1)" />
+            </div>
+
+            var ending = OfflineEnding.Of(Mine, Other, store.OtherIsLater, store.KeepsLatestTitle);
+            <div class="ending" aria-live="polite">
+                <span class="label">Both devices end up with</span>
+                <div class="ending-row">
+                    <div class="ending-item">
+                        @if (ending.Item is null)
+                        {
+                            <span class="gone"><BitIcon IconName="@BitIconName.Delete" />No item</span>
+                        }
+                        else
+                        {
+                            <OfflineDataItem Title="@(ending.Question ?? ending.Item.Title)" IsDone="ending.Item.IsDone" Photos="[.. ending.Item.Photos.Select(_ => OfflinePhoto.Here)]" />
+                        }
+                    </div>
+                    <p class="ending-why @(ending.Question is null ? null : "asks")">
+                        <BitIcon IconName="@(ending.Question is null ? BitIconName.CheckMark : BitIconName.Unknown)" />
+                        <span>@ending.Why</span>
+                    </p>
+                </div>
+                <span class="ending-code">Worked out by the project's own <code>OfflineTodoItemConflicts.Resolve</code>.</span>
+            </div>
+            break;
+
+        case OfflineDataVisuals.Fields:
+        case OfflineDataVisuals.Cleanup:
+            var isFields = Kind is OfflineDataVisuals.Fields;
+            var cases = isFields ? OfflineDataFacts.Fields : OfflineDataFacts.Cleanups;
+            var pickedCase = isFields ? Field : Cleaned;
+
+            <OfflineDataPicks Label="@(isFields ? "The change" : "What happens")" ShowLabel="false" Names="[.. cases.Select(each => each.Name)]" Picked="pickedCase"
+                              OnPick="index => { if (isFields) store.SetField(index); else store.SetCleanup(index); }" />
+            <div class="places @(isFields ? "three" : null)" aria-live="polite">
+                @foreach (var (place, name) in (isFields ? OfflineDataFacts.FieldPlaces : OfflineDataFacts.CleanupPlaces).Index())
+                {
+                    <div class="place">
+                        <span class="label">@name</span>
+                        <div class="layers">
+                            @foreach (var (index, each) in cases.Index())
+                            {
+                                <div class="layer place-text @(index == pickedCase ? null : "off")" aria-hidden="@(index == pickedCase ? null : "true")">
+                                    <GuideProse Parts="[new GuideText(each.Texts[place])]" />
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            break;
+
+        case OfflineDataVisuals.Background:
+            <ol class="flow">
+                @foreach (var (index, step) in OfflineDataFacts.BackgroundSteps.Index())
+                {
+                    <li class="flow-step"><span class="flow-number">@(index + 1)</span><span>@step</span></li>
+                }
+            </ol>
+            <div class="platforms">
+                @foreach (var platform in OfflineDataFacts.Platforms)
+                {
+                    <div class="platform @(platform.Scheduler is null ? null : "on")">
+                        <BitIcon IconName="@platform.IconName" />
+                        <strong>@platform.Name</strong>
+                        <span class="platform-closed">@platform.Closed</span>
+                        @if (platform.Scheduler is not null)
+                        {
+                            <code>@platform.Scheduler</code>
+                        }
+                    </div>
+                }
+            </div>
+            break;
+    }
+</div>

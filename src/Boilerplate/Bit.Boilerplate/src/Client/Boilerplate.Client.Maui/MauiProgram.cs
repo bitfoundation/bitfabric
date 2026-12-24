@@ -140,6 +140,13 @@ public static partial class MauiProgram
         */
         //#endif
         //#endif
+        //#if (offlineDb == true)
+        //-:cnd:noEmit
+#if Android || iOS || Mac
+        mauiApp.Services.GetRequiredService<OfflineBackgroundSync>().Start();
+#endif
+        //+:cnd:noEmit
+        //#endif
         //-:cnd:noEmit
 
         mauiApp.Services.GetRequiredService<PubSubService>()

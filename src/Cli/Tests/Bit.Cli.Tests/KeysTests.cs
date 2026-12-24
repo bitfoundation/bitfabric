@@ -148,6 +148,26 @@ public class KeysTests
     }
 
     [TestMethod]
+    [DataRow("<ApplicationId>$(ShopAppId)</ApplicationId>")]
+    [DataRow("<ApplicationId Condition=\"'$(ShopAppId)' != ''\">$(ShopAppId)</ApplicationId>")]
+    [DataRow("<ApplicationId>$(ShopAppId)</ApplicationId></PropertyGroup><PropertyGroup Condition=\"$([MSBuild]::IsOSPlatform('windows'))\"><ApplicationId>com.contoso.windows</ApplicationId>")]
+    public async Task KeysAndroid_Should_AskMSBuildForAnAppIdThatIsAnExpression(string applicationId)
+    {
+        using var host = new TestHost();
+        Project(host, "Contoso");
+        var maui = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "src", "Client", "Contoso.Client.Maui")).FullName;
+        File.WriteAllText(Path.Combine(maui, "Contoso.Client.Maui.csproj"), $"<Project><PropertyGroup>{applicationId}</PropertyGroup></Project>");
+        host.Runner.On("dotnet", "msbuild src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj -getProperty:ApplicationId -p:Configuration=Release", 0, "com.contoso.shop\n");
+        var wellKnown = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "src", "Client", "Contoso.Client.Web", "wwwroot", ".well-known")).FullName;
+        File.WriteAllText(Path.Combine(wellKnown, "assetlinks.json"), "[]");
+
+        Assert.AreEqual(0, await host.RunAsync("keys", "android"), host.Output);
+
+        var links = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(wellKnown, "assetlinks.json")))!.AsArray();
+        Assert.AreEqual("com.contoso.shop", (string?)links.Single()!["target"]!["package_name"], host.Output);
+    }
+
+    [TestMethod]
     public async Task KeysApple_Should_KeepTheP12OutOfTheRepository()
     {
         using var apple = new FakeAppStoreConnect();

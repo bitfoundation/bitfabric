@@ -79,7 +79,10 @@ public partial class AppClientCoordinator : AppComponentBase
                 var userAgentData = await userAgent.Extract();
                 TelemetryContext.Platform = string.Join(' ', [userAgentData.Manufacturer, userAgentData.OsName, userAgentData.Name, "browser"]);
                 await cultureService.PersistCurrentCulture();
-                _ = KeepSlowDevicesOnBlazorServer();
+                if (AppPlatform.IsWasmStandalone is false)
+                {
+                    _ = KeepSlowDevicesOnBlazorServer();
+                }
             }
             if (AppPlatform.IsBlazorHybridOrBrowser)
             {

@@ -1751,4 +1751,16 @@
   <data name="AboutBitFabricPageTitle" xml:space="preserve">
     <value>bit Fabric के बारे में: नाम का मतलब क्या है, और इसे कौन बनाता है</value>
   </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>अक्षम किया</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>सक्षम किया</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>ने आपकी पहुँच अक्षम की</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>ने आपकी पहुँच सक्षम की</value>
+  </data>
 </root>

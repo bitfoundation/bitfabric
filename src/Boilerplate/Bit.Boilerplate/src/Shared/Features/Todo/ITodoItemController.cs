@@ -1,10 +1,4 @@
-//+:cnd:noEmit
 namespace Boilerplate.Shared.Features.Todo;
-
-//#if (offlineDb == true)
-// The following controller is not required when using the offline database.
-// The controller that works with the offline database is implemented in TodoItemTableController.cs
-//#endif
 
 [Route("api/v1/[controller]/[action]/"), AuthorizedApi]
 public interface ITodoItemController : IAppController

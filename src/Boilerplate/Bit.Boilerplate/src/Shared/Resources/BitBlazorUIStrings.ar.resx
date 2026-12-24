@@ -652,4 +652,30 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>السلسلة {0} من {1}</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="ImageViewerRoleDescription" xml:space="preserve">
+    <value>عارض صور</value>
+  </data>
+  <data name="ImageViewerInstructions" xml:space="preserve">
+    <value>زر الزائد والناقص للتكبير والتصغير، وأسهم لوحة المفاتيح لتحريك الصورة المكبرة، و0 لملاءمتها من جديد.</value>
+  </data>
+  <data name="ImageViewerToolbarAriaLabel" xml:space="preserve">
+    <value>التكبير</value>
+  </data>
+  <data name="ImageViewerZoomIn" xml:space="preserve">
+    <value>تكبير</value>
+  </data>
+  <data name="ImageViewerZoomOut" xml:space="preserve">
+    <value>تصغير</value>
+  </data>
+  <data name="ImageViewerReset" xml:space="preserve">
+    <value>ملاءمة العرض</value>
+  </data>
+  <data name="ImageViewerEnterFullScreen" xml:space="preserve">
+    <value>ملء الشاشة</value>
+  </data>
+  <data name="ImageViewerExitFullScreen" xml:space="preserve">
+    <value>إنهاء ملء الشاشة</value>
+  </data>
+  <!--#endif-->
 </root>

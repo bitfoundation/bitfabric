@@ -250,4 +250,16 @@
   <data name="TenantAccentColorReset" xml:space="preserve">
     <value>Brug standardfarven</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>Deaktiveret i denne tenant</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Er du sikker på, at du vil deaktivere {0} i denne tenant? Brugeren logges ud af den nu og kan ikke åbne den, før vedkommende aktiveres igen. Brugerens andre tenants påvirkes ikke.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>Din adgang er deaktiveret</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>Din adgang til {0} er deaktiveret. Bed en af administratorerne der om at aktivere den igen.</value>
+  </data>
 </root>

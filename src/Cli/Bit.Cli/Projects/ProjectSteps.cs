@@ -461,7 +461,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return StepResult.Skipped("Skipped the initial migration", "the project already has migrations");
 
         var efTool = new ProjectMigrations(cli, project);
-        var before = efTool.MigrationFiles(offline: false);
+        var before = efTool.MigrationFiles();
         string[] arguments = ["migrations", "add", "Initial", "--output-dir", ProjectMigrations.MigrationsFolder];
         var result = await efTool.RunAsync(project.ServerApiDirectory, arguments, progress, cancellationToken);
 
@@ -469,7 +469,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return StepResult.FromProcess(result, "", "Couldn't add the initial migration", efTool.FollowUp(project.ServerApiDirectory, arguments)) with { Attempt = efTool.Attempt(project.ServerApiDirectory, arguments) };
 
         migrationAdded = true;
-        var formatted = await efTool.FormatAsync(offline: false, before, progress, cancellationToken);
+        var formatted = await efTool.FormatAsync(before, progress, cancellationToken);
         var committed = await CommitPathAsync(migrations, "Add the Initial EF Core migration", cancellationToken);
         var detail = $"{project.Database}{(committed is null ? "" : ", committed")}";
 

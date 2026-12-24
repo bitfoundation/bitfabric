@@ -200,7 +200,7 @@ the source's own totals.
 ### 3.5 Optional features
 
 Some of what the source can do comes with a template option this project was created without: a till that has to sell
-without a connection needs the offline database, real-time screens need SignalR, push messages need push notifications.
+without a connection needs the offline option, real-time screens need SignalR, push messages need push notifications.
 Each one the source needs is brought in with the **template-diff** skill (`.github/agents/template-diff.agent.md`),
 ahead of the features that build on it.
 <!--#endif-->

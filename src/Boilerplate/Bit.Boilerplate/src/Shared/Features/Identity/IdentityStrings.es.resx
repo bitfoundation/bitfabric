@@ -1244,4 +1244,31 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Si te invitaron, inicia sesión con el correo electrónico o el número de teléfono al que se envió la invitación.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Cuenta deshabilitada</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Deshabilitar</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Deshabilitado</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>Deshabilitar usuario</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>¿Seguro que quieres deshabilitar a {0}? Se cerrará su sesión en todas partes ahora y no podrá iniciar sesión hasta que se le vuelva a habilitar.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Habilitar</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>Solo un administrador global puede deshabilitar o habilitar a un administrador global</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>No puedes deshabilitar ni habilitar tu propio usuario</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Tu cuenta está deshabilitada. Contacta con soporte para que la vuelvan a habilitar.</value>
+  </data>
 </root>

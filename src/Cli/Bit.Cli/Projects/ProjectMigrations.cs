@@ -15,7 +15,7 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
 
     private MigrationTargets? targets;
 
-    public MigrationLookup Find(bool offline) => (targets ??= new(project, () => Tool)).Find(offline);
+    public MigrationLookup Find() => (targets ??= new(project, () => Tool)).Find();
 
     public bool HasDatabaseProvider(MigrationTarget target) => new[] { target.StartupDirectory, target.ProjectDirectory }
         .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -57,9 +57,9 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
     public string Attempt(string directory, IReadOnlyList<string> arguments)
         => $"bit was running EF Core's command-line tool, {Tool.Replace("@", " ", StringComparison.Ordinal)}, in {directory}: dotnet {string.Join(' ', new[] { "dnx", Tool, "--" }.Concat(arguments).Select(ProcessSpec.Quote))}";
 
-    public IReadOnlySet<string> MigrationFiles(bool offline)
+    public IReadOnlySet<string> MigrationFiles()
     {
-        if (Find(offline).Target is not { } target)
+        if (Find().Target is not { } target)
             return new HashSet<string>();
 
         var folder = Path.Combine(target.ProjectDirectory, target.MigrationsFolder);
@@ -74,11 +74,11 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
         }
     }
 
-    public async Task<StepResult> FormatAsync(bool offline, IReadOnlySet<string> before, Action<string> progress, CancellationToken cancellationToken)
+    public async Task<StepResult> FormatAsync(IReadOnlySet<string> before, Action<string> progress, CancellationToken cancellationToken)
     {
-        var target = Target(offline);
+        var target = Target();
         var directory = target.ProjectDirectory;
-        var added = MigrationFiles(offline).Where(f => before.Contains(f) is false).Select(f => Path.GetRelativePath(directory, f).Replace('\\', '/')).Order(StringComparer.Ordinal).ToList();
+        var added = MigrationFiles().Where(f => before.Contains(f) is false).Select(f => Path.GetRelativePath(directory, f).Replace('\\', '/')).Order(StringComparer.Ordinal).ToList();
 
         if (added.Count == 0)
             return StepResult.Skipped("Skipped dotnet format", "the migration added no files");
@@ -92,33 +92,26 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
             : StepResult.FromProcess(result, "", "Couldn't format the migration", followUp) with { Status = StepStatus.Warning };
     }
 
-    public Task<StepResult> AddAsync(string name, bool offline, Action<string> progress, CancellationToken cancellationToken)
+    public Task<StepResult> AddAsync(string name, Action<string> progress, CancellationToken cancellationToken)
     {
-        var target = Target(offline);
+        var target = Target();
         string[] arguments = ["migrations", "add", name, "--output-dir", target.MigrationsFolder, .. Arguments(target)];
-        return StepAsync(target.StartupDirectory, arguments, [], $"Added the {name} migration", $"Couldn't add the {name} migration", Where(offline), progress, cancellationToken);
+        return StepAsync(target.StartupDirectory, arguments, [], $"Added the {name} migration", $"Couldn't add the {name} migration", Where(), progress, cancellationToken);
     }
 
-    public async Task<StepResult> RemoveAsync(bool offline, Action<string> progress, CancellationToken cancellationToken)
+    public async Task<StepResult> RemoveAsync(Action<string> progress, CancellationToken cancellationToken)
     {
-        var target = Target(offline);
+        var target = Target();
         string[] arguments = ["migrations", "remove", .. Arguments(target)];
         var result = await RunAsync(target.StartupDirectory, [.. arguments, .. diagnostics], progress, cancellationToken);
-        var removed = RemovedMigrationRegex().Match(result.Output) is { Success: true } match ? match.Groups["name"].Value : Where(offline);
+        var removed = RemovedMigrationRegex().Match(result.Output) is { Success: true } match ? match.Groups["name"].Value : Where();
 
         return Step(result, target.StartupDirectory, arguments, arguments, "Removed the last migration", "Couldn't remove the last migration", removed);
     }
 
-    public Task<StepResult> OptimizeAsync(bool build, Action<string> progress, CancellationToken cancellationToken)
-    {
-        var target = Target(offline: true);
-        string[] arguments = ["dbcontext", "optimize", "--output-dir", target.CompiledModelFolder, "--namespace", target.Namespace, .. Arguments(target)];
-        return StepAsync(target.StartupDirectory, arguments, build ? [] : ["--no-build"], "Regenerated the compiled model", "Couldn't regenerate the compiled model", Where(offline: true), progress, cancellationToken);
-    }
-
     public Task<StepResult> BundleAsync(string runtime, Action<string> progress, CancellationToken cancellationToken)
     {
-        var target = Target(offline: false);
+        var target = Target();
         string[] arguments = ["migrations", "bundle", "--configuration", "Release", "--self-contained", "--target-runtime", runtime, "--output", BundleFile(runtime), "--force", .. Arguments(target)];
         return StepAsync(target.StartupDirectory, arguments, [], "Built the migrations bundle", "Couldn't build the migrations bundle", $"for {runtime}", progress, cancellationToken);
     }
@@ -126,12 +119,12 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
     /// <summary>Drops the server's database where its development settings point, for a project the AppHost doesn't run (bit db reset).</summary>
     public Task<StepResult> DropAsync(Action<string> progress, CancellationToken cancellationToken)
     {
-        var target = Target(offline: false);
+        var target = Target();
         string[] arguments = ["database", "drop", "--force", .. Arguments(target)];
-        return StepAsync(target.StartupDirectory, arguments, [], "Dropped the database", "Couldn't drop the database", Where(offline: false), progress, cancellationToken);
+        return StepAsync(target.StartupDirectory, arguments, [], "Dropped the database", "Couldn't drop the database", Where(), progress, cancellationToken);
     }
 
-    public string BundlePath(string runtime) => Path.GetRelativePath(project.Directory, Path.Combine(Target(offline: false).StartupDirectory, BundleFile(runtime)));
+    public string BundlePath(string runtime) => Path.GetRelativePath(project.Directory, Path.Combine(Target().StartupDirectory, BundleFile(runtime)));
 
     private static string BundleFile(string runtime) => runtime.StartsWith("win", StringComparison.OrdinalIgnoreCase) ? "efbundle.exe" : "efbundle";
 
@@ -141,13 +134,13 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
         .. target.StartsItself ? [] : new[] { "--project", Path.GetRelativePath(target.StartupDirectory, target.ProjectFile).Replace('\\', '/') }
     ];
 
-    private MigrationTarget Target(bool offline) => Find(offline).Target ?? throw new InvalidOperationException(Find(offline).Problem);
+    private MigrationTarget Target() => Find().Target ?? throw new InvalidOperationException(Find().Problem);
 
-    private string Where(bool offline)
+    private string Where()
     {
-        var name = Path.GetFileNameWithoutExtension(Target(offline).ProjectFile);
+        var name = Path.GetFileNameWithoutExtension(Target().ProjectFile);
         var shortName = name.StartsWith($"{project.Name}.", StringComparison.Ordinal) ? name[(project.Name.Length + 1)..] : name;
-        return offline ? $"offline database, {shortName}" : $"{project.Database ?? "the"} database, {shortName}";
+        return $"{project.Database ?? "the"} database, {shortName}";
     }
 
     private async Task<StepResult> StepAsync(string directory, string[] arguments, string[] runOnly, string succeeded, string failed, string detail, Action<string> progress, CancellationToken cancellationToken)
