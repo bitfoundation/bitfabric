@@ -23,8 +23,9 @@ public partial class EditableSettingAttribute(string name, AppSettingGroup group
     //#if (multitenant == true)
     /// <summary>
     /// Whether a tenant may have a value of its own. A <see cref="AppSettingScope.Global"/> setting is seen and changed by
-    /// global admins alone. Only a setting that ServerApiSettings itself declares may be <see cref="AppSettingScope.Tenant"/>,
-    /// since Server.Web and the clients read the whole app's values, and the code that reads it must read it per request.
+    /// global admins alone. Of a <see cref="AppSettingScope.Tenant"/> one, the server's code reads the value per request, and
+    /// the clients from TenantProfileDto, so only a setting of ServerApiSettings itself or of a class that profile carries may
+    /// have this scope: everywhere else Server.Web and the clients read the whole app's value.
     /// </summary>
     public AppSettingScope Scope { get; init; } = AppSettingScope.Global;
     //#endif

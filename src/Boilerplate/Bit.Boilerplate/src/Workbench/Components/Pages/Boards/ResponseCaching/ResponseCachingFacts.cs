@@ -569,6 +569,26 @@ public static class ResponseCachingFacts
         }
         """, [4, 10, 11, 14, 15]);
 
+    public static readonly GuideExcerpt PurgeTenant = new(ServiceFile, """
+        public async Task PurgeTenantResponses(Guid tenantId, string?[] names, string?[] domains)
+        {
+            if (tenantId == TenantConfiguration.FallbackTenantId)
+            {
+                // Its visitors come by any host that is no other tenant's (See TenantProvider).
+                await PurgeAllResponses();
+                return;
+            }
+
+            // The profile goes first, so a page rendered meanwhile can't show the old one.
+            await PurgeCacheTags([
+                AppResponseCachePolicy.CreateCacheTag("/api/v1/Tenant/GetProfile"),
+                AppResponseCachePolicy.CreateTenantCacheTag(tenantId),
+                .. names.OfType<string>().Select(AppResponseCachePolicy.CreateSubDomainCacheTag),
+                .. domains.OfType<string>().Select(AppResponseCachePolicy.CreateHostCacheTag)
+            ]);
+        }
+        """, [6, 13, 14, 15]);
+
     public static readonly GuideExcerpt TenantInUrl = new(AuthDelegatingHandlerFile, """
             if (isInternalRequest)
             {

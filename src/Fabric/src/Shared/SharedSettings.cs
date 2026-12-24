@@ -26,11 +26,12 @@ public partial class SharedSettings : IValidatableObject
 
 /// <summary>
 /// Turns a feature on or off for the whole app, or for whom, from the App settings page. The server refuses what a switch
-/// turns off, whatever a client still shows, and the clients hide it from the same values.
+/// turns off, whatever a client still shows, and the clients hide it from the same values. A team may narrow the ones whose
+/// scope is <see cref="AppSettingScope.Tenant"/> for itself (See <see cref="AppSettingsCatalog.OpensMore"/>).
 /// </summary>
 public partial class FeatureSwitches
 {
-    [EditableSetting(nameof(AppStrings.AppSettingAiChat), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingAiChatDescription))]
+    [EditableSetting(nameof(AppStrings.AppSettingAiChat), AppSettingGroup.Features, Scope = AppSettingScope.Tenant, Description = nameof(AppStrings.AppSettingAiChatDescription))]
     public FeatureAccess AiChat { get; set; }
 
     [EditableSetting(nameof(AppStrings.AppSettingAiChatImages), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingAiChatImagesDescription))]
@@ -42,7 +43,7 @@ public partial class FeatureSwitches
     [EditableSetting(nameof(AppStrings.AppSettingAiChatReadAloud), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingAiChatReadAloudDescription))]
     public FeatureAccess AiChatReadAloud { get; set; }
 
-    [EditableSetting(nameof(AppStrings.AppSettingVoiceCalls), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingVoiceCallsDescription))]
+    [EditableSetting(nameof(AppStrings.AppSettingVoiceCalls), AppSettingGroup.Features, Scope = AppSettingScope.Tenant, Description = nameof(AppStrings.AppSettingVoiceCallsDescription))]
     public FeatureAccess VoiceCalls { get; set; }
 
     /// <summary>Off, no sign-up, one-time code, magic link or external sign-in creates an account (See IdentityController.EnsureSignUpIsOpen).</summary>

@@ -65,6 +65,35 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
         return unresolved ? null : tag.ToLowerInvariant().Replace(",", "%2c");
     }
 
+    //#if (multitenant == true)
+    /// <summary>The tag of what a tenant's signed-in users get, whichever host they open it on.</summary>
+    public static string CreateTenantCacheTag(Guid tenantId) => $"tenant-{tenantId}";
+
+    /// <summary>The tag of what a host's visitors get, which purges the pages of the tenant whose own domain it is.</summary>
+    public static string CreateHostCacheTag(string host) => $"host-{host.ToLowerInvariant().Replace(",", "%2c")}";
+
+    /// <summary>The tag of what the visitors of every host under this sub domain get, which purges the pages of the tenant it names.</summary>
+    public static string CreateSubDomainCacheTag(string subDomain) => $"sub-domain-{subDomain.ToLowerInvariant().Replace(",", "%2c")}";
+
+    /// <summary>
+    /// What the response's tenant is found by, as TenantProvider finds it: the user's claim, else the web app's host, which
+    /// a call to the api names in its origin (See HttpRequestExtensions.GetWebAppUrl). Server.Web can't look a tenant up, so
+    /// a host is tagged both ways it may name one.
+    /// </summary>
+    private static IEnumerable<string> CreateTenantCacheTags(Guid? currentTenantId, HttpRequest request)
+    {
+        if (currentTenantId is not null)
+            return [CreateTenantCacheTag(currentTenantId.Value)];
+
+        var origin = request.Query["origin"].Union(request.Headers["X-Origin"]).FirstOrDefault(o => string.IsNullOrWhiteSpace(o) is false);
+        var host = Uri.TryCreate(origin, UriKind.Absolute, out var webAppUrl) ? webAppUrl.Host : request.Host.Host;
+
+        return host.Split('.') is { Length: > 2 } hostSegments
+            ? [CreateHostCacheTag(host), CreateSubDomainCacheTag(hostSegments[0])]
+            : [CreateHostCacheTag(host)];
+    }
+
+    //#endif
     [GeneratedRegex(@"\{(?<name>[^{}]+)\}")]
     private static partial Regex CacheTagPlaceholder();
 
@@ -124,6 +153,14 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
         // One tag for all of them means one purge clears every variant of the page, which is the point.
         var cacheTag = (responseCacheAtt.CacheTagTemplate is not null ? CreateCacheTagFromTemplate(context.HttpContext, responseCacheAtt.CacheTagTemplate) : null)
                        ?? CreateCacheTag(new Uri(context.HttpContext.Request.GetUri().GetUrlWithoutCulture()).AbsolutePath);
+
+        List<string> cacheTags = [cacheTag, AllResponsesCacheTag];
+        //#if (multitenant == true)
+        if (responseCacheAtt.TenantAgnostic is false)
+        {
+            cacheTags.AddRange(CreateTenantCacheTags(currentTenantId, context.HttpContext.Request));
+        }
+        //#endif
 
         var sharedMaxAge = responseCacheAtt.SharedMaxAge == -1 ? responseCacheAtt.MaxAge : responseCacheAtt.SharedMaxAge;
 
@@ -255,7 +292,7 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
                 // What ResponseCacheService.PurgeCache purges the edge entry by. Unlike a purge by URL, a purge by tag
                 // reaches every query string variant the URL was cached under and every hostname of the zone in a
                 // single API call, which also keeps the purge within the rate limit of Cloudflare's free plan.
-                context.HttpContext.Response.Headers[CacheTagHeaderName] = $"{cacheTag},{AllResponsesCacheTag}";
+                context.HttpContext.Response.Headers[CacheTagHeaderName] = string.Join(',', cacheTags);
             }
 
             context.HttpContext.Response.OnStarting(static state =>
@@ -288,8 +325,7 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
         // ASP.NET Core Output Cache
         if (outputCacheTtl > 0)
         {
-            context.Tags.Add(cacheTag);
-            context.Tags.Add(AllResponsesCacheTag);
+            context.Tags.UnionWith(cacheTags);
             context.AllowCacheLookup = true;
             context.AllowCacheStorage = true;
             context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(outputCacheTtl);

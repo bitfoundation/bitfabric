@@ -164,10 +164,13 @@
     <value>Dieser Mandant</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>Diese gelten für jeden Mandanten. Hat ein Mandant für eine Einstellung einen eigenen Wert, gilt dieser.</value>
+    <value>Diese gelten für jeden Mandanten. Hat ein Mandant für eine Einstellung einen eigenen Wert, gilt dieser. Bei einer Funktion zählt er nur, wenn er enger ist.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>Diese gelten nur für diesen Mandanten, anstelle der Werte der ganzen App.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>Der Wert der ganzen App ist {0}. Dieser Mandant kann ihn nur einschränken.</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>Wert der ganzen App verwenden</value>

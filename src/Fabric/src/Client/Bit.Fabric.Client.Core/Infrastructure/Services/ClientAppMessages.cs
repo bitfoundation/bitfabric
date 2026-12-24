@@ -64,6 +64,12 @@ public partial class ClientAppMessages
     public const string SOFT_RESTART = nameof(SOFT_RESTART);
 
     /// <summary>
+    /// A publisher that publishes this message notifies that a setting of the current team changed, so what the app reads of
+    /// it follows without a restart (See MainLayout).
+    /// </summary>
+    public const string TENANT_UPDATED = nameof(TENANT_UPDATED);
+
+    /// <summary>
     /// A publisher that publishes this message notifies that the online status of the app has changed.
     /// <inheritdoc cref="Parameters.IsOnline"/>
     /// </summary>

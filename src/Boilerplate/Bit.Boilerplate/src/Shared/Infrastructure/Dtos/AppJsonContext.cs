@@ -109,6 +109,7 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(TenantDto))]
 [JsonSerializable(typeof(List<TenantDto>))]
 [JsonSerializable(typeof(PagedResponse<TenantDto>))]
+[JsonSerializable(typeof(TenantProfileDto))]
 [JsonSerializable(typeof(InviteUserToTenantRequestDto))]
 //#endif
 //#if (signalR == true)

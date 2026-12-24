@@ -232,4 +232,22 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Du är redan administratör för {0} tenants, vilket är så många du kan ha.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>Din tenants besökare och användare ser dess logotyp och färg i stället för appens. Den som själv har valt en accentfärg behåller den.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>Logotyp</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>Ladda upp logotyp</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>Accentfärg</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>Välj en färg, till exempel #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>Använd standardfärgen</value>
+  </data>
 </root>

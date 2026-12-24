@@ -21,6 +21,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
+    [AutoInject] private ResponseCacheService responseCacheService = default!;
 
     [HttpGet, EnableQuery]
     public IQueryable<TenantDto> Get()
@@ -43,6 +44,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
         var wasActive = entityToUpdate.IsActive;
+        var (previousName, previousDomain) = (entityToUpdate.Name, entityToUpdate.Domain);
 
         dto.Patch(entityToUpdate);
 
@@ -56,6 +58,8 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         await DbContext.SaveChangesAsync(cancellationToken);
 
         await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
+
+        await responseCacheService.PurgeTenantResponses(entityToUpdate.Id, [previousName, entityToUpdate.Name], [previousDomain, entityToUpdate.Domain]);
 
         if (wasActive && entityToUpdate.IsActive is false)
         {
@@ -103,6 +107,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     {
         // The custom domain is matched against the request host (case-insensitive), so it's stored as a lowercase host; a blank one becomes null.
         tenant.Domain = string.IsNullOrWhiteSpace(tenant.Domain) ? null : tenant.Domain.Trim().ToLowerInvariant();
+        tenant.AccentColor = string.IsNullOrWhiteSpace(tenant.AccentColor) ? null : tenant.AccentColor.Trim().ToLowerInvariant();
 
         var entry = DbContext.Entry(tenant);
 

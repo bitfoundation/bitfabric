@@ -12,6 +12,7 @@ public partial class TenantDomains
     [AutoInject] private AppDbContext dbContext = default!;
     [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private DomainVerification domainVerification = default!;
+    [AutoInject] private ResponseCacheService responseCacheService = default!;
     [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
 
     /// <summary>
@@ -54,5 +55,7 @@ public partial class TenantDomains
         await dbContext.SaveChangesAsync(cancellationToken);
 
         await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
+
+        await responseCacheService.PurgeTenantResponses(tenant);
     }
 }

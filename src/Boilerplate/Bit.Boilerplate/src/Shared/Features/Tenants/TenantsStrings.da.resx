@@ -232,4 +232,22 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Du er allerede administrator for {0} tenants, hvilket er det højeste antal, du kan have.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>Din tenants besøgende og brugere ser dens logo og farve i stedet for appens. Den, der selv har valgt en accentfarve, beholder den.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>Upload logo</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>Accentfarve</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>Vælg en farve, f.eks. #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>Brug standardfarven</value>
+  </data>
 </root>

@@ -1,3 +1,5 @@
+using Boilerplate.Shared.Features.Attachments;
+
 namespace Boilerplate.Shared.Features.Tenants.Dtos;
 
 [DtoResourceType(typeof(AppStrings))]
@@ -21,6 +23,8 @@ public partial class TenantDto
     /// Case-insensitive on input; it's stored lowercased by the server.
     /// </summary>
     public const string DOMAIN_REGEX_PATTERN = "^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,}$";
+
+    public const string ACCENT_COLOR_REGEX_PATTERN = "^#[0-9a-fA-F]{6}$";
 
     public Guid Id { get; set; }
 
@@ -49,6 +53,15 @@ public partial class TenantDto
     /// </summary>
     public DateTimeOffset? DomainVerifiedOn { get; set; }
 
+    /// <summary>The tenant's logo (See <see cref="GetLogoUrl(Uri)"/>). Read only: set through <c>UploadTenantLogo</c>.</summary>
+    public Guid? LogoId { get; set; }
+
+    /// <summary>The app's primary color for the tenant's visitors and users who haven't picked an accent color of their own.</summary>
+    [Display(Name = nameof(AppStrings.TenantAccentColor))]
+    [MaxLength(7, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
+    [RegularExpression(ACCENT_COLOR_REGEX_PATTERN, ErrorMessage = nameof(AppStrings.TenantAccentColorError))]
+    public string? AccentColor { get; set; }
+
     [Display(Name = nameof(AppStrings.Active))]
     public bool IsActive { get; set; } = true;
 
@@ -62,6 +75,13 @@ public partial class TenantDto
     public TenantMembershipStatus CurrentUserMembershipStatus { get; set; }
 
     public long Version { get; set; }
+
+    public string? GetLogoUrl(Uri absoluteServerAddress) => LogoUrlOf(LogoId, absoluteServerAddress);
+
+    public static string? LogoUrlOf(Guid? logoId, Uri absoluteServerAddress)
+    {
+        return logoId is null ? null : new Uri(absoluteServerAddress, $"api/v1/Attachment/GetAttachment/{logoId}/{AttachmentKind.TenantLogo}").ToString();
+    }
 
     /// <summary>
     /// Where the TXT record that proves the domain is the tenant's goes: under the domain, with a leading underscore so it

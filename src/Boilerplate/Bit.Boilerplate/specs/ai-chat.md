@@ -17,6 +17,9 @@ An assistant on every page of the app, behind a floating button, that answers qu
 - **It hands over to a person.** When it can't resolve an issue, it shows a contact form drafted with its summary of the conversation. A signed-in user is reached at their account; a signed-out one leaves an email or a phone number.
   - Acceptance: a form nobody sent comes back after a reload still to be sent, and once sent it stays sent.
 - **Its switches** on the App settings page (`app-settings.md`) turn the chat off, or keep it to signed-in users, and turn voice calls off, the moment its cost needs it. The server refuses what a switch turns off, and the panel and its button aren't shown.
+<!--#if (multitenant == true)-->
+  - A tenant's admin does the same for their own tenant, never opening what the whole app closed.
+<!--#endif-->
 - **Anyone may chat; pictures and voice need an account.** Attaching an image, dictating, reading aloud or calling while signed out opens the sign-in modal, with a message saying why, and the conversation stays where it was.
 - **Pictures.** Up to 3 images a message, 10 MB each, uploaded as they are picked and stored at most 512 pixels a side, without their EXIF data. The model sees the newest 3 pictures of the conversation, while the panel shows them all. An hourly job deletes images older than `AiChatImagesRetention` (3 hours); a deleted one is left out of later questions rather than failing them.
 - **Dictation and read aloud.** A recording of up to 2 MB becomes text in the message box, unsent. Read aloud speaks an answer's words without markup, links, code or emoji, a long answer whole and in order, and only answers the assistant wrote.

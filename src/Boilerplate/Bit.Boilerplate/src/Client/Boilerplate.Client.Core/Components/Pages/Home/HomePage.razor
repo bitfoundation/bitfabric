@@ -51,7 +51,7 @@
                         @Localizer[nameof(AppStrings.StoreShopNow)]
                     </BitButton>
                     @*#if (signalR == true)*@
-                    <FeatureView Access="FeatureSwitches.AiChat">
+                    <FeatureView Access="switches => switches.AiChat">
                         <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Robot" OnClick="WrapHandled(AskAiAssistant)">
                             @Localizer[nameof(AppStrings.StoreAskAiAssistant)]
                         </BitButton>

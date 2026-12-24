@@ -14,7 +14,6 @@ public partial class MainLayout : IAsyncDisposable
 
     [AutoInject] private Dom dom = default!;
     [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
-    private FeatureSwitches FeatureSwitches => clientCoreSettings.FeatureSwitches;
     [AutoInject] private Document document = default!;
     [AutoInject] private Keyboard keyboard = default!;
     [AutoInject] private BevToolsLoader bevToolsLoader = default!;
@@ -35,12 +34,19 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     [PersistentState] public bool? IsOnline { get; set; }
 
+    /// <summary>
+    /// The profile the page was prerendered with, so what a team may turn off doesn't disappear for a moment as the app takes
+    /// the page over. Text, as a trimmed app reads no class from its state by reflection.
+    /// </summary>
+    [PersistentState] public string? PrerenderedTenantProfile { get; set; }
+
     private BitDir? currentDir;
     private bool? isIdentityPage;
     /// <summary>A customer's public status page, which has nothing of bit Fabric's own around it.</summary>
     private bool isStatusPage;
     private UserDto? currentUser;
     private TenantDto? currentTenant;
+    private TenantProfileDto? tenantProfile;
     private AppThemeType? currentTheme;
     private RouteData? currentRouteData;
     private List<Action> unsubscribers = [];
@@ -72,7 +78,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentTenant, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
+        object state = (Body, currentTenant, tenantProfile, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
 
         if (Equals(state, renderedState))
             return false;
@@ -85,6 +91,11 @@ public partial class MainLayout : IAsyncDisposable
     protected override async Task OnInitializedAsync()
     {
         partsDeferred = RendererInfo.IsInteractive;
+
+        if (PrerenderedTenantProfile is not null)
+        {
+            tenantProfile = JsonSerializer.Deserialize(PrerenderedTenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
+        }
 
         await base.OnInitializedAsync();
 
@@ -155,6 +166,12 @@ public partial class MainLayout : IAsyncDisposable
 
                 await InvokeAsync(StateHasChanged);
             }));
+
+            unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.TENANT_UPDATED, _ => InvokeAsync(async () =>
+            {
+                tenantProfile = await tenantController.GetProfile(getCurrentUserCts.Token);
+                StateHasChanged();
+            })));
 
             await Task.WhenAll(SetCurrentUser(AuthenticationStateTask), SetCurrentThemeAndRootCssClasses());
         }
@@ -295,6 +312,7 @@ public partial class MainLayout : IAsyncDisposable
         {
             currentUser = null;
             currentTenant = null;
+            tenantProfile = null;
         }
         else
         {
@@ -302,6 +320,7 @@ public partial class MainLayout : IAsyncDisposable
             [
                 LoadCurrentUser(authUser, getCurrentUserCts.Token),
                 SetCurrentTenantIfNeeded(authUser.GetTenantId(), getCurrentUserCts.Token),
+                LoadTenantProfile(authUser.GetTenantId(), getCurrentUserCts.Token),
             ];
 
             await (currentUserLoads = Task.WhenAll(loads));
@@ -334,6 +353,35 @@ public partial class MainLayout : IAsyncDisposable
         if (currentTenant?.Id == tenantId) return;
 
         currentTenant = await tenantController.GetCurrentTenant(cancellationToken);
+    }
+
+    /// <summary>
+    /// Loads the settings of the user's team that the app reads. Without them the features a team may turn off stay hidden
+    /// from its members (See FeatureView), so a failure isn't shown.
+    /// </summary>
+    private async Task LoadTenantProfile(Guid? tenantId, CancellationToken cancellationToken)
+    {
+        if (tenantId is null)
+        {
+            tenantProfile = null;
+            return;
+        }
+
+        if (tenantProfile?.Id == tenantId) return;
+
+        try
+        {
+            tenantProfile = await tenantController.GetProfile(cancellationToken);
+
+            if (RendererInfo.IsInteractive is false)
+            {
+                PrerenderedTenantProfile = JsonSerializer.Serialize(tenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
+            }
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            exceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
     }
 
     private void SetCurrentDir()

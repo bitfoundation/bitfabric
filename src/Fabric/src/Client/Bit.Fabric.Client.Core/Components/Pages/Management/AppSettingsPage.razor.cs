@@ -135,7 +135,26 @@ public partial class AppSettingsPage
         return setting.DefaultValue;
     }
 
-    private string? Effective(EditableSettingDto setting) => Row(setting) is { } row ? row.Value : Fallback(setting);
+    private string? Effective(EditableSettingDto setting)
+    {
+        if (Row(setting) is not { } row)
+            return Fallback(setting);
+
+        return IsTenantView && OpensMore(setting, row.Value) ? setting.WholeAppValue : row.Value;
+    }
+
+    /// <summary>
+    /// Whether a team's value would open a feature to more people than the whole app's, which the server doesn't apply (See
+    /// AppSettingsCatalog.OpensMore), so the page doesn't offer it. The choices go from the narrowest to the widest.
+    /// </summary>
+    private static bool OpensMore(EditableSettingDto setting, string? value)
+    {
+        return setting.Group is AppSettingGroup.Features && Width(value) > Width(setting.WholeAppValue);
+
+        int Width(string? value) => setting.Kind is AppSettingKind.Boolean
+            ? (bool.TryParse(value, out var isOn) && isOn ? 1 : 0)
+            : Array.FindIndex(setting.Choices ?? [], choice => string.Equals(choice, value, StringComparison.OrdinalIgnoreCase));
+    }
 
     private bool IsChanged(EditableSettingDto setting) => Entered(setting) != Normalize(setting, Effective(setting));
 
@@ -194,6 +213,7 @@ public partial class AppSettingsPage
             setting.WholeAppValue = saved.Value;
         }
 
+        PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
 
         SnackBarService.Success(Localizer[nameof(AppStrings.AppSettingsSaved)]);
     }
@@ -213,6 +233,7 @@ public partial class AppSettingsPage
             setting.WholeAppValue = setting.DefaultValue;
         }
 
+        PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
         inputs[setting.Key] = SettingInput.From(setting, Fallback(setting));
 
         SnackBarService.Success(Localizer[nameof(AppStrings.AppSettingsSaved)]);
@@ -252,7 +273,9 @@ public partial class AppSettingsPage
 
     private List<BitDropdownItem<string>> ChoiceItems(EditableSettingDto setting)
     {
-        return [.. (setting.Choices ?? []).Select(choice => new BitDropdownItem<string> { Value = choice, Text = ChoiceName(setting, choice) })];
+        return [.. (setting.Choices ?? [])
+            .Where(choice => IsTenantView is false || OpensMore(setting, choice) is false)
+            .Select(choice => new BitDropdownItem<string> { Value = choice, Text = ChoiceName(setting, choice) })];
     }
 
     private List<BitDropdownItem<string>> UnitItems() =>

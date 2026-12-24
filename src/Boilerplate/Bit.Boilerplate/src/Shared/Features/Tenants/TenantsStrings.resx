@@ -232,4 +232,22 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>You're already the admin of {0} tenants, which is as many as you can have.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>Your tenant's visitors and users see its logo and its color in place of the app's. Whoever has picked an accent color of their own keeps it.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>Upload logo</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>Accent color</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>Pick a color, such as #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>Use the default color</value>
+  </data>
 </root>

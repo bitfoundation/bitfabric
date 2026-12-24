@@ -24,6 +24,26 @@ public static class MaterialDesignSystem
     // The supporting text under a field, inset 16dp like its input.
     private const string Support = "m3-field-support";
 
+    //#if (multitenant == true)
+    /// <summary>The primary roles of _material-colors.scss, which holds a full scheme only for the accents the app's menu offers.</summary>
+    public static Dictionary<string, string> CreateAccentVariables(BitTheme theme, string accentColor, bool isDark)
+    {
+        var primary = theme.Color.Primary.Main!;
+        var (container, onContainer) = isDark ? ("40%,#000000", "30%,#FFFFFF") : ("20%,#FFFFFF", "45%,#000000");
+
+        return new()
+        {
+            ["--md-sys-color-primary"] = primary,
+            ["--md-sys-color-on-primary"] = theme.Color.Primary.Text!,
+            ["--md-sys-color-primary-container"] = $"color-mix(in srgb,{primary} {container})",
+            ["--md-sys-color-on-primary-container"] = $"color-mix(in srgb,{primary} {onContainer})",
+            ["--md-sys-color-inverse-primary"] = $"color-mix(in srgb,{primary} {(isDark ? "70%,#000000" : "50%,#FFFFFF")})",
+            ["--md-sys-color-secondary-container"] = $"color-mix(in srgb,{primary} {container})",
+            ["--md-sys-color-on-secondary-container"] = $"color-mix(in srgb,{primary} {onContainer})"
+        };
+    }
+
+    //#endif
     public static IEnumerable<IBitComponentParams> CreateParameters()
     {
         BitNavClassStyles navClasses = new() { Item = "m3-nav-item", SelectedItemContainer = "m3-nav-selected bit-icon-filled" };

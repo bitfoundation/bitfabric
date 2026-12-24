@@ -125,6 +125,7 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(RenameProjectRequestDto))]
 
 [JsonSerializable(typeof(TenantDto))]
+[JsonSerializable(typeof(TenantProfileDto))]
 [JsonSerializable(typeof(List<TenantDto>))]
 [JsonSerializable(typeof(PagedResponse<TenantDto>))]
 [JsonSerializable(typeof(InviteUserToTenantRequestDto))]

@@ -2,7 +2,7 @@
 @* - src/Workbench/Components/Preview/PreviewSurface.razor (the app's shell is ChromeShell's, see AppShell.razor) *@
 @inherits LayoutComponentBase
 
-<CascadingValue Value="currentTenant">
+<CascadingValue Value="currentTenant"><CascadingValue Value="tenantProfile">
     <CascadingValue Value="currentDir">
         <CascadingValue Value="currentUser">
             <CascadingValue Value="currentTheme">
@@ -39,7 +39,7 @@
                         {
                             <AppConsentBanner />
 
-                            <FeatureView Access="FeatureSwitches.AiChat">
+                            <FeatureView Access="switches => switches.AiChat">
                                 <AppAiChatPanel />
                             </FeatureView>
                         }
@@ -49,4 +49,4 @@
             </CascadingValue>
         </CascadingValue>
     </CascadingValue>
-</CascadingValue>
+</CascadingValue></CascadingValue>

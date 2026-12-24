@@ -1,4 +1,5 @@
 using System.Reflection;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
 
@@ -10,6 +11,8 @@ namespace Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
 /// </summary>
 public partial class AppFeaturesPanel
 {
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+
     private Item[] switches = [];
     private Group[] groups = [];
 
@@ -18,13 +21,14 @@ public partial class AppFeaturesPanel
         await base.OnParamsSetAsync();
 
         var user = (await AuthenticationStateTask).User;
+        var current = TenantProfile?.FeatureSwitches ?? FeatureSwitches;
 
         switches = [.. typeof(FeatureSwitches).GetProperties()
             .Select(property => (Property: property, Setting: property.GetCustomAttribute<EditableSettingAttribute>()))
             .Where(s => s.Setting is not null)
             .Select(s =>
             {
-                var (value, isOn) = s.Property.GetValue(FeatureSwitches) switch
+                var (value, isOn) = s.Property.GetValue(current) switch
                 {
                     FeatureAccess access => (access.ToString(), access.Allows(user)),
                     bool on => (on ? "On" : "Off", on),

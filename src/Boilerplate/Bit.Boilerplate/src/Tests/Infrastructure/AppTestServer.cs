@@ -505,8 +505,10 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
             BaseAddress = WebAppAddress
         };
 
-        // The origin the api builds its links for (e-mail confirmation and the rest), which the app's clients send as well.
-        httpClient.DefaultRequestHeaders.Add("X-Origin", WebAppAddress.ToString());
+        // The origin the api builds its links for (e-mail confirmation and the rest), which the app's clients send as well: the
+        // address of the page being rendered, as Server.Web's own HttpClient sends it.
+        var pageRequest = services.GetRequiredService<IHttpContextAccessor>().HttpContext?.Request;
+        httpClient.DefaultRequestHeaders.Add("X-Origin", (pageRequest?.Host.HasValue is true ? pageRequest.GetBaseUrl() : WebAppAddress).ToString());
 
         return httpClient;
     }

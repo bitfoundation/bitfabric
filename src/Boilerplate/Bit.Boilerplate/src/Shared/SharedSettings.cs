@@ -28,15 +28,26 @@ public partial class SharedSettings : IValidatableObject
 /// <summary>
 /// Turns a feature on or off for the whole app, or for whom, from the App settings page. The server refuses what a switch
 /// turns off, whatever a client still shows, and the clients hide it from the same values.
+//#if (multitenant == true)
+/// A tenant may narrow the ones whose scope is <see cref="AppSettingScope.Tenant"/> (See <see cref="AppSettingsCatalog.OpensMore"/>).
+//#endif
 /// </summary>
 public partial class FeatureSwitches
 {
     //#if (signalR == true)
-    [EditableSetting(nameof(AppStrings.AppSettingAiChat), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingAiChatDescription))]
+    [EditableSetting(nameof(AppStrings.AppSettingAiChat), AppSettingGroup.Features,
+        //#if (multitenant == true)
+        Scope = AppSettingScope.Tenant,
+        //#endif
+        Description = nameof(AppStrings.AppSettingAiChatDescription))]
     public FeatureAccess AiChat { get; set; }
 
     [AllowedValues(FeatureAccess.Off, FeatureAccess.SignedIn)]
-    [EditableSetting(nameof(AppStrings.AppSettingVoiceCalls), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingVoiceCallsDescription))]
+    [EditableSetting(nameof(AppStrings.AppSettingVoiceCalls), AppSettingGroup.Features,
+        //#if (multitenant == true)
+        Scope = AppSettingScope.Tenant,
+        //#endif
+        Description = nameof(AppStrings.AppSettingVoiceCallsDescription))]
     public FeatureAccess VoiceCalls { get; set; }
 
     //#endif

@@ -25,6 +25,12 @@ public enum AttachmentKind
     /// <summary>
     /// An image the user attached to a message in the AI chat panel.
     /// </summary>
-    AiChatImage = 4
+    AiChatImage = 4,
+    //#endif
+    //#if (multitenant == true)
+    /// <summary>
+    /// Shrunk to fit within 512*512px, preserving the aspect ratio.
+    /// </summary>
+    TenantLogo = 5
     //#endif
 }

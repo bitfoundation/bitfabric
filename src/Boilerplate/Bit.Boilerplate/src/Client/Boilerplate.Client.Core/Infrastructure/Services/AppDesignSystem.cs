@@ -55,6 +55,14 @@ public sealed record AppDesignSystem(string Key, string Name)
     /// </summary>
     public bool FloatingLabels { get; init; }
 
+    //#if (multitenant == true)
+    /// <summary>
+    /// The variables of its own that a tenant's accent color changes, given the theme bit BlazorUI derives from the color, the
+    /// color itself and whether the theme is dark (See TenantAccentStyle). None where bit's own variables are all it draws with.
+    /// </summary>
+    public Func<BitTheme, string, bool, Dictionary<string, string>> CreateAccentVariables { get; init; } = (_, _, _) => [];
+
+    //#endif
     /// <summary>Whether its buttons are pills, a shape Google's own sign-in button can take too.</summary>
     public bool PillButtons { get; init; }
 }

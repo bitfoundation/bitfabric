@@ -190,6 +190,10 @@ public static class ResponseCachingTourFacts
             new GuideText("`CacheTagTemplate` tags by something other than the path. An attachment is tagged `Attachment-{attachmentId}`, so every kind and every `?v=` of it goes with one purge:"),
             new GuideCode(ResponseCachingFacts.AttachmentGet),
             new GuideCode(ResponseCachingFacts.AttachmentPurge),
+            //#if (multitenant == true)
+            new GuideText("A tenant's logo, color and settings show on every page, so a change to one can't name the paths. Each copy also carries a tag of whose it is: the tenant of a signed-in caller, else the host the visitor came by, and its sub-domain. One purge then drops every page of that tenant and leaves the others' cached:"),
+            new GuideCode(ResponseCachingFacts.PurgeTenant),
+            //#endif
             new GuideText("Another CDN in front of the app honors `s-maxage` and `Vary` the same way, but nothing here purges it."),
             //#if (cloudflare == true)
             new GuideText("On the CDN it's Cloudflare's [purge by cache-tag](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/), on every plan including Free since 2025. Against a purge by url:"),

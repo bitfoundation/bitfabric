@@ -164,7 +164,10 @@
     <value>هذا الفريق</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>تنطبق هذه على كل الفرق. إذا كانت للفريق قيمة خاصة به لإعداد ما، فالأولوية لها.</value>
+    <value>تنطبق هذه على كل الفرق. إذا كانت للفريق قيمة خاصة به لإعداد ما، فالأولوية لها. أما في الميزات فلا تُحتسب إلا إذا كانت أضيق.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>قيمة التطبيق كله هي {0}. لا يمكن لهذا الفريق إلا تضييقها.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>تنطبق هذه على هذا الفريق فقط، بدلًا من قيم التطبيق كله.</value>

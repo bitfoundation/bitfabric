@@ -152,7 +152,44 @@ public partial class AppSettingsPage
         return setting.DefaultValue;
     }
 
-    private string? Effective(EditableSettingDto setting) => Row(setting) is { } row ? row.Value : Fallback(setting);
+    private string? Effective(EditableSettingDto setting)
+    {
+        if (Row(setting) is not { } row)
+            return Fallback(setting);
+
+        //#if (multitenant == true)
+        if (IsTenantView && OpensMore(setting, row.Value))
+            return setting.WholeAppValue;
+
+        //#endif
+        return row.Value;
+    }
+
+    private bool CanTurnOn(EditableSettingDto setting)
+    {
+        //#if (multitenant == true)
+        if (IsTenantView && OpensMore(setting, "true"))
+            return false;
+
+        //#endif
+        return true;
+    }
+
+    //#if (multitenant == true)
+    /// <summary>
+    /// Whether a tenant's value would open a feature to more people than the whole app's, which the server doesn't apply (See
+    /// AppSettingsCatalog.OpensMore), so the page doesn't offer it. The choices go from the narrowest to the widest.
+    /// </summary>
+    private static bool OpensMore(EditableSettingDto setting, string? value)
+    {
+        return setting.Group is AppSettingGroup.Features && Width(value) > Width(setting.WholeAppValue);
+
+        int Width(string? value) => setting.Kind is AppSettingKind.Boolean
+            ? (bool.TryParse(value, out var isOn) && isOn ? 1 : 0)
+            : Array.FindIndex(setting.Choices ?? [], choice => string.Equals(choice, value, StringComparison.OrdinalIgnoreCase));
+    }
+
+    //#endif
 
     private bool IsChanged(EditableSettingDto setting) => Entered(setting) != Normalize(setting, Effective(setting));
 
@@ -216,6 +253,7 @@ public partial class AppSettingsPage
             setting.WholeAppValue = saved.Value;
         }
 
+        PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
         //#endif
 
         SnackBarService.Success(Localizer[nameof(AppStrings.AppSettingsSaved)]);
@@ -237,6 +275,7 @@ public partial class AppSettingsPage
             setting.WholeAppValue = setting.DefaultValue;
         }
 
+        PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
         //#endif
         inputs[setting.Key] = SettingInput.From(setting, Fallback(setting));
 
@@ -279,7 +318,11 @@ public partial class AppSettingsPage
 
     private List<BitDropdownItem<string>> ChoiceItems(EditableSettingDto setting)
     {
-        return [.. (setting.Choices ?? []).Select(choice => new BitDropdownItem<string> { Value = choice, Text = ChoiceName(setting, choice) })];
+        return [.. (setting.Choices ?? [])
+            //#if (multitenant == true)
+            .Where(choice => IsTenantView is false || OpensMore(setting, choice) is false)
+            //#endif
+            .Select(choice => new BitDropdownItem<string> { Value = choice, Text = ChoiceName(setting, choice) })];
     }
 
     private List<BitDropdownItem<string>> UnitItems() =>

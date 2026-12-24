@@ -164,10 +164,13 @@
     <value>Ce locataire</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>Ils s'appliquent à tous les locataires. Si un locataire a sa propre valeur pour un paramètre, elle l'emporte.</value>
+    <value>Ils s'appliquent à tous les locataires. Si un locataire a sa propre valeur pour un paramètre, elle l'emporte. Pour une fonctionnalité, elle ne compte que si elle est plus restrictive.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>Ils s'appliquent à ce locataire seulement, à la place des valeurs de toute l'app.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>La valeur de toute l'app est {0}. Ce locataire peut seulement la restreindre.</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>Utiliser la valeur de toute l'app</value>

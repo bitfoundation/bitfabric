@@ -164,7 +164,10 @@
     <value>Dette team</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>De gælder for alle teams. Har et team sin egen værdi for en indstilling, går den forud.</value>
+    <value>De gælder for alle teams. Har et team sin egen værdi for en indstilling, går den forud. For en funktion gælder den kun, når den er snævrere.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>Hele appens værdi er {0}. Dette team kan kun indsnævre den.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>De gælder kun for dette team, i stedet for hele appens værdier.</value>

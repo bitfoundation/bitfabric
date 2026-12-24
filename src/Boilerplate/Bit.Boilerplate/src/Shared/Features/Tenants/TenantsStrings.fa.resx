@@ -232,4 +232,22 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>شما همین حالا مدیر {0} مستأجر هستید، که بیشترین تعداد مجاز برای شماست.</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>بازدیدکننده‌ها و کاربران مستأجر شما، به‌جای لوگو و رنگ اپ، لوگو و رنگ آن را می‌بینند. هر کس خودش رنگ تأکیدی انتخاب کرده باشد، همان رنگ برایش می‌ماند.</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>لوگو</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>بارگذاری لوگو</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>رنگ تأکید</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>یک رنگ انتخاب کنید، مثل #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>استفاده از رنگ پیش‌فرض</value>
+  </data>
 </root>

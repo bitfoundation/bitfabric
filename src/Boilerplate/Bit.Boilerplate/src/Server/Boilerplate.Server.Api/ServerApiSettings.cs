@@ -86,6 +86,11 @@ public partial class ServerApiSettings : ServerSharedSettings
     public string ProductImagesDir { get; set; } = default!;
     //#endif
 
+    //#if (multitenant == true)
+    [Required]
+    public string TenantLogosDir { get; set; } = default!;
+    //#endif
+
     public HangfireOptions? Hangfire { get; set; }
 
     public AspireDashboardOptions? AspireDashboard { get; set; }
