@@ -1,4 +1,5 @@
 using Bit.BlazorUI;
+using Boilerplate.Shared.Features.Attachments;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 
@@ -10,6 +11,7 @@ public partial class ManageMyTenantsPage
     private bool loadFailed;
     private bool isSaving;
     private bool isInviting;
+    private bool isUploadingLogo;
     private bool isGlobalAdmin;
     private Guid? leavingTenantId;
     private TenantDto? tenantToLeave;
@@ -26,6 +28,7 @@ public partial class ManageMyTenantsPage
 
     [AutoInject] IUserController userController = default!;
     [AutoInject] ITenantController tenantController = default!;
+    [AutoInject] IAttachmentController attachmentController = default!;
 
 
     protected override async Task OnInitAsync()
@@ -163,7 +166,9 @@ public partial class ManageMyTenantsPage
             // Update only ever targets the current tenant (See ITenantController.Update / AppFeatures.Management.Tenant_Manage).
             await tenantController.Update(editingTenant, CurrentCancellationToken);
 
-            Refresh();
+            await LoadTenants();
+
+            PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
         }
         catch (ResourceValidationException e)
         {
@@ -176,6 +181,55 @@ public partial class ManageMyTenantsPage
         finally
         {
             isSaving = false;
+        }
+    }
+
+    private Task<string?> GetLogoUploadUrl()
+        => Task.FromResult<string?>(new Uri(AbsoluteServerAddress, $"api/v1/Attachment/UploadTenantLogo?culture={CultureInfo.CurrentUICulture.Name}").ToString());
+
+    private async Task<Dictionary<string, string>> GetLogoUploadHeaders()
+    {
+        var accessToken = await AuthManager.GetFreshAccessToken(requestedBy: nameof(BitFileUpload));
+
+        return new() { { "Authorization", $"Bearer {accessToken}" } };
+    }
+
+    /// <summary>
+    /// The logo is saved on its own, so the tenant has a new version while the form may hold edits that aren't saved yet: the
+    /// form keeps them and takes the version, or saving them would conflict.
+    /// </summary>
+    private async Task OnLogoChanged()
+    {
+        isUploadingLogo = false;
+
+        if (await tenantController.GetCurrentTenant(CurrentCancellationToken) is not { } tenant || currentTenant is null) return;
+
+        currentTenant.LogoId = editingTenant.LogoId = tenant.LogoId;
+        currentTenant.Version = editingTenant.Version = tenant.Version;
+
+        PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
+    }
+
+    private void OnLogoFailed(BitFileInfo file)
+    {
+        isUploadingLogo = false;
+        SnackBarService.Error(string.IsNullOrWhiteSpace(file.Message) ? Localizer[nameof(AppStrings.FileUploadFailed)] : file.Message);
+    }
+
+    private async Task RemoveLogo()
+    {
+        if (isUploadingLogo) return;
+
+        isUploadingLogo = true;
+
+        try
+        {
+            await attachmentController.DeleteTenantLogo(CurrentCancellationToken);
+            await OnLogoChanged();
+        }
+        finally
+        {
+            isUploadingLogo = false;
         }
     }
 
@@ -253,7 +307,7 @@ public partial class ManageMyTenantsPage
     }
 
     /// <summary>
-    /// Soft restarts the app after an operation that changed the current tenant (switched, created, renamed, left),
+    /// Soft restarts the app after an operation that changed which tenant is the current one (switched, created, left),
     /// so everything showing tenant scoped data is rebuilt - including this page, whose <see cref="LoadTenants"/>
     /// runs again as it is created.
     /// </summary>

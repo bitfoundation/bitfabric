@@ -24,6 +24,15 @@ public static class MaterialDesignSystem
     // The supporting text under a field, inset 16dp like its input.
     private const string Support = "m3-field-support";
 
+    //#if (multitenant == true)
+    /// <summary>What the material-tenant-colors mixin of _material-tokens.scss makes the primary roles from.</summary>
+    public static Dictionary<string, string> CreateAccentVariables(BitTheme theme, string accentColor, bool isDark) => new()
+    {
+        ["--app-tenant-accent"] = theme.Color.Primary.Main!,
+        ["--app-tenant-accent-text"] = theme.Color.Primary.Text!
+    };
+
+    //#endif
     public static IEnumerable<IBitComponentParams> CreateParameters()
     {
         BitNavClassStyles navClasses = new() { Item = "m3-nav-item", SelectedItemContainer = "m3-nav-selected bit-icon-filled" };

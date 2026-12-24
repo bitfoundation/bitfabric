@@ -190,6 +190,19 @@ public static partial class AppSettingsCatalog
         }
     }
 
+    //#if (multitenant == true)
+    /// <summary>
+    /// Whether a tenant's value turns on a feature the whole app's value keeps off, or opens it to more people. Of the two
+    /// the stricter applies, so such a value doesn't count: a tenant only narrows what the whole app opens.
+    /// </summary>
+    public static bool OpensMore(EditableSetting setting, string? tenantValue, string? wholeAppValue)
+    {
+        return setting.Attribute.Group is AppSettingGroup.Features
+            && TryParse(setting, tenantValue, out var own) && TryParse(setting, wholeAppValue, out var wholeApp)
+            && own is IComparable comparable && comparable.CompareTo(wholeApp) > 0;
+    }
+
+    //#endif
     /// <summary>
     /// The reasons <paramref name="value"/> can't be saved: a type configuration couldn't bind, or one of the
     /// property's validation attributes, each said in the current culture with the setting's translated name.

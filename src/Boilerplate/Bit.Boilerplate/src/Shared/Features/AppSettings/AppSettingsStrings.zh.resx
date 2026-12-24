@@ -164,10 +164,13 @@
     <value>此租户</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>这些设置适用于所有租户。如果租户对某项设置有自己的值，则以租户的值为准。</value>
+    <value>这些设置适用于所有租户。如果租户对某项设置有自己的值，则以租户的值为准。对于功能，只有更严格的值才会生效。</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>这些设置只适用于此租户，取代整个应用的值。</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>整个应用的值是{0}。此租户只能进一步收紧它。</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>使用整个应用的值</value>

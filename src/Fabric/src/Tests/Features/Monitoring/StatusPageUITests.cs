@@ -1,6 +1,7 @@
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Server.Api.Infrastructure.Data;
+using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
@@ -27,7 +28,7 @@ public partial class StatusPageUITests : AppPageTest
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Get notified" })).ToBeVisibleAsync();
 
         // The team's brand, and who watches the page, which its own host name leaves out (See ProjectMonitoringTests.WhiteLabel).
-        await Expect(Page.Locator(".status-site")).ToHaveAttributeAsync("style", new Regex("--bit-clr-pri:#0f766e"));
+        await WaitForPrimaryColor("#0f766e");
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "bit Fabric" })).ToHaveAttributeAsync("href", "https://bitfabric.co");
 
         await Expect(Page.Locator("header.top-bar")).ToHaveCountAsync(0);
@@ -94,6 +95,80 @@ public partial class StatusPageUITests : AppPageTest
         await Expect(Page).Not.ToHaveTitleAsync(new Regex("bit Fabric"));
     }
 
+    /// <summary>
+    /// Two teams' host names on one server: each page wears its own team's color and logo, in the browser's tab too, from the
+    /// html prerendering sends until after the app takes it over. The app's layout gives them, not the page, so they go with it.
+    /// </summary>
+    [TestMethod]
+    [DataRow(nameof(BlazorWebAppMode.BlazorServer))]
+    [DataRow(nameof(BlazorWebAppMode.BlazorWebAssembly))]
+    public async Task EachTeamsOwnHostName_Should_WearThatTeamsBrand(string blazorMode)
+    {
+        await using var server = await StartPrerenderingServer(blazorMode);
+
+        await Page.RouteAsync($"**/{AttachmentKind.TeamLogo}", route => route.FulfillAsync(new() { ContentType = "image/png", BodyBytes = TestImageFactory.Solid(TestImageFactory.Red, 64, 64) }));
+
+        List<string> profileRequests = [];
+        Page.Request += (_, request) =>
+        {
+            if (request.Url.Contains("/GetProfile"))
+            {
+                profileRequests.Add(request.Url);
+            }
+        };
+
+        (string Host, string Color, Guid LogoId)[] teams =
+        [
+            ($"status-{Guid.NewGuid():N}.localhost", "#0f766e", Guid.NewGuid()),
+            ($"status-{Guid.NewGuid():N}.localhost", "#c2410c", Guid.NewGuid())
+        ];
+
+        foreach (var (host, color, logoId) in teams)
+        {
+            await PublishAStatusPage(server, host, color, logoId);
+        }
+
+        foreach (var team in teams)
+        {
+            var other = teams.Single(candidate => candidate != team);
+
+            var response = await Page.GotoAsync(new UriBuilder(server.WebAppAddress) { Host = team.Host }.ToString());
+            var html = (await response!.TextAsync()).ToLowerInvariant();
+
+            Assert.Contains($"--bit-clr-pri:{team.Color}", html, "The prerendered page has the app's own color.");
+            Assert.Contains(team.LogoId.ToString(), html, "The prerendered page has no logo.");
+            Assert.DoesNotContain($"--bit-clr-pri:{other.Color}", html);
+            Assert.DoesNotContain(other.LogoId.ToString(), html);
+
+            await Page.WaitForBlazorInteractive();
+            await Expect(Page.Locator(".team-logo img")).ToHaveAttributeAsync("src", new Regex(team.LogoId.ToString()));
+            await Expect(Page.Locator("link[rel='icon']")).ToHaveCountAsync(1);
+            await Expect(Page.Locator("link[rel='icon']")).ToHaveAttributeAsync("href", new Regex(team.LogoId.ToString()));
+            await WaitForPrimaryColor(team.Color);
+        }
+
+        Assert.IsEmpty(profileRequests, "The app asked again for the brand its page came with.");
+    }
+
+    /// <summary>On bit Fabric's own address the brand is the page's alone: the rest of the app keeps bit Fabric's look.</summary>
+    [TestMethod]
+    public async Task LeavingAStatusPage_Should_BringBackBitFabricsOwnLook()
+    {
+        await using var server = await StartPrerenderingServer();
+
+        var slug = await PublishAStatusPage(server);
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, "en-US/sign-in").ToString());
+        await Page.WaitForBlazorInteractive();
+        var appsOwn = await Page.EvaluateAsync<string>(primaryColor);
+
+        await Page.GoToInApp($"/status/{slug}");
+        await WaitForPrimaryColor("#0f766e");
+
+        await Page.GoToInApp(PageUrls.SignIn);
+        await WaitForPrimaryColor(appsOwn);
+    }
+
     [TestMethod]
     public async Task AnAddressWithNoStatusPage_Should_ShowTheNotFoundPage()
     {
@@ -103,6 +178,10 @@ public partial class StatusPageUITests : AppPageTest
 
         await Expect(Page.GetByText("There is nothing here.")).ToBeVisibleAsync();
     }
+
+    private const string primaryColor = "getComputedStyle(document.documentElement).getPropertyValue('--bit-clr-pri').trim().toLowerCase()";
+
+    private Task WaitForPrimaryColor(string color) => Page.WaitForFunctionAsync($"color => {primaryColor} === color", color);
 
     private async Task<int> CountFollowers(AppTestServer server, string slug, string auth)
     {
@@ -125,14 +204,14 @@ public partial class StatusPageUITests : AppPageTest
     }
 
     /// <summary>A watched project with its page published, as the add flow and the Status page tab leave it.</summary>
-    private async Task<string> PublishAStatusPage(AppTestServer server, string? hostname = null)
+    private async Task<string> PublishAStatusPage(AppTestServer server, string? hostname = null, string accentColor = "#0f766e", Guid? logoId = null)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         var now = DateTimeOffset.UtcNow;
         var slug = $"ui-{Guid.NewGuid():N}"[..20];
 
-        Tenant tenant = new() { Id = Guid.CreateVersion7(), Name = slug, Title = "Test team", AccentColor = "#0f766e" };
+        Tenant tenant = new() { Id = Guid.CreateVersion7(), Name = slug, Title = "Test team", AccentColor = accentColor, LogoId = logoId };
         Bit.Fabric.Server.Api.Features.Projects.Models.Project parent = new() { Id = Guid.CreateVersion7(), TenantId = tenant.Id, Name = "Customer app", CreatedOn = now.AddDays(-3) };
         ProjectMonitoring project = new()
         {

@@ -9,6 +9,10 @@ public static partial class HttpRequestExtensions
             if (request.HttpContext.IsSharedResponseCacheEnabled())
                 return true; // The response from streaming pre-rendering is not suitable for caching in ASP.NET Core's output caching mechanism or on CDN edge servers.
 
+            // Once a part of a 404 page is sent, RazorComponentEndpointInvoker fails as it ends and cuts the page off.
+            if (request.Path.Value?.Contains(PageUrls.NotFound, StringComparison.InvariantCultureIgnoreCase) is true)
+                return true;
+
             // A team's own host name: the head names the team only once the status page's data is in, and a streamed
             // first part would name bit Fabric.
             if (request.HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.StatusPageHostKey))

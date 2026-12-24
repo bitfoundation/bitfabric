@@ -1,0 +1,104 @@
+//+:cnd:noEmit
+using Boilerplate.Tests.Features.Identity;
+using Boilerplate.Shared.Features.Attachments;
+
+namespace Boilerplate.Tests.Features.Tenants;
+
+[TestClass, TestCategory("UITest"), Retry(2)]
+public class ATenantsAdminBrandsTheAppTests : AppPageTest
+{
+    /// <summary>
+    /// The admin picks a color and, before saving it, uploads the tenant's logo, which is saved on its own: the app wears the
+    /// logo at once and still saves the color, both without a restart, and after a reload. Both can be taken away again.
+    /// </summary>
+    [TestMethod]
+    [DataRow(nameof(BlazorWebAppMode.BlazorServer))]
+    [DataRow(nameof(BlazorWebAppMode.BlazorWebAssembly))]
+    public async Task ATenantsAdminBrandsTheApp(string blazorMode)
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer(Context);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:BlazorMode"] = blazorMode;
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
+        }).Start(cancellationToken);
+
+        // Signed in with a code, she needs no other one to save for the next minutes.
+        await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, MagicLinkSignInUtils.NewTestEmail(), cancellationToken);
+
+        await Page.GoToInApp(PageUrls.ManageMyTenants);
+        await Page.WaitForBlazorInteractive();
+
+        // In no tenant yet, so the section that creates one is open.
+        await Page.GetByPlaceholder(AppStrings.EnterTenantName).First.FillEnsuringStable($"t{Guid.NewGuid():N}");
+
+        // The app restarts softly in the new tenant, which closes the section that is open: one opened before that would close too.
+        var create = await SaveButton().ElementHandleAsync();
+        await create.ClickAsync();
+        await create.WaitForElementStateAsync(ElementState.Hidden);
+
+        await Page.GetByText(AppStrings.EditTenant, new() { Exact = true }).ClickAsync();
+
+        // ---- The color, not saved yet, then the logo ----
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Hex" }).FillEnsuringStable("#AA3366");
+        await Page.Keyboard.PressAsync("Tab");
+
+        await Page.Locator("input[type=file]").SetInputFilesAsync(new FilePayload { Name = "logo.png", MimeType = "image/png", Buffer = TestImageFactory.Solid(TestImageFactory.Red, 256, 256) });
+
+        // The form's own picture of it, and the app's.
+        var logos = Page.Locator($"img[src*='{AttachmentKind.TenantLogo}']").Filter(new() { Visible = true });
+        await Expect(logos).Not.ToHaveCountAsync(0);
+        await Expect(logos.Nth(1)).ToBeVisibleAsync();
+
+        Assert.AreNotEqual("#aa3366", await PrimaryColor(), "The color shows before it is saved.");
+
+        await SaveButton().ClickAsync();
+        await WaitForPrimaryColor("#aa3366");
+
+        // ---- After a reload: from its first paint, where prerendering knows who is signed in (See RequestHeadersDelegatingHandler) ----
+        if (blazorMode is nameof(BlazorWebAppMode.BlazorWebAssembly))
+        {
+            var html = await (await Page.APIRequest.GetAsync(Page.Url)).TextAsync();
+            Assert.Contains("--bit-clr-pri:#aa3366", html.ToLowerInvariant(), "The prerendered page has the app's own color.");
+            Assert.Contains(nameof(AttachmentKind.TenantLogo), html);
+        }
+
+        await Page.ReloadAsync();
+        await Page.WaitForBlazorInteractive();
+        await WaitForPrimaryColor("#aa3366");
+
+        // ---- Taken away again ----
+        await Page.GetByText(AppStrings.EditTenant, new() { Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Remove, Exact = true }).ClickAsync();
+        await Expect(logos).ToHaveCountAsync(0);
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TenantAccentColorReset, Exact = true }).ClickAsync();
+        await SaveButton().ClickAsync();
+        await Page.WaitForFunctionAsync($"() => {primaryColor} !== '#aa3366'");
+        //#if (signalR == true)
+
+        // ---- The chat, turned off for the tenant, goes without a restart too ----
+        var chat = Page.Locator(".open-panel-button");
+        await Expect(chat).ToBeVisibleAsync();
+
+        await Page.GoToInApp(PageUrls.AppSettings);
+        await Page.GetByRole(AriaRole.Combobox, new() { Name = AppStrings.AppSettingAiChat, Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Option, new() { Name = AppStrings.FeatureAccessOff, Exact = true }).ClickAsync();
+        await Page.Locator("section.setting").Filter(new() { Has = Page.GetByRole(AriaRole.Combobox, new() { Name = AppStrings.AppSettingAiChat, Exact = true }) })
+            .GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).ClickAsync();
+
+        await Expect(chat).ToHaveCountAsync(0);
+        //#endif
+    }
+
+    private const string primaryColor = "getComputedStyle(document.documentElement).getPropertyValue('--bit-clr-pri').trim().toLowerCase()";
+
+    private Task<string> PrimaryColor() => Page.EvaluateAsync<string>(primaryColor);
+
+    private Task WaitForPrimaryColor(string color) => Page.WaitForFunctionAsync($"color => {primaryColor} === color", color);
+
+    /// <summary>The one of the section that is open.</summary>
+    private ILocator SaveButton() => Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).Filter(new() { Visible = true }).First;
+}

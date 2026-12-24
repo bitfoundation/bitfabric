@@ -164,7 +164,10 @@
     <value>此团队</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>这些设置适用于所有团队。如果团队对某项设置有自己的值，则以团队的值为准。</value>
+    <value>这些设置适用于所有团队。如果团队对某项设置有自己的值，则以团队的值为准。对于功能，只有更严格的值才会生效。</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>整个应用的值是{0}。此团队只能进一步收紧它。</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>这些设置只适用于此团队，取代整个应用的值。</value>

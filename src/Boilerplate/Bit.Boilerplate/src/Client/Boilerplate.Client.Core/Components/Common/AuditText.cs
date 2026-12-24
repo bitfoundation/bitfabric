@@ -252,7 +252,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     }
 
     /// <summary>Whether a field holds a name, an address, a device or a number Persian shows in Latin digits, like the app's other technical text.</summary>
-    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "Color" or "Name" or "PrimaryImageAltText";
+    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "Color" or "AccentColor" or "LogoId" or "Name" or "PrimaryImageAltText";
 
     public const string ItemTypeQueryKey = "itemType";
     public const string ItemIdQueryKey = "itemId";
@@ -269,6 +269,10 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         "HasPrimaryImage" => localizer[nameof(AppStrings.AuditFieldPicture)],
         "PrimaryImageAltText" => localizer[nameof(AppStrings.AuditFieldPictureAltText)],
         "DomainVerifiedOn" => localizer[nameof(AppStrings.AuditFieldDomainVerifiedOn)],
+        //#if (multitenant == true)
+        "LogoId" => localizer[nameof(AppStrings.TenantLogo)],
+        "AccentColor" => localizer[nameof(AppStrings.TenantAccentColor)],
+        //#endif
         "Feature" => localizer[nameof(AppStrings.AuditFieldFeature)],
         "Member" => localizer[nameof(AppStrings.AuditFieldMember)],
         "Session" => localizer[nameof(AppStrings.AuditFieldSession)],
@@ -315,6 +319,10 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
                 _ => value
             },
             "Price" when decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out var price) => price.ToString("#,0.##", CultureInfo.CurrentCulture),
+            //#if (multitenant == true)
+            // Which picture it is tells the reader nothing; its id's first letters tell one from the next.
+            "LogoId" => value.Length > 8 ? value[..8] : value,
+            //#endif
             _ when value is "-1" && AppQuotas.All.Any(quota => quota.Name == field) => localizer[nameof(AppStrings.AuditValueUnlimited)],
             _ => value switch
             {

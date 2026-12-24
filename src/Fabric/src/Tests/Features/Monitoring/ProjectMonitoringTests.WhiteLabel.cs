@@ -70,10 +70,14 @@ public partial class ProjectMonitoringTests
                                                       .SetProperty(tenant => tenant.WebsiteUrl, "https://customer.example"), TestContext.CancellationToken);
         }
 
-        var shown = await server.CreateAppClient().GetController<IPublicStatusController>().Get(page.Slug!, "en-US", TestContext.CancellationToken);
-        Assert.AreEqual("#0f766e", shown.AccentColor);
-        Assert.AreEqual("https://customer.example", shown.TeamWebsite);
-        Assert.AreEqual(hostname, shown.OwnHostName);
+        await using var visitor = server.CreateAppClient();
+        var publicStatus = visitor.GetController<IPublicStatusController>();
+        Assert.AreEqual(hostname, (await publicStatus.Get(page.Slug!, "en-US", TestContext.CancellationToken)).OwnHostName);
+
+        var brand = await publicStatus.GetProfile(page.Slug!, TestContext.CancellationToken);
+        Assert.AreEqual("#0f766e", brand.AccentColor);
+        Assert.AreEqual("https://customer.example", brand.WebsiteUrl);
+        await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => publicStatus.GetProfile(squattersPage.Slug!, TestContext.CancellationToken), "A page nobody published tells whose it is.");
 
         using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress };
 
@@ -89,7 +93,7 @@ public partial class ProjectMonitoringTests
         var home = $"/en-US/status/{page.Slug}";
         var onTheirHost = await Html(home, hostname);
         Assert.Contains("status-site", onTheirHost);
-        Assert.Contains("--bit-clr-pri:#0f766e", onTheirHost, "The team's color.");
+        Assert.Contains("--bit-clr-pri:#0f766e", onTheirHost.ToLowerInvariant(), "The team's color.");
         Assert.DoesNotContain("https://bitfabric.co", onTheirHost, "Nothing on their host names bit Fabric.");
         Assert.DoesNotContain("favicon.ico", onTheirHost);
         Assert.DoesNotContain("manifest.json", onTheirHost);

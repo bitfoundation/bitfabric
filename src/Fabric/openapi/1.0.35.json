@@ -36,6 +36,30 @@
         ]
       }
     },
+    "/api/v1/Tenant/GetProfile": {
+      "get": {
+        "tags": [
+          "Tenant"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProfileDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/Tenant/Create": {
       "post": {
         "tags": [
@@ -2106,6 +2130,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PublicStatusDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/PublicStatus/GetProfile/{slug}": {
+      "get": {
+        "tags": [
+          "PublicStatus"
+        ],
+        "summary": "The brand of the team a published page is of, which the app's layout wears around the page. Asked for by the page's slug,\r\nso it is the same for every visitor and kept and purged with the page's other answers.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProfileDto"
                 }
               }
             }
@@ -8391,6 +8445,38 @@
         },
         "description": "Which channels `UserController.SendElevatedAccessToken` reached - only the server knows which identifiers are\r\nconfirmed. Channels rather than identifiers, because the caller already holds the e-mail and the phone number."
       },
+      "FeatureAccess": {
+        "type": "integer",
+        "description": "Who may use a feature (See FeatureSwitches). A switch lists the ones it offers with AllowedValuesAttribute."
+      },
+      "FeatureSwitches": {
+        "type": "object",
+        "properties": {
+          "aiChat": {
+            "$ref": "#/components/schemas/FeatureAccess"
+          },
+          "aiChatImages": {
+            "$ref": "#/components/schemas/FeatureAccess"
+          },
+          "aiChatDictation": {
+            "$ref": "#/components/schemas/FeatureAccess"
+          },
+          "aiChatReadAloud": {
+            "$ref": "#/components/schemas/FeatureAccess"
+          },
+          "voiceCalls": {
+            "$ref": "#/components/schemas/FeatureAccess"
+          },
+          "signUp": {
+            "type": "boolean",
+            "description": "Off, no sign-up, one-time code, magic link or external sign-in creates an account (See IdentityController.EnsureSignUpIsOpen)."
+          },
+          "birthDateAndGender": {
+            "type": "boolean"
+          }
+        },
+        "description": "Turns a feature on or off for the whole app, or for whom, from the App settings page. The server refuses what a switch\r\nturns off, whatever a client still shows, and the clients hide it from the same values. A team may narrow the ones whose\r\nscope is AppSettingScope.Tenant for itself (See bool AppSettingsCatalog.OpensMore(EditableSetting setting, string? tenantValue, string? wholeAppValue))."
+      },
       "Fido2User": {
         "type": "object",
         "properties": {
@@ -12395,28 +12481,6 @@
             "description": "The app's own icon, an attachment of its own (See MonitoringDto.IconId); null for none, and the page shows a monogram.",
             "format": "uuid"
           },
-          "teamLogoId": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The team's logo (`TeamLogo` attachment), shown in place of the app's icon; null for none.",
-            "format": "uuid"
-          },
-          "accentColor": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The team's brand color, such as `#0065ef`, the page's accent; null for the theme's own."
-          },
-          "teamWebsite": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The team's own website, which the logo leads to."
-          },
           "ownHostName": {
             "type": [
               "null",
@@ -13781,6 +13845,42 @@
       },
       "TenantMembershipStatus": {
         "type": "integer"
+      },
+      "TenantProfileDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "logoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's logo (`TeamLogo` attachment); null for none.",
+            "format": "uuid"
+          },
+          "accentColor": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's brand color, such as `#0065ef`, the app's primary one wherever the profile brings it."
+          },
+          "websiteUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's own website, which its logo leads to."
+          },
+          "featureSwitches": {
+            "description": "The whole app's switches, narrowed by the team's own. All off for a status page, which has none of these features.",
+            "$ref": "#/components/schemas/FeatureSwitches"
+          }
+        },
+        "description": "What the app shows of a team: to its members, the settings the clients read that a team may have its own value of (See\r\nTask&lt;TenantProfileDto&gt; ITenantController.GetProfile(CancellationToken cancellationToken)), and to the visitors of its status pages its brand, which the app's layout\r\nwears there (See `IPublicStatusController.GetProfile`). Anyone reads the second, so the brand is nothing private."
       },
       "TokenResponseDto": {
         "type": "object",

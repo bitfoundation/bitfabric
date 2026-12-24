@@ -134,7 +134,7 @@
                                                UploadUrlProvider="GetLogoUploadUrl"
                                                UploadRequestHttpHeadersProvider="WrapHandled(GetLogoUploadHeaders)"
                                                OnUploading="() => isUploadingLogo = true"
-                                               OnUploadComplete="WrapHandled<BitFileInfo>(OnLogoUploaded)"
+                                               OnUploadComplete="WrapHandled<BitFileInfo>(_ => OnLogoChanged())"
                                                OnUploadFailed="WrapHandled<BitFileInfo>(OnLogoFailed)"
                                                OnInvalid="WrapHandled<BitFileInfo[]>(files => OnLogoFailed(files[0]))" />
                                 @if (currentTenant?.LogoId is not null)

@@ -7,16 +7,19 @@
 }
 else
 {
-    @* As MainLayout's: the app's own shell without its bars, which keeps the page clear of the device's status bar. *@
-    <Bit.Fabric.Client.Core.Components.Layout.AppShell ShowBars="false">
-        @if (HasStatusPage)
-        {
-            <StatusPublicPage @key="Slug" Slug="@Slug" />
-        }
-        else
-        {
-            @* What the app's router answers with, which here would replace the whole view. *@
-            <Bit.Fabric.Client.Core.Components.Pages.NotFoundPage />
-        }
-    </Bit.Fabric.Client.Core.Components.Layout.AppShell>
+    @* As MainLayout's: the team's color and logo, and the app's own shell without its bars, which keeps the page clear of the device's status bar. *@
+    @TenantAccentStyle.Build(Brand?.AccentColor)
+    <CascadingValue Value="Brand">
+        <Bit.Fabric.Client.Core.Components.Layout.AppShell ShowBars="false">
+            @if (HasStatusPage)
+            {
+                <StatusPublicPage @key="Slug" Slug="@Slug" />
+            }
+            else
+            {
+                @* What the app's router answers with, which here would replace the whole view. *@
+                <Bit.Fabric.Client.Core.Components.Pages.NotFoundPage />
+            }
+        </Bit.Fabric.Client.Core.Components.Layout.AppShell>
+    </CascadingValue>
 }

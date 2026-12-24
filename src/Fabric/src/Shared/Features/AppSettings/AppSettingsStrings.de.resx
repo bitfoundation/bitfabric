@@ -164,7 +164,10 @@
     <value>Dieses Team</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>Diese gelten für jedes Team. Hat ein Team für eine Einstellung einen eigenen Wert, gilt dieser.</value>
+    <value>Diese gelten für jedes Team. Hat ein Team für eine Einstellung einen eigenen Wert, gilt dieser. Bei einer Funktion zählt er nur, wenn er enger ist.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>Der Wert der ganzen App ist {0}. Dieses Team kann ihn nur einschränken.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>Diese gelten nur für dieses Team, anstelle der Werte der ganzen App.</value>

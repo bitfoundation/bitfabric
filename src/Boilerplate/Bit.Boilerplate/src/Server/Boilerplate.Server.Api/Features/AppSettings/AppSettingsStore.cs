@@ -88,8 +88,8 @@ public partial class AppSettingsStore
 
     /// <summary>
     /// The settings of <paramref name="tenantId"/>: the whole app's, with the values the tenant saved for the settings
-    /// whose scope is <see cref="AppSettingScope.Tenant"/> laid over them, or the whole app's alone without a tenant. One
-    /// instance per tenant until a value changes.
+    /// whose scope is <see cref="AppSettingScope.Tenant"/> laid over them, but for a feature it would open further than the
+    /// whole app does, or the whole app's alone without a tenant. One instance per tenant until a value changes.
     /// </summary>
     public ServerApiSettings GetSettings(Guid? tenantId)
     {
@@ -112,7 +112,12 @@ public partial class AppSettingsStore
         {
             ServerApiSettings settings = new();
             configuration.Bind(settings);
-            new ConfigurationBuilder().AddInMemoryCollection(values).Build().Bind(settings);
+            var applied = values.Where(value =>
+            {
+                var setting = AppSettingsCatalog.Find(typeof(ServerApiSettings), value.Key)!;
+                return AppSettingsCatalog.OpensMore(setting, value.Value, AppSettingsCatalog.Format(setting.GetValue(current))) is false;
+            });
+            new ConfigurationBuilder().AddInMemoryCollection(applied).Build().Bind(settings);
             return settings;
         });
     }

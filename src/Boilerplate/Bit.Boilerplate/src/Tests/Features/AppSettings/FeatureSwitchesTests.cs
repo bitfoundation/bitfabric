@@ -1,6 +1,13 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Identity;
 using Boilerplate.Shared.Features.Identity.Dtos;
+//#if (multitenant == true)
+using Bunit;
+using Microsoft.AspNetCore.Components.Authorization;
+using Boilerplate.Client.Core.Components.Common;
+using Boilerplate.Shared.Features.Tenants.Dtos;
+using Boilerplate.Tests.Features.Diagnostics;
+//#endif
 //#if (signalR == true)
 using Boilerplate.Tests.Features.Chatbot;
 using static Boilerplate.Tests.Features.Chatbot.TestVoiceCall;
@@ -12,7 +19,7 @@ namespace Boilerplate.Tests.Features.AppSettings;
 [TestClass]
 public class FeatureSwitchesTests
 {
-    public TestContext TestContext { get; set; } = default!;
+    public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
     //#if (signalR == true)
     /// <summary>
@@ -28,6 +35,59 @@ public class FeatureSwitchesTests
         Assert.IsEmpty(AppSettingsCatalog.Filter(typeof(SharedSettings), [new("FeatureSwitches:VoiceCalls", "Everyone")]));
     }
 
+    //#if (multitenant == true)
+    /// <summary>
+    /// Of the whole app's value and a tenant's, the stricter applies to a feature: a tenant closes what the whole app opens,
+    /// and opens nothing it closes. A setting that is no feature has no stricter value, so the tenant's own applies.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow("FeatureSwitches:AiChat", "Off", "Everyone", false)]
+    [DataRow("FeatureSwitches:AiChat", "SignedIn", "Everyone", false)]
+    [DataRow("FeatureSwitches:AiChat", "Everyone", "Everyone", false)]
+    [DataRow("FeatureSwitches:AiChat", "Everyone", "SignedIn", true)]
+    [DataRow("FeatureSwitches:AiChat", "SignedIn", "Off", true)]
+    [DataRow("FeatureSwitches:VoiceCalls", "SignedIn", "Off", true)]
+    [DataRow("FeatureSwitches:SignUp", "true", "false", true)]
+    [DataRow("FeatureSwitches:SignUp", "false", "true", false)]
+    [DataRow("Identity:MaxPrivilegedSessionsCount", "9", "3", false)]
+    public void ATenantOnlyNarrowsAFeature(string key, string tenantValue, string wholeAppValue, bool opensMore)
+    {
+        var setting = AppSettingsCatalog.Find(typeof(Server.Web.ServerWebSettings), key) ?? AppSettingsCatalog.Find(typeof(Server.Api.ServerApiSettings), key);
+
+        Assert.AreEqual(opensMore, AppSettingsCatalog.OpensMore(setting!, tenantValue, wholeAppValue));
+    }
+
+    /// <summary>
+    /// The app shows a feature by the current tenant's switches rather than the whole app's it started with, and nothing
+    /// before it knows them, so one the tenant turned off never shows for a moment.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
+    public async Task AFeatureShowsByTheTenantsSwitches()
+    {
+        await using var ctx = AppFeaturesPanelTests.CreateContext(configuration => configuration["FeatureSwitches:AiChat"] = nameof(FeatureAccess.Everyone));
+
+        ClaimsPrincipal visitor = new(new ClaimsIdentity()), user = new(new ClaimsIdentity([], "Test"));
+
+        bool Shows(FeatureAccess? tenantsAccess, ClaimsPrincipal who) => ctx.Render<FeatureView>(parameters =>
+        {
+            parameters.Add(p => p.Access, switches => switches.AiChat)
+                .AddCascadingValue(Task.FromResult(new AuthenticationState(who)))
+                .AddChildContent("the chat");
+
+            if (tenantsAccess is not null)
+            {
+                parameters.AddCascadingValue(new TenantProfileDto { FeatureSwitches = { AiChat = tenantsAccess.Value } });
+            }
+        }).Markup.Contains("the chat");
+
+        Assert.IsFalse(Shows(null, user), "The chat shows before the app knows whether the tenant has it.");
+        Assert.IsTrue(Shows(FeatureAccess.Everyone, visitor));
+        Assert.IsFalse(Shows(FeatureAccess.SignedIn, visitor));
+        Assert.IsTrue(Shows(FeatureAccess.SignedIn, user));
+        Assert.IsFalse(Shows(FeatureAccess.Off, user));
+    }
+
+    //#endif
     /// <summary>A chat that is off takes no image either, whatever an older app still sends.</summary>
     [TestMethod]
     public async Task ATurnedOffChatTakesNoImage()

@@ -278,12 +278,15 @@ public static class ResponseCachingFacts
         context.CacheVaryByRules.VaryByHost = true;
         context.CacheVaryByRules.HeaderNames = new[] { HeaderNames.Origin, "X-Origin" };
 
+        // In Redis an entry outlives a deployment, and this version may render or answer the same url differently.
+        context.CacheVaryByRules.VaryByValues.Add("AppVersion", appVersion);
+
         // Only a page's body is culture dependent - its text is translated and its direction flips.
         if (CultureInfoManager.InvariantGlobalization is false && context.HttpContext.IsBlazorPageContext())
         {
             context.CacheVaryByRules.VaryByValues.Add("Culture", FormattableString.Invariant($"{CultureInfo.CurrentCulture.Name}|{CultureInfo.CurrentUICulture.Name}"));
         }
-        """, [1, 2, 3, 6, 8]);
+        """, [1, 2, 3, 6, 9, 11]);
 
     public static readonly GuideExcerpt CultureRedirect = new(WebExtensionsFile, """
         // 302 and never cacheable: the target depends on the caller's cookie and Accept-Language, and a
@@ -568,6 +571,26 @@ public static class ResponseCachingFacts
             edgeCacheTtl = -1;
         }
         """, [4, 10, 11, 14, 15]);
+
+    public static readonly GuideExcerpt PurgeTenant = new(ServiceFile, """
+        public async Task PurgeTenantResponses(Guid tenantId, string?[] names, string?[] domains)
+        {
+            if (tenantId == TenantConfiguration.FallbackTenantId)
+            {
+                // Its visitors come by any host that is no other tenant's (See TenantProvider).
+                await PurgeAllResponses();
+                return;
+            }
+
+            // The profile goes first, so a page rendered meanwhile can't show the old one.
+            await PurgeCacheTags([
+                AppResponseCachePolicy.CreateCacheTag("/api/v1/Tenant/GetProfile"),
+                AppResponseCachePolicy.CreateTenantCacheTag(tenantId),
+                .. names.OfType<string>().Select(AppResponseCachePolicy.CreateSubDomainCacheTag),
+                .. domains.OfType<string>().Select(AppResponseCachePolicy.CreateHostCacheTag)
+            ]);
+        }
+        """, [6, 13, 14, 15]);
 
     public static readonly GuideExcerpt TenantInUrl = new(AuthDelegatingHandlerFile, """
             if (isInternalRequest)

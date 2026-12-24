@@ -1,3 +1,5 @@
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
+
 namespace Bit.Fabric.Workbench.Components.Preview;
 
 /// <summary>
@@ -9,4 +11,9 @@ public partial class PreviewSurface
 
     /// <summary>Draws the device's status bar over the top safe area, for previews of handheld devices.</summary>
     [Parameter] public bool ShowStatusBar { get; set; }
+
+    [AutoInject] private Bit.Fabric.Client.Core.ClientCoreSettings settings = default!;
+
+    /// <summary>The whole app's switches for the sample team, without which the app's components hide what a team may turn off.</summary>
+    private TenantProfileDto TenantProfile => field ??= new() { Id = WorkbenchClaims.TenantId, FeatureSwitches = settings.FeatureSwitches };
 }

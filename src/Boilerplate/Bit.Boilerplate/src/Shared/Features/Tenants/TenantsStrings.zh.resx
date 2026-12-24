@@ -232,6 +232,24 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>您已经是 {0} 个租户的管理员，已达到您可拥有的上限。</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>你的租户的访客和用户会看到该租户的徽标和颜色，而不是应用的。自己选过强调色的人会保留自己的颜色。</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>徽标</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>上传徽标</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>强调色</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>请选择一种颜色，例如 #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>使用默认颜色</value>
+  </data>
   <data name="DisabledInTenant" xml:space="preserve">
     <value>在此租户中已禁用</value>
   </data>

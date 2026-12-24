@@ -13,11 +13,17 @@ $material-dark: '[bit-theme$="dark"]';
 #{$material-root}:not(#{$material-dark}),
 #{$material-root} [bit-theme]:not(#{$material-dark}) {
     @include material-role-colors($material-seed, 1);
+    //#if (multitenant == true)
+    @include material-tenant-colors(1);
+    //#endif
 }
 
 #{$material-root}#{$material-dark},
 #{$material-root} #{$material-dark} {
     @include material-role-colors($material-seed, 2);
+    //#if (multitenant == true)
+    @include material-tenant-colors(2);
+    //#endif
 }
 
 @each $accent in map.keys($material-schemes) {

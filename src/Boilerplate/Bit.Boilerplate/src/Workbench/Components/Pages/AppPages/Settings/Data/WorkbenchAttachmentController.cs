@@ -15,4 +15,9 @@ public sealed class WorkbenchAttachmentController(WorkbenchScenarioState scenari
     //#if (module == "Sales" || module == "Admin")
     public Task DeleteProductPrimaryImage(Guid productId, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
     //#endif
+    //#if (multitenant == true)
+
+    /// <summary>The sample tenants have no logo to remove.</summary>
+    public Task DeleteTenantLogo(CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    //#endif
 }

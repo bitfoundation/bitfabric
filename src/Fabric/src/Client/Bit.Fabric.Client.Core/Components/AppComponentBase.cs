@@ -52,7 +52,10 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
     /// </summary>
     [AutoInject] protected AbsoluteServerAddressProvider AbsoluteServerAddress { get; set; } = default!;
 
-    /// <summary>The features turned on or off on the App settings page, as this app started with them.</summary>
+    /// <summary>
+    /// The features turned on or off for the whole app on the App settings page, as this app started with them. One a team
+    /// may narrow, such as the AI chat, shows through <see cref="Common.FeatureView"/> instead.
+    /// </summary>
     protected FeatureSwitches FeatureSwitches => field ??= serviceProvider.GetRequiredService<ClientCoreSettings>().FeatureSwitches;
 
 

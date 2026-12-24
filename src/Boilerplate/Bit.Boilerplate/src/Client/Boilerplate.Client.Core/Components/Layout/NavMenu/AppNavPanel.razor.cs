@@ -18,6 +18,9 @@ public partial class AppNavPanel
     /// The tenant the user is currently signed into, or null when none is selected. Shown next to the app version.
     /// </summary>
     [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+
+    /// <summary>Holds the logo of the tenant, a visitor's included.</summary>
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
     //#endif
 
 
@@ -32,11 +35,17 @@ public partial class AppNavPanel
     private readonly List<Action> unsubscribers = [];
 
 
+    private string LogoUrl =>
+        //#if (multitenant == true)
+        TenantProfile?.GetLogoUrl(AbsoluteServerAddress) ??
+        //#endif
+        "_content/Boilerplate.Client.Core/images/bit-logo.svg";
+
     /// <summary>The tenant is cascaded as a class instance, which would re-render the panel and its items on each of MainLayout's renders.</summary>
     protected override object? GetParametersRenderKey()
         => (Menu
             //#if (multitenant == true)
-            , CurrentTenant?.Title, CurrentTenant?.Name
+            , CurrentTenant?.Title, CurrentTenant?.Name, TenantProfile?.LogoId
             //#endif
             );
 

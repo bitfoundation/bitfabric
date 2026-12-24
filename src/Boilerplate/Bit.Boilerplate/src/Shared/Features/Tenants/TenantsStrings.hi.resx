@@ -232,6 +232,24 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>आप पहले से {0} टेनेंट्स के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
   </data>
+  <data name="TenantBrandHint" xml:space="preserve">
+    <value>आपके टेनेंट के विज़िटर और उपयोगकर्ता ऐप के लोगो और रंग की जगह उसका लोगो और रंग देखते हैं। जिसने अपना मुख्य रंग खुद चुना है, उसका रंग वही रहता है।</value>
+  </data>
+  <data name="TenantLogo" xml:space="preserve">
+    <value>लोगो</value>
+  </data>
+  <data name="UploadTenantLogo" xml:space="preserve">
+    <value>लोगो अपलोड करें</value>
+  </data>
+  <data name="TenantAccentColor" xml:space="preserve">
+    <value>मुख्य रंग</value>
+  </data>
+  <data name="TenantAccentColorError" xml:space="preserve">
+    <value>कोई रंग चुनें, जैसे #2563eb</value>
+  </data>
+  <data name="TenantAccentColorReset" xml:space="preserve">
+    <value>डिफ़ॉल्ट रंग का उपयोग करें</value>
+  </data>
   <data name="DisabledInTenant" xml:space="preserve">
     <value>इस टेनेंट में अक्षम</value>
   </data>

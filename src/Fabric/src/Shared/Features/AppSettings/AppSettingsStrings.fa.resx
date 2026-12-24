@@ -164,7 +164,10 @@
     <value>این تیم</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>این‌ها برای همه‌ی تیم‌ها اعمال می‌شوند. اگر تنظیمی برای تیم مقدار خودش را داشته باشد، آن مقدار مقدم است.</value>
+    <value>این‌ها برای همه‌ی تیم‌ها اعمال می‌شوند. اگر تنظیمی برای تیم مقدار خودش را داشته باشد، آن مقدار مقدم است. برای قابلیت‌ها، مقدار تیم فقط وقتی حساب می‌شود که محدودتر باشد.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>مقدار کل اپ {0} است. این تیم فقط می‌تواند آن را محدودتر کند.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>این‌ها فقط برای همین تیم، به‌جای مقادیر کل اپ، اعمال می‌شوند.</value>

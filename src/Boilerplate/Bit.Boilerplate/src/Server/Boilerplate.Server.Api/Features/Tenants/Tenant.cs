@@ -43,6 +43,16 @@ public partial class Tenant
     public DateTimeOffset? DomainVerifiedOn { get; set; }
 
     /// <summary>
+    /// The tenant's logo, shown in place of the app's own. An attachment under an id of its own, new with each upload, so
+    /// no cache holds an old one under the address of the new (See AttachmentController.UploadTenantLogo).
+    /// </summary>
+    public Guid? LogoId { get; set; }
+
+    /// <summary>The tenant's brand color, such as <c>#0065ef</c>: the app's primary color for whoever hasn't picked an accent color of their own.</summary>
+    [MaxLength(7)]
+    public string? AccentColor { get; set; }
+
+    /// <summary>
     /// Inactive tenants can't be signed into / switched into.
     /// </summary>
     public bool IsActive { get; set; } = true;

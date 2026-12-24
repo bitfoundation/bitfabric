@@ -3,6 +3,7 @@ using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.AppSettings;
 using Bit.Fabric.Shared.Features.AppSettings.Dtos;
 using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Microsoft.AspNetCore.Identity;
 
 namespace Bit.Fabric.Tests.Features.AppSettings;
@@ -147,15 +148,16 @@ public class AppSettingsTests
     }
 
     /// <summary>
-    /// Server.Web and the clients read the whole app's values alone, so a setting they read can't have a tenant's value:
-    /// it would be saved and never applied.
+    /// Server.Web and the clients read the whole app's values, and a tenant's only from its profile: any other setting they
+    /// read can't have a tenant's value, which would be saved and never applied.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
-    public void OnlyTheServersOwnSettingsHaveTenantValues()
+    public void EveryTenantValueReachesWhatReadsIt()
     {
         var tenantSettings = AppSettingsCatalog.Describe(typeof(Server.Web.ServerWebSettings))
             .Where(setting => setting.Attribute.Scope is AppSettingScope.Tenant)
-            .Select(setting => setting.Key);
+            .Select(setting => setting.Key)
+            .Where(key => typeof(TenantProfileDto).GetProperty(key.Split(':')[0]) is null);
 
         Assert.IsEmpty(tenantSettings);
     }

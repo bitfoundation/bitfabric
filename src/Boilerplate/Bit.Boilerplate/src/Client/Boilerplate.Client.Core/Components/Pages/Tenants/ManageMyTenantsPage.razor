@@ -1,3 +1,4 @@
+@using Boilerplate.Shared.Features.Attachments
 @using Boilerplate.Shared.Features.Tenants.Dtos
 
 @attribute [Route(PageUrls.ManageMyTenants)]
@@ -108,15 +109,67 @@
 
                 <AuthorizeView Policy="@AppFeatures.Management.Tenant_Manage">
 
-                    @* 3. Rename the current tenant (Update always targets the current tenant). *@
+                    @* 3. Rename the current tenant and set the brand the app shows in it (Update always targets the current tenant). *@
                     <BitAccordionListOption Key="update"
                                             IsDisabled="currentTenant is null"
                                             Title="@Localizer[nameof(AppStrings.EditTenant)]">
                         <BitStack Gap="1rem" HorizontalAlign="BitAlignment.Stretch">
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TenantBrandHint)]</BitText>
+
+                            <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="1rem" Wrap FitHeight>
+                                <div class="tenant-logo">
+                                    @if (currentTenant?.GetLogoUrl(AbsoluteServerAddress) is { } logoUrl)
+                                    {
+                                        <BitImage Src="@logoUrl" Alt="@Localizer[nameof(AppStrings.TenantLogo)]" Width="100%" Height="100%" ImageFit="BitImageFit.Contain" />
+                                    }
+                                    else
+                                    {
+                                        <BitIcon IconName="@BitIconName.Org" Color="BitColor.SecondaryForeground" FontSize="2rem" />
+                                    }
+                                </div>
+                                <BitFileUpload AutoUpload
+                                               AutoReset
+                                               HideFileView
+                                               Variant="BitVariant.Outline"
+                                               LabelIconName="@BitIconName.Upload"
+                                               Label="@Localizer[nameof(AppStrings.UploadTenantLogo)]"
+                                               Accept="@ImageUploadContentTypes.Accept"
+                                               AllowedExtensions="ImageUploadContentTypes.All"
+                                               MaxSize="1024 * 1024 * 10"
+                                               MaxSizeErrorMessage="@Localizer[nameof(AppStrings.ImageMaxSizeErrorMessage), "10 MB"]"
+                                               NotAllowedExtensionErrorMessage="@Localizer[nameof(AppStrings.OnlyImageFilesAllowedErrorMessage)]"
+                                               UploadUrlProvider="GetLogoUploadUrl"
+                                               UploadRequestHttpHeadersProvider="WrapHandled(GetLogoUploadHeaders)"
+                                               OnUploading="() => isUploadingLogo = true"
+                                               OnUploadComplete="WrapHandled<BitFileInfo>(_ => OnLogoChanged())"
+                                               OnUploadFailed="WrapHandled<BitFileInfo>(OnLogoFailed)"
+                                               OnInvalid="WrapHandled<BitFileInfo[]>(files => OnLogoFailed(files[0]))" />
+                                @if (currentTenant?.LogoId is not null)
+                                {
+                                    <BitButton Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.Delete"
+                                               Loading="isUploadingLogo" OnClick="WrapHandled(RemoveLogo)">
+                                        @Localizer[nameof(AppStrings.Remove)]
+                                    </BitButton>
+                                }
+                            </BitStack>
+
                             <EditForm Model="editingTenant" OnValidSubmit="WrapHandled(UpdateTenant)" Context="updateFormContext" novalidate>
                                 <AppDataAnnotationsValidator @ref="editValidatorRef" />
                                 <BitStack Gap="0.5rem">
                                     @tenantFields(editingTenant)
+                                    <BitColorPicker @bind-Value="editingTenant.AccentColor"
+                                                    Format="BitColorFormat.Hex"
+                                                    ShowInputs ShowPreview ShowValidationMessage
+                                                    Size="BitSize.Small"
+                                                    Label="@Localizer[nameof(AppStrings.TenantAccentColor)]" />
+                                    @if (editingTenant.AccentColor is not null)
+                                    {
+                                        <BitStack Horizontal FitHeight>
+                                            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" OnClick="() => editingTenant.AccentColor = null">
+                                                @Localizer[nameof(AppStrings.TenantAccentColorReset)]
+                                            </BitButton>
+                                        </BitStack>
+                                    }
                                     <BitStack Horizontal FitHeight>
                                         <BitButton Loading="isSaving" ButtonType="BitButtonType.Submit">
                                             @Localizer[nameof(AppStrings.Save)]

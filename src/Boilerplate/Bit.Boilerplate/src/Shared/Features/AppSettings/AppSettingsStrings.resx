@@ -164,10 +164,13 @@
     <value>This tenant</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>These apply to every tenant. A tenant's own value of a setting that has one wins over them.</value>
+    <value>These apply to every tenant. A tenant's own value of a setting that has one wins over them. For a feature, it counts only when it's narrower.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
     <value>These apply to this tenant only, over the whole app's values.</value>
+  </data>
+  <data name="AppSettingsFeatureCeiling" xml:space="preserve">
+    <value>The whole app's value is {0}. This tenant can only narrow it.</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>Use the whole app's value</value>

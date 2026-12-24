@@ -198,19 +198,33 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
     /// This server applies the change at once, and the others when they next load (See <see cref="AppSettingsRefresher"/>).
     /// A whole app's value may show in any cached page or answer, so all of them are purged, and again once every server
     /// and Server.Web have loaded it, since one that hadn't yet may have cached the old value meanwhile.
+    //#if (multitenant == true)
+    /// A tenant's value shows in its own pages alone, so only those are.
+    //#endif
     /// </summary>
     private async Task Applied(AppSettingRowDto request, CancellationToken cancellationToken)
     {
         await store.Reload(cancellationToken);
 
+        var everyServerHasIt = 2 * AppSettingsRefresher.Interval + TimeSpan.FromMinutes(1);
+
         //#if (multitenant == true)
         if (request.IsTenantValue)
+        {
+            var tenantId = TenantProvider.GetCurrentTenantId();
+            var tenant = await DbContext.Tenants.Where(t => t.Id == tenantId).Select(t => new { t.Name, t.Domain }).FirstAsync(cancellationToken);
+            string?[] names = [tenant.Name], domains = [tenant.Domain];
+
+            await responseCacheService.PurgeTenantResponses(tenantId, names, domains);
+
+            backgroundJobClient.Schedule<ResponseCacheService>(service => service.PurgeTenantResponses(tenantId, names, domains), everyServerHasIt);
             return;
+        }
 
         //#endif
         await responseCacheService.PurgeAllResponses();
 
-        backgroundJobClient.Schedule<ResponseCacheService>(service => service.PurgeAllResponses(), 2 * AppSettingsRefresher.Interval + TimeSpan.FromMinutes(1));
+        backgroundJobClient.Schedule<ResponseCacheService>(service => service.PurgeAllResponses(), everyServerHasIt);
     }
 
     //#if (multitenant == true)

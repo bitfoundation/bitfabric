@@ -15,6 +15,13 @@ public interface ITenantController : IAppController
     Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken);
 
     /// <summary>
+    /// Returns what the current tenant's visitors and users see of it, whether or not they are signed in: the tenant the user
+    /// is signed into, else the one the host belongs to.
+    /// </summary>
+    [HttpGet]
+    Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken);
+
+    /// <summary>
     /// Creates a new tenant, its t-admin role and assigns the current user to it, so she can switch into it afterwards.
     /// </summary>
     [HttpPost]

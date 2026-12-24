@@ -1,6 +1,9 @@
 //+:cnd:noEmit
 using Hangfire.Server;
 using Microsoft.AspNetCore.OutputCaching;
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
 using Boilerplate.Server.Api.Features.Attachments;
 using Boilerplate.Server.Shared.Infrastructure.Services;
 
@@ -63,6 +66,35 @@ public partial class ResponseCacheService
         await PurgeCacheTags(AppResponseCachePolicy.AllResponsesCacheTag);
     }
 
+    //#if (multitenant == true)
+    /// <summary>
+    /// Every cached page of one tenant, after something they all show or follow changed: its logo, its accent color, one of
+    /// its settings, or the name or the domain that brings visitors to it.
+    /// </summary>
+    public Task PurgeTenantResponses(Tenant tenant) => PurgeTenantResponses(tenant.Id, [tenant.Name], [tenant.Domain]);
+
+    /// <inheritdoc cref="PurgeTenantResponses(Tenant)"/>
+    /// <param name="names">Its name, and the one it had before a change.</param>
+    /// <param name="domains">Its domain, and the one it had before a change.</param>
+    public async Task PurgeTenantResponses(Guid tenantId, string?[] names, string?[] domains)
+    {
+        if (tenantId == TenantConfiguration.FallbackTenantId)
+        {
+            // Its visitors come by any host that is no other tenant's (See TenantProvider).
+            await PurgeAllResponses();
+            return;
+        }
+
+        // The profile goes first, so a page rendered meanwhile can't show the old one.
+        await PurgeCacheTags([
+            AppResponseCachePolicy.CreateCacheTag("/api/v1/Tenant/GetProfile"),
+            AppResponseCachePolicy.CreateTenantCacheTag(tenantId),
+            .. names.OfType<string>().Select(AppResponseCachePolicy.CreateSubDomainCacheTag),
+            .. domains.OfType<string>().Select(AppResponseCachePolicy.CreateHostCacheTag)
+        ]);
+    }
+
+    //#endif
     /// <summary>
     /// The template <see cref="AttachmentController.GetAttachment"/> is tagged by: one tag per attachment rather than
     /// per url, so every kind and every <c>?v=</c> of it is purged together and the tag survives an api version bump.

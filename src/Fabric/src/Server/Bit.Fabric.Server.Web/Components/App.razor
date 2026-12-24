@@ -11,7 +11,7 @@
 
 @{
     var noPrerender = HttpContext.Request.Query["no-prerender"].Count > 0;
-    // A team's status page on its own host name brings its own icon and name (See StatusPublicPage).
+    // A team's status page on its own host name brings its own icon and name (See AppHeadCoordinator and StatusPublicPage).
     var onStatusPageHost = HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.StatusPageHostKey);
     var renderMode = noPrerender ? serverWebSettings.WebAppRender.NoPrerenderRenderMode : serverWebSettings.WebAppRender.RenderMode;
     if (HttpContext.AcceptsInteractiveRouting() is false)

@@ -3,6 +3,9 @@ using Bit.Bmage;
 using FluentStorage.Storage;
 using System.Diagnostics.Metrics;
 using Boilerplate.Server.Api.Features.Identity;
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
 using Boilerplate.Shared.Features.Attachments;
 using Boilerplate.Server.Shared.Infrastructure.Services;
 
@@ -71,6 +74,31 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     }
     //#endif
 
+    //#if (multitenant == true)
+    /// <summary>
+    /// Stores the logo of the tenant the user is signed into and answers with the id it was stored under. The id is new each
+    /// time, so a page or a cache that still shows the old one never takes one for the other.
+    /// </summary>
+    [HttpPost]
+    [RequestSizeLimit(MaxUploadSizeBytes)]
+    [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
+    public async Task<IActionResult> UploadTenantLogo(IFormFile? file, CancellationToken cancellationToken)
+    {
+        var tenant = await GetCurrentTenant(cancellationToken);
+
+        var logoId = Guid.CreateSequentialGuid();
+
+        var result = await UploadAttachment(logoId, [AttachmentKind.TenantLogo], file, cancellationToken);
+
+        if (result is not OkObjectResult)
+            return result;
+
+        await SetTenantLogo(tenant, logoId, cancellationToken);
+
+        return Ok(logoId.ToString());
+    }
+
+    //#endif
     //#if (signalR == true)
     /// <summary>
     /// Takes an image the user attached to an AI chat message and answers with the id it was stored under, which is
@@ -120,6 +148,39 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     {
         await DeleteAttachment(User.GetUserId(), [AttachmentKind.UserProfileImageSmall, AttachmentKind.UserProfileImageOriginal], cancellationToken);
     }
+
+    //#if (multitenant == true)
+    [HttpDelete]
+    [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
+    public async Task DeleteTenantLogo(CancellationToken cancellationToken)
+    {
+        await SetTenantLogo(await GetCurrentTenant(cancellationToken), logoId: null, cancellationToken);
+    }
+
+    private async Task<Tenant> GetCurrentTenant(CancellationToken cancellationToken)
+    {
+        var tenantId = User.GetTenantId();
+
+        return await DbContext.Tenants.FirstOrDefaultAsync(t => t.Id == tenantId, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+    }
+
+    private async Task SetTenantLogo(Tenant tenant, Guid? logoId, CancellationToken cancellationToken)
+    {
+        var previousLogoId = tenant.LogoId;
+
+        tenant.LogoId = logoId;
+        await DbContext.SaveChangesAsync(cancellationToken);
+
+        await responseCacheService.PurgeTenantResponses(tenant);
+
+        // Last, so no page that still names it is served without it.
+        if (previousLogoId is not null)
+        {
+            await DeleteAttachment(previousLogoId.Value, [AttachmentKind.TenantLogo], cancellationToken);
+        }
+    }
+    //#endif
 
     //#if (module == "Sales" || module == "Admin")
     [HttpDelete("{productId}")]
@@ -277,6 +338,9 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
                 // Whatever the user had on screen when they attached it - a crop, a screenshot, a phone photo - so
                 // there is no size below which it is not worth showing the model.
                 AttachmentKind.AiChatImage => (true, 512, 512, true),
+                //#endif
+                //#if (multitenant == true)
+                AttachmentKind.TenantLogo => (true, 512, 512, true),
                 //#endif
                 _ => (false, 0, 0, false)
             };
@@ -465,6 +529,9 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
             //#endif
             //#if (signalR == true)
             AttachmentKind.AiChatImage => appSettings.AiChatImagesDir,
+            //#endif
+            //#if (multitenant == true)
+            AttachmentKind.TenantLogo => appSettings.TenantLogosDir,
             //#endif
             AttachmentKind.UserProfileImageSmall or AttachmentKind.UserProfileImageOriginal => appSettings.UserProfileImagesDir,
             _ => throw new NotImplementedException()
