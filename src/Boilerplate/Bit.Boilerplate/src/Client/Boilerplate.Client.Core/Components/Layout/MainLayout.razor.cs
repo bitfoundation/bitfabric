@@ -10,6 +10,11 @@ namespace Boilerplate.Client.Core.Components.Layout;
 public partial class MainLayout : IAsyncDisposable
 {
     private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal", Overlay = "modal-overlay" } };
+    //#if (multitenant == true)
+
+    /// <summary>How long a prerendered page waits for the tenant's profile, which a page such as Terms asks the api for alone.</summary>
+    private static readonly TimeSpan tenantProfilePrerenderTimeout = TimeSpan.FromSeconds(5);
+    //#endif
 
     [CascadingParameter] public Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
 
@@ -51,8 +56,21 @@ public partial class MainLayout : IAsyncDisposable
     private UserDto? currentUser;
     //#if (multitenant == true)
     private TenantDto? currentTenant;
-    private TenantProfileDto? tenantProfile;
-    /// <summary>The tenant claim <see cref="tenantProfile"/> was loaded under: null for a visitor, whose tenant is the host's.</summary>
+    private TenantProfileDto? TenantProfile
+    {
+        get;
+        set
+        {
+            if (value?.AccentColor != field?.AccentColor)
+            {
+                tenantAccentStyle = TenantAccentStyle.Build(value?.AccentColor);
+            }
+            field = value;
+        }
+    }
+    /// <summary>Built once for each color, as it takes a phone some milliseconds and the layout renders on every navigation.</summary>
+    private MarkupString? tenantAccentStyle;
+    /// <summary>The tenant claim <see cref="TenantProfile"/> was loaded under: null for a visitor, whose tenant is the host's.</summary>
     private Guid? tenantProfileClaim;
     private bool isTenantProfileLoaded;
     //#endif
@@ -85,7 +103,7 @@ public partial class MainLayout : IAsyncDisposable
     {
         object state = (Body, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, partsDeferred
             //#if (multitenant == true)
-            , currentTenant, tenantProfile
+            , currentTenant, TenantProfile
             //#endif
             );
 
@@ -104,7 +122,7 @@ public partial class MainLayout : IAsyncDisposable
 
         if (PrerenderedTenantProfile is not null)
         {
-            tenantProfile = JsonSerializer.Deserialize(PrerenderedTenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
+            TenantProfile = JsonSerializer.Deserialize(PrerenderedTenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
         }
         //#endif
 
@@ -197,7 +215,7 @@ public partial class MainLayout : IAsyncDisposable
             unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.TENANT_UPDATED, _ => InvokeAsync(async () =>
             {
                 // An address of its own, so no cache answers with the profile from before the change.
-                tenantProfile = await tenantController.WithQuery("updated", DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()).GetProfile(getCurrentUserCts.Token);
+                TenantProfile = await tenantController.WithQuery("updated", DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()).GetProfile(getCurrentUserCts.Token);
                 currentTenant = await tenantController.GetCurrentTenant(getCurrentUserCts.Token);
                 StateHasChanged();
             })));
@@ -341,20 +359,33 @@ public partial class MainLayout : IAsyncDisposable
     {
         if (isTenantProfileLoaded && tenantProfileClaim == tenantId) return;
 
+        using var loadCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+
         try
         {
-            tenantProfile = await tenantController.GetProfile(cancellationToken);
+            if (RendererInfo.IsInteractive is false)
+            {
+                loadCts.CancelAfter(tenantProfilePrerenderTimeout);
+            }
+
+            // A tenant's users see what its visitors do, so the profile a visitor's cached page came with is theirs too.
+            if (tenantId is null || TenantProfile?.Id != tenantId)
+            {
+                TenantProfile = await tenantController.GetProfile(loadCts.Token);
+            }
+
             tenantProfileClaim = tenantId;
             isTenantProfileLoaded = true;
 
             if (RendererInfo.IsInteractive is false)
             {
-                PrerenderedTenantProfile = JsonSerializer.Serialize(tenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
+                PrerenderedTenantProfile = JsonSerializer.Serialize(TenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
             }
         }
-        catch (Exception exp) when (exp is not OperationCanceledException)
+        catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
         {
-            exceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+            // The handler ignores a cancellation, and the caches would keep the page without the tenant's brand for days.
+            exceptionHandler.Handle(loadCts.IsCancellationRequested ? new TransientException(localizer[nameof(AppStrings.TransientException)]) : exp, ExceptionDisplayKind.None);
         }
     }
     //#endif

@@ -5,8 +5,8 @@
 
 @*#if (multitenant == true)*@
 @* In the body rather than the head, whose content the app takes over only after its first render: the color would blink. *@
-@TenantAccentStyle.Build(tenantProfile?.AccentColor)
-<CascadingValue Value="currentTenant"><CascadingValue Value="tenantProfile">
+@tenantAccentStyle
+<CascadingValue Value="currentTenant"><CascadingValue Value="TenantProfile">
     @*#endif*@
     <CascadingValue Value="currentDir">
         <CascadingValue Value="currentUser">

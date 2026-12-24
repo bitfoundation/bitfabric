@@ -42,7 +42,7 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         await Page.GetByText(AppStrings.EditTenant, new() { Exact = true }).ClickAsync();
 
         // ---- The color, not saved yet, then the logo ----
-        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Hex" }).FillAsync("#AA3366");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Hex" }).FillEnsuringStable("#AA3366");
         await Page.Keyboard.PressAsync("Tab");
 
         await Page.Locator("input[type=file]").SetInputFilesAsync(new FilePayload { Name = "logo.png", MimeType = "image/png", Buffer = TestImageFactory.Solid(TestImageFactory.Red, 256, 256) });

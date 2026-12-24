@@ -39,6 +39,35 @@
     }
 }
 
+//#if (multitenant == true)
+// The primary roles from a tenant's own color (See MaterialDesignSystem.CreateAccentVariables), as $material-schemes holds
+// a scheme only for the accents the app's menu offers. Without a tenant's color each --app-tenant-* is invalid, and the role
+// keeps the seed's.
+@mixin material-tenant-colors($theme) {
+    $accent: 'var(--app-tenant-accent)';
+    $container: list.nth(('#{$accent} 20%, #FFFFFF', '#{$accent} 40%, #000000'), $theme);
+    $on-container: list.nth(('#{$accent} 45%, #000000', '#{$accent} 30%, #FFFFFF'), $theme);
+
+    @each $role, $mix in (
+        primary-container: $container,
+        on-primary-container: $on-container,
+        inverse-primary: list.nth(('#{$accent} 50%, #FFFFFF', '#{$accent} 70%, #000000'), $theme),
+        secondary-container: $container,
+        on-secondary-container: $on-container
+    ) {
+        --app-tenant-#{$role}: color-mix(in srgb, #{$mix});
+        --md-sys-color-#{$role}: var(--app-tenant-#{$role}, #{material-seed-color($role, $theme)});
+    }
+
+    --md-sys-color-primary: var(--app-tenant-accent, #{material-seed-color(primary, $theme)});
+    --md-sys-color-on-primary: var(--app-tenant-accent-text, #{material-seed-color(on-primary, $theme)});
+}
+
+@function material-seed-color($role, $theme) {
+    @return list.nth(map.get($material-schemes, $material-seed, $role), $theme);
+}
+
+//#endif
 // The accent switcher sets bit's tokens from its own palette, inline on the body and in a stylesheet that outranks this
 // one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/15825
 @mixin material-bit-color-family($name, $fill, $on, $fg, $tint) {

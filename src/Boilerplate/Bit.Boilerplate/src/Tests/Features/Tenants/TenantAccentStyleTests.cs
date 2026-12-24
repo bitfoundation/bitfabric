@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Bit.BlazorUI;
 
 namespace Boilerplate.Tests.Features.Tenants;
@@ -39,11 +40,6 @@ public class TenantAccentStyleTests
 
                 var variables = designSystem.CreateAccentVariables(theme, accentColor, isDark);
 
-                if (variables.TryGetValue("--md-sys-color-primary", out var materialPrimary))
-                {
-                    AssertReads(variables["--md-sys-color-on-primary"], materialPrimary);
-                }
-
                 if (variables.TryGetValue("--glass-tint", out var tint))
                 {
                     AssertReads("#FFFFFF", variables["--glass-tint-fill"]);
@@ -56,5 +52,40 @@ public class TenantAccentStyleTests
                     $"{designSystem.Name}, {(isDark ? "dark" : "light")}: {text} on {background}.");
             }
         }
+    }
+
+    /// <summary>
+    /// The variables a design system adds are written in C# and read in its styles, and no build notices one of the two
+    /// renamed: the tenant's color would just stop showing.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
+    public void EveryVariableIsOneTheDesignSystemsStylesRead()
+    {
+        const string color = "#e11d48";
+
+        foreach (var designSystem in AppDesignSystems.All)
+        {
+            var variables = designSystem.CreateAccentVariables(BitThemeFactory.CreateLightTheme(color), color, false);
+            if (variables.Count is 0) continue;
+
+            var styles = string.Join('\n', Directory.EnumerateFiles(DesignSystemFolder(designSystem.Name), "*.scss").Select(File.ReadAllText));
+
+            foreach (var variable in variables.Keys)
+            {
+                Assert.MatchesRegex(new Regex($@"{variable}(?![\w-])"), styles, $"{designSystem.Name}'s styles don't know {variable}.");
+            }
+        }
+    }
+
+    private static string DesignSystemFolder(string name)
+    {
+        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
+        {
+            var designSystem = Path.Combine(folder.FullName, "Client", "Boilerplate.Client.Core", "DesignSystems", name);
+            if (Directory.Exists(designSystem))
+                return designSystem;
+        }
+
+        throw new DirectoryNotFoundException($"The styles of {name} weren't found above the test binaries.");
     }
 }

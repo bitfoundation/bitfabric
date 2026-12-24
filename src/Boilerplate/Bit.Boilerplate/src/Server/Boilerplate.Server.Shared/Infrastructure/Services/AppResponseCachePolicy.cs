@@ -1,4 +1,5 @@
 //+:cnd:noEmit
+using System.Reflection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Net.Http.Headers;
 using System.Text.RegularExpressions;
@@ -30,6 +31,9 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
     /// show changed on the App settings page. A path tag starts with a slash, so none is ever the same.
     /// </summary>
     public const string AllResponsesCacheTag = "all-responses";
+
+    /// <summary>The version of this build, which a Release build ends with its commit (See Directory.Build.props).</summary>
+    private static readonly string appVersion = typeof(AppResponseCachePolicy).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
 
     /// <summary>
     /// The tag both the ASP.NET Core output cache entry and the CDN edge entry are stored under, so that a single
@@ -123,6 +127,9 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
         // header (it only skips Request-Id, Content-Length and Age), so without this rule the first caller's
         // Access-Control-Allow-Origin would be replayed to every other origin and their browsers would reject it.
         context.CacheVaryByRules.HeaderNames = new[] { HeaderNames.Origin, "X-Origin" };
+
+        // In Redis an entry outlives a deployment, and this version may render or answer the same url differently.
+        context.CacheVaryByRules.VaryByValues.Add("AppVersion", appVersion);
 
         // Only a page's body is culture dependent - its text is translated and its direction flips. An api response
         // carries data, and anything culture shaped in it is formatted by whoever renders it (See

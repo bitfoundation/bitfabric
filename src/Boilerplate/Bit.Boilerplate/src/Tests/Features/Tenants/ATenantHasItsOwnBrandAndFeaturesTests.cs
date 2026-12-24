@@ -114,6 +114,53 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
             return (await response.Content.ReadAsStringAsync(cancellationToken), response.Headers.Age is not null);
         }
     }
+
+    /// <summary>
+    /// A page that asks the api for nothing but the tenant's profile, such as Terms, still comes while the api doesn't answer,
+    /// in the app's own look. No cache keeps that page, so the next one has the tenant's color.
+    /// </summary>
+    [TestMethod]
+    public async Task ASlowApiNeitherHoldsAPageNorLeavesItWithoutItsBrand()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var apiAnswers = false;
+
+        var tenants = A.Fake<ITenantController>();
+        A.CallTo(() => tenants.GetProfile(A<CancellationToken>._)).ReturnsLazily(async (CancellationToken requestAborted) =>
+        {
+            if (apiAnswers is false)
+            {
+                await Task.Delay(Timeout.Infinite, requestAborted);
+            }
+
+            return new() { Id = Guid.NewGuid(), AccentColor = "#aa3366" };
+        });
+
+        await using var server = new AppTestServer();
+        await server.Build(
+            configureTestWebAppServices: services => services.Replace(ServiceDescriptor.Transient(_ => tenants)),
+            configureTestConfiguration: configuration =>
+            {
+                configuration["WebAppRender:PrerenderEnabled"] = "true";
+                configuration["ResponseCaching:EnableOutputCaching"] = "true";
+            }).Start(cancellationToken);
+
+        using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
+
+        using (var slow = await httpClient.GetAsync(new Uri(server.WebAppAddress, PageUrls.Terms), cancellationToken))
+        {
+            var html = await slow.Content.ReadAsStringAsync(cancellationToken);
+            Assert.Contains("</html>", html, "The page didn't come whole.");
+            Assert.DoesNotContain("--bit-clr-pri:", html);
+        }
+
+        apiAnswers = true;
+
+        using var next = await httpClient.GetAsync(new Uri(server.WebAppAddress, PageUrls.Terms), cancellationToken);
+        next.EnsureSuccessStatusCode();
+        Assert.IsNull(next.Headers.Age, "The page made without the tenant's profile was cached.");
+        Assert.Contains("--bit-clr-pri:#aa3366", (await next.Content.ReadAsStringAsync(cancellationToken)).ToLowerInvariant());
+    }
     //#if (signalR == true)
 
     /// <summary>
