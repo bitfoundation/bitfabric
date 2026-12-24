@@ -177,9 +177,9 @@ public static partial class KeysCommand
                 const string skipped = "Didn't add its fingerprint to assetlinks.json";
                 var assetLinks = WellKnownFiles.Files(project, WellKnownFiles.AssetLinks);
 
-                if (project.AppId is not { Length: > 0 } appId)
+                if (await project.ReadAppIdAsync(cli.Runner, cancellationToken) is not { Length: > 0 } appId)
                 {
-                    cli.Console.StepWarning(skipped, $"{project.MauiProject} isn't there or has no <ApplicationId>, so bit doesn't know the app's id. {projectOptions.Maui.Name} names the Android app's .csproj.");
+                    cli.Console.StepWarning(skipped, $"{project.MauiProject} isn't there or has no <ApplicationId> bit could read, so bit doesn't know the app's id. {projectOptions.Maui.Name} names the Android app's .csproj.");
                 }
                 else if (assetLinks.Count == 0)
                 {
@@ -326,14 +326,14 @@ public static partial class KeysCommand
         }
 
         var project = projectName is null && request.Parts.Maui is null ? null : ProjectContext.At(projectDirectory, projectName ?? "", request.Parts);
-        var bundleId = request.BundleId ?? project?.AppId;
+        var bundleId = request.BundleId ?? (project is null ? null : await project.ReadAppIdAsync(cli.Runner, cancellationToken));
 
         if (string.IsNullOrEmpty(bundleId))
         {
             return cli.UsageError("bundle-id-missing", project is null
                 ? "Pass the app's bundle id with --bundle-id, e.g. --bundle-id com.contoso.shop, or run this in a bit Boilerplate project's folder to use its app id. --project names that folder from elsewhere."
                 : File.Exists(Path.Combine(projectDirectory, project.MauiProject))
-                    ? $"{project.MauiProject} has no <ApplicationId>. Pass the app's bundle id with --bundle-id."
+                    ? $"{project.MauiProject} has no <ApplicationId> bit could read. Pass the app's bundle id with --bundle-id."
                     : $"{project.MauiProject} isn't there. Pass the app's bundle id with --bundle-id, or the iOS app's .csproj with --maui.");
         }
 

@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using Bit.Cli.Infrastructure;
 using Bit.Cli.Templates;
 
 namespace Bit.Cli.Projects;
@@ -75,7 +76,22 @@ public sealed partial class ProjectContext
 
     public string? AppId => AppIdOf(MauiProject);
 
-    public string? AppIdOf(string project) => AppIdRegex().Match(ReadText(FullProjectPath(project))) is { Success: true } match ? match.Groups["id"].Value.Trim() : null;
+    /// <summary>The app id as it is written in the project, or null when it has none or has an MSBuild expression there (<see cref="ReadAppIdAsync"/>).</summary>
+    public string? AppIdOf(string project) => AppIdRegex().Match(ReadText(FullProjectPath(project))) is { Success: true } match && match.Groups["id"].Value.Contains("$(", StringComparison.Ordinal) is false ? match.Groups["id"].Value.Trim() : null;
+
+    /// <summary>The published app's id, asking MSBuild for one that is an expression, such as <c>$(ShopAppId)</c>.</summary>
+    public async Task<string?> ReadAppIdAsync(IProcessRunner runner, CancellationToken cancellationToken)
+    {
+        if (AppId is { } appId)
+            return appId;
+
+        if (ReadText(FullProjectPath(MauiProject)).Contains("<ApplicationId", StringComparison.Ordinal) is false)
+            return null;
+
+        var evaluation = await runner.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = ["msbuild", MauiProject, "-getProperty:ApplicationId", "-p:Configuration=Release"], WorkingDirectory = Directory, Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
+
+        return evaluation.Succeeded ? evaluation.OutputLines.LastOrDefault()?.Trim() : null;
+    }
 
     public IReadOnlyList<string> WebProjects => Parts.Web.Count > 0 ? Parts.Web : [.. FilesUnder(Path.Combine(Directory, "src", "Client"), "*.csproj").Where(IsWebProject)];
 
