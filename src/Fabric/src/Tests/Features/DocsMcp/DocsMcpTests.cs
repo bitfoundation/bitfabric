@@ -159,7 +159,10 @@ public partial class DocsMcpTests
         var upToDate = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = newest.Version });
         Assert.StartsWith($"{newest.Version} is up to date: the newest version is {newest.Version}", upToDate);
         Assert.Contains(newest.Highlights.First().Title.En, upToDate);
-        Assert.AreEqual($"12.0.0-pre-01 is up to date: the newest version is {newestName}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.", await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "12.0.0-pre-01" }));
+
+        // A version without release notes, as it is newer than every one listed
+        var next = $"{int.Parse(newest.Version.Split('.')[0], CultureInfo.InvariantCulture) + 1}.0.0-pre-01";
+        Assert.AreEqual($"{next} is up to date: the newest version is {newestName}, released {newest.ReleasedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.", await Call(mcp, "GetBitFabricReleases", new() { ["version"] = next }));
 
         // Without a version: the list, then the newest one's highlights
         var list = await Call(mcp, "GetBitFabricReleases");

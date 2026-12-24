@@ -121,16 +121,16 @@ public class ReleaseNotesTests
 
     /// <summary>
     /// release-stories.json, edited by hand when the founder picks the stories again: every text in English and Persian,
-    /// an icon the app has, a call to action to a page of the site, and the major version bit Fabric's newest release is on,
-    /// so a new major version's first notes ask for its own stories.
+    /// an icon the app has, a call to action to a page of the site, and the major version bit Fabric's newest stable release is
+    /// on, so a new major version's stable notes ask for its own stories.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
-    public void TheStoriesFile_Should_GiveEveryStoryInEnglishAndPersian_ForTheNewestMajorVersion()
+    public void TheStoriesFile_Should_GiveEveryStoryInEnglishAndPersian_ForTheNewestStableMajorVersion()
     {
         var icons = typeof(BitIconName).GetFields(BindingFlags.Public | BindingFlags.Static).Select(field => field.Name).ToHashSet(StringComparer.Ordinal);
         var stories = ReleaseStoriesCatalog.Stories;
 
-        Assert.AreEqual(ReleaseNotesCatalog.Newest.Version.Split('.')[0], stories.Major.ToString(CultureInfo.InvariantCulture), "The stories are about the major version of the newest release.");
+        Assert.AreEqual(ReleaseNotesCatalog.Latest.Version.Split('.')[0], stories.Major.ToString(CultureInfo.InvariantCulture), "The stories are about the major version of the newest stable release.");
         Assert.IsNotEmpty(stories.Stories);
         Assert.StartsWith("/", stories.Cta.Url, "The call to action leads to a page of the site.");
 
@@ -166,7 +166,7 @@ public class ReleaseNotesTests
             {
                 Assert.IsTrue(packages.TryGetValue("Bit.BlazorUI", out var blazorUI), $"{version} on {framework} brings bit BlazorUI.");
                 Assert.AreEqual(version.Split('.')[0], blazorUI.Split('.')[0], $"{version} on {framework} brings a bit BlazorUI of its own major version.");
-                Assert.IsLessThanOrEqualTo(0, ReleaseNotesCatalog.VersionComparer.Instance.Compare(blazorUI, version), $"{version} on {framework} brings a bit BlazorUI no newer than itself, as 11.2.0 ships on 11.2.0-pre-03 and 11.3.0-pre-01 on 11.2.0.");
+                Assert.IsLessThanOrEqualTo(0, ReleaseNotesCatalog.VersionComparer.Instance.Compare(blazorUI.Split('-')[0], version.Split('-')[0]), $"{version} on {framework} brings a bit BlazorUI of no later release than its own, as 11.3.0-pre-01 ships on 11.2.0 and 12.0.0-pre-01 on 12.0.0-pre-02.");
                 foreach (var database in new[] { "Microsoft.EntityFrameworkCore.SqlServer", "Npgsql.EntityFrameworkCore.PostgreSQL", "Microsoft.EntityFrameworkCore.Sqlite", "MySql.EntityFrameworkCore" })
                 {
                     Assert.IsTrue(packages.ContainsKey(database), $"{version} on {framework} has {database}, as its caps take every database option.");
