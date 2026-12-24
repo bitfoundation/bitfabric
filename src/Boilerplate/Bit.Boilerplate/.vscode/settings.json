@@ -32,6 +32,7 @@
         "git commit": true,
         "git fetch": true,
         "git pull": true,
+        "git push --force-with-lease": true,
         "git switch": true,
         "git checkout": true,
         "git branch": true,
@@ -56,6 +57,7 @@
         "podman images": true,
         "podman start": true,
         "podman stop": true,
+        "podman volume rm": true,
         "podman machine start": true,
         "podman machine list": true,
         "docker ps": true,
@@ -63,7 +65,8 @@
         "docker inspect": true,
         "docker images": true,
         "docker start": true,
-        "docker stop": true
+        "docker stop": true,
+        "docker volume rm": true
     },
     "chat.tools.urls.autoApprove": {
         "https://learn.microsoft.com": true,

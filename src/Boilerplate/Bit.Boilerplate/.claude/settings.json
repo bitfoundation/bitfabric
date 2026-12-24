@@ -76,10 +76,8 @@
             "Bash(podman machine reset *)",
             "Bash(podman machine init *)",
             "Bash(podman system reset *)",
-            "Bash(podman volume rm *)",
             "Bash(podman volume prune *)",
             "Bash(docker system prune *)",
-            "Bash(docker volume rm *)",
             "Bash(docker volume prune *)",
             "PowerShell(git push --force *)",
             "PowerShell(git push -f *)",
@@ -100,10 +98,8 @@
             "PowerShell(podman machine reset *)",
             "PowerShell(podman machine init *)",
             "PowerShell(podman system reset *)",
-            "PowerShell(podman volume rm *)",
             "PowerShell(podman volume prune *)",
             "PowerShell(docker system prune *)",
-            "PowerShell(docker volume rm *)",
             "PowerShell(docker volume prune *)"
         ]
     }
