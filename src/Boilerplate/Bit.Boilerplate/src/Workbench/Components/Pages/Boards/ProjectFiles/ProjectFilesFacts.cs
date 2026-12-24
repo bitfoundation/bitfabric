@@ -33,7 +33,6 @@ public static class ProjectFilesFacts
     public const string VsConfigFile = ".vsconfig";
     public const string VsSettingsFile = "settings.VisualStudio.json";
     public const string VsCodeSettingsFile = ".vscode/settings.json";
-    public const string VsCodeExtensionsFile = ".vscode/extensions.json";
     public const string VsCodeLaunchFile = ".vscode/launch.json";
     public const string VsCodeTasksFile = ".vscode/tasks.json";
     public const string McpFile = ".mcp.json";
@@ -351,7 +350,6 @@ public static class ProjectFilesFacts
         new(VsConfigFile),
         new(VsSettingsFile),
         new(VsCodeSettingsFile),
-        new(VsCodeExtensionsFile),
         new(VsCodeLaunchFile),
         new(VsCodeTasksFile),
         new(McpFile),

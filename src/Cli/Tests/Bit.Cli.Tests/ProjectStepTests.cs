@@ -973,7 +973,7 @@ public class ProjectStepTests
     {
         using var host = new TestHost(HostOs.Linux);
         var (project, vsCode) = FakeVsCode(host);
-        WriteRecommendations(project, "Anthropic.claude-code", "EditorConfig.EditorConfig");
+        WriteRecommendations(project, "EditorConfig.EditorConfig");
         var attempts = 0;
         host.Runner.On(vsCode.Name, "--install-extension", spec =>
         {
@@ -985,9 +985,9 @@ public class ProjectStepTests
 
         Assert.AreEqual(StepStatus.Warning, result.Status, "An extension that won't install is a note, not a failed run.");
         Assert.AreEqual("claude-code", result.Detail);
-        Assert.AreEqual($"{ProcessSpec.Quote(vsCode.Path)} --install-extension Anthropic.claude-code", result.FollowUp);
+        Assert.AreEqual($"{ProcessSpec.Quote(vsCode.Path)} --install-extension anthropic.claude-code", result.FollowUp);
         Assert.AreEqual(2, attempts);
-        CollectionAssert.AreEqual(new[] { "--install-extension", "Anthropic.claude-code" }, host.Runner.Calls.Where(c => c.Arguments.FirstOrDefault() is "--install-extension").Last().Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "--install-extension", "anthropic.claude-code" }, host.Runner.Calls.Where(c => c.Arguments.FirstOrDefault() is "--install-extension").Last().Arguments.ToArray());
     }
 
     [TestMethod]
@@ -1006,7 +1006,7 @@ public class ProjectStepTests
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
         var install = host.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() is "--install-extension");
-        CollectionAssert.AreEqual(new[] { "--install-extension", "Anthropic.claude-code" }, install.Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "--install-extension", "anthropic.claude-code" }, install.Arguments.ToArray());
 
         await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
 
@@ -1018,7 +1018,6 @@ public class ProjectStepTests
     {
         using var host = new TestHost(HostOs.Linux);
         var (project, vsCode) = FakeVsCode(host);
-        WriteRecommendations(project, "Anthropic.claude-code");
         host.Runner.On(vsCode.Name, "--install-extension", spec =>
         {
             vsCode.Installed.UnionWith(spec.Arguments.Where(a => a.StartsWith('-') is false));
@@ -1026,7 +1025,9 @@ public class ProjectStepTests
         });
         var steps = new ProjectSteps(host.Services, project);
 
-        await steps.VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
+        var installed = await steps.VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
+        Assert.AreEqual("claude-code", installed.Detail, "A project that recommends no extension gets Claude Code too.");
+
         await steps.TrustAsync(_ => { }, CancellationToken.None);
 
         var projects = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(host.Home, ".claude.json")))!["projects"]!;
