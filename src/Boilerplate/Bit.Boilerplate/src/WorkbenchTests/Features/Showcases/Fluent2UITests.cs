@@ -79,14 +79,17 @@ public class Fluent2UITests : ShowcaseUITest
     {
         await OpenTheThemePage("buttons", "light");
 
-        var item = StateOf("BitMenuButton", WorkbenchStrings.ThemeStateDefault).GetByRole(AriaRole.Menuitem, new() { IncludeHidden = true }).First;
+        // A menu has its items only while it is open, which moves it out of its state.
+        await Press(StateOf("BitMenuButton", WorkbenchStrings.ThemeStateDefault).GetByRole(AriaRole.Button));
+
+        var menu = Page.Locator(".fluent2-menu-popup").Locator("visible=true");
+        var item = menu.GetByRole(AriaRole.Menuitem).First;
 
         Assert.AreEqual("400 | 4px | 6px 8px",
                         await item.EvaluateAsync<string>("item => { const style = getComputedStyle(item); return `${style.fontWeight} | ${style.borderRadius} | ${style.padding}`; }"));
 
         // Rounded all round, the top corners included.
-        Assert.AreEqual("4px", await StateOf("BitMenuButton", WorkbenchStrings.ThemeStateDefault).Locator(".fluent2-menu-popup")
-                                         .EvaluateAsync<string>("popup => getComputedStyle(popup).borderRadius"));
+        Assert.AreEqual("4px", await menu.EvaluateAsync<string>("popup => getComputedStyle(popup).borderRadius"));
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
