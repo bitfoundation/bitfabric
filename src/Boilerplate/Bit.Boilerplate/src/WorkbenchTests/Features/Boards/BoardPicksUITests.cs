@@ -13,7 +13,7 @@ public class BoardPicksUITests : WorkbenchPageTest
     private ILocator Pick(string provider) => Page.GetByRole(AriaRole.Checkbox, new() { Name = $"Set up {provider}", Exact = true });
 
     /// <summary>What the reader presses to pick a provider: its checkbox's label, which covers the box.</summary>
-    private ILocator PickLabel(string provider) => Page.Locator("#providers label", new() { HasTextRegex = new Regex($"^Set up {provider}$") });
+    private ILocator PickLabel(string provider) => Page.Locator("#providers label", new() { HasTextRegex = new Regex($@"^\s*Set up {provider}\s*$") });
 
     private ILocator SubmitBar => Page.GetByRole(AriaRole.Region, new() { Name = WorkbenchStrings.BoardSubmitRegion, Exact = true });
 
