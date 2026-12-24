@@ -169,8 +169,7 @@ public static class ProjectFilesTourFacts
             new GuideText("`.vscode/` does the same for VS Code:"),
             new GuideTable(["File", "What it does"],
             [
-                ["`settings.json`", "LF and UTF-8 on save; `Boilerplate.Web.slnf` as the default solution; the tests' `.runsettings`; file nesting (`.razor.cs` and `.razor.scss` under their `.razor`, translations under their `.resx`, `CLAUDE.md` and `GEMINI.md` under `AGENTS.md`); Markdown opening as a preview; GitHub Copilot's permissions (next stop)"],
-                ["`extensions.json`", "the one extension it recommends, Claude Code, which `bit new` and `bit setup` install"],
+                ["`settings.json`", "LF and UTF-8 on save; `Boilerplate.Web.slnf` as the default solution; the tests' `.runsettings`; file nesting (`.razor.cs` and `.razor.scss` under their `.razor`, translations under their `.resx`, `CLAUDE.md` and `GEMINI.md` under `AGENTS.md`); Markdown opening as a preview; no extension recommendations; GitHub Copilot's permissions (next stop)"],
                 ["`launch.json`", "two debug configurations, Server.Web and Server.Api: pick one in Run and Debug, then F5"],
                 ["`tasks.json`", "Run the Android app, which runs `bit run android` from Terminal, Run Task (the .NET MAUI and Blazor Hybrid board, `/boards/maui-blazor-hybrid`)"],
                 ["`mcp.json`", "the MCP servers for GitHub Copilot (next stop)"]

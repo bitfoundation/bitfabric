@@ -1100,7 +1100,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     /// <summary>The extensions VS Code has after the extensions step, so the folder is trusted for Claude Code and Codex before their first run.</summary>
     private readonly HashSet<string> vsCodeExtensions = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>The extensions the project recommends, Claude Code and Codex among them, and bit's own from bit's package.</summary>
+    /// <summary>Claude Code, the extensions the project recommends, and bit's own from bit's package.</summary>
     public async Task<StepResult> VsCodeExtensionsAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         var recommended = await RecommendedExtensionsAsync(progress, cancellationToken);
@@ -1128,10 +1128,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     private async Task<StepResult> RecommendedExtensionsAsync(Action<string> progress, CancellationToken cancellationToken)
     {
-        var recommended = ReadRecommendedExtensions(project.Directory);
-
-        if (recommended.Count == 0)
-            return StepResult.Skipped("Skipped VS Code extensions", "the project recommends none");
+        string[] recommended = [.. ReadRecommendedExtensions(project.Directory).Prepend(Extension.AiCatalog.Find("claude")!.ExtensionId).Distinct(StringComparer.OrdinalIgnoreCase)];
 
         if (IdeLocator.FindVsCode(cli.Environment, Runner) is not { } code)
             return StepResult.Skipped("Skipped VS Code extensions", "VS Code isn't installed");
@@ -1141,7 +1138,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         var wanted = recommended.Where(id => installed?.Contains(id) is not true).ToList();
 
         if (installed is not null && wanted.Count == 0)
-            return StepResult.Succeeded("Extensions already installed", $"{recommended.Count} recommended for VS Code");
+            return StepResult.Succeeded("Extensions already installed", $"{recommended.Length} recommended for VS Code");
 
         var missing = wanted;
         var builtIn = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -1164,7 +1161,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                 $"{ProcessSpec.Quote(code.Executable)} {string.Join(' ', InstallArguments(missing))}", last is null ? null : DiagnosticCodes.FirstErrorLine(last.Output));
 
         return added.Count == 0
-            ? StepResult.Succeeded("Extensions already installed", $"{recommended.Count} recommended for VS Code")
+            ? StepResult.Succeeded("Extensions already installed", $"{recommended.Length} recommended for VS Code")
             : StepResult.Succeeded($"Installed {added.Count} VS Code extension{(added.Count == 1 ? "" : "s")}", ExtensionNames(added));
     }
 

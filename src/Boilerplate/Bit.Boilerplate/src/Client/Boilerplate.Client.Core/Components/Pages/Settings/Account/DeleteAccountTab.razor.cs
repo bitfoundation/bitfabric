@@ -25,12 +25,16 @@ public partial class DeleteAccountTab
         {
             if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
             {
+                //#if (offlineDb == true)
+                var userId = (await AuthenticationStateTask).User.GetUserId(); // Deleting the account may sign the user out before the lines below.
+                //#endif
+
                 await userController.Delete(CurrentCancellationToken);
 
                 //#if (offlineDb == true)
                 try
                 {
-                    await offlineDb.DeleteAccount();
+                    await offlineDb.DeleteAccount(userId);
                 }
                 catch (Exception exp)
                 {

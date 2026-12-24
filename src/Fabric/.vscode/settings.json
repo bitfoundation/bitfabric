@@ -89,6 +89,7 @@
     "workbench.editorAssociations": {
         "*.md": "vscode.markdown.preview.editor"
     },
+    "extensions.ignoreRecommendations": true,
     "aspire.dashboardBrowser": "notification",
     "workbench.browser.openLocalhostLinks": false
 }

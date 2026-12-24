@@ -552,7 +552,7 @@ public class ExtensionTests
         var code = typeof(ExtensionTests).Assembly.Location;
         var name = Path.GetFileNameWithoutExtension(code);
         host.Runner.Executables["code"] = code;
-        host.Runner.On(name, "--list-extensions", _ => new ProcessResult { ExitCode = 0, Output = "ms-dotnettools.csharp\nbitfoundation.bit" });
+        host.Runner.On(name, "--list-extensions", _ => new ProcessResult { ExitCode = 0, Output = "anthropic.claude-code\nbitfoundation.bit" });
         host.Runner.On(name, "--install-extension", _ => new ProcessResult { ExitCode = 0 });
         int Installs() => host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "--install-extension");
 
