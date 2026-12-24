@@ -76,7 +76,7 @@ public static class IDistributedApplicationBuilderExtensions
                 return builder;
 
             builder.CreateResourceBuilder(dbGate)
-                .WithImageTag("7.3.7")
+                .WithImageTag("7.4.0")
                 .WithDataVolume()
                 .WithExplicitStart();
 
