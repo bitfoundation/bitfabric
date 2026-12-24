@@ -1,5 +1,69 @@
 [
     {
+        "version": "12.0.0-pre-01",
+        "releasedOn": "2026-12-24",
+        "groups": [
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "Camera",
+                        "title": { "en": "Photos that work offline", "fa": "عکس‌هایی که آفلاین کار می‌کنند" },
+                        "text": {
+                            "en": "In an app that works offline, people now add photos to an item with no connection too. Everything is saved on their device first and reaches your server when they are back online. When two people change the same item, both changes are kept, and people are asked to choose only when both changed the same thing in it.",
+                            "fa": "در اپی که آفلاین کار می‌کند، کاربران حالا بدون اینترنت عکس هم به یک مورد اضافه می‌کنند. همه‌چیز اول روی دستگاه خودشان ذخیره می‌شود و وقتی دوباره آنلاین شوند به سرور شما می‌رسد. وقتی دو نفر یک مورد را تغییر دهند، هر دو تغییر می‌مانند و فقط وقتی هر دو یک چیز آن را عوض کرده باشند، از کاربر می‌پرسد کدام بماند."
+                        }
+                    },
+                    {
+                        "icon": "Color",
+                        "title": { "en": "Each customer sees their own brand", "fa": "هر مشتری برند خودش را می‌بیند" },
+                        "text": {
+                            "en": "In an app that serves several companies, each company's admin uploads a logo and picks a color, and the app takes both, in light and dark.",
+                            "fa": "در اپی که به چند شرکت سرویس می‌دهد، ادمین هر شرکت لوگو و رنگ خودش را انتخاب می‌کند و اپ هر دو را به کار می‌برد، در حالت روشن و تیره."
+                        }
+                    },
+                    {
+                        "icon": "Robot",
+                        "title": { "en": "Each customer decides about the AI chat", "fa": "هر مشتری دربارهٔ چت AI تصمیم می‌گیرد" },
+                        "text": {
+                            "en": "In the same app, a company's own admin can now turn the AI chat and voice calls off for their people, without asking you.",
+                            "fa": "در همان اپ، ادمین هر شرکت حالا خودش چت AI و تماس صوتی را برای افرادش خاموش می‌کند، بدون اینکه از شما بخواهد."
+                        }
+                    },
+                    {
+                        "icon": "BlockContact",
+                        "title": { "en": "Disable a user, and enable them again", "fa": "کاربر را غیرفعال و دوباره فعال کنید" },
+                        "text": {
+                            "en": "An admin closes someone's access from the Users page. They are signed out everywhere right away, and nothing they made is deleted.",
+                            "fa": "ادمین از صفحهٔ کاربران دسترسی یک نفر را می‌بندد. او فوری از همه‌جا خارج می‌شود و چیزی که ساخته پاک نمی‌شود."
+                        }
+                    },
+                    {
+                        "icon": "SpeedHigh",
+                        "title": { "en": "Faster, smoother pages", "fa": "صفحه‌های سریع‌تر و روان‌تر" },
+                        "text": {
+                            "en": "The buttons, lists and other parts your pages are made of take about a third less memory than before and do far less work, on people's devices and on your server.",
+                            "fa": "دکمه‌ها، فهرست‌ها و بقیهٔ بخش‌هایی که صفحه‌ها از آن‌ها ساخته شده‌اند حدود یک‌سوم کمتر از قبل حافظه می‌گیرند و کار خیلی کمتری انجام می‌دهند، هم روی دستگاه کاربران و هم روی سرور شما."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "Broom",
+                        "title": { "en": "Delete a project while your apps stay open", "fa": "پروژه را پاک کنید و اپ‌هایتان باز بمانند" },
+                        "text": {
+                            "en": "bit remove, the command that deletes a project's folder, no longer closes your editor, terminal or emulator because one of them is using it.",
+                            "fa": "bit remove، دستوری که فولدر یک پروژه را پاک می‌کند، دیگر ادیتور، ترمینال یا emulator شما را به این دلیل که از آن استفاده می‌کنند نمی‌بندد."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "11.3.0-pre-02",
         "releasedOn": "2026-12-23",
         "groups": [
