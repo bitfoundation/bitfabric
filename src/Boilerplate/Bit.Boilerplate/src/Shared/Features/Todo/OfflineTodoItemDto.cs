@@ -7,7 +7,7 @@ namespace Boilerplate.Shared.Features.Todo;
 /// bytes are saved, uploaded and downloaded on their own by <c>Bit.Bsync.Attachments</c>.
 /// </summary>
 [DtoResourceType(typeof(AppStrings))]
-public partial class OfflineTodoItemDto : IBsyncEntity
+public partial class OfflineTodoItemDto : IBsyncEntity, IValidatableObject
 {
     /// <summary>
     /// How many the page lets a user add. An item may have more, as it keeps the photos of both devices when two add some
@@ -38,4 +38,15 @@ public partial class OfflineTodoItemDto : IBsyncEntity
     /// <summary>Keeps what a newer version of the app added, when this one saves the item.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Unknown { get; set; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (Photos.Count > MaxSyncedPhotosCount
+            || Photos.DistinctBy(photo => photo.Id).Count() != Photos.Count
+            || Photos.Exists(photo => photo.ContentType.StartsWith("image/", StringComparison.Ordinal) is false
+                || photo is not { Id.Length: > 0 and <= 64, Sha256.Length: 64, ContentType.Length: <= 128, FileName.Length: <= 256 }))
+        {
+            yield return new ValidationResult(errorMessage: null, memberNames: [nameof(Photos)]);
+        }
+    }
 }

@@ -14,6 +14,9 @@ public partial class _20261116101143_Initial : Migration
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.EnsureSchema(
+            name: "sync");
+
+        migrationBuilder.EnsureSchema(
             name: "jobs");
 
         migrationBuilder.CreateTable(
@@ -54,7 +57,22 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
-            name: "bs_document_access",
+            name: "DataProtectionKeys",
+            columns: table => new
+            {
+                Id = table.Column<int>(type: "INTEGER", nullable: false)
+                    .Annotation("Sqlite:Autoincrement", true),
+                FriendlyName = table.Column<string>(type: "TEXT", nullable: true),
+                Xml = table.Column<string>(type: "TEXT", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_DataProtectionKeys", x => x.Id);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "DocumentAccess",
+            schema: "sync",
             columns: table => new
             {
                 feed_id = table.Column<long>(type: "INTEGER", nullable: false),
@@ -67,11 +85,12 @@ public partial class _20261116101143_Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_bs_document_access", x => new { x.feed_id, x.principal_key, x.version });
+                table.PrimaryKey("PK_DocumentAccess", x => new { x.feed_id, x.principal_key, x.version });
             });
 
         migrationBuilder.CreateTable(
-            name: "bs_documents",
+            name: "Documents",
+            schema: "sync",
             columns: table => new
             {
                 feed_id = table.Column<long>(type: "INTEGER", nullable: false),
@@ -83,11 +102,12 @@ public partial class _20261116101143_Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_bs_documents", x => new { x.feed_id, x.id_key });
+                table.PrimaryKey("PK_Documents", x => new { x.feed_id, x.id_key });
             });
 
         migrationBuilder.CreateTable(
-            name: "bs_feeds",
+            name: "Feeds",
+            schema: "sync",
             columns: table => new
             {
                 feed_id = table.Column<long>(type: "INTEGER", nullable: false)
@@ -101,67 +121,7 @@ public partial class _20261116101143_Initial : Migration
             },
             constraints: table =>
             {
-                table.PrimaryKey("PK_bs_feeds", x => x.feed_id);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "bs_head_samples",
-            columns: table => new
-            {
-                feed_id = table.Column<long>(type: "INTEGER", nullable: false),
-                recorded_at = table.Column<long>(type: "INTEGER", nullable: false),
-                version = table.Column<long>(type: "INTEGER", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_bs_head_samples", x => new { x.feed_id, x.recorded_at });
-            });
-
-        migrationBuilder.CreateTable(
-            name: "bs_meta",
-            columns: table => new
-            {
-                key = table.Column<string>(type: "TEXT", maxLength: 128, nullable: false),
-                value = table.Column<string>(type: "TEXT", maxLength: 512, nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_bs_meta", x => x.key);
-            });
-
-        migrationBuilder.CreateTable(
-            name: "bs_receipts",
-            columns: table => new
-            {
-                feed_id = table.Column<long>(type: "INTEGER", nullable: false),
-                operation_key = table.Column<byte[]>(type: "BLOB", maxLength: 512, nullable: false),
-                operation_id = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
-                fingerprint = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
-                kind = table.Column<short>(type: "INTEGER", nullable: false),
-                version = table.Column<long>(type: "INTEGER", nullable: true),
-                error_code = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
-                message = table.Column<string>(type: "TEXT", nullable: true),
-                document = table.Column<string>(type: "TEXT", nullable: true),
-                arguments = table.Column<string>(type: "TEXT", nullable: true),
-                created_at = table.Column<long>(type: "INTEGER", nullable: false)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_bs_receipts", x => new { x.feed_id, x.operation_key });
-            });
-
-        migrationBuilder.CreateTable(
-            name: "DataProtectionKeys",
-            columns: table => new
-            {
-                Id = table.Column<int>(type: "INTEGER", nullable: false)
-                    .Annotation("Sqlite:Autoincrement", true),
-                FriendlyName = table.Column<string>(type: "TEXT", nullable: true),
-                Xml = table.Column<string>(type: "TEXT", nullable: true)
-            },
-            constraints: table =>
-            {
-                table.PrimaryKey("PK_DataProtectionKeys", x => x.Id);
+                table.PrimaryKey("PK_Feeds", x => x.feed_id);
             });
 
         migrationBuilder.CreateTable(
@@ -252,6 +212,55 @@ public partial class _20261116101143_Initial : Migration
             constraints: table =>
             {
                 table.PrimaryKey("PK_HangfireSet", x => new { x.Key, x.Value });
+            });
+
+        migrationBuilder.CreateTable(
+            name: "HeadSamples",
+            schema: "sync",
+            columns: table => new
+            {
+                feed_id = table.Column<long>(type: "INTEGER", nullable: false),
+                recorded_at = table.Column<long>(type: "INTEGER", nullable: false),
+                version = table.Column<long>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_HeadSamples", x => new { x.feed_id, x.recorded_at });
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Meta",
+            schema: "sync",
+            columns: table => new
+            {
+                key = table.Column<string>(type: "TEXT", maxLength: 128, nullable: false),
+                value = table.Column<string>(type: "TEXT", maxLength: 512, nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Meta", x => x.key);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "Receipts",
+            schema: "sync",
+            columns: table => new
+            {
+                feed_id = table.Column<long>(type: "INTEGER", nullable: false),
+                operation_key = table.Column<byte[]>(type: "BLOB", maxLength: 512, nullable: false),
+                operation_id = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                fingerprint = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                kind = table.Column<short>(type: "INTEGER", nullable: false),
+                version = table.Column<long>(type: "INTEGER", nullable: true),
+                error_code = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                message = table.Column<string>(type: "TEXT", nullable: true),
+                document = table.Column<string>(type: "TEXT", nullable: true),
+                arguments = table.Column<string>(type: "TEXT", nullable: true),
+                created_at = table.Column<long>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Receipts", x => new { x.feed_id, x.operation_key });
             });
 
         migrationBuilder.CreateTable(
@@ -1085,32 +1094,30 @@ public partial class _20261116101143_Initial : Migration
             columns: new[] { "UserId", "At" });
 
         migrationBuilder.CreateIndex(
+            name: "IX_Categories_TenantId_Name",
+            table: "Categories",
+            columns: new[] { "TenantId", "Name" },
+            unique: true);
+
+        migrationBuilder.CreateIndex(
             name: "bs_document_access_document",
-            table: "bs_document_access",
+            schema: "sync",
+            table: "DocumentAccess",
             columns: new[] { "feed_id", "id_key", "principal_key" },
             unique: true);
 
         migrationBuilder.CreateIndex(
             name: "bs_documents_feed",
-            table: "bs_documents",
+            schema: "sync",
+            table: "Documents",
             columns: new[] { "feed_id", "version" },
             unique: true);
 
         migrationBuilder.CreateIndex(
             name: "bs_feeds_scope",
-            table: "bs_feeds",
+            schema: "sync",
+            table: "Feeds",
             columns: new[] { "collection_key", "scope_key" },
-            unique: true);
-
-        migrationBuilder.CreateIndex(
-            name: "bs_receipts_age",
-            table: "bs_receipts",
-            columns: new[] { "feed_id", "created_at" });
-
-        migrationBuilder.CreateIndex(
-            name: "IX_Categories_TenantId_Name",
-            table: "Categories",
-            columns: new[] { "TenantId", "Name" },
             unique: true);
 
         migrationBuilder.CreateIndex(
@@ -1255,6 +1262,12 @@ public partial class _20261116101143_Initial : Migration
             column: "UserSessionId",
             unique: true,
             filter: "[UserSessionId] IS NOT NULL");
+
+        migrationBuilder.CreateIndex(
+            name: "bs_receipts_age",
+            schema: "sync",
+            table: "Receipts",
+            columns: new[] { "feed_id", "created_at" });
 
         migrationBuilder.CreateIndex(
             name: "IX_RoleClaims_RoleId_ClaimType_ClaimValue",
@@ -1452,25 +1465,19 @@ public partial class _20261116101143_Initial : Migration
             name: "AuditEntries");
 
         migrationBuilder.DropTable(
-            name: "bs_document_access");
-
-        migrationBuilder.DropTable(
-            name: "bs_documents");
-
-        migrationBuilder.DropTable(
-            name: "bs_feeds");
-
-        migrationBuilder.DropTable(
-            name: "bs_head_samples");
-
-        migrationBuilder.DropTable(
-            name: "bs_meta");
-
-        migrationBuilder.DropTable(
-            name: "bs_receipts");
-
-        migrationBuilder.DropTable(
             name: "DataProtectionKeys");
+
+        migrationBuilder.DropTable(
+            name: "DocumentAccess",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
+            name: "Documents",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
+            name: "Feeds",
+            schema: "sync");
 
         migrationBuilder.DropTable(
             name: "HangfireCounter",
@@ -1505,6 +1512,14 @@ public partial class _20261116101143_Initial : Migration
             schema: "jobs");
 
         migrationBuilder.DropTable(
+            name: "HeadSamples",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
+            name: "Meta",
+            schema: "sync");
+
+        migrationBuilder.DropTable(
             name: "OAuthAuthorizationCodes");
 
         migrationBuilder.DropTable(
@@ -1515,6 +1530,10 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.DropTable(
             name: "PushNotificationSubscriptions");
+
+        migrationBuilder.DropTable(
+            name: "Receipts",
+            schema: "sync");
 
         migrationBuilder.DropTable(
             name: "RoleClaims");

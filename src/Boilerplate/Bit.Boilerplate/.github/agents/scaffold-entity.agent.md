@@ -41,6 +41,16 @@ A copy of an entity that already works here, renamed and reshaped, beats code wr
 - **Pages** in Client.Core: a grid page and the add/edit modal or page.
 - **Workbench**: each page's entry in its catalog, on a stand-in of the controller, the way `users` is (section 3 of the **workbench** skill). No screenshots of it are taken.
 - **Navigation**: the page's URL in `PageUrls`, and a menu item wherever the existing entities have one, shown only to users with the permission.
+<!--#if (offlineDb == true)-->
+- **Offline**, only when the request says its users work without a connection: it costs a second copy of the data on every device and a rule for two devices changing one row. `TodoItem` is the example, and the Offline data board of the Workbench (`/boards/offline-data`) explains each piece. Such a class is synced instead of served by a controller:
+  - A DTO of its own that implements `IBsyncEntity`, with an `Id` the device gives it, `UpdatedAt`, `Deleted` and `Unknown` as `OfflineTodoItemDto` has them, its name in `OfflineSyncRoutes` and its four types in `OfflineSyncJsonContext` instead of `AppJsonContext`.
+  - An entity with a string `Id`, a `UserId` and properties of the same names and types as the DTO's, which is how they are copied, with no `Version`.
+  - On the server, its line in `OfflineSyncExtensions.AddOfflineSync` (`AddUserItems`) with its own feature. The DTO's attributes are checked there. A write handler is only for what copying properties can't do.
+  - On the device, its property and its line in `OfflineAccount.AddCollections`, with the conflict rule the user agreed to: `BsyncLastWriteWinsConflictHandler` keeps the later change, and `OfflineTodoItemConflicts` shows merging and asking. Keep to the rule in the remarks of `OfflineDb`: a generic method that names a bit Bsync type as its constraint has no lambda and isn't `async`, or the web app doesn't open the page.
+  - Files, when it has some, also in `SyncedFile.GetUnused`, `OfflineAccount.ReleaseFiles` and a handler like `OfflineTodoItemPhotosWriteHandler`, and its feature at the files' endpoint.
+  - The page reads and saves through `OfflineDb.Open()`, the way `OfflineTodoPage` and `OfflineTodoList` do, and its rows are in the user's personal data export.
+  - Its tests: two devices as in `OfflineTodoDevicesTests`, and the page in a browser that goes offline as in `OfflineTodoSyncTests`, which is what shows that the web app still opens it.
+<!--#endif-->
 - **Tests** under `src/Tests` for what this entity adds beyond the copy: the form's validation, and every rule the server enforces, such as who may change a row or what blocks a delete.
 
 ## Done means

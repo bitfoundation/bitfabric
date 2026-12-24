@@ -62,20 +62,21 @@ public static class OfflineDataTourFacts
         ]));
 
     public static readonly GuideStop Recipe = new("recipe", "Your own data", BitIconName.PageAdd, "Make another kind of data work offline",
-        "Notes, for example: five pieces, each a copy of the to-do item's.",
+        "Notes, for example: five small pieces, and the app opens, syncs and deletes them with the to-do items.",
         [
             new GuideVisual(OfflineDataVisuals.Recipe),
             new GuideCode(OfflineDataFacts.RecipePrompt),
             new GuideList(
-                "`OfflineAccount` and `OfflineDb` name the to-do items wherever they sync, pause, delete or note that something waits. Notes go in each of those places.",
-                "Everything under `api/v1/sync` asks for the `Todo_Manage_Self` permission. Change it in `OfflineSyncExtensions` if someone may have notes but no to-do list."),
-            new GuideCallout(true, "Notes with photos? Three more places", "`OfflineSyncRetentionJobRunner`, `OfflineSyncPersonalDataSource` and `OfflineAccount.ReleaseFiles` look for a photo's owner among the to-do items only. Add your notes there, or their photos are deleted as nobody's.")
+                "A property is saved in the table's column of the same name and type. For anything else, give the notes a write handler of their own, the way the to-do items have one for their photos.",
+                "The rules on `NoteDto`, such as `[Required]`, are checked on the server too. A note that breaks one is refused, and stays on the device that sent it.",
+                "Each kind of data has a permission of its own. A user who loses it keeps none of that data on their devices."),
+            new GuideCallout(true, "Notes with photos? Four more places", "A photo no item names is deleted as nobody's. So add your notes to `SyncedFile.GetUnused` and `OfflineAccount.ReleaseFiles`, save which photos a note has the way `OfflineTodoItemPhotosWriteHandler` does, and let their permission reach the files' address in `OfflineSyncExtensions`.")
         ],
-        new("background", "Your notes sync while the app is open, but a phone never sends them in the background. What did you miss?",
+        new("background", "Your notes sync while the app is open. What do they need for a phone to send them in the background too?",
         [
-            new("account", "Notes in the places where OfflineAccount and OfflineDb name the to-do items", true, "The background job only asks OfflineDb whether something waits, and to send it."),
-            new("job", "A second background job, for the notes", false, "One job serves the whole device, whatever kinds of data it has."),
-            new("page", "Opening the notes page once", false, "The job runs with no page. It goes by what OfflineDb knows.")
+            new("nothing", "Nothing", true, "The app's one background job sends whatever waits in the account, and the notes are in it."),
+            new("job", "A background job of their own", false, "One job serves the whole device, whatever kinds of data it has."),
+            new("page", "The notes page, opened once", false, "The job runs with no page. It goes by what waits on the device.")
         ]));
 
     public static readonly GuideStop Fields = new("fields", "New fields", BitIconName.AddField, "New fields, with no migration on the device",
@@ -129,10 +130,10 @@ public static class OfflineDataTourFacts
     public static readonly GuideRecap[] Recap =
     [
         new(BitIconName.Save, "Everything is saved on the device first, a photo before the item that names it."),
-        new(BitIconName.Server, "The write handler checks each change on the server. What your server code changes has to be published."),
+        new(BitIconName.Server, "The server checks each change before it saves it. What your server code changes has to be published."),
         new(BitIconName.CloudNotSynced, "A lost connection is not an error. One quiet line says how sync stands."),
         new(BitIconName.BranchMerge, "Different changes are merged. Two titles ask the user, and the rule is in OfflineTodoItemConflicts."),
-        new(BitIconName.PageAdd, "Another kind of data is five pieces, each a copy of the to-do item's."),
+        new(BitIconName.PageAdd, "Another kind of data is five small pieces, with a permission of its own."),
         new(BitIconName.AddField, "A new field needs no migration on the device, only one for the server's table."),
         new(BitIconName.CellPhone, "A phone may send what waits while the app is closed. Every app sends it as it starts."),
         new(BitIconName.Delete, "The server keeps deletions and unused photos for as long as OfflineHorizon says.")

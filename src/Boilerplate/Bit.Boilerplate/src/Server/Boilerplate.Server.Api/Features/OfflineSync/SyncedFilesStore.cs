@@ -5,10 +5,14 @@ using FluentStorage.Storage;
 namespace Boilerplate.Server.Api.Features.OfflineSync;
 
 /// <summary>
-/// Keeps the synced files in the app's own file storage, named by their SHA-256. An upload in progress stays on the
-/// server's disk until its last chunk arrives and its hash is checked.
+/// Keeps the synced files in the app's own file storage, named by their SHA-256.
 /// </summary>
-public partial class SyncedFilesStore(IStore blobStorage, BsyncFileSystemBlobStore uploadsInProgress) : BsyncStagedBlobStore(uploadsInProgress)
+/// <param name="uploadsInProgressFolder">
+/// Where the chunks of an upload wait on the server's disk, until the last one arrives and its hash is checked. Servers
+/// that run side by side need to share it.
+/// </param>
+public partial class SyncedFilesStore(IStore blobStorage, string uploadsInProgressFolder)
+    : BsyncStagedBlobStore(new BsyncFileSystemBlobStore(uploadsInProgressFolder))
 {
     private const string FolderPath = "offline-sync";
 

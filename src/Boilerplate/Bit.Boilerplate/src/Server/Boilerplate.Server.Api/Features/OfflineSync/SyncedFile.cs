@@ -23,4 +23,10 @@ public partial class SyncedFile
     /// so <see cref="OfflineSyncRetentionJobRunner"/> counts from here.
     /// </summary>
     public DateTimeOffset LastUsedOn { get; set; }
+
+    /// <summary>The files no item has any more. A class of items with files is asked here for its own.</summary>
+    public static IQueryable<SyncedFile> GetUnused(AppDbContext dbContext)
+    {
+        return dbContext.SyncedFiles.Where(file => dbContext.TodoItemPhotos.Any(photo => photo.Sha256 == file.Sha256 && photo.TodoItem!.UserId == file.UserId) == false);
+    }
 }

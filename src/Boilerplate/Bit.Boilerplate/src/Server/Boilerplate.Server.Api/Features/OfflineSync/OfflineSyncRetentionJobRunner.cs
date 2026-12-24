@@ -24,9 +24,8 @@ public partial class OfflineSyncRetentionJobRunner
 
         var unusedSince = timeProvider.GetUtcNow() - OfflineHorizon;
 
-        await dbContext.SyncedFiles
-            .Where(file => file.LastUsedOn < unusedSince
-                && dbContext.TodoItemPhotos.Any(photo => photo.Sha256 == file.Sha256 && photo.TodoItem!.UserId == file.UserId) == false)
+        await SyncedFile.GetUnused(dbContext)
+            .Where(file => file.LastUsedOn < unusedSince)
             .ExecuteDeleteAsync(cancellationToken);
 
         var (files, uploads) = await BsyncBlobCollector.CollectAsync(filesStore, async ct =>

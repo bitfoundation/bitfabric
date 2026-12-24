@@ -1,3 +1,4 @@
+using System.Data.Common;
 using Bit.Bsync;
 using FluentStorage.Storage;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -20,22 +21,75 @@ public static class OfflineSyncExtensions
 
         services.AddBitBsyncServerServices(bsync => bsync
             .UseEntityFrameworkCore<AppDbContext>(sp => createDbContext = GetDbContextFactory(sp.GetRequiredService<DbContextOptions<AppDbContext>>()))
-            .AddCollection<OfflineTodoItemDto>(OfflineSyncRoutes.TodoItems, OfflineSyncJsonContext.Default, configure: collection => collection with
-            {
-                WriteHandler = new OfflineTodoItemWriteHandler(() => createDbContext())
-            }));
+            .AddUserItems<OfflineTodoItemDto, TodoItem>(OfflineSyncRoutes.TodoItems, AppFeatures.Todo.Todo_Manage_Self, UseConnection,
+                item => item.UserId, (item, userId) => item.UserId = userId,
+                items => items with { WriteHandler = new OfflineTodoItemPhotosWriteHandler(items.WriteHandler!, UseConnection) }));
 
         services.AddSingleton<SyncedFilesAccess>();
         services.AddSingleton<IBsyncBlobStore>(sp =>
         {
             var isRunningInsideDocker = Directory.Exists("/container_volume");
             return new SyncedFilesStore(sp.GetRequiredService<IStore>(),
-                new BsyncFileSystemBlobStore(Path.Combine(isRunningInsideDocker ? "/container_volume" : Directory.GetCurrentDirectory(), "App_Data", "offline-sync-uploads")));
+                uploadsInProgressFolder: Path.Combine(isRunningInsideDocker ? "/container_volume" : Directory.GetCurrentDirectory(), "App_Data", "offline-sync-uploads"));
         });
 
         services.AddScoped<OfflineSyncRetentionJobRunner>();
 
         return services;
+
+        AppDbContext UseConnection(DbConnection connection)
+        {
+            var dbContext = createDbContext();
+            dbContext.Database.SetDbConnection(connection);
+            return dbContext;
+        }
+    }
+
+    /// <summary>
+    /// Syncs a class of items each user has of their own, and saves them in the table of <typeparamref name="TEntity"/>.
+    /// Properties of the same name and type are copied, and the attributes of <typeparamref name="TDto"/> are checked first.
+    /// A user without the <paramref name="feature"/> gets no items, and what their devices send is refused.
+    /// What the server itself changes in an item has to be published to the devices too: the
+    /// <see cref="IBsyncAuthority{TDocument}"/> is their <see cref="IBsyncPublisher{TDocument}"/>.
+    /// </summary>
+    private static BsyncServerBuilder AddUserItems<TDto, TEntity>(this BsyncServerBuilder bsync,
+        string name,
+        string feature,
+        Func<DbConnection, AppDbContext> createDbContext,
+        Func<TEntity, Guid> getUserId,
+        Action<TEntity, Guid> setUserId,
+        Func<BsyncServerCollection<TDto>, BsyncServerCollection<TDto>>? configure = null)
+        where TDto : class, IBsyncEntity, new()
+        where TEntity : class, new()
+    {
+        return bsync.AddCollection<TDto>(name, OfflineSyncJsonContext.Default, configure: items =>
+        {
+            items = items.WithEntityFramework(createDbContext, new BsyncEntitySet<TDto, TEntity>
+            {
+                GuidFormat = "D",
+                ScopeOf = entity => getUserId(entity).ToString(),
+                AssignScope = (entity, scope) => setUserId(entity, Guid.Parse(scope))
+            });
+
+            items = items with
+            {
+                Readers = _ => [feature],
+                PrincipalKey = GetReader,
+                ScopeFingerprint = GetReader, // A device whose user gets or loses the feature starts over.
+                CanWrite = (caller, _, _) => caller.Principal.HasFeature(feature),
+                Validator = (_, operation, _) => IsValid(operation.Document) ? null : BsyncPushErrorCodes.Invalid,
+                WriteHandler = new DeletedItemsWriteHandler<TDto>(items.WriteHandler!)
+            };
+
+            return configure is null ? items : configure(items);
+        });
+
+        string GetReader(BsyncCallContext caller) => caller.Principal.HasFeature(feature) ? feature : "none";
+    }
+
+    private static bool IsValid(IBsyncEntity item)
+    {
+        return item.Deleted || Validator.TryValidateObject(item, new ValidationContext(item), validationResults: null, validateAllProperties: true);
     }
 
     /// <summary>
@@ -62,7 +116,7 @@ public static class OfflineSyncExtensions
             SupportedSchemas = schemas,
             ResolveScope = httpContext => httpContext.User.GetUserId().ToString()
         }, OfflineSyncRoutes.Prefix)
-            .RequireAuthorization(AuthPolicies.PRIVILEGED_ACCESS, AppFeatures.Todo.Todo_Manage_Self)
+            .RequireAuthorization(AuthPolicies.PRIVILEGED_ACCESS) // Each class of items asks for a feature of its own.
             .ExcludeFromDescription();
 
         app.MapBitBsyncBlobs(app.ServiceProvider.GetRequiredService<IBsyncBlobStore>(), filesAccess, options, new()
@@ -75,5 +129,19 @@ public static class OfflineSyncExtensions
             .ExcludeFromDescription();
 
         return app;
+    }
+
+    /// <summary>Keeps only the id of a deleted item: the user's other devices need no more to delete it.</summary>
+    private sealed class DeletedItemsWriteHandler<TDto>(IBsyncWriteHandler<TDto> itemsHandler) : IBsyncWriteHandler<TDto>
+        where TDto : class, IBsyncEntity, new()
+    {
+        public async ValueTask<BsyncWriteDecision<TDto>> HandleAsync(BsyncWriteContext<TDto> write, CancellationToken cancellationToken)
+        {
+            var decision = await itemsHandler.HandleAsync(write, cancellationToken);
+
+            return decision.Document is { Deleted: true } item
+                ? BsyncWriteDecision<TDto>.Accept(new() { Id = item.Id, UpdatedAt = item.UpdatedAt, Deleted = true })
+                : decision;
+        }
     }
 }

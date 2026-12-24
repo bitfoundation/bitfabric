@@ -169,7 +169,7 @@ public partial class AppDbContext
 
         //#if (offlineDb == true)
         // After the loops above: these tables number their rows in a Version of their own.
-        modelBuilder.AddBitBsync();
+        ConfigureOfflineSyncTables(modelBuilder);
         //#endif
     }
 
@@ -378,6 +378,33 @@ public partial class AppDbContext
         builder.Entity<UserToken>()
             .ToTable("UserTokens");
     }
+
+    //#if (offlineDb == true)
+    private static void ConfigureOfflineSyncTables(ModelBuilder modelBuilder)
+    {
+        //#if (database != "MySql")
+        const string? schema = "sync";
+        //#endif
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
+        //#if (database == "MySql")
+        const string? schema = null; // They stay in the app's database, as Hangfire's do.
+        //#endif
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
+
+        modelBuilder.AddBitBsync();
+
+        modelBuilder.Entity<BsyncFeedRow>().ToTable("Feeds", schema);
+        modelBuilder.Entity<BsyncDocumentRow>().ToTable("Documents", schema);
+        modelBuilder.Entity<BsyncReceiptRow>().ToTable("Receipts", schema);
+        modelBuilder.Entity<BsyncDocumentAccessRow>().ToTable("DocumentAccess", schema);
+        modelBuilder.Entity<BsyncHeadSampleRow>().ToTable("HeadSamples", schema);
+        modelBuilder.Entity<BsyncMetaRow>().ToTable("Meta", schema);
+    }
+    //#endif
 
     private void ConfigureConcurrencyToken(ModelBuilder modelBuilder)
     {

@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261116101143_Initial";
+    public override string LastMigrationId => "20261224131748__20261116101143_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -65,7 +65,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnique()
                     .HasDatabaseName("bs_document_access_document");
 
-                b.ToTable("bs_document_access");
+                b.ToTable("DocumentAccess", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncDocumentRow", b =>
@@ -104,7 +104,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnique()
                     .HasDatabaseName("bs_documents_feed");
 
-                b.ToTable("bs_documents");
+                b.ToTable("Documents", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncFeedRow", b =>
@@ -152,7 +152,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnique()
                     .HasDatabaseName("bs_feeds_scope");
 
-                b.ToTable("bs_feeds");
+                b.ToTable("Feeds", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncHeadSampleRow", b =>
@@ -171,7 +171,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("FeedId", "RecordedAt");
 
-                b.ToTable("bs_head_samples");
+                b.ToTable("HeadSamples", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncMetaRow", b =>
@@ -189,7 +189,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Key");
 
-                b.ToTable("bs_meta");
+                b.ToTable("Meta", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncReceiptRow", b =>
@@ -249,7 +249,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("FeedId", "CreatedAt")
                     .HasDatabaseName("bs_receipts_age");
 
-                b.ToTable("bs_receipts");
+                b.ToTable("Receipts", "sync");
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.AppSettings.AppSetting", b =>

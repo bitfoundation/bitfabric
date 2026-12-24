@@ -8,7 +8,9 @@ namespace Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 /// <summary>
 /// One user's data on this device, which bit Bsync keeps in step with the server in the background:
 /// <list type="bullet">
-/// <item><see cref="TodoItems"/> are read from and saved to a bit BlazeDb database on the device, online or not.</item>
+/// <item>Each class of items, such as <see cref="TodoItems"/>, is read from and saved to a bit BlazeDb database on the device,
+/// online or not. A new one needs a property like that and its line in <see cref="AddCollections"/>, and is then opened, synced,
+/// paused and deleted with the others.</item>
 /// <item><see cref="Files"/> (<c>Bit.Bsync.Attachments</c>) keeps the files the items name. A file is uploaded in chunks before
 /// the item that names it, continues where it stopped, and is downloaded on another device when that device shows it.</item>
 /// </list>
@@ -25,11 +27,12 @@ public sealed class OfflineAccount : IAsyncDisposable
     private readonly string directory;
     private readonly IJSRuntime jsRuntime;
     private readonly BsyncAccountScope scope;
+    private readonly BsyncCoordinator coordinator = new();
     private readonly List<IAsyncDisposable> disposables = [];
+    private readonly List<Func<Task>> collectionOpeners = [];
 
     private bool? hasPending;
     private ServiceProvider services = default!;
-    private BsyncSession<OfflineTodoItemDto> session = default!;
 
     private OfflineAccount(Guid userId, BsyncAccountScope scope, IJSRuntime jsRuntime)
     {
@@ -43,7 +46,10 @@ public sealed class OfflineAccount : IAsyncDisposable
 
     public BsyncAttachments Files { get; private set; } = default!;
 
-    public IBsyncCollection<OfflineTodoItemDto> TodoItems { get; private set; } = default!;
+    public IBsyncCollection<OfflineTodoItemDto> TodoItems => GetCollection<OfflineTodoItemDto>();
+
+    /// <summary>How sync stands for every class of items together. Each one's own is its <see cref="IBsyncCollection{TDocument}.Status"/>.</summary>
+    public BsyncCoordinatorStatus Status => coordinator.Status;
 
     public event Func<OfflineAccount, bool, Task>? PendingChanged;
 
@@ -56,7 +62,7 @@ public sealed class OfflineAccount : IAsyncDisposable
             var bsyncHttpClient = new HttpClient(new OfflineSyncHttpHandler(httpClient)) { BaseAddress = httpClient.BaseAddress };
 
             await account.OpenFiles(bsyncHttpClient);
-            await account.OpenItems(bsyncHttpClient, loggerFactory, getSignedInUserId);
+            await account.OpenCollections(bsyncHttpClient, loggerFactory, getSignedInUserId);
         }
         catch
         {
@@ -76,6 +82,7 @@ public sealed class OfflineAccount : IAsyncDisposable
         return account;
     }
 
+    /// <summary>Every item, which the collection gives a page at a time.</summary>
     public async Task<List<OfflineTodoItemDto>> GetTodoItems(CancellationToken cancellationToken)
     {
         List<OfflineTodoItemDto> items = [];
@@ -110,18 +117,20 @@ public sealed class OfflineAccount : IAsyncDisposable
         return content;
     }
 
-    public void RequestSync() => session.RequestSync();
+    public Task<BsyncGoalResult> Sync(TimeSpan budget, CancellationToken cancellationToken) => coordinator.SyncAsync(BsyncGoal.Complete, budget, cancellationToken: cancellationToken);
 
-    public void Pause() => session.Pause();
+    public void RequestSync() => coordinator.RequestSync();
 
-    public void Resume() => session.Resume();
+    public void Pause() => coordinator.Pause();
+
+    public void Resume() => coordinator.Resume();
 
     /// <summary>Closes the account and deletes its data from this device.</summary>
     public async Task Delete()
     {
         if (AppPlatform.IsBrowser)
         {
-            await session.DeleteReplicaAsync(UserId.ToString());
+            await coordinator.DeleteReplicasAsync(UserId.ToString());
             await DisposeAsync();
 
             await using var notes = await BsyncIndexedDbOrchestrationStore.OpenAsync(jsRuntime, scope);
@@ -135,7 +144,45 @@ public sealed class OfflineAccount : IAsyncDisposable
         }
     }
 
-    private async Task OpenItems(HttpClient httpClient, ILoggerFactory loggerFactory, Func<Task<Guid>> getSignedInUserId)
+    private void AddCollections(BsyncClientBuilder bsync)
+    {
+        AddCollection<OfflineTodoItemDto>(bsync, OfflineSyncRoutes.TodoItems, options => Configure(options, OfflineSyncRoutes.TodoItems,
+            new BsyncDelegateConflictHandler<OfflineTodoItemDto>(OfflineTodoItemConflicts.Resolve), item => item.Photos));
+    }
+
+    private void AddCollection<TDto>(BsyncClientBuilder bsync, string name, Func<BsyncSessionOptions<TDto>, BsyncSessionOptions<TDto>> configure)
+        where TDto : class, IBsyncEntity
+    {
+        bsync.AddCollection(name, OfflineSyncJsonContext.Default, routePrefix: OfflineSyncRoutes.Prefix, configure: configure);
+
+        collectionOpeners.Add(OpenCollection<TDto>);
+    }
+
+    /// <summary>
+    /// The <paramref name="conflictHandler"/> decides what stays when two devices changed the same item:
+    /// <see cref="BsyncLastWriteWinsConflictHandler{TDocument}"/> keeps the later one.
+    /// The files <paramref name="getFiles"/> finds in an item are uploaded before it (See <see cref="ReleaseFiles"/> too).
+    /// </summary>
+    private BsyncSessionOptions<TDto> Configure<TDto>(BsyncSessionOptions<TDto> options, string name, IBsyncConflictHandler<TDto> conflictHandler, Func<TDto, IEnumerable<BsyncBlobReference>>? getFiles = null)
+        where TDto : class, IBsyncEntity
+    {
+        return options with
+        {
+            ConflictHandler = conflictHandler,
+            Coordination = new(coordinator, name),
+            EngineOptions = getFiles is null ? options.EngineOptions : new() { ReadyToPush = Files.ReadyToPush(getFiles) }
+        };
+    }
+
+    private IBsyncCollection<TDto> GetCollection<TDto>()
+        where TDto : class, IBsyncEntity
+        => services.GetRequiredService<IBsyncCollection<TDto>>();
+
+    private Task OpenCollection<TDto>()
+        where TDto : class, IBsyncEntity
+        => GetCollection<TDto>().QueryAsync(new() { Limit = 1 });
+
+    private async Task OpenCollections(HttpClient httpClient, ILoggerFactory loggerFactory, Func<Task<Guid>> getSignedInUserId)
     {
         // Bsync's services are singletons, while on Blazor Server every user has their own circuit in the same process.
         var serviceCollection = new ServiceCollection();
@@ -157,28 +204,30 @@ public sealed class OfflineAccount : IAsyncDisposable
                 bsync.UseBlazeDb(options => options.Directory = directory);
             }
 
-            bsync.AddCollection<OfflineTodoItemDto>(OfflineSyncRoutes.TodoItems, OfflineSyncJsonContext.Default, routePrefix: OfflineSyncRoutes.Prefix, configure: options => options with
-            {
-                ConflictHandler = new BsyncDelegateConflictHandler<OfflineTodoItemDto>(OfflineTodoItemConflicts.Resolve),
-                EngineOptions = new() { ReadyToPush = Files.ReadyToPush<OfflineTodoItemDto>(item => item.Photos) }
-            });
+            AddCollections(bsync);
         });
 
+        disposables.Add(coordinator);
         services = serviceCollection.BuildServiceProvider();
         disposables.Add(services);
 
-        session = services.GetRequiredService<BsyncSession<OfflineTodoItemDto>>();
-        TodoItems = services.GetRequiredService<IBsyncCollection<OfflineTodoItemDto>>();
+        coordinator.Changed += NotePending;
 
-        await TodoItems.QueryAsync(new() { Limit = 1 }); // Opens the database.
-
-        TodoItems.Subscribe(() =>
+        foreach (var open in collectionOpeners)
         {
-            var isPending = TodoItems.Status.Pending > 0;
-            if (hasPending == isPending) return;
-            hasPending = isPending;
-            _ = PendingChanged?.Invoke(this, isPending);
-        });
+            await open();
+        }
+    }
+
+    private void NotePending()
+    {
+        // One that is opening or closed doesn't count what waits in it.
+        if (Status.Collections.Count < collectionOpeners.Count || Status.Collections.Values.Any(status => status.State is BsyncState.Starting or BsyncState.Stopped)) return;
+
+        var isPending = Status.Pending > 0;
+        if (hasPending == isPending) return;
+        hasPending = isPending;
+        _ = PendingChanged?.Invoke(this, isPending);
     }
 
     private async Task OpenFiles(HttpClient httpClient)
@@ -214,11 +263,14 @@ public sealed class OfflineAccount : IAsyncDisposable
     /// </summary>
     private async Task ReleaseFiles()
     {
-        Dictionary<string, string> itemIds = [];
+        Dictionary<string, Func<CancellationToken, Task<bool>>> owners = [];
 
         foreach (var item in (await GetTodoItems(default)).Concat((await TodoItems.GetConflictsAsync()).Select(conflict => conflict.Local)))
         {
-            item.Photos.ForEach(photo => itemIds[photo.Id] = item.Id);
+            foreach (var photo in item.Photos)
+            {
+                owners[photo.Id] = async cancellationToken => await TodoItems.GetItemStatusAsync(item.Id, cancellationToken) is { State: BsyncItemState.Synced };
+            }
         }
 
         string? lastFile = null;
@@ -226,7 +278,7 @@ public sealed class OfflineAccount : IAsyncDisposable
         do
         {
             lastFile = (await Files.MaintainPinsAsync(async (fileId, cancellationToken) =>
-                itemIds.TryGetValue(fileId, out var itemId) && await TodoItems.GetItemStatusAsync(itemId, cancellationToken) is not { State: BsyncItemState.Synced }
+                owners.TryGetValue(fileId, out var isOwnerSynced) && await isOwnerSynced(cancellationToken) is false
                     ? BsyncBlobOwnerResolution.Live
                     : BsyncBlobOwnerResolution.Released, budget: TimeSpan.FromSeconds(30), lastFile, recordLimit: 100)).Continuation;
         } while (lastFile is not null);

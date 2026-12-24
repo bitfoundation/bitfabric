@@ -938,7 +938,7 @@
                         "src/Tests/Features/Todo/OfflineTodo*",
                         "src/Server/Boilerplate.Server.Api/Features/OfflineSync/**",
                         "src/Server/Boilerplate.Server.Api/Features/Todo/TodoItemPhoto.cs",
-                        "src/Server/Boilerplate.Server.Api/Features/Todo/OfflineTodoItemWriteHandler.cs",
+                        "src/Server/Boilerplate.Server.Api/Features/Todo/OfflineTodoItemPhotosWriteHandler.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/OfflineSync/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/OfflineTodo*",
                         "src/Client/Boilerplate.Client.Maui/Infrastructure/Services/OfflineBackgroundSync.cs",

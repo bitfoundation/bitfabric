@@ -155,6 +155,34 @@ public class OfflineTodoDevicesTests
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => anonymous.HttpClient.GetAsync($"{OfflineSyncRoutes.Files}/{photo.Sha256}", TestContext.CancellationToken));
     }
 
+    /// <summary>One address syncs every class of items, so each class asks for its feature itself.</summary>
+    [TestMethod]
+    public async Task AUserWithoutTheFeature_Should_SyncNothing()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (_, userId) = await CreateUser(client);
+        var device = await Open(client);
+
+        var id = (await device.TodoItems.SaveAsync(new() { Title = "Buy milk" }, TestContext.CancellationToken)).Id;
+        await Sync(device);
+
+        await TestAccountUtils.LeaveTheMembersUserGroup(server, userId, TestContext.CancellationToken);
+        await client.AuthManager.RefreshToken(requestedBy: nameof(AUserWithoutTheFeature_Should_SyncNothing));
+
+        var refusedId = (await device.TodoItems.SaveAsync(new() { Title = "Buy bread" }, TestContext.CancellationToken)).Id;
+        await Sync(device);
+
+        Assert.AreEqual(BsyncItemState.Rejected, (await device.TodoItems.GetItemStatusAsync(refusedId, TestContext.CancellationToken))!.State);
+        Assert.IsNull(await device.TodoItems.GetAsync(id, TestContext.CancellationToken), "The device kept an item its user may no longer read.");
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var titles = await scope.ServiceProvider.GetRequiredService<AppDbContext>().TodoItems.IgnoreQueryFilters().Where(item => item.UserId == userId).Select(item => item.Title).ToArrayAsync(TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { "Buy milk" }, titles);
+    }
+
     [TestMethod]
     public async Task AUserWhoseSpaceIsFull_Should_UploadNoMore()
     {

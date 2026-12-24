@@ -41,9 +41,8 @@ public partial class OfflineSyncPersonalDataSource : IPersonalDataSource
 
     public async Task<PersonalDataFile[]> ExportFiles(Guid userId, CancellationToken cancellationToken)
     {
-        var hashes = await dbContext.SyncedFiles
-            .Where(file => file.UserId == userId
-                && dbContext.TodoItemPhotos.Any(photo => photo.Sha256 == file.Sha256 && photo.TodoItem!.UserId == userId) == false)
+        var hashes = await SyncedFile.GetUnused(dbContext)
+            .Where(file => file.UserId == userId)
             .Select(file => file.Sha256)
             .ToArrayAsync(cancellationToken);
 

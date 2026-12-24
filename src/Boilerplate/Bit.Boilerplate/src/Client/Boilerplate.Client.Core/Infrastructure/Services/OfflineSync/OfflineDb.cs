@@ -9,8 +9,9 @@ namespace Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 /// </summary>
 /// <remarks>
 /// The web app downloads bit Bsync and bit BlazeDb the first time they're needed. Loading a method loads the types it names, so
-/// what runs before <see cref="LoadAssemblies"/> names none of theirs, and no class of this project derives from one or
-/// implements one: the router looks at every class as the app starts.
+/// what runs before <see cref="LoadAssemblies"/> names none of theirs. The router looks at every class as the app starts, so
+/// none of this project derives from one of theirs, implements one or has one as a generic constraint. The compiler makes such
+/// a class of a lambda or an <c>async</c> method, so a generic method with a constraint like that has none and isn't one.
 /// </remarks>
 public partial class OfflineDb : IAsyncDisposable
 {
@@ -98,11 +99,11 @@ public partial class OfflineDb : IAsyncDisposable
 
     private async Task<bool> SyncAccount(TimeSpan budget, CancellationToken cancellationToken)
     {
-        var todoItems = (await OpenAccount(cancellationToken)).TodoItems;
+        var syncingAccount = await OpenAccount(cancellationToken);
 
-        var result = await todoItems.SyncAsync(BsyncGoal.Complete, budget, cancellationToken: cancellationToken);
+        var result = await syncingAccount.Sync(budget, cancellationToken);
 
-        return result.Reached || todoItems.Status.Pending <= todoItems.Status.Conflicts + todoItems.Status.Rejected;
+        return result.Reached || syncingAccount.Status.Pending <= syncingAccount.Status.Conflicts + syncingAccount.Status.Rejected;
     }
 
     /// <summary>Whether this device has changes of the signed-in user that the server doesn't have yet.</summary>

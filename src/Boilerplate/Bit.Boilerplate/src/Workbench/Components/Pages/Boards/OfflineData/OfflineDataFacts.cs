@@ -42,7 +42,7 @@ public static class OfflineDataFacts
     public const string CoordinatorFile = "src/Client/Boilerplate.Client.Core/Components/AppClientCoordinator.cs";
     public const string BackgroundSyncFile = "src/Client/Boilerplate.Client.Maui/Infrastructure/Services/OfflineBackgroundSync.cs";
     public const string EndpointsFile = "src/Server/Boilerplate.Server.Api/Features/OfflineSync/OfflineSyncExtensions.cs";
-    public const string WriteHandlerFile = "src/Server/Boilerplate.Server.Api/Features/Todo/OfflineTodoItemWriteHandler.cs";
+    public const string PhotosHandlerFile = "src/Server/Boilerplate.Server.Api/Features/Todo/OfflineTodoItemPhotosWriteHandler.cs";
     public const string FilesStoreFile = "src/Server/Boilerplate.Server.Api/Features/OfflineSync/SyncedFilesStore.cs";
     public const string RetentionFile = "src/Server/Boilerplate.Server.Api/Features/OfflineSync/OfflineSyncRetentionJobRunner.cs";
     public const string PersonalDataFile = "src/Server/Boilerplate.Server.Api/Features/OfflineSync/OfflineSyncPersonalDataSource.cs";
@@ -62,7 +62,7 @@ public static class OfflineDataFacts
             new(true, OfflinePhoto.Here, "Syncing…"), nothing, nothing),
         new("The photo goes first", "It's sent in pieces. If the connection drops, it continues where it stopped.", "OfflineAccount, ReadyToPush",
             new(true, OfflinePhoto.Here, "Syncing…"), new(false, OfflinePhoto.Moving, "Receives the photo"), nothing),
-        new("Then the item", "The server checks the item and saves it in its own tables.", "OfflineTodoItemWriteHandler",
+        new("Then the item", "The server checks the item and saves it in its own tables.", "OfflineSyncExtensions.AddUserItems",
             new(true, OfflinePhoto.Here, "Synced"), everything, nothing),
         new("The other device hears", "It gets the item by itself. The photo is only a name there for now.", "OfflineTodoList.Refresh",
             new(true, OfflinePhoto.Here, "Synced"), everything, new(true, OfflinePhoto.Named, "Has the item")),
@@ -78,7 +78,7 @@ public static class OfflineDataFacts
             new(true, OfflinePhoto.Here, "Offline"), nothing, nothing),
         new("Back online", "Sync starts by itself, and the photo goes first.", "OfflineDb, IS_ONLINE_CHANGED",
             new(true, OfflinePhoto.Here, "Syncing…"), new(false, OfflinePhoto.Moving, "Receives the photo"), nothing),
-        new("Then the item", "The server checks the item and saves it in its own tables.", "OfflineTodoItemWriteHandler",
+        new("Then the item", "The server checks the item and saves it in its own tables.", "OfflineSyncExtensions.AddUserItems",
             new(true, OfflinePhoto.Here, "Synced"), everything, nothing),
         new("The other device", "It gets the item by itself, and the photo when it shows it.", "OfflineTodoList, OfflineTodoPhoto",
             new(true, OfflinePhoto.Here, "Synced"), everything, everything)
@@ -91,7 +91,7 @@ public static class OfflineDataFacts
     private const string Server = "On the server";
 
     public static readonly GuideExcerpt Item = new(ItemFile, """
-        public partial class OfflineTodoItemDto : IBsyncEntity
+        public partial class OfflineTodoItemDto : IBsyncEntity, IValidatableObject
         {
             public string Id { get; set; } = BsyncIds.NewGuid("D");
             public string? Title { get; set; }
@@ -126,11 +126,10 @@ public static class OfflineDataFacts
             account = await OfflineAccount.Open(userId, GetScope(userId), httpClient, jsRuntime, loggerFactory, GetSignedInUserId);
             """, [6])),
         new(Device, "OfflineAccount", "One user's items and photos on this device, and the sync that runs by itself.", new(AccountFile, """
-            bsync.AddCollection<OfflineTodoItemDto>(OfflineSyncRoutes.TodoItems, OfflineSyncJsonContext.Default, routePrefix: OfflineSyncRoutes.Prefix, configure: options => options with
-            {
-                ConflictHandler = new BsyncDelegateConflictHandler<OfflineTodoItemDto>(OfflineTodoItemConflicts.Resolve),
-                EngineOptions = new() { ReadyToPush = Files.ReadyToPush<OfflineTodoItemDto>(item => item.Photos) }
-            });
+            public IBsyncCollection<OfflineTodoItemDto> TodoItems => GetCollection<OfflineTodoItemDto>();
+            // ...
+            AddCollection<OfflineTodoItemDto>(bsync, OfflineSyncRoutes.TodoItems, options => Configure(options, OfflineSyncRoutes.TodoItems,
+                new BsyncDelegateConflictHandler<OfflineTodoItemDto>(OfflineTodoItemConflicts.Resolve), item => item.Photos));
             """, [1, 3, 4])),
         new(Device, "OfflineTodoItemConflicts", "Decides what stays when two devices changed one item.", new(ConflictsFile, """
             private static readonly BsyncThreeWayMergeOptions mergeOptions = new() { Sets = new HashSet<string> { "/photos" } };
@@ -146,31 +145,25 @@ public static class OfflineDataFacts
             [JsonSerializable(typeof(BsyncPushResult<OfflineTodoItemDto>))]
             public partial class OfflineSyncJsonContext : JsonSerializerContext
             """, [1])),
-        new(Server, "OfflineSyncExtensions", "The addresses the devices sync with. A user reaches only their own data.", new(EndpointsFile, """
-            app.MapBitBsync(schemas => options = new()
-            {
-                SupportedSchemas = schemas,
-                ResolveScope = httpContext => httpContext.User.GetUserId().ToString()
-            }, OfflineSyncRoutes.Prefix)
-                .RequireAuthorization(AuthPolicies.PRIVILEGED_ACCESS, AppFeatures.Todo.Todo_Manage_Self)
-            """, [4, 6])),
-        new(Server, "OfflineTodoItemWriteHandler", "Checks each change a device sends, then saves it in the app's tables.", new(WriteHandlerFile, """
-            if (IsValid(dto) is false)
-                return BsyncWriteDecision<OfflineTodoItemDto>.Reject(BsyncPushErrorCodes.Invalid);
-            // ...
-            item.Title = dto.Title;
-            item.IsDone = dto.IsDone;
-            // ...
-            await dbContext.SaveChangesAsync(cancellationToken);
-            // ...
-            return BsyncWriteDecision<OfflineTodoItemDto>.Accept(dto);
-            """, [2, 7, 9])),
+        new(Server, "OfflineSyncExtensions", "Checks what a device sends and saves it in the app's tables. A user reaches only their own data, with the permission it asks for.", new(EndpointsFile, """
+            .AddUserItems<OfflineTodoItemDto, TodoItem>(OfflineSyncRoutes.TodoItems, AppFeatures.Todo.Todo_Manage_Self, UseConnection,
+                item => item.UserId, (item, userId) => item.UserId = userId,
+                items => items with { WriteHandler = new OfflineTodoItemPhotosWriteHandler(items.WriteHandler!, UseConnection) }));
+            """, [1, 2])),
+        new(Server, "OfflineTodoItemPhotosWriteHandler", "Saves which photos an item has. Only data with files needs one.", PhotosHandler),
         new(Server, "SyncedFilesStore", "Keeps the photos where the app keeps its other files, once per content.", new(FilesStoreFile, """
             private const string FolderPath = "offline-sync";
 
             private static string GetPath(string sha256) => $"{FolderPath}/{ObjectKey(sha256)}";
             """, [3]))
     ];
+
+    public static readonly GuideExcerpt PhotosHandler = new(PhotosHandlerFile, """
+        var decision = await itemsHandler.HandleAsync(write, cancellationToken);
+        // ...
+        if (await dbContext.SyncedFiles.AnyAsync(file => file.UserId == userId && file.Sha256 == photo.Sha256 && file.Size == photo.Size, cancellationToken) is false)
+            return BsyncWriteDecision<OfflineTodoItemDto>.RetryLater(BsyncPushErrorCodes.DependencyMissing); // Its bytes aren't here yet.
+        """, [1, 4]);
 
     public static readonly GuideExcerpt Publish = new("In your own server code", """
         [AutoInject] private IBsyncAuthority<OfflineTodoItemDto> authority = default!;
@@ -235,18 +228,16 @@ public static class OfflineDataFacts
             [JsonSerializable(typeof(BsyncPushRequest<NoteDto>))]
             [JsonSerializable(typeof(BsyncPushResult<NoteDto>))]
             """, [1, 3])),
-        new("", "3. The server", "A Note table with its migration, and a handler that checks and saves each note.", new("OfflineSyncExtensions.cs", """
-            .AddCollection<NoteDto>(OfflineSyncRoutes.Notes, OfflineSyncJsonContext.Default, configure: collection => collection with
-            {
-                WriteHandler = new NoteWriteHandler(() => createDbContext())
-            })
-            """, [1, 3])),
-        new("", "4. The device", "A second collection beside the to-do items. Sync, pause, resume and delete it wherever they are.", new("OfflineAccount.cs", """
-            bsync.AddCollection<NoteDto>(OfflineSyncRoutes.Notes, OfflineSyncJsonContext.Default, routePrefix: OfflineSyncRoutes.Prefix);
+        new("", "3. The server", "A Note table with its migration, and the permission a user needs for their notes.", new("OfflineSyncExtensions.cs", """
+            .AddUserItems<NoteDto, Note>(OfflineSyncRoutes.Notes, AppFeatures.Notes.Notes_Manage_Self, UseConnection,
+                note => note.UserId, (note, userId) => note.UserId = userId)
+            """, [1])),
+        new("", "4. The device", "Opened, synced, paused and deleted together with the to-do items. The later change to a note wins.", new("OfflineAccount.cs", """
+            public IBsyncCollection<NoteDto> Notes => GetCollection<NoteDto>();
             // ...
-            notesSession = services.GetRequiredService<BsyncSession<NoteDto>>();
-            Notes = services.GetRequiredService<IBsyncCollection<NoteDto>>();
-            """, [1, 4])),
+            AddCollection<NoteDto>(bsync, OfflineSyncRoutes.Notes, options => Configure(options, OfflineSyncRoutes.Notes,
+                new BsyncLastWriteWinsConflictHandler<NoteDto>()));
+            """, [1, 3])),
         new("", "5. The page", "It reads and saves on the device, and renders again when something changes.", new("NotesPage.razor.cs", """
             account = await offlineDb.Open(CurrentCancellationToken);
             changes = account.Notes.Subscribe(() => _ = InvokeAsync(WrapHandled(Refresh)));
@@ -271,13 +262,13 @@ public static class OfflineDataFacts
         new("Add a field",
         [
             "Nothing to do. Items saved before get its default value.",
-            "To have it in the table: add it to `TodoItem`, set it in `OfflineTodoItemWriteHandler`, then `bit migration add`.",
+            "To have it in the table: add it to `TodoItem` with the same name, then `bit migration add`.",
             "Keeps it in `Unknown`, and sends it back as it was."
         ]),
         new("Rename a field",
         [
             "Keep its name in the JSON: `[JsonPropertyName(\"title\")]`. Without it, the values saved before don't show.",
-            "A normal migration, if the column gets the new name too.",
+            "Rename it in `TodoItem` too, with a migration: a value is copied by its name.",
             "Goes on with the name in the JSON, which is still the same."
         ]),
         new("Change its type",
@@ -289,7 +280,7 @@ public static class OfflineDataFacts
         new("Remove a field",
         [
             "Nothing to do. The values saved before stay in `Unknown`.",
-            "Take it out of `OfflineTodoItemWriteHandler` and `TodoItem`, then `bit migration add`.",
+            "Take it out of `TodoItem`, then `bit migration add`.",
             "Still sends it, and nothing breaks."
         ])
     ];
@@ -376,7 +367,7 @@ public static class OfflineDataFacts
         new(CoordinatorFile),
         new(BackgroundSyncFile),
         new(EndpointsFile),
-        new(WriteHandlerFile),
+        new(PhotosHandlerFile),
         new(FilesStoreFile),
         new(RetentionFile),
         new(PersonalDataFile),

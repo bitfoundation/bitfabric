@@ -63,7 +63,7 @@ partial class _20261116101143_Initial
                     .IsUnique()
                     .HasDatabaseName("bs_document_access_document");
 
-                b.ToTable("bs_document_access");
+                b.ToTable("DocumentAccess", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncDocumentRow", b =>
@@ -102,7 +102,7 @@ partial class _20261116101143_Initial
                     .IsUnique()
                     .HasDatabaseName("bs_documents_feed");
 
-                b.ToTable("bs_documents");
+                b.ToTable("Documents", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncFeedRow", b =>
@@ -150,7 +150,7 @@ partial class _20261116101143_Initial
                     .IsUnique()
                     .HasDatabaseName("bs_feeds_scope");
 
-                b.ToTable("bs_feeds");
+                b.ToTable("Feeds", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncHeadSampleRow", b =>
@@ -169,7 +169,7 @@ partial class _20261116101143_Initial
 
                 b.HasKey("FeedId", "RecordedAt");
 
-                b.ToTable("bs_head_samples");
+                b.ToTable("HeadSamples", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncMetaRow", b =>
@@ -187,7 +187,7 @@ partial class _20261116101143_Initial
 
                 b.HasKey("Key");
 
-                b.ToTable("bs_meta");
+                b.ToTable("Meta", "sync");
             });
 
         modelBuilder.Entity("Bit.Bsync.BsyncReceiptRow", b =>
@@ -247,7 +247,7 @@ partial class _20261116101143_Initial
                 b.HasIndex("FeedId", "CreatedAt")
                     .HasDatabaseName("bs_receipts_age");
 
-                b.ToTable("bs_receipts");
+                b.ToTable("Receipts", "sync");
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.AppSettings.AppSetting", b =>
