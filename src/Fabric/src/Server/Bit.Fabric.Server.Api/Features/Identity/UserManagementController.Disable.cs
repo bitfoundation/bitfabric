@@ -1,5 +1,5 @@
-using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Audit;
 
 namespace Bit.Fabric.Server.Api.Features.Identity;
 

@@ -1,7 +1,7 @@
 using System.Text.Json;
+using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
-using Bit.Fabric.Server.Api.Features.Tenants;
 using static Bit.Fabric.Tests.Features.Identity.OAuth.OAuthTestClient;
 
 namespace Bit.Fabric.Tests.Features.Identity;

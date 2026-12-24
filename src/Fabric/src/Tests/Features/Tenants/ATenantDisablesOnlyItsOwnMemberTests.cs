@@ -1,12 +1,12 @@
-using Bunit;
-using Microsoft.AspNetCore.Components.Authorization;
-using Bit.Fabric.Shared.Features.Audit;
-using Bit.Fabric.Shared.Features.Tenants;
-using Bit.Fabric.Shared.Features.Tenants.Dtos;
-using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Client.Core.Components.Pages.Tenants;
+using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
 using Bit.Fabric.Shared.Features.Identity.OAuth.Dtos;
+using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
+using Bunit;
+using Microsoft.AspNetCore.Components.Authorization;
 using static Bit.Fabric.Tests.Features.Identity.OAuth.OAuthTestClient;
 
 namespace Bit.Fabric.Tests.Features.Tenants;
