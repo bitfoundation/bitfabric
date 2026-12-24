@@ -48,6 +48,9 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
             Assert.IsFalse(headers.Contains("X-Forwarded-Proto"), "The caller picks the scheme of the links the api e-mails.");
             Assert.AreSequenceEqual(new[] { "https://app.example.com/" }, headers.GetValues("X-Origin").ToArray(), "The caller adds an X-Origin of its own, and anonymous pages fail.");
             Assert.AreEqual("web", string.Join(',', headers.GetValues("X-App-Platform")), "The visitor's own headers no longer reach the api.");
+
+            // The test server gives its clients the current request's origin, and this one isn't the second server's.
+            scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = null;
         }
 
         await using (var server = new AppTestServer())
