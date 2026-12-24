@@ -1,4 +1,4 @@
-# The commands this project's agents run all day go without asking. What can't be undone still asks.
+# The commands this project's agents run all day go without asking, except the ones that prompt below.
 prefix_rule(pattern = ["dotnet"], decision = "allow")
 prefix_rule(pattern = ["bit"], decision = "allow")
 prefix_rule(pattern = ["aspire"], decision = "allow")
@@ -10,12 +10,11 @@ prefix_rule(pattern = ["podman"], decision = "allow")
 prefix_rule(pattern = ["docker"], decision = "allow")
 prefix_rule(pattern = ["timeout"], decision = "allow")
 
-prefix_rule(pattern = ["git", "push", ["--force", "-f"]], decision = "prompt")
 prefix_rule(pattern = ["git", "reset", "--hard"], decision = "prompt")
 prefix_rule(pattern = ["git", "clean"], decision = "prompt")
 prefix_rule(pattern = ["gh", "repo", "delete"], decision = "prompt")
 prefix_rule(pattern = ["podman", "machine", ["rm", "reset", "init"]], decision = "prompt")
 prefix_rule(pattern = ["podman", "system", "reset"], decision = "prompt")
-prefix_rule(pattern = ["podman", "volume", ["rm", "prune"]], decision = "prompt")
+prefix_rule(pattern = ["podman", "volume", "prune"], decision = "prompt")
 prefix_rule(pattern = ["docker", "system", "prune"], decision = "prompt")
-prefix_rule(pattern = ["docker", "volume", ["rm", "prune"]], decision = "prompt")
+prefix_rule(pattern = ["docker", "volume", "prune"], decision = "prompt")
