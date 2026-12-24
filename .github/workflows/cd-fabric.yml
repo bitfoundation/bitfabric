@@ -110,7 +110,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.3.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 12.0.0-pre-01 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms android -p:EnforceCodeStyleInBuild=true
 
@@ -187,7 +187,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.3.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 12.0.0-pre-01 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --no-build
 
@@ -371,7 +371,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.3.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 12.0.0-pre-01 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms windows --no-build
 
@@ -400,7 +400,7 @@ jobs:
       - name: Sign the app with Artifact Signing
         if: vars.CODE_SIGNING_ACCOUNT != ''
         timeout-minutes: 10
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.3.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-12.0.0-pre-01
         with:
           endpoint: ${{ vars.CODE_SIGNING_ENDPOINT }}
           account: ${{ vars.CODE_SIGNING_ACCOUNT }}
@@ -498,7 +498,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.3.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 12.0.0-pre-01 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms android --no-build
 
@@ -610,7 +610,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.3.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 12.0.0-pre-01 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms ios --no-build
 
