@@ -98,23 +98,12 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Upstream:** https://github.com/bitfoundation/bitplatform/issues/15941
 - **Remove when:** a bit BlazorUI release toggles a `ShowOnClick` tooltip at a tap and hides it at a tap outside. To check, take `ShowOnHover="false"` off and run `SignInFitsAPhoneTests`: it must pass.
 
-<!--#if (signalR == true)-->
-
-## The AI chat's button can't be dragged by a finger any more
-
-- **Symptom:** on a phone, once the AI chat's floating button had shown an answer or a call, a finger that drags it scrolls the page instead.
-- **Cause:** a `Draggable` `BitButton` (bit BlazorUI 11.2.0) gets its `touch-action: none` from a class its script adds to the element (`bit-nta` in `Draggables.ts`). Blazor writes the whole `class` attribute each time the button's classes change, which drops it.
-- **Workaround:** `AppAiChatButton.razor.scss` sets `touch-action: none` on the button itself. `Dragged_TheButton_Should_StayThereAsACallEndsAndStarts` fails without it.
-- **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16000
-- **Remove when:** a bit BlazorUI release sets it in the component's own styles or classes. To check, take the line out and run `AiChatPanelUITests` in `src/WorkbenchTests`: it must pass.
-
-<!--#endif-->
 <!--#if (offlineDb == true)-->
 
 ## What a device changed offline is never saved, on a database that retries
 
 - **Symptom:** the server answers every push of a device with `503`, so the device keeps its changes and says it's offline. The log says `Sync push for 'todo-items' failed in the authority`, with an `ObjectDisposedException` of `AppDbContext`.
-- **Cause:** `InTransactionAsync` of Bit.Bsync.Server.EntityFrameworkCore 11.3.0 takes the execution strategy of a context it disposes before running it. A strategy that retries (`EnableRetryOnFailure`) reads that context when it starts; the default one doesn't, so SQLite is not affected.
+- **Cause:** `InTransactionAsync` of Bit.Bsync.Server.EntityFrameworkCore 12.0.0-pre-02 takes the execution strategy of a context it disposes before running it. A strategy that retries (`EnableRetryOnFailure`) reads that context when it starts; the default one doesn't, so SQLite is not affected.
 - **Workaround:** `GetDbContextFactory` in `src/Server/Boilerplate.Server.Api/Features/OfflineSync/OfflineSyncExtensions.cs` gives the sync contexts whose strategy doesn't retry. Nothing is lost by it: a device sends again what failed. `OfflineTodoDevicesTests` fails without it on every database but SQLite.
 - **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16024
 - **Remove when:** a Bit.Bsync.Server.EntityFrameworkCore release keeps that context until the strategy ends. To check, leave the strategy as it is in `GetDbContextFactory` and run `OfflineTodoDevicesTests` on PostgreSQL: it must pass.
@@ -122,7 +111,7 @@ Code that works around a defect in a library, a tool or the platform this app bu
 ## Adding a photo to an offline to-do item disconnects the page, on Blazor Server
 
 - **Symptom:** the page stops answering, then reconnects without the photo. The server's log says `Did not receive any data in the allotted time`. It happens with a photo larger than the buffer of the connection.
-- **Cause:** `BmageImageLoader` of Bit.Bmage 11.3.0 calls the browser before it reads the stream it was given. The browser already sends the file, so the answer to that call waits behind bytes nobody reads.
+- **Cause:** `BmageImageLoader` of Bit.Bmage 12.0.0-pre-02 calls the browser before it reads the stream it was given. The browser already sends the file, so the answer to that call waits behind bytes nobody reads.
 - **Workaround:** `ShrinkImage` in `src/Client/Boilerplate.Client.Core/Infrastructure/Services/ImageEditorService.cs` reads the whole file into memory first. `APhotoAddedOnBlazorServer_Should_ReachTheServer` fails without it.
 - **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16025
 - **Remove when:** a Bit.Bmage release reads the stream before it calls the browser. To check, give `FromStream` the picked file's own stream and run that test: it must pass.

@@ -15,7 +15,6 @@
             {
                 <div class="lp-chat-ask" @onfocusin="Prepare" @onpointerenter="Prepare">
                     <BitTextField @bind-Value="draft"
-                                  Immediate
                                   Label="@(Placeholder ?? Localizer[nameof(LandingStrings.ChatPlaceholder)])"
                                   Classes="@(new() { Label = "lp-visually-hidden" })"
                                   Placeholder="@(Placeholder ?? Localizer[nameof(LandingStrings.ChatPlaceholder)])"

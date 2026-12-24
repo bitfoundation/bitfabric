@@ -44,9 +44,7 @@
                     <br />
                     <BitLabel Element="div" Id="category-color-label">@Localizer[nameof(AppStrings.Color)]</BitLabel>
 
-                    @* A category's color is never see-through, and the grid that shows transparency would show through the borders. *@
-                    <BitStack role="group" aria-labelledby="category-color-label"
-                              Style="--bit-ColorPicker-checkerboard-color:transparent;--bit-ColorPicker-checkerboard-background:transparent">
+                    <BitStack role="group" aria-labelledby="category-color-label">
                         <BitColorPicker @bind-Value="category.Color"
                                         ShowSaturationArea="false"
                                         ShowHueSlider="false"

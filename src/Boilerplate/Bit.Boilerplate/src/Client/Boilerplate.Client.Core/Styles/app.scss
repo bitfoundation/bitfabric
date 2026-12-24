@@ -118,7 +118,7 @@ html, body, #app-container {
 
 // The snack bar comes under the bar above the page (See AppTopBar.razor.scss), whose menus and links it would cover.
 :root:has(.top-bar) .snackbar {
-    margin-top: 3.5rem;
+    --bit-SnackBar-offset-block: 4rem;
 }
 //#endif
 

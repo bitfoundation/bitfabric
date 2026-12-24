@@ -53,7 +53,7 @@ public static class ProjectFilesFacts
 
     // The guide's version lines, kept as the guide had them: version-bump moves them with every release.
     public const string TranslateCommand = "dnx Bit.Cli --version 11.3.0-pre-02 -- translate";
-    public const string CentralPackageVersion = """<PackageVersion Include="Bit.BlazorUI" Version="11.2.0" />""";
+    public const string CentralPackageVersion = """<PackageVersion Include="Bit.BlazorUI" Version="12.0.0-pre-02" />""";
 
     public static readonly GuideExcerpt EditorConfigAll = new(EditorConfigFile, """
         [*]
@@ -149,9 +149,9 @@ public static class ProjectFilesFacts
 
     public static readonly GuideExcerpt PackagesProps = new(PackagesPropsFile, $"""
         <!-- https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management -->
-        <PackageVersion Include="Bit.Butil" Version="11.2.0" />
+        <PackageVersion Include="Bit.Butil" Version="12.0.0-pre-02" />
         {CentralPackageVersion}
-        <PackageVersion Include="Bit.BlazorUI.Icons" Version="11.2.0" />
+        <PackageVersion Include="Bit.BlazorUI.Icons" Version="12.0.0-pre-02" />
         <!-- ... -->
         """, [3]);
 

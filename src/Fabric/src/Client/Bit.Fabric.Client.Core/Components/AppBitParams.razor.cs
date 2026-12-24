@@ -62,7 +62,6 @@ public partial class AppBitParams
                 StripBidiControlCharacters = true,
                 Pipeline = BitMarkdownPipelines.Advanced
             }),
-            new BitDeferredParams(BitEmptyStateParams.ParamName, () => new BitEmptyStateParams { Styles = new() { Root = "width:100%" } }),
             // What a screen reader says after a link that opens a new tab, in the user's language
             new BitDeferredParams(BitLinkParams.ParamName, () => new BitLinkParams { NewTabHint = bitBlazorUILocalizer[nameof(AppStrings.LinkNewTabHint)] }),
             new BitDeferredParams(BitPivotParams.ParamName, () => new BitPivotParams { Classes = new() { Header = "app-tabs" } }),
@@ -166,9 +165,7 @@ public partial class AppBitParams
                 AutoFocusButton = BitDialogButton.Cancel,
                 OkText = bitBlazorUILocalizer[nameof(AppStrings.DialogOkText)],
                 CancelText = bitBlazorUILocalizer[nameof(AppStrings.DialogCancelText)],
-                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)],
-                // The buttons' own margin would keep the last one off the text's edge
-                Styles = new() { ButtonsContainer = "gap:0.5rem", OkButton = "margin-inline:0", CancelButton = "margin-inline:0" }
+                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)]
             }),
             new BitDeferredParams(BitMessageBoxParams.ParamName, () => new BitMessageBoxParams
             {
