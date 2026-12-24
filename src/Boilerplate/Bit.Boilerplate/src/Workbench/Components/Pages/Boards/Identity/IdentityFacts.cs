@@ -269,7 +269,7 @@ public static class IdentityFacts
         {
             await userController.Delete(CurrentCancellationToken);
 
-            await offlineDb.DeleteAccount();
+            await offlineDb.DeleteAccount(userId);
 
             await AuthManager.SignOut(CurrentCancellationToken);
         }
