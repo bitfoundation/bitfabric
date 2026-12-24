@@ -18,7 +18,7 @@
     <key>NSCameraUsageDescription</key>
     <string>This app uses camera for uploading profile photo using FileUpload component</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>This app uses the microphone to dictate your message in the AI chat panel</string>
+    <string>This app uses the microphone to dictate your messages to the AI chat and to talk with it in a voice call</string>
     <key>UISupportedInterfaceOrientations</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>

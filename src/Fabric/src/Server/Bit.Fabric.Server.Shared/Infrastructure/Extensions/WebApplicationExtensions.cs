@@ -194,6 +194,7 @@ public static class WebApplicationExtensions
         // - src/Client/Bit.Fabric.Client.Web/wwwroot/_headers (Cloudflare Pages)
         // - src/Client/Bit.Fabric.Client.Web/wwwroot/staticwebapp.config.json (Azure Static Web Apps)
         // - src/Client/Bit.Fabric.Client.Maui/Platforms/Android/AppWebChromeClient.cs (Permissions-Policy only)
+        // - src/LandingPage/Bit.Fabric.LandingPage.Server/Infrastructure/Extensions/WebApplicationExtensions.cs (UseLandingSecurityHeaders, with the landing page's own Content-Security-Policy)
         // The first two serve the published wwwroot without ever running this middleware, so they repeat every header below.
         // The third grants and denies is the same decision Permissions-Policy makes here.
         public WebApplication UseSecurityHeaders()
