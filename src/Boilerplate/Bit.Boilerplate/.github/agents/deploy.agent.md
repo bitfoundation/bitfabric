@@ -267,6 +267,10 @@ deployment; the response cache isn't, so settle it here even when prerendering s
 <!--#endif-->
     - **ASP.NET Core's output cache** (`ResponseCaching:EnableOutputCaching`), on the server itself: enough for one
       server and moderate traffic.
+<!--#if (api == "Standalone" && redis != true)-->
+      Add the template's `redis` option first (the `template-diff` skill): without it, Server.Web keeps its pages in its
+      own memory, where a change saved through Server.Api can't purge them.
+<!--#endif-->
     - One of them, never both: a page cached in two places goes stale in two, and a stale page is hard to trace to the
       layer that served it. A static host is out here, since it can't prerender.
 <!--#if (cloudflare == true)-->
