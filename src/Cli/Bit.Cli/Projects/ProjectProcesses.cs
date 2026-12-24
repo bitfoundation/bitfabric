@@ -9,6 +9,12 @@ public sealed record FreedFiles(IReadOnlyList<string> Stopped, IReadOnlyList<str
 {
     public static FreedFiles None { get; } = new([], []);
 
+    /// <summary>The holders that are only in the folder and that bit leaves running (<see cref="SparedApps"/>), so waiting for them doesn't help.</summary>
+    public IReadOnlyList<string> Spared { get; init; } = [];
+
+    /// <summary>Whether WSL, the containers or a virtual machine run on one of the holders.</summary>
+    public bool HasEngine { get; init; }
+
     public string? InUseBy => Holders.Count == 0 ? null : $"In use by {string.Join(", ", Holders)}";
 }
 
@@ -16,9 +22,6 @@ public static class ProjectProcesses
 {
     private static readonly HashSet<string> buildProcesses = new(["dotnet", "MSBuild", "VBCSCompiler", "XamlCompiler"], StringComparer.OrdinalIgnoreCase);
     private static readonly HashSet<string> projectHosts = new([.. buildProcesses, "aspire"], StringComparer.OrdinalIgnoreCase);
-
-    // Windows' own shell, which bit never stops: the taskbar and the desktop would go with it
-    private static readonly HashSet<string> neverStopped = new(["explorer"], StringComparer.OrdinalIgnoreCase);
 
     private static readonly TimeSpan exitWait = TimeSpan.FromSeconds(5);
 
@@ -77,7 +80,7 @@ public static class ProjectProcesses
         if (cli.Environment.IsWindows is false)
             return FreedFiles.None;
 
-        return Free(cli, OperatingSystem.IsWindows() ? FileHolders.Find(paths, deadline) : [], stopBuildProcesses ? Builds(stoppedBuilds) : None, "it held the project's files", deadline);
+        return Free(cli, OperatingSystem.IsWindows() ? FileHolders.Find(paths, deadline) : [], [], stopBuildProcesses ? Builds(stoppedBuilds) : None, "it held the project's files", deadline);
     }
 
     public static FreedFiles FreeFolder(CliServices cli, string folder, IReadOnlySet<int>? stoppedBuilds = null, Deadline? deadline = null)
@@ -85,12 +88,12 @@ public static class ProjectProcesses
         if (cli.Environment.IsWindows is false)
             return FreedFiles.None;
 
-        return Free(cli, OperatingSystem.IsWindows() ? FolderHolders.Find(folder) : [], Builds(stoppedBuilds), "it was in the project's folder", deadline);
+        return Free(cli, [], OperatingSystem.IsWindows() ? FolderHolders.Find(folder) : [], Builds(stoppedBuilds), "it was in the project's folder", deadline);
     }
 
     /// <summary>
     /// Stops every app that still holds one of the files or is in the folder, build process or not, for bit remove once its time
-    /// to wait is up. It never stops bit itself, the terminal it runs in or Windows' own shell.
+    /// to wait is up. It never stops bit itself, the terminal it runs in or an app <see cref="SparedApps"/> spares.
     /// </summary>
     public static FreedFiles ForceFree(CliServices cli, string folder, IEnumerable<string> paths, Deadline? deadline = null)
     {
@@ -99,9 +102,10 @@ public static class ProjectProcesses
 
         // The other half of the time is for stopping them and deleting what they held
         var search = deadline?.Earlier(deadline.Left / 2);
-        List<int> ids = OperatingSystem.IsWindows() ? [.. FileHolders.Find(paths, search).Concat(FolderHolders.Find(folder)).Distinct()] : [];
+        var holdFiles = OperatingSystem.IsWindows() ? FileHolders.Find(paths, search) : [];
+        var inFolder = OperatingSystem.IsWindows() ? FolderHolders.Find(folder) : [];
 
-        return Free(cli, ids, (name, _, _) => neverStopped.Contains(name) is false, "it still used the folder when bit was done waiting", deadline);
+        return Free(cli, holdFiles, [.. inFolder.Except(holdFiles)], (_, _, _) => true, "it still used the folder when bit was done waiting", deadline);
     }
 
     private delegate bool StopRule(string name, int id, HashSet<int> ancestors);
@@ -110,21 +114,26 @@ public static class ProjectProcesses
 
     private static StopRule Builds(IReadOnlySet<int>? stoppedBuilds) => (name, id, ancestors) => buildProcesses.Contains(name) || IsStartedByABuild(id, stoppedBuilds, ancestors);
 
-    private static FreedFiles Free(CliServices cli, IReadOnlyList<int> ids, StopRule stops, string reason, Deadline? deadline)
+    /// <param name="holdFiles">The processes that hold a file.</param>
+    /// <param name="inFolder">The ones that are only in the folder, which keep the folder itself and nothing in it.</param>
+    private static FreedFiles Free(CliServices cli, IReadOnlyList<int> holdFiles, IReadOnlyList<int> inFolder, StopRule stops, string reason, Deadline? deadline)
     {
         var stopped = new List<string>();
         var holders = new List<string>();
-        var found = new List<(Process Process, string Name, int Id, bool Stops)>();
+        var spared = new List<string>();
+        var hasEngine = false;
+        var found = new List<(Process Process, string Name, int Id, bool Stops, bool Spared)>();
         var ancestors = Ancestors();
 
-        foreach (var id in ids)
+        foreach (var (id, holdsFile) in holdFiles.Select(id => (id, true)).Concat(inFolder.Select(id => (id, false))))
         {
             if (id == Environment.ProcessId || ancestors.Contains(id) || TryGetProcess(id) is not { } process)
                 continue;
 
             if (TryGetName(process) is { } name)
             {
-                found.Add((process, name, id, stops(name, id, ancestors)));
+                var isSpared = holdsFile is false && SparedApps.IsSparedInFolder(name);
+                found.Add((process, name, id, isSpared is false && SparedApps.IsNeverStopped(name) is false && stops(name, id, ancestors), isSpared));
             }
             else
             {
@@ -134,7 +143,7 @@ public static class ProjectProcesses
 
         var killed = new List<Process>();
 
-        foreach (var (process, name, id, stop) in found)
+        foreach (var (process, name, id, stop, isSpared) in found)
         {
             if (stop && Kill(process, name, id) is { Status: StepStatus.Succeeded })
             {
@@ -145,17 +154,23 @@ public static class ProjectProcesses
             else
             {
                 holders.Add($"{name} ({id})");
+                hasEngine |= SparedApps.IsEngine(name);
+
+                if (isSpared)
+                {
+                    spared.Add(holders[^1]);
+                }
             }
         }
 
         WaitForExit(killed, deadline);
 
-        foreach (var (process, _, _, _) in found)
+        foreach (var (process, _, _, _, _) in found)
         {
             process.Dispose();
         }
 
-        return new(stopped, holders);
+        return new(stopped, holders) { Spared = spared, HasEngine = hasEngine };
     }
 
     private static bool IsStartedByABuild(int id, IReadOnlySet<int>? stoppedBuilds, HashSet<int> ancestors)
