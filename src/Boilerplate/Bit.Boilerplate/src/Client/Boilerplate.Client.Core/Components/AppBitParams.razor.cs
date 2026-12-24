@@ -81,8 +81,6 @@ public partial class AppBitParams
                 Background = BitColorKind.Secondary,
                 Styles = new() { ItemHeaderContent = "gap:0.125rem;flex-direction:column;align-items:flex-start" }
             }),
-            // In a stack it is as wide as its text, so it stands at the start instead of the middle
-            new BitDeferredParams(BitEmptyStateParams.ParamName, () => new BitEmptyStateParams { Styles = new() { Root = "width:100%" } }),
             new BitDeferredParams(BitNavParams.ParamName, () => new BitNavParams { Accent = BitColor.SecondaryBackground }),
             new BitDeferredParams(BitNavPanelParams.ParamName, () => new BitNavPanelParams
             {

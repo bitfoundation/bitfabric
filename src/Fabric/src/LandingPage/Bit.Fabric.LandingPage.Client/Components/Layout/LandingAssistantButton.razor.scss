@@ -5,8 +5,6 @@
 
 ::deep {
     .open-panel-button {
-        // For a finger to drag it: the library's own class for this is lost each time the button's classes change.
-        touch-action: none;
         --size: 3.5rem;
         --columns: 9;
         // The space from one dot to the next.
