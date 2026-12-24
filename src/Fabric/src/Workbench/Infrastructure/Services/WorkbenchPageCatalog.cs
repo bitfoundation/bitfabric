@@ -821,6 +821,13 @@ public static class WorkbenchPageCatalog
                     new("crewboard", "bit Fabric can't check it"),
                     new("inkpad", "Not published")
                 ]),
+                new(StatusPageHost.BrandSwitch, "Team's brand",
+                [
+                    new("none", "None set"),
+                    new("teal", "Teal"),
+                    new("orange", "Orange"),
+                    new("yellow", "Yellow")
+                ]),
                 new(StatusPageHost.FollowSwitch, "Following",
                 [
                     new("none", "Not yet"),

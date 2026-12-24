@@ -2137,6 +2137,36 @@
         }
       }
     },
+    "/api/v1/PublicStatus/GetProfile/{slug}": {
+      "get": {
+        "tags": [
+          "PublicStatus"
+        ],
+        "summary": "The brand of the team a published page is of, which the app's layout wears around the page. Asked for by the page's slug,\r\nso it is the same for every visitor and kept and purged with the page's other answers.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantProfileDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/PublicStatus/SlugOf/{hostname}": {
       "get": {
         "tags": [
@@ -12451,28 +12481,6 @@
             "description": "The app's own icon, an attachment of its own (See MonitoringDto.IconId); null for none, and the page shows a monogram.",
             "format": "uuid"
           },
-          "teamLogoId": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The team's logo (`TeamLogo` attachment), shown in place of the app's icon; null for none.",
-            "format": "uuid"
-          },
-          "accentColor": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The team's brand color, such as `#0065ef`, the page's accent; null for the theme's own."
-          },
-          "teamWebsite": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The team's own website, which the logo leads to."
-          },
           "ownHostName": {
             "type": [
               "null",
@@ -13845,12 +13853,34 @@
             "type": "string",
             "format": "uuid"
           },
+          "logoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's logo (`TeamLogo` attachment); null for none.",
+            "format": "uuid"
+          },
+          "accentColor": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's brand color, such as `#0065ef`, the app's primary one wherever the profile brings it."
+          },
+          "websiteUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's own website, which its logo leads to."
+          },
           "featureSwitches": {
-            "description": "The whole app's switches, narrowed by the team's own.",
+            "description": "The whole app's switches, narrowed by the team's own. All off for a status page, which has none of these features.",
             "$ref": "#/components/schemas/FeatureSwitches"
           }
         },
-        "description": "The settings the clients read that a team may have its own value of, as they apply to the team's members."
+        "description": "What the app shows of a team: to its members, the settings the clients read that a team may have its own value of (See\r\nTask&lt;TenantProfileDto&gt; ITenantController.GetProfile(CancellationToken cancellationToken)), and to the visitors of its status pages its brand, which the app's layout\r\nwears there (See `IPublicStatusController.GetProfile`). Anyone reads the second, so the brand is nothing private."
       },
       "TokenResponseDto": {
         "type": "object",

@@ -1,4 +1,5 @@
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Shared.Features.Monitoring;
 
@@ -40,6 +41,10 @@ public interface IPublicStatusController : IAppController
     /// <summary>A published page by its slug, in <paramref name="language"/>, a culture name, or in its main language.</summary>
     [HttpGet("{slug}{?language}")]
     Task<PublicStatusDto> Get(string slug, string? language, CancellationToken cancellationToken);
+
+    /// <summary>The brand of the team a published page is of, which the app's layout wears around the page (See MainLayout).</summary>
+    [HttpGet("{slug}")]
+    Task<TenantProfileDto> GetProfile(string slug, CancellationToken cancellationToken);
 
     /// <summary>The slug of the page a customer's host name serves, for Server.Web to route that host to it; null for none.</summary>
     [HttpGet("{hostname}")]

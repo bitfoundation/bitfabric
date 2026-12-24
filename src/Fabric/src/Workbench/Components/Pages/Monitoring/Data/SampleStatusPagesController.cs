@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
 using Microsoft.AspNetCore.Components.Authorization;
 
@@ -159,6 +160,9 @@ public sealed class SamplePublicStatusController(IMonitoringSampleScenario scena
             ? MonitoringReads.PublicStatus(project, language, World.Now)
             : throw new ResourceNotFoundException(AppStrings.ResourceNotFoundException),
             () => throw new ResourceNotFoundException(AppStrings.ResourceNotFoundException), cancellationToken);
+
+    /// <summary>Asked by the app's layout, in whose place StatusPageHost gives the page the brand its switch picks.</summary>
+    public Task<TenantProfileDto> GetProfile(string slug, CancellationToken cancellationToken) => Task.FromResult(new TenantProfileDto());
 
     public Task<string?> SlugOf(string hostname, CancellationToken cancellationToken)
         => Task.FromResult(World.Projects.FirstOrDefault(project => project.StatusPage.CustomHostname == hostname && project.StatusPage.CustomHostnameState is "active")?.StatusPage.Slug);

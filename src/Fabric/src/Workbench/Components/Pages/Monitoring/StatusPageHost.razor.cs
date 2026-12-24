@@ -1,15 +1,19 @@
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
+
 namespace Bit.Fabric.Workbench.Components.Pages.Monitoring;
 
 /// <summary>
 /// Hosts the app's public status page, which has nothing of the app around it: the project the Project switch picks, in the
 /// view's language, and following it by push in the case the Following switch picks, which a press of the page's own buttons
-/// brings about. Empty is an address with no status page.
+/// brings about. The Brand switch picks what the page's team set for its color and logo. Empty is an address with no status page.
 /// </summary>
 public partial class StatusPageHost
 {
     public const string ProjectSwitch = "project";
 
     public const string FollowSwitch = "follow";
+
+    public const string BrandSwitch = "brand";
 
     public const string DefaultProject = "yourapp";
 
@@ -18,6 +22,8 @@ public partial class StatusPageHost
     private SampleProject Project => (World.Find(Scenario.GetSwitch(ProjectSwitch) ?? DefaultProject) ?? World.Find(DefaultProject))!;
 
     private string Slug => Project.StatusPage.Slug!;
+
+    private TenantProfileDto? Brand => SampleTeamBrands.Find(Scenario.GetSwitch(BrandSwitch));
 
     private bool HasStatusPage => Project.StatusPage.IsPublished && Scenario.Data is not WorkbenchDataState.Empty;
 

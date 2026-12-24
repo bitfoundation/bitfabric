@@ -18,12 +18,15 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
     {
         /// <summary>
         /// What the app's monitoring components fetch by address from bit Fabric's server, served here from the sample world:
-        /// the apps' icons, a project's history and a month's SLA report as files.
+        /// the apps' icons, the teams' logos, a project's history and a month's SLA report as files.
         /// </summary>
         public void MapMonitoringSampleEndpoints()
         {
             endpoints.MapGet($"api/v1/Attachment/GetAttachment/{{id:guid}}/{Bit.Fabric.Shared.Features.Attachments.AttachmentKind.ProjectIcon}", (Guid id) =>
                 MonitoringIcons.Find(id) is { } png ? Results.File(png, "image/png") : Results.NotFound());
+
+            endpoints.MapGet($"api/v1/Attachment/GetAttachment/{{id:guid}}/{Bit.Fabric.Shared.Features.Attachments.AttachmentKind.TeamLogo}", (Guid id) =>
+                SampleTeamBrands.LogoOf(id) is { } svg ? Results.Text(svg, "image/svg+xml") : Results.NotFound());
 
             endpoints.MapGet($"{Bit.Fabric.Shared.Features.Monitoring.IMonitoringsController.ExportHistoryUri}/{{monitoringId:guid}}/{{format}}", (Guid monitoringId, string format) =>
                 MonitoringExports.Find(monitoringId) is not { } project ? Results.NotFound()

@@ -2,7 +2,9 @@
 @* - src/Workbench/Components/Preview/PreviewSurface.razor (the app's shell is ChromeShell's, see AppShell.razor) *@
 @inherits LayoutComponentBase
 
-<CascadingValue Value="currentTenant"><CascadingValue Value="tenantProfile">
+@* In the body rather than the head, whose content the app takes over only after its first render: the color would blink. *@
+@tenantAccentStyle
+<CascadingValue Value="currentTenant"><CascadingValue Value="TenantProfile">
     <CascadingValue Value="currentDir">
         <CascadingValue Value="currentUser">
             <CascadingValue Value="currentTheme">

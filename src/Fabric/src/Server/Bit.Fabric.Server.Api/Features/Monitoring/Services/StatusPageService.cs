@@ -265,19 +265,12 @@ public partial class StatusPageService
         var medianMs = times.Select(time => time.Ms).ToList();
         var visitorMs = times.Where(time => time.VisitorMs is not null).Select(time => time.VisitorMs!.Value).ToList();
 
-        var team = await dbContext.Tenants.AsNoTracking().Where(tenant => tenant.Id == page.TenantId)
-            .Select(tenant => new { tenant.LogoId, tenant.AccentColor, tenant.WebsiteUrl })
-            .FirstOrDefaultAsync(cancellationToken);
-
         return new()
         {
             Slug = page.Slug,
             Name = project.Name,
             AppAddress = project.Address,
             IconId = project.IconId,
-            TeamLogoId = team?.LogoId,
-            AccentColor = team?.AccentColor,
-            TeamWebsite = team?.WebsiteUrl,
             OwnHostName = OwnHostNameOf(page),
             State = isStale ? ProjectHealth.NoData : active.Select(incident => ImpactNow(incident, null, components, failingNow)).DefaultIfEmpty(ProjectHealth.Operational).Max(),
             InMaintenance = windows.Any(window => window.Covers(now)),
