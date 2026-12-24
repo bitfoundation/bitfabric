@@ -133,6 +133,19 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await user.SignIn(Page, server);
         await KeepOnTheDevice(server, title);
 
+        // SignalR may sign the user out as soon as the server has deleted the account.
+        await Page.RouteAsync("**/User/Delete*", async route =>
+        {
+            var response = await route.FetchAsync();
+            await Page.EvaluateAsync("""
+                () => ['access_token', 'refresh_token'].forEach(key => {
+                    localStorage.removeItem(key);
+                    sessionStorage.removeItem(key);
+                })
+                """);
+            await route.FulfillAsync(new() { Response = response });
+        });
+
         await Page.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Delete, Exact = true }).ClickAsync();

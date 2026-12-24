@@ -39,6 +39,7 @@ public partial class OfflineDb : IAsyncDisposable
     [AutoInject] private OriginPrivateFileSystem originPrivateFileSystem = default!;
 
     private bool? isOnline;
+    private Task? loading;
     private OfflineAccount? account;
     private Action? unsubscribeOnlineChanged;
     private readonly SemaphoreSlim gate = new(1, 1);
@@ -119,25 +120,32 @@ public partial class OfflineDb : IAsyncDisposable
 
     public void Resume() => account?.Resume();
 
-    /// <summary>Deletes what this device keeps of the signed-in user, changes that were never synced included.</summary>
-    public async Task DeleteAccount()
+    /// <summary>Deletes what this device keeps of the user, signed in or not, changes that were never synced included.</summary>
+    public async Task DeleteAccount(Guid userId)
     {
         await LoadAssemblies();
 
-        await DeleteSignedInAccount();
+        await DeleteAccountData(userId);
     }
 
-    private async Task DeleteSignedInAccount()
+    private async Task DeleteAccountData(Guid userId)
     {
-        var deletingAccount = await OpenAccount(default);
-
         await gate.WaitAsync();
 
         try
         {
-            await deletingAccount.Delete();
-            await CloseAccount();
-            await storageService.RemoveItem(PendingKey(deletingAccount.UserId));
+            if (account?.UserId == userId)
+            {
+                await account.Delete();
+                await CloseAccount();
+            }
+            else
+            {
+                var closedAccount = await OfflineAccount.Open(userId, GetScope(userId), httpClient, jsRuntime, loggerFactory, () => Task.FromResult(userId));
+                await closedAccount.Delete();
+            }
+
+            await storageService.RemoveItem(PendingKey(userId));
         }
         finally
         {
@@ -188,12 +196,17 @@ public partial class OfflineDb : IAsyncDisposable
         }
     }
 
-    public async Task LoadAssemblies()
+    /// <summary>One load for every caller: a second one beside it would return before the assemblies are there.</summary>
+    public Task LoadAssemblies()
     {
-        if (AppPlatform.IsBrowser && AppPlatform.IsAot is false)
+        if (AppPlatform.IsBrowser is false || AppPlatform.IsAot) return Task.CompletedTask;
+
+        if (loading is null or { IsFaulted: true } or { IsCanceled: true })
         {
-            await lazyAssemblyLoader.LoadAssembliesAsync(assemblies);
+            loading = lazyAssemblyLoader.LoadAssembliesAsync(assemblies);
         }
+
+        return loading;
     }
 
     private BsyncAccountScope GetScope(Guid userId) => new("Boilerplate", httpClient.BaseAddress!.ToString(), userId.ToString());
