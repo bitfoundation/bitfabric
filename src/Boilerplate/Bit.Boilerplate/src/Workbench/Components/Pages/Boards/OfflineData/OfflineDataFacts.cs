@@ -105,6 +105,13 @@ public static class OfflineDataFacts
         }
         """, [1, 6, 10, 11]);
 
+    public static readonly GuideExcerpt PhotosHandler = new(PhotosHandlerFile, """
+        var decision = await itemsHandler.HandleAsync(write, cancellationToken);
+        // ...
+        if (await dbContext.SyncedFiles.AnyAsync(file => file.UserId == userId && file.Sha256 == photo.Sha256 && file.Size == photo.Size, cancellationToken) is false)
+            return BsyncWriteDecision<OfflineTodoItemDto>.RetryLater(BsyncPushErrorCodes.DependencyMissing); // Its bytes aren't here yet.
+        """, [1, 4]);
+
     public static readonly OfflinePiece[] Pieces =
     [
         new(Device, "OfflineTodoList", "The page. It reads and saves on the device, and never calls the api.", new(ListFile, """
@@ -157,13 +164,6 @@ public static class OfflineDataFacts
             private static string GetPath(string sha256) => $"{FolderPath}/{ObjectKey(sha256)}";
             """, [3]))
     ];
-
-    public static readonly GuideExcerpt PhotosHandler = new(PhotosHandlerFile, """
-        var decision = await itemsHandler.HandleAsync(write, cancellationToken);
-        // ...
-        if (await dbContext.SyncedFiles.AnyAsync(file => file.UserId == userId && file.Sha256 == photo.Sha256 && file.Size == photo.Size, cancellationToken) is false)
-            return BsyncWriteDecision<OfflineTodoItemDto>.RetryLater(BsyncPushErrorCodes.DependencyMissing); // Its bytes aren't here yet.
-        """, [1, 4]);
 
     public static readonly GuideExcerpt Publish = new("In your own server code", """
         [AutoInject] private IBsyncAuthority<OfflineTodoItemDto> authority = default!;
