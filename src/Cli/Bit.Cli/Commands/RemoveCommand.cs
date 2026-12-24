@@ -31,6 +31,9 @@ public static class RemoveCommand
 
     private static readonly TimeSpan RetryInterval = TimeSpan.FromMilliseconds(250);
 
+    /// <summary>Moving a folder's contents one by one is quick, but a folder can have any number of them.</summary>
+    private static readonly TimeSpan MovingTime = TimeSpan.FromSeconds(1);
+
     public static Command Create(Func<CliServices> services)
     {
         var pathArgument = new Argument<string?>("path") { Description = "The folder to delete, any folder. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
@@ -146,7 +149,7 @@ public static class RemoveCommand
                 {
                     if (cli.Administrator is { } administrator && await administrator.DeleteFolderAsync(folder, wait.Left, token) is { } deleted)
                     {
-                        removal = AfterAdministrator(cli, folder, deleted, new FreedFiles([], removal.Holders) { Staying = removal.Staying });
+                        removal = AfterAdministrator(cli, folder, deleted, new FreedFiles([], removal.Holders) { HasEngine = removal.HasEngine });
                     }
 
                     return removal.Result;
@@ -182,9 +185,10 @@ public static class RemoveCommand
 
         if (removal is { OnlyEmptyFoldersLeft: true, Holders: var inFolder })
         {
-            var leave = removal.Staying.Count > 0 ? $"WSL and its containers run on {(removal.Staying.Count > 1 ? "them" : "it")}, so delete the folder after the next restart."
+            var them = inFolder.Count > 1 ? "them" : "it";
+            var leave = removal.HasEngine ? $"WSL or your containers run on {them}, so delete the folder after the next restart."
                 : removal.TerminalInFolder && inFolder.Count == 1 ? $"Run cd {ProcessSpec.ShellQuote(Path.GetDirectoryName(folder)!, cli.Environment.Os)}, then delete the folder."
-                : $"Close {(inFolder.Count > 1 ? "them" : "it")}, then delete the folder.";
+                : $"Close {them}, then delete the folder.";
             cli.Console.Out.MarkupLine($"    [grey]{Markup.Escape(folder)} stays, empty, while {Markup.Escape(Describe(inFolder))} {(inFolder.Count > 1 ? "are" : "is")} in it. {Markup.Escape(leave)}[/]");
         }
 
@@ -209,8 +213,8 @@ public static class RemoveCommand
         /// <summary>The apps that keep what's left, and this terminal when it's in the empty folder.</summary>
         public IReadOnlyList<string> Holders { get; init; } = [];
 
-        /// <inheritdoc cref="FreedFiles.Staying"/>
-        public IReadOnlyList<string> Staying { get; init; } = [];
+        /// <inheritdoc cref="FreedFiles.HasEngine"/>
+        public bool HasEngine { get; init; }
 
         public IReadOnlyList<PathFailure> Left { get; init; } = [];
 
@@ -240,7 +244,7 @@ public static class RemoveCommand
     /// <summary>
     /// Deletes the folder. Until <paramref name="polite"/> is over, it stops only the build processes that hold its files, as
     /// bit clean does, and while another app holds them it waits, trying again, for the app to let go. Then it stops whatever
-    /// still holds them, but bit itself, the terminal it runs in and Windows' own shell, and deletes what's left in the time
+    /// still holds them, but bit itself, the terminal it runs in and what <see cref="SparedApps"/> spares, and deletes what's left in the time
     /// <paramref name="wait"/> leaves. When even that isn't enough, the folder is moved aside at once and the rest is deleted
     /// in the background, so bit never waits for a big folder longer than it waits for anything else.
     /// </summary>
@@ -273,7 +277,7 @@ public static class RemoveCommand
                 continue;
 
             // Waiting helps only while an app holds the folder that bit can stop once it's done waiting
-            List<string> holders = [.. freed.Holders.Concat(inIt.Holders).Except(freed.Staying).Except(inIt.Staying)];
+            List<string> holders = [.. freed.Holders.Concat(inIt.Holders.Except(inIt.Spared))];
 
             if (holders.Count == 0)
                 break;
@@ -322,7 +326,7 @@ public static class RemoveCommand
             return new(StepResult.Succeeded("Deleted the folder", after));
         }
 
-        return deletion.OnlyEmptyFoldersLeft ? EmptyFoldersLeft(cli, folder, forced) : FilesLeft(cli, lastFailures, forced.Holders) with { Staying = forced.Staying };
+        return deletion.OnlyEmptyFoldersLeft ? EmptyFoldersLeft(cli, folder, forced) : FilesLeft(cli, lastFailures, forced.Holders) with { HasEngine = forced.HasEngine };
     }
 
     /// <summary>
@@ -369,7 +373,7 @@ public static class RemoveCommand
             OnlyEmptyFoldersLeft = true,
             TerminalInFolder = terminalInFolder,
             Holders = inFolder,
-            Staying = freed.Staying
+            HasEngine = freed.HasEngine
         };
     }
 
@@ -398,7 +402,7 @@ public static class RemoveCommand
         var parent = Path.GetDirectoryName(folder)!;
         var aside = Path.Combine(parent, $".bit-remove-{Guid.NewGuid().ToString("N")[..8]}");
 
-        var isEmptied = MoveAside(cli, new DirectoryInfo(folder), aside);
+        var isEmptied = MoveAside(cli, new DirectoryInfo(folder), aside, Deadline.After(MovingTime));
 
         if (Directory.Exists(aside) is false)
             return null;
@@ -426,9 +430,9 @@ public static class RemoveCommand
 
     /// <summary>
     /// Whether no file is left in the folder. An app that is in a folder, unlike one that holds a file, keeps only that folder
-    /// itself, so what's in it is moved instead.
+    /// itself, so what's in it is moved instead, until the deadline.
     /// </summary>
-    private static bool MoveAside(CliServices cli, DirectoryInfo folder, string aside)
+    private static bool MoveAside(CliServices cli, DirectoryInfo folder, string aside, Deadline deadline)
     {
         try
         {
@@ -450,21 +454,32 @@ public static class RemoveCommand
         {
             foreach (var entry in folder.EnumerateFileSystemInfos().ToList())
             {
-                var target = Path.Combine(Directory.CreateDirectory(aside).FullName, entry.Name);
-                isEmptied &= entry is DirectoryInfo directory ? MoveAside(cli, directory, target) : MoveAside(cli, (FileInfo)entry, target);
-            }
+                if (deadline.IsOver)
+                    return false;
 
-            if (isEmptied)
-            {
-                folder.Delete();
+                var target = Path.Combine(Directory.CreateDirectory(aside).FullName, entry.Name);
+                isEmptied &= entry is DirectoryInfo directory ? MoveAside(cli, directory, target, deadline) : MoveAside(cli, (FileInfo)entry, target);
             }
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+            cli.Log.Write($"remove: {folder.FullName}: {exp.Message}");
+            return false;
+        }
+
+        if (isEmptied is false)
+            return false;
+
+        try
+        {
+            folder.Delete();
         }
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
         {
             cli.Log.Write($"remove: {folder.FullName}: {exp.Message}");
         }
 
-        return isEmptied;
+        return true;
     }
 
     private static bool MoveAside(CliServices cli, FileInfo file, string aside)

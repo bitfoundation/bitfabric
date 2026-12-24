@@ -176,6 +176,7 @@ public class RunTests
         Assert.IsFalse(steps.AnyFailed, host.Output);
         Assert.IsFalse(host.Runner.Calls.Any(c => Tool(c) is "sdkmanager" or "avdmanager"));
         CollectionAssert.AreEqual(new[] { "-avd", "Pixel_9", "-no-boot-anim" }, host.Runner.Detached.Single().Arguments.ToArray());
+        Assert.AreEqual(host.Home, host.Runner.Detached.Single().WorkingDirectory, "The emulator would keep the project's folder from being deleted.");
         Assert.IsTrue(host.Runner.Calls.Any(c => string.Join(' ', c.Arguments) == "-s emulator-5554 shell settings put secure autofill_service null"));
         CollectionAssert.Contains(host.Runner.Calls.Last().Arguments.ToArray(), "-p:AdbTarget=-s emulator-5554");
     }
