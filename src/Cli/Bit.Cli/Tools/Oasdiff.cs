@@ -5,15 +5,15 @@ namespace Bit.Cli.Tools;
 
 public static class Oasdiff
 {
-    public const string Version = "1.43.0";
+    public const string Version = "1.46.0";
 
     private static readonly Dictionary<string, string> archiveSha256 = new(StringComparer.Ordinal)
     {
-        ["windows_amd64"] = "f838d85b6619f8e2d057381520ae5d68c601300467d957231d91818b9f971360",
-        ["windows_arm64"] = "30f5c6834c45e48a92431b0f4b54a02a5780be7402ab4d1d20467bd0e32f366c",
-        ["linux_amd64"] = "bbea2c3c731e5f68fca65d459a239cc8cd55b2e9a0b67322c001c0c2d1ffb4c5",
-        ["linux_arm64"] = "486ec62e9bbd2c8e4f4223c873f5bac8348440bfb25e8c0b3cb8046e25745817",
-        ["darwin_all"] = "fa712c8034ed9acef1c38c14210369e1e5713ba7d9baadc2a94bf95a99973455"
+        ["windows_amd64"] = "972b2ebd524e16100839f1e476f4844df4fa2e3ed88ccbabc3e5406eb48a5474",
+        ["windows_arm64"] = "0822efec1fb459aef147a976988e7b8c51d680c74af722416115b5ad229af6cd",
+        ["linux_amd64"] = "f426537c8798109d096d2b72e63b02bfcc1de03f3b732c215032b872f76b39c9",
+        ["linux_arm64"] = "10b4eaab5e1f43021a9963b9087710b0603c430cb14b24c5897568cffce275a9",
+        ["darwin_all"] = "a3e21a4d715f4b53ab2cef7cc5c8ec3da5916eefb60c318bf34a829ec0ab05ec"
     };
 
     public static string? Platform(CliEnvironment environment) => (environment.Os, environment.Architecture) switch
