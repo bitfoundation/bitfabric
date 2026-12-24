@@ -1882,4 +1882,16 @@
   <data name="Date" xml:space="preserve">
     <value>日期</value>
   </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>禁用了</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>启用了</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>禁用了您的访问权限</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>启用了您的访问权限</value>
+  </data>
 </root>

@@ -1,8 +1,11 @@
 ﻿using System.Diagnostics;
+using System.Globalization;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using System.Text.RegularExpressions;
 using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 using Bit.Cli.Tests.Infrastructure;
 
 namespace Bit.Cli.Tests;
@@ -314,6 +317,187 @@ public class RemoveTests
         finally
         {
             Stop(terminal);
+        }
+    }
+
+    [TestMethod]
+    [DataRow("wslhost", "after the next restart")]
+    [DataRow("win-sshproxy", "after the next restart")]
+    [DataRow("Docker Desktop", "after the next restart")]
+    [DataRow("qemu-system-x86_64", "Close it, then delete the folder.")]
+    [DataRow("firefox", "Close it, then delete the folder.")]
+    [DataRow("claude", "Close it, then delete the folder.")]
+    public async Task Remove_Should_RemoveAWorktreeWithoutStoppingAnAppThatServesMoreThanIt(string name, string advice)
+    {
+        if (OperatingSystem.IsWindows() is false || await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var (main, worktrees) = await CreateRepositoryAsync(host, "feature");
+
+        using var app = StartIn(host, name, worktrees[0]);
+
+        try
+        {
+            Assert.AreEqual(0, await host.RunAsync("remove", worktrees[0], "--yes"), host.Output);
+
+            Assert.IsFalse(app.HasExited, "More than the folder's own work stops with it.");
+            Assert.IsEmpty(Directory.EnumerateFileSystemEntries(worktrees[0]));
+            StringAssert.Contains(host.FlatOutput, $"stays, empty, while {name} ({app.Id}) is in it");
+            StringAssert.Contains(host.FlatOutput, advice);
+            CollectionAssert.AreEqual(new[] { "main" }, await WorktreesAsync(main));
+            var deleting = double.Parse(Regex.Match(host.FlatOutput, @"Deleted everything in the folder .*? (\d+\D\d)s").Groups[1].Value, CultureInfo.CurrentCulture);
+            Assert.IsLessThan(3, deleting, "bit waited for an app it was going to leave in the folder.");
+        }
+        finally
+        {
+            Stop(app);
+        }
+    }
+
+    [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task Remove_Should_NotStopABrowserThatABuildOpened()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows);
+        var folder = CreateProject(host);
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+
+        // dotnet watch opens the browser in its own folder
+        using var watch = StartIn(host, "dotnet", folder, $"/c \"\"{CopyShell(host, "firefox")}\"\"");
+        using var browser = await ChildOfAsync(watch, "firefox");
+
+        try
+        {
+            Assert.AreEqual(0, await host.RunAsync("remove", folder, "--yes"), host.Output);
+
+            Assert.IsTrue(watch.WaitForExit(TimeSpan.FromSeconds(10)));
+            Assert.IsFalse(browser.HasExited, "Every tab closes with it.");
+            Assert.IsEmpty(Directory.EnumerateFileSystemEntries(folder));
+        }
+        finally
+        {
+            Stop(browser);
+            Stop(watch);
+        }
+    }
+
+    [TestMethod]
+    public async Task Remove_Should_StopAnAppItSparesOnceItsDoneWaiting_WhenItHoldsAFile()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, variables: new Dictionary<string, string> { [RemoveCommand.WaitLimitVariable] = "5" });
+        var folder = CreateProject(host);
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+
+        using var browser = HoldFile(CopyShell(host, "firefox"), Path.Combine(folder, "download.zip"), folder: folder);
+        var stopwatch = Stopwatch.StartNew();
+
+        try
+        {
+            Assert.AreEqual(0, await host.RunAsync("remove", folder, "--yes"), host.Output);
+
+            Assert.IsFalse(Directory.Exists(folder));
+            StringAssert.Contains(host.FlatOutput, $"after stopping firefox ({browser.Id})");
+            Assert.IsGreaterThanOrEqualTo(TimeSpan.FromSeconds(3.9), stopwatch.Elapsed, "bit stopped the app before it was done waiting for it to let go.");
+        }
+        finally
+        {
+            Stop(browser);
+        }
+    }
+
+    [TestMethod]
+    public async Task Remove_Should_NameWhatTheContainersRunOn_WhenItHoldsAFile()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, variables: new Dictionary<string, string> { [RemoveCommand.WaitLimitVariable] = "1" });
+        var folder = CreateProject(host);
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        var held = Path.Combine(folder, "data.db");
+
+        using var engine = HoldFile(CopyShell(host, "com.docker.backend"), held);
+
+        try
+        {
+            Assert.AreEqual(1, await host.RunAsync("remove", folder, "--yes"), host.Output);
+
+            Assert.IsFalse(engine.HasExited, "Every container stops with it.");
+            Assert.IsTrue(File.Exists(held));
+            StringAssert.Contains(host.FlatOutput, $"In use by com.docker.backend ({engine.Id})");
+        }
+        finally
+        {
+            Stop(engine);
+        }
+    }
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("src/Client")]
+    public async Task Remove_Should_LeaveWhatItHasNoTimeForToTheBackground_WhileWslIsInTheFolder(string subfolder)
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, variables: new Dictionary<string, string> { [RemoveCommand.WaitLimitVariable] = "0" });
+        var folder = CreateProject(host);
+
+        using var wsl = StartIn(host, "wslhost", Path.Combine(folder, subfolder));
+
+        try
+        {
+            Assert.AreEqual(0, await host.RunAsync("remove", folder, "--yes"), host.Output);
+
+            Assert.IsFalse(wsl.HasExited);
+            Assert.IsEmpty(Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories));
+
+            var delete = host.Runner.Detached.Single();
+            var aside = Path.Combine(delete.WorkingDirectory!, delete.Arguments[^1]);
+            Assert.IsTrue(File.Exists(Path.Combine(aside, "Contoso.slnx")), "The fake runner deletes nothing, so the files are where bit moved them.");
+            Assert.IsTrue(File.Exists(Path.Combine(aside, "src", "Client", "Contoso.Client.Core", "Program.cs")));
+        }
+        finally
+        {
+            Stop(wsl);
+        }
+    }
+
+    [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task Remove_Should_SayThatSomeOfItIsLeft_WhenItCantMoveAFolderOutOfTheOneWslIsIn()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, variables: new Dictionary<string, string> { [RemoveCommand.WaitLimitVariable] = "0" });
+        var folder = CreateProject(host);
+        var kept = Path.Combine(folder, "src");
+
+        using var wsl = StartIn(host, "wslhost", folder);
+
+        try
+        {
+            using (new Denied(folder, FileSystemRights.DeleteSubdirectoriesAndFiles))
+            using (new Denied(kept, FileSystemRights.Delete | FileSystemRights.ListDirectory))
+            {
+                Assert.AreEqual(1, await host.RunAsync("remove", folder, "--yes"), host.Output);
+            }
+
+            Assert.IsTrue(File.Exists(Path.Combine(kept, "Client", "Contoso.Client.Core", "Program.cs")));
+            StringAssert.Contains(host.FlatOutput, "Couldn't delete everything");
+        }
+        finally
+        {
+            Stop(wsl);
         }
     }
 
@@ -816,13 +1000,18 @@ public class RemoveTests
 
     /// <summary>Lets this account read the folder but not delete anything in it, like an app's folder in Program Files, until it's disposed.</summary>
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
-    private sealed class OnlyAdministratorsDelete : IDisposable
+    private sealed class OnlyAdministratorsDelete(string path) : Denied(path, FileSystemRights.Delete | FileSystemRights.DeleteSubdirectoriesAndFiles, InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit);
+
+    /// <summary>Takes rights to the folder from this account until it's disposed.</summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private class Denied : IDisposable
     {
         private readonly DirectoryInfo folder;
-        private readonly FileSystemAccessRule denied = new(WindowsIdentity.GetCurrent().User!, FileSystemRights.Delete | FileSystemRights.DeleteSubdirectoriesAndFiles, InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Deny);
+        private readonly FileSystemAccessRule denied;
 
-        public OnlyAdministratorsDelete(string path)
+        public Denied(string path, FileSystemRights rights, InheritanceFlags inheritance = InheritanceFlags.None)
         {
+            denied = new(WindowsIdentity.GetCurrent().User!, rights, inheritance, PropagationFlags.None, AccessControlType.Deny);
             folder = new DirectoryInfo(path);
             var security = folder.GetAccessControl();
             security.AddAccessRule(denied);
@@ -842,11 +1031,11 @@ public class RemoveTests
         }
     }
 
-    private static Process HoldFile(string shell, string file, int depth = 0)
+    private static Process HoldFile(string shell, string file, int depth = 0, string? folder = null)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         var arguments = $"/c {string.Concat(Enumerable.Repeat("cmd /c ", depth))}pause {new string('^', (1 << depth) - 1)}> \"{file}\"";
-        var process = Process.Start(new ProcessStartInfo(shell, arguments) { UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, CreateNoWindow = true })!;
+        var process = Process.Start(new ProcessStartInfo(shell, arguments) { WorkingDirectory = folder ?? "", UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, CreateNoWindow = true })!;
 
         for (var i = 0; i < 50 && File.Exists(file) is false; i++)
         {
@@ -854,6 +1043,34 @@ public class RemoveTests
         }
 
         return process;
+    }
+
+    /// <summary>A process of that name whose current directory is the folder.</summary>
+    private static Process StartIn(TestHost host, string name, string folder, string arguments = "")
+    {
+        return Process.Start(new ProcessStartInfo(CopyShell(host, name), arguments) { WorkingDirectory = folder, UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, CreateNoWindow = true })!;
+    }
+
+    private static string CopyShell(TestHost host, string name)
+    {
+        var app = Path.Combine(Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "apps")).FullName, $"{name}.exe");
+        File.Copy(Path.Combine(Environment.SystemDirectory, "cmd.exe"), app);
+
+        return app;
+    }
+
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static async Task<Process> ChildOfAsync(Process parent, string name)
+    {
+        for (var i = 0; i < 50; i++)
+        {
+            if (Process.GetProcessesByName(name).FirstOrDefault(process => FolderHolders.ParentOf(process.Id) == parent.Id) is { } child)
+                return child;
+
+            await Task.Delay(100);
+        }
+
+        throw new AssertFailedException($"{name} didn't start.");
     }
 
     private static void Stop(Process process)

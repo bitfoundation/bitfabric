@@ -5,13 +5,14 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Tenants;
 public partial class TenantSwitchList
 {
     private Guid? switchingTenantId;
+    private TenantDto[] disabledIn = [];
     private TenantDto[] invitations = [];
     private TenantDto[] switchTargets = [];
 
 
     [Parameter] public IReadOnlyList<TenantDto> Tenants { get; set; } = [];
 
-    /// <summary>A global admin is listed every active tenant, so none of them is an invitation to her.</summary>
+    /// <summary>A global admin is listed every active tenant and enters any of them, so none of them is an invitation to her or keeps her out.</summary>
     [Parameter] public bool IsGlobalAdmin { get; set; }
 
     [Parameter] public EventCallback<TenantDto> OnSwitch { get; set; }
@@ -21,9 +22,12 @@ public partial class TenantSwitchList
     {
         await base.OnParamsSetAsync();
 
+        disabledIn = [.. Tenants.Where(IsDisabledIn)];
         invitations = [.. Tenants.Where(IsPendingInvitation)];
-        switchTargets = [.. Tenants.Where(tenant => IsPendingInvitation(tenant) is false)];
+        switchTargets = [.. Tenants.Where(tenant => IsPendingInvitation(tenant) is false && IsDisabledIn(tenant) is false)];
     }
+
+    private bool IsDisabledIn(TenantDto tenant) => IsGlobalAdmin is false && tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled;
 
     private bool IsPendingInvitation(TenantDto tenant) => IsGlobalAdmin is false && tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited;
 

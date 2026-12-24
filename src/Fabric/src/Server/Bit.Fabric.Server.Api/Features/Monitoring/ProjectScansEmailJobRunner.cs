@@ -96,7 +96,7 @@ public partial class ProjectScansEmailJobRunner
 
         // Everyone of the team sees every project: there are no roles on a team yet.
         var members = await dbContext.TenantMemberships
-            .Where(member => member.TenantId == tenantId && member.AcceptedOn != null && member.User!.Email != null && member.User.EmailConfirmed)
+            .Where(member => member.TenantId == tenantId && member.AcceptedOn != null && member.DisabledOn == null && member.User!.DisabledOn == null && member.User.Email != null && member.User.EmailConfirmed)
             .Select(member => new { member.User!.Id, member.User.Email, member.User.DisplayName })
             .ToListAsync(cancellationToken);
 

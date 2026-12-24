@@ -290,6 +290,7 @@ public partial class _20261116101143_Initial : Migration
                 Gender = table.Column<int>(type: "INTEGER", nullable: true),
                 BirthDate = table.Column<long>(type: "INTEGER", nullable: true),
                 CreatedOn = table.Column<long>(type: "INTEGER", nullable: false),
+                DisabledOn = table.Column<long>(type: "INTEGER", nullable: true),
                 EmailTokenRequestedOn = table.Column<long>(type: "INTEGER", nullable: true),
                 PhoneNumberTokenRequestedOn = table.Column<long>(type: "INTEGER", nullable: true),
                 ResetPasswordTokenRequestedOn = table.Column<long>(type: "INTEGER", nullable: true),
@@ -461,7 +462,8 @@ public partial class _20261116101143_Initial : Migration
                 Id = table.Column<Guid>(type: "TEXT", nullable: false),
                 TenantId = table.Column<Guid>(type: "TEXT", nullable: false),
                 UserId = table.Column<Guid>(type: "TEXT", nullable: false),
-                AcceptedOn = table.Column<long>(type: "INTEGER", nullable: true)
+                AcceptedOn = table.Column<long>(type: "INTEGER", nullable: true),
+                DisabledOn = table.Column<long>(type: "INTEGER", nullable: true)
             },
             constraints: table =>
             {
@@ -907,12 +909,12 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.InsertData(
             table: "Users",
-            columns: new[] { "Id", "AccessFailedCount", "BirthDate", "ConcurrencyStamp", "CreatedOn", "ElevatedAccessTokenRequestedOn", "Email", "EmailConfirmed", "EmailTokenRequestedOn", "FullName", "Gender", "HasProfileImage", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "OtpRequestedOn", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "PhoneNumberTokenRequestedOn", "ResetPasswordTokenRequestedOn", "SecurityStamp", "TwoFactorEnabled", "TwoFactorTokenRequestedOn", "UserName" },
+            columns: new[] { "Id", "AccessFailedCount", "BirthDate", "ConcurrencyStamp", "CreatedOn", "DisabledOn", "ElevatedAccessTokenRequestedOn", "Email", "EmailConfirmed", "EmailTokenRequestedOn", "FullName", "Gender", "HasProfileImage", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "OtpRequestedOn", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "PhoneNumberTokenRequestedOn", "ResetPasswordTokenRequestedOn", "SecurityStamp", "TwoFactorEnabled", "TwoFactorTokenRequestedOn", "UserName" },
             values: new object[,]
             {
-                { new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4"), 0, 1306790461440000000L, "435e1a26-5b3a-4544-8e91-2760cd28e229", 0L, null, "store-user@bitfabric.co", true, 1306790461440000000L, "Store tenant user", 0, false, true, null, "STORE-USER@BITFABRIC.CO", "STORE-USER", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", null, false, null, null, "469ff4a9-4b07-4cc1-8141-c5fc033daf84", false, null, "store-user" },
-                { new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5"), 0, 1306790461440000000L, "425e1a26-5b3a-4544-8e91-2760cd28e230", 0L, null, "store-admin@bitfabric.co", true, 1306790461440000000L, "Store tenant admin", 0, false, true, null, "STORE-ADMIN@BITFABRIC.CO", "STORE-ADMIN", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", null, false, null, null, "869ff4a9-4b07-4cc1-8141-c5fc033daf82", false, null, "store-admin" },
-                { new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"), 0, 1306790461440000000L, "315e1a26-5b3a-4544-8e91-2760cd28e231", 0L, null, "test@bitfabric.co", true, 1306790461440000000L, "Boilerplate test account", 0, false, true, null, "TEST@BITFABRIC.CO", "TEST", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", "+31684207362", true, null, null, "959ff4a9-4b07-4cc1-8141-c5fc033daf83", false, null, "test" }
+                { new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4"), 0, 1306790461440000000L, "435e1a26-5b3a-4544-8e91-2760cd28e229", 0L, null, null, "store-user@bitfabric.co", true, 1306790461440000000L, "Store tenant user", 0, false, true, null, "STORE-USER@BITFABRIC.CO", "STORE-USER", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", null, false, null, null, "469ff4a9-4b07-4cc1-8141-c5fc033daf84", false, null, "store-user" },
+                { new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5"), 0, 1306790461440000000L, "425e1a26-5b3a-4544-8e91-2760cd28e230", 0L, null, null, "store-admin@bitfabric.co", true, 1306790461440000000L, "Store tenant admin", 0, false, true, null, "STORE-ADMIN@BITFABRIC.CO", "STORE-ADMIN", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", null, false, null, null, "869ff4a9-4b07-4cc1-8141-c5fc033daf82", false, null, "store-admin" },
+                { new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"), 0, 1306790461440000000L, "315e1a26-5b3a-4544-8e91-2760cd28e231", 0L, null, null, "test@bitfabric.co", true, 1306790461440000000L, "Boilerplate test account", 0, false, true, null, "TEST@BITFABRIC.CO", "TEST", null, "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==", "+31684207362", true, null, null, "959ff4a9-4b07-4cc1-8141-c5fc033daf83", false, null, "test" }
             });
 
         migrationBuilder.InsertData(
@@ -958,12 +960,12 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.InsertData(
             table: "TenantMemberships",
-            columns: new[] { "Id", "AcceptedOn", "TenantId", "UserId" },
+            columns: new[] { "Id", "AcceptedOn", "DisabledOn", "TenantId", "UserId" },
             values: new object[,]
             {
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1306790461440000000L, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"), 1306790461440000000L, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"), 1306790461440000000L, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7") }
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7") }
             });
 
         migrationBuilder.InsertData(

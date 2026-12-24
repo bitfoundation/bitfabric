@@ -3013,4 +3013,7 @@
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
+  <data name="MonitoringMemberDisabled" xml:space="preserve">
+    <value>Diese Person ist deaktiviert, daher erreichen Alarme sie nicht.</value>
+  </data>
 </root>

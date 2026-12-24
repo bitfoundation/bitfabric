@@ -1190,4 +1190,31 @@
   <data name="AuditMineEnd" xml:space="preserve">
     <value>هذا كل شيء من العام الماضي.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>الحساب معطّل</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>تعطيل</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>تعطيل المستخدم</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد تعطيل {0}؟ سيتم تسجيل خروجه من كل مكان الآن ولن يتمكن من تسجيل الدخول حتى يُعاد تفعيله.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>لا يمكن إلا لمسؤول عام تعطيل مسؤول عام أو تفعيله</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>لا يمكنك تعطيل مستخدمك الخاص أو تفعيله</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>حسابك معطّل. تواصل مع الدعم لإعادة تفعيله.</value>
+  </data>
 </root>

@@ -3013,4 +3013,7 @@
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
+  <data name="MonitoringMemberDisabled" xml:space="preserve">
+    <value>वे अक्षम हैं, इसलिए अलर्ट उन तक नहीं पहुँचते।</value>
+  </data>
 </root>

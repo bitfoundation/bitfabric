@@ -20,6 +20,10 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 <!--#endif-->
   - Acceptance: `/pages/settings?sw-section=sessions` shows the list, and `&sw-confirm=ask` the prompt that revoking opens first.
 - **A new password, a reset, turning two-factor on or off, a new authenticator key or a new email or phone number signs out every device**, this one too, at its next refresh.
+- **Disabling a user ends every session of theirs** (`users-and-groups.md`), their connected apps' included. Where a revoked device is signed out without a word, a disabled user's says why as it asks for its next token.
+<!--#if (multitenant == true)-->
+  - Disabled in one tenant, the user loses only the sessions signed into it (`tenants.md`).
+<!--#endif-->
 - **Privileged sessions.** A user's first sessions up to their cap are privileged; any more stay signed in without the pages and actions behind `PRIVILEGED_ACCESS`:
   - Users, User groups and OAuth clients.
 <!--#if (module == "Admin")-->

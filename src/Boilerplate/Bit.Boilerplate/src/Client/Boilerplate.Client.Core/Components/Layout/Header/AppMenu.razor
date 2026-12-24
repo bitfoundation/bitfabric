@@ -253,12 +253,18 @@
                                             OnChange="WrapHandled((string? t) => OnTenantChanged(t))">
                                 <ItemTemplate Context="item">
                                     <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
-                                        <BitIcon IconName="@(IsPendingInvitation(item.Value) ? BitIconName.Mail : BitIconName.Org)"
-                                                 Color="@(IsPendingInvitation(item.Value) ? BitColor.Warning : BitColor.Info)" />
+                                        <BitIcon IconName="@(item.IsDisabled ? BitIconName.Blocked : IsPendingInvitation(item.Value) ? BitIconName.Mail : BitIconName.Org)"
+                                                 Color="@(item.IsDisabled ? BitColor.Error : IsPendingInvitation(item.Value) ? BitColor.Warning : BitColor.Info)" />
                                         <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
                                             @item.Text
                                         </BitText>
-                                        @if (IsPendingInvitation(item.Value))
+                                        @if (item.IsDisabled)
+                                        {
+                                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
+                                                @Localizer[nameof(AppStrings.TenantAccessDisabled)]
+                                            </BitText>
+                                        }
+                                        else if (IsPendingInvitation(item.Value))
                                         {
                                             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
                                                 @Localizer[nameof(AppStrings.PendingInvitation)]

@@ -265,6 +265,9 @@ public partial class ProjectTeamMemberDto
     public bool HasEmail { get; set; }
 
     public bool HasPhoneNumber { get; set; }
+
+    /// <summary>The team or a global admin disabled them, so no alert reaches them until they are enabled again.</summary>
+    public bool IsDisabled { get; set; }
 }
 
 public partial class ProjectAlertSettingsDto

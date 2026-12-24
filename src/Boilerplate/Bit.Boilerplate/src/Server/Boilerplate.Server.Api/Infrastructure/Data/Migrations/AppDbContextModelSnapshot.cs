@@ -677,6 +677,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<long>("CreatedOn")
                     .HasColumnType("INTEGER");
 
+                b.Property<long?>("DisabledOn")
+                    .HasColumnType("INTEGER");
+
                 b.Property<long?>("ElevatedAccessTokenRequestedOn")
                     .HasColumnType("INTEGER");
 
@@ -2189,6 +2192,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("AcceptedOn")
+                    .HasColumnType("INTEGER");
+
+                b.Property<long?>("DisabledOn")
                     .HasColumnType("INTEGER");
 
                 b.Property<Guid>("TenantId")

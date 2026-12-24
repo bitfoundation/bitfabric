@@ -10,6 +10,7 @@ public partial class UsersPage
     private bool isLoadingSessions;
     private string? sessionSearchText;
     private bool isDeleteUserDialogOpen;
+    private bool isDisableUserDialogOpen;
     private bool isRevokeAllUserSessionsDialogOpen;
     private CancellationTokenSource? loadUserSessionsCts;
     private List<UserSessionDto> allUserSessions = [];
@@ -24,6 +25,7 @@ public partial class UsersPage
     private BitVirtualize<UserDto> usersList = default!;
     private ButilSubscription[] searchShortcuts = [];
     private bool canManageUsers;
+    private bool canDisableAccounts;
     private bool canManageRoles;
     private bool canExportPersonalData;
     private List<ClaimDto> quotaDefaults = [];
@@ -46,6 +48,8 @@ public partial class UsersPage
         var user = (await AuthenticationStateTask).User;
 
         canManageUsers = user.HasFeature(AppFeatures.Management.Users_Manage);
+        // Under multitenancy, without Users_Manage_Global one disables a user in the current tenant only (See UserManagementController.Disable).
+        canDisableAccounts = canManageUsers && user.HasFeature(AppFeatures.Management.Users_Manage_Global);
         canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
         // Under multitenancy an export spans every tenant of the account, so only Users_Manage_Global may take one.
         canExportPersonalData = user.HasFeature(AppFeatures.Management.PersonalData_Export)
@@ -236,6 +240,65 @@ public partial class UsersPage
         await userManagementController.Delete(selectedUser.Id, CurrentCancellationToken);
 
         await RefreshData();
+    }
+
+    private static bool IsDisabled(UserDto user) => user.DisabledOn is not null || user.DisabledInTenantOn is not null;
+
+    private bool CanDisable(UserDto user) => canDisableAccounts ? user.DisabledOn is null : canManageUsers && user.DisabledInTenantOn is null;
+
+    private bool CanEnable(UserDto user) => (canDisableAccounts && user.DisabledOn is not null) || (canManageUsers && user.DisabledInTenantOn is not null);
+
+    private string DisableUserMessage
+    {
+        get
+        {
+            var name = selectedUser?.DisplayName ?? "";
+
+            if (canDisableAccounts is false)
+                return Localizer[nameof(AppStrings.DisableUserInTenantConfirmMessage), name];
+
+            return Localizer[nameof(AppStrings.DisableUserConfirmMessage), name];
+        }
+    }
+
+    private async Task DisableUser()
+    {
+        if (selectedUser is not { } user) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await userManagementController.Disable(user.Id, CurrentCancellationToken);
+
+        user.LastSeenOn = null; // Their sessions ended.
+
+        if (canDisableAccounts)
+        {
+            user.DisabledOn = TimeProvider.GetUtcNow();
+        }
+        else
+        {
+            user.DisabledInTenantOn = TimeProvider.GetUtcNow();
+        }
+
+        await LoadSessions(user);
+    }
+
+    private async Task EnableUser()
+    {
+        if (selectedUser is not { } user) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await userManagementController.Enable(user.Id, CurrentCancellationToken);
+
+        if (canDisableAccounts && user.DisabledOn is not null)
+        {
+            user.DisabledOn = null;
+        }
+        else
+        {
+            user.DisabledInTenantOn = null;
+        }
     }
 
     /// <summary>

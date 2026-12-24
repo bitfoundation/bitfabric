@@ -376,7 +376,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         absent.Remove(AppleCertificateFile);
         absent.Remove(AppleCertificatePassword);
 
-        var bundleId = await VariableAsync(environment, "APP_ID", cancellationToken) ?? project?.AppId;
+        var bundleId = await AppIdAsync(environment, cancellationToken);
 
         if (string.IsNullOrWhiteSpace(bundleId))
         {
@@ -488,7 +488,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
     private async Task AddFingerprintAsync(string? environment, AndroidKeystore created, CancellationToken cancellationToken)
     {
-        var packageName = await VariableAsync(environment, "APP_ID", cancellationToken) ?? project?.AppId;
+        var packageName = await AppIdAsync(environment, cancellationToken);
 
         if (packageName is { Length: > 0 })
         {
@@ -500,11 +500,16 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         }
     }
 
+    private async Task<string?> AppIdAsync(string? environment, CancellationToken cancellationToken)
+    {
+        return await VariableAsync(environment, "APP_ID", cancellationToken) ?? (project is null ? null : await project.ReadAppIdAsync(cli.Runner, cancellationToken));
+    }
+
     private string NoProject => $"bit found no bit Boilerplate project in {root}, and --project names its folder.";
 
     private string WhereTheAppIdIs => project is null
         ? NoProject
-        : $"{project.MauiProject} {(File.Exists(Path.Combine(project.Directory, project.MauiProject)) ? "has no <ApplicationId>" : "isn't there")}, and --maui names the app's .csproj.";
+        : $"{project.MauiProject} {(File.Exists(Path.Combine(project.Directory, project.MauiProject)) ? "has no <ApplicationId> bit could read" : "isn't there")}, and --maui names the app's .csproj.";
 
     private void ChangeWellKnown(string fileName, string what, string links, string byHand, Func<string, bool> change)
     {

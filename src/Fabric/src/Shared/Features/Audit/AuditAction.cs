@@ -19,6 +19,8 @@ public enum AuditAction
     MemberAdded,
     MemberRemoved,
     PersonalDataExported,
+    Disabled,
+    Enabled,
     /// <summary>Opened what only some may read, such as a background job's arguments.</summary>
     Viewed
 }

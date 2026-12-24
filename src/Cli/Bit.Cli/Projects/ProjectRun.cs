@@ -114,7 +114,8 @@ public static class ProjectRun
 
         if (open is not null)
         {
-            cli.Runner.StartDetached(open);
+            // A browser this starts, like Firefox, stays in the folder it starts in
+            cli.Runner.StartDetached(open with { WorkingDirectory = cli.Environment.HomeDirectory });
         }
     }
 }

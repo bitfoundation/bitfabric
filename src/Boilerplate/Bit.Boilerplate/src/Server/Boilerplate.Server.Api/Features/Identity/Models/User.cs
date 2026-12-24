@@ -25,6 +25,12 @@ public partial class User : IdentityUser<Guid>
     public DateTimeOffset CreatedOn { get; set; }
 
     /// <summary>
+    /// Null means the account is enabled. A disabled one can't sign in, whichever way, until it is enabled again (See UserManagementController.Disable).
+    /// Unlike Identity's LockoutEnd, it has nothing to do with wrong passwords and never ends by itself.
+    /// </summary>
+    public DateTimeOffset? DisabledOn { get; set; }
+
+    /// <summary>
     /// The date and time of the last token request. Ensures only the latest generated token is valid and can only be used once.
     /// </summary>
     public DateTimeOffset? EmailTokenRequestedOn { get; set; }

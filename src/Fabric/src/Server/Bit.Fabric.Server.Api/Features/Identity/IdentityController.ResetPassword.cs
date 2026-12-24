@@ -106,6 +106,9 @@ public partial class IdentityController
             throw new BadRequestException(nameof(AppStrings.InvalidToken)).WithData("UserId", user.Id);
         }
 
+        if (user.DisabledOn is not null)
+            throw new BadRequestException(nameof(AppStrings.UserDisabled)).WithData("UserId", user.Id);
+
         if (user.TwoFactorEnabled)
         {
             if (string.IsNullOrWhiteSpace(request.TwoFactorCode))

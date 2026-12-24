@@ -205,4 +205,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>您已经是 {0} 个团队的管理员，已达到您可拥有的上限。</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>在此团队中已禁用</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>确定要在此团队中禁用 {0} 吗？该用户会立即退出此团队，重新启用之前无法打开它。该用户的其他团队不受影响。</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>您的访问权限已被禁用</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>您对 {0} 的访问权限已被禁用。请联系其管理员重新启用。</value>
+  </data>
 </root>

@@ -41,8 +41,8 @@ public partial class ProjectAlerter
         var routes = await dbContext.ProjectAlertRoutes.IgnoreQueryFilters()
             .Include(route => route.User)
             .Where(route => route.MonitoringId == project.Id)
-            // Never someone who has left the team since (See TeamDeparture), whatever routes were left behind.
-            .Where(route => route.UserId == null || dbContext.TenantMemberships.Any(membership => membership.TenantId == route.TenantId && membership.UserId == route.UserId && membership.AcceptedOn != null))
+            // Never someone who has left the team since (See TeamDeparture) or is disabled, whatever routes were left behind.
+            .Where(route => route.UserId == null || dbContext.TenantMemberships.Any(membership => membership.TenantId == route.TenantId && membership.UserId == route.UserId && membership.AcceptedOn != null && membership.DisabledOn == null && membership.User!.DisabledOn == null))
             .ToListAsync(cancellationToken);
 
         var reached = kind switch
@@ -76,8 +76,8 @@ public partial class ProjectAlerter
         var routes = await dbContext.ProjectAlertRoutes.IgnoreQueryFilters()
             .Include(route => route.User)
             .Where(route => route.MonitoringId == project.Id && route.Step == 0)
-            // Never someone who has left the team since (See TeamDeparture), whatever routes were left behind.
-            .Where(route => route.UserId == null || dbContext.TenantMemberships.Any(membership => membership.TenantId == route.TenantId && membership.UserId == route.UserId && membership.AcceptedOn != null))
+            // Never someone who has left the team since (See TeamDeparture) or is disabled, whatever routes were left behind.
+            .Where(route => route.UserId == null || dbContext.TenantMemberships.Any(membership => membership.TenantId == route.TenantId && membership.UserId == route.UserId && membership.AcceptedOn != null && membership.DisabledOn == null && membership.User!.DisabledOn == null))
             .ToListAsync(cancellationToken);
 
         await Send(project, null, ProjectAlertKind.ConnectionLost, routes, cancellationToken);
@@ -90,8 +90,8 @@ public partial class ProjectAlerter
         var routes = await dbContext.ProjectAlertRoutes
             .Include(route => route.User)
             .Where(route => route.MonitoringId == project.Id)
-            // Never someone who has left the team since (See TeamDeparture), whatever routes were left behind.
-            .Where(route => route.UserId == null || dbContext.TenantMemberships.Any(membership => membership.TenantId == route.TenantId && membership.UserId == route.UserId && membership.AcceptedOn != null))
+            // Never someone who has left the team since (See TeamDeparture) or is disabled, whatever routes were left behind.
+            .Where(route => route.UserId == null || dbContext.TenantMemberships.Any(membership => membership.TenantId == route.TenantId && membership.UserId == route.UserId && membership.AcceptedOn != null && membership.DisabledOn == null && membership.User!.DisabledOn == null))
             .ToListAsync(cancellationToken);
 
         var alerts = await Send(project, null, ProjectAlertKind.Test, routes, cancellationToken);

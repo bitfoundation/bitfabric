@@ -232,4 +232,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>आप पहले से {0} टेनेंट्स के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>इस टेनेंट में अक्षम</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>क्या आप वाकई {0} को इस टेनेंट में अक्षम करना चाहते हैं? उन्हें अभी इससे साइन आउट कर दिया जाएगा और फिर से सक्षम किए जाने तक वे इसे नहीं खोल पाएंगे। उनके अन्य टेनेंट पर कोई असर नहीं पड़ेगा।</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>आपकी पहुँच अक्षम है</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>{0} तक आपकी पहुँच अक्षम है। इसे फिर से सक्षम करने के लिए उसके किसी एडमिन से कहें।</value>
+  </data>
 </root>

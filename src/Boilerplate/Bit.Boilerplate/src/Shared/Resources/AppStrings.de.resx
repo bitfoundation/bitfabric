@@ -1882,4 +1882,16 @@
   <data name="Date" xml:space="preserve">
     <value>Datum</value>
   </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>Deaktiviert</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>Aktiviert</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>hat Ihren Zugang deaktiviert</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>hat Ihren Zugang aktiviert</value>
+  </data>
 </root>

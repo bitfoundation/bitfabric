@@ -9,16 +9,28 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Management.Data;
 /// <summary>
 /// The stand-in for the app's <see cref="IUserManagementController"/>: the sample users (See ManagementSamples), the devices
 /// each is signed in on, and the features and quotas each has, of their own and through their groups. What a view deletes,
-/// signs out, gives or takes away stays there.
+/// disables, signs out, gives or takes away stays there.
 /// </summary>
 public sealed class WorkbenchUserManagementController(WorkbenchScenarioState scenarioState, IStringLocalizer<WorkbenchStrings> localizer)
     : WorkbenchQueryStandIn(scenarioState, "users"), IUserManagementController
 {
     private readonly HashSet<Guid> deleted = [];
+    private readonly HashSet<Guid> disabledAccounts = [WorkbenchClaims.UserIdOf(5)];
+    //#if (multitenant == true)
+    private readonly HashSet<Guid> disabledInTenant = [WorkbenchClaims.UserIdOf(4)];
+    //#endif
     private readonly HashSet<Guid> revokedSessions = [];
     private readonly Dictionary<Guid, List<ClaimDto>> claims = [];
 
-    private IEnumerable<UserDto> Users => ManagementSamples.Users(key => localizer[key]).Where(user => deleted.Contains(user.Id) is false);
+    private IEnumerable<UserDto> Users => ManagementSamples.Users(key => localizer[key]).Where(user => deleted.Contains(user.Id) is false).Select(user =>
+    {
+        user.DisabledOn = disabledAccounts.Contains(user.Id) ? DateTimeOffset.UtcNow : null;
+        //#if (multitenant == true)
+        user.DisabledInTenantOn = disabledInTenant.Contains(user.Id) ? DateTimeOffset.UtcNow : null;
+        //#endif
+        user.LastSeenOn = IsDisabled(user.Id) ? null : user.LastSeenOn;
+        return user;
+    });
 
     public Task<PagedResponse<UserDto>> GetUsers(CancellationToken cancellationToken)
         => Load("list", () => Paged(Users), NoRows<UserDto>, cancellationToken);
@@ -28,12 +40,48 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
 
     public Task<List<UserSessionDto>> GetUserSessions(Guid userId, CancellationToken cancellationToken)
         => Load("sessions", () => SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions
-                                                       .Where(session => revokedSessions.Contains(SessionId(userId, session.Id)) is false)
+                                                       .Where(session => IsDisabled(userId) is false && revokedSessions.Contains(SessionId(userId, session.Id)) is false)
                                                        .Select(session => { session.Id = SessionId(userId, session.Id); return session; })
                                                        .ToList(),
                 () => [], cancellationToken);
 
     public Task Delete(Guid userId, CancellationToken cancellationToken) => Save(() => deleted.Add(userId), cancellationToken);
+
+    public async Task Disable(Guid userId, CancellationToken cancellationToken)
+    {
+        await RevokeAllUserSessions(userId, cancellationToken);
+        //#if (multitenant == true)
+        if (IsGlobalAdmin is false)
+        {
+            disabledInTenant.Add(userId);
+            return;
+        }
+        //#endif
+        disabledAccounts.Add(userId);
+    }
+
+    public Task Enable(Guid userId, CancellationToken cancellationToken)
+        => Save(() =>
+        {
+            //#if (multitenant == true)
+            if (IsGlobalAdmin is false || disabledAccounts.Contains(userId) is false)
+            {
+                disabledInTenant.Remove(userId);
+                return;
+            }
+            //#endif
+            disabledAccounts.Remove(userId);
+        }, cancellationToken);
+
+    private bool IsDisabled(Guid userId) => disabledAccounts.Contains(userId)
+        //#if (multitenant == true)
+        || disabledInTenant.Contains(userId)
+        //#endif
+        ;
+
+    //#if (multitenant == true)
+    private bool IsGlobalAdmin => WorkbenchDemoUsers.Find(ScenarioState.Scenario.User).Role is AppRoles.GlobalAdmin;
+    //#endif
 
     public Task RevokeUserSession(Guid id, CancellationToken cancellationToken) => Save(() => revokedSessions.Add(id), cancellationToken);
 

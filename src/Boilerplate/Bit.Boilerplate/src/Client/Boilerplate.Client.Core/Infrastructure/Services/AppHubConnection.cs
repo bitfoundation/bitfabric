@@ -262,6 +262,11 @@ public partial class AppHubConnection : IAsyncDisposable
                     options.AccessTokenProvider = async () =>
                     {
                         return await authManager.GetFreshAccessToken(requestedBy: nameof(HubConnection),
+                            //#if (framework == 'net11.0' && redis != true)
+                            // The refresh a minute before the token expires has to bring a renewed one, or the server closes the connection.
+                            // The other minute is for a device whose clock is behind.
+                            minimumLifetime: TimeSpan.FromMinutes(2),
+                            //#endif
                             ignoreTransientException: true); // ignoreTransientException: If the client is disconnected and the access token is expired, this code will execute repeatedly every few seconds, causing an annoying error message to be displayed to the user.
                     };
                 })

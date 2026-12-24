@@ -22,4 +22,10 @@ public partial class TenantMembership
     /// It gets set the first time the user switches into the tenant, and it's set upfront for the user who has created the tenant.
     /// </summary>
     public DateTimeOffset? AcceptedOn { get; set; }
+
+    /// <summary>
+    /// Null means the user may use the tenant. A disabled member keeps their place on its Users page, but can't sign or switch into it,
+    /// nor leave it, until it enables them again (See UserManagementController.Disable). <see cref="User.DisabledOn"/> is the whole account's.
+    /// </summary>
+    public DateTimeOffset? DisabledOn { get; set; }
 }
