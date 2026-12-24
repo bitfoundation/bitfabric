@@ -339,18 +339,23 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     }
     //#endif
 
-    public async Task<string?> GetFreshAccessToken(string requestedBy, bool ignoreTransientException = false)
+    /// <param name="minimumLifetime">How much longer the token has to be valid: one that expires sooner is renewed first.</param>
+    public async Task<string?> GetFreshAccessToken(string requestedBy, bool ignoreTransientException = false, TimeSpan minimumLifetime = default)
     {
         var accessToken = await tokenProvider.GetAccessToken();
 
         if (string.IsNullOrWhiteSpace(accessToken))
             return null;
 
-        var isValid = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: true).IsAuthenticated();
+        if (IsValidFor(minimumLifetime)) return accessToken;
 
-        if (isValid) return accessToken;
+        if (await RefreshToken(requestedBy, ignoreTransientException: ignoreTransientException) is { } renewedAccessToken)
+            return renewedAccessToken;
 
-        return await RefreshToken(requestedBy, ignoreTransientException: ignoreTransientException);
+        // The renewal failed, such as while offline: the current token still works until it expires.
+        return IsValidFor(TimeSpan.Zero) && await IsCurrentSession(accessToken) ? accessToken : null;
+
+        bool IsValidFor(TimeSpan lifetime) => IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: true, lifetime).IsAuthenticated();
     }
 
     private async Task ClearTokens(bool activateNextAccount = true)
