@@ -8,7 +8,7 @@ public sealed record ProjectBit(string FilePath, string? MinVersion, string? Max
 {
     public const string FileName = "bit.json";
 
-    public static readonly IReadOnlyList<OldestProject> OldestProjects = [];
+    public static readonly IReadOnlyList<OldestProject> OldestProjects = [new(SinceBit: "12.0.0-pre-01", Template: "12.0.0-pre-01")];
 
     public string? TemplateVersion { get; init; }
 
