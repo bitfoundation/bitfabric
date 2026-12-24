@@ -12,8 +12,9 @@ namespace Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 /// <item><see cref="Files"/> (<c>Bit.Bsync.Attachments</c>) keeps the files the items name. A file is uploaded in chunks before
 /// the item that names it, continues where it stopped, and is downloaded on another device when that device shows it.</item>
 /// </list>
-/// The browser keeps them in its own storage and the native apps in files. On Blazor Server, where the server's memory isn't
-/// the user's device, they last as long as the circuit.
+/// The browser keeps them in its own storage and the native apps in files. On Blazor Server, which isn't the user's device,
+/// each circuit has a folder of its own, deleted as it closes: bit BlazeDb lets one writer open a folder at a time, and a user
+/// may have several tabs.
 /// </summary>
 public sealed class OfflineAccount : IAsyncDisposable
 {
@@ -151,13 +152,9 @@ public sealed class OfflineAccount : IAsyncDisposable
             {
                 bsync.UseBlazeDb(options => options.MultiTab = true).UseBrowserLifecycle();
             }
-            else if (AppPlatform.IsBlazorHybrid)
-            {
-                bsync.UseBlazeDb(options => options.Directory = directory);
-            }
             else
             {
-                bsync.UseInMemory();
+                bsync.UseBlazeDb(options => options.Directory = directory);
             }
 
             bsync.AddCollection<OfflineTodoItemDto>(OfflineSyncRoutes.TodoItems, OfflineSyncJsonContext.Default, routePrefix: OfflineSyncRoutes.Prefix, configure: options => options with
@@ -194,8 +191,7 @@ public sealed class OfflineAccount : IAsyncDisposable
         }
         else
         {
-            var notes = AppPlatform.IsBlazorHybrid ? await OpenNotes() : new BsyncInMemoryOrchestrationStore();
-            Files = await BsyncFileAttachments.OpenAsync(Path.Combine(directory, "files"), notes, httpClient, options, ownsMetadata: false);
+            Files = await BsyncFileAttachments.OpenAsync(Path.Combine(directory, "files"), await OpenNotes(), httpClient, options, ownsMetadata: false);
         }
 
         disposables.Add(Files);
