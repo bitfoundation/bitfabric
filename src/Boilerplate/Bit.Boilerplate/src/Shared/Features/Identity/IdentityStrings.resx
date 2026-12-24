@@ -1244,4 +1244,31 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>If you were invited, sign in with the email or phone number the invitation was sent to.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Account disabled</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>Disable user</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>Are you sure you want to disable {0}? They are signed out everywhere now and can't sign in until they are enabled again.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>Only a global admin can disable or enable a global admin</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>You can't disable or enable your own user</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Your account is disabled. Contact support to have it enabled again.</value>
+  </data>
 </root>

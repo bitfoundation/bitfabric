@@ -3013,4 +3013,7 @@
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
+  <data name="MonitoringMemberDisabled" xml:space="preserve">
+    <value>此人已被禁用，因此收不到告警。</value>
+  </data>
 </root>

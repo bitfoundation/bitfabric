@@ -363,9 +363,9 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Live dashboard**: Key numbers and charts that update as they change. This project was created without it: the `template-diff` skill brings it in with `module == "Admin" && signalR == true`.
 <!--#endif-->
 <!--#if (multitenant == true)-->
-- **User management** (`specs/users-and-groups.md`): Staff find, view, lock, unlock and delete users, and a global admin sees every organization's users in one list.
+- **User management** (`specs/users-and-groups.md`): Staff find, view, disable, enable and delete users, and a global admin sees every organization's users in one list.
 <!--#else-->
-- **User management** (`specs/users-and-groups.md`): Staff find, view, lock, unlock and delete users.
+- **User management** (`specs/users-and-groups.md`): Staff find, view, disable, enable and delete users.
 <!--#endif-->
 - **A user's sessions for staff** (`specs/sessions.md`): Staff see and end a user's sessions.
 <!--#if (notification == true || signalR == true)-->

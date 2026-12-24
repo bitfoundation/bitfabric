@@ -232,4 +232,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Du är redan administratör för {0} tenants, vilket är så många du kan ha.</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>Inaktiverad i den här tenanten</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Är du säker på att du vill inaktivera {0} i den här tenanten? Användaren loggas ut från den nu och kan inte öppna den förrän hen aktiveras igen. Användarens andra tenants påverkas inte.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>Din åtkomst är inaktiverad</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>Din åtkomst till {0} är inaktiverad. Be någon av administratörerna där att aktivera den igen.</value>
+  </data>
 </root>

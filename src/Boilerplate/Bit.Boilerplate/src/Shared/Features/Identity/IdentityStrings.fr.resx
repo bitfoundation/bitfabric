@@ -1244,4 +1244,31 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Si vous avez été invité, connectez-vous avec l’adresse e-mail ou le numéro de téléphone auquel l’invitation a été envoyée.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Compte désactivé</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>Désactiver l'utilisateur</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>Voulez-vous vraiment désactiver {0} ? Cette personne est déconnectée partout dès maintenant et ne pourra plus se connecter tant qu'elle n'est pas réactivée.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>Seul un administrateur global peut désactiver ou activer un administrateur global</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>Vous ne pouvez pas désactiver ni activer votre propre utilisateur</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Votre compte est désactivé. Contactez le support pour le faire réactiver.</value>
+  </data>
 </root>

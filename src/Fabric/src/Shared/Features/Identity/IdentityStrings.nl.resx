@@ -1190,4 +1190,31 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AuditMineEnd" xml:space="preserve">
     <value>Dat is alles van het afgelopen jaar.</value>
   </data>
+  <data name="AccountDisabled" xml:space="preserve">
+    <value>Account uitgeschakeld</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Uitschakelen</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Uitgeschakeld</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>Gebruiker uitschakelen</value>
+  </data>
+  <data name="DisableUserConfirmMessage" xml:space="preserve">
+    <value>Weet je zeker dat je {0} wilt uitschakelen? Deze gebruiker wordt nu overal uitgelogd en kan pas weer inloggen na opnieuw inschakelen.</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Inschakelen</value>
+  </data>
+  <data name="UserCantDisableGlobalAdminErrorMessage" xml:space="preserve">
+    <value>Alleen een globale beheerder kan een globale beheerder uitschakelen of inschakelen</value>
+  </data>
+  <data name="UserCantDisableItselfErrorMessage" xml:space="preserve">
+    <value>Je kunt je eigen gebruiker niet uitschakelen of inschakelen</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Je account is uitgeschakeld. Neem contact op met support om het weer te laten inschakelen.</value>
+  </data>
 </root>

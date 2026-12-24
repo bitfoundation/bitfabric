@@ -18,6 +18,9 @@ public static partial class IdentityMapper
 
     [MapProperty(nameof(@User.ConcurrencyStamp), nameof(@UserDto.Version))]
     [MapperIgnoreTarget(nameof(@UserDto.LastSeenOn))]
+    //#if (multitenant == true)
+    [MapperIgnoreTarget(nameof(@UserDto.DisabledInTenantOn))]
+    //#endif
     public static partial UserDto Map(this User source);
     public static partial void Patch(this EditUserRequestDto source, User destination);
     public static partial IQueryable<UserDto> Project(this IQueryable<User> query);

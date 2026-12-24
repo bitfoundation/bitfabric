@@ -617,16 +617,18 @@ public partial class UserController : AppControllerBase, IUserController
             ? DbContext.Tenants.Where(t => t.IsActive)
             : DbContext.Tenants.Where(t => t.IsActive && t.Memberships.Any(tm => tm.UserId == userId));
 
-        // The membership is carried over so the client can tell the three states apart: None = the caller has no
+        // The membership is carried over so the client can tell the four states apart: None = the caller has no
         // membership at all (only reachable for a global admin, who is listed every active tenant), Invited = invited but
-        // not accepted yet (Accept), Member = accepted (Switch). Collapsing "no membership" into Invited would put a Leave
-        // action on tenants the caller was never a member of, which the server can only answer with a 404.
+        // not accepted yet (Accept), Member = accepted (Switch), Disabled = the tenant disabled the caller (neither).
+        // Collapsing "no membership" into Invited would put a Leave action on tenants the caller was never a member of,
+        // which the server can only answer with a 404.
         var tenants = await query
             .OrderBy(t => t.Name)
             .Select(t => new
             {
                 Tenant = t,
                 IsMember = t.Memberships.Any(tm => tm.UserId == userId),
+                IsDisabled = t.Memberships.Any(tm => tm.UserId == userId && tm.DisabledOn != null),
                 AcceptedOn = t.Memberships.Where(tm => tm.UserId == userId).Select(tm => tm.AcceptedOn).FirstOrDefault()
             })
             .ToListAsync(cancellationToken);
@@ -635,6 +637,7 @@ public partial class UserController : AppControllerBase, IUserController
         {
             var dto = t.Tenant.Map();
             dto.CurrentUserMembershipStatus = t.IsMember is false ? TenantMembershipStatus.None
+                : t.IsDisabled ? TenantMembershipStatus.Disabled
                 : t.AcceptedOn is null ? TenantMembershipStatus.Invited
                 : TenantMembershipStatus.Member;
             return dto;
@@ -658,15 +661,20 @@ public partial class UserController : AppControllerBase, IUserController
         var userId = User.GetUserId();
 
         var membership = await DbContext.TenantMemberships
+            .Include(tm => tm.Tenant)
             .FirstOrDefaultAsync(tm => tm.UserId == userId && tm.TenantId == tenantId, cancellationToken)
             ?? throw new ResourceNotFoundException().WithData("Reason", "Tenant user not found.");
+
+        // Leaving would take them off the Users page that enables them again, and declining would delete the disabled state.
+        if (membership.DisabledOn is not null)
+            throw new BadRequestException(Localizer[nameof(AppStrings.UserDisabledInTenant), membership.Tenant!.Title ?? membership.Tenant.Name!]);
 
         var isDecliningAPendingInvitation = membership.AcceptedOn is null;
 
         // The tenant claim gets read from the user session during token refresh (See IdentityController.Refresh),
         // so all of the user's sessions that are signed into this tenant get moved to her next tenant (or none).
         var nextTenantId = await DbContext.TenantMemberships
-            .Where(tm => tm.UserId == userId && tm.TenantId != tenantId && tm.AcceptedOn != null && tm.Tenant!.IsActive)
+            .Where(tm => tm.UserId == userId && tm.TenantId != tenantId && tm.AcceptedOn != null && tm.DisabledOn == null && tm.Tenant!.IsActive)
             .OrderBy(tm => tm.AcceptedOn)
             .Select(tm => (Guid?)tm.TenantId)
             .FirstOrDefaultAsync(cancellationToken);

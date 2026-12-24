@@ -1751,4 +1751,16 @@
   <data name="AboutBitFabricPageTitle" xml:space="preserve">
     <value>关于 bit Fabric：名字的含义，以及谁在开发它</value>
   </data>
+  <data name="AuditActionDisabled" xml:space="preserve">
+    <value>禁用了</value>
+  </data>
+  <data name="AuditActionEnabled" xml:space="preserve">
+    <value>启用了</value>
+  </data>
+  <data name="AuditDoneToYouDisabled" xml:space="preserve">
+    <value>禁用了您的访问权限</value>
+  </data>
+  <data name="AuditDoneToYouEnabled" xml:space="preserve">
+    <value>启用了您的访问权限</value>
+  </data>
 </root>

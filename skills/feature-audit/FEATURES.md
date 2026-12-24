@@ -307,7 +307,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | --- | --- | --- | --- | --- |
 | admin-panel | Admin panel | 4 | An area where your staff run the app. | code |
 | live-dashboard | Live dashboard | 3 | Key numbers and charts that update as they change. | code |
-| user-management | User management | 4 | Staff find, view, lock, unlock and delete users. | code |
+| user-management | User management | 4 | Staff find, view, disable, enable and delete users. | code |
 | user-sessions-admin | A user's sessions for staff | 2 | Staff see and end a user's sessions. | code |
 | message-users | Message users from the admin panel | 2 | Staff send a notification to a user or to everyone. | code |
 | tenant-admin | Customer organizations for staff | 3 | Staff see and manage the customer organizations. | code |

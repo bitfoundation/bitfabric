@@ -232,4 +232,16 @@
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>أنت بالفعل مسؤول عن {0} من المستأجرين، وهو الحد الأقصى المسموح لك.</value>
   </data>
+  <data name="DisabledInTenant" xml:space="preserve">
+    <value>معطّل في هذا المستأجر</value>
+  </data>
+  <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد تعطيل {0} في هذا المستأجر؟ سيتم تسجيل خروجه منه الآن ولن يتمكن من فتحه حتى يُعاد تفعيله. ولن يتأثر مستأجروه الآخرون.</value>
+  </data>
+  <data name="TenantAccessDisabled" xml:space="preserve">
+    <value>وصولك معطّل</value>
+  </data>
+  <data name="UserDisabledInTenant" xml:space="preserve">
+    <value>وصولك إلى {0} معطّل. اطلب من أحد مسؤوليه إعادة تفعيله.</value>
+  </data>
 </root>

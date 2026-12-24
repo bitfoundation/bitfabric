@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Boilerplate.Shared.Features.Attachments;
 
 namespace Boilerplate.Shared.Features.Identity.Dtos;
@@ -35,6 +36,14 @@ public partial class UserDto : IValidatableObject
 
     /// <summary>The newest session's last renewal, in Unix seconds; only the lists of users set it.</summary>
     public long? LastSeenOn { get; set; }
+
+    /// <summary>When the account was disabled: it can't sign in until it is enabled again. Null while it is enabled.</summary>
+    public DateTimeOffset? DisabledOn { get; set; }
+
+    //#if (multitenant == true)
+    /// <summary>When the tenant the reader is signed into disabled the user, which leaves their other tenants alone; only the Users page's list sets it.</summary>
+    public DateTimeOffset? DisabledInTenantOn { get; set; }
+    //#endif
 
     public string? DisplayName => FullName ?? DisplayUserName;
     public string? DisplayUserName => Email ?? PhoneNumber ?? UserName;

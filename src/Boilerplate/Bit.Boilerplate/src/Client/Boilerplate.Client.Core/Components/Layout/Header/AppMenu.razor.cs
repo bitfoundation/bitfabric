@@ -247,7 +247,13 @@ public partial class AppMenu
             ? []
             : [.. userTenants.Where(t => t.CurrentUserMembershipStatus is TenantMembershipStatus.Invited).Select(t => t.Id.ToString())];
 
-        tenants = [.. userTenants.Select(t => new BitChoiceGroupItem<string> { Value = t.Id.ToString(), Text = t.Title ?? t.Name })];
+        // The ones that disabled the user stay in the list, so they see why they can't switch into them.
+        tenants = [.. userTenants.Select(t => new BitChoiceGroupItem<string>
+        {
+            Value = t.Id.ToString(),
+            Text = t.Title ?? t.Name,
+            IsDisabled = isGlobalAdmin is false && t.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled
+        })];
     }
 
     private bool IsPendingInvitation(string? tenantId) => tenantId is not null && pendingInvitationTenantIds.Contains(tenantId);
