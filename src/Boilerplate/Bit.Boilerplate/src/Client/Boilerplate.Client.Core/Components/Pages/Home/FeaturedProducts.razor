@@ -1,7 +1,7 @@
 @inherits AppComponentBase
 
 @* The products an admin features, the first one large. On a phone they go sideways, each almost as wide as the screen. *@
-<section class="featured" aria-label="@Localizer["Featured products"]">
+<section class="featured" aria-label="@Localizer[nameof(AppStrings.StoreFeaturedProducts)]">
     @if (loadFailed)
     {
         <div class="state">
@@ -32,7 +32,7 @@
                 {
                     <li @key="product.Id" class="tile">
                         <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(product.PageUrl)" NoUnderline Class="tile-link">
-                            <img src="@(product.Images is [var picture, ..] ? picture.GetOriginalUrl(AbsoluteServerAddress) : product.GetPrimaryMediumImageUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc)"
+                            <img src="@(product.Images.FirstOrDefault()?.GetOriginalUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc)"
                                  alt=""
                                  fetchpriority="@(product == products[0] ? "high" : null)" />
                             <span class="tile-text">

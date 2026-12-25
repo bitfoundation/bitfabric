@@ -417,8 +417,8 @@ public static class WorkbenchPageCatalog
         //#if (IsInsideProjectTemplate == true)
         // The Sales module's home page on its own: a project has one module, while the template's own home page shows them all.
         new("store-home",
-            "Store home",
-            "The Sales module's home page: featured products, categories and every product.",
+            nameof(WorkbenchStrings.AppStoreHomeTitle),
+            nameof(WorkbenchStrings.AppStoreHomeDescription),
             BitIconName.Shop,
             typeof(StoreHome),
             nameof(WorkbenchStrings.CategoryAppPages),
@@ -440,12 +440,13 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitTextField", "BitRichTextEditor", "BitFileUpload", "BitSortable"])
         {
+            AppPageType = typeof(AddOrEditProductPage),
             Switches =
             [
-                new(Components.Pages.AppPages.Products.ProductFormHost.ProductSwitch, "Product",
+                new(Components.Pages.AppPages.Products.ProductFormHost.ProductSwitch, nameof(WorkbenchStrings.AppProductTitle),
                 [
-                    new("edit", "Edit a product"),
-                    new(Components.Pages.AppPages.Products.ProductFormHost.NewProduct, "Add a product")
+                    new("edit", nameof(WorkbenchStrings.AppAddProductEdit)),
+                    new(Components.Pages.AppPages.Products.ProductFormHost.NewProduct, nameof(WorkbenchStrings.AppAddProductNew))
                 ])
             ]
         },

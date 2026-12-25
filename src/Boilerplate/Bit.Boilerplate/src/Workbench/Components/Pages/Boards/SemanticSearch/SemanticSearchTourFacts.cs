@@ -38,7 +38,7 @@ public static class SemanticSearchTourFacts
         [
             new GuideText("An embedding is a list of numbers, a vector, that a model gives a text: think of it as coordinates in a space of many dimensions. Texts with much the same meaning get vectors that point the same way, whatever their words:"),
             new GuideCode(SemanticSearchFacts.EmbeddingSample),
-            new GuideText($"Cosine distance measures the angle between two vectors: 0 is the same direction, the same meaning, and it grows as they part. `SearchProducts` keeps the products closer than `{SemanticSearchFacts.DistanceThreshold}` to the search's vector, closest first. Try three searches on a few of the seeded cars:"),
+            new GuideText($"Cosine distance measures the angle between two vectors: 0 is the same direction, the same meaning, and it grows as they part. `SearchProducts` keeps the products closer than `{SemanticSearchFacts.DistanceThreshold}` to the search's vector, closest first. Try three searches on a few of the seeded products:"),
             new GuideVisual(SemanticSearchVisuals.Distances),
             new GuideText("A keyword search for \"laptop computer\" finds only products with those words. A vector search also finds \"notebook\", \"PC\" and \"portable workstation\", and products described in other related terms. And as a vector stands for the meaning, not the words, an English search can find text in other languages: \"Portable notebook PC\", but also \"Ordinateur portable\", \"Computadora portátil\" and \"Tragbarer Computer\"."),
             new GuideCallout(true, "Across languages takes a multilingual model", "`text-embedding-3-small` maps many languages into one space. `BAAI/bge-small-en-v1.5`, the small Hugging Face model the project runs locally, learned English: it's fine for English text, not for searching across languages.")
@@ -130,7 +130,7 @@ public static class SemanticSearchTourFacts
             new GuideVisual(SemanticSearchVisuals.Recipe),
             new GuideCode(SemanticSearchFacts.EmbedInputs),
             new GuideList(
-                "The Id, the name and the category weigh most, 0.9; the description 0.7; the primary image's alt text 0.5. The description and the alt text are sent only when they have text.",
+                "The Id, the name and the category weigh most, 0.9; then the summary 0.8, the description 0.7, each highlight 0.6, and each specification and picture's alt text 0.5. Those are sent only when they have text.",
                 "`ShortId` is the product's short number, the one in its page's address, so a search by that number can find it.",
                 "It loads the product's category first, as its name is one of the texts."),
             new GuideCode(SemanticSearchFacts.EmbedCombine),
@@ -180,7 +180,7 @@ public static class SemanticSearchTourFacts
                 SemanticSearchFacts.SearchProductStep),
             new GuideText(SemanticSearchFacts.SeededFix)
         ],
-        new("seeded", "Everything is on and the generator answers, but a search for the EQB SUV in other words finds nothing. Why?",
+        new("seeded", "Everything is on and the generator answers, but a search for the Reading floor lamp in other words finds nothing. Why?",
         [
             new("seeded", "It's seeded: it has no vector until it's saved through the api", true, "HasData never calls Embed, and a product with no vector is never close to anything."),
             new("threshold", "The threshold is too strict: raise it", false, "No distance helps a product with no vector."),

@@ -86,8 +86,6 @@ public partial class ProductPage
         }
     }
 
-    private string? GetProductImageUrl(ProductDto? product) => product?.GetPrimaryMediumImageUrl(AbsoluteServerAddress);
-
     /// <summary>
     /// Up to the product's category, which leads to the home page showing only that category; the name is the page's title.
     /// </summary>
@@ -115,9 +113,9 @@ public partial class ProductPage
     /// <summary>A shopper hears that the last few are left, not how many the store holds.</summary>
     private (string IconName, BitColor Color, string Text) Stock => product!.StockQuantity switch
     {
-        <= 0 => (BitIconName.StatusErrorFull, BitColor.Error, Localizer["Out of stock"]),
-        1 => (BitIconName.Clock, BitColor.Warning, Localizer["Only one left"]),
-        <= 5 => (BitIconName.Clock, BitColor.Warning, Localizer["Only {0} left", product.StockQuantity]),
+        <= 0 => (BitIconName.StatusErrorFull, BitColor.Error, Localizer[nameof(AppStrings.ProductOutOfStock)]),
+        1 => (BitIconName.Clock, BitColor.Warning, Localizer[nameof(AppStrings.ProductOnlyOneLeft)]),
+        <= 5 => (BitIconName.Clock, BitColor.Warning, Localizer[nameof(AppStrings.ProductOnlyFewLeft), product.StockQuantity]),
         _ => (BitIconName.CompletedSolid, BitColor.Success, Localizer[nameof(AppStrings.ProductInStock)])
     };
 
@@ -128,16 +126,16 @@ public partial class ProductPage
             if (product!.DeliveryDays is { } deliveryDays)
                 yield return (BitIconName.DeliveryTruck, deliveryDays switch
                 {
-                    0 => Localizer["Delivered the same day"],
-                    1 => Localizer["Delivered the next day"],
-                    _ => Localizer["Delivered in {0} days", deliveryDays]
+                    0 => Localizer[nameof(AppStrings.ProductDeliveredSameDay)],
+                    1 => Localizer[nameof(AppStrings.ProductDeliveredNextDay)],
+                    _ => Localizer[nameof(AppStrings.ProductDeliveredInDays), deliveryDays]
                 });
 
             if (product.ReturnDays is > 0 and var returnDays)
-                yield return (BitIconName.ReturnToSession, Localizer["Send it back within {0} days", returnDays]);
+                yield return (BitIconName.ReturnToSession, Localizer[nameof(AppStrings.ProductReturnsWithinDays), returnDays]);
 
             if (product.WarrantyMonths is > 0 and var months)
-                yield return (BitIconName.Shield, months % 12 is 0 ? Localizer["{0}-year warranty", months / 12] : Localizer["{0}-month warranty", months]);
+                yield return (BitIconName.Shield, months % 12 is 0 ? Localizer[nameof(AppStrings.ProductWarrantyYears), months / 12] : Localizer[nameof(AppStrings.ProductWarrantyMonths), months]);
         }
     }
 
@@ -164,7 +162,7 @@ public partial class ProductPage
     /// An og:image may not be empty - several unfurlers draw a broken image rather than falling back - so a product
     /// with no picture shares the placeholder. It is a static asset of the web app, hence the page's own base url.
     /// </summary>
-    private string ShareImageUrl => GetProductImageUrl(product)
+    private string ShareImageUrl => product?.GetPrimaryMediumImageUrl(AbsoluteServerAddress)
         ?? new Uri(new Uri(NavigationManager.BaseUri), ProductImage.PlaceholderSrc).ToString();
 
     /// <summary>
@@ -221,7 +219,7 @@ public partial class ProductPage
 
     private void AskAiAssistant()
     {
-        PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, (string)Localizer["Tell me more about {0}.", product!.Name!]);
+        PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, (string)Localizer[nameof(AppStrings.ProductAskAiQuestion), product!.Name!]);
     }
     //#endif
 }

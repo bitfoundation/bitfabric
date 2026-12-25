@@ -239,24 +239,22 @@ public static class MapperlyFacts
         """, [4, 7, 11]);
 
     //#if (multitenant == true)
-    public const string KeptOnUpdate = "A category's `TenantId` and its `Products`, and a product's `CreatedOn`, aren't on their DTOs, so an update never touches them.";
+    public const string KeptOnUpdate = "A category's `TenantId` and its `Products` aren't on its DTO, so an update never touches them.";
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*
     //#endif
-    public const string KeptOnUpdate = "A category's `Products` and a product's `CreatedOn` aren't on their DTOs, so an update never touches them.";
+    public const string KeptOnUpdate = "A category's `Products` aren't on its DTO, so an update never touches them.";
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif
     //#endif
 
     public static readonly GuideExcerpt ServerOwned = new(ProductsMapperFile, """
-        // ShortId is allocated by the server (See Product.ShortId) and HasPrimaryImage is written by AttachmentController
-        // and by ProductController.Create, so neither may come from the client.
-        [MapperIgnoreSource(nameof(Product.ShortId))]
-        [MapperIgnoreTarget(nameof(Product.HasPrimaryImage))]
+        // The server allocates ShortId and CreatedOn (See ProductController.Create), and sets the pictures after checking them (See ProductController.SetImages).
+        [MapperIgnoreSource(nameof(ProductDto.ShortId)), MapperIgnoreSource(nameof(ProductDto.CreatedOn)), MapperIgnoreSource(nameof(ProductDto.Images))]
         public static partial void Patch(this ProductDto source, Product destination);
-        """, [3, 4]);
+        """, [2]);
 
     public const string DefaultsExample = "`CategoryDto.Color` starts as `#FFFFFF`, so an update that leaves `color` out repaints the category white.";
 
@@ -291,12 +289,12 @@ public static class MapperlyFacts
 
     public static readonly MapperlyPatchRow[] PatchRows =
     [
-        new("Name", "Ford", "Ford Motor", "Ford Motor"),
+        new("Name", "Decor", "Home decor", "Home decor"),
         new("Color", "#FFCD56", null, "#FFFFFF"),
         new("Version", "3", "3", "checked")
     ];
 
-    public const string PatchSent = "{ id, name: \"Ford Motor\", version: 3 }";
+    public const string PatchSent = "{ id, name: \"Home decor\", version: 3 }";
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*

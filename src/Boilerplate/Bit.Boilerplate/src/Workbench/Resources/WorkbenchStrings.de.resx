@@ -5681,7 +5681,7 @@
         <value>Alle Elemente</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>Ein Produkt (Model 3)</value>
+        <value>Ein Produkt (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>Zeilendetails</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>Die Startseite der App selbst.</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>Startseite des Shops</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>Die Startseite des Sales-Moduls: empfohlene Produkte, Kategorien und alle Produkte.</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>Kategorien</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>Die Kategorienseite der App selbst, mit den Marken des Demo-Produktkatalogs.</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>Produkt hinzufügen</value>
+        <value>Produktformular</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>Das Produktformular der App selbst, so wie es sich für ein neues Produkt öffnet.</value>
+        <value>Das Produktformular der App selbst, mit einem Produkt, dessen Bewertungen auf Freigabe warten, oder leer für ein neues.</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>Ein Produkt bearbeiten</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>Ein Produkt hinzufügen</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>Produkt</value>

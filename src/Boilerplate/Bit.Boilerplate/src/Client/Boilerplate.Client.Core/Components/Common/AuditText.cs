@@ -62,7 +62,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         return Around(format.Replace("{1}", string.Join(ListSeparator, entry.Changes.Select(c => InSentence(FieldLabel(c.Field))))));
     }
 
-    /// <summary>A row of the reader's own activity, split around the item it names: "Changed product Model 3".</summary>
+    /// <summary>A row of the reader's own activity, split around the item it names: "Changed product Stone vase".</summary>
     public (string Before, string After) YourSentence(AuditEntryDto entry) => Around(IsReset(entry) ? localizer[nameof(AppStrings.AuditYouReset)].Value : entry.Action switch
     {
         AuditAction.Created => localizer[nameof(AppStrings.AuditYouCreated)].Value,
@@ -252,7 +252,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     }
 
     /// <summary>Whether a field holds a name, an address, a device or a number Persian shows in Latin digits, like the app's other technical text.</summary>
-    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "Color" or "AccentColor" or "LogoId" or "Name" or "PrimaryImageAltText";
+    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "Color" or "AccentColor" or "LogoId" or "Name" or "Images";
 
     public const string ItemTypeQueryKey = "itemType";
     public const string ItemIdQueryKey = "itemId";
@@ -266,8 +266,6 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         "Value" => localizer[nameof(AppStrings.AuditFieldValue)],
         "JobState" => localizer[nameof(AppStrings.AuditFieldJobState)],
         "CurrencyIso" or "CurrencySymbol" => localizer[nameof(AppStrings.AuditFieldCurrency)],
-        "HasPrimaryImage" => localizer[nameof(AppStrings.AuditFieldPicture)],
-        "PrimaryImageAltText" => localizer[nameof(AppStrings.AuditFieldPictureAltText)],
         "DomainVerifiedOn" => localizer[nameof(AppStrings.AuditFieldDomainVerifiedOn)],
         //#if (multitenant == true)
         "LogoId" => localizer[nameof(AppStrings.TenantLogo)],
@@ -280,6 +278,21 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         "SecondFactor" => localizer[nameof(AppStrings.AuditFieldSecondFactor)],
         "Reason" => localizer[nameof(AppStrings.AuditFieldReason)],
         "LockedOut" => localizer[nameof(AppStrings.AuditFieldLockedOut)],
+        //#if (module == "Admin" || module == "Sales")
+        "Images" => localizer[nameof(AppStrings.ProductPictures)],
+        "Summary" => localizer[nameof(AppStrings.ProductSummary)],
+        "PreviousPrice" => localizer[nameof(AppStrings.ProductPreviousPrice)],
+        "Highlights" => localizer[nameof(AppStrings.ProductHighlights)],
+        "Specifications" => localizer[nameof(AppStrings.ProductSpecifications)],
+        "StockQuantity" => localizer[nameof(AppStrings.ProductStockQuantity)],
+        "DeliveryDays" => localizer[nameof(AppStrings.ProductDeliveryDays)],
+        "ReturnDays" => localizer[nameof(AppStrings.ProductReturnDays)],
+        "WarrantyMonths" => localizer[nameof(AppStrings.ProductWarranty)],
+        "IsPublished" => localizer[nameof(AppStrings.ProductPublished)],
+        "IsFeatured" => localizer[nameof(AppStrings.ProductFeatured)],
+        "ReviewStatus" => localizer[nameof(AppStrings.ProductReviews)],
+        "Review" => localizer[nameof(AppStrings.ProductReview)],
+        //#endif
         _ => localizer[field]
     };
 
@@ -318,7 +331,18 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
                 "LockedOut" => localizer[nameof(AppStrings.AuditFieldLockedOut)],
                 _ => value
             },
-            "Price" when decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out var price) => price.ToString("#,0.##", CultureInfo.CurrentCulture),
+            //#if (module == "Admin" || module == "Sales")
+            "DeliveryDays" or "ReturnDays" => $"{value} {localizer[nameof(AppStrings.ProductDaysUnit)]}",
+            "WarrantyMonths" => $"{value} {localizer[nameof(AppStrings.ProductMonthsUnit)]}",
+            "ReviewStatus" => value switch
+            {
+                "Pending" => localizer[nameof(AppStrings.ProductReviewWaiting)],
+                "Approved" => localizer[nameof(AppStrings.ProductReviewApproved)],
+                "Rejected" => localizer[nameof(AppStrings.ProductReviewRejected)],
+                _ => value
+            },
+            //#endif
+            "Price" or "PreviousPrice" when decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out var price) => price.ToString("#,0.##", CultureInfo.CurrentCulture),
             //#if (multitenant == true)
             // Which picture it is tells the reader nothing; its id's first letters tell one from the next.
             "LogoId" => value.Length > 8 ? value[..8] : value,

@@ -10,6 +10,8 @@ public partial class ProductReviews
 {
     public const string ElementId = "reviews";
 
+    private const string VisitorIdStorageKey = "visitor-id";
+
     private const int PageSize = 4;
 
     [AutoInject] private SignInModalService signInModalService = default!;
@@ -76,7 +78,7 @@ public partial class ProductReviews
 
         try
         {
-            await OnRated.InvokeAsync(await productViewController.Rate(Product.ShortId, stars, CurrentCancellationToken));
+            await OnRated.InvokeAsync(await productViewController.Rate(Product.ShortId, new() { Stars = stars, VisitorId = await GetVisitorId() }, CurrentCancellationToken));
         }
         catch
         {
@@ -101,7 +103,7 @@ public partial class ProductReviews
 
         try
         {
-            await productViewController.AddReview(Product.ShortId, newReview, CurrentCancellationToken);
+            await productViewController.AddReview(Product.ShortId, await GetVisitorId(), newReview, CurrentCancellationToken);
 
             isWriting = false;
             reviewSent = true;
@@ -115,6 +117,18 @@ public partial class ProductReviews
         {
             isSending = false;
         }
+    }
+
+    /// <summary>A random id this device keeps, so rating again without signing in changes the rating rather than adding one.</summary>
+    private async Task<Guid> GetVisitorId()
+    {
+        if (Guid.TryParse(await StorageService.GetItem(VisitorIdStorageKey), out var visitorId) is false)
+        {
+            visitorId = Guid.NewGuid();
+            await StorageService.SetItem(VisitorIdStorageKey, visitorId.ToString());
+        }
+
+        return visitorId;
     }
 
     private static string FormatRating(double rating) => rating.ToString("0.0", CultureInfo.CurrentCulture);

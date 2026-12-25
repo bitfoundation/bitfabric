@@ -33,7 +33,7 @@
                           Loading="BitImageLoading.Lazy"
                           Src="@(Product.GetPrimaryMediumImageUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc)"
                           FallbackSrc="@ProductImage.PlaceholderSrc"
-                          Alt="@(Product.Images is [var picture, ..] ? picture.AltText : Product.PrimaryImageAltText)"
+                          Alt="@Product.Images.FirstOrDefault()?.AltText"
                           Class="@(IsSoldOut ? "sold-out" : null)" />
                 @if (Mark is not null)
                 {
@@ -46,12 +46,12 @@
                         <BitText Numeric Element="span" Typography="BitTypography.Subtitle1">@Product.FormattedPrice</BitText>
                         @if (Product.FormattedPreviousPrice is { } previousPrice)
                         {
-                            <BitText Numeric Element="s" Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" AriaLabel="@Localizer["Price before: {0}", previousPrice]">@previousPrice</BitText>
+                            <BitText Numeric Element="s" Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" AriaLabel="@Localizer[nameof(AppStrings.ProductPriceBefore), previousPrice]">@previousPrice</BitText>
                         }
                     </span>
                     @if (Product.AverageRating is { } rating)
                     {
-                        <span class="rating" role="img" aria-label="@Localizer["Rated {0} of 5 by {1}", rating.ToString("0.0", CultureInfo.CurrentCulture), Product.RatingsCount.ToString("N0")]">
+                        <span class="rating" role="img" aria-label="@Localizer[nameof(AppStrings.ProductRatedBy), rating.ToString("0.0", CultureInfo.CurrentCulture), Product.RatingsCount.ToString("N0")]">
                             <BitIcon IconName="@BitIconName.FavoriteStarFill" Size="BitSize.Small" Color="BitColor.Warning" />
                             <BitText Element="span" Typography="BitTypography.Body2">@rating.ToString("0.0", CultureInfo.CurrentCulture)</BitText>
                             <BitText Element="span" Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">(@Product.RatingsCount.ToString("N0"))</BitText>

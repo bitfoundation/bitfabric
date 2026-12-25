@@ -21,9 +21,9 @@ public partial class ProductCard
     private string? Mark => Product switch
     {
         null => null,
-        { StockQuantity: <= 0 } => Localizer["Out of stock"],
+        { StockQuantity: <= 0 } => Localizer[nameof(AppStrings.ProductOutOfStock)],
         { DiscountPercent: { } percent } => $"−{percent}%",
-        _ when Product.CreatedOn > DateTimeOffset.UtcNow.AddDays(-30) => Localizer["New"],
+        _ when Product.CreatedOn > DateTimeOffset.UtcNow.AddDays(-30) => Localizer[nameof(AppStrings.ProductNew)],
         _ => null
     };
 }

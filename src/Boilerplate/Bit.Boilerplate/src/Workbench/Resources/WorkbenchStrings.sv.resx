@@ -5681,7 +5681,7 @@
         <value>Alla objekt</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>En produkt (Model 3)</value>
+        <value>En produkt (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>Raddetaljer</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>Appens egen startsida.</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>Butikens startsida</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>Sales-modulens startsida: utvalda produkter, kategorier och alla produkter.</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>Kategorier</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>Appens egen kategorisida, med märkena i demokatalogen.</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>Lägg till produkt</value>
+        <value>Produktformulär</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>Appens eget produktformulär, som det öppnas för en ny produkt.</value>
+        <value>Appens eget produktformulär, på en produkt med recensioner som väntar, eller tomt för en ny.</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>Redigera en produkt</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>Lägg till en produkt</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>Produkt</value>

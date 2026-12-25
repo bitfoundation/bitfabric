@@ -5681,7 +5681,7 @@
         <value>همه‌ی موارد</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>یک محصول (Model 3)</value>
+        <value>یک محصول (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>جزئیات ردیف</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>صفحه خانه خود اپ.</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>خانه فروشگاه</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>صفحه خانه ماژول Sales: محصولات ویژه، دسته‌بندی‌ها و همه محصولات.</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>دسته‌ها</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>صفحه دسته‌های خود اپ، روی برندهای کاتالوگ نمونه محصولات.</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>افزودن محصول</value>
+        <value>فرم محصول</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>فرم محصول خود اپ، همان‌طور که برای محصول تازه باز می‌شود.</value>
+        <value>فرم محصول خود اپ، روی محصولی که نظرهای در انتظار تأیید دارد، یا خالی برای محصول تازه.</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>ویرایش یک محصول</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>افزودن یک محصول</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>محصول</value>

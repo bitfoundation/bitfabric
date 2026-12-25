@@ -25,8 +25,8 @@ public partial class AddOrEditProductPage
     private string? PreviousPriceNote => product.PreviousPrice is null
         ? null
         : product.DiscountPercent is { } percent
-            ? Localizer["The store shows it {0}% off.", percent]
-            : Localizer["The store shows it only when it's higher than the price."];
+            ? Localizer[nameof(AppStrings.ProductDiscountHint), percent]
+            : Localizer[nameof(AppStrings.ProductPreviousPriceHint)];
 
     protected override async Task OnInitAsync()
     {

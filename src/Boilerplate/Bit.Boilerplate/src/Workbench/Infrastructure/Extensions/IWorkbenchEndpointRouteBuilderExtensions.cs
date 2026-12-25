@@ -55,7 +55,7 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
         /// <summary>The sample products' pictures (See SampleProductImages), and the upload of one on the product form.</summary>
         public void MapProductSampleEndpoints()
         {
-            foreach (var kind in (AttachmentKind[])[AttachmentKind.ProductPrimaryImageMedium, AttachmentKind.ProductPrimaryImageOriginal])
+            foreach (var kind in (AttachmentKind[])[AttachmentKind.ProductImageMedium, AttachmentKind.ProductImageOriginal])
             {
                 endpoints.MapGet($"api/v1/Attachment/GetAttachment/{{id:guid}}/{kind}", (Guid id, IWebHostEnvironment environment) =>
                     SampleProductImages.FindUploaded(id) is { } uploaded ? Results.File(uploaded.Content, uploaded.ContentType)

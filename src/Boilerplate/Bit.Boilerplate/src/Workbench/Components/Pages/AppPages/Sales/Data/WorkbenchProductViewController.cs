@@ -40,17 +40,17 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
     public Task<PagedResponse<ProductReviewDto>> GetReviews(int id, CancellationToken cancellationToken)
         => Load("reviews", () => Paged(SampleCatalog.ReviewsOf(Find(id).ShortId).Where(review => review.Status is ProductReviewStatus.Approved)), NoRows<ProductReviewDto>, cancellationToken);
 
-    public Task<ProductDto> Rate(int id, int rating, CancellationToken cancellationToken)
+    public Task<ProductDto> Rate(int id, ProductRatingDto dto, CancellationToken cancellationToken)
         => Save(() =>
         {
             var product = Find(id);
-            product.RatingCounts[rating - 1]++;
+            product.RatingCounts[dto.Stars - 1]++;
             product.RatingsCount++;
             product.AverageRating = product.RatingCounts.Select((count, index) => count * (index + 1d)).Sum() / product.RatingsCount;
             return product;
         }, cancellationToken);
 
-    public Task AddReview(int id, ProductReviewDto dto, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
+    public Task AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
     private ProductDto Find(int id) => products.FirstOrDefault(product => product.ShortId == id) ?? products[0];
 }

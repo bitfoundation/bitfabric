@@ -12,7 +12,7 @@
                     <div class="average-stars">
                         <BitRating ReadOnly Value="rating" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
                         <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
-                            @(Product.RatingsCount is 1 ? Localizer["1 rating"] : Localizer["{0} ratings", Product.RatingsCount.ToString("N0")])
+                            @(Product.RatingsCount is 1 ? Localizer[nameof(AppStrings.ProductOneRating)] : Localizer[nameof(AppStrings.ProductRatingsCount), Product.RatingsCount.ToString("N0")])
                         </BitText>
                     </div>
                 </div>
@@ -39,7 +39,7 @@
             {
                 <BitCard FullWidth Class="rate">
                     <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="rate-title">
-                        @(givenRating is 0 ? Localizer["Have it already? Rate it"] : Localizer["Thanks for your rating"])
+                        @(givenRating is 0 ? Localizer[nameof(AppStrings.ProductRateIt)] : Localizer[nameof(AppStrings.ProductThanksForRating)])
                     </BitText>
                     <BitRating Value="givenRating"
                                AllowZeroStars
@@ -52,11 +52,11 @@
                                Class="rate-stars" />
                     @if (reviewSent)
                     {
-                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" role="status">@Localizer["Your review shows here once the store approves it."]</BitText>
+                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" role="status">@Localizer[nameof(AppStrings.ProductReviewAwaitsApproval)]</BitText>
                     }
                     else
                     {
-                        <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Edit" OnClick="WrapHandled(Write)">@Localizer["Write a review"]</BitButton>
+                        <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Edit" OnClick="WrapHandled(Write)">@Localizer[nameof(AppStrings.ProductWriteReview)]</BitButton>
                     }
                 </BitCard>
             }
@@ -65,7 +65,7 @@
         <div class="reviews-main">
             @if (isWriting)
             {
-                <BitCard FullWidth HeadingLevel="3" Title="@Localizer["Your review"]">
+                <BitCard FullWidth HeadingLevel="3" Title="@Localizer[nameof(AppStrings.ProductYourReview)]">
                     <EditForm Model="newReview" OnValidSubmit="WrapHandled(Send)" Context="reviewContext" novalidate>
                         <AppDataAnnotationsValidator @ref="validatorRef" />
                         <BitStack FillContent Class="app-fields">
@@ -75,25 +75,25 @@
                                            AllowZeroStars
                                            Size="BitSize.Large"
                                            Color="BitColor.Warning"
-                                           Label="@Localizer["Your rating"]"
+                                           Label="@Localizer[nameof(AppStrings.ProductYourRating)]"
                                            GetAriaLabel="GetRatingAriaLabel"
                                            Class="rate-stars"
                                            Styles="@(new() { Label = "margin-inline-start:0.375rem" })" />
                                 @if (reviewContext.GetValidationMessages(() => newReview.Rating).Any())
                                 {
-                                    <div class="validation-message">@Localizer["Choose how many stars you give it."]</div>
+                                    <div class="validation-message">@Localizer[nameof(AppStrings.ProductChooseStars)]</div>
                                 }
                             </div>
                             <BitTextField @bind-Value="newReview.Text"
                                           Multiline AutoHeight ShowCount AutoFocus
                                           Rows="4"
                                           MaxLength="1000"
-                                          Label="@Localizer["What do you think of it?"]"
-                                          Placeholder="@Localizer["What you like, what you don't, how you use it"]" />
+                                          Label="@Localizer[nameof(AppStrings.ProductReviewQuestion)]"
+                                          Placeholder="@Localizer[nameof(AppStrings.ProductReviewPlaceholder)]" />
                             <ValidationMessage For="() => newReview.Text" />
                             <BitStack Horizontal FitHeight HorizontalAlign="BitAlignment.End" Gap="0.5rem">
                                 <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Outline" OnClick="() => isWriting = false">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
-                                <BitButton ButtonType="BitButtonType.Submit" Loading="isSending">@Localizer["Send"]</BitButton>
+                                <BitButton ButtonType="BitButtonType.Submit" Loading="isSending">@Localizer[nameof(AppStrings.Send)]</BitButton>
                             </BitStack>
                         </BitStack>
                     </EditForm>
@@ -115,8 +115,8 @@
             {
                 <div class="no-reviews">
                     <BitIcon IconName="@BitIconName.Comment" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
-                    <BitText Typography="BitTypography.Subtitle1">@Localizer["No reviews yet"]</BitText>
-                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer["Be the first to say what you think of it."]</BitText>
+                    <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.ProductNoReviewsYet)]</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.ProductBeFirstToReview)]</BitText>
                 </div>
             }
             else
@@ -126,7 +126,7 @@
                     {
                         <li @key="review.Id" class="review">
                             <div class="review-header">
-                                <BitPersona PrimaryText="@review.AuthorName" SecondaryText="@review.CreatedOn.ToLocalTime().ToString("Y", CultureInfo.CurrentCulture)" Size="BitPersonaSize.Size40" />
+                                <BitPersona PrimaryText="@(review.AuthorName ?? Localizer[nameof(AppStrings.ProductReviewShopper)])" SecondaryText="@review.CreatedOn.ToLocalTime().ToString("Y", CultureInfo.CurrentCulture)" Size="BitPersonaSize.Size40" />
                                 <BitRating ReadOnly Value="review.Rating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
                             </div>
                             <BitText Typography="BitTypography.Body1" Dir="BitDir.Auto" Class="review-text">@review.Text</BitText>
@@ -136,7 +136,7 @@
 
                 @if (reviews.Count < totalCount)
                 {
-                    <BitButton AutoLoading Variant="BitVariant.Outline" Class="more" OnClick="WrapHandled(LoadMore)">@Localizer["Show more reviews"]</BitButton>
+                    <BitButton AutoLoading Variant="BitVariant.Outline" Class="more" OnClick="WrapHandled(LoadMore)">@Localizer[nameof(AppStrings.ProductShowMoreReviews)]</BitButton>
                 }
             }
         </div>

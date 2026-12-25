@@ -5,7 +5,7 @@
         <div class="media">
             @if (Images.Count is 0)
             {
-                <ProductImage Src="@FallbackSrc" Alt="@FallbackAlt" Width="100%" />
+                <ProductImage Src="@ProductImage.PlaceholderSrc" Alt="" Width="100%" />
             }
             else
             {
@@ -13,12 +13,12 @@
                 <BitCarousel @bind-SelectedPage="selectedPage"
                              HideDots HideNextPrev
                              Class="slides"
-                             AriaLabel="@Localizer["Pictures"]"
+                             AriaLabel="@Localizer[nameof(AppStrings.ProductPictures)]"
                              NoDrag="Images.Count is 1">
                     @foreach (var image in Images)
                     {
                         <BitCarouselItem @key="image.Id">
-                            <button type="button" class="picture" aria-label="@Localizer["See it larger: {0}", NameOf(image)]" @onclick="() => isZoomed = true">
+                            <button type="button" class="picture" aria-label="@Localizer[nameof(AppStrings.ProductPictureSeeLarger), NameOf(image)]" @onclick="() => isZoomed = true">
                                 <img src="@image.GetOriginalUrl(AbsoluteServerAddress)"
                                      alt="@image.AltText"
                                      draggable="false"
@@ -38,7 +38,7 @@
 
         @if (Images.Count > 1)
         {
-            <div class="thumbnails" role="group" aria-label="@Localizer["Pictures"]">
+            <div class="thumbnails" role="group" aria-label="@Localizer[nameof(AppStrings.ProductPictures)]">
                 @for (var i = 0; i < Images.Count; i++)
                 {
                     var page = i + 1;

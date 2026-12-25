@@ -484,7 +484,7 @@ public static class LocalizationFacts
         }
         """, [7]);
 
-    public const string FieldErrorNote = "A duplicate name is something only the database knows. `Validate` names the field, `CategoryDto.Name`, and passes the name as `{0}` of `DuplicateCategoryName` (\"Duplicate category {0}\"), so the dialog shows \"Duplicate category Cars\" under the name box, in the user's language.";
+    public const string FieldErrorNote = "A duplicate name is something only the database knows. `Validate` names the field, `CategoryDto.Name`, and passes the name as `{0}` of `DuplicateCategoryName` (\"Duplicate category {0}\"), so the dialog shows \"Duplicate category Kitchen\" under the name box, in the user's language.";
 
     public const string FormName = "The category dialog";
     //#else

@@ -252,6 +252,7 @@ public static class ResponseCachingTourFacts
             new GuideText("For content you want cached long and updated the moment it changes, like images, put the entity's `Version` in its url. A saved change is a new url, which every cache treats as a new resource and fetches."),
             new GuideCode(ResponseCachingFacts.ProfileImageUrl),
             //#if (module == "Admin" || module == "Sales")
+            new GuideText("A product has several pictures, and each upload gets an id of its own, which does the same without a `?v=`: a replaced picture is another id, so another url."),
             new GuideCode(ResponseCachingFacts.ProductImageUrl),
             //#endif
             new GuideList(

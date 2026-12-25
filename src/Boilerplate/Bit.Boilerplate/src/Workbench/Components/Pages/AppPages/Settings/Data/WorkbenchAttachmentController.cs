@@ -12,9 +12,6 @@ public sealed class WorkbenchAttachmentController(WorkbenchScenarioState scenari
 {
     public Task DeleteUserProfileImage(CancellationToken cancellationToken) => Save(account.RemovePicture, cancellationToken);
 
-    //#if (module == "Sales" || module == "Admin")
-    public Task DeleteProductPrimaryImage(Guid productId, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
-    //#endif
     //#if (multitenant == true)
 
     /// <summary>The sample tenants have no logo to remove.</summary>

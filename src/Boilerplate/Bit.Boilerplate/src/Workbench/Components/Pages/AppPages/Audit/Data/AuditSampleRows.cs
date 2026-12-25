@@ -122,13 +122,13 @@ public static class AuditSampleRows
         yield return Row(0, "14:52", Yas, AuditAction.Updated, AuditItemType.Product, cupsId, cups, [C("Price", "54", "48")], YasPc, YasPcIp);
         yield return Row(0, "14:31", Saleh, AuditAction.Created, AuditItemType.Product, SampleCatalog.ProductId(4), "Potted aloe", [C("Name", null, "Potted aloe"), C("Category", null, "Decor"), C("Price", null, "28")], YasPhone, SalehIp);
         yield return Row(0, "13:05", Zahra, AuditAction.Updated, AuditItemType.Product, SampleCatalog.ProductId(23), "Insulated bottle",
-                         [C("DescriptionText", "Keeps a drink cold for a day.", "Cold for a day, hot for twelve hours, and it never sweats on the desk."), C("HasPrimaryImage", "false", "true")], ZahraPc, ZahraIp);
+                         [C("DescriptionText", "Keeps a drink cold for a day.", "Cold for a day, hot for twelve hours, and it never sweats on the desk."), C("Images", null, "A matte green bottle")], ZahraPc, ZahraIp);
         yield return Row(0, "10:20", Mina, AuditAction.Deleted, AuditItemType.Product, SampleCatalog.ProductId(90), "Paper lantern", [C("Name", "Paper lantern", null), C("Category", "Lighting", null), C("Price", "24", null)], MinaMac, MinaIp);
         yield return Row(0, "09:12", Saleh, AuditAction.Updated, AuditItemType.Category, SampleCatalog.CategoryId(1), "Kitchen", [C("Color", "#E76F51", "#2A9D8F")], YasPhone, SalehIp);
         yield return Row(1, "16:15", Zahra, AuditAction.Updated, AuditItemType.Product, cupsId, cups, [C("Name", "Stoneware cups", cups)], ZahraPc, ZahraIp);
         yield return Row(1, "15:30", Saleh, AuditAction.Updated, AuditItemType.Product, cupsId, "Stoneware cups", [C("Price", "60", "54")], YasPc, SalehIp);
         yield return Row(1, "09:45", Mina, AuditAction.Created, AuditItemType.Category, SampleCatalog.CategoryId(5), "Desk", [C("Name", null, "Desk"), C("Color", null, "#5B7DB1")], MinaMac, MinaIp);
-        yield return Row(2, "16:45", null, AuditAction.Updated, AuditItemType.Product, cupsId, "Stoneware cups", [C("PrimaryImageAltText", null, "Speckled stoneware cups beside a tall jar with an amber base")], null, null);
+        yield return Row(2, "16:45", null, AuditAction.Updated, AuditItemType.Product, cupsId, "Stoneware cups", [C("Images", null, "Speckled stoneware cups beside a tall jar with an amber base")], null, null);
         yield return Row(2, "16:44", Saleh, AuditAction.Created, AuditItemType.Product, cupsId, "Stoneware cups", [C("Name", null, "Stoneware cups"), C("Category", null, "Kitchen"), C("Price", null, "60")], YasPc, SalehIp);
         yield return Row(2, "10:05", Zahra, AuditAction.Updated, AuditItemType.Product, SampleCatalog.ProductId(8), "Waxed canvas backpack", [C("Price", "125", "115")], ZahraPc, ZahraIp);
         yield return Row(3, "15:12", Saleh, AuditAction.Updated, AuditItemType.Product, SampleCatalog.ProductId(23), "Insulated bottle", [C("Price", "39", "36")], YasPc, SalehIp);

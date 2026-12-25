@@ -30,7 +30,7 @@ public partial class ProductPicturesCard
 
     private ProductImageDto? Selected => Images.FirstOrDefault(image => image.Id == selectedId) ?? Images.FirstOrDefault();
 
-    private string NameOf(ProductImageDto image) => string.IsNullOrWhiteSpace(image.AltText) ? Localizer["Picture {0}", Images.IndexOf(image) + 1] : image.AltText;
+    private string NameOf(ProductImageDto image) => string.IsNullOrWhiteSpace(image.AltText) ? Localizer[nameof(AppStrings.ProductPictureNumber), Images.IndexOf(image) + 1] : image.AltText;
 
     private Task Browse() => IsUploading ? Task.CompletedTask : fileUploadRef.Browse();
 

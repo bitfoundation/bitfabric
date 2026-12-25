@@ -5,8 +5,8 @@
 <div id="@CardId" class="pictures">
     <BitCard FullWidth
              HeadingLevel="2"
-             Title="@Localizer["Pictures"]"
-             Subtitle="@(Images.Count > 1 ? Localizer["The first one is the main picture. Drag them to change their order."] : null)">
+             Title="@Localizer[nameof(AppStrings.ProductPictures)]"
+             Subtitle="@(Images.Count > 1 ? Localizer[nameof(AppStrings.ProductPicturesHint)] : null)">
         <BitStack FillContent Gap="1rem">
             @if (Selected is { } selected)
             {
@@ -42,8 +42,8 @@
                     {
                         <button type="button" class="empty" @onclick="WrapHandled(Browse)">
                             <BitIcon IconName="@BitIconName.PhotoCollection" Size="BitSize.Large" Color="BitColor.Primary" />
-                            <BitText Typography="BitTypography.Subtitle1" Element="span">@Localizer["Add the product's pictures"]</BitText>
-                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@Localizer["Drag them here, or select one or more."]</BitText>
+                            <BitText Typography="BitTypography.Subtitle1" Element="span">@Localizer[nameof(AppStrings.ProductAddPictures)]</BitText>
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@Localizer[nameof(AppStrings.ProductAddPicturesHint)]</BitText>
                         </button>
                     }
                 </LabelTemplate>
@@ -56,18 +56,18 @@
                                  ItemsChanged="WrapHandled((IList<ProductImageDto> _) => ImagesChanged.InvokeAsync())"
                                  ItemKey="image => image.Id"
                                  ItemLabel="NameOf"
-                                 AriaLabel="@Localizer["Pictures"]"
+                                 AriaLabel="@Localizer[nameof(AppStrings.ProductPictures)]"
                                  Classes="@(new() { Root = "thumbnail-grid", Item = "thumbnail-item" })">
                         <ItemTemplate Context="image">
                             <button type="button"
                                     class="thumbnail @(image == Selected ? "thumbnail-selected" : null)"
                                     aria-pressed="@(image == Selected ? "true" : "false")"
-                                    aria-label="@(image == Images[0] ? $"{Localizer["Main"]}: {NameOf(image)}" : NameOf(image))"
+                                    aria-label="@(image == Images[0] ? $"{Localizer[nameof(AppStrings.ProductMainPicture)]}: {NameOf(image)}" : NameOf(image))"
                                     @onclick="() => selectedId = image.Id">
                                 <img src="@image.GetMediumUrl(AbsoluteServerAddress)" alt="" loading="lazy" draggable="false" />
                                 @if (image == Images[0])
                                 {
-                                    <span class="main-mark">@Localizer["Main"]</span>
+                                    <span class="main-mark">@Localizer[nameof(AppStrings.ProductMainPicture)]</span>
                                 }
                             </button>
                         </ItemTemplate>
@@ -75,7 +75,7 @@
                             @foreach (var (id, _, previewUrl) in uploading)
                             {
                                 <div @key="id" role="listitem">
-                                    <div class="thumbnail thumbnail-uploading" role="status" aria-label="@Localizer["Uploading"]">
+                                    <div class="thumbnail thumbnail-uploading" role="status" aria-label="@Localizer[nameof(AppStrings.ProductPictureUploading)]">
                                         @if (string.IsNullOrEmpty(previewUrl) is false)
                                         {
                                             <img src="@previewUrl" alt="" />
@@ -87,7 +87,7 @@
                             <div role="listitem">
                                 <button type="button" class="thumbnail thumbnail-add" disabled="@IsUploading" @onclick="WrapHandled(Browse)">
                                     <BitIcon IconName="@BitIconName.Add" />
-                                    <span>@Localizer["Add"]</span>
+                                    <span>@Localizer[nameof(AppStrings.Add)]</span>
                                 </button>
                             </div>
                         </ChildContent>
@@ -102,14 +102,14 @@
                               Multiline AutoHeight FullWidth
                               MaxLength="256"
                               Label="@Localizer[nameof(AppStrings.AltText)]"
-                              Placeholder="@Localizer["What the picture shows, for those who can't see it"]" />
+                              Placeholder="@Localizer[nameof(AppStrings.ProductPictureAltText)]" />
 
                 <BitStack Horizontal Wrap FitHeight Gap="0.5rem">
                     @if (picture != Images[0])
                     {
                         <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Outline" Size="BitSize.Small" IconName="@BitIconName.FavoriteStar"
                                    OnClick="WrapHandled(() => MakeMain(picture))">
-                            @Localizer["Make it the main picture"]
+                            @Localizer[nameof(AppStrings.ProductMakeMainPicture)]
                         </BitButton>
                     }
                     <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.Error" IconName="@BitIconName.Delete"

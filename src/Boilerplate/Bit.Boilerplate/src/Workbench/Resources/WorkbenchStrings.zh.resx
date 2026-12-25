@@ -5681,7 +5681,7 @@
         <value>所有项目</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>一个产品 (Model 3)</value>
+        <value>一个产品 (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>记录详情</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>应用自己的首页。</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>商店首页</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>Sales 模块的首页：精选产品、类别和所有产品。</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>类别</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>应用自己的类别页，使用演示产品目录中的品牌。</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>添加产品</value>
+        <value>产品表单</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>应用自己的产品表单，就像为新产品打开时那样。</value>
+        <value>应用自己的产品表单：打开一个有待审核评价的产品，或空白以添加新产品。</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>编辑产品</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>添加产品</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>产品</value>

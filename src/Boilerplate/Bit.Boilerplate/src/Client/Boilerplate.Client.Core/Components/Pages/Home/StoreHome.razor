@@ -5,9 +5,9 @@
 <div class="store">
     <div class="hero">
         <div class="hero-text">
-            <BitText Typography="BitTypography.H2" Element="h2" Class="hero-title">@Localizer["Good things for every room"]</BitText>
+            <BitText Typography="BitTypography.H2" Element="h2" Class="hero-title">@Localizer[nameof(AppStrings.StoreHeroTitle)]</BitText>
             <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Class="hero-message">
-                @Localizer["Well-made pieces for your kitchen, desk and home, picked one by one."]
+                @Localizer[nameof(AppStrings.StoreHeroMessage)]
             </BitText>
             <BitSearchBox @bind-Value="searchText"
                           ShowSearchButton

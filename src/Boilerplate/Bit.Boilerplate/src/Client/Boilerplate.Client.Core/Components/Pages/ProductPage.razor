@@ -46,7 +46,7 @@
         <BitBreadcrumb Items="BreadcrumbItems" Wrap Class="breadcrumb" />
 
         <div class="hero">
-            <ProductGallery @key="product.Id" Images="product.Images" FallbackSrc="@GetProductImageUrl(product)" FallbackAlt="@product.PrimaryImageAltText" />
+            <ProductGallery @key="product.Id" Images="product.Images" />
 
             @* On a phone a sheet over the picture; on a wider screen the column beside it. *@
             <div class="details">
@@ -66,7 +66,7 @@
                     <BitText Typography="BitTypography.H4" Element="p" Class="price">@product.FormattedPrice</BitText>
                     @if (product.FormattedPreviousPrice is { } previousPrice)
                     {
-                        <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Element="s" AriaLabel="@Localizer["Price before: {0}", previousPrice]">@previousPrice</BitText>
+                        <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Element="s" AriaLabel="@Localizer[nameof(AppStrings.ProductPriceBefore), previousPrice]">@previousPrice</BitText>
                     }
                     @if (product.DiscountPercent is { } percent)
                     {
@@ -81,7 +81,7 @@
 
                 @if (product.Highlights.Count > 0)
                 {
-                    <ul class="highlights" aria-label="@Localizer["Highlights"]">
+                    <ul class="highlights" aria-label="@Localizer[nameof(AppStrings.ProductHighlights)]">
                         @foreach (var highlight in product.Highlights)
                         {
                             <li>
@@ -100,7 +100,7 @@
                 @*#if (signalR == true)*@
                 <FeatureView Access="switches => switches.AiChat">
                     <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Robot" OnClick="WrapHandled(AskAiAssistant)" Class="ask">
-                        @Localizer["Ask our AI assistant about it"]
+                        @Localizer[nameof(AppStrings.ProductAskAiAssistant)]
                     </BitButton>
                 </FeatureView>
                 @*#endif*@

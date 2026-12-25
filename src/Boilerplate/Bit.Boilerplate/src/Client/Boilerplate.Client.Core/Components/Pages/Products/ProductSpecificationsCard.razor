@@ -4,11 +4,11 @@
 <div class="specifications">
     <BitCard FullWidth
              HeadingLevel="2"
-             Title="@Localizer["Specifications"]"
-             Subtitle="@Localizer["The facts, such as its material, size and weight."]">
+             Title="@Localizer[nameof(AppStrings.ProductSpecifications)]"
+             Subtitle="@Localizer[nameof(AppStrings.ProductSpecificationsHint)]">
         <Actions>
             <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Add" OnClick="WrapHandled(Add)">
-                @Localizer["Add"]
+                @Localizer[nameof(AppStrings.Add)]
             </BitButton>
         </Actions>
         <ChildContent>
@@ -17,8 +17,8 @@
                          ItemsChanged="WrapHandled((IList<ProductSpecificationDto> _) => { })"
                          Handle=".handle"
                          ItemLabel="@(row => row.Name ?? string.Empty)"
-                         AriaLabel="@Localizer["Specifications"]"
-                         EmptyText="@Localizer["None yet."]"
+                         AriaLabel="@Localizer[nameof(AppStrings.ProductSpecifications)]"
+                         EmptyText="@Localizer[nameof(AppStrings.ProductNoneYet)]"
                          Classes="@(new() { Root = "rows", Item = "row", Empty = "no-rows" })">
                 <ItemTemplate Context="row">
                     <BitIcon IconName="@BitIconName.GripperDotsVertical" Class="handle" Color="BitColor.SecondaryForeground" />
@@ -27,15 +27,15 @@
                                   MaxLength="64"
                                   AutoFocus="row == added"
                                   AutoComplete="@BitAutoCompleteValue.Off"
-                                  AriaLabel="@Localizer["Specification"]"
-                                  Placeholder="@Localizer["Material"]" />
+                                  AriaLabel="@Localizer[nameof(AppStrings.ProductSpecification)]"
+                                  Placeholder="@Localizer[nameof(AppStrings.ProductSpecificationPlaceholder)]" />
                     <BitTextField @bind-Value="row.Value"
                                   FullWidth
                                   MaxLength="256"
                                   Class="app-latin-digits"
                                   AutoComplete="@BitAutoCompleteValue.Off"
-                                  AriaLabel="@(string.IsNullOrWhiteSpace(row.Name) ? Localizer["Value"] : row.Name)"
-                                  Placeholder="@Localizer["Stoneware"]" />
+                                  AriaLabel="@(string.IsNullOrWhiteSpace(row.Name) ? Localizer[nameof(AppStrings.ProductSpecificationValue)] : row.Name)"
+                                  Placeholder="@Localizer[nameof(AppStrings.ProductSpecificationValuePlaceholder)]" />
                     <BitButton ButtonType="BitButtonType.Button" IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.Cancel"
                                AriaLabel="@Localizer[nameof(AppStrings.Remove)]" Title="@Localizer[nameof(AppStrings.Remove)]"
                                OnClick="WrapHandled(() => Remove(row))" />

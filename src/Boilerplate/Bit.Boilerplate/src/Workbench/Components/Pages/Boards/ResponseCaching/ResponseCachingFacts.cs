@@ -494,12 +494,12 @@ public static class ResponseCachingFacts
         """;
 
     //#if (module == "Admin" || module == "Sales")
-    public const string ProductDtoFile = "src/Shared/Features/Products/ProductDto.cs";
+    public const string ProductImageDtoFile = "src/Shared/Features/Products/ProductImageDto.cs";
 
     public static readonly GuideExcerpt PurgeProduct = new(ServiceFile, """
         public async Task PurgeProductCache(int shortId, bool catalogChanged = false)
         {
-            List<string> paths = ["/", $"/product/{shortId}", $"/api/v1/ProductView/Get/{shortId}"];
+            List<string> paths = ["/", $"/product/{shortId}", $"/api/v1/ProductView/Get/{shortId}", $"/api/v1/ProductView/GetReviews/{shortId}"];
 
             if (catalogChanged)
             {
@@ -512,14 +512,9 @@ public static class ResponseCachingFacts
         }
         """, [3, 9, 12]);
 
-    public static readonly GuideExcerpt ProductImageUrl = new(ProductDtoFile, """
-        public string? GetPrimaryMediumImageUrl(Uri absoluteServerAddress)
-        {
-            return HasPrimaryImage is false
-                ? null
-                : new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{AttachmentKind.ProductPrimaryImageMedium}?v={Version}").ToString();
-        }
-        """, [5]);
+    public static readonly GuideExcerpt ProductImageUrl = new(ProductImageDtoFile, """
+        private string GetUrl(Uri absoluteServerAddress, AttachmentKind kind) => new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{kind}").ToString();
+        """, [1]);
     //#endif
 
     //#if (module == "Admin")
@@ -532,7 +527,7 @@ public static class ResponseCachingFacts
             // ... load, patch, validate
             await DbContext.SaveChangesAsync(cancellationToken);
 
-            await responseCacheService.PurgeProductCache(entityToUpdate.ShortId);
+            await responseCacheService.PurgeProductCache(entityToUpdate.ShortId, catalogChanged: entityToUpdate.IsPublished != wasPublished);
 
             return await Get(entityToUpdate.Id, cancellationToken);
         }
@@ -540,7 +535,7 @@ public static class ResponseCachingFacts
         [HttpDelete("{id}/{version}")]
         public async Task Delete(Guid id, long version, CancellationToken cancellationToken)
         {
-            // ... delete the product and its images
+            // ... delete the product
             await DbContext.SaveChangesAsync(cancellationToken);
 
             await responseCacheService.PurgeProductCache(entityToDelete.ShortId, catalogChanged: true);
@@ -694,7 +689,7 @@ public static class ResponseCachingFacts
         new(AttachmentControllerFile),
         new(UserDtoFile),
         //#if (module == "Admin" || module == "Sales")
-        new(ProductDtoFile),
+        new(ProductImageDtoFile),
         //#endif
         //#if (module == "Admin")
         new(ProductControllerFile),

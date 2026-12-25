@@ -38,8 +38,8 @@
         {
             <BitMessage Color="BitColor.Info">
                 <Content>
-                    @(product.PendingReviewsCount is 1 ? Localizer["A review is waiting for your answer."] : Localizer["{0} reviews are waiting for your answer.", product.PendingReviewsCount])
-                    <BitLink Href="@($"#{ProductReviewsCard.ElementId}")">@Localizer["See them"]</BitLink>
+                    @(product.PendingReviewsCount is 1 ? Localizer[nameof(AppStrings.ProductOneReviewWaits)] : Localizer[nameof(AppStrings.ProductReviewsWait), product.PendingReviewsCount])
+                    <BitLink Href="@($"#{ProductReviewsCard.ElementId}")">@Localizer[nameof(AppStrings.ProductSeeWaitingReviews)]</BitLink>
                 </Content>
             </BitMessage>
         }
@@ -53,7 +53,7 @@
                                      IsUploadingChanged="WrapHandled((bool uploading) => { isUploading = uploading; })" />
 
                 <div class="column">
-                    <BitCard FullWidth HeadingLevel="2" Title="@Localizer["Basics"]">
+                    <BitCard FullWidth HeadingLevel="2" Title="@Localizer[nameof(AppStrings.ProductBasics)]">
                         <BitStack FillContent Class="app-fields">
                             <BitTextField @bind-Value="product.Name"
                                           Class="app-latin-digits"
@@ -67,8 +67,8 @@
                                           MaxLength="160"
                                           Class="app-latin-digits"
                                           AutoComplete="@BitAutoCompleteValue.Off"
-                                          Label="@Localizer["Summary"]"
-                                          Placeholder="@Localizer["The product in a sentence, shown under its name"]" />
+                                          Label="@Localizer[nameof(AppStrings.ProductSummary)]"
+                                          Placeholder="@Localizer[nameof(AppStrings.ProductSummaryHint)]" />
                             <ValidationMessage For="() => product.Summary" />
 
                             <BitDropdown @bind-Value="selectedCategoryId"
@@ -83,7 +83,7 @@
                         </BitStack>
                     </BitCard>
 
-                    <BitCard FullWidth HeadingLevel="2" Title="@Localizer["Price and stock"]">
+                    <BitCard FullWidth HeadingLevel="2" Title="@Localizer[nameof(AppStrings.ProductPriceAndStock)]">
                         <div class="fields">
                             <div class="field">
                                 <BitNumberField @bind-Value="product.Price"
@@ -98,7 +98,7 @@
                                                 FullWidth
                                                 Suffix="@CurrencySuffix"
                                                 NumberFormat="N2"
-                                                Label="@Localizer["Price before"]"
+                                                Label="@Localizer[nameof(AppStrings.ProductPreviousPrice)]"
                                                 Description="@PreviousPriceNote" />
                                 <ValidationMessage For="() => product.PreviousPrice" />
                             </div>
@@ -107,8 +107,8 @@
                                                 FullWidth
                                                 Min="0"
                                                 InputMode="BitInputMode.Numeric"
-                                                Label="@Localizer["In stock"]"
-                                                Description="@(product.StockQuantity is 0 ? Localizer["The store shows it as out of stock."] : null)" />
+                                                Label="@Localizer[nameof(AppStrings.ProductStockQuantity)]"
+                                                Description="@(product.StockQuantity is 0 ? Localizer[nameof(AppStrings.ProductOutOfStockHint)] : null)" />
                                 <ValidationMessage For="() => product.StockQuantity" />
                             </div>
                         </div>
@@ -116,31 +116,31 @@
 
                     <BitCard FullWidth
                              HeadingLevel="2"
-                             Title="@Localizer["Delivery and returns"]"
-                             Subtitle="@Localizer["The store leaves out what you leave empty."]">
+                             Title="@Localizer[nameof(AppStrings.ProductDeliveryAndReturns)]"
+                             Subtitle="@Localizer[nameof(AppStrings.ProductDeliveryHint)]">
                         <div class="fields">
                             <div class="field">
                                 <BitNumberField @bind-Value="product.DeliveryDays"
                                                 FullWidth Min="0"
                                                 InputMode="BitInputMode.Numeric"
-                                                Suffix="@Localizer["days"]"
-                                                Label="@Localizer["Delivered in"]" />
+                                                Suffix="@Localizer[nameof(AppStrings.ProductDaysUnit)]"
+                                                Label="@Localizer[nameof(AppStrings.ProductDeliveryDays)]" />
                                 <ValidationMessage For="() => product.DeliveryDays" />
                             </div>
                             <div class="field">
                                 <BitNumberField @bind-Value="product.ReturnDays"
                                                 FullWidth Min="0"
                                                 InputMode="BitInputMode.Numeric"
-                                                Suffix="@Localizer["days"]"
-                                                Label="@Localizer["Returned within"]" />
+                                                Suffix="@Localizer[nameof(AppStrings.ProductDaysUnit)]"
+                                                Label="@Localizer[nameof(AppStrings.ProductReturnDays)]" />
                                 <ValidationMessage For="() => product.ReturnDays" />
                             </div>
                             <div class="field">
                                 <BitNumberField @bind-Value="product.WarrantyMonths"
                                                 FullWidth Min="0"
                                                 InputMode="BitInputMode.Numeric"
-                                                Suffix="@Localizer["months"]"
-                                                Label="@Localizer["Warranty"]" />
+                                                Suffix="@Localizer[nameof(AppStrings.ProductMonthsUnit)]"
+                                                Label="@Localizer[nameof(AppStrings.ProductWarranty)]" />
                                 <ValidationMessage For="() => product.WarrantyMonths" />
                             </div>
                         </div>
@@ -153,15 +153,15 @@
                     <ProductSpecificationsCard Specifications="product.Specifications" />
 
                     <div class="in-store">
-                        <BitCard FullWidth HeadingLevel="2" Title="@Localizer["In the store"]">
+                        <BitCard FullWidth HeadingLevel="2" Title="@Localizer[nameof(AppStrings.ProductInTheStore)]">
                             <BitStack FillContent Gap="1rem">
                                 <BitToggle @bind-Value="product.IsPublished" Inline FullWidth
-                                           Label="@Localizer["Show it in the store"]"
-                                           Description="@Localizer["Turn it off while you are still working on it."]" />
+                                           Label="@Localizer[nameof(AppStrings.ProductPublished)]"
+                                           Description="@Localizer[nameof(AppStrings.ProductPublishedHint)]" />
                                 <BitToggle @bind-Value="product.IsFeatured" Inline FullWidth
                                            Disabled="product.IsPublished is false"
-                                           Label="@Localizer["Feature it on the home page"]"
-                                           Description="@Localizer["The store's home page opens with the featured products."]" />
+                                           Label="@Localizer[nameof(AppStrings.ProductFeatured)]"
+                                           Description="@Localizer[nameof(AppStrings.ProductFeaturedHint)]" />
                             </BitStack>
                         </BitCard>
                     </div>

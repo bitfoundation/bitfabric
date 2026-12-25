@@ -23,9 +23,9 @@ public partial class ProductReviewsCard
 
     private string EmptyText => status switch
     {
-        ProductReviewStatus.Pending => Localizer["No review is waiting for you."],
-        ProductReviewStatus.Approved => Localizer["No approved reviews yet."],
-        _ => Localizer["You haven't rejected any."]
+        ProductReviewStatus.Pending => Localizer[nameof(AppStrings.ProductNoWaitingReviews)],
+        ProductReviewStatus.Approved => Localizer[nameof(AppStrings.ProductNoApprovedReviews)],
+        _ => Localizer[nameof(AppStrings.ProductNoRejectedReviews)]
     };
 
     protected override async Task OnInitAsync()
@@ -112,6 +112,6 @@ public partial class ProductReviewsCard
             await Load();
         }
 
-        SnackBarService.Success(answer is ProductReviewStatus.Approved ? Localizer["Approved. The store shows it now."] : Localizer["Rejected. The store doesn't show it."]);
+        SnackBarService.Success(answer is ProductReviewStatus.Approved ? Localizer[nameof(AppStrings.ProductReviewApprovedMessage)] : Localizer[nameof(AppStrings.ProductReviewRejectedMessage)]);
     }
 }

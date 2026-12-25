@@ -73,10 +73,10 @@ public partial class ProductsSection
 
         sorts =
         [
-            new() { Value = ProductsSort.Newest, Text = Localizer["Newest first"] },
-            new() { Value = ProductsSort.Cheapest, Text = Localizer["Lowest price first"] },
-            new() { Value = ProductsSort.MostExpensive, Text = Localizer["Highest price first"] },
-            new() { Value = ProductsSort.BestRated, Text = Localizer["Best rated first"] }
+            new() { Value = ProductsSort.Newest, Text = Localizer[nameof(AppStrings.StoreNewestFirst)] },
+            new() { Value = ProductsSort.Cheapest, Text = Localizer[nameof(AppStrings.StoreLowestPriceFirst)] },
+            new() { Value = ProductsSort.MostExpensive, Text = Localizer[nameof(AppStrings.StoreHighestPriceFirst)] },
+            new() { Value = ProductsSort.BestRated, Text = Localizer[nameof(AppStrings.StoreBestRatedFirst)] }
         ];
 
         await LoadCategories();
@@ -163,7 +163,8 @@ public partial class ProductsSection
             {
                 ProductsSort.Cheapest => $"{nameof(ProductDto.Price)},{nameof(ProductDto.ShortId)}",
                 ProductsSort.MostExpensive => $"{nameof(ProductDto.Price)} desc,{nameof(ProductDto.ShortId)}",
-                ProductsSort.BestRated => $"{nameof(ProductDto.AverageRating)} desc,{nameof(ProductDto.ShortId)}",
+                // PostgreSQL would put the products nobody rated first, since their average is null.
+                ProductsSort.BestRated => $"{nameof(ProductDto.RatingsCount)} gt 0 desc,{nameof(ProductDto.AverageRating)} desc,{nameof(ProductDto.ShortId)}",
                 _ => $"{nameof(ProductDto.CreatedOn)} desc,{nameof(ProductDto.ShortId)}"
             }
         };

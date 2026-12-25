@@ -3,11 +3,11 @@
 <div class="highlights">
     <BitCard FullWidth
              HeadingLevel="2"
-             Title="@Localizer["Highlights"]"
-             Subtitle="@Localizer["What makes it worth buying, in a few words each."]">
+             Title="@Localizer[nameof(AppStrings.ProductHighlights)]"
+             Subtitle="@Localizer[nameof(AppStrings.ProductHighlightsHint)]">
         <Actions>
             <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Add" OnClick="WrapHandled(Add)">
-                @Localizer["Add"]
+                @Localizer[nameof(AppStrings.Add)]
             </BitButton>
         </Actions>
         <ChildContent>
@@ -15,8 +15,8 @@
                          ItemsChanged="WrapHandled((IList<Row> _) => Report())"
                          Handle=".handle"
                          ItemLabel="@(row => row.Text ?? string.Empty)"
-                         AriaLabel="@Localizer["Highlights"]"
-                         EmptyText="@Localizer["None yet."]"
+                         AriaLabel="@Localizer[nameof(AppStrings.ProductHighlights)]"
+                         EmptyText="@Localizer[nameof(AppStrings.ProductNoneYet)]"
                          Classes="@(new() { Root = "rows", Item = "row", Empty = "no-rows" })">
                 <ItemTemplate Context="row">
                     <BitIcon IconName="@BitIconName.GripperDotsVertical" Class="handle" Color="BitColor.SecondaryForeground" />
@@ -26,8 +26,8 @@
                                   MaxLength="80"
                                   AutoFocus="row.IsNew"
                                   AutoComplete="@BitAutoCompleteValue.Off"
-                                  AriaLabel="@Localizer["Highlight"]"
-                                  Placeholder="@Localizer["Such as: Safe in the dishwasher"]" />
+                                  AriaLabel="@Localizer[nameof(AppStrings.ProductHighlight)]"
+                                  Placeholder="@Localizer[nameof(AppStrings.ProductHighlightPlaceholder)]" />
                     <BitButton ButtonType="BitButtonType.Button" IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.Cancel"
                                AriaLabel="@Localizer[nameof(AppStrings.Remove)]" Title="@Localizer[nameof(AppStrings.Remove)]"
                                OnClick="WrapHandled(() => Remove(row))" />
