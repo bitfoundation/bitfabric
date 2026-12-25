@@ -1,8 +1,8 @@
 //+:cnd:noEmit
 using Ganss.Xss;
-using FluentStorage.Storage;
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Shared.Features.Attachments;
+using Boilerplate.Server.Api.Features.Attachments;
 
 namespace Boilerplate.Server.Api.Features.Products;
 
@@ -15,7 +15,6 @@ namespace Boilerplate.Server.Api.Features.Products;
     Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_View)]
 public partial class ProductController : AppControllerBase, IProductController
 {
-    [AutoInject] private IStore blobStorage = default!;
     [AutoInject] private HtmlSanitizer htmlSanitizer = default!;
 
     //#if (signalR == true)
@@ -71,6 +70,8 @@ public partial class ProductController : AppControllerBase, IProductController
         var dto = await Get().FirstOrDefaultAsync(t => t.Id == id, cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ProductCouldNotBeFound)]);
 
+        dto.PendingReviewsCount = await DbContext.ProductReviews.CountAsync(review => review.ProductId == id && review.Status == ProductReviewStatus.Pending, cancellationToken);
+
         return dto;
     }
 
@@ -84,10 +85,6 @@ public partial class ProductController : AppControllerBase, IProductController
 
         entityToAdd.CreatedOn = TimeProvider.GetUtcNow();
 
-        // The image is uploaded before the product row exists.
-        entityToAdd.HasPrimaryImage = await DbContext.Attachments
-            .AnyAsync(att => att.Id == entityToAdd.Id && att.Kind == AttachmentKind.ProductPrimaryImageMedium, cancellationToken);
-
         //#if (database != "PostgreSQL" && database != "SqlServer")
         // Without a database sequence, the ShortId follows the highest one, and the unique index refuses a second product that read the same.
         entityToAdd.ShortId = (await DbContext.Products.IgnoreQueryFilters().MaxAsync(p => (int?)p.ShortId, cancellationToken) ?? 0) + 1;
@@ -96,6 +93,8 @@ public partial class ProductController : AppControllerBase, IProductController
         await DbContext.Products.AddAsync(entityToAdd, cancellationToken);
 
         await Validate(entityToAdd, cancellationToken);
+
+        await SetImages(entityToAdd, dto.Images, cancellationToken);
 
         //#if (database == "PostgreSQL" || database == "SqlServer")
         //#if (IsInsideProjectTemplate == true)
@@ -126,12 +125,19 @@ public partial class ProductController : AppControllerBase, IProductController
     {
         dto.DescriptionHTML = htmlSanitizer.Sanitize(dto.DescriptionHTML ?? string.Empty);
 
-        var entityToUpdate = await DbContext.Products.FindAsync([dto.Id], cancellationToken)
+        var entityToUpdate = await DbContext.Products.Include(p => p.Images).FirstOrDefaultAsync(p => p.Id == dto.Id, cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ProductCouldNotBeFound)]);
+
+        var wasPublished = entityToUpdate.IsPublished;
 
         dto.Patch(entityToUpdate);
 
         await Validate(entityToUpdate, cancellationToken);
+
+        await SetImages(entityToUpdate, dto.Images, cancellationToken);
+
+        // Pictures are rows of their own: without a change on the product's row, a form opened before them would still save over them.
+        DbContext.Entry(entityToUpdate).Property(p => p.CreatedOn).IsModified = true;
 
         //#if (database == "PostgreSQL" || database == "SqlServer")
         //#if (IsInsideProjectTemplate == true)
@@ -147,7 +153,7 @@ public partial class ProductController : AppControllerBase, IProductController
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        await responseCacheService.PurgeProductCache(entityToUpdate.ShortId);
+        await responseCacheService.PurgeProductCache(entityToUpdate.ShortId, catalogChanged: entityToUpdate.IsPublished != wasPublished);
 
         //#if (signalR == true)
         await PublishDashboardDataChanged(cancellationToken);
@@ -165,30 +171,78 @@ public partial class ProductController : AppControllerBase, IProductController
 
         entityToDelete.Version = version;
 
-        var attachments = await DbContext.Attachments
-            .Where(att => att.Id == id && (att.Kind == AttachmentKind.ProductPrimaryImageMedium || att.Kind == AttachmentKind.ProductPrimaryImageOriginal))
-            .ToArrayAsync(cancellationToken);
-
-        DbContext.Attachments.RemoveRange(attachments);
         DbContext.Remove(entityToDelete);
 
         await DbContext.SaveChangesAsync(cancellationToken);
-
-        foreach (var attachment in attachments)
-        {
-            var filePath = attachment.Path;
-
-            if (filePath is not null && await blobStorage.ObjectExists(filePath, cancellationToken))
-            {
-                await blobStorage.DeleteSingleObject(filePath, cancellationToken);
-            }
-        }
 
         await responseCacheService.PurgeProductCache(entityToDelete.ShortId, catalogChanged: true);
 
         //#if (signalR == true)
         await PublishDashboardDataChanged(cancellationToken);
         //#endif
+    }
+
+    [HttpGet("{productId}")]
+    public async Task<PagedResponse<ProductReviewDto>> GetReviews(Guid productId, ODataQueryOptions<ProductReviewDto> odataQuery, CancellationToken cancellationToken)
+    {
+        return await DbContext.ProductReviews
+            .Where(review => review.ProductId == productId)
+            .Project()
+            .ToPagedResponse(odataQuery, cancellationToken);
+    }
+
+    [HttpPut("{reviewId}/{status}")]
+    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
+    public async Task SetReviewStatus(Guid reviewId, ProductReviewStatus status, CancellationToken cancellationToken)
+    {
+        var review = await DbContext.ProductReviews.Include(r => r.Product).FirstOrDefaultAsync(r => r.Id == reviewId, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ProductReviewCouldNotBeFound)]);
+
+        if (review.Status == status)
+            return;
+
+        DbContext.Audit(AuditAction.Updated, AuditItemType.Product, review.ProductId.ToString(), review.Product!.Name,
+                        changes: [new("ReviewStatus", review.Status.ToString(), status.ToString()), new("Review", null, review.Text)]);
+
+        review.Status = status;
+
+        await DbContext.SaveChangesAsync(cancellationToken);
+
+        await responseCacheService.PurgeProductCache(review.Product.ShortId);
+    }
+
+    /// <summary>
+    /// Gives the product the form's pictures, in the form's order. The file of one it no longer has goes with
+    /// <see cref="AttachmentsRetentionJobRunner"/>, as does one no product took.
+    /// </summary>
+    private async Task SetImages(Product product, List<ProductImageDto> images, CancellationToken cancellationToken)
+    {
+        var before = Describe(product.Images);
+
+        product.Images.RemoveAll(image => images.All(dto => dto.Id != image.Id));
+
+        foreach (var (order, dto) in images.DistinctBy(dto => dto.Id).Index())
+        {
+            var image = product.Images.Find(image => image.Id == dto.Id);
+
+            if (image is null)
+            {
+                if (await DbContext.Attachments.AnyAsync(att => att.Id == dto.Id && att.Kind == AttachmentKind.ProductImageMedium, cancellationToken) is false
+                    || await DbContext.ProductImages.IgnoreQueryFilters().AnyAsync(other => other.Id == dto.Id, cancellationToken))
+                    throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ImageCouldNotBeFound)]);
+
+                product.Images.Add(image = new() { Id = dto.Id });
+            }
+
+            image.Order = order;
+            image.AltText = dto.AltText;
+        }
+
+        var after = Describe(product.Images);
+
+        product.ImagesChange = before == after ? null : new("Images", before, after);
+
+        static string? Describe(List<ProductImage> images) => images.Count is 0 ? null : string.Join('\n', images.OrderBy(image => image.Order).Select(image => image.AltText ?? image.Id.ToString()));
     }
 
     //#if (signalR == true)
@@ -216,7 +270,7 @@ public partial class ProductController : AppControllerBase, IProductController
         var entry = DbContext.Entry(product);
         // Remote validation example: Any errors thrown here will be displayed in the client's edit form component.
         // The `p.Id != product.Id` term matters on a case or accent insensitive collation: IsModified compares
-        // ordinally, so renaming "EQB SUV" to "EQB Suv" reaches this query, and without it the row matches itself.
+        // ordinally, so renaming "Wool throw" to "Wool Throw" reaches this query, and without it the row matches itself.
         if ((entry.State is EntityState.Added || entry.Property(c => c.Name).IsModified)
             && await DbContext.Products.AnyAsync(p => p.Id != product.Id && p.Name == product.Name, cancellationToken))
             throw new ResourceValidationException((nameof(ProductDto.Name), [Localizer[nameof(AppStrings.DuplicateProductName)]]));

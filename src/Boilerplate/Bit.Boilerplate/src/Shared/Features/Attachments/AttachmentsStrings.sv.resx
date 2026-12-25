@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>Den uppladdade filen är inte en bild som stöds.</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>Den medföljande bilden innehåller inte någon bil.</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>Bilden måste vara ett tydligt foto av något en butik säljer, inte en skärmbild eller en person.</value>
   </data>
 </root>

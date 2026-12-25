@@ -82,6 +82,7 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(ProductDto))]
 [JsonSerializable(typeof(List<ProductDto>))]
 [JsonSerializable(typeof(PagedResponse<ProductDto>))]
+[JsonSerializable(typeof(ProductRatingDto))]
 [JsonSerializable(typeof(ProductReviewDto))]
 [JsonSerializable(typeof(PagedResponse<ProductReviewDto>))]
 //#endif

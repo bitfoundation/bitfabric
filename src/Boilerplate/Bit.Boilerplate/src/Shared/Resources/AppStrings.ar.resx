@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>لدي بعض التعليقات أود مشاركتها!</value>
   <!--#elif (module == "Sales") -->
-  <value>لدي بعض التعليقات أود مشاركتها!</value>
+  <value>أبحث عن هدية بأقل من 50 دولارًا!</value>
   <!--#else -->
   <value>لدي بعض التعليقات أود مشاركتها!</value>
   <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>العملة</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>الصورة</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>وصف الصورة</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>تاريخ التحقق من النطاق</value>
   </data>
@@ -1690,10 +1684,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>اعثر على سيارتك القادمة</value>
+    <value>أشياء جميلة لكل غرفة</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>كل طراز بسعر واضح، يصلك حتى باب منزلك، ومساعدة متى احتجت إليها.</value>
+    <value>قطع متقنة الصنع لمطبخك ومكتبك وبيتك، اخترناها واحدة تلو الأخرى.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>تسوّق الآن</value>

@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>الملف المرفوع ليس صورة مدعومة.</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>الصورة المقدمة لا تحتوي على سيارة.</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>يجب أن تكون الصورة صورة واضحة لشيء يبيعه متجر، لا لقطة شاشة ولا شخصًا.</value>
   </data>
 </root>

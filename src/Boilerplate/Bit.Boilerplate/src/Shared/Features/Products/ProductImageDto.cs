@@ -13,10 +13,10 @@ public partial class ProductImageDto
     public string? AltText { get; set; }
 
     /// <summary>For the lists and the thumbnails.</summary>
-    public string GetMediumUrl(Uri absoluteServerAddress) => GetUrl(absoluteServerAddress, AttachmentKind.ProductPrimaryImageMedium);
+    public string GetMediumUrl(Uri absoluteServerAddress) => GetUrl(absoluteServerAddress, AttachmentKind.ProductImageMedium);
 
     /// <summary>For the product's own page, where a shopper looks at it closely.</summary>
-    public string GetOriginalUrl(Uri absoluteServerAddress) => GetUrl(absoluteServerAddress, AttachmentKind.ProductPrimaryImageOriginal);
+    public string GetOriginalUrl(Uri absoluteServerAddress) => GetUrl(absoluteServerAddress, AttachmentKind.ProductImageOriginal);
 
     private string GetUrl(Uri absoluteServerAddress, AttachmentKind kind) => new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{kind}").ToString();
 }

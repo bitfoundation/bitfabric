@@ -110,13 +110,13 @@ public partial class ResponseCacheService
     //#if (module == "Sales" || module == "Admin")
     /// <summary>
     /// Everything whose body embeds this one product. <paramref name="catalogChanged"/> adds what describes the
-    /// catalogue as a set - <c>/products.xml</c> and the collection it is built from - and belongs to a create or a
-    /// delete. An edit needs neither: a product url is built from its ShortId alone, so <c>products.xml</c> is
-    /// unchanged. A tag drops the host, so one purge clears every tenant's copy.
+    /// catalogue as a set - <c>/products.xml</c> and the collection it is built from - and belongs to a create, a delete
+    /// and publishing. Another edit needs neither: a product url is built from its ShortId alone, so <c>products.xml</c>
+    /// is unchanged. A tag drops the host, so one purge clears every tenant's copy.
     /// </summary>
     public async Task PurgeProductCache(int shortId, bool catalogChanged = false)
     {
-        List<string> paths = ["/", $"/product/{shortId}", $"/api/v1/ProductView/Get/{shortId}"];
+        List<string> paths = ["/", $"/product/{shortId}", $"/api/v1/ProductView/Get/{shortId}", $"/api/v1/ProductView/GetReviews/{shortId}"];
 
         if (catalogChanged)
         {

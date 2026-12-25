@@ -261,15 +261,15 @@ public partial class AppChatbot
     [McpServerTool(Name = nameof(GetProductRecommendations), Title = "Recommend products", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private async Task<object?> GetProductRecommendations(
         [Required, Description("Concise summary of user requirements")] string userNeeds,
-        [Description("Car manufacturer's name (Optional)")] string? manufacturer,
-        [Description("Car price below this value (Optional)")] decimal? maxPrice,
-        [Description("Car price above this value (Optional)")] decimal? minPrice)
+        [Description("The kind of product, such as a category's name (Optional)")] string? category,
+        [Description("Price below this value (Optional)")] decimal? maxPrice,
+        [Description("Price above this value (Optional)")] decimal? minPrice)
     {
         await using var scope = serviceProvider.CreateAsyncScope();
         var productEmbeddingService = scope.ServiceProvider.GetRequiredService<ProductEmbeddingService>();
-        var searchQuery = string.IsNullOrWhiteSpace(manufacturer)
+        var searchQuery = string.IsNullOrWhiteSpace(category)
             ? userNeeds
-            : $"**{manufacturer}** {userNeeds}";
+            : $"**{category}** {userNeeds}";
 
         // Get serverApiAddress from current context
         var httpContextAccessor = scope.ServiceProvider.GetService<IHttpContextAccessor>();
@@ -278,23 +278,29 @@ public partial class AppChatbot
         Uri? serverApiAddress = request?.GetBaseUrl();
 
         var recommendedProducts = await (await productEmbeddingService.SearchProducts(searchQuery, context?.RequestAborted ?? default))
+            .Where(p => p.IsPublished)
             .WhereIf(maxPrice.HasValue, p => p.Price <= maxPrice!.Value)
             .WhereIf(minPrice.HasValue, p => p.Price >= minPrice!.Value)
             .Take(10)
             .Project()
-            .Select(p => new
-            {
-                ProductId = p.ShortId,
-                p.Name,
-                p.PageUrl,
-                Manufacturer = p.CategoryName,
-                Price = p.FormattedPrice,
-                Description = p.DescriptionText,
-                PreviewImageUrl = p.GetPrimaryMediumImageUrl(serverApiAddress!) ?? "_content/Boilerplate.Client.Core/images/product_placeholder.png"
-            })
             .ToArrayAsync(context?.RequestAborted ?? default);
 
-        return recommendedProducts;
+        return recommendedProducts.Select(p => new
+        {
+            ProductId = p.ShortId,
+            p.Name,
+            p.PageUrl,
+            Category = p.CategoryName,
+            Price = p.FormattedPrice,
+            PreviousPrice = p.FormattedPreviousPrice,
+            p.Summary,
+            p.Highlights,
+            Specifications = p.Specifications.Select(specification => specification.ToString()),
+            Description = p.DescriptionText,
+            InStock = p.StockQuantity > 0,
+            Rating = p.AverageRating is { } rating ? string.Create(CultureInfo.InvariantCulture, $"{rating:0.0} of 5, {p.RatingsCount} ratings") : null,
+            PreviewImageUrl = p.GetPrimaryMediumImageUrl(serverApiAddress!) ?? "_content/Boilerplate.Client.Core/images/product_placeholder.png"
+        }).ToArray();
     }
 
     public sealed record ProductToShow(
@@ -306,7 +312,7 @@ public partial class AppChatbot
     /// and reach the panel as what the call shows (See ShownProductsDto), while the model is told only which ones it showed.
     /// No [McpServerTool]: the cards need the app's chat panel.
     /// </summary>
-    [Description("Shows products to the user as numbered cards in the chat - picture, name, manufacturer, price and a link to the product page - in the order given. Pass only products the GetProductRecommendations tool returned. The cards replace a written list: afterwards don't repeat their names, prices, pictures or links; say in a sentence or two how they compare and what doesn't match the user's needs.")]
+    [Description("Shows products to the user as numbered cards in the chat - picture, name, category, price and a link to the product page - in the order given. Pass only products the GetProductRecommendations tool returned. The cards replace a written list: afterwards don't repeat their names, prices, pictures or links; say in a sentence or two how they compare and what doesn't match the user's needs.")]
     private async Task<string> ShowProducts(
         [Required, Description("A short heading for the cards in the user's language, such as what the user is looking for")] string title,
         [Required, Description("The products to show, best match first, at most 6")] ProductToShow[] products,
@@ -318,7 +324,7 @@ public partial class AppChatbot
 
         // Only what the card renders: it is stored with the conversation on the device.
         var found = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Products
-            .Where(product => ids.Contains(product.ShortId))
+            .Where(product => product.IsPublished && ids.Contains(product.ShortId))
             .Select(product => new ProductDto
             {
                 Id = product.Id,
@@ -328,9 +334,7 @@ public partial class AppChatbot
                 CurrencyIso = product.CurrencyIso,
                 CurrencySymbol = product.CurrencySymbol,
                 CategoryName = product.Category!.Name,
-                HasPrimaryImage = product.HasPrimaryImage,
-                PrimaryImageAltText = product.PrimaryImageAltText,
-                Version = product.Version
+                Images = product.Images.OrderBy(image => image.Order).Take(1).Select(image => new ProductImageDto { Id = image.Id, AltText = image.AltText }).ToList()
             })
             .ToDictionaryAsync(product => product.ShortId, cancellationToken);
 

@@ -1,6 +1,4 @@
 //+:cnd:noEmit
-using Boilerplate.Shared.Features.Attachments;
-
 namespace Boilerplate.Shared.Features.Products;
 
 [DtoResourceType(typeof(AppStrings))]
@@ -21,6 +19,7 @@ public partial class ProductDto
 
     /// <summary>The product in a sentence, which the store shows under its name.</summary>
     [MaxLength(160, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductSummary))]
     public string? Summary { get; set; }
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
@@ -30,6 +29,7 @@ public partial class ProductDto
 
     /// <summary>What it cost before, which the store shows struck through beside a lower <see cref="Price"/>.</summary>
     [Range(0, double.MaxValue, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductPreviousPrice))]
     public decimal? PreviousPrice { get; set; }
 
     /// <summary>
@@ -66,16 +66,20 @@ public partial class ProductDto
     public string? CategoryName { get; set; }
 
     [Range(0, int.MaxValue, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductStockQuantity))]
     public int StockQuantity { get; set; }
 
     /// <summary>How many days delivery takes; null leaves it out of the product's page, as the two under it do.</summary>
     [Range(0, 365, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductDeliveryDays))]
     public int? DeliveryDays { get; set; }
 
     [Range(0, 365, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductReturnDays))]
     public int? ReturnDays { get; set; }
 
     [Range(0, 1200, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductWarranty))]
     public int? WarrantyMonths { get; set; }
 
     /// <summary>A product that isn't published is only in the admin panel.</summary>
@@ -97,7 +101,7 @@ public partial class ProductDto
     /// <summary>The approved ones.</summary>
     public int ReviewsCount { get; set; }
 
-    /// <summary>The reviews waiting for an admin, which only the admin panel gets.</summary>
+    /// <summary>The reviews waiting for an admin, which only the admin panel gets, for a product read on its own.</summary>
     public int PendingReviewsCount { get; set; }
 
     /// <summary>In the order the store shows them; the first one is the main picture.</summary>
@@ -105,20 +109,8 @@ public partial class ProductDto
 
     public long Version { get; set; }
 
-    public bool HasPrimaryImage { get; set; } = false;
-
-    [Display(Name = nameof(AppStrings.AltText))]
-    public string? PrimaryImageAltText { get; set; }
-
-    public string? GetPrimaryMediumImageUrl(Uri absoluteServerAddress)
-    {
-        if (Images is [var mainImage, ..])
-            return mainImage.GetMediumUrl(absoluteServerAddress);
-
-        return HasPrimaryImage is false
-            ? null
-            : new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{AttachmentKind.ProductPrimaryImageMedium}?v={Version}").ToString();
-    }
+    /// <summary>The main picture, or null when the product has none.</summary>
+    public string? GetPrimaryMediumImageUrl(Uri absoluteServerAddress) => Images is [var mainImage, ..] ? mainImage.GetMediumUrl(absoluteServerAddress) : null;
 
     [JsonIgnore]
     public string FormattedPrice => FormatPrice(Price);

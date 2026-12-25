@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>الإيرادات</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>السيارات المباعة</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>تجارب القيادة</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>من تجربة القيادة إلى البيع</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} نقطة</value>
   </data>
@@ -193,12 +184,6 @@
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>الأرقام الأخرى بيانات نموذجية.</value>
   </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>الطرازات الأكثر مبيعًا</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>حسب السيارات المباعة في آخر 30 يومًا</value>
-  </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} مباعة</value>
   </data>
@@ -219,5 +204,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>ملغى</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>الزيارات</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>من الزيارة إلى الطلب</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>المنتجات الأكثر مبيعًا</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>حسب الوحدات المباعة في آخر 30 يومًا</value>
   </data>
 </root>

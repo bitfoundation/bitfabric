@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>राजस्व</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>बेची गई कारें</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>टेस्ट ड्राइव</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>टेस्ट ड्राइव से बिक्री</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} अंक</value>
   </data>
@@ -193,12 +184,6 @@
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>बाकी आँकड़े नमूना डेटा हैं।</value>
   </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>शीर्ष मॉडल</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>पिछले 30 दिनों में बिकी कारों के आधार पर</value>
-  </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} बिकीं</value>
   </data>
@@ -219,5 +204,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>रद्द</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>ऑर्डर</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>विज़िट</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>विज़िट से ऑर्डर</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>शीर्ष उत्पाद</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>पिछले 30 दिनों में बिकी इकाइयों के आधार पर</value>
   </data>
 </root>

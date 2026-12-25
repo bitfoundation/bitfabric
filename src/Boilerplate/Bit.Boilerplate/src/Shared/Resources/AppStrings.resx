@@ -538,7 +538,7 @@
     <!--#if (module == "Admin") -->
     <value>Where can I find reports about products?</value>
     <!--#elif (module == "Sales") -->
-    <value>I'm searching for a Benz SUV electric car with a 75K budget!</value>
+    <value>I'm looking for a gift under $50!</value>
     <!--#else -->
     <value>I have some feedback I'd like to share!</value>
     <!--#endif -->
@@ -1391,12 +1391,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>Currency</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>Picture</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>Picture description</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domain verified on</value>
   </data>
@@ -1690,10 +1684,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>Find your next car</value>
+    <value>Good things for every room</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>Every model with a clear price, delivered to your door, and help whenever you need it.</value>
+    <value>Well-made pieces for your kitchen, desk and home, picked one by one.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Shop now</value>

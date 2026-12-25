@@ -157,12 +157,6 @@
   <data name="SimilarProducts" xml:space="preserve">
     <value>Vergelijkbare producten</value>
   </data>
-  <data name="Buy" xml:space="preserve">
-    <value>Koop</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>Aankoop succesvol!</value>
-  </data>
   <data name="NoProductsToShow" xml:space="preserve">
     <value>Er zijn momenteel geen producten om te tonen.</value>
   </data>
@@ -171,9 +165,6 @@
   </data>
   <data name="AuditHistory" xml:space="preserve">
     <value>Geschiedenis</value>
-  </data>
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>Aantal</value>
   </data>
   <data name="ProductInStock" xml:space="preserve">
     <value>Op voorraad</value>
@@ -190,125 +181,17 @@
   <data name="ProductRatingAndReviews" xml:space="preserve">
     <value>{0} ({1} beoordelingen)</value>
   </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>Op basis van {0} beoordelingen</value>
-  </data>
   <data name="ProductStarCount" xml:space="preserve">
     <value>{0}-sterrenbeoordelingen</value>
   </data>
   <data name="ProductRatingAriaLabel" xml:space="preserve">
     <value>Beoordeeld met {0} van {1}</value>
   </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>Geverifieerde eigenaar</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="ProductItemNumber" xml:space="preserve">
     <value>Artikelnummer</value>
   </data>
   <data name="MoreFromCategory" xml:space="preserve">
     <value>Meer van {0}</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>Geleverd binnen 5 tot 10 werkdagen</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>Na je aankoop mailen we je bestelling en bellen we je binnen een dag om de levering af te spreken.</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>Staat</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>Nieuw</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>Kleur carrosserie</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>Obsidiaanzwart</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>Interieur</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>Zwart leder</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>Transmissie</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>Automaat</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>Garantie</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 jaar</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>Pechhulp</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>Dag en nacht, 4 jaar lang</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>Gratis thuisbezorgd</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>Binnen 5 tot 10 werkdagen aan je deur, met uitleg over elke functie.</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>7 dagen retour</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>Toch niet wat je zocht? Stuur het binnen 7 dagen terug en krijg alles terug.</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>Veilig betalen</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>Betaal met je kaart of via een overboeking. Je geld is beschermd tot de levering.</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>Sarah M.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>2 weken geleden</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>Beter dan de proefrit</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>Precies op tijd geleverd en de specialist liep elke functie met me door. Stil, soepel en heerlijk op lange ritten.</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>Daniel K.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>1 maand geleden</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>De makkelijkste auto die ik ooit kocht</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>Op een maandag besteld en de week erna stond hij op mijn oprit. Al het papierwerk ging online.</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>Priya R.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>3 maanden geleden</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>Geweldige auto, levering liep iets uit</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>Alles wat ik hoopte. De levering duurde negen dagen in plaats van zeven, maar ik werd de hele tijd op de hoogte gehouden.</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>Nieuw binnen</value>
   </data>
   <data name="StoreAllProducts" xml:space="preserve">
     <value>Alle producten</value>
@@ -336,5 +219,278 @@
   </data>
   <data name="StoreProductsLoaded" xml:space="preserve">
     <value>{0} producten meer, {1} tot nu toe.</value>
+  </data>
+  <data name="ProductPriceBefore" xml:space="preserve">
+    <value>Vorige prijs: {0}</value>
+  </data>
+  <data name="ProductRatedBy" xml:space="preserve">
+    <value>Beoordeeld met {0} van 5 door {1}</value>
+  </data>
+  <data name="ProductOutOfStock" xml:space="preserve">
+    <value>Niet op voorraad</value>
+  </data>
+  <data name="ProductNew" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="StoreFeaturedProducts" xml:space="preserve">
+    <value>Uitgelichte producten</value>
+  </data>
+  <data name="StoreProductsOrder" xml:space="preserve">
+    <value>Volgorde</value>
+  </data>
+  <data name="StoreNewestFirst" xml:space="preserve">
+    <value>Nieuwste eerst</value>
+  </data>
+  <data name="StoreLowestPriceFirst" xml:space="preserve">
+    <value>Laagste prijs eerst</value>
+  </data>
+  <data name="StoreHighestPriceFirst" xml:space="preserve">
+    <value>Hoogste prijs eerst</value>
+  </data>
+  <data name="StoreBestRatedFirst" xml:space="preserve">
+    <value>Best beoordeeld eerst</value>
+  </data>
+  <data name="ProductPictures" xml:space="preserve">
+    <value>Foto's</value>
+  </data>
+  <data name="ProductPictureNumber" xml:space="preserve">
+    <value>Foto {0}</value>
+  </data>
+  <data name="ProductPictureSeeLarger" xml:space="preserve">
+    <value>Groter bekijken: {0}</value>
+  </data>
+  <data name="ProductHighlights" xml:space="preserve">
+    <value>Pluspunten</value>
+  </data>
+  <data name="ProductAskAiAssistant" xml:space="preserve">
+    <value>Vraag onze AI-assistent ernaar</value>
+  </data>
+  <data name="ProductAskAiQuestion" xml:space="preserve">
+    <value>Vertel me meer over {0}.</value>
+  </data>
+  <data name="ProductOnlyOneLeft" xml:space="preserve">
+    <value>Nog maar één over</value>
+  </data>
+  <data name="ProductOnlyFewLeft" xml:space="preserve">
+    <value>Nog maar {0} over</value>
+  </data>
+  <data name="ProductDeliveredSameDay" xml:space="preserve">
+    <value>Dezelfde dag bezorgd</value>
+  </data>
+  <data name="ProductDeliveredNextDay" xml:space="preserve">
+    <value>De volgende dag bezorgd</value>
+  </data>
+  <data name="ProductDeliveredInDays" xml:space="preserve">
+    <value>Bezorgd in {0} dagen</value>
+  </data>
+  <data name="ProductReturnsWithinDays" xml:space="preserve">
+    <value>Binnen {0} dagen retour te sturen</value>
+  </data>
+  <data name="ProductWarrantyYears" xml:space="preserve">
+    <value>{0} jaar garantie</value>
+  </data>
+  <data name="ProductWarrantyMonths" xml:space="preserve">
+    <value>{0} maanden garantie</value>
+  </data>
+  <data name="ProductOneRating" xml:space="preserve">
+    <value>1 beoordeling</value>
+  </data>
+  <data name="ProductRatingsCount" xml:space="preserve">
+    <value>{0} beoordelingen</value>
+  </data>
+  <data name="ProductRateIt" xml:space="preserve">
+    <value>Hebt u het al? Beoordeel het</value>
+  </data>
+  <data name="ProductThanksForRating" xml:space="preserve">
+    <value>Bedankt voor uw beoordeling</value>
+  </data>
+  <data name="ProductReviewAwaitsApproval" xml:space="preserve">
+    <value>Uw beoordeling staat hier zodra de winkel die goedkeurt.</value>
+  </data>
+  <data name="ProductWriteReview" xml:space="preserve">
+    <value>Schrijf een beoordeling</value>
+  </data>
+  <data name="ProductYourReview" xml:space="preserve">
+    <value>Uw beoordeling</value>
+  </data>
+  <data name="ProductYourRating" xml:space="preserve">
+    <value>Uw sterren</value>
+  </data>
+  <data name="ProductChooseStars" xml:space="preserve">
+    <value>Kies hoeveel sterren u geeft.</value>
+  </data>
+  <data name="ProductReviewQuestion" xml:space="preserve">
+    <value>Wat vindt u ervan?</value>
+  </data>
+  <data name="ProductReviewPlaceholder" xml:space="preserve">
+    <value>Wat u goed vindt, wat niet en hoe u het gebruikt</value>
+  </data>
+  <data name="ProductNoReviewsYet" xml:space="preserve">
+    <value>Nog geen beoordelingen</value>
+  </data>
+  <data name="ProductBeFirstToReview" xml:space="preserve">
+    <value>Zeg als eerste wat u ervan vindt.</value>
+  </data>
+  <data name="ProductShowMoreReviews" xml:space="preserve">
+    <value>Meer beoordelingen tonen</value>
+  </data>
+  <data name="ProductReviewShopper" xml:space="preserve">
+    <value>Een klant</value>
+  </data>
+  <data name="ProductReview" xml:space="preserve">
+    <value>Beoordeling</value>
+  </data>
+  <data name="ProductReviewCouldNotBeFound" xml:space="preserve">
+    <value>Deze beoordeling is er niet meer. Misschien heeft de klant een nieuwe gestuurd.</value>
+  </data>
+  <data name="ProductOneReviewWaits" xml:space="preserve">
+    <value>Er wacht een beoordeling op uw antwoord.</value>
+  </data>
+  <data name="ProductReviewsWait" xml:space="preserve">
+    <value>Er wachten {0} beoordelingen op uw antwoord.</value>
+  </data>
+  <data name="ProductSeeWaitingReviews" xml:space="preserve">
+    <value>Bekijken</value>
+  </data>
+  <data name="ProductBasics" xml:space="preserve">
+    <value>Basisgegevens</value>
+  </data>
+  <data name="ProductSummary" xml:space="preserve">
+    <value>Samenvatting</value>
+  </data>
+  <data name="ProductSummaryHint" xml:space="preserve">
+    <value>Het product in één zin, onder de naam getoond</value>
+  </data>
+  <data name="ProductPriceAndStock" xml:space="preserve">
+    <value>Prijs en voorraad</value>
+  </data>
+  <data name="ProductPreviousPrice" xml:space="preserve">
+    <value>Vorige prijs</value>
+  </data>
+  <data name="ProductStockQuantity" xml:space="preserve">
+    <value>Aantal op voorraad</value>
+  </data>
+  <data name="ProductOutOfStockHint" xml:space="preserve">
+    <value>De winkel toont het als niet op voorraad.</value>
+  </data>
+  <data name="ProductDeliveryHint" xml:space="preserve">
+    <value>Wat u leeg laat, toont de winkel niet.</value>
+  </data>
+  <data name="ProductDaysUnit" xml:space="preserve">
+    <value>dagen</value>
+  </data>
+  <data name="ProductMonthsUnit" xml:space="preserve">
+    <value>maanden</value>
+  </data>
+  <data name="ProductDeliveryDays" xml:space="preserve">
+    <value>Bezorgd in</value>
+  </data>
+  <data name="ProductReturnDays" xml:space="preserve">
+    <value>Retour binnen</value>
+  </data>
+  <data name="ProductWarranty" xml:space="preserve">
+    <value>Garantie</value>
+  </data>
+  <data name="ProductInTheStore" xml:space="preserve">
+    <value>In de winkel</value>
+  </data>
+  <data name="ProductPublished" xml:space="preserve">
+    <value>In de winkel tonen</value>
+  </data>
+  <data name="ProductPublishedHint" xml:space="preserve">
+    <value>Zet dit uit zolang u er nog aan werkt.</value>
+  </data>
+  <data name="ProductFeatured" xml:space="preserve">
+    <value>Uitlichten op de startpagina</value>
+  </data>
+  <data name="ProductFeaturedHint" xml:space="preserve">
+    <value>De startpagina van de winkel begint met de uitgelichte producten.</value>
+  </data>
+  <data name="ProductDiscountHint" xml:space="preserve">
+    <value>De winkel toont het met {0}% korting.</value>
+  </data>
+  <data name="ProductPreviousPriceHint" xml:space="preserve">
+    <value>De winkel toont die alleen als die hoger is dan de prijs.</value>
+  </data>
+  <data name="ProductHighlightsHint" xml:space="preserve">
+    <value>Waarom het de moeite waard is, in een paar woorden per punt.</value>
+  </data>
+  <data name="ProductNoneYet" xml:space="preserve">
+    <value>Nog geen.</value>
+  </data>
+  <data name="ProductHighlight" xml:space="preserve">
+    <value>Pluspunt</value>
+  </data>
+  <data name="ProductHighlightPlaceholder" xml:space="preserve">
+    <value>Zoals: Vaatwasserbestendig</value>
+  </data>
+  <data name="ProductPicturesHint" xml:space="preserve">
+    <value>De eerste is de hoofdfoto. Sleep ze om de volgorde te wijzigen.</value>
+  </data>
+  <data name="ProductAddPictures" xml:space="preserve">
+    <value>Voeg de foto's van het product toe</value>
+  </data>
+  <data name="ProductAddPicturesHint" xml:space="preserve">
+    <value>Sleep ze hierheen, of kies er een of meer.</value>
+  </data>
+  <data name="ProductMainPicture" xml:space="preserve">
+    <value>Hoofdfoto</value>
+  </data>
+  <data name="ProductPictureUploading" xml:space="preserve">
+    <value>Wordt geüpload</value>
+  </data>
+  <data name="ProductPictureAltText" xml:space="preserve">
+    <value>Wat er op de foto staat, voor wie die niet kan zien</value>
+  </data>
+  <data name="ProductMakeMainPicture" xml:space="preserve">
+    <value>Als hoofdfoto gebruiken</value>
+  </data>
+  <data name="ProductReviewsHint" xml:space="preserve">
+    <value>De winkel toont een beoordeling zodra u die goedkeurt.</value>
+  </data>
+  <data name="ProductReviewWaiting" xml:space="preserve">
+    <value>In afwachting</value>
+  </data>
+  <data name="ProductReviewApproved" xml:space="preserve">
+    <value>Goedgekeurd</value>
+  </data>
+  <data name="ProductReviewRejected" xml:space="preserve">
+    <value>Geweigerd</value>
+  </data>
+  <data name="ProductApproveReview" xml:space="preserve">
+    <value>Goedkeuren</value>
+  </data>
+  <data name="ProductShowMore" xml:space="preserve">
+    <value>Meer tonen</value>
+  </data>
+  <data name="ProductNoWaitingReviews" xml:space="preserve">
+    <value>Er wacht geen beoordeling op u.</value>
+  </data>
+  <data name="ProductNoApprovedReviews" xml:space="preserve">
+    <value>Nog geen goedgekeurde beoordelingen.</value>
+  </data>
+  <data name="ProductNoRejectedReviews" xml:space="preserve">
+    <value>U hebt er geen geweigerd.</value>
+  </data>
+  <data name="ProductReviewApprovedMessage" xml:space="preserve">
+    <value>Goedgekeurd. De winkel toont die nu.</value>
+  </data>
+  <data name="ProductReviewRejectedMessage" xml:space="preserve">
+    <value>Geweigerd. De winkel toont die niet.</value>
+  </data>
+  <data name="ProductSpecificationsHint" xml:space="preserve">
+    <value>De feiten, zoals materiaal, maat en gewicht.</value>
+  </data>
+  <data name="ProductSpecification" xml:space="preserve">
+    <value>Specificatie</value>
+  </data>
+  <data name="ProductSpecificationPlaceholder" xml:space="preserve">
+    <value>Materiaal</value>
+  </data>
+  <data name="ProductSpecificationValue" xml:space="preserve">
+    <value>Waarde</value>
+  </data>
+  <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
+    <value>Aardewerk</value>
   </data>
 </root>

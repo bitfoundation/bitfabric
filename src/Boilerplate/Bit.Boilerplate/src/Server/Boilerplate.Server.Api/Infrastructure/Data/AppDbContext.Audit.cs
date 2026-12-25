@@ -6,6 +6,7 @@ using Boilerplate.Server.Api.Features.Audit;
 using Boilerplate.Shared.Features.Audit;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using System.Collections;
 using System.Reflection;
 
 namespace Boilerplate.Server.Api.Infrastructure.Data;
@@ -187,7 +188,7 @@ public partial class AppDbContext
             if (entry.State is EntityState.Modified && (property.IsModified is false || Equals(before, after)))
                 continue;
 
-            if (before is null && after is null)
+            if (before is null or ICollection { Count: 0 } && after is null or ICollection { Count: 0 })
                 continue;
 
             var field = metadata.Name;
@@ -207,6 +208,8 @@ public partial class AppDbContext
 
             changes.Add(new(field, Format(before, metadata.GetMaxLength()), Format(after, metadata.GetMaxLength())));
         }
+
+        changes.AddRange(auditable.AuditMoreChanges);
 
         if (entry.State is EntityState.Modified && changes.Count == 0)
             return null;
@@ -334,7 +337,8 @@ public partial class AppDbContext
     {
         type = Nullable.GetUnderlyingType(type) ?? type;
         return type.IsPrimitive || type.IsEnum || type == typeof(string) || type == typeof(decimal) || type == typeof(Guid)
-            || type == typeof(DateTimeOffset) || type == typeof(DateTime) || type == typeof(DateOnly) || type == typeof(TimeOnly) || type == typeof(TimeSpan);
+            || type == typeof(DateTimeOffset) || type == typeof(DateTime) || type == typeof(DateOnly) || type == typeof(TimeOnly) || type == typeof(TimeSpan)
+            || (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(List<>));
     }
 
     /// <summary>A text is kept whole up to its column's length, so a long one reads in full before and after; one with no limit up to 4,096 characters.</summary>
@@ -347,6 +351,7 @@ public partial class AppDbContext
         DateTimeOffset { TimeOfDay.Ticks: 0 } date => date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
         DateTimeOffset moment => moment.UtcDateTime.ToString("yyyy-MM-dd HH:mm 'UTC'", CultureInfo.InvariantCulture),
         IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
+        ICollection items => items.Count is 0 ? null : Format(string.Join('\n', items.Cast<object?>()), maxLength),
         _ => value.ToString()
     };
 

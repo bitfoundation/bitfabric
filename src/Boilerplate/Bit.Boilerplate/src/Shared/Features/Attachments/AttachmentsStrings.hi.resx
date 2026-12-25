@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>अपलोड की गई फ़ाइल एक समर्थित छवि नहीं है।</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>प्रदान की गई छवि में कार नहीं है।</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>तस्वीर किसी ऐसी चीज़ की साफ़ फ़ोटो होनी चाहिए जो दुकान बेचती है, स्क्रीनशॉट या किसी व्यक्ति की नहीं।</value>
   </data>
 </root>

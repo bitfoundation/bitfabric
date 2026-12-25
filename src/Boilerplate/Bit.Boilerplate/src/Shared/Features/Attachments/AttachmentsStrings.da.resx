@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>Den uploadede fil er ikke et understøttet billede.</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>Det angivne billede indeholder ikke en bil.</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>Billedet skal være et tydeligt foto af noget, en butik sælger, ikke et skærmbillede eller en person.</value>
   </data>
 </root>

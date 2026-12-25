@@ -386,7 +386,7 @@ public partial class AppChatbot
 
     /// <summary>
     /// Reads the pictures the model is shown, once <see cref="TrimChatHistory"/> has picked them, rather than every one the
-    /// conversation holds. A picture AiChatImagesRetentionJobRunner has deleted since is left out, rather than failing the
+    /// conversation holds. A picture AttachmentsRetentionJobRunner has deleted since is left out, rather than failing the
     /// question or every one after it: the conversation comes back from the device for as long as the user keeps it.
     /// </summary>
     private async Task ReadAttachedImages(List<ChatMessage> messages, CancellationToken cancellationToken)

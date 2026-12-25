@@ -61,6 +61,9 @@ public partial class AppDbContext
     //#if (module == "Admin" || module == "Sales")
     public DbSet<Category> Categories { get; set; } = default!;
     public DbSet<Product> Products { get; set; } = default!;
+    public DbSet<ProductImage> ProductImages { get; set; } = default!;
+    public DbSet<ProductRating> ProductRatings { get; set; } = default!;
+    public DbSet<ProductReview> ProductReviews { get; set; } = default!;
     //#endif
     //#if (notification == true)
     public DbSet<PushNotificationSubscription> PushNotificationSubscriptions { get; set; } = default!;
@@ -120,9 +123,11 @@ public partial class AppDbContext
         /*
         //#endif
         //#if (database == "PostgreSQL" || database == "SqlServer")
+        //#if (module == "Admin" || module == "Sales")
         modelBuilder.HasSequence<int>("ProductShortId")
-            .StartsAt(10_051) // There are 50 products added by ProductConfiguration.cs
+            .StartsAt(SampleCatalog.NextShortId)
             .IncrementsBy(1);
+        //#endif
         //#endif
         //#if (IsInsideProjectTemplate == true)
         */

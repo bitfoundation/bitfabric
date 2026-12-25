@@ -157,12 +157,6 @@
   <data name="SimilarProducts" xml:space="preserve">
     <value>Liknande produkter</value>
   </data>
-  <data name="Buy" xml:space="preserve">
-    <value>Köp</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>Köpet lyckades!</value>
-  </data>
   <data name="NoProductsToShow" xml:space="preserve">
     <value>Inga produkter att visa just nu.</value>
   </data>
@@ -171,9 +165,6 @@
   </data>
   <data name="AuditHistory" xml:space="preserve">
     <value>Historik</value>
-  </data>
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>Antal</value>
   </data>
   <data name="ProductInStock" xml:space="preserve">
     <value>I lager</value>
@@ -190,125 +181,17 @@
   <data name="ProductRatingAndReviews" xml:space="preserve">
     <value>{0} ({1} omdömen)</value>
   </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>Baserat på {0} omdömen</value>
-  </data>
   <data name="ProductStarCount" xml:space="preserve">
     <value>{0}-stjärniga recensioner</value>
   </data>
   <data name="ProductRatingAriaLabel" xml:space="preserve">
     <value>Betyg {0} av {1}</value>
   </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>Verifierad ägare</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="ProductItemNumber" xml:space="preserve">
     <value>Artikelnummer</value>
   </data>
   <data name="MoreFromCategory" xml:space="preserve">
     <value>Mer från {0}</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>Levereras inom 5 till 10 arbetsdagar</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>När du har köpt mejlar vi din order och ringer dig inom en dag för att boka leveransen.</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>Skick</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>Ny</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>Exteriörfärg</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>Obsidiansvart</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>Interiör</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>Svart läder</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>Växellåda</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>Automat</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>Garanti</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 år</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>Vägassistans</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>Dygnet runt i 4 år</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>Fri hemleverans</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>Hem till dig inom 5 till 10 arbetsdagar, med en genomgång av varje funktion.</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>7 dagars returrätt</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>Ångrat dig? Lämna tillbaka den inom 7 dagar och få pengarna tillbaka.</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>Säker betalning</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>Betala med kort eller banköverföring. Dina pengar är skyddade fram till leveransen.</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>Sara M.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>för 2 veckor sedan</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>Bättre än provkörningen</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>Levererades precis i tid och specialisten gick igenom varje funktion. Tyst, mjuk och en fröjd på långresor.</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>Daniel K.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>för 1 månad sedan</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>Den enklaste bil jag någonsin köpt</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>Jag beställde en måndag och veckan efter stod den på uppfarten. Allt pappersarbete skedde online.</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>Priya R.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>för 3 månader sedan</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>Fantastisk bil, leveransen blev lite sen</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>Allt jag hoppats på. Leveransen tog nio dagar i stället för sju, men de höll mig uppdaterad hela vägen.</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>Nyheter</value>
   </data>
   <data name="StoreAllProducts" xml:space="preserve">
     <value>Alla produkter</value>
@@ -336,5 +219,278 @@
   </data>
   <data name="StoreProductsLoaded" xml:space="preserve">
     <value>{0} produkter till, {1} hittills.</value>
+  </data>
+  <data name="ProductPriceBefore" xml:space="preserve">
+    <value>Tidigare pris: {0}</value>
+  </data>
+  <data name="ProductRatedBy" xml:space="preserve">
+    <value>Betyg {0} av 5 från {1}</value>
+  </data>
+  <data name="ProductOutOfStock" xml:space="preserve">
+    <value>Slut i lager</value>
+  </data>
+  <data name="ProductNew" xml:space="preserve">
+    <value>Nyhet</value>
+  </data>
+  <data name="StoreFeaturedProducts" xml:space="preserve">
+    <value>Utvalda produkter</value>
+  </data>
+  <data name="StoreProductsOrder" xml:space="preserve">
+    <value>Ordning</value>
+  </data>
+  <data name="StoreNewestFirst" xml:space="preserve">
+    <value>Nyast först</value>
+  </data>
+  <data name="StoreLowestPriceFirst" xml:space="preserve">
+    <value>Lägst pris först</value>
+  </data>
+  <data name="StoreHighestPriceFirst" xml:space="preserve">
+    <value>Högst pris först</value>
+  </data>
+  <data name="StoreBestRatedFirst" xml:space="preserve">
+    <value>Bäst betyg först</value>
+  </data>
+  <data name="ProductPictures" xml:space="preserve">
+    <value>Bilder</value>
+  </data>
+  <data name="ProductPictureNumber" xml:space="preserve">
+    <value>Bild {0}</value>
+  </data>
+  <data name="ProductPictureSeeLarger" xml:space="preserve">
+    <value>Se den större: {0}</value>
+  </data>
+  <data name="ProductHighlights" xml:space="preserve">
+    <value>Höjdpunkter</value>
+  </data>
+  <data name="ProductAskAiAssistant" xml:space="preserve">
+    <value>Fråga vår AI-assistent om den</value>
+  </data>
+  <data name="ProductAskAiQuestion" xml:space="preserve">
+    <value>Berätta mer om {0}.</value>
+  </data>
+  <data name="ProductOnlyOneLeft" xml:space="preserve">
+    <value>Bara en kvar</value>
+  </data>
+  <data name="ProductOnlyFewLeft" xml:space="preserve">
+    <value>Bara {0} kvar</value>
+  </data>
+  <data name="ProductDeliveredSameDay" xml:space="preserve">
+    <value>Levereras samma dag</value>
+  </data>
+  <data name="ProductDeliveredNextDay" xml:space="preserve">
+    <value>Levereras nästa dag</value>
+  </data>
+  <data name="ProductDeliveredInDays" xml:space="preserve">
+    <value>Levereras inom {0} dagar</value>
+  </data>
+  <data name="ProductReturnsWithinDays" xml:space="preserve">
+    <value>Skicka tillbaka den inom {0} dagar</value>
+  </data>
+  <data name="ProductWarrantyYears" xml:space="preserve">
+    <value>{0} års garanti</value>
+  </data>
+  <data name="ProductWarrantyMonths" xml:space="preserve">
+    <value>{0} månaders garanti</value>
+  </data>
+  <data name="ProductOneRating" xml:space="preserve">
+    <value>1 betyg</value>
+  </data>
+  <data name="ProductRatingsCount" xml:space="preserve">
+    <value>{0} betyg</value>
+  </data>
+  <data name="ProductRateIt" xml:space="preserve">
+    <value>Har du den redan? Sätt betyg</value>
+  </data>
+  <data name="ProductThanksForRating" xml:space="preserve">
+    <value>Tack för ditt betyg</value>
+  </data>
+  <data name="ProductReviewAwaitsApproval" xml:space="preserve">
+    <value>Ditt omdöme visas här när butiken har godkänt det.</value>
+  </data>
+  <data name="ProductWriteReview" xml:space="preserve">
+    <value>Skriv ett omdöme</value>
+  </data>
+  <data name="ProductYourReview" xml:space="preserve">
+    <value>Ditt omdöme</value>
+  </data>
+  <data name="ProductYourRating" xml:space="preserve">
+    <value>Ditt betyg</value>
+  </data>
+  <data name="ProductChooseStars" xml:space="preserve">
+    <value>Välj hur många stjärnor du ger den.</value>
+  </data>
+  <data name="ProductReviewQuestion" xml:space="preserve">
+    <value>Vad tycker du om den?</value>
+  </data>
+  <data name="ProductReviewPlaceholder" xml:space="preserve">
+    <value>Vad du gillar, vad du inte gillar och hur du använder den</value>
+  </data>
+  <data name="ProductNoReviewsYet" xml:space="preserve">
+    <value>Inga omdömen än</value>
+  </data>
+  <data name="ProductBeFirstToReview" xml:space="preserve">
+    <value>Bli först med att säga vad du tycker.</value>
+  </data>
+  <data name="ProductShowMoreReviews" xml:space="preserve">
+    <value>Visa fler omdömen</value>
+  </data>
+  <data name="ProductReviewShopper" xml:space="preserve">
+    <value>En kund</value>
+  </data>
+  <data name="ProductReview" xml:space="preserve">
+    <value>Omdöme</value>
+  </data>
+  <data name="ProductReviewCouldNotBeFound" xml:space="preserve">
+    <value>Omdömet finns inte längre. Kunden kan ha skickat ett nytt.</value>
+  </data>
+  <data name="ProductOneReviewWaits" xml:space="preserve">
+    <value>Ett omdöme väntar på ditt svar.</value>
+  </data>
+  <data name="ProductReviewsWait" xml:space="preserve">
+    <value>{0} omdömen väntar på ditt svar.</value>
+  </data>
+  <data name="ProductSeeWaitingReviews" xml:space="preserve">
+    <value>Visa dem</value>
+  </data>
+  <data name="ProductBasics" xml:space="preserve">
+    <value>Grunduppgifter</value>
+  </data>
+  <data name="ProductSummary" xml:space="preserve">
+    <value>Sammanfattning</value>
+  </data>
+  <data name="ProductSummaryHint" xml:space="preserve">
+    <value>Produkten i en mening, visas under namnet</value>
+  </data>
+  <data name="ProductPriceAndStock" xml:space="preserve">
+    <value>Pris och lager</value>
+  </data>
+  <data name="ProductPreviousPrice" xml:space="preserve">
+    <value>Tidigare pris</value>
+  </data>
+  <data name="ProductStockQuantity" xml:space="preserve">
+    <value>Antal i lager</value>
+  </data>
+  <data name="ProductOutOfStockHint" xml:space="preserve">
+    <value>Butiken visar den som slut i lager.</value>
+  </data>
+  <data name="ProductDeliveryHint" xml:space="preserve">
+    <value>Butiken utelämnar det du lämnar tomt.</value>
+  </data>
+  <data name="ProductDaysUnit" xml:space="preserve">
+    <value>dagar</value>
+  </data>
+  <data name="ProductMonthsUnit" xml:space="preserve">
+    <value>månader</value>
+  </data>
+  <data name="ProductDeliveryDays" xml:space="preserve">
+    <value>Levereras inom</value>
+  </data>
+  <data name="ProductReturnDays" xml:space="preserve">
+    <value>Returneras inom</value>
+  </data>
+  <data name="ProductWarranty" xml:space="preserve">
+    <value>Garanti</value>
+  </data>
+  <data name="ProductInTheStore" xml:space="preserve">
+    <value>I butiken</value>
+  </data>
+  <data name="ProductPublished" xml:space="preserve">
+    <value>Visa den i butiken</value>
+  </data>
+  <data name="ProductPublishedHint" xml:space="preserve">
+    <value>Stäng av det medan du fortfarande arbetar med den.</value>
+  </data>
+  <data name="ProductFeatured" xml:space="preserve">
+    <value>Lyft fram den på startsidan</value>
+  </data>
+  <data name="ProductFeaturedHint" xml:space="preserve">
+    <value>Butikens startsida börjar med de utvalda produkterna.</value>
+  </data>
+  <data name="ProductDiscountHint" xml:space="preserve">
+    <value>Butiken visar den med {0} % rabatt.</value>
+  </data>
+  <data name="ProductPreviousPriceHint" xml:space="preserve">
+    <value>Butiken visar det bara när det är högre än priset.</value>
+  </data>
+  <data name="ProductHighlightsHint" xml:space="preserve">
+    <value>Varför den är värd att köpa, med några ord för varje.</value>
+  </data>
+  <data name="ProductNoneYet" xml:space="preserve">
+    <value>Inga än.</value>
+  </data>
+  <data name="ProductHighlight" xml:space="preserve">
+    <value>Höjdpunkt</value>
+  </data>
+  <data name="ProductHighlightPlaceholder" xml:space="preserve">
+    <value>Till exempel: Tål maskindisk</value>
+  </data>
+  <data name="ProductPicturesHint" xml:space="preserve">
+    <value>Den första är huvudbilden. Dra dem för att ändra ordningen.</value>
+  </data>
+  <data name="ProductAddPictures" xml:space="preserve">
+    <value>Lägg till produktens bilder</value>
+  </data>
+  <data name="ProductAddPicturesHint" xml:space="preserve">
+    <value>Dra dem hit, eller välj en eller flera.</value>
+  </data>
+  <data name="ProductMainPicture" xml:space="preserve">
+    <value>Huvudbild</value>
+  </data>
+  <data name="ProductPictureUploading" xml:space="preserve">
+    <value>Laddas upp</value>
+  </data>
+  <data name="ProductPictureAltText" xml:space="preserve">
+    <value>Vad bilden visar, för den som inte kan se den</value>
+  </data>
+  <data name="ProductMakeMainPicture" xml:space="preserve">
+    <value>Gör den till huvudbild</value>
+  </data>
+  <data name="ProductReviewsHint" xml:space="preserve">
+    <value>Butiken visar ett omdöme när du har godkänt det.</value>
+  </data>
+  <data name="ProductReviewWaiting" xml:space="preserve">
+    <value>Väntar</value>
+  </data>
+  <data name="ProductReviewApproved" xml:space="preserve">
+    <value>Godkänt</value>
+  </data>
+  <data name="ProductReviewRejected" xml:space="preserve">
+    <value>Avvisat</value>
+  </data>
+  <data name="ProductApproveReview" xml:space="preserve">
+    <value>Godkänn</value>
+  </data>
+  <data name="ProductShowMore" xml:space="preserve">
+    <value>Visa fler</value>
+  </data>
+  <data name="ProductNoWaitingReviews" xml:space="preserve">
+    <value>Inget omdöme väntar på dig.</value>
+  </data>
+  <data name="ProductNoApprovedReviews" xml:space="preserve">
+    <value>Inga godkända omdömen än.</value>
+  </data>
+  <data name="ProductNoRejectedReviews" xml:space="preserve">
+    <value>Du har inte avvisat något.</value>
+  </data>
+  <data name="ProductReviewApprovedMessage" xml:space="preserve">
+    <value>Godkänt. Butiken visar det nu.</value>
+  </data>
+  <data name="ProductReviewRejectedMessage" xml:space="preserve">
+    <value>Avvisat. Butiken visar det inte.</value>
+  </data>
+  <data name="ProductSpecificationsHint" xml:space="preserve">
+    <value>Fakta, till exempel material, storlek och vikt.</value>
+  </data>
+  <data name="ProductSpecification" xml:space="preserve">
+    <value>Specifikation</value>
+  </data>
+  <data name="ProductSpecificationPlaceholder" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="ProductSpecificationValue" xml:space="preserve">
+    <value>Värde</value>
+  </data>
+  <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
+    <value>Stengods</value>
   </data>
 </root>

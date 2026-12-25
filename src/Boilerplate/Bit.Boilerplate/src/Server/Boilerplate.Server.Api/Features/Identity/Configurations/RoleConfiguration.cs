@@ -55,7 +55,7 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
         //#endif
 
         //#if (multitenant == true)
-        // The default store tenant's admin role.
+        // Each tenant has an admins group and a members group of its own (See TenantController.Create).
         builder.HasData(new Role
         {
             Id = Guid.Parse("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"),
@@ -63,6 +63,24 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
             NormalizedName = AppRoles.TenantAdmin.ToUpperInvariant(),
             TenantId = TenantConfiguration.FallbackTenantId,
             ConcurrencyStamp = "7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"
+        });
+
+        builder.HasData(new Role
+        {
+            Id = Guid.Parse("7ff71671-a1d6-5f97-abb9-d87d7b47d6ea"),
+            Name = AppRoles.TenantAdmin,
+            NormalizedName = AppRoles.TenantAdmin.ToUpperInvariant(),
+            TenantId = TenantConfiguration.SummitTenantId,
+            ConcurrencyStamp = "7ff71671-a1d6-5f97-abb9-d87d7b47d6ea"
+        });
+
+        builder.HasData(new Role
+        {
+            Id = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9"),
+            Name = AppRoles.Members,
+            NormalizedName = AppRoles.Members.ToUpperInvariant(),
+            TenantId = TenantConfiguration.SummitTenantId,
+            ConcurrencyStamp = "9ff71672-a1d5-4f97-abb7-d87d6b47d5e9"
         });
         //#endif
         builder.HasData(new Role

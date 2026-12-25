@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>मेरे पास कुछ प्रतिक्रिया साझा करने के लिए है!</value>
   <!--#elif (module == "Sales") -->
-  <value>मेरे पास कुछ प्रतिक्रिया साझा करने के लिए है!</value>
+  <value>मैं 50 डॉलर से कम का कोई तोहफ़ा ढूँढ रहा हूँ!</value>
   <!--#else -->
   <value>मेरे पास कुछ प्रतिक्रिया साझा करने के लिए है!</value>
   <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>मुद्रा</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>चित्र</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>चित्र का विवरण</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>डोमेन सत्यापन तिथि</value>
   </data>
@@ -1690,10 +1684,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>अपनी अगली कार खोजें</value>
+    <value>हर कमरे के लिए अच्छी चीज़ें</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>हर मॉडल साफ़ कीमत के साथ, आपके दरवाज़े तक डिलीवरी, और जब भी ज़रूरत हो, मदद।</value>
+    <value>आपकी रसोई, डेस्क और घर के लिए अच्छी तरह बनी चीज़ें, एक-एक करके चुनी हुईं।</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>अभी खरीदें</value>

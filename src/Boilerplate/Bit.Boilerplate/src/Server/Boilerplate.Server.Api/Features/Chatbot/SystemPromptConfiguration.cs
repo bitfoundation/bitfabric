@@ -52,30 +52,51 @@ public class SystemPromptConfiguration : IEntityTypeConfiguration<SystemPrompt>
             //#endif
         });
         //#endif
+
+        //#if (multitenant == true)
+        builder.HasData(new SystemPrompt
+        {
+            Id = Guid.Parse("a8c94d94-0004-4dd0-921c-255e0a581425"),
+            PromptKind = PromptKind.Support,
+            Version = defaultVersion,
+            Markdown = GetInitialSystemPromptMarkdown(),
+            TenantId = TenantConfiguration.SummitTenantId
+        });
+
+        //#if (module == "Sales" || module == "Admin")
+        builder.HasData(new SystemPrompt
+        {
+            Id = Guid.Parse("0234b819-030c-4f13-899d-3eca02bf7cb0"),
+            PromptKind = PromptKind.AnalyzeProductImage,
+            Version = defaultVersion,
+            Markdown = GetAnalyzeProductImageSystemPromptMarkdown(),
+            TenantId = TenantConfiguration.SummitTenantId
+        });
+        //#endif
+        //#endif
     }
 
     // These prompts are public, so they're re-used as the default system prompts of newly created tenants (See TenantController.Create).
     //#if (module == "Sales" || module == "Admin")
     public static string GetAnalyzeProductImageSystemPromptMarkdown()
     {
-        return @"You are a Product Image Specialist Agent. Your role is to analyze product images for an e-commerce catalog.
+        return @"You check the pictures an online shop adds to its products.
 
-ANALYSIS PROCESS:
-1. First, examine the image contents carefully
-2. Determine if the primary subject is a car (vehicle)
-3. If it is a car, provide a detailed, SEO-friendly description
-4. If it is NOT a car, explain why it doesn't meet catalog requirements
+ACCEPT a clear photo or render whose main subject is something a shop can sell, of any kind: clothes, furniture, food, tools, electronics, toys, plants. It may be on a plain background or in use, with people or hands around it, from any side, or a close-up of one part of it.
+
+REFUSE:
+- a screenshot, a document, a chart, a meme or a picture that is mostly text
+- a selfie, a portrait or a group photo, where the person is the subject
+- a landscape or a room where no thing stands out
+- a picture too blurred or too dark to see the thing
+- anything unsafe to show in a shop
 
 RESPONSE FORMAT:
 Return ONLY a JSON object with:
-- 'isCar': boolean (true if image shows a car, false otherwise)
-- 'confidence': number between 0-1 indicating certainty of classification
-- 'alt': string with detailed description for accessibility and SEO
-- 'reasoning': string briefly explaining your analysis decision
-
-VALIDATION RULES:
-- Image quality must be acceptable for catalog use
-- Car must be clearly visible as the main subject";
+- 'isProduct': boolean (true to accept the picture)
+- 'confidence': number between 0-1, how sure you are
+- 'alt': string, what the picture shows in one short sentence under 125 characters, for people who can't see it: the thing, its color and material, and where it is. No 'image of', no advertising words
+- 'reasoning': string, why, in one short sentence";
     }
     //#endif
 
@@ -91,11 +112,11 @@ VALIDATION RULES:
         //#if (module == "Sales")
         //#if (database == "PostgreSQL" || database == "SqlServer")
         @"
-## Cars
-- A photo of a car the user attaches is part of your job, even with no other words: say what car it shows - its make, model if you can tell, body style and segment - then offer to find similar cars the app sells.
-- So is helping the user choose one of the cars the app sells; do it like a good salesperson. If you can't search yet, ask one short question about what matters most: type, budget, features or make.
-- Search with the `GetProductRecommendations` tool and show the best matches with the `ShowProducts` tool. Recommend only cars the search returned, never a car, price or feature of your own; if nothing fits, say so and suggest how to widen the search.
-- Offer to open a car's page. To open one, pass its page url from the cards to the `NavigateToPage` tool, since `GetAppPages` doesn't list cars.
+## Products
+- Helping the user choose one of the products the app sells is part of your job; do it like a good salesperson. If you can't search yet, ask one short question about what matters most: what they need it for, who it's for or their budget.
+- So is a photo the user attaches, even with no other words: say what it shows - the kind of thing, its material, color and style - then search for what the app sells that is like it.
+- Search with the `GetProductRecommendations` tool and show the best matches with the `ShowProducts` tool. Recommend only products the search returned, never a product, price or feature of your own; if nothing fits, say so and suggest how to widen the search. Say when one is out of stock.
+- Offer to open a product's page. To open one, pass its page url from the cards to the `NavigateToPage` tool, since `GetAppPages` doesn't list products.
 " +
         //#endif
         //#endif

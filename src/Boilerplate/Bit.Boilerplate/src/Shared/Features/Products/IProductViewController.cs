@@ -24,11 +24,12 @@ public interface IProductViewController : IAppController
     [HttpGet("{id}")]
     Task<PagedResponse<ProductReviewDto>> GetReviews(int id, CancellationToken cancellationToken) => default!;
 
-    /// <summary>Anyone rates a product, signed in or not. The answer is the product with the rating counted in.</summary>
-    [HttpPost("{id}/{rating}")]
-    Task<ProductDto> Rate(int id, int rating, CancellationToken cancellationToken) => default!;
-
-    /// <summary>Takes a signed-in shopper. The review shows once an admin approves it.</summary>
+    /// <summary>Anyone rates a product once, signed in or not, and rating it again changes it. The answer is the product with the rating counted in.</summary>
     [HttpPost("{id}")]
-    Task AddReview(int id, ProductReviewDto dto, CancellationToken cancellationToken) => default!;
+    Task<ProductDto> Rate(int id, ProductRatingDto dto, CancellationToken cancellationToken) => default!;
+
+    /// <summary>Takes a signed-in shopper. The review shows once an admin approves it, and takes the place of the one they sent before.</summary>
+    /// <param name="visitorId"><inheritdoc cref="ProductRatingDto.VisitorId"/></param>
+    [HttpPost("{id}/{visitorId}")]
+    Task AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken) => default!;
 }

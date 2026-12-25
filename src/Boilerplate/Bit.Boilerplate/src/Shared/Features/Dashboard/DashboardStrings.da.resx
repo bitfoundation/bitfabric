@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>Omsætning</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>Solgte biler</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>Prøveture</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>Fra prøvetur til salg</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} pct.-point</value>
   </data>
@@ -193,12 +184,6 @@
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>De øvrige tal er eksempeldata.</value>
   </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>Topmodeller</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>Efter solgte biler de seneste 30 dage</value>
-  </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} solgt</value>
   </data>
@@ -219,5 +204,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Annulleret</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>Ordrer</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>Besøg</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>Fra besøg til ordre</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>Topprodukter</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>Efter solgte stk. de seneste 30 dage</value>
   </data>
 </root>

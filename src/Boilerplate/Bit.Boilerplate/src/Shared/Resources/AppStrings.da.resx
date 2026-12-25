@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>Hvor kan jeg finde rapporter om produkter?</value>
   <!--#elif (module == "Sales") -->
-  <value>Jeg leder efter en elektrisk Benz-SUV med et budget på 75K!</value>
+  <value>Jeg leder efter en gave til under 50 $!</value>
   <!--#else -->
   <value>Jeg har noget feedback, som jeg gerne vil dele!</value>
   <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>Valuta</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>Billede</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>Billedbeskrivelse</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domæne bekræftet den</value>
   </data>
@@ -1690,10 +1684,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>Find din næste bil</value>
+    <value>Gode ting til alle rum</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>Alle modeller med en klar pris, leveret til døren, og hjælp, når du har brug for det.</value>
+    <value>Velfremstillede ting til dit køkken, skrivebord og hjem, udvalgt én for én.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Shop nu</value>

@@ -9,4 +9,6 @@ public partial class ProductSpecificationDto
 
     [MaxLength(256, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     public string? Value { get; set; }
+
+    public override string ToString() => $"{Name}: {Value}";
 }

@@ -53,7 +53,7 @@ public partial class ServerApiSettings : ServerSharedSettings
     public string AiChatImagesDir { get; set; } = default!;
 
     /// <summary>
-    /// How long an image attached to an AI chat message is kept before <c>AiChatImagesRetentionJobRunner</c> deletes it
+    /// How long an image attached to an AI chat message is kept before <c>AttachmentsRetentionJobRunner</c> deletes it
     /// and its blob.
     /// </summary>
     [Range(typeof(TimeSpan), "01:00:00", "365.00:00:00")]

@@ -127,7 +127,7 @@ public partial class CategoryController : AppControllerBase, ICategoryController
         var entry = DbContext.Entry(category);
         // Remote validation example: Any errors thrown here will be displayed in the client's edit form component.
         // The `p.Id != category.Id` term matters on a case or accent insensitive collation: IsModified compares
-        // ordinally, so renaming "BMW" to "Bmw" reaches this query, and without it the row matches itself.
+        // ordinally, so renaming "Decor" to "decor" reaches this query, and without it the row matches itself.
         if ((entry.State is EntityState.Added || entry.Property(c => c.Name).IsModified)
             && await DbContext.Categories.AnyAsync(p => p.Id != category.Id && p.Name == category.Name, cancellationToken))
             throw new ResourceValidationException((nameof(CategoryDto.Name), [Localizer[nameof(AppStrings.DuplicateCategoryName), category.Name!]]));

@@ -160,11 +160,11 @@ public static partial class Program
         scheduled.Add(PushSubscriptionsRetentionJobRunner.RecurringJobId);
         //#endif
 
-        //#if (signalR == true)
-        recurringJobManager.AddOrUpdate<AiChatImagesRetentionJobRunner>(AiChatImagesRetentionJobRunner.RecurringJobId,
-                                                                       runner => runner.EnforceRetention(CancellationToken.None),
-                                                                       Cron.Hourly);
-        scheduled.Add(AiChatImagesRetentionJobRunner.RecurringJobId);
+        //#if (signalR == true || module == "Sales" || module == "Admin")
+        recurringJobManager.AddOrUpdate<AttachmentsRetentionJobRunner>(AttachmentsRetentionJobRunner.RecurringJobId,
+                                                                      runner => runner.EnforceRetention(CancellationToken.None),
+                                                                      Cron.Hourly);
+        scheduled.Add(AttachmentsRetentionJobRunner.RecurringJobId);
         //#endif
 
         //#if (offlineDb == true)

@@ -73,14 +73,17 @@ public partial class ProductEmbeddingService
 
         inputs.Add(($"Id: {product.ShortId}", 0.9f));
         inputs.Add(($"Name: {product.Name}", 0.9f));
+        if (string.IsNullOrWhiteSpace(product.Summary) is false)
+        {
+            inputs.Add((product.Summary, 0.8f));
+        }
         if (string.IsNullOrWhiteSpace(product.DescriptionText) is false)
         {
             inputs.Add((product.DescriptionText, 0.7f));
         }
-        if (string.IsNullOrWhiteSpace(product.PrimaryImageAltText) is false)
-        {
-            inputs.Add((product.PrimaryImageAltText, 0.5f));
-        }
+        inputs.AddRange(product.Highlights.Select(highlight => (highlight, 0.6f)));
+        inputs.AddRange(product.Specifications.Select(specification => (specification.ToString(), 0.5f)));
+        inputs.AddRange(product.Images.Where(image => string.IsNullOrWhiteSpace(image.AltText) is false).Select(image => (image.AltText!, 0.5f)));
         inputs.Add((product.Category!.Name!, 0.9f));
 
         var texts = inputs.Select(i => i.text).ToArray();

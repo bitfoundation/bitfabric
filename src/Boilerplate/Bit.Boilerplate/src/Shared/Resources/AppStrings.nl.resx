@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>Ik heb wat feedback die ik wil delen!</value>
   <!--#elif (module == "Sales") -->
-  <value>Ik heb wat feedback die ik wil delen!</value>
+  <value>Ik zoek een cadeau onder de $ 50!</value>
   <!--#else -->
   <value>Ik heb wat feedback die ik wil delen!</value>
   <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>Valuta</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>Afbeelding</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>Beschrijving van de afbeelding</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domein geverifieerd op</value>
   </data>
@@ -1690,10 +1684,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>Vind uw volgende auto</value>
+    <value>Mooie dingen voor elke kamer</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>Elk model met een duidelijke prijs, bij u thuis bezorgd, en hulp wanneer u die nodig hebt.</value>
+    <value>Goed gemaakte spullen voor uw keuken, bureau en huis, één voor één gekozen.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Nu shoppen</value>
