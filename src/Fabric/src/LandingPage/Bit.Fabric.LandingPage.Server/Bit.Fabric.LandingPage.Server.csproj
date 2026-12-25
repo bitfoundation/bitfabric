@@ -51,6 +51,15 @@
         <EmbeddedResource Include="..\..\Server\Bit.Fabric.Server.Shared\Features\ReleaseNotes\release-notes.json" LogicalName="ReleaseNotes/release-notes.json" Link="Infrastructure\release-notes.json" />
     </ItemGroup>
 
+    <!-- The icons the release notes and the stories name come from the api, so a trimmed publish finds them in no code -->
+    <PropertyGroup>
+        <ReleaseNotesFolder>$(MSBuildThisFileDirectory)..\..\Server\Bit.Fabric.Server.Shared\Features\ReleaseNotes\</ReleaseNotesFolder>
+        <ReleaseNotesTexts>$([System.IO.File]::ReadAllText('$(ReleaseNotesFolder)release-notes.json'))$([System.IO.File]::ReadAllText('$(ReleaseNotesFolder)release-stories.json'))</ReleaseNotesTexts>
+    </PropertyGroup>
+    <ItemGroup>
+        <BitBlazorUIIcon Include="$([System.Text.RegularExpressions.Regex]::Matches($(ReleaseNotesTexts), '(?&lt;=&quot;icon&quot;: &quot;)\w+'))" />
+    </ItemGroup>
+
     <ItemGroup>
         <Content Update="$(DevelopmentAppSettings)" CopyToPublishDirectory="Never" />
     </ItemGroup>
