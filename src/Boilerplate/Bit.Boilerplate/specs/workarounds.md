@@ -125,3 +125,14 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** `Styles/app.scss` sets `--bit-Panel-z-index` just below the dialogs.
 - **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16063
 - **Remove when:** a Bit.BlazorUI release layers dialogs over panels. To check, drop the rule, open a job on the Background jobs page and press Delete: the dialog must be on top.
+
+<!--#if (module == "Sales")-->
+## A list keeps the old filter's items when the filter changes before its first page
+
+- **Symptom:** a category picked while the store's first products are still loading would show the products of the whole store under that category's name.
+- **Cause:** `BitInfiniteScrolling` of Bit.BlazorUI.Extras 12.0.0-pre-02 ignores a changed `ResetKey` until its first page has arrived, and then keeps that page.
+- **Workaround:** `ProductsSection.razor.cs` calls the list's `RefreshDataAsync`, which cancels the page on its way, instead of setting `ResetKey`.
+- **Upstream:** not reported yet.
+- **Remove when:** a Bit.BlazorUI.Extras release starts over for a `ResetKey` that changes during the first load. To check, set `ResetKey` to the category and the search instead of calling `RefreshDataAsync`, and pick a category on a slow connection before the products show: only its products must appear.
+
+<!--#endif-->

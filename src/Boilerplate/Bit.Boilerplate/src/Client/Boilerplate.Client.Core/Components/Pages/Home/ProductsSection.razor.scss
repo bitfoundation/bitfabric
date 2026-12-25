@@ -41,12 +41,10 @@
     }
 }
 
-.grid {
+::deep .grid {
     gap: 1rem;
-    margin: 0;
-    padding: 0;
     display: grid;
-    list-style: none;
+    position: relative;
     grid-template-columns: repeat(4, minmax(0, 1fr));
 
     @include lt-md {
@@ -59,18 +57,30 @@
     }
 }
 
+// The placeholders are cards of the grid, like the products they stand for.
+::deep .grid-loading {
+    display: contents;
+}
+
+// What the list watches to load the next products, out of the grid so it takes no row of its own.
+::deep .grid-end {
+    bottom: 0;
+    position: absolute;
+}
+
+::deep .grid-empty {
+    padding: 0;
+    grid-column: 1 / -1;
+}
+
 .state {
     gap: 1rem;
     display: flex;
+    grid-column: 1 / -1;
     padding: 3rem 1rem;
     text-align: center;
     align-items: center;
     flex-direction: column;
     border-radius: $bit-shape-radius-surface;
     border: 1px dashed $bit-color-border-secondary;
-}
-
-.more {
-    display: flex;
-    justify-content: center;
 }

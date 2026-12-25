@@ -10,10 +10,10 @@ using Boilerplate.Server.Api.Features.Tenants;
 namespace Boilerplate.Tests.Features.Products;
 
 /// <summary>
-/// The store's home page is the store's own catalog: the categories that hold products, and the products a page at a time
-/// by name, narrowed by a category or a search, each card opening its product's page. The category and the search are in
-/// the address, so a link opens the store at them. The spotlight's arrows sit beside its dots, never over a product's
-/// picture, on a desktop and on a phone.
+/// The store's home page is the store's own catalog: the categories that hold products, and the products by name, a page
+/// more as the shopper scrolls, narrowed by a category or a search, each card opening its product's page. The category
+/// and the search are in the address, so a link opens the store at them. The spotlight's arrows sit beside its dots, never
+/// over a product's picture, on a desktop and on a phone.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class TheStoreHomeShowsTheCatalogTests : AppPageTest
@@ -59,11 +59,11 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        // ---- The server's products, a page of them by name and the next on Show more, and the categories that hold products ----
+        // ---- The server's products by name, the next page as the shopper scrolls, and the categories that hold products ----
         var allProducts = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.StoreAllProducts, Exact = true });
         await Expect(ProductNames(allProducts)).ToHaveTextAsync(firstPage);
 
-        await allProducts.GetByRole(AriaRole.Button, new() { Name = AppStrings.StoreShowMore, Exact = true }).ClickAsync();
+        await ProductNames(allProducts).Last.ScrollIntoViewIfNeededAsync();
         await Expect(ProductNames(allProducts)).ToHaveTextAsync(twoPages);
 
         var categories = Page.GetByRole(AriaRole.Group, new() { Name = AppStrings.StoreShopByCategory, Exact = true }).GetByRole(AriaRole.Button);
@@ -145,7 +145,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await Page.WaitForBlazorInteractive();
 
         var allProducts = Page.GetByRole(AriaRole.Region, new() { Name = InPersian(nameof(AppStrings.StoreAllProducts)), Exact = true });
-        var card = allProducts.GetByRole(AriaRole.Listitem).Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = "BMW X3 SAV", Level = 3, Exact = true }) });
+        var card = allProducts.GetByRole(AriaRole.Article).Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = "BMW X3 SAV", Level = 3, Exact = true }) });
         var name = card.GetByRole(AriaRole.Heading);
         var price = card.GetByRole(AriaRole.Paragraph);
         var category = Page.GetByRole(AriaRole.Group, new() { Name = InPersian(nameof(AppStrings.StoreShopByCategory)), Exact = true })
