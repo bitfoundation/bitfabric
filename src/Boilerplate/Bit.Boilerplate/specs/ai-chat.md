@@ -52,6 +52,10 @@ An assistant on every page of the app, behind a floating button, that answers qu
 
 - **The server keeps nothing of a conversation between answers.** The panel sends it with every question and keeps it on the device, and the model's provider stores nothing either. Storing it on the server instead means new bodies for `RestoreHistory`, `SaveHistory` and `ForgetHistory` only.
 - **The button is drawn in SVG and CSS alone**, so it costs no library, shows before the app starts and takes the project's own accent color. It keeps that color in a call too.
+- **The assistant knows whose it is**: the prompt and a call's name the app through `{{AppName}}`, so it takes a question about what the app offers as its own rather than turning it down.
+<!--#if (multitenant == true)-->
+  - For a tenant, that is the tenant's title.
+<!--#endif-->
 - **The assistant has a name, and the app calls it by it**: "Ask Ava" rather than "Ask our AI assistant". The name is a setting (`SharedSettings.AssistantName`, `app-settings.md`), Ava until it is changed, one name in every language, as typed, since the database holds no text in several languages. The buttons that open the chat, its first message and the prompts, a call's included, all read it.
 <!--#if (multitenant == true)-->
   - It is part of a tenant's brand: each tenant may give its own (`tenants.md`).

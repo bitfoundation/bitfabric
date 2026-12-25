@@ -175,11 +175,35 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>यहाँ देखने के लिए एक श्रेणी और उसके उत्पाद जोड़ें।</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>श्रेणी के अनुसार उत्पाद आपके डेटाबेस से आते हैं।</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>श्रेणी के अनुसार उत्पाद, सबसे पसंदीदा उत्पाद और समीक्षाएँ आपके डेटाबेस से आती हैं।</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>कोई उत्पाद या श्रेणी जोड़ने या बदलने पर यह तुरंत अपडेट होता है।</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>कोई उत्पाद या श्रेणी बदलने या किसी समीक्षा पर फ़ैसला करने पर ये तुरंत अपडेट होते हैं।</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>सबसे पसंदीदा उत्पाद</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>जिन्हें ख़रीदारों ने सबसे अच्छी रेटिंग दी</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>अभी कोई रेटिंग नहीं है</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>ख़रीदार जिन उत्पादों को रेटिंग देंगे, वे यहाँ दिखेंगे।</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>पहले वे जो आपका इंतज़ार कर रही हैं</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>रेटिंग</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>अभी कोई समीक्षा नहीं है</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>ख़रीदार आपके उत्पादों के बारे में क्या सोचते हैं, यहाँ दिखेगा।</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>बाकी आँकड़े नमूना डेटा हैं।</value>

@@ -175,11 +175,35 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>یک دسته و محصولاتش را اضافه کنید تا اینجا ببینید.</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>محصولات هر دسته از دیتابیس شما می‌آید.</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>محصولات هر دسته، محبوب‌ترین محصولات و نظرها از دیتابیس شما می‌آیند.</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>و با افزودن یا تغییر یک محصول یا دسته، زنده به‌روز می‌شود.</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>و با تغییر یک محصول یا دسته، یا تأیید و رد یک نظر، زنده به‌روز می‌شوند.</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>محبوب‌ترین محصولات</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>آن‌هایی که خریداران بیشترین امتیاز را داده‌اند</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>هنوز امتیازی نیست</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>محصولاتی که خریداران به آن‌ها امتیاز بدهند اینجا می‌آیند.</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>اول آن‌هایی که منتظر شما هستند</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>امتیازها</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>هنوز نظری نیست</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>نظر خریداران درباره‌ی محصولاتتان اینجا می‌آید.</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>بقیه‌ی اعداد داده‌ی نمونه‌اند.</value>

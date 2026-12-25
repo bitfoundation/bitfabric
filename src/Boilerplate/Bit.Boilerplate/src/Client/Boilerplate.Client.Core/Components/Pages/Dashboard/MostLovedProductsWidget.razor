@@ -1,0 +1,58 @@
+@using Boilerplate.Shared.Features.Products
+@inherits DashboardWidgetBase<List<ProductDto>>
+
+<DashboardCard Title="@Localizer[nameof(AppStrings.DashboardMostLovedProducts)]"
+               Subtitle="@Localizer[nameof(AppStrings.DashboardMostLovedProductsSubtitle)]"
+               LoadFailed="LoadFailed"
+               OnRetry="WrapHandled(GetData)"
+               IsLoading="Data is null">
+    <Placeholder>
+        <BitStack Gap="1rem">
+            @for (var i = 0; i < 5; i++)
+            {
+                <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" aria-hidden="true">
+                    <BitShimmer Height="3rem" Width="3rem" />
+                    <BitStack Gap="0.375rem">
+                        <BitShimmer Height="0.75rem" Width="60%" />
+                        <BitShimmer Height="0.625rem" Width="35%" />
+                    </BitStack>
+                </BitStack>
+            }
+        </BitStack>
+    </Placeholder>
+    <ChildContent>
+        @if (Data is { Count: > 0 } products)
+        {
+            <ol class="products">
+                @foreach (var product in products)
+                {
+                    <li @key="product.Id">
+                        <a class="product" href="@($"{PageUrls.AddOrEditProduct}/{product.Id}")">
+                            <ProductImage Src="@product.GetPrimaryMediumImageUrl(AbsoluteServerAddress)" Alt="" Width="3rem" Class="picture" />
+                            <span class="names">
+                                <BitText Typography="BitTypography.Body1" Element="span" NoWrap Class="app-latin-digits">@product.Name</BitText>
+                                <BitText Typography="BitTypography.Caption1" Element="span" NoWrap Color="BitColor.SecondaryForeground">@product.CategoryName</BitText>
+                            </span>
+                            <span class="rating">
+                                <span class="average">
+                                    <BitIcon IconName="@BitIconName.FavoriteStarFill" Size="BitSize.Small" Color="BitColor.Warning" />
+                                    <BitText Typography="BitTypography.Body1" Element="span" Weight="BitFontWeight.Semibold">@product.AverageRating?.ToString("0.0", CultureInfo.CurrentCulture)</BitText>
+                                </span>
+                                <BitText Typography="BitTypography.Caption1" Element="span" NoWrap Color="BitColor.SecondaryForeground">
+                                    @(product.RatingsCount is 1 ? Localizer[nameof(AppStrings.ProductOneRating)] : Localizer[nameof(AppStrings.ProductRatingsCount), product.RatingsCount.ToString("N0")])
+                                </BitText>
+                            </span>
+                        </a>
+                    </li>
+                }
+            </ol>
+        }
+        else
+        {
+            <BitEmptyState IconName="@BitIconName.FavoriteStar"
+                           Title="@Localizer[nameof(AppStrings.DashboardNoRatingsYet)]"
+                           Description="@Localizer[nameof(AppStrings.DashboardNoRatingsYetHint)]"
+                           Style="min-height:18rem;justify-content:center" />
+        }
+    </ChildContent>
+</DashboardCard>

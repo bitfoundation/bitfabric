@@ -259,6 +259,12 @@
   <data name="ProductPictureSeeLarger" xml:space="preserve">
     <value>बड़ा करके देखें: {0}</value>
   </data>
+  <data name="ProductPreviousPicture" xml:space="preserve">
+    <value>पिछली तस्वीर</value>
+  </data>
+  <data name="ProductNextPicture" xml:space="preserve">
+    <value>अगली तस्वीर</value>
+  </data>
   <data name="ProductHighlights" xml:space="preserve">
     <value>मुख्य बातें</value>
   </data>

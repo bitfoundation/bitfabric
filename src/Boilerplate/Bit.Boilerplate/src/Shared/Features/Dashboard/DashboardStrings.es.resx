@@ -175,11 +175,35 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>Añade una categoría y sus productos para verlos aquí.</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Productos por categoría viene de tu base de datos.</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>Los productos por categoría, los mejor valorados y las opiniones vienen de tu base de datos.</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Se actualiza en directo cuando añades o cambias un producto o una categoría.</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>Se actualizan en directo cuando cambias un producto o una categoría, o decides sobre una opinión.</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>Productos mejor valorados</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>Lo que mejor valoran quienes compran</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>Aún no hay valoraciones</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>Aquí aparecen los productos que se valoran en la tienda.</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>Primero, las que esperan tu decisión</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>Valoraciones</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>Aún no hay opiniones</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>Aquí verás lo que se opina de tus productos.</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>Las demás cifras son datos de ejemplo.</value>

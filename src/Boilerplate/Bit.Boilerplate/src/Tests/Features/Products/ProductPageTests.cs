@@ -58,6 +58,25 @@ public class ProductPageTests : AppPageTest
             await Expect(shownPicture).ToHaveJSPropertyAsync("naturalWidth", 48);
         }
 
+        // ---- Over the whole screen, a picture leads to the next one and back ----
+        var (firstPicture, lastPicture) = (product.Images[0].AltText!, product.Images[^1].AltText!);
+        await Page.GetByRole(AriaRole.Button, new() { Name = string.Format(AppStrings.ProductPictureSeeLarger, lastPicture), Exact = true }).ClickAsync();
+
+        var viewer = Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.ProductPictures, Exact = true });
+        await Expect(viewer.GetByAltText(lastPicture, new() { Exact = true })).ToBeVisibleAsync();
+
+        await viewer.GetByRole(AriaRole.Button, new() { Name = AppStrings.ProductNextPicture, Exact = true }).ClickAsync();
+        await Expect(viewer.GetByAltText(firstPicture, new() { Exact = true })).ToBeVisibleAsync();
+
+        await viewer.GetByRole(AriaRole.Button, new() { Name = AppStrings.ProductPreviousPicture, Exact = true }).ClickAsync();
+        await Expect(viewer.GetByAltText(lastPicture, new() { Exact = true })).ToBeVisibleAsync();
+
+        await Page.Keyboard.PressAsync("ArrowRight");
+        await Expect(viewer.GetByAltText(firstPicture, new() { Exact = true })).ToBeVisibleAsync();
+
+        await viewer.GetByRole(AriaRole.Button, new() { Name = AppStrings.Close, Exact = true }).ClickAsync();
+        await Expect(viewer).ToBeHiddenAsync();
+
         // ---- What shoppers think of it: a visitor's stars count at once, and only the approved review shows ----
         var reviews = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.ProductReviews, Exact = true });
 

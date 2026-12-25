@@ -175,11 +175,35 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>Fügen Sie eine Kategorie und ihre Produkte hinzu, um sie hier zu sehen.</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Produkte pro Kategorie stammen aus Ihrer Datenbank.</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>Die Produkte pro Kategorie, die beliebtesten Produkte und die Bewertungen stammen aus Ihrer Datenbank.</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Sie aktualisieren sich live, sobald Sie ein Produkt oder eine Kategorie hinzufügen oder ändern.</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>Sie aktualisieren sich live, sobald Sie ein Produkt oder eine Kategorie ändern oder über eine Bewertung entscheiden.</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>Beliebteste Produkte</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>Von der Kundschaft am besten bewertet</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>Noch keine Sternebewertungen</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>Hier erscheinen die Produkte, die Ihre Kundschaft bewertet.</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>Die auf Sie warten, stehen oben</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>Sternebewertungen</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>Noch keine Bewertungen</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>Hier sehen Sie, was Ihre Kundschaft von Ihren Produkten hält.</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>Die übrigen Zahlen sind Beispieldaten.</value>

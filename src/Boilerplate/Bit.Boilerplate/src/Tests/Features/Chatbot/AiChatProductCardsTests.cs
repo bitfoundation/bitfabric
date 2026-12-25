@@ -110,6 +110,31 @@ public partial class AiChatProductCardsTests : AiChatPanelTestBase
         await Expect(panel).ToBeHiddenAsync();
     }
 
+    /// <summary>What a shopper types in the store's search box is a question for the assistant, which finds products by what they are for.</summary>
+    [TestMethod]
+    public async Task ASearchOnTheStoresHome_Should_AskTheAssistant()
+    {
+        var chatClient = new TestChatClient { StreamingUpdates = (_, _) => Answer(GiftAnswer) };
+
+        await using var server = new AppTestServer(Context);
+        await server.Build(
+            configureTestServices: services => services.Replace(ServiceDescriptor.Singleton<IChatClient>(chatClient)),
+            configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        var searchBox = Page.GetByRole(AriaRole.Searchbox, new() { Name = AppStrings.SearchProducts, Exact = true });
+        await searchBox.FillAsync(GiftQuestion);
+        await searchBox.PressAsync("Enter");
+
+        var panel = Page.Locator(".panel-cnt");
+        await Expect(panel.GetByText(GiftQuestion, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(panel.GetByText(GiftAnswer)).ToBeVisibleAsync();
+        Assert.AreEqual(GiftQuestion, LastQuestion(chatClient.ReceivedConversations[^1]));
+        await Expect(searchBox).ToHaveValueAsync("");
+    }
+
     /// <summary>Each call carries an id of its own, as a model's do: the panel keeps the cards it loaded by their call.</summary>
     private static FunctionCallContent ShowProducts(string callId, string title, params AppChatbot.ProductToShow[] products) =>
         new(callId, "ShowProducts", new Dictionary<string, object?> { ["title"] = title, ["products"] = products });

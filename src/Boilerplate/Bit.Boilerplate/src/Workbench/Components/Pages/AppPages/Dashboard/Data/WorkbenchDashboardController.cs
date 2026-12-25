@@ -1,4 +1,6 @@
+using Boilerplate.Shared.Features.Products;
 using Boilerplate.Shared.Features.Dashboard;
+using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Dashboard.Data;
 
@@ -26,4 +28,38 @@ public sealed class WorkbenchDashboardController(WorkbenchScenarioState scenario
             CategoryColor = category.Color,
             ProductCount = category.ProductCount
         }).ToList(), () => [], cancellationToken);
+
+    public Task<List<ProductDto>> GetMostLovedProducts(CancellationToken cancellationToken)
+        => Load("most-loved", () => SampleCatalog.Products().OrderByDescending(product => product.AverageRating).Take(5).ToList(), () => [], cancellationToken);
+
+    public Task<ReviewsSummaryResponseDto> GetReviewsSummary(CancellationToken cancellationToken)
+        => Load("reviews", () =>
+        {
+            var products = SampleCatalog.Products();
+            var ratingsCount = products.Sum(product => product.RatingsCount);
+
+            return new ReviewsSummaryResponseDto
+            {
+                RatingsCount = ratingsCount,
+                AverageRating = products.Sum(product => product.AverageRating * product.RatingsCount) / ratingsCount,
+                ReviewsCount = products.Sum(product => product.ReviewsCount),
+                PendingReviewsCount = products.Sum(product => product.PendingReviewsCount),
+                LatestReviews = [.. products
+                    .SelectMany(product => SampleCatalog.ReviewsOf(product.ShortId).Select(review => new LatestReviewDto
+                    {
+                        Id = review.Id,
+                        ProductId = product.Id,
+                        ProductName = product.Name,
+                        AuthorName = review.AuthorName,
+                        Rating = review.Rating,
+                        Text = review.Text,
+                        CreatedOn = review.CreatedOn,
+                        Status = review.Status
+                    }))
+                    .Where(review => review.Status is not ProductReviewStatus.Rejected)
+                    .OrderBy(review => review.Status is ProductReviewStatus.Pending ? 0 : 1)
+                    .ThenByDescending(review => review.CreatedOn)
+                    .Take(4)]
+            };
+        }, () => new(), cancellationToken);
 }

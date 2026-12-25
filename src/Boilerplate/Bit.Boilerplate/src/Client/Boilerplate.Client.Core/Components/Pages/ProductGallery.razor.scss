@@ -102,6 +102,63 @@
     }
 }
 
+.viewer {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    padding: $bit-env-inset-top $bit-env-inset-right calc(0.5rem + #{$bit-env-inset-bottom}) $bit-env-inset-left;
+}
+
+::deep .viewer-frame {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+}
+
+::deep .viewer-picture {
+    height: 100%;
+    --bit-ImageViewer-radius: 0;
+    // All but the zoom buttons under it.
+    --bit-ImageViewer-height: calc(100% - 2.5rem);
+}
+
+::deep .viewer-button {
+    position: absolute;
+    box-shadow: $bit-box-shadow-card;
+}
+
+::deep .viewer-close {
+    top: calc(0.75rem + #{$bit-env-inset-top});
+    inset-inline-end: calc(0.75rem + #{$bit-env-inset-inline-end});
+}
+
+::deep .viewer-previous,
+::deep .viewer-next {
+    top: 50%;
+    translate: 0 -50%;
+}
+
+::deep .viewer-previous {
+    inset-inline-start: calc(0.75rem + #{$bit-env-inset-inline-start});
+}
+
+::deep .viewer-next {
+    inset-inline-end: calc(0.75rem + #{$bit-env-inset-inline-end});
+}
+
+.viewer-position {
+    position: absolute;
+    padding: 0.25rem 0.625rem;
+    font-variant-numeric: tabular-nums;
+    top: calc(0.75rem + #{$bit-env-inset-top});
+    font-size: $bit-typography-caption1-font-size;
+    inset-inline-start: calc(0.75rem + #{$bit-env-inset-inline-start});
+    border-radius: $bit-shape-radius-full;
+    background-color: $bit-color-background-primary;
+}
+
 .thumbnails {
     gap: 0.75rem;
     display: grid;

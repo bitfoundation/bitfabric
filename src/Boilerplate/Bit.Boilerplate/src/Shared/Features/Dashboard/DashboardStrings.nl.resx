@@ -175,11 +175,35 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>Voeg een categorie en de producten ervan toe om ze hier te zien.</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Producten per categorie komt uit uw database.</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>De producten per categorie, de favoriete producten en de beoordelingen komen uit uw database.</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Het wordt live bijgewerkt zodra u een product of categorie toevoegt of wijzigt.</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>Ze worden live bijgewerkt zodra u een product of categorie wijzigt of over een beoordeling beslist.</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>Favoriete producten</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>Door klanten het best beoordeeld</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>Nog geen sterbeoordelingen</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>De producten die klanten beoordelen, verschijnen hier.</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>Eerst de beoordelingen die op u wachten</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>Sterbeoordelingen</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>Nog geen beoordelingen</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>Hier ziet u wat klanten van uw producten vinden.</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>De overige cijfers zijn voorbeeldgegevens.</value>

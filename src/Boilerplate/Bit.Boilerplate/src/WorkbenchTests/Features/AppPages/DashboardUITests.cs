@@ -20,6 +20,8 @@ public class DashboardUITests : AppViewPageTest
 
     private ILocator TopProducts => Widgets.Filter(new() { HasText = AppStrings.DashboardTopProducts });
 
+    private ILocator MostLovedProducts => Widgets.Filter(new() { HasText = AppStrings.DashboardMostLovedProducts });
+    private ILocator Reviews => Widgets.Filter(new() { HasText = AppStrings.DashboardReviewsSubtitle });
     private ILocator RecentOrders => Widgets.Filter(new() { HasText = AppStrings.DashboardRecentOrders });
 
     private ILocator Unreachable => View().GetByText(AppStrings.LoadFailed, new() { Exact = true }).First;
@@ -51,6 +53,8 @@ public class DashboardUITests : AppViewPageTest
         await Expect(ProductsChart.GetByRole(AriaRole.Application, new() { Name = AppStrings.DashboardProductsPerCategory, Exact = true })).ToBeVisibleAsync();
         await Expect(TopProducts.GetByRole(AriaRole.Listitem).First).ToBeVisibleAsync();
         await Expect(RecentOrders.GetByRole(AriaRole.Listitem).First).ToBeVisibleAsync();
+        await Expect(MostLovedProducts.GetByRole(AriaRole.Listitem).First).ToBeVisibleAsync();
+        await Expect(Reviews.GetByRole(AriaRole.Listitem).First).ToBeVisibleAsync();
 
         foreach (var user in new[] { 1, 2 })
         {

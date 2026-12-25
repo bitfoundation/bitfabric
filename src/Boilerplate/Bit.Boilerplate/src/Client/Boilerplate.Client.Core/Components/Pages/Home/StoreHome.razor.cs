@@ -83,15 +83,25 @@ public partial class StoreHome
         }
     }
 
-    private void Search(string? text)
+    private async Task Search(string? text)
     {
         var search = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
+        //#if (signalR == true && (database == "PostgreSQL" || database == "SqlServer"))
+        // The assistant finds products by what they are for, not only by the words they are described with.
+        if (search is not null && await CanAskAiAssistant())
+        {
+            searchText = null;
+            PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, search);
+            return;
+        }
+
+        //#endif
         // A search from the top of the page is for the whole store; the categories narrow its results down after.
         ShowInAddress(search is null ? CategoryId : null, search, Sort);
     }
 
-    private void ClearSearch() => Search(null);
+    private Task ClearSearch() => Search(null);
 
     /// <summary>In place of the current entry, so Back leaves the store rather than stepping through every category picked.</summary>
     private void ShowInAddress(Guid? categoryId, string? search, ProductsSort sort)
@@ -112,5 +122,22 @@ public partial class StoreHome
     {
         PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, searchText);
     }
+    //#if (database == "PostgreSQL" || database == "SqlServer")
+
+    private async Task<bool> CanAskAiAssistant()
+    {
+        //#if (multitenant == true)
+        return TenantProfile is not null && TenantProfile.FeatureSwitches.AiChat.Allows((await AuthenticationStateTask).User);
+        //#else
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
+        return FeatureSwitches.AiChat.Allows((await AuthenticationStateTask).User);
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
+        //#endif
+    }
+    //#endif
     //#endif
 }

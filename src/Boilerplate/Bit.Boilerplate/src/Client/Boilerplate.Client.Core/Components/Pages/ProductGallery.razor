@@ -59,6 +59,44 @@
     @* Outside the pictures, which stay in view as the page scrolls: they would hold a full screen viewer among them. *@
     @if (Selected is { } selected)
     {
-        <BitImageViewer FullScreenOnly @bind-FullScreen="isZoomed" Src="@selected.GetOriginalUrl(AbsoluteServerAddress)" Alt="@selected.AltText" />
+        <BitModal @bind-IsOpen="isZoomed" FullSize AriaLabel="@Localizer[nameof(AppStrings.ProductPictures)]">
+            <div class="viewer" @onkeydown="HandleViewerKeyDown">
+                <BitSwipeTrap Class="viewer-frame"
+                              OrientationLock="BitSwipeOrientation.Horizontal"
+                              Trigger="60"
+                              Disabled="CanBrowse is false"
+                              OnTrigger="HandleViewerSwipe">
+                    <BitImageViewer @bind-Zoom="zoom"
+                                    WheelZoom
+                                    Class="viewer-picture"
+                                    Src="@selected.GetOriginalUrl(AbsoluteServerAddress)"
+                                    Alt="@NameOf(selected)" />
+                </BitSwipeTrap>
+
+                <BitButton Rounded
+                           Class="viewer-button viewer-close"
+                           Color="BitColor.PrimaryBackground"
+                           IconName="@BitIconName.ChromeClose"
+                           Title="@Localizer[nameof(AppStrings.Close)]"
+                           OnClick="() => isZoomed = false" />
+
+                @if (Images.Count > 1)
+                {
+                    <BitButton Rounded
+                               Class="viewer-button viewer-previous"
+                               Color="BitColor.PrimaryBackground"
+                               IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronRight : BitIconName.ChevronLeft)"
+                               Title="@Localizer[nameof(AppStrings.ProductPreviousPicture)]"
+                               OnClick="() => Browse(-1)" />
+                    <BitButton Rounded
+                               Class="viewer-button viewer-next"
+                               Color="BitColor.PrimaryBackground"
+                               IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight)"
+                               Title="@Localizer[nameof(AppStrings.ProductNextPicture)]"
+                               OnClick="() => Browse(1)" />
+                    <span class="viewer-position" role="status">@selectedPage.ToString("N0") / @Images.Count.ToString("N0")</span>
+                }
+            </div>
+        </BitModal>
     }
 </div>

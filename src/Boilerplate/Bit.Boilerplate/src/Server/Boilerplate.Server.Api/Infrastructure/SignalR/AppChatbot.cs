@@ -118,7 +118,7 @@ public partial class AppChatbot
 
             supportAgent ??= serviceProvider.GetRequiredKeyedService<AIAgent>("SupportAgent");
 
-            List<ChatMessage> conversation = [new(ChatRole.System, VariablesPrompt(request, user)), .. await ToChatMessages(request, cancellationToken)];
+            List<ChatMessage> conversation = [new(ChatRole.System, await VariablesPrompt(request, user, cancellationToken)), .. await ToChatMessages(request, cancellationToken)];
 
             var startedAt = timeProvider.GetUtcNow();
             StringBuilder answer = new();
@@ -270,8 +270,9 @@ public partial class AppChatbot
     /// so they're context for a better answer, never something to decide on: a tool that needs to know whether the user
     /// is signed in checks it itself when it's called.
     /// </summary>
-    private string VariablesPrompt(BitAiRequest request, ClaimsPrincipal user) => $@"
+    private async Task<string> VariablesPrompt(BitAiRequest request, ClaimsPrincipal user, CancellationToken cancellationToken) => $@"
 ### Variables:
+{{{{AppName}}}}: ""{SystemPromptProvider.EscapeVariable(await SystemPromptProvider.GetAppName(serviceProvider, cancellationToken))}""
 {{{{AssistantName}}}}: ""{SystemPromptProvider.EscapeVariable(appSettings.AssistantName)}""
 {{{{UserCulture}}}}: ""{UserCulture(request)?.NativeName ?? "English"}""
 {{{{DeviceInfo}}}}: ""{SystemPromptProvider.SanitizeVariable(ContextValue(request, AiChatProtocol.DeviceInfo)) ?? "Generic Device"}""

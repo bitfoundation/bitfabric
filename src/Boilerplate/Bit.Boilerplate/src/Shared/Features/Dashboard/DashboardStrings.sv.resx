@@ -175,11 +175,35 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>Lägg till en kategori och dess produkter för att se dem här.</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Produkter per kategori kommer från din databas.</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>Produkterna per kategori, de mest omtyckta produkterna och omdömena kommer från din databas.</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Den uppdateras live när du lägger till eller ändrar en produkt eller kategori.</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>De uppdateras live när du ändrar en produkt eller kategori eller tar ställning till ett omdöme.</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>Mest omtyckta produkter</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>De som kunderna gett bäst betyg</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>Inga betyg än</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>Produkterna som kunderna betygsätter visas här.</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>De som väntar på dig kommer först</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>Betyg</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>Inga omdömen än</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>Här ser du vad kunderna tycker om dina produkter.</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>Övriga siffror är exempeldata.</value>

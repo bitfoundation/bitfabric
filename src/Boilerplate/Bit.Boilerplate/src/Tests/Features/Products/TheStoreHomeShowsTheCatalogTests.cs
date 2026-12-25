@@ -102,8 +102,20 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
 
         // ---- A search from the top of the page finds the product in the whole store ----
         var searchBox = Page.GetByRole(AriaRole.Searchbox, new() { Name = AppStrings.SearchProducts, Exact = true });
+        //#if (signalR == true && (database == "PostgreSQL" || database == "SqlServer"))
+        // The box asks the assistant (See AiChatProductCardsTests), so this search comes from an address.
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.Home}?{HomePage.SearchQueryKey}={Uri.EscapeDataString(searchedFor.Name)}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+        //#else
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
         await searchBox.FillAsync(searchedFor.Name);
         await searchBox.PressAsync("Enter");
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
+        //#endif
 
         var results = Page.GetByRole(AriaRole.Region, new() { Name = string.Format(AppStrings.StoreSearchResults, searchedFor.Name), Exact = true });
         await Expect(ProductNames(results).Filter(new() { HasText = searchedFor.Name })).ToHaveCountAsync(1);

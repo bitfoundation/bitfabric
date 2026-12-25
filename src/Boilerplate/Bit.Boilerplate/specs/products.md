@@ -41,9 +41,10 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#endif-->
 - **The product's reviews** are under its form, by those waiting, approved and rejected, newest first. The admin approves or rejects a waiting one and can change their mind later. The form says how many wait. The decision is in the activity log (`audit-log.md`).
   - Acceptance: an approved review shows in the store within 5 minutes, and a rejected one leaves it.
-- **The Dashboard** shows KPIs, each with its icon on a neutral tile in the primary color as Home's features have it, revenue by month, products per category, top products and recent orders. Products per category comes from the database; the other figures are sample data, and the page says so. In edit mode the user reorders, resizes and hides widgets, and the layout is kept on the device.
+- **The Dashboard** shows KPIs, each with its icon on a neutral tile in the primary color as Home's features have it, revenue by month, products per category, the most loved products, the reviews, top products and recent orders. Products per category, the most loved products and the reviews come from the database; the other figures are sample data, and the page says so. In edit mode the user reorders, resizes and hides widgets, and the layout is kept on the device.
+  - The most loved products are the five best rated, where a few ratings weigh less than many; one opens its form. The reviews card gives the average rating, how many ratings and reviews there are and how many reviews wait, then the latest ones, those that wait first; one opens its product's form.
 <!--#if (signalR == true)-->
-  - Products per category updates live as anyone adds, changes or deletes a product or a category.
+  - Products per category updates live as anyone adds, changes or deletes a product or a category, and the reviews as an admin approves or rejects one.
 <!--#endif-->
   - Acceptance: with no products it says "No products yet" and asks for a category and its products (`/pages/dashboard?data=empty`); while loading it shows the chart's placeholder (`/pages/dashboard?data=loading`).
 <!--#endif-->
@@ -51,14 +52,17 @@ The product catalog: categories and the products in them. A project has one of t
 - **The store shows published products only**: its lists, a product's page, the categories' counts and `products.xml`.
 - **The store's home page** (`/pages/store-home`) opens with what the store sells: its title, a search box and Shop now beside five products, the featured ones first and the newest in the places left. Then come the store's promises (delivery, returns and support), the categories that hold products, each with a picture of one of them, and every product as a card, twelve more as the shopper scrolls. A card shows the product's picture, name, rating and price, with the price before and the discount when it has one, and opens its page.
   - The products are sorted newest first, by lowest or highest price, or by best rated, with those nobody rated last.
-  - Acceptance: a category shows only its products and how many it holds. A search shows the products whose name or category holds the words, in every category, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
+  - Acceptance: a category shows only its products and how many it holds. A search by words shows the products whose name or category holds them, in every category, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
   - The category, the search and the order are in the address, `/?category=<category id>&q=<text>&sort=<order>`, so a link opens the store at them, prerendered and scrolled to the products; a product's page links to its category this way. Picking one replaces the address rather than adding a step to Back, and the cache keeps a page for each address.
+<!--#if (signalR == true && (database == "PostgreSQL" || database == "SqlServer"))-->
+  - The search box opens the AI chat with what was typed, since the assistant finds products by what they are for. Where the visitor may not use the chat, it searches by words.
+<!--#endif-->
 <!--#if (signalR == true)-->
   - Ask Ava, by the assistant's name (`ai-chat.md`), beside the search box and under a search that finds nothing, opens the AI chat with what the box holds, or a sample question when it's empty.
 <!--#endif-->
 - **A product's page** (`/product/<short number>`, `/pages/product`) shows what the store has of the product: a breadcrumb through its category, its pictures, name, rating, price with its discount, summary, highlights, stock, delivery, returns and warranty, then the description, the specifications with its category and item number, and the reviews. Up to ten more from its category and up to ten similar products follow. An unknown number, or a product that isn't published, shows the not-found page.
   - The breadcrumb, on wider screens only, leads home and to the home page showing only the product's category.
-  - The pictures show one at a time, changed with a swipe or the thumbnails under them, and a press opens one over the whole screen.
+  - The pictures show one at a time, changed with a swipe or the thumbnails under them, and a press opens one over the whole screen, where Next, Previous, the arrow keys and a swipe go through the rest.
   - In stock says so, and the last five say how many are left; none left says it's out of stock.
   - The name shows once at a time: the bar at the top has no title while the name heads the page, and shows it once the name scrolls under the bar, beside the logo on a phone and between the logo and the sections on a wider screen. The title under the bar, which scrolls away with the page, stays hidden meanwhile.
 <!--#if (signalR == true)-->

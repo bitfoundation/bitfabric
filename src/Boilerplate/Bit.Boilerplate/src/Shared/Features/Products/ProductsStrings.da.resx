@@ -259,6 +259,12 @@
   <data name="ProductPictureSeeLarger" xml:space="preserve">
     <value>Se det større: {0}</value>
   </data>
+  <data name="ProductPreviousPicture" xml:space="preserve">
+    <value>Forrige billede</value>
+  </data>
+  <data name="ProductNextPicture" xml:space="preserve">
+    <value>Næste billede</value>
+  </data>
   <data name="ProductHighlights" xml:space="preserve">
     <value>Højdepunkter</value>
   </data>

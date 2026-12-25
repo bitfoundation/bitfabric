@@ -1,0 +1,80 @@
+@using Boilerplate.Shared.Features.Products
+@using Boilerplate.Shared.Features.Dashboard
+@inherits DashboardWidgetBase<ReviewsSummaryResponseDto>
+
+<DashboardCard Title="@Localizer[nameof(AppStrings.ProductReviews)]"
+               Subtitle="@Localizer[nameof(AppStrings.DashboardReviewsSubtitle)]"
+               LoadFailed="LoadFailed"
+               OnRetry="WrapHandled(GetData)"
+               IsLoading="Data is null">
+    <Placeholder>
+        <BitStack Gap="1rem">
+            <BitShimmer Height="3rem" Width="60%" />
+            @for (var i = 0; i < 4; i++)
+            {
+                <BitStack Gap="0.375rem" aria-hidden="true">
+                    <BitShimmer Height="0.75rem" Width="50%" />
+                    <BitShimmer Height="0.625rem" Width="90%" />
+                </BitStack>
+            }
+        </BitStack>
+    </Placeholder>
+    <ChildContent>
+        @if (Data is { AverageRating: { } average } reviews)
+        {
+            <div class="figures">
+                <div class="figure">
+                    <BitText Typography="BitTypography.H4" Element="span">@average.ToString("0.0", CultureInfo.CurrentCulture)</BitText>
+                    <BitRating ReadOnly AllowHalf Value="Math.Round(average * 2) / 2" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="@((rating, max) => Localizer[nameof(AppStrings.ProductRatingAriaLabel), rating, max])" />
+                </div>
+                <div class="figure">
+                    <BitText Typography="BitTypography.H4" Element="span">@reviews.RatingsCount.ToString("N0")</BitText>
+                    <BitText Typography="BitTypography.Body2" Element="span" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.DashboardRatings)]</BitText>
+                </div>
+                <div class="figure">
+                    <BitText Typography="BitTypography.H4" Element="span">@reviews.ReviewsCount.ToString("N0")</BitText>
+                    <BitText Typography="BitTypography.Body2" Element="span" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.ProductReviews)]</BitText>
+                </div>
+                @if (reviews.PendingReviewsCount > 0)
+                {
+                    <div class="figure">
+                        <BitText Typography="BitTypography.H4" Element="span" Color="BitColor.Warning">@reviews.PendingReviewsCount.ToString("N0")</BitText>
+                        <BitText Typography="BitTypography.Body2" Element="span" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.ProductReviewWaiting)]</BitText>
+                    </div>
+                }
+            </div>
+
+            <ul class="reviews">
+                @foreach (var review in reviews.LatestReviews)
+                {
+                    <li @key="review.Id">
+                        <a class="review" href="@($"{PageUrls.AddOrEditProduct}/{review.ProductId}")">
+                            <span class="heading">
+                                <BitText Typography="BitTypography.Body2" Element="span" NoWrap Weight="BitFontWeight.Semibold" Class="app-latin-digits">@review.ProductName</BitText>
+                                @if (review.Status is ProductReviewStatus.Pending)
+                                {
+                                    <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Warning" Text="@Localizer[nameof(AppStrings.ProductReviewWaiting)]" />
+                                }
+                                <span class="stars" role="img" aria-label="@Localizer[nameof(AppStrings.ProductRatingAriaLabel), review.Rating, 5]">
+                                    <BitIcon IconName="@BitIconName.FavoriteStarFill" Size="BitSize.Small" Color="BitColor.Warning" />
+                                    <BitText Typography="BitTypography.Body2" Element="span">@review.Rating.ToString("N0")</BitText>
+                                </span>
+                            </span>
+                            <BitText Typography="BitTypography.Body2" Element="span" NoWrap Dir="BitDir.Auto" Color="BitColor.SecondaryForeground">@review.Text</BitText>
+                            <BitText Typography="BitTypography.Caption1" Element="span" NoWrap Color="BitColor.SecondaryForeground">
+                                @(review.AuthorName ?? Localizer[nameof(AppStrings.ProductReviewShopper)]), @TimeZoneService.ToLocalTime(review.CreatedOn).ToString("d", CultureInfo.CurrentCulture)
+                            </BitText>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <BitEmptyState IconName="@BitIconName.Comment"
+                           Title="@Localizer[nameof(AppStrings.DashboardNoReviewsYet)]"
+                           Description="@Localizer[nameof(AppStrings.DashboardNoReviewsYetHint)]"
+                           Style="min-height:18rem;justify-content:center" />
+        }
+    </ChildContent>
+</DashboardCard>

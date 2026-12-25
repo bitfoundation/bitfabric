@@ -68,9 +68,9 @@ public partial class AppAiChatPanel
         //#if(module == "Sales")
         unsubSearchProducts = PubSubService.Subscribe(ClientAppMessages.SEARCH_PRODUCTS, async (value) =>
         {
-            if (isOpen) return;
-
             var message = (string?)value;
+
+            if (isOpen && string.IsNullOrWhiteSpace(message)) return;
 
             await OpenAndSend(string.IsNullOrWhiteSpace(message) ? Localizer[nameof(AppStrings.AiChatPanelPrompt3)] : message);
         });

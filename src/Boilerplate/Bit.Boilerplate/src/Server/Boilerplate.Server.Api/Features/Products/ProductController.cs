@@ -207,6 +207,10 @@ public partial class ProductController : AppControllerBase, IProductController
         await DbContext.PurgeProductCacheOnceSaved([review.Product.ShortId], cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
+
+        //#if (signalR == true)
+        await PublishDashboardDataChanged(cancellationToken);
+        //#endif
     }
 
     /// <summary>Purges what shows the product now, rather than at the next run of <see cref="CachePurgeJobRunner"/>.</summary>
