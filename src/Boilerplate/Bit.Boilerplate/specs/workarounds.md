@@ -123,5 +123,5 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Symptom:** Delete in the panel of a background job opened its confirmation dimmed and unreachable behind the panel, and so did the prompt that asks a user to confirm it's them.
 - **Cause:** bit BlazorUI's `BitPanel` layers at `--bit-zin-overlay` (1200) and `BitDialog` and `BitModal` at `--bit-zin-modal` (1100), so one that isn't rendered inside the panel lands behind it.
 - **Workaround:** `Styles/app.scss` sets `--bit-Panel-z-index` just below the dialogs.
-- **Upstream:** not reported yet to bit BlazorUI (bitfoundation/bitplatform).
+- **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16063
 - **Remove when:** a Bit.BlazorUI release layers dialogs over panels. To check, drop the rule, open a job on the Background jobs page and press Delete: the dialog must be on top.
