@@ -2841,17 +2841,14 @@
     <value>व्हाइट-लेबलिंग</value>
   </data>
     <data name="AppHomeWhiteLabelText" xml:space="preserve">
-    <value>आपका स्टेटस पेज आपके लोगो, आपके रंग और आपके अपने डोमेन के साथ, bit Fabric के किसी निशान के बिना।</value>
+    <value>आपके हर ग्राहक को आपका ऐप उनके अपने ब्रांड में मिलता है: उनका लोगो, रंग, AI सहायक का नाम और डोमेन।</value>
   </data>
     <data name="AppHomeWhiteLabelLead" xml:space="preserve">
-    <value>अपनी टीम का लोगो, रंग और वेबसाइट एक बार सेट करें, और आपके सभी स्टेटस पेज उन्हें दिखाते हैं। अपना डोमेन, जैसे status.yourapp.com, जोड़ें, और पेज पर कहीं भी bit Fabric का नाम नहीं आता।</value>
+    <value>ये दोनों स्टोर एक ही ऐप हैं। हर एक के अपने उत्पाद और डेटा हैं, और प्रोजेक्ट के अपने टेस्ट जाँचते हैं कि कोई भी दूसरे का डेटा न देखे। स्टोर का मालिक लोगो, रंग और AI सहायक का नाम एक सेटिंग्स पेज पर तय करता है, बिना किसी डेवलपर के, और अपना डोमेन भी जोड़ सकता है। दोनों खोलें और तुलना करें।</value>
   </data>
-    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
-    <value>एडमिन पैनल डेमो का स्टेटस पेज, bit platform के लोगो और रंग के साथ।</value>
-  </data>
-    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
-    <value>CrystaCode.ai का स्टेटस पेज, जल्द आ रहा है।</value>
-  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>{0} से पूछें</value>
+    </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI आपके डेवलपर के रूप में</value>
   </data>
@@ -7192,9 +7189,6 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   </data>
   <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
     <value>हमारे अपने कामकाज के लिए एक ऐप, prototype या MVP नहीं, जिसे हम अपने काम के बदलने के साथ बढ़ाते रहते हैं: jobs और शेड्यूलिंग, तकनीशियनों के लिए एक ऐप जो ऑफ़लाइन काम करे, फ़ोटो और हस्ताक्षर, invoices, और मैनेजरों के लिए डैशबोर्ड।</value>
-  </data>
-  <data name="AppHomeMoreInfo" xml:space="preserve">
-    <value>और जानकारी</value>
   </data>
   <data name="AppHomeHow" xml:space="preserve">
     <value>कैसे?</value>

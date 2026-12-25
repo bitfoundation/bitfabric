@@ -2841,17 +2841,14 @@
     <value>White-labeling</value>
   </data>
     <data name="AppHomeWhiteLabelText" xml:space="preserve">
-    <value>Je statuspagina met je logo, je kleur en je eigen domein, zonder spoor van bit Fabric.</value>
+    <value>Elke klant van je krijgt je app onder een eigen merk: met een eigen logo, kleur, naam voor de AI-assistent en domein.</value>
   </data>
     <data name="AppHomeWhiteLabelLead" xml:space="preserve">
-    <value>Stel het logo, de kleur en de website van je team één keer in, en al je statuspagina's tonen ze. Koppel je eigen domein, zoals status.yourapp.com, en niets op de pagina noemt bit Fabric.</value>
+    <value>Deze twee winkels zijn één app. Elk heeft eigen producten en gegevens, en de tests van het project controleren dat geen van beide die van de ander ziet. De eigenaar kiest het logo, de kleur en de naam van de AI-assistent op een instellingenpagina, zonder ontwikkelaar, en kan een eigen domein koppelen. Open ze allebei en vergelijk.</value>
   </data>
-    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
-    <value>De statuspagina van de Admin panel-demo, met het logo en de kleur van bit platform.</value>
-  </data>
-    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
-    <value>De statuspagina van CrystaCode.ai, binnenkort.</value>
-  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>Vraag {0}</value>
+    </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI als je ontwikkelaar</value>
   </data>
@@ -7192,9 +7189,6 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   </data>
   <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
     <value>Een app voor onze eigen bedrijfsvoering, geen prototype of MVP, die we blijven uitbreiden naarmate ons werk verandert: opdrachten en planning, een monteursapp die offline werkt, foto's en handtekeningen, facturen, en dashboards voor de managers.</value>
-  </data>
-  <data name="AppHomeMoreInfo" xml:space="preserve">
-    <value>Meer info</value>
   </data>
   <data name="AppHomeHow" xml:space="preserve">
     <value>Hoe?</value>

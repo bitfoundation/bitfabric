@@ -101,7 +101,7 @@ public abstract partial class AppHomePageBase : LandingPageBase
     protected string TextOf(AppHomeFeature feature)
     {
         if (feature.Note is { } note)
-            return string.Join(" ", note.Facts.Select(f => $"{f.Term}: {f.Detail}.").Prepend(note.Lead).Append(note.After));
+            return string.Join(" ", [note.Lead, .. (note.Stores ?? []).Select(s => $"{s.Name}: {s.Url}."), .. note.Facts.Select(f => $"{f.Term}: {f.Detail}."), note.After]);
 
         return new Bit.Fabric.LandingPage.Films.Components.AppHomeFilms(Localizer).CaptionsOf(feature.Id);
     }

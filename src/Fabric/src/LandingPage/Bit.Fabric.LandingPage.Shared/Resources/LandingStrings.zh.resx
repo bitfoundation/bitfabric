@@ -2841,17 +2841,14 @@
     <value>白标</value>
   </data>
     <data name="AppHomeWhiteLabelText" xml:space="preserve">
-    <value>你的状态页使用你的徽标、你的颜色和你自己的域名，看不到任何 bit Fabric 的痕迹。</value>
+    <value>你的每位客户都能以自己的品牌使用你的应用：自己的徽标、颜色、AI 助手名称和域名。</value>
   </data>
     <data name="AppHomeWhiteLabelLead" xml:space="preserve">
-    <value>只需设置一次团队的徽标、颜色和网站，你的每个状态页都会显示它们。连接你自己的域名，例如 status.yourapp.com，页面上就不会出现 bit Fabric 的名字。</value>
+    <value>这两家商店是同一个应用。每家都有自己的产品和数据，项目自带的测试会检查它们互相看不到对方的数据。店主在设置页面上设定徽标、颜色和 AI 助手的名称，无需开发人员，还可以连接自己的域名。打开两家商店比较一下。</value>
   </data>
-    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
-    <value>管理面板演示的状态页，使用 bit platform 的徽标和颜色。</value>
-  </data>
-    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
-    <value>CrystaCode.ai 的状态页，即将推出。</value>
-  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>问问 {0}</value>
+    </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI 就是你的开发者</value>
   </data>
@@ -7192,9 +7189,6 @@
   </data>
   <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
     <value>一个用于我们自身运营的应用，而不是原型或 MVP，我们会随着工作的变化不断扩展：工单和排班、可离线使用的技术人员应用、照片和签名、发票，以及供管理人员使用的仪表板。</value>
-  </data>
-  <data name="AppHomeMoreInfo" xml:space="preserve">
-    <value>更多信息</value>
   </data>
   <data name="AppHomeHow" xml:space="preserve">
     <value>怎么做？</value>

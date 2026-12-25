@@ -22,7 +22,14 @@ public static class AppHomeNumbers
     public const string WorkbenchDemoUrl = "https://workbench.bitfabric.co";
 
     /// <summary>The Admin demo's status page on bit platform's own domain, with bit platform's logo and color (See Tenant.LogoId).</summary>
-    public const string WhiteLabelDemoUrl = "https://status.bitplatform.dev";
+    public const string OwnDomainStatusPageUrl = "https://status.bitplatform.dev";
+
+    /// <summary>The Sales demo's two sample stores, one app in two brands, each at an address of its own.</summary>
+    public static readonly AppHomeStore[] WhiteLabelStores =
+    [
+        new("willow", "Willow Home", "https://willow.bitfabric.co", "#0f6cbd", "Ava"),
+        new("summit", "Summit Outdoor", "https://summit.bitfabric.co", "#c2541d", "Scout")
+    ];
 
     /// <summary>The Admin demo's public status page, on bitfabric.co, in the visitor's language: the demos are watched by Production only.</summary>
     public static string DemoStatusPageUrl => $"https://bitfabric.co/{CultureInfo.CurrentUICulture.Name}/status/bit-adminpanel";

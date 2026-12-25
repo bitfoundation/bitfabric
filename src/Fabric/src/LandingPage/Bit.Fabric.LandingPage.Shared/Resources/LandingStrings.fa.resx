@@ -2883,17 +2883,14 @@
     <value>White-labeling</value>
   </data>
     <data name="AppHomeWhiteLabelText" xml:space="preserve">
-    <value>صفحه‌ی وضعیت با لوگو، رنگ و دامنه‌ی خودتان، بدون هیچ نشانی از bit Fabric.</value>
+    <value>هر مشتری شما اپ را با برند خودش می‌گیرد: با لوگو، رنگ، نام دستیار AI و دامنه‌ی خودش.</value>
   </data>
     <data name="AppHomeWhiteLabelLead" xml:space="preserve">
-    <value>لوگو، رنگ و وب‌سایت تیمتان را یک بار تنظیم کنید تا همه‌ی صفحه‌های وضعیتتان آن‌ها را نشان دهند. دامنه‌ی خودتان، مثل status.yourapp.com، را وصل کنید تا هیچ چیز در صفحه از bit Fabric نام نبرد.</value>
+    <value>این دو فروشگاه یک اپ هستند. هر کدام محصولات و داده‌های خودش را دارد و تست‌های خود پروژه بررسی می‌کنند که هیچ‌کدام داده‌های دیگری را نبیند. صاحب هر فروشگاه لوگو، رنگ و نام دستیار AI را در یک صفحه‌ی تنظیمات تعیین می‌کند، بدون نیاز به برنامه‌نویس، و می‌تواند دامنه‌ی خودش را هم وصل کند. هر دو را باز کنید و مقایسه کنید.</value>
   </data>
-    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
-    <value>صفحه‌ی وضعیت دموی پنل مدیریت، با لوگو و رنگ bit platform.</value>
-  </data>
-    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
-    <value>صفحه‌ی وضعیت CrystaCode.ai، به‌زودی.</value>
-  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>از {0} بپرسید</value>
+    </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI به‌عنوان توسعه‌دهندهٔ شما</value>
   </data>
@@ -7234,9 +7231,6 @@
     </data>
     <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
         <value>یک اپ برای عملیات خودمان، نه یک Prototype یا MVP، که با تغییر کارمان مدام گسترشش می‌دهیم: کارها و زمان‌بندی، اپ تکنسین که بدون اینترنت هم کار می‌کند، عکس و امضا، فاکتور، و داشبورد برای مدیران.</value>
-    </data>
-    <data name="AppHomeMoreInfo" xml:space="preserve">
-        <value>اطلاعات بیشتر</value>
     </data>
     <data name="AppHomeHow" xml:space="preserve">
       <value>چطور؟</value>
