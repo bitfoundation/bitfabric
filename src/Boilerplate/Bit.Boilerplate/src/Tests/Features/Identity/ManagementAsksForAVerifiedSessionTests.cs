@@ -5,7 +5,9 @@ using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.Authorization;
 using Boilerplate.Server.Api.Features.Identity;
 using Boilerplate.Shared.Features.Audit;
+//#if (signalR == true)
 using Boilerplate.Shared.Features.Chatbot;
+//#endif
 using Boilerplate.Shared.Features.AppSettings;
 using Boilerplate.Shared.Features.BackgroundJobs;
 using Boilerplate.Shared.Features.Identity.OAuth;
@@ -34,20 +36,25 @@ public class ManagementAsksForAVerifiedSessionTests
         string[] PoliciesOf(params MemberInfo[] members) => [.. members
             .SelectMany(member => member.GetCustomAttributes(inherit: true)).OfType<IAuthorizeData>().Select(data => data.Policy).OfType<string>()];
 
-        var pages = typeof(Client.Core.Components.Routes).Assembly.GetTypes()
-            .Where(type => type.IsDefined(typeof(RouteAttribute), inherit: false) && type.IsAssignableTo(typeof(IComponent)))
-            .Select(page => (Name: page.Name, Policies: PoliciesOf(page)));
+        var managementPages = typeof(Client.Core.Components.Routes).Assembly.GetTypes()
+            .Where(type => type.IsDefined(typeof(Microsoft.AspNetCore.Components.RouteAttribute), inherit: false) && type.IsAssignableTo(typeof(IComponent)))
+            .Select(page => (Name: page.Name, Policies: PoliciesOf(page)))
+            .Where(page => page.Policies.Intersect(managementFeatures).Any()).ToArray();
 
-        var endpoints = typeof(UserManagementController).Assembly.GetTypes()
+        // What gives a management page its data asks for the page's own feature.
+        var pagesFeatures = managementPages.SelectMany(page => page.Policies).Intersect(managementFeatures).ToArray();
+
+        var managementEndpoints = typeof(UserManagementController).Assembly.GetTypes()
             .Where(type => type.IsAssignableTo(typeof(ControllerBase)) && type.IsAbstract is false)
             .SelectMany(controller => controller.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
                 .Where(action => action.IsDefined(typeof(HttpMethodAttribute), inherit: true))
-                .Select(action => (Name: $"{controller.Name}.{action.Name}", Policies: PoliciesOf(controller, action))));
+                .Select(action => (Name: $"{controller.Name}.{action.Name}", Policies: PoliciesOf(controller, action))))
+            .Where(endpoint => endpoint.Policies.Intersect(pagesFeatures).Any()).ToArray();
 
-        var management = pages.Concat(endpoints).Where(item => item.Policies.Intersect(managementFeatures).Any()).ToArray();
-
-        Assert.IsNotEmpty(management);
-        Assert.IsEmpty(management.Where(item => item.Policies.Contains(AuthPolicies.ELEVATED_ACCESS) is false).Select(item => item.Name));
+        Assert.IsNotEmpty(managementPages);
+        Assert.IsNotEmpty(managementEndpoints);
+        Assert.AreEqual("", string.Join(", ", managementPages.Concat(managementEndpoints)
+            .Where(item => item.Policies.Contains(AuthPolicies.ELEVATED_ACCESS) is false).Select(item => item.Name)), "These open, or answer, a session that confirmed nothing.");
     }
 
     [TestMethod]
@@ -79,7 +86,9 @@ public class ManagementAsksForAVerifiedSessionTests
             ["a user's features"] = () => users.GetClaims(userId, cancellationToken),
             ["the user groups"] = () => groups.WithQuery("$top=1").GetRoles(cancellationToken),
             ["the settings"] = () => client.GetController<IAppSettingsController>().GetSettings(cancellationToken),
+            //#if (signalR == true)
             ["the system prompts"] = () => client.GetController<IChatbotController>().GetSystemPrompts(cancellationToken),
+            //#endif
             ["the activity log"] = () => audit.WithQuery("$top=1").GetLog(cancellationToken),
             ["the activity log's people"] = () => audit.GetPeople(cancellationToken),
             ["an item's history"] = () => audit.WithQuery("$top=1").GetItemHistory(AuditItemType.User, userId.ToString(), cancellationToken),

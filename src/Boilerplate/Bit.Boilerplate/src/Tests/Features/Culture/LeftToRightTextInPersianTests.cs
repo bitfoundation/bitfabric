@@ -57,10 +57,12 @@ public class LeftToRightTextInPersianTests : AppPageTest
         var fullName = $"Ellen {suffix}";
         var namedEmail = $"ellen-{suffix}@example.com";
         Guid[] userIds = [await CreateUser(server, email, fullName: null, cancellationToken), await CreateUser(server, namedEmail, fullName, cancellationToken)];
+        var admin = await TestUser.Create(server, cancellationToken);
+        await using var grant = await TestAccountUtils.GrantGlobalAdmin(server, admin.Id, cancellationToken);
 
         try
         {
-            await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
+            await MagicLinkSignInUtils.SignInAgainViaMagicLinkOtp(Page, server, admin.Email, cancellationToken);
             await OpenInPersian(server, PageUrls.Users);
 
             var search = Page.GetByPlaceholder(InPersian(nameof(AppStrings.SearchUsersPlaceholder)));

@@ -350,7 +350,9 @@ public class ActivityLogTests
         await using var server = new AppTestServer();
         await server.Build().Start(cancellationToken);
 
-        await using var admin = await SignInAdmin(server);
+        await using var admin = server.CreateAppClient();
+        var (_, globalAdminGrant) = await SignInGlobalAdmin(admin);
+        await using var __ = globalAdminGrant;
         var products = admin.GetController<IProductController>();
         var audit = admin.GetController<IAuditController>();
 
@@ -418,8 +420,12 @@ public class ActivityLogTests
         await using var server = new AppTestServer();
         await server.Build().Start(cancellationToken);
 
-        await using var firstAdmin = await SignInAdmin(server);
-        await using var secondAdmin = await SignInAdmin(server);
+        await using var firstAdmin = server.CreateAppClient();
+        await using var secondAdmin = server.CreateAppClient();
+        var (_, firstGrant) = await SignInGlobalAdmin(firstAdmin);
+        await using var __ = firstGrant;
+        var (_, secondGrant) = await SignInGlobalAdmin(secondAdmin);
+        await using var ___ = secondGrant;
         var firstCategories = firstAdmin.GetController<ICategoryController>();
         var secondCategories = secondAdmin.GetController<ICategoryController>();
 
@@ -445,20 +451,6 @@ public class ActivityLogTests
 
         history = (await audit.GetItemHistory(AuditItemType.Category, category.Id.ToString(), cancellationToken)).Items!;
         Assert.Contains(row => row.Action is AuditAction.Deleted, history, "Deleting the reloaded category writes no row.");
-    }
-
-    /// <summary>An admin with a privileged session, ProductCatalog_Manage and Audit_View: multitenant, the seeded store admin of the default store.</summary>
-    private async Task<AppClient> SignInAdmin(AppTestServer server)
-    {
-        var client = server.CreateAppClient();
-        string email = TestData.DefaultTestEmail, password = TestData.DefaultTestPassword;
-        //#if (multitenant == true)
-        (email, password) = ("store-admin@bitfabric.co", "12345678");
-        //#endif
-
-        Assert.IsFalse(await client.AuthManager.SignIn(new() { Email = email, Password = password }, TestContext.CancellationToken), "The admin is asked for a second factor.");
-
-        return client;
     }
     //#endif
     //#if (multitenant == true)

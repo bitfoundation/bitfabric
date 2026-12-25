@@ -25,8 +25,9 @@ public class SavedSettingsReachTheAppTests : AppPageTest
         await using var server = new AppTestServer(Context);
         await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = blazorMode).Start(cancellationToken);
 
-        // The seeded test account is the global admin.
-        await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
+        var admin = await TestUser.Create(server, cancellationToken);
+        await using var grant = await TestAccountUtils.GrantGlobalAdmin(server, admin.Id, cancellationToken);
+        await MagicLinkSignInUtils.SignInAgainViaMagicLinkOtp(Page, server, admin.Email, cancellationToken);
 
         try
         {
@@ -56,7 +57,7 @@ public class SavedSettingsReachTheAppTests : AppPageTest
         return Page.GetByText(AppStrings.Gender, new() { Exact = true });
     }
 
-    /// <summary>Changes the switch, then presses <paramref name="button"/> of its row, answering the step-up code the first change asks for.</summary>
+    /// <summary>Changes the switch, then presses <paramref name="button"/> of its row.</summary>
     private async Task ChangeOnTheSettingsPage(AppTestServer server, Func<ILocator, Task> change, string button)
     {
         await Page.GoToInApp(PageUrls.AppSettings);
@@ -67,19 +68,8 @@ public class SavedSettingsReachTheAppTests : AppPageTest
         await change(setting);
         await setting.GetByRole(AriaRole.Button, new() { Name = button, Exact = true }).ClickAsync();
 
-        var otpPrompt = Page.Locator(".bit-otp-inp").First;
         // The snack bar, and the live region that reads it out.
-        var saved = Page.GetByText(AppStrings.AppSettingsSaved, new() { Exact = true }).Filter(new() { Visible = true }).First;
-
-        await Expect(otpPrompt.Or(saved).First).ToBeVisibleAsync();
-
-        if (await otpPrompt.IsVisibleAsync())
-        {
-            var captured = await server.WaitForCapturedEmail(TestData.DefaultTestEmail, e => e.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
-            await BitOtpInputUtils.FillOtpInputs(Page, captured.Token!);
-        }
-
-        await Expect(saved).ToBeVisibleAsync();
+        await Expect(Page.GetByText(AppStrings.AppSettingsSaved, new() { Exact = true }).Filter(new() { Visible = true }).First).ToBeVisibleAsync();
         //#if (api == "Standalone")
 
         // Server.Web stands apart from the api and fetches the values as it starts (See ServerWebAppSettingsRefresher).

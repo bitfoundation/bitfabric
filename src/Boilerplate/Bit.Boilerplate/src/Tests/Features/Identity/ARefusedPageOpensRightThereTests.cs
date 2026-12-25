@@ -42,8 +42,8 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
         await user.SignIn(Page, server);
         await Page.GoToInApp(PageUrls.Settings);
         await usersMenuItem.ClickAsync();
-
         //#if (multitenant == true)
+
         // A global admin who is in no tenant yet: the menu names none either.
         await Expect(Page.Locator(".nav-panel").GetByText(AppStrings.SelectATenant)).ToBeVisibleAsync();
         await Expect(Page.GetByText(string.Format(AppStrings.NotAuthorizedStepsLeft, 2))).ToBeVisibleAsync();

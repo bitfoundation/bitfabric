@@ -21,10 +21,12 @@ public class TheUsersListAnswersItsSearchAndKeysTests : AppPageTest
         var searched = $"Searched {Guid.NewGuid():N}"[..20];
         string[] fullNames = [.. Enumerable.Range(0, 40).Select(_ => $"Listed {Guid.NewGuid():N}"[..20]), .. Enumerable.Range(1, 3).Select(i => $"{searched} {i}")];
         var userIds = await CreateUsers(server, fullNames, cancellationToken);
+        var admin = await TestUser.Create(server, cancellationToken);
+        await using var grant = await TestAccountUtils.GrantGlobalAdmin(server, admin.Id, cancellationToken);
 
         try
         {
-            await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
+            await MagicLinkSignInUtils.SignInAgainViaMagicLinkOtp(Page, server, admin.Email, cancellationToken);
             await Page.GoToInApp(PageUrls.Users);
 
             var searchBox = Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder);

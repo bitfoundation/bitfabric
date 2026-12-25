@@ -184,9 +184,6 @@
     <data name="ProfileTitle" xml:space="preserve">
     <value>پروفایل</value>
   </data>
-    <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>حذف سایر نشست‌ها</value>
-  </data>
     <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>

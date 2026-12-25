@@ -184,9 +184,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>Profiel</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>Probeer andere sessies te verwijderen</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>

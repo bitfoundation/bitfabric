@@ -184,9 +184,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>الملف الشخصي</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>جرب إزالة جلسات أخرى</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>

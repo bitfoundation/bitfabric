@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using Bunit;
+using Bit.BlazorUI;
 using Microsoft.Extensions.Time.Testing;
 using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Shared.Features.BackgroundJobs;
@@ -26,11 +27,9 @@ public class AnOpenPageOutlivesItsVerificationTests
     [TestMethod]
     public async Task AnOpenPage_Should_StayAndAskOnceForItsNextRead()
     {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
+        await using var server = await StartServer();
 
-        var clock = new FakeTimeProvider(DateTimeOffset.UtcNow);
-        await using var ctx = server.CreateBunitContext(services => services.Replace(ServiceDescriptor.Singleton<TimeProvider>(clock)));
+        await using var ctx = server.CreateBunitContext();
         await using var grant = await SignInVerified(server, ctx);
         var authManager = ctx.Services.GetRequiredService<AuthManager>();
 
@@ -38,7 +37,7 @@ public class AnOpenPageOutlivesItsVerificationTests
         await cut.WaitForAssertionAsync(() => Assert.HasCount(1, cut.FindComponents<UsersPage>()), timeout);
         var page = cut.FindComponent<UsersPage>().Instance;
 
-        clock.Advance(TimeSpan.FromMinutes(31));
+        await UntilTheVerificationEnds(ctx);
         await cut.InvokeAsync(() => authManager.RefreshToken(requestedBy: nameof(AnOpenPage_Should_StayAndAskOnceForItsNextRead)));
 
         Assert.AreSame(page, cut.FindComponent<UsersPage>().Instance, "The page the user works in was taken from them.");
@@ -70,8 +69,7 @@ public class AnOpenPageOutlivesItsVerificationTests
     [TestMethod]
     public async Task TheBackgroundJobsPage_Should_SendNothingByItselfOnceTheVerificationEnds()
     {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
+        await using var server = await StartServer();
 
         var reads = 0;
         var jobs = A.Fake<IBackgroundJobsController>();
@@ -92,8 +90,7 @@ public class AnOpenPageOutlivesItsVerificationTests
         clock.Advance(TimeSpan.FromSeconds(5));
         await cut.WaitForAssertionAsync(() => Assert.IsGreaterThan(readsBefore, reads, "The page doesn't keep itself current."), timeout);
 
-        clock.Advance(TimeSpan.FromMinutes(31));
-        await Task.Delay(TimeSpan.FromSeconds(1), TestContext.CancellationToken);
+        await UntilTheVerificationEnds(ctx);
         readsBefore = reads;
 
         for (var tick = 0; tick < 5; tick++)
@@ -105,6 +102,26 @@ public class AnOpenPageOutlivesItsVerificationTests
         Assert.AreEqual(readsBefore, reads, "The page went on reading by itself.");
         Assert.HasCount(1, cut.FindComponents<BackgroundJobsPage>());
         Assert.IsEmpty(cut.FindComponents<ElevatedAccessModal>(), "A page nobody is at asked for a code.");
+    }
+
+    /// <summary>Long enough for a page to open, short enough to wait out: the policy reads the machine's clock.</summary>
+    private async Task<AppTestServer> StartServer()
+    {
+        var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration => configuration["Identity:ElevatedAccessExpiration"] = "0.00:00:20").Start(TestContext.CancellationToken);
+
+        return server;
+    }
+
+    private async Task UntilTheVerificationEnds(BunitContext ctx)
+    {
+        var accessToken = await ctx.Services.GetRequiredService<IStorageService>().GetItem("access_token");
+        var endsIn = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false).GetElevatedSessionExpiresOn() - DateTimeOffset.UtcNow;
+
+        if (endsIn > TimeSpan.Zero)
+        {
+            await Task.Delay(endsIn.Value + TimeSpan.FromSeconds(1), TestContext.CancellationToken);
+        }
     }
 
     /// <summary>The page the way the app's router opens it, with the place its prompts open in.</summary>

@@ -184,9 +184,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>个人资料</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>尝试移除其他会话</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
