@@ -46,6 +46,9 @@ public partial class EditableSettingsMetadataAttribute(string propertyName, Type
 
 public enum AppSettingGroup
 {
+    //#if (multitenant == true || signalR == true)
+    Brand,
+    //#endif
     General,
     Features,
     Security,

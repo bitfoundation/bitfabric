@@ -1,10 +1,10 @@
 @inherits AppComponentBase
 
 @* A plain root element, so the scoped ::deep styles apply. *@
-<div class="@($"product-card {(Featured ? "featured" : null)} {Class}")" aria-hidden="@(Product is null ? "true" : null)">
+<div class="@($"product-card {Class}")" aria-hidden="@(Product is null ? "true" : null)">
     @if (Product is null)
     {
-        <BitCard FullSize CoverRatio="@CoverRatio" Classes="@(new() { Cover = "cover", Main = "main" })">
+        <BitCard FullSize CoverRatio="1" Classes="@(new() { Cover = "cover" })">
             <Cover>
                 <BitShimmer Width="100%" Height="100%" />
             </Cover>
@@ -24,21 +24,40 @@
                  Title="@Product.Name"
                  Subtitle="@Product.CategoryName"
                  HeadingLevel="@HeadingLevel"
-                 CoverRatio="@CoverRatio"
-                 Classes="@(new() { Cover = "cover", Main = "main", Title = "name app-latin-digits", Subtitle = "app-latin-digits" })">
+                 CoverRatio="1"
+                 Classes="@(new() { Cover = "cover", Title = "name app-latin-digits", Subtitle = "app-latin-digits" })">
             <Cover>
                 <BitImage MaximizeFrame
                           StartVisible
-                          ImageFit="BitImageFit.Contain"
-                          Loading="@(Featured ? null : BitImageLoading.Lazy)"
+                          ImageFit="BitImageFit.Cover"
+                          Loading="BitImageLoading.Lazy"
                           Src="@(Product.GetPrimaryMediumImageUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc)"
                           FallbackSrc="@ProductImage.PlaceholderSrc"
-                          Alt="@Product.PrimaryImageAltText" />
+                          Alt="@Product.Images.FirstOrDefault()?.AltText"
+                          Class="@(IsSoldOut ? "sold-out" : null)" />
+                @if (Mark is not null)
+                {
+                    <span class="mark @(IsSoldOut is false && Product.DiscountPercent is not null ? "mark-discount" : null)"><bdi>@Mark</bdi></span>
+                }
             </Cover>
             <ChildContent>
-                <BitText Numeric Element="p" Typography="@(Featured ? BitTypography.H5 : BitTypography.Subtitle1)" Class="price">
-                    @Product.FormattedPrice
-                </BitText>
+                <div class="facts">
+                    <span class="prices">
+                        <BitText Numeric Element="span" Typography="BitTypography.Subtitle1">@Product.FormattedPrice</BitText>
+                        @if (Product.FormattedPreviousPrice is { } previousPrice)
+                        {
+                            <BitText Numeric Element="s" Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" AriaLabel="@Localizer[nameof(AppStrings.ProductPriceBefore), previousPrice]">@previousPrice</BitText>
+                        }
+                    </span>
+                    @if (Product.AverageRating is { } rating)
+                    {
+                        <span class="rating" role="img" aria-label="@Localizer[nameof(AppStrings.ProductRatedBy), rating.ToString("0.0", CultureInfo.CurrentCulture), Product.RatingsCount.ToString("N0")]">
+                            <BitIcon IconName="@BitIconName.FavoriteStarFill" Size="BitSize.Small" Color="BitColor.Warning" />
+                            <BitText Element="span" Typography="BitTypography.Body2">@rating.ToString("0.0", CultureInfo.CurrentCulture)</BitText>
+                            <BitText Element="span" Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">(@Product.RatingsCount.ToString("N0"))</BitText>
+                        </span>
+                    }
+                </div>
             </ChildContent>
         </BitCard>
     }

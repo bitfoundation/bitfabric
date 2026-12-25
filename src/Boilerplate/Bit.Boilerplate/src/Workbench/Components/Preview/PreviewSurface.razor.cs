@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
 
 namespace Boilerplate.Workbench.Components.Preview;
@@ -10,15 +11,71 @@ namespace Boilerplate.Workbench.Components.Preview;
 /// </summary>
 public partial class PreviewSurface
 {
+    /// <summary>Bumped by the app's SOFT_RESTART, which makes the page anew, as the app's Routes does.</summary>
+    private int restarts;
+    private readonly List<Action> unsubscribers = [];
+
+    [AutoInject] private PubSubService pubSubService = default!;
+
     [Parameter] public WorkbenchPageInfo Page { get; set; } = default!;
 
     /// <summary>Draws the device's status bar over the top safe area, for previews of handheld devices.</summary>
     [Parameter] public bool ShowStatusBar { get; set; }
     //#if (multitenant == true)
 
-    [AutoInject] private Boilerplate.Client.Core.ClientCoreSettings settings = default!;
+    [AutoInject] private ChromeStore chromeStore = default!;
+    [AutoInject] private WorkbenchTenants tenants = default!;
 
-    /// <summary>The app's own brand and the whole app's switches, without which the app's components hide what a tenant may turn off.</summary>
-    private TenantProfileDto TenantProfile => field ??= new() { FeatureSwitches = settings.FeatureSwitches };
+    private TenantDto? currentTenant;
+    private MarkupString? tenantAccentStyle;
+
+    /// <summary>Its switches are the whole app's, without which the app's components hide what a tenant may turn off.</summary>
+    private TenantProfileDto tenantProfile = new();
+
+    private object? followedTenant;
     //#endif
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.SOFT_RESTART, _ => InvokeAsync(() =>
+        {
+            restarts++;
+            StateHasChanged();
+        })));
+        //#if (multitenant == true)
+
+        Subscribe(chromeStore);
+        unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.TENANT_UPDATED, _ => InvokeAsync(StateHasChanged)));
+        //#endif
+    }
+    //#if (multitenant == true)
+
+    /// <summary>New objects only when something of the tenant changed, as every component that takes them renders again with them.</summary>
+    private void FollowTheTenant()
+    {
+        var current = tenants.Current;
+        var profile = tenants.Profile;
+        object state = (current?.Id, current?.Version, profile.LogoId
+            //#if (signalR == true)
+            , profile.AssistantName
+            //#endif
+            );
+
+        if (Equals(state, followedTenant)) return;
+
+        followedTenant = state;
+        currentTenant = current;
+        tenantProfile = profile;
+        tenantAccentStyle = TenantAccentStyle.Build(profile.AccentColor);
+    }
+    //#endif
+
+    public override async ValueTask DisposeAsync()
+    {
+        unsubscribers.ForEach(unsubscribe => unsubscribe());
+
+        await base.DisposeAsync();
+    }
 }

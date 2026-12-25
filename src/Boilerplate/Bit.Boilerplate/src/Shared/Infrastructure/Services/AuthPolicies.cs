@@ -31,6 +31,16 @@ public class AuthPolicies
     /// </summary>
     public const string TFA_ENABLED = nameof(TFA_ENABLED);
 
+    /// <summary>
+    /// Opens the App settings page to whoever may change something there: the settings, with
+    /// <see cref="AppFeatures.Management.AppSettings_Manage"/>
+    //#if (multitenant == true)
+    /// , or the current tenant's brand, name and address, with <see cref="AppFeatures.Management.Tenant_Manage"/>
+    //#endif
+    /// .
+    /// </summary>
+    public const string APP_SETTINGS_PAGE = nameof(APP_SETTINGS_PAGE);
+
     //#if (multitenant == true)
     /// <summary>
     /// Determines whether the signed-in user currently selected a tenant,

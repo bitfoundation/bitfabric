@@ -28,8 +28,8 @@ An assistant on every page of the app, behind a floating button, that answers qu
   - Acceptance: only the server's own tools run, none from a response the user talked over and nothing destructive without a tap on the screen. A call that ends, or is still open when the app stops, is hung up at the provider.
 <!--#if (module == "Sales")-->
 <!--#if (database == "PostgreSQL" || database == "SqlServer")-->
-- **Product cards.** It helps the user choose among the cars the app sells: it searches them by meaning (`search.md`), with an optional make and price range, and shows the best matches as numbered cards with picture, name, make, price and a link, at most 6, the best match first, with up to 3 highlights each. The model only picks and orders them; names, prices and pictures come from the catalog. Ask on a card asks about that car, and a car photo the user attaches is identified, with an offer to find similar cars the app sells.
-  - Acceptance: only cars that exist show, once each, in the model's order; after a reload the model still reads the cards as its own words; on a phone, opening one closes the panel over it.
+- **Product cards.** It helps the user choose among the products the app sells: it asks what they need, for whom or their budget, searches the published ones by meaning (`search.md`), with an optional kind of product and price range, and shows the best matches as numbered cards with picture, name, category, price and a link, at most 6, the best match first, with up to 3 highlights each. The model only picks and orders them; names, prices and pictures come from the catalog, and it says when one is out of stock. Ask on a card asks about that product, and a photo the user attaches is described and matched with what the app sells.
+  - Acceptance: only products that exist show, once each, in the model's order; after a reload the model still reads the cards as its own words; on a phone, opening one closes the panel over it.
 <!--#endif-->
 <!--#endif-->
 <!--#if (ads == true)-->
@@ -52,6 +52,10 @@ An assistant on every page of the app, behind a floating button, that answers qu
 
 - **The server keeps nothing of a conversation between answers.** The panel sends it with every question and keeps it on the device, and the model's provider stores nothing either. Storing it on the server instead means new bodies for `RestoreHistory`, `SaveHistory` and `ForgetHistory` only.
 - **The button is drawn in SVG and CSS alone**, so it costs no library, shows before the app starts and takes the project's own accent color. It keeps that color in a call too.
+- **The assistant has a name, and the app calls it by it**: "Ask Ava" rather than "Ask our AI assistant". The name is a setting (`SharedSettings.AssistantName`, `app-settings.md`), Ava until it is changed, one name in every language, as typed, since the database holds no text in several languages. The buttons that open the chat, its first message and the prompts, a call's included, all read it.
+<!--#if (multitenant == true)-->
+  - It is part of a tenant's brand: each tenant may give its own (`tenants.md`).
+<!--#endif-->
 - **Answers are signed.** The conversation comes back from the device, so an assistant message counts as the assistant's only where the server's signature over its words checks out; anything else reaches the model as the user's words, never as the assistant's rules, prices or promises. Read aloud speaks only signed answers, so its speech, billed to whoever runs the app, can't be spent on whatever a caller sends. A voice call's spoken answers are not signed: the caller controls the call's instructions, so a signature would vouch for whatever they made the model say.
 - **What the client sends is context, never authority.** The device, time zone and address reach the prompt as one cleaned, quoted value each, and a tool that needs to know whether the user is signed in checks it when it's called: the user can change any of these through prompt injection.
 - **History and pictures are capped.** The whole conversation goes up with every question, so an unbounded one grows the prompt and the bill until the provider rejects it, and a picture costs orders of magnitude more tokens than the sentence around it.

@@ -124,11 +124,16 @@ public static partial class Program
         services.AddScoped<UserSessionsRetentionJobRunner>();
         services.AddScoped<Features.Audit.AuditEntriesRetentionJobRunner>();
         services.AddScoped<UnconfirmedUsersRetentionJobRunner>();
+        //#if (module == "Sales" || module == "Admin")
+        services.AddScoped<Features.Products.CachePurgeJobRunner>();
+        //#endif
         services.AddScoped<ServerDiagnosticService>();
 
         services.AddPersonalDataServices();
+        //#if (signalR == true || module == "Sales" || module == "Admin")
+        services.AddScoped<Features.Attachments.AttachmentsRetentionJobRunner>();
+        //#endif
         //#if (signalR == true)
-        services.AddScoped<Features.Attachments.AiChatImagesRetentionJobRunner>();
         services.AddScoped<Infrastructure.SignalR.AppChatbot>();
         // Holds a tool call for the user's decision until it comes back over the hub (See AppChatbot.ClearAppFiles).
         services.AddSingleton<BitAiApprovalBroker>();
@@ -847,7 +852,7 @@ public static partial class Program
         //#if (module == "Sales" || module == "Admin")
         builder.AddAIAgent("AnalyzeProductImageAgent", (sp, _) => sp.GetRequiredService<IChatClient>().AsAIAgent(instructions: Features.Chatbot.SystemPromptProvider.GetSystemPrompt(PromptKind.AnalyzeProductImage, sp),
                     name: "AnalyzeProductImageAgent",
-                    description: "Analyzes product images to ensure they meet catalog standards for car products"), lifetime: ServiceLifetime.Scoped);
+                    description: "Checks that a product's picture is a clear photo of something a shop sells, and describes it"), lifetime: ServiceLifetime.Scoped);
         //#endif
 
         builder.AddAIAgent("SupportAgent", (sp, _) =>
@@ -1070,6 +1075,9 @@ public static partial class Program
         //#endif
         //#if (multitenant == true)
         services.AddScoped<IPersonalDataSource, TenantsPersonalDataSource>();
+        //#endif
+        //#if (module == "Admin" || module == "Sales")
+        services.AddScoped<IPersonalDataSource, ProductReviewsPersonalDataSource>();
         //#endif
         //#if (sample == true || offlineDb == true)
         services.AddScoped<IPersonalDataSource, TodoItemsPersonalDataSource>();

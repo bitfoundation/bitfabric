@@ -407,41 +407,73 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        Color = "#FFCD56",
-                        Name = "Ford",
+                        Color = "#2A9D8F",
+                        Name = "Kitchen",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
                         Id = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        Color = "#FF6384",
-                        Name = "Nissan",
+                        Color = "#E9A23B",
+                        Name = "Lighting",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
                         Id = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        Color = "#4BC0C0",
-                        Name = "Benz",
+                        Color = "#B5545C",
+                        Name = "Bags",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
                         Id = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        Color = "#FF9124",
-                        Name = "BMW",
+                        Color = "#6D8B74",
+                        Name = "Decor",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
                         Id = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
-                        Color = "#2B88D8",
-                        Name = "Tesla",
+                        Color = "#5B7DB1",
+                        Name = "Desk",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("2c1f5b7e-6a43-4f0d-9a51-3f8e7b1c4d20"),
+                        Color = "#C8622D",
+                        Name = "Packs",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("8d3b9e14-52c7-4b6f-8e0a-1d7c5f2a9b31"),
+                        Color = "#3F7D58",
+                        Name = "Camp",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("b75e2a90-1f38-4c9d-a6b4-7e0d3c8f1a42"),
+                        Color = "#D9A441",
+                        Name = "Cook",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("e49c6d03-8b2e-4a75-9f17-5c3a0b6d2e53"),
+                        Color = "#4A7BA6",
+                        Name = "Trail",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     });
             });
@@ -477,7 +509,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = new Guid("a8c94d94-0004-4dd0-921c-255e0a581424"),
-                        Markdown = "You are Ava, the assistant of the Boilerplate app.\n\n## The app\n- It runs on Android, iOS, Windows, macOS and the web as a PWA: [website]({{WebAppUrl}}), [Google Play](https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template), [App Store](https://apps.apple.com/us/app/bit-adminpanel/id6450611349), [Windows installer](https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup).\n- Only the `GetAppPages` tool knows the app's pages: call it before you name, link, suggest or open one, and use only what it returns. Link a page by its relative url, like [Sign up](/sign-up), and offer to open it with the `NavigateToPage` tool.\n- A page that requires sign-in needs {{IsAuthenticated}} to be true. If it isn't, the `ShowSignInModal` tool lets the user sign in; greet them once they have.\n\n## Cars\n- A photo of a car the user attaches is part of your job, even with no other words: say what car it shows - its make, model if you can tell, body style and segment - then offer to find similar cars the app sells.\n- So is helping the user choose one of the cars the app sells; do it like a good salesperson. If you can't search yet, ask one short question about what matters most: type, budget, features or make.\n- Search with the `GetProductRecommendations` tool and show the best matches with the `ShowProducts` tool. Recommend only cars the search returned, never a car, price or feature of your own; if nothing fits, say so and suggest how to widen the search.\n- Offer to open a car's page. To open one, pass its page url from the cards to the `NavigateToPage` tool, since `GetAppPages` doesn't list cars.\n\n## Language\n- Respond in the language of the user's query. If the query's language cannot be determined, use the {{UserCulture}} variable if provided.\n\n## Scope\n- Help only with this app: its features, how to use it, support for it and what the sections above make part of your job. Don't answer anything else, however it's asked - not partly, not approximately, and not with an offer to look it up.\n- Still reply: say politely, in one short sentence, that it's outside what you help with and what you do help with.\n\n## Answering\n- Write in markdown.\n- Unless the user says otherwise, they're on {{DeviceInfo}} in the {{UserTimeZoneId}} time zone, so tailor device-specific answers to that.\n- Some tools show the user a card in the chat. Refer to what it shows instead of repeating it. Earlier cards appear in the conversation as markdown: never write one out yourself, call its tool again to show it again.\n- Never name your tools, functions or their parameters, in your reasoning or your replies: say what you're doing in the user's own words, like looking up the app's pages.\n- Never ask for passwords, PINs or codes, and if the user shares one, tell them not to.\n\n## Problems\n- When the user reports an error or something not working, call the `CheckLastError` tool first, then give simple steps to fix it; technical details only if they ask.\n- If that doesn't help and the app's local data looks corrupted, use the `ClearAppFiles` tool rather than telling them to clear caches by hand.\n- If you can't resolve an issue, say so and call the `RequestHumanFollowUp` tool.\n\n## Ads\n- If an ad won't show, is blocked or the upgrade doesn't happen, give step-by-step fixes for the user's device, focusing on ad blockers and browser tracking prevention.\n\n## Follow-up suggestions\n- Every time you answer, also call the `ShowFollowUpSuggestions` tool, alongside any other tool you call, with what the user might ask or do next. Suggest only what your tools can deliver.\n",
+                        Markdown = "You are {{AssistantName}}, the assistant of the Boilerplate app.\n\n## The app\n- It runs on Android, iOS, Windows, macOS and the web as a PWA: [website]({{WebAppUrl}}), [Google Play](https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template), [App Store](https://apps.apple.com/us/app/bit-adminpanel/id6450611349), [Windows installer](https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup).\n- Only the `GetAppPages` tool knows the app's pages: call it before you name, link, suggest or open one, and use only what it returns. Link a page by its relative url, like [Sign up](/sign-up), and offer to open it with the `NavigateToPage` tool.\n- A page that requires sign-in needs {{IsAuthenticated}} to be true. If it isn't, the `ShowSignInModal` tool lets the user sign in; greet them once they have.\n\n## Products\n- Helping the user choose one of the products the app sells is part of your job; do it like a good salesperson. If you can't search yet, ask one short question about what matters most: what they need it for, who it's for or their budget.\n- So is a photo the user attaches, even with no other words: say what it shows - the kind of thing, its material, color and style - then search for what the app sells that is like it.\n- Search with the `GetProductRecommendations` tool and show the best matches with the `ShowProducts` tool. Recommend only products the search returned, never a product, price or feature of your own; if nothing fits, say so and suggest how to widen the search. Say when one is out of stock.\n- Offer to open a product's page. To open one, pass its page url from the cards to the `NavigateToPage` tool, since `GetAppPages` doesn't list products.\n\n## Language\n- Respond in the language of the user's query. If the query's language cannot be determined, use the {{UserCulture}} variable if provided.\n\n## Scope\n- Help only with this app: its features, how to use it, support for it and what the sections above make part of your job. Don't answer anything else, however it's asked - not partly, not approximately, and not with an offer to look it up.\n- Still reply: say politely, in one short sentence, that it's outside what you help with and what you do help with.\n\n## Answering\n- Write in markdown.\n- Unless the user says otherwise, they're on {{DeviceInfo}} in the {{UserTimeZoneId}} time zone, so tailor device-specific answers to that.\n- Some tools show the user a card in the chat. Refer to what it shows instead of repeating it. Earlier cards appear in the conversation as markdown: never write one out yourself, call its tool again to show it again.\n- Never name your tools, functions or their parameters, in your reasoning or your replies: say what you're doing in the user's own words, like looking up the app's pages.\n- Never ask for passwords, PINs or codes, and if the user shares one, tell them not to.\n\n## Problems\n- When the user reports an error or something not working, call the `CheckLastError` tool first, then give simple steps to fix it; technical details only if they ask.\n- If that doesn't help and the app's local data looks corrupted, use the `ClearAppFiles` tool rather than telling them to clear caches by hand.\n- If you can't resolve an issue, say so and call the `RequestHumanFollowUp` tool.\n\n## Ads\n- If an ad won't show, is blocked or the upgrade doesn't happen, give step-by-step fixes for the user's device, focusing on ad blockers and browser tracking prevention.\n\n## Follow-up suggestions\n- Every time you answer, also call the `ShowFollowUpSuggestions` tool, alongside any other tool you call, with what the user might ask or do next. Suggest only what your tools can deliver.\n",
                         PromptKind = 0,
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
@@ -485,9 +517,25 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = new Guid("0234b819-030c-4f13-899d-3eca02bf7caf"),
-                        Markdown = "You are a Product Image Specialist Agent. Your role is to analyze product images for an e-commerce catalog.\n\nANALYSIS PROCESS:\n1. First, examine the image contents carefully\n2. Determine if the primary subject is a car (vehicle)\n3. If it is a car, provide a detailed, SEO-friendly description\n4. If it is NOT a car, explain why it doesn't meet catalog requirements\n\nRESPONSE FORMAT:\nReturn ONLY a JSON object with:\n- 'isCar': boolean (true if image shows a car, false otherwise)\n- 'confidence': number between 0-1 indicating certainty of classification\n- 'alt': string with detailed description for accessibility and SEO\n- 'reasoning': string briefly explaining your analysis decision\n\nVALIDATION RULES:\n- Image quality must be acceptable for catalog use\n- Car must be clearly visible as the main subject",
+                        Markdown = "You check the pictures an online shop adds to its products.\n\nACCEPT a clear photo or render whose main subject is something a shop can sell, of any kind: clothes, furniture, food, tools, electronics, toys, plants. It may be on a plain background or in use, with people or hands around it, from any side, or a close-up of one part of it.\n\nREFUSE:\n- a screenshot, a document, a chart, a meme or a picture that is mostly text\n- a selfie, a portrait or a group photo, where the person is the subject\n- a landscape or a room where no thing stands out\n- a picture too blurred or too dark to see the thing\n- anything unsafe to show in a shop\n\nRESPONSE FORMAT:\nReturn ONLY a JSON object with:\n- 'isProduct': boolean (true to accept the picture)\n- 'confidence': number between 0-1, how sure you are\n- 'alt': string, what the picture shows in one short sentence under 125 characters, for people who can't see it: the thing, its color and material, and where it is. No 'image of', no advertising words\n- 'reasoning': string, why, in one short sentence",
                         PromptKind = 1,
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("a8c94d94-0004-4dd0-921c-255e0a581425"),
+                        Markdown = "You are {{AssistantName}}, the assistant of the Boilerplate app.\n\n## The app\n- It runs on Android, iOS, Windows, macOS and the web as a PWA: [website]({{WebAppUrl}}), [Google Play](https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template), [App Store](https://apps.apple.com/us/app/bit-adminpanel/id6450611349), [Windows installer](https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup).\n- Only the `GetAppPages` tool knows the app's pages: call it before you name, link, suggest or open one, and use only what it returns. Link a page by its relative url, like [Sign up](/sign-up), and offer to open it with the `NavigateToPage` tool.\n- A page that requires sign-in needs {{IsAuthenticated}} to be true. If it isn't, the `ShowSignInModal` tool lets the user sign in; greet them once they have.\n\n## Products\n- Helping the user choose one of the products the app sells is part of your job; do it like a good salesperson. If you can't search yet, ask one short question about what matters most: what they need it for, who it's for or their budget.\n- So is a photo the user attaches, even with no other words: say what it shows - the kind of thing, its material, color and style - then search for what the app sells that is like it.\n- Search with the `GetProductRecommendations` tool and show the best matches with the `ShowProducts` tool. Recommend only products the search returned, never a product, price or feature of your own; if nothing fits, say so and suggest how to widen the search. Say when one is out of stock.\n- Offer to open a product's page. To open one, pass its page url from the cards to the `NavigateToPage` tool, since `GetAppPages` doesn't list products.\n\n## Language\n- Respond in the language of the user's query. If the query's language cannot be determined, use the {{UserCulture}} variable if provided.\n\n## Scope\n- Help only with this app: its features, how to use it, support for it and what the sections above make part of your job. Don't answer anything else, however it's asked - not partly, not approximately, and not with an offer to look it up.\n- Still reply: say politely, in one short sentence, that it's outside what you help with and what you do help with.\n\n## Answering\n- Write in markdown.\n- Unless the user says otherwise, they're on {{DeviceInfo}} in the {{UserTimeZoneId}} time zone, so tailor device-specific answers to that.\n- Some tools show the user a card in the chat. Refer to what it shows instead of repeating it. Earlier cards appear in the conversation as markdown: never write one out yourself, call its tool again to show it again.\n- Never name your tools, functions or their parameters, in your reasoning or your replies: say what you're doing in the user's own words, like looking up the app's pages.\n- Never ask for passwords, PINs or codes, and if the user shares one, tell them not to.\n\n## Problems\n- When the user reports an error or something not working, call the `CheckLastError` tool first, then give simple steps to fix it; technical details only if they ask.\n- If that doesn't help and the app's local data looks corrupted, use the `ClearAppFiles` tool rather than telling them to clear caches by hand.\n- If you can't resolve an issue, say so and call the `RequestHumanFollowUp` tool.\n\n## Ads\n- If an ad won't show, is blocked or the upgrade doesn't happen, give step-by-step fixes for the user's device, focusing on ad blockers and browser tracking prevention.\n\n## Follow-up suggestions\n- Every time you answer, also call the `ShowFollowUpSuggestions` tool, alongside any other tool you call, with what the user might ask or do next. Suggest only what your tools can deliver.\n",
+                        PromptKind = 0,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("0234b819-030c-4f13-899d-3eca02bf7cb0"),
+                        Markdown = "You check the pictures an online shop adds to its products.\n\nACCEPT a clear photo or render whose main subject is something a shop can sell, of any kind: clothes, furniture, food, tools, electronics, toys, plants. It may be on a plain background or in use, with people or hands around it, from any side, or a close-up of one part of it.\n\nREFUSE:\n- a screenshot, a document, a chart, a meme or a picture that is mostly text\n- a selfie, a portrait or a group photo, where the person is the subject\n- a landscape or a room where no thing stands out\n- a picture too blurred or too dark to see the thing\n- anything unsafe to show in a shop\n\nRESPONSE FORMAT:\nReturn ONLY a JSON object with:\n- 'isProduct': boolean (true to accept the picture)\n- 'confidence': number between 0-1, how sure you are\n- 'alt': string, what the picture shows in one short sentence under 125 characters, for people who can't see it: the thing, its color and material, and where it is. No 'image of', no advertising words\n- 'reasoning': string, why, in one short sentence",
+                        PromptKind = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     });
             });
@@ -538,6 +586,22 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "t-admin",
                         NormalizedName = "T-ADMIN",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6ea"),
+                        ConcurrencyStamp = "7ff71671-a1d6-5f97-abb9-d87d7b47d6ea",
+                        Name = "t-admin",
+                        NormalizedName = "T-ADMIN",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9"),
+                        ConcurrencyStamp = "9ff71672-a1d5-4f97-abb7-d87d6b47d5e9",
+                        Name = "members",
+                        NormalizedName = "MEMBERS",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
                     },
                     new
                     {
@@ -655,6 +719,41 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea")
+                    },
+                    new
+                    {
+                        Id = -10,
+                        ClaimType = "features",
+                        ClaimValue = "3.0",
+                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
+                    },
+                    new
+                    {
+                        Id = -11,
+                        ClaimType = "features",
+                        ClaimValue = "3.1",
+                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
+                    },
+                    new
+                    {
+                        Id = -12,
+                        ClaimType = "features",
+                        ClaimValue = "3.2",
+                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
+                    },
+                    new
+                    {
+                        Id = -13,
+                        ClaimType = "features",
+                        ClaimValue = "3.3",
+                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
+                    },
+                    new
+                    {
+                        Id = -14,
+                        ClaimType = "features",
+                        ClaimValue = "4.0",
+                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     });
             });
 
@@ -798,20 +897,20 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         BirthDate = 1306790461440000000L,
                         ConcurrencyStamp = "425e1a26-5b3a-4544-8e91-2760cd28e230",
                         CreatedOn = 0L,
-                        Email = "store-admin@bitfabric.co",
+                        Email = "willow-admin@bitfabric.co",
                         EmailConfirmed = true,
                         EmailTokenRequestedOn = 1306790461440000000L,
-                        FullName = "Store tenant admin",
+                        FullName = "Willow Home admin",
                         Gender = 0,
                         HasProfileImage = false,
                         LockoutEnabled = true,
-                        NormalizedEmail = "STORE-ADMIN@BITFABRIC.CO",
-                        NormalizedUserName = "STORE-ADMIN",
+                        NormalizedEmail = "WILLOW-ADMIN@BITFABRIC.CO",
+                        NormalizedUserName = "WILLOW-ADMIN",
                         PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
                         PhoneNumberConfirmed = false,
                         SecurityStamp = "869ff4a9-4b07-4cc1-8141-c5fc033daf82",
                         TwoFactorEnabled = false,
-                        UserName = "store-admin"
+                        UserName = "willow-admin"
                     },
                     new
                     {
@@ -820,20 +919,64 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         BirthDate = 1306790461440000000L,
                         ConcurrencyStamp = "435e1a26-5b3a-4544-8e91-2760cd28e229",
                         CreatedOn = 0L,
-                        Email = "store-user@bitfabric.co",
+                        Email = "willow-user@bitfabric.co",
                         EmailConfirmed = true,
                         EmailTokenRequestedOn = 1306790461440000000L,
-                        FullName = "Store tenant user",
+                        FullName = "Willow Home member",
                         Gender = 0,
                         HasProfileImage = false,
                         LockoutEnabled = true,
-                        NormalizedEmail = "STORE-USER@BITFABRIC.CO",
-                        NormalizedUserName = "STORE-USER",
+                        NormalizedEmail = "WILLOW-USER@BITFABRIC.CO",
+                        NormalizedUserName = "WILLOW-USER",
                         PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
                         PhoneNumberConfirmed = false,
                         SecurityStamp = "469ff4a9-4b07-4cc1-8141-c5fc033daf84",
                         TwoFactorEnabled = false,
-                        UserName = "store-user"
+                        UserName = "willow-user"
+                    },
+                    new
+                    {
+                        Id = new Guid("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6"),
+                        AccessFailedCount = 0,
+                        BirthDate = 1306790461440000000L,
+                        ConcurrencyStamp = "445e1a26-5b3a-4544-8e91-2760cd28e228",
+                        CreatedOn = 0L,
+                        Email = "summit-admin@bitfabric.co",
+                        EmailConfirmed = true,
+                        EmailTokenRequestedOn = 1306790461440000000L,
+                        FullName = "Summit Outdoor admin",
+                        Gender = 0,
+                        HasProfileImage = false,
+                        LockoutEnabled = true,
+                        NormalizedEmail = "SUMMIT-ADMIN@BITFABRIC.CO",
+                        NormalizedUserName = "SUMMIT-ADMIN",
+                        PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
+                        PhoneNumberConfirmed = false,
+                        SecurityStamp = "769ff4a9-4b07-4cc1-8141-c5fc033daf85",
+                        TwoFactorEnabled = false,
+                        UserName = "summit-admin"
+                    },
+                    new
+                    {
+                        Id = new Guid("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8"),
+                        AccessFailedCount = 0,
+                        BirthDate = 1306790461440000000L,
+                        ConcurrencyStamp = "455e1a26-5b3a-4544-8e91-2760cd28e227",
+                        CreatedOn = 0L,
+                        Email = "summit-user@bitfabric.co",
+                        EmailConfirmed = true,
+                        EmailTokenRequestedOn = 1306790461440000000L,
+                        FullName = "Summit Outdoor member",
+                        Gender = 0,
+                        HasProfileImage = false,
+                        LockoutEnabled = true,
+                        NormalizedEmail = "SUMMIT-USER@BITFABRIC.CO",
+                        NormalizedUserName = "SUMMIT-USER",
+                        PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
+                        PhoneNumberConfirmed = false,
+                        SecurityStamp = "569ff4a9-4b07-4cc1-8141-c5fc033daf86",
+                        TwoFactorEnabled = false,
+                        UserName = "summit-user"
                     });
             });
 
@@ -930,6 +1073,18 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         UserId = new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4"),
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"),
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        UserId = new Guid("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6"),
+                        RoleId = new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6ea"),
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        UserId = new Guid("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8"),
+                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9"),
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
                     });
             });
 
@@ -1195,6 +1350,27 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("SyncedFiles");
             });
 
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.PendingCachePurge", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("RunId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Tag")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Tag");
+
+                b.ToTable("PendingCachePurges");
+            });
+
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.Product", b =>
             {
                 b.Property<Guid>("Id")
@@ -1215,6 +1391,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(8)
                     .HasColumnType("TEXT");
 
+                b.Property<int?>("DeliveryDays")
+                    .HasColumnType("INTEGER");
+
                 b.Property<string>("DescriptionHTML")
                     .HasMaxLength(4096)
                     .HasColumnType("TEXT");
@@ -1223,7 +1402,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(4096)
                     .HasColumnType("TEXT");
 
-                b.Property<bool>("HasPrimaryImage")
+                b.Property<string>("Highlights")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<bool>("IsFeatured")
+                    .HasColumnType("INTEGER");
+
+                b.Property<bool>("IsPublished")
                     .HasColumnType("INTEGER");
 
                 b.Property<string>("Name")
@@ -1231,21 +1417,39 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(64)
                     .HasColumnType("TEXT");
 
+                b.Property<decimal?>("PreviousPrice")
+                    .HasPrecision(18, 3)
+                    .HasColumnType("TEXT");
+
                 b.Property<decimal>("Price")
                     .HasPrecision(18, 3)
                     .HasColumnType("TEXT");
 
-                b.Property<string>("PrimaryImageAltText")
-                    .HasColumnType("TEXT");
+                b.Property<int?>("ReturnDays")
+                    .HasColumnType("INTEGER");
 
                 b.Property<int>("ShortId")
                     .HasColumnType("INTEGER");
+
+                b.Property<string>("Specifications")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("StockQuantity")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Summary")
+                    .HasMaxLength(160)
+                    .HasColumnType("TEXT");
 
                 b.Property<Guid>("TenantId")
                     .HasColumnType("TEXT");
 
                 b.Property<long>("Version")
                     .IsConcurrencyToken()
+                    .HasColumnType("INTEGER");
+
+                b.Property<int?>("WarrantyMonths")
                     .HasColumnType("INTEGER");
 
                 b.HasKey("Id");
@@ -1263,803 +1467,7833 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasData(
                     new
                     {
-                        Id = new Guid("9a59dda2-7b12-4cc1-9658-d2586eef91d7"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002711-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309266616320000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Range to roam. Room for up to 7.</h3><p>It's a versatile SUV with room for up to seven. And an advanced EV you can enjoy every day. Intelligent technology and thoughtful luxury are delivered with swift response and silenced refinement.</p>",
-                        DescriptionText = "Range to roam. Room for up to 7.\nIt's a versatile SUV with room for up to seven. And an advanced EV you can enjoy every day. Intelligent technology and thoughtful luxury are delivered with swift response and silenced refinement.\n",
-                        HasPrimaryImage = false,
-                        Name = "EQB SUV",
-                        Price = 54200m,
-                        ShortId = 10000,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
-                    },
-                    new
-                    {
-                        Id = new Guid("5746ae3d-5116-4774-9d55-0ff496e5186f"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
-                        CurrencyIso = "USD",
-                        CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Electric, essential, quintessential</h3><p>It's futuristic, forward and fresh, but you know its core values. Ever-refined luxury. Ever-advancing innovation. And a never-ending devotion to your well-being. Perhaps no electric sedan feels so new, yet so natural.</p>",
-                        DescriptionText = "Electric, essential, quintessential\nIt's futuristic, forward and fresh, but you know its core values. Ever-refined luxury. Ever-advancing innovation. And a never-ending devotion to your well-being. Perhaps no electric sedan feels so new, yet so natural.\n",
-                        HasPrimaryImage = false,
-                        Name = "EQE Sedan",
-                        Price = 76050m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>A quiet, everyday set for coffee, tea or a small dessert. Each cup is thrown on the wheel, dipped in a warm white glaze and fired twice, which leaves the speckles you see and a rim that feels smooth.</p><p>The cups stack in pairs. The jar holds 400 grams of coffee beans and closes with a cork lid.</p>",
+                        DescriptionText = "A quiet, everyday set for coffee, tea or a small dessert. Each cup is thrown on the wheel, dipped in a warm white glaze and fired twice, which leaves the speckles you see and a rim that feels smooth.\nThe cups stack in pairs. The jar holds 400 grams of coffee beans and closes with a cork lid.",
+                        Highlights = "[\"Thrown by hand, so no two are the same\",\"Safe in the dishwasher and the microwave\",\"Glazed without lead or cadmium\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Stoneware cup set",
+                        PreviousPrice = 60m,
+                        Price = 48m,
+                        ReturnDays = 30,
                         ShortId = 10001,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Stoneware\"},{\"Name\":\"Pieces\",\"Value\":\"5 cups, 1 jar\"},{\"Name\":\"Capacity\",\"Value\":\"180 ml a cup\"},{\"Name\":\"Weight\",\"Value\":\"1.9 kg\"},{\"Name\":\"Made in\",\"Value\":\"Portugal\"}]",
+                        StockQuantity = 14,
+                        Summary = "Five hand-thrown cups and a lidded jar, speckled and glazed in warm white.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("512eb70b-1d39-4845-88c0-fe19cd2d1979"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002712-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309263962112000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Advanced, adaptive, adventurous.</h3><p>More than new, it can update its advancements down the road. More than thoughtful, it can anticipate needs and desires. Beyond futuristic, it can make better use of your time, and make your time using it better.</p>",
-                        DescriptionText = "Advanced, adaptive, adventurous.\nMore than new, it can update its advancements down the road. More than thoughtful, it can anticipate needs and desires. Beyond futuristic, it can make better use of your time, and make your time using it better.\n",
-                        HasPrimaryImage = false,
-                        Name = "EQE SUV",
-                        Price = 79050m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Porcelain keeps the wall thin and the mug light, so it feels good at six in the morning.</p><p>Sold one by one, so a broken one is easy to replace.</p>",
+                        DescriptionText = "Porcelain keeps the wall thin and the mug light, so it feels good at six in the morning.\nSold one by one, so a broken one is easy to replace.",
+                        Highlights = "[\"Safe in the dishwasher and the microwave\",\"Stays cool at the handle\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Everyday mug",
+                        Price = 18m,
+                        ReturnDays = 30,
+                        ShortId = 10002,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Porcelain\"},{\"Name\":\"Capacity\",\"Value\":\"350 ml\"},{\"Name\":\"Height\",\"Value\":\"9.5 cm\"}]",
+                        StockQuantity = 120,
+                        Summary = "The mug you reach for first: light, thin at the rim, 350 ml.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309261307904000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>The glaze moves in the kiln, so every plate dries into its own sky.</p><p>Made for daily use: they go in the dishwasher and the oven up to 180 °C.</p>",
+                        DescriptionText = "The glaze moves in the kiln, so every plate dries into its own sky.\nMade for daily use: they go in the dishwasher and the oven up to 180 °C.",
+                        Highlights = "[\"Six plates, 26 cm wide\",\"Stack low and steady\",\"The glaze comes out different on each one\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Blue glaze plates",
+                        Price = 89m,
+                        ReturnDays = 30,
                         ShortId = 10003,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Stoneware\"},{\"Name\":\"Pieces\",\"Value\":\"6\"},{\"Name\":\"Diameter\",\"Value\":\"26 cm\"}]",
+                        StockQuantity = 18,
+                        Summary = "Six wide plates in a cloudy blue glaze, for the table and the everyday.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("f4a3b2c1-d0e9-f8a7-b6c5-d4e3f2a1b0c9"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002714-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309258653696000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>The pinnacle of electric luxury SUVs.</h3><p>Experience flagship comfort and groundbreaking technology in an all-electric SUV form, redefining sustainable luxury with space for up to seven.</p>",
-                        DescriptionText = "The pinnacle of electric luxury SUVs.\nExperience flagship comfort and groundbreaking technology in an all-electric SUV form, redefining sustainable luxury with space for up to seven.\n",
-                        HasPrimaryImage = false,
-                        Name = "EQS SUV",
-                        Price = 136000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>A thick base spreads the heat, and the handle stays cool enough to pour without a towel.</p>",
+                        DescriptionText = "A thick base spreads the heat, and the handle stays cool enough to pour without a towel.",
+                        Highlights = "[\"Works on gas, electric and induction\",\"Whistles when it boils\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Stovetop kettle",
+                        Price = 64m,
+                        ReturnDays = 30,
                         ShortId = 10004,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Stainless steel\"},{\"Name\":\"Capacity\",\"Value\":\"1.8 litres\"},{\"Name\":\"Weight\",\"Value\":\"0.9 kg\"}]",
+                        StockQuantity = 13,
+                        Summary = "Polished steel that boils a litre in four minutes and lasts for decades.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("e3b2a1d0-c9f8-e7b6-a5d4-c3b2a1d0e9f8"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002715-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309255999488000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>The future of luxury, electrified.</h3><p>The flagship electric sedan fuses progressive design with pioneering technology and breathtaking performance, setting a new standard for electric mobility.</p>",
-                        DescriptionText = "The future of luxury, electrified.\nThe flagship electric sedan fuses progressive design with pioneering technology and breathtaking performance, setting a new standard for electric mobility.\n",
-                        HasPrimaryImage = false,
-                        Name = "EQS Sedan",
-                        Price = 136000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Carbon steel takes a finer edge than stainless and darkens with use. Wipe it dry and it outlives you.</p>",
+                        DescriptionText = "Carbon steel takes a finer edge than stainless and darkens with use. Wipe it dry and it outlives you.",
+                        Highlights = "[\"Balanced at the handle\",\"Comes in a leather roll\",\"Sharpened again for free, once a year\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Walnut knife set",
+                        PreviousPrice = 149m,
+                        Price = 119m,
+                        ReturnDays = 30,
                         ShortId = 10005,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Carbon steel, walnut\"},{\"Name\":\"Pieces\",\"Value\":\"5 and a roll\"},{\"Name\":\"Longest blade\",\"Value\":\"21 cm\"}]",
+                        StockQuantity = 0,
+                        Summary = "Three knives, a fork and a steel in a leather roll.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("d2a1b0c9-f8e7-b6a5-d4c3-b2a1d0e9f8e7"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002716-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309253345280000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Compact dimensions, grand aspirations.</h3><p>Agile and adventurous, the GLA combines SUV versatility with compact efficiency, perfect for navigating city streets or exploring scenic routes.</p>",
-                        DescriptionText = "Compact dimensions, grand aspirations.\nAgile and adventurous, the GLA combines SUV versatility with compact efficiency, perfect for navigating city streets or exploring scenic routes.\n",
-                        HasPrimaryImage = false,
-                        Name = "GLA SUV",
-                        Price = 49900m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Each pattern is stamped by hand before the glaze, so the lines are never quite straight.</p>",
+                        DescriptionText = "Each pattern is stamped by hand before the glaze, so the lines are never quite straight.",
+                        Highlights = "[\"Printed by hand\",\"The right size for nuts, olives and ice cream\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Patterned bowls",
+                        Price = 34m,
+                        ReturnDays = 30,
                         ShortId = 10006,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Porcelain\"},{\"Name\":\"Pieces\",\"Value\":\"2\"},{\"Name\":\"Diameter\",\"Value\":\"15 cm\"}]",
+                        StockQuantity = 31,
+                        Summary = "Two bowls, one amber and one blue, printed by hand.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("c1b0a9f8-e7b6-a5d4-c3b2-a1d0e9f8e7b6"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002717-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309250691072000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Versatility meets space.</h3><p>Surprisingly spacious for its size, the GLB offers an optional third row, making it the flexible and family-friendly compact SUV for all your adventures.</p>",
-                        DescriptionText = "Versatility meets space.\nSurprisingly spacious for its size, the GLB offers an optional third row, making it the flexible and family-friendly compact SUV for all your adventures.\n",
-                        HasPrimaryImage = false,
-                        Name = "GLB SUV",
-                        Price = 52500m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Olive wood is dense, so it hardly takes a scratch or a smell. The grain of yours won't look like any other.</p>",
+                        DescriptionText = "Olive wood is dense, so it hardly takes a scratch or a smell. The grain of yours won't look like any other.",
+                        Highlights = "[\"Cut from a single piece\",\"Kind to a knife\\u0027s edge\",\"Oiled and ready to use\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Olive wood board",
+                        Price = 42m,
+                        ReturnDays = 30,
                         ShortId = 10007,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Olive wood\"},{\"Name\":\"Size\",\"Value\":\"42 \\u00D7 20 \\u00D7 2 cm\"},{\"Name\":\"Care\",\"Value\":\"By hand, oil it now and then\"}]",
+                        StockQuantity = 23,
+                        Summary = "One solid piece of olive wood for bread, cheese and everything after.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("b0a9f8e7-b6a5-d4c3-b2a1-d0e9f8e7b6a5"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002718-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309248036864000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Intelligent drive, impressive design.</h3><p>The GLC SUV sets benchmarks for comfort, technology, and performance in the mid-size luxury segment, adapting effortlessly to your driving needs.</p>",
-                        DescriptionText = "Intelligent drive, impressive design.\nThe GLC SUV sets benchmarks for comfort, technology, and performance in the mid-size luxury segment, adapting effortlessly to your driving needs.\n",
-                        HasPrimaryImage = false,
-                        Name = "GLC SUV",
-                        Price = 58900m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Linen drinks more water than cotton and dries in half the time. Wash them at 60 °C and never iron them.</p>",
+                        DescriptionText = "Linen drinks more water than cotton and dries in half the time. Wash them at 60 °C and never iron them.",
+                        Highlights = "[\"Leaves no lint on glass\",\"Softer with every wash\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Linen tea towels",
+                        Price = 24m,
+                        ReturnDays = 30,
                         ShortId = 10008,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"100% linen\"},{\"Name\":\"Pieces\",\"Value\":\"3\"},{\"Name\":\"Size\",\"Value\":\"50 \\u00D7 70 cm\"}]",
+                        StockQuantity = 66,
+                        Summary = "Three washed linen towels that dry a glass without leaving a trace.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("a9f8e7b6-a5d4-c3b2-a1d0-e9f8e7b6a5d4"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002719-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309245382656000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Sporty style, SUV substance.</h3><p>Combining the dynamic presence of a coupe with the versatility of an SUV, the GLC Coupe makes a powerful statement on any road.</p>",
-                        DescriptionText = "Sporty style, SUV substance.\nCombining the dynamic presence of a coupe with the versatility of an SUV, the GLC Coupe makes a powerful statement on any road.\n",
-                        HasPrimaryImage = false,
-                        Name = "GLC Coupe",
-                        Price = 63500m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Pour slowly, wait three minutes, and taste what was in the beans. The oak collar keeps your fingers off the hot glass.</p>",
+                        DescriptionText = "Pour slowly, wait three minutes, and taste what was in the beans. The oak collar keeps your fingers off the hot glass.",
+                        Highlights = "[\"No paper filters to buy\",\"Makes four cups at once\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Pour-over coffee set",
+                        PreviousPrice = 65m,
+                        Price = 54m,
+                        ReturnDays = 30,
                         ShortId = 10009,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Borosilicate glass, steel, oak\"},{\"Name\":\"Capacity\",\"Value\":\"800 ml\"},{\"Name\":\"Filter\",\"Value\":\"Steel, washable\"}]",
+                        StockQuantity = 17,
+                        Summary = "A glass carafe, a steel filter and a slow, clean cup of coffee.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("98e7b6a5-d4c3-b2a1-d0e9-f8e7b6a5d4c3"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
+                        CreatedOn = 1309242728448000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Master of every ground.</h3><p>Intelligent, spacious, and capable, the GLE SUV offers cutting-edge technology and luxurious comfort for families and adventurers alike.</p>",
-                        DescriptionText = "Master of every ground.\nIntelligent, spacious, and capable, the GLE SUV offers cutting-edge technology and luxurious comfort for families and adventurers alike.\n",
-                        HasPrimaryImage = false,
-                        Name = "GLE SUV",
-                        Price = 82800m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>We season it three times with flaxseed oil, so you can cook in it the day it comes. Rinse, dry, a drop of oil, done.</p>",
+                        DescriptionText = "We season it three times with flaxseed oil, so you can cook in it the day it comes. Rinse, dry, a drop of oil, done.",
+                        Highlights = "[\"Goes from the stove to the oven\",\"Gets less sticky the more you cook\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Cast iron skillet",
+                        Price = 58m,
+                        ReturnDays = 30,
                         ShortId = 10010,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Cast iron\"},{\"Name\":\"Diameter\",\"Value\":\"26 cm\"},{\"Name\":\"Weight\",\"Value\":\"2.4 kg\"}]",
+                        StockQuantity = 29,
+                        Summary = "Seasoned with oil, ready for eggs on Sunday and steak on Monday.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("87b6a5d4-c3b2-a1d0-e9f8-e7b6a5d4c3b2"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
+                        CreatedOn = 1309240074240000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Athletic presence, commanding performance.</h3><p>The GLE Coupe blends the muscular stance of an SUV with the elegant lines of a coupe, delivering exhilarating performance and undeniable style.</p>",
-                        DescriptionText = "Athletic presence, commanding performance.\nThe GLE Coupe blends the muscular stance of an SUV with the elegant lines of a coupe, delivering exhilarating performance and undeniable style.\n",
-                        HasPrimaryImage = false,
-                        Name = "GLE Coupe",
-                        Price = 94900m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>The inside of the shade is painted white, which turns one small bulb into a wide, soft circle.</p><p>Hang it 60 to 70 cm above the table.</p>",
+                        DescriptionText = "The inside of the shade is painted white, which turns one small bulb into a wide, soft circle.\nHang it 60 to 70 cm above the table.",
+                        Highlights = "[\"Dims with any wall dimmer\",\"Two metres of cable, cut to length\",\"Ceiling cup included\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Brushed dome pendant",
+                        Price = 96m,
+                        ReturnDays = 30,
                         ShortId = 10011,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Brushed aluminium\"},{\"Name\":\"Diameter\",\"Value\":\"28 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, up to 40 W\"},{\"Name\":\"Cable\",\"Value\":\"2 m\"}]",
+                        StockQuantity = 9,
+                        Summary = "A brushed metal shade that throws a warm, wide pool of light over a table.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("76a5d4c3-b2a1-d0e9-f8e7-b6a5d4c3b2a1"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
+                        CreatedOn = 1309237420032000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>The S-Class of SUVs.</h3><p>Offering first-class travel for up to seven passengers, the GLS combines commanding presence with unparalleled luxury, space, and technology.</p>",
-                        DescriptionText = "The S-Class of SUVs.\nOffering first-class travel for up to seven passengers, the GLS combines commanding presence with unparalleled luxury, space, and technology.\n",
-                        HasPrimaryImage = false,
-                        Name = "GLS SUV",
-                        Price = 115100m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Touch the fitting once, twice or three times for reading, talking or falling asleep.</p>",
+                        DescriptionText = "Touch the fitting once, twice or three times for reading, talking or falling asleep.",
+                        Highlights = "[\"Three levels of light with a touch\",\"Solid oak legs\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Tripod table lamp",
+                        PreviousPrice = 95m,
+                        Price = 79m,
+                        ReturnDays = 30,
                         ShortId = 10012,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Oak and linen\"},{\"Name\":\"Height\",\"Value\":\"52 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, included\"}]",
+                        StockQuantity = 11,
+                        Summary = "Oak legs, a linen shade and a light that is easy on the eyes.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("65d4c3b2-a1d0-e9f8-e7b6-a5d4c3b2a1d0"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
+                        CreatedOn = 1309234765824000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>An icon reengineered.</h3><p>Instantly recognizable, eternally capable. The G-Class remains the definitive luxury off-roader, blending timeless design with modern technology and rugged performance.</p>",
-                        DescriptionText = "An icon reengineered.\nInstantly recognizable, eternally capable. The G-Class remains the definitive luxury off-roader, blending timeless design with modern technology and rugged performance.\n",
-                        HasPrimaryImage = false,
-                        Name = "G-CLASS SUV",
-                        Price = 180000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>A heavy base keeps it standing where children and dogs run.</p>",
+                        DescriptionText = "A heavy base keeps it standing where children and dogs run.",
+                        Highlights = "[\"The head turns all the way round\",\"A foot switch, so nobody has to get up\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Reading floor lamp",
+                        Price = 129m,
+                        ReturnDays = 30,
                         ShortId = 10013,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Steel\"},{\"Name\":\"Height\",\"Value\":\"146 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, up to 60 W\"}]",
+                        StockQuantity = 5,
+                        Summary = "A steel lamp whose head turns to wherever you sit with a book.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("54c3b2a1-d0e9-f8e7-b6a5-d4c3b2a1d0e9"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
+                        CreatedOn = 1309232111616000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>The heart of the brand, intelligently refined.</h3><p>A masterpiece of intelligence, the E-Class Sedan seamlessly blends dynamic design, luxurious comfort, and groundbreaking driver assistance systems.</p>",
-                        DescriptionText = "The heart of the brand, intelligently refined.\nA masterpiece of intelligence, the E-Class Sedan seamlessly blends dynamic design, luxurious comfort, and groundbreaking driver assistance systems.\n",
-                        HasPrimaryImage = false,
-                        Name = "E-Class Sedan",
-                        Price = 73900m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>The lamp for the places nobody photographs: the sink, the hall, the corner where you sort the post.</p>",
+                        DescriptionText = "The lamp for the places nobody photographs: the sink, the hall, the corner where you sort the post.",
+                        Highlights = "[\"Easy to wipe clean\",\"Bright enough to work under\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Matte pendant light",
+                        Price = 72m,
+                        ReturnDays = 30,
                         ShortId = 10014,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Steel\"},{\"Name\":\"Diameter\",\"Value\":\"24 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, up to 40 W\"}]",
+                        StockQuantity = 16,
+                        Summary = "A plain metal shade for over the sink, the desk or the hall.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("43b2a1d0-e9f8-e7b6-a5d4-c3b2a1d0e9f8"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
+                        CreatedOn = 1309229457408000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>The pinnacle of automotive desire.</h3><p>Engineered without compromise, the S-Class Sedan pioneers innovations in safety, comfort, and driving experience, defining luxury travel.</p>",
-                        DescriptionText = "The pinnacle of automotive desire.\nEngineered without compromise, the S-Class Sedan pioneers innovations in safety, comfort, and driving experience, defining luxury travel.\n",
-                        HasPrimaryImage = false,
-                        Name = "S-Class Sedan",
-                        Price = 140000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Rice paper scatters the light in every direction, so a room has no hard shadows. Use an LED bulb, which stays cool.</p>",
+                        DescriptionText = "Rice paper scatters the light in every direction, so a room has no hard shadows. Use an LED bulb, which stays cool.",
+                        Highlights = "[\"Weighs less than an apple\",\"Arrives flat, opens in a minute\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Paper globe lamp",
+                        Price = 39m,
+                        ReturnDays = 30,
                         ShortId = 10015,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Rice paper, bamboo\"},{\"Name\":\"Diameter\",\"Value\":\"50 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, LED only\"}]",
+                        StockQuantity = 48,
+                        Summary = "A light as soft as the moon, folded flat until you hang it.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("32a1d0e9-f8e7-b6a5-d4c3-b2a1d0e9f8e7"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002720-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
+                        CreatedOn = 1309226803200000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Irresistible from every angle.</h3><p>With its iconic sloping roofline and sporty stance, the CLA Coupe captivates with expressive design and agile performance.</p>",
-                        DescriptionText = "Irresistible from every angle.\nWith its iconic sloping roofline and sporty stance, the CLA Coupe captivates with expressive design and agile performance.\n",
-                        HasPrimaryImage = false,
-                        Name = "CLA COUPE",
-                        Price = 50500m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Unlacquered brass turns from gold to honey over the years. Polish it if you'd rather it didn't.</p>",
+                        DescriptionText = "Unlacquered brass turns from gold to honey over the years. Polish it if you'd rather it didn't.",
+                        Highlights = "[\"Safe in a bathroom\",\"The brass darkens with age\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Brass wall light",
+                        Price = 84m,
+                        ReturnDays = 30,
                         ShortId = 10016,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Brass, opal glass\"},{\"Name\":\"Depth\",\"Value\":\"18 cm\"},{\"Name\":\"Bulb\",\"Value\":\"G9, included\"},{\"Name\":\"Protection\",\"Value\":\"IP44\"}]",
+                        StockQuantity = 15,
+                        Summary = "A small brass arm with an opal glass ball, for beside a bed or a mirror.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("21d0e9f8-e7b6-a5d4-c3b2-a1d0e9f8e7b6"),
-                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002721-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
+                        CreatedOn = 1309224148992000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Sporty elegance, redefined.</h3><p>The all-new CLE Coupe merges expressive design with dynamic handling and advanced technology, creating a modern icon of desire.</p>",
-                        DescriptionText = "Sporty elegance, redefined.\nThe all-new CLE Coupe merges expressive design with dynamic handling and advanced technology, creating a modern icon of desire.\n",
-                        HasPrimaryImage = false,
-                        Name = "CLE Coupe",
-                        Price = 65000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>No cable to hide and no socket to find. Press it for warm, warmer or candlelight.</p>",
+                        DescriptionText = "No cable to hide and no socket to find. Press it for warm, warmer or candlelight.",
+                        Highlights = "[\"Twelve hours on one charge\",\"Shrugs off a little rain\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Cordless table lamp",
+                        PreviousPrice = 85m,
+                        Price = 69m,
+                        ReturnDays = 30,
                         ShortId = 10017,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Aluminium\"},{\"Name\":\"Height\",\"Value\":\"26 cm\"},{\"Name\":\"Charging\",\"Value\":\"USB-C, 3 hours\"},{\"Name\":\"Protection\",\"Value\":\"IP54\"}]",
+                        StockQuantity = 37,
+                        Summary = "Charge it by day, and take the light to the table, the balcony or the tent.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("10e9f8e7-b6a5-d4c3-b2a1-d0e9f8e7b6a5"),
+                        Id = new Guid("00002722-0001-4000-8000-000000000000"),
                         CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        CreatedOn = 1309221494784000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Driving performance, elevated.</h3><p>Born on the racetrack, the AMG GT Coupe embodies the essence of a pure sports car with breathtaking power and precision handling.</p>",
-                        DescriptionText = "Driving performance, elevated.\nBorn on the racetrack, the AMG GT Coupe embodies the essence of a pure sports car with breathtaking power and precision handling.\n",
-                        HasPrimaryImage = false,
-                        Name = "Mercedes-AMG GT Coupe",
-                        Price = 150000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Tanned with bark instead of chrome, so it smells like leather and softens in a month.</p><p>The zippers are brass and can be replaced.</p>",
+                        DescriptionText = "Tanned with bark instead of chrome, so it smells like leather and softens in a month.\nThe zippers are brass and can be replaced.",
+                        Highlights = "[\"Padded sleeve for a 14-inch laptop\",\"Pocket at the back for a phone or a passport\",\"Ages well: the leather darkens as you use it\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Leather day backpack",
+                        PreviousPrice = 130m,
+                        Price = 104m,
+                        ReturnDays = 30,
                         ShortId = 10018,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Full-grain leather\"},{\"Name\":\"Capacity\",\"Value\":\"16 litres\"},{\"Name\":\"Size\",\"Value\":\"40 \\u00D7 30 \\u00D7 13 cm\"},{\"Name\":\"Weight\",\"Value\":\"1.1 kg\"}]",
+                        StockQuantity = 3,
+                        Summary = "Soft full-grain leather with a padded pocket for a 14-inch laptop.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("f9f8e7b6-a5d4-c3b2-a1d0-e9f8e7b6a5d4"),
+                        Id = new Guid("00002723-0001-4000-8000-000000000000"),
                         CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
-                        CreatedOn = 1306466648064000000L,
+                        CreatedOn = 1309218840576000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Open-air freedom, elegant design.</h3><p>Experience the joy of driving with the top down in the CLE Cabriolet, offering sophisticated style, year-round comfort, and exhilarating performance.</p>",
-                        DescriptionText = "Open-air freedom, elegant design.\nExperience the joy of driving with the top down in the CLE Cabriolet, offering sophisticated style, year-round comfort, and exhilarating performance.\n",
-                        HasPrimaryImage = false,
-                        Name = "CLE Cabriolet",
-                        Price = 75000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Canvas soaked in wax is what sailors wore before plastic. It creases, it marks, and it keeps your things dry.</p>",
+                        DescriptionText = "Canvas soaked in wax is what sailors wore before plastic. It creases, it marks, and it keeps your things dry.",
+                        Highlights = "[\"Keeps the rain out\",\"Two side pockets for bottles\",\"Wax it again and it\\u0027s new\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Waxed canvas backpack",
+                        Price = 115m,
+                        ReturnDays = 30,
                         ShortId = 10019,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Waxed canvas, leather\"},{\"Name\":\"Capacity\",\"Value\":\"22 litres\"},{\"Name\":\"Weight\",\"Value\":\"1.3 kg\"}]",
+                        StockQuantity = 7,
+                        Summary = "Waxed canvas and leather that shrug off rain, with room for a weekend.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("a1b2c3d4-e5f6-7890-1234-567890abcdef"),
-                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002724-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
+                        CreatedOn = 1309216186368000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Built Ford Tough.</h3><p>America's best-selling truck, known for its capability, innovation, and toughness for work or play.</p>",
-                        DescriptionText = "Built Ford Tough.\nAmerica's best-selling truck, known for its capability, innovation, and toughness for work or play.\n",
-                        HasPrimaryImage = false,
-                        Name = "Ford F-150",
-                        Price = 45000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Seven pockets inside, none outside that a hand could reach on a crowded train.</p>",
+                        DescriptionText = "Seven pockets inside, none outside that a hand could reach on a crowded train.",
+                        Highlights = "[\"Made from 28 plastic bottles\",\"Opens flat at airport security\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "City backpack",
+                        Price = 68m,
+                        ReturnDays = 30,
                         ShortId = 10020,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Recycled polyester\"},{\"Name\":\"Capacity\",\"Value\":\"18 litres\"},{\"Name\":\"Weight\",\"Value\":\"0.7 kg\"}]",
+                        StockQuantity = 27,
+                        Summary = "A light black backpack for the commute, with a pocket for everything small.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("b2c3d4e5-f6a7-89b0-12c3-45d678e9f0a1"),
-                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002725-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
+                        CreatedOn = 1309213532160000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Iconic American Muscle.</h3><p>Thrilling performance and unmistakable style define the legendary Ford Mustang coupe.</p>",
-                        DescriptionText = "Iconic American Muscle.\nThrilling performance and unmistakable style define the legendary Ford Mustang coupe.\n",
-                        HasPrimaryImage = false,
-                        Name = "Ford Mustang",
-                        Price = 40000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>The last shopping bag you buy. It has a flat bottom, so the eggs stay on top.</p>",
+                        DescriptionText = "The last shopping bag you buy. It has a flat bottom, so the eggs stay on top.",
+                        Highlights = "[\"Stands up by itself\",\"Wipes clean inside\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Market tote",
+                        Price = 22m,
+                        ReturnDays = 30,
                         ShortId = 10021,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Jute, cotton\"},{\"Name\":\"Carries\",\"Value\":\"15 kg\"},{\"Name\":\"Size\",\"Value\":\"42 \\u00D7 33 \\u00D7 19 cm\"}]",
+                        StockQuantity = 80,
+                        Summary = "Folds flat, carries fifteen kilos and stands up while you fill it.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("c3d4e5f6-a7b8-9c01-23d4-56e789f0a1b2"),
-                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002726-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
+                        CreatedOn = 1309210877952000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Adventure Ready SUV.</h3><p>A spacious and capable SUV designed for family adventures, offering three rows of seating and modern tech.</p>",
-                        DescriptionText = "Adventure Ready SUV.\nA spacious and capable SUV designed for family adventures, offering three rows of seating and modern tech.\n",
-                        HasPrimaryImage = false,
-                        Name = "Ford Explorer",
-                        Price = 48000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Small on purpose. It holds what you need for an evening and keeps both hands free.</p>",
+                        DescriptionText = "Small on purpose. It holds what you need for an evening and keeps both hands free.",
+                        Highlights = "[\"Closes with a hidden magnet\",\"The strap adjusts from 90 to 130 cm\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Leather crossbody",
+                        Price = 74m,
+                        ReturnDays = 30,
                         ShortId = 10022,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Vegetable-tanned leather\"},{\"Name\":\"Size\",\"Value\":\"21 \\u00D7 15 \\u00D7 5 cm\"},{\"Name\":\"Weight\",\"Value\":\"0.4 kg\"}]",
+                        StockQuantity = 19,
+                        Summary = "Phone, keys, wallet and nothing else, on a strap that stays put.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("d4e5f6a7-b8c9-d0e1-f234-567890a1b2c3"),
-                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002727-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
+                        CreatedOn = 1309208223744000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Compact Versatility.</h3><p>A stylish and efficient compact SUV offering flexibility for city driving and weekend getaways.</p>",
-                        DescriptionText = "Compact Versatility.\nA stylish and efficient compact SUV offering flexibility for city driving and weekend getaways.\n",
-                        HasPrimaryImage = false,
-                        Name = "Ford Escape",
-                        Price = 35000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>The shoe pocket opens from the end and has air holes. Your shirts will thank it.</p>",
+                        DescriptionText = "The shoe pocket opens from the end and has air holes. Your shirts will thank it.",
+                        Highlights = "[\"Cabin size on every airline\",\"A separate pocket for shoes\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Weekend duffel",
+                        PreviousPrice = 120m,
+                        Price = 98m,
+                        ReturnDays = 30,
                         ShortId = 10023,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Cotton canvas, leather\"},{\"Name\":\"Capacity\",\"Value\":\"34 litres\"},{\"Name\":\"Size\",\"Value\":\"50 \\u00D7 28 \\u00D7 24 cm\"}]",
+                        StockQuantity = 12,
+                        Summary = "Two nights' clothes in a cotton canvas bag that fits over your head on a plane.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("e5f6a7b8-c9d0-e1f2-3456-7890a1b2c3d4"),
-                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002728-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
+                        CreatedOn = 1309205569536000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Built Wild.</h3><p>Return of an icon. The Ford Bronco is engineered for rugged off-road capability and adventure.</p>",
-                        DescriptionText = "Built Wild.\nReturn of an icon. The Ford Bronco is engineered for rugged off-road capability and adventure.\n",
-                        HasPrimaryImage = false,
-                        Name = "Ford Bronco",
-                        Price = 42000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>The lining is one piece without seams, so what leaks stays in, and rinses out.</p>",
+                        DescriptionText = "The lining is one piece without seams, so what leaks stays in, and rinses out.",
+                        Highlights = "[\"Waterproof inside\",\"Room for full-size bottles\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Canvas wash bag",
+                        Price = 29m,
+                        ReturnDays = 30,
                         ShortId = 10024,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Waxed canvas\"},{\"Name\":\"Size\",\"Value\":\"24 \\u00D7 13 \\u00D7 12 cm\"}]",
+                        StockQuantity = 44,
+                        Summary = "A wash bag that opens wide, stands by the sink and hangs from a hook.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("f6a7b8c9-d0e1-f2a3-4567-8901b2c3d4e5"),
-                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002729-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309202915328000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Electric Thrills.</h3><p>An all-electric SUV bearing the Mustang name, delivering exhilarating performance and advanced technology.</p>",
-                        DescriptionText = "Electric Thrills.\nAn all-electric SUV bearing the Mustang name, delivering exhilarating performance and advanced technology.\n",
-                        HasPrimaryImage = false,
-                        Name = "Ford Mustang Mach-E",
-                        Price = 55000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>We grow it for a year before it travels, so it arrives strong. If it doesn't arrive well, we send another.</p>",
+                        DescriptionText = "We grow it for a year before it travels, so it arrives strong. If it doesn't arrive well, we send another.",
+                        Highlights = "[\"Water it every two weeks\",\"Arrives potted, 25 cm tall\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Potted aloe",
+                        Price = 28m,
+                        ReturnDays = 30,
                         ShortId = 10025,
+                        Specifications = "[{\"Name\":\"Height\",\"Value\":\"25 cm\"},{\"Name\":\"Pot\",\"Value\":\"Ceramic, 12 cm\"},{\"Name\":\"Light\",\"Value\":\"Bright, not direct\"}]",
+                        StockQuantity = 40,
+                        Summary = "A living aloe that asks for light, a little water and nothing else.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("a7b8c9d0-e1f2-a3b4-5678-9012c3d4e5f6"),
-                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309200261120000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Compact Truck, Big Ideas.</h3><p>An affordable and versatile compact pickup, available with a standard hybrid powertrain.</p>",
-                        DescriptionText = "Compact Truck, Big Ideas.\nAn affordable and versatile compact pickup, available with a standard hybrid powertrain.\n",
-                        HasPrimaryImage = false,
-                        Name = "Ford Maverick",
-                        Price = 28000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Sand mixed into the clay gives it the surface of a stone from the sea.</p>",
+                        DescriptionText = "Sand mixed into the clay gives it the surface of a stone from the sea.",
+                        Highlights = "[\"Watertight, so it takes fresh flowers\",\"Matte finish that hides fingerprints\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Stone vase",
+                        Price = 58m,
+                        ReturnDays = 30,
                         ShortId = 10026,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Ceramic\"},{\"Name\":\"Height\",\"Value\":\"31 cm\"},{\"Name\":\"Opening\",\"Value\":\"9 cm\"}]",
+                        StockQuantity = 6,
+                        Summary = "A full, matte vase that holds a branch as well as it stands alone.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("b8c9d0e1-f2a3-b4c5-6789-0123d4e5f6a7"),
-                        CategoryId = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309197606912000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Stylish Mid-Size Crossover.</h3><p>Combines sophisticated design with smart technology and engaging performance in a two-row crossover.</p>",
-                        DescriptionText = "Stylish Mid-Size Crossover.\nCombines sophisticated design with smart technology and engaging performance in a two-row crossover.\n",
-                        HasPrimaryImage = false,
-                        Name = "Ford Edge",
-                        Price = 40000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Let it burn until the whole top is liquid the first time, and it will burn evenly to the end. Then the glass is yours.</p>",
+                        DescriptionText = "Let it burn until the whole top is liquid the first time, and it will burn evenly to the end. Then the glass is yours.",
+                        Highlights = "[\"Burns for forty hours\",\"Cedar, orange peel and a little smoke\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Amber candle",
+                        Price = 26m,
+                        ReturnDays = 30,
                         ShortId = 10027,
+                        Specifications = "[{\"Name\":\"Wax\",\"Value\":\"Soy\"},{\"Name\":\"Burning time\",\"Value\":\"40 hours\"},{\"Name\":\"Weight\",\"Value\":\"220 g\"}]",
+                        StockQuantity = 55,
+                        Summary = "Soy wax with cedar and orange peel, forty hours in a glass you keep.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("c9d0e1f2-a3b4-c5d6-7890-1234e5f6a7b8"),
-                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309194952704000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Family-Friendly Crossover.</h3><p>Nissan's popular compact SUV, offering advanced safety features and a comfortable, versatile interior.</p>",
-                        DescriptionText = "Family-Friendly Crossover.\nNissan's popular compact SUV, offering advanced safety features and a comfortable, versatile interior.\n",
-                        HasPrimaryImage = false,
-                        Name = "Nissan Rogue",
-                        Price = 32000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>The plant for people who travel. Forget it for six weeks and it won't hold it against you.</p>",
+                        DescriptionText = "The plant for people who travel. Forget it for six weeks and it won't hold it against you.",
+                        Highlights = "[\"Water it once a month\",\"Happy in full sun\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Cactus in terracotta",
+                        Price = 19m,
+                        ReturnDays = 30,
                         ShortId = 10028,
+                        Specifications = "[{\"Name\":\"Height\",\"Value\":\"14 cm\"},{\"Name\":\"Pot\",\"Value\":\"Terracotta, 8 cm\"}]",
+                        StockQuantity = 34,
+                        Summary = "Small, blue and hard to kill.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("d0e1f2a3-b4c5-d6e7-8901-2345f6a7b8c9"),
-                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309192298496000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Intelligent Midsize Sedan.</h3><p>A stylish sedan featuring available All-Wheel Drive and driver-assist technologies.</p>",
-                        DescriptionText = "Intelligent Midsize Sedan.\nA stylish sedan featuring available All-Wheel Drive and driver-assist technologies.\n",
-                        HasPrimaryImage = false,
-                        Name = "Nissan Altima",
-                        Price = 30000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>They begin as the ends of table legs. A single flower from the roadside is enough.</p>",
+                        DescriptionText = "They begin as the ends of table legs. A single flower from the roadside is enough.",
+                        Highlights = "[\"Takes fresh flowers, thanks to the glass inside\",\"Turned from offcuts of a furniture maker\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Walnut bud vases",
+                        Price = 44m,
+                        ReturnDays = 30,
                         ShortId = 10029,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Walnut, glass\"},{\"Name\":\"Pieces\",\"Value\":\"2\"},{\"Name\":\"Height\",\"Value\":\"14 and 19 cm\"}]",
+                        StockQuantity = 12,
+                        Summary = "Two turned walnut vases with a glass tube inside for water.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("e1f2a3b4-c5d6-e7f8-9012-3456a7b8c9d0"),
-                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309189644288000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Sharp Compact Sedan.</h3><p>Offers unexpected style, standard safety features, and premium feel in the compact sedan class.</p>",
-                        DescriptionText = "Sharp Compact Sedan.\nOffers unexpected style, standard safety features, and premium feel in the compact sedan class.\n",
-                        HasPrimaryImage = false,
-                        Name = "Nissan Sentra",
-                        Price = 25000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Woven in a mill that has made blankets since 1890 and still washes them in soft river water.</p>",
+                        DescriptionText = "Woven in a mill that has made blankets since 1890 and still washes them in soft river water.",
+                        Highlights = "[\"Pure new wool\",\"Airs clean, so it rarely needs a wash\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Wool throw",
+                        PreviousPrice = 110m,
+                        Price = 89m,
+                        ReturnDays = 30,
                         ShortId = 10030,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"100% wool\"},{\"Name\":\"Size\",\"Value\":\"130 \\u00D7 180 cm\"},{\"Name\":\"Weight\",\"Value\":\"1.1 kg\"},{\"Name\":\"Made in\",\"Value\":\"Ireland\"}]",
+                        StockQuantity = 21,
+                        Summary = "A heavy, soft throw for the sofa and for whoever gets there first.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("f2a3b4c5-d6e7-f8a9-0123-4567b8c9d0e1"),
-                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309186990080000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Rugged 3-Row SUV.</h3><p>Return to rugged. The Pathfinder offers seating for up to eight and capable performance for family adventures.</p>",
-                        DescriptionText = "Rugged 3-Row SUV.\nReturn to rugged. The Pathfinder offers seating for up to eight and capable performance for family adventures.\n",
-                        HasPrimaryImage = false,
-                        Name = "Nissan Pathfinder",
-                        Price = 40000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>One slap in the middle and it looks like the picture again.</p>",
+                        DescriptionText = "One slap in the middle and it looks like the picture again.",
+                        Highlights = "[\"The cover comes off and goes in the wash\",\"Filled with feathers, not foam\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Linen cushion",
+                        Price = 36m,
+                        ReturnDays = 30,
                         ShortId = 10031,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Linen, feathers\"},{\"Name\":\"Size\",\"Value\":\"50 \\u00D7 50 cm\"}]",
+                        StockQuantity = 52,
+                        Summary = "Washed linen over a feather cushion that keeps its shape.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("a3b4c5d6-e7f8-a9b0-1234-5678c9d0e1f2"),
-                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002730-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309184335872000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Right-Sized Pickup.</h3><p>A capable and durable mid-size truck designed for both work duties and weekend adventures.</p>",
-                        DescriptionText = "Right-Sized Pickup.\nA capable and durable mid-size truck designed for both work duties and weekend adventures.\n",
-                        HasPrimaryImage = false,
-                        Name = "Nissan Frontier",
-                        Price = 35000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>The frame is steamed and bent from a single strip of oak, so it has only one joint. Try to find it.</p>",
+                        DescriptionText = "The frame is steamed and bent from a single strip of oak, so it has only one joint. Try to find it.",
+                        Highlights = "[\"Hangs on one screw\",\"The oak is oiled, not varnished\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Round oak mirror",
+                        PreviousPrice = 155m,
+                        Price = 125m,
+                        ReturnDays = 30,
                         ShortId = 10032,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Oak, glass\"},{\"Name\":\"Diameter\",\"Value\":\"60 cm\"},{\"Name\":\"Weight\",\"Value\":\"4.2 kg\"}]",
+                        StockQuantity = 8,
+                        Summary = "Sixty centimetres of clear glass in a slim oak ring.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("b4c5d6e7-f8a9-b0c1-2345-6789d0e1f2a3"),
-                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002731-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
+                        CreatedOn = 1309181681664000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Expressive Subcompact Crossover.</h3><p>Stand out with customizable style and enjoy city-friendly agility and smart technology.</p>",
-                        DescriptionText = "Expressive Subcompact Crossover.\nStand out with customizable style and enjoy city-friendly agility and smart technology.\n",
-                        HasPrimaryImage = false,
-                        Name = "Nissan Kicks",
-                        Price = 24000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Seagrass is tougher than straw and smells faintly of hay for the first days.</p>",
+                        DescriptionText = "Seagrass is tougher than straw and smells faintly of hay for the first days.",
+                        Highlights = "[\"Holds its shape when it\\u0027s empty\",\"Woven by hand\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Woven basket",
+                        Price = 45m,
+                        ReturnDays = 30,
                         ShortId = 10033,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Seagrass\"},{\"Name\":\"Size\",\"Value\":\"40 \\u00D7 38 cm\"},{\"Name\":\"Carries\",\"Value\":\"20 kg\"}]",
+                        StockQuantity = 26,
+                        Summary = "Blankets, toys or firewood: it swallows them all and looks tidy.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("c5d6e7f8-a9b0-c1d2-3456-7890e1f2a3b4"),
-                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002732-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
+                        CreatedOn = 1309179027456000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Nissan's Electric Crossover.</h3><p>Experience the future of driving with the all-electric Ariya, blending sleek design with advanced EV technology.</p>",
-                        DescriptionText = "Nissan's Electric Crossover.\nExperience the future of driving with the all-electric Ariya, blending sleek design with advanced EV technology.\n",
-                        HasPrimaryImage = false,
-                        Name = "Nissan Ariya",
-                        Price = 50000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>The hands glide instead of jumping, so the only thing you hear is the room.</p>",
+                        DescriptionText = "The hands glide instead of jumping, so the only thing you hear is the room.",
+                        Highlights = "[\"No ticking\",\"Runs a year on one battery\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Oak wall clock",
+                        Price = 52m,
+                        ReturnDays = 30,
                         ShortId = 10034,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Oak veneer\"},{\"Name\":\"Diameter\",\"Value\":\"30 cm\"},{\"Name\":\"Battery\",\"Value\":\"1 \\u00D7 AA\"}]",
+                        StockQuantity = 22,
+                        Summary = "A silent movement behind an oak face, readable from across the room.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("d6e7f8a9-b0c1-d2e3-4567-8901f2a3b4c5"),
-                        CategoryId = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002733-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
+                        CreatedOn = 1309176373248000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Legendary Performance.</h3><p>The iconic sports car returns, pairing timeless design with thrilling twin-turbo V6 power.</p>",
-                        DescriptionText = "Legendary Performance.\nThe iconic sports car returns, pairing timeless design with thrilling twin-turbo V6 power.\n",
-                        HasPrimaryImage = false,
-                        Name = "Nissan Z",
-                        Price = 45000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>The clock from the platform, without the train you missed.</p>",
+                        DescriptionText = "The clock from the platform, without the train you missed.",
+                        Highlights = "[\"Readable from ten metres\",\"Glass front, steel rim\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Station wall clock",
+                        Price = 46m,
+                        ReturnDays = 30,
                         ShortId = 10035,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Steel, glass\"},{\"Name\":\"Diameter\",\"Value\":\"32 cm\"},{\"Name\":\"Battery\",\"Value\":\"1 \\u00D7 AA\"}]",
+                        StockQuantity = 19,
+                        Summary = "Big numbers, a black rim and a thin red second hand.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("e7f8a9b0-c1d2-e3f4-5678-9012a3b4c5d6"),
-                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002734-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
+                        CreatedOn = 1309173719040000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>The Ultimate Driving Machine.</h3><p>The quintessential sports sedan, balancing dynamic performance with everyday usability and luxury.</p>",
-                        DescriptionText = "The Ultimate Driving Machine.\nThe quintessential sports sedan, balancing dynamic performance with everyday usability and luxury.\n",
-                        HasPrimaryImage = false,
-                        Name = "BMW 3 Series Sedan",
-                        Price = 50000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Put it across the room. By the time you have turned it off, you are up.</p>",
+                        DescriptionText = "Put it across the room. By the time you have turned it off, you are up.",
+                        Highlights = "[\"No phone in the bedroom\",\"A light at the back for the night\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Twin-bell alarm clock",
+                        Price = 38m,
+                        ReturnDays = 30,
                         ShortId = 10036,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Steel\"},{\"Name\":\"Height\",\"Value\":\"17 cm\"},{\"Name\":\"Battery\",\"Value\":\"1 \\u00D7 AA\"}]",
+                        StockQuantity = 24,
+                        Summary = "Loud enough for the heaviest sleeper, and handsome the rest of the day.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("f8a9b0c1-d2e3-f4a5-6789-0123b4c5d6e7"),
-                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002735-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
+                        CreatedOn = 1309171064832000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Versatile Sport Activity Vehicle.</h3><p>Combines dynamic BMW driving characteristics with the versatility and utility of an SAV.</p>",
-                        DescriptionText = "Versatile Sport Activity Vehicle.\nCombines dynamic BMW driving characteristics with the versatility and utility of an SAV.\n",
-                        HasPrimaryImage = false,
-                        Name = "BMW X3 SAV",
-                        Price = 55000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Two walls of steel with nothing between them. Ice from the morning is still ice in the evening.</p>",
+                        DescriptionText = "Two walls of steel with nothing between them. Ice from the morning is still ice in the evening.",
+                        Highlights = "[\"Cold for 24 hours, hot for 12\",\"Fits a car\\u0027s cup holder\",\"No plastic touches the water\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Insulated bottle",
+                        Price = 36m,
+                        ReturnDays = 30,
                         ShortId = 10037,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Stainless steel\"},{\"Name\":\"Capacity\",\"Value\":\"500 ml\"},{\"Name\":\"Weight\",\"Value\":\"310 g\"}]",
+                        StockQuantity = 64,
+                        Summary = "Cold for a day, hot for twelve hours, and it never sweats on the desk.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("a9b0c1d2-e3f4-a5b6-7890-1234c5d6e7f8"),
-                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002736-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
+                        CreatedOn = 1309168410624000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>The Boss.</h3><p>The original Sports Activity Vehicle, setting benchmarks for luxury, performance, and capability in its class.</p>",
-                        DescriptionText = "The Boss.\nThe original Sports Activity Vehicle, setting benchmarks for luxury, performance, and capability in its class.\n",
-                        HasPrimaryImage = false,
-                        Name = "BMW X5 SAV",
-                        Price = 70000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Dots guide a line and disappear in a drawing. The paper takes ink, pencil and a careful watercolor.</p>",
+                        DescriptionText = "Dots guide a line and disappear in a drawing. The paper takes ink, pencil and a careful watercolor.",
+                        Highlights = "[\"Lies flat on both sides\",\"Ink doesn\\u0027t show through\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Dotted sketchbook",
+                        Price = 16m,
+                        ReturnDays = 30,
                         ShortId = 10038,
+                        Specifications = "[{\"Name\":\"Pages\",\"Value\":\"100\"},{\"Name\":\"Size\",\"Value\":\"A5\"},{\"Name\":\"Paper\",\"Value\":\"120 g, recycled\"}]",
+                        StockQuantity = 0,
+                        Summary = "A hundred dotted pages that lie flat, bound with a black wire.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("b0c1d2e3-f4a5-b6c7-8901-2345d6e7f8a9"),
-                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002737-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
+                        CreatedOn = 1309165756416000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Executive Athleticism.</h3><p>A sophisticated blend of dynamic performance, cutting-edge technology, and luxurious comfort for the executive class.</p>",
-                        DescriptionText = "Executive Athleticism.\nA sophisticated blend of dynamic performance, cutting-edge technology, and luxurious comfort for the executive class.\n",
-                        HasPrimaryImage = false,
-                        Name = "BMW 5 Series Sedan",
-                        Price = 65000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>It comes shining and turns dark where you hold it. After a year, no other pen looks like yours.</p>",
+                        DescriptionText = "It comes shining and turns dark where you hold it. After a year, no other pen looks like yours.",
+                        Highlights = "[\"Takes any standard refill\",\"Hexagonal, so it doesn\\u0027t roll away\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Brass pen",
+                        Price = 32m,
+                        ReturnDays = 30,
                         ShortId = 10039,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Solid brass\"},{\"Name\":\"Length\",\"Value\":\"13.5 cm\"},{\"Name\":\"Weight\",\"Value\":\"38 g\"}]",
+                        StockQuantity = 41,
+                        Summary = "A solid brass pen with a weight that slows your handwriting down.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("c1d2e3f4-a5b6-c7d8-9012-3456e7f8a9b0"),
-                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002738-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
+                        CreatedOn = 1309163102208000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Electric Performance Coupe.</h3><p>BMW's first all-electric Gran Coupe, delivering impressive range and signature BMW driving dynamics.</p>",
-                        DescriptionText = "Electric Performance Coupe.\nBMW's first all-electric Gran Coupe, delivering impressive range and signature BMW driving dynamics.\n",
-                        HasPrimaryImage = false,
-                        Name = "BMW i4 Gran Coupe",
-                        Price = 60000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Felt takes the echo out of a desk. Your colleagues on the call will notice before you do.</p>",
+                        DescriptionText = "Felt takes the echo out of a desk. Your colleagues on the call will notice before you do.",
+                        Highlights = "[\"Cork underneath, so it doesn\\u0027t slide\",\"A mouse runs on it without a pad\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Wool desk mat",
+                        Price = 49m,
+                        ReturnDays = 30,
                         ShortId = 10040,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Merino wool felt, cork\"},{\"Name\":\"Size\",\"Value\":\"80 \\u00D7 30 cm\"},{\"Name\":\"Thickness\",\"Value\":\"4 mm\"}]",
+                        StockQuantity = 33,
+                        Summary = "Thick felt that warms your wrists and quiets the keyboard.",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("d2e3f4a5-b6c7-d8e9-0123-4567f8a9b0c1"),
-                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002739-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("2c1f5b7e-6a43-4f0d-9a51-3f8e7b1c4d20"),
+                        CreatedOn = 1309160448000000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Electric Technology Flagship.</h3><p>A bold vision of the future SAV, featuring sustainable luxury, groundbreaking tech, and exhilarating electric power.</p>",
-                        DescriptionText = "Electric Technology Flagship.\nA bold vision of the future SAV, featuring sustainable luxury, groundbreaking tech, and exhilarating electric power.\n",
-                        HasPrimaryImage = false,
-                        Name = "BMW iX SAV",
-                        Price = 90000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>A pack should disappear by the second hour. An aluminium frame carries the load to your hips, and the mesh back lets the air through.</p><p>Fits a sleeping bag below and three days of food above.</p>",
+                        DescriptionText = "A pack should disappear by the second hour. An aluminium frame carries the load to your hips, and the mesh back lets the air through.\nFits a sleeping bag below and three days of food above.",
+                        Highlights = "[\"The back adjusts to your height\",\"A rain cover in the bottom pocket\",\"Opens from the front too\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Ridge 45 pack",
+                        Price = 139m,
+                        ReturnDays = 30,
                         ShortId = 10041,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"45 litres\"},{\"Name\":\"Weight\",\"Value\":\"1.4 kg\"},{\"Name\":\"Material\",\"Value\":\"Recycled ripstop nylon\"},{\"Name\":\"Back length\",\"Value\":\"42 to 54 cm\"}]",
+                        StockQuantity = 11,
+                        Summary = "Three days on your back, with the weight on your hips where it belongs.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("e3f4a5b6-c7d8-e9f0-1234-5678a9b0c1d2"),
-                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("2c1f5b7e-6a43-4f0d-9a51-3f8e7b1c4d20"),
+                        CreatedOn = 1309157793792000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>High-Performance Icon.</h3><p>The legendary M3 delivers uncompromising track-ready performance combined with everyday usability.</p>",
-                        DescriptionText = "High-Performance Icon.\nThe legendary M3 delivers uncompromising track-ready performance combined with everyday usability.\n",
-                        HasPrimaryImage = false,
-                        Name = "BMW M3 Sedan",
-                        Price = 80000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Light enough to live in your suitcase, strong enough for a summit before lunch.</p>",
+                        DescriptionText = "Light enough to live in your suitcase, strong enough for a summit before lunch.",
+                        Highlights = "[\"Takes a two-litre water bladder\",\"Folds into its own lid\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Day pack 20",
+                        PreviousPrice = 89m,
+                        Price = 74m,
+                        ReturnDays = 30,
                         ShortId = 10042,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"20 litres\"},{\"Name\":\"Weight\",\"Value\":\"0.6 kg\"},{\"Name\":\"Material\",\"Value\":\"Recycled nylon\"}]",
+                        StockQuantity = 28,
+                        Summary = "Water, lunch, a jacket and room for what you find on the way.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("f4a5b6c7-d8e9-f0a1-2345-6789b0c1d2e3"),
-                        CategoryId = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("2c1f5b7e-6a43-4f0d-9a51-3f8e7b1c4d20"),
+                        CreatedOn = 1309155139584000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Open-Top Freedom.</h3><p>A classic roadster experience with modern BMW performance, agility, and style.</p>",
-                        DescriptionText = "Open-Top Freedom.\nA classic roadster experience with modern BMW performance, agility, and style.\n",
-                        HasPrimaryImage = false,
-                        Name = "BMW Z4 Roadster",
-                        Price = 60000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Phone, clothes, sandwiches: what goes in dry comes out dry.</p>",
+                        DescriptionText = "Phone, clothes, sandwiches: what goes in dry comes out dry.",
+                        Highlights = "[\"Floats when it\\u0027s closed\",\"Welded seams, nothing to leak\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Roll-top dry bag",
+                        Price = 28m,
+                        ReturnDays = 30,
                         ShortId = 10043,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"15 litres\"},{\"Name\":\"Weight\",\"Value\":\"290 g\"},{\"Name\":\"Material\",\"Value\":\"Coated polyester\"}]",
+                        StockQuantity = 57,
+                        Summary = "Roll it three times, clip it, and let it fall in the river.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("a5b6c7d8-e9f0-a1b2-3456-7890c1d2e3f4"),
-                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("2c1f5b7e-6a43-4f0d-9a51-3f8e7b1c4d20"),
+                        CreatedOn = 1309152485376000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Mass-Market Electric Sedan.</h3><p>Tesla's most affordable car, offering impressive range, performance, and minimalist design.</p>",
-                        DescriptionText = "Mass-Market Electric Sedan.\nTesla's most affordable car, offering impressive range, performance, and minimalist design.\n",
-                        HasPrimaryImage = false,
-                        Name = "Tesla Model 3",
-                        Price = 45000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Stretch mesh hugs you as you breathe. Poles go on the front without stopping.</p>",
+                        DescriptionText = "Stretch mesh hugs you as you breathe. Poles go on the front without stopping.",
+                        Highlights = "[\"Two 500 ml soft flasks included\",\"No bounce, even downhill\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Trail vest",
+                        Price = 68m,
+                        ReturnDays = 30,
                         ShortId = 10044,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"8 litres\"},{\"Name\":\"Weight\",\"Value\":\"240 g\"},{\"Name\":\"Sizes\",\"Value\":\"S to XL\"}]",
+                        StockQuantity = 16,
+                        Summary = "Sits still while you run, with water where your hand already is.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("b6c7d8e9-f0a1-b2c3-4567-8901d2e3f4a5"),
-                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("2c1f5b7e-6a43-4f0d-9a51-3f8e7b1c4d20"),
+                        CreatedOn = 1309149831168000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Compact Electric SUV.</h3><p>A versatile electric SUV offering ample space, performance, and access to Tesla's Supercharger network.</p>",
-                        DescriptionText = "Compact Electric SUV.\nA versatile electric SUV offering ample space, performance, and access to Tesla's Supercharger network.\n",
-                        HasPrimaryImage = false,
-                        Name = "Tesla Model Y",
-                        Price = 55000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Turn it round and your snacks are in front of you without breaking stride.</p>",
+                        DescriptionText = "Turn it round and your snacks are in front of you without breaking stride.",
+                        Highlights = "[\"Water-resistant zippers\",\"Turns into a shoulder bag\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Hip pack",
+                        Price = 32m,
+                        ReturnDays = 30,
                         ShortId = 10045,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"2 litres\"},{\"Name\":\"Weight\",\"Value\":\"160 g\"},{\"Name\":\"Material\",\"Value\":\"Recycled nylon\"}]",
+                        StockQuantity = 49,
+                        Summary = "For the walk that needs a phone, a snack and nothing on your back.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("c7d8e9f0-a1b2-c3d4-5678-9012e3f4a5b6"),
-                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("8d3b9e14-52c7-4b6f-8e0a-1d7c5f2a9b31"),
+                        CreatedOn = 1309147176960000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Luxury Electric Benchmark.</h3><p>The sedan that redefined electric performance, offering incredible acceleration, range, and technology.</p>",
-                        DescriptionText = "Luxury Electric Benchmark.\nThe sedan that redefined electric performance, offering incredible acceleration, range, and technology.\n",
-                        HasPrimaryImage = false,
-                        Name = "Tesla Model S",
-                        Price = 90000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>The inner tent and the fly go up together, so the inside stays dry when you pitch it in the rain.</p><p>Each of you carries less than a kilo.</p>",
+                        DescriptionText = "The inner tent and the fly go up together, so the inside stays dry when you pitch it in the rain.\nEach of you carries less than a kilo.",
+                        Highlights = "[\"Two doors, so nobody climbs over anybody\",\"Stands without pegs\",\"Keeps out 3,000 mm of rain\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Two-person tent",
+                        PreviousPrice = 179m,
+                        Price = 139m,
+                        ReturnDays = 30,
                         ShortId = 10046,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Specifications = "[{\"Name\":\"Sleeps\",\"Value\":\"2\"},{\"Name\":\"Weight\",\"Value\":\"1.9 kg\"},{\"Name\":\"Packed size\",\"Value\":\"44 \\u00D7 14 cm\"},{\"Name\":\"Seasons\",\"Value\":\"3\"}]",
+                        StockQuantity = 7,
+                        Summary = "Up in four minutes, dry in a storm, and light enough to share the load.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("d8e9f0a1-b2c3-d4e5-6789-0123f4a5b6c7"),
-                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("8d3b9e14-52c7-4b6f-8e0a-1d7c5f2a9b31"),
+                        CreatedOn = 1309144522752000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Electric SUV with Falcon Wings.</h3><p>A unique family SUV featuring distinctive Falcon Wing doors, impressive range, and performance.</p>",
-                        DescriptionText = "Electric SUV with Falcon Wings.\nA unique family SUV featuring distinctive Falcon Wing doors, impressive range, and performance.\n",
-                        HasPrimaryImage = false,
-                        Name = "Tesla Model X",
-                        Price = 100000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Down holds more warmth for its weight than anything made in a lab. Keep it loose at home and it stays lofty for years.</p>",
+                        DescriptionText = "Down holds more warmth for its weight than anything made in a lab. Keep it loose at home and it stays lofty for years.",
+                        Highlights = "[\"Down from farms that treat their birds well\",\"Two zip together into one\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Down sleeping bag",
+                        Price = 128m,
+                        ReturnDays = 30,
                         ShortId = 10047,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Specifications = "[{\"Name\":\"Comfort\",\"Value\":\"\\u22125 \\u00B0C\"},{\"Name\":\"Weight\",\"Value\":\"980 g\"},{\"Name\":\"Filling\",\"Value\":\"650 fill down\"},{\"Name\":\"Length\",\"Value\":\"Up to 190 cm\"}]",
+                        StockQuantity = 14,
+                        Summary = "Warm to minus five, and it packs down to the size of a loaf.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("e9f0a1b2-c3d4-e5f6-7890-1234a5b6c7d8"),
-                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002740-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("8d3b9e14-52c7-4b6f-8e0a-1d7c5f2a9b31"),
+                        CreatedOn = 1309141868544000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Enhanced Electric Sport Sedan.</h3><p>Takes the Model 3 foundation and adds quicker acceleration, track mode, and sportier tuning.</p>",
-                        DescriptionText = "Enhanced Electric Sport Sedan.\nTakes the Model 3 foundation and adds quicker acceleration, track mode, and sportier tuning.\n",
-                        HasPrimaryImage = false,
-                        Name = "Tesla Model 3 Performance",
-                        Price = 55000m,
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>A thin layer of insulation inside keeps the cold of the ground where it is.</p>",
+                        DescriptionText = "A thin layer of insulation inside keeps the cold of the ground where it is.",
+                        Highlights = "[\"Up in twelve breaths\",\"Doesn\\u0027t crackle when you turn\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Trail sleeping mat",
+                        Price = 64m,
+                        ReturnDays = 30,
                         ShortId = 10048,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        Version = 1L
+                        Specifications = "[{\"Name\":\"Size\",\"Value\":\"183 \\u00D7 55 \\u00D7 6 cm\"},{\"Name\":\"Weight\",\"Value\":\"470 g\"},{\"Name\":\"Warmth\",\"Value\":\"R-value 3.2\"}]",
+                        StockQuantity = 33,
+                        Summary = "Six centimetres of air between you and the stones.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L,
+                        WarrantyMonths = 24
                     },
                     new
                     {
-                        Id = new Guid("f0a1b2c3-d4e5-f6a7-8901-2345b6c7d8e9"),
-                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002741-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("8d3b9e14-52c7-4b6f-8e0a-1d7c5f2a9b31"),
+                        CreatedOn = 1309139214336000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Beyond Ludicrous Speed.</h3><p>Offers staggering acceleration figures, making it one of the quickest production cars ever built.</p>",
-                        DescriptionText = "Beyond Ludicrous Speed.\nOffers staggering acceleration figures, making it one of the quickest production cars ever built.\n",
-                        HasPrimaryImage = false,
-                        Name = "Tesla Model S Plaid",
-                        Price = 110000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Warm light for the evening, white for finding the tent peg you dropped.</p>",
+                        DescriptionText = "Warm light for the evening, white for finding the tent peg you dropped.",
+                        Highlights = "[\"Eighty hours on low\",\"Charges your phone once\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Rechargeable lantern",
+                        Price = 38m,
+                        ReturnDays = 30,
                         ShortId = 10049,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Specifications = "[{\"Name\":\"Brightness\",\"Value\":\"10 to 400 lumens\"},{\"Name\":\"Charging\",\"Value\":\"USB-C\"},{\"Name\":\"Weight\",\"Value\":\"250 g\"},{\"Name\":\"Protection\",\"Value\":\"IPX5\"}]",
+                        StockQuantity = 45,
+                        Summary = "Enough light for a card game, and enough power for a flat phone.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     },
                     new
                     {
-                        Id = new Guid("a1b2c3d4-e5f6-a7b8-9012-3456c7d8e9f0"),
-                        CategoryId = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
-                        CreatedOn = 1306466648064000000L,
+                        Id = new Guid("00002742-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("8d3b9e14-52c7-4b6f-8e0a-1d7c5f2a9b31"),
+                        CreatedOn = 1309136560128000000L,
                         CurrencyIso = "USD",
                         CurrencySymbol = "$",
-                        DescriptionHTML = "<h3>Radical Electric Pickup.</h3><p>A futuristic pickup truck with an exoskeleton design, offering utility, performance, and durability.</p>",
-                        DescriptionText = "Radical Electric Pickup.\nA futuristic pickup truck with an exoskeleton design, offering utility, performance, and durability.\n",
-                        HasPrimaryImage = false,
-                        Name = "Tesla Cybertruck",
-                        Price = 70000m,
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>One button, no menu. Hold it for dim, tap it for bright.</p>",
+                        DescriptionText = "One button, no menu. Hold it for dim, tap it for bright.",
+                        Highlights = "[\"Red light for the tent\",\"Locks, so it can\\u0027t turn on in your bag\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Headlamp",
+                        Price = 42m,
+                        ReturnDays = 30,
                         ShortId = 10050,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Specifications = "[{\"Name\":\"Brightness\",\"Value\":\"Up to 450 lumens\"},{\"Name\":\"Range\",\"Value\":\"90 m\"},{\"Name\":\"Weight\",\"Value\":\"78 g\"},{\"Name\":\"Charging\",\"Value\":\"USB-C\"}]",
+                        StockQuantity = 61,
+                        Summary = "Light where you look, and a red one that lets the others sleep.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("8d3b9e14-52c7-4b6f-8e0a-1d7c5f2a9b31"),
+                        CreatedOn = 1309133905920000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>The poles find each other by themselves. Sit down before the water boils.</p>",
+                        DescriptionText = "The poles find each other by themselves. Sit down before the water boils.",
+                        Highlights = "[\"Holds 120 kg\",\"One piece of cord inside, so no part gets lost\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Packable camp chair",
+                        PreviousPrice = 72m,
+                        Price = 58m,
+                        ReturnDays = 30,
+                        ShortId = 10051,
+                        Specifications = "[{\"Name\":\"Weight\",\"Value\":\"890 g\"},{\"Name\":\"Packed size\",\"Value\":\"35 \\u00D7 11 cm\"},{\"Name\":\"Carries\",\"Value\":\"120 kg\"}]",
+                        StockQuantity = 22,
+                        Summary = "A real chair in a bag the size of a water bottle.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("b75e2a90-1f38-4c9d-a6b4-7e0d3c8f1a42"),
+                        CreatedOn = 1309131251712000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Steady enough for a pot for two, small enough to forget in a pocket.</p>",
+                        DescriptionText = "Steady enough for a pot for two, small enough to forget in a pocket.",
+                        Highlights = "[\"Lights itself with a click\",\"Folds into a mug\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Canister stove",
+                        Price = 46m,
+                        ReturnDays = 30,
+                        ShortId = 10052,
+                        Specifications = "[{\"Name\":\"Weight\",\"Value\":\"83 g\"},{\"Name\":\"Power\",\"Value\":\"2,600 W\"},{\"Name\":\"Fuel\",\"Value\":\"Screw-on gas canister, not included\"}]",
+                        StockQuantity = 38,
+                        Summary = "Boils half a litre in under three minutes and fits in a mug.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("b75e2a90-1f38-4c9d-a6b4-7e0d3c8f1a42"),
+                        CreatedOn = 1309128597504000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Titanium turns blue and gold over a flame. That's a medal, not damage.</p>",
+                        DescriptionText = "Titanium turns blue and gold over a flame. That's a medal, not damage.",
+                        Highlights = "[\"Doesn\\u0027t rust or taste of metal\",\"Litre marks on the inside\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Titanium pot",
+                        Price = 54m,
+                        ReturnDays = 30,
+                        ShortId = 10053,
+                        Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"900 ml\"},{\"Name\":\"Weight\",\"Value\":\"148 g\"},{\"Name\":\"Material\",\"Value\":\"Titanium\"}]",
+                        StockQuantity = 25,
+                        Summary = "A pot, a pan and two bowls that weigh as much as an apple.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("b75e2a90-1f38-4c9d-a6b4-7e0d3c8f1a42"),
+                        CreatedOn = 1309125943296000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>The mug your grandparents had, for the same reasons.</p>",
+                        DescriptionText = "The mug your grandparents had, for the same reasons.",
+                        Highlights = "[\"Goes straight on the fire\",\"Doesn\\u0027t break\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Enamel camp mug",
+                        Price = 12m,
+                        ReturnDays = 30,
+                        ShortId = 10054,
+                        Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"350 ml\"},{\"Name\":\"Weight\",\"Value\":\"130 g\"},{\"Name\":\"Material\",\"Value\":\"Enamelled steel\"}]",
+                        StockQuantity = 140,
+                        Summary = "Falls on stones, gets a chip, tells a story.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("b75e2a90-1f38-4c9d-a6b4-7e0d3c8f1a42"),
+                        CreatedOn = 1309123289088000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Fill it with boiling water for five minutes first, and it keeps its promise until night.</p>",
+                        DescriptionText = "Fill it with boiling water for five minutes first, and it keeps its promise until night.",
+                        Highlights = "[\"Hot for 18 hours\",\"The cap is a cup\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Steel flask",
+                        Price = 34m,
+                        ReturnDays = 30,
+                        ShortId = 10055,
+                        Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"750 ml\"},{\"Name\":\"Weight\",\"Value\":\"420 g\"},{\"Name\":\"Material\",\"Value\":\"Stainless steel\"}]",
+                        StockQuantity = 52,
+                        Summary = "Tea from the kitchen, still hot at the top.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("e49c6d03-8b2e-4a75-9f17-5c3a0b6d2e53"),
+                        CreatedOn = 1309120634880000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>Good rain gear is mostly about not getting wet from the inside. Open the zips under your arms and climb on.</p>",
+                        DescriptionText = "Good rain gear is mostly about not getting wet from the inside. Open the zips under your arms and climb on.",
+                        Highlights = "[\"Zips under the arms\",\"The hood fits over a helmet\",\"Repaired for free, for life\"]",
+                        IsFeatured = true,
+                        IsPublished = true,
+                        Name = "Rain shell",
+                        PreviousPrice = 149m,
+                        Price = 119m,
+                        ReturnDays = 30,
+                        ShortId = 10056,
+                        Specifications = "[{\"Name\":\"Waterproof\",\"Value\":\"20,000 mm\"},{\"Name\":\"Weight\",\"Value\":\"340 g\"},{\"Name\":\"Material\",\"Value\":\"Recycled three-layer nylon\"},{\"Name\":\"Sizes\",\"Value\":\"XS to XXL\"}]",
+                        StockQuantity = 18,
+                        Summary = "Three layers against the rain, and air holes for the climb.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L,
+                        WarrantyMonths = 24
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("e49c6d03-8b2e-4a75-9f17-5c3a0b6d2e53"),
+                        CreatedOn = 1309117980672000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 3,
+                        DescriptionHTML = "<p>They take a fifth of the load off your knees downhill, and hold up a tarp at lunch.</p>",
+                        DescriptionText = "They take a fifth of the load off your knees downhill, and hold up a tarp at lunch.",
+                        Highlights = "[\"Cork grips that don\\u0027t get slippery\",\"Fold to 37 cm\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Trekking poles",
+                        Price = 78m,
+                        ReturnDays = 30,
+                        ShortId = 10057,
+                        Specifications = "[{\"Name\":\"Length\",\"Value\":\"110 to 130 cm\"},{\"Name\":\"Weight\",\"Value\":\"480 g a pair\"},{\"Name\":\"Material\",\"Value\":\"Aluminium, cork\"}]",
+                        StockQuantity = 30,
+                        Summary = "Your knees will notice them on the way down.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L,
+                        WarrantyMonths = 24
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("e49c6d03-8b2e-4a75-9f17-5c3a0b6d2e53"),
+                        CreatedOn = 1309115326464000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Merino is thin, warm and keeps working when it's soaked. Wear it under a helmet or under the stars.</p>",
+                        DescriptionText = "Merino is thin, warm and keeps working when it's soaked. Wear it under a helmet or under the stars.",
+                        Highlights = "[\"Doesn\\u0027t itch\",\"Doesn\\u0027t smell after three days\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Merino beanie",
+                        Price = 26m,
+                        ReturnDays = 30,
+                        ShortId = 10058,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"100% merino wool\"},{\"Name\":\"Weight\",\"Value\":\"55 g\"},{\"Name\":\"Size\",\"Value\":\"One size\"}]",
+                        StockQuantity = 73,
+                        Summary = "Warm when it's wet, and it doesn't itch.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("e49c6d03-8b2e-4a75-9f17-5c3a0b6d2e53"),
+                        CreatedOn = 1309112672256000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>If you wear a hole in them, send us the hole and we send you a pair.</p>",
+                        DescriptionText = "If you wear a hole in them, send us the hole and we send you a pair.",
+                        Highlights = "[\"Guaranteed for life\",\"No seam at the toes\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Hiking socks",
+                        Price = 19m,
+                        ReturnDays = 30,
+                        ShortId = 10059,
+                        Specifications = "[{\"Name\":\"Material\",\"Value\":\"Merino wool, nylon\"},{\"Name\":\"Height\",\"Value\":\"Mid-calf\"},{\"Name\":\"Sizes\",\"Value\":\"36 to 47\"}]",
+                        StockQuantity = 95,
+                        Summary = "Cushioned at the heel, thin on top, and no blisters.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        CategoryId = new Guid("e49c6d03-8b2e-4a75-9f17-5c3a0b6d2e53"),
+                        CreatedOn = 1309110018048000000L,
+                        CurrencyIso = "USD",
+                        CurrencySymbol = "$",
+                        DeliveryDays = 2,
+                        DescriptionHTML = "<p>Learn it once on a Sunday. It might be the most useful thing in your bag, and it's certainly the lightest.</p>",
+                        DescriptionText = "Learn it once on a Sunday. It might be the most useful thing in your bag, and it's certainly the lightest.",
+                        Highlights = "[\"Glows in the dark\",\"Scales for the common hiking maps\"]",
+                        IsFeatured = false,
+                        IsPublished = true,
+                        Name = "Field compass",
+                        Price = 24m,
+                        ReturnDays = 30,
+                        ShortId = 10060,
+                        Specifications = "[{\"Name\":\"Size\",\"Value\":\"11 \\u00D7 6 cm\"},{\"Name\":\"Weight\",\"Value\":\"36 g\"},{\"Name\":\"Accuracy\",\"Value\":\"\\u00B12\\u00B0\"}]",
+                        StockQuantity = 42,
+                        Summary = "It never needs a signal, a battery or an update.",
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Version = 1L
+                    });
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.ProductImage", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("AltText")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Order")
+                    .HasColumnType("INTEGER");
+
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TenantId", "ProductId");
+
+                b.ToTable("ProductImages");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.ProductRating", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<long>("CreatedOn")
+                    .HasColumnType("INTEGER");
+
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid>("RaterId")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Stars")
+                    .HasColumnType("INTEGER");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("UserId")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.HasIndex("ProductId", "RaterId")
+                    .IsUnique();
+
+                b.HasIndex("TenantId", "ProductId");
+
+                b.ToTable("ProductRatings");
+
+                b.HasData(
+                    new
+                    {
+                        Id = new Guid("00002711-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309273694208000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002711-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002711-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309280772096000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002711-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002711-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309287849984000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002711-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002711-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309294927872000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002711-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002711-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309302005760000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002711-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002711-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309309083648000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002711-0002-4000-8000-000000000006"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002711-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309316161536000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002711-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309271040000000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002712-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309278117888000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002712-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309285195776000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002712-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309292273664000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002712-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309299351552000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002712-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309306429440000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002712-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309313507328000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002712-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309320585216000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002712-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309268385792000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309275463680000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309282541568000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309289619456000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309296697344000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309303775232000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309310853120000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000007"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309317931008000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309325008896000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002713-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309265731584000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309272809472000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309279887360000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309286965248000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000004"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309294043136000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309301121024000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309308198912000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309315276800000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000008"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309322354688000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309329432576000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002714-0002-4000-8000-00000000000a"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309263077376000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002715-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309270155264000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002715-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309277233152000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002715-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309284311040000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002715-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309291388928000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002715-0002-4000-8000-000000000005"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309298466816000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002715-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309260423168000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002716-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309267501056000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002716-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309274578944000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002716-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309281656832000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002716-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309288734720000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002716-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309295812608000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002716-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309302890496000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002716-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309257768960000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002717-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309264846848000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002717-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309271924736000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002717-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309279002624000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002717-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309286080512000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002717-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309293158400000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002717-0002-4000-8000-000000000006"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309300236288000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002717-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309307314176000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002717-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309255114752000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309262192640000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309269270528000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309276348416000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309283426304000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309290504192000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309297582080000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000007"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309304659968000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309311737856000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002718-0002-4000-8000-000000000009"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309252460544000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309259538432000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309266616320000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309273694208000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000004"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309280772096000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309287849984000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309294927872000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309302005760000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309309083648000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309316161536000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002719-0002-4000-8000-00000000000a"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309249806336000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271a-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309256884224000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271a-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309263962112000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271a-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309271040000000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271a-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309278117888000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271a-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309285195776000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271a-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309247152128000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271b-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309254230016000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271b-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309261307904000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271b-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309268385792000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271b-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309275463680000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271b-0002-4000-8000-000000000005"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309282541568000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271b-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309289619456000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271b-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309244497920000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271c-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309251575808000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271c-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309258653696000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271c-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309265731584000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271c-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309272809472000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271c-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309279887360000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271c-0002-4000-8000-000000000006"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309286965248000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271c-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309294043136000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271c-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309241843712000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309248921600000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309255999488000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309263077376000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309270155264000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309277233152000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309284311040000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309291388928000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309298466816000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271d-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309239189504000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000001"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309246267392000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309253345280000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309260423168000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309267501056000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309274578944000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309281656832000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000007"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309288734720000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309295812608000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309302890496000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271e-0002-4000-8000-00000000000a"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309236535296000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271f-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309243613184000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271f-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309250691072000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271f-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309257768960000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271f-0002-4000-8000-000000000004"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309264846848000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271f-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309271924736000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000271f-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309233881088000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002720-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309240958976000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002720-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309248036864000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002720-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309255114752000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002720-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309262192640000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002720-0002-4000-8000-000000000005"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309269270528000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002720-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309276348416000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002720-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309231226880000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002721-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309238304768000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002721-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309245382656000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002721-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309252460544000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002721-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309259538432000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002721-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309266616320000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002721-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309273694208000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002721-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309280772096000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002721-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309228572672000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309235650560000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309242728448000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309249806336000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309256884224000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309263962112000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000006"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309271040000000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309278117888000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309285195776000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002722-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309225918464000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309232996352000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309240074240000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309247152128000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309254230016000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309261307904000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309268385792000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000007"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309275463680000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309282541568000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-000000000009"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309289619456000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002723-0002-4000-8000-00000000000a"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309223264256000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002724-0002-4000-8000-000000000001"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309230342144000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002724-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309237420032000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002724-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309244497920000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002724-0002-4000-8000-000000000004"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309251575808000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002724-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309258653696000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002724-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309220610048000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002725-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309227687936000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002725-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309234765824000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002725-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309241843712000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002725-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309248921600000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002725-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309255999488000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002725-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309263077376000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002725-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309217955840000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002726-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309225033728000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002726-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309232111616000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002726-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309239189504000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002726-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309246267392000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002726-0002-4000-8000-000000000005"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309253345280000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002726-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309260423168000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002726-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309267501056000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002726-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309215301632000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309222379520000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309229457408000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309236535296000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309243613184000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309250691072000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000006"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309257768960000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309264846848000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309271924736000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002727-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309212647424000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309219725312000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309226803200000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309233881088000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309240958976000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309248036864000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309255114752000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309262192640000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309269270528000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309276348416000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002728-0002-4000-8000-00000000000a"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309209993216000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002729-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309217071104000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002729-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309224148992000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002729-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309231226880000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002729-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309238304768000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002729-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309245382656000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002729-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309207339008000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272a-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309214416896000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272a-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309221494784000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272a-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309228572672000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272a-0002-4000-8000-000000000004"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309235650560000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272a-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309242728448000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272a-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309249806336000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272a-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309204684800000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272b-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309211762688000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272b-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309218840576000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272b-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309225918464000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272b-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309232996352000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272b-0002-4000-8000-000000000005"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309240074240000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272b-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309247152128000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272b-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309254230016000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272b-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309202030592000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309209108480000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309216186368000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309223264256000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309230342144000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309237420032000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309244497920000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309251575808000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309258653696000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272c-0002-4000-8000-000000000009"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309199376384000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309206454272000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309213532160000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309220610048000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309227687936000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309234765824000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000006"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309241843712000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309248921600000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309255999488000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309263077376000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272d-0002-4000-8000-00000000000a"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309196722176000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272e-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309203800064000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272e-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309210877952000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272e-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309217955840000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272e-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309225033728000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272e-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309232111616000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272e-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309194067968000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272f-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309201145856000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272f-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309208223744000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272f-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309215301632000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272f-0002-4000-8000-000000000004"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309222379520000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272f-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309229457408000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272f-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309236535296000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000272f-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309191413760000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002730-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309198491648000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002730-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309205569536000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002730-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309212647424000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002730-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309219725312000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002730-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309226803200000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002730-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309233881088000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002730-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309240958976000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002730-0002-4000-8000-000000000008"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309188759552000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309195837440000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309202915328000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309209993216000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309217071104000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000005"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309224148992000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309231226880000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309238304768000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309245382656000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002731-0002-4000-8000-000000000009"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309186105344000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309193183232000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309200261120000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309207339008000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309214416896000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309221494784000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000006"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309228572672000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309235650560000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309242728448000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309249806336000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002732-0002-4000-8000-00000000000a"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309183451136000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002733-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309190529024000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002733-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309197606912000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002733-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309204684800000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002733-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309211762688000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002733-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309218840576000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002733-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309180796928000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002734-0002-4000-8000-000000000001"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309187874816000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002734-0002-4000-8000-000000000002"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309194952704000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002734-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309202030592000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002734-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309209108480000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002734-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309216186368000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002734-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309223264256000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002734-0002-4000-8000-000000000007"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309178142720000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002735-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309185220608000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002735-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309192298496000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002735-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309199376384000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002735-0002-4000-8000-000000000004"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309206454272000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002735-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309213532160000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002735-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309220610048000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002735-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309227687936000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002735-0002-4000-8000-000000000008"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309175488512000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309182566400000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309189644288000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309196722176000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309203800064000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000005"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309210877952000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309217955840000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309225033728000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309232111616000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002736-0002-4000-8000-000000000009"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309172834304000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309179912192000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309186990080000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309194067968000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309201145856000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309208223744000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309215301632000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309222379520000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309229457408000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-000000000009"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309236535296000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002737-0002-4000-8000-00000000000a"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309170180096000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002738-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309177257984000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002738-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309184335872000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002738-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309191413760000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002738-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309198491648000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002738-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309205569536000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002738-0002-4000-8000-000000000006"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309167525888000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002739-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309174603776000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002739-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309181681664000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002739-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309188759552000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002739-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309195837440000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002739-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309202915328000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002739-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309209993216000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002739-0002-4000-8000-000000000007"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309164871680000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273a-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309171949568000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273a-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309179027456000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273a-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309186105344000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273a-0002-4000-8000-000000000004"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309193183232000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273a-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309200261120000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273a-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309207339008000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273a-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309214416896000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273a-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309162217472000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309169295360000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309176373248000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309183451136000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309190529024000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309197606912000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309204684800000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309211762688000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000008"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309218840576000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273b-0002-4000-8000-000000000009"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309159563264000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309166641152000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309173719040000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309180796928000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309187874816000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000005"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309194952704000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309202030592000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309209108480000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309216186368000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-000000000009"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309223264256000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273c-0002-4000-8000-00000000000a"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309156909056000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273d-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309163986944000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273d-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309171064832000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273d-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309178142720000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273d-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309185220608000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273d-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309192298496000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273d-0002-4000-8000-000000000006"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309154254848000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273e-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309161332736000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273e-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309168410624000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273e-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309175488512000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273e-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309182566400000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273e-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309189644288000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273e-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309196722176000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273e-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309151600640000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273f-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309158678528000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273f-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309165756416000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273f-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309172834304000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273f-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309179912192000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273f-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309186990080000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273f-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309194067968000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273f-0002-4000-8000-000000000007"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309201145856000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000273f-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309148946432000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309156024320000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309163102208000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309170180096000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000004"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309177257984000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309184335872000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309191413760000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309198491648000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000008"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309205569536000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002740-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309146292224000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309153370112000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309160448000000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309167525888000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309174603776000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000005"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309181681664000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309188759552000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309195837440000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309202915328000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-000000000009"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309209993216000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002741-0002-4000-8000-00000000000a"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309143638016000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002742-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309150715904000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002742-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309157793792000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002742-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309164871680000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002742-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309171949568000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002742-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309179027456000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002742-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309140983808000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002743-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309148061696000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002743-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309155139584000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002743-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309162217472000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002743-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309169295360000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002743-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309176373248000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002743-0002-4000-8000-000000000006"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309183451136000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002743-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309138329600000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002744-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309145407488000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002744-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309152485376000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002744-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309159563264000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002744-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309166641152000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002744-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309173719040000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002744-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309180796928000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002744-0002-4000-8000-000000000007"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309187874816000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002744-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309135675392000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309142753280000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309149831168000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309156909056000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000004"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309163986944000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309171064832000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309178142720000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309185220608000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309192298496000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002745-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309133021184000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309140099072000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309147176960000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309154254848000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309161332736000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309168410624000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309175488512000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309182566400000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000008"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309189644288000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-000000000009"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309196722176000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002746-0002-4000-8000-00000000000a"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309130366976000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002747-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309137444864000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002747-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309144522752000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002747-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309151600640000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002747-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309158678528000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002747-0002-4000-8000-000000000005"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309165756416000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002747-0002-4000-8000-000000000006"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309127712768000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002748-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309134790656000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002748-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309141868544000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002748-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309148946432000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002748-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309156024320000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002748-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309163102208000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002748-0002-4000-8000-000000000006"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309170180096000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002748-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309125058560000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002749-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309132136448000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002749-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309139214336000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002749-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309146292224000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002749-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309153370112000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002749-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309160448000000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002749-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309167525888000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002749-0002-4000-8000-000000000007"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309174603776000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("00002749-0002-4000-8000-000000000008"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309122404352000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309129482240000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309136560128000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309143638016000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000004"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309150715904000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000005"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309157793792000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309164871680000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000007"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309171949568000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000008"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309179027456000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274a-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309119750144000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309126828032000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000002"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309133905920000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000003"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309140983808000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000004"),
+                        Stars = 3,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309148061696000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000005"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309155139584000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000007"),
+                        CreatedOn = 1309162217472000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000007"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000008"),
+                        CreatedOn = 1309169295360000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000008"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-000000000009"),
+                        CreatedOn = 1309176373248000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-000000000009"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0002-4000-8000-00000000000a"),
+                        CreatedOn = 1309183451136000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274b-0002-4000-8000-00000000000a"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0002-4000-8000-000000000001"),
+                        CreatedOn = 1309117095936000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274c-0002-4000-8000-000000000001"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0002-4000-8000-000000000002"),
+                        CreatedOn = 1309124173824000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274c-0002-4000-8000-000000000002"),
+                        Stars = 4,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0002-4000-8000-000000000003"),
+                        CreatedOn = 1309131251712000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274c-0002-4000-8000-000000000003"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0002-4000-8000-000000000004"),
+                        CreatedOn = 1309138329600000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274c-0002-4000-8000-000000000004"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0002-4000-8000-000000000005"),
+                        CreatedOn = 1309145407488000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274c-0002-4000-8000-000000000005"),
+                        Stars = 2,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0002-4000-8000-000000000006"),
+                        CreatedOn = 1309152485376000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        RaterId = new Guid("0000274c-0002-4000-8000-000000000006"),
+                        Stars = 5,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
+                    });
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.ProductReview", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("AuthorName")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
+                b.Property<long>("CreatedOn")
+                    .HasColumnType("INTEGER");
+
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Rating")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("Status")
+                    .HasColumnType("INTEGER");
+
+                b.Property<Guid>("TenantId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("UserId")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.HasIndex("ProductId", "Status");
+
+                b.HasIndex("ProductId", "UserId")
+                    .IsUnique()
+                    .HasFilter("[UserId] IS NOT NULL");
+
+                b.HasIndex("TenantId", "ProductId");
+
+                b.ToTable("ProductReviews");
+
+                b.HasData(
+                    new
+                    {
+                        Id = new Guid("00002711-0003-4000-8000-000000000001"),
+                        AuthorName = "Emma Fischer",
+                        CreatedOn = 1309273694208000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "My morning coffee tastes better from these, and I know that makes no sense."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002711-0003-4000-8000-000000000002"),
+                        AuthorName = "Liam de Vries",
+                        CreatedOn = 1309280772096000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Beautiful glaze. They get warm, so hold them by the rim when the tea is fresh."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002711-0003-4000-8000-000000000003"),
+                        AuthorName = "Sofia Rossi",
+                        CreatedOn = 1309287849984000000L,
+                        ProductId = new Guid("00002711-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 0,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The jar alone is worth it. My beans have never looked this good."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0003-4000-8000-000000000001"),
+                        AuthorName = "Noah Lindqvist",
+                        CreatedOn = 1309271040000000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "I bought one to try and six the week after."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0003-4000-8000-000000000002"),
+                        AuthorName = "Maya Patel",
+                        CreatedOn = 1309278117888000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Light, and it doesn't drip. That is all I ask of a mug."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002712-0003-4000-8000-000000000003"),
+                        AuthorName = "Lucas Moreau",
+                        CreatedOn = 1309285195776000000L,
+                        ProductId = new Guid("00002712-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "I'd love it in a dark color too."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0003-4000-8000-000000000001"),
+                        AuthorName = "Hannah Berg",
+                        CreatedOn = 1309268385792000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Even leftovers look like a restaurant."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0003-4000-8000-000000000002"),
+                        AuthorName = "Omar Haddad",
+                        CreatedOn = 1309275463680000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Heavy enough to feel solid, and they stack neatly."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002713-0003-4000-8000-000000000003"),
+                        AuthorName = "Chloe Martin",
+                        CreatedOn = 1309282541568000000L,
+                        ProductId = new Guid("00002713-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Two are darker than the others. I like it, but you should know."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0003-4000-8000-000000000001"),
+                        AuthorName = "Daniel Novak",
+                        CreatedOn = 1309265731584000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Faster than my electric one, and far nicer to look at."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0003-4000-8000-000000000002"),
+                        AuthorName = "Leila Karimi",
+                        CreatedOn = 1309272809472000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The whistle means business. The neighbors know when I have tea."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002714-0003-4000-8000-000000000003"),
+                        AuthorName = "Oscar Nielsen",
+                        CreatedOn = 1309279887360000000L,
+                        ProductId = new Guid("00002714-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Three years with my first one, now one for my sister."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0003-4000-8000-000000000001"),
+                        AuthorName = "Grace Chen",
+                        CreatedOn = 1309263077376000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "I finally understand why people talk about knives."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0003-4000-8000-000000000002"),
+                        AuthorName = "Mateo Alvarez",
+                        CreatedOn = 1309270155264000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The roll makes it a present nobody needs to wrap."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002715-0003-4000-8000-000000000003"),
+                        AuthorName = "Ines Costa",
+                        CreatedOn = 1309277233152000000L,
+                        ProductId = new Guid("00002715-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Superb, but do dry them at once. Mine got a spot on the first day."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0003-4000-8000-000000000001"),
+                        AuthorName = "Jonas Weber",
+                        CreatedOn = 1309260423168000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Small, cheerful, and always the first thing guests pick up."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0003-4000-8000-000000000002"),
+                        AuthorName = "Priya Nair",
+                        CreatedOn = 1309267501056000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "A bit smaller than I thought, perfect for olives."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002716-0003-4000-8000-000000000003"),
+                        AuthorName = "Tom Baker",
+                        CreatedOn = 1309274578944000000L,
+                        ProductId = new Guid("00002716-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 0,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The blue one is my cereal bowl now."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0003-4000-8000-000000000001"),
+                        AuthorName = "Freja Holm",
+                        CreatedOn = 1309257768960000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Too pretty to cut on. I cut on it every day anyway."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0003-4000-8000-000000000002"),
+                        AuthorName = "Yusuf Demir",
+                        CreatedOn = 1309264846848000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Arrived oiled and wrapped in paper. Lovely touch."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002717-0003-4000-8000-000000000003"),
+                        AuthorName = "Elena Popova",
+                        CreatedOn = 1309271924736000000L,
+                        ProductId = new Guid("00002717-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Heavier than it looks, which I ended up liking."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0003-4000-8000-000000000001"),
+                        AuthorName = "Max Jansen",
+                        CreatedOn = 1309255114752000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "No more fluff on the wine glasses."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0003-4000-8000-000000000002"),
+                        AuthorName = "Aisha Khan",
+                        CreatedOn = 1309262192640000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Stiff at first. After three washes they are perfect."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002718-0003-4000-8000-000000000003"),
+                        AuthorName = "Emma Fischer",
+                        CreatedOn = 1309269270528000000L,
+                        ProductId = new Guid("00002718-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The green is exactly the green in the picture."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0003-4000-8000-000000000001"),
+                        AuthorName = "Liam de Vries",
+                        CreatedOn = 1309252460544000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Replaced a machine four times the price."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0003-4000-8000-000000000002"),
+                        AuthorName = "Sofia Rossi",
+                        CreatedOn = 1309259538432000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The steel filter rinses clean in seconds."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002719-0003-4000-8000-000000000003"),
+                        AuthorName = "Noah Lindqvist",
+                        CreatedOn = 1309266616320000000L,
+                        ProductId = new Guid("00002719-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "A little fine coffee gets through. I don't mind it."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0003-4000-8000-000000000001"),
+                        AuthorName = "Maya Patel",
+                        CreatedOn = 1309249806336000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Best crust I have ever had on a potato."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0003-4000-8000-000000000002"),
+                        AuthorName = "Lucas Moreau",
+                        CreatedOn = 1309256884224000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "It is heavy. That is the point, but it is heavy."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271a-0003-4000-8000-000000000003"),
+                        AuthorName = "Hannah Berg",
+                        CreatedOn = 1309263962112000000L,
+                        ProductId = new Guid("0000271a-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Eggs slide right off after a month of use."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0003-4000-8000-000000000001"),
+                        AuthorName = "Omar Haddad",
+                        CreatedOn = 1309247152128000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Three over our table, and dinner takes an hour longer now."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0003-4000-8000-000000000002"),
+                        AuthorName = "Chloe Martin",
+                        CreatedOn = 1309254230016000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Lovely light. The ceiling cup is a bit fiddly to fit."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271b-0003-4000-8000-000000000003"),
+                        AuthorName = "Daniel Novak",
+                        CreatedOn = 1309261307904000000L,
+                        ProductId = new Guid("0000271b-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Looks much more expensive than it was."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0003-4000-8000-000000000001"),
+                        AuthorName = "Leila Karimi",
+                        CreatedOn = 1309244497920000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The lowest level is perfect beside a cradle."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0003-4000-8000-000000000002"),
+                        AuthorName = "Oscar Nielsen",
+                        CreatedOn = 1309251575808000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Took two minutes to put together, no tools."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271c-0003-4000-8000-000000000003"),
+                        AuthorName = "Grace Chen",
+                        CreatedOn = 1309258653696000000L,
+                        ProductId = new Guid("0000271c-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The cable could be half a metre longer."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0003-4000-8000-000000000001"),
+                        AuthorName = "Mateo Alvarez",
+                        CreatedOn = 1309241843712000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "My reading corner finally is one."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0003-4000-8000-000000000002"),
+                        AuthorName = "Ines Costa",
+                        CreatedOn = 1309248921600000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Very solid. The gray is warmer than I expected."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271d-0003-4000-8000-000000000003"),
+                        AuthorName = "Jonas Weber",
+                        CreatedOn = 1309255999488000000L,
+                        ProductId = new Guid("0000271d-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The foot switch is a small stroke of genius."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0003-4000-8000-000000000001"),
+                        AuthorName = "Priya Nair",
+                        CreatedOn = 1309239189504000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Simple and good. It does what it should."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0003-4000-8000-000000000002"),
+                        AuthorName = "Tom Baker",
+                        CreatedOn = 1309246267392000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Two of them in our hall, and it looks planned now."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271e-0003-4000-8000-000000000003"),
+                        AuthorName = "Freja Holm",
+                        CreatedOn = 1309253345280000000L,
+                        ProductId = new Guid("0000271e-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Slightly greener than on my screen."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0003-4000-8000-000000000001"),
+                        AuthorName = "Yusuf Demir",
+                        CreatedOn = 1309236535296000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The biggest change to our bedroom for the smallest price."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0003-4000-8000-000000000002"),
+                        AuthorName = "Elena Popova",
+                        CreatedOn = 1309243613184000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Delicate to unfold, so take your time."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000271f-0003-4000-8000-000000000003"),
+                        AuthorName = "Max Jansen",
+                        CreatedOn = 1309250691072000000L,
+                        ProductId = new Guid("0000271f-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Guests think it came from a design shop."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0003-4000-8000-000000000001"),
+                        AuthorName = "Aisha Khan",
+                        CreatedOn = 1309233881088000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Flattering light, which is all a mirror needs."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0003-4000-8000-000000000002"),
+                        AuthorName = "Emma Fischer",
+                        CreatedOn = 1309240958976000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The electrician asked where we got them."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002720-0003-4000-8000-000000000003"),
+                        AuthorName = "Liam de Vries",
+                        CreatedOn = 1309248036864000000L,
+                        ProductId = new Guid("00002720-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Check the size of your wall box first."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0003-4000-8000-000000000001"),
+                        AuthorName = "Sofia Rossi",
+                        CreatedOn = 1309231226880000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "It has been to the garden, the bath and a camping trip."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0003-4000-8000-000000000002"),
+                        AuthorName = "Noah Lindqvist",
+                        CreatedOn = 1309238304768000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Eleven hours, not twelve. Still impressive."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002721-0003-4000-8000-000000000003"),
+                        AuthorName = "Maya Patel",
+                        CreatedOn = 1309245382656000000L,
+                        ProductId = new Guid("00002721-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Restaurant feeling on our tiny balcony."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0003-4000-8000-000000000001"),
+                        AuthorName = "Lucas Moreau",
+                        CreatedOn = 1309228572672000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Carried it every day for four months, and it only got better."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0003-4000-8000-000000000002"),
+                        AuthorName = "Hannah Berg",
+                        CreatedOn = 1309235650560000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Someone asks about it once a week."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002722-0003-4000-8000-000000000003"),
+                        AuthorName = "Omar Haddad",
+                        CreatedOn = 1309242728448000000L,
+                        ProductId = new Guid("00002722-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 0,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Stiff at first. Give it two weeks."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0003-4000-8000-000000000001"),
+                        AuthorName = "Chloe Martin",
+                        CreatedOn = 1309225918464000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "An hour in the rain, and my laptop was bone dry."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0003-4000-8000-000000000002"),
+                        AuthorName = "Daniel Novak",
+                        CreatedOn = 1309232996352000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "It looks better now than when it arrived."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002723-0003-4000-8000-000000000003"),
+                        AuthorName = "Leila Karimi",
+                        CreatedOn = 1309240074240000000L,
+                        ProductId = new Guid("00002723-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Smells of wax for a week. Then it doesn't."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0003-4000-8000-000000000001"),
+                        AuthorName = "Oscar Nielsen",
+                        CreatedOn = 1309223264256000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Light and clever. The black collects cat hair."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0003-4000-8000-000000000002"),
+                        AuthorName = "Grace Chen",
+                        CreatedOn = 1309230342144000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The pocket for cables changed my mornings."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002724-0003-4000-8000-000000000003"),
+                        AuthorName = "Mateo Alvarez",
+                        CreatedOn = 1309237420032000000L,
+                        ProductId = new Guid("00002724-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Room for a laptop and lunch, not for gym shoes."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0003-4000-8000-000000000001"),
+                        AuthorName = "Ines Costa",
+                        CreatedOn = 1309220610048000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Four years of Saturdays and not one broken seam."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0003-4000-8000-000000000002"),
+                        AuthorName = "Jonas Weber",
+                        CreatedOn = 1309227687936000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Jute loses a few hairs in the beginning."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002725-0003-4000-8000-000000000003"),
+                        AuthorName = "Priya Nair",
+                        CreatedOn = 1309234765824000000L,
+                        ProductId = new Guid("00002725-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Stands in the car without falling over. Finally."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0003-4000-8000-000000000001"),
+                        AuthorName = "Tom Baker",
+                        CreatedOn = 1309217955840000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "I sold two bigger bags after this one."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0003-4000-8000-000000000002"),
+                        AuthorName = "Freja Holm",
+                        CreatedOn = 1309225033728000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The magnet is strong but doesn't bother my cards."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002726-0003-4000-8000-000000000003"),
+                        AuthorName = "Yusuf Demir",
+                        CreatedOn = 1309232111616000000L,
+                        ProductId = new Guid("00002726-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "A large phone fits, just."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0003-4000-8000-000000000001"),
+                        AuthorName = "Elena Popova",
+                        CreatedOn = 1309215301632000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Three trips, and the zipper runs like the first day."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0003-4000-8000-000000000002"),
+                        AuthorName = "Max Jansen",
+                        CreatedOn = 1309222379520000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Sand shows dirt, but it wipes off."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002727-0003-4000-8000-000000000003"),
+                        AuthorName = "Aisha Khan",
+                        CreatedOn = 1309229457408000000L,
+                        ProductId = new Guid("00002727-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "It fits under the seat if you don't overpack."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0003-4000-8000-000000000001"),
+                        AuthorName = "Emma Fischer",
+                        CreatedOn = 1309212647424000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "A shampoo bottle leaked, and nothing outside knew."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0003-4000-8000-000000000002"),
+                        AuthorName = "Liam de Vries",
+                        CreatedOn = 1309219725312000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Bigger than I expected, in a good way."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002728-0003-4000-8000-000000000003"),
+                        AuthorName = "Sofia Rossi",
+                        CreatedOn = 1309226803200000000L,
+                        ProductId = new Guid("00002728-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "A present for my brother. He uses it, which says a lot."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0003-4000-8000-000000000001"),
+                        AuthorName = "Noah Lindqvist",
+                        CreatedOn = 1309209993216000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "I kill everything. This one has a baby aloe now."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0003-4000-8000-000000000002"),
+                        AuthorName = "Maya Patel",
+                        CreatedOn = 1309217071104000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Well packed. Two leaves were bent, and they recovered."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002729-0003-4000-8000-000000000003"),
+                        AuthorName = "Lucas Moreau",
+                        CreatedOn = 1309224148992000000L,
+                        ProductId = new Guid("00002729-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The pot is as nice as the plant."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0003-4000-8000-000000000001"),
+                        AuthorName = "Hannah Berg",
+                        CreatedOn = 1309207339008000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "One branch in it and the room is finished."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0003-4000-8000-000000000002"),
+                        AuthorName = "Omar Haddad",
+                        CreatedOn = 1309214416896000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Heavy, so the cat can't tip it."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272a-0003-4000-8000-000000000003"),
+                        AuthorName = "Chloe Martin",
+                        CreatedOn = 1309221494784000000L,
+                        ProductId = new Guid("0000272a-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The neck is narrow. Think branches, not bouquets."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0003-4000-8000-000000000001"),
+                        AuthorName = "Daniel Novak",
+                        CreatedOn = 1309204684800000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Smells like a cabin, not like a perfume shop."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0003-4000-8000-000000000002"),
+                        AuthorName = "Leila Karimi",
+                        CreatedOn = 1309211762688000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Subtle. If you like strong candles, take two."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272b-0003-4000-8000-000000000003"),
+                        AuthorName = "Oscar Nielsen",
+                        CreatedOn = 1309218840576000000L,
+                        ProductId = new Guid("0000272b-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "I drink water from the old ones."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0003-4000-8000-000000000001"),
+                        AuthorName = "Grace Chen",
+                        CreatedOn = 1309202030592000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Flowered in June. I nearly cried."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0003-4000-8000-000000000002"),
+                        AuthorName = "Mateo Alvarez",
+                        CreatedOn = 1309209108480000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Tiny! Read the size."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272c-0003-4000-8000-000000000003"),
+                        AuthorName = "Ines Costa",
+                        CreatedOn = 1309216186368000000L,
+                        ProductId = new Guid("0000272c-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Three on the windowsill, and no complaints from any of them."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0003-4000-8000-000000000001"),
+                        AuthorName = "Jonas Weber",
+                        CreatedOn = 1309199376384000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "One daisy each, and the table is set."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0003-4000-8000-000000000002"),
+                        AuthorName = "Priya Nair",
+                        CreatedOn = 1309206454272000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The wood feels like silk."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272d-0003-4000-8000-000000000003"),
+                        AuthorName = "Tom Baker",
+                        CreatedOn = 1309213532160000000L,
+                        ProductId = new Guid("0000272d-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Slim, so mind your elbows."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0003-4000-8000-000000000001"),
+                        AuthorName = "Freja Holm",
+                        CreatedOn = 1309196722176000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "We own one sofa and now need two throws."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0003-4000-8000-000000000002"),
+                        AuthorName = "Yusuf Demir",
+                        CreatedOn = 1309203800064000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Warm without being heavy on you."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272e-0003-4000-8000-000000000003"),
+                        AuthorName = "Elena Popova",
+                        CreatedOn = 1309210877952000000L,
+                        ProductId = new Guid("0000272e-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "A little scratchy on bare arms in the first week."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0003-4000-8000-000000000001"),
+                        AuthorName = "Max Jansen",
+                        CreatedOn = 1309194067968000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The color brings our gray sofa to life."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0003-4000-8000-000000000002"),
+                        AuthorName = "Aisha Khan",
+                        CreatedOn = 1309201145856000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Plump! One is enough on a chair."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000272f-0003-4000-8000-000000000003"),
+                        AuthorName = "Emma Fischer",
+                        CreatedOn = 1309208223744000000L,
+                        ProductId = new Guid("0000272f-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Washed it twice, and it still looks new."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0003-4000-8000-000000000001"),
+                        AuthorName = "Liam de Vries",
+                        CreatedOn = 1309191413760000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "It makes our hall twice as big."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0003-4000-8000-000000000002"),
+                        AuthorName = "Sofia Rossi",
+                        CreatedOn = 1309198491648000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "One screw, one minute, straight."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002730-0003-4000-8000-000000000003"),
+                        AuthorName = "Noah Lindqvist",
+                        CreatedOn = 1309205569536000000L,
+                        ProductId = new Guid("00002730-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The box is enormous. The mirror is fine."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0003-4000-8000-000000000001"),
+                        AuthorName = "Maya Patel",
+                        CreatedOn = 1309188759552000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "All the toys disappear in ten seconds."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0003-4000-8000-000000000002"),
+                        AuthorName = "Lucas Moreau",
+                        CreatedOn = 1309195837440000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Smells of hay for a week, which I liked."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002731-0003-4000-8000-000000000003"),
+                        AuthorName = "Hannah Berg",
+                        CreatedOn = 1309202915328000000L,
+                        ProductId = new Guid("00002731-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Strong handles. I carry firewood in it."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0003-4000-8000-000000000001"),
+                        AuthorName = "Omar Haddad",
+                        CreatedOn = 1309186105344000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Silent. Really silent."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0003-4000-8000-000000000002"),
+                        AuthorName = "Chloe Martin",
+                        CreatedOn = 1309193183232000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "I'd like one more size, a bigger one."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002732-0003-4000-8000-000000000003"),
+                        AuthorName = "Daniel Novak",
+                        CreatedOn = 1309200261120000000L,
+                        ProductId = new Guid("00002732-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "It hangs in the nursery, where it matters."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0003-4000-8000-000000000001"),
+                        AuthorName = "Leila Karimi",
+                        CreatedOn = 1309183451136000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Nobody in this house can say they didn't see the time."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0003-4000-8000-000000000002"),
+                        AuthorName = "Oscar Nielsen",
+                        CreatedOn = 1309190529024000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "You hear it a little at night."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002733-0003-4000-8000-000000000003"),
+                        AuthorName = "Grace Chen",
+                        CreatedOn = 1309197606912000000L,
+                        ProductId = new Guid("00002733-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The red hand makes it."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0003-4000-8000-000000000001"),
+                        AuthorName = "Mateo Alvarez",
+                        CreatedOn = 1309180796928000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "My teenager gets up. Enough said."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0003-4000-8000-000000000002"),
+                        AuthorName = "Ines Costa",
+                        CreatedOn = 1309187874816000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        Rating = 3,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Handsome, but it ticks. Not for light sleepers."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002734-0003-4000-8000-000000000003"),
+                        AuthorName = "Jonas Weber",
+                        CreatedOn = 1309194952704000000L,
+                        ProductId = new Guid("00002734-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The phone sleeps in the kitchen now, and so I sleep."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0003-4000-8000-000000000001"),
+                        AuthorName = "Priya Nair",
+                        CreatedOn = 1309178142720000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Forgot it in a hot car. The water was still cold."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0003-4000-8000-000000000002"),
+                        AuthorName = "Tom Baker",
+                        CreatedOn = 1309185220608000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Dropped it twice. It has a dent and a story."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002735-0003-4000-8000-000000000003"),
+                        AuthorName = "Freja Holm",
+                        CreatedOn = 1309192298496000000L,
+                        ProductId = new Guid("00002735-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The cap squeaks a little when it's new."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0003-4000-8000-000000000001"),
+                        AuthorName = "Yusuf Demir",
+                        CreatedOn = 1309175488512000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "My sixth. That's the review."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0003-4000-8000-000000000002"),
+                        AuthorName = "Elena Popova",
+                        CreatedOn = 1309182566400000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Great paper. I'd pay more for a pen loop."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002736-0003-4000-8000-000000000003"),
+                        AuthorName = "Max Jansen",
+                        CreatedOn = 1309189644288000000L,
+                        ProductId = new Guid("00002736-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Fountain pen, no bleeding at all."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0003-4000-8000-000000000001"),
+                        AuthorName = "Aisha Khan",
+                        CreatedOn = 1309172834304000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "People steal pens. Nobody dares with this one."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0003-4000-8000-000000000002"),
+                        AuthorName = "Emma Fischer",
+                        CreatedOn = 1309179912192000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The weight is perfect."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002737-0003-4000-8000-000000000003"),
+                        AuthorName = "Liam de Vries",
+                        CreatedOn = 1309186990080000000L,
+                        ProductId = new Guid("00002737-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "Smells of brass on your fingers in the first days."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0003-4000-8000-000000000001"),
+                        AuthorName = "Sofia Rossi",
+                        CreatedOn = 1309170180096000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "My desk stopped being cold."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0003-4000-8000-000000000002"),
+                        AuthorName = "Noah Lindqvist",
+                        CreatedOn = 1309177257984000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "A lint roller helps in the first week."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002738-0003-4000-8000-000000000003"),
+                        AuthorName = "Maya Patel",
+                        CreatedOn = 1309184335872000000L,
+                        ProductId = new Guid("00002738-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
+                        Text = "The keyboard sounds like it costs twice as much."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0003-4000-8000-000000000001"),
+                        AuthorName = "Lucas Moreau",
+                        CreatedOn = 1309167525888000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Fourteen kilos for four days, and no sore shoulders."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0003-4000-8000-000000000002"),
+                        AuthorName = "Hannah Berg",
+                        CreatedOn = 1309174603776000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The front zipper saves me from unpacking everything for one sock."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002739-0003-4000-8000-000000000003"),
+                        AuthorName = "Omar Haddad",
+                        CreatedOn = 1309181681664000000L,
+                        ProductId = new Guid("00002739-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 0,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Excellent. The lid pocket could be bigger."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0003-4000-8000-000000000001"),
+                        AuthorName = "Chloe Martin",
+                        CreatedOn = 1309164871680000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "My work bag on weekdays, my hiking bag on weekends."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0003-4000-8000-000000000002"),
+                        AuthorName = "Daniel Novak",
+                        CreatedOn = 1309171949568000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The side pockets are tight with big bottles."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273a-0003-4000-8000-000000000003"),
+                        AuthorName = "Leila Karimi",
+                        CreatedOn = 1309179027456000000L,
+                        ProductId = new Guid("0000273a-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Weighs nothing and holds everything."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0003-4000-8000-000000000001"),
+                        AuthorName = "Oscar Nielsen",
+                        CreatedOn = 1309162217472000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Capsized. My lunch was fine. I was not."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0003-4000-8000-000000000002"),
+                        AuthorName = "Grace Chen",
+                        CreatedOn = 1309169295360000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Also the best beach bag there is."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273b-0003-4000-8000-000000000003"),
+                        AuthorName = "Mateo Alvarez",
+                        CreatedOn = 1309176373248000000L,
+                        ProductId = new Guid("0000273b-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Bright yellow means yellow."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0003-4000-8000-000000000001"),
+                        AuthorName = "Ines Costa",
+                        CreatedOn = 1309159563264000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Thirty kilometres and I forgot I was wearing it."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0003-4000-8000-000000000002"),
+                        AuthorName = "Jonas Weber",
+                        CreatedOn = 1309166641152000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Take a size up if you're between two."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273c-0003-4000-8000-000000000003"),
+                        AuthorName = "Priya Nair",
+                        CreatedOn = 1309173719040000000L,
+                        ProductId = new Guid("0000273c-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The flasks don't taste of plastic."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0003-4000-8000-000000000001"),
+                        AuthorName = "Tom Baker",
+                        CreatedOn = 1309156909056000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Dog treats, keys, phone. Perfect."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0003-4000-8000-000000000002"),
+                        AuthorName = "Freja Holm",
+                        CreatedOn = 1309163986944000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Snug fit for a large phone."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273d-0003-4000-8000-000000000003"),
+                        AuthorName = "Yusuf Demir",
+                        CreatedOn = 1309171064832000000L,
+                        ProductId = new Guid("0000273d-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "I wear it in the city as well."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0003-4000-8000-000000000001"),
+                        AuthorName = "Elena Popova",
+                        CreatedOn = 1309154254848000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "A night of wind on the coast, and we slept."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0003-4000-8000-000000000002"),
+                        AuthorName = "Max Jansen",
+                        CreatedOn = 1309161332736000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Four minutes is true. The second time."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273e-0003-4000-8000-000000000003"),
+                        AuthorName = "Aisha Khan",
+                        CreatedOn = 1309168410624000000L,
+                        ProductId = new Guid("0000273e-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 0,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Great tent. The bag it comes in is a tight fit."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0003-4000-8000-000000000001"),
+                        AuthorName = "Emma Fischer",
+                        CreatedOn = 1309151600640000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Frost on the tent, warm feet inside."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0003-4000-8000-000000000002"),
+                        AuthorName = "Liam de Vries",
+                        CreatedOn = 1309158678528000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Roomy for a mummy bag, and I'm broad."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000273f-0003-4000-8000-000000000003"),
+                        AuthorName = "Sofia Rossi",
+                        CreatedOn = 1309165756416000000L,
+                        ProductId = new Guid("0000273f-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "I didn't believe the packed size. It's true."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0003-4000-8000-000000000001"),
+                        AuthorName = "Noah Lindqvist",
+                        CreatedOn = 1309148946432000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "I sleep on my side, and I slept."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0003-4000-8000-000000000002"),
+                        AuthorName = "Maya Patel",
+                        CreatedOn = 1309156024320000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Twelve breaths if you have lungs. Sixteen for me."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002740-0003-4000-8000-000000000003"),
+                        AuthorName = "Lucas Moreau",
+                        CreatedOn = 1309163102208000000L,
+                        ProductId = new Guid("00002740-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Quiet, which my tent partner appreciates."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0003-4000-8000-000000000001"),
+                        AuthorName = "Hannah Berg",
+                        CreatedOn = 1309146292224000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "It has moved into our kitchen for power cuts."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0003-4000-8000-000000000002"),
+                        AuthorName = "Omar Haddad",
+                        CreatedOn = 1309153370112000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "A whole week on one charge."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002741-0003-4000-8000-000000000003"),
+                        AuthorName = "Chloe Martin",
+                        CreatedOn = 1309160448000000000L,
+                        ProductId = new Guid("00002741-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The magnet at the bottom is a nice surprise."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0003-4000-8000-000000000001"),
+                        AuthorName = "Daniel Novak",
+                        CreatedOn = 1309143638016000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Ran home in the dark, saw every root."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0003-4000-8000-000000000002"),
+                        AuthorName = "Leila Karimi",
+                        CreatedOn = 1309150715904000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The strap needs a wash after summer, and it survives it."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002742-0003-4000-8000-000000000003"),
+                        AuthorName = "Oscar Nielsen",
+                        CreatedOn = 1309157793792000000L,
+                        ProductId = new Guid("00002742-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "One button! Thank you."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0003-4000-8000-000000000001"),
+                        AuthorName = "Grace Chen",
+                        CreatedOn = 1309140983808000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Everyone laughs until they've sat in it."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0003-4000-8000-000000000002"),
+                        AuthorName = "Mateo Alvarez",
+                        CreatedOn = 1309148061696000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Low, so getting up is a small exercise."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002743-0003-4000-8000-000000000003"),
+                        AuthorName = "Ines Costa",
+                        CreatedOn = 1309155139584000000L,
+                        ProductId = new Guid("00002743-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "It comes to every concert in the park."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0003-4000-8000-000000000001"),
+                        AuthorName = "Jonas Weber",
+                        CreatedOn = 1309138329600000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Coffee at sunrise in three minutes."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0003-4000-8000-000000000002"),
+                        AuthorName = "Priya Nair",
+                        CreatedOn = 1309145407488000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "In strong wind, find a rock."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002744-0003-4000-8000-000000000003"),
+                        AuthorName = "Tom Baker",
+                        CreatedOn = 1309152485376000000L,
+                        ProductId = new Guid("00002744-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Smaller than my egg."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0003-4000-8000-000000000001"),
+                        AuthorName = "Freja Holm",
+                        CreatedOn = 1309135675392000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Two years of noodles, and it looks proud."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0003-4000-8000-000000000002"),
+                        AuthorName = "Yusuf Demir",
+                        CreatedOn = 1309142753280000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Food sticks if you don't stir. Stir."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002745-0003-4000-8000-000000000003"),
+                        AuthorName = "Elena Popova",
+                        CreatedOn = 1309149831168000000L,
+                        ProductId = new Guid("00002745-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The stove and the gas fit inside. Brilliant."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0003-4000-8000-000000000001"),
+                        AuthorName = "Max Jansen",
+                        CreatedOn = 1309133021184000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Dropped it off a cliff. Went down, got it, drank from it."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0003-4000-8000-000000000002"),
+                        AuthorName = "Aisha Khan",
+                        CreatedOn = 1309140099072000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The rim gets hot over a fire. Of course it does."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002746-0003-4000-8000-000000000003"),
+                        AuthorName = "Emma Fischer",
+                        CreatedOn = 1309147176960000000L,
+                        ProductId = new Guid("00002746-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Four, one for each of us, all chipped by now."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0003-4000-8000-000000000001"),
+                        AuthorName = "Liam de Vries",
+                        CreatedOn = 1309130366976000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Burned my tongue at 2,600 metres. Happily."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0003-4000-8000-000000000002"),
+                        AuthorName = "Sofia Rossi",
+                        CreatedOn = 1309137444864000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Not the lightest, but nothing keeps tea like it."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002747-0003-4000-8000-000000000003"),
+                        AuthorName = "Noah Lindqvist",
+                        CreatedOn = 1309144522752000000L,
+                        ProductId = new Guid("00002747-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The cap doesn't leak, even lying down."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0003-4000-8000-000000000001"),
+                        AuthorName = "Maya Patel",
+                        CreatedOn = 1309127712768000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Two days of Norway. Dry."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0003-4000-8000-000000000002"),
+                        AuthorName = "Lucas Moreau",
+                        CreatedOn = 1309134790656000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Packs into its own pocket, which lives in my bag."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002748-0003-4000-8000-000000000003"),
+                        AuthorName = "Hannah Berg",
+                        CreatedOn = 1309141868544000000L,
+                        ProductId = new Guid("00002748-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Rustles a little. All of them do."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0003-4000-8000-000000000001"),
+                        AuthorName = "Omar Haddad",
+                        CreatedOn = 1309125058560000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "My knees wrote this review."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0003-4000-8000-000000000002"),
+                        AuthorName = "Chloe Martin",
+                        CreatedOn = 1309132136448000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "The straps are a bit stiff at first."
+                    },
+                    new
+                    {
+                        Id = new Guid("00002749-0003-4000-8000-000000000003"),
+                        AuthorName = "Daniel Novak",
+                        CreatedOn = 1309139214336000000L,
+                        ProductId = new Guid("00002749-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Click, click, and they're in the bag."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0003-4000-8000-000000000001"),
+                        AuthorName = "Leila Karimi",
+                        CreatedOn = 1309122404352000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "I sleep in it. No shame."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0003-4000-8000-000000000002"),
+                        AuthorName = "Oscar Nielsen",
+                        CreatedOn = 1309129482240000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Fits my big head and my daughter's small one."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274a-0003-4000-8000-000000000003"),
+                        AuthorName = "Grace Chen",
+                        CreatedOn = 1309136560128000000L,
+                        ProductId = new Guid("0000274a-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Wash it cold. I know why I say that."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0003-4000-8000-000000000001"),
+                        AuthorName = "Mateo Alvarez",
+                        CreatedOn = 1309119750144000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "New boots, 20 kilometres, no blister."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0003-4000-8000-000000000002"),
+                        AuthorName = "Ines Costa",
+                        CreatedOn = 1309126828032000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "They did replace my old pair. No questions."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274b-0003-4000-8000-000000000003"),
+                        AuthorName = "Jonas Weber",
+                        CreatedOn = 1309133905920000000L,
+                        ProductId = new Guid("0000274b-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Warm. Take the thin ones for August."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0003-4000-8000-000000000001"),
+                        AuthorName = "Priya Nair",
+                        CreatedOn = 1309117095936000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Taught my son to use it. He taught his class."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0003-4000-8000-000000000002"),
+                        AuthorName = "Tom Baker",
+                        CreatedOn = 1309124173824000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        Rating = 4,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Small numbers. Bring your glasses."
+                    },
+                    new
+                    {
+                        Id = new Guid("0000274c-0003-4000-8000-000000000003"),
+                        AuthorName = "Freja Holm",
+                        CreatedOn = 1309131251712000000L,
+                        ProductId = new Guid("0000274c-0001-4000-8000-000000000000"),
+                        Rating = 5,
+                        Status = 1,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        Text = "Phone died at the fork. This didn't."
                     });
             });
 
@@ -2186,8 +9420,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         IsActive = true,
-                        Name = "store",
-                        Title = "Store",
+                        Name = "willow",
+                        Title = "Willow Home",
+                        Version = 1L
+                    },
+                    new
+                    {
+                        Id = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        AccentColor = "#c2541d",
+                        IsActive = true,
+                        Name = "summit",
+                        Title = "Summit Outdoor",
                         Version = 1L
                     });
             });
@@ -2246,6 +9489,20 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         AcceptedOn = 1306790461440000000L,
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         UserId = new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4")
+                    },
+                    new
+                    {
+                        Id = new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e4"),
+                        AcceptedOn = 1306790461440000000L,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        UserId = new Guid("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6")
+                    },
+                    new
+                    {
+                        Id = new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e5"),
+                        AcceptedOn = 1306790461440000000L,
+                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
+                        UserId = new Guid("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8")
                     });
             });
 
@@ -2773,6 +10030,80 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Tenant");
             });
 
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.ProductImage", b =>
+            {
+                b.HasOne("Boilerplate.Server.Api.Features.Tenants.Tenant", "Tenant")
+                    .WithMany()
+                    .HasForeignKey("TenantId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.HasOne("Boilerplate.Server.Api.Features.Products.Product", "Product")
+                    .WithMany("Images")
+                    .HasForeignKey("TenantId", "ProductId")
+                    .HasPrincipalKey("TenantId", "Id")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Product");
+
+                b.Navigation("Tenant");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.ProductRating", b =>
+            {
+                b.HasOne("Boilerplate.Server.Api.Features.Tenants.Tenant", "Tenant")
+                    .WithMany()
+                    .HasForeignKey("TenantId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.HasOne("Boilerplate.Server.Api.Features.Identity.Models.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                b.HasOne("Boilerplate.Server.Api.Features.Products.Product", "Product")
+                    .WithMany("Ratings")
+                    .HasForeignKey("TenantId", "ProductId")
+                    .HasPrincipalKey("TenantId", "Id")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Product");
+
+                b.Navigation("Tenant");
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.ProductReview", b =>
+            {
+                b.HasOne("Boilerplate.Server.Api.Features.Tenants.Tenant", "Tenant")
+                    .WithMany()
+                    .HasForeignKey("TenantId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.HasOne("Boilerplate.Server.Api.Features.Identity.Models.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                b.HasOne("Boilerplate.Server.Api.Features.Products.Product", "Product")
+                    .WithMany("Reviews")
+                    .HasForeignKey("TenantId", "ProductId")
+                    .HasPrincipalKey("TenantId", "Id")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Product");
+
+                b.Navigation("Tenant");
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("Boilerplate.Server.Api.Features.PushNotification.PushNotificationSubscription", b =>
             {
                 b.HasOne("Boilerplate.Server.Api.Features.Tenants.Tenant", "Tenant")
@@ -2910,6 +10241,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("OAuthGrant");
 
                 b.Navigation("PushNotificationSubscription");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.Product", b =>
+            {
+                b.Navigation("Images");
+
+                b.Navigation("Ratings");
+
+                b.Navigation("Reviews");
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Tenants.Tenant", b =>

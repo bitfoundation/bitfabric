@@ -458,20 +458,6 @@ public static class ResponseCachingFacts
         """, [3, 4, 7]);
 
 
-    //#if (module == "Sales")
-    public const string TagPath = "/product/5";
-
-    public static readonly CacheTagVariant[] TagVariants =
-    [
-        new("/en-US/product/5", "English: the culture is in the path"),
-        new("/fa-IR/product/5", "Persian: another path, and the output cache varies by culture too"),
-        new("/en-US/product/5?utm_source=newsletter", "QueryKeys = \"*\": every query string is an entry of its own"),
-        new("/fa-IR/product/5?utm_source=newsletter", "Persian and a query string: still the same tag")
-    ];
-    //#else
-    //#if (IsInsideProjectTemplate == true)
-    /*
-    //#endif
     public const string TagPath = "/terms";
 
     public static readonly CacheTagVariant[] TagVariants =
@@ -481,10 +467,6 @@ public static class ResponseCachingFacts
         new("/en-US/terms?utm_source=newsletter", "QueryKeys = \"*\": every query string is an entry of its own"),
         new("/fa-IR/terms?utm_source=newsletter", "Persian and a query string: still the same tag")
     ];
-    //#if (IsInsideProjectTemplate == true)
-    */
-    //#endif
-    //#endif
 
     public static readonly string HeadersSample = $"""
         Cache-Control: public, max-age=300, s-maxage=3600
@@ -494,32 +476,41 @@ public static class ResponseCachingFacts
         """;
 
     //#if (module == "Admin" || module == "Sales")
-    public const string ProductDtoFile = "src/Shared/Features/Products/ProductDto.cs";
+    public const string ProductImageDtoFile = "src/Shared/Features/Products/ProductImageDto.cs";
 
-    public static readonly GuideExcerpt PurgeProduct = new(ServiceFile, """
-        public async Task PurgeProductCache(int shortId, bool catalogChanged = false)
+    public const string ProductCacheFile = "src/Server/Boilerplate.Server.Api/Features/Products/ProductCache.cs";
+
+    public const string CachePurgeJobFile = "src/Server/Boilerplate.Server.Api/Features/Products/CachePurgeJobRunner.cs";
+
+    public static readonly GuideExcerpt ProductTags = new(ProductCacheFile, """
+        // On ProductPage and ProductViewController: CacheTagTemplate = ProductDto.CacheTagTemplate, "Product-{id}"
+
+        private static readonly string[] catalogPaths = ["/api/v1/ProductView/Get", "/api/v1/ProductView/GetCategories", "/products.xml", "/"];
+
+        public static async Task PurgeProductCacheOnceSaved(this AppDbContext dbContext, int[] shortIds, CancellationToken cancellationToken)
         {
-            List<string> paths = ["/", $"/product/{shortId}", $"/api/v1/ProductView/Get/{shortId}"];
+            await dbContext.PendingCachePurges.AddRangeAsync(CreateTags(shortIds).Select(tag => new PendingCachePurge { Tag = tag }), cancellationToken);
+        }
+        """, [1, 3, 7]);
 
-            if (catalogChanged)
+    public static readonly GuideExcerpt PurgeBatch = new(CachePurgeJobFile, """
+        [AutomaticRetry(Attempts = 0) /*The next run takes over the rows a refused request leaves.*/]
+        public async Task PurgePending(CancellationToken cancellationToken)
+        {
+            // ... take the rows saved so far, and read their distinct tags
+
+            foreach (var chunk in tags.Chunk(ResponseCacheService.MaxTagsPerRequest))
             {
-                // products.xml is rebuilt by calling the collection back through the edge, so a stale collection would be
-                // written straight into the fresh sitemap.
-                paths.AddRange(["/api/v1/ProductView/Get", "/products.xml"]);
+                await responseCacheService.PurgeCacheTagsAndWait(chunk, cancellationToken);
+
+                // ... delete this chunk's rows
             }
-
-            await PurgeCache([.. paths]);
         }
-        """, [3, 9, 12]);
+        """, [6, 8, 10]);
 
-    public static readonly GuideExcerpt ProductImageUrl = new(ProductDtoFile, """
-        public string? GetPrimaryMediumImageUrl(Uri absoluteServerAddress)
-        {
-            return HasPrimaryImage is false
-                ? null
-                : new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{AttachmentKind.ProductPrimaryImageMedium}?v={Version}").ToString();
-        }
-        """, [5]);
+    public static readonly GuideExcerpt ProductImageUrl = new(ProductImageDtoFile, """
+        private string GetUrl(Uri absoluteServerAddress, AttachmentKind kind) => new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{kind}").ToString();
+        """, [1]);
     //#endif
 
     //#if (module == "Admin")
@@ -530,22 +521,20 @@ public static class ResponseCachingFacts
         public async Task<ProductDto> Update(ProductDto dto, CancellationToken cancellationToken)
         {
             // ... load, patch, validate
-            await DbContext.SaveChangesAsync(cancellationToken);
+            await DbContext.PurgeProductCacheOnceSaved([entityToUpdate.ShortId], cancellationToken);
 
-            await responseCacheService.PurgeProductCache(entityToUpdate.ShortId);
+            await DbContext.SaveChangesAsync(cancellationToken);
 
             return await Get(entityToUpdate.Id, cancellationToken);
         }
 
-        [HttpDelete("{id}/{version}")]
-        public async Task Delete(Guid id, long version, CancellationToken cancellationToken)
+        [HttpPost("{id}")]
+        public async Task InvalidateCache(Guid id, CancellationToken cancellationToken)
         {
-            // ... delete the product and its images
-            await DbContext.SaveChangesAsync(cancellationToken);
-
-            await responseCacheService.PurgeProductCache(entityToDelete.ShortId, catalogChanged: true);
+            // ... read its short id
+            await responseCacheService.PurgeCacheTags(ProductCache.CreateTags(shortId));
         }
-        """, [5, 7, 16, 18]);
+        """, [5, 7, 16]);
     //#endif
 
     //#if (multitenant == true)
@@ -694,7 +683,7 @@ public static class ResponseCachingFacts
         new(AttachmentControllerFile),
         new(UserDtoFile),
         //#if (module == "Admin" || module == "Sales")
-        new(ProductDtoFile),
+        new(ProductImageDtoFile),
         //#endif
         //#if (module == "Admin")
         new(ProductControllerFile),

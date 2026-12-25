@@ -1,0 +1,77 @@
+@using Boilerplate.Shared.Features.Attachments
+@inherits AppComponentBase
+
+@* The current tenant's logo and accent color, each saved on its own, as the settings below them on App settings are. *@
+<BitCard Element="section" FullWidth Class="setting">
+    <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TenantLogo)]</BitText>
+    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TenantLogoHint)]</BitText>
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="setting-inputs">
+        <div class="tenant-logo">
+            @if (Tenant.GetLogoUrl(AbsoluteServerAddress) is { } logoUrl)
+            {
+                <BitImage Src="@logoUrl" Alt="@Localizer[nameof(AppStrings.TenantLogo)]" Width="100%" Height="100%" ImageFit="BitImageFit.Contain" />
+            }
+            else
+            {
+                <BitIcon IconName="@BitIconName.Org" Color="BitColor.SecondaryForeground" FontSize="2rem" />
+            }
+        </div>
+        <BitFileUpload AutoUpload
+                       AutoReset
+                       HideFileView
+                       Variant="BitVariant.Outline"
+                       LabelIconName="@BitIconName.Upload"
+                       Label="@Localizer[nameof(AppStrings.UploadTenantLogo)]"
+                       Accept="@ImageUploadContentTypes.Accept"
+                       AllowedExtensions="ImageUploadContentTypes.All"
+                       MaxSize="1024 * 1024 * 10"
+                       MaxSizeErrorMessage="@Localizer[nameof(AppStrings.ImageMaxSizeErrorMessage), "10 MB"]"
+                       NotAllowedExtensionErrorMessage="@Localizer[nameof(AppStrings.OnlyImageFilesAllowedErrorMessage)]"
+                       UploadUrlProvider="GetLogoUploadUrl"
+                       UploadRequestHttpHeadersProvider="WrapHandled(GetLogoUploadHeaders)"
+                       OnUploading="() => isUploadingLogo = true"
+                       OnUploadComplete="WrapHandled<BitFileInfo>(_ => OnLogoChanged())"
+                       OnUploadFailed="WrapHandled<BitFileInfo>(OnLogoFailed)"
+                       OnInvalid="WrapHandled<BitFileInfo[]>(files => OnLogoFailed(files[0]))" />
+        @if (Tenant.LogoId is not null)
+        {
+            <BitButton Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.Delete"
+                       Loading="isUploadingLogo" OnClick="WrapHandled(RemoveLogo)">
+                @Localizer[nameof(AppStrings.Remove)]
+            </BitButton>
+        }
+    </BitStack>
+</BitCard>
+
+<BitCard Element="section" FullWidth Class="setting">
+    <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TenantAccentColor)]</BitText>
+    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TenantAccentColorHint)]</BitText>
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.End" Gap="0.5rem 1rem" Class="setting-inputs">
+        <BitColorPicker @bind-Value="accentColor"
+                        Format="BitColorFormat.Hex"
+                        ShowInputs ShowPreview
+                        Presets="presets"
+                        Size="BitSize.Small"
+                        Class="app-latin-digits"
+                        AriaLabel="@Localizer[nameof(AppStrings.TenantAccentColor)]" />
+        <BitButton AutoLoading
+                   Class="save"
+                   Variant="BitVariant.Outline"
+                   Disabled="@(IsSameColor(accentColor, StoredColor))"
+                   OnClick="WrapHandled(() => SaveAccentColor(accentColor))">
+            @Localizer[nameof(AppStrings.Save)]
+        </BitButton>
+    </BitStack>
+    @if (Tenant.AccentColor is not null)
+    {
+        <BitStack Horizontal AutoHeight>
+            <BitButton AutoLoading
+                       Size="BitSize.Small"
+                       Variant="BitVariant.Text"
+                       IconName="@BitIconName.Undo"
+                       OnClick="WrapHandled(() => SaveAccentColor(null))">
+                @Localizer[nameof(AppStrings.TenantAccentColorReset)]
+            </BitButton>
+        </BitStack>
+    }
+</BitCard>

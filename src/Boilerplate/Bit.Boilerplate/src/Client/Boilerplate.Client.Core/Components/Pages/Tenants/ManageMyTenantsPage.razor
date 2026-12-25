@@ -1,4 +1,3 @@
-@using Boilerplate.Shared.Features.Attachments
 @using Boilerplate.Shared.Features.Tenants.Dtos
 
 @attribute [Route(PageUrls.ManageMyTenants)]
@@ -9,38 +8,8 @@
 <AppPageData Title="@Localizer[nameof(AppStrings.ManageMyTenants)]"
              PageTitle="@Localizer[nameof(AppStrings.ManageMyTenantsPageTitle)]" />
 
-@* Shared name/title fields reused by both the create and the rename forms (each gets its own model instance). *@
-@{
-    RenderFragment<TenantDto> tenantFields = model =>
-    @<BitStack Gap="0.5rem">
-        <BitTextField @bind-Value="model.Name" FullWidth
-                      AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
-                      Label="@Localizer[nameof(AppStrings.Name)]"
-                      Placeholder="@Localizer[nameof(AppStrings.EnterTenantName)]" />
-        <ValidationMessage For="() => model.Name" />
-        <BitTextField @bind-Value="model.Title" FullWidth
-                      Label="@Localizer[nameof(AppStrings.Title)]"
-                      Placeholder="@Localizer[nameof(AppStrings.EnterTenantTitle)]" />
-        <ValidationMessage For="() => model.Title" />
-        <BitTextField @bind-Value="model.Domain" FullWidth
-                      InputMode="BitInputMode.Url"
-                      AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
-                      Label="@Localizer[nameof(AppStrings.Domain)]"
-                      Placeholder="@Localizer[nameof(AppStrings.EnterTenantDomain)]" />
-        <ValidationMessage For="() => model.Domain" />
-    </BitStack>;
-}
-
 <section>
     <BitStack Class="root-stack" Gap="1rem">
-        @* A tenant's business settings, such as its quotas' defaults, are on the App settings page. *@
-        <AuthorizeView Policy="@AppFeatures.Management.AppSettings_Manage">
-            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
-                @Localizer[nameof(AppStrings.TenantMoreSettingsHint)]
-                <BitLink Underlined Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.AppSettings)">@Localizer[nameof(AppStrings.AppSettingsTitle)]</BitLink>
-            </BitText>
-        </AuthorizeView>
-
         @if (isLoading)
         {
             <SectionLoading />
@@ -51,18 +20,17 @@
         }
         else
         {
-            @* The three tenant actions. Only one section is expanded at a time (single-expand accordion list).
-               When the user has no tenant yet, the create section opens automatically. *@
+            @* Only one section is open at a time. When the user has no tenant yet, the create section opens by itself. *@
             <BitAccordionList TItem="BitAccordionListOption"
-                              DefaultExpandedKey="@(tenants.Count is 0 ? "create" : null)"
+                              @bind-ExpandedKey="expandedSection"
                               OnExpand="OnSectionExpand">
 
                 @* 1. Create a brand new tenant. Always visible and enabled. *@
-                <BitAccordionListOption Key="create" Title="@Localizer[nameof(AppStrings.CreateNewTenant)]">
+                <BitAccordionListOption Key="@CreateSection" Title="@Localizer[nameof(AppStrings.CreateNewTenant)]">
                     <EditForm Model="newTenant" OnValidSubmit="WrapHandled(CreateTenant)" novalidate>
                         <AppDataAnnotationsValidator @ref="createValidatorRef" />
                         <BitStack Gap="0.5rem">
-                            @tenantFields(newTenant)
+                            <TenantFields Tenant="newTenant" />
                             <BitStack Horizontal FitHeight>
                                 <BitButton Loading="isSaving" ButtonType="BitButtonType.Submit">
                                     @Localizer[nameof(AppStrings.Save)]
@@ -72,8 +40,8 @@
                     </EditForm>
                 </BitAccordionListOption>
 
-                @* Inviting and renaming both target the current tenant, so they are only available to those it gave
-                   Tenant_Invite or Tenant_Manage and stay disabled until a tenant is selected. *@
+                @* Inviting targets the current tenant, so it is only offered to those it gave Tenant_Invite and stays
+                   disabled until a tenant is selected. *@
                 <AuthorizeView Policy="@AppFeatures.Management.Tenant_Invite">
 
                     @* 2. Invite a user to the current tenant. *@
@@ -81,7 +49,7 @@
                                             IsDisabled="currentTenant is null"
                                             Title="@(currentTenant is null
                                                        ? Localizer[nameof(AppStrings.Invite)]
-                                                       : Localizer[nameof(AppStrings.InviteUserToTenant), string.IsNullOrWhiteSpace(currentTenant.Title) ? currentTenant.Name! : currentTenant.Title!])">
+                                                       : Localizer[nameof(AppStrings.InviteUserToTenant), currentTenant.DisplayName!])">
                         <EditForm Model="inviteRequest" OnValidSubmit="WrapHandled(InviteUser)" Context="inviteFormContext" novalidate>
                             <AppDataAnnotationsValidator @ref="inviteValidatorRef" />
                             <BitStack Gap="0.5rem">
@@ -107,85 +75,12 @@
 
                 </AuthorizeView>
 
-                <AuthorizeView Policy="@AppFeatures.Management.Tenant_Manage">
-
-                    @* 3. Rename the current tenant and set the brand the app shows in it (Update always targets the current tenant). *@
-                    <BitAccordionListOption Key="update"
-                                            IsDisabled="currentTenant is null"
-                                            Title="@Localizer[nameof(AppStrings.EditTenant)]">
-                        <BitStack Gap="1rem" HorizontalAlign="BitAlignment.Stretch">
-                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TenantBrandHint)]</BitText>
-
-                            <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="1rem" Wrap FitHeight>
-                                <div class="tenant-logo">
-                                    @if (currentTenant?.GetLogoUrl(AbsoluteServerAddress) is { } logoUrl)
-                                    {
-                                        <BitImage Src="@logoUrl" Alt="@Localizer[nameof(AppStrings.TenantLogo)]" Width="100%" Height="100%" ImageFit="BitImageFit.Contain" />
-                                    }
-                                    else
-                                    {
-                                        <BitIcon IconName="@BitIconName.Org" Color="BitColor.SecondaryForeground" FontSize="2rem" />
-                                    }
-                                </div>
-                                <BitFileUpload AutoUpload
-                                               AutoReset
-                                               HideFileView
-                                               Variant="BitVariant.Outline"
-                                               LabelIconName="@BitIconName.Upload"
-                                               Label="@Localizer[nameof(AppStrings.UploadTenantLogo)]"
-                                               Accept="@ImageUploadContentTypes.Accept"
-                                               AllowedExtensions="ImageUploadContentTypes.All"
-                                               MaxSize="1024 * 1024 * 10"
-                                               MaxSizeErrorMessage="@Localizer[nameof(AppStrings.ImageMaxSizeErrorMessage), "10 MB"]"
-                                               NotAllowedExtensionErrorMessage="@Localizer[nameof(AppStrings.OnlyImageFilesAllowedErrorMessage)]"
-                                               UploadUrlProvider="GetLogoUploadUrl"
-                                               UploadRequestHttpHeadersProvider="WrapHandled(GetLogoUploadHeaders)"
-                                               OnUploading="() => isUploadingLogo = true"
-                                               OnUploadComplete="WrapHandled<BitFileInfo>(_ => OnLogoChanged())"
-                                               OnUploadFailed="WrapHandled<BitFileInfo>(OnLogoFailed)"
-                                               OnInvalid="WrapHandled<BitFileInfo[]>(files => OnLogoFailed(files[0]))" />
-                                @if (currentTenant?.LogoId is not null)
-                                {
-                                    <BitButton Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.Delete"
-                                               Loading="isUploadingLogo" OnClick="WrapHandled(RemoveLogo)">
-                                        @Localizer[nameof(AppStrings.Remove)]
-                                    </BitButton>
-                                }
-                            </BitStack>
-
-                            <EditForm Model="editingTenant" OnValidSubmit="WrapHandled(UpdateTenant)" Context="updateFormContext" novalidate>
-                                <AppDataAnnotationsValidator @ref="editValidatorRef" />
-                                <BitStack Gap="0.5rem">
-                                    @tenantFields(editingTenant)
-                                    <BitColorPicker @bind-Value="editingTenant.AccentColor"
-                                                    Format="BitColorFormat.Hex"
-                                                    ShowInputs ShowPreview ShowValidationMessage
-                                                    Size="BitSize.Small"
-                                                    Label="@Localizer[nameof(AppStrings.TenantAccentColor)]" />
-                                    @if (editingTenant.AccentColor is not null)
-                                    {
-                                        <BitStack Horizontal FitHeight>
-                                            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" OnClick="() => editingTenant.AccentColor = null">
-                                                @Localizer[nameof(AppStrings.TenantAccentColorReset)]
-                                            </BitButton>
-                                        </BitStack>
-                                    }
-                                    <BitStack Horizontal FitHeight>
-                                        <BitButton Loading="isSaving" ButtonType="BitButtonType.Submit">
-                                            @Localizer[nameof(AppStrings.Save)]
-                                        </BitButton>
-                                    </BitStack>
-                                </BitStack>
-                            </EditForm>
-                            @if (currentTenant is not null)
-                            {
-                                <TenantDomainVerification Tenant="currentTenant" Verify="tenantController.VerifyDomain" OnVerified="WrapHandled<TenantDto>(_ => LoadTenants())" />
-                            }
-                        </BitStack>
-                    </BitAccordionListOption>
-
-                </AuthorizeView>
             </BitAccordionList>
+
+            @if (tenants.Count is 0 || expandedSection is CreateSection)
+            {
+                <TenantBrandCard />
+            }
 
             <BitBasicList Items="tenants" FullWidth FitHeight Style="overflow:visible">
                 <EmptyTemplate>
@@ -223,11 +118,11 @@
                                 }
 
                                 <BitStack Gap="0.125rem" Grows>
-                                    <BitText Typography="BitTypography.Subtitle1">@(string.IsNullOrWhiteSpace(tenant.Title) ? tenant.Name : tenant.Title)</BitText>
+                                    <BitText Typography="BitTypography.Subtitle1">@tenant.DisplayName</BitText>
                                     <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@tenant.Name</BitText>
                                     @if (IsDisabledIn(tenant))
                                     {
-                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.Error">@Localizer[nameof(AppStrings.UserDisabledInTenant), string.IsNullOrWhiteSpace(tenant.Title) ? tenant.Name! : tenant.Title]</BitText>
+                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.Error">@Localizer[nameof(AppStrings.UserDisabledInTenant), tenant.DisplayName!]</BitText>
                                     }
                                     @if (string.IsNullOrWhiteSpace(tenant.Domain) is false)
                                     {
@@ -255,6 +150,16 @@
                                                IconName="@(IsPendingInvitation(tenant) ? BitIconName.Accept : BitIconName.Switch)"
                                                OnClick="WrapHandled(() => SwitchTo(tenant))">
                                         @Localizer[IsPendingInvitation(tenant) ? nameof(AppStrings.AcceptInvitation) : nameof(AppStrings.Switch)]
+                                    </BitButton>
+                                }
+
+                                @if (CanEdit(tenant))
+                                {
+                                    <BitButton Variant="BitVariant.Outline"
+                                               IconName="@BitIconName.Edit"
+                                               Loading="editingTenantId == tenant.Id"
+                                               OnClick="WrapHandled(() => Edit(tenant))">
+                                        @Localizer[nameof(AppStrings.Edit)]
                                     </BitButton>
                                 }
 
@@ -287,6 +192,6 @@
            Message="@(tenantToLeave is null
                       ? ""
                       : IsDecliningInvitation(tenantToLeave)
-                        ? Localizer[nameof(AppStrings.DeclineInvitationConfirmMessage), string.IsNullOrWhiteSpace(tenantToLeave.Title) ? tenantToLeave.Name! : tenantToLeave.Title!]
-                        : Localizer[nameof(AppStrings.LeaveTenantConfirmMessage), string.IsNullOrWhiteSpace(tenantToLeave.Title) ? tenantToLeave.Name! : tenantToLeave.Title!])"
+                        ? Localizer[nameof(AppStrings.DeclineInvitationConfirmMessage), tenantToLeave.DisplayName!]
+                        : Localizer[nameof(AppStrings.LeaveTenantConfirmMessage), tenantToLeave.DisplayName!])"
            Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />

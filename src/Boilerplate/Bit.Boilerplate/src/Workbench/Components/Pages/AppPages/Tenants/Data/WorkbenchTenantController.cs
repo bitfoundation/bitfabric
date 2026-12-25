@@ -1,23 +1,20 @@
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
-using Microsoft.Extensions.Localization;
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 
 /// <summary>
-/// The stand-in for the app's <see cref="ITenantController"/>, which the My tenants page creates, renames and invites
-/// through: a tenant created or changed comes back as the server would send it, and an invitation sends nothing.
+/// The stand-in for the app's <see cref="ITenantController"/>, on the view's <see cref="WorkbenchTenants"/>, which the My
+/// tenants page creates and invites through and App settings changes the current tenant through. An invitation sends nothing.
 /// </summary>
-public sealed class WorkbenchTenantController(WorkbenchScenarioState scenarioState, IStringLocalizer<WorkbenchStrings> localizer)
+public sealed class WorkbenchTenantController(WorkbenchScenarioState scenarioState, WorkbenchTenants tenants)
     : WorkbenchStandIn(scenarioState, "tenant"), ITenantController
 {
     /// <summary>Not a read of a page, so it doesn't follow the view's data state.</summary>
-    public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)
-        => Task.FromResult<TenantDto?>(TenantSamples.All(key => localizer[key])[0]);
+    public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken) => Task.FromResult(Copy(tenants.Current));
 
-    /// <summary>Not a read of a page either: the sample tenants keep the app's brand and narrow no feature.</summary>
-    public Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken)
-        => Task.FromResult(new TenantProfileDto { Id = WorkbenchClaims.TenantId });
+    /// <summary>Not a read of a page either.</summary>
+    public Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken) => Task.FromResult(tenants.Profile);
 
     public Task<TenantDto> Create(TenantDto request, CancellationToken cancellationToken)
         => Save(() =>
@@ -25,25 +22,14 @@ public sealed class WorkbenchTenantController(WorkbenchScenarioState scenarioSta
             var created = Copy(request);
             created.Id = Guid.NewGuid();
             created.CurrentUserMembershipStatus = TenantMembershipStatus.Member;
+            created.DomainVerificationToken = string.IsNullOrWhiteSpace(created.Domain) ? null : TenantSamples.VerificationToken;
             created.Version = 1;
-            return created;
+            return tenants.Add(created);
         }, cancellationToken);
 
-    public Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken)
-        => Save(() =>
-        {
-            var updated = Copy(request);
-            updated.Version++;
-            return updated;
-        }, cancellationToken);
+    public Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken) => Save(() => tenants.Replace(Copy(request)), cancellationToken);
 
-    public Task<TenantDto> VerifyDomain(CancellationToken cancellationToken)
-        => Save(() =>
-        {
-            var tenant = TenantSamples.All(key => localizer[key])[0];
-            tenant.DomainVerifiedOn = DateTimeOffset.UtcNow;
-            return tenant;
-        }, cancellationToken);
+    public Task<TenantDto> VerifyDomain(CancellationToken cancellationToken) => Save(() => tenants.VerifyDomain(tenants.Current!.Id), cancellationToken);
 
     public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 }

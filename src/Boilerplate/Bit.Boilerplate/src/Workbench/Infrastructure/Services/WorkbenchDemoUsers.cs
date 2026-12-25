@@ -15,8 +15,8 @@ public static class WorkbenchDemoUsers
 
     public static IReadOnlyList<string> TenantKeys { get; } =
     [
-        nameof(WorkbenchStrings.DemoTenantStore),
-        nameof(WorkbenchStrings.DemoTenantHeadOffice),
+        nameof(WorkbenchStrings.DemoTenantWillow),
+        nameof(WorkbenchStrings.DemoTenantSummit),
     ];
 
     /// <summary>The user at this index, clamped to the list.</summary>

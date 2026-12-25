@@ -13,8 +13,8 @@
                Classes="@(new() { Icon = "display" })"
                Styles="@(Status.IsInVoiceCall ? new() { Icon = $"--columns:{CallColumns}" } : null)"
                Class="@($"open-panel-button{(Status.IsInVoiceCall ? " in-call" : Status is { IsAnswering: true, NeedsAnswer: false } ? " answering" : null)}{(Status.IsVoiceHeard ? " voice-heard" : null)}{(Status.NeedsAnswer ? " needs-answer" : null)}")"
-               Title="@(Status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelTitle)])"
-               AriaLabel="@(Status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelTitle)])">
+               Title="@(Status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AskAssistant), AssistantName])"
+               AriaLabel="@(Status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AskAssistant), AssistantName])">
         <IconTemplate>
             @if (Status.IsInVoiceCall)
             {

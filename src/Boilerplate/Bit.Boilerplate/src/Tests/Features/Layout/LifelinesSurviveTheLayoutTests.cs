@@ -42,7 +42,7 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
             await Expect(notice).ToHaveCountAsync(0);
 
             //#if (signalR == true)
-            await Expect(page.GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatPanelTitle })).ToBeVisibleAsync();
+            await Expect(page.Locator(".open-panel-button")).ToBeVisibleAsync();
             //#endif
 
             // An api error reaches the snack bar: here, a sign-in with a wrong password.

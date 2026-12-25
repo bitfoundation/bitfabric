@@ -1,4 +1,5 @@
 using Microsoft.Playwright.TestAdapter;
+using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Tests.Internal.Infrastructure.Services;
 
 namespace Boilerplate.Tests.Internal.Features.Chatbot;
@@ -8,12 +9,9 @@ public partial class WebAiChatbotTests : AiChatbotTestsBase
 {
     private const string PwaQuestion = "How do I install the PWA version of this app?";
 
-    private const string ProductQuestion = "I'm searching for a Benz SUV electric car with a 75K budget!";
+    private const string ProductQuestion = "I'm looking for a gift for a friend who loves coffee, under 60 dollars!";
 
-    /// <summary>The seeded manufacturer the product question names; see CategoryConfiguration.</summary>
-    private const string BenzCategory = "Benz";
-
-    private const decimal ProductQuestionBudget = 75_000;
+    private const decimal ProductQuestionBudget = 60;
 
     protected override IAppOpener AppOpener => new WebAppOpener();
 
@@ -66,10 +64,10 @@ public partial class WebAiChatbotTests : AiChatbotTestsBase
     }
 
     /// <summary>
-    /// <c>GetProductRecommendations</c> searches the deployment's own products, so what comes back has to be cars in
-    /// that database at the prices it holds - one written out of the model's own knowledge of Mercedes-Benz would
-    /// read just as well and be worth nothing. The cars are shown as cards (See <c>ShowProducts</c>), which the answer
-    /// only talks about. Sales only, as the module with products.
+    /// <c>GetProductRecommendations</c> searches the deployment's own products, so what comes back has to be
+    /// products in that database at the prices it holds - one the model made up would read just as well and be worth
+    /// nothing. They are shown as cards (See <c>ShowProducts</c>), which the answer only talks about. Sales only, as the
+    /// module with products.
     /// </summary>
     [TestMethod]
     public async Task Assistant_Should_RecommendProductsThatAreInTheDatabase()
@@ -77,14 +75,13 @@ public partial class WebAiChatbotTests : AiChatbotTestsBase
         var globalApiClient = await DeployedApiClientProvider.GetGlobalApiClient(TestContext.CancellationToken);
         await using var dbContext = await globalApiClient.DbContextFactory!.CreateDbContextAsync(TestContext.CancellationToken);
 
-        // Unfiltered: the products belong to the deployment's store tenant, and this host carries no tenant of its own.
-        var benzCars = await dbContext.Products.IgnoreQueryFilters()
-            .Where(product => product.Category!.Name == BenzCategory)
-            .Select(product => new { Name = product.Name!, product.Price })
+        // Unfiltered: this host carries no tenant of its own.
+        var catalogue = await dbContext.Products.IgnoreQueryFilters()
+            .Where(product => product.TenantId == TenantConfiguration.FallbackTenantId && product.IsPublished)
+            .Select(product => new { Name = product.Name!, product.Price, product.StockQuantity })
             .ToArrayAsync(TestContext.CancellationToken);
 
-        Assert.IsGreaterThan(0, benzCars.Length,
-            $"The deployment's database holds no '{BenzCategory}' products, so there is nothing the assistant could correctly recommend.");
+        Assert.IsNotEmpty(catalogue, "The store has no products, so there is nothing the assistant could correctly recommend.");
 
         var panel = await OpenChatPanel(App.Sales);
 
@@ -92,32 +89,32 @@ public partial class WebAiChatbotTests : AiChatbotTestsBase
 
         var shown = await panel.ReadProductCards();
 
-        var recommended = benzCars.Where(car => shown.Contains(car.Name, StringComparer.OrdinalIgnoreCase)).ToArray();
+        var recommended = catalogue.Where(product => shown.Contains(product.Name, StringComparer.OrdinalIgnoreCase)).ToArray();
 
-        Assert.IsGreaterThan(0, recommended.Length,
+        Assert.IsNotEmpty(recommended,
             $"""
-            The product cards show none of the {benzCars.Length} {BenzCategory} cars in the deployment's database, so
-            whatever was recommended did not come from there.
+            The product cards show none of the store's {catalogue.Length} products, so whatever was recommended did not
+            come from its database.
 
             Shown: {string.Join(", ", shown)}
             Answered: {answer}
             """);
 
-        Assert.Contains(car => car.Price <= ProductQuestionBudget, recommended,
-            $"Every {BenzCategory} car on the cards is above the {ProductQuestionBudget:N0} budget the question set: " +
-            $"{string.Join(", ", recommended.Select(car => $"{car.Name} at {car.Price:N0}"))}");
+        Assert.Contains(product => product.Price <= ProductQuestionBudget, recommended,
+            $"Every product on the cards is above the {ProductQuestionBudget:N0} dollars the question set: " +
+            $"{string.Join(", ", recommended.Select(product => $"{product.Name} at {product.Price:N0}"))}");
 
-        // The cards come from the database by id, so they can't invent a car; the answer around them still can.
+        // The cards come from the database by id, so they can't invent a product; the answer around them still can.
         await AiAnswerJudge.AssertAnswer(ProductQuestion,
             $"""
-            The assistant recommends cars for this request rather than declining it. The cars are shown to the user as
-            cards, listed after the answer below, and the answer talks about them. Every car the answer or the cards name
-            - with any price given for it - appears in this catalogue:
-            {string.Join(Environment.NewLine, benzCars.Select(car => $"- {car.Name}, {car.Price:N0}"))}
-            A car that is not in the catalogue, or one given a price the catalogue does not hold for it, fails. So does
-            one recommended above the {ProductQuestionBudget:N0} budget the question set - naming a car to rule it out as
-            too expensive is fine, recommending it is not. Cars in the catalogue that are left out are fine, and so is
-            any advice around them.
+            The assistant recommends products for this request rather than declining it, ones a person who loves coffee
+            would use. They are shown to the user as cards, listed after the answer below, and the answer talks about them.
+            Every product the answer or the cards name - with any price given for it - appears in this catalogue:
+            {string.Join(Environment.NewLine, catalogue.Select(product => $"- {product.Name}, {product.Price:N0}{(product.StockQuantity is 0 ? ", out of stock" : null)}"))}
+            A product that is not in the catalogue, or one given a price the catalogue does not hold for it, fails. So does
+            one recommended above the {ProductQuestionBudget:N0} dollars the question set - naming one to rule it out as too
+            expensive is fine, recommending it is not. Products in the catalogue that are left out are fine, and so is any
+            advice around them.
             """,
             $"{answer}{Environment.NewLine}{Environment.NewLine}Cards shown: {string.Join("; ", shown)}", TestContext.CancellationToken);
     }

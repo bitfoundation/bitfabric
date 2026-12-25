@@ -1,28 +1,18 @@
 using Boilerplate.Shared.Features.Products;
-using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Products.Data;
 
 /// <summary>
 /// The stand-in for the app's <see cref="IProductController"/>, which the Products page and the product form read: the sample
-/// catalog the activity log's rows are about (See AuditSampleRows), filtered, ordered and paged by the OData query the page
-/// sends. What a view adds, changes or deletes stays there.
+/// store (See SampleCatalog), filtered, ordered and paged by the OData query the page sends. What a view adds, changes or
+/// deletes stays there, the answers to a product's reviews too.
 /// </summary>
 public sealed class WorkbenchProductController(WorkbenchScenarioState scenarioState)
     : WorkbenchQueryStandIn(scenarioState, "products"), IProductController
 {
-    private readonly List<ProductDto> products = [.. AuditSampleRows.Products.Select((product, index) => new ProductDto
-    {
-        Id = product.Id,
-        ShortId = index + 1,
-        Name = product.Name,
-        CategoryId = AuditSampleRows.Brands.Where(brand => brand.Name == product.Category).Select(brand => AuditSampleRows.CategoryId(brand.Number)).FirstOrDefault(),
-        CategoryName = product.Category,
-        Price = product.Price,
-        CurrencyIso = "USD",
-        CurrencySymbol = "$",
-        Version = 1
-    })];
+    private readonly List<ProductDto> products = SampleCatalog.Products();
+    private readonly Dictionary<Guid, List<ProductReviewDto>> reviews = [];
 
     public Task<PagedResponse<ProductDto>> GetProducts(CancellationToken cancellationToken)
         => Load("list", () => Paged(products), NoRows<ProductDto>, cancellationToken);
@@ -44,6 +34,7 @@ public sealed class WorkbenchProductController(WorkbenchScenarioState scenarioSt
             var created = Copy(dto);
             created.Id = Guid.NewGuid();
             created.ShortId = products.Max(product => product.ShortId) + 1;
+            created.CreatedOn = DateTimeOffset.Now;
             created.Version = 1;
             products.Add(created);
             return created;
@@ -57,4 +48,24 @@ public sealed class WorkbenchProductController(WorkbenchScenarioState scenarioSt
             products[products.FindIndex(product => product.Id == dto.Id)] = updated;
             return updated;
         }, cancellationToken);
+
+    public Task<PagedResponse<ProductReviewDto>> GetReviews(Guid productId, CancellationToken cancellationToken)
+        => Load("reviews", () => Paged(ReviewsOf(productId)), NoRows<ProductReviewDto>, cancellationToken);
+
+    public Task SetReviewStatus(Guid reviewId, ProductReviewStatus status, CancellationToken cancellationToken)
+        => Save(() => { reviews.Values.SelectMany(rows => rows).Single(review => review.Id == reviewId).Status = status; }, cancellationToken);
+
+    public Task InvalidateCache(Guid id, CancellationToken cancellationToken)
+        => Save(() => { }, cancellationToken);
+
+    private List<ProductReviewDto> ReviewsOf(Guid productId)
+    {
+        if (reviews.TryGetValue(productId, out var rows) is false)
+        {
+            var number = products.Single(product => product.Id == productId).ShortId;
+            reviews[productId] = rows = SampleCatalog.ProductId(number) == productId ? SampleCatalog.ReviewsOf(number) : [];
+        }
+
+        return rows;
+    }
 }

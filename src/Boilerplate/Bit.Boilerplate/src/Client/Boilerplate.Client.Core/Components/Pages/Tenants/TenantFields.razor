@@ -1,0 +1,21 @@
+@using Boilerplate.Shared.Features.Tenants.Dtos
+@inherits AppComponentBase
+
+@* A tenant's name, title and domain, in the form of a new tenant and in that of the current one (See TenantAddressSettings). *@
+<BitStack Gap="0.5rem">
+    <BitTextField @bind-Value="Tenant.Name" FullWidth
+                  AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
+                  Label="@Localizer[nameof(AppStrings.Name)]"
+                  Placeholder="@Localizer[nameof(AppStrings.EnterTenantName)]" />
+    <ValidationMessage For="() => Tenant.Name" />
+    <BitTextField @bind-Value="Tenant.Title" FullWidth
+                  Label="@Localizer[nameof(AppStrings.Title)]"
+                  Placeholder="@Localizer[nameof(AppStrings.EnterTenantTitle)]" />
+    <ValidationMessage For="() => Tenant.Title" />
+    <BitTextField @bind-Value="Tenant.Domain" FullWidth
+                  InputMode="BitInputMode.Url"
+                  AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
+                  Label="@Localizer[nameof(AppStrings.Domain)]"
+                  Placeholder="@Localizer[nameof(AppStrings.EnterTenantDomain)]" />
+    <ValidationMessage For="() => Tenant.Domain" />
+</BitStack>

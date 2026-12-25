@@ -53,24 +53,24 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     }
 
     //#if (module == "Sales" || module == "Admin")
-    [HttpPost("{productId}")]
+    /// <summary>
+    /// Stores a picture under an id of its own and answers with its alt text. It becomes a product's once the product is
+    /// saved with it, and one no product took is deleted by <see cref="AttachmentsRetentionJobRunner"/>.
+    /// </summary>
+    [HttpPost("{id}")]
     [RequestSizeLimit(MaxUploadSizeBytes)]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
     [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
     //#if (multitenant == true)
     [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
     //#endif
-    public async Task<IActionResult> UploadProductPrimaryImage(Guid productId, IFormFile? file, CancellationToken cancellationToken)
+    public async Task<IActionResult> UploadProductImage(Guid id, IFormFile? file, CancellationToken cancellationToken)
     {
-        //#if (multitenant == true)
-        await EnsureProductIsInCurrentTenant(productId, cancellationToken);
-        //#endif
+        // The id comes from the client, and naming an attachment that exists would overwrite it.
+        if (await DbContext.Attachments.AnyAsync(att => att.Id == id, cancellationToken))
+            throw new BadRequestException().WithData("Reason", "An attachment with this id exists.");
 
-        return await UploadAttachment(
-            productId,
-            [AttachmentKind.ProductPrimaryImageMedium, AttachmentKind.ProductPrimaryImageOriginal],
-            file,
-            cancellationToken);
+        return await UploadAttachment(id, [AttachmentKind.ProductImageMedium, AttachmentKind.ProductImageOriginal], file, cancellationToken);
     }
     //#endif
 
@@ -182,41 +182,6 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     }
     //#endif
 
-    //#if (module == "Sales" || module == "Admin")
-    [HttpDelete("{productId}")]
-    [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
-    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
-    //#if (multitenant == true)
-    [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
-    //#endif
-    public async Task DeleteProductPrimaryImage(Guid productId, CancellationToken cancellationToken)
-    {
-        //#if (multitenant == true)
-        await EnsureProductIsInCurrentTenant(productId, cancellationToken);
-        //#endif
-
-        await DeleteAttachment(productId, [AttachmentKind.ProductPrimaryImageMedium, AttachmentKind.ProductPrimaryImageOriginal], cancellationToken);
-    }
-
-    //#if (multitenant == true)
-    /// <summary>
-    /// Attachments aren't tenant-aware, so before creating/updating/deleting a product's images, the product must belong
-    /// to the current tenant. Products that are being added aren't in the database yet, so they get a pass here.
-    /// </summary>
-    private async Task EnsureProductIsInCurrentTenant(Guid productId, CancellationToken cancellationToken)
-    {
-        var productTenantId = await DbContext.Products
-            .IgnoreQueryFilters()
-            .Where(p => p.Id == productId)
-            .Select(p => (Guid?)p.TenantId)
-            .FirstOrDefaultAsync(cancellationToken);
-
-        if (productTenantId is not null && productTenantId != TenantProvider.GetCurrentTenantId())
-            throw new ResourceNotFoundException().WithData("Reason", "The product belongs to another tenant.");
-    }
-    //#endif
-    //#endif
-
     //#if (signalR == true)
     private async Task PublishUserProfileUpdated(User user, CancellationToken cancellationToken)
     {
@@ -242,20 +207,6 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
                 throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ImageCouldNotBeFound)]);
 
             await blobStorage.DeleteSingleObject(filePath, cancellationToken);
-
-            //#if (module == "Sales" || module == "Admin")
-            if (attachment.Kind is AttachmentKind.ProductPrimaryImageOriginal)
-            {
-                var product = await DbContext.Products.FindAsync([attachment.Id], cancellationToken);
-                if (product is not null) // else means product is being added to the database.
-                {
-                    product.HasPrimaryImage = false;
-                    product.PrimaryImageAltText = null;
-                    await DbContext.SaveChangesAsync(cancellationToken);
-                    await responseCacheService.PurgeProductCache(product.ShortId);
-                }
-            }
-            //#endif
 
             if (attachment.Kind is AttachmentKind.UserProfileImageOriginal)
             {
@@ -332,7 +283,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
             {
                 AttachmentKind.UserProfileImageSmall => (true, 256, 256, false),
                 //#if (module == "Sales" || module == "Admin")
-                AttachmentKind.ProductPrimaryImageMedium => (true, 512, 512, false),
+                AttachmentKind.ProductImageMedium => (true, 512, 512, false),
                 //#endif
                 //#if (signalR == true)
                 // Whatever the user had on screen when they attached it - a crop, a screenshot, a phone photo - so
@@ -368,7 +319,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
             updateResizeDurationHistogram.Record(stopwatch.Elapsed.TotalMilliseconds, new KeyValuePair<string, object?>("kind", kind.ToString()));
 
             //#if (module == "Sales" || module == "Admin")
-            if (kind is AttachmentKind.ProductPrimaryImageMedium)
+            if (kind is AttachmentKind.ProductImageMedium)
             {
                 //#if (signalR == true)
                 if (serviceProvider.GetKeyedService<Microsoft.Agents.AI.AIAgent>("AnalyzeProductImageAgent") is Microsoft.Agents.AI.AIAgent analyzeProductImageAgent)
@@ -387,7 +338,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
                     var response = await analyzeProductImageAgent.RunAsync<AIImageReviewResponse>(
                         messages: [
                             new ChatMessage(ChatRole.User,
-                                "Analyze this product image for our car catalog. Is this a valid car product image that meets our quality and content standards?")
+                                "Check this picture for our catalog. Is it a clear photo of a thing a shop sells?")
                             {
                                 Contents = [new DataContent(storedBytes, "image/webp")]
                             }
@@ -397,14 +348,14 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
 
                     Features.Chatbot.ChatbotMetrics.RecordChatUsage(response.Usage, analyzeProductImageAgent.Name, configuration["AI:OpenAI:ChatModel"]);
 
-                    if (response.Result.IsCar is false)
+                    if (response.Result.IsProduct is false)
                     {
                         logger.LogWarning(
-                            "Image validation failed - Not a car product. Confidence: {Confidence}, Reasoning: {Reasoning}",
+                            "Image validation failed - Not a product. Confidence: {Confidence}, Reasoning: {Reasoning}",
                             response.Result.Confidence,
                             response.Result.Reasoning);
                         // Nothing has been written or deleted yet, so this rejection is real.
-                        return BadRequest(Localizer[nameof(AppStrings.ImageNotCarError)].ToString());
+                        return BadRequest(Localizer[nameof(AppStrings.ImageNotProductError)].ToString());
                     }
 
                     if (response.Result.Confidence < 0.85)
@@ -471,24 +422,6 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
             }
         }
 
-        //#if (module == "Sales" || module == "Admin")
-        if (kinds.Contains(AttachmentKind.ProductPrimaryImageMedium))
-        {
-            // Written server-side and marked modified: a replacement under the same alt text (none without the
-            // analysis agent) changes no column, so EF would issue no UPDATE, Product.Version would never move, every
-            // document would keep naming the same ?v= url, and a form opened before the upload would still save.
-            var product = await DbContext.Products.FindAsync([attachmentId], cancellationToken);
-            if (product is not null) // else means product is being added to the database.
-            {
-                product.HasPrimaryImage = true;
-                product.PrimaryImageAltText = altText;
-                DbContext.Entry(product).Property(p => p.HasPrimaryImage).IsModified = true;
-                await DbContext.SaveChangesAsync(cancellationToken);
-                await responseCacheService.PurgeProductCache(product.ShortId);
-            }
-        }
-        //#endif
-
         if (kinds.Contains(AttachmentKind.UserProfileImageSmall))
         {
             var user = await userManager.FindByIdAsync(User.GetUserId().ToString());
@@ -525,7 +458,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         var directory = kind switch
         {
             //#if (module == "Sales" || module == "Admin")
-            AttachmentKind.ProductPrimaryImageMedium or AttachmentKind.ProductPrimaryImageOriginal => appSettings.ProductImagesDir,
+            AttachmentKind.ProductImageMedium or AttachmentKind.ProductImageOriginal => appSettings.ProductImagesDir,
             //#endif
             //#if (signalR == true)
             AttachmentKind.AiChatImage => appSettings.AiChatImagesDir,
@@ -543,6 +476,6 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     }
 
     //#if (signalR == true)
-    public record AIImageReviewResponse(bool IsCar, double Confidence, string? Alt, string? Reasoning);
+    public record AIImageReviewResponse(bool IsProduct, double Confidence, string? Alt, string? Reasoning);
     //#endif
 }

@@ -7,7 +7,7 @@ public class AuditPagesUITests : WorkbenchPageTest
 {
     private static readonly string[] designs = [.. AppDesignSystems.All.Select(designSystem => designSystem.Key)];
 
-    /// <summary>The activity log with its newest row open, and the Products page with Model 3's history open.</summary>
+    /// <summary>The activity log with its newest row open, and the Products page with the first product's history open.</summary>
     private static readonly (string PageKey, string Query)[] openPanels =
     [
         ("activity-log", "sw-row=open"),

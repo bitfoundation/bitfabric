@@ -8,8 +8,9 @@ namespace Boilerplate.Tests.Features.Tenants;
 public class ATenantsAdminBrandsTheAppTests : AppPageTest
 {
     /// <summary>
-    /// The admin picks a color and, before saving it, uploads the tenant's logo, which is saved on its own: the app wears the
-    /// logo at once and still saves the color, both without a restart, and after a reload. Both can be taken away again.
+    /// From the list of their tenants, the admin edits one they aren't in: the app enters it and opens its own settings. They pick
+    /// a color and, before saving it, upload the tenant's logo, which is saved on its own: the app wears the logo at once and
+    /// still saves the color, both without a restart, and after a reload. Both can be taken away again.
     /// </summary>
     [TestMethod]
     [DataRow(nameof(BlazorWebAppMode.BlazorServer))]
@@ -32,14 +33,16 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         await Page.WaitForBlazorInteractive();
 
         // In no tenant yet, so the section that creates one is open.
-        await Page.GetByPlaceholder(AppStrings.EnterTenantName).First.FillEnsuringStable($"t{Guid.NewGuid():N}");
+        var tenantName = $"t{Guid.NewGuid():N}";
+        await CreateTenant(tenantName);
+        await Page.GetByText(AppStrings.CreateNewTenant, new() { Exact = true }).ClickAsync();
+        await CreateTenant($"t{Guid.NewGuid():N}");
 
-        // The app restarts softly in the new tenant, which closes the section that is open: one opened before that would close too.
-        var create = await SaveButton().ElementHandleAsync();
-        await create.ClickAsync();
-        await create.WaitForElementStateAsync(ElementState.Hidden);
+        // In the second one now, and the first has nothing of its own yet.
+        await Page.Locator(".tenant-card").Filter(new() { HasText = tenantName }).GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit, Exact = true }).ClickAsync();
+        await Expect(Page.GetByText(string.Format(AppStrings.AppSettingsOfTenantSubtitle, tenantName)).First).ToBeVisibleAsync();
 
-        await Page.GetByText(AppStrings.EditTenant, new() { Exact = true }).ClickAsync();
+        var color = Setting(AppStrings.TenantAccentColorHint);
 
         // ---- The color, not saved yet, then the logo ----
         await Page.GetByRole(AriaRole.Textbox, new() { Name = "Hex" }).FillEnsuringStable("#AA3366");
@@ -54,7 +57,7 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
 
         Assert.AreNotEqual("#aa3366", await PrimaryColor(), "The color shows before it is saved.");
 
-        await SaveButton().ClickAsync();
+        await SaveButton(color).ClickAsync();
         await WaitForPrimaryColor("#aa3366");
 
         // ---- After a reload: from its first paint, where prerendering knows who is signed in (See RequestHeadersDelegatingHandler) ----
@@ -70,24 +73,25 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         await WaitForPrimaryColor("#aa3366");
 
         // ---- Taken away again ----
-        await Page.GetByText(AppStrings.EditTenant, new() { Exact = true }).ClickAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Remove, Exact = true }).ClickAsync();
         await Expect(logos).ToHaveCountAsync(0);
 
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TenantAccentColorReset, Exact = true }).ClickAsync();
-        await SaveButton().ClickAsync();
         await Page.WaitForFunctionAsync($"() => {primaryColor} !== '#aa3366'");
         //#if (signalR == true)
 
-        // ---- The chat, turned off for the tenant, goes without a restart too ----
-        var chat = Page.Locator(".open-panel-button");
-        await Expect(chat).ToBeVisibleAsync();
+        // ---- The assistant answers to the tenant's own name for it ----
+        var assistantName = Setting(AppStrings.AppSettingAssistantNameDescription);
+        await assistantName.GetByRole(AriaRole.Textbox).FillEnsuringStable("Sara");
+        await SaveButton(assistantName).ClickAsync();
 
-        await Page.GoToInApp(PageUrls.AppSettings);
+        var chat = Page.Locator(".open-panel-button");
+        await Expect(chat).ToHaveAccessibleNameAsync(string.Format(AppStrings.AskAssistant, "Sara"));
+
+        // ---- The chat, turned off for the tenant, goes without a restart too ----
         await Page.GetByRole(AriaRole.Combobox, new() { Name = AppStrings.AppSettingAiChat, Exact = true }).ClickAsync();
         await Page.GetByRole(AriaRole.Option, new() { Name = AppStrings.FeatureAccessOff, Exact = true }).ClickAsync();
-        await Page.Locator("section.setting").Filter(new() { Has = Page.GetByRole(AriaRole.Combobox, new() { Name = AppStrings.AppSettingAiChat, Exact = true }) })
-            .GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).ClickAsync();
+        await SaveButton(Setting(AppStrings.AppSettingAiChatDescription)).ClickAsync();
 
         await Expect(chat).ToHaveCountAsync(0);
         //#endif
@@ -99,6 +103,18 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
 
     private Task WaitForPrimaryColor(string color) => Page.WaitForFunctionAsync($"color => {primaryColor} === color", color);
 
-    /// <summary>The one of the section that is open.</summary>
-    private ILocator SaveButton() => Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).Filter(new() { Visible = true }).First;
+    /// <summary>The app restarts softly in the new tenant, which closes the section that creates one.</summary>
+    private async Task CreateTenant(string name)
+    {
+        await Page.GetByPlaceholder(AppStrings.EnterTenantName).First.FillEnsuringStable(name);
+
+        var create = await SaveButton(Page.Locator("section")).ElementHandleAsync();
+        await create.ClickAsync();
+        await create.WaitForElementStateAsync(ElementState.Hidden);
+        await Expect(Page.Locator(".tenant-card").Filter(new() { HasText = name })).ToBeVisibleAsync();
+    }
+
+    private ILocator Setting(string description) => Page.Locator("section.setting").Filter(new() { HasText = description });
+
+    private static ILocator SaveButton(ILocator of) => of.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).Filter(new() { Visible = true }).First;
 }

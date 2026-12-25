@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>The uploaded file is not a supported image.</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>The provided image does not contain a car.</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>The picture has to be a clear photo of something a shop sells, not a screenshot or a person.</value>
   </data>
 </root>

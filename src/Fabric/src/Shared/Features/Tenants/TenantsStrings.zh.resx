@@ -160,9 +160,6 @@
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>输入团队标题</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>其余设置在此页面：</value>
-  </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>你的状态页会显示团队的徽标、颜色和网站。在你自己的域名上，页面不会出现任何 bit Fabric 的标识。</value>
   </data>
@@ -216,5 +213,47 @@
   </data>
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>您对 {0} 的访问权限已被禁用。请联系其管理员重新启用。</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>{0} 中有 1 个用户组</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{1} 中有 {0} 个用户组</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>{0} 中有 1 位用户</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{1} 中有 {0} 位用户</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>所有团队中有 1 位用户</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>所有团队中有 {0} 位用户</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>在 {0} 中。</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>谁在何时在 {0} 中做了什么。</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>谁在何时在 {0} 以及整个应用的设置中做了什么。</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>AI 在 {0} 中如何工作</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>无需重新部署，即可改变 {0} 的运作方式</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>这些设置只适用于 {0}，取代整个应用的值。</value>
+  </data>
+  <data name="TenantNameAndTitle" xml:space="preserve">
+    <value>名称和标题</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>已保存。</value>
   </data>
 </root>

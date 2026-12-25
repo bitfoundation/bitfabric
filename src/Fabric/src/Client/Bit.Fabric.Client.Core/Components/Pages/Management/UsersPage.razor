@@ -30,7 +30,7 @@
         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="list-count" aria-live="polite">
             @if (usersCount is not null)
             {
-                @(usersCount == 1 ? Localizer[nameof(AppStrings.OneUser)] : Localizer[nameof(AppStrings.UsersCount), usersCount])
+                @UsersCountText
                 @if (onlineUsersCount > 0 && string.IsNullOrWhiteSpace(searchText))
                 {
                     <span class="online-count">@Localizer[nameof(AppStrings.OnlineCount), onlineUsersCount]</span>
@@ -386,7 +386,7 @@
                             <FeaturesEditor Claims="userClaims.Claims"
                                             GroupClaims="userClaims.GroupClaims"
                                             Disabled="IsSelectedUserClaimsLoaded is false"
-                                            Hint="@Localizer[nameof(AppStrings.UserFeaturesHint)]"
+                                            Hint="@InCurrentTenant(Localizer[nameof(AppStrings.UserFeaturesHint)])"
                                             OnGrant="AddClaims"
                                             OnRevoke="DeleteClaims" />
                         </BitPivotItem>
@@ -395,7 +395,7 @@
                                           GroupClaims="userClaims.GroupClaims"
                                           Defaults="quotaDefaults"
                                           Disabled="IsSelectedUserClaimsLoaded is false"
-                                          Hint="@Localizer[nameof(AppStrings.UserQuotaHint)]"
+                                          Hint="@InCurrentTenant(Localizer[nameof(AppStrings.UserQuotaHint)])"
                                           OnAdd="AddClaims"
                                           OnUpdate="UpdateClaims"
                                           OnDelete="DeleteClaims" />

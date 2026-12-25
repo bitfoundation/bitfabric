@@ -1,5 +1,9 @@
+//+:cnd:noEmit
 using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Shared.Features.Audit.Dtos;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Pages.Management;
 
@@ -26,6 +30,10 @@ public partial class ActivityLogPage
     [SupplyParameterFromQuery(Name = AuditText.ItemTitleQueryKey)] private string? ItemTitleInUrl { get; set; }
 
 
+    //#if (multitenant == true)
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+
+    //#endif
     [AutoInject] private IAuditController auditController = default!;
 
 
@@ -40,6 +48,9 @@ public partial class ActivityLogPage
     private List<AuditPersonDto> people = [];
     private BitDataGrid<AuditEntryDto>? dataGrid;
     private AuditListStatus status = AuditListStatus.Loading;
+    //#if (multitenant == true)
+    private bool isGlobalAdmin;
+    //#endif
 
     private AuditText Text => field ??= new(Localizer, TimeZoneService, TimeProvider, Configuration);
 
@@ -51,6 +62,21 @@ public partial class ActivityLogPage
 
     /// <summary>Whether the user narrowed the rows down beyond the period, so an empty answer is no match rather than an empty log.</summary>
     private bool IsNarrowed => string.IsNullOrWhiteSpace(search) is false || person is not null || kind is not null || action is not null || ItemId is not null;
+
+    private string SubtitleText
+    {
+        get
+        {
+            //#if (multitenant == true)
+            if (CurrentTenant?.DisplayName is { } tenant)
+                return isGlobalAdmin
+                    ? Localizer[nameof(AppStrings.AuditLogOfTenantAndWholeAppSubtitle), tenant]
+                    : Localizer[nameof(AppStrings.AuditLogOfTenantSubtitle), tenant];
+
+            //#endif
+            return Localizer[nameof(AppStrings.AuditLogSubtitle)];
+        }
+    }
 
     private List<BitDropdownItem<string>> PersonItems =>
     [
@@ -84,6 +110,10 @@ public partial class ActivityLogPage
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
+
+        //#if (multitenant == true)
+        isGlobalAdmin = (await AuthenticationStateTask).User.IsInRole(AppRoles.GlobalAdmin);
+        //#endif
 
         try
         {

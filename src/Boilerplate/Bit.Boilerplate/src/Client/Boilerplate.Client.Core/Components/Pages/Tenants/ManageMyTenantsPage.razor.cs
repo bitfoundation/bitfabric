@@ -1,5 +1,4 @@
-using Bit.BlazorUI;
-using Boilerplate.Shared.Features.Attachments;
+using Boilerplate.Client.Core.Components.Pages.Management;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 
@@ -7,28 +6,28 @@ namespace Boilerplate.Client.Core.Components.Pages.Tenants;
 
 public partial class ManageMyTenantsPage
 {
+    private const string CreateSection = "create";
+
+    private string? expandedSection;
     private bool isLoading;
     private bool loadFailed;
     private bool isSaving;
     private bool isInviting;
-    private bool isUploadingLogo;
     private bool isGlobalAdmin;
+    private Guid? editingTenantId;
     private Guid? leavingTenantId;
     private TenantDto? tenantToLeave;
     private bool isLeaveTenantDialogOpen;
     private TenantDto? currentTenant;
     private TenantDto newTenant = new();
-    private TenantDto editingTenant = new();
     private List<TenantDto> tenants = [];
     private InviteUserToTenantRequestDto inviteRequest = new();
     private AppDataAnnotationsValidator createValidatorRef = default!;
-    private AppDataAnnotationsValidator editValidatorRef = default!;
     private AppDataAnnotationsValidator inviteValidatorRef = default!;
 
 
     [AutoInject] IUserController userController = default!;
     [AutoInject] ITenantController tenantController = default!;
-    [AutoInject] IAttachmentController attachmentController = default!;
 
 
     protected override async Task OnInitAsync()
@@ -50,8 +49,12 @@ public partial class ManageMyTenantsPage
             isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
             tenants = await userController.GetTenants(CurrentCancellationToken);
             currentTenant = tenants.FirstOrDefault(t => t.Id == user.GetTenantId());
-            ResetEditingTenant();
             loadFailed = false;
+
+            if (tenants.Count is 0)
+            {
+                expandedSection ??= CreateSection;
+            }
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {
@@ -82,25 +85,16 @@ public partial class ManageMyTenantsPage
     // admin whose row the server is about to delete.
     private bool IsDecliningInvitation(TenantDto tenant) => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited;
 
-    // Reopening a section starts its form fresh, discarding any edits left over from a previous (un-saved) visit.
+    // One switches first: a tenant is changed only from inside (See TenantController.Update).
+    private bool CanEdit(TenantDto tenant) => tenant.CanCurrentUserEdit && IsPendingInvitation(tenant) is false && IsDisabledIn(tenant) is false;
+
+    /// <summary>Reopening the form starts it fresh, without what an unsaved visit left in it.</summary>
     private void OnSectionExpand(BitAccordionListOption section)
     {
-        switch (section.Key)
+        if (section.Key is CreateSection)
         {
-            case "create":
-                newTenant = new();
-                break;
-            case "update":
-                ResetEditingTenant();
-                break;
+            newTenant = new();
         }
-    }
-
-    // Seeds the rename form with a fresh copy of the current tenant (empty when none is selected).
-    private void ResetEditingTenant()
-    {
-        editingTenant = new();
-        currentTenant?.Patch(editingTenant);
     }
 
     /// <summary>
@@ -114,6 +108,32 @@ public partial class ManageMyTenantsPage
         if (await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken))
         {
             Refresh();
+        }
+    }
+
+    /// <summary>Opens the tenant's own tab of App settings, after entering the tenant when it isn't the current one.</summary>
+    private async Task Edit(TenantDto tenant)
+    {
+        if (editingTenantId is not null) return;
+
+        editingTenantId = tenant.Id;
+
+        try
+        {
+            var isSelected = IsSelected(tenant);
+
+            if (isSelected is false && await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken) is false) return;
+
+            NavigationManager.NavigateTo($"{PageUrls.AppSettings}?{AppSettingsPage.ViewQueryKey}={AppSettingsPage.TenantView}");
+
+            if (isSelected is false)
+            {
+                Refresh();
+            }
+        }
+        finally
+        {
+            editingTenantId = null;
         }
     }
 
@@ -150,86 +170,6 @@ public partial class ManageMyTenantsPage
         finally
         {
             isSaving = false;
-        }
-    }
-
-    private async Task UpdateTenant()
-    {
-        if (isSaving || currentTenant is null) return;
-
-        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
-
-        isSaving = true;
-
-        try
-        {
-            // Update only ever targets the current tenant (See ITenantController.Update / AppFeatures.Management.Tenant_Manage).
-            await tenantController.Update(editingTenant, CurrentCancellationToken);
-
-            await LoadTenants();
-
-            PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
-        }
-        catch (ResourceValidationException e)
-        {
-            editValidatorRef.DisplayErrors(e);
-        }
-        catch (KnownException e)
-        {
-            SnackBarService.Error(e.Message);
-        }
-        finally
-        {
-            isSaving = false;
-        }
-    }
-
-    private Task<string?> GetLogoUploadUrl()
-        => Task.FromResult<string?>(new Uri(AbsoluteServerAddress, $"api/v1/Attachment/UploadTenantLogo?culture={CultureInfo.CurrentUICulture.Name}").ToString());
-
-    private async Task<Dictionary<string, string>> GetLogoUploadHeaders()
-    {
-        var accessToken = await AuthManager.GetFreshAccessToken(requestedBy: nameof(BitFileUpload));
-
-        return new() { { "Authorization", $"Bearer {accessToken}" } };
-    }
-
-    /// <summary>
-    /// The logo is saved on its own, so the tenant has a new version while the form may hold edits that aren't saved yet: the
-    /// form keeps them and takes the version, or saving them would conflict.
-    /// </summary>
-    private async Task OnLogoChanged()
-    {
-        isUploadingLogo = false;
-
-        if (await tenantController.GetCurrentTenant(CurrentCancellationToken) is not { } tenant || currentTenant is null) return;
-
-        currentTenant.LogoId = editingTenant.LogoId = tenant.LogoId;
-        currentTenant.Version = editingTenant.Version = tenant.Version;
-
-        PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
-    }
-
-    private void OnLogoFailed(BitFileInfo file)
-    {
-        isUploadingLogo = false;
-        SnackBarService.Error(string.IsNullOrWhiteSpace(file.Message) ? Localizer[nameof(AppStrings.FileUploadFailed)] : file.Message);
-    }
-
-    private async Task RemoveLogo()
-    {
-        if (isUploadingLogo) return;
-
-        isUploadingLogo = true;
-
-        try
-        {
-            await attachmentController.DeleteTenantLogo(CurrentCancellationToken);
-            await OnLogoChanged();
-        }
-        finally
-        {
-            isUploadingLogo = false;
         }
     }
 

@@ -91,7 +91,7 @@ public partial class NotAuthorizedHost
     /// <summary>The view's own user by name, with what a tenant's admin may do and what the case takes away.</summary>
     private ClaimsPrincipal UserOf(WorkbenchAccessCase lacks)
     {
-        var viewUser = WorkbenchClaims.Of(Scenario with { Auth = WorkbenchAuthState.SignedIn });
+        var viewUser = ClaimsOf(Scenario with { Auth = WorkbenchAuthState.SignedIn });
         string[] identity = [ClaimTypes.NameIdentifier, ClaimTypes.Name, ClaimTypes.Email];
         string[] session = [AppClaimTypes.PRIVILEGED_SESSION, AppClaimTypes.MAX_PRIVILEGED_SESSIONS];
 
@@ -103,11 +103,8 @@ public partial class NotAuthorizedHost
         List<Claim> claims =
         [
             .. viewUser.Where(claim => identity.Contains(claim.Type)),
-            .. WorkbenchClaims.Of(Scenario with { Auth = WorkbenchAuthState.SignedIn, User = admin }).Where(claim => identity.Contains(claim.Type) is false
+            .. ClaimsOf(Scenario with { Auth = WorkbenchAuthState.SignedIn, User = admin }).Where(claim => identity.Contains(claim.Type) is false
                 && session.Contains(claim.Type) is false
-                //#if (multitenant == true)
-                && claim.Type is not AppClaimTypes.TENANT_ID
-                //#endif
                 && (claim.Type is not (AppClaimTypes.FEATURES or ClaimTypes.Role) || GivesFeatures(lacks))),
             new(AppClaimTypes.PRIVILEGED_SESSION, access.LacksPrivilege ? "false" : "true"),
             new(AppClaimTypes.MAX_PRIVILEGED_SESSIONS, lacks.MaxDevices.ToString(CultureInfo.InvariantCulture))
@@ -133,6 +130,12 @@ public partial class NotAuthorizedHost
         return new(new ClaimsIdentity(claims, authenticationType: "Workbench", nameType: ClaimTypes.Name, roleType: ClaimTypes.Role));
     }
 
+    private static IReadOnlyList<Claim> ClaimsOf(WorkbenchScenario scenario) => WorkbenchClaims.Of(scenario
+        //#if (multitenant == true)
+        , tenantId: null
+        //#endif
+        );
+
     private static bool GivesFeatures(WorkbenchAccessCase lacks)
     {
         //#if (multitenant == true)
@@ -145,12 +148,12 @@ public partial class NotAuthorizedHost
     private WorkbenchAccessCase CaseOf(string chosenCase) => chosenCase switch
     {
         //#if (multitenant == true)
-        NoTenantCase => new() { TenantId = null, Tenants = [Store(TenantMembershipStatus.Member), HeadOffice(TenantMembershipStatus.Member), Tenant(3, "Leiden shop", TenantMembershipStatus.Invited)] },
-        InvitedCase => new() { TenantId = null, Tenants = [HeadOffice(TenantMembershipStatus.Invited)] },
+        NoTenantCase => new() { TenantId = null, Tenants = [Willow(TenantMembershipStatus.Member), Summit(TenantMembershipStatus.Member), Tenant(3, "Leiden shop", TenantMembershipStatus.Invited)] },
+        InvitedCase => new() { TenantId = null, Tenants = [Summit(TenantMembershipStatus.Invited)] },
         ManyTenantsCase => new() { TenantId = null, IsGlobalAdmin = true, Tenants = [.. ManyTenants()] },
         NoTenantsCase => new() { TenantId = null },
-        OtherTenantCase => new() { LacksFeature = true, Tenants = [Store(TenantMembershipStatus.Member), HeadOffice(TenantMembershipStatus.Member), Tenant(3, "Leiden shop", TenantMembershipStatus.Disabled)] },
-        EverythingCase => new() { TenantId = null, LacksElevation = true, Devices = Devices(3), Tenants = [Store(TenantMembershipStatus.Member), HeadOffice(TenantMembershipStatus.Member)] },
+        OtherTenantCase => new() { LacksFeature = true, Tenants = [Willow(TenantMembershipStatus.Member), Summit(TenantMembershipStatus.Member), Tenant(3, "Leiden shop", TenantMembershipStatus.Disabled)] },
+        EverythingCase => new() { TenantId = null, LacksElevation = true, Devices = Devices(3), Tenants = [Willow(TenantMembershipStatus.Member), Summit(TenantMembershipStatus.Member)] },
         //#else
         //#if (IsInsideProjectTemplate == true)
         /*
@@ -169,9 +172,9 @@ public partial class NotAuthorizedHost
     };
 
     //#if (multitenant == true)
-    private TenantDto Store(TenantMembershipStatus status) => Of(TenantSamples.All(key => Localizer[key])[0], status);
+    private TenantDto Willow(TenantMembershipStatus status) => Of(TenantSamples.All(key => Localizer[key])[0], status);
 
-    private TenantDto HeadOffice(TenantMembershipStatus status) => Of(TenantSamples.All(key => Localizer[key])[1], status);
+    private TenantDto Summit(TenantMembershipStatus status) => Of(TenantSamples.All(key => Localizer[key])[1], status);
 
     private static TenantDto Of(TenantDto tenant, TenantMembershipStatus status)
     {

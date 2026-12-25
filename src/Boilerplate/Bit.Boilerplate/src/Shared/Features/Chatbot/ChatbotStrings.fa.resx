@@ -149,7 +149,7 @@
     <value>پیام به تماس ارسال نشد.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>دستیار مشغول است. {0} ثانیه دیگر دوباره تلاش کنید.</value>
+    <value>{0} مشغول است. {1} ثانیه دیگر دوباره تلاش کنید.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>اطلاعات تماس خود را وارد کنید تا یک اپراتور با شما تماس بگیرد.</value>
@@ -248,7 +248,7 @@
     <value>برای ارسال تصویر همراه پیام خود وارد شوید.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>سلام{0}! من اینجا هستم تا تجربه اپلیکیشن شما رو فوق‌العاده کنم! سؤالی دارید یا به کمک نیاز دارید؟</value>
+    <value>سلام{0}! من {1} هستم. چه کمکی از دستم برمی‌آید؟</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>صفحه ریست کردن رمز عبور رو باز کن و بگو چطوری کار می‌کنه</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} لغو شد</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>از {0} بپرسید</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>درباره‌اش از {0} بپرسید</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>{0}، دستیار AI ما، شبانه‌روز به پرسش‌هایتان پاسخ می‌دهد.</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>{0} نتوانست پاسخ بدهد. دوباره تلاش کنید.</value>
   </data>
 </root>

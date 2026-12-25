@@ -26,8 +26,8 @@ public class ProductShortIdTests
         await using var client = server.CreateAppClient();
         string email = TestData.DefaultTestEmail, password = TestData.DefaultTestPassword;
         //#if (multitenant == true)
-        // The seeded store admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.
-        (email, password) = ("store-admin@bitfabric.co", "12345678");
+        // The seeded admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.
+        (email, password) = ("willow-admin@bitfabric.co", "12345678");
         //#endif
         Assert.IsFalse(await client.AuthManager.SignIn(new() { Email = email, Password = password }, TestContext.CancellationToken), "The admin is asked for a second factor.");
 

@@ -149,7 +149,7 @@
     <value>تعذّر إرسال الرسالة إلى المكالمة.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>المساعد مشغول. حاول مرة أخرى بعد {0} ثانية.</value>
+    <value>{0} مشغول الآن. حاول مرة أخرى بعد {1} ثانية.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>اترك بيانات التواصل الخاصة بك وسيتواصل معك أحد موظفي الدعم.</value>
@@ -248,7 +248,7 @@
     <value>سجّل الدخول لإرسال صورة مع رسالتك.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>مرحبًا{0}! أنا هنا لجعل تجربة التطبيق رائعة! هل لديك سؤال أو تحتاج مساعدة؟</value>
+    <value>مرحبًا{0}! أنا {1}. كيف يمكنني مساعدتك؟</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>افتح صفحة إعادة تعيين كلمة المرور وأخبرني كيف تعمل</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>تم إلغاء {0}</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>اسأل {0}</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>اسأل {0} عنه</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>{0}، مساعدنا بالذكاء الاصطناعي، يجيب عن أسئلتك ليلًا ونهارًا.</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>تعذّر على {0} الرد. حاول مرة أخرى.</value>
   </data>
 </root>

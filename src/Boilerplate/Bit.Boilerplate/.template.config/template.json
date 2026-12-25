@@ -840,7 +840,6 @@
                     "condition": "(module != Admin)",
                     "exclude": [
                         "src/Tests/Features/Products/ProductFormReportsWhyItCannotSaveTests.cs",
-                        "src/Tests/Features/Products/TheProductsPageFillsTheScreenTests.cs",
                         "src/Shared/Features/Dashboard/**",
                         "src/Server/Boilerplate.Server.Api/Features/Dashboard/**",
                         "src/Server/Boilerplate.Server.Api/Features/Categories/CategoryController.cs",
@@ -857,6 +856,7 @@
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Products/**",
                         // Drive ProductController / CategoryController, which this same rule removes.
                         "src/Tests/Features/Products/ProductImageLifecycleTests.cs",
+                        "src/Tests/Features/Products/ReviewsWaitForTheStoresApprovalTests.cs",
                         "src/Tests/Features/Products/ProductShortIdTests.cs"
                         // Renders Pages/Categories, which this same rule removes.
                     ]
@@ -866,10 +866,14 @@
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Features/Products/ProductViewController.cs",
                         "src/Shared/Features/Products/IProductViewController.cs",
-                        "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsCarousel.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/Home/StoreHome.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/Home/FeaturedProducts.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsSection.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsSort.*",
                         "src/Client/Boilerplate.Client.Core/Components/Common/ProductCard.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/ProductPage.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/ProductGallery.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/ProductReviews.*",
                         // The Sales module's menu, a bar at the top, and the page its coming soon items open.
                         "src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppTopBar*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/ComingSoonPage.*",
@@ -885,6 +889,12 @@
                     ]
                 },
                 {
+                    "condition": "(module != Sales || signalR != true)",
+                    "exclude": [
+                        "src/Client/Boilerplate.Client.Core/Components/Common/AskAssistantButton.*"
+                    ]
+                },
+                {
                     // The product cards come with AppChatbot.ShowProducts, which only these configurations have.
                     "condition": "(module != Sales || (database != PostgreSQL && database != SqlServer))",
                     "exclude": [
@@ -896,12 +906,15 @@
                 {
                     "condition": "(module != Admin && module != Sales)",
                     "exclude": [
+                        "src/Tests/Features/Products/ProductChangesPurgeTheCacheInBatchesTests.cs",
                         "src/Tests/Features/Products/ProductsWorkInEveryCultureTests.cs",
                         "src/Shared/Features/Categories/**",
                         "src/Shared/Features/Products/**",
                         "src/Server/Boilerplate.Server.Api/Features/Categories/**",
                         "src/Server/Boilerplate.Server.Api/Features/Products/**",
-                        "src/Client/Boilerplate.Client.Core/wwwroot/images/car_placeholder*"
+                        "src/Client/Boilerplate.Client.Core/wwwroot/images/product_placeholder*",
+                        "src/Workbench/Components/Pages/AppPages/Catalog/**",
+                        "src/Workbench/wwwroot/images/products/**"
                         // Covers ProductConfiguration's seed and ProductDto.FormattedPrice, both of which this rule removes.
                     ]
                 },  
@@ -951,6 +964,7 @@
                     "exclude": [
                         "src/Tests/Features/Identity/SignInFromProductPageTests.cs",
                         "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs",
+                        "src/Tests/Features/Products/ShoppersRateAndReviewProductsTests.cs",
                         "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs",
                         "src/Tests/Features/Products/ProductPageTests.cs"
                     ]
@@ -984,6 +998,12 @@
                     "condition": "(module != Admin && module != Sales)",
                     "exclude": [
                         "specs/products.md"
+                    ]
+                },
+                {
+                    "condition": "(signalR != true && module != Admin && module != Sales)",
+                    "exclude": [
+                        "src/Server/Boilerplate.Server.Api/Features/Attachments/AttachmentsRetentionJobRunner.cs"
                     ]
                 },
                 {
@@ -1028,10 +1048,11 @@
                     ]
                 },
                 {
-                    // Signs in as store-admin@bitfabric.co, which UserConfiguration only seeds under `multitenant`.
+                    // Signs in as willow-admin@bitfabric.co, which UserConfiguration only seeds under `multitenant`.
                     "condition": "(module != Admin || multitenant != true)",
                     "exclude": [
-                        "src/Tests/Features/Categories/**"
+                        "src/Tests/Features/Categories/**",
+                        "src/Tests/Features/Products/TheProductsPageFillsTheScreenTests.cs"
                     ]
                 },
                 {
@@ -1068,7 +1089,6 @@
                         "src/Server/Boilerplate.Server.Api/Infrastructure/SignalR/**",
                         "src/Workbench/Infrastructure/Services/StandIns/WorkbenchAiChatHub.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Chatbot/**",
-                        "src/Server/Boilerplate.Server.Api/Features/Attachments/AiChatImagesRetentionJobRunner.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Configurations/UserSessionConfiguration.cs",
                         "src/Server/Boilerplate.Server.Api/Infrastructure/Extensions/IClientProxyExtensions.cs",
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AppAiChatPanel.*",
@@ -1182,6 +1202,8 @@
                 {
                     "condition": "(multitenant != true)",
                     "exclude": [
+                        // The second sample tenant's products.
+                        "src/Server/Boilerplate.Server.Api/Features/Products/SampleCatalog.Summit.cs",
                         "src/Shared/Features/Tenants/**",
                         "src/Server/Boilerplate.Server.Api/Features/Tenants/**",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Services/TenantProvider.cs",

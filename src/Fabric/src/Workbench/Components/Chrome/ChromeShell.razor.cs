@@ -157,7 +157,7 @@ public partial class ChromeShell
         var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.UserGroupsPage);
         var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_View);
         var manageOAuthClients = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.OAuthClients_Manage);
-        var manageAppSettings = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.AppSettings_Manage);
+        var manageAppSettings = await AuthorizationService.IsAuthorized(authUser, AuthPolicies.APP_SETTINGS_PAGE);
         var viewActivityLog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Audit_View);
         var viewGrowth = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Growth_View);
         var manageJobs = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Jobs_Manage);

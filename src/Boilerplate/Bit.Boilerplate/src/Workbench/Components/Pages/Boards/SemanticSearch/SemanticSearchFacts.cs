@@ -71,33 +71,36 @@ public static class SemanticSearchFacts
     /// <summary>The searches the distance visual offers.</summary>
     public static readonly SemanticSearchQuery[] Queries =
     [
-        new("SUV", "a keyword that is in some names"),
-        new("electric family car with seven seats", "words that are in no name"),
-        new("camion électrique", "French, for an electric truck")
+        new("lamp", "a keyword that is in some names"),
+        new("something to read by in the evening", "words that are in no name"),
+        new("sac à dos", "French, for a backpack")
     ];
 
     /// <summary>
-    /// A few of the seeded cars and how far each sits from each search. The distances are made up to show the idea, not
+    /// A few of the seeded products and how far each sits from each search. The distances are made up to show the idea, not
     /// measured with a model; the French search assumes a multilingual one.
     /// </summary>
     public static readonly SemanticSearchProduct[] Products =
     [
-        new("EQB SUV", "an electric SUV with room for up to seven", [0.21, 0.24, 0.61], [true, false, false]),
-        new("BMW X5 SAV", "a large sports activity vehicle", [0.30, 0.55, 0.72], [false, false, false]),
-        new("Tesla Model Y", "an electric mid-size SUV", [0.38, 0.31, 0.57], [false, false, false]),
-        new("Tesla Cybertruck", "an electric pickup truck", [0.52, 0.62, 0.27], [false, false, false]),
-        new("Ford F-150", "a pickup truck", [0.58, 0.69, 0.44], [false, false, false]),
-        new("BMW Z4 Roadster", "a two-seat convertible", [0.79, 0.83, 0.85], [false, false, false])
+        new("Reading floor lamp", "a steel lamp whose head turns to wherever you sit with a book", [0.21, 0.24, 0.81], [true, false, false]),
+        new("Tripod table lamp", "a linen shade and a light that is easy on the eyes", [0.24, 0.38, 0.80], [true, false, false]),
+        new("Matte pendant light", "a plain metal shade for over the desk or the hall", [0.37, 0.58, 0.82], [false, false, false]),
+        new("City backpack", "a light black backpack for the commute", [0.79, 0.77, 0.26], [false, false, false]),
+        new("Leather day backpack", "soft leather with a pocket for a laptop", [0.80, 0.74, 0.29], [false, false, false]),
+        new("Potted aloe", "a living aloe that asks for light and a little water", [0.72, 0.83, 0.85], [false, false, false])
     ];
 
-    /// <summary>What Embed sends for the seeded EQB SUV, in order.</summary>
+    /// <summary>What Embed sends for the seeded Reading floor lamp, in order.</summary>
     public static readonly SemanticSearchInput[] Inputs =
     [
-        new("Id", "Id: 10000", "0.9"),
-        new("Name", "Name: EQB SUV", "0.9"),
-        new("Description", "Range to roam. Room for up to 7. It's a versatile SUV...", "0.7", WhenPresent: true),
-        new("Image alt text", "the primary image's alt text", "0.5", WhenPresent: true),
-        new("Category", "Benz", "0.9")
+        new("Id", "Id: 10015", "0.9"),
+        new("Name", "Name: Reading floor lamp", "0.9"),
+        new("Summary", "A steel lamp whose head turns to wherever you sit with a book.", "0.8", WhenPresent: true),
+        new("Description", "A heavy base keeps it standing where children and dogs run.", "0.7", WhenPresent: true),
+        new("Each highlight", "A foot switch, so nobody has to get up", "0.6", WhenPresent: true),
+        new("Each specification", "Height: 146 cm", "0.5", WhenPresent: true),
+        new("Each picture's alt text", "what the picture shows", "0.5", WhenPresent: true),
+        new("Category", "Lighting", "0.9")
     ];
 
     /// <summary>The reranking query's stages, from every vector to the results.</summary>
@@ -405,21 +408,24 @@ public static class SemanticSearchFacts
 
             inputs.Add(($"Id: {product.ShortId}", 0.9f));
             inputs.Add(($"Name: {product.Name}", 0.9f));
+            if (string.IsNullOrWhiteSpace(product.Summary) is false)
+            {
+                inputs.Add((product.Summary, 0.8f));
+            }
             if (string.IsNullOrWhiteSpace(product.DescriptionText) is false)
             {
                 inputs.Add((product.DescriptionText, 0.7f));
             }
-            if (string.IsNullOrWhiteSpace(product.PrimaryImageAltText) is false)
-            {
-                inputs.Add((product.PrimaryImageAltText, 0.5f));
-            }
+            inputs.AddRange(product.Highlights.Select(highlight => (highlight, 0.6f)));
+            inputs.AddRange(product.Specifications.Select(specification => (specification.ToString(), 0.5f)));
+            inputs.AddRange(product.Images.Where(image => string.IsNullOrWhiteSpace(image.AltText) is false).Select(image => (image.AltText!, 0.5f)));
             inputs.Add((product.Category!.Name!, 0.9f));
 
             var texts = inputs.Select(i => i.text).ToArray();
 
             var embeddingsResponse = await embeddingGenerator.GenerateAsync(texts, cancellationToken: cancellationToken);
             // ...
-        """, [3, 4, 12, 13, 16, 20, 22, 26]);
+        """, [3, 4, 12, 13, 16, 20, 22, 23, 24, 25, 29]);
 
     public static readonly GuideExcerpt EmbedCombine = new(ServiceFile, """
         var vectors = embeddingsResponse.Select(e => e.Vector.ToArray()).ToArray();

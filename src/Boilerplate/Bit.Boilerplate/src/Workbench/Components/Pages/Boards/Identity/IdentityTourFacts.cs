@@ -400,12 +400,12 @@ public static class IdentityTourFacts
             [
                 ["`test`", "`12345678`", "`g-admin`"],
                 //#if (multitenant == true)
-                ["`store-admin`", "`12345678`", "`t-admin`, the default tenant's admin"],
+                ["`willow-admin`", "`12345678`", "`t-admin`, the default tenant's admin"],
                 //#else
                 //#if (IsInsideProjectTemplate == true)
                 /*
                 //#endif
-                ["`store-admin`", "`12345678`", "`t-admin`, which grants nothing without multi-tenancy"],
+                ["`willow-admin`", "`12345678`", "`t-admin`, which grants nothing without multi-tenancy"],
                 //#if (IsInsideProjectTemplate == true)
                 */
                 //#endif

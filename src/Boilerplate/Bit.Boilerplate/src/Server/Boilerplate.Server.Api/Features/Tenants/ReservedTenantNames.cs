@@ -16,7 +16,13 @@ public static class ReservedTenantNames
         "www", "api", "app", "admin", "adminpanel", "mail", "smtp", "imap", "ftp",
         "static", "assets", "cdn", "media", "files", "img", "images",
         "localhost", "dev", "test", "qa", "staging", "acc", "dr", "status", "docs", "blog", "support", "help",
-        "auth", "login", "signin", "account", "billing", "dashboard", "portal"
+        "auth", "login", "signin", "account", "billing", "dashboard", "portal",
+        "accounts", "signup", "register", "sso", "oauth", "id", "identity", "verify", "password", "secure", "security",
+        "pay", "payment", "payments", "checkout", "invoice", "invoices",
+        "official", "legal", "privacy", "trust", "contact", "about", "news", "careers",
+        "administrator", "root", "system", "internal", "console", "server", "gateway", "mcp",
+        "email", "webmail", "pop", "mx", "ns1", "ns2", "autodiscover", "autoconfig",
+        "prod", "production", "beta", "demo", "preview", "sandbox", "download", "downloads", "update", "updates"
     ];
 
     /// <summary>

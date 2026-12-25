@@ -1,0 +1,97 @@
+@using Bit.Fabric.Shared.Features.Attachments
+@inherits AppComponentBase
+
+@* The current team's logo, accent color and website, each saved on its own, as the settings below them on App settings are. *@
+<BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TeamBrandHint)]</BitText>
+
+<section class="setting">
+    <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TeamLogo)]</BitText>
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="inputs">
+        <div class="team-logo">
+            @if (Tenant.GetLogoUrl(AbsoluteServerAddress) is { } logoUrl)
+            {
+                <BitImage Src="@logoUrl" Alt="@Localizer[nameof(AppStrings.TeamLogo)]" Width="100%" Height="100%" ImageFit="BitImageFit.Contain" />
+            }
+            else
+            {
+                <BitIcon IconName="@BitIconName.Org" Color="BitColor.SecondaryForeground" FontSize="2rem" />
+            }
+        </div>
+        <BitFileUpload AutoUpload
+                       AutoReset
+                       HideFileView
+                       Variant="BitVariant.Outline"
+                       LabelIconName="@BitIconName.Upload"
+                       Label="@Localizer[nameof(AppStrings.UploadTeamLogo)]"
+                       Accept="@ImageUploadContentTypes.Accept"
+                       AllowedExtensions="ImageUploadContentTypes.All"
+                       MaxSize="1024 * 1024 * 10"
+                       MaxSizeErrorMessage="@Localizer[nameof(AppStrings.ImageMaxSizeErrorMessage), "10 MB"]"
+                       NotAllowedExtensionErrorMessage="@Localizer[nameof(AppStrings.OnlyImageFilesAllowedErrorMessage)]"
+                       UploadUrlProvider="GetLogoUploadUrl"
+                       UploadRequestHttpHeadersProvider="WrapHandled(GetLogoUploadHeaders)"
+                       OnUploading="() => isUploadingLogo = true"
+                       OnUploadComplete="WrapHandled<BitFileInfo>(_ => OnLogoChanged())"
+                       OnUploadFailed="WrapHandled<BitFileInfo>(OnLogoFailed)"
+                       OnInvalid="WrapHandled<BitFileInfo[]>(files => OnLogoFailed(files[0]))" />
+        @if (Tenant.LogoId is not null)
+        {
+            <BitButton Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.Delete"
+                       Loading="isUploadingLogo" OnClick="WrapHandled(RemoveLogo)">
+                @Localizer[nameof(AppStrings.Remove)]
+            </BitButton>
+        }
+    </BitStack>
+</section>
+
+<section class="setting">
+    <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TeamAccentColor)]</BitText>
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.End" Gap="0.5rem 1rem" Class="inputs">
+        <BitColorPicker @bind-Value="accentColor"
+                        Format="BitColorFormat.Hex"
+                        ShowInputs ShowPreview
+                        Size="BitSize.Small"
+                        Class="app-latin-digits"
+                        AriaLabel="@Localizer[nameof(AppStrings.TeamAccentColor)]" />
+        <BitButton AutoLoading
+                   Class="save"
+                   Variant="BitVariant.Outline"
+                   Disabled="@(string.Equals(accentColor, Tenant.AccentColor, StringComparison.OrdinalIgnoreCase))"
+                   OnClick="WrapHandled(() => SaveAccentColor(accentColor))">
+            @Localizer[nameof(AppStrings.Save)]
+        </BitButton>
+    </BitStack>
+    @if (Tenant.AccentColor is not null)
+    {
+        <BitStack Horizontal AutoHeight>
+            <BitButton AutoLoading
+                       Size="BitSize.Small"
+                       Variant="BitVariant.Text"
+                       IconName="@BitIconName.Undo"
+                       OnClick="WrapHandled(() => SaveAccentColor(null))">
+                @Localizer[nameof(AppStrings.TeamAccentColorReset)]
+            </BitButton>
+        </BitStack>
+    }
+</section>
+
+<section class="setting">
+    <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TeamWebsite)]</BitText>
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="inputs">
+        <BitTextField @bind-Value="websiteUrl"
+                      Immediate
+                      Type="BitInputType.Url" InputMode="BitInputMode.Url"
+                      AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
+                      MaxLength="200"
+                      Placeholder="https://example.com"
+                      AriaLabel="@Localizer[nameof(AppStrings.TeamWebsite)]"
+                      Styles="@(new() { Root = "width:min(100%, 26rem)" })" />
+        <BitButton AutoLoading
+                   Class="save"
+                   Variant="BitVariant.Outline"
+                   Disabled="@(EnteredWebsite == Tenant.WebsiteUrl)"
+                   OnClick="WrapHandled(SaveWebsite)">
+            @Localizer[nameof(AppStrings.Save)]
+        </BitButton>
+    </BitStack>
+</section>

@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>Revenue</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>Cars sold</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>Test drives</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>Test drive to sale</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} pts</value>
   </data>
@@ -193,12 +184,6 @@
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>The other figures are sample data.</value>
   </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>Top models</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>By cars sold in the last 30 days</value>
-  </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} sold</value>
   </data>
@@ -219,5 +204,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Cancelled</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>Visits</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>Visit to order</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>Top products</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>By units sold in the last 30 days</value>
   </data>
 </root>

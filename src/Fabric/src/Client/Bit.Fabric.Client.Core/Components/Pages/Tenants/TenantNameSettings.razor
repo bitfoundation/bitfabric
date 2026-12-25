@@ -1,0 +1,16 @@
+@inherits AppComponentBase
+
+@* The current team's name and title. *@
+<section class="setting">
+    <EditForm Model="editing" OnValidSubmit="WrapHandled(Save)" novalidate>
+        <AppDataAnnotationsValidator @ref="validatorRef" />
+        <BitStack Gap="0.5rem">
+            <TenantFields Tenant="editing" />
+            <BitStack Horizontal FitHeight>
+                <BitButton Class="save" Variant="BitVariant.Outline" Loading="isSaving" ButtonType="BitButtonType.Submit">
+                    @Localizer[nameof(AppStrings.Save)]
+                </BitButton>
+            </BitStack>
+        </BitStack>
+    </EditForm>
+</section>

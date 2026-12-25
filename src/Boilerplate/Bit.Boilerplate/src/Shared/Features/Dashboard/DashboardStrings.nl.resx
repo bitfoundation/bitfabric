@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>Omzet</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>Verkochte auto's</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>Proefritten</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>Van proefrit naar verkoop</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} %-punt</value>
   </data>
@@ -193,12 +184,6 @@
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>De overige cijfers zijn voorbeeldgegevens.</value>
   </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>Topmodellen</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>Op verkochte auto's in de afgelopen 30 dagen</value>
-  </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} verkocht</value>
   </data>
@@ -219,5 +204,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Geannuleerd</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>Bestellingen</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>Bezoeken</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>Van bezoek naar bestelling</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>Topproducten</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>Op verkochte stuks in de afgelopen 30 dagen</value>
   </data>
 </root>

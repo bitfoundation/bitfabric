@@ -1,5 +1,7 @@
 using Bit.Fabric.Shared.Features.AppSettings;
 using Bit.Fabric.Shared.Features.AppSettings.Dtos;
+using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 
@@ -13,11 +15,20 @@ public partial class AppSettingsPage
     /// <summary>Where Server.Web lists its own settings, for the clients that don't have its classes.</summary>
     public const string ServerWebCatalogUrl = "/app-settings-catalog";
 
+    /// <summary>In the address with <see cref="TenantView"/>, it opens the page on the current tenant rather than on the whole app.</summary>
+    public const string ViewQueryKey = "view";
+    public const string TenantView = "tenant";
+
+    [AutoInject] private ITenantController tenantController = default!;
     [AutoInject] private IConfiguration configuration = default!;
     [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
     [AutoInject] private IAuthorizationService authorizationService = default!;
     [AutoInject] private IAppSettingsController appSettingsController = default!;
     [AutoInject] private ILogger<AppSettingsPage> logger = default!;
+
+    [SupplyParameterFromQuery(Name = ViewQueryKey)] private string? View { get; set; }
+
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
 
     private bool isLoading = true;
     private bool loadFailed;
@@ -27,6 +38,11 @@ public partial class AppSettingsPage
     private List<AppSettingRowDto> rows = [];
     private readonly Dictionary<string, SettingInput> inputs = new(StringComparer.OrdinalIgnoreCase);
     private bool canChangeWholeApp;
+    private bool canManageTenant;
+    private bool canManageSettings;
+
+    /// <summary>The current tenant as the server stores it, for whoever may change it.</summary>
+    private TenantDto? tenant;
 
     /// <summary>A global admin switches between the whole app's values and the current tenant's; anyone else sees the tenant's alone.</summary>
     private bool showWholeApp;
@@ -40,7 +56,10 @@ public partial class AppSettingsPage
         (canManageUserGroups, canManageUsers) = await (authorizationService.IsAuthorized(user, AppFeatures.UserGroupsPage),
             authorizationService.IsAuthorized(user, AppFeatures.Management.Users_View));
 
-        showWholeApp = canChangeWholeApp = user.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
+        canManageTenant = user.HasFeature(AppFeatures.Management.Tenant_Manage);
+        canManageSettings = user.HasFeature(AppFeatures.Management.AppSettings_Manage);
+        canChangeWholeApp = canManageSettings && user.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
+        showWholeApp = canChangeWholeApp && View is not TenantView;
 
         await Load();
     }
@@ -57,7 +76,9 @@ public partial class AppSettingsPage
 
         try
         {
-            var fromServer = await appSettingsController.GetSettings(CurrentCancellationToken);
+            tenant = canManageTenant ? await tenantController.GetCurrentTenant(CurrentCancellationToken) : null;
+
+            var fromServer = canManageSettings is false ? new() : await appSettingsController.GetSettings(CurrentCancellationToken);
 
             List<EditableSettingDto> all = [.. fromServer.Settings];
 
@@ -109,10 +130,13 @@ public partial class AppSettingsPage
         }
     }
 
-    private IEnumerable<IGrouping<AppSettingGroup, EditableSettingDto>> ShownGroups()
+    private IEnumerable<AppSettingGroup> ShownGroups()
     {
-        return settings.Where(IsShown).GroupBy(setting => setting.Group).OrderBy(group => group.Key);
+        return Enum.GetValues<AppSettingGroup>().Where(group => ShownSettings(group).Any()
+            || (group is AppSettingGroup.Brand && ShowsTenant));
     }
+
+    private IEnumerable<EditableSettingDto> ShownSettings(AppSettingGroup group) => settings.Where(setting => setting.Group == group && IsShown(setting));
 
     private bool IsShown(EditableSettingDto setting)
     {
@@ -124,6 +148,28 @@ public partial class AppSettingsPage
 
     private bool IsTenantView => showWholeApp is false;
 
+    /// <summary>Whether the page shows the team's own brand and name, above the settings.</summary>
+    private bool ShowsTenant => IsTenantView && tenant is not null;
+
+    private string? TenantName => (tenant ?? CurrentTenant)?.DisplayName;
+
+    private void OnTenantChanged(TenantDto updated)
+    {
+        tenant = updated;
+
+        PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
+    }
+
+    private string SubTitle
+    {
+        get
+        {
+            if (IsTenantView && TenantName is { } name)
+                return Localizer[nameof(AppStrings.AppSettingsOfTenantSubtitle), name];
+
+            return Localizer[nameof(AppStrings.AppSettingsSubTitle)];
+        }
+    }
 
     private AppSettingRowDto? Row(EditableSettingDto setting)
     {
@@ -297,6 +343,7 @@ public partial class AppSettingsPage
 
     private string GroupName(AppSettingGroup group) => group switch
     {
+        AppSettingGroup.Brand => Localizer[nameof(AppStrings.AppSettingGroupBrand)],
         AppSettingGroup.Features => Localizer[nameof(AppStrings.AppSettingGroupFeatures)],
         AppSettingGroup.Security => Localizer[nameof(AppStrings.AppSettingGroupSecurity)],
         AppSettingGroup.AI => Localizer[nameof(AppStrings.AppSettingGroupAI)],

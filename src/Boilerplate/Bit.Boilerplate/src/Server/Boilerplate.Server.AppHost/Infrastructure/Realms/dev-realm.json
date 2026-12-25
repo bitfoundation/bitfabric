@@ -92,14 +92,14 @@
             "groups": [ "/g-admin" ]
         },
         {
-            "id": "store-admin-user-id",
-            "username": "store-admin",
+            "id": "willow-admin-user-id",
+            "username": "willow-admin",
             "enabled": true,
             "totp": false,
             "emailVerified": true,
-            "firstName": "Store",
+            "firstName": "Willow",
             "lastName": "Admin",
-            "email": "store-admin@bitfabric.co",
+            "email": "willow-admin@bitfabric.co",
             "credentials": [
                 {
                     "type": "password",

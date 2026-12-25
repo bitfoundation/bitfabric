@@ -18,7 +18,7 @@ Finding the app's data from what someone types, and giving an AI the data it ans
 <!--#if (module == "Admin" || module == "Sales")-->
 - **Built so far: search by meaning over products** (`ProductEmbeddingService`, `products.md`).
   - It's off as shipped. `AppDbContext.IsEmbeddingEnabled` and a migration turn it on.
-  - Each product saved then gets a vector blended from its short number, name, description, picture's alt text and category.
+  - Each product saved then gets a vector blended from its short number, name, summary, highlights, specifications, description, pictures' alt texts and category.
   - A search returns the products closer than 0.65 in cosine distance, closest first, whatever order the list asks for.
 <!--#if (module == "Admin")-->
   - The Products page's search box uses it.

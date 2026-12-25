@@ -10,6 +10,9 @@ using Boilerplate.Shared.Features.PushNotification;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
 //#endif
+//#if (module == "Admin" || module == "Sales")
+using Boilerplate.Server.Api.Features.Products;
+//#endif
 
 namespace Boilerplate.Tests.Features.Identity;
 
@@ -67,6 +70,37 @@ public class PersonalDataExportAndErasureTests
             var tenant = new Tenant { Id = Guid.NewGuid(), Name = $"t-{Guid.NewGuid():N}"[..12], Title = "Export test" };
             await dbContext.Tenants.AddAsync(tenant, cancellationToken);
             await dbContext.TenantMemberships.AddAsync(new TenantMembership { Id = Guid.NewGuid(), TenantId = tenant.Id, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, cancellationToken);
+            //#endif
+
+            //#if (module == "Admin" || module == "Sales")
+            var product = await dbContext.Products.IgnoreQueryFilters()
+                //#if (multitenant == true)
+                .Where(product => product.TenantId == TenantConfiguration.FallbackTenantId)
+                //#endif
+                .OrderBy(product => product.ShortId).FirstAsync(cancellationToken);
+
+            await dbContext.ProductRatings.AddAsync(new ProductRating
+            {
+                ProductId = product.Id,
+                UserId = userId,
+                RaterId = userId,
+                Stars = 4,
+                CreatedOn = DateTimeOffset.UtcNow,
+                //#if (multitenant == true)
+                TenantId = product.TenantId
+                //#endif
+            }, cancellationToken);
+            await dbContext.ProductReviews.AddAsync(new ProductReview
+            {
+                ProductId = product.Id,
+                UserId = userId,
+                Rating = 4,
+                Text = "Written by the export test.",
+                CreatedOn = DateTimeOffset.UtcNow,
+                //#if (multitenant == true)
+                TenantId = product.TenantId
+                //#endif
+            }, cancellationToken);
             //#endif
 
             await dbContext.SaveChangesAsync(cancellationToken);
@@ -138,6 +172,13 @@ public class PersonalDataExportAndErasureTests
         Assert.AreEqual("Some MCP client", authorizedApp["authorizedApplicationName"]!.GetValue<string>());
         Assert.AreEqual("dev-mcp", authorizedApp["authorizedScope"]!.GetValue<string>());
 
+        //#if (module == "Admin" || module == "Sales")
+        // The stars she gave a product and what she wrote about it.
+        var productReviews = sections["productReviews"]!["data"]!;
+        Assert.AreEqual(4, productReviews["ratings"]!.AsArray().Single()!["stars"]!.GetValue<int>());
+        Assert.AreEqual("Written by the export test.", productReviews["reviews"]!.AsArray().Single()!["text"]!.GetValue<string>());
+        //#endif
+
         // Nothing she signs in with leaves in the export.
         foreach (var credential in (string[])["passwordHash", "securityStamp", "concurrencyStamp", "p256dh", authenticatorKey.Replace(" ", "")])
         {
@@ -182,6 +223,11 @@ public class PersonalDataExportAndErasureTests
 
             //#if (multitenant == true)
             Assert.IsFalse(await dbContext.TenantMemberships.IgnoreQueryFilters().AnyAsync(membership => membership.UserId == userId, cancellationToken), "Her tenant membership survived the deletion.");
+            //#endif
+
+            //#if (module == "Admin" || module == "Sales")
+            Assert.IsFalse(await dbContext.ProductRatings.IgnoreQueryFilters().AnyAsync(rating => rating.UserId == userId, cancellationToken), "Her rating survived the deletion.");
+            Assert.IsFalse(await dbContext.ProductReviews.IgnoreQueryFilters().AnyAsync(review => review.UserId == userId, cancellationToken), "Her review survived the deletion.");
             //#endif
 
             //#if (signalR == true)

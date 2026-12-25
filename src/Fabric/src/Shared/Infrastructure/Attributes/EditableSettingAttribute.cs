@@ -43,6 +43,7 @@ public partial class EditableSettingsMetadataAttribute(string propertyName, Type
 
 public enum AppSettingGroup
 {
+    Brand,
     General,
     Features,
     Security,

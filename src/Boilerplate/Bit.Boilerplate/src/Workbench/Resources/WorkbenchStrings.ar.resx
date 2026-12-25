@@ -129,11 +129,11 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>زهراء</value>
     </data>
-    <data name="DemoTenantStore" xml:space="preserve">
-        <value>فرع Amsterdam</value>
+    <data name="DemoTenantWillow" xml:space="preserve">
+        <value>Willow Home</value>
     </data>
-    <data name="DemoTenantHeadOffice" xml:space="preserve">
-        <value>المكتب الرئيسي</value>
+    <data name="DemoTenantSummit" xml:space="preserve">
+        <value>Summit Outdoor</value>
     </data>
     <data name="Rotate" xml:space="preserve">
         <value>تدوير</value>
@@ -5681,7 +5681,7 @@
         <value>كل العناصر</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>منتج واحد (Model 3)</value>
+        <value>منتج واحد (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>تفاصيل الصف</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>الصفحة الرئيسية للتطبيق نفسه.</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>الصفحة الرئيسية للمتجر</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>الصفحة الرئيسية لوحدة Sales: المنتجات المميزة والفئات وكل المنتجات.</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>الفئات</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>صفحة الفئات في التطبيق نفسه، على علامات كتالوج المنتجات التجريبي.</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>إضافة منتج</value>
+        <value>نموذج المنتج</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>نموذج المنتج في التطبيق نفسه، كما يُفتح لمنتج جديد.</value>
+        <value>نموذج المنتج الخاص بالتطبيق، على منتج له مراجعات بانتظار الموافقة، أو فارغًا لمنتج جديد.</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>تعديل منتج</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>إضافة منتج</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>المنتج</value>

@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Components.Routing;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace Bit.Fabric.Workbench.Components.Pages;
 
@@ -127,7 +128,7 @@ public partial class PreviewPage
         return ValueTask.CompletedTask;
     }
 
-    /// <summary>Opens the catalog's page whose app page the app's router shows at this address, in the view's scenario.</summary>
+    /// <summary>Opens the catalog's page whose app page the app's router shows at this address, in the view's scenario, with what its query asks of the page.</summary>
     private Func<Task>? FollowToAppPage(Uri target)
     {
         // The chrome's placeholder links, such as #about, stand for a page that isn't here.
@@ -141,7 +142,7 @@ public partial class PreviewPage
 
         return () =>
         {
-            NavigationManager.NavigateTo(WorkbenchUrls.Preview(page.Key, Scenario with { Switches = null, Variant = null }, PaneId));
+            NavigationManager.NavigateTo(QueryHelpers.AddQueryString(WorkbenchUrls.Preview(page.Key, Scenario with { Switches = null, Variant = null }, PaneId), QueryHelpers.ParseQuery(target.Query)));
             return Task.CompletedTask;
         };
     }

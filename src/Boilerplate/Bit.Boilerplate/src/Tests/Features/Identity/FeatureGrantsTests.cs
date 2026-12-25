@@ -62,10 +62,10 @@ public partial class FeatureGrantsTests : AppPageTest
             var adminPage = await adminContext.NewPageAsync();
 
             // The seeded store's admin, who isn't a global admin; she only acts here, on the run's own group.
-            await new TestUser(Guid.Empty, "store-admin@bitfabric.co", "12345678").SignIn(adminPage, server);
+            await new TestUser(Guid.Empty, "willow-admin@bitfabric.co", "12345678").SignIn(adminPage, server);
 
             await adminPage.GoToInApp(PageUrls.Roles);
-            await VerifyOnTheRefusedPage(adminPage, server, "store-admin@bitfabric.co");
+            await VerifyOnTheRefusedPage(adminPage, server, "willow-admin@bitfabric.co");
 
             await SetUserGroupRolesManageFeature(adminPage, server, userGroupName, granted: true);
 
@@ -169,7 +169,7 @@ public partial class FeatureGrantsTests : AppPageTest
 
         // A click landing before the app listens to the header is lost.
         await page.WaitForBlazorInteractive();
-        await page.Locator(".menu-chevron").ClickAsync();
+        await page.Locator(".menu-chevron").Filter(new() { Visible = true }).First.ClickAsync();
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut }).ClickAsync();
 
         // The dialog's own button carries the same label as the menu's.

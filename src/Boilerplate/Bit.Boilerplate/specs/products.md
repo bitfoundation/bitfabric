@@ -2,17 +2,20 @@
 
 ## Purpose
 
-The product catalog: categories and the products in them. A project has one of two modules on it. With the Admin module, the people who run the business manage the catalog on the Categories and Products pages and follow it on the Dashboard. With the Sales module, shoppers browse it on the store's home page and each product's page, signed in or not. The catalog is a sample of cars, with car makers as the categories and their models as the products. A project reshapes it, its pages and this spec to its own business.
+The product catalog: categories and the products in them. A project has one of two modules on it. With the Admin module, the people who run the business manage the catalog on the Categories and Products pages and follow it on the Dashboard. With the Sales module, shoppers browse it on the store's home page and each product's page, signed in or not, and say what they think of it. The catalog is a sample shop of things for the home. A project reshapes it, its pages and this spec to its own business.
 
 ## Requirements
 
-- **A product** has a name, up to 64 characters and unique, a category, a price, a description in rich text up to 4096 characters, and one picture with its alt text. It also has a short number (`ShortId`). A category has a name, unique too, and a color the charts use.
+- **A product** has a name, up to 64 characters and unique, a category and a price. It may also have a price it had before, a summary of up to 160 characters, a description in rich text up to 4096 characters, several pictures with an alt text each, highlights, specifications (a name and a value each), how many are in stock, the days its delivery takes, the days to return it and the months of its warranty. It is published or not, and featured or not. It also has a short number (`ShortId`). A category has a name, unique too, and a color the charts use.
 - **A price stays in its own currency.** Each product keeps its currency's ISO code and symbol, USD and $ when empty. The viewer's language decides the digits, the separators and where the symbol goes, never the currency.
   - Acceptance: 12,345 USD reads `12.345,00` with `$` and no `€` in German, a product with only `CHF` shows CHF, and 19.99 keeps its cents in Arabic.
-- **A sample catalog to start from**: Ford, Nissan, Benz, BMW and Tesla, with 50 car models numbered from 10000.
+- **A sample catalog to start from**: 40 things for the home in 5 categories, numbered from 10001, each with highlights, specifications, stock, ratings and reviews. A few reviews wait for an admin. The products have no picture until someone uploads one.
 <!--#if (multitenant == true)-->
-- **Each tenant has its own catalog** (`tenants.md`), and names are unique within the tenant. The sample catalog belongs to the default tenant, `store`; a new tenant starts with an empty one.
+- **Each tenant has its own catalog** (`tenants.md`), and names are unique within the tenant. Willow Home, the default tenant, has the catalog above, and Summit Outdoor has one of its own: 20 things for the outdoors in 4 categories, numbered from 10041. A new tenant starts with an empty one.
+  - Acceptance: Summit's people see Summit's products and none of Willow's, and the other way round.
 <!--#endif-->
+- **Ratings and reviews.** A rating is 1 to 5 stars, one for each shopper and product. A review is a rating with up to 1000 characters under its author's name, one for each user and product, and shows in the store only once an admin approved it. A product's average and counts are of all its ratings, with a review or without.
+  - Both are in their author's data export and are deleted with the account (`profile-and-privacy.md`).
 <!--#if (module == "Admin")-->
 - **The Admin panel** group of the menu holds the Dashboard (`Dashboard_View`) and the Categories and Products pages (`ProductCatalog_Manage`), each shown to whoever has its feature. Both features are in the `members` group everyone who signs up joins (`users-and-groups.md`), and the pages need a privileged session (`sessions.md`).
 <!--#if (multitenant == true)-->
@@ -26,36 +29,47 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#else-->
   - Its search box finds products whose name holds the words.
 <!--#endif-->
-- **The product form** adds or edits a product. The server strips unsafe markup from the description before saving it.
+- **The product form** (`/pages/add-product`) adds or edits everything a product has, in cards: its pictures, basics, price and stock, delivery and returns, highlights, specifications, how it shows in the store, and its description. The server strips unsafe markup from the description before saving it.
+  - Published puts it in the store, and one that isn't is only in the admin panel. Featured puts it among the few the store's home page opens with.
+  - A saved change reaches the store within 5 minutes. Invalidate cache, on the form of a product that is saved already, sends it there at once.
   - Acceptance: an over-long name or description shows a message naming the limit, rather than Save doing nothing. A product that fails to load shows "This product could not be loaded." with Try again, never a form whose every save fails. A save from a form opened before the product changed is refused.
-- **The picture** is an image of at least 512×512 pixels and up to 10 MB, which the admin can crop first. It is stored as WebP without its camera data. On a new product it is uploaded before the product is saved, and ends up on it.
-  - Acceptance: a replaced or removed picture is purged from the caches that serve it, and deleting a product deletes its picture.
+- **The pictures** are images of at least 512×512 pixels and up to 10 MB each, picked or dropped several at once; one picked alone can be cropped first. Each uploads as it's picked, and becomes the product's when the form is saved. The first is the main one, which the lists show, and the admin puts another first, writes their alt texts and removes them. They are stored as WebP without their camera data.
+  - Acceptance: a picture added, moved or removed and not saved changes nothing in the store. A replaced one never shows under the new one's address. A save naming a picture nobody uploaded, or another product's, is refused.
+  - A picture no product has is deleted by an hourly job once a day has passed since its upload: one of a form never saved, one a form removed, and those of a deleted product.
 <!--#if (signalR == true)-->
-  - With a chat model configured (`AI:OpenAI:ChatApiKey`), an AI checks each picture: one that doesn't show a car is refused, and the AI writes the alt text of one that does. Its instructions are a system prompt (`ai-chat.md`).
+  - With a chat model configured (`AI:OpenAI:ChatApiKey`), an AI checks each picture: a clear photo of something a shop sells is accepted, and the AI writes its alt text; a screenshot, a selfie, a view or a blurred picture is refused, with a message saying what to upload. Its instructions are a system prompt (`ai-chat.md`).
 <!--#endif-->
-- **The Dashboard** shows KPIs, each with its icon on a neutral tile in the primary color as Home's features have it, revenue by month, products per category, top models and recent orders. Products per category comes from the database; the other figures are sample data, and the page says so. In edit mode the user reorders, resizes and hides widgets, and the layout is kept on the device.
+- **The product's reviews** are under its form, by those waiting, approved and rejected, newest first. The admin approves or rejects a waiting one and can change their mind later. The form says how many wait. The decision is in the activity log (`audit-log.md`).
+  - Acceptance: an approved review shows in the store within 5 minutes, and a rejected one leaves it.
+- **The Dashboard** shows KPIs, each with its icon on a neutral tile in the primary color as Home's features have it, revenue by month, products per category, top products and recent orders. Products per category comes from the database; the other figures are sample data, and the page says so. In edit mode the user reorders, resizes and hides widgets, and the layout is kept on the device.
 <!--#if (signalR == true)-->
   - Products per category updates live as anyone adds, changes or deletes a product or a category.
 <!--#endif-->
   - Acceptance: with no products it says "No products yet" and asks for a category and its products (`/pages/dashboard?data=empty`); while loading it shows the chart's placeholder (`/pages/dashboard?data=loading`).
 <!--#endif-->
 <!--#if (module == "Sales")-->
-- **The store's home page** puts the products first: a search box and Shop now beside a spotlight of the six newest products, those with a picture first, then the store's promises (delivery, returns and support), the categories that hold products, and every product as a card, twelve at a time with Show more. A card shows the product's picture, name, category and price, and opens its page.
-  - Acceptance: the spotlight's arrows sit below its pictures, never on them, on a phone and a desktop. A category shows only its products and how many it holds. A search shows the products whose name or category holds the words, in every category, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
-  - The category and the search are in the address, `/?category=<category id>&q=<text>`, so a link opens the store at them, prerendered and scrolled to the products; a product's page links to its category this way. Picking a category or searching replaces the address rather than adding a step to Back, and the cache keeps a page for each address.
+- **The store shows published products only**: its lists, a product's page, the categories' counts and `products.xml`.
+- **The store's home page** (`/pages/store-home`) opens with what the store sells: its title, a search box and Shop now beside five products, the featured ones first and the newest in the places left. Then come the store's promises (delivery, returns and support), the categories that hold products, each with a picture of one of them, and every product as a card, twelve more as the shopper scrolls. A card shows the product's picture, name, rating and price, with the price before and the discount when it has one, and opens its page.
+  - The products are sorted newest first, by lowest or highest price, or by best rated, with those nobody rated last.
+  - Acceptance: a category shows only its products and how many it holds. A search shows the products whose name or category holds the words, in every category, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
+  - The category, the search and the order are in the address, `/?category=<category id>&q=<text>&sort=<order>`, so a link opens the store at them, prerendered and scrolled to the products; a product's page links to its category this way. Picking one replaces the address rather than adding a step to Back, and the cache keeps a page for each address.
 <!--#if (signalR == true)-->
-  - Ask our AI assistant, beside the search box and under a search that finds nothing, opens the AI chat with what the box holds, or a sample question when it's empty (`ai-chat.md`).
+  - Ask Ava, by the assistant's name (`ai-chat.md`), beside the search box and under a search that finds nothing, opens the AI chat with what the box holds, or a sample question when it's empty.
 <!--#endif-->
-- **A product's page** (`/product/<short number>`) reads like a store's: a breadcrumb through its category, its picture, name, rating, price, stock, description, then a quantity and Buy, with what happens after buying and the delivery, returns and payment terms. Specifications, reviews with their rating breakdown, up to ten more from its category and up to ten similar products follow. An unknown number shows the not-found page.
+- **A product's page** (`/product/<short number>`, `/pages/product`) shows what the store has of the product: a breadcrumb through its category, its pictures, name, rating, price with its discount, summary, highlights, stock, delivery, returns and warranty, then the description, the specifications with its category and item number, and the reviews. Up to ten more from its category and up to ten similar products follow. An unknown number, or a product that isn't published, shows the not-found page.
   - The breadcrumb, on wider screens only, leads home and to the home page showing only the product's category.
+  - The pictures show one at a time, changed with a swipe or the thumbnails under them, and a press opens one over the whole screen.
+  - In stock says so, and the last five say how many are left; none left says it's out of stock.
   - The name shows once at a time: the bar at the top has no title while the name heads the page, and shows it once the name scrolls under the bar, beside the logo on a phone and between the logo and the sections on a wider screen. The title under the bar, which scrolls away with the page, stays hidden meanwhile.
-  - It moves as it scrolls: on a phone the picture shrinks and fades under a sheet holding the details; on a wider screen the picture stays beside the details, specifications and reviews, and steps back a little once Buy has scrolled past. The cards of the two lists rise in as they come into view. With reduced motion, or in a browser without scroll-driven animations, nothing moves.
-  - On a phone, the quantity and Buy run edge to edge along the bottom of the screen, above the tab bar and down with it as it slides away, wherever the page is scrolled; the AI chat's button sits above them.
-  - The name, picture, category, price, description and the two lists come from the server. What the server has no data for (the rating and reviews, stock and delivery times, the specifications beyond category and item number, the terms) is sample content written as a real store would, in every language, all in `ProductPage.SampleContent.cs`, the one file a project replaces with its own data.
-  - Acceptance: the page shows the server's name, price, category and picture; Buy is in view and pressable on a phone after scrolling to the reviews and the similar products; on a phone and a desktop the bar at the top shows no product name until the name has scrolled away, then shows it; a similar product opens its own page; an unknown number shows the not-found page without Buy.
-- **Buy** asks a shopper who isn't signed in to sign in, in a dialog, then confirms the purchase.
-  - Acceptance: a signed-out shopper presses Buy, signs in with the code in the dialog, and the purchase goes through. Signing in from the header by the email's link brings them back to the product page (`sign-in.md`).
-- **Search engines and shared links**: a product's page carries its name, description and picture, and a schema.org Product with its price and currency, without the sample rating and reviews. `products.xml`, listed in `sitemap_index.xml`, has every product's page in every language.
+<!--#if (signalR == true)-->
+  - The same button opens the AI chat with a question about the product.
+<!--#endif-->
+  - Acceptance: the page shows the server's name, price, category and pictures, and leaves out what the product doesn't say; on a phone and a desktop the bar at the top shows no product name until the name has scrolled away, then shows it; a similar product opens its own page.
+- **Rating a product takes one press on its page, signed in or not.** The device keeps a random id, so rating again from it changes the stars instead of counting twice, and what someone rated before signing in becomes theirs once they rate or review that product signed in. The server limits how often one address rates.
+  - Acceptance: a shopper who isn't signed in rates a product, and the page's average and counts have it at once; rating it again leaves the count as it was.
+- **Writing a review** asks a shopper who isn't signed in to sign in, in a dialog, then takes their stars and words and says the store looks at it first. Another review of the same product takes the place of theirs and waits again.
+  - Acceptance: a signed-out shopper presses Write a review, signs in with the code in the dialog, and sends it; the store doesn't show it. Signing in from the header by the email's link brings them back to the product page (`sign-in.md`).
+- **Search engines and shared links**: a product's page carries its name, description and picture, and a schema.org Product with its price, currency, stock and, once it has one, its rating. `products.xml`, listed in `sitemap_index.xml`, has every product's page in every language.
 <!--#if (multitenant == true)-->
 - **The store follows the address.** A shopper who isn't signed in sees the store of the address they opened, by its domain or sub domain, or else the default tenant's (`tenants.md`).
 <!--#endif-->
@@ -64,10 +78,22 @@ The product catalog: categories and the products in them. A project has one of t
 ## Decisions
 
 - **A price is never converted by language.** Formatting it with the viewer's own currency symbol would re-denominate the price, not translate it. The symbol is stored beside the ISO code, so no table of currency symbols lives in code.
+- **A product tells its own story.** It holds everything its page in the store shows: several pictures with one main one, a summary, highlights, specifications, stock, delivery, returns and warranty. What a product doesn't say is left out of its page, never filled with a sample.
+- **Anyone can rate a product, and a review needs a signed-in shopper.** A rating takes one press, so signing in would cost most of them; a review carries a name, and shows only once the people who run the store approve it, in a Sales project too.
+- **The sample catalog's prices run from about $12 to $140**: at them a shopper puts several things in one order, once there is a cart.
+- **Averages and counts are read with the product, never kept on it.** A database that moves a row's version with every write to it would refuse the save of an admin who has the form open each time someone rates the product.
+- **A picture has an id of its own, and the product's rows name the pictures it has.** A form can upload before it is saved, and no browser, CDN or app shows an old picture under a new one's address.
+- **Highlights and specifications are JSON in one column each**: they are only ever read with their product, and it works the same on every database.
+- **A review sent again is a new one.** An admin who approves the text they read never approves another one sent since.
+- **A review without a name says "A shopper"**, never its author's email.
+- **A change reaches the store's cached pages within 5 minutes, in one batch.** A job purges what changed since its last run, every product with a new rating, review or detail, in as few requests to the CDN as it takes, instead of one for each save: ratings come at any rate, and the CDN limits the requests. Invalidate cache on the product shows its change at once.
+  - What is to be purged is saved with the change itself, so no change is lost between the two, and a request the CDN refuses is sent again by the next run.
+  - A category's new name reaches the pages of its products the same way.
 - **A category with products can't be deleted, by the api and by the database**, so a delete that races a new product still can't take products along.
-- **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so BMW X3 stays X3 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
+- **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so a Ridge 45 pack stays 45 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
 <!--#if (module == "Admin")-->
-- **A new or removed picture moves the product's version**, even when nothing else on it changes, so a form opened before it can't save over it. The open form takes the new version itself and keeps what was typed.
+- **The product form uses the whole width of a desktop screen**, with its fields in cards side by side, rather than one narrow column. On a phone the cards follow one another.
+- **Every save of the form moves the product's version**, even when only its pictures changed, so a form opened before it can't save over them.
 - **The dashboard's other figures are samples until the app has real ones.** Products per category shows how a widget loads its own.
 <!--#if (signalR == true && multitenant == true)-->
 - **A live dashboard update reaches only the tenant's own sessions**: the group of every signed-in client spans every tenant.
@@ -76,29 +102,27 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (module == "Sales")-->
 - **A product's address uses its short number**, a friendlier address than its id.
 - **A shared product always has a picture.** Several link previews draw a broken image rather than fall back, so a product without one shares the placeholder.
-- **The product page fills what the server lacks with sample content, never with blanks.** A store page without a rating, terms or specifications reads as unfinished, so the template ships believable ones and keeps them in one file. The schema.org Product leaves them out: a search engine would show the sample rating as the product's own.
-- **The page's motion is CSS scroll-driven animations, with no script.** They follow the scroll on the compositor and cost no package; the header's title takes the name the same way (`app-page-title` in `app.scss`), so any page that shows its title large in itself can do the same.
+- **There is no Buy button for now.** A cart, orders and payment are a feature of their own; until then the page is there to show the product well.
+- **The header's title takes the name with a CSS scroll-driven animation, with no script** (`app-page-title` in `app.scss`): it follows the scroll on the compositor and costs no package, and any page that shows its title large in itself can do the same.
 - **Similar products are a random pick from the whole catalog.** OData's stable ordering is off on that list: it would sort it by id ahead of the random order, and show the same products as the category's.
 - **The home page shows what the server has**: its products and the categories that hold one. The store's promises are the only fixed content, sample texts a project rewrites for its business.
 - **Shoppers get the categories from the products' api**, anonymous and cached like the products: the Categories api is for the people who run the store and asks for their permission.
-- **The spotlight never plays by itself**: the shopper steps through it.
-- **An address with a category or a search names the whole store as its canonical page**, so search engines index the home page once rather than once per category and search.
+- **Nothing on the home page plays by itself**: the featured products stand still, all five in sight.
+- **The home page's products load as the shopper scrolls, never behind a button**: browsing the store takes no click between one product and the next.
+- **An address with a category, a search or an order names the whole store as its canonical page**, so search engines index the home page once rather than once for each of them.
 - **The store is pre-rendered.** It is found through its product pages, so search engines, link previews and a shopper on a slow phone get each page's HTML at once: `PrerenderEnabled` ships `true`, in Development too.
 <!--#if (cloudflare == true)-->
 - **Cloudflare's edge keeps the store's pages and its products' api** wherever it is deployed (`EnableCdnEdgeCaching`), so a pre-render costs the server once per page and language rather than once per visit. `appsettings.Development.json` turns it off, as no CDN sits in front of a local run.
 <!--#endif-->
 <!--#endif-->
 
+<!--#if (module == "Sales")-->
 ## Open questions
 
-<!--#if (module == "Sales")-->
-- A Sales project has no page or api that adds or edits products: its catalog is the sample until the project adds one.
+- A Sales project has no page or api that adds or edits products, and gets none: its catalog is the sample until the project adds one, and a review there waits until the project adds a way to approve it.
 - Similar products are a random pick of the others, until the business says what similar means.
-- The rating, reviews, stock, delivery and specifications on the product page are samples, the same for every product, until the project stores its own.
-- The quantity is chosen on the page, but Buy doesn't send it anywhere yet.
-- Buy only confirms: there is no cart, order or payment.
 - `products.xml` holds at most 50,000 addresses, one per product and language, and leaves the rest out; a larger catalog needs it split into several files.
 <!--#endif-->
 <!--#if (module == "Admin" && database != "PostgreSQL" && database != "SqlServer")-->
-- Without a database sequence, a new product's short number comes from a clock reading, so two products created close together can get the same one. A sequence is recommended.
+- Without a database sequence, a new product's short number is one more than the highest, so of two products added at the same moment the second is refused and has to be saved again. A sequence is recommended.
 <!--#endif-->

@@ -1,11 +1,12 @@
 //+:cnd:noEmit
-using Boilerplate.Shared.Features.Attachments;
-
 namespace Boilerplate.Shared.Features.Products;
 
 [DtoResourceType(typeof(AppStrings))]
 public partial class ProductDto
 {
+    /// <summary>What the cached pages and api answers about one product are tagged by, so one purge clears them all.</summary>
+    public const string CacheTagTemplate = "Product-{id}";
+
     public Guid Id { get; set; }
 
     /// <summary>
@@ -19,10 +20,20 @@ public partial class ProductDto
     [Display(Name = nameof(AppStrings.Name))]
     public string? Name { get; set; }
 
+    /// <summary>The product in a sentence, which the store shows under its name.</summary>
+    [MaxLength(160, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductSummary))]
+    public string? Summary { get; set; }
+
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [Range(0, double.MaxValue, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.Price))]
     public decimal Price { get; set; }
+
+    /// <summary>What it cost before, which the store shows struck through beside a lower <see cref="Price"/>.</summary>
+    [Range(0, double.MaxValue, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductPreviousPrice))]
+    public decimal? PreviousPrice { get; set; }
 
     /// <summary>
     /// The ISO 4217 code of the currency <see cref="Price"/> is an amount of. Null falls back to USD.
@@ -45,6 +56,11 @@ public partial class ProductDto
     [MaxLength(4096, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     public string? DescriptionText { get; set; }
 
+    /// <summary>What makes it worth buying, in a few words each.</summary>
+    public List<string> Highlights { get; set; } = [];
+
+    public List<ProductSpecificationDto> Specifications { get; set; } = [];
+
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.Category))]
     public Guid? CategoryId { get; set; }
@@ -52,40 +68,81 @@ public partial class ProductDto
     [Display(Name = nameof(AppStrings.Category))]
     public string? CategoryName { get; set; }
 
+    [Range(0, int.MaxValue, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductStockQuantity))]
+    public int StockQuantity { get; set; }
+
+    /// <summary>How many days delivery takes; null leaves it out of the product's page, as the two under it do.</summary>
+    [Range(0, 365, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductDeliveryDays))]
+    public int? DeliveryDays { get; set; }
+
+    [Range(0, 365, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductReturnDays))]
+    public int? ReturnDays { get; set; }
+
+    [Range(0, 1200, ErrorMessage = nameof(AppStrings.RangeAttribute_ValidationError))]
+    [Display(Name = nameof(AppStrings.ProductWarranty))]
+    public int? WarrantyMonths { get; set; }
+
+    /// <summary>A product that isn't published is only in the admin panel.</summary>
+    public bool IsPublished { get; set; } = true;
+
+    /// <summary>One of the few the store's home page opens with.</summary>
+    public bool IsFeatured { get; set; }
+
+    public DateTimeOffset CreatedOn { get; set; }
+
+    /// <summary>Null until somebody rates it.</summary>
+    public double? AverageRating { get; set; }
+
+    public int RatingsCount { get; set; }
+
+    /// <summary>How many shoppers gave it 1, 2, 3, 4 and 5 stars, in this order. Only a product read on its own has them.</summary>
+    public List<int> RatingCounts { get; set; } = [];
+
+    /// <summary>The approved ones.</summary>
+    public int ReviewsCount { get; set; }
+
+    /// <summary>The reviews waiting for an admin, which only the admin panel gets, for a product read on its own.</summary>
+    public int PendingReviewsCount { get; set; }
+
+    /// <summary>In the order the store shows them; the first one is the main picture.</summary>
+    public List<ProductImageDto> Images { get; set; } = [];
+
     public long Version { get; set; }
 
-    public bool HasPrimaryImage { get; set; } = false;
-
-    [Display(Name = nameof(AppStrings.AltText))]
-    public string? PrimaryImageAltText { get; set; }
-
-    public string? GetPrimaryMediumImageUrl(Uri absoluteServerAddress)
-    {
-        return HasPrimaryImage is false
-            ? null
-            : new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{AttachmentKind.ProductPrimaryImageMedium}?v={Version}").ToString();
-    }
+    /// <summary>The main picture, or null when the product has none.</summary>
+    public string? GetPrimaryMediumImageUrl(Uri absoluteServerAddress) => Images is [var mainImage, ..] ? mainImage.GetMediumUrl(absoluteServerAddress) : null;
 
     [JsonIgnore]
-    public string FormattedPrice => FormatPrice();
+    public string FormattedPrice => FormatPrice(Price);
+
+    /// <summary><see cref="PreviousPrice"/> while it's higher than the price, or else null.</summary>
+    [JsonIgnore]
+    public string? FormattedPreviousPrice => PreviousPrice > Price ? FormatPrice(PreviousPrice.Value) : null;
+
+    /// <summary>How many percent less than <see cref="PreviousPrice"/> it costs now, or null when it doesn't.</summary>
+    [JsonIgnore]
+    public int? DiscountPercent => PreviousPrice > Price && (int)Math.Round((1 - (Price / PreviousPrice.Value)) * 100) is > 0 and var percent ? percent : null;
 
     /// <summary>
     /// The viewer's culture decides digits, separators and symbol placement - never the currency itself: formatting
     /// with the culture's own currency symbol would re-denominate the price, not translate it.
     /// </summary>
-    private string FormatPrice()
+    private string FormatPrice(decimal price)
     {
         var currencySymbol = CurrencySymbol ?? CurrencyIso ?? "$";
 
         if (CultureInfoManager.InvariantGlobalization)
-            return $"{currencySymbol}{Price:N2}";
+            return $"{currencySymbol}{price:N2}";
 
         var numberFormat = (NumberFormatInfo)CultureInfo.CurrentCulture.NumberFormat.Clone();
         numberFormat.CurrencySymbol = currencySymbol;
 
         return CultureInfo.CurrentCulture.TextInfo.IsRightToLeft
-                ? $"{Price.ToString($"N{numberFormat.CurrencyDecimalDigits}")} {currencySymbol}"
-                : Price.ToString("C", numberFormat);
+                ? $"{price.ToString($"N{numberFormat.CurrencyDecimalDigits}")} {currencySymbol}"
+                : price.ToString("C", numberFormat);
     }
 
     //#if (module == "Sales")

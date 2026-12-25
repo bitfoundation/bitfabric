@@ -27,9 +27,9 @@ public static class WorkbenchODataQuery
 
             foreach (var clause in orderBy.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
             {
-                var parts = clause.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                var descending = parts.Length > 1 && parts[1].Equals("desc", StringComparison.OrdinalIgnoreCase);
-                Func<T, object?> key = row => PropertyOf(row!, parts[0]);
+                var descending = clause.EndsWith(" desc", StringComparison.OrdinalIgnoreCase);
+                var expression = new Parser(descending || clause.EndsWith(" asc", StringComparison.OrdinalIgnoreCase) ? clause[..clause.LastIndexOf(' ')] : clause).ParseFilter();
+                Func<T, object?> key = row => expression(row!);
 
                 ordered = (ordered, descending) switch
                 {

@@ -9,6 +9,16 @@ public partial class SharedSettings : IValidatableObject
     public FeatureSwitches FeatureSwitches { get; set; } = new();
 
     //#if (signalR == true)
+    /// <summary>What the AI chat is called, in the app's texts and by itself. One name in every language, as typed.</summary>
+    [Required, StringLength(32)]
+    [RegularExpression(@"^[^\r\n]*$")]
+    [EditableSetting(nameof(AppStrings.AppSettingAssistantName), AppSettingGroup.Brand,
+        //#if (multitenant == true)
+        Scope = AppSettingScope.Tenant,
+        //#endif
+        Description = nameof(AppStrings.AppSettingAssistantNameDescription))]
+    public string AssistantName { get; set; } = default!;
+
     /// <summary>
     /// The longest a voice call with the AI lasts, whatever quota a user or user group has (See <see cref="AppQuotas.MaxVoiceCallMinutes"/>).
     /// </summary>

@@ -130,7 +130,7 @@ public partial class CrawlersGetAWorkingDescribedPageTests
                     ($"/{defaultCulture}", $"{origin}/{defaultCulture}/", PageUrls.Home),
                     //#if (module == "Sales")
                     // The store's home page at a search, or a category, names the whole store as the page to index.
-                    ($"/{defaultCulture}/?q=sedan", $"{origin}/{defaultCulture}/", PageUrls.Home),
+                    ($"/{defaultCulture}/?q=kettle", $"{origin}/{defaultCulture}/", PageUrls.Home),
                     //#endif
                 })
                 {

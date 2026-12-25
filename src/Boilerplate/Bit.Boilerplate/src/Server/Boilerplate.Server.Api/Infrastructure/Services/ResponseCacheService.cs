@@ -22,6 +22,9 @@ namespace Boilerplate.Server.Api.Infrastructure.Services;
 /// </summary>
 public partial class ResponseCacheService
 {
+    /// <summary>The most tags Cloudflare takes in one purge request, on every plan.</summary>
+    public const int MaxTagsPerRequest = 100;
+
     // Required by AddHttpClient<ResponseCacheService> even when no CDN is configured: the typed client factory only
     // knows how to build this service through a constructor that takes an HttpClient.
     [AutoInject] private HttpClient httpClient = default!;
@@ -47,10 +50,7 @@ public partial class ResponseCacheService
     {
         var tags = cacheTags.Distinct().ToArray();
 
-        foreach (var tag in tags)
-        {
-            await outputCacheStore.EvictByTagAsync(tag, default);
-        }
+        await EvictFromOutputCache(tags, default);
         //#if (cloudflare == true)
         if (serverApiSettings.Cloudflare?.Configured is true)
         {
@@ -58,6 +58,30 @@ public partial class ResponseCacheService
             backgroundJobClient.Enqueue<ResponseCacheService>(x => x.PurgeCloudflareCache(tags));
         }
         //#endif
+    }
+
+    //#if (module == "Sales" || module == "Admin")
+    /// <summary>
+    /// <see cref="PurgeCacheTags"/> for a caller that keeps what is left to purge: it throws unless the CDN confirmed.
+    /// </summary>
+    public async Task PurgeCacheTagsAndWait(string[] cacheTags, CancellationToken cancellationToken)
+    {
+        await EvictFromOutputCache(cacheTags, cancellationToken);
+        //#if (cloudflare == true)
+        if (serverApiSettings.Cloudflare?.Configured is true)
+        {
+            await PurgeCloudflareTags(cacheTags, cancellationToken);
+        }
+        //#endif
+    }
+
+    //#endif
+    private async Task EvictFromOutputCache(string[] tags, CancellationToken cancellationToken)
+    {
+        foreach (var tag in tags)
+        {
+            await outputCacheStore.EvictByTagAsync(tag, cancellationToken);
+        }
     }
 
     /// <summary>Every cached response of the app, on every tenant's host.</summary>
@@ -107,28 +131,6 @@ public partial class ResponseCacheService
         await PurgeCacheTags([.. attachmentIds.Select(attachmentId => AttachmentCacheTagTemplate.Replace("{attachmentId}", attachmentId.ToString()).ToLowerInvariant())]);
     }
 
-    //#if (module == "Sales" || module == "Admin")
-    /// <summary>
-    /// Everything whose body embeds this one product. <paramref name="catalogChanged"/> adds what describes the
-    /// catalogue as a set - <c>/products.xml</c> and the collection it is built from - and belongs to a create or a
-    /// delete. An edit needs neither: a product url is built from its ShortId alone, so <c>products.xml</c> is
-    /// unchanged. A tag drops the host, so one purge clears every tenant's copy.
-    /// </summary>
-    public async Task PurgeProductCache(int shortId, bool catalogChanged = false)
-    {
-        List<string> paths = ["/", $"/product/{shortId}", $"/api/v1/ProductView/Get/{shortId}"];
-
-        if (catalogChanged)
-        {
-            // products.xml is rebuilt by calling the collection back through the edge, so a stale collection would be
-            // written straight into the fresh sitemap.
-            paths.AddRange(["/api/v1/ProductView/Get", "/products.xml"]);
-        }
-
-        await PurgeCache([.. paths]);
-    }
-    //#endif
-
     //#if (cloudflare == true)
     /// <summary>
     /// Purges the edge cache by cache-tag, the way the output cache is purged. <see cref="AppResponseCachePolicy"/>
@@ -166,8 +168,7 @@ public partial class ResponseCacheService
 
         foreach (var zoneId in serverApiSettings.Cloudflare.ZoneIds)
         {
-            // Cloudflare accepts at most 100 tags per purge call.
-            foreach (var tagsChunk in tags.Chunk(100))
+            foreach (var tagsChunk in tags.Chunk(MaxTagsPerRequest))
             {
                 using var request = new HttpRequestMessage(HttpMethod.Post, $"{zoneId}/purge_cache");
                 request.Headers.Add("Authorization", $"Bearer {apiToken}");

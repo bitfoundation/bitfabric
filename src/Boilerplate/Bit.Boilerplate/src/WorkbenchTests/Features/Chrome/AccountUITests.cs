@@ -226,7 +226,7 @@ public class AccountUITests : AppViewPageTest
 
         await OpenSideMenu();
 
-        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantStore);
+        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantWillow);
 
         await CloseSideMenu();
 
@@ -234,10 +234,10 @@ public class AccountUITests : AppViewPageTest
         await Press(MenuItem(AppStrings.Tenant));
 
         var tenants = AccountMenu.GetByRole(AriaRole.Radiogroup, new() { Name = AppStrings.SwitchTenant, Exact = true });
-        var headOffice = tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantHeadOffice, Exact = true });
+        var headOffice = tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantSummit, Exact = true });
 
         await Expect(tenants.GetByRole(AriaRole.Radio)).ToHaveCountAsync(WorkbenchDemoUsers.TenantKeys.Count);
-        await Expect(tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantStore, Exact = true })).ToBeCheckedAsync();
+        await Expect(tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantWillow, Exact = true })).ToBeCheckedAsync();
         await Expect(MenuItem(AppStrings.ManageMyTenants)).ToBeVisibleAsync();
         await Expect(MenuItem(AppStrings.SignOut)).ToHaveCountAsync(0);
 
@@ -247,7 +247,7 @@ public class AccountUITests : AppViewPageTest
         await Expect(MenuItem(AppStrings.SignOut)).ToBeVisibleAsync();
 
         await Press(MenuItem(AppStrings.Tenant));
-        await Press(tenants.GetByText(WorkbenchStrings.DemoTenantHeadOffice, new() { Exact = true }));
+        await Press(tenants.GetByText(WorkbenchStrings.DemoTenantSummit, new() { Exact = true }));
 
         await Expect(tenants).ToHaveCountAsync(0);
 
@@ -258,15 +258,15 @@ public class AccountUITests : AppViewPageTest
         await CloseAccountMenu();
         await OpenSideMenu();
 
-        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantHeadOffice);
+        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantSummit);
 
         // The view remembers whether its side menu is open, so the reload waits until the menu's closing is saved after its opening.
         await WaitUntilSaved("\"IsNavPanelOpen\":true");
         await CloseSideMenu();
         await WaitUntilSaved("\"IsNavPanelOpen\":false");
-        await ReloadTheViewOnceSaved($"\"TenantKey\":\"{nameof(WorkbenchStrings.DemoTenantHeadOffice)}\"");
+        await ReloadTheViewOnceSaved($"\"TenantKey\":\"{nameof(WorkbenchStrings.DemoTenantSummit)}\"");
 
-        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantHeadOffice);
+        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantSummit);
 
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.Tenant));

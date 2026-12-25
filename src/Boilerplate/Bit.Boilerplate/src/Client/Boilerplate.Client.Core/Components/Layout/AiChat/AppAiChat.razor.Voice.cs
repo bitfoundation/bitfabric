@@ -539,11 +539,11 @@ public partial class AppAiChat
         {
             var seconds = double.Parse(match.Groups["value"].Value, CultureInfo.InvariantCulture) / (match.Groups["unit"].Value is "ms" ? 1000 : 1);
 
-            SnackBarService.Warning(Localizer[nameof(AppStrings.AiChatPanelVoiceCall)], Localizer[nameof(AppStrings.AiChatPanelVoiceCallAssistantBusy), Math.Ceiling(seconds)]);
+            SnackBarService.Warning(Localizer[nameof(AppStrings.AiChatPanelVoiceCall)], Localizer[nameof(AppStrings.AiChatPanelVoiceCallAssistantBusy), AssistantName, Math.Ceiling(seconds)]);
         }
         else
         {
-            SnackBarService.Error(Localizer[nameof(AppStrings.AiChatPanelVoiceCall)], Localizer[nameof(AppStrings.AiChatPanelVoiceCallAssistantFailed)]);
+            SnackBarService.Error(Localizer[nameof(AppStrings.AiChatPanelVoiceCall)], Localizer[nameof(AppStrings.AssistantCouldNotAnswer), AssistantName]);
         }
     }
 

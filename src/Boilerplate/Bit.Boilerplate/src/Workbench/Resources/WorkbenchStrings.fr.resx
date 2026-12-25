@@ -129,11 +129,11 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
-    <data name="DemoTenantStore" xml:space="preserve">
-        <value>Magasin d’Amsterdam</value>
+    <data name="DemoTenantWillow" xml:space="preserve">
+        <value>Willow Home</value>
     </data>
-    <data name="DemoTenantHeadOffice" xml:space="preserve">
-        <value>Siège</value>
+    <data name="DemoTenantSummit" xml:space="preserve">
+        <value>Summit Outdoor</value>
     </data>
     <data name="Rotate" xml:space="preserve">
         <value>Pivoter</value>
@@ -5681,7 +5681,7 @@
         <value>Tous les éléments</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>Un produit (Model 3)</value>
+        <value>Un produit (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>Détails de la ligne</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>La page d'accueil de l'app elle-même.</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>Accueil de la boutique</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>La page d'accueil du module Sales : produits à la une, catégories et tous les produits.</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>Catégories</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>La page des catégories de l'app elle-même, avec les marques du catalogue de démonstration.</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>Ajouter un produit</value>
+        <value>Formulaire de produit</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>Le formulaire produit de l'app elle-même, tel qu'il s'ouvre pour un nouveau produit.</value>
+        <value>Le formulaire de produit de l'app elle-même, sur un produit dont des avis attendent, ou vide pour un nouveau.</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>Modifier un produit</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>Ajouter un produit</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>Produit</value>

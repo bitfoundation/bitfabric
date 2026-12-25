@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>درآمد</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>خودروهای فروخته‌شده</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>تست درایوها</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>تبدیل تست درایو به فروش</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} واحد درصد</value>
   </data>
@@ -193,12 +184,6 @@
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>بقیه‌ی اعداد داده‌ی نمونه‌اند.</value>
   </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>پرفروش‌ترین مدل‌ها</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>بر اساس خودروهای فروخته‌شده در ۳۰ روز گذشته</value>
-  </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} فروش</value>
   </data>
@@ -219,5 +204,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>لغو شده</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>سفارش‌ها</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>بازدیدها</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>تبدیل بازدید به سفارش</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>پرفروش‌ترین محصولات</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>بر اساس تعداد فروش در ۳۰ روز گذشته</value>
   </data>
 </root>

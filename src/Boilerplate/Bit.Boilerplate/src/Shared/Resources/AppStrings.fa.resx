@@ -538,7 +538,7 @@
     <!--#if (module == "Admin") -->
     <value>کجا میتونم گزارشات محصولات رو ببینم؟</value>
     <!--#elif (module == "Sales") -->
-    <value>دنبال ماشین SUV مرسدس بنز با ۷۰هزار دلار بودجه میگردم!</value>
+    <value>دنبال یه هدیه زیر ۵۰ دلار می‌گردم!</value>
     <!--#else -->
     <value>یه سری فیدبک دارم که بگم!</value>
     <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>واحد پول</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>تصویر</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>توضیح تصویر</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>تاریخ تأیید دامنه</value>
   </data>
@@ -1588,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>چه کسانی با AI چت کنند. ارائه‌دهنده‌ی AI برای هر پاسخ هزینه می‌گیرد، پس محدود کردن چت به کاربران واردشده، یا خاموش کردنش، این هزینه را همان لحظه کم می‌کند.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>نام دستیار</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>چت AI خودش را با این نام معرفی می‌کند و دکمه‌هایی که چت را باز می‌کنند آن را می‌گویند، مثل «از Ava بپرسید».</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>تماس صوتی با AI</value>
   </data>
@@ -1690,10 +1690,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>خودروی بعدی‌تان را پیدا کنید</value>
+    <value>چیزهای خوب برای هر اتاق</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>هر مدل با قیمتی روشن، تحویل درِ خانه، و کمک هر وقت که لازم داشتید.</value>
+    <value>وسایل خوش‌ساخت برای آشپزخانه، میز کار و خانه‌تان، یکی‌یکی انتخاب شده.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>همین حالا خرید کنید</value>
@@ -1724,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>از دستیار AI ما بپرسید</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

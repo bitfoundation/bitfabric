@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Shared.Features.Tenants.Dtos;
 
 /// <summary>
@@ -14,6 +15,11 @@ public partial class TenantProfileDto
     /// <summary><inheritdoc cref="TenantDto.AccentColor"/></summary>
     public string? AccentColor { get; set; }
 
+    //#if (signalR == true)
+    /// <summary><inheritdoc cref="SharedSettings.AssistantName"/></summary>
+    public string? AssistantName { get; set; }
+
+    //#endif
     /// <summary>The switches as they apply in this tenant: the whole app's, narrowed by its own.</summary>
     public FeatureSwitches FeatureSwitches { get; set; } = new();
 

@@ -1,0 +1,48 @@
+@inherits AppComponentBase
+
+@* The products an admin features, the first one large. On a phone they go sideways, each almost as wide as the screen. *@
+<section class="featured" aria-label="@Localizer[nameof(AppStrings.StoreFeaturedProducts)]">
+    @if (loadFailed)
+    {
+        <div class="state">
+            <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.ProductsCouldNotBeLoaded)]</BitText>
+            <BitButton AutoLoading OnClick="WrapHandled(LoadAsync)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
+        </div>
+    }
+    else if (products is { Count: 0 })
+    {
+        <div class="state">
+            <BitImage Src="@ProductImage.PlaceholderSrc" Alt="" Width="8rem" />
+            <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.NoProductsToShow)]</BitText>
+        </div>
+    }
+    else
+    {
+        <ul class="tiles tiles-@(products?.Count ?? Count)">
+            @if (products is null)
+            {
+                @foreach (var _ in Enumerable.Range(0, Count))
+                {
+                    <li class="tile"><BitShimmer Width="100%" Height="100%" Background="BitColor.PrimaryBackground" /></li>
+                }
+            }
+            else
+            {
+                @foreach (var product in products)
+                {
+                    <li @key="product.Id" class="tile">
+                        <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(product.PageUrl)" NoUnderline Class="tile-link">
+                            <img src="@(product.Images.FirstOrDefault()?.GetOriginalUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc)"
+                                 alt=""
+                                 fetchpriority="@(product == products[0] ? "high" : null)" />
+                            <span class="tile-text">
+                                <span class="tile-name app-latin-digits"><bdi>@product.Name</bdi></span>
+                                <span class="tile-price">@product.FormattedPrice</span>
+                            </span>
+                        </BitLink>
+                    </li>
+                }
+            }
+        </ul>
+    }
+</section>

@@ -1,5 +1,5 @@
-
 using Bit.Fabric.Shared.Features.Chatbot;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages;
 
@@ -7,11 +7,24 @@ public partial class SystemPromptsPage
 {
     [AutoInject] private IChatbotController chatbotController = default!;
 
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+
     private List<SystemPromptDto>? systemPrompts;
 
     private bool isLoading = true;
 
     private bool loadFailed;
+
+    private string SubTitle
+    {
+        get
+        {
+            if (CurrentTenant?.DisplayName is { } tenant)
+                return Localizer[nameof(AppStrings.SystemPromptsOfTenantSubtitle), tenant];
+
+            return Localizer[nameof(AppStrings.SystemPromptsSubTitle)];
+        }
+    }
 
     /// <summary>
     /// The tab header, localized rather than the raw enum member name - a tab that reads "AnalyzeProductImage" is

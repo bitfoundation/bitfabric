@@ -160,9 +160,6 @@
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Ange teamtitel</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>Resten av inställningarna finns på den här sidan:</value>
-  </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Dina statussidor visar ditt teams logotyp, färg och webbplats. På din egen domän visar de inget från bit Fabric.</value>
   </data>
@@ -216,5 +213,47 @@
   </data>
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>Din åtkomst till {0} är inaktiverad. Be någon av administratörerna där att aktivera den igen.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 användargrupp i {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} användargrupper i {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 användare i {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} användare i {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 användare i alla team</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} användare i alla team</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>I {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>Vem gjorde vad i {0}, och när.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>Vem gjorde vad i {0} och i hela appens inställningar, och när.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>Så arbetar AI:n i {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>Ändra hur {0} fungerar, utan en ny driftsättning</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>Dessa gäller bara för {0}, i stället för hela appens värden.</value>
+  </data>
+  <data name="TenantNameAndTitle" xml:space="preserve">
+    <value>Namn och titel</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>Sparat.</value>
   </data>
 </root>

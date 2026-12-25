@@ -1,17 +1,17 @@
 using Boilerplate.Shared.Features.Categories;
-using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Categories.Data;
 
 /// <summary>
-/// The stand-in for the app's <see cref="ICategoryController"/>: the brands of the sample catalog (See AuditSampleRows), with
-/// the number of its products each has, for the Categories page and the product form's category list. What a view adds,
+/// The stand-in for the app's <see cref="ICategoryController"/>: the sample store's categories (See SampleCatalog),
+/// with the number of its products each has, for the Categories page and the product form's category list. What a view adds,
 /// changes or deletes stays there.
 /// </summary>
 public sealed class WorkbenchCategoryController(WorkbenchScenarioState scenarioState)
     : WorkbenchQueryStandIn(scenarioState, "categories"), ICategoryController
 {
-    private readonly List<CategoryDto> categories = [.. AuditSampleRows.Brands.Select(brand => Category(brand.Number, brand.Name, brand.Color))];
+    private readonly List<CategoryDto> categories = [.. SampleCatalog.Categories.Select(category => Category(category.Number, category.Name, category.Color))];
 
     public Task<PagedResponse<CategoryDto>> GetCategories(CancellationToken cancellationToken)
         => Load("list", () => Paged(categories), NoRows<CategoryDto>, cancellationToken);
@@ -46,10 +46,10 @@ public sealed class WorkbenchCategoryController(WorkbenchScenarioState scenarioS
 
     public static CategoryDto Category(int number, string name, string color) => new()
     {
-        Id = AuditSampleRows.CategoryId(number),
+        Id = SampleCatalog.CategoryId(number),
         Name = name,
         Color = color,
-        ProductsCount = AuditSampleRows.Products.Count(product => product.Category == name),
+        ProductsCount = SampleCatalog.Products().Count(product => product.CategoryName == name),
         Version = 1
     };
 }

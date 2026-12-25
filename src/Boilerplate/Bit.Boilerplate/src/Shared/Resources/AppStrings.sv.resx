@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>Jag har lite feedback jag vill dela med mig av!</value>
   <!--#elif (module == "Sales") -->
-  <value>Jag har lite feedback jag vill dela med mig av!</value>
+  <value>Jag letar efter en present för under 50 dollar!</value>
   <!--#else -->
   <value>Jag har lite feedback jag vill dela med mig av!</value>
   <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>Valuta</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>Bild</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>Bildbeskrivning</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domän verifierad</value>
   </data>
@@ -1588,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Vem som kan chatta med AI:n. AI-leverantören tar betalt för varje svar, så att begränsa chatten till inloggade användare, eller stänga av den, sänker den kostnaden direkt.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>Assistentens namn</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>AI-chatten presenterar sig med det, och knapparna som öppnar chatten säger det, till exempel ”Fråga Ava”.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Röstsamtal med AI:n</value>
   </data>
@@ -1690,10 +1690,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>Hitta din nästa bil</value>
+    <value>Bra saker för varje rum</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>Varje modell med ett tydligt pris, levererad till din dörr, och hjälp när du behöver den.</value>
+    <value>Välgjorda saker för ditt kök, skrivbord och hem, utvalda en efter en.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Handla nu</value>
@@ -1724,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>Fråga vår AI-assistent</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

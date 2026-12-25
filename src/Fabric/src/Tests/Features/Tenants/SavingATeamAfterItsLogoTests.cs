@@ -1,5 +1,5 @@
+using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Attachments;
-using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Tests.Features.Identity;
 
 namespace Bit.Fabric.Tests.Features.Tenants;
@@ -8,8 +8,8 @@ namespace Bit.Fabric.Tests.Features.Tenants;
 public class SavingATeamAfterItsLogoTests : AppPageTest
 {
     /// <summary>
-    /// A logo is saved on its own while the form of the team is open: what the admin had typed there stays, and saves without
-    /// a conflict, after an upload as after a removal.
+    /// The Edit of a team leads to its own App settings, where its logo, website and name are each saved on their own: what
+    /// the admin had typed in one stays while another is saved, and then saves without a conflict.
     /// </summary>
     [TestMethod]
     public async Task ATeamSavesAfterItsLogoChanged()
@@ -28,46 +28,49 @@ public class SavingATeamAfterItsLogoTests : AppPageTest
         // In no team yet, so the section that creates one is open.
         var name = $"t{Guid.NewGuid():N}";
         await Page.GetByPlaceholder(AppStrings.EnterTenantName).First.FillEnsuringStable(name);
-        await SaveAndWaitForRestart();
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).Filter(new() { Visible = true }).First.ClickAsync();
 
-        await Page.GetByText(AppStrings.EditTenant, new() { Exact = true }).ClickAsync();
+        await Page.Locator(".tenant-card").Filter(new() { HasText = name }).GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit, Exact = true }).ClickAsync();
+        await Page.WaitForURLAsync(url => new Uri(url).AbsolutePath.EndsWith(PageUrls.AppSettings, StringComparison.Ordinal));
 
         var logo = Page.Locator($"img[src*='{AttachmentKind.TeamLogo}']");
 
-        await Website().FillAsync("https://one.example.com");
+        await Website().FillEnsuringStable("https://one.example.com");
         await Page.Locator("input[type=file]").SetInputFilesAsync(new FilePayload { Name = "logo.png", MimeType = "image/png", Buffer = TestImageFactory.Solid(TestImageFactory.Red, 256, 256) });
         await Expect(logo).ToBeVisibleAsync();
-        await SaveAndWaitForRestart();
-        Assert.AreEqual("https://one.example.com", await ReadWebsite());
+        await Expect(Website()).ToHaveValueAsync("https://one.example.com");
+        await Save(Website());
+        Assert.AreEqual("https://one.example.com", (await Read()).WebsiteUrl);
 
-        await Page.GetByText(AppStrings.EditTenant, new() { Exact = true }).ClickAsync();
-        await Website().FillAsync("https://two.example.com");
+        var title = Page.GetByPlaceholder(AppStrings.EnterTenantTitle);
+        await title.FillAsync("A team with a title");
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Remove, Exact = true }).ClickAsync();
         await Expect(logo).ToHaveCountAsync(0);
-        await SaveAndWaitForRestart();
-        Assert.AreEqual("https://two.example.com", await ReadWebsite());
+        await Expect(title).ToHaveValueAsync("A team with a title");
+        await Save(title);
 
-        async Task<string?> ReadWebsite()
+        var team = await Read();
+        Assert.AreEqual("A team with a title", team.Title);
+        Assert.AreEqual("https://one.example.com", team.WebsiteUrl, "Saving the title leaves the website as it is stored.");
+        Assert.IsNull(team.LogoId);
+
+        async Task<Tenant> Read()
         {
             await using var scope = server.ApiApp.Services.CreateAsyncScope();
 
-            return await scope.ServiceProvider.GetRequiredService<AppDbContext>().Tenants.IgnoreQueryFilters().Where(tenant => tenant.Name == name).Select(tenant => tenant.WebsiteUrl).SingleAsync(cancellationToken);
+            return await scope.ServiceProvider.GetRequiredService<AppDbContext>().Tenants.IgnoreQueryFilters().AsNoTracking().SingleAsync(tenant => tenant.Name == name, cancellationToken);
         }
     }
 
     private ILocator Website() => Page.GetByLabel(AppStrings.TeamWebsite);
 
-    /// <summary>
-    /// The page restarts the app softly once the team is saved, which closes the section that was open: one opened before
-    /// that would close too.
-    /// </summary>
-    private async Task SaveAndWaitForRestart()
+    /// <summary>Presses the Save of the field's own section and waits for the message that it was saved, then closes that.</summary>
+    private async Task Save(ILocator field)
     {
-        var button = await SaveButton().ElementHandleAsync();
-        await button.ClickAsync();
-        await button.WaitForElementStateAsync(ElementState.Hidden);
-    }
+        await Page.Locator("section.setting").Filter(new() { Has = field }).GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).ClickAsync();
 
-    /// <summary>The one of the section that is open.</summary>
-    private ILocator SaveButton() => Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).Filter(new() { Visible = true }).First;
+        var saved = Page.GetByText(AppStrings.TenantSaved, new() { Exact = true });
+        await Expect(saved.First).ToBeVisibleAsync();
+        await Expect(saved).ToHaveCountAsync(0, new() { Timeout = 30_000 });
+    }
 }

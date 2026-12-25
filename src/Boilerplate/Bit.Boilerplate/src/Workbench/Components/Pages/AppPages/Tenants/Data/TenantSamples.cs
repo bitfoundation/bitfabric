@@ -3,32 +3,46 @@ using Boilerplate.Shared.Features.Tenants.Dtos;
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 
 /// <summary>
-/// The sample tenants (See WorkbenchDemoUsers.TenantKeys): the store, on a domain of its own, which the view's user belongs to,
-/// and the head office, which invited them, on a domain not verified yet.
+/// The sample tenants (See WorkbenchDemoUsers.TenantKeys): two shops the view's user belongs to, the first still in the
+/// app's own brand and the second with a brand of its own, and one that invited them.
 /// </summary>
 public static class TenantSamples
 {
+    public static readonly Guid InvitingTenantId = new(3, 0, 0, new byte[8]);
+
     public static List<TenantDto> All(Func<string, string> titleOf) =>
     [
         new()
         {
             Id = WorkbenchClaims.TenantId,
-            Name = "store",
+            Name = "willow",
             Title = titleOf(WorkbenchDemoUsers.TenantKeys[0]),
-            Domain = "store.example.com",
+            Domain = "willow.example.com",
             DomainVerifiedOn = DateTimeOffset.UtcNow.AddDays(-40),
             CurrentUserMembershipStatus = TenantMembershipStatus.Member,
             Version = 1
         },
         new()
         {
-            Id = new(2, 0, 0, new byte[8]),
-            Name = "head-office",
+            Id = WorkbenchTenantLogos.BrandedTenantId,
+            Name = "summit",
             Title = titleOf(WorkbenchDemoUsers.TenantKeys[1]),
-            Domain = "office.example.com",
-            DomainVerificationToken = "app-verification=6f1c2a9e",
+            Domain = "summit.example.com",
+            DomainVerificationToken = VerificationToken,
+            AccentColor = "#C2410C",
+            CurrentUserMembershipStatus = TenantMembershipStatus.Member,
+            Version = 1
+        },
+        new()
+        {
+            Id = InvitingTenantId,
+            Name = "leiden-shop",
+            Title = "Leiden shop",
             CurrentUserMembershipStatus = TenantMembershipStatus.Invited,
             Version = 1
         }
     ];
+
+    /// <summary>What the TXT record of a domain that isn't verified yet has to hold.</summary>
+    public const string VerificationToken = "app-verification=6f1c2a9e";
 }

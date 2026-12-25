@@ -205,9 +205,6 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (ikke bekræftet)</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>Resten af indstillingerne er på denne side:</value>
-  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} har inviteret dig til at blive medlem af {1}. Åbn {2}, og log ind for at blive en del af tenanten.</value>
   </data>
@@ -231,9 +228,6 @@
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Du er allerede administrator for {0} tenants, hvilket er det højeste antal, du kan have.</value>
-  </data>
-  <data name="TenantBrandHint" xml:space="preserve">
-    <value>Din tenants besøgende og brugere ser dens logo og farve i stedet for appens. Den, der selv har valgt en accentfarve, beholder den.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -294,5 +288,62 @@
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
     <value>En af dens administratorer kan give dig den. Har du adgang i en anden tenant, så skift til den her.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 brugergruppe i {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} brugergrupper i {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 bruger i {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} brugere i {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 bruger i alle tenants</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} brugere i alle tenants</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>I {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>Hvem gjorde hvad i {0}, og hvornår.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>Hvem gjorde hvad i {0} og i hele appens indstillinger, og hvornår.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>Sådan arbejder AI'en i {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>Skift hvordan {0} fungerer, uden en ny udrulning</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>De gælder kun for {0}, i stedet for hele appens værdier.</value>
+  </data>
+  <data name="TenantNameAndAddress" xml:space="preserve">
+    <value>Navn og adresse</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>Gemt.</value>
+  </data>
+  <data name="TenantBrandCardTitle" xml:space="preserve">
+    <value>Hver tenant kan have sit eget brand</value>
+  </data>
+  <data name="TenantBrandCardText" xml:space="preserve">
+    <value>Sit eget logo, farve, assistentnavn og domæne, og kun de funktioner den har brug for. Opret den først, og tryk så på Rediger på den.</value>
+  </data>
+  <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
+    <value>Sit eget logo, farve og domæne, og kun de funktioner den har brug for. Opret den først, og tryk så på Rediger på den.</value>
+  </data>
+  <data name="TenantLogoHint" xml:space="preserve">
+    <value>Vises i stedet for appens logo. Et med gennemsigtig baggrund passer til både lys og mørk.</value>
+  </data>
+  <data name="TenantAccentColorHint" xml:space="preserve">
+    <value>Farven på knapper, links og det valgte. Den, der har valgt sin egen accentfarve, beholder den.</value>
   </data>
 </root>

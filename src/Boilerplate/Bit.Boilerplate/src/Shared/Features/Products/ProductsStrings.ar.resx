@@ -157,12 +157,6 @@
   <data name="SimilarProducts" xml:space="preserve">
     <value>منتجات مشابهة</value>
   </data>
-  <data name="Buy" xml:space="preserve">
-    <value>شراء</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>تم الشراء بنجاح!</value>
-  </data>
   <data name="NoProductsToShow" xml:space="preserve">
     <value>لا توجد منتجات لعرضها في الوقت الحالي.</value>
   </data>
@@ -171,9 +165,6 @@
   </data>
   <data name="AuditHistory" xml:space="preserve">
     <value>السجل</value>
-  </data>
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>الكمية</value>
   </data>
   <data name="ProductInStock" xml:space="preserve">
     <value>متوفر</value>
@@ -190,125 +181,17 @@
   <data name="ProductRatingAndReviews" xml:space="preserve">
     <value>{0} ({1} تقييمًا)</value>
   </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>بناءً على {0} تقييمًا</value>
-  </data>
   <data name="ProductStarCount" xml:space="preserve">
     <value>تقييمات بدرجة {0}</value>
   </data>
   <data name="ProductRatingAriaLabel" xml:space="preserve">
     <value>التقييم {0} من {1}</value>
   </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>مالك موثّق</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0}، {1}</value>
-  </data>
   <data name="ProductItemNumber" xml:space="preserve">
     <value>رقم المنتج</value>
   </data>
   <data name="MoreFromCategory" xml:space="preserve">
     <value>المزيد من {0}</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>التوصيل خلال 5 إلى 10 أيام عمل</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>بعد الشراء نرسل إليك طلبك بالبريد الإلكتروني ونتصل بك خلال يوم لترتيب التوصيل.</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>الحالة</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>جديدة</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>اللون الخارجي</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>أسود أوبسيديان</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>المقصورة</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>جلد أسود</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>ناقل الحركة</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>أوتوماتيكي</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>الضمان</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 سنوات</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>المساعدة على الطريق</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>على مدار الساعة لمدة 4 سنوات</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>توصيل مجاني إلى المنزل</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>إلى باب منزلك خلال 5 إلى 10 أيام عمل، مع شرح لكل ميزة.</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>إرجاع خلال 7 أيام</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>غيّرت رأيك؟ أعِدها خلال 7 أيام واسترد كامل المبلغ.</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>دفع آمن</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>ادفع بالبطاقة أو بالتحويل البنكي. أموالك محمية حتى التسليم.</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>سارة م.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>قبل أسبوعين</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>أفضل من تجربة القيادة</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>وصلت في موعدها تمامًا، وشرح لي المختص كل ميزة. هادئة وسلسة وممتعة في الرحلات الطويلة.</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>دانيال ك.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>قبل شهر</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>أسهل سيارة اشتريتها على الإطلاق</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>طلبتها يوم الاثنين وكانت أمام منزلي في الأسبوع التالي. أُنجزت كل الأوراق عبر الإنترنت.</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>بريا ر.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>قبل 3 أشهر</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>سيارة رائعة، والتوصيل تأخر قليلًا</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>كل ما تمنيته. استغرق التوصيل تسعة أيام بدلًا من سبعة، لكنهم أبقوني على اطلاع طوال الوقت.</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>وصل حديثًا</value>
   </data>
   <data name="StoreAllProducts" xml:space="preserve">
     <value>كل المنتجات</value>
@@ -331,7 +214,289 @@
   <data name="StoreClearSearch" xml:space="preserve">
     <value>مسح البحث</value>
   </data>
-  <data name="StoreShowMore" xml:space="preserve">
+  <data name="StoreProductsLoading" xml:space="preserve">
+    <value>جارٍ تحميل المنتجات…</value>
+  </data>
+  <data name="StoreProductsLoaded" xml:space="preserve">
+    <value>منتجات إضافية: {0}، والإجمالي حتى الآن: {1}.</value>
+  </data>
+  <data name="ProductPriceBefore" xml:space="preserve">
+    <value>السعر السابق: {0}</value>
+  </data>
+  <data name="ProductRatedBy" xml:space="preserve">
+    <value>التقييم {0} من 5 من {1} متسوقين</value>
+  </data>
+  <data name="ProductOutOfStock" xml:space="preserve">
+    <value>غير متوفر</value>
+  </data>
+  <data name="ProductNew" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="StoreFeaturedProducts" xml:space="preserve">
+    <value>منتجات مميزة</value>
+  </data>
+  <data name="StoreProductsOrder" xml:space="preserve">
+    <value>الترتيب</value>
+  </data>
+  <data name="StoreNewestFirst" xml:space="preserve">
+    <value>الأحدث أولاً</value>
+  </data>
+  <data name="StoreLowestPriceFirst" xml:space="preserve">
+    <value>الأقل سعرًا أولاً</value>
+  </data>
+  <data name="StoreHighestPriceFirst" xml:space="preserve">
+    <value>الأعلى سعرًا أولاً</value>
+  </data>
+  <data name="StoreBestRatedFirst" xml:space="preserve">
+    <value>الأعلى تقييمًا أولاً</value>
+  </data>
+  <data name="ProductPictures" xml:space="preserve">
+    <value>الصور</value>
+  </data>
+  <data name="ProductPictureNumber" xml:space="preserve">
+    <value>الصورة {0}</value>
+  </data>
+  <data name="ProductPictureSeeLarger" xml:space="preserve">
+    <value>عرضها بحجم أكبر: {0}</value>
+  </data>
+  <data name="ProductHighlights" xml:space="preserve">
+    <value>أبرز المزايا</value>
+  </data>
+  <data name="ProductAskAiQuestion" xml:space="preserve">
+    <value>أخبرني المزيد عن {0}.</value>
+  </data>
+  <data name="ProductOnlyOneLeft" xml:space="preserve">
+    <value>بقيت قطعة واحدة فقط</value>
+  </data>
+  <data name="ProductOnlyFewLeft" xml:space="preserve">
+    <value>بقي {0} فقط</value>
+  </data>
+  <data name="ProductDeliveredSameDay" xml:space="preserve">
+    <value>التوصيل في اليوم نفسه</value>
+  </data>
+  <data name="ProductDeliveredNextDay" xml:space="preserve">
+    <value>التوصيل في اليوم التالي</value>
+  </data>
+  <data name="ProductDeliveredInDays" xml:space="preserve">
+    <value>التوصيل خلال {0} أيام</value>
+  </data>
+  <data name="ProductReturnsWithinDays" xml:space="preserve">
+    <value>يمكنك إرجاعه خلال {0} يومًا</value>
+  </data>
+  <data name="ProductWarrantyYears" xml:space="preserve">
+    <value>ضمان {0} سنة</value>
+  </data>
+  <data name="ProductWarrantyMonths" xml:space="preserve">
+    <value>ضمان {0} شهرًا</value>
+  </data>
+  <data name="ProductOneRating" xml:space="preserve">
+    <value>تقييم واحد</value>
+  </data>
+  <data name="ProductRatingsCount" xml:space="preserve">
+    <value>{0} تقييمات</value>
+  </data>
+  <data name="ProductRateIt" xml:space="preserve">
+    <value>لديك هذا المنتج؟ قيّمه</value>
+  </data>
+  <data name="ProductThanksForRating" xml:space="preserve">
+    <value>شكرًا على تقييمك</value>
+  </data>
+  <data name="ProductReviewAwaitsApproval" xml:space="preserve">
+    <value>سيظهر رأيك هنا بعد أن يوافق عليه المتجر.</value>
+  </data>
+  <data name="ProductWriteReview" xml:space="preserve">
+    <value>اكتب رأيك</value>
+  </data>
+  <data name="ProductYourReview" xml:space="preserve">
+    <value>رأيك</value>
+  </data>
+  <data name="ProductYourRating" xml:space="preserve">
+    <value>تقييمك</value>
+  </data>
+  <data name="ProductChooseStars" xml:space="preserve">
+    <value>اختر عدد النجوم التي تمنحها له.</value>
+  </data>
+  <data name="ProductReviewQuestion" xml:space="preserve">
+    <value>ما رأيك فيه؟</value>
+  </data>
+  <data name="ProductReviewPlaceholder" xml:space="preserve">
+    <value>ما يعجبك، وما لا يعجبك، وكيف تستخدمه</value>
+  </data>
+  <data name="ProductNoReviewsYet" xml:space="preserve">
+    <value>لا توجد آراء بعد</value>
+  </data>
+  <data name="ProductBeFirstToReview" xml:space="preserve">
+    <value>كن أول من يبدي رأيه فيه.</value>
+  </data>
+  <data name="ProductShowMoreReviews" xml:space="preserve">
+    <value>عرض المزيد من الآراء</value>
+  </data>
+  <data name="ProductReviewShopper" xml:space="preserve">
+    <value>أحد المتسوقين</value>
+  </data>
+  <data name="ProductReview" xml:space="preserve">
+    <value>الرأي</value>
+  </data>
+  <data name="ProductReviewCouldNotBeFound" xml:space="preserve">
+    <value>لم يعد هذا الرأي موجودًا. ربما أرسل المتسوق رأيًا آخر.</value>
+  </data>
+  <data name="ProductOneReviewWaits" xml:space="preserve">
+    <value>هناك رأي بانتظار ردك.</value>
+  </data>
+  <data name="ProductReviewsWait" xml:space="preserve">
+    <value>هناك {0} آراء بانتظار ردك.</value>
+  </data>
+  <data name="ProductSeeWaitingReviews" xml:space="preserve">
+    <value>عرضها</value>
+  </data>
+  <data name="ProductBasics" xml:space="preserve">
+    <value>الأساسيات</value>
+  </data>
+  <data name="ProductSummary" xml:space="preserve">
+    <value>الملخص</value>
+  </data>
+  <data name="ProductSummaryHint" xml:space="preserve">
+    <value>المنتج في جملة واحدة، تظهر تحت اسمه</value>
+  </data>
+  <data name="ProductPriceAndStock" xml:space="preserve">
+    <value>السعر والمخزون</value>
+  </data>
+  <data name="ProductPreviousPrice" xml:space="preserve">
+    <value>السعر السابق</value>
+  </data>
+  <data name="ProductStockQuantity" xml:space="preserve">
+    <value>الكمية المتوفرة</value>
+  </data>
+  <data name="ProductOutOfStockHint" xml:space="preserve">
+    <value>يعرضه المتجر على أنه غير متوفر.</value>
+  </data>
+  <data name="ProductDeliveryHint" xml:space="preserve">
+    <value>لا يعرض المتجر ما تتركه فارغًا.</value>
+  </data>
+  <data name="ProductDaysUnit" xml:space="preserve">
+    <value>أيام</value>
+  </data>
+  <data name="ProductMonthsUnit" xml:space="preserve">
+    <value>أشهر</value>
+  </data>
+  <data name="ProductDeliveryDays" xml:space="preserve">
+    <value>مدة التوصيل</value>
+  </data>
+  <data name="ProductReturnDays" xml:space="preserve">
+    <value>مهلة الإرجاع</value>
+  </data>
+  <data name="ProductWarranty" xml:space="preserve">
+    <value>الضمان</value>
+  </data>
+  <data name="ProductInTheStore" xml:space="preserve">
+    <value>في المتجر</value>
+  </data>
+  <data name="ProductPublished" xml:space="preserve">
+    <value>عرضه في المتجر</value>
+  </data>
+  <data name="ProductPublishedHint" xml:space="preserve">
+    <value>أوقفه ما دمت تعمل عليه.</value>
+  </data>
+  <data name="ProductFeatured" xml:space="preserve">
+    <value>إبرازه في الصفحة الرئيسية</value>
+  </data>
+  <data name="ProductFeaturedHint" xml:space="preserve">
+    <value>تبدأ الصفحة الرئيسية للمتجر بالمنتجات المميزة.</value>
+  </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>إبطال ذاكرة التخزين المؤقت</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>يرى المتسوقون التغيير المحفوظ خلال 5 دقائق. هذا يُظهره الآن.</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>يعرض المتجر المنتج المحفوظ الآن.</value>
+  </data>
+  <data name="ProductDiscountHint" xml:space="preserve">
+    <value>يعرضه المتجر بخصم {0}%.</value>
+  </data>
+  <data name="ProductPreviousPriceHint" xml:space="preserve">
+    <value>لا يعرضه المتجر إلا إذا كان أعلى من السعر.</value>
+  </data>
+  <data name="ProductHighlightsHint" xml:space="preserve">
+    <value>ما يجعله يستحق الشراء، في كلمات قليلة لكل نقطة.</value>
+  </data>
+  <data name="ProductNoneYet" xml:space="preserve">
+    <value>لا شيء بعد.</value>
+  </data>
+  <data name="ProductHighlight" xml:space="preserve">
+    <value>ميزة</value>
+  </data>
+  <data name="ProductHighlightPlaceholder" xml:space="preserve">
+    <value>مثال: آمن في غسالة الأطباق</value>
+  </data>
+  <data name="ProductPicturesHint" xml:space="preserve">
+    <value>الأولى هي الصورة الرئيسية. اسحبها لتغيير ترتيبها.</value>
+  </data>
+  <data name="ProductAddPictures" xml:space="preserve">
+    <value>أضف صور المنتج</value>
+  </data>
+  <data name="ProductAddPicturesHint" xml:space="preserve">
+    <value>اسحبها إلى هنا، أو اختر واحدة أو أكثر.</value>
+  </data>
+  <data name="ProductMainPicture" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="ProductPictureUploading" xml:space="preserve">
+    <value>جارٍ الرفع</value>
+  </data>
+  <data name="ProductPictureAltText" xml:space="preserve">
+    <value>ما تُظهره الصورة، لمن لا يستطيع رؤيتها</value>
+  </data>
+  <data name="ProductMakeMainPicture" xml:space="preserve">
+    <value>اجعلها الصورة الرئيسية</value>
+  </data>
+  <data name="ProductReviewsHint" xml:space="preserve">
+    <value>يعرض المتجر الرأي بعد موافقتك عليه.</value>
+  </data>
+  <data name="ProductReviewWaiting" xml:space="preserve">
+    <value>بانتظار الموافقة</value>
+  </data>
+  <data name="ProductReviewApproved" xml:space="preserve">
+    <value>تمت الموافقة</value>
+  </data>
+  <data name="ProductReviewRejected" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="ProductApproveReview" xml:space="preserve">
+    <value>موافقة</value>
+  </data>
+  <data name="ProductShowMore" xml:space="preserve">
     <value>عرض المزيد</value>
+  </data>
+  <data name="ProductNoWaitingReviews" xml:space="preserve">
+    <value>لا توجد آراء بانتظارك.</value>
+  </data>
+  <data name="ProductNoApprovedReviews" xml:space="preserve">
+    <value>لا توجد آراء موافق عليها بعد.</value>
+  </data>
+  <data name="ProductNoRejectedReviews" xml:space="preserve">
+    <value>لم ترفض أي رأي.</value>
+  </data>
+  <data name="ProductReviewApprovedMessage" xml:space="preserve">
+    <value>تمت الموافقة. يعرضه المتجر الآن.</value>
+  </data>
+  <data name="ProductReviewRejectedMessage" xml:space="preserve">
+    <value>تم الرفض. لا يعرضه المتجر.</value>
+  </data>
+  <data name="ProductSpecificationsHint" xml:space="preserve">
+    <value>الحقائق، مثل المادة والمقاس والوزن.</value>
+  </data>
+  <data name="ProductSpecification" xml:space="preserve">
+    <value>المواصفة</value>
+  </data>
+  <data name="ProductSpecificationPlaceholder" xml:space="preserve">
+    <value>المادة</value>
+  </data>
+  <data name="ProductSpecificationValue" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
+    <value>خزف حجري</value>
   </data>
 </root>

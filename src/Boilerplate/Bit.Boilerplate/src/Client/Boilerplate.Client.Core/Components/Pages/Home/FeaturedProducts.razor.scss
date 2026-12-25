@@ -1,0 +1,157 @@
+@import '../../../Styles/abstracts/_media-queries.scss';
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.featured {
+    min-width: 0;
+}
+
+.tiles {
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    list-style: none;
+    aspect-ratio: 2;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    // Out to the screen's edges, where the tiles go on.
+    @include lt-sm {
+        overflow-x: auto;
+        aspect-ratio: auto;
+        scrollbar-width: none;
+        margin-inline: -1rem;
+        padding-inline: 1rem;
+        grid-auto-flow: column;
+        grid-auto-columns: 78%;
+        grid-template-rows: auto;
+        grid-template-columns: none;
+        scroll-padding-inline: 1rem;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+    }
+}
+
+.tile {
+    display: grid;
+    overflow: hidden;
+    position: relative;
+    border-radius: $bit-shape-radius-surface;
+    background-color: $bit-color-background-secondary;
+
+    @include gt-xs {
+        &:first-child {
+            grid-area: span 2 / span 2;
+        }
+    }
+
+    @include lt-sm {
+        aspect-ratio: 1;
+        scroll-snap-align: start;
+    }
+}
+
+// A store with few products still fills the frame.
+@include gt-xs {
+    .tiles-1 .tile:first-child {
+        grid-area: span 2 / span 4;
+    }
+
+    .tiles-2 .tile {
+        grid-area: span 2 / span 2;
+    }
+
+    .tiles-3 .tile:nth-child(n + 2),
+    .tiles-4 .tile:nth-child(2) {
+        grid-column: span 2;
+    }
+}
+
+::deep .tile-link {
+    display: block;
+    min-height: 0;
+    color: white;
+
+    &:focus-visible {
+        outline-offset: -4px;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        transition: transform $bit-motion-duration-long $bit-motion-easing;
+    }
+
+    &:hover img {
+        transform: scale(1.04);
+    }
+}
+
+// White on a dark end of the picture, in light and dark alike, as the picture is the same in both.
+.tile-text {
+    bottom: 0;
+    display: flex;
+    inset-inline: 0;
+    position: absolute;
+    align-items: flex-end;
+    gap: 0.125rem 0.75rem;
+    padding: 3rem 0.875rem 0.75rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent);
+}
+
+.tile-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: $bit-typography-fw-semibold;
+}
+
+.tile-price {
+    font-size: $bit-typography-body2-font-size;
+}
+
+@mixin large-text {
+    .tile-text {
+        padding: 5rem 1.25rem 1.125rem;
+    }
+
+    .tile-name {
+        font-size: $bit-typography-fs-xl;
+    }
+
+    .tile-price {
+        font-size: $bit-typography-fs-lg;
+    }
+}
+
+.tile:first-child {
+    @include large-text;
+}
+
+.tile {
+    @include lt-sm {
+        @include large-text;
+    }
+}
+
+.state {
+    gap: 1rem;
+    display: flex;
+    padding: 1rem;
+    aspect-ratio: 2;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-sizing: border-box;
+    border-radius: $bit-shape-radius-surface;
+    background-color: $bit-color-background-secondary;
+
+    @include lt-sm {
+        aspect-ratio: 4 / 3;
+    }
+}

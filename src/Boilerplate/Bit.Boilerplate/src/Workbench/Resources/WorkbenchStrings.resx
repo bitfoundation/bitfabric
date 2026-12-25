@@ -129,11 +129,11 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
-    <data name="DemoTenantStore" xml:space="preserve">
-        <value>Amsterdam store</value>
+    <data name="DemoTenantWillow" xml:space="preserve">
+        <value>Willow Home</value>
     </data>
-    <data name="DemoTenantHeadOffice" xml:space="preserve">
-        <value>Head office</value>
+    <data name="DemoTenantSummit" xml:space="preserve">
+        <value>Summit Outdoor</value>
     </data>
     <data name="Rotate" xml:space="preserve">
         <value>Rotate</value>
@@ -5681,7 +5681,7 @@
         <value>Every item</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>One product (Model 3)</value>
+        <value>One product (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>Row details</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>The app's own home page.</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>Store home</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>The Sales module's home page: featured products, categories and every product.</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>Categories</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>The app's own categories page, on the brands of the demo product catalog.</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>Add product</value>
+        <value>Product form</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>The app's own product form, as it opens for a new product.</value>
+        <value>The app's own product form, on a product with reviews waiting, or empty for a new one.</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>Edit a product</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>Add a product</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>Product</value>

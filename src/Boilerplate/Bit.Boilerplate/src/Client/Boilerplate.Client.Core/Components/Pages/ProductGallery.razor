@@ -1,0 +1,64 @@
+@inherits AppComponentBase
+
+<div class="gallery-place">
+    <div class="gallery">
+        <div class="media">
+            @if (Images.Count is 0)
+            {
+                <ProductImage Src="@ProductImage.PlaceholderSrc" Alt="" Width="100%" />
+            }
+            else
+            {
+                @* Swiped on a phone; the thumbnails under it lead on a wider screen. *@
+                <BitCarousel @bind-SelectedPage="selectedPage"
+                             HideDots HideNextPrev
+                             Class="slides"
+                             AriaLabel="@Localizer[nameof(AppStrings.ProductPictures)]"
+                             NoDrag="Images.Count is 1">
+                    @foreach (var image in Images)
+                    {
+                        <BitCarouselItem @key="image.Id">
+                            <button type="button" class="picture" aria-label="@Localizer[nameof(AppStrings.ProductPictureSeeLarger), NameOf(image)]" @onclick="() => isZoomed = true">
+                                <img src="@image.GetOriginalUrl(AbsoluteServerAddress)"
+                                     alt="@image.AltText"
+                                     draggable="false"
+                                     loading="@(image == Images[0] ? "eager" : "lazy")"
+                                     fetchpriority="@(image == Images[0] ? "high" : null)" />
+                            </button>
+                        </BitCarouselItem>
+                    }
+                </BitCarousel>
+
+                @if (Images.Count > 1)
+                {
+                    <span class="position" aria-hidden="true">@selectedPage.ToString("N0") / @Images.Count.ToString("N0")</span>
+                }
+            }
+        </div>
+
+        @if (Images.Count > 1)
+        {
+            <div class="thumbnails" role="group" aria-label="@Localizer[nameof(AppStrings.ProductPictures)]">
+                @for (var i = 0; i < Images.Count; i++)
+                {
+                    var page = i + 1;
+                    var image = Images[i];
+                    <button @key="image.Id"
+                            type="button"
+                            class="thumbnail"
+                            aria-label="@NameOf(image)"
+                            aria-pressed="@(page == selectedPage ? "true" : "false")"
+                            @onclick="() => selectedPage = page">
+                        <img src="@image.GetMediumUrl(AbsoluteServerAddress)" alt="" loading="lazy" />
+                    </button>
+                }
+            </div>
+        }
+    </div>
+
+    @* Outside the pictures, which stay in view as the page scrolls: they would hold a full screen viewer among them. *@
+    @if (Selected is { } selected)
+    {
+        <BitImageViewer FullScreenOnly @bind-FullScreen="isZoomed" Src="@selected.GetOriginalUrl(AbsoluteServerAddress)" Alt="@selected.AltText" />
+    }
+</div>

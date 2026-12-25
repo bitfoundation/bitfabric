@@ -39,7 +39,7 @@ internal static class AppAiChatTools
                 //#if (module == "Sales")
                 //#if (database == "PostgreSQL" || database == "SqlServer")
                 AiChatProtocol.Tools.GetProductRecommendations => BitIconName.Search,
-                AiChatProtocol.Tools.ShowProducts => BitIconName.Car,
+                AiChatProtocol.Tools.ShowProducts => BitIconName.Product,
                 //#endif
                 //#endif
                 _ => null

@@ -24,9 +24,9 @@ public class NotAuthorizedCasesTests
     {
         await using var page = await CasePage.Open(NotAuthorizedHost.NoTenantCase);
 
-        page.Shows(AppStrings.SelectATenant, AppStrings.PendingInvitations, "Leiden shop", WorkbenchStrings.DemoTenantStore);
+        page.Shows(AppStrings.SelectATenant, AppStrings.PendingInvitations, "Leiden shop", WorkbenchStrings.DemoTenantWillow);
 
-        await page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+        await page.Press(WorkbenchStrings.DemoTenantSummit);
 
         page.ShowsThePageItKeptBack();
     }
@@ -36,7 +36,7 @@ public class NotAuthorizedCasesTests
     {
         await using var page = await CasePage.Open(NotAuthorizedHost.InvitedCase);
 
-        page.Shows(AppStrings.NotAuthorizedInvitedTitle, WorkbenchStrings.DemoTenantHeadOffice);
+        page.Shows(AppStrings.NotAuthorizedInvitedTitle, WorkbenchStrings.DemoTenantSummit);
 
         await page.Press(AppStrings.AcceptInvitation);
 
@@ -82,10 +82,10 @@ public class NotAuthorizedCasesTests
     {
         await using var page = await CasePage.Open(NotAuthorizedHost.OtherTenantCase);
 
-        page.Shows(string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedOtherTenantTitle, WorkbenchStrings.DemoTenantStore));
+        page.Shows(string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedOtherTenantTitle, WorkbenchStrings.DemoTenantWillow));
         page.DoesNotShow(string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedStepsLeft, 2));
 
-        await page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+        await page.Press(WorkbenchStrings.DemoTenantSummit);
 
         page.ShowsThePageItKeptBack();
     }
@@ -162,7 +162,7 @@ public class NotAuthorizedCasesTests
         //#if (multitenant == true)
         page.Shows(AppStrings.SelectATenant, StepsLeft(3));
         page.DoesNotShow(AppStrings.NotAuthorizedDevicesTitle, AppStrings.ElevatedAccessTitle);
-        await page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+        await page.Press(WorkbenchStrings.DemoTenantSummit);
         //#endif
 
         page.Shows(AppStrings.NotAuthorizedDevicesTitle, StepsLeft(2));

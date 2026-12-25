@@ -157,12 +157,6 @@
   <data name="SimilarProducts" xml:space="preserve">
     <value>Ähnliche Produkte</value>
   </data>
-  <data name="Buy" xml:space="preserve">
-    <value>Kaufen</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>Kauf erfolgreich!</value>
-  </data>
   <data name="NoProductsToShow" xml:space="preserve">
     <value>Derzeit sind keine Produkte vorhanden.</value>
   </data>
@@ -171,9 +165,6 @@
   </data>
   <data name="AuditHistory" xml:space="preserve">
     <value>Verlauf</value>
-  </data>
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>Menge</value>
   </data>
   <data name="ProductInStock" xml:space="preserve">
     <value>Auf Lager</value>
@@ -190,125 +181,17 @@
   <data name="ProductRatingAndReviews" xml:space="preserve">
     <value>{0} ({1} Bewertungen)</value>
   </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>Aus {0} Bewertungen</value>
-  </data>
   <data name="ProductStarCount" xml:space="preserve">
     <value>{0}-Sterne-Bewertungen</value>
   </data>
   <data name="ProductRatingAriaLabel" xml:space="preserve">
     <value>Mit {0} von {1} bewertet</value>
   </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>Verifizierter Besitzer</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="ProductItemNumber" xml:space="preserve">
     <value>Artikelnummer</value>
   </data>
   <data name="MoreFromCategory" xml:space="preserve">
     <value>Mehr von {0}</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>Lieferung in 5 bis 10 Werktagen</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>Nach dem Kauf schicken wir dir deine Bestellung per E-Mail und rufen dich innerhalb eines Tages an, um die Lieferung abzustimmen.</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>Zustand</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>Neu</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>Außenfarbe</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>Obsidianschwarz</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>Innenausstattung</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>Leder Schwarz</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>Getriebe</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>Automatik</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>Garantie</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 Jahre</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>Pannenhilfe</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>Rund um die Uhr, 4 Jahre lang</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>Kostenlose Lieferung nach Hause</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>In 5 bis 10 Werktagen bis vor deine Tür, mit einer Einweisung in jede Funktion.</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>7 Tage Rückgaberecht</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>Doch nicht das Richtige? Gib es innerhalb von 7 Tagen zurück und erhalte den vollen Betrag.</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>Sichere Zahlung</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>Zahle per Karte oder Überweisung. Dein Geld ist bis zur Lieferung geschützt.</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>Sarah M.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>vor 2 Wochen</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>Besser als die Probefahrt</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>Pünktlich geliefert, und der Experte hat mir jede Funktion gezeigt. Leise, sanft und ein Genuss auf langen Fahrten.</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>Daniel K.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>vor 1 Monat</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>Der einfachste Autokauf meines Lebens</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>An einem Montag bestellt, in der Woche darauf stand es vor meiner Tür. Der ganze Papierkram lief online.</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>Priya R.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>vor 3 Monaten</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>Tolles Auto, Lieferung etwas verspätet</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>Alles, was ich mir erhofft hatte. Die Lieferung dauerte neun statt sieben Tage, aber ich war die ganze Zeit auf dem Laufenden.</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>Neuheiten</value>
   </data>
   <data name="StoreAllProducts" xml:space="preserve">
     <value>Alle Produkte</value>
@@ -331,7 +214,289 @@
   <data name="StoreClearSearch" xml:space="preserve">
     <value>Suche löschen</value>
   </data>
-  <data name="StoreShowMore" xml:space="preserve">
+  <data name="StoreProductsLoading" xml:space="preserve">
+    <value>Produkte werden geladen…</value>
+  </data>
+  <data name="StoreProductsLoaded" xml:space="preserve">
+    <value>{0} weitere Produkte, bisher {1}.</value>
+  </data>
+  <data name="ProductPriceBefore" xml:space="preserve">
+    <value>Preis vorher: {0}</value>
+  </data>
+  <data name="ProductRatedBy" xml:space="preserve">
+    <value>Mit {0} von 5 bewertet von {1}</value>
+  </data>
+  <data name="ProductOutOfStock" xml:space="preserve">
+    <value>Nicht auf Lager</value>
+  </data>
+  <data name="ProductNew" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="StoreFeaturedProducts" xml:space="preserve">
+    <value>Empfohlene Produkte</value>
+  </data>
+  <data name="StoreProductsOrder" xml:space="preserve">
+    <value>Sortierung</value>
+  </data>
+  <data name="StoreNewestFirst" xml:space="preserve">
+    <value>Neueste zuerst</value>
+  </data>
+  <data name="StoreLowestPriceFirst" xml:space="preserve">
+    <value>Niedrigster Preis zuerst</value>
+  </data>
+  <data name="StoreHighestPriceFirst" xml:space="preserve">
+    <value>Höchster Preis zuerst</value>
+  </data>
+  <data name="StoreBestRatedFirst" xml:space="preserve">
+    <value>Beste Bewertung zuerst</value>
+  </data>
+  <data name="ProductPictures" xml:space="preserve">
+    <value>Bilder</value>
+  </data>
+  <data name="ProductPictureNumber" xml:space="preserve">
+    <value>Bild {0}</value>
+  </data>
+  <data name="ProductPictureSeeLarger" xml:space="preserve">
+    <value>Größer ansehen: {0}</value>
+  </data>
+  <data name="ProductHighlights" xml:space="preserve">
+    <value>Highlights</value>
+  </data>
+  <data name="ProductAskAiQuestion" xml:space="preserve">
+    <value>Erzähl mir mehr über {0}.</value>
+  </data>
+  <data name="ProductOnlyOneLeft" xml:space="preserve">
+    <value>Nur noch eins da</value>
+  </data>
+  <data name="ProductOnlyFewLeft" xml:space="preserve">
+    <value>Nur noch {0} da</value>
+  </data>
+  <data name="ProductDeliveredSameDay" xml:space="preserve">
+    <value>Lieferung am selben Tag</value>
+  </data>
+  <data name="ProductDeliveredNextDay" xml:space="preserve">
+    <value>Lieferung am nächsten Tag</value>
+  </data>
+  <data name="ProductDeliveredInDays" xml:space="preserve">
+    <value>Lieferung in {0} Tagen</value>
+  </data>
+  <data name="ProductReturnsWithinDays" xml:space="preserve">
+    <value>Rückgabe innerhalb von {0} Tagen</value>
+  </data>
+  <data name="ProductWarrantyYears" xml:space="preserve">
+    <value>{0} Jahre Garantie</value>
+  </data>
+  <data name="ProductWarrantyMonths" xml:space="preserve">
+    <value>{0} Monate Garantie</value>
+  </data>
+  <data name="ProductOneRating" xml:space="preserve">
+    <value>1 Bewertung</value>
+  </data>
+  <data name="ProductRatingsCount" xml:space="preserve">
+    <value>{0} Bewertungen</value>
+  </data>
+  <data name="ProductRateIt" xml:space="preserve">
+    <value>Haben Sie es schon? Bewerten Sie es</value>
+  </data>
+  <data name="ProductThanksForRating" xml:space="preserve">
+    <value>Danke für Ihre Bewertung</value>
+  </data>
+  <data name="ProductReviewAwaitsApproval" xml:space="preserve">
+    <value>Ihre Bewertung erscheint hier, sobald der Shop sie freigibt.</value>
+  </data>
+  <data name="ProductWriteReview" xml:space="preserve">
+    <value>Bewertung schreiben</value>
+  </data>
+  <data name="ProductYourReview" xml:space="preserve">
+    <value>Ihre Bewertung</value>
+  </data>
+  <data name="ProductYourRating" xml:space="preserve">
+    <value>Ihre Sterne</value>
+  </data>
+  <data name="ProductChooseStars" xml:space="preserve">
+    <value>Wählen Sie, wie viele Sterne Sie vergeben.</value>
+  </data>
+  <data name="ProductReviewQuestion" xml:space="preserve">
+    <value>Wie finden Sie es?</value>
+  </data>
+  <data name="ProductReviewPlaceholder" xml:space="preserve">
+    <value>Was Ihnen gefällt, was nicht und wie Sie es nutzen</value>
+  </data>
+  <data name="ProductNoReviewsYet" xml:space="preserve">
+    <value>Noch keine Bewertungen</value>
+  </data>
+  <data name="ProductBeFirstToReview" xml:space="preserve">
+    <value>Sagen Sie als Erste oder Erster, wie Sie es finden.</value>
+  </data>
+  <data name="ProductShowMoreReviews" xml:space="preserve">
+    <value>Weitere Bewertungen anzeigen</value>
+  </data>
+  <data name="ProductReviewShopper" xml:space="preserve">
+    <value>Kundschaft</value>
+  </data>
+  <data name="ProductReview" xml:space="preserve">
+    <value>Bewertung</value>
+  </data>
+  <data name="ProductReviewCouldNotBeFound" xml:space="preserve">
+    <value>Diese Bewertung gibt es nicht mehr. Vielleicht wurde inzwischen eine neue gesendet.</value>
+  </data>
+  <data name="ProductOneReviewWaits" xml:space="preserve">
+    <value>Eine Bewertung wartet auf Ihre Antwort.</value>
+  </data>
+  <data name="ProductReviewsWait" xml:space="preserve">
+    <value>{0} Bewertungen warten auf Ihre Antwort.</value>
+  </data>
+  <data name="ProductSeeWaitingReviews" xml:space="preserve">
+    <value>Ansehen</value>
+  </data>
+  <data name="ProductBasics" xml:space="preserve">
+    <value>Grunddaten</value>
+  </data>
+  <data name="ProductSummary" xml:space="preserve">
+    <value>Kurzbeschreibung</value>
+  </data>
+  <data name="ProductSummaryHint" xml:space="preserve">
+    <value>Das Produkt in einem Satz, unter dem Namen angezeigt</value>
+  </data>
+  <data name="ProductPriceAndStock" xml:space="preserve">
+    <value>Preis und Bestand</value>
+  </data>
+  <data name="ProductPreviousPrice" xml:space="preserve">
+    <value>Preis vorher</value>
+  </data>
+  <data name="ProductStockQuantity" xml:space="preserve">
+    <value>Bestand</value>
+  </data>
+  <data name="ProductOutOfStockHint" xml:space="preserve">
+    <value>Der Shop zeigt es als nicht auf Lager.</value>
+  </data>
+  <data name="ProductDeliveryHint" xml:space="preserve">
+    <value>Was Sie leer lassen, lässt der Shop weg.</value>
+  </data>
+  <data name="ProductDaysUnit" xml:space="preserve">
+    <value>Tage</value>
+  </data>
+  <data name="ProductMonthsUnit" xml:space="preserve">
+    <value>Monate</value>
+  </data>
+  <data name="ProductDeliveryDays" xml:space="preserve">
+    <value>Lieferung in</value>
+  </data>
+  <data name="ProductReturnDays" xml:space="preserve">
+    <value>Rückgabe innerhalb von</value>
+  </data>
+  <data name="ProductWarranty" xml:space="preserve">
+    <value>Garantie</value>
+  </data>
+  <data name="ProductInTheStore" xml:space="preserve">
+    <value>Im Shop</value>
+  </data>
+  <data name="ProductPublished" xml:space="preserve">
+    <value>Im Shop anzeigen</value>
+  </data>
+  <data name="ProductPublishedHint" xml:space="preserve">
+    <value>Schalten Sie es aus, solange Sie noch daran arbeiten.</value>
+  </data>
+  <data name="ProductFeatured" xml:space="preserve">
+    <value>Auf der Startseite hervorheben</value>
+  </data>
+  <data name="ProductFeaturedHint" xml:space="preserve">
+    <value>Die Startseite des Shops beginnt mit den empfohlenen Produkten.</value>
+  </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>Cache leeren</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>Kunden sehen eine gespeicherte Änderung innerhalb von 5 Minuten. Hiermit wird sie sofort angezeigt.</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>Der Shop zeigt jetzt das gespeicherte Produkt.</value>
+  </data>
+  <data name="ProductDiscountHint" xml:space="preserve">
+    <value>Der Shop zeigt es mit {0} % Rabatt.</value>
+  </data>
+  <data name="ProductPreviousPriceHint" xml:space="preserve">
+    <value>Der Shop zeigt ihn nur, wenn er höher als der Preis ist.</value>
+  </data>
+  <data name="ProductHighlightsHint" xml:space="preserve">
+    <value>Was es kaufenswert macht, jeweils in wenigen Worten.</value>
+  </data>
+  <data name="ProductNoneYet" xml:space="preserve">
+    <value>Noch keine.</value>
+  </data>
+  <data name="ProductHighlight" xml:space="preserve">
+    <value>Highlight</value>
+  </data>
+  <data name="ProductHighlightPlaceholder" xml:space="preserve">
+    <value>Zum Beispiel: Spülmaschinenfest</value>
+  </data>
+  <data name="ProductPicturesHint" xml:space="preserve">
+    <value>Das erste ist das Hauptbild. Ziehen Sie sie, um die Reihenfolge zu ändern.</value>
+  </data>
+  <data name="ProductAddPictures" xml:space="preserve">
+    <value>Bilder des Produkts hinzufügen</value>
+  </data>
+  <data name="ProductAddPicturesHint" xml:space="preserve">
+    <value>Hierher ziehen oder eines oder mehrere auswählen.</value>
+  </data>
+  <data name="ProductMainPicture" xml:space="preserve">
+    <value>Hauptbild</value>
+  </data>
+  <data name="ProductPictureUploading" xml:space="preserve">
+    <value>Wird hochgeladen</value>
+  </data>
+  <data name="ProductPictureAltText" xml:space="preserve">
+    <value>Was das Bild zeigt, für alle, die es nicht sehen können</value>
+  </data>
+  <data name="ProductMakeMainPicture" xml:space="preserve">
+    <value>Als Hauptbild festlegen</value>
+  </data>
+  <data name="ProductReviewsHint" xml:space="preserve">
+    <value>Der Shop zeigt eine Bewertung, sobald Sie sie freigeben.</value>
+  </data>
+  <data name="ProductReviewWaiting" xml:space="preserve">
+    <value>Wartend</value>
+  </data>
+  <data name="ProductReviewApproved" xml:space="preserve">
+    <value>Freigegeben</value>
+  </data>
+  <data name="ProductReviewRejected" xml:space="preserve">
+    <value>Abgelehnt</value>
+  </data>
+  <data name="ProductApproveReview" xml:space="preserve">
+    <value>Freigeben</value>
+  </data>
+  <data name="ProductShowMore" xml:space="preserve">
     <value>Mehr anzeigen</value>
+  </data>
+  <data name="ProductNoWaitingReviews" xml:space="preserve">
+    <value>Keine Bewertung wartet auf Sie.</value>
+  </data>
+  <data name="ProductNoApprovedReviews" xml:space="preserve">
+    <value>Noch keine freigegebenen Bewertungen.</value>
+  </data>
+  <data name="ProductNoRejectedReviews" xml:space="preserve">
+    <value>Sie haben keine abgelehnt.</value>
+  </data>
+  <data name="ProductReviewApprovedMessage" xml:space="preserve">
+    <value>Freigegeben. Der Shop zeigt sie jetzt.</value>
+  </data>
+  <data name="ProductReviewRejectedMessage" xml:space="preserve">
+    <value>Abgelehnt. Der Shop zeigt sie nicht.</value>
+  </data>
+  <data name="ProductSpecificationsHint" xml:space="preserve">
+    <value>Die Fakten, etwa Material, Größe und Gewicht.</value>
+  </data>
+  <data name="ProductSpecification" xml:space="preserve">
+    <value>Merkmal</value>
+  </data>
+  <data name="ProductSpecificationPlaceholder" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="ProductSpecificationValue" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
+    <value>Steinzeug</value>
   </data>
 </root>

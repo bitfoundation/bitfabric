@@ -96,6 +96,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IChatbotController, WorkbenchChatbotController>();
             //#endif
             //#if (multitenant == true)
+            services.AddScoped<WorkbenchTenants>();
             services.AddScoped<ITenantController, WorkbenchTenantController>();
             services.AddScoped<ITenantManagementController, WorkbenchTenantManagementController>();
             //#endif

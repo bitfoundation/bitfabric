@@ -1,0 +1,144 @@
+@inherits AppComponentBase
+
+<section id="@ElementId" class="reviews-section" aria-labelledby="reviews-title">
+    <BitText Typography="BitTypography.H5" Element="h2" Id="reviews-title">@Localizer[nameof(AppStrings.ProductReviews)]</BitText>
+
+    <div class="reviews">
+        <div class="summary">
+            @if (Product.AverageRating is { } rating)
+            {
+                <div class="average">
+                    <BitText Typography="BitTypography.H2" Element="p">@FormatRating(rating)</BitText>
+                    <div class="average-stars">
+                        <BitRating ReadOnly Value="rating" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
+                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
+                            @(Product.RatingsCount is 1 ? Localizer[nameof(AppStrings.ProductOneRating)] : Localizer[nameof(AppStrings.ProductRatingsCount), Product.RatingsCount.ToString("N0")])
+                        </BitText>
+                    </div>
+                </div>
+
+                @if (Product.RatingCounts.Count > 0)
+                {
+                    <ul class="shares">
+                        @for (var i = Product.RatingCounts.Count; i > 0; i--)
+                        {
+                            var stars = i;
+                            var share = (int)Math.Round(Product.RatingCounts[stars - 1] * 100d / Math.Max(1, Product.RatingsCount));
+                            <li class="share">
+                                <BitText Typography="BitTypography.Body2" Element="span">@stars.ToString("N0")</BitText>
+                                <BitIcon IconName="@BitIconName.FavoriteStarFill" Size="BitSize.Small" Color="BitColor.Warning" />
+                                <BitProgress Meter Percent="share" Color="BitColor.Warning" AriaLabel="@Localizer[nameof(AppStrings.ProductStarCount), stars]" Class="share-bar" />
+                                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span" Class="share-percent">@share%</BitText>
+                            </li>
+                        }
+                    </ul>
+                }
+            }
+
+            @if (isWriting is false)
+            {
+                <BitCard FullWidth Class="rate">
+                    <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="rate-title">
+                        @(givenRating is 0 ? Localizer[nameof(AppStrings.ProductRateIt)] : Localizer[nameof(AppStrings.ProductThanksForRating)])
+                    </BitText>
+                    <BitRating Value="givenRating"
+                               AllowZeroStars
+                               ReadOnly="givenRating > 0"
+                               Size="BitSize.Large"
+                               Color="BitColor.Warning"
+                               AriaLabelledBy="rate-title"
+                               GetAriaLabel="GetRatingAriaLabel"
+                               ValueChanged="WrapHandled((double stars) => Rate((int)stars))"
+                               Class="rate-stars" />
+                    @if (reviewSent)
+                    {
+                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" role="status">@Localizer[nameof(AppStrings.ProductReviewAwaitsApproval)]</BitText>
+                    }
+                    else
+                    {
+                        <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Edit" OnClick="WrapHandled(Write)">@Localizer[nameof(AppStrings.ProductWriteReview)]</BitButton>
+                    }
+                </BitCard>
+            }
+        </div>
+
+        <div class="reviews-main">
+            @if (isWriting)
+            {
+                <BitCard FullWidth HeadingLevel="3" Title="@Localizer[nameof(AppStrings.ProductYourReview)]">
+                    <EditForm Model="newReview" OnValidSubmit="WrapHandled(Send)" Context="reviewContext" novalidate>
+                        <AppDataAnnotationsValidator @ref="validatorRef" />
+                        <BitStack FillContent Class="app-fields">
+                            <div>
+                                <BitRating Value="newReview.Rating"
+                                           ValueChanged="(double stars) => { newReview.Rating = (int)stars; reviewContext.NotifyFieldChanged(reviewContext.Field(nameof(newReview.Rating))); }"
+                                           AllowZeroStars
+                                           Size="BitSize.Large"
+                                           Color="BitColor.Warning"
+                                           Label="@Localizer[nameof(AppStrings.ProductYourRating)]"
+                                           GetAriaLabel="GetRatingAriaLabel"
+                                           Class="rate-stars"
+                                           Styles="@(new() { Label = "margin-inline-start:0.375rem" })" />
+                                @if (reviewContext.GetValidationMessages(() => newReview.Rating).Any())
+                                {
+                                    <div class="validation-message">@Localizer[nameof(AppStrings.ProductChooseStars)]</div>
+                                }
+                            </div>
+                            <BitTextField @bind-Value="newReview.Text"
+                                          Multiline AutoHeight ShowCount AutoFocus
+                                          Rows="4"
+                                          MaxLength="1000"
+                                          Label="@Localizer[nameof(AppStrings.ProductReviewQuestion)]"
+                                          Placeholder="@Localizer[nameof(AppStrings.ProductReviewPlaceholder)]" />
+                            <ValidationMessage For="() => newReview.Text" />
+                            <BitStack Horizontal FitHeight HorizontalAlign="BitAlignment.End" Gap="0.5rem">
+                                <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Outline" OnClick="() => isWriting = false">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
+                                <BitButton ButtonType="BitButtonType.Submit" Loading="isSending">@Localizer[nameof(AppStrings.Send)]</BitButton>
+                            </BitStack>
+                        </BitStack>
+                    </EditForm>
+                </BitCard>
+            }
+
+            @if (loadFailed)
+            {
+                <LoadFailedMessage OnRetry="Load" />
+            }
+            else if (reviews is null)
+            {
+                @foreach (var _ in Enumerable.Range(0, 3))
+                {
+                    <BitShimmer Height="8rem" Background="BitColor.PrimaryBackground" />
+                }
+            }
+            else if (reviews.Count is 0)
+            {
+                <div class="no-reviews">
+                    <BitIcon IconName="@BitIconName.Comment" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
+                    <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.ProductNoReviewsYet)]</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.ProductBeFirstToReview)]</BitText>
+                </div>
+            }
+            else
+            {
+                <ul class="reviews-list">
+                    @foreach (var review in reviews)
+                    {
+                        <li @key="review.Id" class="review">
+                            <div class="review-header">
+                                <BitPersona PrimaryText="@(review.AuthorName ?? Localizer[nameof(AppStrings.ProductReviewShopper)])" SecondaryText="@review.CreatedOn.ToLocalTime().ToString("Y", CultureInfo.CurrentCulture)" Size="BitPersonaSize.Size40" />
+                                <BitRating ReadOnly Value="review.Rating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
+                            </div>
+                            <BitText Typography="BitTypography.Body1" Dir="BitDir.Auto" Class="review-text">@review.Text</BitText>
+                        </li>
+                    }
+                </ul>
+
+                @if (reviews.Count < totalCount)
+                {
+                    <BitButton AutoLoading Variant="BitVariant.Outline" Class="more" OnClick="WrapHandled(LoadMore)">@Localizer[nameof(AppStrings.ProductShowMoreReviews)]</BitButton>
+                }
+            }
+        </div>
+    </div>
+</section>

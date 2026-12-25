@@ -15,12 +15,16 @@ Technical settings, such as connection strings, keys and the email and SMS servi
   - Acceptance: a value outside a setting's range is refused with the range's message, and a key no class marks editable, such as `WebAppRender:BlazorMode`, never changes the app, whoever saves it.
 - **The page** (`/app-settings`, the `AppSettings_Manage` feature, elevated access, `sessions.md`) lists the settings by group, each with its name, its description, its value and the value it goes back to when reset. A duration is a number with its unit, a switch a toggle, a choice a dropdown, and a number where `-1` means no limit has a "No limit" box. Each setting is saved or reset on its own, and a value someone else saved since the page loaded is refused.
   - At its top it says that a user group or a user can get limits of its own on its Quota tab (`users-and-groups.md`), and links to the User groups and Users pages.
+<!--#if (multitenant == true)-->
+  - It starts on the current tenant's brand, name and domain (`tenants.md`), for whoever has `Tenant_Manage`, which opens the page too. `?view=tenant` opens it on the tenant rather than on the whole app, for a global admin.
+<!--#endif-->
   - At its bottom it says that technical settings are changed in the GitHub repository's secrets and variables, by an AI agent or a developer, with a deployment without downtime.
   - Acceptance: an admin sets the minimum password length to 12, and the next password of 11 characters is refused; after a reset, `appsettings.json`'s value is back.
 <!--#if (multitenant == true)-->
 - **A tenant has values of its own** for the settings marked `Scope = AppSettingScope.Tenant`; every other setting is the whole app's (`Global`, the default). The `AppSettings` table's `TenantId` is null on the whole app's rows and a foreign key to its tenant on the others, unique indexes keep one row of a key for the whole app and one for each tenant, and a tenant's row overrides the whole app's for that tenant's members and for the anonymous visitors of its domain. Today's tenant settings:
   - How many of a user's devices have admin access at once (`Identity:MaxPrivilegedSessionsCount`). It is the value of the tenant a session signs into, whatever domain the sign-in comes from.
 <!--#if (signalR == true)-->
+  - The assistant's name (`AssistantName`), part of the tenant's brand.
   - How long a voice call with the AI lasts (`AI:OpenAI:RealtimeMaxCallDuration`).
   - The AI chat's and the voice calls' switches, which a tenant only narrows (Feature switches, below).
 <!--#endif-->

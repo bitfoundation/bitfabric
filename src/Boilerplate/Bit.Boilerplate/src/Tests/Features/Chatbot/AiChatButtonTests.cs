@@ -20,7 +20,9 @@ public class AiChatButtonTests
 
         await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { });
 
-        var button = ctx.Render<AppAiChatButton>(parameters => parameters.Add(b => b.Status, new AppAiChatStatus(VoiceCallTime: new(0, 12, 5))));
+        var button = ctx.Render<AppAiChatButton>(parameters => parameters
+            .Add(b => b.AssistantName, "Ava")
+            .Add(b => b.Status, new AppAiChatStatus(VoiceCallTime: new(0, 12, 5))));
 
         Assert.AreEqual("""
             .#..###...###.###
