@@ -202,22 +202,22 @@ public abstract class AppTestBase : AppPageTest
     protected static bool IsHybrid(IPage page) => new Uri(page.Url).Host.StartsWith("0.0.0.", StringComparison.Ordinal);
 
     /// <summary>
-    /// Signs <see cref="StoreAdmin"/> in to AdminPanel through the app's own form. The deployment has two factor
+    /// Signs <see cref="WillowAdmin"/> in to AdminPanel through the app's own form. The deployment has two factor
     /// authentication on for it, so the code comes the "another way" TfaPanel offers - by mail - read off the mail job.
     /// </summary>
-    protected async Task SignInStoreAdmin(IPage page)
+    protected async Task SignInWillowAdmin(IPage page)
     {
         await page.GotoAsync(DeployedApps.AdminPanel);
         await WaitUntilInteractive(page);
 
-        await SignInStoreAdminInOpenApp(page);
+        await SignInWillowAdminInOpenApp(page);
     }
 
     /// <summary>
-    /// <see cref="SignInStoreAdmin"/> in whichever admin panel <paramref name="page"/> already shows: either web
+    /// <see cref="SignInWillowAdmin"/> in whichever admin panel <paramref name="page"/> already shows: either web
     /// deployment, or a hybrid app.
     /// </summary>
-    protected async Task SignInStoreAdminInOpenApp(IPage page)
+    protected async Task SignInWillowAdminInOpenApp(IPage page)
     {
         var mcp = (await DeployedApiClientProvider.GetGlobalApiClient(TestContext.CancellationToken)).McpClient!;
 
@@ -226,15 +226,15 @@ public abstract class AppTestBase : AppPageTest
 
         await GoToWhenInteractive(page, PageUrls.SignIn);
 
-        await SubmitCredentials(page, StoreAdmin.Email, StoreAdmin.Password);
+        await SubmitCredentials(page, WillowAdmin.Email, WillowAdmin.Password);
 
         var getCode = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaPanelAnotherWayGetCode });
         await Expect(getCode).ToBeVisibleAsync();
 
-        var mailedBefore = await mcp.HangfireJobIds(StoreAdmin.Email, TestContext.CancellationToken);
+        var mailedBefore = await mcp.HangfireJobIds(WillowAdmin.Email, TestContext.CancellationToken);
         await getCode.ClickAsync();
 
-        var job = await mcp.WaitForHangfireJob(StoreAdmin.Email, mailedBefore, TestContext.CancellationToken);
+        var job = await mcp.WaitForHangfireJob(WillowAdmin.Email, mailedBefore, TestContext.CancellationToken);
         var code = job.SixDigitInArguments();
         Assert.IsFalse(string.IsNullOrWhiteSpace(code), $"The two factor mail carried no 6-digit code. Arguments: '{job.DecodedArguments()}'.");
 
@@ -247,7 +247,7 @@ public abstract class AppTestBase : AppPageTest
         {
             // Its token is out of reach (See SignIn), so the session is found by when it started. Not a web one: the
             // web tests signing the store admin in are those sessions' owners.
-            RegisterForCleanup(() => DeleteNonWebSessions(StoreAdmin.Email, startedOn));
+            RegisterForCleanup(() => DeleteNonWebSessions(WillowAdmin.Email, startedOn));
         }
         else
         {

@@ -18,7 +18,7 @@ public class DashboardUITests : AppViewPageTest
 
     private ILocator ProductsChart => Widgets.Filter(new() { HasText = AppStrings.DashboardProductsPerCategory });
 
-    private ILocator TopModels => Widgets.Filter(new() { HasText = AppStrings.DashboardTopModels });
+    private ILocator TopProducts => Widgets.Filter(new() { HasText = AppStrings.DashboardTopProducts });
 
     private ILocator RecentOrders => Widgets.Filter(new() { HasText = AppStrings.DashboardRecentOrders });
 
@@ -42,14 +42,14 @@ public class DashboardUITests : AppViewPageTest
 
         await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppDashboardTitle);
 
-        foreach (var label in new[] { AppStrings.DashboardRevenue, AppStrings.DashboardCarsSold, AppStrings.DashboardTestDrives, AppStrings.DashboardTestDriveToSale })
+        foreach (var label in new[] { AppStrings.DashboardRevenue, AppStrings.DashboardOrders, AppStrings.DashboardVisits, AppStrings.DashboardVisitToOrder })
         {
             await Expect(Figure(label)).ToHaveTextAsync(new Regex(@"\d"));
         }
 
         await Expect(RevenueChart.GetByRole(AriaRole.Application, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true })).ToBeVisibleAsync();
         await Expect(ProductsChart.GetByRole(AriaRole.Application, new() { Name = AppStrings.DashboardProductsPerCategory, Exact = true })).ToBeVisibleAsync();
-        await Expect(TopModels.GetByRole(AriaRole.Listitem).First).ToBeVisibleAsync();
+        await Expect(TopProducts.GetByRole(AriaRole.Listitem).First).ToBeVisibleAsync();
         await Expect(RecentOrders.GetByRole(AriaRole.Listitem).First).ToBeVisibleAsync();
 
         foreach (var user in new[] { 1, 2 })

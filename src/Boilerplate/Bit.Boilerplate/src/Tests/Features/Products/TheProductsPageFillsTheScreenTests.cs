@@ -14,7 +14,7 @@ public class TheProductsPageFillsTheScreenTests : AppPageTest
         await using var server = new AppTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await new TestUser(Guid.Empty, "store-admin@bitfabric.co", "12345678").SignIn(Page, server);
+        await new TestUser(Guid.Empty, "willow-admin@bitfabric.co", "12345678").SignIn(Page, server);
 
         await Page.GoToInApp(PageUrls.About);
         var environment = Page.Locator(".app-info-card").GetByText(AppEnvironment.Current, new() { Exact = true });

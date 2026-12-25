@@ -68,8 +68,8 @@ public class ProductFormReportsWhyItCannotSaveTests
     {
         string email = TestData.DefaultTestEmail, password = TestData.DefaultTestPassword;
         //#if (multitenant == true)
-        // The seeded store admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.
-        (email, password) = ("store-admin@bitfabric.co", "12345678");
+        // The seeded admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.
+        (email, password) = ("willow-admin@bitfabric.co", "12345678");
         //#endif
 
         var requiresTwoFactor = await ctx.Services.GetRequiredService<AuthManager>().SignIn(new() { Email = email, Password = password }, TestContext.CancellationToken);

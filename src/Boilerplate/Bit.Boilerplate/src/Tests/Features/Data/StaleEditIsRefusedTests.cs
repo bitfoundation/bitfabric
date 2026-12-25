@@ -65,8 +65,8 @@ public class StaleEditIsRefusedTests
         //#if (module == "Admin")
 
         // Two admins in the product editor, through the app's own clients.
-        await using var firstAdmin = await SignInStoreAdmin(server);
-        await using var secondAdmin = await SignInStoreAdmin(server);
+        await using var firstAdmin = await SignInWillowAdmin(server);
+        await using var secondAdmin = await SignInWillowAdmin(server);
 
         var firstProducts = firstAdmin.GetController<IProductController>();
         var secondProducts = secondAdmin.GetController<IProductController>();
@@ -105,12 +105,12 @@ public class StaleEditIsRefusedTests
     }
     //#if (module == "Admin")
 
-    /// <summary>The seeded store admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.</summary>
-    private async Task<AppClient> SignInStoreAdmin(AppTestServer server)
+    /// <summary>The seeded admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.</summary>
+    private async Task<AppClient> SignInWillowAdmin(AppTestServer server)
     {
         var client = server.CreateAppClient();
 
-        Assert.IsFalse(await client.AuthManager.SignIn(new() { Email = "store-admin@bitfabric.co", Password = "12345678" }, TestContext.CancellationToken), "The store admin is asked for a second factor.");
+        Assert.IsFalse(await client.AuthManager.SignIn(new() { Email = "willow-admin@bitfabric.co", Password = "12345678" }, TestContext.CancellationToken), "The store admin is asked for a second factor.");
 
         return client;
     }

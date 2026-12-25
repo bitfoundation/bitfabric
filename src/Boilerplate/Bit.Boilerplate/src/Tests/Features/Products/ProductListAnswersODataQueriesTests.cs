@@ -46,6 +46,7 @@ public class ProductListAnswersODataQueriesTests
             ($"$filter=Price ge {low} and Price le {high}&$orderby=Price,ShortId", q => q.Where(p => p.Price >= low && p.Price <= high).OrderBy(p => p.Price).ThenBy(p => p.ShortId)),
             ("$orderby=Name,ShortId&$skip=1&$top=2", q => q.OrderBy(p => p.Name).ThenBy(p => p.ShortId).Skip(1).Take(2)),
             ($"$filter=Price ge {low}&$orderby=Price desc,ShortId&$skip=1&$top=2", q => q.Where(p => p.Price >= low).OrderByDescending(p => p.Price).ThenBy(p => p.ShortId).Skip(1).Take(2)),
+            ("$orderby=RatingsCount gt 0 desc,AverageRating desc,ShortId", q => q.OrderByDescending(p => p.Ratings.Any()).ThenByDescending(p => p.Ratings.Average(r => (double?)r.Stars)).ThenBy(p => p.ShortId)),
         })
         {
             var answered = (await Query(server, odata)).Select(item => ValueOf(item, "shortId")!.GetValue<int>()).ToArray();

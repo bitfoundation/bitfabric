@@ -9,9 +9,11 @@ using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Server.Api.Features.PushNotification;
 using Boilerplate.Shared.Features.PushNotification;
 //#endif
+//#if (signalR == true || module == "Admin" || module == "Sales")
+using Boilerplate.Server.Api.Features.Attachments;
+//#endif
 //#if (signalR == true)
 using FluentStorage.Storage;
-using Boilerplate.Server.Api.Features.Attachments;
 using Boilerplate.Shared.Features.Attachments;
 //#endif
 //#if (offlineDb == true)
@@ -53,8 +55,8 @@ public class RetentionJobsTests
             //#if (notification == true)
             PushSubscriptionsRetentionJobRunner.RecurringJobId,
             //#endif
-            //#if (signalR == true)
-            AiChatImagesRetentionJobRunner.RecurringJobId,
+            //#if (signalR == true || module == "Admin" || module == "Sales")
+            AttachmentsRetentionJobRunner.RecurringJobId,
             //#endif
             //#if (offlineDb == true)
             OfflineSyncRetentionJobRunner.RecurringJobId,

@@ -840,7 +840,6 @@
                     "condition": "(module != Admin)",
                     "exclude": [
                         "src/Tests/Features/Products/ProductFormReportsWhyItCannotSaveTests.cs",
-                        "src/Tests/Features/Products/TheProductsPageFillsTheScreenTests.cs",
                         "src/Shared/Features/Dashboard/**",
                         "src/Server/Boilerplate.Server.Api/Features/Dashboard/**",
                         "src/Server/Boilerplate.Server.Api/Features/Categories/CategoryController.cs",
@@ -1037,7 +1036,8 @@
                     // Signs in as store-admin@bitfabric.co, which UserConfiguration only seeds under `multitenant`.
                     "condition": "(module != Admin || multitenant != true)",
                     "exclude": [
-                        "src/Tests/Features/Categories/**"
+                        "src/Tests/Features/Categories/**",
+                        "src/Tests/Features/Products/TheProductsPageFillsTheScreenTests.cs"
                     ]
                 },
                 {

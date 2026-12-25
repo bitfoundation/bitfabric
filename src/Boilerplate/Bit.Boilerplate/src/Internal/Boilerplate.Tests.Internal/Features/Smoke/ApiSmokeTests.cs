@@ -9,10 +9,6 @@ namespace Boilerplate.Tests.Internal.Features.Smoke;
 [TestClass, TestCategory(TestCategories.Api), Retry(2)]
 public partial class ApiSmokeTests
 {
-    /// <summary>The seeded non-admin member of the default store tenant; see UserConfiguration.</summary>
-    private const string storeUserEmail = "store-user@bitfabric.co";
-    private const string storeUserPassword = "12345678";
-
     public TestContext TestContext { get; set; } = default!;
 
     /// <summary>
@@ -37,11 +33,11 @@ public partial class ApiSmokeTests
 
         var signInResponse = await identityController.SignIn(new()
         {
-            Email = storeUserEmail,
-            Password = storeUserPassword
+            Email = WillowUser.Email,
+            Password = WillowUser.Password
         }, TestContext.CancellationToken);
 
-        Assert.IsFalse(signInResponse.RequiresTwoFactor, $"'{storeUserEmail}' is not expected to have two factor authentication enabled.");
+        Assert.IsFalse(signInResponse.RequiresTwoFactor, $"'{WillowUser.Email}' is not expected to have two factor authentication enabled.");
         Assert.IsNotNull(signInResponse.AccessToken, "A completed sign in answers with an access token.");
 
         // The session the server just created is named by the access token it minted for it.
@@ -54,7 +50,7 @@ public partial class ApiSmokeTests
                 .SingleOrDefaultAsync(userSession => userSession.Id == sessionId, TestContext.CancellationToken);
 
             Assert.IsNotNull(session, $"Session {sessionId} was created by {api} but is not in the database this host is connected to.");
-            Assert.AreEqual(storeUserEmail, session.User!.Email, "The session belongs to whoever signed in.");
+            Assert.AreEqual(WillowUser.Email, session.User!.Email, "The session belongs to whoever signed in.");
         }
         finally
         {

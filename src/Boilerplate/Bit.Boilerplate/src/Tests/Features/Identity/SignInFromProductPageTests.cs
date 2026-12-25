@@ -2,7 +2,7 @@ namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
 /// A shopper who isn't signed in signs in from a product page and is brought back to it: by the link the sign-in e-mail
-/// carries, and by the code typed in the sign-in dialog that Buy opens, which then completes the purchase.
+/// carries, and by the code typed in the sign-in dialog that writing a review opens, which then lets her write it.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SignInFromProductPageTests : AppPageTest
@@ -42,14 +42,14 @@ public class SignInFromProductPageTests : AppPageTest
         await Expect(Page).ToHaveURLAsync(new Regex($@"{Regex.Escape(PageUrls.Product)}/{productShortId}(/|\?|$)"));
         await Expect(Page.Locator(".bit-prs.persona").First).ToContainTextAsync(email);
 
-        // Another shopper, in a browser of her own, presses Buy, signs in with the code in the dialog it opens, and the
-        // purchase goes through.
+        // Another shopper, in a browser of her own, presses Write a review, signs in with the code in the dialog it opens,
+        // and the review she then writes reaches the store.
         await using var shoppersBrowser = await NewBrowserContext(server);
         var shoppersPage = await shoppersBrowser.NewPageAsync();
 
         await shoppersPage.GotoAsync(productPage, new() { WaitUntil = WaitUntilState.NetworkIdle });
         await shoppersPage.WaitForBlazorInteractive();
-        await shoppersPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.Buy, Exact = true }).ClickAsync();
+        await shoppersPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.ProductWriteReview, Exact = true }).ClickAsync();
 
         var shoppersEmail = MagicLinkSignInUtils.NewTestEmail();
         await MagicLinkSignInUtils.RequestMagicLinkAndOtpOnCurrentPanel(shoppersPage, shoppersEmail);
@@ -57,6 +57,10 @@ public class SignInFromProductPageTests : AppPageTest
         var (_, code) = await MagicLinkSignInUtils.ReadConfirmationEmail(server, shoppersEmail, cancellationToken);
         await BitOtpInputUtils.FillOtpInputs(shoppersPage, code);
 
-        await Expect(BitSnackBarUtils.GetSnackBar(shoppersPage, AppStrings.PurchaseSuccessful)).ToBeVisibleAsync();
+        await shoppersPage.GetByRole(AriaRole.Textbox, new() { Name = AppStrings.ProductReviewQuestion, Exact = true }).FillAsync("Lovely, and it looks better every week.");
+        await shoppersPage.Locator(".reviews-main .rate-stars").GetByRole(AriaRole.Radio).Nth(3).ClickAsync();
+        await shoppersPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.Send, Exact = true }).ClickAsync();
+
+        await Expect(shoppersPage.GetByText(AppStrings.ProductReviewAwaitsApproval)).ToBeVisibleAsync();
     }
 }

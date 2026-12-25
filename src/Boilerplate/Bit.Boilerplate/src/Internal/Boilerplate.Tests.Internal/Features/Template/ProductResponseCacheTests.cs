@@ -11,8 +11,8 @@ namespace Boilerplate.Tests.Internal.Features.Template;
 public partial class ProductResponseCacheTests
 {
     // Seeded members of the default (fallback) store tenant. See UserConfiguration and TenantMembershipConfiguration.
-    private const string TenantAdminEmail = "store-admin@bitfabric.co";
-    private const string TenantUserEmail = "store-user@bitfabric.co";
+    private const string TenantAdminEmail = "willow-admin@bitfabric.co";
+    private const string TenantUserEmail = "willow-user@bitfabric.co";
     private const string Password = "12345678";
 
     public TestContext TestContext { get; set; } = default!;

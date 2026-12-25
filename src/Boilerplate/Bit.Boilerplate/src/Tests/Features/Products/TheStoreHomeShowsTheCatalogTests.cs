@@ -10,10 +10,10 @@ using Boilerplate.Server.Api.Features.Tenants;
 namespace Boilerplate.Tests.Features.Products;
 
 /// <summary>
-/// The store's home page is the store's own catalog: the categories that hold products, and the products by name, a page
-/// more as the shopper scrolls, narrowed by a category or a search, each card opening its product's page. The category
-/// and the search are in the address, so a link opens the store at them. The spotlight's arrows sit beside its dots, never
-/// over a product's picture, on a desktop and on a phone.
+/// The store's home page is the store's own catalog: the products an admin features, the categories that hold products, and
+/// the products, the newest first or in the order the shopper picks, a page more as they scroll, narrowed by a category or a
+/// search, each card opening its product's page. The category, the search and the order are in the address, so a link opens
+/// the store at them.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class TheStoreHomeShowsTheCatalogTests : AppPageTest
@@ -27,7 +27,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await server.Build().Start(cancellationToken);
 
         int storeSize;
-        string[] firstPage, twoPages;
+        string[] featured, firstPage, twoPages, cheapest;
         (Guid Id, string Name, string[] FirstPage, int Count) category;
         (string Name, int ShortId) searchedFor;
         string[] categoryNames;
@@ -37,15 +37,17 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
             storeSize = await StoreProducts(dbContext).CountAsync(cancellationToken);
-            twoPages = await StoreProducts(dbContext).OrderBy(p => p.Name).Take(2 * ProductsSection.PageSize).Select(p => p.Name!).ToArrayAsync(cancellationToken);
+            featured = await StoreProducts(dbContext).Where(p => p.IsFeatured).OrderByDescending(p => p.CreatedOn).Take(5).Select(p => p.Name!).ToArrayAsync(cancellationToken);
+            twoPages = await StoreProducts(dbContext).OrderByDescending(p => p.CreatedOn).ThenBy(p => p.ShortId).Take(2 * ProductsSection.PageSize).Select(p => p.Name!).ToArrayAsync(cancellationToken);
             firstPage = twoPages[..ProductsSection.PageSize];
+            cheapest = await StoreProducts(dbContext).OrderBy(p => p.Price).ThenBy(p => p.ShortId).Take(ProductsSection.PageSize).Select(p => p.Name!).ToArrayAsync(cancellationToken);
             categoryNames = await StoreCategories(dbContext).Where(c => c.Products.Any()).OrderBy(c => c.Name).Select(c => c.Name!).ToArrayAsync(cancellationToken);
 
-            // The last category, whose products are none of the first page's, so the grid visibly changes.
+            // Not the first category, which the other tests add products to.
             var last = categoryNames[^1];
             category = (await StoreCategories(dbContext).Where(c => c.Name == last).Select(c => c.Id).SingleAsync(cancellationToken),
                         last,
-                        await StoreProducts(dbContext).Where(p => p.Category!.Name == last).OrderBy(p => p.Name).Take(ProductsSection.PageSize).Select(p => p.Name!).ToArrayAsync(cancellationToken),
+                        await StoreProducts(dbContext).Where(p => p.Category!.Name == last).OrderByDescending(p => p.CreatedOn).ThenBy(p => p.ShortId).Take(ProductsSection.PageSize).Select(p => p.Name!).ToArrayAsync(cancellationToken),
                         await StoreProducts(dbContext).CountAsync(p => p.Category!.Name == last, cancellationToken));
 
             var lastByName = await StoreProducts(dbContext).OrderByDescending(p => p.Name).FirstAsync(cancellationToken);
@@ -59,7 +61,16 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        // ---- The server's products by name, the next page as the shopper scrolls, and the categories that hold products ----
+        // ---- The products an admin features at the top, each opening its page ----
+        var tiles = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.StoreFeaturedProducts, Exact = true }).GetByRole(AriaRole.Link);
+        await Expect(tiles).ToHaveCountAsync(5);
+
+        foreach (var name in featured)
+        {
+            await Expect(tiles.Filter(new() { HasText = name })).ToHaveAttributeAsync("href", new Regex($@"{Regex.Escape(PageUrls.Product)}/\d+$"));
+        }
+
+        // ---- The server's products, the newest first, the next page as the shopper scrolls, and the categories that hold products ----
         var allProducts = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.StoreAllProducts, Exact = true });
         await Expect(ProductNames(allProducts)).ToHaveTextAsync(firstPage);
 
@@ -69,9 +80,15 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         var categories = Page.GetByRole(AriaRole.Group, new() { Name = AppStrings.StoreShopByCategory, Exact = true }).GetByRole(AriaRole.Button);
         await Expect(categories).ToHaveTextAsync([AppStrings.All, .. categoryNames]);
 
-        // ---- The spotlight's arrows clear of its products' pictures ----
-        var spotlight = Page.Locator(".spotlight");
-        await AssertTheArrowsAreClearOfThePictures(spotlight);
+        // ---- Another order, in the address too ----
+        await allProducts.GetByRole(AriaRole.Combobox, new() { Name = AppStrings.StoreProductsOrder }).ClickAsync();
+        await Page.GetByRole(AriaRole.Option, new() { Name = AppStrings.StoreLowestPriceFirst, Exact = true }).ClickAsync();
+        await Expect(ProductNames(allProducts).First).ToHaveTextAsync(cheapest[0]);
+        Assert.AreSequenceEqual(cheapest, (await ProductNames(allProducts).AllTextContentsAsync()).Take(cheapest.Length).Select(name => name.Trim()));
+        await Expect(Page).ToHaveURLAsync(new Regex($"[?&]{HomePage.SortQueryKey}="));
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
 
         // ---- A category narrows the products down to its own, and is in the address without a step for Back ----
         var steps = await Page.EvaluateAsync<int>("history.length");
@@ -97,15 +114,9 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         // ---- A product's card opens its page ----
         await results.GetByRole(AriaRole.Link, new() { Name = searchedFor.Name, Exact = true }).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($@"{Regex.Escape(PageUrls.Product)}/{searchedFor.ShortId}(/|\?|$)"));
-        await Expect(Page.GetByText(searchedFor.Name, new() { Exact = true }).First).ToBeVisibleAsync();
-
-        // ---- On a phone, too, the arrows are clear of the pictures ----
-        await Page.SetViewportSizeAsync(390, 844);
-        await Page.GoBackAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await AssertTheArrowsAreClearOfThePictures(spotlight);
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = searchedFor.Name, Level = 2, Exact = true })).ToBeVisibleAsync();
 
         // ---- An address naming a category, as a product page's breadcrumb does, or a search opens the store at it ----
-        await Page.SetViewportSizeAsync(1366, 900);
         await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.Home}?{HomePage.CategoryQueryKey}={category.Id}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
@@ -125,7 +136,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
 
     /// <summary>
     /// In Persian the app draws 0-9 as Persian digits (See _rtl-fonts.scss), which suits a price but not a name the store
-    /// typed: "BMW X3 SAV" read "BMW X۳ SAV" on its card and on its page.
+    /// typed: "Lamp A19" reads "Lamp A۱۹" on its card and on its page.
     /// </summary>
     [TestMethod]
     public async Task ProductAndCategoryNames_Should_KeepTheDigitsTheyWereTypedWith_InPersian()
@@ -140,28 +151,51 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await using var server = new AppTestServer(Context);
         await server.Build().Start(cancellationToken);
 
+        var productName = $"Lamp A19 {Guid.NewGuid():N}"[..20];
+        string categoryName;
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var firstCategory = await StoreCategories(dbContext).Where(c => c.Products.Any()).OrderBy(c => c.Name).FirstAsync(cancellationToken);
+            categoryName = firstCategory.Name!;
+
+            await dbContext.Products.AddAsync(new()
+            {
+                Id = Guid.NewGuid(),
+                ShortId = Random.Shared.Next(1_000_000, int.MaxValue),
+                Name = productName,
+                Price = 1_234M,
+                CategoryId = firstCategory.Id,
+                //#if (multitenant == true)
+                TenantId = TenantConfiguration.FallbackTenantId
+                //#endif
+            }, cancellationToken);
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
         await Page.SetViewportSizeAsync(1366, 900);
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"{Persian.Name}{PageUrls.Home}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"{Persian.Name}{PageUrls.Home}?{HomePage.SearchQueryKey}={Uri.EscapeDataString(productName)}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        var allProducts = Page.GetByRole(AriaRole.Region, new() { Name = InPersian(nameof(AppStrings.StoreAllProducts)), Exact = true });
-        var card = allProducts.GetByRole(AriaRole.Article).Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = "BMW X3 SAV", Level = 3, Exact = true }) });
+        var results = Page.GetByRole(AriaRole.Region, new() { Name = string.Format(InPersian(nameof(AppStrings.StoreSearchResults)), productName), Exact = true });
+        var card = results.GetByRole(AriaRole.Article);
         var name = card.GetByRole(AriaRole.Heading);
-        var price = card.GetByRole(AriaRole.Paragraph);
+        var price = card.Locator(".prices").GetByText(new Regex("1.?234"));
         var category = Page.GetByRole(AriaRole.Group, new() { Name = InPersian(nameof(AppStrings.StoreShopByCategory)), Exact = true })
-                           .GetByRole(AriaRole.Button, new() { Name = "BMW", Exact = true });
+                           .GetByRole(AriaRole.Button, new() { Name = categoryName, Exact = true }).Locator(".category-name");
 
         await AssertDrawnAsTyped(name);
         await AssertDrawnAsTyped(category);
         Assert.AreEqual(PersianDigitsFont, await FirstFont(price), "The price no longer shows the page's own digits, so the page proves nothing.");
 
         // ---- The product's page: its name, the page's title and the top bar's, which shows the name once it scrolls away ----
-        await allProducts.GetByRole(AriaRole.Link, new() { Name = "BMW X3 SAV", Exact = true }).ClickAsync();
+        await results.GetByRole(AriaRole.Link, new() { Name = productName, Exact = true }).ClickAsync();
 
-        await AssertDrawnAsTyped(Page.GetByRole(AriaRole.Heading, new() { Name = "BMW X3 SAV", Level = 2, Exact = true }));
+        await AssertDrawnAsTyped(Page.GetByRole(AriaRole.Heading, new() { Name = productName, Level = 2, Exact = true }));
         Assert.AreNotEqual(PersianDigitsFont, await FirstFont(Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).First), "The page's title draws the name with Persian digits.");
         Assert.AreNotEqual(PersianDigitsFont, await FirstFont(Page.Locator(".top-bar .app-bar-title").First), "The top bar's title draws the name with Persian digits.");
-        Assert.AreEqual(PersianDigitsFont, await FirstFont(Page.Locator(".info .price")), "The product page's price no longer shows the page's own digits, so the page proves nothing.");
+        Assert.AreEqual(PersianDigitsFont, await FirstFont(Page.Locator(".details .price")), "The product page's price no longer shows the page's own digits, so the page proves nothing.");
 
         async Task AssertDrawnAsTyped(ILocator text)
         {
@@ -181,37 +215,8 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
     private static async Task<string> FirstFont(ILocator element) =>
         (await element.EvaluateAsync<string>("element => getComputedStyle(element).fontFamily")).Split(',')[0].Trim().Trim('"', '\'');
 
-    /// <summary>The names on the product cards in <paramref name="scope"/>, those of the spotlight's other slides with them.</summary>
-    private static ILocator ProductNames(ILocator scope) => scope.GetByRole(AriaRole.Heading, new() { Level = 3, IncludeHidden = true });
-
-    /// <summary>
-    /// Every product's picture in the spotlight against both arrows, before and after moving to the next product: the
-    /// previous arrow stays out of the way on the first product, so the second is where it shows.
-    /// </summary>
-    private async Task AssertTheArrowsAreClearOfThePictures(ILocator spotlight)
-    {
-        var next = spotlight.GetByRole(AriaRole.Button, new() { Name = "Next slide", Exact = true });
-
-        await Expect(next).ToBeVisibleAsync();
-        await AssertClear();
-        await next.ClickAsync();
-        await AssertClear();
-
-        async Task AssertClear()
-        {
-            var overlaps = await spotlight.EvaluateAsync<string[]>("""
-                spotlight => {
-                    const box = element => element.getBoundingClientRect();
-                    const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-                    const pictures = [...spotlight.querySelectorAll('img')].map(box).filter(r => r.width > 0 && r.height > 0);
-                    const arrows = [...spotlight.querySelectorAll('button')].filter(b => /^(Next|Previous) slide$/.test(b.getAttribute('aria-label')));
-                    return arrows.filter(arrow => pictures.some(picture => overlap(box(arrow), picture))).map(arrow => arrow.getAttribute('aria-label'));
-                }
-                """);
-
-            Assert.IsEmpty(overlaps, $"In the spotlight, {string.Join(" and ", overlaps)} sits on a product's picture.");
-        }
-    }
+    /// <summary>The names on the product cards in <paramref name="scope"/>.</summary>
+    private static ILocator ProductNames(ILocator scope) => scope.GetByRole(AriaRole.Heading, new() { Level = 3 });
 
     /// <summary>What an anonymous visitor's store holds: the host's store where there are stores.</summary>
     private static IQueryable<Product> StoreProducts(AppDbContext dbContext)

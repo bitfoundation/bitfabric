@@ -34,12 +34,12 @@ public class CategoryEditingTests
             var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<AddOrEditCategoryModal>());
             var modal = cut.FindComponent<AddOrEditCategoryModal>();
 
-            await cut.InvokeAsync(() => modal.Instance.ShowModal(new CategoryDto { Id = Guid.NewGuid(), Name = "Tesla", Color = "#FFCD56" }));
+            await cut.InvokeAsync(() => modal.Instance.ShowModal(new CategoryDto { Id = Guid.NewGuid(), Name = "Lighting", Color = "#FFCD56" }));
 
             var nameInput = cut.WaitForElement($"input[placeholder='{AppStrings.EnterCategoryName}']", TimeSpan.FromSeconds(10));
 
             // Typed, not yet committed: no change event, which is all a user who types and then presses back has sent.
-            await nameInput.InputAsync(new() { Value = "Tesla (edited)" });
+            await nameInput.InputAsync(new() { Value = "Lighting (edited)" });
 
             var navigationManager = ctx.Services.GetRequiredService<NavigationManager>();
             var before = navigationManager.Uri;
@@ -48,12 +48,12 @@ public class CategoryEditingTests
 
             Assert.AreEqual(before, navigationManager.Uri, "Leaving goes through with a typed name unsaved.");
             cut.WaitForAssertion(() => Assert.Contains(AppStrings.EditCategory, cut.Markup, "The modal closes, and the typed name is lost."), timeout: TimeSpan.FromSeconds(10));
-            Assert.AreEqual("Tesla (edited)", cut.Find($"input[placeholder='{AppStrings.EnterCategoryName}']").GetAttribute("value"), "The typed name is lost.");
+            Assert.AreEqual("Lighting (edited)", cut.Find($"input[placeholder='{AppStrings.EnterCategoryName}']").GetAttribute("value"), "The typed name is lost.");
         }
 
         await using var client = server.CreateAppClient();
-        // The seeded store admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.
-        Assert.IsFalse(await client.AuthManager.SignIn(new() { Email = "store-admin@bitfabric.co", Password = "12345678" }, TestContext.CancellationToken), "The store admin is asked for a second factor.");
+        // The seeded admin of the default store: a privileged session, a selected store and ProductCatalog_Manage.
+        Assert.IsFalse(await client.AuthManager.SignIn(new() { Email = "willow-admin@bitfabric.co", Password = "12345678" }, TestContext.CancellationToken), "The store admin is asked for a second factor.");
 
         var categories = client.GetController<ICategoryController>();
         var products = client.GetController<IProductController>();

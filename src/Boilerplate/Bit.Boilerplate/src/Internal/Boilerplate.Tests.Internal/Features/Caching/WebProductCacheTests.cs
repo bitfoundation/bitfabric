@@ -72,7 +72,7 @@ public partial class WebProductCacheTests : AppTestBase
 
         try
         {
-            await SignInStoreAdmin(adminPage);
+            await SignInWillowAdmin(adminPage);
 
             await RenameProduct(adminPage, product.Id, renamed);
             isRenamed = true;
@@ -147,7 +147,7 @@ public partial class WebProductCacheTests : AppTestBase
     {
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
-        await Expect(page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Buy, Exact = true })).ToBeVisibleAsync();
+        await Expect(page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.ProductSpecifications, Exact = true })).ToBeVisibleAsync();
         await Expect(page.GetByText(productName, new() { Exact = true }).First).ToBeVisibleAsync();
 
         if (notShowing is not null)

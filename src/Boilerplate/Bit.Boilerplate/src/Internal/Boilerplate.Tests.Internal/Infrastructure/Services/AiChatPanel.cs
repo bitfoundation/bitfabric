@@ -102,7 +102,7 @@ public sealed class AiChatPanel
     /// <summary>The names on the product cards of the conversation (See ProductsCard), in the order they are numbered.</summary>
     public async Task<string[]> ReadProductCards()
     {
-        // Each title carries its number: "2. EQE SUV".
+        // Each title carries its number: "2. Stone vase".
         return [.. (await Panel.Locator(".products .product-name").AllInnerTextsAsync()).Select(title => title.Trim().Split(". ", 2) is [_, var name] ? name : title.Trim())];
     }
 

@@ -80,14 +80,14 @@ public partial class ReadAloudAndDictationTests : AppPageTest
 
             | Name | Price |
             | ---- | ----- |
-            | Mustang | 32000 |
+            | Stone vase | 58 |
             """;
 
         (await SynthesizeSpeech(httpClient, server, markdown, signer.Sign(markdown), accessToken)).Dispose();
 
         var heardByTheProvider = textToSpeech.Received.Last();
 
-        foreach (var word in new[] { "Pricing", "bit platform", "free", "Name", "Price", "Mustang", "32000" })
+        foreach (var word in new[] { "Pricing", "bit platform", "free", "Name", "Price", "Stone vase", "58" })
         {
             Assert.Contains(word, heardByTheProvider, $"The listener misses words of the answer. Read out: '{heardByTheProvider}'");
         }
