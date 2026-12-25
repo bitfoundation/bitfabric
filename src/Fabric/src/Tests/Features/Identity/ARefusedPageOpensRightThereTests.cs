@@ -58,12 +58,16 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
 
         // Other tests add tenants to the same database, so there may be enough of them for the search box to show.
         var search = Page.GetByPlaceholder(AppStrings.SearchTenants);
-        var tenant = Page.GetByRole(AriaRole.List, new() { Name = AppStrings.YourTenants }).GetByRole(AriaRole.Button, new() { Name = title, Exact = true });
+        var tenants = Page.GetByRole(AriaRole.List, new() { Name = AppStrings.YourTenants });
+        var tenant = tenants.GetByRole(AriaRole.Button, new() { Name = title, Exact = true });
         await Expect(tenant.Or(search).First).ToBeVisibleAsync();
 
         if (await search.IsVisibleAsync())
         {
             await search.FillAsync(title!);
+
+            // A click while the list still narrows down lands beside the button.
+            await Expect(tenants.GetByRole(AriaRole.Button).Filter(new() { HasNotText = title })).ToHaveCountAsync(0);
         }
 
         await tenant.First.ClickAsync();
