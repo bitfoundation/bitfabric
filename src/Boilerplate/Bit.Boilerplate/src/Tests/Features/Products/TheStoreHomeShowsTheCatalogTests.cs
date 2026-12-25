@@ -41,7 +41,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
             twoPages = await StoreProducts(dbContext).OrderByDescending(p => p.CreatedOn).ThenBy(p => p.ShortId).Take(2 * ProductsSection.PageSize).Select(p => p.Name!).ToArrayAsync(cancellationToken);
             firstPage = twoPages[..ProductsSection.PageSize];
             cheapest = await StoreProducts(dbContext).OrderBy(p => p.Price).ThenBy(p => p.ShortId).Take(ProductsSection.PageSize).Select(p => p.Name!).ToArrayAsync(cancellationToken);
-            categoryNames = await StoreCategories(dbContext).Where(c => c.Products.Any()).OrderBy(c => c.Name).Select(c => c.Name!).ToArrayAsync(cancellationToken);
+            categoryNames = await StoreCategories(dbContext).OrderBy(c => c.Name).Select(c => c.Name!).ToArrayAsync(cancellationToken);
 
             // Not the first category, which the other tests add products to.
             var last = categoryNames[^1];
@@ -176,7 +176,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            var firstCategory = await StoreCategories(dbContext).Where(c => c.Products.Any()).OrderBy(c => c.Name).FirstAsync(cancellationToken);
+            var firstCategory = await StoreCategories(dbContext).OrderBy(c => c.Name).FirstAsync(cancellationToken);
             categoryName = firstCategory.Name!;
 
             await dbContext.Products.AddAsync(new()
@@ -237,13 +237,13 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
     /// <summary>The names on the product cards in <paramref name="scope"/>.</summary>
     private static ILocator ProductNames(ILocator scope) => scope.GetByRole(AriaRole.Heading, new() { Level = 3 });
 
-    /// <summary>What an anonymous visitor's store holds: the host's store where there are stores.</summary>
+    /// <summary>What an anonymous visitor's store holds, published only: the host's store where there are stores.</summary>
     private static IQueryable<Product> StoreProducts(AppDbContext dbContext)
     {
         //#if (multitenant == true)
-        return dbContext.Products.IgnoreQueryFilters().Where(p => p.TenantId == TenantConfiguration.FallbackTenantId);
+        return dbContext.Products.IgnoreQueryFilters().Where(p => p.IsPublished && p.TenantId == TenantConfiguration.FallbackTenantId);
         //#else
-        return dbContext.Products.IgnoreQueryFilters();
+        return dbContext.Products.IgnoreQueryFilters().Where(p => p.IsPublished);
         //#endif
     }
 
@@ -251,9 +251,9 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
     private static IQueryable<Category> StoreCategories(AppDbContext dbContext)
     {
         //#if (multitenant == true)
-        return dbContext.Categories.IgnoreQueryFilters().Where(c => c.TenantId == TenantConfiguration.FallbackTenantId);
+        return dbContext.Categories.IgnoreQueryFilters().Where(c => c.Products.Any(p => p.IsPublished) && c.TenantId == TenantConfiguration.FallbackTenantId);
         //#else
-        return dbContext.Categories.IgnoreQueryFilters();
+        return dbContext.Categories.IgnoreQueryFilters().Where(c => c.Products.Any(p => p.IsPublished));
         //#endif
     }
 }

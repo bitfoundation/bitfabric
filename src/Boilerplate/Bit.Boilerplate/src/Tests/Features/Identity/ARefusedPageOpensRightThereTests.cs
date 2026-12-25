@@ -21,7 +21,17 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
         await server.Build().Start(cancellationToken);
 
         var user = await TestUser.CreateAndSignIn(Page, server, cancellationToken);
+        //#if (module == "Sales")
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
+        var menu = Page.Locator(".top-bar nav.sections");
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
+        //#else
         var menu = Page.Locator(".nav-panel");
+        //#endif
         var management = menu.GetByRole(AriaRole.Button, new() { Name = AppStrings.Management, Exact = true });
 
         // Someone who may use no management page finds none in the menu.
@@ -42,12 +52,26 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
         await using var grant = await GrantGlobalAdmin(server, user.Id);
         await user.SignIn(Page, server);
         await Page.GoToInApp(PageUrls.Settings);
+        //#if (module == "Sales")
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
+        // SalesTopBarTests opens a page from the bar.
+        await Expect(management).ToBeVisibleAsync();
+        await Page.GoToInApp(PageUrls.Users);
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
+        //#else
         await management.ClickAsync();
         await menu.GetByRole(AriaRole.Link, new() { Name = AppStrings.Users, Exact = true }).ClickAsync();
+        //#endif
         //#if (multitenant == true)
 
+        //#if (module != "Sales")
         // A global admin who is in no tenant yet: the menu names none either.
         await Expect(menu.GetByText(AppStrings.SelectATenant)).ToBeVisibleAsync();
+        //#endif
         await Expect(Page.GetByText(string.Format(AppStrings.NotAuthorizedStepsLeft, 2))).ToBeVisibleAsync();
 
         await PickTheSeededTenant(server);
