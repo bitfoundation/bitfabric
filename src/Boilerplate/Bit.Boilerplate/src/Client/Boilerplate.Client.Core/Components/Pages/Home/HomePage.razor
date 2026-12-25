@@ -112,7 +112,7 @@
         @*#if (multitenant == true && module != "Sales")*@
         <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED">
             <NotAuthorized>
-                <BitCard FullWidth Style="padding:2rem">
+                <BitCard FullWidth Class="app-page-card">
                     <BitStack HorizontalAlign="BitAlignment.Center">
                         <BitIcon IconName="@BitIconName.Org" Color="BitColor.Primary" />
                         <BitText Typography="BitTypography.H6" Align="BitTextAlign.Center">

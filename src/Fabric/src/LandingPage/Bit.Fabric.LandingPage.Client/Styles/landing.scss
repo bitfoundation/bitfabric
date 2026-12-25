@@ -72,6 +72,15 @@ html, body, #app-container {
     }
 }
 
+// A card that holds a page's own content, such as the terms, marks it app-page-card: the design system's inset is for small cards.
+.app-page-card {
+    --bit-Card-padding: 1.25rem;
+
+    @include gt-sm {
+        --bit-Card-padding: 2rem;
+    }
+}
+
 h1, h2, h3, h4, h5 {
     margin: 0;
 }

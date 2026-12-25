@@ -109,6 +109,15 @@ html, body, #app-container {
     --bit-Button-min-height: var(--bit-TextField-min-height, #{$bit-size-control-md});
 }
 
+// A card that holds a page's own content, such as the terms, marks it app-page-card: the design system's inset is for small cards.
+.app-page-card {
+    --bit-Card-padding: 1.25rem;
+
+    @include gt-sm {
+        --bit-Card-padding: 2rem;
+    }
+}
+
 // No wider than a message reads well, unless a design system has its own width, and a message box never at a phone's edges.
 :where(:root) {
     --bit-SnackBar-max-width: 40rem;
