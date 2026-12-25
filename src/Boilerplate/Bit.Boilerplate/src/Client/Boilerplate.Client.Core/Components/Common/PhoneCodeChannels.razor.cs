@@ -27,6 +27,9 @@ public partial class PhoneCodeChannels
     private readonly Dictionary<PhoneCodeChannel, Outcome> outcomes = [];
 
 
+    private IEnumerable<PhoneCodeChannel> ChannelsToOffer => channels.Where(channel => outcomes.GetValueOrDefault(channel) is not { Sent: true });
+
+
     protected override async Task OnAfterFirstRenderAsync()
     {
         var shownOn = TimeProvider.GetUtcNow() + ShowAfter;
@@ -92,6 +95,7 @@ public partial class PhoneCodeChannels
         }
     }
 
+    /// <summary>What a screen reader hears; the button itself shows only the channel's name.</summary>
     private string LabelOf(PhoneCodeChannel channel)
     {
         if (channel is PhoneCodeChannel.WhatsApp)

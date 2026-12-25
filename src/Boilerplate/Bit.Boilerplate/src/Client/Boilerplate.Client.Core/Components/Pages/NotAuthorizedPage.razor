@@ -76,7 +76,7 @@ else
 
                     <div class="others">
                         <BitSeparator Border="BitColorKind.Secondary">
-                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@(need is Need.Access ? Localizer["What you can do"] : Localizer["Or else"])</BitText>
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@(need is Need.Access ? Localizer["What you can do"] : Localizer[nameof(AppStrings.Or)])</BitText>
                         </BitSeparator>
 
                         <BitActionButton FullWidth IconName="@BitIconName.Home" Href="@PageUrls.Home">@Localizer[nameof(AppStrings.Home)]</BitActionButton>

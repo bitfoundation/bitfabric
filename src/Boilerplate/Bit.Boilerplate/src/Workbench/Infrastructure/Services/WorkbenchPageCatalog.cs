@@ -330,13 +330,12 @@ public static class WorkbenchPageCatalog
                     new(NotAuthorizedHost.InvitedCase, "Only an invitation"),
                     new(NotAuthorizedHost.ManyTenantsCase, "Many tenants"),
                     new(NotAuthorizedHost.NoTenantsCase, "No tenant at all"),
-                    new(NotAuthorizedHost.OtherTenantCase, "Wrong tenant"),
+                    new(NotAuthorizedHost.OtherTenantCase, "No access in this tenant"),
                     //#endif
                     new(NotAuthorizedHost.PrivilegeCase, "One device too many"),
                     new(NotAuthorizedHost.PrivilegeTwoCase, "Two devices too many"),
-                    new(NotAuthorizedHost.PasskeyCase, "Verify: passkey"),
-                    new(NotAuthorizedHost.AuthenticatorCase, "Verify: authenticator"),
-                    new(NotAuthorizedHost.CodeCase, "Verify: sent code"),
+                    new(NotAuthorizedHost.VerifyCase, "Verify: every way"),
+                    new(NotAuthorizedHost.CodeCase, "Verify: only a code"),
                     new(NotAuthorizedHost.EverythingCase, "All, one by one"),
                     new(NotAuthorizedHost.ForbiddenCase, "No access at all"),
                     new(NotAuthorizedHost.SignedOutCase, nameof(WorkbenchStrings.SignedOut))

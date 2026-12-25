@@ -154,7 +154,7 @@ public partial class NotAuthorizedPage
         Need.Tenant => HasOnlyInvitations ? Localizer["Accept your invitation"]
             : HasTenantToEnter || loadFailed ? Localizer["Select a tenant"]
             : Localizer["You aren't in a tenant yet"],
-        Need.OtherTenant => Localizer["You have no access in {0}", CurrentTenantName ?? ""],
+        Need.OtherTenant => Localizer["You don't have access to this page in {0}", CurrentTenantName ?? ""],
         //#endif
         Need.PrivilegedSession => Localizer["You're signed in on too many devices"],
         Need.ElevatedAccess => Localizer[nameof(AppStrings.ElevatedAccessTitle)],
@@ -167,7 +167,7 @@ public partial class NotAuthorizedPage
         Need.Tenant => HasOnlyInvitations ? Localizer["This page shows one tenant's data. Accept the invitation and it opens right here."]
             : HasTenantToEnter || loadFailed ? Localizer["This page shows one tenant's data. Pick yours and it opens right here."]
             : Localizer["This page shows one tenant's data. Create a tenant, or ask yours to invite you, then come back."],
-        Need.OtherTenant => Localizer["If another of your tenants gives you access, switch to it and the page opens right here."],
+        Need.OtherTenant => Localizer["One of its admins can give it to you. If you have access in another tenant, switch to it here."],
         //#endif
         Need.PrivilegedSession => Localizer["This page opens on a limited number of your devices. Make room for this one and it opens right here."],
         Need.ElevatedAccess => Localizer["This page has sensitive information. Confirm it's you and it opens right here."],

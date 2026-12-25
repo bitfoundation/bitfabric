@@ -24,8 +24,7 @@ public partial class NotAuthorizedHost
     //#endif
     public const string PrivilegeCase = "privilege";
     public const string PrivilegeTwoCase = "privilege-two";
-    public const string PasskeyCase = "passkey";
-    public const string AuthenticatorCase = "authenticator";
+    public const string VerifyCase = "verify";
     public const string CodeCase = "code";
     public const string EverythingCase = "everything";
     public const string ForbiddenCase = "forbidden";
@@ -163,8 +162,7 @@ public partial class NotAuthorizedHost
         //#endif
         PrivilegeCase => new() { Devices = Devices(3) },
         PrivilegeTwoCase => new() { Devices = Devices(4), LacksElevation = true },
-        PasskeyCase => new() { LacksElevation = true, HasPasskey = true },
-        AuthenticatorCase => new() { LacksElevation = true, HasAuthenticatorApp = true },
+        VerifyCase => new() { LacksElevation = true, HasPasskey = true, HasAuthenticatorApp = true },
         CodeCase => new() { LacksElevation = true },
         ForbiddenCase => new() { LacksFeature = true },
         _ => new()
