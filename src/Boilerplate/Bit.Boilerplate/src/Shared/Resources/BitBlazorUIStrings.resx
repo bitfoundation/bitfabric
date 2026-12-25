@@ -652,7 +652,7 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>series {0} of {1}</value>
   </data>
-  <!--#if (offlineDb == true)-->
+  <!--#if (offlineDb == true || module == "Sales")-->
   <data name="ImageViewerRoleDescription" xml:space="preserve">
     <value>image viewer</value>
   </data>
