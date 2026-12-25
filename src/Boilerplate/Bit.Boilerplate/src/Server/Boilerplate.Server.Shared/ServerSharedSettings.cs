@@ -84,10 +84,10 @@ public partial class ServerSharedSettings : SharedSettings
 
     //-:cnd:noEmit
     /// <summary>
-    /// Blazor Hybrid's webview, localhost, devtunnels, github codespaces, cloudflare quick tunnels.
+    /// Blazor Hybrid's webview, localhost and its sub-domains, the Android emulator's address of this computer, devtunnels, github codespaces, cloudflare quick tunnels.
     /// </summary>
 #if Development
-    [GeneratedRegex(@"^(http|https|app):\/\/(localhost|0\.0\.0\.0|0\.0\.0\.1|127\.0\.0\.1|[\w\-]+(\.[\w\-]+)*\.devtunnels\.ms|[\w\-]+(\.[\w\-]+)*\.github\.dev|[\w\-]+(\.[\w\-]+)*\.trycloudflare\.com)(:\d+)?(\/.*)?$")]
+    [GeneratedRegex(@"^(http|https|app):\/\/(localhost|[\w\-]+(\.[\w\-]+)*\.dev\.localhost|0\.0\.0\.0|0\.0\.0\.1|127\.0\.0\.1|10\.0\.2\.2|[\w\-]+(\.[\w\-]+)*\.devtunnels\.ms|[\w\-]+(\.[\w\-]+)*\.github\.dev|[\w\-]+(\.[\w\-]+)*\.trycloudflare\.com)(:\d+)?(\/.*)?$")]
 #else
     [GeneratedRegex(@"^(http|https|app):\/\/(localhost|0\.0\.0\.0|0\.0\.0\.1|127\.0\.0\.1)(:\d+)?(\/.*)?$")]
 #endif

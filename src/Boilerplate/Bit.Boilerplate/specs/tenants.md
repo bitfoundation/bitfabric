@@ -50,6 +50,10 @@ Several companies or stores share one app and one database, each seeing only its
 <!--#if (module == "Admin" || module == "Sales")-->
   - Each has a catalog of its own (`products.md`).
 <!--#endif-->
+  - On a developer's computer, each opens at its name as a sub-domain of `dev.localhost`.
+<!--#if (aspire == true)-->
+  - The Aspire dashboard links to both, next to `serverweb`.
+<!--#endif-->
   - Acceptance: each tenant's people sign in to it, see its data and none of the other's.
 - **Which tenant a request sees**: a signed-in user's is the one in their token. A request without one, anonymous or from a user with no tenant yet, gets the tenant whose verified custom domain is the request's host, else whose name is its sub-domain, else `willow`, the fallback tenant.
 <!--#if (module == "Admin" || module == "Sales")-->

@@ -183,6 +183,14 @@ builder.ConfigureDockerComposePublishing(compose, serverWebProject, landingPageP
 
 if (builder.ExecutionContext.IsRunMode) // The following project is only added for testing purposes.
 {
+    //#if (multitenant == true)
+    // The sample tenants' own addresses, to see their brands side by side. Browsers lead every *.localhost to this computer.
+    var webEndpoint = serverWebProject.GetEndpoint("http");
+    serverWebProject
+        .WithUrl(ReferenceExpression.Create($"http://willow.dev.localhost:{webEndpoint.Property(EndpointProperty.Port)}"), "Willow Home")
+        .WithUrl(ReferenceExpression.Create($"http://summit.dev.localhost:{webEndpoint.Property(EndpointProperty.Port)}"), "Summit Outdoor");
+
+    //#endif
     // Blazor WebAssembly Standalone project. Its dev server listens on its launch profile's address itself, not on a port
     // Aspire gives it, so that endpoint has no proxy in front of it, which would hold the same port.
 #pragma warning disable CS0618
