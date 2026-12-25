@@ -465,7 +465,8 @@ public partial class _20261116101143_Initial : Migration
                 TenantId = table.Column<Guid>(type: "TEXT", nullable: false),
                 UserId = table.Column<Guid>(type: "TEXT", nullable: false),
                 AcceptedOn = table.Column<long>(type: "INTEGER", nullable: true),
-                DisabledOn = table.Column<long>(type: "INTEGER", nullable: true)
+                DisabledOn = table.Column<long>(type: "INTEGER", nullable: true),
+                LastUsedOn = table.Column<long>(type: "INTEGER", nullable: true)
             },
             constraints: table =>
             {
@@ -962,12 +963,12 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.InsertData(
             table: "TenantMemberships",
-            columns: new[] { "Id", "AcceptedOn", "DisabledOn", "TenantId", "UserId" },
+            columns: new[] { "Id", "AcceptedOn", "DisabledOn", "LastUsedOn", "TenantId", "UserId" },
             values: new object[,]
             {
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"), 1306790461440000000L, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7") }
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1306790461440000000L, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"), 1306790461440000000L, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"), 1306790461440000000L, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7") }
             });
 
         migrationBuilder.InsertData(

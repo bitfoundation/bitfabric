@@ -8,6 +8,7 @@ namespace Boilerplate.Server.Api.Features.Identity;
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
 [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+    Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
     //#if (multitenant == true)
     Authorize(Policy = AuthPolicies.TENANT_SELECTED),
     //#endif
@@ -138,7 +139,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task<RoleDto> Create(RoleDto roleDto, CancellationToken cancellationToken)
     {
         var role = roleDto.Map();
@@ -159,7 +160,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task<RoleDto> Update(RoleDto roleDto, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleDto.Id, cancellationToken);
@@ -182,7 +183,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpDelete("{roleId}")]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task Delete(Guid roleId, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleId, cancellationToken);
@@ -194,7 +195,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost("{roleId}")]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task AddClaims(Guid roleId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         List<RoleClaim> entities = [];
@@ -238,7 +239,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost("{roleId}")]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task UpdateClaims(Guid roleId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleId, cancellationToken);
@@ -271,7 +272,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost("{roleId}")]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task DeleteClaims(Guid roleId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleId, cancellationToken);
@@ -290,7 +291,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task ToggleUserRole(UserRoleDto dto, CancellationToken cancellationToken)
     {
         var user = await userManager.FindByIdAsync(dto.UserId.ToString())
@@ -371,7 +372,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     }
 
     [HttpPost("{roleId}")]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task RemoveAllUsersFromRole(Guid roleId, CancellationToken cancellationToken)
     {
         var role = await GetRoleById(roleId, cancellationToken);
@@ -396,7 +397,6 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
     //#if (notification == true || signalR == true)
     [HttpPost]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task SendNotification(SendNotificationToRoleDto dto, CancellationToken cancellationToken)
     {
         // Ensure the target role exists and (for non global admins) belongs to the caller's tenant before broadcasting

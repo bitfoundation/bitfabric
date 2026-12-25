@@ -24,6 +24,7 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
     //#endif
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
     [Authorize(Policy = AppFeatures.Management.AppSettings_Manage)]
+    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<AppSettingsDto> GetSettings(CancellationToken cancellationToken)
     {
         var settings = AppSettingsCatalog.ToDtos(typeof(ServerApiSettings), configuration);
