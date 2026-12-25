@@ -24,6 +24,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [EnableQuery]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
     [Authorize(Policy = AppFeatures.System.SystemPrompts_Write)]
+    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public IQueryable<SystemPromptDto> GetSystemPrompts()
     {
         return DbContext.SystemPrompts

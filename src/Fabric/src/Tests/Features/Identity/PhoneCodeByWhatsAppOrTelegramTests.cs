@@ -286,14 +286,17 @@ public class PhoneCodeByWhatsAppOrTelegramTests
 
     private static IReadOnlyList<AngleSharp.Dom.IElement> Links(IRenderedComponent<CascadingAuthenticationState> cut)
     {
-        return [.. cut.FindAll("button").Where(button => button.TextContent.Trim().StartsWith(AppStrings.SendPhoneCodeByWhatsApp, StringComparison.Ordinal) || button.TextContent.Trim().StartsWith(AppStrings.SendPhoneCodeByTelegram, StringComparison.Ordinal))];
+        return [.. cut.FindAll("button").Where(button => NameOf(button).StartsWith(AppStrings.SendPhoneCodeByWhatsApp, StringComparison.Ordinal) || NameOf(button).StartsWith(AppStrings.SendPhoneCodeByTelegram, StringComparison.Ordinal))];
     }
+
+    /// <summary>What a screen reader calls it; on screen it shows only its service's name.</summary>
+    private static string NameOf(AngleSharp.Dom.IElement button) => button.GetAttribute("aria-label") ?? "";
 
     private static void AssertLinks(IRenderedComponent<CascadingAuthenticationState> cut, bool disabled, params string[] texts)
     {
         var links = Links(cut);
 
-        Assert.AreSequenceEqual(texts, links.Select(link => link.TextContent.Trim()));
+        Assert.AreSequenceEqual(texts, links.Select(NameOf));
         Assert.IsTrue(links.All(link => link.GetAttribute("aria-disabled") is "true" == disabled), $"The links aren't {(disabled ? "disabled" : "enabled")}.");
         Assert.IsTrue(links.All(link => link.QuerySelector("svg") is not null), "A link shows no logo of its service.");
         Assert.IsTrue(links.All(link => link.GetAttribute("type") is "button"), "A link would submit the form it sits in.");

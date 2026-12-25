@@ -154,7 +154,7 @@ public partial class GrowthTests
         return server;
     }
 
-    /// <summary>An account of its own in the seeded g-admin role, signed in after it joined, so its token carries the role.</summary>
+    /// <summary>An account of its own in the seeded g-admin role, signed in after it joined, so its token carries the role, and verified, as the page asks.</summary>
     private async Task<AppClient> SignInAsGlobalAdmin(AppTestServer server)
     {
         var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
@@ -171,6 +171,7 @@ public partial class GrowthTests
 
         var client = server.CreateAppClient();
         await client.AuthManager.SignIn(new() { Email = email, Password = TestUsers.Password }, TestContext.CancellationToken);
+        await TestAccountUtils.Elevate(client, email, TestContext.CancellationToken);
 
         return client;
     }

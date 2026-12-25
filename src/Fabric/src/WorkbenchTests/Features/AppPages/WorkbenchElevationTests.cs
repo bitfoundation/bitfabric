@@ -17,7 +17,7 @@ public class WorkbenchElevationTests
         var scenarioState = new WorkbenchScenarioState();
         scenarioState.Set(asks);
 
-        using var elevation = new WorkbenchElevation(scenarioState);
+        using var elevation = new WorkbenchElevation(scenarioState, new WorkbenchAccess());
 
         Assert.IsNull(elevation.ElevatedUntil, "The app asks for a code first.");
 
@@ -32,7 +32,7 @@ public class WorkbenchElevationTests
         var scenarioState = new WorkbenchScenarioState();
         scenarioState.Set(asks);
 
-        using var elevation = new WorkbenchElevation(scenarioState);
+        using var elevation = new WorkbenchElevation(scenarioState, new WorkbenchAccess());
 
         elevation.Confirm();
 
@@ -48,7 +48,7 @@ public class WorkbenchElevationTests
         var scenarioState = new WorkbenchScenarioState();
         scenarioState.Set(asks);
 
-        using var elevation = new WorkbenchElevation(scenarioState);
+        using var elevation = new WorkbenchElevation(scenarioState, new WorkbenchAccess());
 
         elevation.Confirm();
 

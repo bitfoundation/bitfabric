@@ -1,5 +1,3 @@
-using Bit.Fabric.Server.Api.Features.Tenants;
-
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
@@ -19,7 +17,7 @@ public class AnAdminDisablesAUserOnTheUsersPageTests : AppPageTest
 
         var user = await TestUser.Create(server, cancellationToken);
         var admin = await TestUser.Create(server, cancellationToken);
-        await using var grant = await GrantGlobalAdmin(server, admin.Id);
+        await using var grant = await TestAccountUtils.GrantGlobalAdmin(server, admin.Id, cancellationToken);
 
         // A mailed code gives the step-up too, so disabling asks for none.
         await MagicLinkSignInUtils.SignInAgainViaMagicLinkOtp(Page, server, admin.Email, cancellationToken);
@@ -58,17 +56,4 @@ public class AnAdminDisablesAUserOnTheUsersPageTests : AppPageTest
     private static ILocator DisableButton(IPage page) => page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Disable, Exact = true });
 
     private static ILocator DisableButton(ILocator dialog) => dialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Disable, Exact = true });
-
-    private async Task<TestAccountUtils.GlobalAdminGrant> GrantGlobalAdmin(AppTestServer server, Guid userId)
-    {
-        await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-        var globalAdminRoleId = await dbContext.Roles.Where(role => role.Name == AppRoles.GlobalAdmin).Select(role => role.Id).SingleAsync(TestContext.CancellationToken);
-        await dbContext.UserRoles.AddAsync(new() { UserId = userId, RoleId = globalAdminRoleId }, TestContext.CancellationToken);
-        await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.SeededTenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
-        await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-
-        return new(server, userId);
-    }
 }

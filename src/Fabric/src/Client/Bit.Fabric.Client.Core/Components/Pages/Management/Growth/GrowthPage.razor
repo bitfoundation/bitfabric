@@ -3,6 +3,7 @@
    Workbench's `growth`. *@
 @attribute [Route(PageUrls.Growth)]
 @attribute [Route("{culture?}" + PageUrls.Growth)]
+@attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
 @attribute [Authorize(Policy = AppFeatures.System.Growth_View)]
 @inherits AppPageBase
 

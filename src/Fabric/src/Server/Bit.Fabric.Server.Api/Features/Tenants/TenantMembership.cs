@@ -24,6 +24,11 @@ public partial class TenantMembership
     public DateTimeOffset? AcceptedOn { get; set; }
 
     /// <summary>
+    /// When the user last switched into the tenant, so the next sign-in goes back to it (See TenantMembershipExtensions.SelectTenantToEnter).
+    /// </summary>
+    public DateTimeOffset? LastUsedOn { get; set; }
+
+    /// <summary>
     /// Null means the user may use the tenant. A disabled member keeps their place on its Users page, but can't sign or switch into it,
     /// nor leave it, until it enables them again (See UserManagementController.Disable). <see cref="User.DisabledOn"/> is the whole account's.
     /// </summary>

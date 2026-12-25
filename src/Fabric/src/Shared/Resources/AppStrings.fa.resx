@@ -190,9 +190,6 @@
     <data name="ProfileTitle" xml:space="preserve">
     <value>پروفایل</value>
   </data>
-    <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>حذف سایر نشست‌ها</value>
-  </data>
     <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -551,9 +548,6 @@
     <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>شما دسترسی ندارید</value>
   </data>
-    <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>شما اجازه دسترسی به این صفحه را ندارید.</value>
-  </data>
     <data name="ImageTooSmall" xml:space="preserve">
     <value>تصویر خیلی کوچک است. حداقل ابعاد مورد نیاز {0}x{1} است، اما ابعاد فعلی {2}x{3} است.</value>
   </data>
@@ -669,7 +663,7 @@
     <value>مطمئن شویم خودتان هستید</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>این تغییر امنیت حساب شما را تحت تأثیر قرار می‌دهد.</value>
+    <value>می‌خواهید چیز حساسی را ببینید یا تغییر دهید.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>استفاده از اثر انگشت یا Face ID</value>
@@ -1763,5 +1757,77 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>دسترسی شما را فعال کرد</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>{0} مرحله مانده است</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>کارهایی که می‌توانید بکنید</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>وارد شوید تا این صفحه همین‌جا باز شود.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>به این صفحه دسترسی ندارید</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>کسی که این برنامه را مدیریت می‌کند می‌تواند این دسترسی را به شما بدهد.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>روی دستگاه‌های زیادی وارد شده‌اید</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>این صفحه فقط روی تعداد محدودی از دستگاه‌های شما باز می‌شود. برای این دستگاه جا باز کنید تا همین‌جا باز شود.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>این صفحه اطلاعات حساسی دارد. تأیید کنید خودتان هستید تا همین‌جا باز شود.</value>
+  </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>دیدن همه‌ی نشست‌های من</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>از یکی از این دستگاه‌ها خارج شوید</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>از {0} تا از این دستگاه‌ها خارج شوید</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>خروج از {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>نرسید؟ آن را بفرستید با</value>
+  </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>یک تیم انتخاب کنید</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>تیم‌های شما</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>جستجوی تیم‌ها</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>هیچ تیمی این نام را ندارد.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>دعوتتان را بپذیرید</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>هنوز عضو هیچ تیمی نیستید</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>در {0} به این صفحه دسترسی ندارید</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>این صفحه داده‌های یک تیم را نشان می‌دهد. دعوت را بپذیرید تا همین‌جا باز شود.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>این صفحه داده‌های یک تیم را نشان می‌دهد. تیم خودتان را انتخاب کنید تا همین‌جا باز شود.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>این صفحه داده‌های یک تیم را نشان می‌دهد. یک تیم بسازید یا بخواهید تیمتان شما را دعوت کند، بعد برگردید.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>یکی از ادمین‌های آن می‌تواند دسترسی را به شما بدهد. اگر در تیم دیگری دسترسی دارید، همین‌جا به آن بروید.</value>
   </data>
 </root>

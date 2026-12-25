@@ -1,0 +1,14 @@
+section {
+    gap: 0.5rem;
+    width: 100%;
+    display: flex;
+    max-width: 20.25rem; // As wide as the code's inputs above it.
+    flex-direction: column;
+}
+
+// Equal columns of a fixed width, so the countdown leaving a label moves nothing.
+.channels {
+    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+}

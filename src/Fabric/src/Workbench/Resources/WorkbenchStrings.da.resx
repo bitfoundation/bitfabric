@@ -1048,16 +1048,16 @@
         <value>Tilfælde</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Ingen tenant valgt</value>
+        <value>Vælg et team</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Ingen tenant at skifte til</value>
+        <value>Slet intet team</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>Ingen privilegeret session</value>
+        <value>Én enhed for meget</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>Ingen tilladelse</value>
+        <value>Slet ingen adgang</value>
     </data>
     <data name="CalendarViewDay" xml:space="preserve">
         <value>Dag</value>
@@ -5612,5 +5612,32 @@
     </data>
     <data name="SiteReleasesPrerelease" xml:space="preserve">
         <value>En forhåndsudgivelse</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>Kun en invitation</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>Mange teams</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>Ingen adgang i dette team</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>To enheder for meget</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>Bekræft: alle måder</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>Bekræft: kun en kode</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>Alle, én ad gangen</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>Siden, de bad om, er åben.</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>Start forfra</value>
     </data>
 </root>

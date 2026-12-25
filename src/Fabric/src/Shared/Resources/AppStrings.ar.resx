@@ -190,9 +190,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>الملف الشخصي</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>جرب إزالة جلسات أخرى</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -551,9 +548,6 @@
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>غير مصرح لك</value>
   </data>
-  <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>ليس لديك إذن للوصول إلى هذه الصفحة.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>الصورة صغيرة جدًا. الأبعاد المطلوبة الدنيا هي {0}×{1}، لكن الأبعاد الحالية هي {2}×{3}.</value>
   </data>
@@ -666,7 +660,7 @@
     <value>أكّد أنّه أنت</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>هذا التغيير يمسّ أمان حسابك.</value>
+    <value>أنت على وشك رؤية شيء حساس أو تغييره.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>استخدم بصمة الإصبع أو Face ID</value>
@@ -1762,5 +1756,77 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>فعّل وصولك</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>بقيت {0} خطوات</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>ما يمكنك فعله</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>سجّل الدخول وستُفتح هذه الصفحة هنا مباشرة.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>ليس لديك حق الوصول إلى هذه الصفحة</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>يمكن لمن يدير هذا التطبيق أن يمنحك إياه.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>أنت مسجّل الدخول على أجهزة كثيرة</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>تُفتح هذه الصفحة على عدد محدود من أجهزتك. أفسح مكانًا لهذا الجهاز وستُفتح هنا مباشرة.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>تحتوي هذه الصفحة على معلومات حساسة. أكّد أنّه أنت وستُفتح هنا مباشرة.</value>
+  </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>عرض كل جلساتي</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>سجّل الخروج من أحد هذه الأجهزة</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>سجّل الخروج من {0} من هذه الأجهزة</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>تسجيل الخروج من {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>لم يصل؟ أرسله عبر</value>
+  </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>اختر فريقًا</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>فرقك</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>البحث في الفرق</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>لا يوجد فريق بهذا الاسم.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>اقبل دعوتك</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>لست في أي فريق بعد</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>ليس لديك حق الوصول إلى هذه الصفحة في {0}</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>تعرض هذه الصفحة بيانات فريق واحد. اقبل الدعوة وستُفتح هنا مباشرة.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>تعرض هذه الصفحة بيانات فريق واحد. اختر فريقك وستُفتح هنا مباشرة.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>تعرض هذه الصفحة بيانات فريق واحد. أنشئ فريقًا أو اطلب دعوة من فريقك، ثم عد إلى هنا.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>يمكن لأحد مسؤوليه أن يمنحك إياه. وإذا كان لديك حق الوصول في فريق آخر، فبدّل إليه هنا.</value>
   </data>
 </root>

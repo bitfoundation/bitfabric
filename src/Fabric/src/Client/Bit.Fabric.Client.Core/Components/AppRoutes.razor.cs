@@ -13,7 +13,7 @@ public partial class AppRoutes
     private static readonly ConcurrentDictionary<Type, bool> needsAuthorization = new();
 
     /// <summary>
-    /// What AuthorizeRouteView checks a page for: an [Authorize] that no [AllowAnonymous] lifts.
+    /// What AppAuthorizeRouteView checks a page for: an [Authorize] that no [AllowAnonymous] lifts.
     /// </summary>
     private static bool NeedsAuthorization(Type pageType) => needsAuthorization.GetOrAdd(pageType, static type =>
     {

@@ -15,7 +15,7 @@ namespace Bit.Fabric.Server.Api.Features.BackgroundJobs;
 /// </summary>
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
-[Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS), Authorize(Policy = AppFeatures.System.Jobs_Manage)]
+[Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS), Authorize(Policy = AppFeatures.System.Jobs_Manage)]
 public partial class BackgroundJobsController : AppControllerBase, IBackgroundJobsController
 {
     private const int MaxTake = 100;

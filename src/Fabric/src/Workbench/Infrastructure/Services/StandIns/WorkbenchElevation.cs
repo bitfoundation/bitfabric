@@ -4,7 +4,7 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 /// Whether the view's session has lately confirmed it's the user, the app's elevated access (AuthManager's
 /// TryEnterElevatedAccessMode): what removing a session, changing the email or deleting the account first ask for. A view
 /// confirmed a minute ago, so those go straight through, unless its page's <see cref="Switch"/> says the app asks first:
-/// then the app's own ElevatedAccessModal opens, and a code or a passkey it accepts confirms the view for five minutes.
+/// then the app's own ElevatedAccessModal opens, and a code or a passkey it accepts confirms the view for half an hour.
 /// A confirmation is gone once the view's sign-in changes, as signing out drops the tokens that carried it: another demo
 /// user, or the same one signed in again, has to confirm again.
 /// </summary>
@@ -16,18 +16,20 @@ public sealed class WorkbenchElevation : IDisposable
     /// <summary>The <see cref="Switch"/> value under which the app asks for a code before such an action.</summary>
     public const string AskCase = "ask";
 
-    /// <summary>How long a confirmation lasts, as the server's access token with it does.</summary>
-    private static readonly TimeSpan lifetime = TimeSpan.FromMinutes(5);
+    /// <summary>How long a confirmation lasts, as the server's Identity:ElevatedAccessExpiration.</summary>
+    private static readonly TimeSpan lifetime = TimeSpan.FromMinutes(30);
 
     private readonly WorkbenchScenarioState scenarioState;
+    private readonly WorkbenchAccess access;
 
     private DateTimeOffset? confirmedUntil;
 
     /// <summary>The sign-in <see cref="confirmedUntil"/> belongs to.</summary>
     private (WorkbenchAuthState Auth, int User) signIn;
 
-    public WorkbenchElevation(WorkbenchScenarioState scenarioState)
+    public WorkbenchElevation(WorkbenchScenarioState scenarioState, WorkbenchAccess access)
     {
+        this.access = access;
         this.scenarioState = scenarioState;
         signIn = SignIn;
         scenarioState.Changed += FollowTheSignIn;
@@ -44,6 +46,9 @@ public sealed class WorkbenchElevation : IDisposable
 
             var now = DateTimeOffset.UtcNow;
 
+            if (access.Case is { } accessCase)
+                return accessCase.LacksElevation ? null : now.Add(lifetime);
+
             if (confirmedUntil > now)
                 return confirmedUntil;
 
@@ -56,6 +61,7 @@ public sealed class WorkbenchElevation : IDisposable
     {
         FollowTheSignIn();
         confirmedUntil = DateTimeOffset.UtcNow.Add(lifetime);
+        access.Confirm();
     }
 
     /// <summary>Forgets the confirmation once the view is signed out or signed in as someone else.</summary>

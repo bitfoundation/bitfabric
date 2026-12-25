@@ -11,6 +11,7 @@ namespace Bit.Fabric.Server.Api.Features.Identity.OAuth;
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
 [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+    Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
     Authorize(Policy = AppFeatures.System.OAuthClients_Manage)]
 public partial class OAuthClientManagementController : AppControllerBase, IOAuthClientManagementController
 {

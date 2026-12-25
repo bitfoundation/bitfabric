@@ -25,7 +25,9 @@ public class GrowthPageUITests : AppPageTest
             trial.EnsureSuccessStatusCode();
         }
 
-        await SignInPanelUtils.SignIn(Page, server, TestData.DefaultTestEmail, TestData.DefaultTestPassword, TestData.DefaultTestFullName);
+        var admin = await TestUser.Create(server, TestContext.CancellationToken);
+        await using var grant = await TestAccountUtils.GrantGlobalAdmin(server, admin.Id, TestContext.CancellationToken);
+        await MagicLinkSignInUtils.SignInAgainViaMagicLinkOtp(Page, server, admin.Email, TestContext.CancellationToken);
 
         await (await AppShellPage.MenuPage(Page, AppStrings.Management, AppStrings.GrowthTitle)).ClickAsync();
 
@@ -50,7 +52,9 @@ public class GrowthPageUITests : AppPageTest
             trial.EnsureSuccessStatusCode();
         }
 
-        await SignInPanelUtils.SignIn(Page, server, TestData.DefaultTestEmail, TestData.DefaultTestPassword, TestData.DefaultTestFullName);
+        var admin = await TestUser.Create(server, TestContext.CancellationToken);
+        await using var grant = await TestAccountUtils.GrantGlobalAdmin(server, admin.Id, TestContext.CancellationToken);
+        await MagicLinkSignInUtils.SignInAgainViaMagicLinkOtp(Page, server, admin.Email, TestContext.CancellationToken);
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Growth).ToString());
 
         await Page.GetByRole(AriaRole.Radio, new() { Name = AppStrings.GrowthWeek, Exact = true }).ClickAsync();

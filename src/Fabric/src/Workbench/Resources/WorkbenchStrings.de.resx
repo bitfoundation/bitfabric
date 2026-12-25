@@ -3958,16 +3958,16 @@
         <value>Fall</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Kein Mandant ausgewählt</value>
+        <value>Team auswählen</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Kein Mandant zum Wechseln</value>
+        <value>Gar kein Team</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>Keine privilegierte Sitzung</value>
+        <value>Ein Gerät zu viel</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>Keine Berechtigung</value>
+        <value>Gar kein Zugriff</value>
     </data>
     <data name="ChecksExportAll" xml:space="preserve">
         <value>Alle exportieren</value>
@@ -5612,5 +5612,32 @@
     </data>
     <data name="SiteReleasesPrerelease" xml:space="preserve">
         <value>Eine Vorabversion</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>Nur eine Einladung</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>Viele Teams</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>Kein Zugriff in diesem Team</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>Zwei Geräte zu viel</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>Bestätigen: alle Wege</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>Bestätigen: nur ein Code</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>Alles nacheinander</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>Die angeforderte Seite ist offen.</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>Von vorn beginnen</value>
     </data>
 </root>

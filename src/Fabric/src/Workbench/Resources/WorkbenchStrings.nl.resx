@@ -3958,16 +3958,16 @@
         <value>Geval</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Geen tenant gekozen</value>
+        <value>Selecteer een team</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Geen tenant om naar te wisselen</value>
+        <value>Geen enkel team</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>Geen geprivilegieerde sessie</value>
+        <value>Eén apparaat te veel</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>Geen toestemming</value>
+        <value>Helemaal geen toegang</value>
     </data>
     <data name="ChecksExportAll" xml:space="preserve">
         <value>Alles exporteren</value>
@@ -5612,5 +5612,32 @@
     </data>
     <data name="SiteReleasesPrerelease" xml:space="preserve">
         <value>Een pre-release</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>Alleen een uitnodiging</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>Veel teams</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>Geen toegang in dit team</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>Twee apparaten te veel</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>Bevestigen: alle manieren</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>Bevestigen: alleen een code</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>Alles, een voor een</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>De gevraagde pagina is open.</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>Opnieuw beginnen</value>
     </data>
 </root>

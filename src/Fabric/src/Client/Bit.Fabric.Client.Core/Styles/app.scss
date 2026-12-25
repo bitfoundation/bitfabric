@@ -122,6 +122,11 @@ main:has(.app-fill-page) {
     }
 }
 
+// bit BlazorUI layers a panel over the dialogs, and so over one its own content opens.
+:root {
+    --bit-Panel-z-index: calc(var(--bit-zin-modal) - 10);
+}
+
 h1, h2, h3, h4, h5 {
     margin: 0;
 }

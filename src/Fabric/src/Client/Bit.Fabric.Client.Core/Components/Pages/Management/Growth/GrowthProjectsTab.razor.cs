@@ -22,6 +22,9 @@ public partial class GrowthProjectsTab
 
     private async ValueTask<IEnumerable<GrowthProjectDto>> LoadProjects(BitInfiniteScrollingItemsProviderRequest request)
     {
+        // The list says it couldn't load the rows, with Try again.
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) throw new ForbiddenException();
+
         var page = await growthController.GetProjects(Period, TimeZoneService.CurrentTimeZone.Id, request.Skip, request.CancellationToken);
 
         return new BitInfiniteScrollingItemsProviderResult<GrowthProjectDto>(page.Projects, page.HasMore, page.Total);

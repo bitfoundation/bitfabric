@@ -190,9 +190,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>个人资料</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>尝试移除其他会话</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -551,9 +548,6 @@
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>您未获授权</value>
   </data>
-  <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>您无权访问此页面。</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>图像太小。最小要求尺寸为 {0}x{1}，当前尺寸为 {2}x{3}。</value>
   </data>
@@ -666,7 +660,7 @@
     <value>确认是你本人</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>此更改会影响你的账户安全。</value>
+    <value>你即将查看或更改敏感内容。</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>使用指纹或 Face ID</value>
@@ -1762,5 +1756,77 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>启用了您的访问权限</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>还剩 {0} 步</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>你可以这样做</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>登录后，此页面会直接在这里打开。</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>你无权访问此页面</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>管理此应用的人可以为你开通。</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>你登录的设备过多</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>此页面只能在有限数量的设备上打开。为这台设备腾出位置，它就会直接在这里打开。</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>此页面包含敏感信息。确认是你本人后，它会直接在这里打开。</value>
+  </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>查看我的所有会话</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>退出其中一台设备</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>退出其中 {0} 台设备</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>退出 {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>没收到？改用以下方式发送</value>
+  </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>选择团队</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>你的团队</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>搜索团队</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>没有叫这个名称的团队。</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>接受邀请</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>你还不属于任何团队</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>你在 {0} 中无权访问此页面</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>此页面显示某个团队的数据。接受邀请后，它会直接在这里打开。</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>此页面显示某个团队的数据。选择你的团队，它会直接在这里打开。</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>此页面显示某个团队的数据。请创建团队，或请你的团队邀请你，然后再回来。</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>它的管理员可以为你开通。如果你在另一个团队中有权访问，请在这里切换过去。</value>
   </data>
 </root>

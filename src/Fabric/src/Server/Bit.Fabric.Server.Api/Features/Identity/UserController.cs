@@ -480,7 +480,6 @@ public partial class UserController : AppControllerBase, IUserController
     {
         var user = await userManager.FindByIdAsync(User.GetUserId().ToString());
 
-        // Elevated access token claim gets added to access token upon refresh token request call, so their lifetime would be the same.
         // Positive while the caller still has to wait, same as SendChangeEmailToken.
         var tryAgainIn = AppSettings.Identity.BearerTokenExpiration - (TimeProvider.GetUtcNow() - user!.ElevatedAccessTokenRequestedOn);
 
@@ -647,9 +646,8 @@ public partial class UserController : AppControllerBase, IUserController
         // The tenant claim gets read from the user session during token refresh (See IdentityController.Refresh),
         // so all of the user's sessions that are signed into this tenant get moved to her next tenant (or none).
         var nextTenantId = await DbContext.TenantMemberships
-            .Where(tm => tm.UserId == userId && tm.TenantId != tenantId && tm.AcceptedOn != null && tm.DisabledOn == null && tm.Tenant!.IsActive)
-            .OrderBy(tm => tm.AcceptedOn)
-            .Select(tm => (Guid?)tm.TenantId)
+            .Where(tm => tm.UserId == userId && tm.TenantId != tenantId)
+            .SelectTenantToEnter()
             .FirstOrDefaultAsync(cancellationToken);
 
         await DbContext.Database.CreateExecutionStrategy().ExecuteAsync(async () =>

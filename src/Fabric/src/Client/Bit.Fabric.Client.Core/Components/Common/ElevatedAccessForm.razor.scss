@@ -1,0 +1,27 @@
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+section {
+    width: 100%;
+}
+
+::deep {
+    .passkey-card {
+        padding: 0.875rem;
+    }
+
+    // Room for the tallest state of the send button, so the row never reflows.
+    .actions-stack {
+        min-height: 2rem;
+    }
+}
+
+.passkey-badge {
+    display: flex;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, #{$bit-color-primary} 14%, transparent);
+}

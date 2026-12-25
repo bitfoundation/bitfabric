@@ -190,9 +190,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>Perfil</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>Intenta eliminar otras sesiones</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -551,9 +548,6 @@
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>No estás autorizado</value>
   </data>
-  <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>No tienes permiso para acceder a esta página.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>La imagen es demasiado pequeña. Las dimensiones mínimas requeridas son {0}x{1}, pero las dimensiones actuales son {2}x{3}.</value>
   </data>
@@ -666,7 +660,7 @@
     <value>Confirma que eres tú</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>Este cambio afecta a la seguridad de tu cuenta.</value>
+    <value>Estás a punto de ver o cambiar algo sensible.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>Usar huella digital o Face ID</value>
@@ -1762,5 +1756,77 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>habilitó tu acceso</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>Faltan {0} pasos</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>Qué puedes hacer</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>Inicia sesión y esta página se abrirá aquí mismo.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>No tienes acceso a esta página</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>Quien administra esta aplicación puede dártelo.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>Has iniciado sesión en demasiados dispositivos</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>Esta página se abre en un número limitado de tus dispositivos. Haz sitio para este y se abrirá aquí mismo.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>Esta página tiene información sensible. Confirma que eres tú y se abrirá aquí mismo.</value>
+  </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>Ver todas mis sesiones</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>Cierra sesión en uno de estos dispositivos</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>Cierra sesión en {0} de estos dispositivos</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>Cerrar sesión en {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>¿No ha llegado? Envíalo por</value>
+  </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>Selecciona un equipo</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>Tus equipos</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>Buscar equipos</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>Ningún equipo tiene este nombre.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>Acepta tu invitación</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>Aún no estás en ningún equipo</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>No tienes acceso a esta página en {0}</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>Esta página muestra los datos de un equipo. Acepta la invitación y se abrirá aquí mismo.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>Esta página muestra los datos de un equipo. Elige el tuyo y se abrirá aquí mismo.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>Esta página muestra los datos de un equipo. Crea uno, o pide al tuyo que te invite, y vuelve después.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>Uno de sus administradores puede dártelo. Si tienes acceso en otro equipo, cambia a él aquí.</value>
   </data>
 </root>

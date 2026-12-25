@@ -3958,16 +3958,16 @@
         <value>الحالة</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>لم يُختر مستأجر</value>
+        <value>اختر فريقًا</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>لا يوجد مستأجر للتبديل إليه</value>
+        <value>بلا أي فريق</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>لا توجد جلسة مميزة</value>
+        <value>جهاز واحد زائد</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>لا صلاحية</value>
+        <value>لا وصول إطلاقًا</value>
     </data>
     <data name="ChecksExportAll" xml:space="preserve">
         <value>تصدير الكل</value>
@@ -5612,5 +5612,32 @@
     </data>
     <data name="SiteReleasesPrerelease" xml:space="preserve">
         <value>إصدار أولي</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>دعوة فقط</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>فرق كثيرة</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>لا وصول في هذا الفريق</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>جهازان زائدان</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>التحقق: بكل الطرق</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>التحقق: برمز فقط</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>الكل، واحدًا تلو الآخر</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>الصفحة التي طلبوها مفتوحة.</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>البدء من جديد</value>
     </data>
 </root>

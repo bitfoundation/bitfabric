@@ -7,14 +7,7 @@
         <AppRouteDataPublisher RouteData="@routeData" />
         @if (NeedsAuthorization(routeData.PageType))
         {
-            <AuthorizeRouteView RouteData="@routeData">
-                <Authorizing>
-                    <LoadingComponent />
-                </Authorizing>
-                <NotAuthorized>
-                    <NotAuthorizedPage PageType="@routeData.PageType" />
-                </NotAuthorized>
-            </AuthorizeRouteView>
+            <AppAuthorizeRouteView RouteData="@routeData" />
         }
         else
         {

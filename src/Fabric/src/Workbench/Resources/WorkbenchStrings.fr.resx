@@ -3958,16 +3958,16 @@
         <value>Cas</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Aucun locataire sélectionné</value>
+        <value>Sélectionnez une équipe</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Aucun locataire vers lequel passer</value>
+        <value>Aucune équipe</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>Aucune session privilégiée</value>
+        <value>Un appareil de trop</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>Aucune autorisation</value>
+        <value>Aucun accès</value>
     </data>
     <data name="ChecksExportAll" xml:space="preserve">
         <value>Tout exporter</value>
@@ -5612,5 +5612,32 @@
     </data>
     <data name="SiteReleasesPrerelease" xml:space="preserve">
         <value>Une préversion</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>Seulement une invitation</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>Beaucoup d’équipes</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>Pas d’accès dans cette équipe</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>Deux appareils de trop</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>Vérifier : tous les moyens</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>Vérifier : seulement un code</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>Tout, l’un après l’autre</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>La page demandée est ouverte.</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>Recommencer</value>
     </data>
 </root>

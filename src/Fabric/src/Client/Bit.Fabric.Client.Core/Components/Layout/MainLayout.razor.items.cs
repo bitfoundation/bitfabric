@@ -13,8 +13,6 @@ public partial class MainLayout
 
     private async Task SetMenuItems(ClaimsPrincipal authUser)
     {
-        var tenantIsSelected = await authorizationService.IsAuthorized(authUser!, AuthPolicies.TENANT_SELECTED);
-
         var (manageRoles, manageUsers) = await (authorizationService.IsAuthorized(authUser!, AppFeatures.UserGroupsPage),
             authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Users_View));
 
@@ -29,11 +27,6 @@ public partial class MainLayout
         var manageJobs = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.Jobs_Manage);
 
         var manageAiPrompt = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.SystemPrompts_Write);
-
-        if (tenantIsSelected is false)
-        {
-            manageRoles = manageUsers = manageAppSettings = viewActivityLog = false;
-        }
 
         var manageTenantsGlobally = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Tenant_Manage_Global);
 

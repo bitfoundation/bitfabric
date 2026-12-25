@@ -8,17 +8,19 @@ namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 /// <see cref="SettingsSampleAccount.HasPasskey"/>), so turning passwordless sign-in on and off, and confirming it's you with a
 /// passkey, work in a view and a screenshot.
 /// </summary>
-public sealed class WorkbenchWebAuthnService(SettingsSampleAccount account) : IWebAuthnService
+public sealed class WorkbenchWebAuthnService(SettingsSampleAccount account, WorkbenchAccess access) : IWebAuthnService
 {
+    private bool HasPasskey => access.Case?.HasPasskey ?? account.HasPasskey;
+
     public ValueTask<bool> IsWebAuthnAvailable() => ValueTask.FromResult(true);
 
     public ValueTask<JsonElement> CreateWebAuthnCredential(JsonElement options) => ValueTask.FromResult(JsonSerializer.SerializeToElement(new { id = "workbench", type = "public-key" }));
 
     public ValueTask<JsonElement> GetWebAuthnCredential(JsonElement options) => ValueTask.FromResult(JsonSerializer.SerializeToElement(new { id = "workbench", type = "public-key" }));
 
-    public ValueTask<bool> IsWebAuthnConfigured(Guid? userId = null) => ValueTask.FromResult(account.HasPasskey && (userId is null || userId == account.User.Id));
+    public ValueTask<bool> IsWebAuthnConfigured(Guid? userId = null) => ValueTask.FromResult(HasPasskey && (userId is null || userId == account.User.Id));
 
-    public ValueTask<Guid[]> GetWebAuthnConfiguredUserIds() => ValueTask.FromResult<Guid[]>(account.HasPasskey ? [account.User.Id] : []);
+    public ValueTask<Guid[]> GetWebAuthnConfiguredUserIds() => ValueTask.FromResult<Guid[]>(HasPasskey ? [account.User.Id] : []);
 
     public ValueTask SetWebAuthnConfiguredUserId(Guid userId)
     {

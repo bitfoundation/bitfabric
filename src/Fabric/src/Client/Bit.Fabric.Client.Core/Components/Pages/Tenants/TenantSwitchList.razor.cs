@@ -4,16 +4,25 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Tenants;
 
 public partial class TenantSwitchList
 {
+    /// <summary>From how many tenants on the list gets a search.</summary>
+    private const int SearchFrom = 8;
+
+    private string? searchText;
     private Guid? switchingTenantId;
     private TenantDto[] disabledIn = [];
     private TenantDto[] invitations = [];
     private TenantDto[] switchTargets = [];
 
 
+    [CascadingParameter] public BitDir? CurrentDir { get; set; }
+
     [Parameter] public IReadOnlyList<TenantDto> Tenants { get; set; } = [];
 
     /// <summary>A global admin is listed every active tenant and enters any of them, so none of them is an invitation to her or keeps her out.</summary>
     [Parameter] public bool IsGlobalAdmin { get; set; }
+
+    /// <summary>The tenant the session is in, which the list leaves out.</summary>
+    [Parameter] public Guid? CurrentTenantId { get; set; }
 
     [Parameter] public EventCallback<TenantDto> OnSwitch { get; set; }
 
@@ -24,8 +33,12 @@ public partial class TenantSwitchList
 
         disabledIn = [.. Tenants.Where(IsDisabledIn)];
         invitations = [.. Tenants.Where(IsPendingInvitation)];
-        switchTargets = [.. Tenants.Where(tenant => IsPendingInvitation(tenant) is false && IsDisabledIn(tenant) is false)];
+        switchTargets = [.. Tenants.Where(tenant => tenant.Id != CurrentTenantId && IsPendingInvitation(tenant) is false && IsDisabledIn(tenant) is false)];
     }
+
+    private IEnumerable<TenantDto> FoundTargets => string.IsNullOrWhiteSpace(searchText)
+        ? switchTargets
+        : switchTargets.Where(tenant => GetDisplayName(tenant)?.Contains(searchText.Trim(), StringComparison.CurrentCultureIgnoreCase) is true);
 
     private bool IsDisabledIn(TenantDto tenant) => IsGlobalAdmin is false && tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled;
 

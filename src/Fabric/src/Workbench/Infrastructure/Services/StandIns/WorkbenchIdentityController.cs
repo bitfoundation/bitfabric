@@ -17,6 +17,7 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 /// </summary>
 public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioState,
                                                 WorkbenchElevation elevation,
+                                                WorkbenchAccess access,
                                                 IAuthTokenProvider tokenProvider,
                                                 IStringLocalizer<AppStrings> localizer,
                                                 IStringLocalizer<WorkbenchStrings> workbenchLocalizer)
@@ -28,7 +29,7 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
 
         if (request.ElevatedAccessToken is { } code)
         {
-            if (code.Length is not 6 || code.All(char.IsAsciiDigit) is false)
+            if (code.Length is not 6 || code.All(char.IsAsciiDigit) is false || (access.Case is not null && code is WorkbenchAccess.WrongCode))
                 throw new BadRequestException(localizer[nameof(AppStrings.InvalidToken)]);
 
             elevation.Confirm();
@@ -36,6 +37,14 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
         else if (request.WebAuthnClientResponse is not null)
         {
             elevation.Confirm();
+        }
+        else if (request.RequestedTenantId is { } tenantId)
+        {
+            access.EnterTenant(tenantId);
+        }
+        else
+        {
+            access.Refresh();
         }
 
         return new()

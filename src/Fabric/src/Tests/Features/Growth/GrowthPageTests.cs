@@ -29,7 +29,7 @@ public class GrowthPageTests
         await using var server = await StartServer(growth);
         await using var ctx = server.CreateBunitContext();
 
-        var cut = Render(ctx);
+        var cut = await Render(ctx);
 
         cut.WaitForAssertion(() => Assert.AreEqual("17", cut.Find(".hero-value").TextContent.Trim()));
         Assert.Contains(AppStrings.GrowthWindowMonth, cut.Markup);
@@ -55,7 +55,7 @@ public class GrowthPageTests
         await using var server = await StartServer(growth);
         await using var ctx = server.CreateBunitContext();
 
-        var cut = Render(ctx);
+        var cut = await Render(ctx);
 
         cut.WaitForAssertion(() => Assert.Contains(AppStrings.GrowthEmptyTitle, cut.Markup));
         Assert.IsEmpty(cut.FindAll(".growth-periods"));
@@ -70,7 +70,7 @@ public class GrowthPageTests
         await using var server = await StartServer(growth);
         await using var ctx = server.CreateBunitContext();
 
-        var cut = Render(ctx);
+        var cut = await Render(ctx);
 
         cut.WaitForAssertion(() => Assert.Contains(AppStrings.GrowthError, cut.Markup));
         cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.GrowthRetry).Click();
@@ -89,7 +89,7 @@ public class GrowthPageTests
         await using var server = await StartServer(growth);
         await using var ctx = server.CreateBunitContext();
 
-        var cut = Render(ctx);
+        var cut = await Render(ctx);
 
         cut.WaitForAssertion(() => Assert.AreEqual("17", cut.Find(".hero-value").TextContent.Trim()));
         var projectsTab = cut.FindAll("[role=tab]").Single(tab => tab.TextContent.Contains(AppStrings.GrowthProjects));
@@ -174,14 +174,24 @@ public class GrowthPageTests
         return server;
     }
 
-    private static IRenderedComponent<CascadingValue<Task<AuthenticationState>>> Render(BunitContext ctx)
+    private static async Task<IRenderedComponent<CascadingValue<Task<AuthenticationState>>>> Render(BunitContext ctx)
     {
         ClaimsPrincipal admin = new(new ClaimsIdentity([new Claim(ClaimTypes.Name, "Admin"), new Claim(ClaimTypes.Role, AppRoles.GlobalAdmin)], "Test"));
+
+        await ctx.Services.GetRequiredService<IStorageService>().SetItem("access_token", VerifiedAccessToken());
 
         ctx.Services.GetRequiredService<NavigationManager>().NavigateTo(PageUrls.Growth);
 
         return ctx.Render<CascadingValue<Task<AuthenticationState>>>(parameters => parameters
             .Add(p => p.Value, Task.FromResult(new AuthenticationState(admin)))
             .AddChildContent<GrowthPage>());
+    }
+
+    /// <summary>What the page looks for before it reads: a session that has lately confirmed it's the user.</summary>
+    private static string VerifiedAccessToken()
+    {
+        static string Encode(string json) => Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(json)).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+
+        return $$"""{{Encode("{}")}}.{{Encode($$"""{"{{AppClaimTypes.ELEVATED_SESSION}}":"{{DateTimeOffset.UtcNow.AddMinutes(30).ToUnixTimeSeconds()}}"}""")}}.signature""";
     }
 }
