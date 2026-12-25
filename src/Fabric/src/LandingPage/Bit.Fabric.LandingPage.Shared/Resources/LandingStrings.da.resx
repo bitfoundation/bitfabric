@@ -744,7 +744,7 @@
     <value>Hvordan prøver jeg det i demoen?</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>Log ind i demoen af administrationspanelet som store-user@bitplatform.dev med adgangskoden 12345678, og skift mellem de virksomheder, som brugeren hører til.</value>
+    <value>Log ind i demoen af administrationspanelet som willow-user@bitfabric.co og derefter som summit-user@bitfabric.co, begge med adgangskoden 12345678. Hver af dem ser kun sin egen virksomheds produkter.</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>Hvordan holdes hver virksomheds data adskilt?</value>

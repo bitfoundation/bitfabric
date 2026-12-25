@@ -768,7 +768,7 @@
     <value>چطور در دمو امتحانش کنم؟</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>با store-user@bitplatform.dev و رمز 12345678 وارد دموی پنل ادمین شوید و بین شرکت‌هایی که این کاربر عضوشان است جابه‌جا شوید.</value>
+    <value>با willow-user@bitfabric.co و بعد با summit-user@bitfabric.co وارد دموی پنل ادمین شوید؛ رمز هر دو 12345678 است. هر کدام فقط محصولات شرکت خودش را می‌بیند.</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>داده‌های هر شرکت چطور جدا نگه داشته می‌شود؟</value>
