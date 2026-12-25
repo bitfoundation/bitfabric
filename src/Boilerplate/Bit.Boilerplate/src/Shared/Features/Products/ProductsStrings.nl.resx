@@ -331,7 +331,10 @@
   <data name="StoreClearSearch" xml:space="preserve">
     <value>Zoekopdracht wissen</value>
   </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>Meer tonen</value>
+  <data name="StoreProductsLoading" xml:space="preserve">
+    <value>Producten laden…</value>
+  </data>
+  <data name="StoreProductsLoaded" xml:space="preserve">
+    <value>{0} producten meer, {1} tot nu toe.</value>
   </data>
 </root>

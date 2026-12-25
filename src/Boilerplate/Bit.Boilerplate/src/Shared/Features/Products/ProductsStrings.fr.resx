@@ -331,7 +331,10 @@
   <data name="StoreClearSearch" xml:space="preserve">
     <value>Effacer la recherche</value>
   </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>Afficher plus</value>
+  <data name="StoreProductsLoading" xml:space="preserve">
+    <value>Chargement des produits…</value>
+  </data>
+  <data name="StoreProductsLoaded" xml:space="preserve">
+    <value>{0} produits de plus, {1} jusqu’ici.</value>
   </data>
 </root>

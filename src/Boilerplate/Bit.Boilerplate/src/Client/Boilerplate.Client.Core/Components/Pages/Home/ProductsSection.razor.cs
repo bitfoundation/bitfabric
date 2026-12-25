@@ -5,8 +5,8 @@ using Boilerplate.Shared.Features.Categories;
 namespace Boilerplate.Client.Core.Components.Pages.Home;
 
 /// <summary>
-/// The store's products: a page at a time, by name, narrowed down by a category the shopper picks and by what they
-/// searched for. Both come from the page and go back to it, which keeps them in the address.
+/// The store's products by name, a page more as the shopper scrolls, narrowed down by a category they pick and by what
+/// they searched for. Both come from the page and go back to it, which keeps them in the address.
 /// </summary>
 public partial class ProductsSection
 {
@@ -26,13 +26,9 @@ public partial class ProductsSection
 
     private ElementReference sectionRef;
     private List<CategoryDto>? categories;
-    private List<ProductDto>? products;
-    private bool isLoading;
-    private bool loadFailed;
-    private bool hasMore;
+    private BitInfiniteScrolling<ProductDto>? productsList;
     private string? loadedSearchText;
     private Guid? loadedCategoryId;
-    private CancellationTokenSource? loadCts;
 
     private CategoryDto? SelectedCategory => categories?.FirstOrDefault(c => c.Id == CategoryId);
 
@@ -56,6 +52,10 @@ public partial class ProductsSection
         }
     }
 
+    private string EmptyText => string.IsNullOrEmpty(SearchText)
+        ? Localizer[nameof(AppStrings.NoProductsToShow)]
+        : Localizer[nameof(AppStrings.StoreNoSearchResults), SearchText];
+
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
@@ -63,7 +63,7 @@ public partial class ProductsSection
         loadedSearchText = SearchText;
         loadedCategoryId = CategoryId;
 
-        await Task.WhenAll(LoadCategories(), LoadMore());
+        await LoadCategories();
     }
 
     protected override async Task OnAfterFirstRenderAsync()
@@ -89,7 +89,15 @@ public partial class ProductsSection
         loadedSearchText = SearchText;
         loadedCategoryId = CategoryId;
 
-        await Reload(scrollIntoView: isNewSearch);
+        // Rather than the list's ResetKey, which leaves a first page still on its way to the old category or search.
+        var loading = productsList?.RefreshDataAsync() ?? Task.CompletedTask;
+
+        if (isNewSearch)
+        {
+            await ScrollIntoView();
+        }
+
+        await loading;
     }
 
     public async Task ScrollIntoView(bool smoothly = true)
@@ -126,79 +134,33 @@ public partial class ProductsSection
         await SearchTextChanged.InvokeAsync(null);
     }
 
-    private async Task Reload(bool scrollIntoView)
+    private async ValueTask<IEnumerable<ProductDto>> LoadProducts(BitInfiniteScrollingItemsProviderRequest request)
     {
-        products = null;
-        hasMore = false;
-
-        var loading = LoadMore();
-
-        if (scrollIntoView)
+        var query = new ODataQuery
         {
-            StateHasChanged();
-            await ScrollIntoView();
+            Top = request.Count,
+            Skip = request.Skip,
+            OrderBy = nameof(ProductDto.Name)
+        };
+
+        if (CategoryId is not null)
+        {
+            query.AndFilter = $"{nameof(ProductDto.CategoryId)} eq {CategoryId}";
         }
 
-        await loading;
+        if (string.IsNullOrWhiteSpace(SearchText) is false)
+        {
+            var text = SearchText.Trim().ToLowerInvariant().Replace("'", "''");
+            query.AndFilter = $"contains(tolower({nameof(ProductDto.Name)}),'{text}') or contains(tolower({nameof(ProductDto.CategoryName)}),'{text}')";
+        }
+
+        return await productViewController.WithQuery(query).Get(request.CancellationToken);
     }
 
-    /// <summary>
-    /// The next page, after the ones already shown. A newer load - another category or another search - cancels this one,
-    /// so an older answer arriving late never replaces the newer.
-    /// </summary>
-    private async Task LoadMore()
-    {
-        loadCts?.Cancel();
-        loadCts?.Dispose();
-        loadCts = CancellationTokenSource.CreateLinkedTokenSource(CurrentCancellationToken);
-        var cancellationToken = loadCts.Token;
+    /// <summary>The list says so in its place and offers Try again.</summary>
+    private void HandleLoadError(Exception exp) => ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
 
-        isLoading = true;
-        loadFailed = false;
-
-        try
-        {
-            var query = new ODataQuery
-            {
-                Top = PageSize,
-                Skip = products?.Count ?? 0,
-                OrderBy = nameof(ProductDto.Name)
-            };
-
-            if (CategoryId is not null)
-            {
-                query.AndFilter = $"{nameof(ProductDto.CategoryId)} eq {CategoryId}";
-            }
-
-            if (string.IsNullOrWhiteSpace(SearchText) is false)
-            {
-                var text = SearchText.Trim().ToLowerInvariant().Replace("'", "''");
-                query.AndFilter = $"contains(tolower({nameof(ProductDto.Name)}),'{text}') or contains(tolower({nameof(ProductDto.CategoryName)}),'{text}')";
-            }
-
-            var page = await productViewController.WithQuery(query).Get(cancellationToken);
-
-            if (cancellationToken.IsCancellationRequested) return;
-
-            products = [.. products ?? [], .. page];
-            hasMore = page.Count == PageSize;
-        }
-        catch (Exception) when (cancellationToken.IsCancellationRequested)
-        {
-        }
-        catch (Exception exp)
-        {
-            loadFailed = true;
-            ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
-        }
-        finally
-        {
-            if (cancellationToken.IsCancellationRequested is false)
-            {
-                isLoading = false;
-            }
-        }
-    }
+    private Task TryAgain() => productsList!.LoadMoreAsync();
     //#if (signalR == true)
 
     private void AskAiAssistant()
@@ -206,15 +168,4 @@ public partial class ProductsSection
         PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, SearchText);
     }
     //#endif
-
-    protected override async ValueTask DisposeAsync(bool disposing)
-    {
-        await base.DisposeAsync(disposing);
-
-        if (disposing)
-        {
-            loadCts?.Cancel();
-            loadCts?.Dispose();
-        }
-    }
 }

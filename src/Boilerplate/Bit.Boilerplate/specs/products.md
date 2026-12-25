@@ -40,7 +40,7 @@ The product catalog: categories and the products in them. A project has one of t
   - Acceptance: with no products it says "No products yet" and asks for a category and its products (`/pages/dashboard?data=empty`); while loading it shows the chart's placeholder (`/pages/dashboard?data=loading`).
 <!--#endif-->
 <!--#if (module == "Sales")-->
-- **The store's home page** puts the products first: a search box and Shop now beside a spotlight of the six newest products, those with a picture first, then the store's promises (delivery, returns and support), the categories that hold products, and every product as a card, twelve at a time with Show more. A card shows the product's picture, name, category and price, and opens its page.
+- **The store's home page** puts the products first: a search box and Shop now beside a spotlight of the six newest products, those with a picture first, then the store's promises (delivery, returns and support), the categories that hold products, and every product as a card, twelve more as the shopper scrolls. A card shows the product's picture, name, category and price, and opens its page.
   - Acceptance: the spotlight's arrows sit below its pictures, never on them, on a phone and a desktop. A category shows only its products and how many it holds. A search shows the products whose name or category holds the words, in every category, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
   - The category and the search are in the address, `/?category=<category id>&q=<text>`, so a link opens the store at them, prerendered and scrolled to the products; a product's page links to its category this way. Picking a category or searching replaces the address rather than adding a step to Back, and the cache keeps a page for each address.
 <!--#if (signalR == true)-->
@@ -82,6 +82,7 @@ The product catalog: categories and the products in them. A project has one of t
 - **The home page shows what the server has**: its products and the categories that hold one. The store's promises are the only fixed content, sample texts a project rewrites for its business.
 - **Shoppers get the categories from the products' api**, anonymous and cached like the products: the Categories api is for the people who run the store and asks for their permission.
 - **The spotlight never plays by itself**: the shopper steps through it.
+- **The home page's products load as the shopper scrolls, never behind a button**: browsing the store takes no click between one product and the next.
 - **An address with a category or a search names the whole store as its canonical page**, so search engines index the home page once rather than once per category and search.
 - **The store is pre-rendered.** It is found through its product pages, so search engines, link previews and a shopper on a slow phone get each page's HTML at once: `PrerenderEnabled` ships `true`, in Development too.
 <!--#if (cloudflare == true)-->

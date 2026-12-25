@@ -331,7 +331,10 @@
   <data name="StoreClearSearch" xml:space="preserve">
     <value>清除搜索</value>
   </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>显示更多</value>
+  <data name="StoreProductsLoading" xml:space="preserve">
+    <value>正在加载商品…</value>
+  </data>
+  <data name="StoreProductsLoaded" xml:space="preserve">
+    <value>又加载了 {0} 件商品，目前共 {1} 件。</value>
   </data>
 </root>

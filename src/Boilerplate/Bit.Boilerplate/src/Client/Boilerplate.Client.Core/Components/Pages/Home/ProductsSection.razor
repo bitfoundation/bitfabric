@@ -33,67 +33,53 @@
         </div>
     }
 
-    @if (loadFailed && products is not { Count: > 0 })
-    {
-        <div class="state">
-            <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.ProductsCouldNotBeLoaded)]</BitText>
-            <BitButton AutoLoading OnClick="WrapHandled(LoadMore)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
-        </div>
-    }
-    else if (isLoading is false && products is { Count: 0 })
-    {
-        <div class="state">
-            <BitIcon IconName="@BitIconName.Search" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
-            @if (string.IsNullOrEmpty(SearchText))
+    <BitInfiniteScrolling @ref="productsList"
+                          TItem="ProductDto"
+                          Preload
+                          RootMargin="600px"
+                          PageSize="PageSize"
+                          ItemsProvider="LoadProducts"
+                          ItemKey="product => product.Id"
+                          ScrollerSelector="@($"#{BitAppShell.ContainerId}")"
+                          OnError="HandleLoadError"
+                          EmptyText="@EmptyText"
+                          LoadingMessage="@Localizer[nameof(AppStrings.StoreProductsLoading)]"
+                          LoadedMessage="@Localizer[nameof(AppStrings.StoreProductsLoaded)]"
+                          ErrorMessage="@Localizer[nameof(AppStrings.ProductsCouldNotBeLoaded)]"
+                          Classes="@(new() { Root = "grid", LastElement = "grid-end", Loading = "grid-loading", Empty = "grid-empty" })">
+        <ItemTemplate Context="product">
+            <article>
+                <ProductCard Product="product" />
+            </article>
+        </ItemTemplate>
+        <LoadingTemplate>
+            @foreach (var placeholder in Enumerable.Range(0, PageSize))
             {
-                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.NoProductsToShow)]</BitText>
+                <ProductCard @key="placeholder" />
             }
-            else
-            {
-                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.StoreNoSearchResults), SearchText]</BitText>
-                <BitStack Horizontal Wrap FitHeight HorizontalAlign="BitAlignment.Center" Gap="0.5rem">
-                    <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(ClearSearch)">@Localizer[nameof(AppStrings.StoreClearSearch)]</BitButton>
-                    @*#if (signalR == true)*@
-                    <FeatureView Access="switches => switches.AiChat">
-                        <BitButton IconName="@BitIconName.Robot" OnClick="WrapHandled(AskAiAssistant)">@Localizer[nameof(AppStrings.StoreAskAiAssistant)]</BitButton>
-                    </FeatureView>
-                    @*#endif*@
-                </BitStack>
-            }
-        </div>
-    }
-    else
-    {
-        <ul class="grid">
-            @foreach (var product in products ?? [])
-            {
-                <li @key="product.Id">
-                    <ProductCard Product="product" />
-                </li>
-            }
-            @if (isLoading)
-            {
-                @foreach (var placeholder in Enumerable.Range(0, PageSize))
+        </LoadingTemplate>
+        <EmptyTemplate>
+            <div class="state">
+                <BitIcon IconName="@BitIconName.Search" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
+                <BitText Typography="BitTypography.Subtitle1">@EmptyText</BitText>
+                @if (string.IsNullOrEmpty(SearchText) is false)
                 {
-                    <li @key="placeholder"><ProductCard /></li>
+                    <BitStack Horizontal Wrap FitHeight HorizontalAlign="BitAlignment.Center" Gap="0.5rem">
+                        <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(ClearSearch)">@Localizer[nameof(AppStrings.StoreClearSearch)]</BitButton>
+                        @*#if (signalR == true)*@
+                        <FeatureView Access="switches => switches.AiChat">
+                            <BitButton IconName="@BitIconName.Robot" OnClick="WrapHandled(AskAiAssistant)">@Localizer[nameof(AppStrings.StoreAskAiAssistant)]</BitButton>
+                        </FeatureView>
+                        @*#endif*@
+                    </BitStack>
                 }
-            }
-        </ul>
-
-        @if (loadFailed)
-        {
+            </div>
+        </EmptyTemplate>
+        <ErrorTemplate>
             <div class="state">
                 <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.ProductsCouldNotBeLoaded)]</BitText>
-                <BitButton AutoLoading OnClick="WrapHandled(LoadMore)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
+                <BitButton OnClick="WrapHandled(TryAgain)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
             </div>
-        }
-        else if (hasMore && isLoading is false)
-        {
-            <div class="more">
-                <BitButton Variant="BitVariant.Outline" AutoLoading OnClick="WrapHandled(LoadMore)">
-                    @Localizer[nameof(AppStrings.StoreShowMore)]
-                </BitButton>
-            </div>
-        }
-    }
+        </ErrorTemplate>
+    </BitInfiniteScrolling>
 </section>

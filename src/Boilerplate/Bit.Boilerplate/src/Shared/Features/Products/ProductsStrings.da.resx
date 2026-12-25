@@ -331,7 +331,10 @@
   <data name="StoreClearSearch" xml:space="preserve">
     <value>Ryd søgning</value>
   </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>Vis flere</value>
+  <data name="StoreProductsLoading" xml:space="preserve">
+    <value>Indlæser produkter…</value>
+  </data>
+  <data name="StoreProductsLoaded" xml:space="preserve">
+    <value>{0} produkter mere, {1} indtil nu.</value>
   </data>
 </root>
