@@ -6,8 +6,9 @@ namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
 /// A user holds privileged access - the pages and actions behind it - on a limited number of devices at once, read from
-/// settings. The device past the limit is signed in without it, is told why, and earns it back at its next refresh once
-/// another device signs out. A tenant of her own can't lift the limit where another tenant sets it.
+/// settings. The device past the limit is signed in without it and earns it back at its next refresh once another device
+/// signs out. A page behind it lists the other devices, and signing one out right there opens the page. A tenant of her own
+/// can't lift the limit where another tenant sets it.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class PrivilegedSessionLimitTests : AppPageTest
@@ -33,6 +34,7 @@ public class PrivilegedSessionLimitTests : AppPageTest
             await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions.Where(us => us.UserId == user.Id).ExecuteDeleteAsync(cancellationToken);
         }
 
+        await JoinATenantWithTheUsersPage(server, user.Id, cancellationToken);
 
         List<AppClient> devices = [];
 
@@ -47,25 +49,34 @@ public class PrivilegedSessionLimitTests : AppPageTest
                 Assert.AreEqual("true", PrivilegedClaim(await client.Services.GetRequiredService<IStorageService>().GetItem("access_token")), $"Device {device + 1} of {limit} isn't privileged.");
             }
 
-            // The browser is one device too many.
+            // One device too many, until another one signs out and leaves it its place.
+            var waitingDevice = otherDevicesServer.CreateAppClient();
+            devices.Add(waitingDevice);
+            Assert.IsFalse(await waitingDevice.AuthManager.SignIn(new() { Email = user.Email, Password = user.Password }, cancellationToken));
+            Assert.AreEqual("false", PrivilegedClaim(await waitingDevice.Services.GetRequiredService<IStorageService>().GetItem("access_token")), "The device past the limit is privileged.");
+
+            await devices[0].AuthManager.SignOut(cancellationToken);
+            Assert.AreEqual("true", PrivilegedClaim(await waitingDevice.AuthManager.RefreshToken(requestedBy: nameof(PrivilegedSessionLimit))),
+                "The device didn't earn the privilege back after another one signed out.");
+
+            // The browser is one device too many again.
             await user.SignIn(Page, server);
             Assert.AreEqual("false", PrivilegedClaim(await AccessTokenInTheBrowser()), "The device past the limit is privileged.");
 
+            await Page.GoToInApp(PageUrls.Users);
+            await Expect(Page.GetByText(AppStrings.NotAuthorizedDevicesTitle)).ToBeVisibleAsync();
 
-            // Once another device signs out, its next refresh earns the privilege back. A page behind privileged access
-            // starts one: the page that refuses it refreshes the token first, in case the new one carries what was missing.
-            await devices[0].AuthManager.SignOut(cancellationToken);
-            await Page.GoToInApp(PageUrls.Roles);
+            var otherDevices = Page.GetByRole(AriaRole.List, new() { Name = AppStrings.OtherSessions }).GetByRole(AriaRole.Listitem);
+            await Expect(otherDevices).ToHaveCountAsync(limit);
+            await otherDevices.First.GetByRole(AriaRole.Button).ClickAsync();
 
-            var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
-            while (PrivilegedClaim(await AccessTokenInTheBrowser()) is not "true")
-            {
-                if (DateTimeOffset.UtcNow >= deadline)
-                    Assert.Fail("The device never earned the privilege back after another one signed out.");
+            // A password proves less than signing a device out asks for. The same code is all the page itself asks for next.
+            var stepUpCode = await server.WaitForCapturedEmail(user.Email, captured => captured.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
+            await BitOtpInputUtils.FillOtpInputs(Page, stepUpCode.Token!);
 
-                await Task.Delay(TimeSpan.FromMilliseconds(250), cancellationToken);
-            }
-
+            await Expect(Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder)).ToBeVisibleAsync();
+            Assert.AreEqual(PageUrls.Users, new Uri(Page.Url).AbsolutePath, "The page has to open where it was asked for.");
+            Assert.AreEqual("true", PrivilegedClaim(await AccessTokenInTheBrowser()));
         }
         finally
         {
@@ -122,6 +133,11 @@ public class PrivilegedSessionLimitTests : AppPageTest
             // ...but back in the tenant that sets the limit, where it's already reached, she isn't privileged.
             Assert.AreEqual("false", PrivilegedClaim(await SwitchTenant(cappedDevice, TenantConfiguration.SeededTenantId, cancellationToken)),
                 "The privilege earned in her own tenant followed her back into one that limits it.");
+
+            // A device that holds one of the places keeps it when it goes there and back.
+            await SwitchTenant(firstDevice, ownTenant.Id, cancellationToken);
+            Assert.AreEqual("true", PrivilegedClaim(await SwitchTenant(firstDevice, TenantConfiguration.SeededTenantId, cancellationToken)),
+                "Switching tenants cost the device its own place.");
         }
         finally
         {
@@ -157,6 +173,26 @@ public class PrivilegedSessionLimitTests : AppPageTest
         return tokens.AccessToken!;
     }
 
+
+    private static async Task JoinATenantWithTheUsersPage(AppTestServer server, Guid userId, CancellationToken cancellationToken)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        var marker = Guid.NewGuid().ToString("N")[..10];
+        var tenant = new Tenant { Id = Guid.NewGuid(), Name = $"t-{marker}", Title = $"Test {marker}" };
+        var roleName = $"users-{marker}";
+        var role = new Role { Id = Guid.NewGuid(), Name = roleName, NormalizedName = roleName.ToUpperInvariant(), ConcurrencyStamp = Guid.NewGuid().ToString(), TenantId = tenant.Id };
+
+        await dbContext.Tenants.AddAsync(tenant, cancellationToken);
+        // Accepted, so signing in selects this tenant.
+        await dbContext.TenantMemberships.AddAsync(new TenantMembership { Id = Guid.NewGuid(), TenantId = tenant.Id, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, cancellationToken);
+        await dbContext.Roles.AddAsync(role, cancellationToken);
+        await dbContext.RoleClaims.AddAsync(new RoleClaim { RoleId = role.Id, ClaimType = AppClaimTypes.FEATURES, ClaimValue = AppFeatures.Management.Users_View }, cancellationToken);
+        await dbContext.UserRoles.AddAsync(new UserRole { UserId = userId, RoleId = role.Id, TenantId = tenant.Id }, cancellationToken);
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+    }
 
     private async Task<string?> AccessTokenInTheBrowser() => await Page.EvaluateAsync<string?>("() => localStorage.getItem('access_token')");
 

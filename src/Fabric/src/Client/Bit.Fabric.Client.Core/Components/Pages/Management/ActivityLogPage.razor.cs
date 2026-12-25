@@ -80,6 +80,16 @@ public partial class ActivityLogPage
     {
         try
         {
+            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            {
+                if (request.Take is not null)
+                {
+                    status = AuditListStatus.Failed;
+                }
+
+                return new([], 0);
+            }
+
             var query = new ODataQuery
             {
                 Top = request.Take, // null when exporting (CSV/Excel) so the server returns every matching row.

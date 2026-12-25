@@ -1226,16 +1226,16 @@
         <value>Fall</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Ingen tenant vald</value>
+        <value>Välj en tenant</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Ingen tenant att byta till</value>
+        <value>Ingen tenant alls</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>Ingen privilegierad session</value>
+        <value>En enhet för mycket</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>Ingen behörighet</value>
+        <value>Ingen åtkomst alls</value>
     </data>
     <data name="CalendarViewDay" xml:space="preserve">
         <value>Dag</value>
@@ -5966,5 +5966,32 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Dialogruta</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>Bara en inbjudan</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>Många tenants</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>Ingen åtkomst i den här tenanten</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>Två enheter för mycket</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>Bekräfta: alla sätt</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>Bekräfta: bara en kod</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>Alla, en i taget</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>Sidan de bad om är öppen.</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>Börja om</value>
     </data>
 </root>

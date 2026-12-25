@@ -21,6 +21,12 @@ public partial class ManageAllTenantsPage
 
         try
         {
+            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            {
+                loadFailed = req.Take is not null;
+                return new([], 0);
+            }
+
             var query = new ODataQuery
             {
                 Top = req.Take, // null when exporting (CSV/Excel) so the server returns every matching row.

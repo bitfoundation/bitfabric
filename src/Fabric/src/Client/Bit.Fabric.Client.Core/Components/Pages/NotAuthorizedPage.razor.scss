@@ -1,5 +1,45 @@
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
 section {
     width: 100%;
     height: 100%;
-    padding: 1rem;
+}
+
+.panel {
+    gap: 1.5rem;
+    width: 100%;
+    display: flex;
+    max-width: 27rem;
+    min-height: 100%;
+    margin-inline: auto;
+    padding-block: 1rem;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.intro {
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.badge {
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, #{$bit-color-primary} 14%, transparent);
+}
+
+.others {
+    gap: 0.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+::deep .signed-in-as {
+    margin-block-start: 0.5rem;
 }

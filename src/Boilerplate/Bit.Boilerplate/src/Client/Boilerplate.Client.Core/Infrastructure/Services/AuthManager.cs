@@ -242,11 +242,14 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
                 {
                     if (exp is not TransientException || ignoreTransientException is false)
                     {
+                        // A wrong code is said under its field (See ElevatedAccessForm).
+                        var isWrongCode = elevatedAccessToken is not null && exp is BadRequestException { Key: nameof(AppStrings.InvalidToken) };
+
                         exceptionHandler.Handle(exp, parameters: new()
                         {
                             { "AdditionalData", "Refreshing access token failed." },
                             { "RefreshTokenRequestedBy", requestedBy }
-                        }, displayKind: ExceptionDisplayKind.NonInterrupting);
+                        }, displayKind: isWrongCode ? ExceptionDisplayKind.None : ExceptionDisplayKind.NonInterrupting);
                     }
 
                     if (exp is UnauthorizedException && await storageService.GetItem("refresh_token") == refreshToken) // refresh token is also invalid
@@ -315,15 +318,17 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     /// <summary>
     /// Makes sure the session satisfies <see cref="AuthPolicies.ELEVATED_ACCESS"/>, collecting the proof through
     /// <see cref="ElevatedAccessService"/> if it doesn't. An already elevated session passes silently.
+    /// Call it before every request that needs the policy, a read included: a page stays open after the elevation ends.
     /// </summary>
-    public async Task<bool> TryEnterElevatedAccessMode(CancellationToken cancellationToken)
+    public async Task<bool> TryEnterElevatedAccessMode(CancellationToken cancellationToken, bool restoreFocus = true)
     {
-        var user = IAuthTokenProvider.ParseAccessToken(await tokenProvider.GetAccessToken(), validateExpiry: true);
+        // The elevation outlives the access token that names its deadline, and the request renews an expired token itself.
+        var user = IAuthTokenProvider.ParseAccessToken(await tokenProvider.GetAccessToken(), validateExpiry: false);
 
         if (await authorizationService.IsAuthorized(user, AuthPolicies.ELEVATED_ACCESS))
             return true;
 
-        return await elevatedAccessService.Show(cancellationToken);
+        return await elevatedAccessService.Show(cancellationToken, restoreFocus);
     }
 
     //#if (multitenant == true)

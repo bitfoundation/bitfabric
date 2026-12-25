@@ -184,9 +184,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>Profiel</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>Probeer andere sessies te verwijderen</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -626,9 +623,6 @@
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>Je bent niet geautoriseerd</value>
   </data>
-  <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>Je hebt geen toestemming om deze pagina te openen.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>Afbeelding is te klein. Minimale vereiste afmetingen zijn {0}x{1}, maar de huidige afmetingen zijn {2}x{3}.</value>
   </data>
@@ -737,7 +731,7 @@
     <value>Bevestig dat jij het bent</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>Deze wijziging raakt de beveiliging van je account.</value>
+    <value>Je gaat iets gevoeligs bekijken of wijzigen.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>Vingerafdruk of Face ID gebruiken</value>
@@ -1893,5 +1887,29 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>heeft uw toegang ingeschakeld</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>Nog {0} stappen</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>Wat je kunt doen</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>Meld je aan en deze pagina opent hier meteen.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>Je hebt geen toegang tot deze pagina</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>Iemand die deze app beheert, kan je die geven.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>Je bent op te veel apparaten aangemeld</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>Deze pagina opent op een beperkt aantal van je apparaten. Maak plaats voor dit apparaat en ze opent hier meteen.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>Deze pagina bevat gevoelige informatie. Bevestig dat jij het bent en ze opent hier meteen.</value>
   </data>
 </root>

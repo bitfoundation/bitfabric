@@ -154,8 +154,6 @@ public partial class ChromeShell
     {
         var authUser = (await authenticationStateProvider.GetAuthenticationStateAsync()).User;
 
-        var tenantIsSelected = await AuthorizationService.IsAuthorized(authUser, AuthPolicies.TENANT_SELECTED);
-
         var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.UserGroupsPage);
         var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_View);
         var manageOAuthClients = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.OAuthClients_Manage);
@@ -165,11 +163,6 @@ public partial class ChromeShell
         var manageJobs = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Jobs_Manage);
 
         var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.SystemPrompts_Write);
-
-        if (tenantIsSelected is false)
-        {
-            manageRoles = manageUsers = manageAppSettings = viewActivityLog = false;
-        }
 
         var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
 

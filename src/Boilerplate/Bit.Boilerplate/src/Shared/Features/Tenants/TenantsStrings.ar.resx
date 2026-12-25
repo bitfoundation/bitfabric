@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>وصولك إلى {0} معطّل. اطلب من أحد مسؤوليه إعادة تفعيله.</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>اختر مستأجرًا</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>المستأجرون لديك</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>البحث في المستأجرين</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>لا يوجد مستأجر بهذا الاسم.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>اقبل دعوتك</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>لست في أي مستأجر بعد</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>ليس لديك حق الوصول إلى هذه الصفحة في {0}</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>تعرض هذه الصفحة بيانات مستأجر واحد. اقبل الدعوة وستُفتح هنا مباشرة.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>تعرض هذه الصفحة بيانات مستأجر واحد. اختر مستأجرك وستُفتح هنا مباشرة.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>تعرض هذه الصفحة بيانات مستأجر واحد. أنشئ مستأجرًا أو اطلب دعوة من مستأجرك، ثم عد إلى هنا.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>يمكن لأحد مسؤوليه أن يمنحك إياه. وإذا كان لديك حق الوصول في مستأجر آخر، فبدّل إليه هنا.</value>
+  </data>
 </root>

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication.BearerToken;
 using Boilerplate.Server.Api.Features.PushNotification;
 //#endif
 //#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Server.Api.Features.AppSettings;
 //#endif
 
@@ -278,16 +279,16 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
     //#if (multitenant == true)
     /// <summary>
-    /// When the user signs in, her tenants' FirstOrDefault id gets used as the tenant id claim; if none, the claim doesn't get added at all.
+    /// The tenant a sign-in enters, and a refresh of a session that has none: the one the user was in last, else the one accepted first.
+    /// If none, the claim doesn't get added at all.
     /// Only accepted memberships of active tenants are considered here; invited users can switch into the tenant
     /// afterwards, which accepts the invitation by setting TenantMembership's AcceptedOn.
     /// </summary>
     private async Task<Guid?> GetTenantId(Guid userId, CancellationToken cancellationToken)
     {
         return await DbContext.TenantMemberships
-            .Where(tm => tm.UserId == userId && tm.AcceptedOn != null && tm.DisabledOn == null && tm.Tenant!.IsActive)
-            .OrderBy(tm => tm.AcceptedOn)
-            .Select(tm => (Guid?)tm.TenantId)
+            .Where(tm => tm.UserId == userId)
+            .SelectTenantToEnter()
             .FirstOrDefaultAsync(cancellationToken);
     }
     //#endif
@@ -349,7 +350,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var isPrivileged = hasUnlimitedPrivilegedSessions ||
             userSession.Privileged is true || // Once session gets privileged, it stays privileged until gets deleted (but see Refresh: switching tenant clears it, so it is re-earned under the new tenant's claims).
-            await DbContext.UserSessions.CountAsync(us => us.UserId == userSession.UserId && us.Privileged == true, cancellationToken) < maxPrivilegedSessionsCount;
+            await DbContext.UserSessions.CountAsync(us => us.UserId == userSession.UserId && us.Id != userSession.Id && us.Privileged == true, cancellationToken) < maxPrivilegedSessionsCount;
 
         userClaimsPrincipalFactory.SessionClaims.Add(new(AppClaimTypes.PRIVILEGED_SESSION, isPrivileged ? "true" : "false"));
         userClaimsPrincipalFactory.SessionClaims.Add(new(AppClaimTypes.MAX_PRIVILEGED_SESSIONS, maxPrivilegedSessionsCount.ToString(CultureInfo.InvariantCulture)));
@@ -377,10 +378,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     }
 
     /// <summary>
-    /// The elevated session stays effective only for a short window (the access token's lifetime), after which the
+    /// The elevated session stays effective only for a short window, which outlives the access token, after which the
     /// <see cref="AuthPolicies.ELEVATED_ACCESS"/> policy is no longer satisfied even if the (now stale) claim is still present.
     /// </summary>
-    private DateTimeOffset NewElevatedSessionExpiresOn() => TimeProvider.GetUtcNow().Add(AppSettings.Identity.BearerTokenExpiration);
+    private DateTimeOffset NewElevatedSessionExpiresOn() => TimeProvider.GetUtcNow().Add(AppSettings.Identity.ElevatedAccessExpiration);
 
     [HttpPost]
     public async Task<ActionResult<TokenResponseDto>> Refresh(RefreshTokenRequestDto request, CancellationToken cancellationToken)
@@ -504,11 +505,22 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 if (await DbContext.Tenants.AnyAsync(t => t.Id == requestedTenantId && t.IsActive, cancellationToken) is false)
                     throw new UnauthorizedException().WithData("Reason", "Inactive (or nonexistent) tenants can't be switched into");
 
-                if (membership is { AcceptedOn: null })
-                    membership.AcceptedOn = TimeProvider.GetUtcNow(); // The invitation gets accepted the first time the user switches into the tenant.
+                if (membership is not null)
+                {
+                    membership.LastUsedOn = TimeProvider.GetUtcNow();
+                    membership.AcceptedOn ??= membership.LastUsedOn; // The invitation gets accepted the first time the user switches into the tenant.
+                }
 
                 tenantId = requestedTenantId;
+            }
+            else
+            {
+                // A session opened before its user had any tenant.
+                tenantId ??= await GetTenantId(user.Id, cancellationToken);
+            }
 
+            if (tenantId != userSession.TenantId)
+            {
                 userSession.TenantId = tenantId;
 
                 // The privileged flag is earned against the claims of ONE tenant: MAX_PRIVILEGED_SESSIONS lives on a

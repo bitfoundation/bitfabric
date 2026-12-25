@@ -1271,4 +1271,19 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="UserDisabled" xml:space="preserve">
     <value>Tu cuenta está deshabilitada. Contacta con soporte para que la vuelvan a habilitar.</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>Ver todas mis sesiones</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>Cierra sesión en uno de estos dispositivos</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>Cierra sesión en {0} de estos dispositivos</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>Cerrar sesión en {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>¿No ha llegado? Envíalo por</value>
+  </data>
 </root>

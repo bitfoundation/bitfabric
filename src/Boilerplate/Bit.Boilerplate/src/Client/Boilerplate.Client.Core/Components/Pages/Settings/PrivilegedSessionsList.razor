@@ -1,0 +1,52 @@
+@inherits AppComponentBase
+
+@* The devices that take the places of this one among the user's privileged sessions, to sign out of right on the not-authorized page. *@
+
+<section>
+    @if (loadFailed)
+    {
+        <LoadFailedMessage OnRetry="WrapHandled(Load)" />
+    }
+    else if (isLoading)
+    {
+        <SectionLoading />
+    }
+    else
+    {
+        <BitText Typography="BitTypography.Subtitle2" Element="h3" aria-live="polite">
+            @(RemoveCount == 1 ? Localizer[nameof(AppStrings.SignOutOfOneDevice)] : Localizer[nameof(AppStrings.SignOutOfSomeDevices), RemoveCount])
+        </BitText>
+
+        <BitCard FullWidth NoShadow Border="BitColorKind.Secondary" Class="devices" role="list" aria-label="@Localizer[nameof(AppStrings.OtherSessions)]">
+            @foreach (var session in sessions)
+            {
+                <div @key="session.Id" class="device" role="listitem">
+                    <BitPersona FullWidth
+                                Class="session-persona"
+                                PrimaryText="@session.DeviceInfo"
+                                SecondaryText="@session.DisplayAddress"
+                                Classes="@(new() { SecondaryTextContainer = "session-text" })"
+                                Size="BitPersonaSize.Size56"
+                                CoinIcon="@BitIconInfo.Css("session-os")"
+                                Styles="@(new() { CoinIcon = $"--session-os:url({session.ImageUrl})" })">
+                        <PrimaryTextTemplate>
+                            <div class="session-address app-latin-digits">@(session.DeviceInfo ?? session.DisplayAddress)</div>
+                        </PrimaryTextTemplate>
+                        <SecondaryTextTemplate>
+                            <div>@session.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)</div>
+                            <div class="app-latin-digits">@session.DisplayAddress</div>
+                        </SecondaryTextTemplate>
+                    </BitPersona>
+                    <BitButton Color="BitColor.Error"
+                               Variant="BitVariant.Outline"
+                               Loading="removingSessionId == session.Id"
+                               Disabled="removingSessionId is not null && removingSessionId != session.Id"
+                               AriaLabel="@Localizer[nameof(AppStrings.SignOutOfDevice), session.DeviceInfo ?? session.DisplayAddress ?? ""]"
+                               OnClick="WrapHandled(() => Remove(session))">
+                        @Localizer[nameof(AppStrings.SignOut)]
+                    </BitButton>
+                </div>
+            }
+        </BitCard>
+    }
+</section>

@@ -176,7 +176,7 @@ public static class ApiODataTourFacts
                 //#if (multitenant == true)
                 "`TENANT_SELECTED`: the access token names a tenant.",
                 //#endif
-                "`ELEVATED_ACCESS` on a harmful action, like a delete: a few minutes after a 6-digit code, or after a two-factor sign-in."),
+                "`ELEVATED_ACCESS` on a harmful action, like a delete, and on the Management pages' reads: for 30 minutes after a 6-digit code, or after a two-factor sign-in."),
             new GuideText("Authorization says who may call an action, not which rows they may see. Rows a user may see are decided in the action, before the query is returned: whatever `$filter` the client sends is added to that `Where`, so it can narrow the rows, never widen them. The user's own sessions:"),
             new GuideCode(ApiODataFacts.UserSessions),
             //#if (multitenant == true)

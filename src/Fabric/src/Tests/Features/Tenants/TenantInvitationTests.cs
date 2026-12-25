@@ -17,7 +17,7 @@ public partial class TenantInvitationTests : AppPageTest
     /// <summary>
     /// A team's whole invitation journey, across two browsers: a new user creates her store and invites an address nobody
     /// owns yet. Until the invitee accepts, the store doesn't see her. The mailed link opens the page that accepts it, she
-    /// signs in for the first time there, and where the app refuses her for having no store she accepts right away. She
+    /// signs in for the first time there, and where a page needs a store she accepts right away. She
     /// leaves, and declines what is left of the invitation. The invitation e-mail is written in the invitee's language,
     /// and a global admin, who sees every store anyway, is offered no invitation to accept.
     /// </summary>
@@ -75,10 +75,10 @@ public partial class TenantInvitationTests : AppPageTest
         // Signing in accepted nothing.
         await AssertUserInTenantUsersList(Page, invitedEmail, shouldExist: false);
 
-        // ---- Refused for having no store, she is pointed to her stores and accepts the invitation right there ----
+        // ---- A page that needs a store offers her the invitation, and she accepts it right there ----
         await invitedPage.GoToInApp(PageUrls.Users);
 
-        await Expect(invitedPage.GetByText(AppStrings.SelectTenantMessage)).ToBeVisibleAsync();
+        await Expect(invitedPage.GetByText(AppStrings.NotAuthorizedInvitedTitle)).ToBeVisibleAsync();
         await Expect(invitedPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.ManageMyTenants }).Or(invitedPage.GetByRole(AriaRole.Link, new() { Name = AppStrings.ManageMyTenants })).First).ToBeVisibleAsync();
 
         var acceptHere = AcceptButton(invitedPage);
@@ -87,8 +87,9 @@ public partial class TenantInvitationTests : AppPageTest
 
         await acceptHere.ClickAsync();
 
-        // Signed into the store now, so the refusal no longer asks her to pick one.
-        await Expect(invitedPage.GetByText(AppStrings.SelectTenantMessage)).ToHaveCountAsync(0);
+        // Signed into the store now, whose members don't see its users.
+        await Expect(invitedPage.GetByText(AppStrings.NotAuthorizedAccessTitle)).ToBeVisibleAsync();
+        await Expect(invitedPage.GetByText(AppStrings.NotAuthorizedInvitedTitle)).ToHaveCountAsync(0);
 
         await invitedPage.GoToInApp(PageUrls.ManageMyTenants);
         await Expect(invitedPage.GetByText(tenantName).First).ToBeVisibleAsync();

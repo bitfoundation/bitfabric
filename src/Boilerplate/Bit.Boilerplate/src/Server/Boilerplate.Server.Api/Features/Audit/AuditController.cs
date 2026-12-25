@@ -17,6 +17,7 @@ public partial class AuditController : AppControllerBase, IAuditController
 
     [HttpGet]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+        Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
         //#if (multitenant == true)
         Authorize(Policy = AuthPolicies.TENANT_SELECTED),
         //#endif
@@ -28,6 +29,7 @@ public partial class AuditController : AppControllerBase, IAuditController
 
     [HttpGet]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+        Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
         //#if (multitenant == true)
         Authorize(Policy = AuthPolicies.TENANT_SELECTED),
         //#endif
@@ -45,6 +47,7 @@ public partial class AuditController : AppControllerBase, IAuditController
 
     [HttpGet("{itemType}/{itemId}")]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+        Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
         //#if (multitenant == true)
         Authorize(Policy = AuthPolicies.TENANT_SELECTED),
         //#endif

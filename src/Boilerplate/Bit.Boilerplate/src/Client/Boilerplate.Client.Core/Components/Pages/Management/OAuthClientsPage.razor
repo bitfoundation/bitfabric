@@ -3,6 +3,7 @@
 @attribute [Route(PageUrls.OAuthClients)]
 @attribute [Route("{culture?}" + PageUrls.OAuthClients)]
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
 @attribute [Authorize(Policy = AppFeatures.System.OAuthClients_Manage)]
 @inherits AppPageBase
 

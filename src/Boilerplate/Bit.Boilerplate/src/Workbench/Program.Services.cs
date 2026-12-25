@@ -46,6 +46,7 @@ public static partial class Program
             services.AddScoped<AuthenticationStateProvider, WorkbenchAuthenticationStateProvider>();
             // The access token, whether the session lately confirmed it's the user, and the refresh that confirms it.
             services.AddScoped<WorkbenchElevation>();
+            services.AddScoped<WorkbenchAccess>();
             services.AddScoped<IAuthTokenProvider, WorkbenchAuthTokenProvider>();
             services.AddScoped<IIdentityController, WorkbenchIdentityController>();
             services.AddSingleton<WorkbenchCircuitServices>();

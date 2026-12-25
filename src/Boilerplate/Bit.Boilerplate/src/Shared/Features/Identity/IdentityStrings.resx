@@ -1271,4 +1271,19 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="UserDisabled" xml:space="preserve">
     <value>Your account is disabled. Contact support to have it enabled again.</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>See all my sessions</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>Sign out of one of these devices</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>Sign out of {0} of these devices</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>Sign out of {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>Didn't arrive? Send it by</value>
+  </data>
 </root>

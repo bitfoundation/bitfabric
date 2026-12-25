@@ -2,41 +2,47 @@
 
 @if (shown)
 {
-    <BitStack Horizontal Wrap HorizontalAlign="BitAlignment.Center" VerticalAlign="BitAlignment.Center" Gap="1.5rem" AutoHeight>
-        @foreach (var channel in channels)
+    <section>
+        @if (ChannelsToOffer.Any())
         {
-            var outcome = outcomes.GetValueOrDefault(channel);
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.SendPhoneCodeAgainBy)]</BitText>
 
-            if (outcome is not { Sent: true })
-            {
-                <BitButton ButtonType="BitButtonType.Button"
-                           Variant="BitVariant.Outline"
-                           Size="BitSize.Small"
-                           Disabled="@(secondsLeft > 0 || sending is not null || outcome is { Final: true })"
-                           Loading="@(sending == channel)"
-                           OnClick="WrapHandled(() => Send(channel))">
-                    <IconTemplate>
-                        @if (channel is PhoneCodeChannel.WhatsApp)
-                        {
-                            <WhatsAppIcon />
-                        }
-                        else
-                        {
-                            <TelegramIcon />
-                        }
-                    </IconTemplate>
-                    <ChildContent>@LabelOf(channel)</ChildContent>
-                </BitButton>
-            }
-
-            if (outcome is not null)
-            {
-                <BitText Typography="BitTypography.Body2"
-                         Color="@(outcome.Sent ? BitColor.Success : BitColor.Error)"
-                         role="@(outcome.Sent ? "status" : "alert")">
-                    @outcome.Message
-                </BitText>
-            }
+            <div class="channels">
+                @foreach (var channel in ChannelsToOffer)
+                {
+                    <BitButton @key="channel"
+                               FullWidth
+                               ButtonType="BitButtonType.Button"
+                               Variant="BitVariant.Outline"
+                               Size="BitSize.Small"
+                               AriaLabel="@LabelOf(channel)"
+                               Disabled="@(secondsLeft > 0 || sending is not null || outcomes.GetValueOrDefault(channel) is { Final: true })"
+                               Loading="@(sending == channel)"
+                               OnClick="WrapHandled(() => Send(channel))">
+                        <IconTemplate>
+                            @if (channel is PhoneCodeChannel.WhatsApp)
+                            {
+                                <WhatsAppIcon />
+                            }
+                            else
+                            {
+                                <TelegramIcon />
+                            }
+                        </IconTemplate>
+                        <ChildContent>@(secondsLeft > 0 ? $"{channel} ({secondsLeft})" : channel)</ChildContent>
+                    </BitButton>
+                }
+            </div>
         }
-    </BitStack>
+
+        @foreach (var (channel, outcome) in outcomes)
+        {
+            <BitText @key="channel"
+                     Typography="BitTypography.Body2"
+                     Color="@(outcome.Sent ? BitColor.Success : BitColor.Error)"
+                     role="@(outcome.Sent ? "status" : "alert")">
+                @outcome.Message
+            </BitText>
+        }
+    </section>
 }

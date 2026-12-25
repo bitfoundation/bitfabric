@@ -25,6 +25,8 @@ public partial class TenantDomainVerification
 
     private async Task VerifyDomain()
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
         try
         {
             var verified = await Verify(CurrentCancellationToken);

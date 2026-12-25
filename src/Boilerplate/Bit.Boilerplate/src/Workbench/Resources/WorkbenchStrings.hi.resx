@@ -1226,16 +1226,16 @@
         <value>स्थिति</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>कोई टेनेंट चुना नहीं गया</value>
+        <value>एक टेनेंट चुनें</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>बदलने के लिए कोई टेनेंट नहीं</value>
+        <value>कोई टेनेंट नहीं</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>कोई विशेषाधिकार प्राप्त सत्र नहीं</value>
+        <value>एक डिवाइस ज़्यादा</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>कोई अनुमति नहीं</value>
+        <value>बिल्कुल एक्सेस नहीं</value>
     </data>
     <data name="CalendarViewDay" xml:space="preserve">
         <value>दिन</value>
@@ -5966,5 +5966,32 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>डायलॉग</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>सिर्फ़ एक आमंत्रण</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>बहुत सारे टेनेंट</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>इस टेनेंट में एक्सेस नहीं</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>दो डिवाइस ज़्यादा</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>सत्यापन: हर तरीका</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>सत्यापन: सिर्फ़ कोड</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>सब, एक-एक करके</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>माँगा गया पेज खुला है।</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>फिर से शुरू करें</value>
     </data>
 </root>

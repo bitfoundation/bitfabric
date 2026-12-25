@@ -198,9 +198,9 @@ public static class WebAuthnTourFacts
     public static readonly GuideStop Elevate = new("elevate", "Elevate", BitIconName.Shield, "Proving it's you again, with a passkey",
         "Before a dangerous action, a passkey stands in for the 6-digit code and raises the current session.",
         [
-            new GuideText("Dangerous actions, like deleting the account or adding a passkey, ask for elevated access first (`ElevatedAccessModal`; the Identity board has the whole policy). When this device has a passkey for the user, the modal offers it beside the code, and sends a code unasked only when the user has neither an authenticator app nor a passkey."),
+            new GuideText("The Management pages and dangerous actions, like deleting the account or adding a passkey, ask for elevated access first (`ElevatedAccessForm`, in a modal or on the not-authorized page; the Identity board has the whole policy). When this device has a passkey for the user, the form offers it beside the code, and the modal sends a code unasked only when the user has neither an authenticator app nor a passkey."),
             new GuideCode(WebAuthnFacts.ElevateClient),
-            new GuideText("The answer goes to the same endpoint the code goes to, `POST api/v1/Identity/Refresh`, as `WebAuthnClientResponse` beside the refresh token. No passkey is made and no session is started: the current session gets a new access token with an `ELEVATED_SESSION` claim, good for `BearerTokenExpiration` (5 minutes by default)."),
+            new GuideText("The answer goes to the same endpoint the code goes to, `POST api/v1/Identity/Refresh`, as `WebAuthnClientResponse` beside the refresh token. No passkey is made and no session is started: the current session gets a new access token with an `ELEVATED_SESSION` claim, good for `ElevatedAccessExpiration` (30 minutes by default)."),
             new GuideCode(WebAuthnFacts.Elevate),
             new GuideList(
                 "A locked-out user can't elevate.",

@@ -6,7 +6,7 @@ Whoever runs the app sees and manages its background jobs - the emails and texts
 
 ## Requirements
 
-- **The Background jobs page** (`/background-jobs`, Management › Background jobs) is for users with `Jobs_Manage`. The menu lists it only for them, and anyone else who opens its address gets the not-authorized page; its endpoints refuse them too.
+- **The Background jobs page** (`/background-jobs`, Management › Background jobs) is for users with `Jobs_Manage`. The menu lists it only for them, and anyone else who opens its address gets the not-authorized page; its endpoints refuse them too. It takes elevated access, as every Management page does (`sessions.md`).
   - Acceptance: a global admin opens the page from the menu; a member without `Jobs_Manage` sees no menu item, gets the not-authorized page at `/background-jobs`, and a 403 from its endpoints.
 - **Counts first.** The top of the page counts the jobs by state - enqueued, scheduled, processing, succeeded, failed, deleted - with the recurring jobs and the servers that run them. Failed stands out while it isn't zero. Selecting a count opens that state's list.
 - **What happened lately.** A chart shows how many jobs succeeded and failed, by hour over the last 24 hours, or by day over the last 7 days.
@@ -16,7 +16,7 @@ Whoever runs the app sees and manages its background jobs - the emails and texts
   - Acceptance: retrying a failed job moves it to enqueued and it runs again; deleting one moves it to deleted; retrying or deleting a processing job leaves it processing.
 - **Recurring jobs**: each one's id, schedule, time zone and queue, its last run with that run's state, its next run, and the error that stops it, if any. Run now starts it at once, without changing its schedule.
 - **Servers and queues**: each Hangfire server with its workers, queues, when it started and its last heartbeat; each queue with how many jobs wait in it.
-- **It keeps itself current** while it is open, every few seconds, until the user turns that off; Refresh reads it again at once.
+- **It keeps itself current** while it is open, every few seconds, until the user turns that off or their elevated access ends (`sessions.md`); Refresh reads it again at once.
 - **The activity log records every read of a job's arguments** (`audit-log.md`), with the user and the job, since a mail or text job carries a one-time code or a sign-in link; and every retry, deletion and recurring job run now. Jobs belong to no tenant, so the rows are in the whole app's log.
   - Acceptance: opening a job's details adds a Viewed row about that background job; retrying a failed one adds a Changed row with its state, failed before and enqueued after.
 - **There is no `/hangfire`**: the address answers 404.

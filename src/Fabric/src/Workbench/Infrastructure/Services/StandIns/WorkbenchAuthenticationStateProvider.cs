@@ -4,16 +4,18 @@ using Microsoft.AspNetCore.Components.Authorization;
 namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 
 /// <summary>
-/// Signs the view in as the scenario's demo user, with the claims the app's server would issue (See WorkbenchClaims),
-/// and tells the page when the scenario's sign-in changes.
+/// Signs the view in as the scenario's demo user, with the claims the app's server would issue (See WorkbenchClaims and
+/// WorkbenchElevation), and tells the page when the scenario's sign-in changes.
 /// </summary>
 public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStateProvider, IDisposable
 {
+    private readonly WorkbenchElevation elevation;
     private readonly WorkbenchScenarioState scenarioState;
     private (WorkbenchAuthState Auth, int User) shown;
 
-    public WorkbenchAuthenticationStateProvider(WorkbenchScenarioState scenarioState)
+    public WorkbenchAuthenticationStateProvider(WorkbenchScenarioState scenarioState, WorkbenchElevation elevation)
     {
+        this.elevation = elevation;
         this.scenarioState = scenarioState;
         shown = (scenarioState.Scenario.Auth, scenarioState.Scenario.User);
         scenarioState.Changed += OnScenarioChanged;
@@ -33,11 +35,19 @@ public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStatePr
         NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());
     }
 
-    private static ClaimsPrincipal CreateUser(WorkbenchScenario scenario) => WorkbenchClaims.Of(scenario) switch
+    private ClaimsPrincipal CreateUser(WorkbenchScenario scenario)
     {
-        [] => new(new ClaimsIdentity()),
-        var claims => new(new ClaimsIdentity(claims, authenticationType: "Workbench"))
-    };
+        var claims = WorkbenchClaims.Of(scenario);
+
+        if (claims is [])
+            return new(new ClaimsIdentity());
+
+        return new(new ClaimsIdentity([.. claims, .. ElevationClaims()], authenticationType: "Workbench"));
+    }
+
+    private IEnumerable<Claim> ElevationClaims() => elevation.ElevatedUntil is { } until
+        ? [new(AppClaimTypes.ELEVATED_SESSION, until.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture))]
+        : [];
 
     public void Dispose() => scenarioState.Changed -= OnScenarioChanged;
 }

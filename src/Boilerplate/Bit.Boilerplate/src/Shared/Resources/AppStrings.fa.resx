@@ -184,9 +184,6 @@
     <data name="ProfileTitle" xml:space="preserve">
     <value>پروفایل</value>
   </data>
-    <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>حذف سایر نشست‌ها</value>
-  </data>
     <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -626,9 +623,6 @@
     <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>شما دسترسی ندارید</value>
   </data>
-    <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>شما اجازه دسترسی به این صفحه را ندارید.</value>
-  </data>
     <data name="ImageTooSmall" xml:space="preserve">
     <value>تصویر خیلی کوچک است. حداقل ابعاد مورد نیاز {0}x{1} است، اما ابعاد فعلی {2}x{3} است.</value>
   </data>
@@ -737,7 +731,7 @@
     <value>مطمئن شویم خودتان هستید</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>این تغییر امنیت حساب شما را تحت تأثیر قرار می‌دهد.</value>
+    <value>می‌خواهید چیز حساسی را ببینید یا تغییر دهید.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>استفاده از اثر انگشت یا Face ID</value>
@@ -1893,5 +1887,29 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>دسترسی شما را فعال کرد</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>{0} مرحله مانده است</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>کارهایی که می‌توانید بکنید</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>وارد شوید تا این صفحه همین‌جا باز شود.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>به این صفحه دسترسی ندارید</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>کسی که این برنامه را مدیریت می‌کند می‌تواند این دسترسی را به شما بدهد.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>روی دستگاه‌های زیادی وارد شده‌اید</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>این صفحه فقط روی تعداد محدودی از دستگاه‌های شما باز می‌شود. برای این دستگاه جا باز کنید تا همین‌جا باز شود.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>این صفحه اطلاعات حساسی دارد. تأیید کنید خودتان هستید تا همین‌جا باز شود.</value>
   </data>
 </root>

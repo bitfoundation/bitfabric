@@ -43,7 +43,7 @@ public partial class UserManagementController
     }
 
     [HttpPost("{userId}")]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task AddClaims(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         await EnsureUserExists(userId, cancellationToken);
@@ -75,7 +75,7 @@ public partial class UserManagementController
     }
 
     [HttpPost("{userId}")]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task UpdateClaims(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         await EnsureUserExists(userId, cancellationToken);
@@ -101,7 +101,7 @@ public partial class UserManagementController
     }
 
     [HttpPost("{userId}")]
-    [Authorize(Policy = AppFeatures.Management.Roles_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task DeleteClaims(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
         await EnsureUserExists(userId, cancellationToken);

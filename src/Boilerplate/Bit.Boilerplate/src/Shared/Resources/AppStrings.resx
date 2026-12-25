@@ -184,9 +184,6 @@
     <data name="ProfileTitle" xml:space="preserve">
     <value>Profile</value>
   </data>
-    <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>Try removing other sessions</value>
-  </data>
     <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -626,9 +623,6 @@
     <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>You are not authorized</value>
   </data>
-    <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>You don’t have permission to access this page.</value>
-  </data>
     <data name="ImageTooSmall" xml:space="preserve">
     <value>Image's too small. Minimum required dimensions are {0}x{1}, but the current dimensions are {2}x{3}.</value>
   </data>
@@ -737,7 +731,7 @@
     <value>Confirm it's you</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>This change affects your account's security.</value>
+    <value>You're about to see or change something sensitive.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>Use fingerprint or Face ID</value>
@@ -1893,5 +1887,29 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>enabled your access</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>{0} steps to go</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>What you can do</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>Sign in and this page opens right here.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>You don't have access to this page</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>Someone who manages this app can give it to you.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>You're signed in on too many devices</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>This page opens on a limited number of your devices. Make room for this one and it opens right here.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>This page has sensitive information. Confirm it's you and it opens right here.</value>
   </data>
 </root>

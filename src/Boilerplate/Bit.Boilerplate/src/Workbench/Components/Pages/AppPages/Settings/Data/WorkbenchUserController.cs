@@ -21,6 +21,7 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
                                             SettingsSampleAccount account,
                                             WorkbenchScenarioSignOut signOut,
                                             WorkbenchElevation elevation,
+                                            WorkbenchAccess access,
                                             IStringLocalizer<AppStrings> localizer
                                             //#if (multitenant == true)
                                             , IStringLocalizer<WorkbenchStrings> workbenchLocalizer
@@ -32,7 +33,7 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
         => Load("user", () => account.User, () => account.NewUser, cancellationToken);
 
     public Task<List<UserSessionDto>> GetUserSessions(CancellationToken cancellationToken)
-        => Load("sessions", () => account.Sessions, () => account.Sessions.Where(session => session.Id == WorkbenchClaims.CurrentSessionId).ToList(), cancellationToken);
+        => Load("sessions", () => access.Case is { } accessCase ? [.. accessCase.Devices] : account.Sessions, () => account.Sessions.Where(session => session.Id == WorkbenchClaims.CurrentSessionId).ToList(), cancellationToken);
 
     public Task<UserDto> Update(EditUserRequestDto userDto, CancellationToken cancellationToken) => Save(() => account.ChangeUser(user =>
     {
@@ -60,7 +61,11 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
     }, cancellationToken);
 
     public Task RevokeSession(Guid id, CancellationToken cancellationToken)
-        => Save(() => account.RemoveSession(id), cancellationToken);
+        => Save(() =>
+        {
+            access.RemoveDevice(id);
+            account.RemoveSession(id);
+        }, cancellationToken);
 
     /// <summary>The account is gone: the app signs the device out next, which here signs the view out.</summary>
     public Task Delete(CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
@@ -142,12 +147,12 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
 
     //#if (multitenant == true)
     /// <summary>
-    /// The tenants the user belongs to or was invited to (See TenantSamples), none in the not-authorized page's case of no
-    /// tenant to pick; one left in a view stays left there.
+    /// The tenants the user belongs to or was invited to (See TenantSamples), or those of the not-authorized page's
+    /// case (See WorkbenchAccess); one left in a view stays left there.
     /// </summary>
     public Task<List<TenantDto>> GetTenants(CancellationToken cancellationToken)
-        => Load("tenants", () => ScenarioState.Scenario.GetSwitch(NotAuthorizedHost.CaseSwitch) is NotAuthorizedHost.NoTenantsCase
-            ? []
+        => Load("tenants", () => access.Case is { } accessCase
+            ? [.. accessCase.Tenants]
             : TenantSamples.All(key => workbenchLocalizer[key]).Where(tenant => leftTenants.Contains(tenant.Id) is false).ToList(), () => [], cancellationToken);
 
     public Task LeaveTenant(Guid tenantId, CancellationToken cancellationToken) => Save(() => leftTenants.Add(tenantId), cancellationToken);

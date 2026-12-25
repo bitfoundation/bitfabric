@@ -1271,4 +1271,19 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="UserDisabled" xml:space="preserve">
     <value>Din konto er deaktiveret. Kontakt support for at få den aktiveret igen.</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>Se alle mine sessioner</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>Log ud på en af disse enheder</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>Log ud på {0} af disse enheder</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>Log ud på {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>Kom den ikke? Send den med</value>
+  </data>
 </root>

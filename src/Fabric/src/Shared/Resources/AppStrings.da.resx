@@ -190,9 +190,6 @@
     <data name="ProfileTitle" xml:space="preserve">
     <value>Profil</value>
   </data>
-    <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>Prøv at fjerne andre sessioner</value>
-  </data>
     <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -551,9 +548,6 @@
     <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>Du har ikke adgang</value>
   </data>
-    <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>Du har ikke tilladelse til at åbne denne side.</value>
-  </data>
     <data name="ImageTooSmall" xml:space="preserve">
     <value>Billedet er for lille. De mindste tilladte dimensioner er {0}x{1}, men de aktuelle dimensioner er {2}x{3}.</value>
   </data>
@@ -669,7 +663,7 @@
     <value>Bekræft, at det er dig</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>Denne ændring påvirker din kontos sikkerhed.</value>
+    <value>Du er ved at se eller ændre noget følsomt.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>Brug fingeraftryk eller Face ID</value>
@@ -1762,5 +1756,77 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>aktiverede din adgang</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>{0} trin tilbage</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>Det kan du gøre</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>Log ind, så åbner siden lige her.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>Du har ikke adgang til denne side</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>En, der administrerer appen, kan give dig den.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>Du er logget ind på for mange enheder</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>Siden åbner kun på et begrænset antal af dine enheder. Gør plads til denne, så åbner den lige her.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>Siden har følsomme oplysninger. Bekræft, at det er dig, så åbner den lige her.</value>
+  </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>Se alle mine sessioner</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>Log ud på en af disse enheder</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>Log ud på {0} af disse enheder</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>Log ud på {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>Kom den ikke? Send den med</value>
+  </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>Vælg et team</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>Dine teams</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>Søg i teams</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>Intet team har dette navn.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>Accepter din invitation</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>Du er ikke i et team endnu</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>Du har ikke adgang til denne side i {0}</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>Siden viser ét teams data. Accepter invitationen, så åbner den lige her.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>Siden viser ét teams data. Vælg dit, så åbner den lige her.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>Siden viser ét teams data. Opret et team, eller bed dit om at invitere dig, og kom så tilbage.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>En af dets administratorer kan give dig den. Har du adgang i et andet team, så skift til det her.</value>
   </data>
 </root>

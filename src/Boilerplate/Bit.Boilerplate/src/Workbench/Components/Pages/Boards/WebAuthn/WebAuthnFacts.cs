@@ -39,7 +39,7 @@ public static class WebAuthnFacts
     public const string CdFile = ".github/workflows/cd-template.yml";
     public const string PasswordlessTabFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Settings/Account/PasswordlessTab.razor.cs";
     public const string SignInPanelFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Identity/SignIn/SignInPanel.razor.cs";
-    public const string ElevatedAccessModalFile = "src/Client/Boilerplate.Client.Core/Components/Common/ElevatedAccessModal.razor.cs";
+    public const string ElevatedAccessFormFile = "src/Client/Boilerplate.Client.Core/Components/Common/ElevatedAccessForm.razor.cs";
     public const string AuthManagerFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/AuthManager.cs";
     public const string UiTestFile = "src/Tests/Features/Identity/PasskeysTests.cs";
     public const string NativeTestFile = "src/Tests/Features/Identity/NativeAppPasskeysTests.cs";
@@ -50,7 +50,7 @@ public static class WebAuthnFacts
     [
         new("SignInPanel", "Client.Core", "the passkey button on the sign-in page"),
         new("PasswordlessTab", "Client.Core", "Settings, Account, Passwordless: turn it on or off"),
-        new("ElevatedAccessModal", "Client.Core", "prove it's you before a dangerous action")
+        new("ElevatedAccessForm", "Client.Core", "prove it's you before a dangerous action")
     ];
 
     public static readonly WebAuthnMapPart WebPart = new("WebAuthnService", "Client.Web", "calls the browser's WebAuthn api through bit Butil");
@@ -560,7 +560,7 @@ public static class WebAuthnFacts
         }
         """, [3, 9, 11, 14, 16, 18]);
 
-    public static readonly GuideExcerpt ElevateClient = new(ElevatedAccessModalFile, """
+    public static readonly GuideExcerpt ElevateClient = new(ElevatedAccessFormFile, """
         var options = await identityController.GetWebAuthnAssertionOptions(new() { UserIds = [userId] }, CurrentCancellationToken);
 
         // ...
@@ -637,7 +637,7 @@ public static class WebAuthnFacts
         new(CdFile),
         new(PasswordlessTabFile),
         new(SignInPanelFile),
-        new(ElevatedAccessModalFile),
+        new(ElevatedAccessFormFile),
         new(AuthManagerFile),
         new(UiTestFile),
         new(NativeTestFile),

@@ -5,7 +5,7 @@ namespace Bit.Fabric.Server.Api.Features.Growth;
 
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
-[Authorize(Policy = AppFeatures.System.Growth_View)]
+[Authorize(Policy = AuthPolicies.ELEVATED_ACCESS), Authorize(Policy = AppFeatures.System.Growth_View)]
 public partial class GrowthController : AppControllerBase, IGrowthController
 {
     [AutoInject] private GrowthService growthService = default!;

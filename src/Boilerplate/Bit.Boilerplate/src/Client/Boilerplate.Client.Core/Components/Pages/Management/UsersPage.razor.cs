@@ -85,6 +85,13 @@ public partial class UsersPage
     {
         try
         {
+            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            {
+                loadFailed = true;
+                usersCount = null;
+                return new([], 0);
+            }
+
             var query = UserDto.ListQuery(searchText, request.StartIndex, request.Count);
             var page = await userManagementController.WithQuery(query).GetUsers(request.CancellationToken);
 
@@ -118,6 +125,8 @@ public partial class UsersPage
 
     private async Task RefreshData()
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
         await SelectUser(null);
 
         await Task.WhenAll(usersList.RefreshDataAsync(), LoadOnlineUsersCount());
@@ -131,6 +140,9 @@ public partial class UsersPage
     private async Task SelectUser(UserDto? user)
     {
         if (user is not null && user.Id == selectedUser?.Id) return;
+
+        // A row selects on focus, so getting the focus back would ask again.
+        if (user is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken, restoreFocus: false) is false) return;
 
         selectedUser = user;
         isIdCopied = false;

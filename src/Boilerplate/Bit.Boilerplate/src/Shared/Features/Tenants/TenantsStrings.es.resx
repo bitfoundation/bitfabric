@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>Tu acceso a {0} está deshabilitado. Pide a uno de sus administradores que lo vuelva a habilitar.</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>Selecciona un inquilino</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>Tus inquilinos</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>Buscar inquilinos</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>Ningún inquilino tiene este nombre.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>Acepta tu invitación</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>Aún no estás en ningún inquilino</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>No tienes acceso a esta página en {0}</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>Esta página muestra los datos de un inquilino. Acepta la invitación y se abrirá aquí mismo.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>Esta página muestra los datos de un inquilino. Elige el tuyo y se abrirá aquí mismo.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>Esta página muestra los datos de un inquilino. Crea uno, o pide al tuyo que te invite, y vuelve después.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>Uno de sus administradores puede dártelo. Si tienes acceso en otro inquilino, cambia a él aquí.</value>
+  </data>
 </root>

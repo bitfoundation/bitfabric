@@ -184,9 +184,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>个人资料</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>尝试移除其他会话</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -626,9 +623,6 @@
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>您未获授权</value>
   </data>
-  <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>您无权访问此页面。</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>图像太小。最小要求尺寸为 {0}x{1}，当前尺寸为 {2}x{3}。</value>
   </data>
@@ -737,7 +731,7 @@
     <value>确认是你本人</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>此更改会影响你的账户安全。</value>
+    <value>你即将查看或更改敏感内容。</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>使用指纹或 Face ID</value>
@@ -1893,5 +1887,29 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>启用了您的访问权限</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>还剩 {0} 步</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>你可以这样做</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>登录后，此页面会直接在这里打开。</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>你无权访问此页面</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>管理此应用的人可以为你开通。</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>你登录的设备过多</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>此页面只能在有限数量的设备上打开。为这台设备腾出位置，它就会直接在这里打开。</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>此页面包含敏感信息。确认是你本人后，它会直接在这里打开。</value>
   </data>
 </root>

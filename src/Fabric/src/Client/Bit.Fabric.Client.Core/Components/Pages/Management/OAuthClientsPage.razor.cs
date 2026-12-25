@@ -24,6 +24,12 @@ public partial class OAuthClientsPage
 
     private async Task LoadClients()
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+        {
+            (isLoading, loadFailed) = (false, true);
+            return;
+        }
+
         isLoading = true;
 
         try
@@ -52,6 +58,8 @@ public partial class OAuthClientsPage
     private async Task RevokeGrants()
     {
         if (pendingClient is not { } client) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         await Run(client, Busy.Revoking, async () =>
         {

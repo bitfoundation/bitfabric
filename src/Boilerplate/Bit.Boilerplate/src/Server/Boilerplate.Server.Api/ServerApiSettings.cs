@@ -193,6 +193,12 @@ public partial class AppIdentityOptions : IdentityOptions
     public TimeSpan RefreshTokenExpiration { get; set; }
 
     /// <summary>
+    /// How long a session stays elevated once the user confirmed it's them (See <see cref="AuthPolicies.ELEVATED_ACCESS"/>).
+    /// The code that confirms it lives for <see cref="BearerTokenExpiration"/>.
+    /// </summary>
+    public TimeSpan ElevatedAccessExpiration { get; set; }
+
+    /// <summary>
     /// How long an unconfirmed, never-signed-in account is kept (See <see cref="Features.Identity.UnconfirmedUsersRetentionJobRunner"/>).
     /// </summary>
     [Range(typeof(TimeSpan), "01:00:00", "365.00:00:00")]

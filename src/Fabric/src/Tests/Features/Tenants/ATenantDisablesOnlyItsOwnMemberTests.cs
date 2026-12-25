@@ -35,7 +35,7 @@ public class ATenantDisablesOnlyItsOwnMemberTests
         var (tenant, tenantTitle, adminId) = await CreateTenant(adminClient);
         var userManagement = adminClient.GetController<IUserManagementController>();
 
-        // The member joined this tenant first, so it is the one a sign-in picks, and has a tenant of their own too.
+        // The member joined this tenant first, and has a tenant of their own too.
         await using var elsewhere = server.CreateAppClient();
         var (email, memberId) = await TestAccountUtils.CreateAndSignIn(elsewhere, cancellationToken);
         await TestAccountUtils.SetPassword(server, memberId, cancellationToken);
@@ -46,7 +46,7 @@ public class ATenantDisablesOnlyItsOwnMemberTests
 
         await using var here = server.CreateAppClient();
         await SignIn(here, email);
-        Assert.AreEqual(tenant.Id, await CurrentTenantId(here), "The control: a sign-in picks the tenant they joined first.");
+        Assert.IsTrue(await here.AuthManager.SwitchTenant(tenant.Id, cancellationToken));
 
         // An application they connected while signed into this tenant.
         var (verifier, challenge) = NewPkcePair();
@@ -84,7 +84,7 @@ public class ATenantDisablesOnlyItsOwnMemberTests
         Assert.AreEqual(ownTenant.Id, await CurrentTenantId(elsewhere), "Asking for a tenant that disabled them cost them the session they are in.");
 
         await SignIn(here, email);
-        Assert.AreEqual(ownTenant.Id, await CurrentTenantId(here), "A sign-in picked the tenant that disabled them.");
+        Assert.AreEqual(ownTenant.Id, await CurrentTenantId(here), "A sign-in picked the tenant they used last, which disabled them.");
 
         // Nor does an application they connect get into it.
         var naming = Request(server, challenge, OAuthScopes.Chat, "/mcp");

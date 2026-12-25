@@ -72,6 +72,12 @@ public partial class GrowthPage
 
         try
         {
+            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            {
+                loadFailed = true;
+                return;
+            }
+
             data = await growthController.GetData(TimeZoneService.CurrentTimeZone.Id, CurrentCancellationToken);
         }
         catch (Exception exp) when (exp is not OperationCanceledException)

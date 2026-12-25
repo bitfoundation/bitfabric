@@ -33,6 +33,12 @@ public partial class SystemPromptsPage
 
     private async Task LoadSystemPrompts()
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+        {
+            (isLoading, loadFailed) = (false, true);
+            return;
+        }
+
         isLoading = true;
 
         try

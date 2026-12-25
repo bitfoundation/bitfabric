@@ -9,7 +9,7 @@ public partial class UserManagementController
     /// Keeps the user out until they are enabled again, and ends their sessions now, the ones their connected apps hold included.
     /// </summary>
     [HttpPost("{userId}")]
-    [Authorize(Policy = AppFeatures.Management.Users_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Users_Manage)]
     public async Task Disable(Guid userId, CancellationToken cancellationToken)
     {
         var user = await FindUserToDisable(userId, cancellationToken);
@@ -38,7 +38,7 @@ public partial class UserManagementController
 
     /// <summary>Lets a user <see cref="Disable"/> kept out back in. Their ended sessions stay ended.</summary>
     [HttpPost("{userId}")]
-    [Authorize(Policy = AppFeatures.Management.Users_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Users_Manage)]
     public async Task Enable(Guid userId, CancellationToken cancellationToken)
     {
         var user = await FindUserToDisable(userId, cancellationToken);

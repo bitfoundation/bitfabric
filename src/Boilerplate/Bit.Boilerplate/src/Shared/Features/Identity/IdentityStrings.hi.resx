@@ -1271,4 +1271,19 @@
   <data name="UserDisabled" xml:space="preserve">
     <value>आपका खाता अक्षम है। इसे फिर से सक्षम कराने के लिए सहायता टीम से संपर्क करें।</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>मेरे सभी सत्र देखें</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>इनमें से किसी एक डिवाइस से साइन आउट करें</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>इनमें से {0} डिवाइसों से साइन आउट करें</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>{0} से साइन आउट करें</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>नहीं मिला? इससे भेजें</value>
+  </data>
 </root>

@@ -12,6 +12,7 @@ namespace Boilerplate.Server.Api.Features.Tenants;
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"),
     Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+    Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
     Authorize(Policy = AppFeatures.Management.Tenant_Manage_Global)]
 public partial class TenantManagementController : AppControllerBase, ITenantManagementController
 {
@@ -37,7 +38,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     }
 
     [HttpPut]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<TenantDto> Update(TenantDto dto, CancellationToken cancellationToken)
     {
         var entityToUpdate = await DbContext.Tenants.FindAsync([dto.Id], cancellationToken)
@@ -70,7 +70,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     }
 
     [HttpPost("{id}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<TenantDto> VerifyDomain(Guid id, CancellationToken cancellationToken)
     {
         var tenant = await DbContext.Tenants.FindAsync([id], cancellationToken)

@@ -1226,16 +1226,16 @@
         <value>Caso</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Sin inquilino seleccionado</value>
+        <value>Selecciona un inquilino</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Ningún inquilino al que cambiar</value>
+        <value>Ningún inquilino</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>Sin sesión privilegiada</value>
+        <value>Un dispositivo de más</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>Sin permiso</value>
+        <value>Sin ningún acceso</value>
     </data>
     <data name="CalendarViewDay" xml:space="preserve">
         <value>Día</value>
@@ -5966,5 +5966,32 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Diálogo</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>Solo una invitación</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>Muchos inquilinos</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>Sin acceso en este inquilino</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>Dos dispositivos de más</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>Verificar: todas las formas</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>Verificar: solo un código</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>Todo, paso a paso</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>La página que pidieron está abierta.</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>Empezar de nuevo</value>
     </data>
 </root>

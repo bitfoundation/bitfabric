@@ -322,14 +322,21 @@ public static class WorkbenchPageCatalog
             AppPageType = typeof(ClientPages.NotAuthorizedPage),
             Switches =
             [
-                // One per branch of the app's page; its loading one is the Loading data state.
+                // One per case of the app's page, each ending on the page it kept back; the check before it is the Loading data state.
                 new(NotAuthorizedHost.CaseSwitch, nameof(WorkbenchStrings.NotAuthorizedSwitchCase),
                 [
                     //#if (multitenant == true)
                     new(NotAuthorizedHost.NoTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenant)),
+                    new(NotAuthorizedHost.InvitedCase, nameof(WorkbenchStrings.NotAuthorizedCaseInvited)),
+                    new(NotAuthorizedHost.ManyTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseManyTenants)),
                     new(NotAuthorizedHost.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
+                    new(NotAuthorizedHost.OtherTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseOtherTenant)),
                     //#endif
                     new(NotAuthorizedHost.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
+                    new(NotAuthorizedHost.PrivilegeTwoCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilegeTwo)),
+                    new(NotAuthorizedHost.VerifyCase, nameof(WorkbenchStrings.NotAuthorizedCaseVerify)),
+                    new(NotAuthorizedHost.CodeCase, nameof(WorkbenchStrings.NotAuthorizedCaseCode)),
+                    new(NotAuthorizedHost.EverythingCase, nameof(WorkbenchStrings.NotAuthorizedCaseEverything)),
                     new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
                     new(NotAuthorizedHost.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
                 ])

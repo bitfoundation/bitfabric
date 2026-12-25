@@ -184,9 +184,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>Profil</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>Versuchen Sie, andere Sitzungen zu entfernen</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -626,9 +623,6 @@
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>Sie sind nicht autorisiert</value>
   </data>
-  <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>Sie haben keine Berechtigung, auf diese Seite zuzugreifen.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>Bild ist zu klein. Minimale erforderliche Abmessungen sind {0}x{1}, aber die aktuellen Abmessungen sind {2}x{3}.</value>
   </data>
@@ -737,7 +731,7 @@
     <value>Bestätigen Sie, dass Sie es sind</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>Diese Änderung betrifft die Sicherheit Ihres Kontos.</value>
+    <value>Sie sind dabei, etwas Vertrauliches zu sehen oder zu ändern.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>Fingerabdruck oder Face ID verwenden</value>
@@ -1893,5 +1887,29 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>hat Ihren Zugang aktiviert</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>Noch {0} Schritte</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>Was Sie tun können</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>Melden Sie sich an, und diese Seite öffnet sich gleich hier.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>Sie haben keinen Zugriff auf diese Seite</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>Jemand, der diese App verwaltet, kann ihn Ihnen geben.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>Sie sind auf zu vielen Geräten angemeldet</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>Diese Seite öffnet sich nur auf einer begrenzten Zahl Ihrer Geräte. Machen Sie Platz für dieses, und sie öffnet sich gleich hier.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>Diese Seite enthält vertrauliche Informationen. Bestätigen Sie, dass Sie es sind, und sie öffnet sich gleich hier.</value>
   </data>
 </root>

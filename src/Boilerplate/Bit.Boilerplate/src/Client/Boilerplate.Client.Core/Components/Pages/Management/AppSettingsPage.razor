@@ -3,6 +3,7 @@
 @attribute [Route(PageUrls.AppSettings)]
 @attribute [Route("{culture?}" + PageUrls.AppSettings)]
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
 @*#if (multitenant == true)*@
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 @*#endif*@

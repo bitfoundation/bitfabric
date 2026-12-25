@@ -4,6 +4,7 @@
 @attribute [Route(PageUrls.BackgroundJobs)]
 @attribute [Route("{culture?}" + PageUrls.BackgroundJobs)]
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
 @attribute [Authorize(Policy = AppFeatures.System.Jobs_Manage)]
 @inherits AppPageBase
 
@@ -160,7 +161,7 @@
 
                 @if (recurringFailed)
                 {
-                    <LoadFailedMessage OnRetry="WrapHandled(LoadRecurring)" />
+                    <LoadFailedMessage OnRetry="WrapHandled(SelectRecurring)" />
                 }
                 <div class="grid-container" hidden="@recurringFailed">
                     <BitDataGrid TItem="RecurringJobDto" Class="jobs-grid" Items="recurring" Loading="recurring is null" KeyField="r => r.Id"

@@ -21,19 +21,7 @@
         </AuthorizeView>
         @*#endif*@
 
-        @*#if (module == "Admin" && multitenant == true)*@
-        <AuthorizeView Policy="@AppFeatures.AdminPanel.Dashboard_View">
-            <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED" Context="_">
-                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@PageUrl("dashboard", "#dashboard")" />
-            </AuthorizeView>
-        </AuthorizeView>
-        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
-            <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED" Context="_">
-                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="@PageUrl("categories", "#categories")" />
-                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="@PageUrl("product-history", "#products")" />
-            </AuthorizeView>
-        </AuthorizeView>
-        @*#elseif (module == "Admin")*@
+        @*#if (module == "Admin")*@
         <AuthorizeView Policy="@AppFeatures.AdminPanel.Dashboard_View">
             <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@PageUrl("dashboard", "#dashboard")" />
         </AuthorizeView>

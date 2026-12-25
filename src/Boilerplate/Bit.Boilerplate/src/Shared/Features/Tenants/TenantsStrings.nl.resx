@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>Je toegang tot {0} is uitgeschakeld. Vraag een van de beheerders daar om die weer in te schakelen.</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>Selecteer een tenant</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>Je tenants</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>Tenants zoeken</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>Geen tenant heeft deze naam.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>Accepteer je uitnodiging</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>Je zit nog niet in een tenant</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>Je hebt in {0} geen toegang tot deze pagina</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>Deze pagina toont de gegevens van één tenant. Accepteer de uitnodiging en ze opent hier meteen.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>Deze pagina toont de gegevens van één tenant. Kies de jouwe en ze opent hier meteen.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>Deze pagina toont de gegevens van één tenant. Maak een tenant aan of vraag de jouwe om je uit te nodigen, en kom dan terug.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>Een van de beheerders kan je die geven. Heb je toegang in een andere tenant, wissel er dan hier naartoe.</value>
+  </data>
 </root>

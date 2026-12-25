@@ -15,6 +15,7 @@ public partial class AuditController : AppControllerBase, IAuditController
 
     [HttpGet]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+        Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
         Authorize(Policy = AuthPolicies.TENANT_SELECTED),
         Authorize(Policy = AppFeatures.Management.Audit_View)]
     public async Task<PagedResponse<AuditEntryDto>> GetLog(ODataQueryOptions<AuditEntryDto> odataQuery, CancellationToken cancellationToken)
@@ -24,6 +25,7 @@ public partial class AuditController : AppControllerBase, IAuditController
 
     [HttpGet]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+        Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
         Authorize(Policy = AuthPolicies.TENANT_SELECTED),
         Authorize(Policy = AppFeatures.Management.Audit_View)]
     public async Task<List<AuditPersonDto>> GetPeople(CancellationToken cancellationToken)
@@ -39,6 +41,7 @@ public partial class AuditController : AppControllerBase, IAuditController
 
     [HttpGet("{itemType}/{itemId}")]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
+        Authorize(Policy = AuthPolicies.ELEVATED_ACCESS),
         Authorize(Policy = AuthPolicies.TENANT_SELECTED),
         Authorize(Policy = AppFeatures.Management.Audit_View)]
     public async Task<PagedResponse<AuditEntryDto>> GetItemHistory(AuditItemType itemType, string itemId, ODataQueryOptions<AuditEntryDto> odataQuery, CancellationToken cancellationToken)

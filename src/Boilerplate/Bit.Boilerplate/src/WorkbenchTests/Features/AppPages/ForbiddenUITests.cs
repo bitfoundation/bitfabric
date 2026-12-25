@@ -9,7 +9,19 @@ public class ForbiddenUITests : AppViewPageTest
 {
     private static readonly Lazy<Task<WorkbenchTestServer>> server = new(StartServer);
 
-    private ILocator Forbidden => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.ForbiddenException, Exact = true });
+    //#if (multitenant == true)
+    private static string ForbiddenTitle => string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedOtherTenantTitle, WorkbenchStrings.DemoTenantStore);
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    private static string ForbiddenTitle => AppStrings.NotAuthorizedAccessTitle;
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
+
+    private ILocator Forbidden => View().GetByRole(AriaRole.Heading, new() { Name = ForbiddenTitle, Exact = true });
 
     private ILocator Figures => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true });
 
@@ -19,10 +31,7 @@ public class ForbiddenUITests : AppViewPageTest
     {
         return new WorkbenchTestServer().Start(services => services.AddAuthorizationCore(options =>
         {
-            options.AddPolicy(AuthPolicies.PRIVILEGED_ACCESS, policy => policy.RequireAssertion(context => context.User.IsInRole(AppRoles.Members) is false));
-            //#if (multitenant == true)
-            options.AddPolicy(AuthPolicies.TENANT_SELECTED, policy => policy.RequireAssertion(context => context.User.IsInRole(AppRoles.Members) is false));
-            //#endif
+            options.AddPolicy(AppFeatures.AdminPanel.Dashboard_View, policy => policy.RequireAssertion(context => context.User.IsInRole(AppRoles.Members) is false));
         }));
     }
 

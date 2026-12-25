@@ -1,54 +1,82 @@
 @using Bit.Fabric.Shared.Features.Tenants.Dtos
 @inherits AppComponentBase
 
-@* As wide as the not-authorized page's buttons, without the min-width that page gives them. *@
-<BitStack FitHeight Gap="0.5rem" Style="width:min(300px, 100%);--bit-Button-min-width:initial">
-    @if (invitations.Length > 0)
-    {
-        <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.PendingInvitations)]</BitText>
-
-        @foreach (var tenant in invitations)
+<section>
+    <BitStack FitHeight Gap="0.75rem" HorizontalAlign="BitAlignment.Stretch">
+        @if (invitations.Length > 0)
         {
-            <BitStack @key="tenant.Id" Horizontal FitHeight VerticalAlign="BitAlignment.Center">
-                <BitIcon IconName="@BitIconName.Mail" Color="BitColor.Warning" />
-                @* A tenant's name has no space to wrap at, so a long one would push Accept out of the row. *@
-                <BitText BreakWord Style="flex-grow:1">@GetDisplayName(tenant)</BitText>
-                @* Switching in is what accepts the invitation (See IdentityController.Refresh). *@
-                <BitButton Color="BitColor.Success"
-                           IconName="@BitIconName.Accept"
-                           Loading="IsSwitching(tenant)"
-                           Disabled="IsWaiting(tenant)"
-                           OnClick="WrapHandled(() => SwitchTo(tenant))">
-                    @Localizer[nameof(AppStrings.AcceptInvitation)]
-                </BitButton>
+            <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.PendingInvitations)]</BitText>
+
+            <BitCard FullWidth NoShadow Border="BitColorKind.Secondary" Class="tenants" role="list" aria-label="@Localizer[nameof(AppStrings.PendingInvitations)]">
+                @foreach (var tenant in invitations)
+                {
+                    <div @key="tenant.Id" class="tenant" role="listitem">
+                        <BitIcon IconName="@BitIconName.Mail" Color="BitColor.Warning" />
+                        @* A tenant's name has no space to wrap at, so a long one would push Accept out of the row. *@
+                        <BitText BreakWord Class="tenant-name">@GetDisplayName(tenant)</BitText>
+                        @* Switching in is what accepts the invitation (See IdentityController.Refresh). *@
+                        <BitButton Color="BitColor.Success"
+                                   IconName="@BitIconName.Accept"
+                                   Loading="IsSwitching(tenant)"
+                                   Disabled="IsWaiting(tenant)"
+                                   OnClick="WrapHandled(() => SwitchTo(tenant))">
+                            @Localizer[nameof(AppStrings.AcceptInvitation)]
+                        </BitButton>
+                    </div>
+                }
+            </BitCard>
+        }
+
+        @if (switchTargets.Length > 0)
+        {
+            @if (invitations.Length > 0)
+            {
+                <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.YourTenants)]</BitText>
+            }
+
+            @if (switchTargets.Length >= SearchFrom)
+            {
+                <BitSearchBox @bind-Value="searchText"
+                              Immediate DebounceTime="150"
+                              FullWidth
+                              Placeholder="@Localizer[nameof(AppStrings.SearchTenants)]"
+                              AriaLabel="@Localizer[nameof(AppStrings.SearchTenants)]" />
+            }
+
+            <BitCard FullWidth NoShadow Border="BitColorKind.Secondary" Class="tenants switch-targets" role="list" aria-label="@Localizer[nameof(AppStrings.YourTenants)]">
+                @foreach (var tenant in FoundTargets)
+                {
+                    <div @key="tenant.Id" role="listitem">
+                        <BitActionButton FullWidth
+                                         IconName="@BitIconName.Org"
+                                         Classes="@(new() { Root = "tenant", Content = "tenant-content" })"
+                                         Disabled="switchingTenantId is not null"
+                                         OnClick="WrapHandled(() => SwitchTo(tenant))">
+                            <BitText BreakWord Class="tenant-name">@GetDisplayName(tenant)</BitText>
+                            @if (IsSwitching(tenant))
+                            {
+                                <BitSpinnerLoading CustomSize="16" />
+                            }
+                            else
+                            {
+                                <BitIcon IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronLeftSmall : BitIconName.ChevronRightSmall)" Color="BitColor.SecondaryForeground" />
+                            }
+                        </BitActionButton>
+                    </div>
+                }
+                @if (FoundTargets.Any() is false)
+                {
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="tenant">@Localizer[nameof(AppStrings.NoTenantHasThisName)]</BitText>
+                }
+            </BitCard>
+        }
+
+        @foreach (var tenant in disabledIn)
+        {
+            <BitStack @key="tenant.Id" Horizontal FitHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                <BitIcon IconName="@BitIconName.Blocked" Color="BitColor.Error" />
+                <BitText BreakWord Typography="BitTypography.Body2" Class="tenant-name">@Localizer[nameof(AppStrings.UserDisabledInTenant), GetDisplayName(tenant) ?? ""]</BitText>
             </BitStack>
         }
-    }
-
-    @foreach (var tenant in disabledIn)
-    {
-        <BitStack @key="tenant.Id" Horizontal FitHeight VerticalAlign="BitAlignment.Center">
-            <BitIcon IconName="@BitIconName.Blocked" Color="BitColor.Error" />
-            <BitText BreakWord Style="flex-grow:1">@Localizer[nameof(AppStrings.UserDisabledInTenant), GetDisplayName(tenant) ?? ""]</BitText>
-        </BitStack>
-    }
-
-    @if (switchTargets.Length > 0)
-    {
-        <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.SwitchTenant)]</BitText>
-
-        @foreach (var tenant in switchTargets)
-        {
-            <BitButton @key="tenant.Id"
-                       FullWidth
-                       Variant="BitVariant.Outline"
-                       IconName="@BitIconName.Org"
-                       Styles="@(new() { Primary = "overflow-wrap:anywhere" })"
-                       Loading="IsSwitching(tenant)"
-                       Disabled="IsWaiting(tenant)"
-                       OnClick="WrapHandled(() => SwitchTo(tenant))">
-                @GetDisplayName(tenant)
-            </BitButton>
-        }
-    }
-</BitStack>
+    </BitStack>
+</section>

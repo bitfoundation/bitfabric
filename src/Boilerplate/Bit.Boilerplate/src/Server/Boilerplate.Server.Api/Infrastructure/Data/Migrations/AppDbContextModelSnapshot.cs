@@ -2204,6 +2204,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<long?>("DisabledOn")
                     .HasColumnType("INTEGER");
 
+                b.Property<long?>("LastUsedOn")
+                    .HasColumnType("INTEGER");
+
                 b.Property<Guid>("TenantId")
                     .HasColumnType("TEXT");
 

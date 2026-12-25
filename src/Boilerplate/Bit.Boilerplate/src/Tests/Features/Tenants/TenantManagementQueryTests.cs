@@ -37,11 +37,9 @@ public partial class TenantManagementQueryTests
 
         await using var client = server.CreateAppClient();
 
-        await client.AuthManager.SignIn(new()
-        {
-            Email = TestData.DefaultTestEmail,
-            Password = TestData.DefaultTestPassword
-        }, TestContext.CancellationToken);
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+        await using var grant = await TestAccountUtils.MakeGlobalAdmin(client, userId, TestContext.CancellationToken);
+        await TestAccountUtils.Elevate(client, email, TestContext.CancellationToken);
 
         var tenantManagementController = client.GetController<ITenantManagementController>();
         var ofThisTest = $"startswith({nameof(TenantDto.Name)},'{prefix}')";

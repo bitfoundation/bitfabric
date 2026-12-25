@@ -1271,4 +1271,19 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="UserDisabled" xml:space="preserve">
     <value>Ihr Konto ist deaktiviert. Wenden Sie sich an den Support, um es wieder aktivieren zu lassen.</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>Alle meine Sitzungen anzeigen</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>Melden Sie sich auf einem dieser Geräte ab</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>Melden Sie sich auf {0} dieser Geräte ab</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>Von {0} abmelden</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>Nicht angekommen? Senden per</value>
+  </data>
 </root>

@@ -1226,16 +1226,16 @@
         <value>الحالة</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>لم يُختر مستأجر</value>
+        <value>اختر مستأجرًا</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>لا يوجد مستأجر للتبديل إليه</value>
+        <value>بلا أي مستأجر</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>لا توجد جلسة مميزة</value>
+        <value>جهاز واحد زائد</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>لا صلاحية</value>
+        <value>لا وصول إطلاقًا</value>
     </data>
     <data name="CalendarViewDay" xml:space="preserve">
         <value>يوم</value>
@@ -5966,5 +5966,32 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>نافذة حوار</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>دعوة فقط</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>مستأجرون كثيرون</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>لا وصول في هذا المستأجر</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>جهازان زائدان</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>التحقق: بكل الطرق</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>التحقق: برمز فقط</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>الكل، واحدًا تلو الآخر</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>الصفحة التي طلبوها مفتوحة.</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>البدء من جديد</value>
     </data>
 </root>

@@ -10,8 +10,8 @@ public partial class FeatureGrantsTests : AppPageTest
 {
     /// <summary>
     /// A feature granted to a signed-in user opens its page on her next visit, on the same session - the refusal refreshes
-    /// her token before deciding - whether a global admin grants it or her store's admin gives it to her user group after
-    /// the step-up code. Taken away, it is gone once she signs in again.
+    /// her token before deciding - once she confirms it's her, whether a global admin grants it or her store's admin gives
+    /// it to her user group. Taken away, it is gone once she signs in again.
     /// </summary>
     [TestMethod]
     public async Task FeatureGrants()
@@ -34,7 +34,7 @@ public partial class FeatureGrantsTests : AppPageTest
         // ---- Signed in, just not allowed ----
         await Page.GoToInApp(PageUrls.Users);
 
-        await Expect(Page.GetByText(AppStrings.ForbiddenException, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.GetByText(AppStrings.NotAuthorizedAccessTitle)).ToBeVisibleAsync();
         await Expect(Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder)).ToHaveCountAsync(0);
 
         // ---- Granted while she is signed in, the page opens on her next visit ----
@@ -45,13 +45,16 @@ public partial class FeatureGrantsTests : AppPageTest
             await Page.GoToInApp(PageUrls.Home);
             await Page.GoToInApp(PageUrls.Users);
 
+            // Her password sign-in hasn't confirmed it's her, which the refused page now asks for instead.
+            await VerifyOnTheRefusedPage(Page, server, member.Email);
+
             await Expect(Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder)).ToBeVisibleAsync();
-            await Expect(Page.GetByText(AppStrings.ForbiddenException, new() { Exact = true })).ToHaveCountAsync(0);
+            await Expect(Page.GetByText(AppStrings.NotAuthorizedAccessTitle)).ToHaveCountAsync(0);
 
             Assert.AreEqual(sessions, await CountSessions(server, member.Id), "The page opened on a new session, so it took a sign-in rather than a token refresh.");
 
             //#if (multitenant == true)
-            // ---- Her store's admin gives her user group a feature in the roles page, after the step-up code ----
+            // ---- Her store's admin gives her user group a feature in the roles page ----
             await Page.GoToInApp(PageUrls.Roles);
             await Expect(Page).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
 
@@ -61,8 +64,10 @@ public partial class FeatureGrantsTests : AppPageTest
             // The seeded store's admin, who isn't a global admin; she only acts here, on the run's own group.
             await new TestUser(Guid.Empty, "store-admin@bitfabric.co", "12345678").SignIn(adminPage, server);
 
-            // Just signed in with a password and no two-factor, so her session can't be elevated yet: the change must be challenged.
-            await SetUserGroupRolesManageFeature(adminPage, server, userGroupName, granted: true, elevationIsRequired: true);
+            await adminPage.GoToInApp(PageUrls.Roles);
+            await VerifyOnTheRefusedPage(adminPage, server, "store-admin@bitfabric.co");
+
+            await SetUserGroupRolesManageFeature(adminPage, server, userGroupName, granted: true);
 
             await Page.GoToInApp(PageUrls.Home);
             await Page.GoToInApp(PageUrls.Roles);
@@ -70,8 +75,7 @@ public partial class FeatureGrantsTests : AppPageTest
 
             Assert.AreEqual(sessions, await CountSessions(server, member.Id));
 
-            // Still elevated from the grant, so this one may go through without a prompt.
-            await SetUserGroupRolesManageFeature(adminPage, server, userGroupName, granted: false, elevationIsRequired: false);
+            await SetUserGroupRolesManageFeature(adminPage, server, userGroupName, granted: false);
             //#endif
         }
         finally
@@ -84,12 +88,22 @@ public partial class FeatureGrantsTests : AppPageTest
         await member.SignIn(Page, server);
 
         await Page.GoToInApp(PageUrls.Users);
-        await Expect(Page.GetByText(AppStrings.ForbiddenException, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.GetByText(AppStrings.NotAuthorizedAccessTitle)).ToBeVisibleAsync();
 
         //#if (multitenant == true)
         await Page.GoToInApp(PageUrls.Roles);
         await Expect(Page).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
         //#endif
+    }
+
+    private async Task VerifyOnTheRefusedPage(IPage page, AppTestServer server, string email)
+    {
+        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ElevatedAccessSendCode, Exact = true }).ClickAsync();
+
+        var captured = await server.WaitForCapturedEmail(email, capturedEmail => capturedEmail.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
+        await BitOtpInputUtils.FillOtpInputs(page, captured.Token!);
+
+        await Expect(page.GetByText(AppStrings.NotAuthorizedVerifyMessage)).ToHaveCountAsync(0);
     }
 
     private async Task<int> CountSessions(AppTestServer server, Guid userId)
@@ -185,11 +199,8 @@ public partial class FeatureGrantsTests : AppPageTest
         return userGroupName;
     }
 
-    /// <summary>
-    /// Adds or removes Roles_Manage on the user group from the roles page. Where <paramref name="elevationIsRequired"/>,
-    /// a missing step-up prompt fails the run: a change made right after a password sign-in has to be challenged.
-    /// </summary>
-    private async Task SetUserGroupRolesManageFeature(IPage page, AppTestServer server, string userGroupName, bool granted, bool elevationIsRequired)
+    /// <summary>Adds or removes Roles_Manage on the user group from the roles page.</summary>
+    private async Task SetUserGroupRolesManageFeature(IPage page, AppTestServer server, string userGroupName, bool granted)
     {
         await page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Roles).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
@@ -230,31 +241,6 @@ public partial class FeatureGrantsTests : AppPageTest
         await Expect(otherFeature).ToBeHiddenAsync();
 
         await page.GetByText(AppStrings.FeatureRolesManage, new() { Exact = true }).ClickAsync();
-
-        var otpPrompt = page.Locator(".bit-otp-inp").First;
-        var elevationWasChallenged = true;
-
-        if (elevationIsRequired)
-        {
-            await otpPrompt.WaitForAsync();
-        }
-        else
-        {
-            try
-            {
-                await otpPrompt.WaitForAsync(new() { Timeout = (float)TimeSpan.FromSeconds(10).TotalMilliseconds });
-            }
-            catch (TimeoutException)
-            {
-                elevationWasChallenged = false;
-            }
-        }
-
-        if (elevationWasChallenged)
-        {
-            var captured = await server.WaitForCapturedEmail("store-admin@bitfabric.co", capturedEmail => capturedEmail.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
-            await BitOtpInputUtils.FillOtpInputs(page, captured.Token!);
-        }
 
         // The change runs over the circuit, out of Playwright's sight, so its checkbox flipping is what says it was saved.
         await Expect(featureCheckbox).ToBeCheckedAsync(new() { Checked = granted });

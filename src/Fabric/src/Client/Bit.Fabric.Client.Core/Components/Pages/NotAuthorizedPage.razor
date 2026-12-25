@@ -1,5 +1,6 @@
 @attribute [Route(PageUrls.NotAuthorized)]
 @attribute [Route("{culture?}" + PageUrls.NotAuthorized)]
+@using Bit.Fabric.Client.Core.Components.Pages.Settings
 @using Bit.Fabric.Shared.Features.Tenants.Dtos
 @using Bit.Fabric.Client.Core.Components.Pages.Tenants
 @inherits AppPageBase
@@ -15,58 +16,94 @@ else
     <AuthorizeView>
         <Authorized>
             <section>
-                @* NoShrinkContent: on a small screen the page scrolls instead of squeezing the image. *@
-                <BitStack NoShrinkContent HorizontalAlign="BitAlignment.Center" Style="--bit-Button-min-width:min(300px, 100%)">
-                    <BitImage Alt="" Src="_content/Bit.Fabric.Client.Core/images/403.svg" Width="100%" Style="max-width:400px" />
-
-                    <BitText Typography="BitTypography.H5" Element="h2" Color="BitColor.SevereWarning" Align="BitTextAlign.Center">
-                        @Localizer[nameof(AppStrings.ForbiddenException)]
-                    </BitText>
-
-                    <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.YouAreSignedInAs)] <b class="app-latin-digits">@context.User.GetDisplayName()</b></BitText>
-
-                    @if (lacksSelectedTenant)
-                    {
-                        <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.SelectTenantMessage)]</BitText>
-
-                        @if (tenants.Count > 0)
+                <div class="panel">
+                    @* What the page misses first, given right here: once nothing is missing, AppRoutes shows the page in this one's place. *@
+                    <div class="intro">
+                        @if (need is Need.Access)
                         {
-                            <TenantSwitchList Tenants="tenants"
-                                              IsGlobalAdmin="isGlobalAdmin"
-                                              OnSwitch="WrapHandled((TenantDto tenant) => SwitchTenant(tenant))" />
+                            <BitImage Alt="" Src="_content/Bit.Fabric.Client.Core/images/403.svg" Width="100%" Style="max-width:240px" />
+                        }
+                        else
+                        {
+                            <div class="badge"><BitIcon IconName="@NeedIcon" FontSize="1.5rem" Color="BitColor.Primary" /></div>
                         }
 
-                        <BitButton Href="@PageUrls.ManageMyTenants">
-                            @Localizer[nameof(AppStrings.ManageMyTenants)]
-                        </BitButton>
-                    }
+                        @if (needsLeft > 1)
+                        {
+                            <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.NotAuthorizedStepsLeft), needsLeft]</BitTag>
+                        }
 
-                    @if (lacksValidPrivilege)
+                        <BitText Typography="BitTypography.H5" Element="h2" Align="BitTextAlign.Center">@NeedTitle</BitText>
+                        <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">@NeedMessage</BitText>
+                    </div>
+
+                    @switch (need)
                     {
-                        <BitButton Color="BitColor.SevereWarning"
-                                   Href="@($"{PageUrls.Settings}/{PageUrls.SettingsSections.Sessions}")">
-                            @Localizer[nameof(AppStrings.TryRemovingOtherSessions)]
-                        </BitButton>
+                        case Need.Tenant or Need.OtherTenant:
+                            if (loadFailed)
+                            {
+                                <LoadFailedMessage OnRetry="WrapHandled(FindNeed)" />
+                            }
+                            else
+                            {
+                                @if (tenants.Any(tenant => tenant.Id != currentTenantId))
+                                {
+                                    <TenantSwitchList Tenants="tenants"
+                                                      IsGlobalAdmin="isGlobalAdmin"
+                                                      CurrentTenantId="currentTenantId"
+                                                      OnSwitch="WrapHandled((TenantDto tenant) => SwitchTenant(tenant))" />
+                                }
+                                @if (HasTenantToEnter is false)
+                                {
+                                    <BitButton FullWidth IconName="@BitIconName.Org" Href="@PageUrls.ManageMyTenants">
+                                        @Localizer[nameof(AppStrings.ManageMyTenants)]
+                                    </BitButton>
+                                }
+                            }
+                            break;
+                        case Need.PrivilegedSession:
+                            <PrivilegedSessionsList />
+                            break;
+                        case Need.ElevatedAccess:
+                            <ElevatedAccessForm OnElevated="WrapHandled(FindNeed)" />
+                            break;
                     }
 
-                    <BitButton AutoLoading
-                               Variant="BitVariant.Outline"
-                               OnClick="WrapHandled(SignIn)">
-                        @Localizer[nameof(AppStrings.SignInAsDifferentUser)]
-                    </BitButton>
+                    <div class="others">
+                        <BitSeparator Border="BitColorKind.Secondary">
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@(need is Need.Access ? Localizer[nameof(AppStrings.NotAuthorizedWhatYouCanDo)] : Localizer[nameof(AppStrings.Or)])</BitText>
+                        </BitSeparator>
 
-                </BitStack>
+                        <BitActionButton FullWidth IconName="@BitIconName.Home" Href="@PageUrls.Home">@Localizer[nameof(AppStrings.Home)]</BitActionButton>
+
+                        @if (need is Need.Tenant or Need.OtherTenant && HasTenantToEnter)
+                        {
+                            <BitActionButton FullWidth IconName="@BitIconName.Org" Href="@PageUrls.ManageMyTenants">@Localizer[nameof(AppStrings.ManageMyTenants)]</BitActionButton>
+                        }
+
+                        @if (need is Need.PrivilegedSession)
+                        {
+                            <BitActionButton FullWidth IconName="@BitIconName.Devices3" Href="@($"{PageUrls.Settings}/{PageUrls.SettingsSections.Sessions}")">@Localizer[nameof(AppStrings.SeeAllMySessions)]</BitActionButton>
+                        }
+
+                        <BitActionButton FullWidth IconName="@BitIconName.SwitchUser" OnClick="WrapHandled(SignIn)">@Localizer[nameof(AppStrings.SignInAsDifferentUser)]</BitActionButton>
+
+                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center" BreakWord Class="signed-in-as">
+                            @Localizer[nameof(AppStrings.YouAreSignedInAs)] <b class="app-latin-digits">@context.User.GetDisplayName()</b>
+                        </BitText>
+                    </div>
+                </div>
             </section>
         </Authorized>
         <NotAuthorized>
             <section>
                 <BitStack Alignment="BitAlignment.Center">
-                    <BitImage Alt="" Src="_content/Bit.Fabric.Client.Core/images/401.svg" Width="100%" Style="max-width:400px" />
-                    <BitText Typography="BitTypography.H3" Element="h2" Align="BitTextAlign.Center">
+                    <BitImage Alt="" Src="_content/Bit.Fabric.Client.Core/images/401.svg" Width="100%" Style="max-width:240px" />
+                    <BitText Typography="BitTypography.H5" Element="h2" Align="BitTextAlign.Center">
                         @Localizer[nameof(AppStrings.YouAreNotAuthorized)]
                     </BitText>
                     <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center" Gutter>
-                        @Localizer[nameof(AppStrings.YouAreNotAuthorizedMessage)]
+                        @Localizer[nameof(AppStrings.NotAuthorizedSignInMessage)]
                     </BitText>
                     <BitButton AutoLoading
                                OnClick="WrapHandled(SignIn)"

@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>Din åtkomst till {0} är inaktiverad. Be någon av administratörerna där att aktivera den igen.</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>Välj en tenant</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>Dina tenants</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>Sök tenants</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>Ingen tenant har det namnet.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>Acceptera din inbjudan</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>Du är inte med i någon tenant än</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>Du har inte åtkomst till den här sidan i {0}</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>Sidan visar en tenants data. Acceptera inbjudan så öppnas den direkt.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>Sidan visar en tenants data. Välj din så öppnas den direkt.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>Sidan visar en tenants data. Skapa en tenant, eller be din att bjuda in dig, och kom sedan tillbaka.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>En av dess administratörer kan ge dig den. Har du åtkomst i en annan tenant, byt till den här.</value>
+  </data>
 </root>

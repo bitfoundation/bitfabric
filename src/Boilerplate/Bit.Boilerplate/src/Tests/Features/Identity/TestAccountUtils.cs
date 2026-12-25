@@ -111,7 +111,27 @@ public static class TestAccountUtils
         return new GlobalAdminGrant(client.Server, userId);
     }
 
-    /// <summary>Revokes the g-admin grant <see cref="MakeGlobalAdmin"/> made, when the test is done with it.</summary>
+    /// <summary>
+    /// Gives <paramref name="userId"/> the <c>g-admin</c> role before a sign-in through the browser. With a mailed code
+    /// (<see cref="MagicLinkSignInUtils.SignInAgainViaMagicLinkOtp"/>) that sign-in has the verified session the management
+    /// pages ask for. Dispose the handle, as with <see cref="MakeGlobalAdmin"/>.
+    /// </summary>
+    public static async Task<GlobalAdminGrant> GrantGlobalAdmin(AppTestServer server, Guid userId, CancellationToken cancellationToken)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        var globalAdminRoleId = await dbContext.Roles.Where(role => role.Name == AppRoles.GlobalAdmin).Select(role => role.Id).SingleAsync(cancellationToken);
+        await dbContext.UserRoles.AddAsync(new() { UserId = userId, RoleId = globalAdminRoleId }, cancellationToken);
+        //#if (multitenant == true)
+        await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, cancellationToken);
+        //#endif
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return new(server, userId);
+    }
+
+    /// <summary>Revokes the g-admin grant <see cref="MakeGlobalAdmin"/> or <see cref="GrantGlobalAdmin"/> made, when the test is done with it.</summary>
     public sealed class GlobalAdminGrant(AppTestServer server, Guid userId) : IAsyncDisposable
     {
         public async ValueTask DisposeAsync()

@@ -184,9 +184,6 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>प्रोफ़ाइल</value>
   </data>
-  <data name="TryRemovingOtherSessions" xml:space="preserve">
-    <value>अन्य सत्र हटाने का प्रयास करें</value>
-  </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
   </data>
@@ -626,9 +623,6 @@
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>आप अधिकृत नहीं हैं</value>
   </data>
-  <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>आपके पास इस पृष्ठ तक पहुंचने की अनुमति नहीं है।</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>छवि बहुत छोटी है। न्यूनतम आवश्यक आयाम {0}x{1} हैं, लेकिन वर्तमान आयाम {2}x{3} हैं।</value>
   </data>
@@ -737,7 +731,7 @@
     <value>पुष्टि करें कि यह आप ही हैं</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>यह बदलाव आपके खाते की सुरक्षा को प्रभावित करता है।</value>
+    <value>आप कुछ संवेदनशील देखने या बदलने वाले हैं।</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>फ़िंगरप्रिंट या Face ID इस्तेमाल करें</value>
@@ -1893,5 +1887,29 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>ने आपकी पहुँच सक्षम की</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>{0} चरण बाकी हैं</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>आप क्या कर सकते हैं</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>साइन इन करें और यह पेज यहीं खुल जाएगा।</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>आपके पास इस पेज का एक्सेस नहीं है</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>इस ऐप को प्रबंधित करने वाला कोई व्यक्ति आपको यह दे सकता है।</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>आप बहुत ज़्यादा डिवाइसों पर साइन इन हैं</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>यह पेज आपके सीमित डिवाइसों पर ही खुलता है। इस डिवाइस के लिए जगह बनाएँ और यह यहीं खुल जाएगा।</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>इस पेज पर संवेदनशील जानकारी है। पुष्टि करें कि यह आप ही हैं और यह यहीं खुल जाएगा।</value>
   </data>
 </root>
