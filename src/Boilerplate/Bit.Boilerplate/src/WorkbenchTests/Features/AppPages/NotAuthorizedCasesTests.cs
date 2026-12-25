@@ -26,7 +26,7 @@ public class NotAuthorizedCasesTests
 
         page.Shows(AppStrings.SelectATenant, AppStrings.PendingInvitations, "Leiden shop", WorkbenchStrings.DemoTenantStore);
 
-        page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+        await page.Press(WorkbenchStrings.DemoTenantHeadOffice);
 
         page.ShowsThePageItKeptBack();
     }
@@ -38,7 +38,7 @@ public class NotAuthorizedCasesTests
 
         page.Shows(AppStrings.NotAuthorizedInvitedTitle, WorkbenchStrings.DemoTenantHeadOffice);
 
-        page.Press(AppStrings.AcceptInvitation);
+        await page.Press(AppStrings.AcceptInvitation);
 
         page.ShowsThePageItKeptBack();
     }
@@ -50,16 +50,16 @@ public class NotAuthorizedCasesTests
 
         page.Shows("Amsterdam shop", "Zwolle shop");
 
-        page.Type("zwo");
+        await page.Type("zwo");
 
         page.WaitUntil(text => text.Contains("Zwolle shop", StringComparison.Ordinal) && text.Contains("Amsterdam shop", StringComparison.Ordinal) is false);
 
-        page.Type("nowhere");
+        await page.Type("nowhere");
 
         page.Shows(AppStrings.NoTenantHasThisName);
 
-        page.Type("zwo");
-        page.Press("Zwolle shop");
+        await page.Type("zwo");
+        await page.Press("Zwolle shop");
 
         page.ShowsThePageItKeptBack();
     }
@@ -85,7 +85,7 @@ public class NotAuthorizedCasesTests
         page.Shows(string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedOtherTenantTitle, WorkbenchStrings.DemoTenantStore));
         page.DoesNotShow(string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedStepsLeft, 2));
 
-        page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+        await page.Press(WorkbenchStrings.DemoTenantHeadOffice);
 
         page.ShowsThePageItKeptBack();
     }
@@ -98,7 +98,7 @@ public class NotAuthorizedCasesTests
 
         page.Shows(AppStrings.NotAuthorizedDevicesTitle, AppStrings.SignOutOfOneDevice, "Firefox on Linux");
 
-        page.Press(SignOutOf("Firefox on Linux"));
+        await page.Press(SignOutOf("Firefox on Linux"));
 
         page.ShowsThePageItKeptBack();
     }
@@ -111,14 +111,14 @@ public class NotAuthorizedCasesTests
         page.Shows(StepsLeft(2), string.Format(CultureInfo.CurrentCulture, AppStrings.SignOutOfSomeDevices, 2));
 
         // Signing a device out asks for the proof the page needs too.
-        page.Press(SignOutOf("Firefox on Linux"));
+        await page.Press(SignOutOf("Firefox on Linux"));
         page.Shows(AppStrings.ElevatedAccessCodeLabel);
         await page.TypeCode("123456");
 
         page.Shows(AppStrings.SignOutOfOneDevice);
         page.DoesNotShow(StepsLeft(2));
 
-        page.Press(SignOutOf("Edge on Windows"));
+        await page.Press(SignOutOf("Edge on Windows"));
 
         page.ShowsThePageItKeptBack();
     }
@@ -130,7 +130,7 @@ public class NotAuthorizedCasesTests
 
         page.Shows(AppStrings.ElevatedAccessTitle, AppStrings.ElevatedAccessPasskeyTitle, AppStrings.ElevatedAccessUseAuthenticatorApp, AppStrings.ElevatedAccessSendCode);
 
-        page.Press(AppStrings.Verify);
+        await page.Press(AppStrings.Verify);
 
         page.ShowsThePageItKeptBack();
     }
@@ -143,7 +143,7 @@ public class NotAuthorizedCasesTests
         page.Shows(AppStrings.ElevatedAccessSendCode);
         page.DoesNotShow(AppStrings.ElevatedAccessPasskeyTitle, AppStrings.ElevatedAccessCodeLabel);
 
-        page.Press(AppStrings.ElevatedAccessSendCode);
+        await page.Press(AppStrings.ElevatedAccessSendCode);
         page.Shows(AppStrings.ElevatedAccessCodeLabel);
 
         await page.TypeCode(WorkbenchAccess.WrongCode);
@@ -162,13 +162,13 @@ public class NotAuthorizedCasesTests
         //#if (multitenant == true)
         page.Shows(AppStrings.SelectATenant, StepsLeft(3));
         page.DoesNotShow(AppStrings.NotAuthorizedDevicesTitle, AppStrings.ElevatedAccessTitle);
-        page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+        await page.Press(WorkbenchStrings.DemoTenantHeadOffice);
         //#endif
 
         page.Shows(AppStrings.NotAuthorizedDevicesTitle, StepsLeft(2));
         page.DoesNotShow(AppStrings.ElevatedAccessTitle);
 
-        page.Press(SignOutOf("Firefox on Linux"));
+        await page.Press(SignOutOf("Firefox on Linux"));
         page.Shows(AppStrings.ElevatedAccessCodeLabel);
         await page.TypeCode("123456");
 
@@ -261,16 +261,17 @@ public class NotAuthorizedCasesTests
 
         public IReadOnlyList<IElement> Links(string name) => [.. cut.FindAll("a").Where(link => link.TextContent.Trim() == name)];
 
-        public void Press(string name)
+        // Found and used on the renderer's dispatcher, so no render replaces the element in between.
+        public async Task Press(string name)
         {
             IElement? Button() => cut.FindAll("button").FirstOrDefault(button => button.HasAttribute("disabled") is false
                 && (button.GetAttribute("aria-label") ?? button.TextContent.Trim()) == name);
 
             cut.WaitForState(() => Button() is not null, timeout);
-            Button()!.Click();
+            await cut.InvokeAsync(() => Button()!.Click());
         }
 
-        public void Type(string text) => cut.Find("input").Input(text);
+        public Task Type(string text) => cut.InvokeAsync(() => cut.Find("input").Input(text));
 
         /// <summary>As its last digit is typed: the code is bound, then handed over.</summary>
         public async Task TypeCode(string code)
