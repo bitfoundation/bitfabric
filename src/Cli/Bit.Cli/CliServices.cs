@@ -73,6 +73,9 @@ public sealed class CliServices : IDisposable
     /// <summary>How long bit says that the system is about to open a prompt before it does. The tests set it.</summary>
     public TimeSpan PromptNotice { get; set; } = TimeSpan.FromSeconds(3);
 
+    /// <summary>The programs Windows Firewall has a rule for. The tests set it.</summary>
+    public Func<IReadOnlyList<string>> FirewallPrograms { get; set; } = Projects.SystemPrompts.FirewallPrograms;
+
     public bool NonInteractive { get; private set; }
 
     public bool IsInteractive => NonInteractive is false && HasTerminal;

@@ -34,6 +34,11 @@ public static class ProjectRun
             return;
         }
 
+        if (aspire is false)
+        {
+            await projectSteps.GiveFirewallNoticeAsync(cancellationToken);
+        }
+
         await NewWorkflow.RunProjectStepAsync(steps, context, "run", title, aspire
             ? (progress, ct) => projectSteps.AspireStartAsync(mode is ProjectRunMode.UntilClosed, progress, ct)
             : projectSteps.DotnetRunAsync, cancellationToken);

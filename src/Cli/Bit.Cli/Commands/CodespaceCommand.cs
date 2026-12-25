@@ -306,7 +306,7 @@ public static class CodespaceCommand
         if (cli.HasTerminal)
         {
             cli.Console.Out.MarkupLine("  [grey]Sign in to GitHub in your browser, so that bit can run the project in a codespace.[/]");
-            await cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["auth", "login", "--web", "--git-protocol", "https", "--hostname", "github.com", "--scopes", "codespace"], WorkingDirectory = root, Interactive = true, Timeout = TimeSpan.FromMinutes(15) }, cancellationToken);
+            await new StepRunner(cli).RunAsync("github-login", "Signing in to GitHub in your browser", (_, ct) => new GitHubSignIn(cli, root).LoginAsync("bit codespace can't go on without it", "codespace", ct), cancellationToken, needsTerminal: true);
 
             if ((await Gh(cli, root, ["auth", "status", "--hostname", "github.com"], cancellationToken)).Succeeded)
                 return true;

@@ -243,7 +243,23 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return StepResult.Succeeded($"{support} is installed", string.Join(", ", needed));
 
         var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet workload install {string.Join(' ', needed)}";
-        var administrator = cli.Environment.IsWindows && AdministratorNeeds.DotnetNeedsIt(cli) ? cli.Administrator : null;
+        var needsAdministrator = cli.Environment.IsWindows && cli.Environment.IsElevated is false && AdministratorNeeds.DotnetNeedsIt(cli);
+
+        // dotnet asks Windows for the permission itself when it runs without it
+        if (needsAdministrator && cli.Administrator is null)
+        {
+            if (cli.AdministratorDeclined)
+                return StepResult.Warning($"{support} wasn't installed", "administrator permission was declined", followUp);
+
+            if (cli.HasTerminal)
+            {
+                AdministratorNeeds.WriteNote(cli, [support]);
+            }
+
+            await SystemPrompts.GiveNoticeAsync(cli, AdministratorNeeds.Notice, progress, cancellationToken);
+        }
+
+        var administrator = needsAdministrator ? cli.Administrator : null;
         var result = await Dotnet(["workload", "install", .. needed], cancellationToken, progress, TimeSpan.FromMinutes(60), administrator);
 
         if (result.Succeeded is false && cli.Environment.IsWindows is false && NeedsElevation(result.Output) && cli.Environment.IsElevated is false && cli.Runner.FindExecutable("sudo") is not null)
@@ -329,6 +345,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                 Title = "Install the Android SDK and Java",
                 Commands = []
             };
+
+            AdministratorNeeds.WriteNote(cli, ["the Android SDK and Java"]);
 
             var elevated = await WithAndroidInstallerAsync(directories, installer => ToolInstaller.RunAsAdministratorAsync(cli, [install with { Commands = [installer] }], progress, cancellationToken));
 
@@ -672,6 +690,24 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         }
     }
 
+    /// <summary>dotnet run opens each server to the network when its launchSettings.json has a wildcard address, which Aspire leaves out.</summary>
+    public async Task GiveFirewallNoticeAsync(CancellationToken cancellationToken)
+    {
+        string[] servers = [.. project.IsApiStandalone ? [project.ServerApiProject] : Array.Empty<string>(), .. project.ServerWebProjects];
+
+        foreach (var server in servers)
+        {
+            var directory = Path.GetDirectoryName(Path.GetFullPath(server))!;
+            var name = Path.GetFileNameWithoutExtension(server);
+
+            if (ReadLaunchUrls(directory)?.Any(WildcardHostRegex().IsMatch) is not true)
+                continue;
+
+            await SystemPrompts.GiveFirewallNoticeAsync(cli, name, program => program.StartsWith(directory + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) && program.EndsWith($"{Path.DirectorySeparatorChar}{name}.exe", StringComparison.OrdinalIgnoreCase),
+                "Cancel is fine, unless other devices on your network open the app.", cancellationToken);
+        }
+    }
+
     public async Task<StepResult> DotnetRunAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         const string skipped = "Didn't start the project";
@@ -776,6 +812,9 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     }
 
     public static string? ReadLaunchUrl(string projectDirectory)
+        => ReadLaunchUrls(projectDirectory) is [var url, ..] ? WildcardHostRegex().Replace(url, "://localhost") : null;
+
+    private static string[]? ReadLaunchUrls(string projectDirectory)
     {
         var path = Path.Combine(projectDirectory, "Properties", "launchSettings.json");
 
@@ -789,15 +828,12 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             if (document.RootElement.TryGetProperty("profiles", out var profiles) is false || profiles.ValueKind is not JsonValueKind.Object)
                 return null;
 
-            var url = profiles.EnumerateObject()
+            return profiles.EnumerateObject()
                 .Select(profile => profile.Value)
                 .Where(profile => profile.ValueKind is JsonValueKind.Object && Text(profile, "commandName") is "Project")
                 .Select(profile => Text(profile, "applicationUrl"))
                 .FirstOrDefault(urls => string.IsNullOrWhiteSpace(urls) is false)?
-                .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .FirstOrDefault();
-
-            return url is null ? null : WildcardHostRegex().Replace(url, "://localhost");
+                .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         }
         catch (Exception exp) when (exp is IOException or JsonException or UnauthorizedAccessException)
         {
@@ -1277,66 +1313,10 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     public Task<StepResult> GitHubSignInAsync(Action<string> progress, CancellationToken cancellationToken) => GitHubSignInAsync("bit goes on without the GitHub repo", progress, cancellationToken);
 
-    private async Task<StepResult> GitHubSignInAsync(string withoutIt, Action<string> progress, CancellationToken cancellationToken)
-    {
-        await Gh(["auth", "setup-git", "--hostname", "github.com", "--force"], cancellationToken);
+    private Task<StepResult> GitHubSignInAsync(string withoutIt, Action<string> progress, CancellationToken cancellationToken)
+        => new GitHubSignIn(cli, ExistingDirectory) { SkipRequested = SkipRequested }.LoginAsync(withoutIt, null, cancellationToken);
 
-        using var signIn = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var codeShown = 0;
-
-        var login = Runner.RunAsync(new ProcessSpec
-        {
-            FileName = "gh",
-            Arguments = ["auth", "login", "--web", "--clipboard", "--git-protocol", "https", "--hostname", "github.com"],
-            WorkingDirectory = ExistingDirectory,
-            Timeout = TimeSpan.FromMinutes(15),
-            OnOutputLine = line =>
-            {
-                if (OneTimeCodeRegex().Match(line) is not { Success: true } code || Interlocked.Exchange(ref codeShown, 1) is 1)
-                    return;
-
-                var copied = line.Contains("copied to clipboard", StringComparison.OrdinalIgnoreCase) ? " [grey](copied to the clipboard)[/]" : "";
-                cli.Console.Out.MarkupLine($"    Enter [bold]{code.Value}[/]{copied} at {GitHubDevicePage}, which opens in your browser.");
-                cli.Console.Out.MarkupLine($"    [grey]Press Esc to skip signing in; {Markup.Escape(withoutIt)}.[/]");
-                ProjectRun.OpenInBrowser(cli, GitHubDevicePage);
-            }
-        }, signIn.Token);
-
-        var skip = SkipRequested(signIn.Token);
-        var skipped = await Task.WhenAny(login, skip) == skip && skip.IsCompletedSuccessfully;
-
-        await signIn.CancelAsync();
-
-        try
-        {
-            var result = await login;
-
-            if (skipped is false)
-                return result.Succeeded
-                    ? StepResult.Succeeded("Signed in to GitHub")
-                    : StepResult.Warning("Not signed in to GitHub", "the sign-in didn't finish", "gh auth login --web");
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested is false)
-        {
-        }
-
-        return StepResult.Warning("Skipped signing in to GitHub", "you pressed Esc", "gh auth login --web");
-    }
-
-    private const string GitHubDevicePage = "https://github.com/login/device";
-
-    public Func<CancellationToken, Task> SkipRequested { get; init; } = WaitForEscapeAsync;
-
-    private static async Task WaitForEscapeAsync(CancellationToken cancellationToken)
-    {
-        while (true)
-        {
-            if (Console.IsInputRedirected is false && Console.KeyAvailable && Console.ReadKey(intercept: true).Key is ConsoleKey.Escape)
-                return;
-
-            await Task.Delay(TimeSpan.FromMilliseconds(100), cancellationToken);
-        }
-    }
+    public Func<CancellationToken, Task> SkipRequested { get; init; } = GitHubSignIn.WaitForEscapeAsync;
 
     public async Task<StepResult> GitHubRepositoryAsync(Action<string> progress, CancellationToken cancellationToken)
     {
@@ -1601,9 +1581,6 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     [GeneratedRegex(@"[^A-Za-z0-9._-]+")]
     private static partial Regex GitEmailRegex();
-
-    [GeneratedRegex(@"\b[A-Z0-9]{4}-[A-Z0-9]{4}\b")]
-    private static partial Regex OneTimeCodeRegex();
 
     [GeneratedRegex(@"""dashboardUrl""\s*:\s*""(?<url>[^""]+)""")]
     private static partial Regex DashboardUrlRegex();

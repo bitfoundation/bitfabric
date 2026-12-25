@@ -135,7 +135,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
         if (action.PromptNotice is { } notice)
         {
-            await AdministratorNeeds.GiveNoticeAsync(cli, notice, null, cancellationToken);
+            await SystemPrompts.GiveNoticeAsync(cli, notice, null, cancellationToken);
         }
 
         var interactive = action.Interactive || action.Commands.Concat(action.Fallback).Any(c => c.Interactive);
@@ -395,7 +395,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
     {
         if (cli.Environment.IsElevated is false)
         {
-            await AdministratorNeeds.GiveNoticeAsync(cli, AdministratorNeeds.Notice, progress, cancellationToken);
+            await SystemPrompts.GiveNoticeAsync(cli, AdministratorNeeds.Notice, progress, cancellationToken);
         }
 
         var directory = Path.Combine(Path.GetTempPath(), "bit-cli", Guid.NewGuid().ToString("N"));

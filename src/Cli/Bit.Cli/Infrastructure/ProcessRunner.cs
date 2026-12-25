@@ -118,7 +118,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
     public string? FindExecutable(string name)
     {
         if (Path.IsPathRooted(name))
-            return File.Exists(name) ? name : null;
+            return File.Exists(name) && IsAppleStandIn(name) is false ? name : null;
 
         var extensions = environment.IsWindows
             ? (environment.GetVariable("PATHEXT") ?? ".COM;.EXE;.BAT;.CMD").Split(';', StringSplitOptions.RemoveEmptyEntries).Prepend("")
@@ -136,7 +136,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
                 try
                 {
                     var candidate = Path.Combine(directory.Trim('"'), name + extension);
-                    if (File.Exists(candidate))
+                    if (File.Exists(candidate) && IsAppleStandIn(candidate) is false)
                         return candidate;
                 }
                 catch (ArgumentException)
@@ -147,6 +147,9 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         return null;
     }
+
+    private bool IsAppleStandIn(string executable)
+        => environment.IsMacOS && AppleDeveloperTools.IsStandIn(executable, environment.GetVariable("DEVELOPER_DIR"), Directory.Exists);
 
     public async Task<ProcessResult> RunAsync(ProcessSpec spec, CancellationToken cancellationToken = default)
     {
@@ -162,6 +165,9 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
         {
             log.Write($"> {spec.CommandLine}{(spec.WorkingDirectory is null ? "" : $"   (in {spec.WorkingDirectory})")}");
         }
+
+        if (IsAppleStandIn(Path.IsPathRooted(executable) ? executable : $"/usr/bin/{executable}"))
+            return NotFound(spec, stopwatch);
 
         var startInfo = CreateStartInfo(executable, spec);
         startInfo.UseShellExecute = false;

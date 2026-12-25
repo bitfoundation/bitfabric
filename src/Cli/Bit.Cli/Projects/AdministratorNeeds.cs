@@ -48,36 +48,9 @@ public static class AdministratorNeeds
         cli.Console.Out.MarkupLine($"[yellow]{cli.Console.WarnSymbol}[/] Windows will ask once for administrator permission (UAC), for: {Markup.Escape(string.Join(", ", reasons))}.");
     }
 
-    /// <summary>Gives the user time to read that the system's own prompt is coming, since it covers the terminal.</summary>
-    public static async Task GiveNoticeAsync(CliServices cli, string notice, Action<string>? progress, CancellationToken cancellationToken)
-    {
-        if (cli.HasTerminal is false)
-            return;
-
-        async Task<bool> CountDownAsync(Action<string> report)
-        {
-            for (var left = cli.PromptNotice; left > TimeSpan.Zero; left -= TimeSpan.FromSeconds(1))
-            {
-                report($"in {left.TotalSeconds:0}s");
-                await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
-            }
-
-            return true;
-        }
-
-        if (progress is null)
-        {
-            await cli.Console.RunWithStatusAsync(notice, CountDownAsync);
-        }
-        else
-        {
-            await CountDownAsync(left => progress($"{notice} {left}"));
-        }
-    }
-
     public static async Task AskAsync(CliServices cli, CancellationToken cancellationToken)
     {
-        await GiveNoticeAsync(cli, Notice, null, cancellationToken);
+        await SystemPrompts.GiveNoticeAsync(cli, Notice, null, cancellationToken);
 
         (cli.Administrator, cli.AdministratorDeclined) = await cli.Console.RunWithStatusAsync("Waiting for administrator permission (Windows asks once)", _ => cli.StartAdministrator(cancellationToken));
     }
