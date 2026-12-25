@@ -54,11 +54,11 @@ The product catalog: categories and the products in them. A project has one of t
   - The products are sorted newest first, by lowest or highest price, or by best rated, with those nobody rated last.
   - Acceptance: a category shows only its products and how many it holds. A search by words shows the products whose name or category holds them, in every category, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
   - The category, the search and the order are in the address, `/?category=<category id>&q=<text>&sort=<order>`, so a link opens the store at them, prerendered and scrolled to the products; a product's page links to its category this way. Picking one replaces the address rather than adding a step to Back, and the cache keeps a page for each address.
-<!--#if (signalR == true && (database == "PostgreSQL" || database == "SqlServer"))-->
+<!--#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true)-->
   - The search box opens the AI chat with what was typed, since the assistant finds products by what they are for. Where the visitor may not use the chat, it searches by words.
 <!--#endif-->
 <!--#if (signalR == true)-->
-  - Ask Ava, by the assistant's name (`ai-chat.md`), beside the search box and under a search that finds nothing, opens the AI chat with what the box holds, or a sample question when it's empty.
+  - Ask Ava, by the assistant's name (`ai-chat.md`), beside the search box and under a search that finds nothing, opens the AI chat and asks it what the box holds; with nothing in the box it only opens the chat, on its suggestions, and nothing is asked in the shopper's name.
 <!--#endif-->
 - **A product's page** (`/product/<short number>`, `/pages/product`) shows what the store has of the product: a breadcrumb through its category, its pictures, name, rating, price with its discount, summary, highlights, stock, delivery, returns and warranty, then the description, the specifications with its category and item number, and the reviews. Up to ten more from its category and up to ten similar products follow. An unknown number, or a product that isn't published, shows the not-found page.
   - The breadcrumb, on wider screens only, leads home and to the home page showing only the product's category.

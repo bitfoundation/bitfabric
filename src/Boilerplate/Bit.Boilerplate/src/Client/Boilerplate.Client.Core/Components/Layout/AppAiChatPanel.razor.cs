@@ -70,9 +70,18 @@ public partial class AppAiChatPanel
         {
             var message = (string?)value;
 
-            if (isOpen && string.IsNullOrWhiteSpace(message)) return;
-
-            await OpenAndSend(string.IsNullOrWhiteSpace(message) ? Localizer[nameof(AppStrings.AiChatPanelPrompt3)] : message);
+            if (string.IsNullOrWhiteSpace(message) is false)
+            {
+                await OpenAndSend(message);
+            }
+            else if (isOpen is false)
+            {
+                await InvokeAsync(async () =>
+                {
+                    await Open();
+                    StateHasChanged();
+                });
+            }
         });
         //#endif
 

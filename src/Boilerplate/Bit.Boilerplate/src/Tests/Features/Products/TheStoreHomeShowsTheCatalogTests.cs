@@ -102,7 +102,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
 
         // ---- A search from the top of the page finds the product in the whole store ----
         var searchBox = Page.GetByRole(AriaRole.Searchbox, new() { Name = AppStrings.SearchProducts, Exact = true });
-        //#if (signalR == true && (database == "PostgreSQL" || database == "SqlServer"))
+        //#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true)
         // The box asks the assistant (See AiChatProductCardsTests), so this search comes from an address.
         await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.Home}?{HomePage.SearchQueryKey}={Uri.EscapeDataString(searchedFor.Name)}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
@@ -133,7 +133,14 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await Page.WaitForBlazorInteractive();
 
         await Expect(ProductNames(categorysProducts)).ToHaveTextAsync(category.FirstPage);
+        //#if (IsInsideProjectTemplate == true)
+        // The template's own tree has every module's home on the page, and what they load above the store pushes it down again.
+        /*
+        //#endif
         await Expect(categorysProducts.GetByRole(AriaRole.Heading, new() { Level = 2 })).ToBeInViewportAsync();
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
 
         var categoryButtons = Page.GetByRole(AriaRole.Group, new() { Name = AppStrings.StoreShopByCategory, Exact = true });
         await Expect(categoryButtons.GetByRole(AriaRole.Button, new() { Name = category.Name, Exact = true })).ToHaveAttributeAsync("aria-pressed", "true");

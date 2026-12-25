@@ -87,7 +87,7 @@ public partial class StoreHome
     {
         var search = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
-        //#if (signalR == true && (database == "PostgreSQL" || database == "SqlServer"))
+        //#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true)
         // The assistant finds products by what they are for, not only by the words they are described with.
         if (search is not null && await CanAskAiAssistant())
         {
@@ -117,7 +117,7 @@ public partial class StoreHome
     private Task ShopNow() => productsSection.ScrollIntoView();
     //#if (signalR == true)
 
-    /// <summary>The AI chat takes what the box holds, or a sample question of its own when it's empty.</summary>
+    /// <summary>The AI chat takes what the box holds, and only opens when it's empty.</summary>
     private void AskAiAssistant()
     {
         PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, searchText);

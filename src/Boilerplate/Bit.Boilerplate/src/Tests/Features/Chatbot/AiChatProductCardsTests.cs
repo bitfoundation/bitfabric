@@ -135,6 +135,27 @@ public partial class AiChatProductCardsTests : AiChatPanelTestBase
         await Expect(searchBox).ToHaveValueAsync("");
     }
 
+    /// <summary>With nothing typed there is nothing to ask, so the assistant opens on its suggestions and no message goes out in the shopper's name.</summary>
+    [TestMethod]
+    public async Task AskingTheAssistantWithAnEmptyBox_Should_OnlyOpenTheChat()
+    {
+        var chatClient = new TestChatClient { StreamingUpdates = (_, _) => Answer(GiftAnswer) };
+
+        await using var server = new AppTestServer(Context);
+        await server.Build(
+            configureTestServices: services => services.Replace(ServiceDescriptor.Singleton<IChatClient>(chatClient)),
+            configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await Page.Locator(".hero").GetByRole(AriaRole.Button, new() { NameRegex = new("^Ask ") }).ClickAsync();
+
+        var panel = Page.Locator(".panel-cnt");
+        await Expect(panel.GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatPanelPrompt3 })).ToBeVisibleAsync();
+        Assert.IsFalse(await WaitForServerToReceiveAMessage(chatClient, conversationsBefore: 0, TimeSpan.FromSeconds(3)), "Opening the assistant asked it something.");
+    }
+
     /// <summary>Each call carries an id of its own, as a model's do: the panel keeps the cards it loaded by their call.</summary>
     private static FunctionCallContent ShowProducts(string callId, string title, params AppChatbot.ProductToShow[] products) =>
         new(callId, "ShowProducts", new Dictionary<string, object?> { ["title"] = title, ["products"] = products });

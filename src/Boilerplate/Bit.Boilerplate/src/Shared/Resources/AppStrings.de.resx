@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>Ich habe Feedback, das ich teilen möchte!</value>
   <!--#elif (module == "Sales") -->
-  <value>Ich suche ein Geschenk für unter 50 $!</value>
+  <value>Können Sie mir helfen, ein Geschenk auszusuchen?</value>
   <!--#else -->
   <value>Ich habe Feedback, das ich teilen möchte!</value>
   <!--#endif -->
@@ -1690,10 +1690,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>Schönes für jeden Raum</value>
+    <value>Gut gemachte Dinge, einzeln ausgesucht</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>Gut gemachte Stücke für Küche, Schreibtisch und Zuhause, einzeln ausgesucht.</value>
+    <value>Stöbern Sie nach Kategorie oder suchen Sie nach dem, was Ihnen vorschwebt.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Jetzt einkaufen</value>
