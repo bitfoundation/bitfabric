@@ -1,21 +1,23 @@
-using Bit.BevTools;
+using Microsoft.AspNetCore.Components.WebAssembly.Services;
 
 namespace Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
 
 /// <summary>
 /// Hosts bit BevTools, the app's in-app developer tools, and opens it on <see cref="ClientAppMessages.SHOW_DEV_TOOLS"/>:
-/// published by tapping the header's spacer 7 times (DiagnosticSpacer), by Ctrl+Shift+D while BevTools is not attached
-/// yet (MainLayout), by the error boundary's button, and by `App.showDevTools()` in the browser's console. Once attached,
-/// BevTools answers Ctrl+Shift+D itself. The app's own panel in it is <see cref="AppDevToolsPanel"/>.
+/// published by tapping the header's spacer 7 times (DiagnosticSpacer), by the error boundary's button, and by
+/// `App.showDevTools()` in the browser's console. Nothing of BevTools is downloaded or runs before the first of them.
+/// The app's own panel in it is <see cref="AppDevToolsPanel"/>.
 /// It stays from the start, since a failure during the start asks it to open (See AppErrorBoundary).
 /// </summary>
 public partial class AppDevTools
 {
-    [AutoInject] private BevToolsLoader bevToolsLoader = default!;
+    [AutoInject] private IServiceProvider services = default!;
+    [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
     [AutoInject] private ClearAppFilesService clearAppFilesService = default!;
 
     private readonly List<Action> unsubscribers = [];
     private bool isOpening;
+    private RenderFragment? bevToolsPanel;
 
 
     protected override async Task OnInitAsync()
@@ -35,30 +37,44 @@ public partial class AppDevTools
         }));
     }
 
-    /// <summary>
-    /// Opens BevTools, loading and attaching it first where it was not registered at startup (See
-    /// IClientCoreServiceCollectionExtensions). Where it isn't opened - Blazor Server outside Development for a user
-    /// without DevTools_Use, or a download that failed offline - the loader says why, and so does the snack bar.
-    /// </summary>
     private async Task Open(string? panel)
     {
-        // A second ask while the first still downloads BevTools would overtake it, and the loader drops the first's answer.
+        // A second ask while the first still downloads BevTools.
         if (isOpening) return;
 
         isOpening = true;
 
         try
         {
+            if (await IsAllowed() is false)
+            {
+                bevToolsPanel = null;
+                SnackBarService.Error(Localizer[nameof(AppStrings.ForbiddenException)]);
+                return;
+            }
+
+            if (AppPlatform.IsAot is false)
+            {
+                await lazyAssemblyLoader.LoadAssembliesAsync(["Bit.BevTools.wasm", "Bit.BevTools.Loader.wasm", "Bit.BevTools.Belemetry.wasm"]);
+            }
+
             var (panelId, query) = ParsePanel(panel);
-
-            if (await bevToolsLoader.OpenAsync(panelId, query) || bevToolsLoader.Problem is null) return;
-
-            SnackBarService.Error("Open dev tools", bevToolsLoader.Problem);
+            AppBevTools.Open(services, panelId, query);
+            bevToolsPanel = AppBevTools.Panel;
         }
         finally
         {
             isOpening = false;
+            StateHasChanged();
         }
+    }
+
+    /// <summary>One process serves every user on Blazor Server, and BevTools shows them the server side objects of their circuit.</summary>
+    private async Task<bool> IsAllowed()
+    {
+        return AppPlatform.IsBlazorHybridOrBrowser
+            || AppEnvironment.IsDevelopment()
+            || await AuthorizationService.IsAuthorized((await AuthenticationStateTask).User, AppFeatures.System.DevTools_Use);
     }
 
     /// <summary>

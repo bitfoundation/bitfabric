@@ -19,7 +19,7 @@ public static class LoggingFacts
     public const string DescriptionsFile = "src/Server/Boilerplate.Server.Shared/Infrastructure/HealthChecks/HealthCheckDescriptions.cs";
     public const string CategoriesFile = "src/Shared/Features/Diagnostic/HealthCheckCategories.cs";
     public const string OAuthResourcesFile = "src/Server/Boilerplate.Server.Api/Features/Identity/OAuth/Services/OAuthResources.cs";
-    public const string ClientServicesFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Extensions/IClientCoreServiceCollectionExtensions.cs";
+    public const string AppBevToolsFile = "src/Client/Boilerplate.Client.Core/Components/Layout/Diagnostic/AppBevTools.cs";
     public const string CoordinatorFile = "src/Client/Boilerplate.Client.Core/Components/AppClientCoordinator.cs";
     public const string StatusNoticeFile = "src/Client/Boilerplate.Client.Core/Components/Layout/StatusPageNotice.razor.cs";
     public const string BackgroundJobsPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Management/BackgroundJobs/BackgroundJobsPage.razor";
@@ -141,15 +141,18 @@ public static class LoggingFacts
         }
         """, [3, 5, 10, 13]);
 
-    public static readonly GuideExcerpt BevTools = new(ClientServicesFile, """
-        var bevToolsAtStartup = AppEnvironment.IsDevelopment() || AppPlatform.IsBlazorHybrid;
-        services.AddBitBevToolsLoaderServices(options =>
+    public static readonly GuideExcerpt EarlierLogs = new(AppBevToolsFile, """
+        foreach (var log in DiagnosticLogger.Store)
         {
-            options.RegisterAtStartup = bevToolsAtStartup;
-            // A BevTools attached on demand shows in its Logs panel what was logged before it too: a support session
-            // opens it after the problem, not before.
-            options.AutoStart = BevToolsAutoStart.Logs;
-        """, [4, 7]);
+            session.TimelineApi.Record(new()
+            {
+                Timestamp = log.CreatedOn,
+                Title = $"{log.Category}: {log.Message}",
+                Detail = log.ExceptionString,
+                ...
+            });
+        }
+        """, [1, 3]);
 
     public const string ExportersOtlp = """
         var browserEndpoint = configuration.GetBelemetryOtlpEndpoint();
@@ -429,7 +432,7 @@ public static class LoggingFacts
         new(ServerTelemetryFile),
         new(ProcessorFile),
         new(LoggingSamplerFile),
-        new(ClientServicesFile),
+        new(AppBevToolsFile),
         new(CoordinatorFile),
         //#if (signalR == true)
         new(ChatbotMetricsFile),

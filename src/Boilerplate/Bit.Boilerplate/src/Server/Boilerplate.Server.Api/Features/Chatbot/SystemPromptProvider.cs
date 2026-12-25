@@ -31,6 +31,24 @@ public static partial class SystemPromptProvider
     public static string? KnownTimeZoneId(string? timeZoneId)
         => SanitizeVariable(timeZoneId) is { } id && id.Contains("..") is false && TimeZoneInfo.TryFindSystemTimeZoneById(id, out _) ? id : null;
 
+    /// <summary>What the assistant says it is the assistant of.</summary>
+    public static async Task<string?> GetAppName(IServiceProvider sp, CancellationToken cancellationToken)
+    {
+        //#if (multitenant == true)
+        var tenantId = sp.GetRequiredService<TenantProvider>().GetCurrentTenantId();
+
+        return await sp.GetRequiredService<AppDbContext>().Tenants.Where(t => t.Id == tenantId).Select(t => t.Title ?? t.Name).FirstOrDefaultAsync(cancellationToken);
+        //#else
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
+        return "Boilerplate";
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
+        //#endif
+    }
+
     [GeneratedRegex(@"[^\p{L}\p{N}._\-/()+]+")]
     private static partial Regex UnsafeVariableCharacters();
 

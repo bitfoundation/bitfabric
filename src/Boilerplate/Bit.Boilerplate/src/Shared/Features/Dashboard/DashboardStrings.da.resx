@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>Omsætning</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>Solgte biler</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>Prøveture</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>Fra prøvetur til salg</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} pct.-point</value>
   </data>
@@ -184,20 +175,38 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>Tilføj en kategori og dens produkter for at se dem her.</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Produkter pr. kategori kommer fra din database.</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>Produkter pr. kategori, de bedst bedømte produkter og anmeldelserne kommer fra din database.</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Den opdateres live, når du tilføjer eller ændrer et produkt eller en kategori.</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>De opdateres live, når du ændrer et produkt eller en kategori eller tager stilling til en anmeldelse.</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>Mest elskede produkter</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>Dem, kunderne har bedømt bedst</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>Ingen bedømmelser endnu</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>De produkter, kunderne bedømmer, vises her.</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>De, der venter på dig, kommer først</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>Bedømmelser</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>Ingen anmeldelser endnu</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>Her ser du, hvad kunderne synes om dine produkter.</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>De øvrige tal er eksempeldata.</value>
-  </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>Topmodeller</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>Efter solgte biler de seneste 30 dage</value>
   </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} solgt</value>
@@ -219,5 +228,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Annulleret</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>Ordrer</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>Besøg</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>Fra besøg til ordre</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>Topprodukter</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>Efter solgte stk. de seneste 30 dage</value>
   </data>
 </root>

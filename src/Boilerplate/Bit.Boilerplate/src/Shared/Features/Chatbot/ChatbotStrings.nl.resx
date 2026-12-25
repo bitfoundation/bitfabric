@@ -149,7 +149,7 @@
     <value>Het bericht kon niet naar het gesprek worden verzonden.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>De assistent is bezet. Probeer het over {0} seconden opnieuw.</value>
+    <value>{0} is bezet. Probeer het over {1} seconden opnieuw.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>Laat uw contactgegevens achter, dan neemt een medewerker contact met u op.</value>
@@ -248,7 +248,7 @@
     <value>Meld u aan om een afbeelding met uw bericht mee te sturen.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hallo{0}! Ik ben hier om je app-ervaring geweldig te maken! Heb je een vraag of heb je hulp nodig?</value>
+    <value>Hallo{0}! Ik ben {1}. Waarmee kan ik je helpen?</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Open de reset-wachtwoordpagina en vertel me hoe het werkt</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} geannuleerd</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>Vraag {0}</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>Vraag {0} hierover</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>{0}, onze AI-assistent, beantwoordt uw vragen, dag en nacht.</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>{0} kon niet antwoorden. Probeer het opnieuw.</value>
   </data>
 </root>

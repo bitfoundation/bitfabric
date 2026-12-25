@@ -16,6 +16,7 @@ public static class TenantSamples
             Name = "store",
             Title = titleOf(WorkbenchDemoUsers.TenantKeys[0]),
             WebsiteUrl = "https://store.example.com",
+            CanCurrentUserEdit = true,
             CurrentUserMembershipStatus = TenantMembershipStatus.Member,
             Version = 1
         },

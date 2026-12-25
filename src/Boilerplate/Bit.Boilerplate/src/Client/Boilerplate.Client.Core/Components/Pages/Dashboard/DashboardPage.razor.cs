@@ -18,7 +18,9 @@ public partial class DashboardPage
             new(nameof(KpisWidget), 6),
             new(nameof(RevenueWidget), 4),
             new(nameof(ProductsPerCategoryWidget), 2),
-            new(nameof(TopModelsWidget), 3),
+            new(nameof(MostLovedProductsWidget), 3),
+            new(nameof(ReviewsWidget), 3),
+            new(nameof(TopProductsWidget), 3),
             new(nameof(RecentOrdersWidget), 3)
         ];
 

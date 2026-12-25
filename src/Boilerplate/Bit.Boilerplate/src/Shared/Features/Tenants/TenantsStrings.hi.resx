@@ -205,9 +205,6 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (सत्यापित नहीं)</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>बाकी सेटिंग्स इस पेज पर हैं:</value>
-  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और उस टेनेंट में रहने के लिए साइन इन करें।</value>
   </data>
@@ -231,9 +228,6 @@
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>आप पहले से {0} टेनेंट्स के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
-  </data>
-  <data name="TenantBrandHint" xml:space="preserve">
-    <value>आपके टेनेंट के विज़िटर और उपयोगकर्ता ऐप के लोगो और रंग की जगह उसका लोगो और रंग देखते हैं। जिसने अपना मुख्य रंग खुद चुना है, उसका रंग वही रहता है।</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>लोगो</value>
@@ -294,5 +288,62 @@
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
     <value>इसका कोई एडमिन आपको यह दे सकता है। अगर किसी दूसरे टेनेंट में आपके पास एक्सेस है, तो यहीं उस पर स्विच करें।</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>{0} में 1 उपयोगकर्ता समूह</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{1} में {0} उपयोगकर्ता समूह</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>{0} में 1 उपयोगकर्ता</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{1} में {0} उपयोगकर्ता</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>सभी टेनेंट में 1 उपयोगकर्ता</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>सभी टेनेंट में {0} उपयोगकर्ता</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>{0} में।</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>{0} में किसने क्या किया, और कब।</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>{0} में और पूरे ऐप की सेटिंग्स में किसने क्या किया, और कब।</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>{0} में AI कैसे काम करता है</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>बिना नए डिप्लॉयमेंट के बदलें कि {0} कैसे काम करता है</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>ये पूरे ऐप के मानों की जगह, सिर्फ़ {0} पर लागू होती हैं।</value>
+  </data>
+  <data name="TenantNameAndAddress" xml:space="preserve">
+    <value>नाम और पता</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>सहेजा गया।</value>
+  </data>
+  <data name="TenantBrandCardTitle" xml:space="preserve">
+    <value>हर टेनेंट का अपना ब्रांड हो सकता है</value>
+  </data>
+  <data name="TenantBrandCardText" xml:space="preserve">
+    <value>अपना लोगो, रंग, सहायक का नाम और डोमेन, और सिर्फ़ वे सुविधाएँ जिनकी उसे ज़रूरत है। पहले उसे बनाएँ, फिर उस पर “संपादित करें” दबाएँ।</value>
+  </data>
+  <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
+    <value>अपना लोगो, रंग और डोमेन, और सिर्फ़ वे सुविधाएँ जिनकी उसे ज़रूरत है। पहले उसे बनाएँ, फिर उस पर “संपादित करें” दबाएँ।</value>
+  </data>
+  <data name="TenantLogoHint" xml:space="preserve">
+    <value>ऐप के लोगो की जगह दिखता है। पारदर्शी पृष्ठभूमि वाला लोगो लाइट और डार्क दोनों में ठीक लगता है।</value>
+  </data>
+  <data name="TenantAccentColorHint" xml:space="preserve">
+    <value>बटनों, लिंक और चुनी हुई चीज़ों का रंग। जिसने अपना मुख्य रंग चुना है, उसके लिए वही रहता है।</value>
   </data>
 </root>

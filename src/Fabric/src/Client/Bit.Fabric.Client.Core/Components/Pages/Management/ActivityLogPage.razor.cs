@@ -1,5 +1,6 @@
 using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Audit.Dtos;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 
@@ -12,6 +13,8 @@ public partial class ActivityLogPage
 {
     private const string DefaultPeriod = "30";
 
+
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
 
     [AutoInject] private IAuditController auditController = default!;
 
@@ -26,11 +29,25 @@ public partial class ActivityLogPage
     private List<AuditPersonDto> people = [];
     private BitDataGrid<AuditEntryDto>? dataGrid;
     private AuditListStatus status = AuditListStatus.Loading;
+    private bool isGlobalAdmin;
 
     private AuditText Text => field ??= new(Localizer, TimeZoneService, TimeProvider, Configuration);
 
     /// <summary>Whether the user narrowed the rows down beyond the period, so an empty answer is no match rather than an empty log.</summary>
     private bool IsNarrowed => string.IsNullOrWhiteSpace(search) is false || person is not null || kind is not null || action is not null;
+
+    private string SubtitleText
+    {
+        get
+        {
+            if (CurrentTenant?.DisplayName is { } tenant)
+                return isGlobalAdmin
+                    ? Localizer[nameof(AppStrings.AuditLogOfTenantAndWholeAppSubtitle), tenant]
+                    : Localizer[nameof(AppStrings.AuditLogOfTenantSubtitle), tenant];
+
+            return Localizer[nameof(AppStrings.AuditLogSubtitle)];
+        }
+    }
 
     private List<BitDropdownItem<string>> PersonItems =>
     [
@@ -64,6 +81,8 @@ public partial class ActivityLogPage
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
+
+        isGlobalAdmin = (await AuthenticationStateTask).User.IsInRole(AppRoles.GlobalAdmin);
 
         try
         {

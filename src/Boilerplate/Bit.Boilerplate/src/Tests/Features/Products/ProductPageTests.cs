@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using Boilerplate.Server.Api.Features.Products;
+using Boilerplate.Shared.Features.Products;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
 //#endif
@@ -7,25 +8,32 @@ using Boilerplate.Server.Api.Features.Tenants;
 namespace Boilerplate.Tests.Features.Products;
 
 /// <summary>
-/// The store's product page: what the server has about the product, Buy within reach on a phone, the similar products
-/// it leads to, and the not-found page for a product that isn't there.
+/// The store's product page: what the server has about the product, its pictures and what shoppers think of it included,
+/// the similar products it leads to, and the not-found page for a product that isn't there.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class ProductPageTests : AppPageTest
 {
+    private const string ApprovedReview = "Bright enough to read by, and warm enough for the evening.";
+    private const string PendingReview = "Nobody at the store has read this one yet.";
+
     [TestMethod]
-    public async Task ProductPage_Should_ShowTheServersProduct_LeadToSimilarOnes_AndKeepBuyInReach()
+    public async Task ProductPage_Should_ShowTheServersProduct_AndLeadToSimilarOnes()
     {
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer(Context);
         await server.Build().Start(cancellationToken);
 
-        var (product, categoryName) = await AddProductWithAPicture(server);
+        var (product, categoryName) = await AddProductWithPictures(server);
 
-        // The picture is the one the server serves for this product, not the placeholder every product without one shows.
+        // The pictures are the ones the server serves for this product, not the placeholder every product without one shows.
         var picture = TestImageFactory.Solid(TestImageFactory.Teal, 48, 48);
-        await Page.RouteAsync($"**/Attachment/GetAttachment/{product.Id}/**", route => route.FulfillAsync(new() { ContentType = "image/png", BodyBytes = picture }));
+
+        foreach (var image in product.Images)
+        {
+            await Page.RouteAsync($"**/Attachment/GetAttachment/{image.Id}/**", route => route.FulfillAsync(new() { ContentType = "image/png", BodyBytes = picture }));
+        }
 
         await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(product.ShortId)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
@@ -35,9 +43,49 @@ public class ProductPageTests : AppPageTest
         await Expect(Page.GetByRole(AriaRole.Term).Filter(new() { HasText = AppStrings.Category })).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Definition).Filter(new() { HasText = categoryName })).ToBeVisibleAsync();
 
-        var productPicture = Page.GetByRole(AriaRole.Img, new() { Name = product.PrimaryImageAltText, Exact = true });
-        await Expect(productPicture).ToHaveAttributeAsync("src", new Regex($"/GetAttachment/{product.Id}/"));
-        await Expect(productPicture).ToHaveJSPropertyAsync("naturalWidth", 48);
+        await Expect(Page.GetByRole(AriaRole.Listitem).Filter(new() { HasText = product.Highlights[0] })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Term).Filter(new() { HasText = product.Specifications[0].Name })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Definition).Filter(new() { HasText = product.Specifications[0].Value })).ToBeVisibleAsync();
+        await Expect(Page.GetByText(string.Format(AppStrings.ProductOnlyFewLeft, product.StockQuantity))).ToBeVisibleAsync();
+
+        foreach (var image in product.Images)
+        {
+            await Page.GetByRole(AriaRole.Button, new() { Name = image.AltText, Exact = true }).ClickAsync();
+
+            var shownPicture = Page.Locator($".slides img[alt='{image.AltText}']");
+            await Expect(shownPicture).ToBeInViewportAsync();
+            await Expect(shownPicture).ToHaveAttributeAsync("src", new Regex($"/GetAttachment/{image.Id}/"));
+            await Expect(shownPicture).ToHaveJSPropertyAsync("naturalWidth", 48);
+        }
+
+        // ---- Over the whole screen, a picture leads to the next one and back ----
+        var (firstPicture, lastPicture) = (product.Images[0].AltText!, product.Images[^1].AltText!);
+        await Page.GetByRole(AriaRole.Button, new() { Name = string.Format(AppStrings.ProductPictureSeeLarger, lastPicture), Exact = true }).ClickAsync();
+
+        var viewer = Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.ProductPictures, Exact = true });
+        await Expect(viewer.GetByAltText(lastPicture, new() { Exact = true })).ToBeVisibleAsync();
+
+        await viewer.GetByRole(AriaRole.Button, new() { Name = AppStrings.ProductNextPicture, Exact = true }).ClickAsync();
+        await Expect(viewer.GetByAltText(firstPicture, new() { Exact = true })).ToBeVisibleAsync();
+
+        await viewer.GetByRole(AriaRole.Button, new() { Name = AppStrings.ProductPreviousPicture, Exact = true }).ClickAsync();
+        await Expect(viewer.GetByAltText(lastPicture, new() { Exact = true })).ToBeVisibleAsync();
+
+        await Page.Keyboard.PressAsync("ArrowRight");
+        await Expect(viewer.GetByAltText(firstPicture, new() { Exact = true })).ToBeVisibleAsync();
+
+        await viewer.GetByRole(AriaRole.Button, new() { Name = AppStrings.Close, Exact = true }).ClickAsync();
+        await Expect(viewer).ToBeHiddenAsync();
+
+        // ---- What shoppers think of it: a visitor's stars count at once, and only the approved review shows ----
+        var reviews = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.ProductReviews, Exact = true });
+
+        await Expect(reviews.GetByText(ApprovedReview)).ToBeVisibleAsync();
+        await Expect(reviews.GetByText(PendingReview)).ToHaveCountAsync(0);
+
+        await reviews.Locator(".rate-stars").GetByRole(AriaRole.Radio).Nth(4).ClickAsync();
+        await Expect(reviews.GetByText(AppStrings.ProductThanksForRating)).ToBeVisibleAsync();
+        await Expect(reviews.GetByText(AppStrings.ProductOneRating)).ToBeVisibleAsync();
 
         var similarProduct = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.SimilarProducts }).GetByRole(AriaRole.Link).First;
         var similarHref = await similarProduct.GetAttributeAsync("href");
@@ -58,33 +106,12 @@ public class ProductPageTests : AppPageTest
 
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = similarName, Level = 2, Exact = true })).ToBeVisibleAsync();
 
-        // ---- A number no product has shows the not-found page, without Buy ----
+        // ---- A number no product has shows the not-found page ----
         await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(777777)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         await Expect(Page.GetByText(AppStrings.NotFoundText)).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.BackToHome })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Buy, Exact = true })).ToHaveCountAsync(0);
-
-        // ---- On a phone Buy stays in view, clear of the bottom bar and the AI chat's button, wherever the page is scrolled to ----
-        await Page.SetViewportSizeAsync(390, 844);
-        await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(product.ShortId)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-
-        var buy = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Buy, Exact = true });
-
-        foreach (var heading in new[] { AppStrings.ProductReviews, AppStrings.SimilarProducts })
-        {
-            await Page.GetByRole(AriaRole.Heading, new() { Name = heading, Exact = true }).ScrollIntoViewIfNeededAsync();
-
-            await Expect(buy).ToBeInViewportAsync(new() { Ratio = 1 });
-            // A trial click fails when anything else would take the tap.
-            await buy.ClickAsync(new() { Trial = true });
-        }
-
-        await buy.ClickAsync();
-
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText })).ToBeVisibleAsync();
     }
 
     //#if (IsInsideProjectTemplate)
@@ -106,7 +133,7 @@ public class ProductPageTests : AppPageTest
         await using var server = new AppTestServer(Context);
         await server.Build().Start(cancellationToken);
 
-        var (product, _) = await AddProductWithAPicture(server);
+        var (product, _) = await AddProductWithPictures(server);
 
         await Page.SetViewportSizeAsync(width, height);
         await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(product.ShortId)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
@@ -135,9 +162,9 @@ public class ProductPageTests : AppPageTest
 
     /// <summary>
     /// A product of its own, in the sample catalogue's first category, so it has products of its category and similar ones.
-    /// Its price and alt text are its own too: the other tests' products show up in its lists.
+    /// Its price and alt texts are its own too: the other tests' products show up in its lists.
     /// </summary>
-    private async Task<(Product Product, string CategoryName)> AddProductWithAPicture(AppTestServer server)
+    private async Task<(Product Product, string CategoryName)> AddProductWithPictures(AppTestServer server)
     {
         var cancellationToken = TestContext.CancellationToken;
 
@@ -151,7 +178,7 @@ public class ProductPageTests : AppPageTest
             .OrderBy(c => c.Name)
             .FirstAsync(cancellationToken);
 
-        var name = $"Test car {Guid.NewGuid():N}"[..20];
+        var name = $"Test lamp {Guid.NewGuid():N}"[..20];
 
         var product = new Product
         {
@@ -161,16 +188,45 @@ public class ProductPageTests : AppPageTest
             Price = 40_000.50M + Random.Shared.Next(1, 10_000),
             CurrencyIso = "USD",
             CurrencySymbol = "$",
-            DescriptionHTML = "<p>A car of the product page's tests.</p>",
-            DescriptionText = "A car of the product page's tests.",
+            DescriptionHTML = "<p>A lamp of the product page's tests.</p>",
+            DescriptionText = "A lamp of the product page's tests.",
             CategoryId = category.Id,
             //#if (multitenant == true)
             TenantId = TenantConfiguration.FallbackTenantId,
             //#endif
-            HasPrimaryImage = true,
-            PrimaryImageAltText = $"{name} from the front",
+            StockQuantity = 3,
+            Highlights = [$"{name} dims without a sound"],
+            Specifications = [new() { Name = "Bulb", Value = $"LED of {name}" }],
             Version = 1
         };
+
+        foreach (var (order, view) in new[] { "front", "side" }.Index())
+        {
+            product.Images.Add(new()
+            {
+                Id = Guid.CreateVersion7(),
+                Order = order,
+                AltText = $"{name} from the {view}",
+                //#if (multitenant == true)
+                TenantId = TenantConfiguration.FallbackTenantId
+                //#endif
+            });
+        }
+
+        foreach (var (text, status) in new[] { (ApprovedReview, ProductReviewStatus.Approved), (PendingReview, ProductReviewStatus.Pending) })
+        {
+            await dbContext.ProductReviews.AddAsync(new()
+            {
+                Product = product,
+                Rating = 5,
+                Text = text,
+                Status = status,
+                CreatedOn = DateTimeOffset.UtcNow,
+                //#if (multitenant == true)
+                TenantId = TenantConfiguration.FallbackTenantId
+                //#endif
+            }, cancellationToken);
+        }
 
         await dbContext.Products.AddAsync(product, cancellationToken);
         await dbContext.SaveChangesAsync(cancellationToken);

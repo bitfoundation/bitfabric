@@ -7,5 +7,5 @@ public partial class ProductImage
     [Parameter] public string? Width { get; set; }
     [Parameter] public string? Class { get; set; }
 
-    public const string PlaceholderSrc = "_content/Boilerplate.Client.Core/images/car_placeholder.png";
+    public const string PlaceholderSrc = "_content/Boilerplate.Client.Core/images/product_placeholder.png";
 }

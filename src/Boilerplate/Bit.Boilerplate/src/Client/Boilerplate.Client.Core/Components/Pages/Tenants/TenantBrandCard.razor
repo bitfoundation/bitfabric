@@ -1,0 +1,23 @@
+@inherits AppComponentBase
+
+@* Told to whoever is about to make a tenant: it can look like a product of its own, drawn as one app in two brands. *@
+<BitCard FullWidth>
+    <div class="card">
+        <div class="brands" aria-hidden="true">
+            <div class="brand">
+                <i class="logo"></i><i class="line"></i>
+                <i class="button"></i>
+            </div>
+            <div class="brand other">
+                <i class="logo"></i><i class="line"></i>
+                <i class="button"></i>
+            </div>
+        </div>
+        <div class="text">
+            <BitText Typography="BitTypography.Subtitle1" Element="h2">@Localizer[nameof(AppStrings.TenantBrandCardTitle)]</BitText>
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
+                @Text
+            </BitText>
+        </div>
+    </div>
+</BitCard>

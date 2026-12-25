@@ -70,8 +70,8 @@
                         <BitSeparator />
                         <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel Class="app-menu-choices"
                                         AriaLabel="@AppLocalizer[nameof(AppStrings.SwitchTenant)]"
-                                        DefaultValue="@Shell.TenantKey"
-                                        OnChange="(string? tenant) => { Shell.SwitchTenant(tenant!); showTenants = false; }">
+                                        DefaultValue="@Shell.CurrentTenant?.Id.ToString()"
+                                        OnChange="(string? tenant) => { showTenants = false; Shell.SwitchTenant(Guid.Parse(tenant!)); }">
                             <ItemTemplate Context="item">
                                 <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                     <BitIcon IconName="@BitIconName.Org" Color="BitColor.Info" />
@@ -160,7 +160,7 @@
                         @*#if (multitenant == true)*@
                         @if (Shell.IsSignedIn)
                         {
-                            <BitActionButton IconName="@BitIconName.Org" FullWidth OnClick="() => showTenants = true">
+                            <BitActionButton IconName="@BitIconName.Org" FullWidth OnClick="ShowTenants">
                                 <BitStack Horizontal Gap="0" Grows VerticalAlign="BitAlignment.Center">
                                     @AppLocalizer[nameof(AppStrings.Tenant)]
                                     <BitSpacer />

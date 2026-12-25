@@ -1,11 +1,11 @@
-using Boilerplate.Shared.Features.Attachments;
+using Boilerplate.Shared.Features.Products;
 using Boilerplate.Tests.Internal.Infrastructure.Services;
 
 namespace Boilerplate.Tests.Internal.Features.Chatbot;
 
 /// <summary>
 /// Showing the assistant a picture - one of the deployment's own product photos rather than a fixture, pulled from
-/// the same database the answer is checked against, so no binary is committed and the car is one this shop sells.
+/// the same database the answer is checked against, so no binary is committed and what it shows is one this shop sells.
 /// <para>
 /// The file input is set directly rather than clicking the paperclip, which opens the OS file dialog - not the app's
 /// and not Playwright's to drive.
@@ -14,7 +14,7 @@ namespace Boilerplate.Tests.Internal.Features.Chatbot;
 [TestClass, TestCategory(TestCategories.Web), Retry(2)]
 public partial class WebAiChatbotAttachmentTests : AppTestBase
 {
-    private const string Question = "What car is in this picture?";
+    private const string Question = "What is in this picture?";
 
     protected override IAppOpener AppOpener => new WebAppOpener();
 
@@ -26,25 +26,26 @@ public partial class WebAiChatbotAttachmentTests : AppTestBase
 
         // Unfiltered: the products belong to the deployment's store tenant, and this host carries no tenant of its own.
         var products = await dbContext.Products.IgnoreQueryFilters()
-            .Where(product => product.HasPrimaryImage)
+            .Where(product => product.Images.Any())
             .OrderBy(product => product.ShortId)
-            .Select(product => new { product.Id, product.Version, Name = product.Name!, Manufacturer = product.Category!.Name })
+            .Select(product => new
+            {
+                product.Id,
+                Name = product.Name!,
+                Image = product.Images.OrderBy(image => image.Order).Select(image => new ProductImageDto { Id = image.Id, AltText = image.AltText }).First()
+            })
             .ToArrayAsync(TestContext.CancellationToken);
 
-        Assert.IsNotEmpty(products, "No product in the deployment's database has a primary image, so there is no photo of a real car to show the assistant.");
+        Assert.IsNotEmpty(products, "No product in the deployment's database has a picture, so there is no photo of a real product to show the assistant.");
 
-        // HasPrimaryImage outlives a blob the storage no longer has, so the photo is the first one that still downloads.
+        // A picture's row outlives a file the storage no longer has, so the photo is the first one that still downloads.
         var product = products[0];
         byte[]? image = null;
         using (var httpClient = new HttpClient())
         {
             foreach (var candidate in products)
             {
-                // The same url ProductDto.GetPrimaryMediumImageUrl builds for the app's own pages, so it's the picture a
-                // visitor sees.
-                var imageUrl = new Uri(new Uri(DeployedApps.Sales), $"/api/v1/Attachment/GetAttachment/{candidate.Id}/{AttachmentKind.ProductPrimaryImageMedium}?v={candidate.Version}");
-
-                using var response = await httpClient.GetAsync(imageUrl, TestContext.CancellationToken);
+                using var response = await httpClient.GetAsync(candidate.Image.GetMediumUrl(new Uri(DeployedApps.Sales)), TestContext.CancellationToken);
                 if (response.IsSuccessStatusCode is false)
                     continue;
 
@@ -54,7 +55,7 @@ public partial class WebAiChatbotAttachmentTests : AppTestBase
             }
         }
 
-        Assert.IsNotNull(image, $"None of the {products.Length} products flagged with a primary image has one the deployment still serves.");
+        Assert.IsNotNull(image, $"None of the {products.Length} products with a picture has one the deployment still serves.");
 
         var imageFile = Path.Combine(Path.GetTempPath(), $"{product.Id}.webp");
         await File.WriteAllBytesAsync(imageFile, image, TestContext.CancellationToken);
@@ -64,7 +65,7 @@ public partial class WebAiChatbotAttachmentTests : AppTestBase
         await WaitUntilInteractive(page);
 
         // Sending an image uploads it first, and that upload needs an account (See AppAiChat.UploadImage).
-        await SignIn(page, StoreUser.Email, StoreUser.Password);
+        await SignIn(page, WillowUser.Email, WillowUser.Password);
 
         var panel = await AiChatPanel.Open(page);
 
@@ -77,10 +78,10 @@ public partial class WebAiChatbotAttachmentTests : AppTestBase
 
         await AiAnswerJudge.AssertAnswer(Question,
             $"""
-            The assistant describes a car it was shown a photograph of, and what it says is consistent with that car
-            being a {product.Manufacturer} {product.Name}. It need not name the model exactly - recognising the make,
-            the body style or the segment counts - but it must be talking about a car in a picture. Saying it cannot
-            see an image, or describing something that is not a car, fails.
+            The assistant describes what it was shown a photograph of, and what it says is consistent with this product:
+            "{product.Name}", pictured as "{product.Image.AltText}". It need not name the product exactly - recognising
+            what kind of thing it is counts - but it must be talking about what is in the picture. Saying it cannot see
+            an image, or describing something else, fails.
             """,
             answer, TestContext.CancellationToken);
     }

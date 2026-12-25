@@ -1,6 +1,9 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
 using Boilerplate.Client.Core.Components.Layout.AiChat;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Layout;
 
@@ -17,6 +20,18 @@ public partial class AppAiChatPanel
 
     [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
+
+    //#if (multitenant == true)
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+    //#endif
+
+    [AutoInject] private ClientCoreSettings settings = default!;
+
+    private string AssistantName =>
+        //#if (multitenant == true)
+        TenantProfile?.AssistantName ??
+        //#endif
+        settings.AssistantName;
 
     private bool isOpen;
 
@@ -53,11 +68,20 @@ public partial class AppAiChatPanel
         //#if(module == "Sales")
         unsubSearchProducts = PubSubService.Subscribe(ClientAppMessages.SEARCH_PRODUCTS, async (value) =>
         {
-            if (isOpen) return;
-
             var message = (string?)value;
 
-            await OpenAndSend(string.IsNullOrWhiteSpace(message) ? Localizer[nameof(AppStrings.AiChatPanelPrompt3)] : message);
+            if (string.IsNullOrWhiteSpace(message) is false)
+            {
+                await OpenAndSend(message);
+            }
+            else if (isOpen is false)
+            {
+                await InvokeAsync(async () =>
+                {
+                    await Open();
+                    StateHasChanged();
+                });
+            }
         });
         //#endif
 

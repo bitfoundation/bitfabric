@@ -609,7 +609,7 @@ public static class WebAuthnFacts
         ["Nothing says where the web app is", "`WebAppUrl` when it's set; otherwise the server's own address, if `TrustedOrigins` vouches for it; otherwise a 400"],
         ["`?origin=` or the `X-Origin` header", "accepted only when it's the server's own address under `WebAppUrl` (or a subdomain of it), a `TrustedOrigins` entry, or a loopback address. The apps send their `WebAppUrl` in `X-Origin` on every call"],
         ["Loopback addresses", "`localhost`, `127.0.0.1`, `0.0.0.0` and `0.0.0.1`, on any port, over `http`, `https` or `app`: `0.0.0.1` is the WebView's own origin, trusted for the app's other calls, though WebAuthn never runs there"],
-        ["In Development only", "also dev tunnels (`devtunnels.ms`), Codespaces (`github.dev`) and Cloudflare quick tunnels (`trycloudflare.com`)"]
+        ["In Development only", "also sub-domains of `dev.localhost`, the Android emulator's `10.0.2.2`, dev tunnels (`devtunnels.ms`), Codespaces (`github.dev`) and Cloudflare quick tunnels (`trycloudflare.com`)"]
     ];
 
     public static readonly BoardSource[] Sources =

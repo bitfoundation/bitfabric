@@ -160,9 +160,6 @@
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>أدخل عنوان الفريق</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>بقية الإعدادات في هذه الصفحة:</value>
-  </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>تعرض صفحات الحالة لديك شعار فريقك ولونه وموقعه. وعلى نطاقك الخاص، لا تعرض شيئًا من bit Fabric.</value>
   </data>
@@ -216,5 +213,47 @@
   </data>
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>وصولك إلى {0} معطّل. اطلب من أحد مسؤوليه إعادة تفعيله.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 مجموعة مستخدمين في {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} مجموعة مستخدمين في {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 مستخدم في {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} مستخدم في {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 مستخدم في كل الفرق</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} مستخدم في كل الفرق</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>في {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>من فعل ماذا في {0}، ومتى.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>من فعل ماذا في {0} وفي إعدادات التطبيق كله، ومتى.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>كيف يعمل الذكاء الاصطناعي في {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>غيّر طريقة عمل {0}، دون نشر جديد</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>تنطبق هذه على {0} فقط، بدلًا من قيم التطبيق كله.</value>
+  </data>
+  <data name="TenantNameAndTitle" xml:space="preserve">
+    <value>الاسم والعنوان الظاهر</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>تم الحفظ.</value>
   </data>
 </root>

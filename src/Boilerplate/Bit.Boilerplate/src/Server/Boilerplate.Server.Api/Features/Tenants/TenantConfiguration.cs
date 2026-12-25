@@ -4,10 +4,13 @@ namespace Boilerplate.Server.Api.Features.Tenants;
 public partial class TenantConfiguration : IEntityTypeConfiguration<Tenant>
 {
     /// <summary>
-    /// The default tenant that gets created by this entity type configuration and is used by all data seeds.
-    /// It's also used as the fallback tenant by TenantProvider.
+    /// The first of the two tenants a new database starts with, each with an admin and a member of its own. TenantProvider
+    /// falls back to it, so it answers on every host that is no other tenant's.
     /// </summary>
     public static readonly Guid FallbackTenantId = Guid.Parse("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1");
+
+    /// <summary>The second one, which shows what a tenant keeps to itself.</summary>
+    public static readonly Guid SummitTenantId = Guid.Parse("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2");
 
     public void Configure(EntityTypeBuilder<Tenant> builder)
     {
@@ -16,8 +19,18 @@ public partial class TenantConfiguration : IEntityTypeConfiguration<Tenant>
         builder.HasData(new Tenant
         {
             Id = FallbackTenantId,
-            Name = "store",
-            Title = "Store",
+            Name = "willow",
+            Title = "Willow Home",
+            IsActive = true,
+            Version = 1
+        });
+
+        builder.HasData(new Tenant
+        {
+            Id = SummitTenantId,
+            Name = "summit",
+            Title = "Summit Outdoor",
+            AccentColor = "#c2541d",
             IsActive = true,
             Version = 1
         });

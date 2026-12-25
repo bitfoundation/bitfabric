@@ -4,6 +4,10 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
+//#endif
 
 namespace Boilerplate.Workbench.Components.Chrome;
 
@@ -19,9 +23,12 @@ public partial class ChromeShell
     /// <summary>The view's own address, so the nav items for this page link back to it with its settings.</summary>
     private string currentPageUrl = string.Empty;
     private List<BitNavItem> navPanelItems = [];
+    private string? pageSubtitle;
+    private Action? unsubscribePageData;
 
     [AutoInject] private ChromeStore chromeStore = default!;
     [AutoInject] private Boilerplate.Client.Core.ClientCoreSettings settings = default!;
+    [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
     [AutoInject] private AuthenticationStateProvider authenticationStateProvider = default!;
 
@@ -29,9 +36,21 @@ public partial class ChromeShell
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    public WorkbenchAuthState Auth => Scenario.Auth;
+    //#if (multitenant == true)
+    [AutoInject] private WorkbenchTenants tenants = default!;
+    [AutoInject] private AbsoluteServerAddressProvider absoluteServerAddress = default!;
 
-    public string TenantKey => chromeStore.TenantKey;
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+    //#endif
+
+    private string LogoUrl =>
+        //#if (multitenant == true)
+        TenantProfile?.GetLogoUrl(absoluteServerAddress) ??
+        //#endif
+        "_content/Boilerplate.Client.Core/images/bit-logo.svg";
+
+    public WorkbenchAuthState Auth => Scenario.Auth;
 
     public bool IsSignedIn => Auth is not WorkbenchAuthState.SignedOut;
 
@@ -51,6 +70,12 @@ public partial class ChromeShell
         currentPageUrl = new Uri(NavigationManager.Uri).PathAndQuery;
         Subscribe(chromeStore);
         ScenarioState.Changed += OnScenarioChanged;
+        unsubscribePageData = pubSubService.Subscribe(ClientAppMessages.PAGE_DATA_CHANGED, payload =>
+        {
+            (_, pageSubtitle, _) = ((string?, string?, bool))payload!;
+
+            return InvokeAsync(StateHasChanged);
+        });
 
         await SetNavPanelItems();
     }
@@ -79,7 +104,15 @@ public partial class ChromeShell
     // The view reloads, as what it shows belongs to the account it's signed in as.
     public Task SwitchAccount(WorkbenchDemoUser user) => ReportScenario(Scenario with { User = WorkbenchDemoUsers.All.ToList().IndexOf(user) }, isApplied: false);
 
-    public void SwitchTenant(string tenantKey) => chromeStore.SwitchTenant(tenantKey);
+    //#if (multitenant == true)
+    /// <summary>As the app's menu does: enters the tenant, then the page starts over in it.</summary>
+    public void SwitchTenant(Guid tenantId)
+    {
+        tenants.Enter(tenantId);
+        pubSubService.Publish(ClientAppMessages.SOFT_RESTART);
+    }
+
+    //#endif
 
     /// <summary>
     /// The header's menu button opens the nav panel expanded, the way the app's AppNavPanel does on OPEN_NAV_PANEL, so a panel
@@ -268,6 +301,7 @@ public partial class ChromeShell
     public override async ValueTask DisposeAsync()
     {
         ScenarioState.Changed -= OnScenarioChanged;
+        unsubscribePageData?.Invoke();
 
         await base.DisposeAsync();
     }

@@ -1,10 +1,17 @@
 //+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 namespace Boilerplate.Client.Core.Components.Pages.Management;
 
 public partial class UsersPage
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
+    //#if (multitenant == true)
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+
+    //#endif
     private UserDto? selectedUser;
     private int? onlineUsersCount;
     private bool isIdCopied;
@@ -26,6 +33,10 @@ public partial class UsersPage
     private BitVirtualize<UserDto> usersList = default!;
     private ButilSubscription[] searchShortcuts = [];
     private bool canManageUsers;
+    //#if (multitenant == true)
+    /// <summary>With Users_Manage_Global the list holds every tenant's users, while a user's features and quota are still the current tenant's.</summary>
+    private bool showsAllTenants;
+    //#endif
     private bool canDisableAccounts;
     private bool canManageRoles;
     private bool canExportPersonalData;
@@ -49,6 +60,9 @@ public partial class UsersPage
         var user = (await AuthenticationStateTask).User;
 
         canManageUsers = user.HasFeature(AppFeatures.Management.Users_Manage);
+        //#if (multitenant == true)
+        showsAllTenants = user.HasFeature(AppFeatures.Management.Users_Manage_Global);
+        //#endif
         // Under multitenancy, without Users_Manage_Global one disables a user in the current tenant only (See UserManagementController.Disable).
         canDisableAccounts = canManageUsers
             //#if (multitenant == true)
@@ -64,6 +78,32 @@ public partial class UsersPage
             ;
 
         await Task.WhenAll(LoadOnlineUsersCount(), LoadQuotaDefaults());
+    }
+
+    private string UsersCountText
+    {
+        get
+        {
+            //#if (multitenant == true)
+            if (showsAllTenants)
+                return usersCount is 1 ? Localizer[nameof(AppStrings.OneUserInAllTenants)] : Localizer[nameof(AppStrings.UsersCountInAllTenants), usersCount!];
+
+            if (CurrentTenant?.DisplayName is { } tenant)
+                return usersCount is 1 ? Localizer[nameof(AppStrings.OneUserInTenant), tenant] : Localizer[nameof(AppStrings.UsersCountInTenant), usersCount!, tenant];
+
+            //#endif
+            return usersCount is 1 ? Localizer[nameof(AppStrings.OneUser)] : Localizer[nameof(AppStrings.UsersCount), usersCount!];
+        }
+    }
+
+    private string InCurrentTenant(string hint)
+    {
+        //#if (multitenant == true)
+        if (showsAllTenants && CurrentTenant?.DisplayName is { } tenant)
+            return $"{Localizer[nameof(AppStrings.InTenant), tenant]} {hint}";
+
+        //#endif
+        return hint;
     }
 
     private async Task LoadQuotaDefaults()

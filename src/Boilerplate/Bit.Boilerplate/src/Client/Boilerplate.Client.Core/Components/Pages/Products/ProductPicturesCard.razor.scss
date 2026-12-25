@@ -1,0 +1,123 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.pictures {
+    min-width: 0;
+}
+
+.selected {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: $bit-shape-radius-md;
+    background-color: color-mix(in srgb, $bit-color-foreground-primary 6%, transparent);
+}
+
+::deep .upload-hidden {
+    display: none;
+}
+
+.empty {
+    gap: 0.5rem;
+    width: 100%;
+    display: flex;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: $bit-shape-radius-md;
+    border: 2px dashed $bit-color-border-primary;
+    background-color: $bit-color-background-primary;
+
+    &:hover {
+        border-color: $bit-color-primary;
+    }
+}
+
+.pictures.dragging .empty {
+    border-color: $bit-color-primary;
+    background-color: $bit-color-primary-tint;
+}
+
+::deep .thumbnail-grid {
+    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+}
+
+::deep .thumbnail-item {
+    display: grid;
+    border-radius: $bit-shape-radius-md;
+}
+
+.thumbnail {
+    padding: 0;
+    width: 100%;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    aspect-ratio: 1;
+    position: relative;
+    box-sizing: border-box;
+    border-radius: $bit-shape-radius-md;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: color-mix(in srgb, $bit-color-foreground-primary 6%, transparent);
+
+    img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+}
+
+.thumbnail-selected {
+    outline: 2px solid $bit-color-primary;
+    outline-offset: 1px;
+}
+
+.main-mark {
+    bottom: 0;
+    inset-inline: 0;
+    position: absolute;
+    text-align: center;
+    padding-block: 0.125rem;
+    font-size: $bit-typography-caption1-font-size;
+    font-weight: $bit-typography-fw-semibold;
+    color: $bit-color-primary-text;
+    background-color: $bit-color-primary;
+}
+
+.thumbnail-add {
+    gap: 0.25rem;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    border-style: dashed;
+    border-color: $bit-color-border-primary;
+    background-color: transparent;
+    font-size: $bit-typography-caption1-font-size;
+
+    &:hover {
+        color: $bit-color-primary;
+        border-color: $bit-color-primary;
+    }
+}
+
+.thumbnail-uploading {
+    display: grid;
+    cursor: default;
+    place-items: center;
+
+    img {
+        inset: 0;
+        opacity: 0.4;
+        position: absolute;
+    }
+}

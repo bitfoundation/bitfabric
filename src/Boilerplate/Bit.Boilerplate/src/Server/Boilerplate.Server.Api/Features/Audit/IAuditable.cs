@@ -1,5 +1,3 @@
-using Boilerplate.Shared.Features.Audit;
-
 namespace Boilerplate.Server.Api.Features.Audit;
 
 /// <summary>
@@ -22,6 +20,9 @@ public interface IAuditable
 
     /// <summary>Only these properties are recorded, for an entity with many more nobody needs in the log, such as <see cref="User"/>.</summary>
     IReadOnlySet<string>? AuditedProperties => null;
+
+    /// <summary>What else of the item the save changes, outside its own row, such as a product's pictures.</summary>
+    IEnumerable<AuditChangeDto> AuditMoreChanges => [];
 }
 
 /// <summary>Leaves the property out of the activity log.</summary>

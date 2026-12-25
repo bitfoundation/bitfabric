@@ -612,7 +612,9 @@ public partial class UserController : AppControllerBase, IUserController
 
         // Global admins get all active tenants, so they can switch into any of them; regular users only get the tenants they
         // belong to, including not accepted (invited) ones, so they can accept the invitation by switching into them.
-        var query = User.HasFeature(AppFeatures.Management.Tenant_Manage_Global)
+        var isGlobalAdmin = User.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
+
+        var query = isGlobalAdmin
             ? DbContext.Tenants.Where(t => t.IsActive)
             : DbContext.Tenants.Where(t => t.IsActive && t.Memberships.Any(tm => tm.UserId == userId));
 
@@ -628,7 +630,13 @@ public partial class UserController : AppControllerBase, IUserController
                 Tenant = t,
                 IsMember = t.Memberships.Any(tm => tm.UserId == userId),
                 IsDisabled = t.Memberships.Any(tm => tm.UserId == userId && tm.DisabledOn != null),
-                AcceptedOn = t.Memberships.Where(tm => tm.UserId == userId).Select(tm => tm.AcceptedOn).FirstOrDefault()
+                AcceptedOn = t.Memberships.Where(tm => tm.UserId == userId).Select(tm => tm.AcceptedOn).FirstOrDefault(),
+                // The token holds the features of the tenant the caller is in, so those of the others come from the database.
+                CanEdit = isGlobalAdmin
+                    || DbContext.UserRoles.Any(ur => ur.UserId == userId && (ur.TenantId == null || ur.TenantId == t.Id)
+                        && (ur.Role!.Name == AppRoles.TenantAdmin || ur.Role.Claims.Any(rc => rc.ClaimType == AppClaimTypes.FEATURES && (rc.ClaimValue == AppFeatures.Management.Tenant_Manage || rc.ClaimValue == AppFeatures.Management.AppSettings_Manage))))
+                    || DbContext.UserClaims.Any(uc => uc.UserId == userId && (uc.TenantId == null || uc.TenantId == t.Id)
+                        && uc.ClaimType == AppClaimTypes.FEATURES && (uc.ClaimValue == AppFeatures.Management.Tenant_Manage || uc.ClaimValue == AppFeatures.Management.AppSettings_Manage))
             })
             .ToListAsync(cancellationToken);
 
@@ -639,6 +647,7 @@ public partial class UserController : AppControllerBase, IUserController
                 : t.IsDisabled ? TenantMembershipStatus.Disabled
                 : t.AcceptedOn is null ? TenantMembershipStatus.Invited
                 : TenantMembershipStatus.Member;
+            dto.CanCurrentUserEdit = t.CanEdit;
             return dto;
         })];
     }

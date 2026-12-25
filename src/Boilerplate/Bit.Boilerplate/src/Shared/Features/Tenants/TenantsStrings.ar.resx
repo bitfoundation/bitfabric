@@ -205,9 +205,6 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (لم يتم التحقق)</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>بقية الإعدادات في هذه الصفحة:</value>
-  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>قام {0} بدعوتك للانضمام إلى {1}. افتح {2} وسجل الدخول لتكون في هذا المستأجر.</value>
   </data>
@@ -231,9 +228,6 @@
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>أنت بالفعل مسؤول عن {0} من المستأجرين، وهو الحد الأقصى المسموح لك.</value>
-  </data>
-  <data name="TenantBrandHint" xml:space="preserve">
-    <value>يرى زوار مستأجرك ومستخدموه شعاره ولونه بدلًا من شعار التطبيق ولونه. ومن اختار لون تمييز خاصًا به يحتفظ به.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>الشعار</value>
@@ -294,5 +288,62 @@
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
     <value>يمكن لأحد مسؤوليه أن يمنحك إياه. وإذا كان لديك حق الوصول في مستأجر آخر، فبدّل إليه هنا.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 مجموعة مستخدمين في {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} مجموعة مستخدمين في {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 مستخدم في {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} مستخدم في {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 مستخدم في كل المستأجرين</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} مستخدم في كل المستأجرين</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>في {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>من فعل ماذا في {0}، ومتى.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>من فعل ماذا في {0} وفي إعدادات التطبيق كله، ومتى.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>كيف يعمل الذكاء الاصطناعي في {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>غيّر طريقة عمل {0}، دون نشر جديد</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>تنطبق هذه على {0} فقط، بدلًا من قيم التطبيق كله.</value>
+  </data>
+  <data name="TenantNameAndAddress" xml:space="preserve">
+    <value>الاسم والعنوان</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>تم الحفظ.</value>
+  </data>
+  <data name="TenantBrandCardTitle" xml:space="preserve">
+    <value>يمكن أن تكون لكل مستأجر علامته التجارية</value>
+  </data>
+  <data name="TenantBrandCardText" xml:space="preserve">
+    <value>شعاره ولونه واسم مساعده ونطاقه، والميزات التي يحتاجها فقط. أنشئه أولًا، ثم اضغط «تعديل» عليه.</value>
+  </data>
+  <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
+    <value>شعاره ولونه ونطاقه، والميزات التي يحتاجها فقط. أنشئه أولًا، ثم اضغط «تعديل» عليه.</value>
+  </data>
+  <data name="TenantLogoHint" xml:space="preserve">
+    <value>يظهر بدلًا من شعار التطبيق. الشعار ذو الخلفية الشفافة يناسب الوضعين الفاتح والداكن.</value>
+  </data>
+  <data name="TenantAccentColorHint" xml:space="preserve">
+    <value>لون الأزرار والروابط وما هو محدد. من اختار لون تمييز خاصًا به يحتفظ به.</value>
   </data>
 </root>

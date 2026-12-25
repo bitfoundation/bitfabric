@@ -181,4 +181,7 @@
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>الميزات</value>
   </data>
+  <data name="AppSettingGroupBrand" xml:space="preserve">
+    <value>العلامة التجارية</value>
+  </data>
 </root>

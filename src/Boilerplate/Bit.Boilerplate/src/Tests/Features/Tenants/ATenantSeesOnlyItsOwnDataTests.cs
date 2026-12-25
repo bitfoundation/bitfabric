@@ -195,10 +195,10 @@ public partial class ATenantSeesOnlyItsOwnDataTests
         const string password = "P@ssw0rdP@ssw0rd";
 
         var email = $"store-{Guid.NewGuid():N}@bitfabric.co";
-        var productName = $"BYD Seal {Guid.NewGuid():N}"[..20];
+        var productName = $"Clay teapot {Guid.NewGuid():N}"[..20];
         var tenant = new Tenant { Id = Guid.NewGuid(), Name = $"t{Guid.NewGuid():N}", Title = "Second store" };
-        var category = new Category { Id = Guid.NewGuid(), Name = $"BYD {Guid.NewGuid():N}"[..20], Color = "#D32F2F", TenantId = tenant.Id };
-        var product = new Product { Id = Guid.NewGuid(), ShortId = Random.Shared.Next(1_000_000, int.MaxValue), Name = productName, Price = 41_990M, CategoryId = category.Id, TenantId = tenant.Id };
+        var category = new Category { Id = Guid.NewGuid(), Name = $"Tea {Guid.NewGuid():N}"[..20], Color = "#D32F2F", TenantId = tenant.Id };
+        var product = new Product { Id = Guid.NewGuid(), ShortId = Random.Shared.Next(1_000_000, int.MaxValue), Name = productName, Price = 42M, CategoryId = category.Id, TenantId = tenant.Id };
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
@@ -223,12 +223,12 @@ public partial class ATenantSeesOnlyItsOwnDataTests
 
         Assert.AreEqual(productName, string.Join(", ", seenByTheMember.Select(p => p.Name)), "The member of a store is served that store's catalogue.");
 
-        // ProductsCarousel's query and ProductsSection's first page and categories, asked by an anonymous visitor first:
+        // FeaturedProducts's query and ProductsSection's first page and categories, asked by an anonymous visitor first:
         // answered with the main store's catalogue, and stored.
         ODataQuery[] homeQueries =
         [
-            new() { Top = 6, OrderBy = $"{nameof(ProductDto.ShortId)} desc" },
-            new() { Top = ProductsSection.PageSize, Skip = 0, OrderBy = nameof(ProductDto.Name) }
+            new() { Top = 5, OrderBy = $"{nameof(ProductDto.IsFeatured)} desc,{nameof(ProductDto.CreatedOn)} desc" },
+            new() { Top = ProductsSection.PageSize, Skip = 0, OrderBy = $"{nameof(ProductDto.CreatedOn)} desc,{nameof(ProductDto.ShortId)}" }
         ];
 
         await using (var anonymousClient = server.CreateAppClient())
@@ -274,7 +274,7 @@ public partial class ATenantSeesOnlyItsOwnDataTests
         await using var otherClient = server.CreateAppClient();
 
         // The seeded store's seeded admin, who holds ProductCatalog_Manage (See UserConfiguration).
-        Assert.IsFalse(await storeClient.AuthManager.SignIn(new() { Email = "store-admin@bitfabric.co", Password = "12345678" }, cancellationToken),
+        Assert.IsFalse(await storeClient.AuthManager.SignIn(new() { Email = "willow-admin@bitfabric.co", Password = "12345678" }, cancellationToken),
             "The seeded store admin is not expected to have two-factor on.");
 
         // A store of the test's own, whose creator is its admin.

@@ -1,0 +1,38 @@
+@inherits AppComponentBase
+
+<div class="highlights">
+    <BitCard FullWidth
+             HeadingLevel="2"
+             Title="@Localizer[nameof(AppStrings.ProductHighlights)]"
+             Subtitle="@Localizer[nameof(AppStrings.ProductHighlightsHint)]">
+        <Actions>
+            <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Add" OnClick="WrapHandled(Add)">
+                @Localizer[nameof(AppStrings.Add)]
+            </BitButton>
+        </Actions>
+        <ChildContent>
+            <BitSortable Items="rows"
+                         ItemsChanged="WrapHandled((IList<Row> _) => Report())"
+                         Handle=".handle"
+                         ItemLabel="@(row => row.Text ?? string.Empty)"
+                         AriaLabel="@Localizer[nameof(AppStrings.ProductHighlights)]"
+                         EmptyText="@Localizer[nameof(AppStrings.ProductNoneYet)]"
+                         Classes="@(new() { Root = "rows", Item = "row", Empty = "no-rows" })">
+                <ItemTemplate Context="row">
+                    <BitIcon IconName="@BitIconName.GripperDotsVertical" Class="handle" Color="BitColor.SecondaryForeground" />
+                    <BitTextField Value="@row.Text"
+                                  ValueChanged="WrapHandled((string? text) => Change(row, text))"
+                                  FullWidth
+                                  MaxLength="80"
+                                  AutoFocus="row.IsNew"
+                                  AutoComplete="@BitAutoCompleteValue.Off"
+                                  AriaLabel="@Localizer[nameof(AppStrings.ProductHighlight)]"
+                                  Placeholder="@Localizer[nameof(AppStrings.ProductHighlightPlaceholder)]" />
+                    <BitButton ButtonType="BitButtonType.Button" IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.Cancel"
+                               AriaLabel="@Localizer[nameof(AppStrings.Remove)]" Title="@Localizer[nameof(AppStrings.Remove)]"
+                               OnClick="WrapHandled(() => Remove(row))" />
+                </ItemTemplate>
+            </BitSortable>
+        </ChildContent>
+    </BitCard>
+</div>

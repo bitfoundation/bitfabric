@@ -24,7 +24,7 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
                                             WorkbenchAccess access,
                                             IStringLocalizer<AppStrings> localizer
                                             //#if (multitenant == true)
-                                            , IStringLocalizer<WorkbenchStrings> workbenchLocalizer
+                                            , WorkbenchTenants tenants
                                             //#endif
                                             )
     : WorkbenchStandIn(scenarioState, "settings"), IUserController
@@ -147,17 +147,15 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
 
     //#if (multitenant == true)
     /// <summary>
-    /// The tenants the user belongs to or was invited to (See TenantSamples), or those of the not-authorized page's
-    /// case (See WorkbenchAccess); one left in a view stays left there.
+    /// The tenants the user belongs to or was invited to (See WorkbenchTenants), or those of the not-authorized page's
+    /// case (See WorkbenchAccess).
     /// </summary>
     public Task<List<TenantDto>> GetTenants(CancellationToken cancellationToken)
         => Load("tenants", () => access.Case is { } accessCase
             ? [.. accessCase.Tenants]
-            : TenantSamples.All(key => workbenchLocalizer[key]).Where(tenant => leftTenants.Contains(tenant.Id) is false).ToList(), () => [], cancellationToken);
+            : tenants.Mine.ToList(), () => [], cancellationToken);
 
-    public Task LeaveTenant(Guid tenantId, CancellationToken cancellationToken) => Save(() => leftTenants.Add(tenantId), cancellationToken);
-
-    private readonly HashSet<Guid> leftTenants = [];
+    public Task LeaveTenant(Guid tenantId, CancellationToken cancellationToken) => Save(() => tenants.Leave(tenantId), cancellationToken);
     //#endif
 
     /// <summary>What the server answers: the enrolment material only while two-factor is off, and its QR code made the same way.</summary>

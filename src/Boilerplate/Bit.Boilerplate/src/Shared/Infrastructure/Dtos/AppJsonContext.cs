@@ -82,6 +82,9 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(ProductDto))]
 [JsonSerializable(typeof(List<ProductDto>))]
 [JsonSerializable(typeof(PagedResponse<ProductDto>))]
+[JsonSerializable(typeof(ProductRatingDto))]
+[JsonSerializable(typeof(ProductReviewDto))]
+[JsonSerializable(typeof(PagedResponse<ProductReviewDto>))]
 //#endif
 //#if (module == "Sales")
 //#if (database == "PostgreSQL" || database == "SqlServer")
@@ -91,6 +94,7 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 //#endif
 //#if (module == "Admin")
 [JsonSerializable(typeof(List<ProductsCountPerCategoryResponseDto>))]
+[JsonSerializable(typeof(ReviewsSummaryResponseDto))]
 //#endif
 
 //#if (multitenant == true)

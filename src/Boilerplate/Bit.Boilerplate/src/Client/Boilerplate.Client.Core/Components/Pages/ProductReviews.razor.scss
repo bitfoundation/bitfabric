@@ -1,0 +1,152 @@
+@import '../../Styles/abstracts/_media-queries.scss';
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+.reviews-section {
+    gap: 1.25rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    scroll-margin-top: 5rem;
+    // Stars that are only read take their own size, so they start where the texts around them do.
+    --bit-Rating-gap: 0.25rem;
+    --bit-Rating-padding: 0;
+    --bit-Rating-target-size: 0;
+
+    ::deep h2,
+    ::deep h3,
+    ::deep p {
+        margin: 0;
+    }
+}
+
+.reviews {
+    gap: 2.5rem;
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+
+    @include lt-md {
+        gap: 1.5rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.summary {
+    gap: 1.25rem;
+    display: grid;
+    min-width: 0;
+
+    // The ratings and the card that asks for one side by side on a tablet.
+    @media screen and (min-width: 600px) and (max-width: 959px) {
+        align-items: start;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        ::deep .rate {
+            grid-row: 1 / span 2;
+            grid-column: 2;
+        }
+    }
+}
+
+.average {
+    gap: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.average-stars {
+    gap: 0.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.shares {
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+}
+
+.share {
+    gap: 0.5rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1ch auto minmax(0, 1fr) 4.5ch;
+
+    ::deep .share-percent {
+        text-align: end;
+    }
+}
+
+::deep .rate {
+    gap: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+// These are pressed, so a finger gets its room back.
+::deep .rate-stars {
+    --bit-Rating-target-size: 2.75rem;
+    margin-inline-start: -0.375rem;
+}
+
+.reviews-main {
+    gap: 1rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.reviews-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.review {
+    gap: 0.75rem;
+    display: flex;
+    padding-block: 1.25rem;
+    flex-direction: column;
+    border-bottom: 1px solid $bit-color-border-tertiary;
+
+    &:first-child {
+        padding-top: 0;
+    }
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.review-header {
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+::deep .review-text {
+    overflow-wrap: anywhere;
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+}
+
+::deep .more {
+    align-self: center;
+}
+
+.no-reviews {
+    gap: 0.5rem;
+    display: flex;
+    padding: 3rem 1rem;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px dashed $bit-color-border-secondary;
+}

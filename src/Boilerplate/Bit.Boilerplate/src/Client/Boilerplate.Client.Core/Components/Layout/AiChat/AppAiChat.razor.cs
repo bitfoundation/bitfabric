@@ -38,6 +38,8 @@ public partial class AppAiChat : IAppAiChat
 
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
+    [Parameter, EditorRequired] public string AssistantName { get; set; } = default!;
+
     /// <summary>A prompt of the app's own the chat sends as it opens, once it has read its conversation back (See AppAiChatPanel.OpenAndSend).</summary>
     [Parameter] public string? InitialPrompt { get; set; }
 
@@ -65,7 +67,7 @@ public partial class AppAiChat : IAppAiChat
     private AppAiChatStatus status = new();
 
     private string GreetingText
-        => Localizer[nameof(AppStrings.AiChatPanelInitialResponse), string.IsNullOrWhiteSpace(CurrentUser?.DisplayName) ? string.Empty : $" {CurrentUser.DisplayName}"];
+        => Localizer[nameof(AppStrings.AiChatPanelInitialResponse), string.IsNullOrWhiteSpace(CurrentUser?.DisplayName) ? string.Empty : $" {CurrentUser.DisplayName}", AssistantName];
 
     protected override async Task OnInitAsync()
     {

@@ -64,5 +64,19 @@ public partial class RoleClaimConfiguration : IEntityTypeConfiguration<RoleClaim
             ClaimValue = AppFeatures.AdminPanel.Dashboard_Customize,
             RoleId = earlyAdoptersRoleId
         });
+
+        //#if (multitenant == true)
+        var summitMembersRoleId = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9");
+        foreach (var feature in AppFeatures.GetMembersFeatures())
+        {
+            builder.HasData(new
+            {
+                Id = id--,
+                ClaimType = AppClaimTypes.FEATURES,
+                ClaimValue = feature.Value,
+                RoleId = summitMembersRoleId
+            });
+        }
+        //#endif
     }
 }

@@ -157,12 +157,6 @@
   <data name="SimilarProducts" xml:space="preserve">
     <value>相似产品</value>
   </data>
-  <data name="Buy" xml:space="preserve">
-    <value>购买</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>购买成功！</value>
-  </data>
   <data name="NoProductsToShow" xml:space="preserve">
     <value>暂无可显示的产品。</value>
   </data>
@@ -171,9 +165,6 @@
   </data>
   <data name="AuditHistory" xml:space="preserve">
     <value>历史</value>
-  </data>
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>数量</value>
   </data>
   <data name="ProductInStock" xml:space="preserve">
     <value>有货</value>
@@ -190,125 +181,17 @@
   <data name="ProductRatingAndReviews" xml:space="preserve">
     <value>{0}（{1} 条评价）</value>
   </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>基于 {0} 条评价</value>
-  </data>
   <data name="ProductStarCount" xml:space="preserve">
     <value>{0} 星评价</value>
   </data>
   <data name="ProductRatingAriaLabel" xml:space="preserve">
     <value>评分 {0}（满分 {1}）</value>
   </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>已验证车主</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="ProductItemNumber" xml:space="preserve">
     <value>商品编号</value>
   </data>
   <data name="MoreFromCategory" xml:space="preserve">
     <value>{0} 的更多商品</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>5 至 10 个工作日内送达</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>下单后，我们会通过电子邮件发送您的订单，并在一天内致电与您安排配送。</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>车况</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>全新</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>车身颜色</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>黑曜石黑</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>内饰</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>黑色真皮</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>变速箱</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>自动挡</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>质保</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 年</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>道路救援</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>4 年全天候</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>免费送货上门</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>5 至 10 个工作日送货上门，并为您讲解每一项功能。</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>7 天退货</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>改变主意了？7 天内退货，全额退款。</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>安全支付</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>可刷卡或银行转账付款。交付前您的资金全程受保护。</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>王女士</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>2 周前</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>比试驾时还要好</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>准时送达，专员为我讲解了每一项功能。安静、平顺，长途驾驶很享受。</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>李先生</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>1 个月前</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>我买过最省心的车</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>周一下单，下周车就停在了我家门口。所有手续都在网上办好了。</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>张女士</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>3 个月前</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>车很棒，交付稍有延迟</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>完全符合期待。交付用了九天而不是七天，但他们全程都及时告知进度。</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>新品上架</value>
   </data>
   <data name="StoreAllProducts" xml:space="preserve">
     <value>全部商品</value>
@@ -331,7 +214,295 @@
   <data name="StoreClearSearch" xml:space="preserve">
     <value>清除搜索</value>
   </data>
-  <data name="StoreShowMore" xml:space="preserve">
+  <data name="StoreProductsLoading" xml:space="preserve">
+    <value>正在加载商品…</value>
+  </data>
+  <data name="StoreProductsLoaded" xml:space="preserve">
+    <value>又加载了 {0} 件商品，目前共 {1} 件。</value>
+  </data>
+  <data name="ProductPriceBefore" xml:space="preserve">
+    <value>原价：{0}</value>
+  </data>
+  <data name="ProductRatedBy" xml:space="preserve">
+    <value>{1} 人评分，{0} 分（满分 5 分）</value>
+  </data>
+  <data name="ProductOutOfStock" xml:space="preserve">
+    <value>缺货</value>
+  </data>
+  <data name="ProductNew" xml:space="preserve">
+    <value>新品</value>
+  </data>
+  <data name="StoreFeaturedProducts" xml:space="preserve">
+    <value>精选商品</value>
+  </data>
+  <data name="StoreProductsOrder" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="StoreNewestFirst" xml:space="preserve">
+    <value>最新优先</value>
+  </data>
+  <data name="StoreLowestPriceFirst" xml:space="preserve">
+    <value>价格从低到高</value>
+  </data>
+  <data name="StoreHighestPriceFirst" xml:space="preserve">
+    <value>价格从高到低</value>
+  </data>
+  <data name="StoreBestRatedFirst" xml:space="preserve">
+    <value>评分从高到低</value>
+  </data>
+  <data name="ProductPictures" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="ProductPictureNumber" xml:space="preserve">
+    <value>图片 {0}</value>
+  </data>
+  <data name="ProductPictureSeeLarger" xml:space="preserve">
+    <value>查看大图：{0}</value>
+  </data>
+  <data name="ProductPreviousPicture" xml:space="preserve">
+    <value>上一张图片</value>
+  </data>
+  <data name="ProductNextPicture" xml:space="preserve">
+    <value>下一张图片</value>
+  </data>
+  <data name="ProductHighlights" xml:space="preserve">
+    <value>亮点</value>
+  </data>
+  <data name="ProductAskAiQuestion" xml:space="preserve">
+    <value>请详细介绍一下 {0}。</value>
+  </data>
+  <data name="ProductOnlyOneLeft" xml:space="preserve">
+    <value>仅剩 1 件</value>
+  </data>
+  <data name="ProductOnlyFewLeft" xml:space="preserve">
+    <value>仅剩 {0} 件</value>
+  </data>
+  <data name="ProductDeliveredSameDay" xml:space="preserve">
+    <value>当日送达</value>
+  </data>
+  <data name="ProductDeliveredNextDay" xml:space="preserve">
+    <value>次日送达</value>
+  </data>
+  <data name="ProductDeliveredInDays" xml:space="preserve">
+    <value>{0} 天内送达</value>
+  </data>
+  <data name="ProductReturnsWithinDays" xml:space="preserve">
+    <value>{0} 天内可退货</value>
+  </data>
+  <data name="ProductWarrantyYears" xml:space="preserve">
+    <value>{0} 年质保</value>
+  </data>
+  <data name="ProductWarrantyMonths" xml:space="preserve">
+    <value>{0} 个月质保</value>
+  </data>
+  <data name="ProductOneRating" xml:space="preserve">
+    <value>1 个评分</value>
+  </data>
+  <data name="ProductRatingsCount" xml:space="preserve">
+    <value>{0} 个评分</value>
+  </data>
+  <data name="ProductRateIt" xml:space="preserve">
+    <value>已经拥有它？来评分吧</value>
+  </data>
+  <data name="ProductThanksForRating" xml:space="preserve">
+    <value>感谢你的评分</value>
+  </data>
+  <data name="ProductReviewAwaitsApproval" xml:space="preserve">
+    <value>商店批准后，你的评价会显示在这里。</value>
+  </data>
+  <data name="ProductWriteReview" xml:space="preserve">
+    <value>写评价</value>
+  </data>
+  <data name="ProductYourReview" xml:space="preserve">
+    <value>你的评价</value>
+  </data>
+  <data name="ProductYourRating" xml:space="preserve">
+    <value>你的评分</value>
+  </data>
+  <data name="ProductChooseStars" xml:space="preserve">
+    <value>请选择你要给的星级。</value>
+  </data>
+  <data name="ProductReviewQuestion" xml:space="preserve">
+    <value>你觉得它怎么样？</value>
+  </data>
+  <data name="ProductReviewPlaceholder" xml:space="preserve">
+    <value>喜欢什么、不喜欢什么、怎么使用它</value>
+  </data>
+  <data name="ProductNoReviewsYet" xml:space="preserve">
+    <value>暂无评价</value>
+  </data>
+  <data name="ProductBeFirstToReview" xml:space="preserve">
+    <value>来写第一条评价吧。</value>
+  </data>
+  <data name="ProductShowMoreReviews" xml:space="preserve">
+    <value>显示更多评价</value>
+  </data>
+  <data name="ProductReviewShopper" xml:space="preserve">
+    <value>一位顾客</value>
+  </data>
+  <data name="ProductReview" xml:space="preserve">
+    <value>评价内容</value>
+  </data>
+  <data name="ProductReviewCouldNotBeFound" xml:space="preserve">
+    <value>这条评价已不存在，顾客可能提交了新的评价。</value>
+  </data>
+  <data name="ProductOneReviewWaits" xml:space="preserve">
+    <value>有 1 条评价等待你处理。</value>
+  </data>
+  <data name="ProductReviewsWait" xml:space="preserve">
+    <value>有 {0} 条评价等待你处理。</value>
+  </data>
+  <data name="ProductSeeWaitingReviews" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="ProductBasics" xml:space="preserve">
+    <value>基本信息</value>
+  </data>
+  <data name="ProductSummary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="ProductSummaryHint" xml:space="preserve">
+    <value>用一句话介绍商品，显示在名称下方</value>
+  </data>
+  <data name="ProductPriceAndStock" xml:space="preserve">
+    <value>价格与库存</value>
+  </data>
+  <data name="ProductPreviousPrice" xml:space="preserve">
+    <value>原价</value>
+  </data>
+  <data name="ProductStockQuantity" xml:space="preserve">
+    <value>库存数量</value>
+  </data>
+  <data name="ProductOutOfStockHint" xml:space="preserve">
+    <value>商店会显示为缺货。</value>
+  </data>
+  <data name="ProductDeliveryHint" xml:space="preserve">
+    <value>留空的内容不会在商店中显示。</value>
+  </data>
+  <data name="ProductDaysUnit" xml:space="preserve">
+    <value>天</value>
+  </data>
+  <data name="ProductMonthsUnit" xml:space="preserve">
+    <value>个月</value>
+  </data>
+  <data name="ProductDeliveryDays" xml:space="preserve">
+    <value>送达时间</value>
+  </data>
+  <data name="ProductReturnDays" xml:space="preserve">
+    <value>退货期限</value>
+  </data>
+  <data name="ProductWarranty" xml:space="preserve">
+    <value>质保</value>
+  </data>
+  <data name="ProductInTheStore" xml:space="preserve">
+    <value>在商店中</value>
+  </data>
+  <data name="ProductPublished" xml:space="preserve">
+    <value>在商店中显示</value>
+  </data>
+  <data name="ProductPublishedHint" xml:space="preserve">
+    <value>还在编辑时可以先关闭。</value>
+  </data>
+  <data name="ProductFeatured" xml:space="preserve">
+    <value>在首页精选</value>
+  </data>
+  <data name="ProductFeaturedHint" xml:space="preserve">
+    <value>商店首页会最先展示精选商品。</value>
+  </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>清除缓存</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>顾客会在 5 分钟内看到已保存的更改。点击此按钮可立即显示。</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>商店现在显示已保存的产品。</value>
+  </data>
+  <data name="ProductDiscountHint" xml:space="preserve">
+    <value>商店显示优惠 {0}%。</value>
+  </data>
+  <data name="ProductPreviousPriceHint" xml:space="preserve">
+    <value>仅当原价高于现价时，商店才会显示。</value>
+  </data>
+  <data name="ProductHighlightsHint" xml:space="preserve">
+    <value>它值得购买的理由，每条几个字即可。</value>
+  </data>
+  <data name="ProductNoneYet" xml:space="preserve">
+    <value>暂无。</value>
+  </data>
+  <data name="ProductHighlight" xml:space="preserve">
+    <value>亮点</value>
+  </data>
+  <data name="ProductHighlightPlaceholder" xml:space="preserve">
+    <value>例如：可用洗碗机清洗</value>
+  </data>
+  <data name="ProductPicturesHint" xml:space="preserve">
+    <value>第一张是主图。拖动图片可调整顺序。</value>
+  </data>
+  <data name="ProductAddPictures" xml:space="preserve">
+    <value>添加商品图片</value>
+  </data>
+  <data name="ProductAddPicturesHint" xml:space="preserve">
+    <value>拖到此处，或选择一张或多张。</value>
+  </data>
+  <data name="ProductMainPicture" xml:space="preserve">
+    <value>主图</value>
+  </data>
+  <data name="ProductPictureUploading" xml:space="preserve">
+    <value>正在上传</value>
+  </data>
+  <data name="ProductPictureAltText" xml:space="preserve">
+    <value>描述图片内容，供看不到图片的人使用</value>
+  </data>
+  <data name="ProductMakeMainPicture" xml:space="preserve">
+    <value>设为主图</value>
+  </data>
+  <data name="ProductReviewsHint" xml:space="preserve">
+    <value>你批准后，商店才会显示评价。</value>
+  </data>
+  <data name="ProductReviewWaiting" xml:space="preserve">
+    <value>待处理</value>
+  </data>
+  <data name="ProductReviewApproved" xml:space="preserve">
+    <value>已批准</value>
+  </data>
+  <data name="ProductReviewRejected" xml:space="preserve">
+    <value>已拒绝</value>
+  </data>
+  <data name="ProductApproveReview" xml:space="preserve">
+    <value>批准</value>
+  </data>
+  <data name="ProductShowMore" xml:space="preserve">
     <value>显示更多</value>
+  </data>
+  <data name="ProductNoWaitingReviews" xml:space="preserve">
+    <value>没有等待你处理的评价。</value>
+  </data>
+  <data name="ProductNoApprovedReviews" xml:space="preserve">
+    <value>还没有已批准的评价。</value>
+  </data>
+  <data name="ProductNoRejectedReviews" xml:space="preserve">
+    <value>你还没有拒绝过评价。</value>
+  </data>
+  <data name="ProductReviewApprovedMessage" xml:space="preserve">
+    <value>已批准，商店现在会显示它。</value>
+  </data>
+  <data name="ProductReviewRejectedMessage" xml:space="preserve">
+    <value>已拒绝，商店不会显示它。</value>
+  </data>
+  <data name="ProductSpecificationsHint" xml:space="preserve">
+    <value>具体参数，例如材质、尺寸和重量。</value>
+  </data>
+  <data name="ProductSpecification" xml:space="preserve">
+    <value>规格</value>
+  </data>
+  <data name="ProductSpecificationPlaceholder" xml:space="preserve">
+    <value>材质</value>
+  </data>
+  <data name="ProductSpecificationValue" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
+    <value>炻瓷</value>
   </data>
 </root>

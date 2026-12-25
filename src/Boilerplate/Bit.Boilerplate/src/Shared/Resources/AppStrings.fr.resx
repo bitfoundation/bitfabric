@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>J'ai des commentaires à partager !</value>
   <!--#elif (module == "Sales") -->
-  <value>J'ai des commentaires à partager !</value>
+  <value>Pouvez-vous m'aider à choisir un cadeau ?</value>
   <!--#else -->
   <value>J'ai des commentaires à partager !</value>
   <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>Devise</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>Image</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>Description de l'image</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domaine vérifié le</value>
   </data>
@@ -1588,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Qui peut discuter avec l’IA. Le fournisseur d’IA facture chaque réponse : réserver le chat aux utilisateurs connectés, ou le désactiver, réduit ce coût aussitôt.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>Nom de l'assistant</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>Le chat IA se présente sous ce nom, et les boutons qui ouvrent le chat le disent, comme « Demander à Ava ».</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Appels vocaux avec l’IA</value>
   </data>
@@ -1690,10 +1690,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>Trouvez votre prochaine voiture</value>
+    <value>Des objets bien faits, choisis un à un</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>Chaque modèle à un prix clair, livré à votre porte, et de l'aide dès que vous en avez besoin.</value>
+    <value>Parcourez les catégories ou cherchez ce que vous avez en tête.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Acheter maintenant</value>
@@ -1724,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>Demander à notre assistant IA</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

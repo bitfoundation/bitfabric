@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>Le fichier téléversé n'est pas une image prise en charge.</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>L'image fournie ne contient pas de voiture.</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>La photo doit montrer clairement un article vendu en boutique, pas une capture d'écran ni une personne.</value>
   </data>
 </root>

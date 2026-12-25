@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>فایل بارگذاری‌شده یک تصویر پشتیبانی‌شده نیست.</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>تصویر ارائه شده حاوی ماشین نیست.</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>عکس باید تصویر واضحی از چیزی باشد که فروشگاه می‌فروشد، نه اسکرین‌شات یا عکس یک شخص.</value>
   </data>
 </root>

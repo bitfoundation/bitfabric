@@ -20,9 +20,9 @@
             <BitStack Horizontal AutoHeight Gap="0.5rem" VerticalAlign="BitAlignment.Start" Class="data-source">
                 <BitIcon IconName="@BitIconName.Info" Color="BitColor.Info" Size="BitSize.Small" Class="data-source-icon" />
                 <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
-                    @Localizer[nameof(AppStrings.DashboardProductsPerCategoryFromDatabase)]
+                    @Localizer[nameof(AppStrings.DashboardFromDatabase)]
                     @*#if (signalR == true)*@
-                    @Localizer[nameof(AppStrings.DashboardProductsPerCategoryUpdatesLive)]
+                    @Localizer[nameof(AppStrings.DashboardUpdatesLive)]
                     @*#endif*@
                         @Localizer[nameof(AppStrings.DashboardOtherFiguresAreSamples)]
                 </BitText>
@@ -80,8 +80,14 @@
                         case nameof(ProductsPerCategoryWidget):
                             <ProductsPerCategoryWidget />
                             break;
-                        case nameof(TopModelsWidget):
-                            <TopModelsWidget />
+                        case nameof(MostLovedProductsWidget):
+                            <MostLovedProductsWidget />
+                            break;
+                        case nameof(ReviewsWidget):
+                            <ReviewsWidget />
+                            break;
+                        case nameof(TopProductsWidget):
+                            <TopProductsWidget />
                             break;
                         case nameof(RecentOrdersWidget):
                             <RecentOrdersWidget />

@@ -5,7 +5,7 @@
     @if (products.Count > 0)
     {
         <BitStack Horizontal FitHeight Gap="0.5rem" VerticalAlign="BitAlignment.Center">
-            <BitIcon IconName="@BitIconName.Car" />
+            <BitIcon IconName="@BitIconName.Product" />
             <BitText Typography="BitTypography.Subtitle2" Weight="BitFontWeight.Semibold">@Shown?.Title</BitText>
         </BitStack>
 
@@ -23,7 +23,7 @@
             {
                 <BitCard @key="product.Id"
                          FullWidth
-                         CoverRatio="16 / 9"
+                         CoverRatio="4 / 3"
                          Class="product"
                          Href="@product.PageUrl"
                          AriaLabel="@name"
@@ -40,8 +40,8 @@
                     <Cover>
                         <BitImage FadeIn
                                   MaximizeFrame
-                                  ImageFit="BitImageFit.Contain"
-                                  Alt="@product.PrimaryImageAltText"
+                                  ImageFit="BitImageFit.Cover"
+                                  Alt="@product.Images.FirstOrDefault()?.AltText"
                                   FallbackSrc="@ProductImage.PlaceholderSrc"
                                   Src="@image" />
                     </Cover>
@@ -97,8 +97,8 @@
                 </HeaderTemplate>
                 <Cover>
                     <BitImage MaximizeFrame
-                              ImageFit="BitImageFit.Contain"
-                              Alt="@product.PrimaryImageAltText"
+                              ImageFit="BitImageFit.Cover"
+                              Alt="@product.Images.FirstOrDefault()?.AltText"
                               FallbackSrc="@ProductImage.PlaceholderSrc"
                               Src="@image" />
                 </Cover>

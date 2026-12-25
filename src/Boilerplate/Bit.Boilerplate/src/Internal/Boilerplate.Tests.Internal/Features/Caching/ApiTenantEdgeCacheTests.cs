@@ -21,14 +21,14 @@ public class ApiTenantEdgeCacheTests
         await using var apiClient = DeployedApiClientProvider.CreateApiClientFor(DeployedApps.Sales);
         var authManager = apiClient.Services.GetRequiredService<AuthManager>();
 
-        await authManager.SignIn(new() { Email = StoreUser.Email, Password = StoreUser.Password }, cancellationToken);
+        await authManager.SignIn(new() { Email = WillowUser.Email, Password = WillowUser.Password }, cancellationToken);
 
         try
         {
             var accessToken = await apiClient.Services.GetRequiredService<IAuthTokenProvider>().GetAccessToken();
             var tenantId = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false).GetTenantId();
 
-            Assert.IsNotNull(tenantId, "StoreUser signed in without a tenant, so nothing below is about a member's catalogue.");
+            Assert.IsNotNull(tenantId, "WillowUser signed in without a tenant, so nothing below is about a member's catalogue.");
 
             // A query key of its own, so nobody else's answer is on the edge under it yet.
             var url = new Uri(new Uri(DeployedApps.Sales),

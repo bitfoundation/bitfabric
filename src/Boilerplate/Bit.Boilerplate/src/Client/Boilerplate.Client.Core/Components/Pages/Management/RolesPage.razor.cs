@@ -1,4 +1,7 @@
 //+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Pages.Management;
 
@@ -6,6 +9,10 @@ public partial class RolesPage
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
+    //#if (multitenant == true)
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+
+    //#endif
     private RoleDto? selectedRole;
     private Guid? loadedRoleId;
     private string? newRoleName;
@@ -40,6 +47,19 @@ public partial class RolesPage
     [AutoInject] Keyboard keyboard = default!;
     [AutoInject] SharedSettings sharedSettings = default!;
 
+
+    private string RolesCountText
+    {
+        get
+        {
+            //#if (multitenant == true)
+            if (CurrentTenant?.DisplayName is { } tenant)
+                return rolesCount is 1 ? Localizer[nameof(AppStrings.OneUserGroupInTenant), tenant] : Localizer[nameof(AppStrings.UserGroupsCountInTenant), rolesCount!, tenant];
+
+            //#endif
+            return rolesCount is 1 ? Localizer[nameof(AppStrings.OneUserGroup)] : Localizer[nameof(AppStrings.UserGroupsCount), rolesCount!];
+        }
+    }
 
     protected override async Task OnInitAsync()
     {

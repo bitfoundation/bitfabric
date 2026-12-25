@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>我有一些反馈想分享！</value>
   <!--#elif (module == "Sales") -->
-  <value>我有一些反馈想分享！</value>
+  <value>你能帮我挑选一份礼物吗？</value>
   <!--#else -->
   <value>我有一些反馈想分享！</value>
   <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>货币</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>图片</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>图片描述</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>域名验证日期</value>
   </data>
@@ -1588,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>谁可以与 AI 聊天。AI 提供商按每条回答收费，因此将聊天限于已登录用户或将其关闭，可立即降低这项费用。</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>助手名称</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>AI 聊天会用它介绍自己，打开聊天的按钮也会显示它，例如“问问 Ava”。</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>与 AI 语音通话</value>
   </data>
@@ -1690,10 +1690,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>找到你的下一辆车</value>
+    <value>用心制作的好物，逐一挑选</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>每款车型价格清晰，送货上门，需要时随时为你提供帮助。</value>
+    <value>按类别浏览，或搜索你想要的东西。</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>立即选购</value>
@@ -1724,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>询问我们的 AI 助手</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

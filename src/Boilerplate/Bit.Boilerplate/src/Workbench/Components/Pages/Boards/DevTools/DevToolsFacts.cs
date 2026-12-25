@@ -28,10 +28,8 @@ public static class DevToolsFacts
     public const string AppStatusPagePanelFile = "src/Client/Boilerplate.Client.Core/Components/Layout/Diagnostic/AppStatusPagePanel.razor.cs";
     public const string DiagnosticReportFile = "src/Client/Boilerplate.Client.Core/Components/Layout/Diagnostic/DiagnosticReport.razor.cs";
     public const string DiagnosticSpacerFile = "src/Client/Boilerplate.Client.Core/Components/Layout/Header/DiagnosticSpacer.razor.cs";
-    public const string MainLayoutFile = "src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor.cs";
     public const string ErrorBoundaryFile = "src/Client/Boilerplate.Client.Core/Components/AppErrorBoundary.razor.cs";
     public const string AppTsFile = "src/Client/Boilerplate.Client.Core/Scripts/App.ts";
-    public const string ClientServicesFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Extensions/IClientCoreServiceCollectionExtensions.cs";
     public const string ClientWebProjectFile = "src/Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj";
     public const string ClearAppFilesFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/ClearAppFilesService.cs";
     public const string DiagnosticLoggerFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/DiagnosticLog/DiagnosticLogger.cs";
@@ -49,10 +47,9 @@ public static class DevToolsFacts
     public static readonly DevToolsDoor[] Doors =
     [
         new(BitIconName.TouchPointer, "Tap the header's empty space 7 times", "the App tab"),
-        new(BitIconName.KeyboardClassic, "Press Ctrl+Shift+D", "the App tab, then opens and closes it"),
         new(BitIconName.Code, "App.showDevTools() in the browser's console", "the App tab"),
         new(BitIconName.Filter, "App.showDevTools('logs level:error')", "any panel, with a filter for it"),
-        new(BitIconName.ErrorBadge, "The Diagnostic button of the error page", "Logs, filtered to the errors")
+        new(BitIconName.ErrorBadge, "The Diagnostic button of the error page", "Timeline, filtered to the errors")
     ];
 
     public static readonly GuideExcerpt Spacer = new(DiagnosticSpacerFile, """
@@ -72,7 +69,7 @@ public static class DevToolsFacts
         {
             boundaryRef.Recover();
             await Task.Yield();
-            pubSubService.Publish(ClientAppMessages.SHOW_DEV_TOOLS, "logs level:error");
+            pubSubService.Publish(ClientAppMessages.SHOW_DEV_TOOLS, "timeline severity:error");
         }
         """, [3, 5]);
 
@@ -83,80 +80,56 @@ public static class DevToolsFacts
         }
         """, [2, 3]);
 
-    public static readonly GuideExcerpt Shortcut = new(MainLayoutFile, """
-        await keyboard.Add(ButilKeyCodes.KeyD, OpenDevTools, ButilModifiers.Ctrl | ButilModifiers.Shift);
-
-        // ...
-
-        private void OpenDevTools()
-        {
-            if (bevToolsLoader.IsActive) return;
-
-            pubSubService.Publish(ClientAppMessages.SHOW_DEV_TOOLS);
-        }
-        """, [1, 7]);
-
     public static readonly GuideExcerpt Open = new(AppDevToolsFile, """
-        private async Task Open(string? panel)
+        if (await IsAllowed() is false)
         {
-            // A second ask while the first still downloads BevTools would overtake it, and the loader drops the first's answer.
-            if (isOpening) return;
-
-            isOpening = true;
-
-            try
-            {
-                var (panelId, query) = ParsePanel(panel);
-
-                if (await bevToolsLoader.OpenAsync(panelId, query) || bevToolsLoader.Problem is null) return;
-
-                SnackBarService.Error("Open dev tools", bevToolsLoader.Problem);
-            }
-            finally
-            {
-                isOpening = false;
-            }
+            bevToolsPanel = null;
+            SnackBarService.Error(Localizer[nameof(AppStrings.ForbiddenException)]);
+            return;
         }
-        """, [4, 10, 12, 14]);
+
+        if (AppPlatform.IsAot is false)
+        {
+            await lazyAssemblyLoader.LoadAssembliesAsync(["Bit.BevTools.wasm", "Bit.BevTools.Loader.wasm", "Bit.BevTools.Belemetry.wasm"]);
+        }
+
+        var (panelId, query) = ParsePanel(panel);
+        AppBevTools.Open(services, panelId, query);
+        bevToolsPanel = AppBevTools.Panel;
+        """, [1, 10, 14, 15]);
+
+    public static readonly GuideExcerpt Attach = new(AppBevToolsFile, """
+        public static void Open(IServiceProvider services, string panelId, string? query)
+        {
+            var attachedNow = false;
+
+            var session = BitBevTools.Attach(services, options =>
+            {
+                Configure(options);
+                attachedNow = true;
+            });
+
+            if (attachedNow)
+            {
+                ShowEarlierLogs(session);
+            }
+
+            session.Ui.Open(panelId, query);
+        }
+        """, [5, 13, 16]);
 
     public static readonly DevToolsRun[] Runs =
     [
-        new(BitIconName.Code, "Development, every platform", "at startup", "everything, from the first render"),
-        new(BitIconName.Devices3, "The Android, iOS, Windows, macOS and Linux apps, every environment", "at startup", "everything, from the first render"),
-        new(BitIconName.Globe, "The browser outside Development", "the first time it's opened: Bit.BevTools.wasm is downloaded, then attached", "what happens after that, plus the logs from the app's start, and outside Production Belemetry's timeline"),
-        new(BitIconName.Lock, "Blazor Server outside Development", "the first time a user who holds DevTools_Use opens it; anyone else gets a snack bar", "what happens after that, plus the circuit's logs from its start, without the values of the app's objects")
+        new(BitIconName.Globe, "The browser", "its wasm, script and styles are downloaded the first time it's opened", "what happens after that, plus what the app logged from its start"),
+        new(BitIconName.Devices3, "The Android, iOS, Windows, macOS and Linux apps", "from the app's own files, the first time it's opened", "what happens after that, plus what the app logged from its start"),
+        new(BitIconName.Lock, "Blazor Server outside Development", "the first time a user who holds DevTools_Use opens it; anyone else gets a snack bar", "what happens after that, without the values of the app's objects")
     ];
-
-    public static readonly GuideExcerpt Registration = new(ClientServicesFile, """
-        var bevToolsAtStartup = AppEnvironment.IsDevelopment() || AppPlatform.IsBlazorHybrid;
-        services.AddBitBevToolsLoaderServices(options =>
-        {
-            options.RegisterAtStartup = bevToolsAtStartup;
-            options.ShowBadge = false;
-            // A BevTools attached on demand shows in its Logs panel what was logged before it too: a support session
-            // opens it after the problem, not before.
-            options.AutoStart = BevToolsAutoStart.Logs;
-            // Loaded with Bit.BevTools, for AppBevTools' Belemetry Support panel.
-            options.AdditionalAssemblies.Add("Bit.BevTools.Belemetry");
-            // A lambda, so this method names no Bit.BevTools type: its body is compiled once Bit.BevTools is loaded.
-            options.ConfigureBevTools(static bevToolsOptions => AppBevTools.Configure((BevToolsOptions)bevToolsOptions));
-            // One process serves every user on Blazor Server, and BevTools shows them the server side objects of their circuit.
-            if (AppPlatform.IsBlazorHybridOrBrowser is false && AppEnvironment.IsDevelopment() is false)
-            {
-                options.AllowInMultiUserHost = true;
-                options.Authorize = static async scopeServices =>
-                {
-                    var user = (await scopeServices.GetRequiredService<AuthenticationStateProvider>().GetAuthenticationStateAsync()).User;
-                    return await scopeServices.GetRequiredService<IAuthorizationService>().IsAuthorized(user, AppFeatures.System.DevTools_Use);
-                };
-            }
-        });
-        """, [1, 4, 8, 10, 12, 16, 17, 20]);
 
     public static readonly GuideExcerpt LazyLoad = new(ClientWebProjectFile, """
         <ItemGroup Condition=" '$(RunAOTCompilation)' != 'true' AND '$(PublishAot)' != 'true' ">
-            <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.wasm" />
-            <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.Belemetry.wasm" />
+            <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.wasm" />
+            <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.Loader.wasm" />
+            <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.Belemetry.wasm" />
         </ItemGroup>
         """, [1, 2]);
 
@@ -411,20 +384,19 @@ public static class DevToolsFacts
         """, [1, 3, 5, 11, 15]);
 
     public static readonly GuideExcerpt Configure = new(AppBevToolsFile, """
-        public static class AppBevTools
+        public static void Configure(BevToolsOptions options)
         {
-            public const string AppPanelId = "app";
-
-            public const string StatusPanelId = "status";
-
-            public static void Configure(BevToolsOptions options)
-            {
-                // Before BevTools' other extension panels, so they are the first tabs after the built-in ones.
-                options.AddPanel<AppDevToolsPanel>(AppPanelId, "App", order: 0);
-                options.AddPanel<AppStatusPagePanel>(StatusPanelId, "Status", order: 1);
-            }
+            // BevTools stays off on Blazor Server outside Development otherwise; AppDevTools has checked the user by now.
+            options.Enabled = true;
+            options.Ui.ShowBadge = false;
+            // Before BevTools' other extension panels, so they are the first tabs after the built-in ones.
+            options.AddPanel<AppDevToolsPanel>(AppPanelId, "App", order: 0);
+            options.AddPanel<AppStatusPagePanel>(StatusPanelId, "Status", order: 1);
+            options.AddPanel<AppFeaturesPanel>(FeaturesPanelId, "Features", order: 2);
+            // Belemetry's Support panel: the session's diagnostic timeline, its exception groups and a support bundle.
+            options.AddBelemetry();
         }
-        """, [7, 10, 11]);
+        """, [1, 7, 8, 9]);
 
     public static readonly GuideExcerpt NewPanel = new("Your tab, in AppBevTools.Configure", """
         options.AddPanel<MyFeaturePanel>("my-feature", "My feature");
@@ -438,10 +410,8 @@ public static class DevToolsFacts
         new(AppStatusPagePanelFile),
         new(DiagnosticReportFile),
         new(DiagnosticSpacerFile),
-        new(MainLayoutFile),
         new(ErrorBoundaryFile),
         new(AppTsFile),
-        new(ClientServicesFile),
         new(ClientWebProjectFile),
         new(ClearAppFilesFile),
         new(DiagnosticLoggerFile),

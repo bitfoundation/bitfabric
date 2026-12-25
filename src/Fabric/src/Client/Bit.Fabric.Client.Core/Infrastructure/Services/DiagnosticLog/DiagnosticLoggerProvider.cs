@@ -6,7 +6,7 @@ namespace Bit.Fabric.Client.Core.Infrastructure.Services.DiagnosticLog;
 /// <summary>
 /// Provides a custom logger that keeps the recent log messages in an in memory store, from which the chatbot's
 /// CheckLastError tool reads this device's last error (See <see cref="SharedAppMessages.UPLOAD_LAST_ERROR"/>).
-/// To read the logs in the app, open BevTools' Logs panel (See AppDevTools).
+/// BevTools shows them on its Timeline panel as it opens (See AppBevTools).
 /// </summary>
 [ProviderAlias("DiagnosticLogger")]
 public partial class DiagnosticLoggerProvider(TimeProvider timeProvider) : ILoggerProvider

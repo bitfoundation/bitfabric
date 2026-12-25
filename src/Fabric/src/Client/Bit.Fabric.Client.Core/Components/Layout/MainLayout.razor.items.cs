@@ -18,7 +18,7 @@ public partial class MainLayout
 
         var manageOAuthClients = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.OAuthClients_Manage);
 
-        var manageAppSettings = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.AppSettings_Manage);
+        var manageAppSettings = await authorizationService.IsAuthorized(authUser!, AuthPolicies.APP_SETTINGS_PAGE);
 
         var viewActivityLog = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Audit_View);
 

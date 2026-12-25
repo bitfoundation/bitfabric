@@ -187,4 +187,7 @@
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>功能</value>
   </data>
+  <data name="AppSettingGroupBrand" xml:space="preserve">
+    <value>品牌</value>
+  </data>
 </root>

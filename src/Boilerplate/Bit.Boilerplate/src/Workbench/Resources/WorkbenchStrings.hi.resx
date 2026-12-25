@@ -129,11 +129,11 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>ज़हरा</value>
     </data>
-    <data name="DemoTenantStore" xml:space="preserve">
-        <value>Amsterdam स्टोर</value>
+    <data name="DemoTenantWillow" xml:space="preserve">
+        <value>Willow Home</value>
     </data>
-    <data name="DemoTenantHeadOffice" xml:space="preserve">
-        <value>मुख्य कार्यालय</value>
+    <data name="DemoTenantSummit" xml:space="preserve">
+        <value>Summit Outdoor</value>
     </data>
     <data name="Rotate" xml:space="preserve">
         <value>घुमाएँ</value>
@@ -5681,7 +5681,7 @@
         <value>सभी आइटम</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>एक उत्पाद (Model 3)</value>
+        <value>एक उत्पाद (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>पंक्ति का विवरण</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>ऐप का अपना होम पेज।</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>स्टोर का होम</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>Sales मॉड्यूल का होम पेज: चुनिंदा उत्पाद, श्रेणियाँ और सभी उत्पाद।</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>श्रेणियाँ</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>ऐप का अपना श्रेणियों वाला पेज, डेमो उत्पाद सूची के ब्रांडों पर।</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>उत्पाद जोड़ें</value>
+        <value>उत्पाद फ़ॉर्म</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>ऐप का अपना उत्पाद फ़ॉर्म, जैसा वह नए उत्पाद के लिए खुलता है।</value>
+        <value>ऐप का अपना उत्पाद फ़ॉर्म, ऐसे उत्पाद पर जिसकी समीक्षाएँ मंज़ूरी का इंतज़ार कर रही हैं, या नए उत्पाद के लिए खाली।</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>एक उत्पाद संपादित करें</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>एक उत्पाद जोड़ें</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>उत्पाद</value>

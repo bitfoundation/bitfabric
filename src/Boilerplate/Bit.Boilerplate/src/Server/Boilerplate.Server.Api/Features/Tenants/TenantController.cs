@@ -49,6 +49,9 @@ public partial class TenantController : AppControllerBase, ITenantController
             .FirstOrDefaultAsync(cancellationToken) ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
         profile.FeatureSwitches = AppSettings.FeatureSwitches;
+        //#if (signalR == true)
+        profile.AssistantName = AppSettings.AssistantName;
+        //#endif
 
         return profile;
     }

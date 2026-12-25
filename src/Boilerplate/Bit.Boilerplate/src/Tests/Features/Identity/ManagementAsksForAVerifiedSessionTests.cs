@@ -36,13 +36,16 @@ public class ManagementAsksForAVerifiedSessionTests
         string[] PoliciesOf(params MemberInfo[] members) => [.. members
             .SelectMany(member => member.GetCustomAttributes(inherit: true)).OfType<IAuthorizeData>().Select(data => data.Policy).OfType<string>()];
 
+        // The App settings page opens to whoever manages the settings or the tenant (See ISharedServiceCollectionExtensions).
+        string[] pagePolicies = [.. managementFeatures, AuthPolicies.APP_SETTINGS_PAGE];
+
         var managementPages = typeof(Client.Core.Components.Routes).Assembly.GetTypes()
             .Where(type => type.IsDefined(typeof(Microsoft.AspNetCore.Components.RouteAttribute), inherit: false) && type.IsAssignableTo(typeof(IComponent)))
             .Select(page => (Name: page.Name, Policies: PoliciesOf(page)))
-            .Where(page => page.Policies.Intersect(managementFeatures).Any()).ToArray();
+            .Where(page => page.Policies.Intersect(pagePolicies).Any()).ToArray();
 
         // What gives a management page its data asks for the page's own feature.
-        var pagesFeatures = managementPages.SelectMany(page => page.Policies).Intersect(managementFeatures).ToArray();
+        var pagesFeatures = managementPages.SelectMany(page => page.Policies).Append(AppFeatures.Management.AppSettings_Manage).Intersect(managementFeatures).ToArray();
 
         var managementEndpoints = typeof(UserManagementController).Assembly.GetTypes()
             .Where(type => type.IsAssignableTo(typeof(ControllerBase)) && type.IsAbstract is false)

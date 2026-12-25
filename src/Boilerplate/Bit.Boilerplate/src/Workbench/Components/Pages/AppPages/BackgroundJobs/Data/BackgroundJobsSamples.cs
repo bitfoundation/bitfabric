@@ -106,11 +106,14 @@ public sealed class BackgroundJobsSamples
         //#if (notification == true)
         ("PushSubscriptionsRetentionJobRunner", new("PushSubscriptionsRetentionJobRunner", "Features/PushNotification", "EnforceRetention", 90, (_, _, _) => RecurringArgs), "0 0 * * *"),
         //#endif
-        //#if (signalR == true)
-        ("AiChatImagesRetentionJobRunner", new("AiChatImagesRetentionJobRunner", "Features/Attachments", "EnforceRetention", 95, (_, _, _) => RecurringArgs), "0 * * * *"),
+        //#if (signalR == true || module == "Admin" || module == "Sales")
+        ("AttachmentsRetentionJobRunner", new("AttachmentsRetentionJobRunner", "Features/Attachments", "EnforceRetention", 95, (_, _, _) => RecurringArgs), "0 * * * *"),
         //#endif
         //#if (offlineDb == true)
         ("OfflineSyncRetentionJobRunner", new("OfflineSyncRetentionJobRunner", "Features/OfflineSync", "EnforceRetention", 240, (_, _, _) => RecurringArgs), "0 0 * * *"),
+        //#endif
+        //#if (module == "Sales" || module == "Admin")
+        ("CachePurgeJobRunner", new("CachePurgeJobRunner", "Features/Products", "PurgePending", 60, (_, _, _) => RecurringArgs), "*/5 * * * *"),
         //#endif
     ];
 

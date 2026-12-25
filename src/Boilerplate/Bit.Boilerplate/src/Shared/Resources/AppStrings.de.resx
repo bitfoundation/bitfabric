@@ -538,7 +538,7 @@
   <!--#if (module == "Admin") -->
   <value>Ich habe Feedback, das ich teilen möchte!</value>
   <!--#elif (module == "Sales") -->
-  <value>Ich habe Feedback, das ich teilen möchte!</value>
+  <value>Können Sie mir helfen, ein Geschenk auszusuchen?</value>
   <!--#else -->
   <value>Ich habe Feedback, das ich teilen möchte!</value>
   <!--#endif -->
@@ -1397,12 +1397,6 @@
   <data name="AuditFieldCurrency" xml:space="preserve">
     <value>Währung</value>
   </data>
-  <data name="AuditFieldPicture" xml:space="preserve">
-    <value>Bild</value>
-  </data>
-  <data name="AuditFieldPictureAltText" xml:space="preserve">
-    <value>Bildbeschreibung</value>
-  </data>
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domain bestätigt am</value>
   </data>
@@ -1588,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Wer mit der KI chatten kann. Der KI-Anbieter berechnet jede Antwort, daher senkt es diese Kosten sofort, den Chat auf angemeldete Benutzer zu beschränken oder ihn auszuschalten.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>Name des Assistenten</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>Der KI-Chat stellt sich damit vor, und die Schaltflächen, die den Chat öffnen, nennen ihn, zum Beispiel „Ava fragen“.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Sprachanrufe mit der KI</value>
   </data>
@@ -1690,10 +1690,10 @@
   </data>
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
-    <value>Finden Sie Ihr nächstes Auto</value>
+    <value>Gut gemachte Dinge, einzeln ausgesucht</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>Jedes Modell mit klarem Preis, bis vor die Haustür geliefert, und Hilfe, wann immer Sie sie brauchen.</value>
+    <value>Stöbern Sie nach Kategorie oder suchen Sie nach dem, was Ihnen vorschwebt.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Jetzt einkaufen</value>
@@ -1724,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>Unseren KI-Assistenten fragen</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

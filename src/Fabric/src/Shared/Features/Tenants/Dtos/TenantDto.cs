@@ -1,3 +1,5 @@
+using Bit.Fabric.Shared.Features.Attachments;
+
 namespace Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 [DtoResourceType(typeof(AppStrings))]
@@ -48,5 +50,17 @@ public partial class TenantDto
     /// </summary>
     public TenantMembershipStatus CurrentUserMembershipStatus { get; set; }
 
+    /// <summary>
+    /// Whether the current user may change this tenant once they are in it: its <see cref="AppFeatures.Management.Tenant_Manage"/>
+    /// or <see cref="AppFeatures.Management.AppSettings_Manage"/>. Only populated by <c>UserController.GetTenants</c>.
+    /// </summary>
+    public bool CanCurrentUserEdit { get; set; }
+
     public long Version { get; set; }
+
+    [JsonIgnore]
+    public string? DisplayName => string.IsNullOrWhiteSpace(Title) ? Name : Title;
+
+    public string? GetLogoUrl(Uri absoluteServerAddress)
+        => LogoId is { } id ? new Uri(absoluteServerAddress, $"api/v1/Attachment/GetAttachment/{id}/{AttachmentKind.TeamLogo}").ToString() : null;
 }

@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>Chiffre d'affaires</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>Voitures vendues</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>Essais routiers</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>De l'essai à la vente</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} pts</value>
   </data>
@@ -184,20 +175,38 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>Ajoutez une catégorie et ses produits pour les voir ici.</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Produits par catégorie provient de votre base de données.</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>Les produits par catégorie, les produits préférés et les avis proviennent de votre base de données.</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Le graphique se met à jour en direct quand vous ajoutez ou modifiez un produit ou une catégorie.</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>Ils se mettent à jour en direct quand vous modifiez un produit ou une catégorie, ou traitez un avis.</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>Produits préférés</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>Les mieux notés par les clients</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>Aucune note pour l'instant</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>Les produits notés par les clients apparaissent ici.</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>Ceux qui vous attendent en premier</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>Aucun avis pour l'instant</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>Ce que les clients pensent de vos produits apparaît ici.</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>Les autres chiffres sont des données d'exemple.</value>
-  </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>Meilleurs modèles</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>Selon les voitures vendues ces 30 derniers jours</value>
   </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} vendues</value>
@@ -219,5 +228,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>Annulée</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>Commandes</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>Visites</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>De la visite à la commande</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>Meilleures ventes</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>Selon les unités vendues ces 30 derniers jours</value>
   </data>
 </root>

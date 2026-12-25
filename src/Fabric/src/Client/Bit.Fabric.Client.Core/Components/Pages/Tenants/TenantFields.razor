@@ -1,0 +1,14 @@
+@inherits AppComponentBase
+
+@* A team's name and title, in the form of a new team and in that of the current one (See TenantNameSettings). *@
+<BitStack Gap="0.5rem">
+    <BitTextField @bind-Value="Tenant.Name" FullWidth
+                  AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
+                  Label="@Localizer[nameof(AppStrings.Name)]"
+                  Placeholder="@Localizer[nameof(AppStrings.EnterTenantName)]" />
+    <ValidationMessage For="() => Tenant.Name" />
+    <BitTextField @bind-Value="Tenant.Title" FullWidth
+                  Label="@Localizer[nameof(AppStrings.Title)]"
+                  Placeholder="@Localizer[nameof(AppStrings.EnterTenantTitle)]" />
+    <ValidationMessage For="() => Tenant.Title" />
+</BitStack>

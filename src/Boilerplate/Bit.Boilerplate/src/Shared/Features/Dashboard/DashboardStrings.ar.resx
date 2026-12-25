@@ -139,15 +139,6 @@
   <data name="DashboardRevenue" xml:space="preserve">
     <value>الإيرادات</value>
   </data>
-  <data name="DashboardCarsSold" xml:space="preserve">
-    <value>السيارات المباعة</value>
-  </data>
-  <data name="DashboardTestDrives" xml:space="preserve">
-    <value>تجارب القيادة</value>
-  </data>
-  <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>من تجربة القيادة إلى البيع</value>
-  </data>
   <data name="DashboardPoints" xml:space="preserve">
     <value>{0} نقطة</value>
   </data>
@@ -184,20 +175,38 @@
   <data name="DashboardNoProductsYetHint" xml:space="preserve">
     <value>أضف فئة ومنتجاتها لتظهر هنا.</value>
   </data>
-  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>بيانات المنتجات حسب الفئة تأتي من قاعدة بياناتك.</value>
+  <data name="DashboardFromDatabase" xml:space="preserve">
+    <value>تأتي المنتجات حسب الفئة والمنتجات الأعلى تقييمًا والآراء من قاعدة بياناتك.</value>
   </data>
-  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>وتتحدّث مباشرةً عند إضافة منتج أو فئة أو تعديلهما.</value>
+  <data name="DashboardUpdatesLive" xml:space="preserve">
+    <value>وتتحدّث مباشرةً عند تعديل منتج أو فئة أو الردّ على رأي.</value>
+  </data>
+  <data name="DashboardMostLovedProducts" xml:space="preserve">
+    <value>المنتجات الأعلى تقييمًا</value>
+  </data>
+  <data name="DashboardMostLovedProductsSubtitle" xml:space="preserve">
+    <value>ما نال أفضل تقييم من المتسوقين</value>
+  </data>
+  <data name="DashboardNoRatingsYet" xml:space="preserve">
+    <value>لا توجد تقييمات بعد</value>
+  </data>
+  <data name="DashboardNoRatingsYetHint" xml:space="preserve">
+    <value>تظهر هنا المنتجات التي يقيّمها المتسوقون.</value>
+  </data>
+  <data name="DashboardReviewsSubtitle" xml:space="preserve">
+    <value>تظهر أولًا الآراء التي تنتظرك</value>
+  </data>
+  <data name="DashboardRatings" xml:space="preserve">
+    <value>تقييمات بالنجوم</value>
+  </data>
+  <data name="DashboardNoReviewsYet" xml:space="preserve">
+    <value>لا توجد آراء بعد</value>
+  </data>
+  <data name="DashboardNoReviewsYetHint" xml:space="preserve">
+    <value>يظهر هنا رأي المتسوقين في منتجاتك.</value>
   </data>
   <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
     <value>الأرقام الأخرى بيانات نموذجية.</value>
-  </data>
-  <data name="DashboardTopModels" xml:space="preserve">
-    <value>الطرازات الأكثر مبيعًا</value>
-  </data>
-  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>حسب السيارات المباعة في آخر 30 يومًا</value>
   </data>
   <data name="DashboardSold" xml:space="preserve">
     <value>{0} مباعة</value>
@@ -219,5 +228,20 @@
   </data>
   <data name="DashboardOrderCancelled" xml:space="preserve">
     <value>ملغى</value>
+  </data>
+  <data name="DashboardOrders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="DashboardVisits" xml:space="preserve">
+    <value>الزيارات</value>
+  </data>
+  <data name="DashboardVisitToOrder" xml:space="preserve">
+    <value>من الزيارة إلى الطلب</value>
+  </data>
+  <data name="DashboardTopProducts" xml:space="preserve">
+    <value>المنتجات الأكثر مبيعًا</value>
+  </data>
+  <data name="DashboardTopProductsSubtitle" xml:space="preserve">
+    <value>حسب الوحدات المباعة في آخر 30 يومًا</value>
   </data>
 </root>

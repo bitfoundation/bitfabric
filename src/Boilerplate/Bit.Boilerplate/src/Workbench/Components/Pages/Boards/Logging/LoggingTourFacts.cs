@@ -85,14 +85,14 @@ public static class LoggingTourFacts
         ]));
 
     public static readonly GuideStop InApp = new("in-app", "Logs in the app", BitIconName.Bug, "The logs, inside the app",
-        "Any device, any environment: the Logs panel shows what the app logged.",
+        "Any device, any environment: BevTools shows what the app logged.",
         [
-            new GuideText("What the app logs can be read inside the app, on any device and in every environment, in the Logs panel of bit BevTools, the app's in-app dev tools (the In-app dev tools board, `/boards/in-app-dev-tools`). Tap the empty space of the app's top bar 7 times, or press `Ctrl+Shift+D`, then open Logs."),
+            new GuideText("What the app logs can be read inside the app, on any device and in every environment, in bit BevTools, the app's in-app dev tools (the In-app dev tools board, `/boards/in-app-dev-tools`). Tap the empty space of the app's top bar 7 times: Logs shows what is logged from then on, and Timeline what was logged before."),
             new GuideList(
-                "Entries filter by text, `/regex/`, `level:warning`, `category:` and `trace:`, and each one opens with its exception, scopes and trace id.",
+                "The Logs panel's entries filter by text, `/regex/`, `level:warning`, `category:` and `trace:`, and each one opens with its exception, scopes and trace id.",
                 "The `BevTools` section of `Logging` decides what the panel gets: Information and above."),
-            new GuideCode(LoggingFacts.BevTools),
-            new GuideText("In the browser outside Development, BevTools itself is downloaded the first time it's opened. `BevToolsAutoStart.Logs` keeps what was logged from the app's start all the same, so the panel shows what happened before the support session began."),
+            new GuideText("BevTools is loaded only when it's opened, usually after the problem. The `DiagnosticLogger` provider keeps the app's recent entries in memory from its start, and BevTools puts them on its Timeline panel as it opens, where `severity:error` finds the errors:"),
+            new GuideCode(LoggingFacts.EarlierLogs),
             //#if (signalR == true)
             new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows, Linux) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes. The chatbot's `CheckLastError` tool reads the device's last error from it, over SignalR (`SharedAppMessages.UPLOAD_LAST_ERROR`).")
             //#else
@@ -105,11 +105,11 @@ public static class LoggingTourFacts
             //#endif
             //#endif
         ],
-        new("in-app", "A tester hit an error on their phone, in Production, and only then opened BevTools. Does the Logs panel show it?",
+        new("in-app", "A tester hit an error on their phone, in Production, and only then opened BevTools. Where is it?",
         [
-            new("yes", "Yes: what was logged since the app started is kept for it", true, "BevToolsAutoStart.Logs keeps the entries before the panel opens."),
-            new("after", "No, it only records from the moment it opens", false, "That's what AutoStart.Logs prevents: a support session opens it after the problem."),
-            new("dev", "No, BevTools only works in Development", false, "It works in every environment; outside Development the browser downloads it when it's first opened.")
+            new("timeline", "On the Timeline panel, with what was logged since the app started", true, "DiagnosticLogger kept it, and BevTools shows it there."),
+            new("logs", "In the Logs panel", false, "Logs records from the moment BevTools opens."),
+            new("dev", "Nowhere: BevTools only works in Development", false, "It works in every environment, and is loaded when it's first opened.")
         ]));
 
     public static readonly GuideStop Exporters = new("exporters", "Exporters", BitIconName.Send, "Where the telemetry goes",
@@ -426,7 +426,7 @@ public static class LoggingTourFacts
         new(BitIconName.EditNote, "Log with ILogger<T> and message templates; BeginScope adds context to every entry inside it."),
         new(BitIconName.Stopwatch, "ActivitySource.Current times operations, Meter.Current counts them; both are exported already."),
         new(BitIconName.Filter, "Each provider's section in src/Shared/appsettings.json sets what it gets; Belemetry's sets what's exported."),
-        new(BitIconName.Bug, "BevTools' Logs panel shows the app's logs on any device, from the app's start."),
+        new(BitIconName.Bug, "BevTools shows the app's logs on any device: earlier ones on Timeline, new ones in Logs."),
         new(BitIconName.Send, "An exporter is a setting: OTLP, and the others your project has, through bit Belemetry."),
         new(BitIconName.CalculatorPercentage, "Outside Development, every unexpected error and slow span is kept, the rest at 5%."),
         new(BitIconName.ViewDashboard, "The Aspire dashboard shows it all, locally and next to a Docker Compose deployment."),

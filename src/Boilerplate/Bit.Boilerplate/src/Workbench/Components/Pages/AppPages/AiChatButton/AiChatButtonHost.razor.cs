@@ -3,6 +3,8 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.AiChatButton;
 /// <summary>The app's own AI chat button in each of its states.</summary>
 public partial class AiChatButtonHost
 {
+    [AutoInject] private Boilerplate.Client.Core.ClientCoreSettings settings = default!;
+
     private bool isInCall = true;
     private TimeSpan callTime = new(0, 2, 53);
 

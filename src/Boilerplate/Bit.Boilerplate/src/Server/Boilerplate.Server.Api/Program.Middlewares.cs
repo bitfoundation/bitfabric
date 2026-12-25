@@ -7,7 +7,7 @@ using Boilerplate.Server.Api.Features.Diagnostic;
 using Boilerplate.Server.Api.Features.Identity.OAuth;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 using Boilerplate.Server.Api.Features.Identity;
-//#if (signalR == true)
+//#if (signalR == true || module == "Sales" || module == "Admin")
 using Boilerplate.Server.Api.Features.Attachments;
 //#endif
 //#if (notification == true)
@@ -160,11 +160,11 @@ public static partial class Program
         scheduled.Add(PushSubscriptionsRetentionJobRunner.RecurringJobId);
         //#endif
 
-        //#if (signalR == true)
-        recurringJobManager.AddOrUpdate<AiChatImagesRetentionJobRunner>(AiChatImagesRetentionJobRunner.RecurringJobId,
-                                                                       runner => runner.EnforceRetention(CancellationToken.None),
-                                                                       Cron.Hourly);
-        scheduled.Add(AiChatImagesRetentionJobRunner.RecurringJobId);
+        //#if (signalR == true || module == "Sales" || module == "Admin")
+        recurringJobManager.AddOrUpdate<AttachmentsRetentionJobRunner>(AttachmentsRetentionJobRunner.RecurringJobId,
+                                                                      runner => runner.EnforceRetention(CancellationToken.None),
+                                                                      Cron.Hourly);
+        scheduled.Add(AttachmentsRetentionJobRunner.RecurringJobId);
         //#endif
 
         //#if (offlineDb == true)
@@ -172,6 +172,13 @@ public static partial class Program
                                                                       runner => runner.EnforceRetention(CancellationToken.None),
                                                                       Cron.Daily);
         scheduled.Add(OfflineSyncRetentionJobRunner.RecurringJobId);
+        //#endif
+
+        //#if (module == "Sales" || module == "Admin")
+        recurringJobManager.AddOrUpdate<Features.Products.CachePurgeJobRunner>(Features.Products.CachePurgeJobRunner.RecurringJobId,
+                                                                              runner => runner.PurgePending(CancellationToken.None),
+                                                                              Features.Products.CachePurgeJobRunner.Every5Minutes);
+        scheduled.Add(Features.Products.CachePurgeJobRunner.RecurringJobId);
         //#endif
 
         app.RemoveUnscheduledRecurringJobs(scheduled);

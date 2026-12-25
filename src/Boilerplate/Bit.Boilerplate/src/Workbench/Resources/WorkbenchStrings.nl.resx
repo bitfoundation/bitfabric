@@ -129,11 +129,11 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
-    <data name="DemoTenantStore" xml:space="preserve">
-        <value>Winkel Amsterdam</value>
+    <data name="DemoTenantWillow" xml:space="preserve">
+        <value>Willow Home</value>
     </data>
-    <data name="DemoTenantHeadOffice" xml:space="preserve">
-        <value>Hoofdkantoor</value>
+    <data name="DemoTenantSummit" xml:space="preserve">
+        <value>Summit Outdoor</value>
     </data>
     <data name="Rotate" xml:space="preserve">
         <value>Draaien</value>
@@ -5681,7 +5681,7 @@
         <value>Alle items</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>Eén product (Model 3)</value>
+        <value>Eén product (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>Rijdetails</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>De startpagina van de app zelf.</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>Startpagina van de winkel</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>De startpagina van de Sales-module: uitgelichte producten, categorieën en alle producten.</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>Categorieën</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>De categoriepagina van de app zelf, met de merken uit de demoproductcatalogus.</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>Product toevoegen</value>
+        <value>Productformulier</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>Het productformulier van de app zelf, zoals het opent voor een nieuw product.</value>
+        <value>Het productformulier van de app zelf, op een product met beoordelingen die wachten, of leeg voor een nieuw product.</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>Een product bewerken</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>Een product toevoegen</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>Product</value>

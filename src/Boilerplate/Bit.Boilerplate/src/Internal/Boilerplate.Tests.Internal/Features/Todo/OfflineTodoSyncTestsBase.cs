@@ -54,7 +54,7 @@ public abstract class OfflineTodoSyncTestsBase : AppTestBase
     }
 
     /// <summary>
-    /// A confirmed user in the store's members user-group, which carries Todo_Manage_Self. A user of the test's own: store-user
+    /// A confirmed user in the store's members user-group, which carries Todo_Manage_Self. A user of the test's own: willow-user
     /// is signed in by other tests too, and the todo page needs a privileged session, which a user holding three already
     /// cannot get.
     /// </summary>

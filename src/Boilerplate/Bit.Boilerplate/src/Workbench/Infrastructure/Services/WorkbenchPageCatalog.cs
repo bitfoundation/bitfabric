@@ -414,6 +414,16 @@ public static class WorkbenchPageCatalog
             typeof(HomePage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitCard", "BitButton", "BitIcon"]),
+        //#if (IsInsideProjectTemplate == true)
+        // The Sales module's home page on its own: a project has one module, while the template's own home page shows them all.
+        new("store-home",
+            nameof(WorkbenchStrings.AppStoreHomeTitle),
+            nameof(WorkbenchStrings.AppStoreHomeDescription),
+            BitIconName.Shop,
+            typeof(StoreHome),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitCard", "BitSearchBox", "BitRating", "BitInfiniteScrolling"]),
+        //#endif
         //#if (module == "Admin")
         new("categories",
             nameof(WorkbenchStrings.AppCategoriesTitle),
@@ -426,9 +436,20 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.AppAddProductTitle),
             nameof(WorkbenchStrings.AppAddProductDescription),
             BitIconName.Add,
-            typeof(AddOrEditProductPage),
+            typeof(Components.Pages.AppPages.Products.ProductFormHost),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitTextField", "BitRichTextEditor", "BitShimmer", "BitButton"]),
+            ["BitTextField", "BitRichTextEditor", "BitFileUpload", "BitSortable"])
+        {
+            AppPageType = typeof(AddOrEditProductPage),
+            Switches =
+            [
+                new(Components.Pages.AppPages.Products.ProductFormHost.ProductSwitch, nameof(WorkbenchStrings.AppProductTitle),
+                [
+                    new("edit", nameof(WorkbenchStrings.AppAddProductEdit)),
+                    new(Components.Pages.AppPages.Products.ProductFormHost.NewProduct, nameof(WorkbenchStrings.AppAddProductNew))
+                ])
+            ]
+        },
         //#endif
         //#if (module == "Sales")
         new("product",

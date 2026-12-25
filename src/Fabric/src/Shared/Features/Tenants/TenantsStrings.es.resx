@@ -160,9 +160,6 @@
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Introduce el título del equipo</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>El resto de la configuración está en esta página:</value>
-  </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Tus páginas de estado muestran el logotipo, el color y el sitio web de tu equipo. En tu propio dominio no muestran nada de bit Fabric.</value>
   </data>
@@ -216,5 +213,47 @@
   </data>
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>Tu acceso a {0} está deshabilitado. Pide a uno de sus administradores que lo vuelva a habilitar.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 grupo de usuarios en {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} grupos de usuarios en {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 usuario en {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} usuarios en {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 usuario en todos los equipos</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} usuarios en todos los equipos</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>En {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>Quién hizo qué en {0} y cuándo.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>Quién hizo qué en {0} y en la configuración de toda la app, y cuándo.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>Cómo trabaja la IA en {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>Cambia cómo funciona {0}, sin un nuevo despliegue</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>Se aplican solo a {0}, en lugar de los valores de toda la app.</value>
+  </data>
+  <data name="TenantNameAndTitle" xml:space="preserve">
+    <value>Nombre y título</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>Guardado.</value>
   </data>
 </root>

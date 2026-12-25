@@ -4,6 +4,9 @@ using Boilerplate.Shared.Features.Identity;
 using Boilerplate.Shared.Features.Identity.Dtos;
 using Boilerplate.Shared.Infrastructure.Exceptions;
 using Boilerplate.Workbench.Components.Pages.AppPages;
+//#if (multitenant == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
+//#endif
 using Microsoft.Extensions.Localization;
 
 namespace Boilerplate.Workbench.Infrastructure.Services.StandIns;
@@ -20,6 +23,9 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
                                                 WorkbenchElevation elevation,
                                                 WorkbenchAccess access,
                                                 IAuthTokenProvider tokenProvider,
+                                                //#if (multitenant == true)
+                                                WorkbenchTenants tenants,
+                                                //#endif
                                                 IStringLocalizer<AppStrings> localizer,
                                                 IStringLocalizer<WorkbenchStrings> workbenchLocalizer)
     : WorkbenchStandIn(scenarioState, "identity"), IIdentityController
@@ -42,7 +48,14 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
         //#if (multitenant == true)
         else if (request.RequestedTenantId is { } tenantId)
         {
-            access.EnterTenant(tenantId);
+            if (access.Case is not null)
+            {
+                access.EnterTenant(tenantId);
+            }
+            else
+            {
+                tenants.Enter(tenantId);
+            }
         }
         //#endif
         else

@@ -3,7 +3,7 @@ namespace Boilerplate.Tests.Internal.Features.Categories;
 /// <summary>
 /// An edited but unsaved category holds the user on the categories page: AddOrEditCategoryModal's NavigationLock
 /// refuses every navigation while its form is modified, and its BitModal blocks the page around it. Only the admin
-/// panel has categories, and <see cref="StoreAdmin"/>'s tenant owns its catalogue. The classes deriving from this
+/// panel has categories, and <see cref="WillowAdmin"/>'s tenant owns its catalogue. The classes deriving from this
 /// decide what "leaving" is: in a browser it is src/Tests' CategoryEditing.
 /// </summary>
 public abstract class UnsavedCategoryTestsBase : AppTestBase
@@ -24,7 +24,7 @@ public abstract class UnsavedCategoryTestsBase : AppTestBase
 
         var page = await OpenApp(app);
         await WaitUntilInteractive(page);
-        await SignInStoreAdminInOpenApp(page);
+        await SignInWillowAdminInOpenApp(page);
 
         await GoToWhenInteractive(page, PageUrls.Categories);
 

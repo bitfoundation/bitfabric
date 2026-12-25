@@ -17,17 +17,21 @@ public partial class UserRoleConfiguration : IEntityTypeConfiguration<UserRole>
         builder.HasData(new UserRole { RoleId = globalAdminRoleId, UserId = defaultTestUserId });
 
         //#if (multitenant == true)
-        var tenantAdminRoleId = Guid.Parse("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9");
-        var storeAdminUserId = Guid.Parse("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5");
+        var willowAdminRoleId = Guid.Parse("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9");
+        var willowAdminUserId = Guid.Parse("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5");
+        builder.HasData(new UserRole { RoleId = willowAdminRoleId, UserId = willowAdminUserId, TenantId = TenantConfiguration.FallbackTenantId });
 
-        // store-admin@bitfabric.co is the default store tenant's admin.
-        builder.HasData(new UserRole { RoleId = tenantAdminRoleId, UserId = storeAdminUserId, TenantId = TenantConfiguration.FallbackTenantId });
+        var willowMembersRoleId = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8");
+        var willowUserId = Guid.Parse("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4");
+        builder.HasData(new UserRole { RoleId = willowMembersRoleId, UserId = willowUserId, TenantId = TenantConfiguration.FallbackTenantId });
 
-        var membersRoleId = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8");
-        var storeUserUserId = Guid.Parse("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4");
+        var summitAdminRoleId = Guid.Parse("7ff71671-a1d6-5f97-abb9-d87d7b47d6ea");
+        var summitAdminUserId = Guid.Parse("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6");
+        builder.HasData(new UserRole { RoleId = summitAdminRoleId, UserId = summitAdminUserId, TenantId = TenantConfiguration.SummitTenantId });
 
-        // store-user@bitfabric.co is a regular member of the default store tenant's members user-group.
-        builder.HasData(new UserRole { RoleId = membersRoleId, UserId = storeUserUserId, TenantId = TenantConfiguration.FallbackTenantId });
+        var summitMembersRoleId = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9");
+        var summitUserId = Guid.Parse("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8");
+        builder.HasData(new UserRole { RoleId = summitMembersRoleId, UserId = summitUserId, TenantId = TenantConfiguration.SummitTenantId });
         //#endif
     }
 }

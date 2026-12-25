@@ -49,8 +49,10 @@
     <ItemGroup Condition=" '$(RunAOTCompilation)' != 'true' AND '$(PublishAot)' != 'true' ">
         <BlazorWebAssemblyLazyLoad Include="Bit.Bmage.wasm" />
         <BlazorWebAssemblyLazyLoad Include="Bit.Bmage.Blazor.wasm" />
-        <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.wasm" />
-        <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.Belemetry.wasm" />
+        <!-- The in-app dev tools, downloaded the first time someone opens them (See AppDevTools). -->
+        <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.Loader.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.Belemetry.wasm" />
         <!--#if (offlineDb == true)-->
         <!-- What keeps the data on the device, downloaded the first time a page needs it (See OfflineDb.assemblies). -->
         <BlazorWebAssemblyLazyLoad Include="Bit.Bsync.wasm" />

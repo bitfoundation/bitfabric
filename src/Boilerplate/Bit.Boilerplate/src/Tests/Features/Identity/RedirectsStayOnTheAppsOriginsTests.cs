@@ -67,7 +67,9 @@ public class RedirectsStayOnTheAppsOriginsTests
         // development domain or carries one in its path least of all.
         Assert.IsTrue(IsTrusted("http://localhost"));
         Assert.IsTrue(IsTrusted("http://127.0.0.1:8080"));
-        string[] originsTrustedByNoOne = ["https://evil.com", "https://evildevtunnels.ms", "https://attacker-github.dev", "https://evil.com/.devtunnels.ms", "https://localhost.evil.com", "http://127.0.0.1.evil.com"];
+        Assert.IsTrue(IsTrusted("http://tenant1.dev.localhost:5030"), "A tenant's own address on this computer.");
+        Assert.IsTrue(IsTrusted("http://10.0.2.2:5030"), "How the Android emulator reaches this computer.");
+        string[] originsTrustedByNoOne = ["https://evil.com", "https://evildevtunnels.ms", "https://attacker-github.dev", "https://evil.com/.devtunnels.ms", "https://localhost.evil.com", "http://127.0.0.1.evil.com", "http://tenant1.dev.localhost.evil.com"];
 
         foreach (var origin in originsTrustedByNoOne)
         {

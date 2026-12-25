@@ -18,7 +18,7 @@ public static class WorkbenchClaims
     public static readonly Guid CurrentSessionId = new(1, 0, 0, new byte[8]);
 
     //#if (multitenant == true)
-    /// <summary>The tenant every demo user is signed into.</summary>
+    /// <summary>The tenant every demo user is signed into at first.</summary>
     public static readonly Guid TenantId = new(1, 0, 0, new byte[8]);
     //#endif
 
@@ -29,7 +29,11 @@ public static class WorkbenchClaims
     public static WorkbenchDemoUser? UserOf(Guid id) => Enumerable.Range(0, WorkbenchDemoUsers.All.Count).Where(index => UserIdOf(index) == id).Select(WorkbenchDemoUsers.Find).FirstOrDefault();
 
     /// <summary>The scenario's user's claims; none when the view is signed out.</summary>
-    public static IReadOnlyList<Claim> Of(WorkbenchScenario scenario)
+    public static IReadOnlyList<Claim> Of(WorkbenchScenario scenario
+        //#if (multitenant == true)
+        , Guid? tenantId = null
+        //#endif
+        )
     {
         if (scenario.Auth is WorkbenchAuthState.SignedOut)
             return [];
@@ -61,7 +65,7 @@ public static class WorkbenchClaims
             new(AppClaimTypes.PRIVILEGED_SESSION, "true"),
             new(AppClaimTypes.MAX_PRIVILEGED_SESSIONS, maxPrivilegedSessions.ToString(CultureInfo.InvariantCulture)),
             //#if (multitenant == true)
-            new(AppClaimTypes.TENANT_ID, TenantId.ToString()),
+            .. tenantId is null ? Array.Empty<Claim>() : [new(AppClaimTypes.TENANT_ID, tenantId.Value.ToString())],
             //#endif
             .. features.Select(feature => new Claim(AppClaimTypes.FEATURES, feature.Value))
         ];
@@ -107,18 +111,28 @@ public static class WorkbenchClaims
     /// </summary>
     public static Guid? UserOf(string? authorization, bool elevated)
     {
-        if (authorization?.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) is not true)
-            return null;
-
-        var user = IAuthTokenProvider.ParseAccessToken(authorization["Bearer ".Length..], validateExpiry: true);
-
-        if (user.IsAuthenticated() is false)
+        if (Read(authorization) is not { } user)
             return null;
 
         if (elevated && (user.GetElevatedSessionExpiresOn() is not { } until || until <= DateTimeOffset.UtcNow))
             return null;
 
         return user.GetUserId();
+    }
+    //#if (multitenant == true)
+
+    /// <summary>The tenant such a request comes from, or null.</summary>
+    public static Guid? TenantOf(string? authorization) => Read(authorization)?.GetTenantId();
+    //#endif
+
+    private static ClaimsPrincipal? Read(string? authorization)
+    {
+        if (authorization?.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) is not true)
+            return null;
+
+        var user = IAuthTokenProvider.ParseAccessToken(authorization["Bearer ".Length..], validateExpiry: true);
+
+        return user.IsAuthenticated() ? user : null;
     }
 
     private static string Base64Url(string json) => Convert.ToBase64String(Encoding.UTF8.GetBytes(json)).TrimEnd('=').Replace('+', '-').Replace('/', '_');

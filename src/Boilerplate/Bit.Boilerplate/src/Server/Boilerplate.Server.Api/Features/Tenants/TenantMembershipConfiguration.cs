@@ -17,16 +17,18 @@ public partial class TenantMembershipConfiguration : IEntityTypeConfiguration<Te
             ;
         //#endif
 
-        var storeAdminUserId = Guid.Parse("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5");
+        var willowAdminUserId = Guid.Parse("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5");
         var defaultTestUserId = Guid.Parse("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7");
-        var storeUserUserId = Guid.Parse("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4");
+        var willowUserId = Guid.Parse("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4");
+        var summitAdminUserId = Guid.Parse("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6");
+        var summitUserId = Guid.Parse("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8");
 
         // The value of AcceptedOn is set upfront for the users that have created the tenant (data seed in this case).
         builder.HasData(new TenantMembership
         {
             Id = Guid.Parse("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"),
             TenantId = TenantConfiguration.FallbackTenantId,
-            UserId = storeAdminUserId,
+            UserId = willowAdminUserId,
             AcceptedOn = new DateTimeOffset(new DateOnly(2023, 1, 1), default, default)
         });
 
@@ -38,13 +40,29 @@ public partial class TenantMembershipConfiguration : IEntityTypeConfiguration<Te
             AcceptedOn = new DateTimeOffset(new DateOnly(2023, 1, 1), default, default)
         });
 
-        // store-user@bitfabric.co is an accepted member of the default store tenant, so a tenant gets selected for her
-        // at sign-in and her members user-group's (tenant-scoped) feature claims flow into her token (See IdentityController.GetTenantId).
+        // An accepted member, so a tenant gets selected for them at sign-in and the features of the tenant's members group
+        // reach their token (See IdentityController.GetTenantId).
         builder.HasData(new TenantMembership
         {
             Id = Guid.Parse("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"),
             TenantId = TenantConfiguration.FallbackTenantId,
-            UserId = storeUserUserId,
+            UserId = willowUserId,
+            AcceptedOn = new DateTimeOffset(new DateOnly(2023, 1, 1), default, default)
+        });
+
+        builder.HasData(new TenantMembership
+        {
+            Id = Guid.Parse("5ff71671-a1d6-4f97-abb9-d87d7b47d6e4"),
+            TenantId = TenantConfiguration.SummitTenantId,
+            UserId = summitAdminUserId,
+            AcceptedOn = new DateTimeOffset(new DateOnly(2023, 1, 1), default, default)
+        });
+
+        builder.HasData(new TenantMembership
+        {
+            Id = Guid.Parse("5ff71671-a1d6-4f97-abb9-d87d7b47d6e5"),
+            TenantId = TenantConfiguration.SummitTenantId,
+            UserId = summitUserId,
             AcceptedOn = new DateTimeOffset(new DateOnly(2023, 1, 1), default, default)
         });
     }

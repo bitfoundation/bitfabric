@@ -1,5 +1,4 @@
 @*+:cnd:noEmit*@
-@using Boilerplate.Shared.Features.Attachments
 @attribute [Route(PageUrls.AddOrEditProduct + "/{Id:guid?}")]
 @attribute [Route("{culture?}" + PageUrls.AddOrEditProduct + "/{Id:guid?}")]
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
@@ -35,108 +34,186 @@
     }
     else
     {
-        <BitStack FillContent>
-            <EditForm Model="product" OnValidSubmit="WrapHandled(Save)" novalidate>
-                <AppDataAnnotationsValidator @ref="validatorRef" />
+        @if (product.PendingReviewsCount > 0)
+        {
+            <BitMessage Color="BitColor.Info">
+                <Content>
+                    @(product.PendingReviewsCount is 1 ? Localizer[nameof(AppStrings.ProductOneReviewWaits)] : Localizer[nameof(AppStrings.ProductReviewsWait), product.PendingReviewsCount])
+                    <BitLink Href="@($"#{ProductReviewsCard.ElementId}")">@Localizer[nameof(AppStrings.ProductSeeWaitingReviews)]</BitLink>
+                </Content>
+            </BitMessage>
+        }
 
-                <BitStack FillContent Class="app-fields">
-                    <BitTextField @bind-Value="product.Name"
-                                  Class="app-latin-digits"
-                                  AutoComplete="@BitAutoCompleteValue.Off"
-                                  Label="@Localizer[(nameof(AppStrings.Name))]"
-                                  Placeholder="@Localizer[nameof(AppStrings.EnterProductName)]" />
-                    <ValidationMessage For="() => product.Name" />
+        <EditForm Model="product" OnValidSubmit="WrapHandled(Save)" novalidate>
+            <AppDataAnnotationsValidator @ref="validatorRef" />
 
-                    <BitDropdown @bind-Value="selectedCategoryId"
-                                 Responsive
-                                 Items="allCategoryList"
-                                 Invalid="context.GetValidationMessages(() => product.CategoryId).Any()"
-                                 Classes="@(new() { TextContainer = "app-latin-digits", ItemText = "app-latin-digits" })"
-                                 Label="@Localizer[(nameof(AppStrings.Category))]"
-                                 Placeholder="@Localizer[(nameof(AppStrings.SelectCategory))]"
-                                 OnSelectItem="((BitDropdownItem<string> item) => { product.CategoryId = Guid.Parse(item.Value!); product.CategoryName = item.Text; context.NotifyFieldChanged(context.Field(nameof(product.CategoryId))); })" />
-                    <ValidationMessage For="@(() => product.CategoryId)" />
+            @* A column on a phone, two on a tablet and three on a desktop. *@
+            <div class="columns">
+                <ProductPicturesCard Images="product.Images"
+                                     IsUploadingChanged="WrapHandled((bool uploading) => { isUploading = uploading; })" />
 
-                    <BitNumberField @bind-Value="product.Price"
-                                    Suffix="@(product.CurrencySymbol ?? product.CurrencyIso ?? "$")"
-                                    NumberFormat="N2"
-                                    Label="@Localizer[(nameof(AppStrings.Price))]" />
-                    <ValidationMessage For="() => product.Price" />
+                <div class="column">
+                    <BitCard FullWidth HeadingLevel="2" Title="@Localizer[nameof(AppStrings.ProductBasics)]">
+                        <BitStack FillContent Class="app-fields">
+                            <BitTextField @bind-Value="product.Name"
+                                          Class="app-latin-digits"
+                                          AutoComplete="@BitAutoCompleteValue.Off"
+                                          Label="@Localizer[(nameof(AppStrings.Name))]"
+                                          Placeholder="@Localizer[nameof(AppStrings.EnterProductName)]" />
+                            <ValidationMessage For="() => product.Name" />
 
-                    <BitRichTextEditor Toolbar="BitRichTextEditorToolbar.AllExtended"
-                                       Styles="@(new() { Group = "border:none" })"
-                                       Classes="@(new() { Toolbar = "description-toolbar" })"
-                                       Class="app-latin-digits"
-                                       @bind-Value="product.DescriptionHTML"
-                                       @ref="bitRichTextEditor"
-                                       MaxLength="4096"
-                                       Label="@Localizer[nameof(AppStrings.Description)]" />
-                    <ValidationMessage For="() => product.DescriptionHTML" />
-                    <ValidationMessage For="() => product.DescriptionText" />
+                            <BitTextField @bind-Value="product.Summary"
+                                          Multiline AutoHeight ShowCount
+                                          MaxLength="160"
+                                          Class="app-latin-digits"
+                                          AutoComplete="@BitAutoCompleteValue.Off"
+                                          Label="@Localizer[nameof(AppStrings.ProductSummary)]"
+                                          Placeholder="@Localizer[nameof(AppStrings.ProductSummaryHint)]" />
+                            <ValidationMessage For="() => product.Summary" />
 
-                    <BitFileUpload @ref="fileUploadRef"
-                                   AutoReset
-                                   ShowPreview
-                                   HideFileView
-                                   Accept="@ImageUploadContentTypes.Accept"
-                                   Style="max-width:unset;"
-                                   MaxSize="1024 * 1024 * 10"
-                                   AllowedExtensions="ImageUploadContentTypes.All"
-                                   UploadUrlProvider="GetUploadUrl"
-                                   OnFilesChange="WrapHandled((BitFileInfo[] files) => HandleOnFilesChange(files))"
-                                   OnUploading="() => isManagingFile = true"
-                                   OnInvalid="HandleOnInvalid"
-                                   OnUploadFailed="HandleOnUploadFailed"
-                                   MaxSizeErrorMessage="@Localizer[nameof(AppStrings.ImageMaxSizeErrorMessage),"10 MB"]"
-                                   NotAllowedExtensionErrorMessage="@Localizer[nameof(AppStrings.OnlyImageFilesAllowedErrorMessage)]"
-                                   OnUploadComplete="HandleOnUploadComplete"
-                                   UploadRequestHttpHeadersProvider="WrapHandled(GetUploadRequestHeaders)">
-                        <LabelTemplate>
-                            <BitCard FullSize>
-                                <BitStack HorizontalAlign="BitAlignment.Center">
-                                    @if (isManagingFile is false)
-                                    {
-                                        <ProductImage Src="@product.GetPrimaryMediumImageUrl(AbsoluteServerAddress)" Alt="@product.PrimaryImageAltText" Width="50%" />
+                            <BitDropdown @bind-Value="selectedCategoryId"
+                                         Responsive
+                                         Items="allCategoryList"
+                                         Invalid="context.GetValidationMessages(() => product.CategoryId).Any()"
+                                         Classes="@(new() { TextContainer = "app-latin-digits", ItemText = "app-latin-digits" })"
+                                         Label="@Localizer[(nameof(AppStrings.Category))]"
+                                         Placeholder="@Localizer[(nameof(AppStrings.SelectCategory))]"
+                                         OnSelectItem="((BitDropdownItem<string> item) => { product.CategoryId = Guid.Parse(item.Value!); product.CategoryName = item.Text; context.NotifyFieldChanged(context.Field(nameof(product.CategoryId))); })" />
+                            <ValidationMessage For="@(() => product.CategoryId)" />
+                        </BitStack>
+                    </BitCard>
 
-                                        @if (product.HasPrimaryImage)
-                                        {
-                                            <BitButton AutoLoading
-                                                       Color="BitColor.Error"
-                                                       ButtonType="BitButtonType.Button"
-                                                       OnClick="WrapHandled(RemoveProductImage)">
-                                                @Localizer[nameof(AppStrings.Remove)]
-                                            </BitButton>
+                    <BitCard FullWidth HeadingLevel="2" Title="@Localizer[nameof(AppStrings.ProductPriceAndStock)]">
+                        <div class="fields">
+                            <div class="field">
+                                <BitNumberField @bind-Value="product.Price"
+                                                FullWidth
+                                                Suffix="@CurrencySuffix"
+                                                NumberFormat="N2"
+                                                Label="@Localizer[(nameof(AppStrings.Price))]" />
+                                <ValidationMessage For="() => product.Price" />
+                            </div>
+                            <div class="field">
+                                <BitNumberField @bind-Value="product.PreviousPrice"
+                                                FullWidth
+                                                Suffix="@CurrencySuffix"
+                                                NumberFormat="N2"
+                                                Label="@Localizer[nameof(AppStrings.ProductPreviousPrice)]"
+                                                Description="@PreviousPriceNote" />
+                                <ValidationMessage For="() => product.PreviousPrice" />
+                            </div>
+                            <div class="field">
+                                <BitNumberField @bind-Value="product.StockQuantity"
+                                                FullWidth
+                                                Min="0"
+                                                InputMode="BitInputMode.Numeric"
+                                                Label="@Localizer[nameof(AppStrings.ProductStockQuantity)]"
+                                                Description="@(product.StockQuantity is 0 ? Localizer[nameof(AppStrings.ProductOutOfStockHint)] : null)" />
+                                <ValidationMessage For="() => product.StockQuantity" />
+                            </div>
+                        </div>
+                    </BitCard>
 
-                                            <BitTextField @bind-Value="product.PrimaryImageAltText"
-                                                          Multiline FullWidth AutoHeight
-                                                          Label="@Localizer[nameof(AppStrings.AltText)]" />
-                                            <ValidationMessage For="() => product.PrimaryImageAltText" />
-                                        }
+                    <BitCard FullWidth
+                             HeadingLevel="2"
+                             Title="@Localizer[nameof(AppStrings.ProductDeliveryAndReturns)]"
+                             Subtitle="@Localizer[nameof(AppStrings.ProductDeliveryHint)]">
+                        <div class="fields">
+                            <div class="field">
+                                <BitNumberField @bind-Value="product.DeliveryDays"
+                                                FullWidth Min="0"
+                                                InputMode="BitInputMode.Numeric"
+                                                Suffix="@Localizer[nameof(AppStrings.ProductDaysUnit)]"
+                                                Label="@Localizer[nameof(AppStrings.ProductDeliveryDays)]" />
+                                <ValidationMessage For="() => product.DeliveryDays" />
+                            </div>
+                            <div class="field">
+                                <BitNumberField @bind-Value="product.ReturnDays"
+                                                FullWidth Min="0"
+                                                InputMode="BitInputMode.Numeric"
+                                                Suffix="@Localizer[nameof(AppStrings.ProductDaysUnit)]"
+                                                Label="@Localizer[nameof(AppStrings.ProductReturnDays)]" />
+                                <ValidationMessage For="() => product.ReturnDays" />
+                            </div>
+                            <div class="field">
+                                <BitNumberField @bind-Value="product.WarrantyMonths"
+                                                FullWidth Min="0"
+                                                InputMode="BitInputMode.Numeric"
+                                                Suffix="@Localizer[nameof(AppStrings.ProductMonthsUnit)]"
+                                                Label="@Localizer[nameof(AppStrings.ProductWarranty)]" />
+                                <ValidationMessage For="() => product.WarrantyMonths" />
+                            </div>
+                        </div>
+                    </BitCard>
+                </div>
 
-                                        <BitLink OnClick="() => fileUploadRef.Browse()" NoUnderline>
-                                            <BitText>@Localizer[nameof(AppStrings.UploadNewImage)]</BitText>
-                                        </BitLink>
-                                    }
-                                    else
-                                    {
-                                        <BitShimmer Height="4.5rem" Circle Background="BitColor.PrimaryBackground" />
-                                        <BitShimmer Height="1.5rem" Width="12.5rem" Background="BitColor.PrimaryBackground" />
-                                    }
-                                </BitStack>
-                            </BitCard>
-                        </LabelTemplate>
-                    </BitFileUpload>
+                <div class="column facts">
+                    <ProductHighlightsCard Highlights="product.Highlights" />
 
-                    <BitStack Horizontal HorizontalAlign="BitAlignment.End">
-                        <BitButton ButtonType="BitButtonType.Button" OnClick="GoBack" Variant="BitVariant.Outline">
-                            @Localizer[nameof(AppStrings.Cancel)]
-                        </BitButton>
-                        <BitButton Loading=isSaving ButtonType="BitButtonType.Submit">
-                            @Localizer[nameof(AppStrings.Save)]
-                        </BitButton>
-                    </BitStack>
-                </BitStack>
-            </EditForm>
-        </BitStack>
+                    <ProductSpecificationsCard Specifications="product.Specifications" />
+
+                    <div class="in-store">
+                        <BitCard FullWidth HeadingLevel="2" Title="@Localizer[nameof(AppStrings.ProductInTheStore)]">
+                            <BitStack FillContent Gap="1rem">
+                                <BitToggle @bind-Value="product.IsPublished" Inline FullWidth
+                                           Label="@Localizer[nameof(AppStrings.ProductPublished)]"
+                                           Description="@Localizer[nameof(AppStrings.ProductPublishedHint)]" />
+                                <BitToggle @bind-Value="product.IsFeatured" Inline FullWidth
+                                           Disabled="product.IsPublished is false"
+                                           Label="@Localizer[nameof(AppStrings.ProductFeatured)]"
+                                           Description="@Localizer[nameof(AppStrings.ProductFeaturedHint)]" />
+                                @if (Id is not null)
+                                {
+                                    <BitStack HorizontalAlign="BitAlignment.Start" Gap="0.5rem">
+                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                                            @Localizer[nameof(AppStrings.ProductInvalidateCacheHint)]
+                                        </BitText>
+                                        <BitButton AutoLoading
+                                                   ButtonType="BitButtonType.Button"
+                                                   Variant="BitVariant.Outline"
+                                                   IconName="@BitIconName.Refresh"
+                                                   OnClick="WrapHandled(InvalidateCache)">
+                                            @Localizer[nameof(AppStrings.InvalidateCache)]
+                                        </BitButton>
+                                    </BitStack>
+                                }
+                            </BitStack>
+                        </BitCard>
+                    </div>
+                </div>
+
+                <div class="description">
+                    <BitCard FullWidth HeadingLevel="2" Title="@Localizer[nameof(AppStrings.Description)]">
+                        <BitStack FillContent Class="app-fields">
+                            <BitRichTextEditor Toolbar="BitRichTextEditorToolbar.AllExtended"
+                                               Styles="@(new() { Group = "border:none" })"
+                                               Classes="@(new() { Toolbar = "description-toolbar" })"
+                                               Class="app-latin-digits"
+                                               @bind-Value="product.DescriptionHTML"
+                                               @ref="bitRichTextEditor"
+                                               MaxLength="4096"
+                                               AriaLabel="@Localizer[nameof(AppStrings.Description)]" />
+                            <ValidationMessage For="() => product.DescriptionHTML" />
+                            <ValidationMessage For="() => product.DescriptionText" />
+                        </BitStack>
+                    </BitCard>
+                </div>
+            </div>
+
+            @* In reach wherever the form is scrolled to. *@
+            <div class="actions app-bottom-dock">
+                <BitButton ButtonType="BitButtonType.Button" OnClick="GoBack" Variant="BitVariant.Outline">
+                    @Localizer[nameof(AppStrings.Cancel)]
+                </BitButton>
+                <BitButton Loading="isSaving" Disabled="isUploading" ButtonType="BitButtonType.Submit">
+                    @Localizer[nameof(AppStrings.Save)]
+                </BitButton>
+            </div>
+        </EditForm>
+
+        @if (Id is not null)
+        {
+            <ProductReviewsCard Product="product" OnAnswered="StateHasChanged" />
+        }
     }
 </section>

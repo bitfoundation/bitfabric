@@ -139,7 +139,7 @@ public partial class AppBitParams
                 MinSizeErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.FileUploadMinSizeErrorMessage)],
                 NotAllowedExtensionErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.FileUploadNotAllowedExtensionErrorMessage)]
             }),
-            //#if (offlineDb == true)
+            //#if (offlineDb == true || module == "Sales")
             new BitDeferredParams(BitImageViewerParams.ParamName, () => new BitImageViewerParams
             {
                 Strings = new()

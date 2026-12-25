@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>上传的文件不是受支持的图像。</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>提供的图像不包含汽车。</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>图片必须是商店所售商品的清晰照片，不能是截图或人物。</value>
   </data>
 </root>

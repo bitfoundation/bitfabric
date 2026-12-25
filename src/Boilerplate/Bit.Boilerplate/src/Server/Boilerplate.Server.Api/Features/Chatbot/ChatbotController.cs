@@ -183,6 +183,8 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             ? CultureInfo.GetCultureInfo(cultureId)
             : null;
 
+        var appName = await SystemPromptProvider.GetAppName(HttpContext.RequestServices, cancellationToken);
+
         // The text chat's prompt and variables (See AppChatbot.VariablesPrompt). The realtime model speaks plainly on its
         // own, but that prompt asks for markdown links - hence the override.
         var instructions = $$$"""
@@ -192,6 +194,8 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             This is a live voice call, while user is able to see the text of your voice, try not to use heavy markdown or links.
 
             ### Variables:
+            {{AppName}}: "{{{SystemPromptProvider.EscapeVariable(appName)}}}"
+            {{AssistantName}}: "{{{SystemPromptProvider.EscapeVariable(AppSettings.AssistantName)}}}"
             {{UserCulture}}: "{{{culture?.NativeName ?? "English"}}}"
             {{DeviceInfo}}: "{{{SystemPromptProvider.SanitizeVariable(request.DeviceInfo) ?? "Generic Device"}}}"
             {{UserTimeZoneId}}: "{{{SystemPromptProvider.KnownTimeZoneId(request.TimeZoneId) ?? "Unknown"}}}"

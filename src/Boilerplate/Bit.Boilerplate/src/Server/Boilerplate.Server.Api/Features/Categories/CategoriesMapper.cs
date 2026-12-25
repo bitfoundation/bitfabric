@@ -17,6 +17,7 @@ public static partial class CategoriesMapper
     // thereby leveraging automatic functionality through mapperly conventions.
     // Nevertheless, we employ MapProperty in this instance to illustrate its usage
     [MapProperty(nameof(@Category.Products.Count), nameof(@CategoryDto.ProductsCount))]
+    [MapperIgnoreTarget(nameof(CategoryDto.CoverImageId))] // Only the store shows it (See ProductViewController.GetCategories).
     public static partial CategoryDto Map(this Category source);
     //#if(module == "Admin")
     public static partial Category Map(this CategoryDto source);

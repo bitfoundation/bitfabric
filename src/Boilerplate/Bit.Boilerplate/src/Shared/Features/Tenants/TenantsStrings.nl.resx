@@ -205,9 +205,6 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (niet geverifieerd)</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>De rest van de instellingen staat op deze pagina:</value>
-  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan om in die tenant te zijn.</value>
   </data>
@@ -231,9 +228,6 @@
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Je bent al beheerder van {0} tenants, het maximum dat je kunt hebben.</value>
-  </data>
-  <data name="TenantBrandHint" xml:space="preserve">
-    <value>Bezoekers en gebruikers van je tenant zien het logo en de kleur ervan in plaats van die van de app. Wie zelf een accentkleur heeft gekozen, houdt die.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -294,5 +288,62 @@
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
     <value>Een van de beheerders kan je die geven. Heb je toegang in een andere tenant, wissel er dan hier naartoe.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 gebruikersgroep in {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} gebruikersgroepen in {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 gebruiker in {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} gebruikers in {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 gebruiker in alle tenants</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} gebruikers in alle tenants</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>In {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>Wie deed wat in {0}, en wanneer.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>Wie deed wat in {0} en in de instellingen van de hele app, en wanneer.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>Hoe de AI werkt in {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>Verander hoe {0} werkt, zonder nieuwe deployment</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>Deze gelden alleen voor {0}, in plaats van de waarden van de hele app.</value>
+  </data>
+  <data name="TenantNameAndAddress" xml:space="preserve">
+    <value>Naam en adres</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>Opgeslagen.</value>
+  </data>
+  <data name="TenantBrandCardTitle" xml:space="preserve">
+    <value>Elke tenant kan een eigen merk hebben</value>
+  </data>
+  <data name="TenantBrandCardText" xml:space="preserve">
+    <value>Een eigen logo, kleur, assistentnaam en domein, en alleen de functies die nodig zijn. Maak de tenant eerst aan en druk er dan op Bewerken.</value>
+  </data>
+  <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
+    <value>Een eigen logo, kleur en domein, en alleen de functies die nodig zijn. Maak de tenant eerst aan en druk er dan op Bewerken.</value>
+  </data>
+  <data name="TenantLogoHint" xml:space="preserve">
+    <value>Wordt getoond in plaats van het logo van de app. Een logo met een transparante achtergrond past bij licht en donker.</value>
+  </data>
+  <data name="TenantAccentColorHint" xml:space="preserve">
+    <value>Van de knoppen, de links en wat geselecteerd is. Wie zelf een accentkleur heeft gekozen, houdt die.</value>
   </data>
 </root>

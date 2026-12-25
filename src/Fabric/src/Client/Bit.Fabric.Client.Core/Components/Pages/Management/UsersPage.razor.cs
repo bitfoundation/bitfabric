@@ -1,8 +1,11 @@
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 
 public partial class UsersPage
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
+
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
 
     private UserDto? selectedUser;
     private int? onlineUsersCount;
@@ -25,6 +28,8 @@ public partial class UsersPage
     private BitVirtualize<UserDto> usersList = default!;
     private ButilSubscription[] searchShortcuts = [];
     private bool canManageUsers;
+    /// <summary>With Users_Manage_Global the list holds every tenant's users, while a user's features and quota are still the current tenant's.</summary>
+    private bool showsAllTenants;
     private bool canDisableAccounts;
     private bool canManageRoles;
     private bool canExportPersonalData;
@@ -48,6 +53,7 @@ public partial class UsersPage
         var user = (await AuthenticationStateTask).User;
 
         canManageUsers = user.HasFeature(AppFeatures.Management.Users_Manage);
+        showsAllTenants = user.HasFeature(AppFeatures.Management.Users_Manage_Global);
         // Under multitenancy, without Users_Manage_Global one disables a user in the current tenant only (See UserManagementController.Disable).
         canDisableAccounts = canManageUsers && user.HasFeature(AppFeatures.Management.Users_Manage_Global);
         canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
@@ -57,6 +63,28 @@ public partial class UsersPage
             ;
 
         await Task.WhenAll(LoadOnlineUsersCount(), LoadQuotaDefaults());
+    }
+
+    private string UsersCountText
+    {
+        get
+        {
+            if (showsAllTenants)
+                return usersCount is 1 ? Localizer[nameof(AppStrings.OneUserInAllTenants)] : Localizer[nameof(AppStrings.UsersCountInAllTenants), usersCount!];
+
+            if (CurrentTenant?.DisplayName is { } tenant)
+                return usersCount is 1 ? Localizer[nameof(AppStrings.OneUserInTenant), tenant] : Localizer[nameof(AppStrings.UsersCountInTenant), usersCount!, tenant];
+
+            return usersCount is 1 ? Localizer[nameof(AppStrings.OneUser)] : Localizer[nameof(AppStrings.UsersCount), usersCount!];
+        }
+    }
+
+    private string InCurrentTenant(string hint)
+    {
+        if (showsAllTenants && CurrentTenant?.DisplayName is { } tenant)
+            return $"{Localizer[nameof(AppStrings.InTenant), tenant]} {hint}";
+
+        return hint;
     }
 
     private async Task LoadQuotaDefaults()

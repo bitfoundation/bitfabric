@@ -44,7 +44,7 @@ public partial class AUrlNamingATenantAnswersOnlyItsMembersTests
         var tenant = new Tenant { Id = Guid.NewGuid(), Name = $"t{Guid.NewGuid():N}", Title = "Second store" };
         var email = $"member-{Guid.NewGuid():N}@bitfabric.co";
         //#if (module == "Sales")
-        var productName = $"BYD Seal {Guid.NewGuid():N}"[..20];
+        var productName = $"Clay teapot {Guid.NewGuid():N}"[..20];
         //#endif
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
@@ -52,8 +52,8 @@ public partial class AUrlNamingATenantAnswersOnlyItsMembersTests
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await dbContext.Tenants.AddAsync(tenant, cancellationToken);
             //#if (module == "Sales")
-            var category = new Category { Id = Guid.NewGuid(), Name = $"BYD {Guid.NewGuid():N}"[..20], Color = "#D32F2F", TenantId = tenant.Id };
-            await dbContext.AddRangeAsync([category, new Product { Id = Guid.NewGuid(), ShortId = Random.Shared.Next(1_000_000, int.MaxValue), Name = productName, Price = 41_990M, CategoryId = category.Id, TenantId = tenant.Id }], cancellationToken);
+            var category = new Category { Id = Guid.NewGuid(), Name = $"Tea {Guid.NewGuid():N}"[..20], Color = "#D32F2F", TenantId = tenant.Id };
+            await dbContext.AddRangeAsync([category, new Product { Id = Guid.NewGuid(), ShortId = Random.Shared.Next(1_000_000, int.MaxValue), Name = productName, Price = 42M, CategoryId = category.Id, TenantId = tenant.Id }], cancellationToken);
             //#endif
             await dbContext.SaveChangesAsync(cancellationToken);
 

@@ -124,7 +124,7 @@
   <data name="UnsupportedImageFormat" xml:space="preserve">
     <value>Het geüploade bestand is geen ondersteunde afbeelding.</value>
   </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>De opgegeven afbeelding bevat geen auto.</value>
+  <data name="ImageNotProductError" xml:space="preserve">
+    <value>De foto moet duidelijk iets tonen wat een winkel verkoopt, geen schermafbeelding of persoon.</value>
   </data>
 </root>

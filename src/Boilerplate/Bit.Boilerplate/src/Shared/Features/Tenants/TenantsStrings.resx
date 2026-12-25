@@ -205,9 +205,6 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (not verified)</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>The rest of the settings are on this page:</value>
-  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} has invited you to join {1}. Open {2} and sign in to be in that tenant.</value>
   </data>
@@ -231,9 +228,6 @@
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>You're already the admin of {0} tenants, which is as many as you can have.</value>
-  </data>
-  <data name="TenantBrandHint" xml:space="preserve">
-    <value>Your tenant's visitors and users see its logo and its color in place of the app's. Whoever has picked an accent color of their own keeps it.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -294,5 +288,62 @@
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
     <value>One of its admins can give it to you. If you have access in another tenant, switch to it here.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 user group in {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} user groups in {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 user in {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} users in {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 user in all tenants</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} users in all tenants</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>In {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>Who did what in {0}, and when.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>Who did what in {0} and in the whole app's settings, and when.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>How the AI works in {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>Change how {0} works, without a deployment</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>These apply to {0} only, over the whole app's values.</value>
+  </data>
+  <data name="TenantNameAndAddress" xml:space="preserve">
+    <value>Name and address</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="TenantBrandCardTitle" xml:space="preserve">
+    <value>Each tenant can have its own brand</value>
+  </data>
+  <data name="TenantBrandCardText" xml:space="preserve">
+    <value>Its own logo, color, assistant's name and domain, and only the features it needs. Create it first, then press Edit on it.</value>
+  </data>
+  <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
+    <value>Its own logo, color and domain, and only the features it needs. Create it first, then press Edit on it.</value>
+  </data>
+  <data name="TenantLogoHint" xml:space="preserve">
+    <value>Shown in place of the app's logo. One with a transparent background fits both light and dark.</value>
+  </data>
+  <data name="TenantAccentColorHint" xml:space="preserve">
+    <value>Of the buttons, the links and what is selected. Whoever has picked an accent color of their own keeps it.</value>
   </data>
 </root>

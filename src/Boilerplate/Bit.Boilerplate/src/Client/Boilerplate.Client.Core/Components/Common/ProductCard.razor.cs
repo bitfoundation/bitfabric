@@ -3,7 +3,7 @@ using Boilerplate.Shared.Features.Products;
 namespace Boilerplate.Client.Core.Components.Common;
 
 /// <summary>
-/// A product as a shopper sees it in a list: its picture, name, category and price, opening its page. Without a
+/// A product as a shopper sees it in a list: its picture, name, category, price and rating, opening its page. Without a
 /// <see cref="Product"/> it is the placeholder of one that is still loading.
 /// </summary>
 public partial class ProductCard
@@ -13,13 +13,17 @@ public partial class ProductCard
     /// <summary>The heading level of the product's name, so it fits the outline of the page around it.</summary>
     [Parameter] public int HeadingLevel { get; set; } = 3;
 
-    /// <summary>
-    /// Fills the height its container gives it, the picture taking what the name and the price leave, as the one product
-    /// a spotlight shows at a time; its picture loads right away rather than when it scrolls into view.
-    /// </summary>
-    [Parameter] public bool Featured { get; set; }
-
     [Parameter] public string? Class { get; set; }
 
-    private string? CoverRatio => Featured ? null : "4 / 3";
+    private bool IsSoldOut => Product is { StockQuantity: <= 0 };
+
+    /// <summary>The one thing about it that matters most, on its picture.</summary>
+    private string? Mark => Product switch
+    {
+        null => null,
+        { StockQuantity: <= 0 } => Localizer[nameof(AppStrings.ProductOutOfStock)],
+        { DiscountPercent: { } percent } => $"−{percent}%",
+        _ when Product.CreatedOn > DateTimeOffset.UtcNow.AddDays(-30) => Localizer[nameof(AppStrings.ProductNew)],
+        _ => null
+    };
 }

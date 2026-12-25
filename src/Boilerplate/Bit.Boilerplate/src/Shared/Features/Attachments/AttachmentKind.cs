@@ -18,8 +18,8 @@ public enum AttachmentKind
     /// <summary>
     /// Resized to fit within 512*512px, preserving the aspect ratio.
     /// </summary>
-    ProductPrimaryImageMedium = 2,
-    ProductPrimaryImageOriginal = 3,
+    ProductImageMedium = 2,
+    ProductImageOriginal = 3,
     //#endif
     //#if (signalR == true)
     /// <summary>

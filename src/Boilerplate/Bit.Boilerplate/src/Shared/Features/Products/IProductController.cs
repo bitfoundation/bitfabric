@@ -25,4 +25,13 @@ public interface IProductController : IAppController
 
     [HttpDelete("{id}/{version}")]
     Task Delete(Guid id, long version, CancellationToken cancellationToken);
+
+    [HttpGet("{productId}")]
+    Task<PagedResponse<ProductReviewDto>> GetReviews(Guid productId, CancellationToken cancellationToken) => default!;
+
+    [HttpPut("{reviewId}/{status}")]
+    Task SetReviewStatus(Guid reviewId, ProductReviewStatus status, CancellationToken cancellationToken) => default!;
+
+    [HttpPost("{id}")]
+    Task InvalidateCache(Guid id, CancellationToken cancellationToken) => default!;
 }

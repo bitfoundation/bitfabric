@@ -35,7 +35,7 @@ public partial class SemanticSearchVisualView
 /// <summary>The visuals the guide's text can hold, each a <see cref="GuideVisual"/>'s kind.</summary>
 public static class SemanticSearchVisuals
 {
-    /// <summary>A search to pick, and how far each seeded car is from it, beside what a name match finds.</summary>
+    /// <summary>A search to pick, and how far each seeded product is from it, beside what a name match finds.</summary>
     public const string Distances = "distances";
 
     /// <summary>The texts Embed sends for a product, their weights, and the one vector they become.</summary>

@@ -8,7 +8,7 @@ public enum PromptKind
     Support,
 
     /// <summary>
-    /// Analyzes product images to ensure they meet catalog standards for car products
+    /// Checks that a product's picture is a clear photo of something a shop sells, and writes its alt text.
     /// </summary>
     AnalyzeProductImage
 }

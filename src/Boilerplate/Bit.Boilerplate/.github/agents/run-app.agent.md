@@ -63,6 +63,16 @@ For the app itself:
   `browser_evaluate`, and act through what a user sees: a button's name, a field's label. Take a screenshot when the
   question is how it looks, and look at it. Leave its file name out, so it lands in the git-ignored `.playwright-mcp`
   folder, not in the project.
+<!--#if (multitenant == true)-->
+- To see a tenant's own brand, open its name as a sub-domain of `dev.localhost`, such as
+  `http://summit.dev.localhost:<port>`. It works in a browser on this computer with nothing to set up, except in Safari.
+<!--#if (aspire == true)-->
+  The two sample tenants' links are next to `serverweb` in the Aspire dashboard.
+<!--#endif-->
+  Hot reload reaches these addresses only when `DOTNET_WATCH_AUTO_RELOAD_WS_ORIGINS` lists them, separated by commas,
+  before the app starts. In the Android emulator or on a phone plugged in, run `adb reverse tcp:<port> tcp:<port>` first
+  and open the same address in its browser.
+<!--#endif-->
 - Reach a state the way a user does. A click leaves the pointer where it clicked, so what you see next is that element
   hovered until the pointer moves away. A state you expected and don't see is a finding, not a pass.
 <!--#if (offlineDb == true)-->

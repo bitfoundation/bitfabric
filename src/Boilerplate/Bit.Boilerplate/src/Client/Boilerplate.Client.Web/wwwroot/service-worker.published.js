@@ -75,6 +75,9 @@ self.assetsExclude = [
     /_content\/Bit\.BlazorUI\.Extras\/flags/,
     /_content\/Bit\.BlazorUI\.Assets\/flags/,
 
+    // The in-app dev tools, which nobody downloads before opening them (See AppDevTools)
+    /Bit\.BevTools/,
+
     // Host configuration, not app assets: the host consumes them and answers 404, which stalls the offline install.
     /staticwebapp\.config\.json$/,
     /_headers$/,

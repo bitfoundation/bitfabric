@@ -31,6 +31,13 @@ public class AuthPolicies
     public const string TFA_ENABLED = nameof(TFA_ENABLED);
 
     /// <summary>
+    /// Opens the App settings page to whoever may change something there: the settings, with
+    /// <see cref="AppFeatures.Management.AppSettings_Manage"/>, or the current team's brand and name, with
+    /// <see cref="AppFeatures.Management.Tenant_Manage"/>.
+    /// </summary>
+    public const string APP_SETTINGS_PAGE = nameof(APP_SETTINGS_PAGE);
+
+    /// <summary>
     /// Determines whether the signed-in user currently selected a tenant,
     /// meaning the access token contains the <see cref="AppClaimTypes.TENANT_ID"/> claim.
     /// </summary>

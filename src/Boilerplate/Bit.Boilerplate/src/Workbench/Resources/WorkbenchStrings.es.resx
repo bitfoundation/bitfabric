@@ -129,11 +129,11 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
-    <data name="DemoTenantStore" xml:space="preserve">
-        <value>Sucursal de Amsterdam</value>
+    <data name="DemoTenantWillow" xml:space="preserve">
+        <value>Willow Home</value>
     </data>
-    <data name="DemoTenantHeadOffice" xml:space="preserve">
-        <value>Oficina central</value>
+    <data name="DemoTenantSummit" xml:space="preserve">
+        <value>Summit Outdoor</value>
     </data>
     <data name="Rotate" xml:space="preserve">
         <value>Girar</value>
@@ -5681,7 +5681,7 @@
         <value>Todos los elementos</value>
     </data>
     <data name="ActivityLogItemProduct" xml:space="preserve">
-        <value>Un producto (Model 3)</value>
+        <value>Un producto (Stoneware cup set)</value>
     </data>
     <data name="ActivityLogRow" xml:space="preserve">
         <value>Detalles de la fila</value>
@@ -5814,6 +5814,12 @@
     <data name="AppHomeDescription" xml:space="preserve">
         <value>La página de inicio de la propia app.</value>
     </data>
+    <data name="AppStoreHomeTitle" xml:space="preserve">
+        <value>Inicio de la tienda</value>
+    </data>
+    <data name="AppStoreHomeDescription" xml:space="preserve">
+        <value>La página de inicio del módulo Sales: productos destacados, categorías y todos los productos.</value>
+    </data>
     <data name="AppCategoriesTitle" xml:space="preserve">
         <value>Categorías</value>
     </data>
@@ -5821,10 +5827,16 @@
         <value>La página de categorías de la propia app, con las marcas del catálogo de demostración.</value>
     </data>
     <data name="AppAddProductTitle" xml:space="preserve">
-        <value>Añadir producto</value>
+        <value>Formulario de producto</value>
     </data>
     <data name="AppAddProductDescription" xml:space="preserve">
-        <value>El formulario de producto de la propia app, tal como se abre para un producto nuevo.</value>
+        <value>El formulario de producto de la propia app, con un producto que tiene reseñas pendientes, o vacío para uno nuevo.</value>
+    </data>
+    <data name="AppAddProductEdit" xml:space="preserve">
+        <value>Editar un producto</value>
+    </data>
+    <data name="AppAddProductNew" xml:space="preserve">
+        <value>Añadir un producto</value>
     </data>
     <data name="AppProductTitle" xml:space="preserve">
         <value>Producto</value>

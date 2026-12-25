@@ -149,7 +149,7 @@
     <value>Meddelandet kunde inte skickas till samtalet.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>Assistenten är upptagen. Försök igen om {0} sekunder.</value>
+    <value>{0} är upptagen. Försök igen om {1} sekunder.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>Lämna dina kontaktuppgifter så hör en handläggare av sig till dig.</value>
@@ -248,7 +248,7 @@
     <value>Logga in för att skicka en bild tillsammans med ditt meddelande.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hej{0}! Jag är här för att göra din app-upplevelse fantastisk! Har du en fråga eller behöver du hjälp?</value>
+    <value>Hej{0}! Jag är {1}. Vad kan jag hjälpa dig med?</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Öppna sidan för lösenordsåterställning och berätta hur det fungerar</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} avbröts</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>Fråga {0}</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>Fråga {0} om det</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>{0}, vår AI-assistent, svarar på dina frågor, dygnet runt.</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>{0} kunde inte svara. Försök igen.</value>
   </data>
 </root>

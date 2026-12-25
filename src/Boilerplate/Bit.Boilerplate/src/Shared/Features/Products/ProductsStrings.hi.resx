@@ -157,12 +157,6 @@
   <data name="SimilarProducts" xml:space="preserve">
     <value>समान उत्पाद</value>
   </data>
-  <data name="Buy" xml:space="preserve">
-    <value>खरीदें</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>क्रय सफल!</value>
-  </data>
   <data name="NoProductsToShow" xml:space="preserve">
     <value>अभी दिखाने के लिए कोई उत्पाद नहीं है।</value>
   </data>
@@ -171,9 +165,6 @@
   </data>
   <data name="AuditHistory" xml:space="preserve">
     <value>इतिहास</value>
-  </data>
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>मात्रा</value>
   </data>
   <data name="ProductInStock" xml:space="preserve">
     <value>स्टॉक में</value>
@@ -190,125 +181,17 @@
   <data name="ProductRatingAndReviews" xml:space="preserve">
     <value>{0} ({1} समीक्षाएँ)</value>
   </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>{0} समीक्षाओं के आधार पर</value>
-  </data>
   <data name="ProductStarCount" xml:space="preserve">
     <value>{0} स्टार वाली समीक्षाएँ</value>
   </data>
   <data name="ProductRatingAriaLabel" xml:space="preserve">
     <value>{1} में से {0} रेटिंग</value>
   </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>सत्यापित मालिक</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
   <data name="ProductItemNumber" xml:space="preserve">
     <value>आइटम नंबर</value>
   </data>
   <data name="MoreFromCategory" xml:space="preserve">
     <value>{0} से और</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>5 से 10 कार्यदिवसों में डिलीवरी</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>खरीदने के बाद हम आपका ऑर्डर ईमेल करते हैं और डिलीवरी तय करने के लिए एक दिन के भीतर आपको कॉल करते हैं।</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>स्थिति</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>नई</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>बाहरी रंग</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>ऑब्सिडियन ब्लैक</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>इंटीरियर</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>काला लेदर</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>ट्रांसमिशन</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>ऑटोमैटिक</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>वारंटी</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 वर्ष</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>रोडसाइड सहायता</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>4 वर्षों तक चौबीसों घंटे</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>मुफ़्त होम डिलीवरी</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>5 से 10 कार्यदिवसों में आपके दरवाज़े तक, हर फ़ीचर की पूरी जानकारी के साथ।</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>7 दिन में वापसी</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>मन बदल गया? 7 दिनों के भीतर लौटाएँ और पूरा पैसा वापस पाएँ।</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>सुरक्षित भुगतान</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>कार्ड या बैंक ट्रांसफ़र से भुगतान करें। डिलीवरी तक आपका पैसा सुरक्षित रहता है।</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>सारा एम.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>2 हफ़्ते पहले</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>टेस्ट ड्राइव से भी बेहतर</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>बिल्कुल समय पर डिलीवरी हुई और विशेषज्ञ ने हर फ़ीचर समझाया। शांत, आरामदायक और लंबी यात्राओं में मज़ेदार।</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>डेनियल के.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>1 महीने पहले</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>अब तक की सबसे आसान कार ख़रीद</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>मैंने सोमवार को ऑर्डर किया और अगले हफ़्ते कार मेरे घर पर थी। सारी कागज़ी कार्रवाई ऑनलाइन हुई।</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>प्रिया आर.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>3 महीने पहले</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>शानदार कार, डिलीवरी थोड़ी देर से हुई</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>जैसी उम्मीद थी, बिल्कुल वैसी। डिलीवरी में सात की जगह नौ दिन लगे, पर उन्होंने हर कदम पर जानकारी दी।</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>नए आगमन</value>
   </data>
   <data name="StoreAllProducts" xml:space="preserve">
     <value>सभी उत्पाद</value>
@@ -331,7 +214,295 @@
   <data name="StoreClearSearch" xml:space="preserve">
     <value>खोज साफ़ करें</value>
   </data>
-  <data name="StoreShowMore" xml:space="preserve">
+  <data name="StoreProductsLoading" xml:space="preserve">
+    <value>उत्पाद लोड हो रहे हैं…</value>
+  </data>
+  <data name="StoreProductsLoaded" xml:space="preserve">
+    <value>{0} और उत्पाद, अब तक {1}।</value>
+  </data>
+  <data name="ProductPriceBefore" xml:space="preserve">
+    <value>पहले का मूल्य: {0}</value>
+  </data>
+  <data name="ProductRatedBy" xml:space="preserve">
+    <value>{1} लोगों की रेटिंग: 5 में से {0}</value>
+  </data>
+  <data name="ProductOutOfStock" xml:space="preserve">
+    <value>स्टॉक में नहीं</value>
+  </data>
+  <data name="ProductNew" xml:space="preserve">
+    <value>नया</value>
+  </data>
+  <data name="StoreFeaturedProducts" xml:space="preserve">
+    <value>चुनिंदा उत्पाद</value>
+  </data>
+  <data name="StoreProductsOrder" xml:space="preserve">
+    <value>क्रम</value>
+  </data>
+  <data name="StoreNewestFirst" xml:space="preserve">
+    <value>सबसे नए पहले</value>
+  </data>
+  <data name="StoreLowestPriceFirst" xml:space="preserve">
+    <value>सबसे कम मूल्य पहले</value>
+  </data>
+  <data name="StoreHighestPriceFirst" xml:space="preserve">
+    <value>सबसे ज़्यादा मूल्य पहले</value>
+  </data>
+  <data name="StoreBestRatedFirst" xml:space="preserve">
+    <value>सबसे अच्छी रेटिंग पहले</value>
+  </data>
+  <data name="ProductPictures" xml:space="preserve">
+    <value>तस्वीरें</value>
+  </data>
+  <data name="ProductPictureNumber" xml:space="preserve">
+    <value>तस्वीर {0}</value>
+  </data>
+  <data name="ProductPictureSeeLarger" xml:space="preserve">
+    <value>बड़ा करके देखें: {0}</value>
+  </data>
+  <data name="ProductPreviousPicture" xml:space="preserve">
+    <value>पिछली तस्वीर</value>
+  </data>
+  <data name="ProductNextPicture" xml:space="preserve">
+    <value>अगली तस्वीर</value>
+  </data>
+  <data name="ProductHighlights" xml:space="preserve">
+    <value>मुख्य बातें</value>
+  </data>
+  <data name="ProductAskAiQuestion" xml:space="preserve">
+    <value>मुझे {0} के बारे में और बताएँ।</value>
+  </data>
+  <data name="ProductOnlyOneLeft" xml:space="preserve">
+    <value>सिर्फ़ एक बचा है</value>
+  </data>
+  <data name="ProductOnlyFewLeft" xml:space="preserve">
+    <value>सिर्फ़ {0} बचे हैं</value>
+  </data>
+  <data name="ProductDeliveredSameDay" xml:space="preserve">
+    <value>उसी दिन डिलीवरी</value>
+  </data>
+  <data name="ProductDeliveredNextDay" xml:space="preserve">
+    <value>अगले दिन डिलीवरी</value>
+  </data>
+  <data name="ProductDeliveredInDays" xml:space="preserve">
+    <value>{0} दिनों में डिलीवरी</value>
+  </data>
+  <data name="ProductReturnsWithinDays" xml:space="preserve">
+    <value>{0} दिनों के अंदर वापस करें</value>
+  </data>
+  <data name="ProductWarrantyYears" xml:space="preserve">
+    <value>{0} साल की वारंटी</value>
+  </data>
+  <data name="ProductWarrantyMonths" xml:space="preserve">
+    <value>{0} महीने की वारंटी</value>
+  </data>
+  <data name="ProductOneRating" xml:space="preserve">
+    <value>1 रेटिंग</value>
+  </data>
+  <data name="ProductRatingsCount" xml:space="preserve">
+    <value>{0} रेटिंग</value>
+  </data>
+  <data name="ProductRateIt" xml:space="preserve">
+    <value>यह आपके पास पहले से है? इसे रेट करें</value>
+  </data>
+  <data name="ProductThanksForRating" xml:space="preserve">
+    <value>रेटिंग के लिए धन्यवाद</value>
+  </data>
+  <data name="ProductReviewAwaitsApproval" xml:space="preserve">
+    <value>स्टोर की मंज़ूरी के बाद आपकी समीक्षा यहाँ दिखेगी।</value>
+  </data>
+  <data name="ProductWriteReview" xml:space="preserve">
+    <value>समीक्षा लिखें</value>
+  </data>
+  <data name="ProductYourReview" xml:space="preserve">
+    <value>आपकी समीक्षा</value>
+  </data>
+  <data name="ProductYourRating" xml:space="preserve">
+    <value>आपकी रेटिंग</value>
+  </data>
+  <data name="ProductChooseStars" xml:space="preserve">
+    <value>चुनें कि आप इसे कितने स्टार देंगे।</value>
+  </data>
+  <data name="ProductReviewQuestion" xml:space="preserve">
+    <value>यह आपको कैसा लगा?</value>
+  </data>
+  <data name="ProductReviewPlaceholder" xml:space="preserve">
+    <value>क्या पसंद है, क्या नहीं, इसे कैसे इस्तेमाल करते हैं</value>
+  </data>
+  <data name="ProductNoReviewsYet" xml:space="preserve">
+    <value>अभी कोई समीक्षा नहीं</value>
+  </data>
+  <data name="ProductBeFirstToReview" xml:space="preserve">
+    <value>अपनी राय सबसे पहले आप बताएँ।</value>
+  </data>
+  <data name="ProductShowMoreReviews" xml:space="preserve">
+    <value>और समीक्षाएँ दिखाएँ</value>
+  </data>
+  <data name="ProductReviewShopper" xml:space="preserve">
+    <value>एक ख़रीदार</value>
+  </data>
+  <data name="ProductReview" xml:space="preserve">
+    <value>समीक्षा</value>
+  </data>
+  <data name="ProductReviewCouldNotBeFound" xml:space="preserve">
+    <value>यह समीक्षा अब नहीं है। हो सकता है ख़रीदार ने दूसरी भेजी हो।</value>
+  </data>
+  <data name="ProductOneReviewWaits" xml:space="preserve">
+    <value>एक समीक्षा आपके जवाब का इंतज़ार कर रही है।</value>
+  </data>
+  <data name="ProductReviewsWait" xml:space="preserve">
+    <value>{0} समीक्षाएँ आपके जवाब का इंतज़ार कर रही हैं।</value>
+  </data>
+  <data name="ProductSeeWaitingReviews" xml:space="preserve">
+    <value>देखें</value>
+  </data>
+  <data name="ProductBasics" xml:space="preserve">
+    <value>मूल जानकारी</value>
+  </data>
+  <data name="ProductSummary" xml:space="preserve">
+    <value>सारांश</value>
+  </data>
+  <data name="ProductSummaryHint" xml:space="preserve">
+    <value>एक वाक्य में उत्पाद, इसके नाम के नीचे दिखता है</value>
+  </data>
+  <data name="ProductPriceAndStock" xml:space="preserve">
+    <value>मूल्य और स्टॉक</value>
+  </data>
+  <data name="ProductPreviousPrice" xml:space="preserve">
+    <value>पहले का मूल्य</value>
+  </data>
+  <data name="ProductStockQuantity" xml:space="preserve">
+    <value>स्टॉक में मात्रा</value>
+  </data>
+  <data name="ProductOutOfStockHint" xml:space="preserve">
+    <value>स्टोर इसे स्टॉक में नहीं दिखाता है।</value>
+  </data>
+  <data name="ProductDeliveryHint" xml:space="preserve">
+    <value>जो आप खाली छोड़ेंगे, स्टोर उसे नहीं दिखाएगा।</value>
+  </data>
+  <data name="ProductDaysUnit" xml:space="preserve">
+    <value>दिन</value>
+  </data>
+  <data name="ProductMonthsUnit" xml:space="preserve">
+    <value>महीने</value>
+  </data>
+  <data name="ProductDeliveryDays" xml:space="preserve">
+    <value>डिलीवरी में लगने वाला समय</value>
+  </data>
+  <data name="ProductReturnDays" xml:space="preserve">
+    <value>वापसी की समय-सीमा</value>
+  </data>
+  <data name="ProductWarranty" xml:space="preserve">
+    <value>वारंटी</value>
+  </data>
+  <data name="ProductInTheStore" xml:space="preserve">
+    <value>स्टोर में</value>
+  </data>
+  <data name="ProductPublished" xml:space="preserve">
+    <value>इसे स्टोर में दिखाएँ</value>
+  </data>
+  <data name="ProductPublishedHint" xml:space="preserve">
+    <value>जब तक आप इस पर काम कर रहे हैं, इसे बंद रखें।</value>
+  </data>
+  <data name="ProductFeatured" xml:space="preserve">
+    <value>इसे होम पेज पर प्रमुखता से दिखाएँ</value>
+  </data>
+  <data name="ProductFeaturedHint" xml:space="preserve">
+    <value>स्टोर का होम पेज चुनिंदा उत्पादों से शुरू होता है।</value>
+  </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>कैश हटाएँ</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>ख़रीदार सहेजा गया बदलाव 5 मिनट के भीतर देखते हैं। इससे वह अभी दिखता है।</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>स्टोर अब सहेजा गया उत्पाद दिखा रहा है।</value>
+  </data>
+  <data name="ProductDiscountHint" xml:space="preserve">
+    <value>स्टोर इसे {0}% छूट के साथ दिखाता है।</value>
+  </data>
+  <data name="ProductPreviousPriceHint" xml:space="preserve">
+    <value>स्टोर इसे तभी दिखाता है जब यह मूल्य से ज़्यादा हो।</value>
+  </data>
+  <data name="ProductHighlightsHint" xml:space="preserve">
+    <value>इसे ख़रीदने लायक क्या बनाता है, हर बात कुछ शब्दों में।</value>
+  </data>
+  <data name="ProductNoneYet" xml:space="preserve">
+    <value>अभी कुछ नहीं।</value>
+  </data>
+  <data name="ProductHighlight" xml:space="preserve">
+    <value>मुख्य बात</value>
+  </data>
+  <data name="ProductHighlightPlaceholder" xml:space="preserve">
+    <value>जैसे: डिशवॉशर में सुरक्षित</value>
+  </data>
+  <data name="ProductPicturesHint" xml:space="preserve">
+    <value>पहली तस्वीर मुख्य है। क्रम बदलने के लिए उन्हें खींचें।</value>
+  </data>
+  <data name="ProductAddPictures" xml:space="preserve">
+    <value>उत्पाद की तस्वीरें जोड़ें</value>
+  </data>
+  <data name="ProductAddPicturesHint" xml:space="preserve">
+    <value>उन्हें यहाँ खींचें, या एक या ज़्यादा चुनें।</value>
+  </data>
+  <data name="ProductMainPicture" xml:space="preserve">
+    <value>मुख्य</value>
+  </data>
+  <data name="ProductPictureUploading" xml:space="preserve">
+    <value>अपलोड हो रही है</value>
+  </data>
+  <data name="ProductPictureAltText" xml:space="preserve">
+    <value>तस्वीर में क्या है, उनके लिए जो इसे देख नहीं सकते</value>
+  </data>
+  <data name="ProductMakeMainPicture" xml:space="preserve">
+    <value>इसे मुख्य तस्वीर बनाएँ</value>
+  </data>
+  <data name="ProductReviewsHint" xml:space="preserve">
+    <value>आपकी मंज़ूरी के बाद स्टोर समीक्षा दिखाता है।</value>
+  </data>
+  <data name="ProductReviewWaiting" xml:space="preserve">
+    <value>प्रतीक्षा में</value>
+  </data>
+  <data name="ProductReviewApproved" xml:space="preserve">
+    <value>स्वीकृत</value>
+  </data>
+  <data name="ProductReviewRejected" xml:space="preserve">
+    <value>अस्वीकृत</value>
+  </data>
+  <data name="ProductApproveReview" xml:space="preserve">
+    <value>स्वीकृत करें</value>
+  </data>
+  <data name="ProductShowMore" xml:space="preserve">
     <value>और दिखाएँ</value>
+  </data>
+  <data name="ProductNoWaitingReviews" xml:space="preserve">
+    <value>कोई समीक्षा आपका इंतज़ार नहीं कर रही।</value>
+  </data>
+  <data name="ProductNoApprovedReviews" xml:space="preserve">
+    <value>अभी कोई स्वीकृत समीक्षा नहीं।</value>
+  </data>
+  <data name="ProductNoRejectedReviews" xml:space="preserve">
+    <value>आपने कोई अस्वीकार नहीं की।</value>
+  </data>
+  <data name="ProductReviewApprovedMessage" xml:space="preserve">
+    <value>स्वीकृत। स्टोर अब इसे दिखाता है।</value>
+  </data>
+  <data name="ProductReviewRejectedMessage" xml:space="preserve">
+    <value>अस्वीकृत। स्टोर इसे नहीं दिखाता।</value>
+  </data>
+  <data name="ProductSpecificationsHint" xml:space="preserve">
+    <value>तथ्य, जैसे सामग्री, आकार और वज़न।</value>
+  </data>
+  <data name="ProductSpecification" xml:space="preserve">
+    <value>विशेषता</value>
+  </data>
+  <data name="ProductSpecificationPlaceholder" xml:space="preserve">
+    <value>सामग्री</value>
+  </data>
+  <data name="ProductSpecificationValue" xml:space="preserve">
+    <value>मान</value>
+  </data>
+  <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
+    <value>स्टोनवेयर</value>
   </data>
 </root>

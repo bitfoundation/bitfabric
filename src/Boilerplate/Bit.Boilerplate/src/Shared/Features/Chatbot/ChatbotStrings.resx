@@ -149,7 +149,7 @@
     <value>The message could not be sent to the call.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>The assistant is busy. Try again in {0} seconds.</value>
+    <value>{0} is busy. Try again in {1} seconds.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>Leave your contact details and a human operator will follow up with you.</value>
@@ -248,7 +248,7 @@
     <value>Sign in to send a picture along with your message.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Greetings{0}! I'm here to make your app experience awesome! Got a question or need a hand?</value>
+    <value>Hi{0}! I'm {1}. What can I help you with?</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Open reset password page and tell me how it works</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} cancelled</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>Ask {0}</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>Ask {0} about it</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>{0}, our AI assistant, answers your questions, day and night.</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>{0} couldn't answer. Try again.</value>
   </data>
 </root>
