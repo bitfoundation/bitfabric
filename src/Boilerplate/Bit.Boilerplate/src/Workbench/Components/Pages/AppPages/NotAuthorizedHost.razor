@@ -1,4 +1,5 @@
-@* The app's not-authorized page in the case the Case switch picks, whoever the view is signed in as. *@
+@* The app's not-authorized page in the case the Case switch picks, and the page it kept back, the app's Users page, once
+   nothing is missing any more. *@
 @inherits WorkbenchComponentBase
 
 @if (Scenario.Data is WorkbenchDataState.Loading)
@@ -9,6 +10,17 @@
 else
 {
     <CascadingValue Value="authenticationState">
-        <Boilerplate.Client.Core.Components.Pages.NotAuthorizedPage @key="pageCase" PageType="pageType" TryRefreshingToken="false" />
+        @if (isOpened)
+        {
+            <BitMessage Color="BitColor.Success" Variant="BitVariant.Outline" Style="flex-shrink:0">
+                <Content>The page they asked for is open.</Content>
+                <Actions><BitButton Size="BitSize.Small" Variant="BitVariant.Text" OnClick="StartOver">Start over</BitButton></Actions>
+            </BitMessage>
+            <Boilerplate.Client.Core.Components.Pages.Management.UsersPage />
+        }
+        else
+        {
+            <Boilerplate.Client.Core.Components.Pages.NotAuthorizedPage @key="(pageCase, run)" PageType="pageType" TryRefreshingToken="false" />
+        }
     </CascadingValue>
 }

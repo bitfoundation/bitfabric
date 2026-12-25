@@ -322,15 +322,23 @@ public static class WorkbenchPageCatalog
             AppPageType = typeof(ClientPages.NotAuthorizedPage),
             Switches =
             [
-                // One per branch of the app's page; its loading one is the Loading data state.
+                // One per case of the app's page, each ending on the page it kept back; the check before it is the Loading data state.
                 new(NotAuthorizedHost.CaseSwitch, nameof(WorkbenchStrings.NotAuthorizedSwitchCase),
                 [
                     //#if (multitenant == true)
-                    new(NotAuthorizedHost.NoTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenant)),
-                    new(NotAuthorizedHost.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
+                    new(NotAuthorizedHost.NoTenantCase, "Select a tenant"),
+                    new(NotAuthorizedHost.InvitedCase, "Only an invitation"),
+                    new(NotAuthorizedHost.ManyTenantsCase, "Many tenants"),
+                    new(NotAuthorizedHost.NoTenantsCase, "No tenant at all"),
+                    new(NotAuthorizedHost.OtherTenantCase, "Wrong tenant"),
                     //#endif
-                    new(NotAuthorizedHost.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
-                    new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
+                    new(NotAuthorizedHost.PrivilegeCase, "One device too many"),
+                    new(NotAuthorizedHost.PrivilegeTwoCase, "Two devices too many"),
+                    new(NotAuthorizedHost.PasskeyCase, "Verify: passkey"),
+                    new(NotAuthorizedHost.AuthenticatorCase, "Verify: authenticator"),
+                    new(NotAuthorizedHost.CodeCase, "Verify: sent code"),
+                    new(NotAuthorizedHost.EverythingCase, "All, one by one"),
+                    new(NotAuthorizedHost.ForbiddenCase, "No access at all"),
                     new(NotAuthorizedHost.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
                 ])
             ]

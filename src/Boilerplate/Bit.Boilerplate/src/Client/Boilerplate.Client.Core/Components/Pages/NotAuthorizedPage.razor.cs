@@ -7,13 +7,30 @@ namespace Boilerplate.Client.Core.Components.Pages;
 
 public partial class NotAuthorizedPage
 {
-    private bool lacksValidPrivilege;
+    /// <summary>What a page asks for that the user can give it right here, in the order they are asked for it.</summary>
+    private enum Need
+    {
+        /// <summary>A feature the user has nowhere to get from: there is nothing to give here.</summary>
+        Access,
+        //#if (multitenant == true)
+        Tenant,
+        /// <summary>A feature the current tenant doesn't give them, though another of theirs may.</summary>
+        OtherTenant,
+        //#endif
+        PrivilegedSession,
+        ElevatedAccess
+    }
+
+    private Need need;
+    private int needsLeft;
     //#if (multitenant == true)
+    private bool loadFailed;
     private bool isGlobalAdmin;
-    private bool lacksSelectedTenant;
+    private Guid? currentTenantId;
     private List<TenantDto> tenants = [];
     //#endif
     private bool isUpdatingAuthState = true;
+    private Task<AuthenticationState>? checkedAuthState;
 
 
     [SupplyParameterFromQuery(Name = "return-url"), Parameter]
@@ -55,19 +72,7 @@ public partial class NotAuthorizedPage
                 }
             }
 
-            var user = (await AuthenticationStateTask).User;
-
-            var failedPolicies = await GetFailedPolicies(user);
-
-            lacksValidPrivilege = failedPolicies.Contains(AuthPolicies.PRIVILEGED_ACCESS);
-            //#if (multitenant == true)
-            lacksSelectedTenant = failedPolicies.Contains(AuthPolicies.TENANT_SELECTED);
-
-            if (lacksSelectedTenant)
-            {
-                await LoadTenants(user);
-            }
-            //#endif
+            await FindNeed();
         }
         finally
         {
@@ -76,11 +81,125 @@ public partial class NotAuthorizedPage
         }
     }
 
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        // A step the user just took changed the session: what is left is asked for next.
+        if (isUpdatingAuthState is false && checkedAuthState != AuthenticationStateTask)
+        {
+            await FindNeed();
+        }
+    }
+
+    private async Task FindNeed()
+    {
+        checkedAuthState = AuthenticationStateTask;
+
+        var user = (await AuthenticationStateTask).User;
+
+        var failedPolicies = await GetFailedPolicies(user);
+
+        var lacksPrivilege = failedPolicies.Remove(AuthPolicies.PRIVILEGED_ACCESS);
+        var lacksElevation = failedPolicies.Remove(AuthPolicies.ELEVATED_ACCESS);
+        var sessionNeeds = (lacksPrivilege ? 1 : 0) + (lacksElevation ? 1 : 0);
+
+        //#if (multitenant == true)
+        currentTenantId = user.GetTenantId();
+
+        // Most features come from a tenant's groups, so without one nobody can tell yet whether the user has them.
+        if (failedPolicies.Remove(AuthPolicies.TENANT_SELECTED))
+        {
+            await LoadTenants(user);
+            (need, needsLeft) = (Need.Tenant, sessionNeeds + 1);
+            return;
+        }
+        //#endif
+
+        if (failedPolicies.Count > 0 || sessionNeeds is 0)
+        {
+            //#if (multitenant == true)
+            // The page's data is a tenant's, so another of the user's tenants may give them what this one doesn't.
+            if (PagePolicies.Contains(AuthPolicies.TENANT_SELECTED))
+            {
+                await LoadTenants(user);
+
+                if (HasTenantToEnter)
+                {
+                    (need, needsLeft) = (Need.OtherTenant, 0);
+                    return;
+                }
+            }
+            //#endif
+
+            (need, needsLeft) = (Need.Access, 0);
+            return;
+        }
+
+        (need, needsLeft) = (lacksPrivilege ? Need.PrivilegedSession : Need.ElevatedAccess, sessionNeeds);
+    }
+
+    private string NeedIcon => need switch
+    {
+        //#if (multitenant == true)
+        Need.Tenant or Need.OtherTenant => BitIconName.Org,
+        //#endif
+        Need.PrivilegedSession => BitIconName.Devices3,
+        _ => BitIconName.Shield
+    };
+
+    private string NeedTitle => need switch
+    {
+        //#if (multitenant == true)
+        Need.Tenant => HasOnlyInvitations ? Localizer["Accept your invitation"]
+            : HasTenantToEnter || loadFailed ? Localizer["Select a tenant"]
+            : Localizer["You aren't in a tenant yet"],
+        Need.OtherTenant => Localizer["You have no access in {0}", CurrentTenantName ?? ""],
+        //#endif
+        Need.PrivilegedSession => Localizer["You're signed in on too many devices"],
+        Need.ElevatedAccess => Localizer[nameof(AppStrings.ElevatedAccessTitle)],
+        _ => Localizer["You don't have access to this page"]
+    };
+
+    private string NeedMessage => need switch
+    {
+        //#if (multitenant == true)
+        Need.Tenant => HasOnlyInvitations ? Localizer["This page shows one tenant's data. Accept the invitation and it opens right here."]
+            : HasTenantToEnter || loadFailed ? Localizer["This page shows one tenant's data. Pick yours and it opens right here."]
+            : Localizer["This page shows one tenant's data. Create a tenant, or ask yours to invite you, then come back."],
+        Need.OtherTenant => Localizer["If another of your tenants gives you access, switch to it and the page opens right here."],
+        //#endif
+        Need.PrivilegedSession => Localizer["This page opens on a limited number of your devices. Make room for this one and it opens right here."],
+        Need.ElevatedAccess => Localizer["This page has sensitive information. Confirm it's you and it opens right here."],
+        _ => Localizer["Someone who manages this app can give it to you."]
+    };
+
     //#if (multitenant == true)
+    private IEnumerable<TenantDto> TenantsToEnter => tenants
+        .Where(tenant => tenant.Id != currentTenantId && (isGlobalAdmin || tenant.CurrentUserMembershipStatus is not TenantMembershipStatus.Disabled));
+
+    private bool HasTenantToEnter => TenantsToEnter.Any();
+
+    private bool HasOnlyInvitations => isGlobalAdmin is false && HasTenantToEnter && TenantsToEnter.All(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited);
+
+    private string? CurrentTenantName => tenants.FirstOrDefault(tenant => tenant.Id == currentTenantId) is { } tenant
+        ? string.IsNullOrWhiteSpace(tenant.Title) ? tenant.Name : tenant.Title
+        : null;
+
     private async Task LoadTenants(ClaimsPrincipal user)
     {
-        isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
-        tenants = await userController.GetTenants(CurrentCancellationToken);
+        loadFailed = false;
+
+        try
+        {
+            isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
+            tenants = await userController.GetTenants(CurrentCancellationToken);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
     }
 
     private async Task SwitchTenant(TenantDto tenant)
@@ -93,19 +212,17 @@ public partial class NotAuthorizedPage
     }
     //#endif
 
+    private IEnumerable<string> PagePolicies => PageType is null ? [] : PageType.GetCustomAttributes(inherit: true)
+        .OfType<IAuthorizeData>()
+        .Select(authorizeData => authorizeData.Policy)
+        .OfType<string>()
+        .Distinct();
+
     private async Task<List<string>> GetFailedPolicies(ClaimsPrincipal user)
     {
         List<string> failedPolicies = [];
 
-        if (PageType is null) return failedPolicies;
-
-        var policies = PageType.GetCustomAttributes(inherit: true)
-            .OfType<IAuthorizeData>()
-            .Select(authorizeData => authorizeData.Policy)
-            .OfType<string>()
-            .Distinct();
-
-        foreach (var policy in policies)
+        foreach (var policy in PagePolicies)
         {
             if (await AuthorizationService.IsAuthorized(user, policy) is false)
             {

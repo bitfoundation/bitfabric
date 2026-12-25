@@ -1,0 +1,44 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+section {
+    width: 100%;
+}
+
+::deep {
+    .tenants {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    // A long list scrolls in itself, so what comes below it on the page stays in reach.
+    .switch-targets {
+        overflow-y: auto;
+        max-height: 20rem;
+    }
+
+    .tenants > * + * {
+        border-block-start: 1px solid $bit-color-border-secondary;
+    }
+
+    .tenant {
+        gap: 0.75rem;
+        display: flex;
+        min-height: 3rem;
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .tenant-content {
+        flex: 1;
+        gap: 0.75rem;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .tenant-name {
+        flex: 1;
+        min-width: 0;
+        text-align: start;
+    }
+}
