@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>دسترسی شما به {0} غیرفعال شده است. از یکی از مدیران آن بخواهید دوباره فعالش کند.</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>یک مستأجر انتخاب کنید</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>مستأجرهای شما</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>جستجوی مستأجرها</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>هیچ مستأجری این نام را ندارد.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>دعوتتان را بپذیرید</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>هنوز عضو هیچ مستأجری نیستید</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>در {0} به این صفحه دسترسی ندارید</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>این صفحه داده‌های یک مستأجر را نشان می‌دهد. دعوت را بپذیرید تا همین‌جا باز شود.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>این صفحه داده‌های یک مستأجر را نشان می‌دهد. مال خودتان را انتخاب کنید تا همین‌جا باز شود.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>این صفحه داده‌های یک مستأجر را نشان می‌دهد. یک مستأجر بسازید یا بخواهید شما را دعوت کنند، بعد برگردید.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>یکی از ادمین‌های آن می‌تواند دسترسی را به شما بدهد. اگر در مستأجر دیگری دسترسی دارید، همین‌جا به آن بروید.</value>
+  </data>
 </root>

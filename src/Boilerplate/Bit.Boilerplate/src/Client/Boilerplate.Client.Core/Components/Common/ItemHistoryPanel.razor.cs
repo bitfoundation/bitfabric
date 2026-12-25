@@ -53,6 +53,12 @@ public partial class ItemHistoryPanel
         loadedItemId = ItemId;
         status = AuditListStatus.Loading;
 
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+        {
+            await IsOpenChanged.InvokeAsync(false);
+            return;
+        }
+
         try
         {
             var page = await auditController.WithQuery(new ODataQuery { OrderBy = $"{nameof(AuditEntryDto.At)} desc" })

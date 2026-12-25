@@ -22,6 +22,7 @@ public partial class PrivilegedSessionsList
         await Load();
     }
 
+    /// <summary>Reads the devices and, once there is room for this one, takes the place, which opens the page that asked for it.</summary>
     private async Task Load()
     {
         loadFailed = false;
@@ -35,6 +36,11 @@ public partial class PrivilegedSessionsList
             sessions = [.. (await userController.GetUserSessions(CurrentCancellationToken))
                 .Where(session => session.Privileged && session.Id != user.GetSessionId())
                 .OrderBy(session => session.RenewedOn)];
+
+            if (RemoveCount <= 0)
+            {
+                await AuthManager.RefreshToken(requestedBy: nameof(PrivilegedSessionsList));
+            }
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {
@@ -60,12 +66,6 @@ public partial class PrivilegedSessionsList
             await userController.RevokeSession(session.Id, CurrentCancellationToken);
 
             await Load();
-
-            if (loadFailed is false && RemoveCount <= 0)
-            {
-                // This device takes the free place at its next refresh, and the page that asked for it opens.
-                await AuthManager.RefreshToken(requestedBy: nameof(PrivilegedSessionsList));
-            }
         }
         finally
         {

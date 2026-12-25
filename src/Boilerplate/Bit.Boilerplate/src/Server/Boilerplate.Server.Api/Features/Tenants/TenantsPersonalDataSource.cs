@@ -33,6 +33,7 @@ public partial class TenantsPersonalDataSource : IPersonalDataSource
                 TenantTitle = tenantUser.Tenant!.Title,
                 // Null while the invitation is still open, or after you left the organisation.
                 tenantUser.AcceptedOn,
+                tenantUser.LastUsedOn,
                 tenantUser.DisabledOn
             })
             .ToArrayAsync(cancellationToken);

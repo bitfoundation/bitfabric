@@ -13,8 +13,8 @@ else
         @if (isOpened)
         {
             <BitMessage Color="BitColor.Success" Variant="BitVariant.Outline" Style="flex-shrink:0">
-                <Content>The page they asked for is open.</Content>
-                <Actions><BitButton Size="BitSize.Small" Variant="BitVariant.Text" OnClick="StartOver">Start over</BitButton></Actions>
+                <Content>@Localizer[nameof(WorkbenchStrings.NotAuthorizedPageOpened)]</Content>
+                <Actions><BitButton Size="BitSize.Small" Variant="BitVariant.Text" OnClick="StartOver">@Localizer[nameof(WorkbenchStrings.NotAuthorizedStartOver)]</BitButton></Actions>
             </BitMessage>
             <Boilerplate.Client.Core.Components.Pages.Management.UsersPage />
         }

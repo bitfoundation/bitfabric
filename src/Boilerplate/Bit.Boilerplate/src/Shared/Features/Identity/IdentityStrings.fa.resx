@@ -1271,4 +1271,19 @@
   <data name="UserDisabled" xml:space="preserve">
     <value>حساب شما غیرفعال شده است. برای فعال شدن دوباره‌ی آن با پشتیبانی تماس بگیرید.</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>دیدن همه‌ی نشست‌های من</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>از یکی از این دستگاه‌ها خارج شوید</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>از {0} تا از این دستگاه‌ها خارج شوید</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>خروج از {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>نرسید؟ آن را بفرستید با</value>
+  </data>
 </root>

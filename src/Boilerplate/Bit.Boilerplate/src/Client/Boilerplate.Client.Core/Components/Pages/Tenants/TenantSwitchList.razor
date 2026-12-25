@@ -31,7 +31,7 @@
         {
             @if (invitations.Length > 0)
             {
-                <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer["Your tenants"]</BitText>
+                <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.YourTenants)]</BitText>
             }
 
             @if (switchTargets.Length >= SearchFrom)
@@ -39,11 +39,11 @@
                 <BitSearchBox @bind-Value="searchText"
                               Immediate DebounceTime="150"
                               FullWidth
-                              Placeholder="@Localizer["Search tenants"]"
-                              AriaLabel="@Localizer["Search tenants"]" />
+                              Placeholder="@Localizer[nameof(AppStrings.SearchTenants)]"
+                              AriaLabel="@Localizer[nameof(AppStrings.SearchTenants)]" />
             }
 
-            <BitCard FullWidth NoShadow Border="BitColorKind.Secondary" Class="tenants switch-targets" role="list" aria-label="@Localizer["Your tenants"]">
+            <BitCard FullWidth NoShadow Border="BitColorKind.Secondary" Class="tenants switch-targets" role="list" aria-label="@Localizer[nameof(AppStrings.YourTenants)]">
                 @foreach (var tenant in FoundTargets)
                 {
                     <div @key="tenant.Id" role="listitem">
@@ -66,7 +66,7 @@
                 }
                 @if (FoundTargets.Any() is false)
                 {
-                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="tenant">@Localizer["No tenant has this name."]</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="tenant">@Localizer[nameof(AppStrings.NoTenantHasThisName)]</BitText>
                 }
             </BitCard>
         }

@@ -1271,4 +1271,19 @@
   <data name="UserDisabled" xml:space="preserve">
     <value>حسابك معطّل. تواصل مع الدعم لإعادة تفعيله.</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>عرض كل جلساتي</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>سجّل الخروج من أحد هذه الأجهزة</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>سجّل الخروج من {0} من هذه الأجهزة</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>تسجيل الخروج من {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>لم يصل؟ أرسله عبر</value>
+  </data>
 </root>

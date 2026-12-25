@@ -1271,4 +1271,19 @@
   <data name="UserDisabled" xml:space="preserve">
     <value>您的账户已被禁用。请联系支持团队重新启用。</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>查看我的所有会话</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>退出其中一台设备</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>退出其中 {0} 台设备</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>退出 {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>没收到？改用以下方式发送</value>
+  </data>
 </root>

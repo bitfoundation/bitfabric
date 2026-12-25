@@ -1271,4 +1271,19 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="UserDisabled" xml:space="preserve">
     <value>Je account is uitgeschakeld. Neem contact op met support om het weer te laten inschakelen.</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>Al mijn sessies bekijken</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>Meld je af op een van deze apparaten</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>Meld je af op {0} van deze apparaten</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>Afmelden op {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>Niet aangekomen? Verstuur via</value>
+  </data>
 </root>

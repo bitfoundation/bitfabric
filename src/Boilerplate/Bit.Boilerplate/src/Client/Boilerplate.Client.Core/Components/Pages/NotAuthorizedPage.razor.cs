@@ -60,8 +60,8 @@ public partial class NotAuthorizedPage
             // Let's update the access token by refreshing it when a refresh token is available.
             // Following this procedure, the newly acquired access token may now include the necessary roles or claims.
             // TryRefreshingToken is checked FIRST: arriving here having already been refreshed once for this
-            // destination means the refresh cannot help, so a second round trip is pure cost.
-            if (TryRefreshingToken is not false && string.IsNullOrWhiteSpace(refreshToken) is false)
+            // destination means the refresh cannot help, so a second round trip is pure cost. Neither can it elevate the session.
+            if (TryRefreshingToken is not false && string.IsNullOrWhiteSpace(refreshToken) is false && await LacksOnlyElevation() is false)
             {
                 var accessToken = await AuthManager.RefreshToken(requestedBy: nameof(NotAuthorizedPage));
                 if (string.IsNullOrWhiteSpace(accessToken) is false && ReturnUrl is not null)
@@ -91,6 +91,8 @@ public partial class NotAuthorizedPage
             await FindNeed();
         }
     }
+
+    private async Task<bool> LacksOnlyElevation() => await GetFailedPolicies((await AuthenticationStateTask).User) is [AuthPolicies.ELEVATED_ACCESS];
 
     private async Task FindNeed()
     {
@@ -151,27 +153,27 @@ public partial class NotAuthorizedPage
     private string NeedTitle => need switch
     {
         //#if (multitenant == true)
-        Need.Tenant => HasOnlyInvitations ? Localizer["Accept your invitation"]
-            : HasTenantToEnter || loadFailed ? Localizer["Select a tenant"]
-            : Localizer["You aren't in a tenant yet"],
-        Need.OtherTenant => Localizer["You don't have access to this page in {0}", CurrentTenantName ?? ""],
+        Need.Tenant => HasOnlyInvitations ? Localizer[nameof(AppStrings.NotAuthorizedInvitedTitle)]
+            : HasTenantToEnter || loadFailed ? Localizer[nameof(AppStrings.SelectATenant)]
+            : Localizer[nameof(AppStrings.NotAuthorizedNoTenantTitle)],
+        Need.OtherTenant => Localizer[nameof(AppStrings.NotAuthorizedOtherTenantTitle), CurrentTenantName ?? ""],
         //#endif
-        Need.PrivilegedSession => Localizer["You're signed in on too many devices"],
+        Need.PrivilegedSession => Localizer[nameof(AppStrings.NotAuthorizedDevicesTitle)],
         Need.ElevatedAccess => Localizer[nameof(AppStrings.ElevatedAccessTitle)],
-        _ => Localizer["You don't have access to this page"]
+        _ => Localizer[nameof(AppStrings.NotAuthorizedAccessTitle)]
     };
 
     private string NeedMessage => need switch
     {
         //#if (multitenant == true)
-        Need.Tenant => HasOnlyInvitations ? Localizer["This page shows one tenant's data. Accept the invitation and it opens right here."]
-            : HasTenantToEnter || loadFailed ? Localizer["This page shows one tenant's data. Pick yours and it opens right here."]
-            : Localizer["This page shows one tenant's data. Create a tenant, or ask yours to invite you, then come back."],
-        Need.OtherTenant => Localizer["One of its admins can give it to you. If you have access in another tenant, switch to it here."],
+        Need.Tenant => HasOnlyInvitations ? Localizer[nameof(AppStrings.NotAuthorizedInvitedMessage)]
+            : HasTenantToEnter || loadFailed ? Localizer[nameof(AppStrings.NotAuthorizedSelectTenantMessage)]
+            : Localizer[nameof(AppStrings.NotAuthorizedNoTenantMessage)],
+        Need.OtherTenant => Localizer[nameof(AppStrings.NotAuthorizedOtherTenantMessage)],
         //#endif
-        Need.PrivilegedSession => Localizer["This page opens on a limited number of your devices. Make room for this one and it opens right here."],
-        Need.ElevatedAccess => Localizer["This page has sensitive information. Confirm it's you and it opens right here."],
-        _ => Localizer["Someone who manages this app can give it to you."]
+        Need.PrivilegedSession => Localizer[nameof(AppStrings.NotAuthorizedDevicesMessage)],
+        Need.ElevatedAccess => Localizer[nameof(AppStrings.NotAuthorizedVerifyMessage)],
+        _ => Localizer[nameof(AppStrings.NotAuthorizedAccessMessage)]
     };
 
     //#if (multitenant == true)

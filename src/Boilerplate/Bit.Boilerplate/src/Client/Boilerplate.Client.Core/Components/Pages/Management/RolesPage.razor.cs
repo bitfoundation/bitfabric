@@ -66,6 +66,13 @@ public partial class RolesPage
     {
         try
         {
+            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            {
+                loadFailed = true;
+                rolesCount = null;
+                return new([], 0);
+            }
+
             var query = new ODataQuery
             {
                 Skip = request.StartIndex,
@@ -114,6 +121,13 @@ public partial class RolesPage
 
         try
         {
+            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            {
+                membersLoadFailed = true;
+                membersCount = null;
+                return new([], 0);
+            }
+
             var page = await roleManagementController.WithQuery(UserDto.ListQuery(membersSearchText, request.StartIndex, request.Count))
                                                      .GetMembers(selectedRole.Id, request.CancellationToken);
 
@@ -145,6 +159,12 @@ public partial class RolesPage
 
         try
         {
+            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            {
+                nonMembersLoadFailed = true;
+                return new([], 0);
+            }
+
             // The users added here keep their rows, which the server no longer returns.
             var end = request.StartIndex + request.Count;
             var addedBefore = addedUsers.Keys.Count(index => index < request.StartIndex);
@@ -181,6 +201,8 @@ public partial class RolesPage
 
     private async Task RefreshData()
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
         await SelectRole(null);
 
         await rolesList.RefreshDataAsync();
@@ -188,6 +210,8 @@ public partial class RolesPage
 
     private async Task SelectRole(RoleDto? role)
     {
+        if (role is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
         CancellationTokenSource? loadCts = null;
 
         if (loadRoleDataCts is not null)

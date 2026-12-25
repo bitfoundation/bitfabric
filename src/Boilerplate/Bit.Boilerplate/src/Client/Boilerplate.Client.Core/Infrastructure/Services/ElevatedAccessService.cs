@@ -10,9 +10,43 @@ public partial class ElevatedAccessService
 {
     [AutoInject] private BitModalService modalService = default!;
 
+    private int waitingCallers;
+    private Task<bool>? prompt;
+    private Action<bool>? completePrompt;
+
+    /// <summary>Callers that ask while the prompt is open share it and its answer.</summary>
     public async Task<bool> Show(CancellationToken cancellationToken)
     {
-        TaskCompletionSource<bool> tcs = new();
+        if (prompt is null or { IsCompleted: true })
+        {
+            prompt = Open();
+        }
+
+        waitingCallers++;
+
+        try
+        {
+            return await prompt.WaitAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+        finally
+        {
+            waitingCallers--;
+
+            // The pages that asked to elevate can go away with the prompt still open, leaving nobody to answer it.
+            if (waitingCallers is 0 && prompt.IsCompleted is false)
+            {
+                completePrompt?.Invoke(false);
+            }
+        }
+    }
+
+    private async Task<bool> Open()
+    {
+        TaskCompletionSource<bool> tcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
         BitModalReference? modalReference = null;
 
         void Complete(bool elevated)
@@ -20,6 +54,8 @@ public partial class ElevatedAccessService
             tcs.TrySetResult(elevated);
             modalReference?.Close();
         }
+
+        completePrompt = Complete;
 
         Dictionary<string, object> modalComponentParameters = new()
         {
@@ -36,8 +72,11 @@ public partial class ElevatedAccessService
 
         modalReference = await modalService.Show<ElevatedAccessModal>(modalComponentParameters, modalParameters);
 
-        // The page that asked to elevate can go away with the prompt still open, leaving nobody to answer it.
-        await using var whenCallerGivesUp = cancellationToken.Register(() => Complete(false));
+        // The callers may have gone away while it was opening.
+        if (tcs.Task.IsCompleted)
+        {
+            modalReference.Close();
+        }
 
         return await tcs.Task;
     }

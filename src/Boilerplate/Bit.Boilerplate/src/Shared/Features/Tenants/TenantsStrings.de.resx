@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>Ihr Zugang zu {0} ist deaktiviert. Bitten Sie dort einen Admin, ihn wieder zu aktivieren.</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>Mandant auswählen</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>Ihre Mandanten</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>Mandanten suchen</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>Kein Mandant hat diesen Namen.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>Nehmen Sie Ihre Einladung an</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>Sie gehören noch keinem Mandanten an</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>Sie haben in {0} keinen Zugriff auf diese Seite</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>Diese Seite zeigt die Daten eines Mandanten. Nehmen Sie die Einladung an, und sie öffnet sich gleich hier.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>Diese Seite zeigt die Daten eines Mandanten. Wählen Sie Ihren aus, und sie öffnet sich gleich hier.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>Diese Seite zeigt die Daten eines Mandanten. Erstellen Sie einen Mandanten oder lassen Sie sich von Ihrem einladen, und kommen Sie dann zurück.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>Ein Admin dort kann ihn Ihnen geben. Wenn Sie in einem anderen Mandanten Zugriff haben, wechseln Sie hier dorthin.</value>
+  </data>
 </root>

@@ -326,18 +326,18 @@ public static class WorkbenchPageCatalog
                 new(NotAuthorizedHost.CaseSwitch, nameof(WorkbenchStrings.NotAuthorizedSwitchCase),
                 [
                     //#if (multitenant == true)
-                    new(NotAuthorizedHost.NoTenantCase, "Select a tenant"),
-                    new(NotAuthorizedHost.InvitedCase, "Only an invitation"),
-                    new(NotAuthorizedHost.ManyTenantsCase, "Many tenants"),
-                    new(NotAuthorizedHost.NoTenantsCase, "No tenant at all"),
-                    new(NotAuthorizedHost.OtherTenantCase, "No access in this tenant"),
+                    new(NotAuthorizedHost.NoTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenant)),
+                    new(NotAuthorizedHost.InvitedCase, nameof(WorkbenchStrings.NotAuthorizedCaseInvited)),
+                    new(NotAuthorizedHost.ManyTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseManyTenants)),
+                    new(NotAuthorizedHost.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
+                    new(NotAuthorizedHost.OtherTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseOtherTenant)),
                     //#endif
-                    new(NotAuthorizedHost.PrivilegeCase, "One device too many"),
-                    new(NotAuthorizedHost.PrivilegeTwoCase, "Two devices too many"),
-                    new(NotAuthorizedHost.VerifyCase, "Verify: every way"),
-                    new(NotAuthorizedHost.CodeCase, "Verify: only a code"),
-                    new(NotAuthorizedHost.EverythingCase, "All, one by one"),
-                    new(NotAuthorizedHost.ForbiddenCase, "No access at all"),
+                    new(NotAuthorizedHost.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
+                    new(NotAuthorizedHost.PrivilegeTwoCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilegeTwo)),
+                    new(NotAuthorizedHost.VerifyCase, nameof(WorkbenchStrings.NotAuthorizedCaseVerify)),
+                    new(NotAuthorizedHost.CodeCase, nameof(WorkbenchStrings.NotAuthorizedCaseCode)),
+                    new(NotAuthorizedHost.EverythingCase, nameof(WorkbenchStrings.NotAuthorizedCaseEverything)),
+                    new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
                     new(NotAuthorizedHost.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
                 ])
             ]

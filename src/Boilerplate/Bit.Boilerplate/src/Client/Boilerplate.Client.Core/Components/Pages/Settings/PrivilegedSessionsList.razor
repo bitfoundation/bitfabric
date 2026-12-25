@@ -14,7 +14,7 @@
     else
     {
         <BitText Typography="BitTypography.Subtitle2" Element="h3" aria-live="polite">
-            @(RemoveCount == 1 ? Localizer["Sign out of one of these devices"] : Localizer["Sign out of {0} of these devices", RemoveCount])
+            @(RemoveCount == 1 ? Localizer[nameof(AppStrings.SignOutOfOneDevice)] : Localizer[nameof(AppStrings.SignOutOfSomeDevices), RemoveCount])
         </BitText>
 
         <BitCard FullWidth NoShadow Border="BitColorKind.Secondary" Class="devices" role="list" aria-label="@Localizer[nameof(AppStrings.OtherSessions)]">
@@ -41,7 +41,7 @@
                                Variant="BitVariant.Outline"
                                Loading="removingSessionId == session.Id"
                                Disabled="removingSessionId is not null && removingSessionId != session.Id"
-                               AriaLabel="@Localizer["Sign out of {0}", session.DeviceInfo ?? session.DisplayAddress ?? ""]"
+                               AriaLabel="@Localizer[nameof(AppStrings.SignOutOfDevice), session.DeviceInfo ?? session.DisplayAddress ?? ""]"
                                OnClick="WrapHandled(() => Remove(session))">
                         @Localizer[nameof(AppStrings.SignOut)]
                     </BitButton>

@@ -42,6 +42,20 @@
                         </BitText>
                     </BitActionButton>
                 }
+                else
+                {
+                    <AuthorizeView Context="auth">
+                        @if (auth.User.GetTenantId() is null)
+                        {
+                            <BitActionButton Class="current-tenant"
+                                             IconName="@BitIconName.Org"
+                                             Href="@PageUrls.ManageMyTenants"
+                                             NoWrap>
+                                <BitText Typography="BitTypography.Caption1">@Localizer[nameof(AppStrings.SelectATenant)]</BitText>
+                            </BitActionButton>
+                        }
+                    </AuthorizeView>
+                }
                 @*#endif*@
                 <BitActionButton Class="app-version" OnClick="WrapHandled(UpdateApp)">
                     <BitText Class="app-latin-digits" Typography="BitTypography.Caption1">@TelemetryContext.AppVersion</BitText>

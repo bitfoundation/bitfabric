@@ -626,9 +626,6 @@
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>Du är inte behörig</value>
   </data>
-  <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
-    <value>Du har inte behörighet att komma åt denna sida.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>Bilden är för liten. Minsta tillåtna dimensioner är {0}x{1}, men nuvarande dimensioner är {2}x{3}.</value>
   </data>
@@ -737,7 +734,7 @@
     <value>Bekräfta att det är du</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>Den här ändringen påverkar kontots säkerhet.</value>
+    <value>Du är på väg att se eller ändra något känsligt.</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>Använd fingeravtryck eller Face ID</value>
@@ -1893,5 +1890,29 @@
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
     <value>aktiverade din åtkomst</value>
+  </data>
+  <data name="NotAuthorizedStepsLeft" xml:space="preserve">
+    <value>{0} steg kvar</value>
+  </data>
+  <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
+    <value>Det här kan du göra</value>
+  </data>
+  <data name="NotAuthorizedSignInMessage" xml:space="preserve">
+    <value>Logga in så öppnas sidan här direkt.</value>
+  </data>
+  <data name="NotAuthorizedAccessTitle" xml:space="preserve">
+    <value>Du har inte åtkomst till den här sidan</value>
+  </data>
+  <data name="NotAuthorizedAccessMessage" xml:space="preserve">
+    <value>Någon som hanterar appen kan ge dig den.</value>
+  </data>
+  <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
+    <value>Du är inloggad på för många enheter</value>
+  </data>
+  <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
+    <value>Sidan öppnas på ett begränsat antal av dina enheter. Gör plats för den här så öppnas den direkt.</value>
+  </data>
+  <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
+    <value>Sidan innehåller känslig information. Bekräfta att det är du så öppnas den direkt.</value>
   </data>
 </root>

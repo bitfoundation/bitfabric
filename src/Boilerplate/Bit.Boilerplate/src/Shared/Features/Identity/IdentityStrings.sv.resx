@@ -1271,4 +1271,19 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="UserDisabled" xml:space="preserve">
     <value>Ditt konto är inaktiverat. Kontakta supporten för att få det aktiverat igen.</value>
   </data>
+  <data name="SeeAllMySessions" xml:space="preserve">
+    <value>Visa alla mina sessioner</value>
+  </data>
+  <data name="SignOutOfOneDevice" xml:space="preserve">
+    <value>Logga ut från en av de här enheterna</value>
+  </data>
+  <data name="SignOutOfSomeDevices" xml:space="preserve">
+    <value>Logga ut från {0} av de här enheterna</value>
+  </data>
+  <data name="SignOutOfDevice" xml:space="preserve">
+    <value>Logga ut från {0}</value>
+  </data>
+  <data name="SendPhoneCodeAgainBy" xml:space="preserve">
+    <value>Kom den inte? Skicka den med</value>
+  </data>
 </root>

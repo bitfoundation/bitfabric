@@ -52,6 +52,12 @@ public partial class AppSettingsPage
 
     private async Task Load()
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+        {
+            (isLoading, loadFailed) = (false, true);
+            return;
+        }
+
         isLoading = true;
 
         try

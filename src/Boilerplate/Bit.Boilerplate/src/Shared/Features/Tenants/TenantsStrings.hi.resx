@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>{0} तक आपकी पहुँच अक्षम है। इसे फिर से सक्षम करने के लिए उसके किसी एडमिन से कहें।</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>एक टेनेंट चुनें</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>आपके टेनेंट</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>टेनेंट खोजें</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>इस नाम का कोई टेनेंट नहीं है।</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>अपना आमंत्रण स्वीकार करें</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>आप अभी किसी टेनेंट में नहीं हैं</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>{0} में आपके पास इस पेज का एक्सेस नहीं है</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>यह पेज एक टेनेंट का डेटा दिखाता है। आमंत्रण स्वीकार करें और यह यहीं खुल जाएगा।</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>यह पेज एक टेनेंट का डेटा दिखाता है। अपना चुनें और यह यहीं खुल जाएगा।</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>यह पेज एक टेनेंट का डेटा दिखाता है। एक टेनेंट बनाएँ, या अपने टेनेंट से आमंत्रण माँगें, फिर वापस आएँ।</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>इसका कोई एडमिन आपको यह दे सकता है। अगर किसी दूसरे टेनेंट में आपके पास एक्सेस है, तो यहीं उस पर स्विच करें।</value>
+  </data>
 </root>

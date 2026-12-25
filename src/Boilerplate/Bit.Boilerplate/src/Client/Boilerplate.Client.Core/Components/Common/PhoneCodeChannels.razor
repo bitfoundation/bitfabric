@@ -5,7 +5,7 @@
     <section>
         @if (ChannelsToOffer.Any())
         {
-            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer["Didn't arrive? Send it by"]</BitText>
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.SendPhoneCodeAgainBy)]</BitText>
 
             <div class="channels">
                 @foreach (var channel in ChannelsToOffer)

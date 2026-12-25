@@ -1226,16 +1226,16 @@
         <value>情况</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>未选择租户</value>
+        <value>选择租户</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>没有可切换的租户</value>
+        <value>没有任何租户</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
-        <value>没有特权会话</value>
+        <value>多了一台设备</value>
     </data>
     <data name="NotAuthorizedCaseForbidden" xml:space="preserve">
-        <value>没有权限</value>
+        <value>完全无权访问</value>
     </data>
     <data name="CalendarViewDay" xml:space="preserve">
         <value>日</value>
@@ -5966,5 +5966,32 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>对话框</value>
+    </data>
+    <data name="NotAuthorizedCaseInvited" xml:space="preserve">
+        <value>只有一份邀请</value>
+    </data>
+    <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
+        <value>租户很多</value>
+    </data>
+    <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
+        <value>在此租户中无权访问</value>
+    </data>
+    <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
+        <value>多了两台设备</value>
+    </data>
+    <data name="NotAuthorizedCaseVerify" xml:space="preserve">
+        <value>验证：所有方式</value>
+    </data>
+    <data name="NotAuthorizedCaseCode" xml:space="preserve">
+        <value>验证：仅验证码</value>
+    </data>
+    <data name="NotAuthorizedCaseEverything" xml:space="preserve">
+        <value>全部，逐一进行</value>
+    </data>
+    <data name="NotAuthorizedPageOpened" xml:space="preserve">
+        <value>所请求的页面已打开。</value>
+    </data>
+    <data name="NotAuthorizedStartOver" xml:space="preserve">
+        <value>重新开始</value>
     </data>
 </root>

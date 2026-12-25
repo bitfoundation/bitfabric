@@ -139,20 +139,9 @@ public partial class ChromeShell
             })]
         });
 
-        //#if (multitenant == true)
-        var tenantIsSelected = await AuthorizationService.IsAuthorized(authUser, AuthPolicies.TENANT_SELECTED);
-        //#endif
-
         //#if (module == "Admin")
         var dashboard = await AuthorizationService.IsAuthorized(authUser, AppFeatures.AdminPanel.Dashboard_View);
         var manageProductCatalog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.AdminPanel.ProductCatalog_View);
-
-        //#if (multitenant == true)
-        if (tenantIsSelected is false)
-        {
-            dashboard = manageProductCatalog = false;
-        }
-        //#endif
 
         if (dashboard || manageProductCatalog)
         {
@@ -206,14 +195,6 @@ public partial class ChromeShell
         //#endif
 
         //#if (multitenant == true)
-        if (tenantIsSelected is false)
-        {
-            manageRoles = manageUsers = viewActivityLog = false;
-            //#if (signalR == true)
-            manageAiPrompt = false;
-            //#endif
-        }
-
         var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
         //#endif
 

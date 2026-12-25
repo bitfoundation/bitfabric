@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>Your access to {0} is disabled. Ask one of its admins to enable it again.</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>Select a tenant</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>Your tenants</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>Search tenants</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>No tenant has this name.</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>Accept your invitation</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>You aren't in a tenant yet</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>You don't have access to this page in {0}</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>This page shows one tenant's data. Accept the invitation and it opens right here.</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>This page shows one tenant's data. Pick yours and it opens right here.</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>This page shows one tenant's data. Create a tenant, or ask yours to invite you, then come back.</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>One of its admins can give it to you. If you have access in another tenant, switch to it here.</value>
+  </data>
 </root>

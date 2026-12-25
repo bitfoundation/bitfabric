@@ -262,4 +262,37 @@
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>您对 {0} 的访问权限已被禁用。请联系其管理员重新启用。</value>
   </data>
+  <data name="SelectATenant" xml:space="preserve">
+    <value>选择租户</value>
+  </data>
+  <data name="YourTenants" xml:space="preserve">
+    <value>你的租户</value>
+  </data>
+  <data name="SearchTenants" xml:space="preserve">
+    <value>搜索租户</value>
+  </data>
+  <data name="NoTenantHasThisName" xml:space="preserve">
+    <value>没有叫这个名称的租户。</value>
+  </data>
+  <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
+    <value>接受邀请</value>
+  </data>
+  <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
+    <value>你还不属于任何租户</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
+    <value>你在 {0} 中无权访问此页面</value>
+  </data>
+  <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
+    <value>此页面显示某个租户的数据。接受邀请后，它会直接在这里打开。</value>
+  </data>
+  <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
+    <value>此页面显示某个租户的数据。选择你的租户，它会直接在这里打开。</value>
+  </data>
+  <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
+    <value>此页面显示某个租户的数据。请创建租户，或请你的租户邀请你，然后再回来。</value>
+  </data>
+  <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
+    <value>它的管理员可以为你开通。如果你在另一个租户中有权访问，请在这里切换过去。</value>
+  </data>
 </root>

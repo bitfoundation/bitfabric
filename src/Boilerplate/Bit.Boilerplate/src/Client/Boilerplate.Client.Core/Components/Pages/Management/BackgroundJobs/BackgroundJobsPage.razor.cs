@@ -90,6 +90,10 @@ public partial class BackgroundJobsPage
 
                 await InvokeAsync(async () =>
                 {
+                    // Nobody may be here to confirm it's them, so nothing is asked until the user reads or changes something.
+                    if (await AuthorizationService.IsAuthorized((await AuthenticationStateTask).User, AuthPolicies.ELEVATED_ACCESS) is false)
+                        return;
+
                     await Refresh(showErrors: false);
                     StateHasChanged();
                 });
@@ -98,7 +102,12 @@ public partial class BackgroundJobsPage
         catch (OperationCanceledException) { }
     }
 
-    private async Task RefreshAll() => await Refresh(showErrors: true);
+    private async Task RefreshAll()
+    {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await Refresh(showErrors: true);
+    }
 
     private async Task Refresh(bool showErrors)
     {
@@ -161,6 +170,12 @@ public partial class BackgroundJobsPage
     {
         try
         {
+            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            {
+                jobsFailed = true;
+                return new([], 0);
+            }
+
             var byTime = request.Sorts.FirstOrDefault(sort => sort.ColumnId == nameof(BackgroundJobDto.At));
             bool? ascending = byTime is null ? null : byTime.Direction is BitDataGridSortDirection.Ascending;
 
@@ -192,14 +207,13 @@ public partial class BackgroundJobsPage
 
     private async Task SelectState(BackgroundJobState state)
     {
-        var changed = state != selected || showRecurring;
+        if (state == selected && showRecurring is false)
+            return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         selected = state;
         showRecurring = false;
-
-        if (changed is false)
-            return;
-
         selectedJobs = [];
 
         // A new grid reads its first page by itself; the one already shown is told to.
@@ -220,6 +234,8 @@ public partial class BackgroundJobsPage
 
     private async Task SelectRecurring()
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
         showRecurring = true;
         selectedJobs = [];
 
@@ -231,6 +247,8 @@ public partial class BackgroundJobsPage
         if (Enum.TryParse<BackgroundJobsPeriod>(key, out var picked) is false || picked == period)
             return;
 
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
         period = picked;
         history = null;
 
@@ -239,7 +257,12 @@ public partial class BackgroundJobsPage
 
     private void SetAutoRefresh(bool value) => autoRefresh = value;
 
-    private void OpenJob(string id) => openJobId = id;
+    private async Task OpenJob(string id)
+    {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        openJobId = id;
+    }
 
     private void CloseJob(string? id)
     {
@@ -251,6 +274,8 @@ public partial class BackgroundJobsPage
 
     private async Task Requeue(string[] ids)
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
         await backgroundJobsController.Retry(ids, CurrentCancellationToken);
 
         SnackBarService.Success(ids.Length == 1 ? Localizer[nameof(AppStrings.BackgroundJobsRequeuedOne), ids[0]] : Localizer[nameof(AppStrings.BackgroundJobsRequeuedMany), ids.Length]);
@@ -267,6 +292,8 @@ public partial class BackgroundJobsPage
     private async Task DeletePending()
     {
         var ids = pendingDelete;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         await backgroundJobsController.Delete(ids, CurrentCancellationToken);
 
@@ -289,6 +316,8 @@ public partial class BackgroundJobsPage
 
     private async Task RunRecurring(RecurringJobDto job)
     {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
         await backgroundJobsController.RunRecurringJob(job.Id, CurrentCancellationToken);
 
         SnackBarService.Success(Localizer[nameof(AppStrings.BackgroundJobsRecurringStarted), job.Id]);

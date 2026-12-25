@@ -1,0 +1,12 @@
+@if (isAuthorized is null)
+{
+    <LoadingComponent />
+}
+else if (isAuthorized is true)
+{
+    <RouteView RouteData="@RouteData" />
+}
+else
+{
+    <NotAuthorizedPage PageType="@RouteData.PageType" />
+}
