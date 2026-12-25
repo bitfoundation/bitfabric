@@ -169,12 +169,6 @@ public partial class FeaturesPage
         (Localizer[nameof(LandingStrings.AppHomeProtectionAnyone)], Localizer[nameof(LandingStrings.AppHomeProtectionAnyoneText)])
     ];
 
-    /// <summary>The cards of each grid, by its first card's id, so a card's "More info" can hold the others' height.</summary>
-    private readonly Dictionary<string, AppHomeCardGroup> cardGroups = [];
-
-    private AppHomeCardGroup GroupOf(string firstCardId) =>
-        cardGroups.TryGetValue(firstCardId, out var group) ? group : cardGroups[firstCardId] = new();
-
     /// <summary>A band's cards as one grid, or as two with its showcase between them, right after the card it names.</summary>
     private static IEnumerable<(AppHomeFeature[] Features, bool ShowcaseAfter)> GridsOf(AppHomeSection section)
     {
@@ -287,8 +281,9 @@ public partial class FeaturesPage
             new("image-editor", BitIconName.Photo2, Localizer[nameof(LandingStrings.AppHomeImageEditor)], Localizer[nameof(LandingStrings.AppHomeCropResizeAndDrawOnImagesInTheApp)]),
             new("scanner", BitIconName.QRCode, Localizer[nameof(LandingStrings.AppHomeBarcodeScanner)], Localizer[nameof(LandingStrings.AppHomeScanQRCodesAndBarcodesWithTheCamera)]),
             // Right after the barcode scanner, so a reader doesn't take the components for all the app can use (2026-11-27)
-            new("libraries", BitIconName.Library, Localizer[nameof(LandingStrings.AppHomeAnyLibraryYouNeed)], Localizer[nameof(LandingStrings.AppHomeAnyLibraryYouNeedText)], Explained: false, Details: LibrariesDetails),
+            new("libraries", BitIconName.Library, Localizer[nameof(LandingStrings.AppHomeAnyLibraryYouNeed)], Localizer[nameof(LandingStrings.AppHomeAnyLibraryYouNeedText)], Note: LibrariesNote),
             new("rebrand", BitIconName.Color, Localizer[nameof(LandingStrings.AppHomeRebrand)], Localizer[nameof(LandingStrings.AppHomeShowTheAIASiteOrADesignYouLikeAnd)]),
+            new("white-label", BitIconName.Tag, Localizer[nameof(LandingStrings.AppHomeWhiteLabel)], Localizer[nameof(LandingStrings.AppHomeWhiteLabelText)], Note: WhiteLabelNote),
             new("port", BitIconName.Forward, Localizer[nameof(LandingStrings.AppHomePort)], Localizer[nameof(LandingStrings.AppHomeBringAnAppYouAlreadyHaveOverFeature)]),
             new("deploy", BitIconName.Rocket, Localizer[nameof(LandingStrings.AppHomeDeploy)], Localizer[nameof(LandingStrings.AppHomeToYourOwnServerEasilyAndSecurelyAtA)]),
             new("troubleshoot", BitIconName.Repair, Localizer[nameof(LandingStrings.AppHomeTroubleshoot)], Localizer[nameof(LandingStrings.AppHomeTellYourAIWhatWentWrongOnTheLiveApp)]),
@@ -327,9 +322,7 @@ public partial class FeaturesPage
             new("performance-scan", BitIconName.Stopwatch, Localizer[nameof(LandingStrings.AppHomePerformanceScanner)], Localizer[nameof(LandingStrings.AppHomeHowFastYourPagesOpenWithAFixYourAI)]),
             new("seo-scan", BitIconName.Search, Localizer[nameof(LandingStrings.AppHomeSEOScanner)], Localizer[nameof(LandingStrings.AppHomeWhatKeepsYourPagesOutOfGoogleAndBing)]),
             new("accessibility-scan", BitIconName.AccessibilityChecker, Localizer[nameof(LandingStrings.AppHomeAccessibilityScanner)], Localizer[nameof(LandingStrings.AppHomeWhetherEveryoneCanUseYourAppScreen)]),
-            new("status-page", BitIconName.SyncStatus, Localizer[nameof(LandingStrings.AppHomeAStatusPage)], Localizer[nameof(LandingStrings.AppHomeOnYourOwnDomainSoYourCustomersSee)], More: AppHomeNumbers.DemoStatusPageUrl),
-            // Its demo is the Admin panel demo's status page on bit platform's own domain; Crysta's is named without a link until it's live (2026-12-15)
-            new("white-label", BitIconName.Color, Localizer[nameof(LandingStrings.AppHomeWhiteLabel)], Localizer[nameof(LandingStrings.AppHomeWhiteLabelText)], Explained: false, Url: AppHomeNumbers.WhiteLabelDemoUrl, Details: WhiteLabelDetails),
+            new("status-page", BitIconName.SyncStatus, Localizer[nameof(LandingStrings.AppHomeAStatusPage)], Localizer[nameof(LandingStrings.AppHomeOnYourOwnDomainSoYourCustomersSee)], More: AppHomeNumbers.OwnDomainStatusPageUrl),
             // The app's own notice reads the status page from bit Fabric, not from the app's server, so it speaks while that server is down
             new("status-notice", BitIconName.Megaphone, Localizer[nameof(LandingStrings.AppHomeYourAppTellsItsUsersWhenItSDown)], Localizer[nameof(LandingStrings.AppHomeEvenWithYourServerCompletelyDown)], More: AppHomeNumbers.DemoStatusPageUrl),
             // No "New" tag, as everything here is
@@ -363,7 +356,7 @@ public partial class FeaturesPage
         Localizer[nameof(LandingStrings.AppHomeIfAClientOfYoursWantsAnotherDatabase)]);
 
     /// <summary>
-    /// The libraries card's "More info": why the project takes each language, never .NET alone (bitfabric-internal/specs/product.md,
+    /// The libraries card's few lines: why the project takes each language, never .NET alone (bitfabric-internal/specs/product.md,
     /// Decisions, 2026-11-29): the UI runs in the browser and in the apps' WebView, so HTML, CSS, JavaScript and C# .NET (through
     /// WebAssembly in the browser) work there, and outside it the code runs natively, so Android's and Apple's own libraries work
     /// too. Then what it already runs (its own JavaScript, app.js; Firebase's native Android library through
@@ -371,7 +364,7 @@ public partial class FeaturesPage
     /// AndroidMavenLibrary item in a binding project, and for Objective-C and Swift a binding library or Native Library Interop, as
     /// no package manager installs them straight.
     /// </summary>
-    private AppHomeNote LibrariesDetails => field ??= new(
+    private AppHomeNote LibrariesNote => field ??= new(
         Localizer[nameof(LandingStrings.AppHomeAnyLibraryLead)],
         [
             ("C# .NET", Localizer[nameof(LandingStrings.AppHomeAnyLibraryCSharp)]),
@@ -381,13 +374,8 @@ public partial class FeaturesPage
         ],
         Localizer[nameof(LandingStrings.AppHomeAddingALibraryTakesALittleSetup)]);
 
-    /// <summary>The white-labeling card's "More info": what a team sets once, and the status pages that show it.</summary>
-    private AppHomeNote WhiteLabelDetails => field ??= new(
-        Localizer[nameof(LandingStrings.AppHomeWhiteLabelLead)],
-        [
-            (new Uri(AppHomeNumbers.WhiteLabelDemoUrl).Host, Localizer[nameof(LandingStrings.AppHomeWhiteLabelDemo)]),
-            ("Crysta", Localizer[nameof(LandingStrings.AppHomeWhiteLabelCrysta)])
-        ]);
+    /// <summary>The white-labeling card's two stores: one app in two brands.</summary>
+    private AppHomeNote WhiteLabelNote => field ??= new(Localizer[nameof(LandingStrings.AppHomeWhiteLabelLead)], [], Stores: AppHomeNumbers.WhiteLabelStores);
 
     /// <summary>Which apps each computer runs while you build, and that the pipeline builds them all anyway.</summary>
     private AppHomeNote ComputersNote => field ??= new(

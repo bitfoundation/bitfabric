@@ -2841,17 +2841,14 @@
     <value>White label</value>
   </data>
     <data name="AppHomeWhiteLabelText" xml:space="preserve">
-    <value>Din statussida med din logotyp, din färg och din egen domän, utan spår av bit Fabric.</value>
+    <value>Var och en av dina kunder får din app under sitt eget varumärke: sin logotyp, sin färg, sin AI-assistents namn och sin domän.</value>
   </data>
     <data name="AppHomeWhiteLabelLead" xml:space="preserve">
-    <value>Ange ditt teams logotyp, färg och webbplats en gång, så visar alla dina statussidor dem. Anslut din egen domän, till exempel status.yourapp.com, så nämner inget på sidan bit Fabric.</value>
+    <value>De här två butikerna är en och samma app. Var och en har sina egna produkter och data, och projektets egna tester kontrollerar att ingen av dem ser den andras. Ägaren väljer logotyp, färg och AI-assistentens namn på en inställningssida, utan utvecklare, och kan ansluta en egen domän. Öppna båda och jämför.</value>
   </data>
-    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
-    <value>Statussidan för Admin panel-demon, med bit platforms logotyp och färg.</value>
-  </data>
-    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
-    <value>CrystaCode.ai:s statussida, kommer snart.</value>
-  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>Fråga {0}</value>
+    </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI som din utvecklare</value>
   </data>
@@ -7192,9 +7189,6 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   </data>
   <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
     <value>En app för vår egen verksamhet, inte en prototyp eller en MVP, som vi fortsätter att bygga ut när vårt arbete förändras: uppdrag och schemaläggning, en teknikerapp som fungerar offline, foton och signaturer, fakturor och instrumentpaneler för cheferna.</value>
-  </data>
-  <data name="AppHomeMoreInfo" xml:space="preserve">
-    <value>Mer info</value>
   </data>
   <data name="AppHomeHow" xml:space="preserve">
     <value>Hur?</value>

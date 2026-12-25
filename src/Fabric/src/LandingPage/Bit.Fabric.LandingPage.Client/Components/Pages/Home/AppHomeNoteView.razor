@@ -9,6 +9,26 @@
 
     <BitText Typography="BitTypography.Body1">@Note.Lead</BitText>
 
+    @if (Note.Stores is not null)
+    {
+        <div class="ah-note-stores">
+            @foreach (var store in Note.Stores)
+            {
+                <BitLink Href="@store.Url" Target="_blank" Class="ah-store" Style="@($"--ah-store-color:{store.Color}")" AriaLabel="@Localizer[nameof(LandingStrings.AppHomeTryLive), store.Name]">
+                    <span class="ah-store-bar"><i></i><i></i><i></i><bdi dir="ltr">@(new Uri(store.Url).Host)</bdi></span>
+                    <span class="ah-store-name"><img src="@($"images/stores/{store.Id}-logo.webp")" alt="" width="24" height="24" />@store.Name</span>
+                    <span class="ah-store-pictures">
+                        @for (var picture = 1; picture <= 3; picture++)
+                        {
+                            <img src="@($"images/stores/{store.Id}-{picture}.webp")" alt="" />
+                        }
+                    </span>
+                    <span class="ah-store-ask"><i aria-hidden="true" class="bit-icon bit-icon--@BitIconName.Robot"></i>@Localizer[nameof(LandingStrings.AppHomeWhiteLabelAsk), store.Assistant]</span>
+                </BitLink>
+            }
+        </div>
+    }
+
     @if (Note.Facts.Length > 0)
     {
         <dl class="ah-note-facts">

@@ -2841,17 +2841,14 @@
     <value>Marca blanca</value>
   </data>
     <data name="AppHomeWhiteLabelText" xml:space="preserve">
-    <value>Tu página de estado con tu logotipo, tu color y tu propio dominio, sin rastro de bit Fabric.</value>
+    <value>Cada uno de tus clientes recibe tu app con su propia marca: su logotipo, su color, el nombre de su asistente de IA y su dominio.</value>
   </data>
     <data name="AppHomeWhiteLabelLead" xml:space="preserve">
-    <value>Configura una vez el logotipo, el color y el sitio web de tu equipo, y todas tus páginas de estado los muestran. Conecta tu propio dominio, como status.yourapp.com, y nada en la página menciona bit Fabric.</value>
+    <value>Estas dos tiendas son una sola app. Cada una tiene sus propios productos y datos, y las pruebas del propio proyecto comprueban que ninguna ve los de la otra. Su dueño elige el logotipo, el color y el nombre del asistente de IA en una página de configuración, sin desarrollador, y puede conectar un dominio propio. Abre las dos y compara.</value>
   </data>
-    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
-    <value>La página de estado de la demo del panel de administración, con el logotipo y el color de bit platform.</value>
-  </data>
-    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
-    <value>La página de estado de CrystaCode.ai, muy pronto.</value>
-  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>Preguntar a {0}</value>
+    </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>La IA como tu desarrollador</value>
   </data>
@@ -7192,9 +7189,6 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   </data>
   <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
     <value>Una aplicación para nuestras propias operaciones, no un prototipo ni un MVP, que vamos ampliando a medida que cambia nuestro trabajo: trabajos y planificación, una aplicación para técnicos que funciona sin conexión, fotos y firmas, facturas y paneles para los responsables.</value>
-  </data>
-  <data name="AppHomeMoreInfo" xml:space="preserve">
-    <value>Más información</value>
   </data>
   <data name="AppHomeHow" xml:space="preserve">
     <value>¿Cómo?</value>

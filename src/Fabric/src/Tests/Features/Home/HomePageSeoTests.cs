@@ -35,11 +35,12 @@ public partial class HomePageSeoTests
     private static readonly string[] HomeFilms = ["website", "two-step", "tenants", "admin-panel", "focused", "rtl", "offline", "gdpr"];
 
     /// <summary>
-    /// The cards with a "More info" today (bitfabric-internal/specs/home-page.md, "A card's More info"), by their feature's id,
-    /// and what it says, in English.
+    /// What /features says in a dialog rather than a film (bitfabric-internal/specs/home-page.md, "A card's few lines"), by its
+    /// card, in English.
     /// </summary>
-    private static readonly (string Card, string[] Lines)[] MoreInfos =
+    private static readonly (string Card, string[] Lines)[] Notes =
     [
+        ("white-labeling", [LandingStrings.AppHomeWhiteLabelLead, .. AppHomeNumbers.WhiteLabelStores.Select(store => store.Url)]),
         ("libraries", [LandingStrings.AppHomeAnyLibraryLead, LandingStrings.AppHomeAnyLibraryCSharp, LandingStrings.AppHomeAnyLibraryJavaScript, LandingStrings.AppHomeAnyLibraryJavaAndKotlin, LandingStrings.AppHomeAnyLibraryObjectiveC, LandingStrings.AppHomeAddingALibraryTakesALittleSetup])
     ];
 
@@ -48,7 +49,7 @@ public partial class HomePageSeoTests
     /// <summary>
     /// A crawler, which runs no script and opens nothing, reads what the pages keep closed or build only on a click: the films'
     /// text of /features and of the home page, and the status notice's note, hidden in their cards; the pictures' words; the
-    /// components showcase, closed; a card's More info, closed but in the page as hidden="until-found" and in /features.txt;
+    /// components showcase, closed; the few lines a card opens in a dialog, hidden in it and in /features.txt;
     /// and the answers to the home page's closed questions.
     /// </summary>
     [TestMethod]
@@ -74,27 +75,13 @@ public partial class HomePageSeoTests
             Assert.IsTrue(Contains(features, title), $"The {title} card is in the page.");
         }
 
-        // A card's More info: a toggle that says it is closed and which part it opens, and that part, closed but in the page
-        var page = new AngleSharp.Html.Parser.HtmlParser().ParseDocument(features);
         using var client = new HttpClient { BaseAddress = server.Address };
         var markdown = await client.GetStringAsync($"{LandingRoutes.Features}.txt", TestContext.CancellationToken);
-        foreach (var (card, lines) in MoreInfos)
+        foreach (var (card, lines) in Notes)
         {
-            var id = $"ah-more-{card}";
-
-            var toggle = page.GetElementById($"{id}-toggle");
-            Assert.IsNotNull(toggle, $"The {card} card has its More info toggle.");
-            Assert.AreEqual("false", toggle.GetAttribute("aria-expanded"), $"The {card} card's More info says it is closed: {toggle.OuterHtml}");
-            Assert.AreEqual($"{id}-content", toggle.GetAttribute("aria-controls"), $"The {card} card's More info names the part it opens.");
-
-            var part = page.GetElementById($"{id}-content");
-            Assert.IsNotNull(part, $"The {card} card's More info is in the page.");
-            Assert.AreEqual("until-found", part.GetAttribute("hidden"), $"The {card} card's More info is in the page, closed.");
-            Assert.IsFalse(part.HasAttribute("aria-hidden"), "Closed, it isn't hidden from the Markdown copy, which leaves aria-hidden parts out.");
-
             foreach (var line in lines)
             {
-                Assert.Contains(line, part.TextContent, $"The {card} card's More info has \"{line}\" inside it, in the prerendered page.");
+                Assert.IsTrue(Contains(features, line), $"The {card} card's \"{line}\" is in the page, though its dialog is closed.");
                 Assert.Contains(line, markdown, $"/features.txt has the {card} card's \"{line}\".");
             }
         }
