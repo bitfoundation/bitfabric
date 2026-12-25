@@ -1,9 +1,12 @@
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 
 public partial class RolesPage
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
+
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
 
     private RoleDto? selectedRole;
     private Guid? loadedRoleId;
@@ -39,6 +42,17 @@ public partial class RolesPage
     [AutoInject] Keyboard keyboard = default!;
     [AutoInject] SharedSettings sharedSettings = default!;
 
+
+    private string RolesCountText
+    {
+        get
+        {
+            if (CurrentTenant?.DisplayName is { } tenant)
+                return rolesCount is 1 ? Localizer[nameof(AppStrings.OneUserGroupInTenant), tenant] : Localizer[nameof(AppStrings.UserGroupsCountInTenant), rolesCount!, tenant];
+
+            return rolesCount is 1 ? Localizer[nameof(AppStrings.OneUserGroup)] : Localizer[nameof(AppStrings.UserGroupsCount), rolesCount!];
+        }
+    }
 
     protected override async Task OnInitAsync()
     {

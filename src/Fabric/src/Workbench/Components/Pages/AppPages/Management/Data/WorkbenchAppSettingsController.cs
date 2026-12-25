@@ -21,6 +21,11 @@ public sealed class WorkbenchAppSettingsController(WorkbenchScenarioState scenar
             rows ??= [.. settings.Where(setting => setting.Kind is AppSettingKind.Boolean).Take(1)
                                  .Select(setting => new AppSettingRowDto { Key = setting.Key, Value = setting.DefaultValue is "true" ? "false" : "true", Version = 1 })];
 
+            foreach (var setting in settings)
+            {
+                setting.WholeAppValue = rows.FirstOrDefault(row => row.Key == setting.Key && row.IsTenantValue is false)?.Value ?? setting.DefaultValue;
+            }
+
             return new AppSettingsDto { Settings = settings, Rows = rows };
         }, () => new AppSettingsDto(), cancellationToken);
 
@@ -30,15 +35,15 @@ public sealed class WorkbenchAppSettingsController(WorkbenchScenarioState scenar
             var saved = Copy(request);
             saved.Version++;
             rows ??= [];
-            rows.RemoveAll(row => row.Key == request.Key);
+            rows.RemoveAll(row => row.Key == request.Key && row.IsTenantValue == request.IsTenantValue);
             rows.Add(saved);
             return saved;
         }, cancellationToken);
 
     public Task Reset(AppSettingRowDto request, CancellationToken cancellationToken)
-        => Save(() => rows?.RemoveAll(row => row.Key == request.Key), cancellationToken);
+        => Save(() => rows?.RemoveAll(row => row.Key == request.Key && row.IsTenantValue == request.IsTenantValue), cancellationToken);
 
     /// <summary>Not a read of a page, so it doesn't follow the view's data state.</summary>
     public Task<Dictionary<string, string?>> GetClientValues(CancellationToken cancellationToken)
-        => Task.FromResult((rows ?? []).ToDictionary(row => row.Key, row => row.Value));
+        => Task.FromResult((rows ?? []).Where(row => row.IsTenantValue is false).ToDictionary(row => row.Key, row => row.Value));
 }

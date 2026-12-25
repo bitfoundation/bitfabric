@@ -160,9 +160,6 @@
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>टीम का शीर्षक दर्ज करें</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>बाकी सेटिंग्स इस पेज पर हैं:</value>
-  </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>आपके स्टेटस पेज आपकी टीम का लोगो, रंग और वेबसाइट दिखाते हैं। आपके अपने डोमेन पर उनमें bit Fabric का कुछ भी नहीं दिखता।</value>
   </data>
@@ -216,5 +213,47 @@
   </data>
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>{0} तक आपकी पहुँच अक्षम है। इसे फिर से सक्षम करने के लिए उसके किसी एडमिन से कहें।</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>{0} में 1 उपयोगकर्ता समूह</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{1} में {0} उपयोगकर्ता समूह</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>{0} में 1 उपयोगकर्ता</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{1} में {0} उपयोगकर्ता</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>सभी टीमों में 1 उपयोगकर्ता</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>सभी टीमों में {0} उपयोगकर्ता</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>{0} में।</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>{0} में किसने क्या किया, और कब।</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>{0} में और पूरे ऐप की सेटिंग्स में किसने क्या किया, और कब।</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>{0} में AI कैसे काम करता है</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>बिना नए डिप्लॉयमेंट के बदलें कि {0} कैसे काम करता है</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>ये पूरे ऐप के मानों की जगह, सिर्फ़ {0} पर लागू होती हैं।</value>
+  </data>
+  <data name="TenantNameAndTitle" xml:space="preserve">
+    <value>नाम और शीर्षक</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>सहेजा गया।</value>
   </data>
 </root>

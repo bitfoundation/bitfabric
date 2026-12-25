@@ -160,9 +160,6 @@
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Enter team title</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>The rest of the settings are on this page:</value>
-  </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Your status pages show your team's logo, color and website. On your own domain, they show nothing of bit Fabric's.</value>
   </data>
@@ -216,5 +213,47 @@
   </data>
   <data name="UserDisabledInTenant" xml:space="preserve">
     <value>Your access to {0} is disabled. Ask one of its admins to enable it again.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 user group in {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} user groups in {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 user in {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} users in {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 user in all teams</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} users in all teams</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>In {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>Who did what in {0}, and when.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>Who did what in {0} and in the whole app's settings, and when.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>How the AI works in {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>Change how {0} works, without a deployment</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>These apply to {0} only, over the whole app's values.</value>
+  </data>
+  <data name="TenantNameAndTitle" xml:space="preserve">
+    <value>Name and title</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>Saved.</value>
   </data>
 </root>

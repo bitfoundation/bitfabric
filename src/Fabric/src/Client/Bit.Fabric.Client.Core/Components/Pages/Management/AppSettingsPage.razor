@@ -1,10 +1,12 @@
 @using Bit.Fabric.Shared.Features.AppSettings.Dtos
+@using Bit.Fabric.Shared.Features.Tenants.Dtos
+@using Bit.Fabric.Client.Core.Components.Pages.Tenants
 @attribute [Route(PageUrls.AppSettings)]
 @attribute [Route("{culture?}" + PageUrls.AppSettings)]
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
 @attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
-@attribute [Authorize(Policy = AppFeatures.Management.AppSettings_Manage)]
+@attribute [Authorize(Policy = AuthPolicies.APP_SETTINGS_PAGE)]
 @inherits AppPageBase
 
 <AppPageData Title="@Localizer[nameof(AppStrings.AppSettingsTitle)]"
@@ -12,7 +14,7 @@
 
 <section class="app-settings-page">
     <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
-        @Localizer[nameof(AppStrings.AppSettingsSubTitle)]
+        @SubTitle
     </BitText>
 
     @if (canManageUserGroups || canManageUsers)
@@ -36,12 +38,19 @@
                   SelectedKey="@(showWholeApp ? nameof(AppStrings.AppSettingsWholeApp) : nameof(AppStrings.AppSettingsCurrentTenant))"
                   SelectedKeyChanged="SwitchView">
             <BitPivotItem Key="@nameof(AppStrings.AppSettingsWholeApp)" HeaderText="@Localizer[nameof(AppStrings.AppSettingsWholeApp)]" />
-            <BitPivotItem Key="@nameof(AppStrings.AppSettingsCurrentTenant)" HeaderText="@Localizer[nameof(AppStrings.AppSettingsCurrentTenant)]" />
+            <BitPivotItem Key="@nameof(AppStrings.AppSettingsCurrentTenant)" HeaderText="@(TenantName ?? Localizer[nameof(AppStrings.AppSettingsCurrentTenant)])" />
         </BitPivot>
+        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
+            @if (showWholeApp)
+            {
+                @Localizer[nameof(AppStrings.AppSettingsWholeAppHint)]
+            }
+            else
+            {
+                @(TenantName is null ? Localizer[nameof(AppStrings.AppSettingsTenantHint)] : Localizer[nameof(AppStrings.AppSettingsOfTenantHint), TenantName])
+            }
+        </BitText>
     }
-    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
-        @Localizer[showWholeApp ? nameof(AppStrings.AppSettingsWholeAppHint) : nameof(AppStrings.AppSettingsTenantHint)]
-    </BitText>
 
     @if (isLoading)
     {
@@ -55,10 +64,15 @@
     {
         @foreach (var group in ShownGroups())
         {
-            <BitStack Gap="0.75rem" AutoHeight FillContent Class="group" @key="group.Key">
-                <BitText Typography="BitTypography.H6" Element="h2">@GroupName(group.Key)</BitText>
+            <BitStack Gap="0.75rem" AutoHeight FillContent Class="group" @key="group">
+                <BitText Typography="BitTypography.H6" Element="h2">@GroupName(group)</BitText>
 
-                @foreach (var setting in group)
+                @if (group is AppSettingGroup.Brand && ShowsTenant)
+                {
+                    <TenantBrandSettings @key="tenant!.Id" Tenant="tenant" OnChanged="WrapHandled<TenantDto>(OnTenantChanged)" />
+                }
+
+                @foreach (var setting in ShownSettings(group))
                 {
                     var input = inputs[setting.Key];
                     var row = Row(setting);
@@ -172,6 +186,13 @@
                     </section>
                 }
             </BitStack>
+            @if (group is AppSettingGroup.Brand && ShowsTenant)
+            {
+                <BitStack Gap="0.75rem" AutoHeight FillContent Class="group">
+                    <BitText Typography="BitTypography.H6" Element="h2">@Localizer[nameof(AppStrings.TenantNameAndTitle)]</BitText>
+                    <TenantNameSettings @key="tenant!.Id" Tenant="tenant" OnChanged="WrapHandled<TenantDto>(OnTenantChanged)" />
+                </BitStack>
+            }
         }
     }
 

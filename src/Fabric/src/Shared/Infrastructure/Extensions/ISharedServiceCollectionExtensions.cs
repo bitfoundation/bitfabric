@@ -73,6 +73,8 @@ public static partial class ISharedServiceCollectionExtensions
                 options.AddPolicy(AuthPolicies.PRIVILEGED_ACCESS, x => x.RequireClaim(AppClaimTypes.PRIVILEGED_SESSION, "true"));
                 options.AddPolicy(AuthPolicies.ELEVATED_ACCESS, x => x.RequireAssertion(ctx => ctx.User.GetElevatedSessionExpiresOn() > TimeProvider.GetUtcNow()));
                 options.AddPolicy(AuthPolicies.TFA_ENABLED, x => x.RequireClaim(AppClaimTypes.AMR, "mfa"));
+                options.AddPolicy(AuthPolicies.APP_SETTINGS_PAGE, x => x.RequireAssertion(ctx => ctx.User.HasFeature(AppFeatures.Management.AppSettings_Manage)
+                    || ctx.User.HasFeature(AppFeatures.Management.Tenant_Manage)));
                 options.AddPolicy(AuthPolicies.TENANT_SELECTED, x => x.RequireAssertion(ctx => ctx.User.GetTenantId() is not null));
 
                 foreach (var feat in AppFeatures.GetGlobalAdminFeatures())

@@ -7,16 +7,16 @@
     flex-direction: column;
 }
 
-.setting {
-    gap: 0.25rem;
-    display: flex;
-    padding: 1rem;
-    flex-direction: column;
-    border: 1px solid $bit-color-border-secondary;
-    border-radius: $bit-shape-radius-surface;
-}
-
 ::deep {
+    .setting {
+        gap: 0.25rem;
+        display: flex;
+        padding: 1rem;
+        flex-direction: column;
+        border: 1px solid $bit-color-border-secondary;
+        border-radius: $bit-shape-radius-surface;
+    }
+
     .technical-hint {
         padding-top: 1rem;
         border-top: 1px solid $bit-color-border-secondary;
