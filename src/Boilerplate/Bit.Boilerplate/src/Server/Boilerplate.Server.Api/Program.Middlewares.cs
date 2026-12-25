@@ -7,7 +7,7 @@ using Boilerplate.Server.Api.Features.Diagnostic;
 using Boilerplate.Server.Api.Features.Identity.OAuth;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 using Boilerplate.Server.Api.Features.Identity;
-//#if (signalR == true)
+//#if (signalR == true || module == "Sales" || module == "Admin")
 using Boilerplate.Server.Api.Features.Attachments;
 //#endif
 //#if (notification == true)
