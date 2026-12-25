@@ -67,6 +67,7 @@ The product catalog: categories and the products in them. A project has one of t
 - **A product tells its own story.** It holds everything its page in the store shows: several pictures with one main one, a summary, highlights, specifications, stock, delivery, returns and warranty. The page has no sample content; what a product doesn't say is left out.
 - **Anyone can rate a product, and a review needs a signed-in shopper.** A rating takes one press, so signing in would cost most of them; a review carries a name, and shows only once the people who run the store approve it.
 - **The sample catalog is things for the home, from about $15 to $130, not cars**: a price at which a shopper puts several in one order, once there is a cart.
+- **A change reaches the store's cached pages within 5 minutes, in one batch.** A job purges what changed since its last run, every product with a new rating, review or detail, in as few requests to the CDN as it takes, instead of one for each save: ratings come at any rate, and the CDN limits the requests. Invalidate cache on the product shows its change at once.
 - **A category with products can't be deleted, by the api and by the database**, so a delete that races a new product still can't take products along.
 - **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so BMW X3 stays X3 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
 <!--#if (module == "Admin")-->
@@ -96,9 +97,9 @@ The product catalog: categories and the products in them. A project has one of t
 
 ## Open questions
 
-- The product form, the product page and the store's home page are redesigned in the Workbench (`/pages/add-product`, `/pages/product`, `/pages/store-home`) and wait for approval. The api, the database, the sample catalog, the search and the AI's instructions, which still speak of cars, follow, and the requirements above are rewritten with them.
+- The product form, the product page and the store's home page are redesigned in the Workbench (`/pages/add-product`, `/pages/product`, `/pages/store-home`) and wait for approval. The api, the database, the sample catalog, the search and the AI's instructions, which still speak of cars, follow, and so do the batch and Invalidate cache; the requirements above are rewritten with them.
 <!--#if (module == "Sales")-->
-- A Sales project has no page or api that adds or edits products: its catalog is the sample until the project adds one, and with no admin pages, nobody there can approve a review.
+- A Sales project has no page or api that adds or edits products, and gets none: its catalog is the sample until the project adds one. Who approves a review there isn't decided.
 - Similar products are a random pick of the others, until the business says what similar means.
 - The rating, reviews, stock, delivery and specifications on the product page are samples, the same for every product, until the project stores its own.
 - `products.xml` holds at most 50,000 addresses, one per product and language, and leaves the rest out; a larger catalog needs it split into several files.

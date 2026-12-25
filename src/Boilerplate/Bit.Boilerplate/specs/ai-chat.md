@@ -52,6 +52,10 @@ An assistant on every page of the app, behind a floating button, that answers qu
 
 - **The server keeps nothing of a conversation between answers.** The panel sends it with every question and keeps it on the device, and the model's provider stores nothing either. Storing it on the server instead means new bodies for `RestoreHistory`, `SaveHistory` and `ForgetHistory` only.
 - **The button is drawn in SVG and CSS alone**, so it costs no library, shows before the app starts and takes the project's own accent color. It keeps that color in a call too.
+- **The assistant has a name, and the app calls it by it**: "Ask Ava" rather than "Ask our AI assistant". The name is a setting (`app-settings.md`), one name in every language, as typed, since the database holds no text in several languages.
+<!--#if (multitenant == true)-->
+  - It is part of a tenant's brand: each tenant may give its own (`tenants.md`).
+<!--#endif-->
 - **Answers are signed.** The conversation comes back from the device, so an assistant message counts as the assistant's only where the server's signature over its words checks out; anything else reaches the model as the user's words, never as the assistant's rules, prices or promises. Read aloud speaks only signed answers, so its speech, billed to whoever runs the app, can't be spent on whatever a caller sends. A voice call's spoken answers are not signed: the caller controls the call's instructions, so a signature would vouch for whatever they made the model say.
 - **What the client sends is context, never authority.** The device, time zone and address reach the prompt as one cleaned, quoted value each, and a tool that needs to know whether the user is signed in checks it when it's called: the user can change any of these through prompt injection.
 - **History and pictures are capped.** The whole conversation goes up with every question, so an unbounded one grows the prompt and the bill until the provider rejects it, and a picture costs orders of magnitude more tokens than the sentence around it.
@@ -62,6 +66,7 @@ An assistant on every page of the app, behind a floating button, that answers qu
 
 ## Open questions
 
+- The assistant's name as a setting is decided and not built yet: today it is Ava, in the Support prompt alone.
 - A sent contact form and an answer's rating are only logged: delivering the request, to a CRM say, and storing the ratings are left to the project.
 - One agent answers everything, with one long prompt and every tool; separate agents for search, support and app guidance, with a coordinator picking one, aren't built.
 - In a voice call, a tool that acts on the app reaches the session's most recently connected tab, which may not be the tab on the call.
