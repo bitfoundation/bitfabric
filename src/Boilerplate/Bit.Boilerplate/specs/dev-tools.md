@@ -8,11 +8,15 @@ Whoever supports the app looks inside it while it runs: bit BevTools in the app 
 
 - **One feature, `DevTools_Use`, opens both.** `/dev-mcp` needs it on a two-factor session (`connected-apps.md`). On Blazor Server outside Development, BevTools opens only for a user who holds it: the server process serves every user, and BevTools shows the circuit's server-side objects. In Development, in Blazor WebAssembly and in the native apps anyone may open it, since there it only ever shows the user's own process.
   - Acceptance: on Blazor Server outside Development, a global admin opens BevTools; a member without `DevTools_Use` gets a message that it isn't opened, and nothing of BevTools renders.
+- **Nothing of BevTools is downloaded or runs until someone opens it**, in every environment and on every platform: the app starts without its assemblies, script, styles, services and keyboard shortcut. Seven taps on the header's empty space, the error page's Diagnostic button and `App.showDevTools()` open it, and the first of them loads it.
+  - Acceptance: a visit that never opens BevTools requests no file of it; the seventh tap downloads it and shows the App tab.
+  - What the app logged from its start shows on BevTools' Timeline panel, which the error page's button opens on the errors, since a support session opens BevTools after the problem.
 - **The App tab shows how the app runs, before anything else**, without asking the server: whether code is compiled at run time and whether it may be, whether the app was compiled ahead of time, whether it runs as a privileged process, and its garbage collector's mode where the runtime says. The renderer isn't repeated there: BevTools' Runtime tab shows it. Show more adds the server's report.
 
 ## Decisions
 
 - **`DevTools_Use` keeps the value of the feature it renames** (`2.2`, Dev MCP's), so the groups and users who held it keep it.
-- **BevTools on Blazor Server goes by its own `Authorize` callback** (`BevToolsLoaderOptions.AllowInMultiUserHost` and `Authorize`), which asks the user's features on every open, rather than hiding its buttons: BevTools also opens from Ctrl+Shift+D, from tapping the header and from an error, and it refuses every one of them the same way.
+- **On Blazor Server `AppDevTools` asks the user's features on every open**, rather than hiding its buttons: every way of opening BevTools goes through it, so it refuses every one of them the same way.
+- **BevTools is attached to the running app (`BitBevTools.Attach`), never registered at startup**, Development included, so it costs an app nothing until it's opened. What it gives up: its panels don't know what happened before it opened, except the logs above and, outside a Production browser, Belemetry's timeline in the Support panel; the Services panel is empty, since the app's service registrations are gone by then; and Network shows only the calls of the app's own `HttpClient`, not those of a client from `IHttpClientFactory`.
 
 ## Open questions

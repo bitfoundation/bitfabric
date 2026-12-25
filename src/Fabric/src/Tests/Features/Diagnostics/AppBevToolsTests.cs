@@ -1,24 +1,44 @@
 using Bit.BevTools;
 using Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
+using Bit.Fabric.Client.Core.Infrastructure.Services.DiagnosticLog;
+using Bunit;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.Extensions.Logging;
 
 namespace Bit.Fabric.Tests.Features.Diagnostics;
 
 /// <summary>
-/// <see cref="AppBevTools.Configure"/> is all the app's own BevTools configuration a BevTools attached on demand gets:
-/// in the browser outside Development, where nothing registered BevTools at startup, the loader loads Bit.BevTools and
-/// its AdditionalAssemblies, then runs this. The tests run in Development, where BevTools registers at startup, so the
-/// configuration is checked here rather than in a browser.
+/// Nothing of BevTools runs until someone opens it, usually because something went wrong before: it has to show what the app
+/// logged until then. Rendered in memory on the app's own client services, so it needs no server and no browser.
 /// </summary>
 [TestClass]
 public class AppBevToolsTests
 {
     [TestMethod, TestCategory("FastTest")]
-    public void ABevToolsAttachedOnDemand_Should_HaveBelemetrysSupportPanel()
+    public async Task BevTools_Should_ShowWhatWasLoggedBeforeItOpened()
+    {
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { });
+        var devTools = ctx.Render<AppDevTools>(parameters => parameters.AddCascadingValue(Task.FromResult(new AuthenticationState(new()))));
+
+        Assert.IsEmpty(devTools.Markup.Trim(), "BevTools renders before anyone opened it.");
+
+        var error = $"Broke before BevTools opened {Guid.NewGuid():N}";
+        ILogger logger = new DiagnosticLogger(TimeProvider.System) { Category = nameof(AppBevToolsTests) };
+        logger.LogError("{Error}", error);
+
+        // What the error page's button asks for (See AppErrorBoundary).
+        ctx.Services.GetRequiredService<PubSubService>().Publish(ClientAppMessages.SHOW_DEV_TOOLS, "timeline severity:error");
+
+        await devTools.WaitForAssertionAsync(() => Assert.Contains(error, devTools.Markup), TimeSpan.FromSeconds(10));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public void BevTools_Should_HaveBelemetrysSupportPanel()
     {
         var options = new BevToolsOptions();
 
         AppBevTools.Configure(options);
 
-        Assert.ContainsSingle(options.Extensions.OfType<BevToolsBelemetryExtension>(), "Without it, BevTools opened in a browser outside Development has no Support panel.");
+        Assert.ContainsSingle(options.Extensions.OfType<BevToolsBelemetryExtension>(), "BevTools has no Support panel.");
     }
 }

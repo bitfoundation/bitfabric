@@ -17,7 +17,6 @@
         <PackageVersion Include="Bit.Bmage" Version="12.0.0-pre-02" />
         <PackageVersion Include="Bit.Bmage.Blazor" Version="12.0.0-pre-02" />
         <PackageVersion Include="Bit.BevTools" Version="12.0.0-pre-02" />
-        <PackageVersion Include="Bit.BevTools.Loader" Version="12.0.0-pre-02" />
         <PackageVersion Include="Bit.Bswup" Version="12.0.0-pre-02" />
         <PackageVersion Include="Bit.Minifier" Version="12.0.0-pre-02" />
         <PackageVersion Include="Bit.CodeAnalyzers" Version="12.0.0-pre-02" />

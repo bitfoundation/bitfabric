@@ -64,9 +64,9 @@ Before you look for the cause, check each of these, and walk the user through ge
 - **The containers' own logs**: `docker compose logs` of the environment's Compose project on the VM, which you
   reach the way the deploy skill set up. They hold what no error tracker received, startup failures included.
 - **What the user's device saw**: the app's in-app dev tools, bit BevTools, show the
-  client's side of a session: its Logs, Errors and Network panels, and the App tab's report with Copy. Ask the person
-  who saw the problem to open it (7 taps on the header's empty space) and send what it shows, before they reload or
-  close the app: what it holds lives only in memory.
+  client's side of a session: what the app logged so far on its Timeline panel, and the App tab's report with Copy. Its
+  Errors and Network panels start once it's open. Ask the person who saw the problem to open it (7 taps on the header's
+  empty space) and send what it shows, before they reload or close the app: what it holds lives only in memory.
 
 Start once you can read the source, the data, the background jobs and the errors, or once the user has decided to go on
 without one of them, knowing what it hides.

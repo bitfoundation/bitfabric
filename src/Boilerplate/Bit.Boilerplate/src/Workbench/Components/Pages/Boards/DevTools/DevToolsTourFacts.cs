@@ -11,12 +11,12 @@ public static class DevToolsTourFacts
         "BevTools runs in the app itself: in every environment, on every platform, phones included.",
         [
             new GuideText($"The app ships [bit BevTools]({DevToolsFacts.BevToolsGuideUrl}), developer tools for Blazor that run inside the app rather than in the browser: in Development, Staging and Production, on the web and in the Android, iOS, Windows, macOS and Linux apps."),
-            new GuideText("On a phone, or in an installed app, the browser's own developer tools are out of reach: they need the device plugged into a developer's computer. BevTools is already there, on the user's own device, which makes it the first stop of a support session: ask the person who saw the problem to open it and send what it shows, before they reload or close the app, since what it holds lives in memory."),
-            new GuideCallout(false, "Try it on a demo first", $"Open any app on [bitplatform.dev/demos]({DevToolsFacts.DemosUrl}), such as the Admin Panel or the Sales Dashboard. Tap 7 times on the empty space of its header, or press `Ctrl+Shift+D`. Look around: the App tab, then Logs, Errors, Network, Components and Runtime.")
+            new GuideText("On a phone, or in an installed app, the browser's own developer tools are out of reach: they need the device plugged into a developer's computer. BevTools opens on the user's own device, which makes it the first stop of a support session: ask the person who saw the problem to open it and send what it shows, before they reload or close the app, since what it holds lives in memory."),
+            new GuideCallout(false, "Try it on a demo first", $"Open any app on [bitplatform.dev/demos]({DevToolsFacts.DemosUrl}), such as the Admin Panel or the Sales Dashboard. Tap 7 times on the empty space of its header. Look around: the App tab, then Logs, Errors, Network, Components and Runtime.")
         ],
         new("phone", "A tester's Android app misbehaves in Production. What do you ask them first?",
         [
-            new("bevtools", "To open BevTools on their phone and send what it shows", true, "It's in the Production app on their device, and it holds what happened before they reload."),
+            new("bevtools", "To open BevTools on their phone and send what it shows", true, "It opens in the Production app on their device, and shows what the app logged before they reload."),
             new("cable", "To bring the phone so you can attach the browser's developer tools", false, "That needs the phone at your desk, and what the app held is usually gone by the time it gets there; BevTools is on their device already."),
             new("dev", "To reproduce it in a Development build", false, "BevTools runs in Production too; there's no need to lose the device's state to see it.")
         ]));
@@ -25,7 +25,7 @@ public static class DevToolsTourFacts
         "Every way of opening BevTools publishes SHOW_DEV_TOOLS, which AppDevTools answers.",
         [
             new GuideVisual(DevToolsVisuals.Doors),
-            new GuideText("Each one publishes `ClientAppMessages.SHOW_DEV_TOOLS` on the app's `PubSubService`, with an optional payload: a panel's id, then a space and a filter for that panel. `AppDevTools` sits in `MainLayout`, renders `<BevToolsLoaderPanel />`, where BevTools draws itself, and opens it on that panel, or on the App tab when none is given."),
+            new GuideText("Each one publishes `ClientAppMessages.SHOW_DEV_TOOLS` on the app's `PubSubService`, with an optional payload: a panel's id, then a space and a filter for that panel. `AppDevTools` sits in `MainLayout`, loads BevTools the first time, and opens it on that panel, or on the App tab when none is given."),
             new GuideCode(DevToolsFacts.Spacer),
             new GuideList(
                 "`DiagnosticSpacer` is the header's empty space, on the identity pages' header too. The taps needn't be quick: it counts to 7, then starts again.",
@@ -33,37 +33,36 @@ public static class DevToolsTourFacts
             new GuideCode(DevToolsFacts.ErrorBoundary),
             new GuideText("In the browser's console, `App.showDevTools()` calls into .NET through the app's JS bridge:"),
             new GuideCode(DevToolsFacts.ShowDevToolsTs),
-            new GuideText("`Ctrl+Shift+D` is BevTools' own shortcut, which opens and closes it. Nothing of BevTools listens before it is attached, so `MainLayout` listens for the same keys until then, and steps aside once it's there:"),
-            new GuideCode(DevToolsFacts.Shortcut),
-            new GuideText("`AppDevTools.Open` ignores a second ask while the first still downloads BevTools, and shows a snack bar when the loader can't open it, saying why:"),
+            new GuideText("Until the first of them, nothing of BevTools is downloaded or runs, not even a keyboard shortcut. `AppDevTools.Open` ignores a second ask while the first still downloads it, and tells a user who may not open it so in a snack bar:"),
             new GuideCode(DevToolsFacts.Open)
         ],
         new("button", "You add a Report a problem button that should open BevTools on the errors. What does its handler do?",
         [
-            new("publish", "PubSubService.Publish(ClientAppMessages.SHOW_DEV_TOOLS, \"logs level:error\")", true, "The same message as the error page: AppDevTools loads, attaches and opens it, and explains a refusal.", IsCode: true),
-            new("loader", "await bevToolsLoader.OpenAsync(\"logs\", \"level:error\")", false, "It opens, but skips AppDevTools' guard against a second download and its snack bar when it can't open.", IsCode: true),
-            new("keys", "Simulate Ctrl+Shift+D through JavaScript", false, "Once BevTools is attached, that shortcut closes it as often as it opens it.")
+            new("publish", "PubSubService.Publish(ClientAppMessages.SHOW_DEV_TOOLS, \"timeline severity:error\")", true, "The same message as the error page: AppDevTools loads, attaches and opens it, and explains a refusal.", IsCode: true),
+            new("attach", "AppBevTools.Open(services, \"timeline\", \"severity:error\")", false, "It skips AppDevTools, which checks the user, downloads BevTools first and renders it.", IsCode: true),
+            new("keys", "Simulate Ctrl+Shift+D through JavaScript", false, "That's BevTools' own shortcut, which nothing listens for until BevTools has been opened.")
         ]));
 
-    public static readonly GuideStop Where = new("where", "Where it runs", BitIconName.Devices3, "Loaded at startup, or only when asked for",
-        "Development and the native apps start with BevTools; a browser elsewhere downloads it the first time it's opened.",
+    public static readonly GuideStop Where = new("where", "Where it runs", BitIconName.Devices3, "Loaded only when asked for",
+        "The app starts without BevTools, in every environment and on every platform; the first ask loads it.",
         [
             new GuideVisual(DevToolsVisuals.Runs),
-            new GuideText("Where BevTools is registered at startup, it sees everything from the first render. In the browser outside Development, `Bit.BevTools.Loader` is all the app starts with: `Bit.BevTools.wasm` is a lazily loaded assembly, which nobody downloads until they open BevTools, and the loader then attaches it to the running app."),
-            new GuideCode(DevToolsFacts.Registration),
+            new GuideText("BevTools' assemblies are lazily loaded in the browser, which nobody downloads until they open BevTools; its script and styles follow once it's rendered. Nothing of it is registered in the app's services: `BitBevTools.Attach` turns it on in the running app."),
             new GuideCode(DevToolsFacts.LazyLoad),
+            new GuideCode(DevToolsFacts.Attach),
             new GuideList(
-                "A BevTools attached that late sees only what happens after it is attached, apart from the logs, and outside Production the Support panel: `AutoStart = BevToolsAutoStart.Logs` keeps what the app logged from its start, and the Logs panel shows that too.",
+                "BevTools sees only what happens after it is attached. What the app logged from its start is kept by the `DiagnosticLogger` provider, and `ShowEarlierLogs` puts it on the Timeline panel.",
+                "The Services panel stays empty, since it reads the service registrations of the app's startup, and Network shows only the calls of the app's own `HttpClient`.",
                 "AOT builds don't lazy load it: the assembly ships with the app, and BevTools is still attached only on demand.",
-                "Offline, a browser that never opened BevTools can't download it, and the snack bar says so.",
-                "Every BevTools also gets the Support panel of Belemetry, the app's telemetry library (`AddBelemetry` in `AppBevTools`): the session's diagnostic timeline and exception groups, and a support bundle to capture. Outside Production, Belemetry records that timeline from the app's start wherever BevTools can be opened, so one opened later in the browser shows what came before it too; a Production browser keeps no timeline."),
-            new GuideCallout(true, "On Blazor Server outside Development, only with DevTools_Use", "One server process serves every visitor there, so BevTools' panels show whoever opens them the server side objects of their circuit. It opens only for a user who holds the `DevTools_Use` feature, as global admins do, and `Authorize` asks again on every open; anyone else gets a snack bar. The `/diagnostic` page shows everyone the report the App tab shows.")
+                "Offline, a browser that never opened BevTools can't download it.",
+                "BevTools also gets the Support panel of Belemetry, the app's telemetry library (`AddBelemetry` in `AppBevTools`): the session's diagnostic timeline and exception groups, and a support bundle to capture. Outside a Production browser, Belemetry records that timeline from the app's start wherever BevTools can be opened without a check."),
+            new GuideCallout(true, "On Blazor Server outside Development, only with DevTools_Use", "One server process serves every visitor there, so BevTools' panels show whoever opens them the server side objects of their circuit. It opens only for a user who holds the `DevTools_Use` feature, as global admins do, and `AppDevTools` checks again on every open; anyone else gets a snack bar. The `/diagnostic` page shows everyone the report the App tab shows.")
         ],
         new("before", "A user hit an error on the Production web app, then opened BevTools. Which panel shows what happened before?",
         [
-            new("logs", "Logs", true, "AutoStart keeps the logs from the app's start, before BevTools was downloaded."),
-            new("errors", "Errors", false, "It sees only what happens after BevTools is attached; the error's log entry is in Logs."),
-            new("network", "Network", false, "Calls made before the attach weren't recorded; the loader only keeps the logs.")
+            new("timeline", "Timeline", true, "What the app logged from its start is put there as BevTools is attached; `severity:error` filters it to the errors."),
+            new("errors", "Errors", false, "It sees only what happens after BevTools is attached; the error's log entry is on the Timeline."),
+            new("network", "Network", false, "Calls made before the attach weren't recorded.")
         ]));
 
     public static readonly GuideStop Panels = new("panels", "Panels", BitIconName.WebComponents, "What BevTools shows",
@@ -82,7 +81,7 @@ public static class DevToolsTourFacts
         ]));
 
     public static readonly GuideStop Logs = new("logs", "Logs", BitIconName.TextDocument, "The Logs panel",
-        "What the app logged, filtered down to the entries that matter.",
+        "What the app logs while BevTools is open, filtered down to the entries that matter.",
         [
             new GuideTable(["Type", "Finds"],
             [
@@ -95,7 +94,7 @@ public static class DevToolsTourFacts
             new GuideText("Each entry opens with its details and a Copy button."),
             new GuideText("The `BevTools` section of `Logging` in `appsettings.json` decides what the panel gets: `Information` and above by default, with the noisiest libraries held to `Warning`."),
             new GuideCode(DevToolsFacts.LogsSettings),
-            new GuideText("Apart from the panel, the `DiagnosticLogger` provider keeps the recent entries in memory too, the newest 1,000, cleared when the signed-in user changes."),
+            new GuideText("Apart from the panel, the `DiagnosticLogger` provider keeps the recent entries in memory from the app's start, the newest 1,000, cleared when the signed-in user changes. BevTools shows them on its Timeline panel."),
             new GuideCode(DevToolsFacts.DiagnosticLogger),
             //#if (signalR == true)
             new GuideText("The chatbot's `CheckLastError` tool reads it: it asks the user's device, over SignalR, for its last error or critical entry."),
@@ -192,19 +191,19 @@ public static class DevToolsTourFacts
     public static readonly GuideStop YourTab = new("your-tab", "Your own tab", BitIconName.Add, "Adding a tab of your own",
         "One line in AppBevTools.Configure, and a plain component of the app.",
         [
-            new GuideText("Add it in `AppBevTools.Configure`, which serves both ways BevTools runs: registered at startup, and attached on demand."),
+            new GuideText("Add it in `AppBevTools.Configure`, which runs as BevTools is attached."),
             new GuideCode(DevToolsFacts.Configure),
             new GuideCode(DevToolsFacts.NewPanel),
             new GuideList(
                 "1. Write `MyFeaturePanel` as an ordinary component of the app. It gets no parameters, and injects the app's services as any component does.",
                 "2. Add it with `AddPanel`, its id and its title: it shows as a tab of BevTools.",
                 "3. Open it with `App.showDevTools('my-feature')`, or publish `SHOW_DEV_TOOLS` with `my-feature`."),
-            new GuideCallout(true, "Keep it a plain component of the app", "The router lists the public types of `Boilerplate.Client.Core` before a lazily loaded `Bit.BevTools.wasm` is there, so a public type that derives from a Bit.BevTools type, like `BevToolsTab` or `IBevToolsExtension`, stops the app from starting outside Development. Keep the tab a plain component, as `AppDevToolsPanel` is; a type that has to derive from one is an `internal` C# class.")
+            new GuideCallout(true, "Keep it a plain component of the app", "The router lists the public types of `Boilerplate.Client.Core` before a lazily loaded `Bit.BevTools.wasm` is there, so a public type that derives from a Bit.BevTools type, like `BevToolsTab` or `IBevToolsExtension`, stops the app from starting. Keep the tab a plain component, as `AppDevToolsPanel` is; a type that has to derive from one is an `internal` C# class.")
         ],
-        new("start", "You write public class MyPanel : BevToolsTab. It works in Development, but the Production web app won't start. Why?",
+        new("start", "You write public class MyPanel : BevToolsTab. It works on Blazor Server, but the WebAssembly app won't start. Why?",
         [
             new("router", "The router lists that public type before Bit.BevTools.wasm is downloaded", true, "Make it a plain component, or an internal class."),
-            new("register", "It needs registering in Program.cs too", false, "AppBevTools.Configure serves both ways BevTools runs; nothing else registers a tab."),
+            new("register", "It needs registering in Program.cs too", false, "AppBevTools.Configure is the only place a tab is added."),
             new("parameters", "A tab must take its services as parameters", false, "A tab gets no parameters; it injects what it needs.")
         ]));
 
@@ -215,8 +214,8 @@ public static class DevToolsTourFacts
     public static readonly GuideRecap[] Recap =
     [
         new(BitIconName.Bug, "BevTools runs inside the app, in every environment and on every platform: the first stop of a support session."),
-        new(BitIconName.TouchPointer, "7 taps on the header's empty space, Ctrl+Shift+D, App.showDevTools() and the error page's button all publish SHOW_DEV_TOOLS."),
-        new(BitIconName.Devices3, "Development and the native apps load it at startup; a browser elsewhere downloads it on first open, and keeps the logs from the start."),
+        new(BitIconName.TouchPointer, "7 taps on the header's empty space, App.showDevTools() and the error page's button all publish SHOW_DEV_TOOLS."),
+        new(BitIconName.Devices3, "The app starts without it: the first open downloads and attaches it, and its Timeline shows what was logged before."),
         new(BitIconName.Lock, "On Blazor Server outside Development, only for a user with DevTools_Use; the /diagnostic page works for everyone."),
         new(BitIconName.TextDocument, "Logs filter by text, /regex/, level:, category: and trace:; the BevTools logging section decides what they get."),
         new(BitIconName.DiagnosticDataViewerApp, "The App tab's report: the device's context, then the call as the server sees it, credentials redacted, ready to copy."),

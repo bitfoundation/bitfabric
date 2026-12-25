@@ -1,8 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Bit.Belemetry;
-using Bit.BevTools;
 using Bit.Fabric.Client.Core;
-using Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
 using Microsoft.Extensions.Options;
 
@@ -23,36 +21,12 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<CultureService>();
             services.AddScoped<TimeZoneService>();
             services.AddScoped<LazyAssemblyLoader>();
-            // Test too, so every panel holds what happened since the app started; Production downloads it only when it's opened.
-            var bevToolsAtStartup = AppEnvironment.IsDevelopment() || AppEnvironment.IsTest() || AppPlatform.IsBlazorHybrid;
-            services.AddBitBevToolsLoaderServices(options =>
-            {
-                options.RegisterAtStartup = bevToolsAtStartup;
-                options.ShowBadge = false;
-                // A BevTools attached on demand shows in its Logs panel what was logged before it too: a support session
-                // opens it after the problem, not before.
-                options.AutoStart = BevToolsAutoStart.Logs;
-                // Loaded with Bit.BevTools, for AppBevTools' Belemetry Support panel.
-                options.AdditionalAssemblies.Add("Bit.BevTools.Belemetry");
-                // A lambda, so this method names no Bit.BevTools type: its body is compiled once Bit.BevTools is loaded.
-                options.ConfigureBevTools(static bevToolsOptions => AppBevTools.Configure((BevToolsOptions)bevToolsOptions));
-                // One process serves every user on Blazor Server, and BevTools shows them the server side objects of their circuit.
-                if (AppPlatform.IsBlazorHybridOrBrowser is false && AppEnvironment.IsDevelopment() is false)
-                {
-                    options.AllowInMultiUserHost = true;
-                    options.Authorize = static async scopeServices =>
-                    {
-                        var user = (await scopeServices.GetRequiredService<AuthenticationStateProvider>().GetAuthenticationStateAsync()).User;
-                        return await scopeServices.GetRequiredService<IAuthorizationService>().IsAuthorized(user, AppFeatures.System.DevTools_Use);
-                    };
-                }
-            });
             services.AddBitBelemetryServices(options =>
             {
                 options.Consent.Default = ConsentService.TelemetryWithoutAnalytics;
                 // Wherever BevTools can be opened outside Production, so its Support panel holds what happened before a support
                 // session opened it.
-                options.Diagnostics.Enabled = bevToolsAtStartup || (AppPlatform.IsBrowser && AppEnvironment.IsProduction() is false);
+                options.Diagnostics.Enabled = AppEnvironment.IsDevelopment() || AppEnvironment.IsTest() || AppPlatform.IsBlazorHybrid || (AppPlatform.IsBrowser && AppEnvironment.IsProduction() is false);
                 if (AppPlatform.IsBlazorHybridOrBrowser)
                 {
                     options.ConfigureDeviceTelemetry();

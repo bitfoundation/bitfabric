@@ -27,7 +27,6 @@
         <PackageReference Include="Bit.BlazorUI.Extras" />
         <PackageReference Include="Bit.Bmage.Blazor" />
         <PackageReference Include="Bit.BevTools" />
-        <PackageReference Include="Bit.BevTools.Loader" />
         <PackageReference Include="Bit.BevTools.Belemetry" />
         <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" />
         <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />

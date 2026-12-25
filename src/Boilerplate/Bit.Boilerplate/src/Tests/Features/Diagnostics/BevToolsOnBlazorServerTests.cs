@@ -1,18 +1,22 @@
+using Bunit;
 using Bit.BevTools;
+using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Tests.Features.Identity;
+using Boilerplate.Client.Core.Components.Layout.Diagnostic;
 
 namespace Boilerplate.Tests.Features.Diagnostics;
 
 /// <summary>
 /// One process serves every user on Blazor Server, and BevTools shows whoever opens it the server side objects of their
-/// circuit, so outside Development it opens there only for a user who holds DevTools_Use. An AppClient's services are a
-/// scope of the web app's container, as a Blazor Server circuit's are.
+/// circuit, so outside Development it opens there only for a user who holds DevTools_Use.
 /// </summary>
 // DoNotParallelize: its server runs as Production, and the environment is one for the whole process.
 [TestClass, DoNotParallelize]
 public class BevToolsOnBlazorServerTests
 {
-    public TestContext TestContext { get; set; } = default!;
+    private static readonly TimeSpan timeout = TimeSpan.FromSeconds(10);
+
+    public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
     public async Task BevToolsOnBlazorServer_Should_OpenOnlyForAUserWhoHoldsDevToolsUse()
@@ -22,16 +26,38 @@ public class BevToolsOnBlazorServerTests
 
         await using var member = server.CreateAppClient();
         await TestAccountUtils.CreateAndSignIn(member, TestContext.CancellationToken);
-        var membersBevTools = member.Services.GetRequiredService<BevToolsLoader>();
 
-        Assert.IsFalse(await membersBevTools.OpenAsync(), "A member without DevTools_Use opened BevTools, which shows them the server side objects of their circuit.");
-        Assert.IsFalse(membersBevTools.IsActive, "BevTools runs in the circuit of a member it refused.");
-        Assert.IsFalse(string.IsNullOrEmpty(membersBevTools.Problem), "The member isn't told why BevTools didn't open, which AppDevTools shows in a snack bar.");
+        await using (var ctx = server.CreateBunitContext())
+        {
+            TaskCompletionSource refused = new();
+            var pubSubService = ctx.Services.GetRequiredService<PubSubService>();
+            pubSubService.Subscribe(ClientAppMessages.SHOW_SNACK, async _ => refused.TrySetResult());
+
+            var devTools = await OpenDevTools(ctx, member);
+
+            await refused.Task.WaitAsync(timeout, TestContext.CancellationToken);
+            Assert.IsEmpty(devTools.FindComponents<BevToolsPanel>(), "A member without DevTools_Use opened BevTools, which shows them the server side objects of their circuit.");
+        }
 
         await using var admin = server.CreateAppClient();
         var (_, adminId) = await TestAccountUtils.CreateAndSignIn(admin, TestContext.CancellationToken);
         await using var globalAdmin = await TestAccountUtils.MakeGlobalAdmin(admin, adminId, TestContext.CancellationToken);
 
-        Assert.IsTrue(await admin.Services.GetRequiredService<BevToolsLoader>().IsAuthorizedAsync(), "A global admin, who holds DevTools_Use, can't open BevTools on Blazor Server.");
+        await using (var ctx = server.CreateBunitContext())
+        {
+            var devTools = await OpenDevTools(ctx, admin);
+
+            await devTools.WaitForAssertionAsync(() => Assert.HasCount(1, devTools.FindComponents<BevToolsPanel>(), "A global admin, who holds DevTools_Use, can't open BevTools on Blazor Server."), timeout);
+        }
+    }
+
+    private static async Task<IRenderedComponent<AppDevTools>> OpenDevTools(BunitContext ctx, AppClient client)
+    {
+        var user = await client.Services.GetRequiredService<AuthenticationStateProvider>().GetAuthenticationStateAsync();
+        var devTools = ctx.Render<AppDevTools>(parameters => parameters.AddCascadingValue(Task.FromResult(user)));
+
+        ctx.Services.GetRequiredService<PubSubService>().Publish(ClientAppMessages.SHOW_DEV_TOOLS);
+
+        return devTools;
     }
 }

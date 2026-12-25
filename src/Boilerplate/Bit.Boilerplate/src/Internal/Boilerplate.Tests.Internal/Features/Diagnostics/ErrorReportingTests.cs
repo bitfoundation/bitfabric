@@ -66,8 +66,8 @@ public partial class ErrorReportingTests : AppTestBase
     }
 
     /// <summary>
-    /// App.showDevTools reaches .NET only once the app has booted, so it is called until BevTools shows its App tab. Outside
-    /// Development the first call also downloads Bit.BevTools.wasm.
+    /// App.showDevTools reaches .NET only once the app has booted, so it is called until BevTools shows its App tab. The
+    /// first call also downloads Bit.BevTools.wasm.
     /// </summary>
     private static async Task OpenDevTools(IPage page, ILocator throwTestError)
     {

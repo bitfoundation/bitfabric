@@ -53,8 +53,10 @@
         <!-- A project's checks map, loaded the first time it opens -->
         <BlazorWebAssemblyLazyLoad Include="Bit.Fabric.Client.Diagrams.wasm" />
         <BlazorWebAssemblyLazyLoad Include="Bit.Blow.wasm" />
-        <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' and '$(Environment)' != 'Test' " Include="Bit.BevTools.wasm" />
-        <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' and '$(Environment)' != 'Test' " Include="Bit.BevTools.Belemetry.wasm" />
+        <!-- The in-app dev tools, downloaded the first time someone opens them (See AppDevTools). -->
+        <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.Loader.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="Bit.BevTools.Belemetry.wasm" />
         <!-- The AI chat, downloaded the first time its panel is reached for (See AppAiChatPanel.lazyAssemblies). -->
         <BlazorWebAssemblyLazyLoad Include="Bit.BlazorUI.AI.wasm" />
         <BlazorWebAssemblyLazyLoad Include="Bit.BlazorUI.AI.Core.wasm" />
