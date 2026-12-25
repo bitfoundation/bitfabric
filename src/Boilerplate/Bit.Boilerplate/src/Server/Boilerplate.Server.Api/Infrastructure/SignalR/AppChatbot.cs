@@ -272,6 +272,7 @@ public partial class AppChatbot
     /// </summary>
     private string VariablesPrompt(BitAiRequest request, ClaimsPrincipal user) => $@"
 ### Variables:
+{{{{AssistantName}}}}: ""{SystemPromptProvider.EscapeVariable(appSettings.AssistantName)}""
 {{{{UserCulture}}}}: ""{UserCulture(request)?.NativeName ?? "English"}""
 {{{{DeviceInfo}}}}: ""{SystemPromptProvider.SanitizeVariable(ContextValue(request, AiChatProtocol.DeviceInfo)) ?? "Generic Device"}""
 {{{{UserTimeZoneId}}}}: ""{SystemPromptProvider.KnownTimeZoneId(ContextValue(request, AiChatProtocol.TimeZoneId)) ?? "Unknown"}""

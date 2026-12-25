@@ -1,6 +1,9 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
 using Boilerplate.Client.Core.Components.Layout.AiChat;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Layout;
 
@@ -17,6 +20,18 @@ public partial class AppAiChatPanel
 
     [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
+
+    //#if (multitenant == true)
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+    //#endif
+
+    [AutoInject] private ClientCoreSettings settings = default!;
+
+    private string AssistantName =>
+        //#if (multitenant == true)
+        TenantProfile?.AssistantName ??
+        //#endif
+        settings.AssistantName;
 
     private bool isOpen;
 

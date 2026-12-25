@@ -149,7 +149,7 @@
     <value>Die Nachricht konnte nicht an den Anruf gesendet werden.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>Der Assistent ist gerade ausgelastet. Versuchen Sie es in {0} Sekunden erneut.</value>
+    <value>{0} ist gerade ausgelastet. Versuchen Sie es in {1} Sekunden erneut.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>Hinterlassen Sie Ihre Kontaktdaten, und ein Mitarbeiter meldet sich bei Ihnen.</value>
@@ -248,7 +248,7 @@
     <value>Melden Sie sich an, um ein Bild mit Ihrer Nachricht zu senden.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hallo{0}! Ich bin hier, um Ihr App-Erlebnis fantastisch zu machen! Haben Sie eine Frage oder brauchen Sie Hilfe?</value>
+    <value>Hallo{0}! Ich bin {1}. Wobei kann ich Ihnen helfen?</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Öffnen Sie die Passwort-Reset-Seite und erklären Sie mir, wie sie funktioniert</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} abgebrochen</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>{0} fragen</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>{0} dazu fragen</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>{0}, unser KI-Assistent, beantwortet Ihre Fragen, Tag und Nacht.</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>{0} konnte nicht antworten. Versuchen Sie es erneut.</value>
   </data>
 </root>

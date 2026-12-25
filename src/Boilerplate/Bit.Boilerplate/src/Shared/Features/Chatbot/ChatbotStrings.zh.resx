@@ -149,7 +149,7 @@
     <value>无法将消息发送到通话中。</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>助手正忙。请在 {0} 秒后重试。</value>
+    <value>{0} 正忙。请在 {1} 秒后重试。</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>留下你的联系方式，人工客服会与你联系。</value>
@@ -248,7 +248,7 @@
     <value>登录后即可在消息中附带图片。</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>您好{0}！我是来让您的应用体验更棒的！有问题或需要帮助吗？</value>
+    <value>您好{0}！我是 {1}。有什么可以帮您？</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>打开重置密码页面并告诉我它是如何工作的</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0}已取消</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>问问 {0}</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>向 {0} 咨询这件商品</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>我们的 AI 助手 {0} 全天候解答你的问题。</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>{0} 未能回答。请重试。</value>
   </data>
 </root>

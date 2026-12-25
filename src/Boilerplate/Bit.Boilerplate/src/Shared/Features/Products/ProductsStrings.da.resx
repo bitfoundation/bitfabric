@@ -262,9 +262,6 @@
   <data name="ProductHighlights" xml:space="preserve">
     <value>Højdepunkter</value>
   </data>
-  <data name="ProductAskAiAssistant" xml:space="preserve">
-    <value>Spørg vores AI-assistent om det</value>
-  </data>
   <data name="ProductAskAiQuestion" xml:space="preserve">
     <value>Fortæl mig mere om {0}.</value>
   </data>

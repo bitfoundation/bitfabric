@@ -129,11 +129,11 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
-    <data name="DemoTenantStore" xml:space="preserve">
-        <value>Amsterdam store</value>
+    <data name="DemoTenantWillow" xml:space="preserve">
+        <value>Willow Home</value>
     </data>
-    <data name="DemoTenantHeadOffice" xml:space="preserve">
-        <value>Head office</value>
+    <data name="DemoTenantSummit" xml:space="preserve">
+        <value>Summit Outdoor</value>
     </data>
     <data name="Rotate" xml:space="preserve">
         <value>Rotate</value>

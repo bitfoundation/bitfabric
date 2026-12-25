@@ -54,7 +54,7 @@
                              Class="nav-panel"
                              Classes="@(new() { ToggleButton = "nav-panel-toggle" })"
                              Items="navPanelItems"
-                             IconUrl="_content/Boilerplate.Client.Core/images/bit-logo.svg">
+                             IconUrl="@LogoUrl">
                     <Footer>
                         <BitStack Class="footer-stack">
                             @if (IsSignedIn is false)
@@ -94,10 +94,10 @@
                             @if (chromeStore.IsNavPanelToggled is false)
                             {
                                 @*#if (multitenant == true)*@
-                                @if (IsSignedIn)
+                                @if (CurrentTenant?.DisplayName is { } tenantName)
                                 {
                                     <BitActionButton Class="current-tenant" IconName="@BitIconName.Org" Title="@AppLocalizer[nameof(AppStrings.CurrentTenant)]" NoWrap>
-                                        <BitText Typography="BitTypography.Caption1">@Localizer[TenantKey]</BitText>
+                                        <BitText Typography="BitTypography.Caption1">@tenantName</BitText>
                                     </BitActionButton>
                                 }
                                 @*#endif*@
@@ -125,6 +125,10 @@
 
                             <BitStack VerticalAlign="BitAlignment.Center" Gap="0.5rem" AutoSize>
                                 <BitText Typography="BitTypography.H5" Element="h1">@Localizer[Page.TitleKey]</BitText>
+                                @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
+                                {
+                                    <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="app-header-subtitle">@pageSubtitle</BitText>
+                                }
                             </BitStack>
 
                             <BitSpacer />
@@ -136,6 +140,10 @@
 
                     <div class="glass-large-title" aria-hidden="true">
                         <BitText Typography="BitTypography.H1" Element="div">@Localizer[Page.TitleKey]</BitText>
+                        @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
+                        {
+                            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@pageSubtitle</BitText>
+                        }
                     </div>
                     @*#endif*@
 

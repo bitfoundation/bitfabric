@@ -262,9 +262,6 @@
   <data name="ProductHighlights" xml:space="preserve">
     <value>Highlights</value>
   </data>
-  <data name="ProductAskAiAssistant" xml:space="preserve">
-    <value>Ask our AI assistant about it</value>
-  </data>
   <data name="ProductAskAiQuestion" xml:space="preserve">
     <value>Tell me more about {0}.</value>
   </data>

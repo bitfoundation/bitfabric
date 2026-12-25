@@ -10,7 +10,7 @@ public class ForbiddenUITests : AppViewPageTest
     private static readonly Lazy<Task<WorkbenchTestServer>> server = new(StartServer);
 
     //#if (multitenant == true)
-    private static string ForbiddenTitle => string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedOtherTenantTitle, WorkbenchStrings.DemoTenantStore);
+    private static string ForbiddenTitle => string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedOtherTenantTitle, WorkbenchStrings.DemoTenantWillow);
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*

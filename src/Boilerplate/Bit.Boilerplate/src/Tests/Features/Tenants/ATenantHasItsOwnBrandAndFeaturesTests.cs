@@ -176,10 +176,11 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
 
     /// <summary>
     /// A tenant's admin turns the AI chat off for the tenant alone: its visitors' and users' apps hide it and the server
-    /// refuses it, while every other tenant keeps it. Opening it further than the whole app does changes nothing.
+    /// refuses it, while every other tenant keeps it. Opening it further than the whole app does changes nothing. The name
+    /// they give its assistant is the tenant's alone too.
     /// </summary>
     [TestMethod]
-    public async Task ATenantOnlyNarrowsTheAiChat()
+    public async Task ATenantOnlyNarrowsTheAiChatAndNamesItsAssistant()
     {
         const string aiChat = $"{nameof(SharedSettings.FeatureSwitches)}:{nameof(FeatureSwitches.AiChat)}";
 
@@ -210,15 +211,26 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         await appSettings.Reset(saved, cancellationToken);
         Assert.AreEqual(FeatureAccess.SignedIn, await OwnersChat());
 
+        // ---- What it calls its assistant is its own too ----
+        saved = await appSettings.Save(new() { Key = nameof(SharedSettings.AssistantName), Value = "Sara", IsTenantValue = true }, cancellationToken);
+        Assert.AreEqual("Sara", (await ownerClient.GetController<ITenantController>().GetProfile(cancellationToken)).AssistantName);
+        Assert.AreEqual("Sara", (await VisitorsProfile(tenant.Name!)).AssistantName);
+        Assert.AreEqual("Ava", (await VisitorsProfile($"t{Guid.NewGuid():N}")).AssistantName, "One tenant renamed another's assistant.");
+
+        await appSettings.Reset(saved, cancellationToken);
+        Assert.AreEqual("Ava", (await VisitorsProfile(tenant.Name!)).AssistantName);
+
         async Task<FeatureAccess> OwnersChat() => (await ownerClient.GetController<ITenantController>().GetProfile(cancellationToken)).FeatureSwitches.AiChat;
 
-        async Task<FeatureAccess> VisitorsChat(string subDomain)
+        async Task<FeatureAccess> VisitorsChat(string subDomain) => (await VisitorsProfile(subDomain)).FeatureSwitches.AiChat;
+
+        async Task<Shared.Features.Tenants.Dtos.TenantProfileDto> VisitorsProfile(string subDomain)
         {
             using var httpClient = server.CreateRawHttpClient();
             httpClient.DefaultRequestHeaders.Add("X-Origin", $"http://{subDomain}.shops.localhost:{server.WebAppAddress.Port}");
             var options = server.WebApp.Services.GetRequiredService<JsonSerializerOptions>();
 
-            return (await httpClient.GetFromJsonAsync("api/v1/Tenant/GetProfile", options.GetTypeInfo<Shared.Features.Tenants.Dtos.TenantProfileDto>(), cancellationToken))!.FeatureSwitches.AiChat;
+            return (await httpClient.GetFromJsonAsync("api/v1/Tenant/GetProfile", options.GetTypeInfo<Shared.Features.Tenants.Dtos.TenantProfileDto>(), cancellationToken))!;
         }
 
         async Task UploadAiChatImage()

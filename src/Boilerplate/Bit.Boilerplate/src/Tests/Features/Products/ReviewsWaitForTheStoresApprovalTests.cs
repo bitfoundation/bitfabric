@@ -29,11 +29,9 @@ public class ReviewsWaitForTheStoresApprovalTests
         var (kept, refused) = (reviewIds[0], reviewIds[1]);
 
         await using var admin = server.CreateAppClient();
-        string email = TestData.DefaultTestEmail, password = TestData.DefaultTestPassword;
-        //#if (multitenant == true)
-        (email, password) = ("willow-admin@bitfabric.co", "12345678");
-        //#endif
-        Assert.IsFalse(await admin.AuthManager.SignIn(new() { Email = email, Password = password }, cancellationToken), "The admin is asked for a second factor.");
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(admin, cancellationToken);
+        await using var grant = await TestAccountUtils.MakeGlobalAdmin(admin, userId, cancellationToken);
+        await TestAccountUtils.Elevate(admin, email, cancellationToken);
 
         var products = admin.GetController<IProductController>();
         var waiting = new ODataQuery { Filter = $"{nameof(ProductReviewDto.Status)} eq '{ProductReviewStatus.Pending}'", OrderBy = $"{nameof(ProductReviewDto.CreatedOn)} desc" };

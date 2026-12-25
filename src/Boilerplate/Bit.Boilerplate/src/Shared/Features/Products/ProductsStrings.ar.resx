@@ -262,9 +262,6 @@
   <data name="ProductHighlights" xml:space="preserve">
     <value>أبرز المزايا</value>
   </data>
-  <data name="ProductAskAiAssistant" xml:space="preserve">
-    <value>اسأل مساعدنا بالذكاء الاصطناعي عنه</value>
-  </data>
   <data name="ProductAskAiQuestion" xml:space="preserve">
     <value>أخبرني المزيد عن {0}.</value>
   </data>

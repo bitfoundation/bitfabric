@@ -205,9 +205,6 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (nicht bestätigt)</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>Die übrigen Einstellungen sind auf dieser Seite:</value>
-  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, um in diesem Mandanten zu sein.</value>
   </data>
@@ -231,9 +228,6 @@
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Sie sind bereits Admin von {0} Mandanten, mehr können Sie nicht haben.</value>
-  </data>
-  <data name="TenantBrandHint" xml:space="preserve">
-    <value>Besucher und Nutzer deines Mandanten sehen sein Logo und seine Farbe statt der der App. Wer selbst eine Akzentfarbe gewählt hat, behält sie.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -294,5 +288,62 @@
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
     <value>Ein Admin dort kann ihn Ihnen geben. Wenn Sie in einem anderen Mandanten Zugriff haben, wechseln Sie hier dorthin.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 Benutzergruppe in {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} Benutzergruppen in {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 Benutzer in {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} Benutzer in {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 Benutzer in allen Mandanten</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} Benutzer in allen Mandanten</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>In {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>Wer hat was wann in {0} getan.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>Wer hat was wann in {0} und in den Einstellungen der ganzen App getan.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>So arbeitet die KI in {0}</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>Ändern Sie, wie {0} arbeitet, ohne neues Deployment</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>Diese gelten nur für {0}, anstelle der Werte der ganzen App.</value>
+  </data>
+  <data name="TenantNameAndAddress" xml:space="preserve">
+    <value>Name und Adresse</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>Gespeichert.</value>
+  </data>
+  <data name="TenantBrandCardTitle" xml:space="preserve">
+    <value>Jeder Mandant kann seine eigene Marke haben</value>
+  </data>
+  <data name="TenantBrandCardText" xml:space="preserve">
+    <value>Eigenes Logo, eigene Farbe, eigener Assistentenname und eigene Domain, und nur die Funktionen, die er braucht. Erstellen Sie ihn zuerst, und klicken Sie dann bei ihm auf „Bearbeiten“.</value>
+  </data>
+  <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
+    <value>Eigenes Logo, eigene Farbe und eigene Domain, und nur die Funktionen, die er braucht. Erstellen Sie ihn zuerst, und klicken Sie dann bei ihm auf „Bearbeiten“.</value>
+  </data>
+  <data name="TenantLogoHint" xml:space="preserve">
+    <value>Wird anstelle des App-Logos angezeigt. Eines mit transparentem Hintergrund passt zu Hell und Dunkel.</value>
+  </data>
+  <data name="TenantAccentColorHint" xml:space="preserve">
+    <value>Die Farbe der Schaltflächen, der Links und des Ausgewählten. Wer selbst eine Akzentfarbe gewählt hat, behält sie.</value>
   </data>
 </root>

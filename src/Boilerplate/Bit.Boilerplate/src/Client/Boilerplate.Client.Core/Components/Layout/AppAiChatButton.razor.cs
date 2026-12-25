@@ -41,6 +41,7 @@ public partial class AppAiChatButton
 
     [Parameter] public AppAiChatStatus Status { get; set; } = new();
     [Parameter] public EventCallback OnClick { get; set; }
+    [Parameter, EditorRequired] public string AssistantName { get; set; } = default!;
 
 
     private string CallTime => $"{(int)Status.VoiceCallTime!.Value.TotalMinutes}:{Status.VoiceCallTime.Value.Seconds:00}";

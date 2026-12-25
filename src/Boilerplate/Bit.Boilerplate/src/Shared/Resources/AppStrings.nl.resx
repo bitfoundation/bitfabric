@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Wie met de AI kan chatten. De AI-aanbieder rekent elk antwoord af, dus de chat beperken tot ingelogde gebruikers, of hem uitzetten, verlaagt die kosten meteen.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>Naam van de assistent</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>De AI-chat stelt zich ermee voor, en de knoppen die de chat openen noemen hem, zoals ‘Vraag Ava’.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Spraakgesprekken met de AI</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>Vraag het onze AI-assistent</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

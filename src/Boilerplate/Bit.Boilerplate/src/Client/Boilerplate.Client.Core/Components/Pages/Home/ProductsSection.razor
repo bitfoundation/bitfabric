@@ -91,9 +91,7 @@
                     <BitStack Horizontal Wrap FitHeight HorizontalAlign="BitAlignment.Center" Gap="0.5rem">
                         <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(ClearSearch)">@Localizer[nameof(AppStrings.StoreClearSearch)]</BitButton>
                         @*#if (signalR == true)*@
-                        <FeatureView Access="switches => switches.AiChat">
-                            <BitButton IconName="@BitIconName.Robot" OnClick="WrapHandled(AskAiAssistant)">@Localizer[nameof(AppStrings.StoreAskAiAssistant)]</BitButton>
-                        </FeatureView>
+                        <AskAssistantButton OnClick="WrapHandled(AskAiAssistant)" />
                         @*#endif*@
                     </BitStack>
                 }

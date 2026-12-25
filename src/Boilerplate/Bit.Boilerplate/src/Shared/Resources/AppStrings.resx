@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Who can chat with the AI. The AI provider bills every answer, so keeping the chat to signed-in users, or turning it off, cuts that cost at once.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>Assistant's name</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>The AI chat introduces itself by it, and the buttons that open the chat say it, such as “Ask Ava”.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Voice calls with the AI</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>Ask our AI assistant</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

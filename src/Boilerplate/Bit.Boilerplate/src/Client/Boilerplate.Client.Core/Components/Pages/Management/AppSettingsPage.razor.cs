@@ -1,6 +1,10 @@
 //+:cnd:noEmit
 using Boilerplate.Shared.Features.AppSettings;
 using Boilerplate.Shared.Features.AppSettings.Dtos;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants;
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Pages.Management;
 
@@ -14,12 +18,25 @@ public partial class AppSettingsPage
     /// <summary>Where Server.Web lists its own settings, for the clients that don't have its classes.</summary>
     public const string ServerWebCatalogUrl = "/app-settings-catalog";
 
+    //#if (multitenant == true)
+    /// <summary>In the address with <see cref="TenantView"/>, it opens the page on the current tenant rather than on the whole app.</summary>
+    public const string ViewQueryKey = "view";
+    public const string TenantView = "tenant";
+
+    [AutoInject] private ITenantController tenantController = default!;
+    //#endif
     [AutoInject] private IConfiguration configuration = default!;
     [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
     [AutoInject] private IAuthorizationService authorizationService = default!;
     [AutoInject] private IAppSettingsController appSettingsController = default!;
     [AutoInject] private ILogger<AppSettingsPage> logger = default!;
 
+    //#if (multitenant == true)
+    [SupplyParameterFromQuery(Name = ViewQueryKey)] private string? View { get; set; }
+
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+
+    //#endif
     private bool isLoading = true;
     private bool loadFailed;
     private bool canManageUserGroups;
@@ -29,6 +46,11 @@ public partial class AppSettingsPage
     private readonly Dictionary<string, SettingInput> inputs = new(StringComparer.OrdinalIgnoreCase);
     //#if (multitenant == true)
     private bool canChangeWholeApp;
+    private bool canManageTenant;
+    private bool canManageSettings;
+
+    /// <summary>The current tenant as the server stores it, for whoever may change it.</summary>
+    private TenantDto? tenant;
 
     /// <summary>A global admin switches between the whole app's values and the current tenant's; anyone else sees the tenant's alone.</summary>
     private bool showWholeApp;
@@ -44,7 +66,10 @@ public partial class AppSettingsPage
             authorizationService.IsAuthorized(user, AppFeatures.Management.Users_View));
 
         //#if (multitenant == true)
-        showWholeApp = canChangeWholeApp = user.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
+        canManageTenant = user.HasFeature(AppFeatures.Management.Tenant_Manage);
+        canManageSettings = user.HasFeature(AppFeatures.Management.AppSettings_Manage);
+        canChangeWholeApp = canManageSettings && user.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
+        showWholeApp = canChangeWholeApp && View is not TenantView;
         //#endif
 
         await Load();
@@ -62,7 +87,15 @@ public partial class AppSettingsPage
 
         try
         {
-            var fromServer = await appSettingsController.GetSettings(CurrentCancellationToken);
+            //#if (multitenant == true)
+            tenant = canManageTenant ? await tenantController.GetCurrentTenant(CurrentCancellationToken) : null;
+
+            //#endif
+            var fromServer =
+                //#if (multitenant == true)
+                canManageSettings is false ? new() :
+                //#endif
+                await appSettingsController.GetSettings(CurrentCancellationToken);
 
             List<EditableSettingDto> all = [.. fromServer.Settings];
 
@@ -118,10 +151,16 @@ public partial class AppSettingsPage
         }
     }
 
-    private IEnumerable<IGrouping<AppSettingGroup, EditableSettingDto>> ShownGroups()
+    private IEnumerable<AppSettingGroup> ShownGroups()
     {
-        return settings.Where(IsShown).GroupBy(setting => setting.Group).OrderBy(group => group.Key);
+        return Enum.GetValues<AppSettingGroup>().Where(group => ShownSettings(group).Any()
+            //#if (multitenant == true)
+            || (group is AppSettingGroup.Brand && ShowsTenant)
+            //#endif
+            );
     }
+
+    private IEnumerable<EditableSettingDto> ShownSettings(AppSettingGroup group) => settings.Where(setting => setting.Group == group && IsShown(setting));
 
     private bool IsShown(EditableSettingDto setting)
     {
@@ -136,7 +175,31 @@ public partial class AppSettingsPage
     //#if (multitenant == true)
     private bool IsTenantView => showWholeApp is false;
 
+    /// <summary>Whether the page shows the tenant's own brand, name and address, above the settings.</summary>
+    private bool ShowsTenant => IsTenantView && tenant is not null;
+
+    private string? TenantName => (tenant ?? CurrentTenant)?.DisplayName;
+
+    private void OnTenantChanged(TenantDto updated)
+    {
+        tenant = updated;
+
+        PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);
+    }
+
     //#endif
+    private string SubTitle
+    {
+        get
+        {
+            //#if (multitenant == true)
+            if (IsTenantView && TenantName is { } name)
+                return Localizer[nameof(AppStrings.AppSettingsOfTenantSubtitle), name];
+
+            //#endif
+            return Localizer[nameof(AppStrings.AppSettingsSubTitle)];
+        }
+    }
 
     private AppSettingRowDto? Row(EditableSettingDto setting)
     {
@@ -344,6 +407,9 @@ public partial class AppSettingsPage
 
     private string GroupName(AppSettingGroup group) => group switch
     {
+        //#if (multitenant == true || signalR == true)
+        AppSettingGroup.Brand => Localizer[nameof(AppStrings.AppSettingGroupBrand)],
+        //#endif
         AppSettingGroup.Features => Localizer[nameof(AppStrings.AppSettingGroupFeatures)],
         AppSettingGroup.Security => Localizer[nameof(AppStrings.AppSettingGroupSecurity)],
         //#if (signalR == true)

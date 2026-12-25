@@ -149,7 +149,7 @@
     <value>Beskeden kunne ikke sendes til opkaldet.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>Assistenten er optaget. Prøv igen om {0} sekunder.</value>
+    <value>{0} er optaget. Prøv igen om {1} sekunder.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>Efterlad dine kontaktoplysninger, så vender en medarbejder tilbage til dig.</value>
@@ -248,7 +248,7 @@
     <value>Log ind for at sende et billede sammen med din besked.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hej{0}! Jeg er her for at gøre din oplevelse af appen fantastisk! Har du et spørgsmål, eller har du brug for hjælp?</value>
+    <value>Hej{0}! Jeg er {1}. Hvad kan jeg hjælpe dig med?</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Åbn siden til nulstilling af adgangskode, og fortæl mig, hvordan den virker</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} blev annulleret</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>Spørg {0}</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>Spørg {0} om det</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>{0}, vores AI-assistent, besvarer dine spørgsmål døgnet rundt.</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>{0} kunne ikke svare. Prøv igen.</value>
   </data>
 </root>

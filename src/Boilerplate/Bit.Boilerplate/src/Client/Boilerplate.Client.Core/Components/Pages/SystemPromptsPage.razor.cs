@@ -1,5 +1,8 @@
-
+//+:cnd:noEmit
 using Boilerplate.Shared.Features.Chatbot;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Pages;
 
@@ -7,11 +10,28 @@ public partial class SystemPromptsPage
 {
     [AutoInject] private IChatbotController chatbotController = default!;
 
+    //#if (multitenant == true)
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+
+    //#endif
     private List<SystemPromptDto>? systemPrompts;
 
     private bool isLoading = true;
 
     private bool loadFailed;
+
+    private string SubTitle
+    {
+        get
+        {
+            //#if (multitenant == true)
+            if (CurrentTenant?.DisplayName is { } tenant)
+                return Localizer[nameof(AppStrings.SystemPromptsOfTenantSubtitle), tenant];
+
+            //#endif
+            return Localizer[nameof(AppStrings.SystemPromptsSubTitle)];
+        }
+    }
 
     /// <summary>
     /// The tab header, localized rather than the raw enum member name - a tab that reads "AnalyzeProductImage" is

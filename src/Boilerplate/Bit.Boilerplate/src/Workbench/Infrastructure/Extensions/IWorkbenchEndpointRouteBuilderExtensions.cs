@@ -4,6 +4,9 @@ using System.IO.Compression;
 using Bit.Bcrdt;
 using Microsoft.Extensions.Localization;
 using Boilerplate.Shared.Features.Attachments;
+//#if (multitenant == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
+//#endif
 //#if (module == "Admin" || module == "Sales")
 using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
 //#endif
@@ -78,9 +81,36 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
         }
         //#endif
 
+        //#if (multitenant == true)
+        /// <summary>The sample tenants' logos (See WorkbenchTenantLogos), and the upload of one on App settings.</summary>
+        public void MapTenantSampleEndpoints()
+        {
+            endpoints.MapGet($"api/v1/Attachment/GetAttachment/{{id:guid}}/{AttachmentKind.TenantLogo}", (Guid id, IWebHostEnvironment environment) =>
+                WorkbenchTenantLogos.Find(id) is { } uploaded ? Results.File(uploaded.Content, uploaded.ContentType)
+                : id == WorkbenchTenantLogos.BrandedTenantId ? Results.File(environment.WebRootFileProvider.GetFileInfo(WorkbenchTenantLogos.SampleFile).CreateReadStream(), "image/svg+xml")
+                : Results.NotFound());
+
+            endpoints.MapPost("api/v1/Attachment/UploadTenantLogo", async (HttpRequest request, IStringLocalizer<AppStrings> appLocalizer, CancellationToken cancellationToken) =>
+            {
+                if (WorkbenchClaims.TenantOf(request.Headers.Authorization.ToString()) is not { } tenantId)
+                    return Results.Unauthorized();
+
+                var (content, imageType, problem) = await ReadImage(request, appLocalizer, cancellationToken);
+                if (problem is not null)
+                    return problem;
+
+                WorkbenchTenantLogos.Keep(tenantId, content, imageType);
+                return Results.Ok();
+            });
+        }
+
+        //#endif
         public void MapWorkbenchEndpoints()
         {
             endpoints.MapSettingsSampleEndpoints();
+            //#if (multitenant == true)
+            endpoints.MapTenantSampleEndpoints();
+            //#endif
             //#if (module == "Admin" || module == "Sales")
             endpoints.MapProductSampleEndpoints();
             //#endif

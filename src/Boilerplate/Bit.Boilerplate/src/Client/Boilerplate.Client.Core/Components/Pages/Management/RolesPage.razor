@@ -42,7 +42,7 @@
         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="list-count" aria-live="polite">
             @if (rolesCount is not null)
             {
-                @(rolesCount == 1 ? Localizer[nameof(AppStrings.OneUserGroup)] : Localizer[nameof(AppStrings.UserGroupsCount), rolesCount])
+                @RolesCountText
             }
         </BitText>
 

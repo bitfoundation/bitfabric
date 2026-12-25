@@ -53,7 +53,7 @@ The product catalog: categories and the products in them. A project has one of t
   - Acceptance: a category shows only its products and how many it holds. A search shows the products whose name or category holds the words, in every category, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
   - The category, the search and the order are in the address, `/?category=<category id>&q=<text>&sort=<order>`, so a link opens the store at them, prerendered and scrolled to the products; a product's page links to its category this way. Picking one replaces the address rather than adding a step to Back, and the cache keeps a page for each address.
 <!--#if (signalR == true)-->
-  - Ask our AI assistant, beside the search box and under a search that finds nothing, opens the AI chat with what the box holds, or a sample question when it's empty (`ai-chat.md`).
+  - Ask Ava, by the assistant's name (`ai-chat.md`), beside the search box and under a search that finds nothing, opens the AI chat with what the box holds, or a sample question when it's empty.
 <!--#endif-->
 - **A product's page** (`/product/<short number>`, `/pages/product`) shows what the store has of the product: a breadcrumb through its category, its pictures, name, rating, price with its discount, summary, highlights, stock, delivery, returns and warranty, then the description, the specifications with its category and item number, and the reviews. Up to ten more from its category and up to ten similar products follow. An unknown number, or a product that isn't published, shows the not-found page.
   - The breadcrumb, on wider screens only, leads home and to the home page showing only the product's category.
@@ -61,7 +61,7 @@ The product catalog: categories and the products in them. A project has one of t
   - In stock says so, and the last five say how many are left; none left says it's out of stock.
   - The name shows once at a time: the bar at the top has no title while the name heads the page, and shows it once the name scrolls under the bar, beside the logo on a phone and between the logo and the sections on a wider screen. The title under the bar, which scrolls away with the page, stays hidden meanwhile.
 <!--#if (signalR == true)-->
-  - Ask our AI assistant opens the AI chat with a question about the product.
+  - The same button opens the AI chat with a question about the product.
 <!--#endif-->
   - Acceptance: the page shows the server's name, price, category and pictures, and leaves out what the product doesn't say; on a phone and a desktop the bar at the top shows no product name until the name has scrolled away, then shows it; a similar product opens its own page.
 - **Rating a product takes one press on its page, signed in or not.** The device keeps a random id, so rating again from it changes the stars instead of counting twice, and what someone rated before signing in becomes theirs once they rate or review that product signed in. The server limits how often one address rates.

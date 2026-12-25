@@ -98,11 +98,7 @@
                 </div>
 
                 @*#if (signalR == true)*@
-                <FeatureView Access="switches => switches.AiChat">
-                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Robot" OnClick="WrapHandled(AskAiAssistant)" Class="ask">
-                        @Localizer[nameof(AppStrings.ProductAskAiAssistant)]
-                    </BitButton>
-                </FeatureView>
+                <AskAssistantButton Variant="BitVariant.Outline" Text="@Localizer[nameof(AppStrings.AskAssistantAboutProduct)]" OnClick="WrapHandled(AskAiAssistant)" Class="ask" />
                 @*#endif*@
 
                 @if (Policies.Any())

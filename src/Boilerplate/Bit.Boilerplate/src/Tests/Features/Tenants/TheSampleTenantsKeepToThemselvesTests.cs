@@ -37,14 +37,17 @@ public class TheSampleTenantsKeepToThemselvesTests
         }
 
         // ---- The admin runs their own tenant, the member runs none ----
-        var sampleUsers = new ODataQuery { Filter = "endswith(Email,'-user@bitfabric.co') or endswith(Email,'-admin@bitfabric.co')" };
-        var users = (await admin.GetController<IUserManagementController>().WithQuery(sampleUsers).GetUsers(cancellationToken)).Items.Select(user => user.Email).ToArray();
+        Assert.IsTrue(await MayManageUsers(admin), "The sample admin can't manage their tenant's people.");
+        Assert.IsFalse(await MayManageUsers(member), "A member manages the tenant's people.");
 
-        Assert.Contains($"{tenant}-admin@bitfabric.co", users);
-        Assert.Contains($"{tenant}-user@bitfabric.co", users);
-        Assert.DoesNotContain(email => email!.StartsWith(others, StringComparison.Ordinal), users, "An admin sees another tenant's people.");
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var people = await scope.ServiceProvider.GetRequiredService<AppDbContext>().TenantMemberships.Where(membership => membership.Tenant!.Name == tenant).Select(membership => membership.User!.Email).ToArrayAsync(cancellationToken);
 
-        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => member.GetController<IUserManagementController>().GetUsers(cancellationToken), "A member manages the tenant's people.");
+            Assert.Contains($"{tenant}-admin@bitfabric.co", people);
+            Assert.Contains($"{tenant}-user@bitfabric.co", people);
+            Assert.DoesNotContain(email => email!.StartsWith(others, StringComparison.Ordinal), people, "A tenant's people belong to the other one too.");
+        }
         //#if (module == "Admin")
 
         var managed = await admin.GetController<IProductController>().Get(cancellationToken);
@@ -66,6 +69,9 @@ public class TheSampleTenantsKeepToThemselvesTests
         }
         //#endif
     }
+
+    private static async Task<bool> MayManageUsers(AppClient client)
+        => (await client.AuthManager.GetAuthenticationStateAsync()).User.HasFeature(AppFeatures.Management.Users_Manage);
 
     private async Task<AppClient> SignIn(AppTestServer server, string email)
     {

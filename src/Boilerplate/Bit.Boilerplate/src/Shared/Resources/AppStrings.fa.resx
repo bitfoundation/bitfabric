@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>چه کسانی با AI چت کنند. ارائه‌دهنده‌ی AI برای هر پاسخ هزینه می‌گیرد، پس محدود کردن چت به کاربران واردشده، یا خاموش کردنش، این هزینه را همان لحظه کم می‌کند.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>نام دستیار</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>چت AI خودش را با این نام معرفی می‌کند و دکمه‌هایی که چت را باز می‌کنند آن را می‌گویند، مثل «از Ava بپرسید».</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>تماس صوتی با AI</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>از دستیار AI ما بپرسید</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

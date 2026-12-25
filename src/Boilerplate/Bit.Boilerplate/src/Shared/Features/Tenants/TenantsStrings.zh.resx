@@ -205,9 +205,6 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0}（未验证）</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>其余设置在此页面：</value>
-  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} 邀请您加入 {1}。打开 {2} 并登录即可进入该租户。</value>
   </data>
@@ -231,9 +228,6 @@
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>您已经是 {0} 个租户的管理员，已达到您可拥有的上限。</value>
-  </data>
-  <data name="TenantBrandHint" xml:space="preserve">
-    <value>你的租户的访客和用户会看到该租户的徽标和颜色，而不是应用的。自己选过强调色的人会保留自己的颜色。</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>徽标</value>
@@ -294,5 +288,62 @@
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
     <value>它的管理员可以为你开通。如果你在另一个租户中有权访问，请在这里切换过去。</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>{0} 中有 1 个用户组</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{1} 中有 {0} 个用户组</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>{0} 中有 1 位用户</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{1} 中有 {0} 位用户</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>所有租户中有 1 位用户</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>所有租户中有 {0} 位用户</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>在 {0} 中。</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>谁在何时在 {0} 中做了什么。</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>谁在何时在 {0} 以及整个应用的设置中做了什么。</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>AI 在 {0} 中如何工作</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>无需重新部署，即可改变 {0} 的运作方式</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>这些设置只适用于 {0}，取代整个应用的值。</value>
+  </data>
+  <data name="TenantNameAndAddress" xml:space="preserve">
+    <value>名称和地址</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>已保存。</value>
+  </data>
+  <data name="TenantBrandCardTitle" xml:space="preserve">
+    <value>每个租户都可以有自己的品牌</value>
+  </data>
+  <data name="TenantBrandCardText" xml:space="preserve">
+    <value>拥有自己的徽标、颜色、助手名称和域名，并且只启用所需的功能。先创建租户，然后点击它的“编辑”。</value>
+  </data>
+  <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
+    <value>拥有自己的徽标、颜色和域名，并且只启用所需的功能。先创建租户，然后点击它的“编辑”。</value>
+  </data>
+  <data name="TenantLogoHint" xml:space="preserve">
+    <value>代替应用的徽标显示。背景透明的徽标同时适合浅色和深色模式。</value>
+  </data>
+  <data name="TenantAccentColorHint" xml:space="preserve">
+    <value>用于按钮、链接和选中的内容。自己选过强调色的用户会保留自己的颜色。</value>
   </data>
 </root>

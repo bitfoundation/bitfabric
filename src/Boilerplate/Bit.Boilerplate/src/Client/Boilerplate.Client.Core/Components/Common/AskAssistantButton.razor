@@ -1,0 +1,8 @@
+@inherits AppComponentBase
+
+@* Opens the AI chat, called by the assistant's name, for whoever may use it. *@
+<FeatureView Access="switches => switches.AiChat">
+    <BitButton Variant="Variant" IconName="@BitIconName.Robot" OnClick="OnClick" Class="@Class">
+        @(Text is null ? Localizer[nameof(AppStrings.AskAssistant), AssistantName] : string.Format(CultureInfo.CurrentCulture, Text, AssistantName))
+    </BitButton>
+</FeatureView>

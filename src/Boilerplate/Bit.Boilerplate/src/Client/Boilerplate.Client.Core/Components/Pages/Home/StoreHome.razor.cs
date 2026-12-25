@@ -1,4 +1,8 @@
 //+:cnd:noEmit
+//#if (multitenant == true && signalR == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
+
 namespace Boilerplate.Client.Core.Components.Pages.Home;
 
 /// <summary>The Sales module's part of the home page: the store.</summary>
@@ -6,6 +10,20 @@ public partial class StoreHome
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
+    //#if (signalR == true)
+    //#if (multitenant == true)
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+
+    //#endif
+    [AutoInject] private ClientCoreSettings settings = default!;
+
+    private string AssistantName =>
+        //#if (multitenant == true)
+        TenantProfile?.AssistantName ??
+        //#endif
+        settings.AssistantName;
+
+    //#endif
     /// <summary>Read as text, so an address with a broken id opens the whole store rather than failing.</summary>
     [SupplyParameterFromQuery(Name = HomePage.CategoryQueryKey)] private string? CategoryInUrl { get; set; }
 
@@ -31,8 +49,21 @@ public partial class StoreHome
     [
         (BitIconName.DeliveryTruck, Localizer[nameof(AppStrings.StorePromiseDelivery)], Localizer[nameof(AppStrings.StorePromiseDeliveryText)]),
         (BitIconName.ReturnToSession, Localizer[nameof(AppStrings.StorePromiseReturns)], Localizer[nameof(AppStrings.StorePromiseReturnsText)]),
-        (BitIconName.Headset, Localizer[nameof(AppStrings.StorePromiseSupport)], Localizer[nameof(AppStrings.StorePromiseSupportText)])
+        (BitIconName.Headset, Localizer[nameof(AppStrings.StorePromiseSupport)], SupportPromise)
     ];
+
+    private string SupportPromise =>
+        //#if (signalR == true)
+        Localizer[nameof(AppStrings.StorePromiseAssistantText), AssistantName];
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    Localizer[nameof(AppStrings.StorePromiseSupportText)];
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
 
     private (string Title, string Text, string? Href)[] BitFabricPoints =>
     [

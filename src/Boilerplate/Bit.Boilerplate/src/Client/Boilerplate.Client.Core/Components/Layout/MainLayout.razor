@@ -72,7 +72,7 @@
                                         <AuthorizeView Policy="@AppFeatures.Management.Users_View">
                                             <AppNavItem Text="@localizer[nameof(AppStrings.Users)]" IconName="@BitIconName.SecurityGroup" Url="@PageUrls.Users" Line="@localizer[nameof(AppStrings.NavMenuUsersLine)]" />
                                         </AuthorizeView>
-                                        <AuthorizeView Policy="@AppFeatures.Management.AppSettings_Manage">
+                                        <AuthorizeView Policy="@AuthPolicies.APP_SETTINGS_PAGE">
                                             <AppNavItem Text="@localizer[nameof(AppStrings.AppSettingsTitle)]" IconName="@BitIconName.Settings" Url="@PageUrls.AppSettings" Line="@localizer[nameof(AppStrings.NavMenuAppSettingsLine)]" />
                                         </AuthorizeView>
                                         <AuthorizeView Policy="@AppFeatures.Management.Audit_View">
@@ -132,7 +132,7 @@
                                         <AuthorizeView Policy="@AppFeatures.Management.Users_View">
                                             <AppNavItem Text="@localizer[nameof(AppStrings.Users)]" IconName="@BitIconName.SecurityGroup" Url="@PageUrls.Users" />
                                         </AuthorizeView>
-                                        <AuthorizeView Policy="@AppFeatures.Management.AppSettings_Manage">
+                                        <AuthorizeView Policy="@AuthPolicies.APP_SETTINGS_PAGE">
                                             <AppNavItem Text="@localizer[nameof(AppStrings.AppSettingsTitle)]" IconName="@BitIconName.Settings" Url="@PageUrls.AppSettings" />
                                         </AuthorizeView>
                                         <AuthorizeView Policy="@AppFeatures.Management.Audit_View">

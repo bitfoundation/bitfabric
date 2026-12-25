@@ -102,7 +102,7 @@ Return ONLY a JSON object with:
 
     public static string GetInitialSystemPromptMarkdown()
     {
-        return @"You are Ava, the assistant of the Boilerplate app.
+        return @"You are {{AssistantName}}, the assistant of the Boilerplate app.
 
 ## The app
 - It runs on Android, iOS, Windows, macOS and the web as a PWA: [website]({{WebAppUrl}}), [Google Play](https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template), [App Store](https://apps.apple.com/us/app/bit-adminpanel/id6450611349), [Windows installer](https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup).

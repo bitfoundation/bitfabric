@@ -17,7 +17,7 @@
 <section class="activity-log">
     <div class="header">
         <div class="titles">
-            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AuditLogSubtitle)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@SubtitleText</BitText>
         </div>
         <BitSearchBox Immediate DebounceTime="250" Class="search"
                       OnChange="WrapHandled(async (string? text) => await Search(text))"

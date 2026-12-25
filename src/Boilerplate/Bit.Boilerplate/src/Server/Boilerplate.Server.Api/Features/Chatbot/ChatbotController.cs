@@ -192,6 +192,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             This is a live voice call, while user is able to see the text of your voice, try not to use heavy markdown or links.
 
             ### Variables:
+            {{AssistantName}}: "{{{SystemPromptProvider.EscapeVariable(AppSettings.AssistantName)}}}"
             {{UserCulture}}: "{{{culture?.NativeName ?? "English"}}}"
             {{DeviceInfo}}: "{{{SystemPromptProvider.SanitizeVariable(request.DeviceInfo) ?? "Generic Device"}}}"
             {{UserTimeZoneId}}: "{{{SystemPromptProvider.KnownTimeZoneId(request.TimeZoneId) ?? "Unknown"}}}"

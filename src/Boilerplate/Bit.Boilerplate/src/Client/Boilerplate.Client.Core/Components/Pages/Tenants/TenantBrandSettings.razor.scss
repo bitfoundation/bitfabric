@@ -1,0 +1,14 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.tenant-logo {
+    width: 4rem;
+    height: 4rem;
+    display: flex;
+    flex-shrink: 0;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    border-radius: $bit-shape-border-radius;
+    border: 1px solid $bit-color-border-secondary;
+    background-color: $bit-color-background-secondary;
+}

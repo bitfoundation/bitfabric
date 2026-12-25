@@ -889,6 +889,12 @@
                     ]
                 },
                 {
+                    "condition": "(module != Sales || signalR != true)",
+                    "exclude": [
+                        "src/Client/Boilerplate.Client.Core/Components/Common/AskAssistantButton.*"
+                    ]
+                },
+                {
                     // The product cards come with AppChatbot.ShowProducts, which only these configurations have.
                     "condition": "(module != Sales || (database != PostgreSQL && database != SqlServer))",
                     "exclude": [

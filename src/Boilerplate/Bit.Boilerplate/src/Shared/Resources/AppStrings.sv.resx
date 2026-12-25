@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Vem som kan chatta med AI:n. AI-leverantören tar betalt för varje svar, så att begränsa chatten till inloggade användare, eller stänga av den, sänker den kostnaden direkt.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>Assistentens namn</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>AI-chatten presenterar sig med det, och knapparna som öppnar chatten säger det, till exempel ”Fråga Ava”.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Röstsamtal med AI:n</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>Fråga vår AI-assistent</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

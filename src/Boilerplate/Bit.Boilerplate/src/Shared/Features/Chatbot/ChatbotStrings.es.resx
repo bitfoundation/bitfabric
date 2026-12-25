@@ -149,7 +149,7 @@
     <value>No se pudo enviar el mensaje a la llamada.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>El asistente está ocupado. Inténtalo de nuevo en {0} segundos.</value>
+    <value>{0} no está disponible ahora. Inténtalo de nuevo en {1} segundos.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
     <value>Deja tus datos de contacto y un operador se pondrá en contacto contigo.</value>
@@ -248,7 +248,7 @@
     <value>Inicia sesión para enviar una imagen junto con tu mensaje.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>¡Saludos{0}! Estoy aquí para hacer que tu experiencia en la app sea genial. ¿Tienes una pregunta o necesitas ayuda?</value>
+    <value>¡Hola{0}! Soy {1}. ¿En qué puedo ayudarte?</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Abrir página de restablecimiento de contraseña y dime cómo funciona</value>
@@ -363,5 +363,17 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} cancelado</value>
+  </data>
+  <data name="AskAssistant" xml:space="preserve">
+    <value>Preguntar a {0}</value>
+  </data>
+  <data name="AskAssistantAboutProduct" xml:space="preserve">
+    <value>Preguntar a {0} sobre esto</value>
+  </data>
+  <data name="StorePromiseAssistantText" xml:space="preserve">
+    <value>{0}, nuestro asistente de IA, responde a tus preguntas, de día y de noche.</value>
+  </data>
+  <data name="AssistantCouldNotAnswer" xml:space="preserve">
+    <value>{0} no ha podido responder. Inténtalo de nuevo.</value>
   </data>
 </root>

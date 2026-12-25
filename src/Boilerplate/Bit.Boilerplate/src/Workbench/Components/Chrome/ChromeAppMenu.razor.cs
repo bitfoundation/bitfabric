@@ -1,3 +1,8 @@
+//+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
+//#endif
+
 namespace Boilerplate.Workbench.Components.Chrome;
 
 /// <summary>
@@ -11,9 +16,14 @@ public partial class ChromeAppMenu
     private bool showTenants;
     private bool isSignOutConfirmOpen;
     private BitChoiceGroupItem<string>[] cultures = [];
+    //#if (multitenant == true)
     private BitChoiceGroupItem<string>[] tenants = [];
+    //#endif
 
     [AutoInject] private ChromeStore chromeStore = default!;
+    //#if (multitenant == true)
+    [AutoInject] private WorkbenchTenants workbenchTenants = default!;
+    //#endif
     [AutoInject] private BitThemeManager bitThemeManager = default!;
 
     /// <summary>The shell around the menu, which owns the sign-in state and the account actions.</summary>
@@ -38,8 +48,6 @@ public partial class ChromeAppMenu
 
         cultures = [.. CultureInfoManager.SupportedCultures.Select(sc => new BitChoiceGroupItem<string> { Value = sc.Culture.Name, Text = sc.DisplayName })];
 
-        tenants = [.. WorkbenchDemoUsers.TenantKeys.Select(key => new BitChoiceGroupItem<string> { Value = key, Text = Localizer[key] })];
-
         Subscribe(chromeStore);
     }
 
@@ -57,6 +65,14 @@ public partial class ChromeAppMenu
     }
 
 
+    //#if (multitenant == true)
+    private void ShowTenants()
+    {
+        tenants = [.. workbenchTenants.Members.Select(tenant => new BitChoiceGroupItem<string> { Value = tenant.Id.ToString(), Text = tenant.DisplayName })];
+        showTenants = true;
+    }
+
+    //#endif
     /// <summary>Opens the Settings page on its Profile section, as the app's link to its profile does.</summary>
     private void GoToProfile()
     {

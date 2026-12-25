@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Qui peut discuter avec l’IA. Le fournisseur d’IA facture chaque réponse : réserver le chat aux utilisateurs connectés, ou le désactiver, réduit ce coût aussitôt.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>Nom de l'assistant</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>Le chat IA se présente sous ce nom, et les boutons qui ouvrent le chat le disent, comme « Demander à Ava ».</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Appels vocaux avec l’IA</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>Demander à notre assistant IA</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

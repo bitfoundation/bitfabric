@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Wer mit der KI chatten kann. Der KI-Anbieter berechnet jede Antwort, daher senkt es diese Kosten sofort, den Chat auf angemeldete Benutzer zu beschränken oder ihn auszuschalten.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>Name des Assistenten</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>Der KI-Chat stellt sich damit vor, und die Schaltflächen, die den Chat öffnen, nennen ihn, zum Beispiel „Ava fragen“.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Sprachanrufe mit der KI</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>Unseren KI-Assistenten fragen</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

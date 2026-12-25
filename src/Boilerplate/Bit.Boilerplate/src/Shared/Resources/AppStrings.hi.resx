@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>कौन AI से चैट कर सकता है। AI प्रदाता हर जवाब का शुल्क लेता है, इसलिए चैट को साइन इन किए हुए उपयोगकर्ताओं तक सीमित करने या बंद करने से यह खर्च तुरंत घटता है।</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>सहायक का नाम</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>AI चैट इसी नाम से अपना परिचय देती है, और चैट खोलने वाले बटन यही नाम दिखाते हैं, जैसे “Ava से पूछें”।</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>AI के साथ वॉइस कॉल</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>हमारे AI सहायक से पूछें</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

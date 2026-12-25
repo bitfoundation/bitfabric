@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>من يمكنه الدردشة مع الذكاء الاصطناعي. يحاسب مزوّد الذكاء الاصطناعي على كل إجابة، لذا فإن قصر الدردشة على المستخدمين المسجّلين أو إيقافها يخفّض هذه التكلفة فورًا.</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>اسم المساعد</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>تُعرِّف الدردشة بالذكاء الاصطناعي نفسها به، وتذكره الأزرار التي تفتح الدردشة، مثل «اسأل Ava».</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>المكالمات الصوتية مع الذكاء الاصطناعي</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>اسأل مساعدنا بالذكاء الاصطناعي</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

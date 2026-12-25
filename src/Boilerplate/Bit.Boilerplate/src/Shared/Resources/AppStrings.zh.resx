@@ -1582,6 +1582,12 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>谁可以与 AI 聊天。AI 提供商按每条回答收费，因此将聊天限于已登录用户或将其关闭，可立即降低这项费用。</value>
   </data>
+  <data name="AppSettingAssistantName" xml:space="preserve">
+    <value>助手名称</value>
+  </data>
+  <data name="AppSettingAssistantNameDescription" xml:space="preserve">
+    <value>AI 聊天会用它介绍自己，打开聊天的按钮也会显示它，例如“问问 Ava”。</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>与 AI 语音通话</value>
   </data>
@@ -1718,9 +1724,6 @@
     <!--#endif -->
   </data>
   <!--#if (signalR == true) -->
-  <data name="StoreAskAiAssistant" xml:space="preserve">
-    <value>询问我们的 AI 助手</value>
-  </data>
   <!--#endif -->
   <!--#endif -->
     <!--#if (module == "Sales") -->

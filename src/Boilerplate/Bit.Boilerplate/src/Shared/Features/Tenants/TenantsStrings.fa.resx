@@ -205,9 +205,6 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (تأیید نشده)</value>
   </data>
-  <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>بقیه‌ی تنظیمات در این صفحه است:</value>
-  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} شما را برای پیوستن به {1} دعوت کرده است. {2} را باز کنید و وارد شوید تا در آن مستأجر باشید.</value>
   </data>
@@ -231,9 +228,6 @@
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>شما همین حالا مدیر {0} مستأجر هستید، که بیشترین تعداد مجاز برای شماست.</value>
-  </data>
-  <data name="TenantBrandHint" xml:space="preserve">
-    <value>بازدیدکننده‌ها و کاربران مستأجر شما، به‌جای لوگو و رنگ اپ، لوگو و رنگ آن را می‌بینند. هر کس خودش رنگ تأکیدی انتخاب کرده باشد، همان رنگ برایش می‌ماند.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>لوگو</value>
@@ -294,5 +288,62 @@
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
     <value>یکی از ادمین‌های آن می‌تواند دسترسی را به شما بدهد. اگر در مستأجر دیگری دسترسی دارید، همین‌جا به آن بروید.</value>
+  </data>
+  <data name="OneUserGroupInTenant" xml:space="preserve">
+    <value>1 گروه کاربری در {0}</value>
+  </data>
+  <data name="UserGroupsCountInTenant" xml:space="preserve">
+    <value>{0} گروه کاربری در {1}</value>
+  </data>
+  <data name="OneUserInTenant" xml:space="preserve">
+    <value>1 کاربر در {0}</value>
+  </data>
+  <data name="UsersCountInTenant" xml:space="preserve">
+    <value>{0} کاربر در {1}</value>
+  </data>
+  <data name="OneUserInAllTenants" xml:space="preserve">
+    <value>1 کاربر در همه‌ی مستأجرها</value>
+  </data>
+  <data name="UsersCountInAllTenants" xml:space="preserve">
+    <value>{0} کاربر در همه‌ی مستأجرها</value>
+  </data>
+  <data name="InTenant" xml:space="preserve">
+    <value>در {0}.</value>
+  </data>
+  <data name="AuditLogOfTenantSubtitle" xml:space="preserve">
+    <value>چه کسی، چه کاری را و کی در {0} انجام داد.</value>
+  </data>
+  <data name="AuditLogOfTenantAndWholeAppSubtitle" xml:space="preserve">
+    <value>چه کسی، چه کاری را و کی در {0} و در تنظیمات کل اپ انجام داد.</value>
+  </data>
+  <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
+    <value>AI در {0} چطور کار می‌کند</value>
+  </data>
+  <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
+    <value>نحوه‌ی کار {0} را بدون deploy عوض کنید</value>
+  </data>
+  <data name="AppSettingsOfTenantHint" xml:space="preserve">
+    <value>این‌ها فقط برای {0}، به‌جای مقادیر کل اپ، اعمال می‌شوند.</value>
+  </data>
+  <data name="TenantNameAndAddress" xml:space="preserve">
+    <value>نام و آدرس</value>
+  </data>
+  <data name="TenantSaved" xml:space="preserve">
+    <value>ذخیره شد.</value>
+  </data>
+  <data name="TenantBrandCardTitle" xml:space="preserve">
+    <value>هر مستأجر می‌تواند برند خودش را داشته باشد</value>
+  </data>
+  <data name="TenantBrandCardText" xml:space="preserve">
+    <value>لوگو، رنگ، نام دستیار و دامنه‌ی خودش، و فقط امکاناتی که لازم دارد. اول بسازیدش، بعد روی آن «ویرایش» را بزنید.</value>
+  </data>
+  <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
+    <value>لوگو، رنگ و دامنه‌ی خودش، و فقط امکاناتی که لازم دارد. اول بسازیدش، بعد روی آن «ویرایش» را بزنید.</value>
+  </data>
+  <data name="TenantLogoHint" xml:space="preserve">
+    <value>به‌جای لوگوی اپ نمایش داده می‌شود. لوگویی با پس‌زمینه‌ی شفاف، هم به حالت روشن می‌آید و هم به حالت تیره.</value>
+  </data>
+  <data name="TenantAccentColorHint" xml:space="preserve">
+    <value>رنگ دکمه‌ها، لینک‌ها و هر چیز انتخاب‌شده. هر کس خودش رنگ تأکیدی انتخاب کرده باشد، همان رنگ برایش می‌ماند.</value>
   </data>
 </root>
