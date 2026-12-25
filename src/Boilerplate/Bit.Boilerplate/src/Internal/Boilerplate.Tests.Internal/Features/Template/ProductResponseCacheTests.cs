@@ -20,7 +20,7 @@ public partial class ProductResponseCacheTests
     /// <summary>
     /// Proves that with <c>ResponseCaching:EnableOutputCaching</c> and <c>WebAppRender:PrerenderEnabled</c> both on, the
     /// product's <c>UserAgnostic</c> API response and its pre-rendered public page really are stored in ASP.NET Core's
-    /// output cache, that a write through the app reaches them, and that a change made behind the app's back does not.
+    /// output cache, that a write through the app reaches them once its cache is invalidated, and that nothing else does.
     /// <list type="number">
     /// <item>A product is inserted straight into the database for the default fallback tenant, then read as the
     /// signed-in tenant-user through <c>ProductViewController.Get</c> (which is <c>UserAgnostic</c>, so it is cached
@@ -28,10 +28,10 @@ public partial class ProductResponseCacheTests
     /// the pre-rendered <c>/product/{shortId}</c> page - the latter under both culture prefixes and with a query string,
     /// each of which lands in the output cache as an entry of its own. All of them are now in the output cache.</item>
     /// <item>The tenant-admin - the member holding <c>ProductCatalog_Manage</c> for that tenant - edits the description
-    /// through the real <c>ProductController.Update</c> endpoint, which purges the product right after saving. Every
-    /// reader immediately sees the new description, which proves the tags <c>AppResponseCachePolicy</c> writes match the
-    /// paths <c>ResponseCacheService.PurgeProductCache</c> evicts - and, since that purge only ever names the bare path,
-    /// that the culture and query string an entry was cached under are no part of its tag.</item>
+    /// through the real <c>ProductController.Update</c> endpoint, which leaves the purge to <c>CachePurgeJobRunner</c>, so
+    /// every reader still sees the old one. Then she presses Invalidate cache, and all of them see the new one at once,
+    /// which proves the tags <c>AppResponseCachePolicy</c> writes match those of <c>ProductCache.CreateTags</c> - and,
+    /// since a tag names the product alone, that the culture and query string an entry was cached under are no part of it.</item>
     /// <item>The product is then deleted straight from the database, bypassing the app and therefore the purge. Both
     /// readers keep seeing the deleted product, which is the definitive proof that their responses are being served from
     /// the output cache rather than re-read from the database.</item>
@@ -118,8 +118,6 @@ public partial class ProductResponseCacheTests
                 Assert.AreEqual(TenantConfiguration.FallbackTenantId, tenantAdminUser.GetTenantId());
                 Assert.IsTrue(tenantAdminUser.HasFeature(AppFeatures.AdminPanel.ProductCatalog_Manage));
 
-                // A real authenticated PUT, so the purge under test is the one the endpoint itself performs after saving
-                // (See ProductController.Update) - including running it under a genuine HttpContext.
                 var products = tenantAdminClient.GetController<IProductController>();
 
                 var toUpdate = await products.Get(productId, TestContext.CancellationToken);
@@ -128,20 +126,22 @@ public partial class ProductResponseCacheTests
 
                 var updated = await products.Update(toUpdate, TestContext.CancellationToken);
                 Assert.AreEqual(updatedDescription, updated.DescriptionText);
+
+                Assert.AreEqual(originalDescription, (await tenantUserProductView.Get(productShortId, TestContext.CancellationToken)).DescriptionText,
+                    "The save itself purged the product, which costs a request to the CDN for every change.");
+
+                await products.InvalidateCache(productId, TestContext.CancellationToken);
             }
 
-            // Both readers see the new description straight away, so the tags AppResponseCachePolicy writes for these
-            // requests really are the ones ResponseCacheService.PurgeProductCache evicts. For the page that also means the
-            // one purge reached every culture and every query string variant of it, none of which the purging code knows
-            // anything about - it only ever names the bare path "/product/{shortId}".
+            // For the page this also means the one purge reached every culture and every query string variant of it.
             var seenAfterPurge = await tenantUserProductView.Get(productShortId, TestContext.CancellationToken);
             Assert.AreEqual(updatedDescription, seenAfterPurge.DescriptionText);
 
             foreach (var pageUrl in pageUrls)
             {
                 var html = await GetProductPage(visitorHttpClient, pageUrl);
-                Assert.Contains(updatedDescription, html, $"'{pageUrl}' should have been purged by the product's update.");
-                Assert.DoesNotContain(originalDescription, html, $"'{pageUrl}' should have been purged by the product's update.");
+                Assert.Contains(updatedDescription, html, $"'{pageUrl}' should have been purged by Invalidate cache.");
+                Assert.DoesNotContain(originalDescription, html, $"'{pageUrl}' should have been purged by Invalidate cache.");
             }
 
             // ---- Step 3: the product is deleted behind the app's back, so nothing purges its cache ----
@@ -170,8 +170,7 @@ public partial class ProductResponseCacheTests
 
             // ---- Step 4: purging makes the deletion visible, which rules out anything but the cache in step 3 ----
 
-            // The row is gone, so ProductController.Delete would 404 before reaching its purge; this control step calls the
-            // shared purge service directly instead.
+            // The row is gone, so ProductController.InvalidateCache would answer 404; this control step purges directly.
             await using (var scopeApiApp = server.ApiApp.Services.CreateAsyncScope())
             {
                 await PurgeProductCache(scopeApiApp, productShortId);
@@ -231,7 +230,7 @@ public partial class ProductResponseCacheTests
     }
 
     /// <summary>
-    /// Creating or deleting a product must evict <c>products.xml</c> and the collection it is rebuilt from -
+    /// The purge after creating or deleting a product must evict <c>products.xml</c> and the collection it is rebuilt from -
     /// <c>UseSiteMap</c> re-reads that collection through the same caches, so purging the document alone would write
     /// the stale catalogue straight back. <c>sitemap.xml</c> is not part of this: it lists pages, never products.
     /// </summary>
@@ -281,7 +280,7 @@ public partial class ProductResponseCacheTests
                 .Select(p => p.CategoryId)
                 .FirstAsync(TestContext.CancellationToken);
 
-            // A real authenticated POST, so the purge under test is the one ProductController.Create performs itself.
+            // A real authenticated POST, so the purge under test is the one ProductController.Create leaves to the job.
             created = await products.Create(new()
             {
                 Name = $"sitemap-product-{marker}",
@@ -296,6 +295,8 @@ public partial class ProductResponseCacheTests
 
             Assert.DoesNotContain(productUrl, cachedBeforeTheCreate, "The cached document predates the product.");
 
+            await PurgeWhatChanged(server);
+
             var afterTheCreate = await GetProductsSiteMap(visitorHttpClient);
             Assert.Contains(productUrl, afterTheCreate,
                 "products.xml still advertises the catalogue as it was before the product was created.");
@@ -306,6 +307,8 @@ public partial class ProductResponseCacheTests
             var deletedProduct = created;
             created = null;
 
+            await PurgeWhatChanged(server);
+
             var afterTheDelete = await GetProductsSiteMap(visitorHttpClient);
             Assert.DoesNotContain(productUrl, afterTheDelete,
                 $"products.xml still lists the deleted product '{deletedProduct.ShortId}', whose page now answers 404.");
@@ -315,6 +318,14 @@ public partial class ProductResponseCacheTests
             if (created is not null)
                 await DeleteProduct(server, created.Id);
         }
+    }
+
+    /// <summary>The run of <c>CachePurgeJobRunner</c> that comes every 5 minutes.</summary>
+    private async Task PurgeWhatChanged(AppTestServer server)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        await scope.ServiceProvider.GetRequiredService<CachePurgeJobRunner>().PurgePending(TestContext.CancellationToken);
     }
 
     private async Task<string> GetProductsSiteMap(HttpClient httpClient, bool assertOutputCachingIsActive = false)
@@ -402,8 +413,8 @@ public partial class ProductResponseCacheTests
     }
 
     /// <summary>
-    /// Runs <c>ResponseCacheService.PurgeProductCache</c>, which needs an HttpContext of its own to decide whether the
-    /// request came through a CDN, and there is none in a bare DI scope (See <c>ResponseCacheService.PurgeCache</c>).
+    /// Purges what shows the product, which needs an HttpContext of its own to decide whether the request came through a
+    /// CDN, and there is none in a bare DI scope (See <c>ResponseCacheService.PurgeCache</c>).
     /// </summary>
     private async Task PurgeProductCache(AsyncServiceScope scopeApiApp, int productShortId)
     {
@@ -412,7 +423,7 @@ public partial class ProductResponseCacheTests
 
         var responseCacheService = scopeApiApp.ServiceProvider.GetRequiredService<ResponseCacheService>();
 
-        await responseCacheService.PurgeProductCache(productShortId);
+        await responseCacheService.PurgeCacheTags(ProductCache.CreateTags(productShortId));
     }
 
     /// <summary>

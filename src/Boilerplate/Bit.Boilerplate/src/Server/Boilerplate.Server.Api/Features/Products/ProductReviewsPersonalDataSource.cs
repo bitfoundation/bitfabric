@@ -7,10 +7,6 @@ namespace Boilerplate.Server.Api.Features.Products;
 public partial class ProductReviewsPersonalDataSource : IPersonalDataSource
 {
     [AutoInject] private AppDbContext dbContext = default!;
-    [AutoInject] private ResponseCacheService responseCacheService = default!;
-
-    /// <summary>Read by <see cref="PrepareErase"/>, because the rows that name these products go with the account.</summary>
-    private int[] productsToPurge = [];
 
     public string Key => "productReviews";
 
@@ -43,22 +39,21 @@ public partial class ProductReviewsPersonalDataSource : IPersonalDataSource
         return JsonSerializer.SerializeToNode(new { ratings, reviews }, IPersonalDataSource.SerializerOptions);
     }
 
-    public async Task PrepareErase(PersonalDataErasureContext context, CancellationToken cancellationToken)
+    /// <summary>The store's cached pages would keep showing the reviews of an account that is gone.</summary>
+    public async Task Erase(PersonalDataErasureContext context, CancellationToken cancellationToken)
     {
         // A review takes a rating, so these are the products of both.
-        productsToPurge = await dbContext.ProductRatings
+        var shortIds = await dbContext.ProductRatings
             .IgnoreQueryFilters()
             .Where(rating => rating.UserId == context.UserId)
             .Select(rating => rating.Product!.ShortId)
             .ToArrayAsync(cancellationToken);
-    }
 
-    /// <summary>The store's cached pages would keep showing the reviews of an account that is gone.</summary>
-    public async Task ErasePublished(PersonalDataErasureContext context, CancellationToken cancellationToken)
-    {
-        foreach (var shortId in productsToPurge)
-        {
-            await responseCacheService.PurgeProductCache(shortId);
-        }
+        if (shortIds.Length is 0)
+            return;
+
+        await dbContext.PurgeProductCacheOnceSaved(shortIds, cancellationToken);
+
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

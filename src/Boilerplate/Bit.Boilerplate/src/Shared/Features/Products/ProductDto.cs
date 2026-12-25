@@ -4,6 +4,9 @@ namespace Boilerplate.Shared.Features.Products;
 [DtoResourceType(typeof(AppStrings))]
 public partial class ProductDto
 {
+    /// <summary>What the cached pages and api answers about one product are tagged by, so one purge clears them all.</summary>
+    public const string CacheTagTemplate = "Product-{id}";
+
     public Guid Id { get; set; }
 
     /// <summary>

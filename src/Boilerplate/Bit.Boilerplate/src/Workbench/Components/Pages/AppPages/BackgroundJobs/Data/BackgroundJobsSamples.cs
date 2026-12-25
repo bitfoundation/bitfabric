@@ -112,6 +112,9 @@ public sealed class BackgroundJobsSamples
         //#if (offlineDb == true)
         ("OfflineSyncRetentionJobRunner", new("OfflineSyncRetentionJobRunner", "Features/OfflineSync", "EnforceRetention", 240, (_, _, _) => RecurringArgs), "0 0 * * *"),
         //#endif
+        //#if (module == "Sales" || module == "Admin")
+        ("CachePurgeJobRunner", new("CachePurgeJobRunner", "Features/Products", "PurgePending", 60, (_, _, _) => RecurringArgs), "*/5 * * * *"),
+        //#endif
     ];
 
     /// <summary>What people do, one in so many minutes at the busiest hour.</summary>

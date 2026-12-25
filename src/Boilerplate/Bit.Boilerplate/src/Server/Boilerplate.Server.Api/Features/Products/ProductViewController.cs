@@ -8,8 +8,6 @@ namespace Boilerplate.Server.Api.Features.Products;
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
 public partial class ProductViewController : AppControllerBase, IProductViewController
 {
-    [AutoInject] private ResponseCacheService responseCacheService = default!;
-
     [AllowAnonymous]
     [HttpGet, EnableQuery(PageSize = 100), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
     public IQueryable<ProductDto> Get()
@@ -19,7 +17,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
 
     [AllowAnonymous]
     [HttpGet("{id}")]
-    [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5, UserAgnostic = true)]
+    [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5, UserAgnostic = true, CacheTagTemplate = ProductDto.CacheTagTemplate)]
     public async Task<ProductDto> Get(int id, CancellationToken cancellationToken)
     {
         var product = await Get().FirstOrDefaultAsync(t => t.ShortId == id, cancellationToken)
@@ -93,7 +91,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
 
     [AllowAnonymous]
     [HttpGet("{id}")]
-    [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5, UserAgnostic = true)]
+    [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5, UserAgnostic = true, CacheTagTemplate = ProductDto.CacheTagTemplate)]
     public async Task<PagedResponse<ProductReviewDto>> GetReviews(int id, ODataQueryOptions<ProductReviewDto> odataQuery, CancellationToken cancellationToken)
     {
         return await DbContext.ProductReviews
@@ -108,9 +106,9 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
     {
         await SetRating(await GetPublishedProductId(id, cancellationToken), dto.Stars, dto.VisitorId, cancellationToken);
 
-        await DbContext.SaveChangesAsync(cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([id], cancellationToken);
 
-        await responseCacheService.PurgeProductCache(id);
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         return await Get(id, cancellationToken);
     }
@@ -137,9 +135,9 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
             CreatedOn = TimeProvider.GetUtcNow()
         }, cancellationToken);
 
-        await DbContext.SaveChangesAsync(cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([id], cancellationToken);
 
-        await responseCacheService.PurgeProductCache(id);
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     private IQueryable<Product> PublishedProducts => DbContext.Products.Where(p => p.IsPublished);

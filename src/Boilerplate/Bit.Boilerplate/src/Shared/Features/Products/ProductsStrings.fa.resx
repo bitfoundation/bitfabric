@@ -403,6 +403,15 @@
   <data name="ProductFeaturedHint" xml:space="preserve">
     <value>صفحه اصلی فروشگاه با محصولات ویژه شروع می‌شود.</value>
   </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>پاک کردن کش</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>خریداران تغییر ذخیره‌شده را تا ۵ دقیقه بعد می‌بینند. این دکمه همین حالا نشانش می‌دهد.</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>فروشگاه حالا محصول ذخیره‌شده را نشان می‌دهد.</value>
+  </data>
   <data name="ProductDiscountHint" xml:space="preserve">
     <value>فروشگاه آن را با {0}٪ تخفیف نشان می‌دهد.</value>
   </data>

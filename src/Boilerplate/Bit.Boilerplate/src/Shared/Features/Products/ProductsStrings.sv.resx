@@ -403,6 +403,15 @@
   <data name="ProductFeaturedHint" xml:space="preserve">
     <value>Butikens startsida börjar med de utvalda produkterna.</value>
   </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>Rensa cachen</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>Kunderna ser en sparad ändring inom 5 minuter. Det här visar den nu.</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>Butiken visar nu den sparade produkten.</value>
+  </data>
   <data name="ProductDiscountHint" xml:space="preserve">
     <value>Butiken visar den med {0} % rabatt.</value>
   </data>

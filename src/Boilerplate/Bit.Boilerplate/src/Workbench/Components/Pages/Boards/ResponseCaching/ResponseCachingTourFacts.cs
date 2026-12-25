@@ -19,7 +19,7 @@ public static class ResponseCachingTourFacts
             ]),
             new GuideCallout(true, "What you can't take back", "The browser and the in-memory cache live on the user's device, where no purge reaches. A wrong price cached there for `MaxAge` stays until it expires: keep `MaxAge` short, minutes, and put long lifetimes in `SharedMaxAge`, which the server can purge. A long `MaxAge` fits only what never changes under its url, like an attachment whose url carries its version (stop 9), or numbers that may be a day old.")
         ],
-        new("unpurgeable", "A page is cached with MaxAge = 3600 * 24. You fix a wrong price on it and save, which purges its paths. Who still sees the old price?",
+        new("unpurgeable", "A page is cached with MaxAge = 3600 * 24. You fix a wrong price on it and save, and its cache is purged. Who still sees the old price?",
         [
             new("devices", "Visitors who already loaded it, from their own browser or app memory, for up to a day", true, "A purge reaches the CDN edge and the output cache; the copies on users' devices aren't the server's to clear."),
             new("nobody", "Nobody: saving the data purges every cache", false, "Only the two shared layers can be purged. The browser and the app's memory keep MaxAge."),
@@ -173,14 +173,6 @@ public static class ResponseCachingTourFacts
             //#endif
             //#endif
             new GuideCode(ResponseCachingFacts.Purge),
-            //#if (module == "Admin")
-            new GuideText("Saving a product purges what shows it, as soon as the save succeeds:"),
-            new GuideCode(ResponseCachingFacts.ProductUpdate),
-            //#endif
-            //#if (module == "Admin" || module == "Sales")
-            new GuideText("`PurgeProductCache` purges the home page, the product's page and its api. A create or a delete passes `catalogChanged`, which adds the product list and `/products.xml`; an edit doesn't need them, since a product's url is built from its `ShortId` alone."),
-            new GuideCode(ResponseCachingFacts.PurgeProduct),
-            //#endif
             new GuideText("Each cached copy is tagged with its bare path: no culture, no query string. The output cache keeps it in the entry's tags; the edge gets it in a `Cache-Tag` header, which Cloudflare reads and strips before the response reaches the visitor. One page is many copies, and they all share one tag:"),
             new GuideVisual(ResponseCachingVisuals.Tags),
             new GuideCode(ResponseCachingFacts.CacheTag),
@@ -191,6 +183,15 @@ public static class ResponseCachingTourFacts
             new GuideText("`CacheTagTemplate` tags by something other than the path. An attachment is tagged `Attachment-{attachmentId}`, so every kind and every `?v=` of it goes with one purge:"),
             new GuideCode(ResponseCachingFacts.AttachmentGet),
             new GuideCode(ResponseCachingFacts.AttachmentPurge),
+            //#if (module == "Admin" || module == "Sales")
+            new GuideText("Products change all day, each new rating included, and a purge for every change would pass the CDN's limit of requests. So their purge is saved with the change and sent in batches: a product has one tag for its page, its data and its reviews, and a job purges the tags of all that changed every 5 minutes, 100 to a request."),
+            new GuideCode(ResponseCachingFacts.ProductTags),
+            new GuideCode(ResponseCachingFacts.PurgeBatch),
+            //#endif
+            //#if (module == "Admin")
+            new GuideText("Invalidate cache on the product's form is the way past the wait:"),
+            new GuideCode(ResponseCachingFacts.ProductUpdate),
+            //#endif
             //#if (multitenant == true)
             new GuideText("A tenant's logo, color and settings show on every page, so a change to one can't name the paths. Each copy also carries a tag of whose it is: the tenant of a signed-in caller, else the host the visitor came by, and its sub-domain. One purge then drops every page of that tenant and leaves the others' cached:"),
             new GuideCode(ResponseCachingFacts.PurgeTenant),
@@ -200,8 +201,8 @@ public static class ResponseCachingTourFacts
             new GuideText("On the CDN it's Cloudflare's [purge by cache-tag](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/), on every plan including Free since 2025. Against a purge by url:"),
             new GuideTable(["", "A purge by url", "A purge by tag, as here"],
             [
-                ["Query strings", "only the exact url, so `/product/5?utm_source=x` survives", "every query string of the path, at once"],
-                ["Cultures", "only the url as written, so `/fa-IR/product/5` survives a purge of `/product/5`", "every culture of the path, at once"],
+                ["Query strings", "only the exact url, so `/terms?utm_source=x` survives", "every query string of the path, at once"],
+                ["Cultures", "only the url as written, so `/fa-IR/terms` survives a purge of `/terms`", "every culture of the path, at once"],
                 ["Hostnames", "one url per domain, each listed and purged", "every hostname of the zone, at once"],
                 ["Api calls per purge", "one per batch of domain and path", "one per zone, up to 100 tags each"]
             ]),

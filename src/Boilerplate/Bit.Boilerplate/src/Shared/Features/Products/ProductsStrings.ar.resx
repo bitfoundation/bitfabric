@@ -403,6 +403,15 @@
   <data name="ProductFeaturedHint" xml:space="preserve">
     <value>تبدأ الصفحة الرئيسية للمتجر بالمنتجات المميزة.</value>
   </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>إبطال ذاكرة التخزين المؤقت</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>يرى المتسوقون التغيير المحفوظ خلال 5 دقائق. هذا يُظهره الآن.</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>يعرض المتجر المنتج المحفوظ الآن.</value>
+  </data>
   <data name="ProductDiscountHint" xml:space="preserve">
     <value>يعرضه المتجر بخصم {0}%.</value>
   </data>

@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using Boilerplate.Shared.Features.Categories;
+using Boilerplate.Server.Api.Features.Products;
 
 namespace Boilerplate.Server.Api.Features.Categories;
 
@@ -69,6 +70,9 @@ public partial class CategoryController : AppControllerBase, ICategoryController
         dto.Patch(entityToUpdate);
 
         await Validate(entityToUpdate, cancellationToken);
+
+        // A product's page shows the name of its category.
+        await DbContext.PurgeProductCacheOnceSaved(await DbContext.Products.Where(p => p.CategoryId == entityToUpdate.Id).Select(p => p.ShortId).ToArrayAsync(cancellationToken), cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
 

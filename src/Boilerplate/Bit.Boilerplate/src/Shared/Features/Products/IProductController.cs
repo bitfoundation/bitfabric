@@ -31,4 +31,7 @@ public interface IProductController : IAppController
 
     [HttpPut("{reviewId}/{status}")]
     Task SetReviewStatus(Guid reviewId, ProductReviewStatus status, CancellationToken cancellationToken) => default!;
+
+    [HttpPost("{id}")]
+    Task InvalidateCache(Guid id, CancellationToken cancellationToken) => default!;
 }

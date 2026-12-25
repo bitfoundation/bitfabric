@@ -242,6 +242,19 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "PendingCachePurges",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                Tag = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                RunId = table.Column<Guid>(type: "TEXT", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_PendingCachePurges", x => x.Id);
+            });
+
+        migrationBuilder.CreateTable(
             name: "Receipts",
             schema: "sync",
             columns: table => new
@@ -2042,6 +2055,11 @@ public partial class _20261116101143_Initial : Migration
             column: "ClientId");
 
         migrationBuilder.CreateIndex(
+            name: "IX_PendingCachePurges_Tag",
+            table: "PendingCachePurges",
+            column: "Tag");
+
+        migrationBuilder.CreateIndex(
             name: "IX_ProductImages_TenantId_ProductId",
             table: "ProductImages",
             columns: new[] { "TenantId", "ProductId" });
@@ -2384,6 +2402,9 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.DropTable(
             name: "OAuthGrants");
+
+        migrationBuilder.DropTable(
+            name: "PendingCachePurges");
 
         migrationBuilder.DropTable(
             name: "ProductImages");

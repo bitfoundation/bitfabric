@@ -403,6 +403,15 @@
   <data name="ProductFeaturedHint" xml:space="preserve">
     <value>Butikkens forside åbner med de udvalgte produkter.</value>
   </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>Ryd cachen</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>Kunderne ser en gemt ændring inden for 5 minutter. Dette viser den nu.</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>Butikken viser nu det gemte produkt.</value>
+  </data>
   <data name="ProductDiscountHint" xml:space="preserve">
     <value>Butikken viser det med {0} % rabat.</value>
   </data>

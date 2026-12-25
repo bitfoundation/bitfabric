@@ -403,6 +403,15 @@
   <data name="ProductFeaturedHint" xml:space="preserve">
     <value>स्टोर का होम पेज चुनिंदा उत्पादों से शुरू होता है।</value>
   </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>कैश हटाएँ</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>ख़रीदार सहेजा गया बदलाव 5 मिनट के भीतर देखते हैं। इससे वह अभी दिखता है।</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>स्टोर अब सहेजा गया उत्पाद दिखा रहा है।</value>
+  </data>
   <data name="ProductDiscountHint" xml:space="preserve">
     <value>स्टोर इसे {0}% छूट के साथ दिखाता है।</value>
   </data>

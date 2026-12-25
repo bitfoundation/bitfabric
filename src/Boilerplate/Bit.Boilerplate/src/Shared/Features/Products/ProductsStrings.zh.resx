@@ -403,6 +403,15 @@
   <data name="ProductFeaturedHint" xml:space="preserve">
     <value>商店首页会最先展示精选商品。</value>
   </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>清除缓存</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>顾客会在 5 分钟内看到已保存的更改。点击此按钮可立即显示。</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>商店现在显示已保存的产品。</value>
+  </data>
   <data name="ProductDiscountHint" xml:space="preserve">
     <value>商店显示优惠 {0}%。</value>
   </data>

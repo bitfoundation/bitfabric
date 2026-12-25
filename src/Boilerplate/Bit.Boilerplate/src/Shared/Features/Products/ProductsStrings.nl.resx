@@ -403,6 +403,15 @@
   <data name="ProductFeaturedHint" xml:space="preserve">
     <value>De startpagina van de winkel begint met de uitgelichte producten.</value>
   </data>
+  <data name="InvalidateCache" xml:space="preserve">
+    <value>Cache legen</value>
+  </data>
+  <data name="ProductInvalidateCacheHint" xml:space="preserve">
+    <value>Klanten zien een opgeslagen wijziging binnen 5 minuten. Hiermee is die nu te zien.</value>
+  </data>
+  <data name="ProductCacheInvalidated" xml:space="preserve">
+    <value>De winkel toont nu het opgeslagen product.</value>
+  </data>
   <data name="ProductDiscountHint" xml:space="preserve">
     <value>De winkel toont het met {0}% korting.</value>
   </data>

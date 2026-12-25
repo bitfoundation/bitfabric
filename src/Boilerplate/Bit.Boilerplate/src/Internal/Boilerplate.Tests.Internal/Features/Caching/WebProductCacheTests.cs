@@ -1,3 +1,4 @@
+using Boilerplate.Shared.Features.Products;
 using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Tests.Internal.Infrastructure.Services;
 
@@ -23,10 +24,10 @@ public partial class WebProductCacheTests : AppTestBase
 
     /// <summary>
     /// A change behind the app's back stays invisible, since nothing purged the edge; the same kind of change made
-    /// through the app reaches the next visitor, since its save purges the product.
+    /// through the app reaches the next visitor once Invalidate cache is pressed on the product.
     /// </summary>
     [TestMethod]
-    public async Task ProductPage_Should_ComeFromTheEdge_UntilAnEditThroughTheAppPurgesIt()
+    public async Task ProductPage_Should_ComeFromTheEdge_UntilItsCacheIsInvalidated()
     {
         await SkipWithoutGlobalAdminCredentials();
 
@@ -63,7 +64,7 @@ public partial class WebProductCacheTests : AppTestBase
         // Put back before the edit below: the edit form loads the product from the database and would save the marker too.
         await RestoreDescription(product.Id, product.DescriptionHTML, product.DescriptionText);
 
-        // ---- 3. The store's admin renames the product in AdminPanel, whose save purges it ----
+        // ---- 3. The store's admin renames the product in AdminPanel, and invalidates its cache ----
         var renamed = $"{product.Name} {marker}";
         var isRenamed = false;
 
@@ -88,12 +89,64 @@ public partial class WebProductCacheTests : AppTestBase
         }
         finally
         {
-            // Through the app, so the purge clears the renamed page from the edge too.
+            // Through the app, so the renamed page is purged from the edge too.
             if (isRenamed)
                 await RenameProduct(adminPage, product.Id, product.Name);
         }
 
         await ExpectANewVisitorToSee(pageUrl, product.Name);
+    }
+
+    /// <summary>
+    /// A rating purges nothing by itself: the edge keeps answering without it until the job that runs every 5 minutes
+    /// purges what changed since its last run.
+    /// </summary>
+    [TestMethod]
+    public async Task ARating_Should_ReachTheEdge_WithTheNextBatch()
+    {
+        await SkipWithoutGlobalAdminCredentials();
+
+        var globalApiClient = await DeployedApiClientProvider.GetGlobalApiClient(TestContext.CancellationToken);
+        await using var dbContext = await globalApiClient.DbContextFactory!.CreateDbContextAsync(TestContext.CancellationToken);
+
+        var product = await dbContext.Products.IgnoreQueryFilters()
+            .Where(p => p.TenantId == TenantConfiguration.FallbackTenantId && p.IsPublished)
+            .OrderByDescending(p => p.ShortId)
+            .Select(p => new { p.Id, p.ShortId })
+            .FirstAsync(TestContext.CancellationToken);
+
+        var visitorId = Guid.NewGuid();
+        RegisterForCleanup(() => RemoveRating(product.Id, visitorId));
+
+        await using var shopper = DeployedApiClientProvider.CreateApiClientFor(DeployedApps.Sales);
+        var productView = shopper.Services.GetRequiredService<IProductViewController>();
+
+        // A url no app uses, so its answer on the edge is the one this test put there.
+        var url = new Uri(new Uri(DeployedApps.Sales), $"api/v1/ProductView/Get/{product.ShortId}?e2e={visitorId:N}");
+        using var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
+
+        var before = await RatingsCount();
+        var rated = await productView.Rate(product.ShortId, new() { Stars = 5, VisitorId = visitorId }, TestContext.CancellationToken);
+
+        Assert.AreEqual(before + 1, rated.RatingsCount, "The shopper who rated the product isn't answered with their rating.");
+
+        // The job's 5 minutes, and time for the purge to spread.
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(7);
+
+        while (await RatingsCount() == before)
+        {
+            Assert.IsLessThan(deadline, DateTimeOffset.UtcNow, "The rating never reached what the edge answers.");
+
+            await Task.Delay(TimeSpan.FromSeconds(15), TestContext.CancellationToken);
+        }
+
+        async Task<int> RatingsCount()
+        {
+            using var response = await httpClient.GetAsync(url, TestContext.CancellationToken);
+            TestContext.WriteLine($"{url}: {(int)response.StatusCode} cf-cache-status={(response.Headers.TryGetValues("cf-cache-status", out var status) ? status.Single() : null)}");
+
+            return (await response.Content.ReadFromJsonAsync<ProductDto>(TestContext.CancellationToken))!.RatingsCount;
+        }
     }
 
     private async Task AsANewVisitor(string pageUrl, Func<IPage, Task> assert)
@@ -156,7 +209,9 @@ public partial class WebProductCacheTests : AppTestBase
 
     private async Task RenameProduct(IPage page, Guid productId, string name)
     {
-        await page.GoToInApp($"{PageUrls.AddOrEditProduct}/{productId}");
+        var formUrl = $"{PageUrls.AddOrEditProduct}/{productId}";
+
+        await page.GoToInApp(formUrl);
 
         var nameField = page.GetByPlaceholder(AppStrings.EnterProductName);
         await Expect(nameField).Not.ToHaveValueAsync(string.Empty);
@@ -164,8 +219,22 @@ public partial class WebProductCacheTests : AppTestBase
 
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).ClickAsync();
 
-        // Save goes back to the list once ProductController.Update has saved; the edge purge it queued follows.
+        // Save goes back to the list once ProductController.Update has saved.
         await Expect(page).ToHaveURLAsync(new Regex($"{Regex.Escape(PageUrls.Products)}/?$"));
+
+        await page.GoToInApp(formUrl);
+        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.InvalidateCache, Exact = true }).ClickAsync();
+        await Expect(page.GetByText(AppStrings.ProductCacheInvalidated)).ToBeVisibleAsync();
+    }
+
+    private static async Task RemoveRating(Guid productId, Guid visitorId)
+    {
+        var globalApiClient = await DeployedApiClientProvider.GetGlobalApiClient(CancellationToken.None);
+        await using var dbContext = await globalApiClient.DbContextFactory!.CreateDbContextAsync(CancellationToken.None);
+
+        await dbContext.ProductRatings.IgnoreQueryFilters()
+            .Where(rating => rating.ProductId == productId && rating.RaterId == visitorId)
+            .ExecuteDeleteAsync(CancellationToken.None);
     }
 
     private static async Task RestoreDescription(Guid productId, string? descriptionHtml, string? descriptionText)

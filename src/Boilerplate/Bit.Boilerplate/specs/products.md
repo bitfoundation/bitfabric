@@ -31,6 +31,7 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#endif-->
 - **The product form** (`/pages/add-product`) adds or edits everything a product has, in cards: its pictures, basics, price and stock, delivery and returns, highlights, specifications, how it shows in the store, and its description. The server strips unsafe markup from the description before saving it.
   - Published puts it in the store, and one that isn't is only in the admin panel. Featured puts it among the few the store's home page opens with.
+  - A saved change reaches the store within 5 minutes. Invalidate cache, on the form of a product that is saved already, sends it there at once.
   - Acceptance: an over-long name or description shows a message naming the limit, rather than Save doing nothing. A product that fails to load shows "This product could not be loaded." with Try again, never a form whose every save fails. A save from a form opened before the product changed is refused.
 - **The pictures** are images of at least 512×512 pixels and up to 10 MB each, picked or dropped several at once; one picked alone can be cropped first. Each uploads as it's picked, and becomes the product's when the form is saved. The first is the main one, which the lists show, and the admin puts another first, writes their alt texts and removes them. They are stored as WebP without their camera data.
   - Acceptance: a picture added, moved or removed and not saved changes nothing in the store. A replaced one never shows under the new one's address. A save naming a picture nobody uploaded, or another product's, is refused.
@@ -39,7 +40,7 @@ The product catalog: categories and the products in them. A project has one of t
   - With a chat model configured (`AI:OpenAI:ChatApiKey`), an AI checks each picture: a clear photo of something a shop sells is accepted, and the AI writes its alt text; a screenshot, a selfie, a view or a blurred picture is refused, with a message saying what to upload. Its instructions are a system prompt (`ai-chat.md`).
 <!--#endif-->
 - **The product's reviews** are under its form, by those waiting, approved and rejected, newest first. The admin approves or rejects a waiting one and can change their mind later. The form says how many wait. The decision is in the activity log (`audit-log.md`).
-  - Acceptance: an approved review shows in the store with its product's next page, and a rejected one leaves it.
+  - Acceptance: an approved review shows in the store within 5 minutes, and a rejected one leaves it.
 - **The Dashboard** shows KPIs, each with its icon on a neutral tile in the primary color as Home's features have it, revenue by month, products per category, top products and recent orders. Products per category comes from the database; the other figures are sample data, and the page says so. In edit mode the user reorders, resizes and hides widgets, and the layout is kept on the device.
 <!--#if (signalR == true)-->
   - Products per category updates live as anyone adds, changes or deletes a product or a category.
@@ -86,6 +87,8 @@ The product catalog: categories and the products in them. A project has one of t
 - **A review sent again is a new one.** An admin who approves the text they read never approves another one sent since.
 - **A review without a name says "A shopper"**, never its author's email.
 - **A change reaches the store's cached pages within 5 minutes, in one batch.** A job purges what changed since its last run, every product with a new rating, review or detail, in as few requests to the CDN as it takes, instead of one for each save: ratings come at any rate, and the CDN limits the requests. Invalidate cache on the product shows its change at once.
+  - What is to be purged is saved with the change itself, so no change is lost between the two, and a request the CDN refuses is sent again by the next run.
+  - A category's new name reaches the pages of its products the same way.
 - **A category with products can't be deleted, by the api and by the database**, so a delete that races a new product still can't take products along.
 - **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so a Ridge 45 pack stays 45 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
 <!--#if (module == "Admin")-->
@@ -113,10 +116,9 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#endif-->
 <!--#endif-->
 
+<!--#if (module == "Sales")-->
 ## Open questions
 
-- One batch of what changed every few minutes, and Invalidate cache on the product, are decided and not built yet: each save, rating and review's decision purges its product's pages at once.
-<!--#if (module == "Sales")-->
 - A Sales project has no page or api that adds or edits products, and gets none: its catalog is the sample until the project adds one, and a review there waits until the project adds a way to approve it.
 - Similar products are a random pick of the others, until the business says what similar means.
 - `products.xml` holds at most 50,000 addresses, one per product and language, and leaves the rest out; a larger catalog needs it split into several files.

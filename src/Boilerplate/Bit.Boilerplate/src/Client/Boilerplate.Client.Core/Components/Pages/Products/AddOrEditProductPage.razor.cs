@@ -97,6 +97,13 @@ public partial class AddOrEditProductPage
         }
     }
 
+    private async Task InvalidateCache()
+    {
+        await productController.InvalidateCache(product.Id, CurrentCancellationToken);
+
+        SnackBarService.Success(Localizer[nameof(AppStrings.ProductCacheInvalidated)]);
+    }
+
     private void GoBack()
     {
         NavigationManager.NavigateTo(PageUrls.Products);

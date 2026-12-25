@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.OutputCaching;
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Shared.Features.Categories;
 using Boilerplate.Shared.Features.Attachments;
+using Boilerplate.Server.Api.Features.Products;
 using Boilerplate.Server.Api.Features.Attachments;
 using Boilerplate.Server.Api.Infrastructure.Services;
 using Boilerplate.Server.Shared.Infrastructure.Services;
@@ -54,17 +55,16 @@ public class ProductImageLifecycleTests
 
             // What a shopper holds, and the tags a CDN stored it under. Anonymous: a member's answers are kept off the edge.
             using var visitor = server.CreateRawHttpClient();
-            var productTag = AppResponseCachePolicy.CreateCacheTag($"/api/v1/ProductView/Get/{product.ShortId}");
+            var productTag = ProductCache.CreateTags(product.ShortId)[^1];
             var sideTag = await CacheTag(visitor, ImageUrl(side));
 
             var formBeforeTheChange = await products.Get(product.Id, cancellationToken);
 
-            recorder.Reset();
             product.Images = [new() { Id = front, AltText = "The front" }, new() { Id = detail, AltText = "A detail" }];
             var updated = await products.Update(product, cancellationToken);
 
             Assert.AreSequenceEqual(new[] { (front, "The front"), (detail, "A detail") }, updated.Images.Select(image => (image.Id, image.AltText!)), "The product doesn't have the pictures it was saved with, in their order.");
-            Assert.Contains(productTag, recorder.EvictedTags, $"Shoppers keep seeing the old pictures from the cache. Purged: [{string.Join(", ", recorder.EvictedTags)}]");
+            Assert.Contains(productTag, await PendingPurges(server), "Shoppers keep seeing the old pictures from the cache: no purge waits for the next batch.");
 
             formBeforeTheChange.Price = 51_000M;
             await Assert.ThrowsExactlyAsync<ConflictException>(() => products.Update(formBeforeTheChange, cancellationToken), "A form opened before the pictures changed overwrites them.");
@@ -140,6 +140,13 @@ public class ProductImageLifecycleTests
         {
             await DeleteProducts(server, [owner.Id]);
         }
+    }
+
+    private async Task<string?[]> PendingPurges(AppTestServer server)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        return await scope.ServiceProvider.GetRequiredService<AppDbContext>().PendingCachePurges.Select(purge => purge.Tag).ToArrayAsync(TestContext.CancellationToken);
     }
 
     private async Task<AppTestServer> StartServer(RecordingOutputCacheStore recorder)

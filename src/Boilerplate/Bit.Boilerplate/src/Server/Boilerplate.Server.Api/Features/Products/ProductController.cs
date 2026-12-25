@@ -108,9 +108,9 @@ public partial class ProductController : AppControllerBase, IProductController
         //#endif
         //#endif
 
-        await DbContext.SaveChangesAsync(cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([], cancellationToken);
 
-        await responseCacheService.PurgeProductCache(entityToAdd.ShortId, catalogChanged: true);
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
         await PublishDashboardDataChanged(cancellationToken);
@@ -127,8 +127,6 @@ public partial class ProductController : AppControllerBase, IProductController
 
         var entityToUpdate = await DbContext.Products.Include(p => p.Images).FirstOrDefaultAsync(p => p.Id == dto.Id, cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ProductCouldNotBeFound)]);
-
-        var wasPublished = entityToUpdate.IsPublished;
 
         dto.Patch(entityToUpdate);
 
@@ -151,9 +149,9 @@ public partial class ProductController : AppControllerBase, IProductController
         //#endif
         //#endif
 
-        await DbContext.SaveChangesAsync(cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([entityToUpdate.ShortId], cancellationToken);
 
-        await responseCacheService.PurgeProductCache(entityToUpdate.ShortId, catalogChanged: entityToUpdate.IsPublished != wasPublished);
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
         await PublishDashboardDataChanged(cancellationToken);
@@ -173,9 +171,9 @@ public partial class ProductController : AppControllerBase, IProductController
 
         DbContext.Remove(entityToDelete);
 
-        await DbContext.SaveChangesAsync(cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([entityToDelete.ShortId], cancellationToken);
 
-        await responseCacheService.PurgeProductCache(entityToDelete.ShortId, catalogChanged: true);
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
         await PublishDashboardDataChanged(cancellationToken);
@@ -206,9 +204,20 @@ public partial class ProductController : AppControllerBase, IProductController
 
         review.Status = status;
 
-        await DbContext.SaveChangesAsync(cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([review.Product.ShortId], cancellationToken);
 
-        await responseCacheService.PurgeProductCache(review.Product.ShortId);
+        await DbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>Purges what shows the product now, rather than at the next run of <see cref="CachePurgeJobRunner"/>.</summary>
+    [HttpPost("{id}")]
+    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
+    public async Task InvalidateCache(Guid id, CancellationToken cancellationToken)
+    {
+        var shortId = await DbContext.Products.Where(p => p.Id == id).Select(p => (int?)p.ShortId).FirstOrDefaultAsync(cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ProductCouldNotBeFound)]);
+
+        await responseCacheService.PurgeCacheTags(ProductCache.CreateTags(shortId));
     }
 
     /// <summary>

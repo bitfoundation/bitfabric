@@ -906,6 +906,7 @@
                 {
                     "condition": "(module != Admin && module != Sales)",
                     "exclude": [
+                        "src/Tests/Features/Products/ProductChangesPurgeTheCacheInBatchesTests.cs",
                         "src/Tests/Features/Products/ProductsWorkInEveryCultureTests.cs",
                         "src/Shared/Features/Categories/**",
                         "src/Shared/Features/Products/**",

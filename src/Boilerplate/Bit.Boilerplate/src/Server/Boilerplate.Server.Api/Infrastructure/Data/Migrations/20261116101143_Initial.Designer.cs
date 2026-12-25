@@ -1348,6 +1348,27 @@ partial class _20261116101143_Initial
                 b.ToTable("SyncedFiles");
             });
 
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.PendingCachePurge", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("RunId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Tag")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Tag");
+
+                b.ToTable("PendingCachePurges");
+            });
+
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.Product", b =>
             {
                 b.Property<Guid>("Id")

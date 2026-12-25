@@ -55,6 +55,9 @@ public sealed class WorkbenchProductController(WorkbenchScenarioState scenarioSt
     public Task SetReviewStatus(Guid reviewId, ProductReviewStatus status, CancellationToken cancellationToken)
         => Save(() => { reviews.Values.SelectMany(rows => rows).Single(review => review.Id == reviewId).Status = status; }, cancellationToken);
 
+    public Task InvalidateCache(Guid id, CancellationToken cancellationToken)
+        => Save(() => { }, cancellationToken);
+
     private List<ProductReviewDto> ReviewsOf(Guid productId)
     {
         if (reviews.TryGetValue(productId, out var rows) is false)

@@ -64,6 +64,7 @@ public partial class AppDbContext
     public DbSet<ProductImage> ProductImages { get; set; } = default!;
     public DbSet<ProductRating> ProductRatings { get; set; } = default!;
     public DbSet<ProductReview> ProductReviews { get; set; } = default!;
+    public DbSet<PendingCachePurge> PendingCachePurges { get; set; } = default!;
     //#endif
     //#if (notification == true)
     public DbSet<PushNotificationSubscription> PushNotificationSubscriptions { get; set; } = default!;

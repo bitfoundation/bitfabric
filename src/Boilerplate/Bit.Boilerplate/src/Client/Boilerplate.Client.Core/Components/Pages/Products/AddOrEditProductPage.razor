@@ -162,6 +162,21 @@
                                            Disabled="product.IsPublished is false"
                                            Label="@Localizer[nameof(AppStrings.ProductFeatured)]"
                                            Description="@Localizer[nameof(AppStrings.ProductFeaturedHint)]" />
+                                @if (Id is not null)
+                                {
+                                    <BitStack HorizontalAlign="BitAlignment.Start" Gap="0.5rem">
+                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                                            @Localizer[nameof(AppStrings.ProductInvalidateCacheHint)]
+                                        </BitText>
+                                        <BitButton AutoLoading
+                                                   ButtonType="BitButtonType.Button"
+                                                   Variant="BitVariant.Outline"
+                                                   IconName="@BitIconName.Refresh"
+                                                   OnClick="WrapHandled(InvalidateCache)">
+                                            @Localizer[nameof(AppStrings.InvalidateCache)]
+                                        </BitButton>
+                                    </BitStack>
+                                }
                             </BitStack>
                         </BitCard>
                     </div>
