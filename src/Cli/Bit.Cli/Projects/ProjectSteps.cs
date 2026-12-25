@@ -1313,10 +1313,66 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     public Task<StepResult> GitHubSignInAsync(Action<string> progress, CancellationToken cancellationToken) => GitHubSignInAsync("bit goes on without the GitHub repo", progress, cancellationToken);
 
-    private Task<StepResult> GitHubSignInAsync(string withoutIt, Action<string> progress, CancellationToken cancellationToken)
-        => new GitHubSignIn(cli, ExistingDirectory) { SkipRequested = SkipRequested }.LoginAsync(withoutIt, null, cancellationToken);
+    private async Task<StepResult> GitHubSignInAsync(string withoutIt, Action<string> progress, CancellationToken cancellationToken)
+    {
+        await Gh(["auth", "setup-git", "--hostname", "github.com", "--force"], cancellationToken);
 
-    public Func<CancellationToken, Task> SkipRequested { get; init; } = GitHubSignIn.WaitForEscapeAsync;
+        using var signIn = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var codeShown = 0;
+
+        var login = Runner.RunAsync(new ProcessSpec
+        {
+            FileName = "gh",
+            Arguments = ["auth", "login", "--web", "--clipboard", "--git-protocol", "https", "--hostname", "github.com"],
+            WorkingDirectory = ExistingDirectory,
+            Timeout = TimeSpan.FromMinutes(15),
+            OnOutputLine = line =>
+            {
+                if (OneTimeCodeRegex().Match(line) is not { Success: true } code || Interlocked.Exchange(ref codeShown, 1) is 1)
+                    return;
+
+                var copied = line.Contains("copied to clipboard", StringComparison.OrdinalIgnoreCase) ? " [grey](copied to the clipboard)[/]" : "";
+                cli.Console.Out.MarkupLine($"    Enter [bold]{code.Value}[/]{copied} at {GitHubDevicePage}, which opens in your browser.");
+                cli.Console.Out.MarkupLine($"    [grey]Press Esc to skip signing in; {Markup.Escape(withoutIt)}.[/]");
+                ProjectRun.OpenInBrowser(cli, GitHubDevicePage);
+            }
+        }, signIn.Token);
+
+        var skip = SkipRequested(signIn.Token);
+        var skipped = await Task.WhenAny(login, skip) == skip && skip.IsCompletedSuccessfully;
+
+        await signIn.CancelAsync();
+
+        try
+        {
+            var result = await login;
+
+            if (skipped is false)
+                return result.Succeeded
+                    ? StepResult.Succeeded("Signed in to GitHub")
+                    : StepResult.Warning("Not signed in to GitHub", "the sign-in didn't finish", "gh auth login --web");
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested is false)
+        {
+        }
+
+        return StepResult.Warning("Skipped signing in to GitHub", "you pressed Esc", "gh auth login --web");
+    }
+
+    private const string GitHubDevicePage = "https://github.com/login/device";
+
+    public Func<CancellationToken, Task> SkipRequested { get; init; } = WaitForEscapeAsync;
+
+    private static async Task WaitForEscapeAsync(CancellationToken cancellationToken)
+    {
+        while (true)
+        {
+            if (Console.IsInputRedirected is false && Console.KeyAvailable && Console.ReadKey(intercept: true).Key is ConsoleKey.Escape)
+                return;
+
+            await Task.Delay(TimeSpan.FromMilliseconds(100), cancellationToken);
+        }
+    }
 
     public async Task<StepResult> GitHubRepositoryAsync(Action<string> progress, CancellationToken cancellationToken)
     {
@@ -1581,6 +1637,9 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     [GeneratedRegex(@"[^A-Za-z0-9._-]+")]
     private static partial Regex GitEmailRegex();
+
+    [GeneratedRegex(@"\b[A-Z0-9]{4}-[A-Z0-9]{4}\b")]
+    private static partial Regex OneTimeCodeRegex();
 
     [GeneratedRegex(@"""dashboardUrl""\s*:\s*""(?<url>[^""]+)""")]
     private static partial Regex DashboardUrlRegex();

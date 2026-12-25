@@ -647,7 +647,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         if (cli.HasTerminal)
         {
-            await new StepRunner(cli).RunAsync("github-login", "Signing in to GitHub in your browser", (_, ct) => new GitHubSignIn(cli, root).LoginAsync("bit pipeline can't go on without it", null, ct), cancellationToken, needsTerminal: true);
+            await Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["auth", "login", "--web", "--git-protocol", "https", "--hostname", "github.com"], WorkingDirectory = root, Interactive = true, Timeout = TimeSpan.FromMinutes(15) }, cancellationToken);
 
             if ((await Gh(["auth", "status"], cancellationToken)).Succeeded)
                 return true;

@@ -87,8 +87,7 @@ public static partial class ShareCommand
         {
             var signedIn = await steps.RunAsync("share-sign-in", "Signing in to Cloudflare in your browser", async (_, token) =>
             {
-                cli.Console.Dim($"    Pick the domain {hostname} is on. cloudflared keeps the key Cloudflare gives it in {Cloudflared.AccountKeyPath(cli.Environment)}.");
-                await SystemPrompts.GiveNoticeAsync(cli, "Cloudflare's page will open in your browser", null, token);
+                cli.Console.Dim($"    Cloudflare's page opens in your browser; pick the domain {hostname} is on there. cloudflared keeps the key Cloudflare gives it in {Cloudflared.AccountKeyPath(cli.Environment)}.");
                 var login = await cli.Runner.RunAsync(Cloudflared.Login(cli.Environment) with { OnOutputLine = line => ShowLoginLine(cli, line) }, token);
 
                 return File.Exists(Cloudflared.AccountKeyPath(cli.Environment))

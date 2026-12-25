@@ -1,4 +1,4 @@
-﻿using Bit.Cli.Infrastructure;
+using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Bit.Cli.Tests.Infrastructure;
 
@@ -155,34 +155,9 @@ public class CodespaceTests
         Assert.AreEqual(0, await host.RunAsync("codespace", "--project", folder, "--no-open"), host.Output);
 
         var refresh = host.Runner.Calls.Single(c => IsGh(c, "auth refresh"));
-        CollectionAssert.AreEqual(new[] { "auth", "refresh", "--clipboard", "--hostname", "github.com", "--scopes", "codespace" }, refresh.Arguments.ToArray());
-        Assert.IsFalse(refresh.Interactive, "With the terminal, gh waits for Enter before it opens the browser.");
+        CollectionAssert.AreEqual(new[] { "auth", "refresh", "--hostname", "github.com", "--scopes", "codespace" }, refresh.Arguments.ToArray());
+        Assert.IsTrue(refresh.Interactive, "GitHub's sign-in shows its code in this terminal.");
         Assert.AreEqual(2, host.Runner.Calls.Count(c => IsGh(c, "codespace list")));
-    }
-
-    [TestMethod]
-    public async Task Codespace_Should_SignInToGitHubWithoutWaitingForEnter()
-    {
-        using var host = new TestHost(HostOs.Windows, prompter: new ScriptedPrompter());
-        var folder = CreateProject(host);
-        OnGitHub(host, folder, "main");
-        var signedIn = false;
-        host.Runner.On("gh", "auth status", _ => new ProcessResult { ExitCode = signedIn ? 0 : 1 });
-        host.Runner.On("gh", "auth login", spec =>
-        {
-            spec.OnOutputLine?.Invoke("! One-time code (AB12-CD34) copied to clipboard");
-            signedIn = true;
-            return new ProcessResult { ExitCode = 0 };
-        });
-        host.Runner.On("gh", "codespace list", 0, List(Space("main-codespace", "main", "Available", "2026-11-24T10:00:00Z")));
-
-        Assert.AreEqual(0, await host.RunAsync("codespace", "--project", folder, "--no-open"), host.Output);
-
-        var login = host.Runner.Calls.Single(c => IsGh(c, "auth login"));
-        Assert.IsFalse(login.Interactive, "With the terminal, gh waits for Enter before it opens the browser.");
-        CollectionAssert.IsSubsetOf(new[] { "--scopes", "codespace" }, login.Arguments.ToArray());
-        StringAssert.Contains(host.FlatOutput, "AB12-CD34");
-        Assert.IsTrue(host.Runner.Detached.Any(d => d.Arguments.Contains("https://github.com/login/device")));
     }
 
     [TestMethod]

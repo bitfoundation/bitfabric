@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
 using Spectre.Console;
@@ -42,7 +42,7 @@ public sealed partial class Codespaces(CliServices cli, string root, string repo
                 return (null, "The GitHub CLI's sign-in can't manage codespaces yet. Run gh auth refresh -h github.com -s codespace, then this again.");
 
             cli.Console.Out.MarkupLine("  [grey]The GitHub CLI's sign-in can't manage codespaces yet, so GitHub asks you to allow it in your browser.[/]");
-            await new StepRunner(cli).RunAsync("github-scope", "Allowing codespaces in your browser", (_, ct) => new GitHubSignIn(cli, root).AddScopeAsync("bit codespace can't go on without it", "codespace", ct), cancellationToken, needsTerminal: true);
+            await cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["auth", "refresh", "--hostname", "github.com", "--scopes", "codespace"], WorkingDirectory = root, Interactive = true, Timeout = TimeSpan.FromMinutes(15) }, cancellationToken);
             result = await Gh(list, cancellationToken);
         }
 
