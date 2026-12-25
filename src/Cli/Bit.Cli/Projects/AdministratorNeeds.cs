@@ -41,8 +41,44 @@ public static class AdministratorNeeds
         }
     }
 
+    public static void WriteNote(CliServices cli, IReadOnlyList<string> reasons)
+    {
+        cli.Console.Out.MarkupLine($"[yellow]{cli.Console.WarnSymbol}[/] Windows will ask once for administrator permission (UAC), for: {Markup.Escape(string.Join(", ", reasons))}.");
+    }
+
+    /// <summary>Gives the user time to read that Windows' prompt is coming, since it covers the whole screen.</summary>
+    public static async Task GiveNoticeAsync(CliServices cli, Action<string>? progress, CancellationToken cancellationToken)
+    {
+        if (cli.HasTerminal is false)
+            return;
+
+        const string title = "Windows will ask for administrator permission";
+
+        async Task<bool> CountDownAsync(Action<string> report)
+        {
+            for (var left = cli.AdministratorNotice; left > TimeSpan.Zero; left -= TimeSpan.FromSeconds(1))
+            {
+                report($"in {left.TotalSeconds:0}s");
+                await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+            }
+
+            return true;
+        }
+
+        if (progress is null)
+        {
+            await cli.Console.RunWithStatusAsync(title, CountDownAsync);
+        }
+        else
+        {
+            await CountDownAsync(left => progress($"{title} {left}"));
+        }
+    }
+
     public static async Task AskAsync(CliServices cli, CancellationToken cancellationToken)
     {
+        await GiveNoticeAsync(cli, null, cancellationToken);
+
         (cli.Administrator, cli.AdministratorDeclined) = await cli.Console.RunWithStatusAsync("Waiting for administrator permission (Windows asks once)", _ => cli.StartAdministrator(cancellationToken));
     }
 

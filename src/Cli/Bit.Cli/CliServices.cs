@@ -70,6 +70,9 @@ public sealed class CliServices : IDisposable
     /// <summary>Asks Windows for administrator permission and starts bit's helper with it. The tests set it.</summary>
     public Func<CancellationToken, Task<(Tools.AdministratorSession? Session, bool Declined)>> StartAdministrator { get; set; }
 
+    /// <summary>How long bit says that Windows is about to ask for administrator permission before it does. The tests set it.</summary>
+    public TimeSpan AdministratorNotice { get; set; } = TimeSpan.FromSeconds(3);
+
     public bool NonInteractive { get; private set; }
 
     public bool IsInteractive => NonInteractive is false && HasTerminal;

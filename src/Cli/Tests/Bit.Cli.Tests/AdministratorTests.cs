@@ -7,6 +7,7 @@ using Bit.Cli.Projects;
 using Bit.Cli.Templates;
 using Bit.Cli.Tests.Infrastructure;
 using Bit.Cli.Tools;
+using Spectre.Console.Testing;
 
 namespace Bit.Cli.Tests;
 
@@ -166,6 +167,29 @@ public class AdministratorTests
 
         using var linux = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
         Assert.IsEmpty(await AdministratorNeeds.FindAsync(linux.Services, [git], needs, setup: false, CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task TheAdministratorPrompt_Should_OpenOnlyAfterItsNotice()
+    {
+        using var host = new TestHost(HostOs.Windows, prompter: new ScriptedPrompter());
+        host.Out.Interactive();
+        host.Services.AdministratorNotice = TimeSpan.FromSeconds(2);
+        var clock = Stopwatch.StartNew();
+        var asked = TimeSpan.Zero;
+        var shown = "";
+        host.Services.StartAdministrator = _ =>
+        {
+            asked = clock.Elapsed;
+            shown = host.FlatOutput;
+            return Task.FromResult<(AdministratorSession?, bool)>((null, true));
+        };
+
+        await AdministratorNeeds.AskAsync(host.Services, CancellationToken.None);
+
+        StringAssert.Contains(shown, "Windows will ask for administrator permission");
+        Assert.IsGreaterThan(TimeSpan.FromSeconds(1.9), asked);
+        Assert.IsTrue(host.Services.AdministratorDeclined);
     }
 
     [TestMethod]

@@ -81,7 +81,14 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
 
         if (File.Exists(EmulatorPath) is false || (virtualDevice is null && InstalledSystemImage() is null))
         {
-            await AdministratorNeeds.StartAsync(cli, NeedsAdministrator && ToolInstaller.CanRunAsAdministrator(cli) ? ["the Android emulator"] : [], cancellationToken);
+            string[] administrator = NeedsAdministrator && ToolInstaller.CanRunAsAdministrator(cli) ? ["the Android emulator"] : [];
+
+            if (administrator.Length > 0)
+            {
+                AdministratorNeeds.WriteNote(cli, administrator);
+            }
+
+            await AdministratorNeeds.StartAsync(cli, administrator, cancellationToken);
 
             try
             {

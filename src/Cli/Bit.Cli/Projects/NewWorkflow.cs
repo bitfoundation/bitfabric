@@ -620,7 +620,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         if (needing.Count > 0)
         {
-            cli.Console.Out.MarkupLine($"[yellow]{cli.Console.WarnSymbol}[/] Windows will ask once for administrator permission (UAC), for: {Markup.Escape(string.Join(", ", needing))}.");
+            AdministratorNeeds.WriteNote(cli, needing);
         }
 
         if (tools.Any(t => t.Action?.Elevation is Elevation.Sudo) && cli.Environment.IsElevated is false)
