@@ -68,6 +68,15 @@ html, body, #app-container {
     }
 }
 
+// A card that holds a page's own content, such as the terms, marks it app-page-card: the design system's inset is for small cards.
+.app-page-card {
+    --bit-Card-padding: 1.25rem;
+
+    @include gt-sm {
+        --bit-Card-padding: 2rem;
+    }
+}
+
 // Never at a phone's edges.
 :root {
     --bit-MessageBox-max-width: min(#{$bit-size-dialog-max-width}, calc(100vw - 2rem));
