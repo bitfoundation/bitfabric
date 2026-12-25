@@ -139,6 +139,9 @@ public sealed record ToolAction
 
     public bool Interactive { get; init; }
 
+    /// <summary>What bit says just before the system opens a prompt of its own for this.</summary>
+    public string? PromptNotice { get; init; }
+
     public string? AfterInstall { get; init; }
 
     /// <summary>A line shown with the step once it has succeeded, such as what it kept.</summary>

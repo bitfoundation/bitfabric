@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 using Bit.Cli.Sharing;
 using Bit.Cli.Tools;
 using Spectre.Console;
@@ -86,7 +87,7 @@ public static partial class ShareCommand
         {
             var signedIn = await steps.RunAsync("share-sign-in", "Signing in to Cloudflare in your browser", async (_, token) =>
             {
-                cli.Console.Dim($"    Pick the domain {hostname} is on. cloudflared keeps the key Cloudflare gives it in {Cloudflared.AccountKeyPath(cli.Environment)}.");
+                cli.Console.Dim($"    Cloudflare's page opens in your browser; pick the domain {hostname} is on there. cloudflared keeps the key Cloudflare gives it in {Cloudflared.AccountKeyPath(cli.Environment)}.");
                 var login = await cli.Runner.RunAsync(Cloudflared.Login(cli.Environment) with { OnOutputLine = line => ShowLoginLine(cli, line) }, token);
 
                 return File.Exists(Cloudflared.AccountKeyPath(cli.Environment))
@@ -102,6 +103,10 @@ public static partial class ShareCommand
         {
             cli.Console.StepWarning($"Nothing answers at {Authority(target)} yet, so the link shows an error page until something does.");
         }
+
+        var cloudflared = Cloudflared.ExecutablePath(cli.Environment);
+        await SystemPrompts.GiveFirewallNoticeAsync(cli, "cloudflared", program => program.Equals(cloudflared, StringComparison.OrdinalIgnoreCase),
+            "Cancel is fine: the link needs no incoming connections.", cancellationToken);
 
         var tunnel = hostname is null ? Cloudflared.QuickTunnel(cli.Environment, target) : Cloudflared.NamedTunnel(cli.Environment, target, hostname);
         var announced = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);

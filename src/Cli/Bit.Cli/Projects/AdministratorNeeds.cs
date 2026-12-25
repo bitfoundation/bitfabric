@@ -8,6 +8,8 @@ namespace Bit.Cli.Projects;
 
 public static class AdministratorNeeds
 {
+    public const string Notice = "Windows will ask for administrator permission";
+
     public static async Task<IReadOnlyList<string>> FindAsync(CliServices cli, IReadOnlyList<ToolCheck> tools, ToolNeeds needs, bool setup, CancellationToken cancellationToken)
     {
         if (cli.Environment.IsWindows is false || cli.Environment.IsElevated || cli.HasTerminal is false)
@@ -41,8 +43,15 @@ public static class AdministratorNeeds
         }
     }
 
+    public static void WriteNote(CliServices cli, IReadOnlyList<string> reasons)
+    {
+        cli.Console.Out.MarkupLine($"[yellow]{cli.Console.WarnSymbol}[/] Windows will ask once for administrator permission (UAC), for: {Markup.Escape(string.Join(", ", reasons))}.");
+    }
+
     public static async Task AskAsync(CliServices cli, CancellationToken cancellationToken)
     {
+        await SystemPrompts.GiveNoticeAsync(cli, Notice, null, cancellationToken);
+
         (cli.Administrator, cli.AdministratorDeclined) = await cli.Console.RunWithStatusAsync("Waiting for administrator permission (Windows asks once)", _ => cli.StartAdministrator(cancellationToken));
     }
 

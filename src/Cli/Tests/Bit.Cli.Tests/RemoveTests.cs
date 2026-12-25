@@ -1004,7 +1004,7 @@ public class RemoveTests
 
     /// <summary>Takes rights to the folder from this account until it's disposed.</summary>
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
-    private class Denied : IDisposable
+    internal class Denied : IDisposable
     {
         private readonly DirectoryInfo folder;
         private readonly FileSystemAccessRule denied;

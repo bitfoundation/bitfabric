@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 using Spectre.Console;
 
 namespace Bit.Cli.Tools;
@@ -130,6 +131,11 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
         {
             await DownloadAsync(action, download, cancellationToken);
             return;
+        }
+
+        if (action.PromptNotice is { } notice)
+        {
+            await SystemPrompts.GiveNoticeAsync(cli, notice, null, cancellationToken);
         }
 
         var interactive = action.Interactive || action.Commands.Concat(action.Fallback).Any(c => c.Interactive);
@@ -349,6 +355,11 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             return;
         }
 
+        if (cli.Environment.IsElevated is false)
+        {
+            AdministratorNeeds.WriteNote(cli, [.. actions.Select(a => ToolCatalog.Find(a.ToolId)?.Name ?? a.Title)]);
+        }
+
         var (declined, exitCodes, log) = await RunAsAdministratorAsync(cli, actions, null, cancellationToken);
 
         foreach (var action in actions)
@@ -382,6 +393,11 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
     public static async Task<AdministratorRun> RunAsAdministratorAsync(CliServices cli, IReadOnlyList<ToolAction> actions, Action<string>? progress, CancellationToken cancellationToken)
     {
+        if (cli.Environment.IsElevated is false)
+        {
+            await SystemPrompts.GiveNoticeAsync(cli, AdministratorNeeds.Notice, progress, cancellationToken);
+        }
+
         var directory = Path.Combine(Path.GetTempPath(), "bit-cli", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
 

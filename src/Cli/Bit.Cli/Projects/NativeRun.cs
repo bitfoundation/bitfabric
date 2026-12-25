@@ -71,6 +71,9 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
 
     private async Task<bool> AndroidDeviceAsync(StepRunner steps, CancellationToken cancellationToken)
     {
+        await SystemPrompts.GiveFirewallNoticeAsync(cli, "adb", program => program.Equals(Path.GetFullPath(AdbPath), StringComparison.OrdinalIgnoreCase),
+            "Cancel is fine for the emulator and for a device on a cable.", cancellationToken);
+
         if (await StepAsync(steps, "android-device", "Looking for an Android device", FindDeviceAsync, cancellationToken) is false)
             return false;
 
@@ -81,7 +84,14 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
 
         if (File.Exists(EmulatorPath) is false || (virtualDevice is null && InstalledSystemImage() is null))
         {
-            await AdministratorNeeds.StartAsync(cli, NeedsAdministrator && ToolInstaller.CanRunAsAdministrator(cli) ? ["the Android emulator"] : [], cancellationToken);
+            string[] administrator = NeedsAdministrator && ToolInstaller.CanRunAsAdministrator(cli) ? ["the Android emulator"] : [];
+
+            if (administrator.Length > 0)
+            {
+                AdministratorNeeds.WriteNote(cli, administrator);
+            }
+
+            await AdministratorNeeds.StartAsync(cli, administrator, cancellationToken);
 
             try
             {

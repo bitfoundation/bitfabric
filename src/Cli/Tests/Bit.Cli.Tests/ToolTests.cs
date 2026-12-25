@@ -4,6 +4,7 @@ using Bit.Cli.Telemetry;
 using Bit.Cli.Templates;
 using Bit.Cli.Tests.Infrastructure;
 using Bit.Cli.Tools;
+using Spectre.Console.Testing;
 
 namespace Bit.Cli.Tests;
 
@@ -633,6 +634,33 @@ public class ToolTests
         await new ToolInstaller(host.Services, afterSdk).InstallAsync([sdk, .. checks], context, CancellationToken.None);
 
         CollectionAssert.AreEqual(new[] { "dotnet-sdk", "aspire", "dev-cert" }, afterSdk.Reports.Select(r => r.Id).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow(HostOs.Windows, "Windows will ask you to confirm the certificate")]
+    [DataRow(HostOs.MacOS, "macOS will ask for your password to trust the certificate")]
+    [DataRow(HostOs.Linux, null)]
+    public async Task TheCertificatePrompt_Should_OpenOnlyAfterItsNotice(HostOs os, string? notice)
+    {
+        using var host = new TestHost(os, prompter: new ScriptedPrompter());
+        host.Out.Interactive();
+        AllInstalled(host.Runner);
+        host.Runner.On("dotnet", "dev-certs https --check", 1);
+        host.Services.PromptNotice = TimeSpan.FromSeconds(1);
+        var shown = "";
+        host.Runner.On("dotnet", "dev-certs https --trust", _ =>
+        {
+            shown = host.FlatOutput;
+            return new ProcessResult { ExitCode = 0 };
+        });
+        var needs = new ToolNeeds();
+        var devCert = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "dev-cert");
+
+        await new ToolInstaller(host.Services, new StepRunner(host.Services)).InstallAsync([devCert], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
+
+        StringAssert.Contains(shown, "Trust the HTTPS development certificate");
+        Assert.AreEqual(notice is not null, shown.Contains("will ask", StringComparison.Ordinal), shown);
+        StringAssert.Contains(shown, notice ?? "");
     }
 
     [TestMethod]

@@ -1138,6 +1138,12 @@ public static partial class ToolCatalog
             ToolId = Id,
             Title = "Trust the HTTPS development certificate",
             Interactive = true,
+            PromptNotice = context.Environment.Os switch
+            {
+                HostOs.Windows => "Windows will ask you to confirm the certificate",
+                HostOs.MacOS => "macOS will ask for your password to trust the certificate",
+                _ => null
+            },
             Optional = true,
             Partial = context.Environment.IsLinux
                 ? new PartialSuccess(4, "for some clients", "For .NET clients, add ~/.aspnet/dev-certs/trust to SSL_CERT_DIR")
