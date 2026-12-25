@@ -57,7 +57,7 @@ public sealed class TestHost : IDisposable
         Services.Http = new Offline();
         // No test opens Windows' administrator prompt: a test that needs the permission gives it itself
         Services.StartAdministrator = _ => Task.FromResult<(Bit.Cli.Tools.AdministratorSession?, bool)>((null, true));
-        Services.AdministratorNotice = TimeSpan.Zero;
+        Services.PromptNotice = TimeSpan.Zero;
     }
 
     private sealed class Offline : HttpMessageHandler

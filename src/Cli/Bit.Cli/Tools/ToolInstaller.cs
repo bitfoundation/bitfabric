@@ -133,6 +133,11 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             return;
         }
 
+        if (action.PromptNotice is { } notice)
+        {
+            await AdministratorNeeds.GiveNoticeAsync(cli, notice, null, cancellationToken);
+        }
+
         var interactive = action.Interactive || action.Commands.Concat(action.Fallback).Any(c => c.Interactive);
 
         bool Succeeded(ProcessResult? result) => result is not null && action.SuccessExitCodes.Contains(result.ExitCode) && result.NotFound is false && result.TimedOut is false;
@@ -390,7 +395,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
     {
         if (cli.Environment.IsElevated is false)
         {
-            await AdministratorNeeds.GiveNoticeAsync(cli, progress, cancellationToken);
+            await AdministratorNeeds.GiveNoticeAsync(cli, AdministratorNeeds.Notice, progress, cancellationToken);
         }
 
         var directory = Path.Combine(Path.GetTempPath(), "bit-cli", Guid.NewGuid().ToString("N"));

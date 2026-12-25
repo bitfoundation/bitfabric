@@ -174,7 +174,7 @@ public class AdministratorTests
     {
         using var host = new TestHost(HostOs.Windows, prompter: new ScriptedPrompter());
         host.Out.Interactive();
-        host.Services.AdministratorNotice = TimeSpan.FromSeconds(2);
+        host.Services.PromptNotice = TimeSpan.FromSeconds(2);
         var clock = Stopwatch.StartNew();
         var asked = TimeSpan.Zero;
         var shown = "";
