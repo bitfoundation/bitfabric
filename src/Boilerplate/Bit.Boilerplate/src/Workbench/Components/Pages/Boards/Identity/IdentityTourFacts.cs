@@ -130,6 +130,7 @@ public static class IdentityTourFacts
                 ["`Audience`", "The name written into every token this app mints, and required on every token it accepts"],
                 ["`BearerTokenExpiration`", "The access token's lifetime, as `D.HH:mm:ss`"],
                 ["`RefreshTokenExpiration`", "The refresh token's lifetime"],
+                ["`ElevatedAccessExpiration`", "How long the user's proof that it's them lasts (Elevated access)"],
                 ["`UnconfirmedUsersRetention`", "How long an unconfirmed account that never signed in is kept before it's deleted"],
                 ["`…TokenLifetime`", "How long each one-time code stays valid: email, phone number, reset password, 2FA and sign-in (OTP)"],
                 ["`MaxPrivilegedSessionsCount`", "The default privileged-session cap per user"],
@@ -204,25 +205,25 @@ public static class IdentityTourFacts
             new GuideCode(IdentityFacts.Policies),
             new GuideList(
                 $"`PRIVILEGED_ACCESS`: this session is within the user's privileged-session cap. For pages of high value: {IdentityFacts.PrivilegedPages}.",
-                "`ELEVATED_ACCESS`: the user proved it's them a few minutes ago. For dangerous actions: deleting the account or a user, managing roles, revoking a session, changing the user name, email or phone, exporting personal data, adding a passkey.",
+                "`ELEVATED_ACCESS`: the user proved it's them lately. For the Management pages, their reads included, and for dangerous actions: deleting the account or a user, managing roles, revoking a session, changing the user name, email or phone, exporting personal data, adding a passkey.",
                 "`TFA_ENABLED`: this session completed a two-factor sign-in, which its `amr=mfa` claim says, and it never expires. Combined with a feature, it keeps a long-lived capability, like `/dev-mcp`, away from users without 2FA.",
                 //#if (multitenant == true)
                 "`TENANT_SELECTED`: the token carries a tenant claim. For every endpoint that reads or writes a tenant's data.",
                 //#endif
                 "Policies named together on one page or endpoint must all pass."),
-            new GuideText("`ELEVATED_ACCESS` is time-boxed: the `e-s` claim holds the moment elevation ends, the access token's lifetime after it began, and the policy compares it with now. Since it's a deadline, carrying it across a refresh can't extend it, so it is carried, a tenant switch included. A 2FA sign-in starts elevated.")
+            new GuideText("`ELEVATED_ACCESS` is time-boxed: the `e-s` claim holds the moment elevation ends, `Identity:ElevatedAccessExpiration` (30 minutes) after it began, and the policy compares it with now. Since it's a deadline, carrying it across a refresh can't extend it, so it is carried, a tenant switch included. A 2FA sign-in starts elevated.")
         ],
         new("policies", "An endpoint hands out a long-lived API key, and only users with 2FA should ever get one. Which policy goes with its feature?",
         [
             new("tfa", "TFA_ENABLED", true, "It says this session did 2FA, and it doesn't expire.", IsCode: true),
-            new("elevated", "ELEVATED_ACCESS", false, "It expires in minutes: right for a one-off action, wrong for a capability held open.", IsCode: true),
+            new("elevated", "ELEVATED_ACCESS", false, "It expires in half an hour: right for an action or a page, wrong for a capability held open.", IsCode: true),
             new("privileged", "PRIVILEGED_ACCESS", false, "That counts devices; it says nothing about 2FA.", IsCode: true)
         ]));
 
     public static readonly GuideStop Elevated = new("elevated", "Elevated access", BitIconName.Permissions, "Asking the user to prove it's them",
-        "One call before a dangerous action; the modal finds the quickest proof the account has.",
+        "One call before the request that needs it; the modal finds the quickest proof the account has.",
         [
-            new GuideText("Call `AuthManager.TryEnterElevatedAccessMode` before the dangerous call, and stop when it answers false. An elevated session passes silently; otherwise `ElevatedAccessModal` opens and offers what the account can produce:"),
+            new GuideText("A page with the policy opens only for an elevated session: until then the not-authorized page asks for the proof right there. It stays open when the elevation ends, so call `AuthManager.TryEnterElevatedAccessMode` before every request that needs the policy, a read included, and stop when it answers false. An elevated session passes silently; otherwise `ElevatedAccessModal` opens and offers what the account can produce:"),
             new GuideCode(IdentityFacts.DeleteAccount),
             new GuideList(
                 "A passkey, when this device has one enrolled: fingerprint, Face ID or Windows Hello. Nothing is sent unasked, since the passkey is quicker; the send button is still there.",
@@ -236,7 +237,7 @@ public static class IdentityTourFacts
         ],
         new("elevated", "A new \"Export every order\" endpoint should demand that the user proves it's them right now. What do you add?",
         [
-            new("elevated", "ELEVATED_ACCESS on it, and TryEnterElevatedAccessMode before the client calls it", true, "Elevation lasts minutes, and the modal gets the proof."),
+            new("elevated", "ELEVATED_ACCESS on it, and TryEnterElevatedAccessMode before the client calls it", true, "Elevation ends by itself, and the modal gets the proof."),
             new("privileged", "PRIVILEGED_ACCESS", false, "That counts devices; it says nothing about a recent proof.", IsCode: true),
             new("tfa", "TFA_ENABLED", false, "That says the session once did 2FA, and it never expires.", IsCode: true)
         ]));

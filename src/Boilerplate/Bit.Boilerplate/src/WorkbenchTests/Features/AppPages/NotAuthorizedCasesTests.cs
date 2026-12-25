@@ -1,127 +1,292 @@
 //+:cnd:noEmit
 using Bunit;
+using AngleSharp.Dom;
 using Boilerplate.Workbench.Components.Preview;
 using Boilerplate.Workbench.Components.Pages.AppPages;
+using Boilerplate.Workbench.Infrastructure.Services.StandIns;
 using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>The not-authorized page's own entry: each case its switch picks, signed in or not.</summary>
+/// <summary>
+/// The not-authorized page's own entry: each case its switch picks says what the page still needs, and doing it right there
+/// opens the page it kept back.
+/// </summary>
 [TestClass, TestCategory("UITest")]
 public class NotAuthorizedCasesTests
 {
     private static readonly TimeSpan timeout = TimeSpan.FromSeconds(10);
 
-    private static readonly WorkbenchAuthState[] signIns = [WorkbenchAuthState.SignedIn, WorkbenchAuthState.SignedOut];
-
     //#if (multitenant == true)
     [TestMethod]
-    public async Task NoTenant_Should_ListTheTenantsAndTheInvitation()
+    public async Task NoTenant_Should_OpenThePageInTheTenantTheUserPicks()
     {
-        foreach (var auth in signIns)
-        {
-            // The tenant admin: a member of one tenant, invited to the other.
-            var text = await Render(NotAuthorizedHost.NoTenantCase, new() { Auth = auth, User = 1 });
+        await using var page = await CasePage.Open(NotAuthorizedHost.NoTenantCase);
 
-            Assert.Contains(AppStrings.SelectTenantMessage, text);
-            Assert.Contains(AppStrings.PendingInvitations, text);
-            Assert.Contains(WorkbenchStrings.DemoTenantHeadOffice, text);
-            Assert.Contains(AppStrings.AcceptInvitation, text);
-            Assert.Contains(AppStrings.SwitchTenant, text);
-            Assert.Contains(WorkbenchStrings.DemoTenantStore, text);
-        }
+        page.Shows(AppStrings.SelectATenant, AppStrings.PendingInvitations, "Leiden shop", WorkbenchStrings.DemoTenantStore);
+
+        page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+
+        page.ShowsThePageItKeptBack();
     }
 
     [TestMethod]
-    public async Task NoTenants_Should_ShowTheMessageAlone()
+    public async Task Invited_Should_OpenThePageOnceTheInvitationIsAccepted()
     {
-        foreach (var auth in signIns)
-        {
-            var text = await Render(NotAuthorizedHost.NoTenantsCase, new() { Auth = auth });
+        await using var page = await CasePage.Open(NotAuthorizedHost.InvitedCase);
 
-            Assert.Contains(AppStrings.SelectTenantMessage, text);
-            Assert.Contains(AppStrings.ManageMyTenants, text);
-            Assert.DoesNotContain(AppStrings.PendingInvitations, text);
-            Assert.DoesNotContain(AppStrings.SwitchTenant, text);
-        }
+        page.Shows(AppStrings.NotAuthorizedInvitedTitle, WorkbenchStrings.DemoTenantHeadOffice);
+
+        page.Press(AppStrings.AcceptInvitation);
+
+        page.ShowsThePageItKeptBack();
+    }
+
+    [TestMethod]
+    public async Task ManyTenants_Should_BeFoundByName()
+    {
+        await using var page = await CasePage.Open(NotAuthorizedHost.ManyTenantsCase);
+
+        page.Shows("Amsterdam shop", "Zwolle shop");
+
+        page.Type("zwo");
+
+        page.WaitUntil(text => text.Contains("Zwolle shop", StringComparison.Ordinal) && text.Contains("Amsterdam shop", StringComparison.Ordinal) is false);
+
+        page.Type("nowhere");
+
+        page.Shows(AppStrings.NoTenantHasThisName);
+
+        page.Type("zwo");
+        page.Press("Zwolle shop");
+
+        page.ShowsThePageItKeptBack();
+    }
+
+    [TestMethod]
+    public async Task NoTenants_Should_LeadToManageMyTenants()
+    {
+        await using var page = await CasePage.Open(NotAuthorizedHost.NoTenantsCase);
+
+        page.Shows(AppStrings.NotAuthorizedNoTenantTitle);
+        page.DoesNotShow(AppStrings.PendingInvitations, AppStrings.YourTenants);
+
+        var links = page.Links(AppStrings.ManageMyTenants);
+        Assert.HasCount(1, links);
+        Assert.AreEqual(PageUrls.ManageMyTenants, links[0].GetAttribute("href"));
+    }
+
+    [TestMethod]
+    public async Task OtherTenant_Should_NameTheTenantWithoutAccessAndOpenThePageInAnother()
+    {
+        await using var page = await CasePage.Open(NotAuthorizedHost.OtherTenantCase);
+
+        page.Shows(string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedOtherTenantTitle, WorkbenchStrings.DemoTenantStore));
+        page.DoesNotShow(string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedStepsLeft, 2));
+
+        page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+
+        page.ShowsThePageItKeptBack();
     }
     //#endif
 
     [TestMethod]
-    public async Task Privilege_Should_OfferRemovingOtherSessions()
+    public async Task Privilege_Should_OpenThePageOnceOneDeviceIsSignedOut()
     {
-        foreach (var auth in signIns)
-        {
-            var text = await Render(NotAuthorizedHost.PrivilegeCase, new() { Auth = auth });
+        await using var page = await CasePage.Open(NotAuthorizedHost.PrivilegeCase);
 
-            Assert.Contains(AppStrings.TryRemovingOtherSessions, text);
-            //#if (multitenant == true)
-            Assert.DoesNotContain(AppStrings.SelectTenantMessage, text);
-            //#endif
-        }
+        page.Shows(AppStrings.NotAuthorizedDevicesTitle, AppStrings.SignOutOfOneDevice, "Firefox on Linux");
+
+        page.Press(SignOutOf("Firefox on Linux"));
+
+        page.ShowsThePageItKeptBack();
     }
 
     [TestMethod]
-    public async Task Forbidden_Should_SayWhoIsSignedInAndNothingElse()
+    public async Task PrivilegeTwo_Should_CountTheDevicesDownAndThenVerify()
     {
-        foreach (var auth in signIns)
-        {
-            var text = await Render(NotAuthorizedHost.ForbiddenCase, new() { Auth = auth });
+        await using var page = await CasePage.Open(NotAuthorizedHost.PrivilegeTwoCase);
 
-            Assert.Contains(AppStrings.ForbiddenException, text);
-            Assert.Contains(WorkbenchDemoUsers.All[0].Email, text);
-            Assert.DoesNotContain(AppStrings.TryRemovingOtherSessions, text);
-            //#if (multitenant == true)
-            Assert.DoesNotContain(AppStrings.SelectTenantMessage, text);
-            //#endif
-        }
+        page.Shows(StepsLeft(2), string.Format(CultureInfo.CurrentCulture, AppStrings.SignOutOfSomeDevices, 2));
+
+        page.Press(SignOutOf("Firefox on Linux"));
+        page.Shows(AppStrings.SignOutOfOneDevice);
+
+        page.Press(SignOutOf("Edge on Windows"));
+        page.Shows(AppStrings.ElevatedAccessTitle);
+        page.DoesNotShow(StepsLeft(2));
+
+        await page.VerifyWithACode();
+
+        page.ShowsThePageItKeptBack();
     }
 
     [TestMethod]
-    public async Task SignedOut_Should_ShowThe401EvenToASignedInView()
+    public async Task Verify_Should_OfferEveryWayAtOnce()
     {
-        foreach (var auth in signIns)
-        {
-            var text = await Render(NotAuthorizedHost.SignedOutCase, new() { Auth = auth });
+        await using var page = await CasePage.Open(NotAuthorizedHost.VerifyCase);
 
-            Assert.Contains(AppStrings.YouAreNotAuthorized, text);
-            Assert.DoesNotContain(AppStrings.ForbiddenException, text);
+        page.Shows(AppStrings.ElevatedAccessTitle, AppStrings.ElevatedAccessPasskeyTitle, AppStrings.ElevatedAccessUseAuthenticatorApp, AppStrings.ElevatedAccessSendCode);
+
+        page.Press(AppStrings.Verify);
+
+        page.ShowsThePageItKeptBack();
+    }
+
+    [TestMethod]
+    public async Task Code_Should_OpenThePageOnlyWithTheRightOne()
+    {
+        await using var page = await CasePage.Open(NotAuthorizedHost.CodeCase);
+
+        page.Shows(AppStrings.ElevatedAccessSendCode);
+        page.DoesNotShow(AppStrings.ElevatedAccessPasskeyTitle, AppStrings.ElevatedAccessCodeLabel);
+
+        page.Press(AppStrings.ElevatedAccessSendCode);
+        page.Shows(AppStrings.ElevatedAccessCodeLabel);
+
+        await page.TypeCode(WorkbenchAccess.WrongCode);
+        page.Shows(AppStrings.ElevatedAccessInvalidCode);
+        page.DoesNotShow(WorkbenchStrings.NotAuthorizedPageOpened);
+
+        await page.TypeCode("123456");
+        page.ShowsThePageItKeptBack();
+    }
+
+    [TestMethod]
+    public async Task Everything_Should_BeAskedOneStepAtATime()
+    {
+        await using var page = await CasePage.Open(NotAuthorizedHost.EverythingCase);
+
+        //#if (multitenant == true)
+        page.Shows(AppStrings.SelectATenant, StepsLeft(3));
+        page.DoesNotShow(AppStrings.NotAuthorizedDevicesTitle, AppStrings.ElevatedAccessTitle);
+        page.Press(WorkbenchStrings.DemoTenantHeadOffice);
+        //#endif
+
+        page.Shows(AppStrings.NotAuthorizedDevicesTitle, StepsLeft(2));
+        page.DoesNotShow(AppStrings.ElevatedAccessTitle);
+        page.Press(SignOutOf("Firefox on Linux"));
+
+        page.Shows(AppStrings.ElevatedAccessTitle);
+        await page.VerifyWithACode();
+
+        page.ShowsThePageItKeptBack();
+    }
+
+    [TestMethod]
+    public async Task Forbidden_Should_AskForNothingAndSayWhoIsSignedIn()
+    {
+        await using var page = await CasePage.Open(NotAuthorizedHost.ForbiddenCase);
+
+        page.Shows(AppStrings.NotAuthorizedAccessTitle, AppStrings.NotAuthorizedWhatYouCanDo, AppStrings.SignInAsDifferentUser, WorkbenchStrings.DemoUserYas);
+        page.DoesNotShow(AppStrings.NotAuthorizedDevicesTitle, AppStrings.ElevatedAccessTitle, AppStrings.ElevatedAccessSendCode);
+        //#if (multitenant == true)
+        page.DoesNotShow(AppStrings.SelectATenant);
+        //#endif
+    }
+
+    [TestMethod]
+    public async Task SignedOut_Should_AskForSigningInEvenInASignedInView()
+    {
+        foreach (var auth in new[] { WorkbenchAuthState.SignedIn, WorkbenchAuthState.SignedOut })
+        {
+            await using var page = await CasePage.Open(NotAuthorizedHost.SignedOutCase, new() { Auth = auth });
+
+            page.Shows(AppStrings.YouAreNotAuthorized, AppStrings.SignIn);
+            page.DoesNotShow(AppStrings.NotAuthorizedAccessTitle, AppStrings.SignInAsDifferentUser);
         }
     }
 
     [TestMethod]
     public async Task Loading_Should_ShowTheAppsLoadingIndicator()
     {
-        await using var ctx = WorkbenchBunit.Create();
+        await using var page = await CasePage.Open(NotAuthorizedHost.ForbiddenCase, new() { Data = WorkbenchDataState.Loading }, waitForThePage: false);
 
-        var cut = RenderView(ctx, new WorkbenchScenario { Data = WorkbenchDataState.Loading }.WithSwitch(NotAuthorizedHost.CaseSwitch, NotAuthorizedHost.ForbiddenCase));
-
-        cut.WaitForAssertion(() => Assert.IsNotEmpty(cut.FindAll(".bit-lds-grid")), timeout);
-        Assert.DoesNotContain(AppStrings.ForbiddenException, cut.Markup);
+        page.ShowsTheLoadingIndicator();
+        page.DoesNotShow(AppStrings.NotAuthorizedAccessTitle);
     }
 
-    private static async Task<string> Render(string pageCase, WorkbenchScenario scenario)
+    private static string StepsLeft(int count) => string.Format(CultureInfo.CurrentCulture, AppStrings.NotAuthorizedStepsLeft, count);
+
+    private static string SignOutOf(string device) => string.Format(CultureInfo.CurrentCulture, AppStrings.SignOutOfDevice, device);
+
+    /// <summary>The entry's view in one case, driven by what its reader sees.</summary>
+    private sealed class CasePage(BunitContext ctx, IRenderedComponent<BlexProvider> cut) : IAsyncDisposable
     {
-        await using var ctx = WorkbenchBunit.Create();
+        private string Text => string.Concat(cut.Nodes.Select(node => node.TextContent));
 
-        var cut = RenderView(ctx, scenario.WithSwitch(NotAuthorizedHost.CaseSwitch, pageCase));
-
-        // The app's page shows its loading indicator until it has checked the user's access.
-        var text = "";
-        cut.WaitForAssertion(() =>
+        public static async Task<CasePage> Open(string pageCase, WorkbenchScenario? scenario = null, bool waitForThePage = true)
         {
-            Assert.IsEmpty(cut.FindAll(".bit-lds-grid"));
-            Assert.IsNotEmpty(text = string.Concat(cut.Nodes.Select(node => node.TextContent)).Trim());
-        }, timeout);
+            var ctx = WorkbenchBunit.Create();
 
-        return text;
-    }
+            ctx.Services.GetRequiredService<WorkbenchScenarioState>().Set((scenario ?? new()).WithSwitch(NotAuthorizedHost.CaseSwitch, pageCase));
 
-    private static IRenderedComponent<BlexProvider> RenderView(BunitContext ctx, WorkbenchScenario scenario)
-    {
-        ctx.Services.GetRequiredService<WorkbenchScenarioState>().Set(scenario);
+            var page = new CasePage(ctx, ctx.Render<BlexProvider>(p => p.AddChildContent<CascadingAuthenticationState>(auth => auth
+                .AddChildContent<PreviewPageView>(view => view.Add(x => x.Page, WorkbenchPageCatalog.Find(NotAuthorizedHost.PageKey)!)))));
 
-        return ctx.Render<BlexProvider>(p => p.AddChildContent<CascadingAuthenticationState>(auth => auth
-            .AddChildContent<PreviewPageView>(view => view.Add(x => x.Page, WorkbenchPageCatalog.Find(NotAuthorizedHost.PageKey)!))));
+            if (waitForThePage)
+            {
+                // The app's page shows its loading indicator until it has checked the user's access.
+                page.WaitUntil(text => string.IsNullOrWhiteSpace(text) is false);
+            }
+
+            return page;
+        }
+
+        public void Shows(params string[] texts)
+        {
+            foreach (var expected in texts)
+            {
+                cut.WaitForAssertion(() => Assert.Contains(expected, Text), timeout);
+            }
+        }
+
+        public void DoesNotShow(params string[] texts)
+        {
+            foreach (var unexpected in texts)
+            {
+                Assert.DoesNotContain(unexpected, Text);
+            }
+        }
+
+        public void WaitUntil(Func<string, bool> condition) => cut.WaitForState(() => cut.FindAll(".bit-lds-grid").Count is 0 && condition(Text), timeout);
+
+        public void ShowsTheLoadingIndicator() => cut.WaitForAssertion(() => Assert.IsNotEmpty(cut.FindAll(".bit-lds-grid")), timeout);
+
+        public void ShowsThePageItKeptBack() => Shows(WorkbenchStrings.NotAuthorizedPageOpened);
+
+        public IReadOnlyList<IElement> Links(string name) => [.. cut.FindAll("a").Where(link => link.TextContent.Trim() == name)];
+
+        public void Press(string name)
+        {
+            IElement? Button() => cut.FindAll("button").FirstOrDefault(button => button.HasAttribute("disabled") is false
+                && (button.GetAttribute("aria-label") ?? button.TextContent.Trim()) == name);
+
+            cut.WaitForState(() => Button() is not null, timeout);
+            Button()!.Click();
+        }
+
+        public void Type(string text) => cut.Find("input").Input(text);
+
+        public async Task VerifyWithACode()
+        {
+            Press(AppStrings.ElevatedAccessSendCode);
+            Shows(AppStrings.ElevatedAccessCodeLabel);
+            await TypeCode("123456");
+        }
+
+        /// <summary>As its last digit is typed: the code is bound, then handed over.</summary>
+        public async Task TypeCode(string code)
+        {
+            var input = cut.FindComponent<BitOtpInput>();
+
+            await input.InvokeAsync(async () =>
+            {
+                await input.Instance.ValueChanged.InvokeAsync(code);
+                await input.Instance.OnFill.InvokeAsync(code);
+            });
+        }
+
+        public ValueTask DisposeAsync() => ctx.DisposeAsync();
     }
 }

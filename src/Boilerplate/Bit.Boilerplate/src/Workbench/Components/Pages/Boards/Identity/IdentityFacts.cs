@@ -152,6 +152,9 @@ public static class IdentityFacts
     {
         "users",
         "roles",
+        "app settings",
+        "activity log",
+        "background jobs",
         "OAuth clients",
         //#if (module == "Admin")
         "dashboard",
@@ -176,6 +179,7 @@ public static class IdentityFacts
             "Audience": "Boilerplate",
             "BearerTokenExpiration": "0.00:05:00",
             "RefreshTokenExpiration": "14.00:00:00",
+            "ElevatedAccessExpiration": "0.00:30:00",
             "UnconfirmedUsersRetention": "2.00:00:00",
             "EmailTokenLifetime": "0.00:02:00",
             "PhoneNumberTokenLifetime": "0.00:02:00",
@@ -186,7 +190,7 @@ public static class IdentityFacts
             "Password": { "RequiredLength": "8", "RequireDigit": "false", ... },
             "SignIn": { "RequireConfirmedAccount": true }
         }
-        """, [3, 4, 11]);
+        """, [3, 4, 5, 12]);
 
     // ---- Roles and features
 
@@ -208,10 +212,11 @@ public static class IdentityFacts
         @attribute [Route(PageUrls.Users)]
         @attribute [Route("{culture?}" + PageUrls.Users)]
         @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+        @attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
         @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
         @attribute [Authorize(Policy = AppFeatures.Management.Users_View)]
         @inherits AppPageBase
-        """, [3, 4, 5]);
+        """, [3, 4, 5, 6]);
 
     public const string ImpliedFeatures = "`g-admin` gets every feature, and `t-admin` every one but the `_Global` ones and the `System` group, which aren't scoped to a tenant.";
     //#else
@@ -224,9 +229,10 @@ public static class IdentityFacts
         @attribute [Route(PageUrls.Users)]
         @attribute [Route("{culture?}" + PageUrls.Users)]
         @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+        @attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
         @attribute [Authorize(Policy = AppFeatures.Management.Users_View)]
         @inherits AppPageBase
-        """, [3, 4]);
+        """, [3, 4, 5]);
 
     public const string ImpliedFeatures = "`g-admin` gets every feature.";
     //#if (IsInsideProjectTemplate == true)

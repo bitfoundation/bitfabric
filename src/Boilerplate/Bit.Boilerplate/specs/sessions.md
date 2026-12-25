@@ -25,7 +25,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - Disabled in one tenant, the user loses only the sessions signed into it (`tenants.md`).
 <!--#endif-->
 - **Privileged sessions.** A user's first sessions up to their cap are privileged; any more stay signed in without the pages and actions behind `PRIVILEGED_ACCESS`:
-  - Users, User groups and OAuth clients.
+  - The Management pages: Users, User groups, App settings, Activity log, Background jobs and Applications.
 <!--#if (module == "Admin")-->
   - The dashboard, categories and products.
 <!--#endif-->
@@ -38,12 +38,12 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 <!--#if (multitenant == true)-->
   - Managing every tenant.
 <!--#endif-->
-  - The cap is the highest Max privileged sessions among the user's groups (`users-and-groups.md`), else `Identity:MaxPrivilegedSessionsCount` (3); `-1` is no limit, which the admin groups have. A session that got privileged keeps it until it ends. One past the cap earns it at its next refresh once a privileged one has ended, and a page that refuses it refreshes first. The Sessions section says how many of the allowed devices are in use, and the refusing page links to it with Try removing other sessions. Settings is never behind it.
-  - Acceptance: at a cap of 3, three devices are privileged and a fourth isn't, and its privileged page shows `/pages/not-authorized?sw-case=privilege`; once one of the three signs out, the fourth gets it back on opening such a page.
+  - The cap is the highest Max privileged sessions among the user's groups (`users-and-groups.md`), else `Identity:MaxPrivilegedSessionsCount` (3); `-1` is no limit, which the admin groups have. A session that got privileged keeps it until it ends. One past the cap earns it at its next refresh once a privileged one has ended, and a page that refuses it refreshes first. The Sessions section says how many of the allowed devices are in use. Settings is never behind it.
+  - Acceptance: at a cap of 3, three devices are privileged and a fourth isn't, and its privileged page shows `/pages/not-authorized?sw-case=privilege`; once one of the three signs out, on its own or from that page, the fourth gets it and the page opens.
 <!--#if (multitenant == true)-->
   - Switching tenant clears it, and it is earned again under that tenant's groups (`tenants.md`). Acceptance: a user at their cap in one tenant who creates their own tenant, where as its admin they have no cap, is still capped back in the first.
 <!--#endif-->
-- **Elevated access**, the step-up: before an action that decides who can get back into the account, the app asks the user to prove it's them, unless they did in the last 5 minutes (`Identity:BearerTokenExpiration`). It guards revoking a session, changing the user name, email or phone, adding a passkey, any change to two-factor, deleting the account, exporting personal data, setting a device PIN, and admins' actions like those in `users-and-groups.md`. The prompt offers a passkey this device has, a code from the authenticator app when two-factor is on, or a 6-digit code sent to every confirmed email and phone, and says where it went; a code lasts 5 minutes, and a new one is sent once it is used or expired. A sign-in with a one-time code, a provider, a passkey or two-factor starts elevated; a password sign-in doesn't.
+- **Elevated access**, the step-up: before an action that decides who can get back into the account, and before a Management page opens, the app asks the user to prove it's them, unless they did in the last 30 minutes (`Identity:ElevatedAccessExpiration`). It guards revoking a session, changing the user name, email or phone, adding a passkey, any change to two-factor, deleting the account, exporting personal data, setting a device PIN, and admins' actions like those in `users-and-groups.md`. The prompt offers a passkey this device has, a code from the authenticator app when two-factor is on, or a 6-digit code sent to every confirmed email and phone, and says where it went; a code lasts 5 minutes, and a new one is sent once it is used or expired. A sign-in with a one-time code, a provider, a passkey or two-factor starts elevated; a password sign-in doesn't.
 <!--#if (signalR == true || notification == true)-->
   - The code also goes to the user's other trusted sessions that allow notifications and can be reached, and only then does the prompt name other devices.
 <!--#endif-->
@@ -51,6 +51,17 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - Leaving a tenant takes it too (`tenants.md`).
 <!--#endif-->
   - Acceptance: after a password sign-in, changing the email, any change to two-factor, adding a passkey and deleting the account are refused until the user steps up, while the two-factor settings still load without the authenticator key. A code from the authenticator app doesn't step up while two-factor is off, and a passkey that matches none of the account's fails the refresh.
+  - **The Management pages take it to open and to read**: their endpoints refuse a read without it as they refuse a change. Acceptance: signed in with a password alone, a global admin's every read behind a Management page answers 403, and all of them answer after the step-up.
+  - A Management page left open past the 30 minutes stays as it is, what was typed included, and its next read or change asks first. Several at once ask once, and closing the prompt closes nothing else. What a page reads by itself, as Background jobs does every few seconds, stops until then and never asks.
+- **The not-authorized page gives what the page asks for right there**, one step at a time (`/pages/not-authorized`), and the page the user asked for opens at the same address once nothing is missing:
+<!--#if (multitenant == true)-->
+  - A tenant: it lists the user's tenants and invitations to enter (`tenants.md`).
+<!--#endif-->
+  - A privileged session: it lists the devices that hold the places and says how many have to be signed out.
+  - Elevated access: the prompt's own ways to confirm it's them, on the page. A code is sent only when they ask for one.
+  - Someone without the page's feature is told so and asked for nothing. Below a line are the other things to do: Home, all their sessions, signing in as someone else.
+  - Acceptance: a global admin opens Users from the menu after a password sign-in, asks for the code and types it, and Users opens. A wrong code keeps them there and says so.
+- **The menu hides a page only from someone without its feature**, never for what their session lacks.
 <!--#if (signalR == true || notification == true)-->
 - **Trusted sessions**: a session opened with two-factor, a provider or a passkey is trusted; one opened with a password or a one-time code alone, or with an OAuth grant, isn't. The sign-in, step-up, second-factor and reset codes are pushed only to trusted sessions.
   - Acceptance: a session opened with a password alone isn't trusted, and one that passed the second factor is.
@@ -74,7 +85,9 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 <!--#if (signalR == true || notification == true)-->
 - **Codes go only to trusted sessions.** Anyone may ask for a reset code and it resets the password outright, so a session opened with a leaked password must not pull one in: sign in with it, allow notifications, ask for a reset, and the account is taken. It doesn't defend a signed-in device somebody else is sitting at.
 <!--#endif-->
-- **Elevated access for one action, a two-factor session for what stays open.** Elevation expires in minutes; a capability held for long would outlive it.
+- **Elevated access for an action or a Management page, a two-factor session for what stays open.** Elevation expires in minutes; a capability held for long would outlive it.
+- **What the Management pages show is as sensitive as what they change** (2026-12-25, the founder's call, bitfoundation/bitfabric#1147): people's emails, phones and IPs, what the app sends them, and the settings and instructions their admins wrote. A session somebody left open shouldn't show them.
+- **The code that needs elevated access asks for it, not the HTTP client** (2026-12-25, the founder's call). Asking from `AuthDelegatingHandler` and sending the request again would count the time a user takes to find a code against the request's timeout, and let a background request open the prompt.
 - **A reused refresh token ends the session**, as only a stolen copy is used twice. The seconds of grace cover a device whose answer was lost and which retries with the token it still holds.
 - **Old sessions go after the refresh token's lifetime**, when they could no longer produce a working token anyway. Nothing else removes one but the user, so every device simply closed would keep its IP, place and device name forever.
 - **The server names a session's device from the request**, as it does for the activity log's rows (`audit-log.md`), rather than taking a name the client sends, so both read alike: "Chrome on Windows", or "App on" and the device an app describes, such as "App on Google Android 16" (2026-12-16, the founder's review).

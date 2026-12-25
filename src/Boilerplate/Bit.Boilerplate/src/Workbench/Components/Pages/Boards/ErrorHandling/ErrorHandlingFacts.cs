@@ -37,7 +37,7 @@ public static class ErrorHandlingFacts
     public const string SignInPanelFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Identity/SignIn/SignInPanel.razor";
     public const string SignInPanelCodeFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Identity/SignIn/SignInPanel.razor.cs";
     public const string ChangePasswordFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Settings/Account/ChangePasswordTab.razor.cs";
-    public const string ElevatedAccessFile = "src/Client/Boilerplate.Client.Core/Components/Common/ElevatedAccessModal.razor.cs";
+    public const string ElevatedAccessFile = "src/Client/Boilerplate.Client.Core/Components/Common/ElevatedAccessForm.razor.cs";
     public const string WebProgramFile = "src/Client/Boilerplate.Client.Web/Program.cs";
     public const string WebProgramServicesFile = "src/Client/Boilerplate.Client.Web/Program.Services.cs";
     public const string BelemetryProcessorFile = "src/Shared/Infrastructure/Services/AppBelemetryProcessor.cs";
@@ -226,7 +226,7 @@ public static class ErrorHandlingFacts
         }
         catch (TooManyRequestsException exp)
         {
-            // One code per elevation window, so reopening the modal lands here. Not an error to shout about.
+            // One code per elevation window, so opening the form again lands here. Not an error to shout about.
             codeSent = true;
             deliveryMessage = Localizer[nameof(AppStrings.ElevatedAccessCodeAlreadySent)];
 

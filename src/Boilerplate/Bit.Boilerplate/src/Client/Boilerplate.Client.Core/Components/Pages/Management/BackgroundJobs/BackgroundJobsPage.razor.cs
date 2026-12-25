@@ -79,7 +79,7 @@ public partial class BackgroundJobsPage
 
     private async Task KeepCurrent()
     {
-        timer = new PeriodicTimer(RefreshEvery);
+        timer = new PeriodicTimer(RefreshEvery, TimeProvider);
 
         try
         {
