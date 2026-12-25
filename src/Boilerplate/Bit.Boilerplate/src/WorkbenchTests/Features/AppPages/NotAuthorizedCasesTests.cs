@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using Bunit;
 using AngleSharp.Dom;
+using Boilerplate.Client.Core.Components;
 using Boilerplate.Workbench.Components.Preview;
 using Boilerplate.Workbench.Components.Pages.AppPages;
 using Boilerplate.Workbench.Infrastructure.Services.StandIns;
@@ -103,20 +104,21 @@ public class NotAuthorizedCasesTests
     }
 
     [TestMethod]
-    public async Task PrivilegeTwo_Should_CountTheDevicesDownAndThenVerify()
+    public async Task PrivilegeTwo_Should_CountTheDevicesDownAndAskForOneCodeOnly()
     {
         await using var page = await CasePage.Open(NotAuthorizedHost.PrivilegeTwoCase);
 
         page.Shows(StepsLeft(2), string.Format(CultureInfo.CurrentCulture, AppStrings.SignOutOfSomeDevices, 2));
 
+        // Signing a device out asks for the proof the page needs too.
         page.Press(SignOutOf("Firefox on Linux"));
-        page.Shows(AppStrings.SignOutOfOneDevice);
+        page.Shows(AppStrings.ElevatedAccessCodeLabel);
+        await page.TypeCode("123456");
 
-        page.Press(SignOutOf("Edge on Windows"));
-        page.Shows(AppStrings.ElevatedAccessTitle);
+        page.Shows(AppStrings.SignOutOfOneDevice);
         page.DoesNotShow(StepsLeft(2));
 
-        await page.VerifyWithACode();
+        page.Press(SignOutOf("Edge on Windows"));
 
         page.ShowsThePageItKeptBack();
     }
@@ -165,10 +167,10 @@ public class NotAuthorizedCasesTests
 
         page.Shows(AppStrings.NotAuthorizedDevicesTitle, StepsLeft(2));
         page.DoesNotShow(AppStrings.ElevatedAccessTitle);
-        page.Press(SignOutOf("Firefox on Linux"));
 
-        page.Shows(AppStrings.ElevatedAccessTitle);
-        await page.VerifyWithACode();
+        page.Press(SignOutOf("Firefox on Linux"));
+        page.Shows(AppStrings.ElevatedAccessCodeLabel);
+        await page.TypeCode("123456");
 
         page.ShowsThePageItKeptBack();
     }
@@ -178,7 +180,7 @@ public class NotAuthorizedCasesTests
     {
         await using var page = await CasePage.Open(NotAuthorizedHost.ForbiddenCase);
 
-        page.Shows(AppStrings.NotAuthorizedAccessTitle, AppStrings.NotAuthorizedWhatYouCanDo, AppStrings.SignInAsDifferentUser, WorkbenchStrings.DemoUserYas);
+        page.Shows(AppStrings.NotAuthorizedAccessTitle, AppStrings.NotAuthorizedWhatYouCanDo, AppStrings.SignInAsDifferentUser, WorkbenchDemoUsers.All[0].Email);
         page.DoesNotShow(AppStrings.NotAuthorizedDevicesTitle, AppStrings.ElevatedAccessTitle, AppStrings.ElevatedAccessSendCode);
         //#if (multitenant == true)
         page.DoesNotShow(AppStrings.SelectATenant);
@@ -221,8 +223,10 @@ public class NotAuthorizedCasesTests
 
             ctx.Services.GetRequiredService<WorkbenchScenarioState>().Set((scenario ?? new()).WithSwitch(NotAuthorizedHost.CaseSwitch, pageCase));
 
-            var page = new CasePage(ctx, ctx.Render<BlexProvider>(p => p.AddChildContent<CascadingAuthenticationState>(auth => auth
-                .AddChildContent<PreviewPageView>(view => view.Add(x => x.Page, WorkbenchPageCatalog.Find(NotAuthorizedHost.PageKey)!)))));
+            // The app's defaults and its modals around the page, as in PreviewLayout.
+            var page = new CasePage(ctx, ctx.Render<BlexProvider>(p => p.AddChildContent<CascadingAuthenticationState>(auth => auth.AddChildContent<AppBitParams>(app => app
+                .AddChildContent<PreviewPageView>(view => view.Add(x => x.Page, WorkbenchPageCatalog.Find(NotAuthorizedHost.PageKey)!))
+                .AddChildContent<BitModalContainer>()))));
 
             if (waitForThePage)
             {
@@ -267,13 +271,6 @@ public class NotAuthorizedCasesTests
         }
 
         public void Type(string text) => cut.Find("input").Input(text);
-
-        public async Task VerifyWithACode()
-        {
-            Press(AppStrings.ElevatedAccessSendCode);
-            Shows(AppStrings.ElevatedAccessCodeLabel);
-            await TypeCode("123456");
-        }
 
         /// <summary>As its last digit is typed: the code is bound, then handed over.</summary>
         public async Task TypeCode(string code)

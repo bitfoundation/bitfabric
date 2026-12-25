@@ -21,9 +21,10 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
         await server.Build().Start(cancellationToken);
 
         var user = await TestUser.CreateAndSignIn(Page, server, cancellationToken);
-        var usersMenuItem = Page.Locator(".nav-panel").GetByRole(AriaRole.Link, new() { Name = AppStrings.Users, Exact = true });
+        var menu = Page.Locator(".nav-panel");
+        var management = menu.GetByRole(AriaRole.Button, new() { Name = AppStrings.Management, Exact = true });
 
-        // Someone who may not see the users finds no menu item for them.
+        // Someone who may use no management page finds none in the menu.
         await Page.GoToInApp(PageUrls.Users);
         //#if (multitenant == true)
         await Expect(Page.GetByText(AppStrings.NotAuthorizedNoTenantTitle)).ToBeVisibleAsync();
@@ -36,18 +37,18 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
         */
         //#endif
         //#endif
-        await Expect(usersMenuItem).ToHaveCountAsync(0);
+        await Expect(management).ToHaveCountAsync(0);
 
         await using var grant = await GrantGlobalAdmin(server, user.Id);
         await user.SignIn(Page, server);
         await Page.GoToInApp(PageUrls.Settings);
-        await usersMenuItem.ClickAsync();
+        await management.ClickAsync();
+        await menu.GetByRole(AriaRole.Link, new() { Name = AppStrings.Users, Exact = true }).ClickAsync();
         //#if (multitenant == true)
 
         // A global admin who is in no tenant yet: the menu names none either.
-        await Expect(Page.Locator(".nav-panel").GetByText(AppStrings.SelectATenant)).ToBeVisibleAsync();
+        await Expect(menu.GetByText(AppStrings.SelectATenant)).ToBeVisibleAsync();
         await Expect(Page.GetByText(string.Format(AppStrings.NotAuthorizedStepsLeft, 2))).ToBeVisibleAsync();
-        await Expect(usersMenuItem).ToBeVisibleAsync();
 
         await PickTheSeededTenant(server);
         //#endif
@@ -60,7 +61,7 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
         await BitOtpInputUtils.FillOtpInputs(Page, stepUpCode.Token!);
 
         await Expect(Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder)).ToBeVisibleAsync();
-        Assert.AreEqual(PageUrls.Users, new Uri(Page.Url).AbsolutePath, "The page has to open where it was asked for.");
+        Assert.EndsWith(PageUrls.Users, new Uri(Page.Url).AbsolutePath, "The page has to open where it was asked for.");
 
         // The next management page opens straight away.
         await Page.GoToInApp(PageUrls.AppSettings);

@@ -242,11 +242,14 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
                 {
                     if (exp is not TransientException || ignoreTransientException is false)
                     {
+                        // A wrong code is said under its field (See ElevatedAccessForm).
+                        var isWrongCode = elevatedAccessToken is not null && exp is BadRequestException { Key: nameof(AppStrings.InvalidToken) };
+
                         exceptionHandler.Handle(exp, parameters: new()
                         {
                             { "AdditionalData", "Refreshing access token failed." },
                             { "RefreshTokenRequestedBy", requestedBy }
-                        }, displayKind: ExceptionDisplayKind.NonInterrupting);
+                        }, displayKind: isWrongCode ? ExceptionDisplayKind.None : ExceptionDisplayKind.NonInterrupting);
                     }
 
                     if (exp is UnauthorizedException && await storageService.GetItem("refresh_token") == refreshToken) // refresh token is also invalid
