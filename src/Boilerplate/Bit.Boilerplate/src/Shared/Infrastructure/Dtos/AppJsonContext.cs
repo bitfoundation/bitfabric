@@ -82,6 +82,8 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(ProductDto))]
 [JsonSerializable(typeof(List<ProductDto>))]
 [JsonSerializable(typeof(PagedResponse<ProductDto>))]
+[JsonSerializable(typeof(ProductReviewDto))]
+[JsonSerializable(typeof(PagedResponse<ProductReviewDto>))]
 //#endif
 //#if (module == "Sales")
 //#if (database == "PostgreSQL" || database == "SqlServer")

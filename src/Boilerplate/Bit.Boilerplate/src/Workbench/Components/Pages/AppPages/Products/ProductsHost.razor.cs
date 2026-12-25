@@ -2,15 +2,16 @@ using System.Security.Claims;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Client.Core.Components.Common;
+using Boilerplate.Shared.Features.Products;
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
-using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Products;
 
 /// <summary>
-/// Hosts the app's Products page on the activity log's sample catalog (See WorkbenchProductController), with a product's
+/// Hosts the app's Products page on the sample store (See WorkbenchProductController), with a product's
 /// history from its sample rows. The Access switch signs the user in without Audit_View, and the History switch opens
-/// Model 3's history. Show in activity log opens the Workbench's activity log on that product.
+/// the first product's history. Show in activity log opens the Workbench's activity log on that product.
 /// </summary>
 public partial class ProductsHost
 {
@@ -28,7 +29,7 @@ public partial class ProductsHost
 
     private bool IsHistoryOpen => Scenario.GetSwitch(HistorySwitch) is ActivityLogHost.Open;
 
-    private static (Guid Id, string Name, string Category, decimal Price) HistoryProduct => AuditSampleRows.Products[0];
+    private static ProductDto HistoryProduct => SampleCatalog.Products()[0];
 
     /// <summary>The view's sign-in, without Audit_View for the Access switch: the app reads features from the user's claims.</summary>
     private Task<AuthenticationState> UserAuthenticationState

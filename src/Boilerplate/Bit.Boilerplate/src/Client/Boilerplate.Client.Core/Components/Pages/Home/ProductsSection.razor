@@ -1,7 +1,40 @@
 @*+:cnd:noEmit*@
+@using Boilerplate.Shared.Features.Products
 @inherits AppComponentBase
 
 <section @ref="sectionRef" class="products-section" aria-labelledby="products-section-title">
+    @if (categories is null && categoriesFailed is false)
+    {
+        <div class="categories" aria-hidden="true">
+            @foreach (var _ in Enumerable.Range(0, 6))
+            {
+                <div class="category">
+                    <span class="category-picture"><BitShimmer Width="100%" Height="100%" Background="BitColor.PrimaryBackground" /></span>
+                    <BitShimmer Width="60%" Height="1rem" Background="BitColor.PrimaryBackground" />
+                </div>
+            }
+        </div>
+    }
+    else if (categories is { Count: > 0 })
+    {
+        <div class="categories" role="group" aria-label="@Localizer[nameof(AppStrings.StoreShopByCategory)]">
+            <button type="button" class="category" aria-pressed="@(CategoryId is null ? "true" : "false")" @onclick="WrapHandled(() => SelectCategory(null))">
+                <span class="category-picture category-all"><BitIcon IconName="@BitIconName.Shop" Color="BitColor.Primary" Class="category-icon" /></span>
+                <span class="category-name">@Localizer[nameof(AppStrings.All)]</span>
+            </button>
+            @foreach (var category in categories)
+            {
+                <button @key="category.Id" type="button" class="category" aria-pressed="@(CategoryId == category.Id ? "true" : "false")"
+                        @onclick="WrapHandled(() => SelectCategory(CategoryId == category.Id ? null : category))">
+                    <span class="category-picture">
+                        <img src="@(category.CoverImageId is { } coverId ? new ProductImageDto { Id = coverId }.GetMediumUrl(AbsoluteServerAddress) : ProductImage.PlaceholderSrc)" alt="" loading="lazy" />
+                    </span>
+                    <span class="category-name app-latin-digits"><bdi>@category.Name</bdi></span>
+                </button>
+            }
+        </div>
+    }
+
     <div class="header">
         <BitText Typography="BitTypography.H5" Element="h2" Id="products-section-title" Class="@(TitleIsCategoryName ? "app-latin-digits" : null)">@Title</BitText>
         @if (CountText is not null)
@@ -14,24 +47,15 @@
                 @Localizer[nameof(AppStrings.StoreClearSearch)]
             </BitButton>
         }
+        <BitDropdown Value="Sort"
+                     TItem="BitDropdownItem<ProductsSort>"
+                     TValue="ProductsSort"
+                     Items="sorts"
+                     FitWidth
+                     Class="sort"
+                     AriaLabel="@Localizer["Order"]"
+                     ValueChanged="WrapHandled((ProductsSort sort) => SortChanged.InvokeAsync(sort))" />
     </div>
-
-    @if (categories is { Count: > 0 })
-    {
-        <div class="categories" role="group" aria-label="@Localizer[nameof(AppStrings.StoreShopByCategory)]">
-            <BitTag Text="@Localizer[nameof(AppStrings.All)]"
-                    Selected="CategoryId is null"
-                    SelectedChanged="WrapHandled((bool _) => SelectCategory(null))" />
-            @foreach (var category in categories)
-            {
-                <BitTag @key="category.Id"
-                        Text="@category.Name"
-                        Class="app-latin-digits"
-                        Selected="CategoryId == category.Id"
-                        SelectedChanged="WrapHandled((bool selected) => SelectCategory(selected ? category : null))" />
-            }
-        </div>
-    }
 
     <BitInfiniteScrolling @ref="productsList"
                           TItem="ProductDto"

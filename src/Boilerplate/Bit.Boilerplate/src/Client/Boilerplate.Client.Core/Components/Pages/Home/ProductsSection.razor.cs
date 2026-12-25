@@ -5,8 +5,8 @@ using Boilerplate.Shared.Features.Categories;
 namespace Boilerplate.Client.Core.Components.Pages.Home;
 
 /// <summary>
-/// The store's products by name, a page more as the shopper scrolls, narrowed down by a category they pick and by what
-/// they searched for. Both come from the page and go back to it, which keeps them in the address.
+/// The store's products, a page more as the shopper scrolls, narrowed down by a category they pick and by what they searched
+/// for, in the order they choose. All three come from the page and go back to it, which keeps them in the address.
 /// </summary>
 public partial class ProductsSection
 {
@@ -24,11 +24,18 @@ public partial class ProductsSection
 
     [Parameter] public EventCallback<Guid?> CategoryIdChanged { get; set; }
 
+    [Parameter] public ProductsSort Sort { get; set; }
+
+    [Parameter] public EventCallback<ProductsSort> SortChanged { get; set; }
+
+    private bool categoriesFailed;
     private ElementReference sectionRef;
     private List<CategoryDto>? categories;
+    private List<BitDropdownItem<ProductsSort>> sorts = [];
     private BitInfiniteScrolling<ProductDto>? productsList;
     private string? loadedSearchText;
     private Guid? loadedCategoryId;
+    private ProductsSort loadedSort;
 
     private CategoryDto? SelectedCategory => categories?.FirstOrDefault(c => c.Id == CategoryId);
 
@@ -60,8 +67,17 @@ public partial class ProductsSection
     {
         await base.OnInitAsync();
 
+        loadedSort = Sort;
         loadedSearchText = SearchText;
         loadedCategoryId = CategoryId;
+
+        sorts =
+        [
+            new() { Value = ProductsSort.Newest, Text = Localizer["Newest first"] },
+            new() { Value = ProductsSort.Cheapest, Text = Localizer["Lowest price first"] },
+            new() { Value = ProductsSort.MostExpensive, Text = Localizer["Highest price first"] },
+            new() { Value = ProductsSort.BestRated, Text = Localizer["Best rated first"] }
+        ];
 
         await LoadCategories();
     }
@@ -81,11 +97,12 @@ public partial class ProductsSection
     {
         await base.OnParamsSetAsync();
 
-        if (SearchText == loadedSearchText && CategoryId == loadedCategoryId) return;
+        if (SearchText == loadedSearchText && CategoryId == loadedCategoryId && Sort == loadedSort) return;
 
         // The results are further down than the search box; a search cleared or a category picked leaves the shopper where they are.
         var isNewSearch = SearchText != loadedSearchText && string.IsNullOrEmpty(SearchText) is false;
 
+        loadedSort = Sort;
         loadedSearchText = SearchText;
         loadedCategoryId = CategoryId;
 
@@ -118,6 +135,7 @@ public partial class ProductsSection
         catch (Exception exp)
         {
             // The products still show without them, only not by category.
+            categoriesFailed = true;
             ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
         }
     }
@@ -140,7 +158,14 @@ public partial class ProductsSection
         {
             Top = request.Count,
             Skip = request.Skip,
-            OrderBy = nameof(ProductDto.Name)
+            // By the number last, so products that tie keep their places from one page to the next.
+            OrderBy = Sort switch
+            {
+                ProductsSort.Cheapest => $"{nameof(ProductDto.Price)},{nameof(ProductDto.ShortId)}",
+                ProductsSort.MostExpensive => $"{nameof(ProductDto.Price)} desc,{nameof(ProductDto.ShortId)}",
+                ProductsSort.BestRated => $"{nameof(ProductDto.AverageRating)} desc,{nameof(ProductDto.ShortId)}",
+                _ => $"{nameof(ProductDto.CreatedOn)} desc,{nameof(ProductDto.ShortId)}"
+            }
         };
 
         if (CategoryId is not null)

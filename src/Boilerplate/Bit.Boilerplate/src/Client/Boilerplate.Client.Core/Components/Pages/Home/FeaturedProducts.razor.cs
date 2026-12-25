@@ -2,15 +2,15 @@ using Boilerplate.Shared.Features.Products;
 
 namespace Boilerplate.Client.Core.Components.Pages.Home;
 
-public partial class ProductsCarousel
+public partial class FeaturedProducts
 {
+    /// <summary>A large tile and four small ones.</summary>
+    private const int Count = 5;
+
     [AutoInject] private IProductViewController productViewController = default!;
 
-
     private bool loadFailed;
-    private bool isLoading = true;
     private List<ProductDto>? products;
-
 
     protected override async Task OnInitAsync()
     {
@@ -19,20 +19,20 @@ public partial class ProductsCarousel
         await LoadAsync();
     }
 
-    // A failed request and an empty catalogue are different things, and the spotlight must not show one as the other.
+    // A failed request and an empty catalogue are different things, and this must not show one as the other.
     private async Task LoadAsync()
     {
+        products = null;
         loadFailed = false;
-        isLoading = true;
 
         try
         {
-            // Those with a picture first, then the newest, by the short number, which grows with each product added.
+            // The newest products fill the places no featured one takes.
             products = await productViewController
                                 .WithQuery(new ODataQuery
                                 {
-                                    Top = 6,
-                                    OrderBy = $"{nameof(ProductDto.HasPrimaryImage)} desc,{nameof(ProductDto.ShortId)} desc"
+                                    Top = Count,
+                                    OrderBy = $"{nameof(ProductDto.IsFeatured)} desc,{nameof(ProductDto.CreatedOn)} desc"
                                 })
                                 .Get(CurrentCancellationToken);
         }
@@ -40,10 +40,6 @@ public partial class ProductsCarousel
         {
             loadFailed = true;
             ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
-        }
-        finally
-        {
-            isLoading = false;
         }
     }
 }

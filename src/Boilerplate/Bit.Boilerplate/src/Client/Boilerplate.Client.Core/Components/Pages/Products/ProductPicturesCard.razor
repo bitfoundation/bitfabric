@@ -1,0 +1,123 @@
+@using Boilerplate.Shared.Features.Attachments
+@inherits AppComponentBase
+
+@* The whole card takes pictures dropped on it, not only the button that selects them. *@
+<div id="@CardId" class="pictures">
+    <BitCard FullWidth
+             HeadingLevel="2"
+             Title="@Localizer["Pictures"]"
+             Subtitle="@(Images.Count > 1 ? Localizer["The first one is the main picture. Drag them to change their order."] : null)">
+        <BitStack FillContent Gap="1rem">
+            @if (Selected is { } selected)
+            {
+                <figure class="selected">
+                    <BitImage @key="selected.Id" StartVisible MaximizeFrame ImageFit="BitImageFit.Contain"
+                              Src="@selected.GetOriginalUrl(AbsoluteServerAddress)"
+                              FallbackSrc="@ProductImage.PlaceholderSrc"
+                              Alt="@selected.AltText" />
+                </figure>
+            }
+
+            <BitFileUpload @ref="fileUploadRef"
+                           Multiple
+                           AutoReset
+                           ShowPreview
+                           HideFileView
+                           DropZoneSelector="@($"#{CardId}")"
+                           Accept="@ImageUploadContentTypes.Accept"
+                           Style="max-width:unset"
+                           Class="@(HasPictures ? "upload-hidden" : null)"
+                           Classes="@(new() { Dragging = "dragging" })"
+                           MaxSize="1024 * 1024 * 10"
+                           AllowedExtensions="ImageUploadContentTypes.All"
+                           OnFilesChange="WrapHandled((BitFileInfo[] files) => HandleOnFilesChange(files))"
+                           OnInvalid="HandleOnInvalid"
+                           OnUploadFailed="HandleOnUploadFailed"
+                           MaxSizeErrorMessage="@Localizer[nameof(AppStrings.ImageMaxSizeErrorMessage), "10 MB"]"
+                           NotAllowedExtensionErrorMessage="@Localizer[nameof(AppStrings.OnlyImageFilesAllowedErrorMessage)]"
+                           OnUploadComplete="HandleOnUploadComplete"
+                           UploadRequestHttpHeadersProvider="WrapHandled(GetUploadRequestHeaders)">
+                <LabelTemplate>
+                    @if (HasPictures is false)
+                    {
+                        <button type="button" class="empty" @onclick="WrapHandled(Browse)">
+                            <BitIcon IconName="@BitIconName.PhotoCollection" Size="BitSize.Large" Color="BitColor.Primary" />
+                            <BitText Typography="BitTypography.Subtitle1" Element="span">@Localizer["Add the product's pictures"]</BitText>
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@Localizer["Drag them here, or select one or more."]</BitText>
+                        </button>
+                    }
+                </LabelTemplate>
+            </BitFileUpload>
+
+            @if (HasPictures)
+            {
+                <div class="thumbnails">
+                    <BitSortable Items="Images"
+                                 ItemsChanged="WrapHandled((IList<ProductImageDto> _) => ImagesChanged.InvokeAsync())"
+                                 ItemKey="image => image.Id"
+                                 ItemLabel="NameOf"
+                                 AriaLabel="@Localizer["Pictures"]"
+                                 Classes="@(new() { Root = "thumbnail-grid", Item = "thumbnail-item" })">
+                        <ItemTemplate Context="image">
+                            <button type="button"
+                                    class="thumbnail @(image == Selected ? "thumbnail-selected" : null)"
+                                    aria-pressed="@(image == Selected ? "true" : "false")"
+                                    aria-label="@(image == Images[0] ? $"{Localizer["Main"]}: {NameOf(image)}" : NameOf(image))"
+                                    @onclick="() => selectedId = image.Id">
+                                <img src="@image.GetMediumUrl(AbsoluteServerAddress)" alt="" loading="lazy" draggable="false" />
+                                @if (image == Images[0])
+                                {
+                                    <span class="main-mark">@Localizer["Main"]</span>
+                                }
+                            </button>
+                        </ItemTemplate>
+                        <ChildContent>
+                            @foreach (var (id, _, previewUrl) in uploading)
+                            {
+                                <div @key="id" role="listitem">
+                                    <div class="thumbnail thumbnail-uploading" role="status" aria-label="@Localizer["Uploading"]">
+                                        @if (string.IsNullOrEmpty(previewUrl) is false)
+                                        {
+                                            <img src="@previewUrl" alt="" />
+                                        }
+                                        <BitRingLoading CustomSize="32" />
+                                    </div>
+                                </div>
+                            }
+                            <div role="listitem">
+                                <button type="button" class="thumbnail thumbnail-add" disabled="@IsUploading" @onclick="WrapHandled(Browse)">
+                                    <BitIcon IconName="@BitIconName.Add" />
+                                    <span>@Localizer["Add"]</span>
+                                </button>
+                            </div>
+                        </ChildContent>
+                    </BitSortable>
+                </div>
+            }
+
+            @if (Selected is { } picture)
+            {
+                <BitTextField @key="picture.Id"
+                              @bind-Value="picture.AltText"
+                              Multiline AutoHeight FullWidth
+                              MaxLength="256"
+                              Label="@Localizer[nameof(AppStrings.AltText)]"
+                              Placeholder="@Localizer["What the picture shows, for those who can't see it"]" />
+
+                <BitStack Horizontal Wrap FitHeight Gap="0.5rem">
+                    @if (picture != Images[0])
+                    {
+                        <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Outline" Size="BitSize.Small" IconName="@BitIconName.FavoriteStar"
+                                   OnClick="WrapHandled(() => MakeMain(picture))">
+                            @Localizer["Make it the main picture"]
+                        </BitButton>
+                    }
+                    <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.Error" IconName="@BitIconName.Delete"
+                               OnClick="WrapHandled(() => Remove(picture))">
+                        @Localizer[nameof(AppStrings.Remove)]
+                    </BitButton>
+                </BitStack>
+            }
+        </BitStack>
+    </BitCard>
+</div>

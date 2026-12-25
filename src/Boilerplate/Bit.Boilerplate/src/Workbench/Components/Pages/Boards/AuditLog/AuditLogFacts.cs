@@ -27,8 +27,8 @@ public static class AuditLogFacts
         new("کِی", "14:52", "امروز"),
         new("چه کسی", "Yas"),
         new("چه کاری", "Changed"),
-        new("روی چه", "Product · Model 3"),
-        new("چه تغییری", "Price: $42,990 → $39,990", "هر فیلد، قبل و بعد"),
+        new("روی چه", "Product · Stoneware cup set"),
+        new("چه تغییری", "Price: $54 → $48", "هر فیلد، قبل و بعد"),
         new("از کجا", "Chrome on Windows · 85.12.40.17", "دستگاه و IP")
     ];
 

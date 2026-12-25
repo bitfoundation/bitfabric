@@ -1,0 +1,18 @@
+@*+:cnd:noEmit*@
+@* The app's own product form (src/Client/Boilerplate.Client.Core/Components/Pages/Products/AddOrEditProductPage.razor), authorized as the app's *@
+@* page is: on the sample store's first product, which has reviews waiting for an answer, or empty for a new one. *@
+@attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@*#if (multitenant == true)*@
+@attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
+@*#endif*@
+@attribute [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
+@inherits WorkbenchComponentBase
+
+@if (isReady is false)
+{
+    <AppPagePlaceholder />
+}
+else
+{
+    <Boilerplate.Client.Core.Components.Pages.Products.AddOrEditProductPage @key="ProductId" Id="ProductId" />
+}

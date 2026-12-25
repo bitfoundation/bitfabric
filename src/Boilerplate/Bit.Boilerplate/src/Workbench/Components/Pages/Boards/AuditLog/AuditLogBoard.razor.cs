@@ -39,7 +39,7 @@ public partial class AuditLogBoard
     private static BoardFlowScreen[] ProductScreens =>
     [
         new("grid", "product-history", "دکمه‌ی History روی هر ردیف", desktop),
-        new("panel", "product-history", "همه‌ی تغییرهای Model 3، تازه‌ترین بالا", desktop.WithSwitch(ProductsHost.HistorySwitch, ActivityLogHost.Open)),
+        new("panel", "product-history", "همه‌ی تغییرهای Stoneware cup set، تازه‌ترین بالا", desktop.WithSwitch(ProductsHost.HistorySwitch, ActivityLogHost.Open)),
         new("log", "activity-log", "همان ردیف‌ها در گزارش فعالیت", desktop.WithSwitch(ActivityLogHost.ItemSwitch, ActivityLogHost.OneProduct)),
         new("none", "product-history", "بدون Audit_View، دکمه‌ی History نیست", desktop.WithSwitch(ProductsHost.AccessSwitch, ProductsHost.NoAuditAccess))
     ];

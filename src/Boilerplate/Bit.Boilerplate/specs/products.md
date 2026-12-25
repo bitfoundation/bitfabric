@@ -64,9 +64,13 @@ The product catalog: categories and the products in them. A project has one of t
 ## Decisions
 
 - **A price is never converted by language.** Formatting it with the viewer's own currency symbol would re-denominate the price, not translate it. The symbol is stored beside the ISO code, so no table of currency symbols lives in code.
+- **A product tells its own story.** It holds everything its page in the store shows: several pictures with one main one, a summary, highlights, specifications, stock, delivery, returns and warranty. The page has no sample content; what a product doesn't say is left out.
+- **Anyone can rate a product, and a review needs a signed-in shopper.** A rating takes one press, so signing in would cost most of them; a review carries a name, and shows only once the people who run the store approve it.
+- **The sample catalog is things for the home, from about $15 to $130, not cars**: a price at which a shopper puts several in one order, once there is a cart.
 - **A category with products can't be deleted, by the api and by the database**, so a delete that races a new product still can't take products along.
 - **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so BMW X3 stays X3 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
 <!--#if (module == "Admin")-->
+- **The product form uses the whole width of a desktop screen**, with its fields in cards side by side, rather than one narrow column. On a phone the cards follow one another.
 - **A new or removed picture moves the product's version**, even when nothing else on it changes, so a form opened before it can't save over it. The open form takes the new version itself and keeps what was typed.
 - **The dashboard's other figures are samples until the app has real ones.** Products per category shows how a widget loads its own.
 <!--#if (signalR == true && multitenant == true)-->
@@ -76,7 +80,7 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (module == "Sales")-->
 - **A product's address uses its short number**, a friendlier address than its id.
 - **A shared product always has a picture.** Several link previews draw a broken image rather than fall back, so a product without one shares the placeholder.
-- **The product page fills what the server lacks with sample content, never with blanks.** A store page without a rating, terms or specifications reads as unfinished, so the template ships believable ones and keeps them in one file. The schema.org Product leaves them out: a search engine would show the sample rating as the product's own.
+- **There is no Buy button for now.** A cart, orders and payment are a feature of their own; until then the page is there to show the product well.
 - **The page's motion is CSS scroll-driven animations, with no script.** They follow the scroll on the compositor and cost no package; the header's title takes the name the same way (`app-page-title` in `app.scss`), so any page that shows its title large in itself can do the same.
 - **Similar products are a random pick from the whole catalog.** OData's stable ordering is off on that list: it would sort it by id ahead of the random order, and show the same products as the category's.
 - **The home page shows what the server has**: its products and the categories that hold one. The store's promises are the only fixed content, sample texts a project rewrites for its business.
@@ -92,12 +96,11 @@ The product catalog: categories and the products in them. A project has one of t
 
 ## Open questions
 
+- The product form, the product page and the store's home page are redesigned in the Workbench (`/pages/add-product`, `/pages/product`, `/pages/store-home`) and wait for approval. The api, the database, the sample catalog, the search and the AI's instructions, which still speak of cars, follow, and the requirements above are rewritten with them.
 <!--#if (module == "Sales")-->
-- A Sales project has no page or api that adds or edits products: its catalog is the sample until the project adds one.
+- A Sales project has no page or api that adds or edits products: its catalog is the sample until the project adds one, and with no admin pages, nobody there can approve a review.
 - Similar products are a random pick of the others, until the business says what similar means.
 - The rating, reviews, stock, delivery and specifications on the product page are samples, the same for every product, until the project stores its own.
-- The quantity is chosen on the page, but Buy doesn't send it anywhere yet.
-- Buy only confirms: there is no cart, order or payment.
 - `products.xml` holds at most 50,000 addresses, one per product and language, and leaves the rest out; a larger catalog needs it split into several files.
 <!--#endif-->
 <!--#if (module == "Admin" && database != "PostgreSQL" && database != "SqlServer")-->

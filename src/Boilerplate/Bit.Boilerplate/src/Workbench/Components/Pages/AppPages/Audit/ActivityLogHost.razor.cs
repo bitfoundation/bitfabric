@@ -3,6 +3,9 @@ using System.Text.RegularExpressions;
 using Boilerplate.Shared.Features.Audit.Dtos;
 using Boilerplate.Client.Core.Components.Common;
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
+//#if (module == "Admin" || module == "Sales")
+using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
+//#endif
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Audit;
 
@@ -23,7 +26,7 @@ public partial class ActivityLogHost
     public static readonly Dictionary<string, string> Items = new()
     {
         //#if (module == "Admin" || module == "Sales")
-        [OneProduct] = AuditSampleRows.ProductId(1).ToString(),
+        [OneProduct] = SampleCatalog.ProductId(1).ToString(),
         //#endif
     };
 

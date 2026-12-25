@@ -1,6 +1,9 @@
 //+:cnd:noEmit
 using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Shared.Features.Audit.Dtos;
+//#if (module == "Admin" || module == "Sales")
+using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
+//#endif
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
 
@@ -27,38 +30,6 @@ public static class AuditSampleRows
     private const string ZahraIp = "5.160.71.22";
     private const string MinaMac = "Firefox on macOS";
     private const string MinaIp = "2.144.18.203";
-
-    //#if (module == "Admin" || module == "Sales")
-    /// <summary>The sample catalog the rows are about, which the Products page lists (See WorkbenchProductController).</summary>
-    public static readonly (Guid Id, string Name, string Category, decimal Price)[] Products =
-    [
-        (ProductId(1), "Model 3", "Tesla", 39_990),
-        (ProductId(2), "Model Y", "Tesla", 44_990),
-        (ProductId(3), "Mustang Mach-E", "Ford", 39_995),
-        (ProductId(4), "F-150 Lightning", "Ford", 54_995),
-        (ProductId(5), "Leaf", "Nissan", 27_800),
-        (ProductId(6), "Ariya", "Nissan", 39_770),
-        (ProductId(7), "EQS 450+", "Benz", 99_900),
-        (ProductId(8), "EQE 350", "Benz", 74_900),
-        (ProductId(9), "iX xDrive50", "BMW", 87_250),
-        (ProductId(10), "i4 eDrive40", "BMW", 57_900)
-    ];
-
-    /// <summary>The catalog's categories, its brands, by the number of their id (See CategoryId).</summary>
-    public static readonly (int Number, string Name, string Color)[] Brands =
-    [
-        (1, "Tesla", "#CC0000"),
-        (2, "Ford", "#1F4E9C"),
-        (3, "Benz", "#5F6368"),
-        (4, "Nissan", "#C3002F"),
-        (5, "BMW", "#1C69D4"),
-        (6, "Rivian", "#F5A623")
-    ];
-
-    public static Guid ProductId(int number) => new(number, 0, 0, [0, 0, 0, 0, 0, 0, 0, 1]);
-
-    public static Guid CategoryId(int number) => new(number, 0, 0, [0, 0, 0, 0, 0, 0, 0, 2]);
-    //#endif
 
     private static Guid GroupId(int number) => new(number, 0, 0, [0, 0, 0, 0, 0, 0, 0, 3]);
 
@@ -145,40 +116,35 @@ public static class AuditSampleRows
         yield return Account(9, "08:05", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "WebAuthn")], YasPc, YasPcIp);
 
         //#if (module == "Admin" || module == "Sales")
-        var model3 = ProductId(1);
-        yield return Row(0, "14:52", Yas, AuditAction.Updated, AuditItemType.Product, model3, "Model 3", [C("Price", "42990", "39990")], YasPc, YasPcIp);
-        yield return Row(0, "14:31", Saleh, AuditAction.Created, AuditItemType.Product, ProductId(9), "iX xDrive50", [C("Name", null, "iX xDrive50"), C("Category", null, "BMW"), C("Price", null, "87250")], YasPhone, SalehIp);
-        yield return Row(0, "13:05", Zahra, AuditAction.Updated, AuditItemType.Product, ProductId(5), "Leaf",
-                         [C("DescriptionText", "Nissan's first electric hatchback.", "Nissan's electric hatchback, now with a 62 kWh battery."), C("HasPrimaryImage", "false", "true")], ZahraPc, ZahraIp);
-        yield return Row(0, "10:20", Mina, AuditAction.Deleted, AuditItemType.Product, ProductId(11), "Mustang Mach 1 (2019)", [C("Name", "Mustang Mach 1 (2019)", null), C("Category", "Ford", null), C("Price", "52400", null)], MinaMac, MinaIp);
-        yield return Row(0, "09:12", Saleh, AuditAction.Updated, AuditItemType.Category, CategoryId(1), "Tesla", [C("Color", "#E31937", "#CC0000")], YasPhone, SalehIp);
-        yield return Row(1, "16:15", Zahra, AuditAction.Updated, AuditItemType.Product, model3, "Model 3", [C("Name", "Model 3 LR", "Model 3")], ZahraPc, ZahraIp);
-        yield return Row(1, "15:30", Saleh, AuditAction.Updated, AuditItemType.Product, model3, "Model 3 LR", [C("Price", "44990", "42990")], YasPc, SalehIp);
-        yield return Row(1, "09:45", Mina, AuditAction.Created, AuditItemType.Category, CategoryId(6), "Rivian", [C("Name", null, "Rivian"), C("Color", null, "#F5A623")], MinaMac, MinaIp);
-        yield return Row(2, "16:45", null, AuditAction.Updated, AuditItemType.Product, model3, "Model 3 LR", [C("PrimaryImageAltText", null, "Red Tesla Model 3 sedan, front three-quarter view")], null, null);
-        yield return Row(2, "16:44", Saleh, AuditAction.Created, AuditItemType.Product, model3, "Model 3 LR", [C("Name", null, "Model 3 LR"), C("Category", null, "Tesla"), C("Price", null, "44990")], YasPc, SalehIp);
-        yield return Row(2, "10:05", Zahra, AuditAction.Updated, AuditItemType.Product, ProductId(7), "EQS 450+", [C("Price", "104400", "99900")], ZahraPc, ZahraIp);
-        yield return Row(3, "15:12", Saleh, AuditAction.Updated, AuditItemType.Product, ProductId(5), "Leaf", [C("Price", "28140", "27800")], YasPc, SalehIp);
-        yield return Row(3, "09:30", Yas, AuditAction.Updated, AuditItemType.Product, ProductId(10), "i4 eDrive40",
-                         [C("Price", "59400", "57900"), C("DescriptionText", "BMW's electric Gran Coupé.\nUp to 490 km on a charge, with room for five.", "BMW's electric Gran Coupé.\nUp to 510 km on a charge, with room for five, and 30 minutes from 10% to 80%.")], YasPc, YasPcIp);
-        yield return Row(5, "09:15", Mina, AuditAction.Updated, AuditItemType.Product, ProductId(3), "Mustang Mach-E", [C("Price", "41995", "39995")], MinaMac, MinaIp);
-        yield return Row(7, "17:20", Yas, AuditAction.Updated, AuditItemType.Category, CategoryId(3), "Benz", [C("Name", "Mercedes", "Benz")], YasPc, YasPcIp);
+        // The products and categories of the sample store (See SampleCatalog).
+        const string cups = "Stoneware cup set";
+        var cupsId = SampleCatalog.ProductId(1);
+        yield return Row(0, "14:52", Yas, AuditAction.Updated, AuditItemType.Product, cupsId, cups, [C("Price", "54", "48")], YasPc, YasPcIp);
+        yield return Row(0, "14:31", Saleh, AuditAction.Created, AuditItemType.Product, SampleCatalog.ProductId(4), "Potted aloe", [C("Name", null, "Potted aloe"), C("Category", null, "Decor"), C("Price", null, "28")], YasPhone, SalehIp);
+        yield return Row(0, "13:05", Zahra, AuditAction.Updated, AuditItemType.Product, SampleCatalog.ProductId(23), "Insulated bottle",
+                         [C("DescriptionText", "Keeps a drink cold for a day.", "Cold for a day, hot for twelve hours, and it never sweats on the desk."), C("HasPrimaryImage", "false", "true")], ZahraPc, ZahraIp);
+        yield return Row(0, "10:20", Mina, AuditAction.Deleted, AuditItemType.Product, SampleCatalog.ProductId(90), "Paper lantern", [C("Name", "Paper lantern", null), C("Category", "Lighting", null), C("Price", "24", null)], MinaMac, MinaIp);
+        yield return Row(0, "09:12", Saleh, AuditAction.Updated, AuditItemType.Category, SampleCatalog.CategoryId(1), "Kitchen", [C("Color", "#E76F51", "#2A9D8F")], YasPhone, SalehIp);
+        yield return Row(1, "16:15", Zahra, AuditAction.Updated, AuditItemType.Product, cupsId, cups, [C("Name", "Stoneware cups", cups)], ZahraPc, ZahraIp);
+        yield return Row(1, "15:30", Saleh, AuditAction.Updated, AuditItemType.Product, cupsId, "Stoneware cups", [C("Price", "60", "54")], YasPc, SalehIp);
+        yield return Row(1, "09:45", Mina, AuditAction.Created, AuditItemType.Category, SampleCatalog.CategoryId(5), "Desk", [C("Name", null, "Desk"), C("Color", null, "#5B7DB1")], MinaMac, MinaIp);
+        yield return Row(2, "16:45", null, AuditAction.Updated, AuditItemType.Product, cupsId, "Stoneware cups", [C("PrimaryImageAltText", null, "Speckled stoneware cups beside a tall jar with an amber base")], null, null);
+        yield return Row(2, "16:44", Saleh, AuditAction.Created, AuditItemType.Product, cupsId, "Stoneware cups", [C("Name", null, "Stoneware cups"), C("Category", null, "Kitchen"), C("Price", null, "60")], YasPc, SalehIp);
+        yield return Row(2, "10:05", Zahra, AuditAction.Updated, AuditItemType.Product, SampleCatalog.ProductId(8), "Waxed canvas backpack", [C("Price", "125", "115")], ZahraPc, ZahraIp);
+        yield return Row(3, "15:12", Saleh, AuditAction.Updated, AuditItemType.Product, SampleCatalog.ProductId(23), "Insulated bottle", [C("Price", "39", "36")], YasPc, SalehIp);
+        yield return Row(3, "09:30", Yas, AuditAction.Updated, AuditItemType.Product, SampleCatalog.ProductId(10), "Oak wall clock",
+                         [C("Price", "58", "52"), C("DescriptionText", "A quiet clock with an oak face.\nRuns on one battery.", "A quiet clock with an oak face, readable from across the room.\nRuns a year on one battery, with a silent movement that never ticks.")], YasPc, YasPcIp);
+        yield return Row(5, "09:15", Mina, AuditAction.Updated, AuditItemType.Product, SampleCatalog.ProductId(3), "Leather day backpack", [C("Price", "130", "104")], MinaMac, MinaIp);
+        yield return Row(7, "17:20", Yas, AuditAction.Updated, AuditItemType.Category, SampleCatalog.CategoryId(4), "Decor", [C("Name", "Decoration", "Decor")], YasPc, YasPcIp);
 
-        // When each product of the catalog was added, so every one has a history.
-        foreach (var (id, name, category, price, daysAgo, by) in new (Guid, string, string, decimal, int, AuditPersonDto)[]
+        // When each other product was added, at its price of that day, so every one has a history.
+        foreach (var product in SampleCatalog.Products().Where(product => product.ShortId is not (1 or 4)))
         {
-            (ProductId(2), "Model Y", "Tesla", 44_990, 5, Saleh),
-            (ProductId(3), "Mustang Mach-E", "Ford", 41_995, 6, Mina),
-            (ProductId(4), "F-150 Lightning", "Ford", 54_995, 6, Mina),
-            (ProductId(5), "Leaf", "Nissan", 28_140, 8, Saleh),
-            (ProductId(6), "Ariya", "Nissan", 39_770, 8, Saleh),
-            (ProductId(7), "EQS 450+", "Benz", 104_400, 9, Zahra),
-            (ProductId(8), "EQE 350", "Benz", 74_900, 9, Zahra),
-            (ProductId(10), "i4 eDrive40", "BMW", 59_400, 10, Yas)
-        })
-        {
-            yield return Row(daysAgo, "10:00", by, AuditAction.Created, AuditItemType.Product, id, name,
-                             [C("Name", null, name), C("Category", null, category), C("Price", null, price.ToString(CultureInfo.InvariantCulture))],
+            var by = People[product.ShortId % People.Length];
+            var price = product.ShortId switch { 8 => 125, 10 => 58, 23 => 39, _ => product.PreviousPrice ?? product.Price };
+
+            yield return Row(today.DayNumber - DateOnly.FromDateTime(product.CreatedOn.Date).DayNumber, "10:00", by, AuditAction.Created, AuditItemType.Product, product.Id, product.Name,
+                             [C("Name", null, product.Name), C("Category", null, product.CategoryName), C("Price", null, price.ToString(CultureInfo.InvariantCulture))],
                              by == Yas ? YasPc : "Chrome on Windows", by == Yas ? YasPcIp : by == Zahra ? ZahraIp : by == Mina ? MinaIp : SalehIp);
         }
         //#endif

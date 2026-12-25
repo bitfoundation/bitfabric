@@ -1,0 +1,38 @@
+@inherits AppComponentBase
+
+<div class="highlights">
+    <BitCard FullWidth
+             HeadingLevel="2"
+             Title="@Localizer["Highlights"]"
+             Subtitle="@Localizer["What makes it worth buying, in a few words each."]">
+        <Actions>
+            <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Add" OnClick="WrapHandled(Add)">
+                @Localizer["Add"]
+            </BitButton>
+        </Actions>
+        <ChildContent>
+            <BitSortable Items="rows"
+                         ItemsChanged="WrapHandled((IList<Row> _) => Report())"
+                         Handle=".handle"
+                         ItemLabel="@(row => row.Text ?? string.Empty)"
+                         AriaLabel="@Localizer["Highlights"]"
+                         EmptyText="@Localizer["None yet."]"
+                         Classes="@(new() { Root = "rows", Item = "row", Empty = "no-rows" })">
+                <ItemTemplate Context="row">
+                    <BitIcon IconName="@BitIconName.GripperDotsVertical" Class="handle" Color="BitColor.SecondaryForeground" />
+                    <BitTextField Value="@row.Text"
+                                  ValueChanged="WrapHandled((string? text) => Change(row, text))"
+                                  FullWidth
+                                  MaxLength="80"
+                                  AutoFocus="row.IsNew"
+                                  AutoComplete="@BitAutoCompleteValue.Off"
+                                  AriaLabel="@Localizer["Highlight"]"
+                                  Placeholder="@Localizer["Such as: Safe in the dishwasher"]" />
+                    <BitButton ButtonType="BitButtonType.Button" IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.Cancel"
+                               AriaLabel="@Localizer[nameof(AppStrings.Remove)]" Title="@Localizer[nameof(AppStrings.Remove)]"
+                               OnClick="WrapHandled(() => Remove(row))" />
+                </ItemTemplate>
+            </BitSortable>
+        </ChildContent>
+    </BitCard>
+</div>

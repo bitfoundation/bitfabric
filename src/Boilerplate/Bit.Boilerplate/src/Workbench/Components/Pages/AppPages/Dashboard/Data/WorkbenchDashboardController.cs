@@ -12,11 +12,11 @@ public sealed class WorkbenchDashboardController(WorkbenchScenarioState scenario
     /// <summary>The catalog's categories, with their chart colors and how many products each has.</summary>
     private static readonly (string Name, string Color, int ProductCount)[] categories =
     [
-        ("Ford", "#FFCD56", 8),
-        ("Nissan", "#FF6384", 8),
-        ("Benz", "#4BC0C0", 19),
-        ("BMW", "#FF9124", 8),
-        ("Tesla", "#2B88D8", 7)
+        ("Kitchen", "#2A9D8F", 19),
+        ("Lighting", "#E9A23B", 8),
+        ("Bags", "#B5545C", 7),
+        ("Decor", "#6D8B74", 8),
+        ("Desk", "#5B7DB1", 8)
     ];
 
     public Task<List<ProductsCountPerCategoryResponseDto>> GetProductsCountPerCategoryStats(CancellationToken cancellationToken)

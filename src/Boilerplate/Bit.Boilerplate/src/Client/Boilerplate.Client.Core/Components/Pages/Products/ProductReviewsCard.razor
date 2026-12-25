@@ -1,0 +1,82 @@
+@using Boilerplate.Shared.Features.Products
+@inherits AppComponentBase
+
+@* What shoppers wrote about the product: the ones waiting for an answer first. An answer counts at once, apart from the form's Save. *@
+<div id="@ElementId" class="reviews">
+    <BitCard FullWidth
+             HeadingLevel="2"
+             Title="@Localizer["Reviews"]"
+             Subtitle="@Localizer["The store shows a review once you approve it."]">
+        <Actions>
+            @if (Product.AverageRating is { } rating)
+            {
+                <span class="rating">
+                    <BitIcon IconName="@BitIconName.FavoriteStarFill" Size="BitSize.Small" Color="BitColor.Warning" />
+                    <BitText Typography="BitTypography.Subtitle2" Element="span">@rating.ToString("0.0", CultureInfo.CurrentCulture)</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@Localizer["{0} ratings", Product.RatingsCount.ToString("N0")]</BitText>
+                </span>
+            }
+        </Actions>
+        <ChildContent>
+            <BitStack FillContent Gap="1rem">
+                <BitPivot HeaderOnly SelectedKey="@status.ToString()" SelectedKeyChanged="WrapHandled((string? key) => Show(Enum.Parse<ProductReviewStatus>(key!)))">
+                    <BitPivotItem Key="@nameof(ProductReviewStatus.Pending)" HeaderText="@Localizer["Waiting"]" ItemCount="@(Product.PendingReviewsCount > 0 ? Product.PendingReviewsCount : null)" />
+                    <BitPivotItem Key="@nameof(ProductReviewStatus.Approved)" HeaderText="@Localizer["Approved"]" />
+                    <BitPivotItem Key="@nameof(ProductReviewStatus.Rejected)" HeaderText="@Localizer["Rejected"]" />
+                </BitPivot>
+
+                @if (loadFailed)
+                {
+                    <LoadFailedMessage OnRetry="Load" />
+                }
+                else if (reviews is null)
+                {
+                    <div class="list">
+                        @foreach (var _ in Enumerable.Range(0, 2))
+                        {
+                            <BitShimmer Height="8rem" Background="BitColor.PrimaryBackground" />
+                        }
+                    </div>
+                }
+                else if (reviews.Count is 0)
+                {
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@EmptyText</BitText>
+                }
+                else
+                {
+                    <ul class="list">
+                        @foreach (var review in reviews)
+                        {
+                            <li @key="review.Id" class="review">
+                                <div class="review-header">
+                                    <BitPersona PrimaryText="@review.AuthorName" SecondaryText="@review.CreatedOn.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)" Size="BitPersonaSize.Size40" />
+                                    <BitRating ReadOnly Value="review.Rating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="@((rating, max) => Localizer[nameof(AppStrings.ProductRatingAriaLabel), rating, max])" />
+                                </div>
+                                <BitText Typography="BitTypography.Body2" Dir="BitDir.Auto" Class="review-text">@review.Text</BitText>
+                                <BitStack Horizontal Wrap FitHeight Gap="0.5rem">
+                                    @if (review.Status is not ProductReviewStatus.Approved)
+                                    {
+                                        <BitButton AutoLoading ButtonType="BitButtonType.Button" Size="BitSize.Small" IconName="@BitIconName.Accept" OnClick="WrapHandled(() => Answer(review, ProductReviewStatus.Approved))">
+                                            @Localizer["Approve"]
+                                        </BitButton>
+                                    }
+                                    @if (review.Status is not ProductReviewStatus.Rejected)
+                                    {
+                                        <BitButton AutoLoading ButtonType="BitButtonType.Button" Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Error" IconName="@BitIconName.Cancel" OnClick="WrapHandled(() => Answer(review, ProductReviewStatus.Rejected))">
+                                            @Localizer["Reject"]
+                                        </BitButton>
+                                    }
+                                </BitStack>
+                            </li>
+                        }
+                    </ul>
+
+                    @if (reviews.Count < totalCount)
+                    {
+                        <BitButton AutoLoading ButtonType="BitButtonType.Button" Variant="BitVariant.Text" OnClick="WrapHandled(LoadMore)">@Localizer["Show more"]</BitButton>
+                    }
+                }
+            </BitStack>
+        </ChildContent>
+    </BitCard>
+</div>

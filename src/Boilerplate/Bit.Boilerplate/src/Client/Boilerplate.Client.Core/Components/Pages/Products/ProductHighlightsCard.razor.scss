@@ -1,0 +1,28 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.highlights {
+    min-width: 0;
+}
+
+::deep .rows {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+::deep .row {
+    gap: 0.25rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+::deep .handle {
+    cursor: grab;
+    touch-action: none;
+}
+
+::deep .no-rows {
+    padding: 0.25rem 0;
+    font-size: $bit-typography-body2-font-size;
+}

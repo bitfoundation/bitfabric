@@ -866,10 +866,14 @@
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Features/Products/ProductViewController.cs",
                         "src/Shared/Features/Products/IProductViewController.cs",
-                        "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsCarousel.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/Home/StoreHome.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/Home/FeaturedProducts.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsSection.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsSort.*",
                         "src/Client/Boilerplate.Client.Core/Components/Common/ProductCard.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/ProductPage.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/ProductGallery.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/ProductReviews.*",
                         // The Sales module's menu, a bar at the top, and the page its coming soon items open.
                         "src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppTopBar*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/ComingSoonPage.*",
@@ -901,7 +905,9 @@
                         "src/Shared/Features/Products/**",
                         "src/Server/Boilerplate.Server.Api/Features/Categories/**",
                         "src/Server/Boilerplate.Server.Api/Features/Products/**",
-                        "src/Client/Boilerplate.Client.Core/wwwroot/images/car_placeholder*"
+                        "src/Client/Boilerplate.Client.Core/wwwroot/images/product_placeholder*",
+                        "src/Workbench/Components/Pages/AppPages/Catalog/**",
+                        "src/Workbench/wwwroot/images/products/**"
                         // Covers ProductConfiguration's seed and ProductDto.FormattedPrice, both of which this rule removes.
                     ]
                 },  

@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Text.Json.Nodes;
 using Boilerplate.Shared.Features.Products;
 
@@ -11,13 +12,11 @@ public partial class ProductPage
     [Parameter] public int Id { get; set; }
 
 
-    [AutoInject] private SignInModalService signInModalService = default!;
     [AutoInject] private IProductViewController productViewController = default!;
 
 
     private int loadedId;
     private ProductDto? product;
-    private int quantity = 1;
     private List<ProductDto>? similarProducts;
     private List<ProductDto>? siblingProducts;
     private bool isLoadingProduct = true;
@@ -35,7 +34,6 @@ public partial class ProductPage
 
         product = null;
         similarProducts = siblingProducts = null;
-        quantity = 1;
         isLoadingProduct = isLoadingSimilarProducts = isLoadingSiblingProducts = true;
 
         await Task.WhenAll(LoadProduct(), LoadSimilarProducts(), LoadSiblingProducts());
@@ -88,17 +86,6 @@ public partial class ProductPage
         }
     }
 
-    private async Task Buy()
-    {
-        if ((await AuthenticationStateTask).User.IsAuthenticated() is false && await signInModalService.SignIn() is false)
-        {
-            SnackBarService.Error(Localizer[nameof(AppStrings.YouNeedToSignIn)]);
-            return;
-        }
-
-        SnackBarService.Success(Localizer[nameof(AppStrings.PurchaseSuccessful)]);
-    }
-
     private string? GetProductImageUrl(ProductDto? product) => product?.GetPrimaryMediumImageUrl(AbsoluteServerAddress);
 
     /// <summary>
@@ -118,12 +105,41 @@ public partial class ProductPage
         ]
     ];
 
-    private IEnumerable<ProductSpecification> Specifications =>
+    private IEnumerable<(string Label, string Value)> Specifications =>
     [
-        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<ProductSpecification>() : [new(Localizer[nameof(AppStrings.Category)], product.CategoryName, AsTyped: true)],
-        new(Localizer[nameof(AppStrings.ProductItemNumber)], product.ShortId.ToString(CultureInfo.InvariantCulture)),
-        .. SampleSpecifications
+        .. product!.Specifications.Select(specification => (specification.Name ?? string.Empty, specification.Value ?? string.Empty)),
+        .. string.IsNullOrWhiteSpace(product.CategoryName) ? Array.Empty<(string, string)>() : [(Localizer[nameof(AppStrings.Category)], product.CategoryName)],
+        (Localizer[nameof(AppStrings.ProductItemNumber)], product.ShortId.ToString(CultureInfo.InvariantCulture))
     ];
+
+    /// <summary>A shopper hears that the last few are left, not how many the store holds.</summary>
+    private (string IconName, BitColor Color, string Text) Stock => product!.StockQuantity switch
+    {
+        <= 0 => (BitIconName.StatusErrorFull, BitColor.Error, Localizer["Out of stock"]),
+        1 => (BitIconName.Clock, BitColor.Warning, Localizer["Only one left"]),
+        <= 5 => (BitIconName.Clock, BitColor.Warning, Localizer["Only {0} left", product.StockQuantity]),
+        _ => (BitIconName.CompletedSolid, BitColor.Success, Localizer[nameof(AppStrings.ProductInStock)])
+    };
+
+    private IEnumerable<(string IconName, string Text)> Policies
+    {
+        get
+        {
+            if (product!.DeliveryDays is { } deliveryDays)
+                yield return (BitIconName.DeliveryTruck, deliveryDays switch
+                {
+                    0 => Localizer["Delivered the same day"],
+                    1 => Localizer["Delivered the next day"],
+                    _ => Localizer["Delivered in {0} days", deliveryDays]
+                });
+
+            if (product.ReturnDays is > 0 and var returnDays)
+                yield return (BitIconName.ReturnToSession, Localizer["Send it back within {0} days", returnDays]);
+
+            if (product.WarrantyMonths is > 0 and var months)
+                yield return (BitIconName.Shield, months % 12 is 0 ? Localizer["{0}-year warranty", months / 12] : Localizer["{0}-month warranty", months]);
+        }
+    }
 
     /// <summary>
     /// More from the product's category, then similar products, each only once it has any.
@@ -174,11 +190,19 @@ public partial class ProductPage
                 ["url"] = CanonicalUrl,
                 ["price"] = product.Price,
                 ["priceCurrency"] = product.CurrencyIso ?? "USD", // ProductDto's own documented fallback.
-                ["availability"] = "https://schema.org/InStock"
+                ["availability"] = product.StockQuantity > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
             }
         };
 
-        // No aggregateRating or review: the page's are samples, and a search engine reads them as the product's real reviews.
+        if (product.AverageRating is { } rating)
+        {
+            schema["aggregateRating"] = new JsonObject
+            {
+                ["@type"] = "AggregateRating",
+                ["ratingValue"] = Math.Round(rating, 1),
+                ["ratingCount"] = product.RatingsCount
+            };
+        }
 
         // Absent rather than null: a null is reported as an invalid property, a missing one is fine.
         if (string.IsNullOrWhiteSpace(product.DescriptionText) is false)
@@ -193,4 +217,11 @@ public partial class ProductPage
 
         return schema.ToJsonString();
     }
+    //#if (signalR == true)
+
+    private void AskAiAssistant()
+    {
+        PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, (string)Localizer["Tell me more about {0}.", product!.Name!]);
+    }
+    //#endif
 }

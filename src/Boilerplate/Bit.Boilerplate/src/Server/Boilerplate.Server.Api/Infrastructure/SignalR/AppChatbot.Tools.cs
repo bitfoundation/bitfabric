@@ -290,7 +290,7 @@ public partial class AppChatbot
                 Manufacturer = p.CategoryName,
                 Price = p.FormattedPrice,
                 Description = p.DescriptionText,
-                PreviewImageUrl = p.GetPrimaryMediumImageUrl(serverApiAddress!) ?? "_content/Boilerplate.Client.Core/images/car_placeholder.png"
+                PreviewImageUrl = p.GetPrimaryMediumImageUrl(serverApiAddress!) ?? "_content/Boilerplate.Client.Core/images/product_placeholder.png"
             })
             .ToArrayAsync(context?.RequestAborted ?? default);
 

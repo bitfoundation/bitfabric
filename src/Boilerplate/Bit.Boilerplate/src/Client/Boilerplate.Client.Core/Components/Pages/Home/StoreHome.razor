@@ -1,0 +1,85 @@
+@*+:cnd:noEmit*@
+@inherits AppComponentBase
+
+@* The store's front: what it sells with the featured products beside it, what a shopper can count on, then every product. *@
+<div class="store">
+    <div class="hero">
+        <div class="hero-text">
+            <BitText Typography="BitTypography.H2" Element="h2" Class="hero-title">@Localizer["Good things for every room"]</BitText>
+            <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Class="hero-message">
+                @Localizer["Well-made pieces for your kitchen, desk and home, picked one by one."]
+            </BitText>
+            <BitSearchBox @bind-Value="searchText"
+                          ShowSearchButton
+                          Class="hero-search"
+                          AriaLabel="@Localizer[nameof(AppStrings.SearchProducts)]"
+                          Placeholder="@Localizer[nameof(AppStrings.SearchProducts)]"
+                          OnSearch="WrapHandled((string text) => Search(text))"
+                          OnClear="WrapHandled(ClearSearch)" />
+            <BitStack Horizontal Wrap FitHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                <BitButton OnClick="WrapHandled(ShopNow)">
+                    @Localizer[nameof(AppStrings.StoreShopNow)]
+                </BitButton>
+                @*#if (signalR == true)*@
+                <FeatureView Access="switches => switches.AiChat">
+                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.Robot" OnClick="WrapHandled(AskAiAssistant)">
+                        @Localizer[nameof(AppStrings.StoreAskAiAssistant)]
+                    </BitButton>
+                </FeatureView>
+                @*#endif*@
+            </BitStack>
+        </div>
+        <FeaturedProducts />
+    </div>
+
+    <ul class="promises" aria-label="@Localizer[nameof(AppStrings.StorePromisesLabel)]">
+        @foreach (var (iconName, title, text) in Promises)
+        {
+            <li class="promise">
+                <BitIcon IconName="@iconName" Color="BitColor.Primary" Class="promise-icon" />
+                <span class="promise-text">
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@title</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@text</BitText>
+                </span>
+            </li>
+        }
+    </ul>
+
+    <ProductsSection @ref="productsSection"
+                     CategoryId="CategoryId"
+                     CategoryIdChanged="WrapHandled((Guid? categoryId) => ShowInAddress(categoryId, AppliedSearchText, Sort))"
+                     SearchText="@AppliedSearchText"
+                     SearchTextChanged="WrapHandled((string? text) => Search(text))"
+                     Sort="Sort"
+                     SortChanged="WrapHandled((ProductsSort sort) => ShowInAddress(CategoryId, AppliedSearchText, sort))" />
+
+    @* What made this app: bit Fabric, and what it means for whoever builds with it, in every module. One band after the
+       store, so it never stands between a shopper and the products. *@
+    <BitCard FullWidth Class="made-with">
+        <div class="made-with-intro">
+            <BitText Typography="BitTypography.H5" Element="h2">bit Fabric</BitText>
+            <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
+                @Localizer[nameof(AppStrings.BitFabricMessage)]
+            </BitText>
+        </div>
+        <ul class="made-with-points">
+            @foreach (var (title, text, href) in BitFabricPoints)
+            {
+                <li>
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@title</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@text</BitText>
+                    @if (href is not null)
+                    {
+                        <BitLink Href="@href" Target="_blank" NoUnderline Class="made-with-link">
+                            @Localizer[nameof(AppStrings.LearnMore)]
+                            <BitIcon Size="BitSize.Small" IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBack : BitIconName.ChromeBackMirrored)" />
+                        </BitLink>
+                    }
+                </li>
+            }
+        </ul>
+        <BitButton Variant="BitVariant.Outline" Href="https://bitfabric.co/new" Target="_blank" IconName="@BitIconName.Rocket">
+            @Localizer[nameof(AppStrings.CreateProject)]
+        </BitButton>
+    </BitCard>
+</div>
