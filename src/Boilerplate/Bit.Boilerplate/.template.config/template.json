@@ -856,6 +856,7 @@
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Products/**",
                         // Drive ProductController / CategoryController, which this same rule removes.
                         "src/Tests/Features/Products/ProductImageLifecycleTests.cs",
+                        "src/Tests/Features/Products/ReviewsWaitForTheStoresApprovalTests.cs",
                         "src/Tests/Features/Products/ProductShortIdTests.cs"
                         // Renders Pages/Categories, which this same rule removes.
                     ]
@@ -956,6 +957,7 @@
                     "exclude": [
                         "src/Tests/Features/Identity/SignInFromProductPageTests.cs",
                         "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs",
+                        "src/Tests/Features/Products/ShoppersRateAndReviewProductsTests.cs",
                         "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs",
                         "src/Tests/Features/Products/ProductPageTests.cs"
                     ]
@@ -989,6 +991,12 @@
                     "condition": "(module != Admin && module != Sales)",
                     "exclude": [
                         "specs/products.md"
+                    ]
+                },
+                {
+                    "condition": "(signalR != true && module != Admin && module != Sales)",
+                    "exclude": [
+                        "src/Server/Boilerplate.Server.Api/Features/Attachments/AttachmentsRetentionJobRunner.cs"
                     ]
                 },
                 {
@@ -1033,7 +1041,7 @@
                     ]
                 },
                 {
-                    // Signs in as store-admin@bitfabric.co, which UserConfiguration only seeds under `multitenant`.
+                    // Signs in as willow-admin@bitfabric.co, which UserConfiguration only seeds under `multitenant`.
                     "condition": "(module != Admin || multitenant != true)",
                     "exclude": [
                         "src/Tests/Features/Categories/**",
@@ -1074,7 +1082,6 @@
                         "src/Server/Boilerplate.Server.Api/Infrastructure/SignalR/**",
                         "src/Workbench/Infrastructure/Services/StandIns/WorkbenchAiChatHub.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Chatbot/**",
-                        "src/Server/Boilerplate.Server.Api/Features/Attachments/AiChatImagesRetentionJobRunner.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Configurations/UserSessionConfiguration.cs",
                         "src/Server/Boilerplate.Server.Api/Infrastructure/Extensions/IClientProxyExtensions.cs",
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AppAiChatPanel.*",
@@ -1188,6 +1195,8 @@
                 {
                     "condition": "(multitenant != true)",
                     "exclude": [
+                        // The second sample tenant's products.
+                        "src/Server/Boilerplate.Server.Api/Features/Products/SampleCatalog.Summit.cs",
                         "src/Shared/Features/Tenants/**",
                         "src/Server/Boilerplate.Server.Api/Features/Tenants/**",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Services/TenantProvider.cs",

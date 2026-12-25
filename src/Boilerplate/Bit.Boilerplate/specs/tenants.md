@@ -34,11 +34,16 @@ Several companies or stores share one app and one database, each seeing only its
   - Acceptance: a tenant admin deleting, disabling or revoking the sessions of a user outside their tenant gets not found, whether that user is a global admin or not.
 - **A global admin** (`Tenant_Manage_Global`) sees every active tenant and switches into any of them without joining; no invitation is offered to them. The Manage all tenants page (`/manage-all-tenants`, elevated access) lists every tenant, adds one and edits any one's name, title, domain and Active state.
   - Acceptance: a global admin's tenant list offers every tenant to switch into and none to accept.
-- **Deactivating a tenant** ends every session signed into it, each out at its next refresh, within 5 minutes (`sessions.md`), stops its sub-domain and domain from serving it, and keeps anyone from signing or switching into it. The seeded tenant `store` can't be deactivated.
+- **Deactivating a tenant** ends every session signed into it, each out at its next refresh, within 5 minutes (`sessions.md`), stops its sub-domain and domain from serving it, and keeps anyone from signing or switching into it. The seeded tenant `willow` can't be deactivated.
 <!--#if (signalR == true)-->
   - A session that is online signs out at once.
 <!--#endif-->
-- **Which tenant a request sees**: a signed-in user's is the one in their token. A request without one, anonymous or from a user with no tenant yet, gets the tenant whose verified custom domain is the request's host, else whose name is its sub-domain, else `store`, which holds the sample data.
+- **A new database has two tenants**: `willow` (Willow Home), the fallback, and `summit` (Summit Outdoor), with a color of its own. Each has an admin in its `t-admin` group and a member in its `members` group: `willow-admin@bitfabric.co` and `willow-user@bitfabric.co`, and the same two of `summit`.
+<!--#if (module == "Admin" || module == "Sales")-->
+  - Each has a catalog of its own (`products.md`).
+<!--#endif-->
+  - Acceptance: each tenant's people sign in to it, see its data and none of the other's.
+- **Which tenant a request sees**: a signed-in user's is the one in their token. A request without one, anonymous or from a user with no tenant yet, gets the tenant whose verified custom domain is the request's host, else whose name is its sub-domain, else `willow`, the fallback tenant.
 <!--#if (module == "Admin" || module == "Sales")-->
   - Acceptance: a product can't be linked to another tenant's category.
 <!--#endif-->
@@ -77,7 +82,7 @@ Several companies or stores share one app and one database, each seeing only its
 
 ## Open questions
 
-- Editing a tenant on App settings, Edit on its card, the note on its look, the tenant's name on the management pages and the second seeded tenant are decided and not built yet. The requirements above, which still put the brand under Edit tenant and name the seeded tenant `store`, are rewritten with them.
+- Editing a tenant on App settings, Edit on its card, the note on its look and the tenant's name on the management pages are decided and not built yet. The requirements above, which still put the brand under Edit tenant, are rewritten with them.
 - Someone with several tenants sees one at a time on every management page. Whether some of these pages, such as Users, should show all of their tenants together isn't decided.
 - A deployment behind a proxy that forwards the host keeps the hosts it accepts in its own settings, so a tenant's new domain is also added there before it serves.
 - A tenant's logo and color aren't in the installed web app's icon and name (`manifest.json`), in emails, or on a native app's start screen, which shows the app's own until its first answer from the api.

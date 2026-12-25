@@ -28,8 +28,8 @@ An assistant on every page of the app, behind a floating button, that answers qu
   - Acceptance: only the server's own tools run, none from a response the user talked over and nothing destructive without a tap on the screen. A call that ends, or is still open when the app stops, is hung up at the provider.
 <!--#if (module == "Sales")-->
 <!--#if (database == "PostgreSQL" || database == "SqlServer")-->
-- **Product cards.** It helps the user choose among the cars the app sells: it searches them by meaning (`search.md`), with an optional make and price range, and shows the best matches as numbered cards with picture, name, make, price and a link, at most 6, the best match first, with up to 3 highlights each. The model only picks and orders them; names, prices and pictures come from the catalog. Ask on a card asks about that car, and a car photo the user attaches is identified, with an offer to find similar cars the app sells.
-  - Acceptance: only cars that exist show, once each, in the model's order; after a reload the model still reads the cards as its own words; on a phone, opening one closes the panel over it.
+- **Product cards.** It helps the user choose among the products the app sells: it asks what they need, for whom or their budget, searches the published ones by meaning (`search.md`), with an optional kind of product and price range, and shows the best matches as numbered cards with picture, name, category, price and a link, at most 6, the best match first, with up to 3 highlights each. The model only picks and orders them; names, prices and pictures come from the catalog, and it says when one is out of stock. Ask on a card asks about that product, and a photo the user attaches is described and matched with what the app sells.
+  - Acceptance: only products that exist show, once each, in the model's order; after a reload the model still reads the cards as its own words; on a phone, opening one closes the panel over it.
 <!--#endif-->
 <!--#endif-->
 <!--#if (ads == true)-->
