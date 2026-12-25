@@ -141,7 +141,8 @@ public partial class UsersPage
     {
         if (user is not null && user.Id == selectedUser?.Id) return;
 
-        if (user is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+        // A row selects on focus, so getting the focus back would ask again.
+        if (user is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken, restoreFocus: false) is false) return;
 
         selectedUser = user;
         isIdCopied = false;

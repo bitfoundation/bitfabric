@@ -102,6 +102,8 @@ public partial class FeatureGrantsTests : AppPageTest
 
         var captured = await server.WaitForCapturedEmail(email, capturedEmail => capturedEmail.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
         await BitOtpInputUtils.FillOtpInputs(page, captured.Token!);
+
+        await Expect(page.GetByText(AppStrings.NotAuthorizedVerifyMessage)).ToHaveCountAsync(0);
     }
 
     private async Task<int> CountSessions(AppTestServer server, Guid userId)

@@ -336,6 +336,11 @@ main:has(.body > .app-fill-page, .body > :not([hidden]) > .app-fill-page) {
     }
 }
 
+// bit BlazorUI layers a panel over the dialogs, and so over one its own content opens.
+:root {
+    --bit-Panel-z-index: calc(var(--bit-zin-modal) - 10);
+}
+
 // The header layers under the bottom bar and the chat's button, and so would a dialog opened from its account menu.
 :is(.app-header, .top-bar):has([aria-modal="true"]) {
     z-index: $bit-zindex-modal;

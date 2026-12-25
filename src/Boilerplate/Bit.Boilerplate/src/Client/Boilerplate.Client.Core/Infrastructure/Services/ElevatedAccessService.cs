@@ -15,11 +15,11 @@ public partial class ElevatedAccessService
     private Action<bool>? completePrompt;
 
     /// <summary>Callers that ask while the prompt is open share it and its answer.</summary>
-    public async Task<bool> Show(CancellationToken cancellationToken)
+    public async Task<bool> Show(CancellationToken cancellationToken, bool restoreFocus = true)
     {
         if (prompt is null or { IsCompleted: true })
         {
-            prompt = Open();
+            prompt = Open(restoreFocus);
         }
 
         waitingCallers++;
@@ -44,7 +44,7 @@ public partial class ElevatedAccessService
         }
     }
 
-    private async Task<bool> Open()
+    private async Task<bool> Open(bool restoreFocus)
     {
         TaskCompletionSource<bool> tcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
         BitModalReference? modalReference = null;
@@ -67,6 +67,7 @@ public partial class ElevatedAccessService
             Draggable = true,
             TitleAriaId = "elevated-access-title",
             DragElementSelector = ".header-stack",
+            NoRestoreFocus = restoreFocus is false,
             OnDismiss = EventCallback.Factory.Create<MouseEventArgs>(this, () => Complete(false))
         };
 

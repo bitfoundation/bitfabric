@@ -112,7 +112,7 @@ public partial class RolesPage
     private IReadOnlyDictionary<string, object> RoleRowAttributes(RoleDto role) => new Dictionary<string, object>
     {
         ["aria-selected"] = role.Id == selectedRole?.Id ? "true" : "false",
-        ["onfocus"] = EventCallback.Factory.Create(this, WrapHandled(() => SelectRole(role)))
+        ["onfocus"] = EventCallback.Factory.Create(this, WrapHandled(() => SelectRole(role, fromRow: true)))
     };
 
     private async ValueTask<BitVirtualizeItemsProviderResult<UserDto>> LoadMembers(BitVirtualizeItemsProviderRequest request)
@@ -208,9 +208,10 @@ public partial class RolesPage
         await rolesList.RefreshDataAsync();
     }
 
-    private async Task SelectRole(RoleDto? role)
+    private async Task SelectRole(RoleDto? role, bool fromRow = false)
     {
-        if (role is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+        // A row selects on focus, so getting the focus back would ask again.
+        if (role is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken, restoreFocus: fromRow is false) is false) return;
 
         CancellationTokenSource? loadCts = null;
 
