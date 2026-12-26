@@ -738,7 +738,7 @@
     <value>Wie probiere ich es in der Demo aus?</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>Melde dich im Adminbereich-Demo als store-user@bitplatform.dev mit dem Passwort 12345678 an und wechsle zwischen den Unternehmen, denen dieser Benutzer angehört.</value>
+    <value>Melde dich im Adminbereich-Demo als willow-user@bitfabric.co und danach als summit-user@bitfabric.co an, beide mit dem Passwort 12345678. Jeder sieht nur die Produkte seines eigenen Unternehmens.</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>Wie werden die Daten der einzelnen Unternehmen getrennt gehalten?</value>

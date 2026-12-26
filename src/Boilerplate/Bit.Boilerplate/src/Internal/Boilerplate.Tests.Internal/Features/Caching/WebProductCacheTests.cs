@@ -1,5 +1,6 @@
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Server.Api.Features.Tenants;
+using Boilerplate.Tests.Infrastructure.Components;
 using Boilerplate.Tests.Internal.Infrastructure.Services;
 
 namespace Boilerplate.Tests.Internal.Features.Caching;
@@ -75,8 +76,9 @@ public partial class WebProductCacheTests : AppTestBase
         {
             await SignInWillowAdmin(adminPage);
 
-            await RenameProduct(adminPage, product.Id, renamed);
+            // Before the call, which can fail after it saved the name.
             isRenamed = true;
+            await RenameProduct(adminPage, product.Id, renamed);
 
             // ---- 4. The next visitor gets the edit: the edge entry is gone ----
             await ExpectANewVisitorToSee(pageUrl, renamed);
@@ -224,7 +226,7 @@ public partial class WebProductCacheTests : AppTestBase
 
         await page.GoToInApp(formUrl);
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.InvalidateCache, Exact = true }).ClickAsync();
-        await Expect(page.GetByText(AppStrings.ProductCacheInvalidated)).ToBeVisibleAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.ProductCacheInvalidated)).ToBeVisibleAsync();
     }
 
     private static async Task RemoveRating(Guid productId, Guid visitorId)

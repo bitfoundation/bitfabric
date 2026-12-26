@@ -26,3 +26,5 @@ dependency-update skill adds a row when a version fails, with what failed, and d
 | Microsoft.Extensions.* | 11.0.0 | net10.0 | The same, for the packages whose newest is 11.0.0. |
 | Microsoft.Agents.AI.Hosting | 1.29.0-preview.261207.1 | net10.0 | It asks for `Microsoft.Extensions.Hosting` 11.0.0 there, while the Bit packages for .NET 10 ask for `Microsoft.Extensions.*` [10.0.0, 11.0.0), and the restore of a project without Aspire fails with NU1107. |
 | Microsoft.Agents.AI | 1.29.0 | net10.0 | It moves with `Microsoft.Agents.AI.Hosting`. |
+| ModelContextProtocol.AspNetCore | 2.5.0 | net10.0 | Through `ModelContextProtocol` it asks for `Microsoft.Extensions.Hosting.Abstractions` 11.0.1 there, and the restore of a project without Aspire fails with NU1107, as with `Microsoft.Agents.AI.Hosting` 1.29.0-preview.261207.1. |
+| ModelContextProtocol | 2.5.0 | net10.0 | It moves with `ModelContextProtocol.AspNetCore`. |

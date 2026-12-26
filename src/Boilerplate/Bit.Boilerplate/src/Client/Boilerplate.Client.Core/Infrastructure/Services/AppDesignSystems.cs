@@ -22,6 +22,9 @@ public static class AppDesignSystems
     {
         CreateParameters = Fluent2DesignSystem.CreateParameters,
         ThemePresets = Fluent2DesignSystem.ThemePresets,
+        //#if (multitenant == true)
+        CreateAccentVariables = Fluent2DesignSystem.CreateAccentVariables,
+        //#endif
         IconSet = "fluent",
         //#if (signalR == true)
         CreateAiChatParameters = Fluent2DesignSystem.CreateAiChatParameters

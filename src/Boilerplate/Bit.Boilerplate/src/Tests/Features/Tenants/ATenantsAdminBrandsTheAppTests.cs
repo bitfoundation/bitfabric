@@ -72,6 +72,15 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         await Page.WaitForBlazorInteractive();
         await WaitForPrimaryColor("#aa3366");
 
+        // ---- The menu's accent colors start with the tenant's, and a blue is beside it ----
+        var swatches = Page.Locator(".app-menu-callout .accent-color-switcher").GetByRole(AriaRole.Button);
+        await AppMenuUtils.ClickItem(Page, _ => swatches.Nth(1));
+        await Page.WaitForFunctionAsync("() => getComputedStyle(document.body).getPropertyValue('--bit-clr-pri').trim().toLowerCase() === '#0f6cbd'");
+        await Expect(swatches.First).ToHaveCSSAsync("background-color", "rgb(170, 51, 102)");
+        await AppMenuUtils.ClickItem(Page, _ => swatches.First);
+        await Page.WaitForFunctionAsync("() => getComputedStyle(document.body).getPropertyValue('--bit-clr-pri').trim().toLowerCase() === '#aa3366'");
+        await Page.Keyboard.PressAsync("Escape");
+
         // ---- Taken away again ----
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Remove, Exact = true }).ClickAsync();
         await Expect(logos).ToHaveCountAsync(0);

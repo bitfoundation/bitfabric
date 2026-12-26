@@ -652,7 +652,7 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>第 {0} 个系列，共 {1} 个</value>
   </data>
-  <!--#if (offlineDb == true)-->
+  <!--#if (offlineDb == true || module == "Sales")-->
   <data name="ImageViewerRoleDescription" xml:space="preserve">
     <value>图片查看器</value>
   </data>

@@ -99,7 +99,7 @@ public abstract class AppTestBase : AppPageTest
     {
         await OpenAppMenu(page);
 
-        await page.GetByRole(AriaRole.Button, new() { Name = itemName }).ClickAsync();
+        await page.Locator(".app-menu-callout").GetByRole(AriaRole.Button, new() { Name = itemName }).ClickAsync();
     }
 
     /// <summary>

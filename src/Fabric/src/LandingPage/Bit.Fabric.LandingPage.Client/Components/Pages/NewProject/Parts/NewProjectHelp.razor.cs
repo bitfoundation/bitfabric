@@ -1,3 +1,4 @@
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject;
 using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Data;
 
@@ -75,7 +76,7 @@ public partial class NewProjectHelp
             Localizer[nameof(LandingStrings.NewProjectHelpCustomersLead)],
             Localizer[nameof(LandingStrings.NewProjectHelpCustomersAdvice)],
             [Localizer[nameof(LandingStrings.NewProjectHelpCustomersLater)]],
-            [(Localizer[nameof(LandingStrings.NewProjectDemoTenants)], "https://adminpanel.bitfabric.co/dashboard")],
+            [(Localizer[nameof(LandingStrings.NewProjectDemoTenants)], "https://adminpanel.bitfabric.co/dashboard"), .. AppHomeNumbers.WhiteLabelStores.Select(store => (store.Name, store.Url))],
             [
                 (Localizer[nameof(LandingStrings.NewProjectFaqTryDemo)], Localizer[nameof(LandingStrings.NewProjectFaqTryDemoAnswer)]),
                 (Localizer[nameof(LandingStrings.NewProjectFaqDataApart)], Localizer[nameof(LandingStrings.NewProjectFaqDataApartAnswer)]),

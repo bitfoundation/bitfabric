@@ -265,7 +265,7 @@ Some pixels come from the browser or a third party, not from bit, and no token r
 | What | Where | Note |
 | --- | --- | --- |
 | Native chrome and first paint | `AppThemePresets` and its `[mirror]` counterparts | They must equal the new page background of each scheme, or the window caption, the status bar and the WebView meet the page at a visible seam |
-| Accent picker | `<BitAccentColorSwitcher>` in `Components/Layout/Header/AppMenu.razor` | A picked accent overrides the brand. Remove it, or limit it to brand accents, and report that as a behavior change |
+| Accent picker | `Components/Common/AppAccentColorSwitcher.razor`, in the account menu | A picked accent overrides the brand. Remove it, or limit it to brand accents, and report that as a behavior change |
 | Logo and identity art | the menu's logo in `Components/Layout/NavMenu/` (the nav panel's, or the Sales top bar's) and the identity side image in `Components/Layout/AppShell.razor`; the WebAuthn server icon in `src/Server/Boilerplate.Server.Api/Program.Services.cs` | It must read on both schemes' surfaces. Replace assets in place rather than adding copies |
 | Home | `Components/Pages/Home/` | May become the reference's hero or landing composition, built with Bit components; its existing links keep leading where they lead |
 | Header, nav bar and nav panel | `Components/Layout/` | Take the reference's navigation features - featured items, badges, counters - and the look of its user area, while every existing item and action does what it did |

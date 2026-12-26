@@ -41,10 +41,12 @@ public abstract class ShowcaseUITest : WorkbenchPageTest
     /// <summary>Presses a button of the selected view's settings, which reloads the view.</summary>
     protected async Task UseTheTools(string button)
     {
+        var address = Page.Frames.First(frame => frame.Url.Contains("/preview/", StringComparison.Ordinal)).Url;
+
         await OpenTools();
         await Press(Tools.GetByRole(AriaRole.Button, new() { Name = button, Exact = true }));
         await CloseTools();
-        await WaitForViews();
+        await WaitForTheViewToReload(url => url != address);
     }
 
     /// <summary>Picks an option from a dropdown of the view, in its list or its phone panel.</summary>

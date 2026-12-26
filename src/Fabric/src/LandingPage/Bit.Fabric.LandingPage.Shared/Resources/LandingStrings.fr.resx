@@ -738,7 +738,7 @@
     <value>Comment essayer cette fonctionnalité dans la démo ?</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>Connectez-vous à la démo du panneau d'administration avec l'adresse store-user@bitplatform.dev et le mot de passe 12345678, puis passez d'une entreprise à l'autre parmi celles auxquelles cet utilisateur appartient.</value>
+    <value>Connectez-vous à la démo du panneau d'administration avec l'adresse willow-user@bitfabric.co, puis avec summit-user@bitfabric.co, toutes deux avec le mot de passe 12345678. Chacun ne voit que les produits de sa propre entreprise.</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>Comment les données de chaque entreprise sont-elles séparées ?</value>

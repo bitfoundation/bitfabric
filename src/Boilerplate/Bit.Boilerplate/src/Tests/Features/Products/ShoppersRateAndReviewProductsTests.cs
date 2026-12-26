@@ -220,9 +220,13 @@ public class ShoppersRateAndReviewProductsTests
     private async Task ApproveReviews(AppTestServer server, int shortId)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        var approved = await scope.ServiceProvider.GetRequiredService<AppDbContext>().ProductReviews.IgnoreQueryFilters()
-            .Where(review => review.Product!.ShortId == shortId)
+        // Read first: MySQL's provider writes an update that joins another table in a syntax MySQL refuses.
+        var productId = await dbContext.Products.IgnoreQueryFilters().Where(product => product.ShortId == shortId).Select(product => product.Id).SingleAsync(TestContext.CancellationToken);
+
+        var approved = await dbContext.ProductReviews.IgnoreQueryFilters()
+            .Where(review => review.ProductId == productId)
             .ExecuteUpdateAsync(setters => setters.SetProperty(review => review.Status, ProductReviewStatus.Approved), TestContext.CancellationToken);
 
         Assert.AreEqual(1, approved, "The product doesn't have one review.");

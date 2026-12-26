@@ -14,6 +14,18 @@ public static class Fluent2DesignSystem
         new() { Name = AppThemePresets.Dark, BackgroundPrimary = "#292929", BackgroundSecondary = "#1F1F1F" }
     ];
 
+    //#if (multitenant == true)
+    /// <summary>The tokens of Fluent's blue brand ramp that its styles read past the primary color, in shades of a tenant's color.</summary>
+    public static Dictionary<string, string> CreateAccentVariables(BitTheme theme, string accentColor, bool isDark) => new()
+    {
+        ["--colorBrandBackground"] = "var(--bit-clr-pri)",
+        ["--colorBrandBackground2"] = "color-mix(in srgb, var(--bit-clr-pri) 10%, transparent)",
+        ["--colorBrandBackgroundInvertedSelected"] = "color-mix(in srgb, var(--bit-clr-pri) 20%, #FFFFFF)",
+        ["--colorBrandForeground1"] = "color-mix(in srgb, var(--bit-clr-pri) 55%, var(--bit-clr-fg-pri))",
+        ["--colorBrandStroke2Contrast"] = isDark ? "color-mix(in srgb, var(--bit-clr-pri) 40%, #000000)" : "color-mix(in srgb, var(--bit-clr-pri) 30%, #FFFFFF)"
+    };
+
+    //#endif
     // The message under a field, for the components without a variable for its size.
     private const string Message = "fluent2-field-message";
 

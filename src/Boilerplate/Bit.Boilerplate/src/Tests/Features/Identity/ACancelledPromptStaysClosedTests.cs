@@ -46,6 +46,8 @@ public class ACancelledPromptStaysClosedTests : AppPageTest
                 await row.ClickAsync();
                 await Expect(prompt).ToBeVisibleAsync();
 
+                // The prompt hears Escape only once the focus is in it.
+                await Expect(prompt.Locator(":focus")).ToHaveCountAsync(1);
                 await row.Page.Keyboard.PressAsync("Escape");
                 await Expect(prompt).ToHaveCountAsync(0);
 
