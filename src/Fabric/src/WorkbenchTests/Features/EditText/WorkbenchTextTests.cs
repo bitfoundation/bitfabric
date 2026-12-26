@@ -32,24 +32,26 @@ public class WorkbenchTextTests
     }
 
     [TestMethod, DoNotParallelize]
-    public async Task AnAppText_Should_BeSavedIntoTheFileItIsIn()
+    [DataRow(nameof(AppStrings), "Shared", "Features/Todo/TodoStrings")]
+    [DataRow(nameof(WorkbenchStrings), "Workbench", "Components/Pages/Todo/TodoStrings")]
+    public async Task AText_Should_BeSavedIntoTheFileItIsIn(string resource, string project, string part)
     {
         var src = Directory.CreateTempSubdirectory("bit-workbench-texts-").FullName;
 
         try
         {
-            WriteTexts("Shared/Resources/AppStrings", "SharedText");
-            WriteTexts("Shared/Features/Todo/TodoStrings", "TodoText");
-            WriteTexts("Shared/obj/Debug/Strings/AppStrings", "TodoText");
+            WriteTexts($"{project}/Resources/{resource}", "SharedText");
+            WriteTexts($"{project}/{part}", "TodoText");
+            WriteTexts($"{project}/obj/Debug/Strings/{resource}", "TodoText");
             WorkbenchFolders.Project = Path.Combine(src, "Workbench");
 
-            Assert.IsTrue(await TextEdits().Save(nameof(AppStrings), "TodoText", "fa-IR", "کارها"));
-            Assert.IsTrue(await TextEdits().Save(nameof(AppStrings), "NewText", CultureInfoManager.DefaultCulture.Name, "New"));
+            Assert.IsTrue(await TextEdits().Save(resource, "TodoText", "fa-IR", "کارها"));
+            Assert.IsTrue(await TextEdits().Save(resource, "NewText", CultureInfoManager.DefaultCulture.Name, "New"));
 
-            Assert.Contains("کارها", File.ReadAllText(Path.Combine(src, "Shared/Features/Todo/TodoStrings.fa.resx")));
-            Assert.DoesNotContain("TodoText", File.ReadAllText(Path.Combine(src, "Shared/Resources/AppStrings.fa.resx")));
-            Assert.DoesNotContain("کارها", File.ReadAllText(Path.Combine(src, "Shared/obj/Debug/Strings/AppStrings.fa.resx")));
-            Assert.Contains("NewText", File.ReadAllText(Path.Combine(src, "Shared/Resources/AppStrings.resx")));
+            Assert.Contains("کارها", File.ReadAllText(Path.Combine(src, $"{project}/{part}.fa.resx")));
+            Assert.DoesNotContain("TodoText", File.ReadAllText(Path.Combine(src, $"{project}/Resources/{resource}.fa.resx")));
+            Assert.DoesNotContain("کارها", File.ReadAllText(Path.Combine(src, $"{project}/obj/Debug/Strings/{resource}.fa.resx")));
+            Assert.Contains("NewText", File.ReadAllText(Path.Combine(src, $"{project}/Resources/{resource}.resx")));
         }
         finally
         {

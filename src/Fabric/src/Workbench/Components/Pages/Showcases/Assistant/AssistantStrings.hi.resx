@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AssistantConversations" xml:space="preserve">
+        <value>बातचीत</value>
+    </data>
+    <data name="AssistantNewChat" xml:space="preserve">
+        <value>नई चैट</value>
+    </data>
+    <data name="AssistantNoHistory" xml:space="preserve">
+        <value>अभी कोई बातचीत नहीं</value>
+    </data>
+    <data name="AssistantHistoryFailed" xml:space="preserve">
+        <value>बातचीत लोड नहीं हो सकी।</value>
+    </data>
+    <data name="AssistantRetry" xml:space="preserve">
+        <value>फिर से कोशिश करें</value>
+    </data>
+    <data name="AssistantModel" xml:space="preserve">
+        <value>मॉडल</value>
+    </data>
+    <data name="AssistantWelcomeText" xml:space="preserve">
+        <value>बिक्री, स्टॉक, प्रमोशन या अपनी टीम के बारे में पूछें।</value>
+    </data>
+    <data name="AssistantPromptPlaceholder" xml:space="preserve">
+        <value>अपने स्टोर के बारे में पूछें</value>
+    </data>
+    <data name="AssistantSend" xml:space="preserve">
+        <value>भेजें</value>
+    </data>
+    <data name="AssistantStop" xml:space="preserve">
+        <value>रोकें</value>
+    </data>
+    <data name="AssistantThinking" xml:space="preserve">
+        <value>सोच रहा है</value>
+    </data>
+    <data name="AssistantDisclaimer" xml:space="preserve">
+        <value>सैंपल जवाब, डिज़ाइन के लिए पहले से लिखे गए।</value>
+    </data>
+    <data name="AssistantAnswerFailed" xml:space="preserve">
+        <value>यह जवाब नहीं पहुँचा।</value>
+    </data>
+    <data name="AssistantCopy" xml:space="preserve">
+        <value>कॉपी करें</value>
+    </data>
+    <data name="AssistantCopied" xml:space="preserve">
+        <value>कॉपी हो गया</value>
+    </data>
+    <data name="AssistantHelpful" xml:space="preserve">
+        <value>मददगार</value>
+    </data>
+    <data name="AssistantNotHelpful" xml:space="preserve">
+        <value>मददगार नहीं</value>
+    </data>
+    <data name="AssistantToday" xml:space="preserve">
+        <value>आज</value>
+    </data>
+    <data name="AssistantYesterday" xml:space="preserve">
+        <value>कल</value>
+    </data>
+    <data name="AssistantHistoryWeekly" xml:space="preserve">
+        <value>हफ़्ते की बिक्री का सारांश</value>
+    </data>
+    <data name="AssistantHistoryRestock" xml:space="preserve">
+        <value>सप्ताहांत का स्टॉक</value>
+    </data>
+    <data name="AssistantHistoryTeam" xml:space="preserve">
+        <value>आज के टॉप सेलर</value>
+    </data>
+    <data name="AssistantSalesPrompt" xml:space="preserve">
+        <value>इस हफ़्ते की बिक्री?</value>
+    </data>
+    <data name="AssistantSalesAnswer" xml:space="preserve">
+        <value>शुद्ध बिक्री **€34,820** रही, पिछले हफ़्ते से **8.4%** ज़्यादा [1]।</value>
+    </data>
+    <data name="AssistantStockPrompt" xml:space="preserve">
+        <value>क्या ख़त्म होने वाला है?</value>
+    </data>
+    <data name="AssistantStockAnswer" xml:space="preserve">
+        <value>तीन उत्पाद सोमवार से पहले ख़त्म हो जाएँगे [1]:</value>
+    </data>
+    <data name="AssistantPromoPrompt" xml:space="preserve">
+        <value>ओट लाटे का प्रमोशन लिखें</value>
+    </data>
+    <data name="AssistantPromoAnswer" xml:space="preserve">
+        <value>यह रहा एक छोटा-सा टेक्स्ट:</value>
+    </data>
+    <data name="AssistantPromoDraft" xml:space="preserve">
+        <value>ओट के साथ पतझड़ और भी बढ़िया। पूरे हफ़्ते ओट लाटे सिर्फ़ €3.50 में।</value>
+    </data>
+    <data name="AssistantStaffPrompt" xml:space="preserve">
+        <value>आज सबसे ज़्यादा किसने बेचा?</value>
+    </data>
+    <data name="AssistantStaffAnswer" xml:space="preserve">
+        <value>**सालेह** **64 ऑर्डर** और €1,180 की बिक्री के साथ सबसे आगे हैं [1]।</value>
+    </data>
+    <data name="AssistantFallbackAnswer" xml:space="preserve">
+        <value>यहाँ मुझे सिर्फ़ सुझाए गए सवाल आते हैं। उनमें से कोई एक आज़माएँ।</value>
+    </data>
+    <data name="AssistantSalesCardTitle" xml:space="preserve">
+        <value>शुद्ध बिक्री, पिछले 7 दिन</value>
+    </data>
+    <data name="AssistantUnitsLeft" xml:space="preserve">
+        <value>{0} बचे</value>
+    </data>
+    <data name="AssistantStockOatMilk" xml:space="preserve">
+        <value>ओट मिल्क</value>
+    </data>
+    <data name="AssistantModelThoroughDescription" xml:space="preserve">
+        <value>जवाब देने से पहले अच्छी तरह सोचता है</value>
+    </data>
+    <data name="AssistantModelQuickDescription" xml:space="preserve">
+        <value>तुरंत जवाब देता है</value>
+    </data>
+    <data name="AssistantToolSales" xml:space="preserve">
+        <value>बिक्री रिपोर्ट</value>
+    </data>
+    <data name="AssistantToolStock" xml:space="preserve">
+        <value>स्टॉक स्तर</value>
+    </data>
+    <data name="AssistantToolTeam" xml:space="preserve">
+        <value>टीम की बिक्री</value>
+    </data>
+    <data name="AssistantToolOrder" xml:space="preserve">
+        <value>सप्लायर ऑर्डर</value>
+    </data>
+    <data name="AssistantSourceStock" xml:space="preserve">
+        <value>स्टॉक गिनती और डिलीवरी</value>
+    </data>
+    <data name="AssistantSourceTeam" xml:space="preserve">
+        <value>टीम सदस्य के हिसाब से ऑर्डर, आज</value>
+    </data>
+    <data name="AssistantSalesReasoning" xml:space="preserve">
+        <value>हर स्टोर के पिछले 7 दिन जोड़ूँ और पिछले हफ़्ते से तुलना करूँ।</value>
+    </data>
+    <data name="AssistantStockReasoning" xml:space="preserve">
+        <value>स्टॉक को बिक्री और सोमवार की डिलीवरी से मिलाऊँ।</value>
+    </data>
+    <data name="AssistantPromoReasoning" xml:space="preserve">
+        <value>छोटा रखूँ: मौसम, कीमत और सभी स्टोर।</value>
+    </data>
+    <data name="AssistantStaffReasoning" xml:space="preserve">
+        <value>आज के ऑर्डर को टीम सदस्य के हिसाब से क्रम में लगाऊँ।</value>
+    </data>
+    <data name="AssistantOrderReason" xml:space="preserve">
+        <value>ये तीनों शुक्रवार के लिए ऑर्डर करें?</value>
+    </data>
+    <data name="AssistantOrderPlaced" xml:space="preserve">
+        <value>हो गया। ऑर्डर **PO-1042** शुक्रवार को पहुँचेगा।</value>
+    </data>
+    <data name="AssistantOrderSkipped" xml:space="preserve">
+        <value>ठीक है, मैंने कुछ ऑर्डर नहीं किया।</value>
+    </data>
+    <data name="AssistantPromoTitle" xml:space="preserve">
+        <value>ओट मिल्क लाटे प्रमोशन</value>
+    </data>
+    <data name="AssistantSeconds" xml:space="preserve">
+        <value>{0} सेकंड</value>
+    </data>
+    <data name="AssistantRegenerate" xml:space="preserve">
+        <value>फिर से बनाएँ</value>
+    </data>
+    <data name="AssistantEdit" xml:space="preserve">
+        <value>संपादित करें</value>
+    </data>
+    <data name="AssistantSave" xml:space="preserve">
+        <value>सहेजें</value>
+    </data>
+    <data name="AssistantCancel" xml:space="preserve">
+        <value>रद्द करें</value>
+    </data>
+    <data name="AssistantScrollToLatest" xml:space="preserve">
+        <value>नवीनतम पर जाएँ</value>
+    </data>
+    <data name="AssistantReasoning" xml:space="preserve">
+        <value>तर्क</value>
+    </data>
+    <data name="AssistantReasonedFor" xml:space="preserve">
+        <value>{0} तक सोचा</value>
+    </data>
+    <data name="AssistantSources" xml:space="preserve">
+        <value>स्रोत</value>
+    </data>
+    <data name="AssistantCitationLabel" xml:space="preserve">
+        <value>स्रोत {0}: {1}</value>
+    </data>
+    <data name="AssistantAttachFile" xml:space="preserve">
+        <value>फ़ाइलें जोड़ें</value>
+    </data>
+    <data name="AssistantRemove" xml:space="preserve">
+        <value>हटाएँ</value>
+    </data>
+    <data name="AssistantDropFiles" xml:space="preserve">
+        <value>जोड़ने के लिए फ़ाइलें यहाँ छोड़ें</value>
+    </data>
+    <data name="AssistantDismiss" xml:space="preserve">
+        <value>बंद करें</value>
+    </data>
+    <data name="AssistantAttachmentTooLarge" xml:space="preserve">
+        <value>{0} बहुत बड़ी है। फ़ाइलें अधिकतम {1} की हो सकती हैं।</value>
+    </data>
+    <data name="AssistantAttachmentTypeNotAllowed" xml:space="preserve">
+        <value>{0} समर्थित फ़ाइल प्रकार नहीं है।</value>
+    </data>
+    <data name="AssistantAttachmentReadFailed" xml:space="preserve">
+        <value>{0} पढ़ी नहीं जा सकी।</value>
+    </data>
+    <data name="AssistantAttachmentTooMany" xml:space="preserve">
+        <value>{0} नहीं जोड़ी गई। आप एक बार में अधिकतम {1} फ़ाइलें जोड़ सकते हैं।</value>
+    </data>
+    <data name="AssistantCallingTool" xml:space="preserve">
+        <value>{0} का उपयोग हो रहा है</value>
+    </data>
+    <data name="AssistantCalledTool" xml:space="preserve">
+        <value>{0} का उपयोग किया गया</value>
+    </data>
+    <data name="AssistantToolFailed" xml:space="preserve">
+        <value>{0} विफल रहा</value>
+    </data>
+    <data name="AssistantToolCancelled" xml:space="preserve">
+        <value>{0} रोक दिया गया</value>
+    </data>
+    <data name="AssistantToolRejected" xml:space="preserve">
+        <value>{0} अस्वीकार किया गया</value>
+    </data>
+    <data name="AssistantToolAwaitingApproval" xml:space="preserve">
+        <value>{0} आपकी मंज़ूरी का इंतज़ार कर रहा है</value>
+    </data>
+    <data name="AssistantApproveTool" xml:space="preserve">
+        <value>{0} की अनुमति दें?</value>
+    </data>
+    <data name="AssistantApprove" xml:space="preserve">
+        <value>अनुमति दें</value>
+    </data>
+    <data name="AssistantApproveAlways" xml:space="preserve">
+        <value>हमेशा अनुमति दें</value>
+    </data>
+    <data name="AssistantReject" xml:space="preserve">
+        <value>अस्वीकार करें</value>
+    </data>
+    <data name="AssistantToolDeclined" xml:space="preserve">
+        <value>आपने इसे अस्वीकार किया।</value>
+    </data>
+    <data name="AssistantArguments" xml:space="preserve">
+        <value>इनपुट</value>
+    </data>
+    <data name="AssistantResult" xml:space="preserve">
+        <value>परिणाम</value>
+    </data>
+    <data name="AssistantJsonRoot" xml:space="preserve">
+        <value>डेटा</value>
+    </data>
+    <data name="AssistantDownload" xml:space="preserve">
+        <value>डाउनलोड करें</value>
+    </data>
+    <data name="AssistantExpand" xml:space="preserve">
+        <value>बड़ा करें</value>
+    </data>
+    <data name="AssistantCollapse" xml:space="preserve">
+        <value>छोटा करें</value>
+    </data>
+    <data name="AssistantVersion" xml:space="preserve">
+        <value>संस्करण</value>
+    </data>
+    <data name="AssistantDelete" xml:space="preserve">
+        <value>हटाएँ</value>
+    </data>
+    <data name="AssistantUntitled" xml:space="preserve">
+        <value>बिना शीर्षक</value>
+    </data>
+    <data name="AssistantPreviousSevenDays" xml:space="preserve">
+        <value>पिछले 7 दिन</value>
+    </data>
+    <data name="AssistantPreviousThirtyDays" xml:space="preserve">
+        <value>पिछले 30 दिन</value>
+    </data>
+    <data name="AssistantSomethingWentWrong" xml:space="preserve">
+        <value>कुछ गड़बड़ हो गई</value>
+    </data>
+    <data name="AssistantTokens" xml:space="preserve">
+        <value>टोकन</value>
+    </data>
+    <data name="AssistantTokensPerSecond" xml:space="preserve">
+        <value>{0} टोकन/सेकंड</value>
+    </data>
+    <data name="AssistantInputTokens" xml:space="preserve">
+        <value>इनपुट</value>
+    </data>
+    <data name="AssistantOutputTokens" xml:space="preserve">
+        <value>आउटपुट</value>
+    </data>
+    <data name="AssistantUsageLine" xml:space="preserve">
+        <value>{0}: {1}</value>
+    </data>
+    <data name="AssistantContext" xml:space="preserve">
+        <value>संदर्भ</value>
+    </data>
+    <data name="AssistantContextUsage" xml:space="preserve">
+        <value>{1} में से {0} टोकन</value>
+    </data>
+    <data name="AssistantContextWarning" xml:space="preserve">
+        <value>बातचीत लंबी हो रही है</value>
+    </data>
+    <data name="AssistantContextCritical" xml:space="preserve">
+        <value>बातचीत जारी रखने के लिए लगभग बहुत लंबी हो गई है</value>
+    </data>
+    <data name="AssistantKilobytes" xml:space="preserve">
+        <value>{0} केबी</value>
+    </data>
+    <data name="AssistantMegabytes" xml:space="preserve">
+        <value>{0} एमबी</value>
+    </data>
+</root>

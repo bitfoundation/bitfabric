@@ -1,0 +1,801 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Rotate" xml:space="preserve">
+        <value>Rotate</value>
+    </data>
+    <data name="OpenInNewTab" xml:space="preserve">
+        <value>Open in a new tab</value>
+    </data>
+    <data name="RemoveView" xml:space="preserve">
+        <value>Remove this view</value>
+    </data>
+    <data name="NoChrome" xml:space="preserve">
+        <value>No chrome</value>
+    </data>
+    <data name="Device" xml:space="preserve">
+        <value>Device</value>
+    </data>
+    <data name="Portrait" xml:space="preserve">
+        <value>Portrait</value>
+    </data>
+    <data name="Landscape" xml:space="preserve">
+        <value>Landscape</value>
+    </data>
+    <data name="DeviceFrame" xml:space="preserve">
+        <value>Device frame</value>
+    </data>
+    <data name="DataState" xml:space="preserve">
+        <value>Data</value>
+    </data>
+    <data name="DataStateHint" xml:space="preserve">
+        <value>Pages read their data from memory after a short delay, so every state can be shown here, even the ones that are hard to catch in a real app.</value>
+    </data>
+    <data name="AppSection" xml:space="preserve">
+        <value>App</value>
+    </data>
+    <data name="AppChrome" xml:space="preserve">
+        <value>App chrome</value>
+    </data>
+    <data name="AppChromeHint" xml:space="preserve">
+        <value>Navigation panel, header, account menu and bottom bar of the app.</value>
+    </data>
+    <data name="SignInState" xml:space="preserve">
+        <value>Sign-in</value>
+    </data>
+    <data name="Theme" xml:space="preserve">
+        <value>Theme</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>Language</value>
+    </data>
+    <data name="Reset" xml:space="preserve">
+        <value>Reset</value>
+    </data>
+    <data name="DeviceGroupPhone" xml:space="preserve">
+        <value>Phones</value>
+    </data>
+    <data name="DeviceGroupFoldable" xml:space="preserve">
+        <value>Foldables</value>
+    </data>
+    <data name="DeviceGroupTablet" xml:space="preserve">
+        <value>Tablets</value>
+    </data>
+    <data name="DeviceGroupLaptop" xml:space="preserve">
+        <value>Laptops</value>
+    </data>
+    <data name="DeviceGroupDesktop" xml:space="preserve">
+        <value>Desktops</value>
+    </data>
+    <data name="DeviceGroupStore" xml:space="preserve">
+        <value>Store sizes</value>
+    </data>
+    <data name="SearchPages" xml:space="preserve">
+        <value>Search pages</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>Nothing matches your search.</value>
+    </data>
+    <data name="ToggleWorkbenchTheme" xml:space="preserve">
+        <value>Switch the workbench between light and dark</value>
+    </data>
+    <data name="WorkbenchLanguage" xml:space="preserve">
+        <value>Workbench language</value>
+    </data>
+    <data name="Backdrop" xml:space="preserve">
+        <value>Background</value>
+    </data>
+    <data name="BackdropHint" xml:space="preserve">
+        <value>Puts the page in a device on a colored background with a caption, the way store listings show it.</value>
+    </data>
+    <data name="BackdropBrand" xml:space="preserve">
+        <value>App color</value>
+    </data>
+    <data name="BackdropMidnight" xml:space="preserve">
+        <value>Midnight</value>
+    </data>
+    <data name="BackdropSunset" xml:space="preserve">
+        <value>Sunset</value>
+    </data>
+    <data name="BackdropOcean" xml:space="preserve">
+        <value>Ocean</value>
+    </data>
+    <data name="BackdropForest" xml:space="preserve">
+        <value>Forest</value>
+    </data>
+    <data name="BackdropPaper" xml:space="preserve">
+        <value>Paper</value>
+    </data>
+    <data name="Caption" xml:space="preserve">
+        <value>Caption</value>
+    </data>
+    <data name="CaptionHint" xml:space="preserve">
+        <value>Leave a caption empty to use the translated default.</value>
+    </data>
+    <data name="StoreRuleAppStore" xml:space="preserve">
+        <value>Frames and captions are welcome. The first three screenshots matter most.</value>
+    </data>
+    <data name="StoreRuleGooglePlay" xml:space="preserve">
+        <value>Google Play discourages device frames. Keep captions short, without words like Best or New.</value>
+    </data>
+    <data name="StoreRuleMicrosoftStore" xml:space="preserve">
+        <value>The Microsoft Store doesn't allow added text or logos. Add captions in Partner Center instead.</value>
+    </data>
+    <data name="SignedInAs" xml:space="preserve">
+        <value>Signed in as</value>
+    </data>
+    <data name="Width" xml:space="preserve">
+        <value>Width</value>
+    </data>
+    <data name="Height" xml:space="preserve">
+        <value>Height</value>
+    </data>
+    <data name="CustomSizeHint" xml:space="preserve">
+        <value>Drag the edge or corner of the view to resize it, or type the size.</value>
+    </data>
+    <data name="PageSection" xml:space="preserve">
+        <value>This page</value>
+    </data>
+    <data name="Variant" xml:space="preserve">
+        <value>Design option</value>
+    </data>
+    <data name="PageSectionHint" xml:space="preserve">
+        <value>The page defines these itself, for the cases it has to look right in. Each choice goes into the link and the screenshots.</value>
+    </data>
+    <data name="ThemeTweaks" xml:space="preserve">
+        <value>Try the theme</value>
+    </data>
+    <data name="AccentColor" xml:space="preserve">
+        <value>Primary color</value>
+    </data>
+    <data name="ThemeDefault" xml:space="preserve">
+        <value>Theme</value>
+    </data>
+    <data name="CustomColor" xml:space="preserve">
+        <value>Your own color</value>
+    </data>
+    <data name="Accessibility" xml:space="preserve">
+        <value>Accessibility</value>
+    </data>
+    <data name="TextSize" xml:space="preserve">
+        <value>Text size</value>
+    </data>
+    <data name="ReduceMotion" xml:space="preserve">
+        <value>Reduce motion</value>
+    </data>
+    <data name="ColorVision" xml:space="preserve">
+        <value>Color vision</value>
+    </data>
+    <data name="AccessibilityHint" xml:space="preserve">
+        <value>Larger text the way a phone or browser setting makes it, no animations, and how people with color blindness see the page.</value>
+    </data>
+    <data name="DeviceGroupCustom" xml:space="preserve">
+        <value>Any size</value>
+    </data>
+    <data name="CustomSize" xml:space="preserve">
+        <value>Custom size</value>
+    </data>
+    <data name="VisionTypical" xml:space="preserve">
+        <value>Typical</value>
+    </data>
+    <data name="VisionProtanopia" xml:space="preserve">
+        <value>No red (protanopia)</value>
+    </data>
+    <data name="VisionDeuteranopia" xml:space="preserve">
+        <value>No green (deuteranopia)</value>
+    </data>
+    <data name="VisionTritanopia" xml:space="preserve">
+        <value>No blue (tritanopia)</value>
+    </data>
+    <data name="VisionAchromatopsia" xml:space="preserve">
+        <value>No color (achromatopsia)</value>
+    </data>
+    <data name="Breakpoints" xml:space="preserve">
+        <value>The app's breakpoints</value>
+    </data>
+    <data name="PageStatus" xml:space="preserve">
+        <value>Review status</value>
+    </data>
+    <data name="NoAgentListening" xml:space="preserve">
+        <value>No agent is listening. Ask your agent to go through the review comments in the Workbench, and it answers each one here.</value>
+    </data>
+    <data name="CommentWaitsForAgent" xml:space="preserve">
+        <value>Got it. As soon as an AI agent connects, it takes care of this for you. To connect one, just ask the AI you use to run the Workbench project.</value>
+    </data>
+    <data name="CommentStaysInTab" xml:space="preserve">
+        <value>This copy is shared, so your comment stays in this tab. In your own project, just ask the AI you use to run the Workbench project, and it takes care of comments like this one.</value>
+    </data>
+    <data name="AgentListening" xml:space="preserve">
+        <value>{0} is listening for comments</value>
+    </data>
+    <data name="AgentWorkingOn" xml:space="preserve">
+        <value>{0} is working on #{1}</value>
+    </data>
+    <data name="NewComment" xml:space="preserve">
+        <value>New comment</value>
+    </data>
+    <data name="YourName" xml:space="preserve">
+        <value>Your name</value>
+    </data>
+    <data name="CommentPlaceholder" xml:space="preserve">
+        <value>What should change here?</value>
+    </data>
+    <data name="OpenComments" xml:space="preserve">
+        <value>Open ({0})</value>
+    </data>
+    <data name="DoneComments" xml:space="preserve">
+        <value>Done ({0})</value>
+    </data>
+    <data name="NoComments" xml:space="preserve">
+        <value>No comments yet. Pick Comment at the top and click anywhere on the page.</value>
+    </data>
+    <data name="NoDoneComments" xml:space="preserve">
+        <value>Nothing is done yet.</value>
+    </data>
+    <data name="ReviewStatusOpen" xml:space="preserve">
+        <value>Open</value>
+    </data>
+    <data name="ReviewStatusWorking" xml:space="preserve">
+        <value>Working on it</value>
+    </data>
+    <data name="ReviewStatusDone" xml:space="preserve">
+        <value>Done</value>
+    </data>
+    <data name="AgentTasks" xml:space="preserve">
+        <value>The agent's plan</value>
+    </data>
+    <data name="ReplyPlaceholder" xml:space="preserve">
+        <value>Reply</value>
+    </data>
+    <data name="Reply" xml:space="preserve">
+        <value>Reply</value>
+    </data>
+    <data name="Reopen" xml:space="preserve">
+        <value>Reopen</value>
+    </data>
+    <data name="Resolve" xml:space="preserve">
+        <value>Done</value>
+    </data>
+    <data name="ShowView" xml:space="preserve">
+        <value>Show the view</value>
+    </data>
+    <data name="DeleteComment" xml:space="preserve">
+        <value>Delete comment</value>
+    </data>
+    <data name="ChecksTitle" xml:space="preserve">
+        <value>Check this view</value>
+    </data>
+    <data name="ChecksHint" xml:space="preserve">
+        <value>Runs on the selected view, with its device, theme, language and data, and on each of its tabs, panels and menus in turn: an accessibility check (axe-core) and a search for colors that don't come from the theme.</value>
+    </data>
+    <data name="RunChecks" xml:space="preserve">
+        <value>Run checks</value>
+    </data>
+    <data name="ChecksExportAll" xml:space="preserve">
+        <value>Export all</value>
+    </data>
+    <data name="ChecksExportHint" xml:space="preserve">
+        <value>Copies one prompt for an AI agent with every finding: what is wrong and where.</value>
+    </data>
+    <data name="ChecksExported" xml:space="preserve">
+        <value>Copied</value>
+    </data>
+    <data name="ChecksAsked" xml:space="preserve">
+        <value>Asked</value>
+    </data>
+    <data name="ChecksStopped" xml:space="preserve">
+        <value>Stopped after {0} checks, so some parts of the page weren't opened.</value>
+    </data>
+    <data name="ChecksPromptTitle" xml:space="preserve">
+        <value>Checks of the {0} page</value>
+    </data>
+    <data name="ChecksPromptIntro" xml:space="preserve">
+        <value>The Workbench checked the {0} page in the view {1}, which sets its device, theme, language and data. It opened the page's tabs, panels and menus one by one, and a finding found in one of them says which.</value>
+    </data>
+    <data name="ChecksPromptAsk" xml:space="preserve">
+        <value>Fix what the page's own markup causes, then run {0} to check again. Report a finding that comes from inside a bit BlazorUI component or the app chrome instead of working around it in the page. A color that stands for data, like a category's, goes in a --data-color custom property.</value>
+    </data>
+    <data name="ChecksPromptWhere" xml:space="preserve">
+        <value>Where: {0}</value>
+    </data>
+    <data name="ChecksPromptRule" xml:space="preserve">
+        <value>Rule: {0}</value>
+    </data>
+    <data name="ChecksPromptExample" xml:space="preserve">
+        <value>For example {0}: {1}</value>
+    </data>
+    <data name="ChecksAskAccessibility" xml:space="preserve">
+        <value>The Checks tab found this accessibility problem here. Fix it if the page's own markup causes it; if it comes from inside a bit BlazorUI component or the app chrome, tell me instead.</value>
+    </data>
+    <data name="ChecksAskTheme" xml:space="preserve">
+        <value>The Checks tab found this color here, which matches none of the theme's. Use a theme color instead; if it stands for data, like a category's, put it in a --data-color custom property.</value>
+    </data>
+    <data name="ChecksFailed" xml:space="preserve">
+        <value>The checks could not run on this view. Wait until it has loaded and try again.</value>
+    </data>
+    <data name="AccessibilityFindings" xml:space="preserve">
+        <value>Accessibility ({0})</value>
+    </data>
+    <data name="NoAccessibilityFindings" xml:space="preserve">
+        <value>No problems found.</value>
+    </data>
+    <data name="ImpactCritical" xml:space="preserve">
+        <value>Critical</value>
+    </data>
+    <data name="ImpactSerious" xml:space="preserve">
+        <value>Serious</value>
+    </data>
+    <data name="ImpactModerate" xml:space="preserve">
+        <value>Moderate</value>
+    </data>
+    <data name="ImpactMinor" xml:space="preserve">
+        <value>Minor</value>
+    </data>
+    <data name="ShowOnPage" xml:space="preserve">
+        <value>Show</value>
+    </data>
+    <data name="LearnMore" xml:space="preserve">
+        <value>Learn more</value>
+    </data>
+    <data name="ThemeFindings" xml:space="preserve">
+        <value>Colors outside the theme ({0})</value>
+    </data>
+    <data name="ThemeFindingsHint" xml:space="preserve">
+        <value>Colors the page sets itself that come neither from the theme nor from a mix of a theme color with white, black or the background. Leaves out bit components, charts and colors passed as --data-color.</value>
+    </data>
+    <data name="EditText" xml:space="preserve">
+        <value>Edit text</value>
+    </data>
+    <data name="EditTextHint" xml:space="preserve">
+        <value>Click any text on the page to change it, in every language.</value>
+    </data>
+    <data name="TextNotTranslated" xml:space="preserve">
+        <value>This text is written in the page itself and is not in the translation files yet, so it shows the same in every language.</value>
+    </data>
+    <data name="MoveTextRequest" xml:space="preserve">
+        <value>Move this text into the translation files and translate it: “{0}”</value>
+    </data>
+    <data name="AskTheAgent" xml:space="preserve">
+        <value>Ask the agent</value>
+    </data>
+    <data name="TextKey" xml:space="preserve">
+        <value>Which text</value>
+    </data>
+    <data name="SaveTranslations" xml:space="preserve">
+        <value>Save</value>
+    </data>
+    <data name="SaveTranslationsHint" xml:space="preserve">
+        <value>Saves into the translation files and reloads the views. Your agent sees the change in git.</value>
+    </data>
+    <data name="ChangeTextRequest" xml:space="preserve">
+        <value>Change the text {0} · {1}:</value>
+    </data>
+    <data name="AgentOffline" xml:space="preserve">
+        <value>Agent is offline</value>
+    </data>
+    <data name="NoCommentsYet" xml:space="preserve">
+        <value>No comments yet.</value>
+    </data>
+    <data name="PinComment" xml:space="preserve">
+        <value>Pin a comment</value>
+    </data>
+    <data name="ReplyNotifications" xml:space="preserve">
+        <value>Notify me when the agent replies</value>
+    </data>
+    <data name="NotificationsBlocked" xml:space="preserve">
+        <value>The browser blocks notifications from this site. Allow them in its site settings.</value>
+    </data>
+    <data name="AgentRepliedOn" xml:space="preserve">
+        <value>{0} replied on {1}</value>
+    </data>
+    <data name="DeleteCommentConfirm" xml:space="preserve">
+        <value>Delete this comment?</value>
+    </data>
+    <data name="SaveTranslationsFailed" xml:space="preserve">
+        <value>The translations couldn't be saved.</value>
+    </data>
+    <data name="DeviceLaptop" xml:space="preserve">
+        <value>Laptop {0}</value>
+    </data>
+    <data name="DeviceDesktop" xml:space="preserve">
+        <value>Desktop {0}</value>
+    </data>
+    <data name="DevicePhone" xml:space="preserve">
+        <value>Phone {0}</value>
+    </data>
+    <data name="DeviceTablet" xml:space="preserve">
+        <value>Tablet {0}</value>
+    </data>
+    <data name="DeviceOpen" xml:space="preserve">
+        <value>{0} (open)</value>
+    </data>
+    <data name="AccentPurple" xml:space="preserve">
+        <value>Purple</value>
+    </data>
+    <data name="AccentGreen" xml:space="preserve">
+        <value>Green</value>
+    </data>
+    <data name="AccentOrange" xml:space="preserve">
+        <value>Orange</value>
+    </data>
+    <data name="AccentTeal" xml:space="preserve">
+        <value>Teal</value>
+    </data>
+    <data name="AccentRose" xml:space="preserve">
+        <value>Rose</value>
+    </data>
+    <data name="TextKeepPlaceholders" xml:space="preserve">
+        <value>Keep the placeholders in curly braces as the original text has them, or the page can't show this text.</value>
+    </data>
+    <data name="MuteReplySound" xml:space="preserve">
+        <value>Mute the sound of agent replies</value>
+    </data>
+    <data name="ComponentPanelNote" xml:space="preserve">
+        <value>For quick/simple changes only. Write anything else in the Review tab and the agent takes care of it.</value>
+    </data>
+    <data name="ComponentPanelHint" xml:space="preserve">
+        <value>Click a component in a view to see its parameters and change them.</value>
+    </data>
+    <data name="ComponentNotReadable" xml:space="preserve">
+        <value>This isn't a bit BlazorUI component, or it's no longer on the page, so there are no parameters to show.</value>
+    </data>
+    <data name="ComponentDrawnBy" xml:space="preserve">
+        <value>{0} draws this part itself, so it changes through {0}'s parameters.</value>
+    </data>
+    <data name="ComponentTagNotFound" xml:space="preserve">
+        <value>Its tag wasn't found in the code, so its values are read-only here.</value>
+    </data>
+    <data name="ComponentFilter" xml:space="preserve">
+        <value>Filter</value>
+    </data>
+    <data name="ComponentParameters" xml:space="preserve">
+        <value>Parameters</value>
+    </data>
+    <data name="ComponentInheritedParameters" xml:space="preserve">
+        <value>Inherited parameters</value>
+    </data>
+    <data name="ComponentStyles" xml:space="preserve">
+        <value>Styles and classes</value>
+    </data>
+    <data name="ComponentCssVariables" xml:space="preserve">
+        <value>CSS variables</value>
+    </data>
+    <data name="ComponentVariablesHint" xml:space="preserve">
+        <value>A value set here goes into the component's Style.</value>
+    </data>
+    <data name="ComponentVariablesReadOnly" xml:space="preserve">
+        <value>These can change here only when the component's Style can.</value>
+    </data>
+    <data name="ComponentThemeVariables" xml:space="preserve">
+        <value>From the theme</value>
+    </data>
+    <data name="ComponentSetByCode" xml:space="preserve">
+        <value>Set by code</value>
+    </data>
+    <data name="ComponentReset" xml:space="preserve">
+        <value>Back to default</value>
+    </data>
+    <data name="ComponentNotSet" xml:space="preserve">
+        <value>Not set</value>
+    </data>
+    <data name="ComponentSavedHotReload" xml:space="preserve">
+        <value>Saved to {0}. Hot reload shows it in a moment.</value>
+    </data>
+    <data name="ComponentSaveFailed" xml:space="preserve">
+        <value>The change couldn't be saved; its tag may have moved. Click the component again.</value>
+    </data>
+    <data name="IconPick" xml:space="preserve">
+        <value>Pick an icon</value>
+    </data>
+    <data name="IconSearch" xml:space="preserve">
+        <value>Search icons</value>
+    </data>
+    <data name="IconMore" xml:space="preserve">
+        <value>{0} more. Type to narrow them down.</value>
+    </data>
+    <data name="ColorPick" xml:space="preserve">
+        <value>Pick a color</value>
+    </data>
+    <data name="SuggestShow" xml:space="preserve">
+        <value>Suggested values</value>
+    </data>
+    <data name="AgentNotConnected" xml:space="preserve">
+        <value>Agent is not connected</value>
+    </data>
+    <data name="LimitedExperience" xml:space="preserve">
+        <value>Limited experience</value>
+    </data>
+    <data name="AgentNotConnectedHint" xml:space="preserve">
+        <value>You can look around, switch views, take screenshots and write comments. Changing anything else needs an AI agent running the Workbench.</value>
+    </data>
+    <data name="ProgressGroupNeedsYou" xml:space="preserve">
+        <value>Needs you</value>
+    </data>
+    <data name="ProgressGroupWorking" xml:space="preserve">
+        <value>In progress</value>
+    </data>
+    <data name="ProgressGroupFinished" xml:space="preserve">
+        <value>Finished</value>
+    </data>
+    <data name="ProgressAgentNeedsYou" xml:space="preserve">
+        <value>{0} needs you</value>
+    </data>
+    <data name="ProgressAgentFinished" xml:space="preserve">
+        <value>{0} finished a task</value>
+    </data>
+    <data name="ProgressAgentStopped" xml:space="preserve">
+        <value>{0} stopped a task</value>
+    </data>
+    <data name="Dictate" xml:space="preserve">
+        <value>Dictation</value>
+    </data>
+    <data name="DictateIn" xml:space="preserve">
+        <value>Speak instead of typing ({0})</value>
+    </data>
+    <data name="StopDictation" xml:space="preserve">
+        <value>Stop listening</value>
+    </data>
+    <data name="DictationLanguage" xml:space="preserve">
+        <value>Dictation language</value>
+    </data>
+    <data name="Listening" xml:space="preserve">
+        <value>Listening…</value>
+    </data>
+    <data name="MicrophoneBlocked" xml:space="preserve">
+        <value>The browser blocked the microphone. Allow it for this site from the address bar, then try again.</value>
+    </data>
+    <data name="DictationNeedsNetwork" xml:space="preserve">
+        <value>Dictation needs an internet connection in this browser.</value>
+    </data>
+    <data name="DictationLanguageNotSupported" xml:space="preserve">
+        <value>This browser can't take dictation in {0}.</value>
+    </data>
+    <data name="DictationFailed" xml:space="preserve">
+        <value>Dictation didn't start. Try again, or type instead.</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>Workbench sections</value>
+    </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>Share the Workbench</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>Shared with {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>Sharing needs an AI agent connected to the Workbench</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>Asking your agent for a link…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} is making your link…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>Only {0} can open it.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>No agent has taken it yet. If yours doesn't, ask it in the chat to share the Workbench with bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>QR code of the link</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>Link</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>Copied</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>Copy</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>Open</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>Only {0} can open it, each after a code Cloudflare emails them. It works while this computer, the Workbench and the agent's bit share keep running.</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>What they can do</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>View only</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>View and comment</value>
+    </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>A link to Progress shows them the agents' tasks and lets them answer and write to the agents.</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>Stop sharing</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>Asking {0} to stop the link…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>Asking the agent to stop the link…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>No agent has stopped it yet. It works until the bit share behind it stops; forget it to make a new one.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>Forget it</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>The agent couldn't make the link</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>Your agent makes a public link to this Workbench with bit share. Only the email addresses below can open it: Cloudflare emails each one a code first.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>Who can open it</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>Separate addresses with commas. *@ and a domain lets everyone there in.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>Write email addresses, such as you@example.com, or *@ and a domain.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>No AI agent is connected to the Workbench. Ask yours to run it.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>Try again</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>Make the link</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>Your link to the Workbench is ready</value>
+    </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Show all {0}</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Show fewer</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>Also in {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>Delete “{0}”</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Delete the board “{0}”</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Delete the page “{0}”</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Your agent deletes it</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Copy this into your agent's chat and press Enter:</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>Consent banner</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>The app's privacy question, as on a first visit.</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>In the phone's browser</value>
+    </data>
+</root>

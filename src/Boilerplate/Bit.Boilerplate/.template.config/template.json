@@ -825,6 +825,7 @@
                         "src/Workbench/Components/Pages/Boards/AddBuilding/**",
                         "src/Workbench/Components/Pages/Boards/Payments/**",
                         "src/Workbench/Infrastructure/Services/WorkbenchSampleTasks.cs",
+                        "src/Workbench/Infrastructure/Services/SampleTasksStrings*.resx",
                         "src/Workbench/Infrastructure/Services/WorkbenchPolicies.cs",
                         // The tests of those samples and of the design systems' showcase.
                         "src/WorkbenchTests/Features/Showcases/BuildingsUITests.cs",

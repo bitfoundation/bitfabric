@@ -17,7 +17,7 @@ public abstract class WorkbenchCodeCopyPageTest : WorkbenchPageTest
     protected override Task<WorkbenchTestServer> ServerToTest => HasAgent ? WorkbenchTestsInitializer.CodeCopyServer : base.ServerToTest;
 
     /// <summary>The project's own src folder, above the tests' output.</summary>
-    protected static string ProjectSource
+    internal static string ProjectSource
     {
         get
         {
@@ -52,6 +52,7 @@ public abstract class WorkbenchCodeCopyPageTest : WorkbenchPageTest
         var source = ProjectSource;
 
         CopyFiles(Path.Combine(source, "Workbench", "Components"), "*.razor");
+        CopyFiles(Path.Combine(source, "Workbench", "Components"), "*Strings*.resx");
         CopyFiles(Path.Combine(source, "Workbench", "Resources"), "*.resx");
         CopyFiles(Path.Combine(source, "Shared", "Resources"), "AppStrings*.resx");
 

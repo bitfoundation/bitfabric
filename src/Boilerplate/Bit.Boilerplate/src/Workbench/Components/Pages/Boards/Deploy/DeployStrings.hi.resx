@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="DeployLead" xml:space="preserve">
+        <value>आप अपने बदलाव भेजते हैं। GitHub उन्हें टेस्ट करके पैक करता है। आपका सर्वर बस नतीजा चलाता है।</value>
+    </data>
+    <data name="DeployNote" xml:space="preserve">
+        <value>एक उदाहरण बोर्ड, पूरी कहानी नहीं</value>
+    </data>
+    <data name="DeploySources" xml:space="preserve">
+        <value>प्रोजेक्ट की अपनी फ़ाइलों से पढ़ा गया</value>
+    </data>
+    <data name="DeployNumberBuilds" xml:space="preserve">
+        <value>बिल्ड आपके सर्वर पर</value>
+    </data>
+    <data name="DeployNumberDoors" xml:space="preserve">
+        <value>दरवाज़े खुले आपके सर्वर पर</value>
+    </data>
+    <data name="DeployNumberDoorsCaddy" xml:space="preserve">
+        <value>दरवाज़े खुले, दोनों वेबसाइट के लिए</value>
+    </data>
+    <data name="DeployNumberTested" xml:space="preserve">
+        <value>अपडेट पहले टेस्ट होते हैं</value>
+    </data>
+    <data name="DeployNumberCopies" xml:space="preserve">
+        <value>आपके ऐप की कॉपियाँ: एक आज़माने को, एक लाइव</value>
+    </data>
+    <data name="DeployPlaceYou" xml:space="preserve">
+        <value>आप</value>
+    </data>
+    <data name="DeployPlaceGitHub" xml:space="preserve">
+        <value>GitHub</value>
+    </data>
+    <data name="DeployPlaceServer" xml:space="preserve">
+        <value>आपका सर्वर</value>
+    </data>
+    <data name="DeployPlaceOnline" xml:space="preserve">
+        <value>ऑनलाइन</value>
+    </data>
+    <data name="DeployStopChanges" xml:space="preserve">
+        <value>आपके बदलाव</value>
+    </data>
+    <data name="DeployStopChangesNote" xml:space="preserve">
+        <value>किसी भी ब्रांच से भेजे गए</value>
+    </data>
+    <data name="DeployStopTested" xml:space="preserve">
+        <value>अपने आप टेस्ट</value>
+    </data>
+    <data name="DeployStopTestedNote" xml:space="preserve">
+        <value>GitHub पर बनाया और जाँचा गया</value>
+    </data>
+    <data name="DeployStopPackaged" xml:space="preserve">
+        <value>पैक किया गया</value>
+    </data>
+    <data name="DeployStopPackagedNote" xml:space="preserve">
+        <value>इंस्टॉल के लिए तैयार</value>
+    </data>
+    <data name="DeployStopLive" xml:space="preserve">
+        <value>बदल दिया गया</value>
+    </data>
+    <data name="DeployStopLiveNote" xml:space="preserve">
+        <value>आपका सर्वर नए वर्ज़न पर जाता है</value>
+    </data>
+    <data name="DeployStopSafe" xml:space="preserve">
+        <value>सुरक्षित पहुँच</value>
+    </data>
+    <data name="DeployStopSafeNote" xml:space="preserve">
+        <value>कुछ भी खुला नहीं रहता</value>
+    </data>
+    <data name="DeployStopSafeCaddyNote" xml:space="preserve">
+        <value>सुरक्षित कनेक्शन से</value>
+    </data>
+    <data name="DeployStopUsers" xml:space="preserve">
+        <value>आपके यूज़र</value>
+    </data>
+    <data name="DeployStopUsersNote" xml:space="preserve">
+        <value>नए वर्ज़न पर</value>
+    </data>
+    <data name="DeployStopApps" xml:space="preserve">
+        <value>आपके ऐप</value>
+    </data>
+    <data name="DeployStopAppsNote" xml:space="preserve">
+        <value>डाउनलोड के लिए तैयार</value>
+    </data>
+    <data name="DeployCopiesTitle" xml:space="preserve">
+        <value>आपके ऐप की दो कॉपियाँ: एक आज़माने को, एक लाइव</value>
+    </data>
+    <data name="DeployTestName" xml:space="preserve">
+        <value>टेस्ट</value>
+    </data>
+    <data name="DeployTestFrom" xml:space="preserve">
+        <value>कोई भी वर्ज़न जिसे आप आज़माना चाहें</value>
+    </data>
+    <data name="DeployTestWhen" xml:space="preserve">
+        <value>जब भी आप कहें</value>
+    </data>
+    <data name="DeployLiveName" xml:space="preserve">
+        <value>लाइव</value>
+    </data>
+    <data name="DeployLiveFrom" xml:space="preserve">
+        <value>main से आपका प्रकाशित किया हुआ वर्ज़न</value>
+    </data>
+    <data name="DeployLiveWhen" xml:space="preserve">
+        <value>हर बार जब आप नया वर्ज़न प्रकाशित करें</value>
+    </data>
+    <data name="DeployServerTitle" xml:space="preserve">
+        <value>बिना रुकावट: नया वर्ज़न पुराने के बगल में शुरू होता है</value>
+    </data>
+    <data name="DeployServerKicker" xml:space="preserve">
+        <value>नया तैयार होने तक विज़िटर पुराना ही इस्तेमाल करते हैं।</value>
+    </data>
+    <data name="DeployServerBar" xml:space="preserve">
+        <value>आपका सर्वर · {0} ऐप, {1} सर्विस</value>
+    </data>
+    <data name="DeployReplaced" xml:space="preserve">
+        <value>बदला जाता है</value>
+    </data>
+    <data name="DeployKept" xml:space="preserve">
+        <value>चलता रहता है</value>
+    </data>
+    <data name="DeployStateLive" xml:space="preserve">
+        <value>लाइव</value>
+    </data>
+    <data name="DeployStateStarting" xml:space="preserve">
+        <value>शुरू हो रहा</value>
+    </data>
+    <data name="DeployStateReady" xml:space="preserve">
+        <value>तैयार</value>
+    </data>
+    <data name="DeployBoxWebApp" xml:space="preserve">
+        <value>वेब ऐप</value>
+    </data>
+    <data name="DeployBoxLandingPage" xml:space="preserve">
+        <value>लैंडिंग पेज</value>
+    </data>
+    <data name="DeployBoxCache" xml:space="preserve">
+        <value>कैश (Redis)</value>
+    </data>
+    <data name="DeployBoxStorage" xml:space="preserve">
+        <value>स्टोरेज (Redis)</value>
+    </data>
+    <data name="DeployBoxFiles" xml:space="preserve">
+        <value>फ़ाइलें</value>
+    </data>
+    <data name="DeployStepDownload" xml:space="preserve">
+        <value>डाउनलोड</value>
+    </data>
+    <data name="DeployStepSettings" xml:space="preserve">
+        <value>सेटिंग्स</value>
+    </data>
+    <data name="DeployStepData" xml:space="preserve">
+        <value>डेटा अपडेट</value>
+    </data>
+    <data name="DeployStepStart" xml:space="preserve">
+        <value>शुरू</value>
+    </data>
+    <data name="DeployStepSwitch" xml:space="preserve">
+        <value>बदलें</value>
+    </data>
+    <data name="DeployStepCheck" xml:space="preserve">
+        <value>जाँचें</value>
+    </data>
+    <data name="DeployStepRefresh" xml:space="preserve">
+        <value>कैश रिफ़्रेश</value>
+    </data>
+    <data name="DeployAppsTitle" xml:space="preserve">
+        <value>फ़ोन और डेस्कटॉप ऐप भी इसी अपडेट से आते हैं</value>
+    </data>
+    <data name="DeployAppWindows" xml:space="preserve">
+        <value>एक इंस्टॉलर जो खुद अपडेट होता है</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>एक AppImage जो खुद अपडेट होता है</value>
+    </data>
+    <data name="DeployAppAndroid" xml:space="preserve">
+        <value>Google Play के लिए तैयार</value>
+    </data>
+    <data name="DeployAppIos" xml:space="preserve">
+        <value>App Store के लिए तैयार, Mac के बिना</value>
+    </data>
+    <data name="DeployAppOff" xml:space="preserve">
+        <value>जब तक आप प्रकाशित न करें, बंद</value>
+    </data>
+    <data name="DeploySettingsTitle" xml:space="preserve">
+        <value>{0} सेटिंग्स जो हर कॉपी को चाहिए</value>
+    </data>
+    <data name="DeploySettingsKicker" xml:space="preserve">
+        <value>bit pipeline इन्हें आपके लिए भरता है</value>
+    </data>
+    <data name="DeploySecret" xml:space="preserve">
+        <value>गुप्त</value>
+    </data>
+    <data name="DeploySetting" xml:space="preserve">
+        <value>सेटिंग</value>
+    </data>
+</root>

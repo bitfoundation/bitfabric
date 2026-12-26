@@ -3,6 +3,7 @@
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
+        <StringsClassName>WorkbenchStrings</StringsClassName>
         <!-- The packages' XML documentation goes next to their assemblies, for Inspect mode's parameter tooltips. -->
         <CopyDocumentationFilesFromPackages>true</CopyDocumentationFilesFromPackages>
     </PropertyGroup>
@@ -127,18 +128,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Update="Resources\WorkbenchStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <LastGenOutput>Resources\WorkbenchStrings.Designer.cs</LastGenOutput>
-            <StronglyTypedFileName>$(IntermediateOutputPath)\WorkbenchStrings.Designer.cs</StronglyTypedFileName>
-            <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
-            <StronglyTypedNamespace>Boilerplate.Workbench.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>WorkbenchStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\WorkbenchStrings.*.resx">
-            <DependentUpon>Resources\WorkbenchStrings.resx</DependentUpon>
-        </EmbeddedResource>
         <Content Include="..\..\Bit.ResxTranslator.json" Link="Resources\Bit.ResxTranslator.json" />
     </ItemGroup>
 
@@ -183,5 +172,7 @@
         <None Include="package*json" />
         <None Include="tsconfig.json" />
     </ItemGroup>
+
+    <Import Project="..\Strings.targets" />
 
 </Project>

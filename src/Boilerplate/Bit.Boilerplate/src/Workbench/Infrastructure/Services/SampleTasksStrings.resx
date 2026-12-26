@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SampleDeployTitle" xml:space="preserve">
+        <value>Deploy to Test and Production</value>
+    </data>
+    <data name="SampleDeploySummary" xml:space="preserve">
+        <value>Setting up the Test and Production environments on your own server, with the app on your domain.</value>
+    </data>
+    <data name="SampleDeployStepServices" xml:space="preserve">
+        <value>Find the outside services the app needs, and their keys</value>
+    </data>
+    <data name="SampleDeployStepEnvironments" xml:space="preserve">
+        <value>Create the Test and Production environments on GitHub</value>
+    </data>
+    <data name="SampleDeployStepServer" xml:space="preserve">
+        <value>Get a Linux server and share its address</value>
+    </data>
+    <data name="SampleDeployStepToken" xml:space="preserve">
+        <value>Create a Cloudflare API token</value>
+    </data>
+    <data name="SampleDeployStepTokenDetail" xml:space="preserve">
+        <value>In the Cloudflare dashboard, open My Profile, then API Tokens, and create one that can edit DNS and Cloudflare Tunnel. Then paste it below.</value>
+    </data>
+    <data name="SampleDeployStepRunner" xml:space="preserve">
+        <value>Install Docker and the GitHub Actions runner on the server</value>
+    </data>
+    <data name="SampleDeployStepTunnel" xml:space="preserve">
+        <value>Serve the app on your domain through a Cloudflare Tunnel</value>
+    </data>
+    <data name="SampleDeployStepFirst" xml:space="preserve">
+        <value>Deploy to Test, then to Production</value>
+    </data>
+    <data name="SampleDeployAskEmail" xml:space="preserve">
+        <value>Which service should send the app's emails?</value>
+    </data>
+    <data name="SampleDeployAskEmailDetail" xml:space="preserve">
+        <value>The app emails sign-in codes and password resets. You can change this later.</value>
+    </data>
+    <data name="SampleDeployAskEmailOption1" xml:space="preserve">
+        <value>A free account at an email service</value>
+    </data>
+    <data name="SampleDeployAskEmailOption2" xml:space="preserve">
+        <value>Our company's mail server</value>
+    </data>
+    <data name="SampleDeployAskEmailOption3" xml:space="preserve">
+        <value>None for now: show emails in the logs</value>
+    </data>
+    <data name="SampleDeployAskEmailSuggestion" xml:space="preserve">
+        <value>A free email service until the domain is ready</value>
+    </data>
+    <data name="SampleDeployAskSsh" xml:space="preserve">
+        <value>Close the server's SSH port once the tunnel works?</value>
+    </data>
+    <data name="SampleDeployAskSshDetail" xml:space="preserve">
+        <value>You will still reach the server through the tunnel and through your provider's web console.</value>
+    </data>
+    <data name="SampleDeployAskToken" xml:space="preserve">
+        <value>Paste the Cloudflare token</value>
+    </data>
+    <data name="SampleDeployNoteSecrets" xml:space="preserve">
+        <value>Keys and passwords never go into a chat. You paste them here, and each goes straight where it belongs without me seeing it.</value>
+    </data>
+    <data name="SampleDeployNoteOneServer" xml:space="preserve">
+        <value>One server for both environments, to keep the cost down.</value>
+    </data>
+    <data name="SampleDeployLinkCloudflare" xml:space="preserve">
+        <value>Cloudflare dashboard</value>
+    </data>
+    <data name="SampleDeployFeed1" xml:space="preserve">
+        <value>The app uses 6 outside services; 3 of them need keys from your own accounts.</value>
+    </data>
+    <data name="SampleDeployFeed2" xml:space="preserve">
+        <value>The server is ready at 203.0.113.24.</value>
+    </data>
+    <data name="SampleDeployFeed3" xml:space="preserve">
+        <value>Signed in to the server with the key you added, and turned password sign-in off.</value>
+    </data>
+    <data name="SampleDeployFeed4" xml:space="preserve">
+        <value>Waiting for the Cloudflare token to set up the tunnel.</value>
+    </data>
+    <data name="SampleFeatureTitle" xml:space="preserve">
+        <value>New feature: loyalty points</value>
+    </data>
+    <data name="SampleFeatureSummary" xml:space="preserve">
+        <value>Customers earn points on every order and spend them at checkout. Building it now that you approved the design.</value>
+    </data>
+    <data name="SampleFeatureStepRequirements" xml:space="preserve">
+        <value>Settle the requirements and write them into the spec</value>
+    </data>
+    <data name="SampleFeatureStepPlan" xml:space="preserve">
+        <value>Plan the work in 6 tasks</value>
+    </data>
+    <data name="SampleFeatureStepDesign" xml:space="preserve">
+        <value>Approve the design in the Workbench</value>
+    </data>
+    <data name="SampleFeatureStepLedger" xml:space="preserve">
+        <value>Build the points ledger and its API</value>
+    </data>
+    <data name="SampleFeatureStepCheckout" xml:space="preserve">
+        <value>Spend points at checkout</value>
+    </data>
+    <data name="SampleFeatureStepTests" xml:space="preserve">
+        <value>Tests on phones and desktops</value>
+    </data>
+    <data name="SampleStepTryOnTest" xml:space="preserve">
+        <value>Try it on the Test environment</value>
+    </data>
+    <data name="SampleFeatureAskWorth" xml:space="preserve">
+        <value>How much is a point worth at checkout?</value>
+    </data>
+    <data name="SampleFeatureAskWorthDetail" xml:space="preserve">
+        <value>It goes into the settings, so you can change it later.</value>
+    </data>
+    <data name="SampleFeatureAskWorthPlaceholder" xml:space="preserve">
+        <value>For example: 100 points = $1</value>
+    </data>
+    <data name="SampleFeatureAskOrders" xml:space="preserve">
+        <value>Which orders earn points?</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption1" xml:space="preserve">
+        <value>Online orders</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption2" xml:space="preserve">
+        <value>In-store orders</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption3" xml:space="preserve">
+        <value>Orders paid with a gift card</value>
+    </data>
+    <data name="SampleFeatureNoteExpiry" xml:space="preserve">
+        <value>Points expire 12 months after they are earned.</value>
+    </data>
+    <data name="SampleFeatureNoteSpec" xml:space="preserve">
+        <value>Everything decided so far is in the feature's spec, with the questions still open.</value>
+    </data>
+    <data name="SampleFeatureLinkDesign" xml:space="preserve">
+        <value>Approved design</value>
+    </data>
+    <data name="SampleFeatureFeed1" xml:space="preserve">
+        <value>Wrote the requirements into the spec; 3 questions are left for you.</value>
+    </data>
+    <data name="SampleFeatureFeed2" xml:space="preserve">
+        <value>Looks good. Make the points badge a bit smaller.</value>
+    </data>
+    <data name="SampleFeatureFeed3" xml:space="preserve">
+        <value>Made the badge smaller and started building.</value>
+    </data>
+    <data name="SampleFeatureFeed4" xml:space="preserve">
+        <value>The ledger and its database migration are in. Writing its API now.</value>
+    </data>
+    <data name="SampleFixTitle" xml:space="preserve">
+        <value>Fix: refunds missing from the daily sales report</value>
+    </data>
+    <data name="SampleFixSummary" xml:space="preserve">
+        <value>Refunds made after midnight were counted on the wrong day. Fixed, tried on Test and merged.</value>
+    </data>
+    <data name="SampleFixStepLogs" xml:space="preserve">
+        <value>Find the cause in Production's logs</value>
+    </data>
+    <data name="SampleFixStepTest" xml:space="preserve">
+        <value>Write a test that fails without the fix</value>
+    </data>
+    <data name="SampleFixStepFix" xml:space="preserve">
+        <value>Count refunds in the store's own time zone</value>
+    </data>
+    <data name="SampleFixStepMerge" xml:space="preserve">
+        <value>Merge it and publish a new version</value>
+    </data>
+    <data name="SampleFixAskMerge" xml:space="preserve">
+        <value>Merge it into main and publish a new version? That updates Production.</value>
+    </data>
+    <data name="SampleFixNoteDone" xml:space="preserve">
+        <value>Production runs the fix. The test keeps the bug from coming back.</value>
+    </data>
+    <data name="SampleFixLinkPullRequest" xml:space="preserve">
+        <value>Pull request</value>
+    </data>
+    <data name="SampleFixLinkTest" xml:space="preserve">
+        <value>Test environment</value>
+    </data>
+    <data name="SampleFixFeed1" xml:space="preserve">
+        <value>Found it: the report used the server's time zone, not the store's.</value>
+    </data>
+    <data name="SampleFixFeed2" xml:space="preserve">
+        <value>On Test now. Try a refund after midnight.</value>
+    </data>
+    <data name="SampleFixFeed3" xml:space="preserve">
+        <value>Merged and published. Production is updated.</value>
+    </data>
+    <data name="SampleFixReport" xml:space="preserve">
+        <value>**Cause:** the report grouped sales by the server's day, which runs on UTC, so a refund made after midnight in the store counted on the day before.
+
+**Fix:** refunds are counted in the store's own time zone, and a new test makes a refund at 00:30 store time and checks the day it lands on.
+
+| Check | Result |
+| --- | --- |
+| All tests | Passed |
+| A refund after midnight on Test | On the right day |
+| Production after the merge | Updated |</value>
+    </data>
+</root>

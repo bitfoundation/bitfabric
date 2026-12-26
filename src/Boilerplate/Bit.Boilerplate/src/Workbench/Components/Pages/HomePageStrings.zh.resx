@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeEyebrow" xml:space="preserve">
+        <value>您项目的一部分</value>
+    </data>
+    <data name="HomeStartHere" xml:space="preserve">
+        <value>从这里开始</value>
+    </data>
+    <data name="HomeWhyButton" xml:space="preserve">
+        <value>为什么需要工作台？</value>
+    </data>
+    <data name="HomeFactNoServer" xml:space="preserve">
+        <value>无需 API、数据库或登录</value>
+    </data>
+    <data name="HomeFactThemes" xml:space="preserve">
+        <value>浅色、深色和从右到左</value>
+    </data>
+    <data name="HomeFactStores" xml:space="preserve">
+        <value>精确匹配 App Store、Google Play 和 Microsoft Store 的尺寸</value>
+    </data>
+    <data name="HomeChipDark" xml:space="preserve">
+        <value>深色模式</value>
+    </data>
+    <data name="HomeChipRtl" xml:space="preserve">
+        <value>从右到左</value>
+    </data>
+    <data name="HomeChipLoading" xml:space="preserve">
+        <value>加载状态</value>
+    </data>
+    <data name="HomeChipStore" xml:space="preserve">
+        <value>1320 × 2868 PNG</value>
+    </data>
+    <data name="HomeHowTitle" xml:space="preserve">
+        <value>如何融入您的工作流程</value>
+    </data>
+    <data name="HomeHowStep1Title" xml:space="preserve">
+        <value>交给你的 AI</value>
+    </data>
+    <data name="HomeHowStep1Text" xml:space="preserve">
+        <value>向 Claude、Codex、GitHub Copilot、Gemini 或 Junie 提出一个页面、一个功能或一次部署。页面会在这里基于像真实数据一样加载的示例数据构建。</value>
+    </data>
+    <data name="HomeHowStep2Title" xml:space="preserve">
+        <value>检查每种状态</value>
+    </data>
+    <data name="HomeHowStep2Text" xml:space="preserve">
+        <value>在每种设备、主题、语言和数据状态下检查页面，可以逐个查看，也可以并排对比。</value>
+    </data>
+    <data name="HomeHowStep3Title" xml:space="preserve">
+        <value>移入应用</value>
+    </data>
+    <data name="HomeHowStep3Text" xml:space="preserve">
+        <value>按照应用其余部分的构建方式，在应用中重建已确认的设计，并接入真实数据。您的 AI 智能体也会遵循同样的步骤。</value>
+    </data>
+    <data name="HomePagesTitle" xml:space="preserve">
+        <value>此工作台中的页面</value>
+    </data>
+    <data name="HomePagesSubtitle" xml:space="preserve">
+        <value>从这些页面开始，然后在旁边添加您自己的页面。</value>
+    </data>
+    <data name="HomeFooter" xml:space="preserve">
+        <value>工作台是每个用 bit 项目模板创建的项目的一部分。除非您选择发布，否则它只会在您的电脑上运行。</value>
+    </data>
+    <data name="HomeCtaTitle" xml:space="preserve">
+        <value>您的下一个页面，从这里开始</value>
+    </data>
+    <data name="HomeCtaText" xml:space="preserve">
+        <value>让您的 AI 智能体在工作台中设计它。它会用示例数据构建页面，在真实浏览器中检查每种状态，并在编写任何后端代码之前向您展示截图。</value>
+    </data>
+    <data name="HomeCtaOpen" xml:space="preserve">
+        <value>打开工作台</value>
+    </data>
+    <data name="HomeCtaPrompt" xml:space="preserve">
+        <value>在工作台中设计一个订单历史页面，包含加载中、无数据和出错状态，并给我看手机和台式机上的截图。</value>
+    </data>
+    <data name="HomeCtaCopy" xml:space="preserve">
+        <value>复制</value>
+    </data>
+    <data name="HomeCtaCopied" xml:space="preserve">
+        <value>已复制</value>
+    </data>
+    <data name="HomeFooterExplore" xml:space="preserve">
+        <value>探索</value>
+    </data>
+    <data name="HomeFooterLearn" xml:space="preserve">
+        <value>学习</value>
+    </data>
+    <data name="HomeFooterDocs" xml:space="preserve">
+        <value>bit 项目模板文档</value>
+    </data>
+    <data name="HomeFooterComponents" xml:space="preserve">
+        <value>bit BlazorUI 组件</value>
+    </data>
+    <data name="HomeFooterSource" xml:space="preserve">
+        <value>GitHub 上的源代码</value>
+    </data>
+    <data name="OpenCommentsCount" xml:space="preserve">
+        <value>{0} 条待处理评论</value>
+    </data>
+    <data name="HomeChipLive" xml:space="preserve">
+        <value>AI 实时评审</value>
+    </data>
+    <data name="HomeFactAgent" xml:space="preserve">
+        <value>智能体的进度和问题集中在一处</value>
+    </data>
+    <data name="HomeHowStepAnswerTitle" xml:space="preserve">
+        <value>跟进并作答</value>
+    </data>
+    <data name="HomeHowStepAnswerText" xml:space="preserve">
+        <value>关注它的进度，用点击或语音回答它的问题，并在页面上钉评论，它会在您输入时就作出回应。</value>
+    </data>
+    <data name="HomeProgressSubtitle" xml:space="preserve">
+        <value>首次部署、新功能这类长任务会在这里实时汇报，并排显示，无论您开了多少个对话。</value>
+    </data>
+    <data name="HomeProgressPointSteps" xml:space="preserve">
+        <value>每一步、当前步骤和剩余步骤</value>
+    </data>
+    <data name="HomeProgressPointAnswer" xml:space="preserve">
+        <value>用点击或语音回答的问题</value>
+    </data>
+    <data name="HomeProgressPointSound" xml:space="preserve">
+        <value>需要您时会响铃，标签页上也会显示数量</value>
+    </data>
+    <data name="HomeProgressPointSecrets" xml:space="preserve">
+        <value>密钥和密码直接存到该去的地方，从不经过聊天</value>
+    </data>
+    <data name="HomeProgressOpen" xml:space="preserve">
+        <value>打开进度</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>用展板，而不是大段文字</value>
+    </data>
+    <data name="HomeBoardsSubtitle" xml:space="preserve">
+        <value>请您的智能体讲解某件事，它会在这里搭建一个展板，而不是长篇回答，并使用您应用自己的组件和主题。</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>流程或架构，画出来并动起来</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>选项并排，一目了然</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>可以试算的数字，就像计算器</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>打开展板</value>
+    </data>
+    <data name="HomeAgentPageTitle" xml:space="preserve">
+        <value>工作台 · 您的 AI 智能体在这里开发应用，由您来掌舵</value>
+    </data>
+    <data name="HomeAgentHeadline" xml:space="preserve">
+        <value>您的 AI 智能体在这里开发应用，由您来掌舵。</value>
+    </data>
+    <data name="HomeAgentLead" xml:space="preserve">
+        <value>您的 AI 智能体在这里基于示例数据构建每个页面，覆盖每种场景和状态，并在之后每次修改后重新检查。它用可交互的展板向您讲解，您指出哪里要改，甚至可以用语音，跟进它的长任务，做出决定并回答问题。一切都在您的项目里，使用您应用自己的组件和主题。</value>
+    </data>
+    <data name="HomeForWhoTitle" xml:space="preserve">
+        <value>工作台为谁而设</value>
+    </data>
+    <data name="HomeForWhoSubtitle" xml:space="preserve">
+        <value>主要是您的 AI 智能体。您来这里指出问题、做决定、回答问题，并查看它的讲解。</value>
+    </data>
+    <data name="HomeBigAgentBadge" xml:space="preserve">
+        <value>主要用户</value>
+    </data>
+    <data name="HomeBigAgentTitle" xml:space="preserve">
+        <value>您的 AI 智能体</value>
+    </data>
+    <data name="HomeBigAgentText" xml:space="preserve">
+        <value>它在这里按不同场景和数据状态构建每个页面。之后有改动时，它会回来在真实浏览器中手动试一遍，确认没有东西被改坏。</value>
+    </data>
+    <data name="HomeBigAgentNote" xml:space="preserve">
+        <value>您的项目也有自动化测试。</value>
+    </data>
+    <data name="HomeBigYouBadge" xml:space="preserve">
+        <value>为您</value>
+    </data>
+    <data name="HomeBigFeedbackTitle" xml:space="preserve">
+        <value>指出来，说说要改什么</value>
+    </data>
+    <data name="HomeBigFeedbackText" xml:space="preserve">
+        <value>选中页面的任意部分，留下您的反馈，打字或语音都行。智能体会在您输入时就收到，修改页面，并在原处回复您。</value>
+    </data>
+    <data name="HomeBigProgressTitle" xml:space="preserve">
+        <value>跟进任务，做出决定</value>
+    </data>
+    <data name="HomeBigProgressText" xml:space="preserve">
+        <value>查看一个长任务的进展，比如一次部署或一个新功能，做出它需要的决定，并用一次点击、几句话或语音回答它的问题。</value>
+    </data>
+    <data name="HomeCardRealTitle" xml:space="preserve">
+        <value>真实组件</value>
+    </data>
+    <data name="HomeCardRealText" xml:space="preserve">
+        <value>与您的应用相同的 bit BlazorUI 组件、主题和样式，因此您确认的设计，构建出来后看起来完全一样。</value>
+    </data>
+    <data name="HomeCardStatesTitle" xml:space="preserve">
+        <value>每种状态</value>
+    </data>
+    <data name="HomeCardStatesText" xml:space="preserve">
+        <value>加载中、无数据、出错、部分数据和慢速数据，一键即达。</value>
+    </data>
+    <data name="HomeCardDevicesTitle" xml:space="preserve">
+        <value>每种设备</value>
+    </data>
+    <data name="HomeCardDevicesText" xml:space="preserve">
+        <value>按真实尺寸呈现手机、平板和台式机，支持浅色、深色和每种语言。</value>
+    </data>
+    <data name="HomeCardStoresTitle" xml:space="preserve">
+        <value>应用商店截图</value>
+    </data>
+    <data name="HomeCardStoresText" xml:space="preserve">
+        <value>为 App Store、Google Play 和 Microsoft Store 生成像素级精确的图片，带背景和说明文字。</value>
+    </data>
+    <data name="HomeCardHeadStartTitle" xml:space="preserve">
+        <value>快人一步</value>
+    </data>
+    <data name="HomeCardHeadStartText" xml:space="preserve">
+        <value>可直接复用或借鉴的现成页面，例如您应用的主题与组件及其设置页面。</value>
+    </data>
+    <data name="HomeCardSafeTitle" xml:space="preserve">
+        <value>放心尝试</value>
+    </data>
+    <data name="HomeCardSafeText" xml:space="preserve">
+        <value>这里的一切都不会连接您的 API 或数据库，因此任何想法都不会破坏您的应用或其数据。</value>
+    </data>
+    <data name="HomeCardManyAppsTitle" xml:space="preserve">
+        <value>多个应用</value>
+    </data>
+    <data name="HomeCardManyAppsText" xml:space="preserve">
+        <value>您的每个应用并排呈现，各有自己的主题。</value>
+    </data>
+    <data name="HomeCardAgentsTitle" xml:space="preserve">
+        <value>任意 AI 智能体</value>
+    </data>
+    <data name="HomeCardAgentsText" xml:space="preserve">
+        <value>Claude Code、Codex、Copilot、Gemini、Junie 或 Cursor。无需 Claude Design 或 Figma。</value>
+    </data>
+    <data name="HomeCardCustomizeTitle" xml:space="preserve">
+        <value>修改工作台本身</value>
+    </data>
+    <data name="HomeCardCustomizeText" xml:space="preserve">
+        <value>让您的智能体添加团队需要的工具、设备和状态。</value>
+    </data>
+    <data name="HomeBoardsPointPages" xml:space="preserve">
+        <value>在应用自己的页面上展示流程，用箭头串联</value>
+    </data>
+</root>

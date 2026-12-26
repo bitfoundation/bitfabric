@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SearchTasks" xml:space="preserve">
+        <value>Aufgaben suchen</value>
+    </data>
+    <data name="ProgressLead" xml:space="preserve">
+        <value>Jede lange Aufgabe Ihrer KI-Agenten, eine pro Chat: was schon erledigt ist, woran der Agent gerade arbeitet, was noch fehlt und was er von Ihnen braucht.</value>
+    </data>
+    <data name="ProgressTasks" xml:space="preserve">
+        <value>Aufgaben</value>
+    </data>
+    <data name="ProgressAllTasks" xml:space="preserve">
+        <value>Alle Aufgaben</value>
+    </data>
+    <data name="ProgressNeedsYou" xml:space="preserve">
+        <value>Wartet auf Sie</value>
+    </data>
+    <data name="ProgressWorking" xml:space="preserve">
+        <value>Läuft</value>
+    </data>
+    <data name="ProgressDone" xml:space="preserve">
+        <value>Fertig</value>
+    </data>
+    <data name="ProgressFailed" xml:space="preserve">
+        <value>Fehlgeschlagen</value>
+    </data>
+    <data name="ProgressStopped" xml:space="preserve">
+        <value>Angehalten</value>
+    </data>
+    <data name="ProgressAgentActive" xml:space="preserve">
+        <value>gerade aktiv</value>
+    </data>
+    <data name="ProgressAgentLastSeen" xml:space="preserve">
+        <value>zuletzt gemeldet {0}</value>
+    </data>
+    <data name="ProgressStarted" xml:space="preserve">
+        <value>Gestartet {0}</value>
+    </data>
+    <data name="ProgressUpdated" xml:space="preserve">
+        <value>Aktualisiert {0}</value>
+    </data>
+    <data name="ProgressYourTurn" xml:space="preserve">
+        <value>Sie sind dran</value>
+    </data>
+    <data name="ProgressYourTurnHint" xml:space="preserve">
+        <value>{0} macht weiter, sobald Sie antworten.</value>
+    </data>
+    <data name="ProgressOpenLink" xml:space="preserve">
+        <value>Öffnen</value>
+    </data>
+    <data name="ProgressDidIt" xml:space="preserve">
+        <value>Erledigt</value>
+    </data>
+    <data name="ProgressNothingForYou" xml:space="preserve">
+        <value>Gehen Sie in Ruhe Ihrem Tag nach. {0} arbeitet weiter, und ein Signalton ruft Sie zurück, sobald Sie etwas entscheiden oder erledigen müssen.</value>
+    </data>
+    <data name="ProgressSteps" xml:space="preserve">
+        <value>Schritte</value>
+    </data>
+    <data name="ProgressNoSteps" xml:space="preserve">
+        <value>Der Agent hat seine Schritte noch nicht aufgelistet.</value>
+    </data>
+    <data name="ProgressStepBlocked" xml:space="preserve">
+        <value>Blockiert</value>
+    </data>
+    <data name="ProgressStepSkipped" xml:space="preserve">
+        <value>Übersprungen</value>
+    </data>
+    <data name="ProgressKeepInMind" xml:space="preserve">
+        <value>Gut zu wissen</value>
+    </data>
+    <data name="ProgressNoteInfo" xml:space="preserve">
+        <value>Hinweis</value>
+    </data>
+    <data name="ProgressNoteWarning" xml:space="preserve">
+        <value>Achtung</value>
+    </data>
+    <data name="ProgressNoteDecision" xml:space="preserve">
+        <value>Entscheidung</value>
+    </data>
+    <data name="ProgressNoteSuccess" xml:space="preserve">
+        <value>Geschafft</value>
+    </data>
+    <data name="ProgressNoteError" xml:space="preserve">
+        <value>Problem</value>
+    </data>
+    <data name="ProgressLinks" xml:space="preserve">
+        <value>Links</value>
+    </data>
+    <data name="ProgressActivity" xml:space="preserve">
+        <value>Verlauf</value>
+    </data>
+    <data name="ProgressMessagePlaceholder" xml:space="preserve">
+        <value>{0} schreiben</value>
+    </data>
+    <data name="ProgressDelete" xml:space="preserve">
+        <value>Diese Aufgabe löschen</value>
+    </data>
+    <data name="ProgressDeleteConfirm" xml:space="preserve">
+        <value>Endgültig löschen?</value>
+    </data>
+    <data name="ProgressRemoveNote" xml:space="preserve">
+        <value>Diesen Hinweis entfernen</value>
+    </data>
+    <data name="ProgressRemoveEntry" xml:space="preserve">
+        <value>Aus dem Verlauf entfernen</value>
+    </data>
+    <data name="ProgressTaskGone" xml:space="preserve">
+        <value>Diese Aufgabe gibt es nicht mehr. Ihr Agent hat sie vielleicht abgeschlossen und entfernt.</value>
+    </data>
+    <data name="ProgressAddNote" xml:space="preserve">
+        <value>Notiz hinzufügen</value>
+    </data>
+    <data name="ProgressAnswerPlaceholder" xml:space="preserve">
+        <value>Ihre Antwort</value>
+    </data>
+    <data name="ProgressNotePlaceholder" xml:space="preserve">
+        <value>Noch etwas? (optional)</value>
+    </data>
+    <data name="ProgressYes" xml:space="preserve">
+        <value>Ja</value>
+    </data>
+    <data name="ProgressNo" xml:space="preserve">
+        <value>Nein</value>
+    </data>
+    <data name="ProgressSendAnswer" xml:space="preserve">
+        <value>Antwort senden</value>
+    </data>
+    <data name="ProgressUseSuggestion" xml:space="preserve">
+        <value>Vorschlag übernehmen</value>
+    </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>Empfohlen</value>
+    </data>
+    <data name="ProgressSent" xml:space="preserve">
+        <value>An {0} gesendet.</value>
+    </data>
+    <data name="ProgressSecretToGitHubEnvironment" xml:space="preserve">
+        <value>Es geht direkt als {0} zu GitHub, als Secret der Umgebung {1}. {2} sieht es nie.</value>
+    </data>
+    <data name="ProgressSecretToGitHub" xml:space="preserve">
+        <value>Es geht direkt als {0} zu GitHub, als Secret des Repositorys. {1} sieht es nie.</value>
+    </data>
+    <data name="ProgressSecretToFile" xml:space="preserve">
+        <value>Es kommt in eine Datei außerhalb des Projekts, die {0} in seinen Befehlen nutzt, ohne es je zu sehen.</value>
+    </data>
+    <data name="ProgressSecretToUserSecrets" xml:space="preserve">
+        <value>Es bleibt auf diesem Computer, in den User Secrets von {1} als {0}. {2} sieht es nie.</value>
+    </data>
+    <data name="ProgressSecretPlaceholder" xml:space="preserve">
+        <value>Hier einfügen</value>
+    </data>
+    <data name="ProgressSecretStore" xml:space="preserve">
+        <value>Speichern</value>
+    </data>
+    <data name="ProgressSecretStored" xml:space="preserve">
+        <value>Gespeichert. {0} macht weiter, ohne es je zu sehen.</value>
+    </data>
+    <data name="ProgressSecretOnlyHere" xml:space="preserve">
+        <value>Ein Secret nimmt nur der Computer an, auf dem diese Werkbank läuft.</value>
+    </data>
+    <data name="ProgressSecretAnswered" xml:space="preserve">
+        <value>Gespeichert, nie angezeigt</value>
+    </data>
+    <data name="ProgressEntryStepDone" xml:space="preserve">
+        <value>Erledigt: {0}</value>
+    </data>
+    <data name="ProgressEntryBoardSubmitted" xml:space="preserve">
+        <value>Abgesendet: {0}</value>
+    </data>
+    <data name="ProgressGuideListTitle" xml:space="preserve">
+        <value>Jeder Chat in einer Liste</value>
+    </data>
+    <data name="ProgressGuideListText" xml:space="preserve">
+        <value>Jeder KI-Chat mit einer langen Aufgabe, etwa der ersten Bereitstellung oder einer neuen Funktion, zeigt hier seinen Fortschritt neben den anderen. Was auf Sie wartet, steht oben.</value>
+    </data>
+    <data name="ProgressGuideTurnTitle" xml:space="preserve">
+        <value>Sie sind dran</value>
+    </data>
+    <data name="ProgressGuideTurnText" xml:space="preserve">
+        <value>Beantworten Sie die Fragen des Agenten mit einem Klick, ein paar Worten oder Ihrer Stimme, und sagen Sie ihm, wenn Ihr Teil erledigt ist. Er macht weiter, sobald Sie senden.</value>
+    </data>
+    <data name="ProgressGuideStepsTitle" xml:space="preserve">
+        <value>Was erledigt ist und was fehlt</value>
+    </data>
+    <data name="ProgressGuideStepsText" xml:space="preserve">
+        <value>Jeder Schritt, den der Agent gemacht hat, der, an dem er gerade ist, und was noch kommt. Die Schritte, die nur Sie tun können, sind markiert.</value>
+    </data>
+    <data name="ProgressGuideActivityTitle" xml:space="preserve">
+        <value>Mit dem Agenten sprechen</value>
+    </data>
+    <data name="ProgressGuideActivityText" xml:space="preserve">
+        <value>Schreiben oder sagen Sie dem Agenten hier alles, was Sie möchten, und lesen Sie, was er wann getan hat. Er liest Ihre Nachricht, wenn er sich das nächste Mal meldet.</value>
+    </data>
+    <data name="ProgressGuideSoundTitle" xml:space="preserve">
+        <value>Er ruft Sie, wenn er Sie braucht</value>
+    </data>
+    <data name="ProgressGuideSoundText" xml:space="preserve">
+        <value>Ein Ton erklingt, wenn ein Agent Sie etwas fragt, außer die Werkbank ist stummgeschaltet, und der Titel des Tabs zählt, was auf Sie wartet. Schalten Sie im Review-Tab einer Seite Benachrichtigungen ein, um auch in einer anderen App eine zu bekommen.</value>
+    </data>
+    <data name="ProgressRunningFrom" xml:space="preserve">
+        <value>Diese Werkbank zeigt den Code von {0}</value>
+    </data>
+    <data name="ProgressReport" xml:space="preserve">
+        <value>Bericht</value>
+    </data>
+    <data name="ProgressPlan" xml:space="preserve">
+        <value>Plan</value>
+    </data>
+    <data name="ProgressPlanRead" xml:space="preserve">
+        <value>Im Vollbild lesen</value>
+    </data>
+    <data name="ProgressPlanTasksDone" xml:space="preserve">
+        <value>{0} von {1} Aufgaben erledigt</value>
+    </data>
+    <data name="ProgressPlanShowAll" xml:space="preserve">
+        <value>Alles anzeigen</value>
+    </data>
+    <data name="ProgressPlanShowLess" xml:space="preserve">
+        <value>Weniger anzeigen</value>
+    </data>
+    <data name="ProgressPlanClose" xml:space="preserve">
+        <value>Schließen</value>
+    </data>
+    <data name="ProgressPlanOutline" xml:space="preserve">
+        <value>Inhalt</value>
+    </data>
+</root>

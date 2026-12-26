@@ -1,0 +1,801 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Rotate" xml:space="preserve">
+        <value>تدوير</value>
+    </data>
+    <data name="OpenInNewTab" xml:space="preserve">
+        <value>فتح في علامة تبويب جديدة</value>
+    </data>
+    <data name="RemoveView" xml:space="preserve">
+        <value>إزالة هذا العرض</value>
+    </data>
+    <data name="NoChrome" xml:space="preserve">
+        <value>بدون إطار التطبيق</value>
+    </data>
+    <data name="Device" xml:space="preserve">
+        <value>الجهاز</value>
+    </data>
+    <data name="Portrait" xml:space="preserve">
+        <value>عمودي</value>
+    </data>
+    <data name="Landscape" xml:space="preserve">
+        <value>أفقي</value>
+    </data>
+    <data name="DeviceFrame" xml:space="preserve">
+        <value>إطار الجهاز</value>
+    </data>
+    <data name="DataState" xml:space="preserve">
+        <value>البيانات</value>
+    </data>
+    <data name="DataStateHint" xml:space="preserve">
+        <value>تقرأ الصفحات بياناتها من الذاكرة بعد تأخير قصير، لذا يمكن عرض كل حالة هنا، حتى الحالات التي يصعب رصدها في تطبيق حقيقي.</value>
+    </data>
+    <data name="AppSection" xml:space="preserve">
+        <value>التطبيق</value>
+    </data>
+    <data name="AppChrome" xml:space="preserve">
+        <value>إطار التطبيق</value>
+    </data>
+    <data name="AppChromeHint" xml:space="preserve">
+        <value>لوحة التنقل والترويسة وقائمة الحساب والشريط السفلي للتطبيق.</value>
+    </data>
+    <data name="SignInState" xml:space="preserve">
+        <value>تسجيل الدخول</value>
+    </data>
+    <data name="Theme" xml:space="preserve">
+        <value>المظهر</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>اللغة</value>
+    </data>
+    <data name="Reset" xml:space="preserve">
+        <value>إعادة تعيين</value>
+    </data>
+    <data name="DeviceGroupPhone" xml:space="preserve">
+        <value>الهواتف</value>
+    </data>
+    <data name="DeviceGroupFoldable" xml:space="preserve">
+        <value>الأجهزة القابلة للطي</value>
+    </data>
+    <data name="DeviceGroupTablet" xml:space="preserve">
+        <value>الأجهزة اللوحية</value>
+    </data>
+    <data name="DeviceGroupLaptop" xml:space="preserve">
+        <value>الحواسيب المحمولة</value>
+    </data>
+    <data name="DeviceGroupDesktop" xml:space="preserve">
+        <value>الحواسيب المكتبية</value>
+    </data>
+    <data name="DeviceGroupStore" xml:space="preserve">
+        <value>مقاسات المتاجر</value>
+    </data>
+    <data name="SearchPages" xml:space="preserve">
+        <value>البحث في الصفحات</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>لا شيء يطابق بحثك.</value>
+    </data>
+    <data name="ToggleWorkbenchTheme" xml:space="preserve">
+        <value>تبديل منضدة العمل بين الوضع الفاتح والداكن</value>
+    </data>
+    <data name="WorkbenchLanguage" xml:space="preserve">
+        <value>لغة منضدة العمل</value>
+    </data>
+    <data name="Backdrop" xml:space="preserve">
+        <value>الخلفية</value>
+    </data>
+    <data name="BackdropHint" xml:space="preserve">
+        <value>يضع الصفحة داخل جهاز على خلفية ملونة مع عنوان، كما تظهر في صفحات التطبيقات على المتاجر.</value>
+    </data>
+    <data name="BackdropBrand" xml:space="preserve">
+        <value>لون التطبيق</value>
+    </data>
+    <data name="BackdropMidnight" xml:space="preserve">
+        <value>منتصف الليل</value>
+    </data>
+    <data name="BackdropSunset" xml:space="preserve">
+        <value>الغروب</value>
+    </data>
+    <data name="BackdropOcean" xml:space="preserve">
+        <value>المحيط</value>
+    </data>
+    <data name="BackdropForest" xml:space="preserve">
+        <value>الغابة</value>
+    </data>
+    <data name="BackdropPaper" xml:space="preserve">
+        <value>الورق</value>
+    </data>
+    <data name="Caption" xml:space="preserve">
+        <value>العنوان</value>
+    </data>
+    <data name="CaptionHint" xml:space="preserve">
+        <value>اترك العنوان فارغًا لاستخدام النص الافتراضي المترجم.</value>
+    </data>
+    <data name="StoreRuleAppStore" xml:space="preserve">
+        <value>الإطارات والعناوين مرحب بها. أول ثلاث لقطات شاشة هي الأهم.</value>
+    </data>
+    <data name="StoreRuleGooglePlay" xml:space="preserve">
+        <value>لا تنصح Google Play بإطارات الأجهزة. اجعل العناوين قصيرة، دون كلمات مثل الأفضل أو جديد.</value>
+    </data>
+    <data name="StoreRuleMicrosoftStore" xml:space="preserve">
+        <value>لا يسمح Microsoft Store بإضافة نصوص أو شعارات. أضف العناوين في Partner Center بدلًا من ذلك.</value>
+    </data>
+    <data name="SignedInAs" xml:space="preserve">
+        <value>مسجّل الدخول باسم</value>
+    </data>
+    <data name="Width" xml:space="preserve">
+        <value>العرض</value>
+    </data>
+    <data name="Height" xml:space="preserve">
+        <value>الارتفاع</value>
+    </data>
+    <data name="CustomSizeHint" xml:space="preserve">
+        <value>اسحب حافة العرض أو زاويته لتغيير حجمه، أو اكتب المقاس.</value>
+    </data>
+    <data name="PageSection" xml:space="preserve">
+        <value>هذه الصفحة</value>
+    </data>
+    <data name="Variant" xml:space="preserve">
+        <value>خيار التصميم</value>
+    </data>
+    <data name="PageSectionHint" xml:space="preserve">
+        <value>تحدد الصفحة هذه الخيارات بنفسها، للحالات التي يجب أن تبدو فيها بشكل صحيح. ويُضاف كل اختيار إلى الرابط ولقطات الشاشة.</value>
+    </data>
+    <data name="ThemeTweaks" xml:space="preserve">
+        <value>تجربة المظهر</value>
+    </data>
+    <data name="AccentColor" xml:space="preserve">
+        <value>اللون الأساسي</value>
+    </data>
+    <data name="ThemeDefault" xml:space="preserve">
+        <value>المظهر</value>
+    </data>
+    <data name="CustomColor" xml:space="preserve">
+        <value>لونك الخاص</value>
+    </data>
+    <data name="Accessibility" xml:space="preserve">
+        <value>إمكانية الوصول</value>
+    </data>
+    <data name="TextSize" xml:space="preserve">
+        <value>حجم النص</value>
+    </data>
+    <data name="ReduceMotion" xml:space="preserve">
+        <value>تقليل الحركة</value>
+    </data>
+    <data name="ColorVision" xml:space="preserve">
+        <value>رؤية الألوان</value>
+    </data>
+    <data name="AccessibilityHint" xml:space="preserve">
+        <value>نص أكبر كما يجعله إعداد الهاتف أو المتصفح، وبلا حركات، وكيف يرى المصابون بعمى الألوان الصفحة.</value>
+    </data>
+    <data name="DeviceGroupCustom" xml:space="preserve">
+        <value>أي مقاس</value>
+    </data>
+    <data name="CustomSize" xml:space="preserve">
+        <value>مقاس مخصص</value>
+    </data>
+    <data name="VisionTypical" xml:space="preserve">
+        <value>عادية</value>
+    </data>
+    <data name="VisionProtanopia" xml:space="preserve">
+        <value>بدون أحمر (بروتانوبيا)</value>
+    </data>
+    <data name="VisionDeuteranopia" xml:space="preserve">
+        <value>بدون أخضر (ديوترانوبيا)</value>
+    </data>
+    <data name="VisionTritanopia" xml:space="preserve">
+        <value>بدون أزرق (تريتانوبيا)</value>
+    </data>
+    <data name="VisionAchromatopsia" xml:space="preserve">
+        <value>بدون ألوان (أكروماتوبسيا)</value>
+    </data>
+    <data name="Breakpoints" xml:space="preserve">
+        <value>نقاط التوقف في التطبيق</value>
+    </data>
+    <data name="PageStatus" xml:space="preserve">
+        <value>حالة المراجعة</value>
+    </data>
+    <data name="NoAgentListening" xml:space="preserve">
+        <value>لا يوجد وكيل يستمع. اطلب من وكيلك أن يمرّ على تعليقات المراجعة في منضدة العمل، وسيردّ على كل تعليق هنا.</value>
+    </data>
+    <data name="CommentWaitsForAgent" xml:space="preserve">
+        <value>تم الاستلام. بمجرد اتصال وكيل ذكاء اصطناعي، سينجز هذا نيابةً عنك. لتوصيله، اطلب فقط من الذكاء الاصطناعي الذي تستخدمه تشغيل مشروع Workbench.</value>
+    </data>
+    <data name="CommentStaysInTab" xml:space="preserve">
+        <value>هذه النسخة مشتركة، لذا يبقى تعليقك في علامة التبويب هذه فقط. في مشروعك، اطلب فقط من الذكاء الاصطناعي الذي تستخدمه تشغيل مشروع Workbench، وسيتولى تعليقات كهذا.</value>
+    </data>
+    <data name="AgentListening" xml:space="preserve">
+        <value>{0} يستمع إلى التعليقات</value>
+    </data>
+    <data name="AgentWorkingOn" xml:space="preserve">
+        <value>{0} يعمل على #{1}</value>
+    </data>
+    <data name="NewComment" xml:space="preserve">
+        <value>تعليق جديد</value>
+    </data>
+    <data name="YourName" xml:space="preserve">
+        <value>اسمك</value>
+    </data>
+    <data name="CommentPlaceholder" xml:space="preserve">
+        <value>ما الذي يجب تغييره هنا؟</value>
+    </data>
+    <data name="OpenComments" xml:space="preserve">
+        <value>المفتوحة ({0})</value>
+    </data>
+    <data name="DoneComments" xml:space="preserve">
+        <value>المنجزة ({0})</value>
+    </data>
+    <data name="NoComments" xml:space="preserve">
+        <value>لا توجد تعليقات بعد. اختر «تعليق» في الأعلى وانقر في أي مكان على الصفحة.</value>
+    </data>
+    <data name="NoDoneComments" xml:space="preserve">
+        <value>لم يُنجز شيء بعد.</value>
+    </data>
+    <data name="ReviewStatusOpen" xml:space="preserve">
+        <value>مفتوح</value>
+    </data>
+    <data name="ReviewStatusWorking" xml:space="preserve">
+        <value>قيد العمل</value>
+    </data>
+    <data name="ReviewStatusDone" xml:space="preserve">
+        <value>منجز</value>
+    </data>
+    <data name="AgentTasks" xml:space="preserve">
+        <value>خطة الوكيل</value>
+    </data>
+    <data name="ReplyPlaceholder" xml:space="preserve">
+        <value>رد</value>
+    </data>
+    <data name="Reply" xml:space="preserve">
+        <value>رد</value>
+    </data>
+    <data name="Reopen" xml:space="preserve">
+        <value>إعادة فتح</value>
+    </data>
+    <data name="Resolve" xml:space="preserve">
+        <value>تم</value>
+    </data>
+    <data name="ShowView" xml:space="preserve">
+        <value>إظهار العرض</value>
+    </data>
+    <data name="DeleteComment" xml:space="preserve">
+        <value>حذف التعليق</value>
+    </data>
+    <data name="ChecksTitle" xml:space="preserve">
+        <value>التحقق من هذا العرض</value>
+    </data>
+    <data name="ChecksHint" xml:space="preserve">
+        <value>يُجرى على العرض المحدد، بجهازه ومظهره ولغته وبياناته، وعلى كل علامة تبويب ولوحة وقائمة فيه بالتناوب: تحقّق من إمكانية الوصول (axe-core) وبحث عن الألوان التي لا تأتي من المظهر.</value>
+    </data>
+    <data name="RunChecks" xml:space="preserve">
+        <value>بدء التحقق</value>
+    </data>
+    <data name="ChecksExportAll" xml:space="preserve">
+        <value>تصدير الكل</value>
+    </data>
+    <data name="ChecksExportHint" xml:space="preserve">
+        <value>ينسخ موجّهًا واحدًا لوكيل ذكاء اصطناعي فيه كل النتائج: ما الخطأ وأين.</value>
+    </data>
+    <data name="ChecksExported" xml:space="preserve">
+        <value>تم النسخ</value>
+    </data>
+    <data name="ChecksAsked" xml:space="preserve">
+        <value>تم الطلب</value>
+    </data>
+    <data name="ChecksStopped" xml:space="preserve">
+        <value>توقّف التحقق بعد {0} فحصًا، فلم تُفتح بعض أجزاء الصفحة.</value>
+    </data>
+    <data name="ChecksPromptTitle" xml:space="preserve">
+        <value>نتائج التحقق لصفحة {0}</value>
+    </data>
+    <data name="ChecksPromptIntro" xml:space="preserve">
+        <value>تحقّقت Workbench من صفحة {0} في العرض {1}، الذي يحدد جهازها ومظهرها ولغتها وبياناتها. وفتحت علامات تبويب الصفحة ولوحاتها وقوائمها واحدة تلو الأخرى، والنتيجة التي وُجدت في إحداها تذكر أيّها.</value>
+    </data>
+    <data name="ChecksPromptAsk" xml:space="preserve">
+        <value>أصلِح ما تسببه شيفرة الصفحة نفسها، ثم شغّل {0} للتحقق مرة أخرى. أبلِغ عن أي نتيجة تأتي من داخل أحد مكوّنات bit BlazorUI أو من إطار التطبيق بدل الالتفاف عليها في الصفحة. اللون الذي يمثّل بيانات، مثل لون فئة، يوضع في خاصية مخصّصة --data-color.</value>
+    </data>
+    <data name="ChecksPromptWhere" xml:space="preserve">
+        <value>المكان: {0}</value>
+    </data>
+    <data name="ChecksPromptRule" xml:space="preserve">
+        <value>القاعدة: {0}</value>
+    </data>
+    <data name="ChecksPromptExample" xml:space="preserve">
+        <value>مثلًا {0}: {1}</value>
+    </data>
+    <data name="ChecksAskAccessibility" xml:space="preserve">
+        <value>وجد تبويب التحقق مشكلة إمكانية الوصول هذه هنا. أصلِحها إن كانت شيفرة الصفحة نفسها سببها، وإن كانت تأتي من داخل أحد مكوّنات bit BlazorUI أو من إطار التطبيق فأخبرني بدلًا من ذلك.</value>
+    </data>
+    <data name="ChecksAskTheme" xml:space="preserve">
+        <value>وجد تبويب التحقق هذا اللون هنا، وهو لا يطابق أيًّا من ألوان المظهر. استخدم لونًا من المظهر بدلًا منه، وإن كان يمثّل بيانات، مثل لون فئة، فضعه في خاصية مخصّصة --data-color.</value>
+    </data>
+    <data name="ChecksFailed" xml:space="preserve">
+        <value>تعذّر إجراء التحقق على هذا العرض. انتظر حتى يكتمل تحميله ثم حاول مرة أخرى.</value>
+    </data>
+    <data name="AccessibilityFindings" xml:space="preserve">
+        <value>إمكانية الوصول ({0})</value>
+    </data>
+    <data name="NoAccessibilityFindings" xml:space="preserve">
+        <value>لم يتم العثور على مشكلات.</value>
+    </data>
+    <data name="ImpactCritical" xml:space="preserve">
+        <value>حرج</value>
+    </data>
+    <data name="ImpactSerious" xml:space="preserve">
+        <value>خطير</value>
+    </data>
+    <data name="ImpactModerate" xml:space="preserve">
+        <value>متوسط</value>
+    </data>
+    <data name="ImpactMinor" xml:space="preserve">
+        <value>طفيف</value>
+    </data>
+    <data name="ShowOnPage" xml:space="preserve">
+        <value>إظهار</value>
+    </data>
+    <data name="LearnMore" xml:space="preserve">
+        <value>اعرف المزيد</value>
+    </data>
+    <data name="ThemeFindings" xml:space="preserve">
+        <value>ألوان خارج المظهر ({0})</value>
+    </data>
+    <data name="ThemeFindingsHint" xml:space="preserve">
+        <value>ألوان تحددها الصفحة بنفسها ولا تأتي من المظهر ولا من مزج أحد ألوانه بالأبيض أو الأسود أو الخلفية. يستثني مكونات bit والمخططات والألوان المُمرَّرة عبر --data-color.</value>
+    </data>
+    <data name="EditText" xml:space="preserve">
+        <value>تحرير النص</value>
+    </data>
+    <data name="EditTextHint" xml:space="preserve">
+        <value>انقر على أي نص في الصفحة لتغييره بكل اللغات.</value>
+    </data>
+    <data name="TextNotTranslated" xml:space="preserve">
+        <value>هذا النص مكتوب في الصفحة نفسها وليس في ملفات الترجمة بعد، لذا يظهر بالشكل نفسه في كل اللغات.</value>
+    </data>
+    <data name="MoveTextRequest" xml:space="preserve">
+        <value>انقل هذا النص إلى ملفات الترجمة وترجمه: «{0}»</value>
+    </data>
+    <data name="AskTheAgent" xml:space="preserve">
+        <value>اطلب من الوكيل</value>
+    </data>
+    <data name="TextKey" xml:space="preserve">
+        <value>أي نص</value>
+    </data>
+    <data name="SaveTranslations" xml:space="preserve">
+        <value>حفظ</value>
+    </data>
+    <data name="SaveTranslationsHint" xml:space="preserve">
+        <value>يحفظ في ملفات الترجمة ويعيد تحميل العروض. ويرى وكيلك التغيير في git.</value>
+    </data>
+    <data name="ChangeTextRequest" xml:space="preserve">
+        <value>غيّر النص {0} · {1}:</value>
+    </data>
+    <data name="AgentOffline" xml:space="preserve">
+        <value>الوكيل غير متصل</value>
+    </data>
+    <data name="NoCommentsYet" xml:space="preserve">
+        <value>لا توجد تعليقات بعد.</value>
+    </data>
+    <data name="PinComment" xml:space="preserve">
+        <value>أضف تعليقًا على الصفحة</value>
+    </data>
+    <data name="ReplyNotifications" xml:space="preserve">
+        <value>نبّهني عندما يرد الوكيل</value>
+    </data>
+    <data name="NotificationsBlocked" xml:space="preserve">
+        <value>يحظر المتصفح الإشعارات من هذا الموقع. اسمح بها من إعدادات الموقع.</value>
+    </data>
+    <data name="AgentRepliedOn" xml:space="preserve">
+        <value>ردّ {0} على {1}</value>
+    </data>
+    <data name="DeleteCommentConfirm" xml:space="preserve">
+        <value>حذف هذا التعليق؟</value>
+    </data>
+    <data name="SaveTranslationsFailed" xml:space="preserve">
+        <value>تعذّر حفظ الترجمات.</value>
+    </data>
+    <data name="DeviceLaptop" xml:space="preserve">
+        <value>حاسوب محمول {0}</value>
+    </data>
+    <data name="DeviceDesktop" xml:space="preserve">
+        <value>حاسوب مكتبي {0}</value>
+    </data>
+    <data name="DevicePhone" xml:space="preserve">
+        <value>هاتف {0}</value>
+    </data>
+    <data name="DeviceTablet" xml:space="preserve">
+        <value>جهاز لوحي {0}</value>
+    </data>
+    <data name="DeviceOpen" xml:space="preserve">
+        <value>{0} (مفتوح)</value>
+    </data>
+    <data name="AccentPurple" xml:space="preserve">
+        <value>بنفسجي</value>
+    </data>
+    <data name="AccentGreen" xml:space="preserve">
+        <value>أخضر</value>
+    </data>
+    <data name="AccentOrange" xml:space="preserve">
+        <value>برتقالي</value>
+    </data>
+    <data name="AccentTeal" xml:space="preserve">
+        <value>أزرق مخضر</value>
+    </data>
+    <data name="AccentRose" xml:space="preserve">
+        <value>وردي</value>
+    </data>
+    <data name="TextKeepPlaceholders" xml:space="preserve">
+        <value>أبقِ العناصر النائبة بين الأقواس المعقوفة كما هي في النص الأصلي، وإلا فلن تتمكن الصفحة من عرض هذا النص.</value>
+    </data>
+    <data name="MuteReplySound" xml:space="preserve">
+        <value>كتم صوت ردود الوكيل</value>
+    </data>
+    <data name="ComponentPanelNote" xml:space="preserve">
+        <value>للتغييرات السريعة/البسيطة فقط. اكتب أي شيء آخر في تبويب المراجعة وسيتولّاه الوكيل.</value>
+    </data>
+    <data name="ComponentPanelHint" xml:space="preserve">
+        <value>انقر مكوّنًا في العرض لترى معاملاته وتغيّرها.</value>
+    </data>
+    <data name="ComponentNotReadable" xml:space="preserve">
+        <value>هذا ليس مكوّن bit BlazorUI، أو لم يعد في الصفحة، لذا لا توجد معاملات لعرضها.</value>
+    </data>
+    <data name="ComponentDrawnBy" xml:space="preserve">
+        <value>يرسم {0} هذا الجزء بنفسه، لذا يتغيّر عبر معاملات {0}.</value>
+    </data>
+    <data name="ComponentTagNotFound" xml:space="preserve">
+        <value>لم يُعثر على وسمه في الشيفرة، لذا قيمه للقراءة فقط هنا.</value>
+    </data>
+    <data name="ComponentFilter" xml:space="preserve">
+        <value>تصفية</value>
+    </data>
+    <data name="ComponentParameters" xml:space="preserve">
+        <value>المعاملات</value>
+    </data>
+    <data name="ComponentInheritedParameters" xml:space="preserve">
+        <value>المعاملات الموروثة</value>
+    </data>
+    <data name="ComponentStyles" xml:space="preserve">
+        <value>الأنماط والفئات</value>
+    </data>
+    <data name="ComponentCssVariables" xml:space="preserve">
+        <value>متغيرات CSS</value>
+    </data>
+    <data name="ComponentVariablesHint" xml:space="preserve">
+        <value>القيمة التي تضبطها هنا تُكتب في Style المكوّن.</value>
+    </data>
+    <data name="ComponentVariablesReadOnly" xml:space="preserve">
+        <value>لا يمكن تغيير هذه هنا إلا عندما يمكن تغيير Style المكوّن.</value>
+    </data>
+    <data name="ComponentThemeVariables" xml:space="preserve">
+        <value>من السمة</value>
+    </data>
+    <data name="ComponentSetByCode" xml:space="preserve">
+        <value>تضبطه الشيفرة</value>
+    </data>
+    <data name="ComponentReset" xml:space="preserve">
+        <value>العودة إلى الافتراضي</value>
+    </data>
+    <data name="ComponentNotSet" xml:space="preserve">
+        <value>غير مضبوط</value>
+    </data>
+    <data name="ComponentSavedHotReload" xml:space="preserve">
+        <value>حُفظ في {0}. سيُظهره Hot reload بعد لحظة.</value>
+    </data>
+    <data name="ComponentSaveFailed" xml:space="preserve">
+        <value>تعذّر حفظ التغيير؛ ربما تحرّك وسمه. انقر المكوّن مرة أخرى.</value>
+    </data>
+    <data name="IconPick" xml:space="preserve">
+        <value>اختر أيقونة</value>
+    </data>
+    <data name="IconSearch" xml:space="preserve">
+        <value>ابحث في الأيقونات</value>
+    </data>
+    <data name="IconMore" xml:space="preserve">
+        <value>{0} أخرى. اكتب لتضييقها.</value>
+    </data>
+    <data name="ColorPick" xml:space="preserve">
+        <value>اختر لونًا</value>
+    </data>
+    <data name="SuggestShow" xml:space="preserve">
+        <value>القيم المقترحة</value>
+    </data>
+    <data name="AgentNotConnected" xml:space="preserve">
+        <value>الوكيل غير متصل</value>
+    </data>
+    <data name="LimitedExperience" xml:space="preserve">
+        <value>تجربة محدودة</value>
+    </data>
+    <data name="AgentNotConnectedHint" xml:space="preserve">
+        <value>يمكنك الاستكشاف وتبديل العروض والتقاط لقطات الشاشة وكتابة التعليقات. أما أي تغيير آخر فيتطلب وكيل ذكاء اصطناعي يشغّل Workbench.</value>
+    </data>
+    <data name="ProgressGroupNeedsYou" xml:space="preserve">
+        <value>بحاجة إليك</value>
+    </data>
+    <data name="ProgressGroupWorking" xml:space="preserve">
+        <value>قيد التنفيذ</value>
+    </data>
+    <data name="ProgressGroupFinished" xml:space="preserve">
+        <value>منتهية</value>
+    </data>
+    <data name="ProgressAgentNeedsYou" xml:space="preserve">
+        <value>{0} بحاجة إليك</value>
+    </data>
+    <data name="ProgressAgentFinished" xml:space="preserve">
+        <value>أنهى {0} مهمة</value>
+    </data>
+    <data name="ProgressAgentStopped" xml:space="preserve">
+        <value>أوقف {0} مهمة</value>
+    </data>
+    <data name="Dictate" xml:space="preserve">
+        <value>الإملاء الصوتي</value>
+    </data>
+    <data name="DictateIn" xml:space="preserve">
+        <value>تحدّث بدل الكتابة ({0})</value>
+    </data>
+    <data name="StopDictation" xml:space="preserve">
+        <value>إيقاف الاستماع</value>
+    </data>
+    <data name="DictationLanguage" xml:space="preserve">
+        <value>لغة الإملاء الصوتي</value>
+    </data>
+    <data name="Listening" xml:space="preserve">
+        <value>يستمع…</value>
+    </data>
+    <data name="MicrophoneBlocked" xml:space="preserve">
+        <value>حظر المتصفح الميكروفون. اسمح به لهذا الموقع من شريط العنوان ثم حاول مجددًا.</value>
+    </data>
+    <data name="DictationNeedsNetwork" xml:space="preserve">
+        <value>يحتاج الإملاء الصوتي إلى اتصال بالإنترنت في هذا المتصفح.</value>
+    </data>
+    <data name="DictationLanguageNotSupported" xml:space="preserve">
+        <value>لا يدعم هذا المتصفح الإملاء الصوتي بـ{0}.</value>
+    </data>
+    <data name="DictationFailed" xml:space="preserve">
+        <value>لم يبدأ الإملاء الصوتي. حاول مجددًا أو اكتب بدلًا من ذلك.</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>أقسام منضدة العمل</value>
+    </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>مشاركة منضدة العمل</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>تمت مشاركتها مع {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>تحتاج المشاركة إلى وكيل ذكاء اصطناعي متصل بمنضدة العمل</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>جارٍ طلب رابط من وكيلك…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>يُنشئ {0} رابطك…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>لا يستطيع فتحه إلا {0}.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>لم يتسلّمه أي وكيل بعد. إن لم يفعل وكيلك، فاطلب منه في المحادثة أن يشارك منضدة العمل باستخدام bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>رمز QR للرابط</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>الرابط</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>تم النسخ</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>نسخ</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>فتح</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>لا يستطيع فتحه إلا {0}، كلٌّ بعد رمز يرسله إليه Cloudflare بالبريد الإلكتروني. ويعمل ما دام هذا الحاسوب ومنضدة العمل و bit share الخاص بالوكيل قيد التشغيل.</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>ما الذي يمكنهم فعله</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>العرض فقط</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>العرض والتعليق</value>
+    </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>الرابط إلى «التقدّم» يُظهر لهم مهام الوكلاء، ويتيح لهم الإجابة عن أسئلة الوكلاء والكتابة إليهم.</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>إيقاف المشاركة</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>جارٍ طلب إيقاف الرابط من {0}…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>جارٍ طلب إيقاف الرابط من الوكيل…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>لم يوقفه أي وكيل بعد. سيعمل حتى يتوقف bit share الذي يقف خلفه؛ انسَه لإنشاء رابط جديد.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>انسَه</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>لم يتمكن الوكيل من إنشاء الرابط</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>ينشئ وكيلك رابطًا عامًا إلى منضدة العمل هذه باستخدام bit share. لا تستطيع فتحه إلا عناوين البريد الإلكتروني أدناه: يرسل Cloudflare إلى كل منها رمزًا أولًا.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>من يمكنه فتحه</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>افصل بين العناوين بفواصل. ⁨*@⁩ متبوعة بنطاق تسمح لكل من في ذلك النطاق بالدخول.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>اكتب عناوين بريد إلكتروني، مثل you@example.com، أو ⁨*@⁩ ونطاقًا.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>لا يوجد وكيل ذكاء اصطناعي متصل بمنضدة العمل. اطلب من وكيلك تشغيلها.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>حاول مرة أخرى</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>إنشاء الرابط</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>رابط منضدة العمل جاهز</value>
+    </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>عرض الكل ({0})</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>عرض أقل</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>أيضًا في {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>حذف «{0}»</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>احذف اللوحة «{0}»</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>احذف الصفحة «{0}»</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>وكيلك هو من يحذفها</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>انسخ هذا إلى محادثة وكيلك واضغط Enter:</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>شريط الموافقة</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>سؤال الخصوصية في التطبيق، كما في أول زيارة.</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>في متصفح الهاتف</value>
+    </data>
+</root>
