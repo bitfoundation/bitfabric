@@ -7,7 +7,8 @@ using Boilerplate.Tests.Internal.Infrastructure.Services;
 namespace Boilerplate.Tests.Internal.Features.Multitenancy;
 
 /// <summary>
-/// One deployment serves two stores, each at an address of its own with a logo, a color, an assistant and products of its own.
+/// One deployment serves two stores, each at an address of its own with a logo, a color, an assistant and products of its
+/// own. Summit has two: a sub domain, which the app finds by the store's name, and a domain of its own, by the whole host.
 /// Which one a visit gets is worked out again on each way to the api - the prerender, the calls of Blazor Server and of
 /// WebAssembly, and the socket the chatbot answers over - and each goes through Cloudflare its own way, so one of them can
 /// show or answer for the wrong store while the others are right.
@@ -18,17 +19,19 @@ public partial class WebWhiteLabelTests : AppTestBase
     protected override IAppOpener AppOpener => new WebAppOpener();
 
     [TestMethod]
-    [DataRow("Summit", "Server", DisplayName = "Summit on Blazor Server")]
-    [DataRow("Summit", "WebAssembly", DisplayName = "Summit on WebAssembly")]
-    [DataRow("Willow", "WebAssembly", DisplayName = "Willow on WebAssembly")]
-    public async Task AStoresAddress_Should_ShowThatStore_FromTheFirstHtmlToTheChatbot(string storeName, string renderer)
+    [DataRow(DeployedApps.Summit, "Server", DisplayName = "Summit on Blazor Server")]
+    [DataRow(DeployedApps.Summit, "WebAssembly", DisplayName = "Summit on WebAssembly")]
+    [DataRow(DeployedApps.SummitCustomDomain, "Server", DisplayName = "Summit's own domain on Blazor Server")]
+    [DataRow(DeployedApps.SummitCustomDomain, "WebAssembly", DisplayName = "Summit's own domain on WebAssembly")]
+    [DataRow(DeployedApps.Willow, "WebAssembly", DisplayName = "Willow on WebAssembly")]
+    public async Task AStoresAddress_Should_ShowThatStore_FromTheFirstHtmlToTheChatbot(string address, string renderer)
     {
         var (summit, willow) = await ReadStores();
-        var (store, otherStore) = storeName is "Summit" ? (summit, willow) : (willow, summit);
+        var (store, otherStore) = address is DeployedApps.Willow ? (willow, summit) : (summit, willow);
 
-        await Page.GotoAsync(store.Address);
+        await Page.GotoAsync(address);
 
-        var html = await (await LoadOn(Page, renderer, store.Address)).TextAsync();
+        var html = await (await LoadOn(Page, renderer, address)).TextAsync();
         AssertHtmlShows(html, store, otherStore);
 
         await AssertAppShows(store, otherStore);
