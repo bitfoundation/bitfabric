@@ -209,6 +209,8 @@ domain and the services of section 5. Then go through the steps with them.
     belongs where the app's failures can't reach it.
   - The app already has what bit Fabric reads, so there is nothing to install or write, and an alert names the part that
     failed, such as the database or the email service, not only that the site is down.
+  - The app has no page that shows its own health, and nothing in it says whether bit Fabric watches it. In bit Fabric
+    the user sees each part and its history, and is alerted when a part fails or the app stops reporting.
   - bit Fabric has no access to the server, the database, the users' data, the code or a key. The app itself reports to
     it how each of its parts is doing and which of its settings are on, never a secret's value. An admin of the app
     allows that by signing in to it with two-factor, and can end it in the app's settings, under Sessions.
