@@ -480,6 +480,14 @@ jobs:
         working-directory: src/Fabric
 
     steps:
+
+      # Native AOT fills most of the runner's free disk. The Android NDK stays, as it links with it.
+      - name: Free disk space
+        working-directory: ${{ github.workspace }}
+        run: |
+          sudo rm -rf /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /usr/share/miniconda /opt/az
+          df -h /
+
       - name: Checkout bit Fabric's code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -542,7 +550,8 @@ jobs:
           LandingPageUrl: ${{ vars.LANDING_PAGE_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
-      # Native AOT compiles the app once for each Android ABI.
+      # Native AOT compiles the whole app once for each processor, so only for the phones' and tablets', arm64. To install
+      # this build on an x64 emulator or Chromebook too, remove -r here and android-arm64 from the path of Upload artifact.
       - name: Publish aab
         timeout-minutes: 45
         env:
@@ -550,7 +559,7 @@ jobs:
           # quotes of its own, so a comma in it doesn't end the property.
           APP_TITLE: ${{ vars.APP_TITLE }}
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
-        run: dotnet publish src/Client/Bit.Fabric.Client.Maui/Bit.Fabric.Client.Maui.csproj -c Release -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=\"$APP_TITLE\"" ${BUILD_NUMBER:+-p:ApplicationVersion=$BUILD_NUMBER} -p:AndroidPackageFormat=aab -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="Bit.Fabric.keystore" -p:AndroidSigningKeyAlias=Bit.Fabric -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ needs.code.outputs.sha }} -f net11.0-android
+        run: dotnet publish src/Client/Bit.Fabric.Client.Maui/Bit.Fabric.Client.Maui.csproj -c Release -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=\"$APP_TITLE\"" ${BUILD_NUMBER:+-p:ApplicationVersion=$BUILD_NUMBER} -r android-arm64 -p:AndroidPackageFormat=aab -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="Bit.Fabric.keystore" -p:AndroidSigningKeyAlias=Bit.Fabric -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ needs.code.outputs.sha }} -f net11.0-android
 
       - name: Upload artifact
         id: artifact
@@ -558,7 +567,7 @@ jobs:
         timeout-minutes: 10
         with:
           name: android-bundle
-          path: src/Fabric/src/Client/Bit.Fabric.Client.Maui/bin/Release/net11.0-android/*-Signed.*
+          path: src/Fabric/src/Client/Bit.Fabric.Client.Maui/bin/Release/net11.0-android/android-arm64/*-Signed.*
           retention-days: 1
 
       - name: Attest artifact

@@ -241,7 +241,7 @@ public static class CiCdTourFacts
             [
                 ["Windows", "an installer with automatic updates (Velopack)", "Azure Artifact Signing, once the `CODE_SIGNING_*` settings are there, so Windows shows your organization as the publisher"],
                 ["Linux", "an AppImage with automatic updates (Velopack)", "nothing Linux checks; in a public repository, GitHub's attestation shows which run built it"],
-                ["Android", "an `.aab` for Google Play", "your keystore: `bit pipeline` creates it, and `bit keys android` writes one as a file"],
+                ["Android", "an `.aab` for Google Play, for the arm64 processors of phones and tablets", "your keystore: `bit pipeline` creates it, and `bit keys android` writes one as a file"],
                 ["iOS", "an `.ipa` for the App Store", "a certificate and a provisioning profile, with no Mac: given an App Store Connect API key, `bit pipeline` creates them, and `bit keys apple` writes them as files"]
             ]),
             new GuideCallout(true, "Keep the Android keystore safe", "Without it you can't update the app on Google Play."),
