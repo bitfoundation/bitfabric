@@ -7,7 +7,7 @@ namespace Boilerplate.LandingPage.Tests.Features;
 [TestClass, DoNotParallelize]
 public class ServiceTests
 {
-    private const string AppleAppId = "1234567890";
+    private const string AppleAppId = "6470912385";
 
     private static readonly LandingSite app = LandingSites.Find("ecommerce") ?? LandingSites.All[0];
     private static readonly string? ownAppleAppId = app.AppleAppId;
