@@ -60,8 +60,6 @@
         <PackageVersion Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" Version="0.1.0-preview.18.26618.3" />
         <PackageVersion Include="Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView" Version="0.1.0-preview.18.26618.3" />
 <!--/+:msbuild-conditional:noEmit -->
-        <PackageVersion Include="ModelContextProtocol" Version="2.5.0" />
-        <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
         <PackageVersion Include="System.Linq.Dynamic.Core" Version="1.8.1" />
         <PackageVersion Condition=" '$(aspire)' == 'true' OR '$(aspire)' == '' " Include="Aspire.Hosting.AppHost" Version="17.0.2" />
         <PackageVersion Condition=" '$(aspire)' == 'true' OR '$(aspire)' == '' " Include="Aspire.Hosting.Testing" Version="17.0.2" />
@@ -181,6 +179,8 @@
         <PackageVersion Condition=" ('$(signalR)' == 'true' OR '$(signalR)' == '') OR ('$(database)' == 'PostgreSQL' OR '$(database)' == '') OR ('$(database)' == 'SqlServer' OR '$(database)' == '') " Include="Microsoft.Agents.AI.Hosting" Version="1.29.0-preview.261207.1" />
         <PackageVersion Include="AspNet.Security.OAuth.Apple" Version="11.0.1" />
         <PackageVersion Include="AspNet.Security.OAuth.GitHub" Version="11.0.1" />
+        <PackageVersion Include="ModelContextProtocol" Version="2.5.0" />
+        <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
         <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
     </ItemGroup>
     <ItemGroup Condition=" '$(framework)' == 'net10.0' ">
@@ -232,6 +232,8 @@
         <PackageVersion Condition=" ('$(signalR)' == 'true' OR '$(signalR)' == '') OR ('$(database)' == 'PostgreSQL' OR '$(database)' == '') OR ('$(database)' == 'SqlServer' OR '$(database)' == '') " Include="Microsoft.Agents.AI.Hosting" Version="1.28.0-preview.261106.1" />
         <PackageVersion Include="AspNet.Security.OAuth.Apple" Version="10.1.0" />
         <PackageVersion Include="AspNet.Security.OAuth.GitHub" Version="10.1.0" />
+        <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
+        <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
         <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
     </ItemGroup>
 <!--/-:msbuild-conditional:noEmit -->
