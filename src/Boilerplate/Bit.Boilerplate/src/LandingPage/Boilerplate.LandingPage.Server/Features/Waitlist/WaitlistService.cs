@@ -1,6 +1,7 @@
 using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Threading.RateLimiting;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Boilerplate.LandingPage.Server.Features.Email;
 using Boilerplate.LandingPage.Server.Features.Email.Templates;
 
@@ -132,9 +133,14 @@ public sealed partial class WaitlistService(
 
 public static class WaitlistEndpoints
 {
-    public static IServiceCollection AddLandingWaitlist(this IServiceCollection services)
+    public static IServiceCollection AddLandingWaitlist(this IServiceCollection services, IHostEnvironment environment)
     {
         services.AddSingleton<IWaitlistStore, InMemoryWaitlistStore>();
+        // Goes together with the in-memory store: remove it when you register a store of your own
+        if (environment.IsDevelopment() is false)
+        {
+            services.AddHealthChecks().AddCheck("waitlist", () => HealthCheckResult.Degraded("The waitlist is kept in memory, so every restart empties it."));
+        }
         services.AddScoped<WaitlistService>();
         services.AddScoped<IWaitlistClient, DirectWaitlistClient>();
         services.AddSingleton(new LandingWaitlistLimiter(PartitionedRateLimiter.Create<string, string>(ip => RateLimitPartition.GetSlidingWindowLimiter(ip, _ => LandingRateLimits.WaitlistAllowance))));

@@ -468,6 +468,9 @@
     <data name="ReviewsLink" xml:space="preserve">
         <value>在 Google 上阅读全部评价</value>
     </data>
+    <data name="ReviewsSample" xml:space="preserve">
+        <value>示例评分。请替换为你自己的评分。</value>
+    </data>
     <data name="Review1Name" xml:space="preserve">
         <value>Darragh O.</value>
     </data>

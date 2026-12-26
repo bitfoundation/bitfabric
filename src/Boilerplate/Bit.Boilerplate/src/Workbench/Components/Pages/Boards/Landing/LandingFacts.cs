@@ -88,8 +88,7 @@ public static class LandingFacts
             Path = Path,
             Name = "Pulsepath",
             // ...
-            AppleAppId = "6450611349",
-            Platforms =
+                Platforms =
             [
                 new(LandingPlatform.iOS, LandingPlatformStatus.Live, AppStoreUrl),
                 new(LandingPlatform.Web, LandingPlatformStatus.Live, WebAppUrl),
@@ -97,7 +96,7 @@ public static class LandingFacts
             ],
             // ...
         };
-        """, [3, 4, 7, 10, 11, 12]);
+        """, [3, 4, 9, 10, 11]);
 
     public static readonly GuideExcerpt LaunchMode = new(SiteFile, """
         public bool IsPreLaunch => Platforms.All(p => p.Status is not LandingPlatformStatus.Live);
@@ -310,12 +309,12 @@ public static class LandingFacts
     public static readonly GuideExcerpt Settings = new(ServerSettingsFile, """
         "TrustedOrigins": [],
         "Site": {
-            "AllowIndexing": false,
+            "AllowIndexing": null,
             "GoogleSiteVerification": null,
             "BingSiteVerification": null
         },
         "Email": {
-            "DefaultFromEmail": "DoNotReply@bitfabric.co",
+            "DefaultFromEmail": null,
             "DefaultFromName": "Boilerplate"
         },
         "ConnectionStrings": {

@@ -106,7 +106,8 @@ public enum BlazorWebAppMode
 
 public partial class SiteOptions
 {
-    public bool AllowIndexing { get; set; }
+    /// <summary>Null indexes a Production site once a sample is its home page (<see cref="LandingSite.Path"/> is empty), so the samples alone are never listed.</summary>
+    public bool? AllowIndexing { get; set; }
 
     public string? GoogleSiteVerification { get; set; }
 
@@ -116,7 +117,7 @@ public partial class SiteOptions
 public partial class EmailOptions
 {
     [Required, EmailAddress]
-    public string DefaultFromEmail { get; set; } = "DoNotReply@bitfabric.co";
+    public string DefaultFromEmail { get; set; } = default!;
 
     [Required]
     public string DefaultFromName { get; set; } = "Boilerplate";

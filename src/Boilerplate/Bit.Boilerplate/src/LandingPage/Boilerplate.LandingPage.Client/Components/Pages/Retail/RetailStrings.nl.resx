@@ -468,6 +468,9 @@
     <data name="ReviewsLink" xml:space="preserve">
         <value>Lees ze allemaal op Google</value>
     </data>
+    <data name="ReviewsSample" xml:space="preserve">
+        <value>Voorbeeldbeoordeling. Vervang die door je eigen.</value>
+    </data>
     <data name="Review1Name" xml:space="preserve">
         <value>Darragh O.</value>
     </data>

@@ -151,7 +151,7 @@
         <value>That's a lot of questions in a short time. Please wait a few minutes, or contact the team directly.</value>
     </data>
     <data name="ChatNoModelAnswer" xml:space="preserve">
-        <value>Thanks for asking. No AI model is connected to this chat yet, so this is a sample answer. Once the server has one (AI:OpenAI:ChatApiKey in its settings), I'll answer questions about {0} from the facts its team wrote. Until then, the page covers the main questions.</value>
+        <value>Thanks for asking. This assistant can't answer questions yet. The page covers the main questions about {0}, and the team can help you with the rest.</value>
     </data>
     <data name="ChatStop" xml:space="preserve">
         <value>Stop</value>

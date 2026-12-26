@@ -114,7 +114,7 @@ public static partial class Program
             });
 
             services.AddLandingEmail(configuration, settings);
-            services.AddLandingWaitlist();
+            services.AddLandingWaitlist(builder.Environment);
             services.AddLandingChat(settings);
             services.AddLandingStoreListings();
         }

@@ -92,7 +92,7 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
   want it, ask who will open it, run `bit share <port> --allowed-mail <them>` and hand them the link. Only those
   addresses can open it, each after a code Cloudflare emails them. It works only while their computer, the site and
   `bit share` keep running, and every new `bit share` gets a new link.
-- Without an AI key the chat streams a sample answer, and without an SMTP server the emails are written to the log.
+- Without an AI key the chat says it can't answer questions yet, and without an SMTP server the emails are written to the log.
 - Check pages the way the **run-app** skill (`.github/agents/run-app.agent.md`) uses a browser: each changed page in
   every language the site has, light and dark, at phone and desktop widths, and its prerendered HTML (the page's source
   before scripts run) for its text, title, description, canonical link and structured data.
@@ -138,8 +138,8 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 
 ## 6. Settings and services
 
-- `Site:AllowIndexing` is on only in `appsettings.Production.json`, so Development and Test stay out of search
-  results. The search engines' verification codes go into `Site:GoogleSiteVerification` and
+- Search engines may index the site in Production once a sample is its home page (`Path` empty). `Site:AllowIndexing`
+  set to `true` or `false` overrides that. The search engines' verification codes go into `Site:GoogleSiteVerification` and
   `Site:BingSiteVerification`.
 - `AI:OpenAI` holds the chat's model and key, the same setting as the app's server. The chat answers only from the
   facts in `LandingChatPrompts.cs`, so keep those true and in step with the page.

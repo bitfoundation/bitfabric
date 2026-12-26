@@ -4,7 +4,7 @@ public static class AccountingSite
 {
     public const string Path = "/accounting";
 
-    public const string SignUpUrl = "https://adminpanel.bitfabric.co/sign-up";
+    public const string SignUpUrl = "https://example.com/sign-up";
 
     public static LandingSite Info { get; } = new()
     {
@@ -16,16 +16,14 @@ public static class AccountingSite
         NotFound = typeof(AccountingNotFound),
         Logo = typeof(AccountingLogo),
         Strings = typeof(AccountingStrings),
-        AppleAppId = "6450611349",
-        WebAppUrl = "https://adminpanel.bitfabric.co/dashboard",
-        StatusUrl = "https://status.example.com/",
+        WebAppUrl = "https://example.com/dashboard",
         Platforms =
         [
-            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/bit-adminpanel/id6450611349"),
-            new(LandingPlatform.Android, LandingPlatformStatus.Live, "https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template"),
-            new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup"),
-            new(LandingPlatform.Linux, LandingPlatformStatus.Live, "https://linux-adminpanel.bitfabric.co/AdminPanel.Client.Linux.AppImage"),
-            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://adminpanel.bitfabric.co/dashboard")
+            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://example.com/ios"),
+            new(LandingPlatform.Android, LandingPlatformStatus.Live, "https://example.com/android"),
+            new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://example.com/windows"),
+            new(LandingPlatform.Linux, LandingPlatformStatus.Live, "https://example.com/linux"),
+            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://example.com/dashboard")
         ],
         Company = new()
         {

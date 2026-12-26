@@ -468,6 +468,9 @@
     <data name="ReviewsLink" xml:space="preserve">
         <value>सभी रिव्यू Google पर पढ़ें</value>
     </data>
+    <data name="ReviewsSample" xml:space="preserve">
+        <value>सैंपल रेटिंग। इसे अपनी रेटिंग से बदलें।</value>
+    </data>
     <data name="Review1Name" xml:space="preserve">
         <value>Darragh O.</value>
     </data>

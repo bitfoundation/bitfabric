@@ -4,6 +4,8 @@ using System.Xml.Linq;
 using Bit.Bonboarding;
 using Microsoft.AspNetCore.Components;
 using Boilerplate.LandingPage.Client.Infrastructure.Services;
+using Boilerplate.LandingPage.Server.Features.Waitlist;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
 
 namespace Boilerplate.LandingPage.Tests.Features;
@@ -368,6 +370,33 @@ public class PageTests
         Assert.AreEqual("http/protobuf", runtimeVariables.GetValueOrDefault("OTEL_EXPORTER_OTLP_PROTOCOL"));
     }
 
+    /// <summary>The samples are made up, so a site that still opens on their gallery has nothing of its own to be found by.</summary>
+    [TestMethod, DoNotParallelize]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task AProductionSite_Should_BeIndexed_OnlyOnceASampleIsItsHomePage(bool hasHomePage)
+    {
+        LandingSite[] sites = [.. LandingSites.All];
+        try
+        {
+            for (var i = 0; i < sites.Length; i++)
+            {
+                LandingSites.All[i] = sites[i] with { Path = hasHomePage && i is 0 ? string.Empty : $"/{sites[i].Key}" };
+            }
+
+            await using var production = await new LandingTestServer().Start(environment: "Production");
+            using var productionClient = production.CreateClient();
+
+            using var response = await productionClient.GetAsync("alive");
+
+            Assert.AreEqual(hasHomePage, response.Headers.Contains("X-Robots-Tag") is false);
+        }
+        finally
+        {
+            sites.CopyTo(LandingSites.All, 0);
+        }
+    }
+
     [TestMethod]
     public async Task ThePublicAddress_Should_ComeFromTheRequest()
     {
@@ -500,6 +529,29 @@ public class PageTests
     }
 
     [TestMethod]
+    [DataRow("Production", true)]
+    [DataRow("Development", false)]
+    public async Task TheHealthOfAWaitlistKeptInMemory_Should_BeDegraded_OutsideDevelopment(string environment, bool reported)
+    {
+        await using var landing = await new LandingTestServer().Start(environment: environment);
+        await using var scope = landing.Services.CreateAsyncScope();
+
+        if (scope.ServiceProvider.GetRequiredService<IWaitlistStore>() is not InMemoryWaitlistStore)
+        {
+            Assert.Inconclusive("The waitlist is kept somewhere else.");
+        }
+
+        var health = await landing.Services.GetRequiredService<HealthCheckService>().CheckHealthAsync();
+
+        Assert.AreEqual(reported, health.Entries.TryGetValue("waitlist", out var waitlist));
+        if (reported)
+        {
+            Assert.AreEqual(HealthStatus.Degraded, waitlist.Status);
+        }
+    }
+
+    [TestMethod]
+    [DataRow("Email:DefaultFromEmail", "")]
     [DataRow("Email:DefaultFromEmail", "not-an-email")]
     [DataRow("Email:DefaultFromName", "")]
     [DataRow("AI:OpenAI:ChatModel", "")]
@@ -513,29 +565,23 @@ public class PageTests
     [TestMethod]
     public async Task AFailureWhilePrerendering_Should_AnswerAnErrorThatNoCdnKeeps_AndBeLoggedOnce()
     {
-        if (LandingSites.Find("ecommerce") is not { } sample)
+        if (LandingSites.Find("minimal") is not { } sample)
         {
-            Assert.Inconclusive("The sample that shows the rating is gone.");
+            Assert.Inconclusive("The sample that shows the waitlist is gone.");
             return;
         }
 
+        const string failure = "The waitlist failed.";
         var log = new RecordingErrorLog();
-        await using var failing = await new LandingTestServer().Start(builder => builder.Logging.AddProvider(log), services => services.AddScoped<IStoreListingClient, FailingStoreListingClient>(), "Production");
+        await using var failing = await new LandingTestServer().Start(builder => builder.Logging.AddProvider(log), services => services.AddScoped<IWaitlistClient>(_ => throw new InvalidOperationException(failure)), "Production");
         using var failingClient = failing.CreateClient();
 
         using var response = await failingClient.GetAsync(sample.Path);
 
         Assert.AreEqual(HttpStatusCode.InternalServerError, response.StatusCode);
         Assert.IsFalse(response.Headers.CacheControl?.Public ?? false, "A CDN must not keep it.");
-        Assert.ContainsSingle(log.Errors.Where(error => error == FailingStoreListingClient.Failure));
-        Assert.IsEmpty(log.Warnings.Where(warning => warning == FailingStoreListingClient.Failure), $"{log.Warnings.Count} warnings for one failed request.");
-    }
-
-    private sealed class FailingStoreListingClient : IStoreListingClient
-    {
-        public const string Failure = "The App Store lookup failed.";
-
-        public Task<Client.Infrastructure.Models.StoreListing?> GetAppStoreListingAsync(string appleAppId, CancellationToken cancellationToken) => throw new InvalidOperationException(Failure);
+        Assert.ContainsSingle(log.Errors.Where(error => error == failure));
+        Assert.IsEmpty(log.Warnings.Where(warning => warning == failure), $"{log.Warnings.Count} warnings for one failed request.");
     }
 
     private static string SamplePath() => LandingSites.All[0].Path.Length is 0 ? LandingRoutes.Home : LandingSites.All[0].Path;
