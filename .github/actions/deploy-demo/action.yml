@@ -1,5 +1,5 @@
-name: Deploy a demo to IIS
-description: Downloads a published server bundle, from this run or another one, and mirrors it into a site on the self-hosted runner, stopping and starting its app pool around the copy.
+name: Deploy a demo
+description: Downloads a published server bundle, from this run or another one, and mirrors it into a site on the self-hosted runner, stopping and starting its Windows service around the copy.
 
 # Server-owned files are never copied or deleted.
 
@@ -7,8 +7,8 @@ inputs:
   artifact-name:
     description: Name of the artifact holding the published server bundle.
     required: true
-  app-pool:
-    description: Name of the application pool to stop/start around the copy.
+  service:
+    description: Name of the Windows service that runs the app, to stop/start around the copy, e.g. BitDemos.AdminPanelApi. It runs as NT SERVICE\<name>.
     required: true
   site-path:
     description: Physical path of the site, e.g. C:\inetpub\AdminPanelApi.
@@ -17,7 +17,7 @@ inputs:
     description: File that must exist in the downloaded bundle, e.g. AdminPanel.Server.Api.dll. Guards against mirroring an empty bundle over a live site.
     required: true
   health-check-url:
-    description: URL polled after the app pool restarts. The deployment fails if it never returns a success status.
+    description: URL polled after the service restarts. The deployment fails if it never returns a success status.
     required: true
   cloudflare-zone-id:
     description: Id of the Cloudflare zone the site's host is in.
@@ -66,32 +66,15 @@ runs:
         }
         Write-Host "Bundle verified: $((Get-ChildItem $source -Recurse -File).Count) files."
 
-    - name: Stop app pool
+    - name: Stop the service
       shell: pwsh
       run: |
-        # Exit codes are read below, not thrown on.
-        $PSNativeCommandUseErrorActionPreference = $false
-        $appcmd = "$env:windir\system32\inetsrv\appcmd.exe"
+        $service = Get-Service -Name '${{ inputs.service }}' -ErrorAction SilentlyContinue
+        if (-not $service) { throw "This runner has no service named '${{ inputs.service }}'." }
 
-        $pools = & $appcmd list apppool /text:name
-        if ($pools -notcontains '${{ inputs.app-pool }}') {
-          throw "This runner has no app pool named '${{ inputs.app-pool }}'. Found: $($pools -join ', ')"
-        }
-
-        & $appcmd stop apppool /apppool.name:"${{ inputs.app-pool }}" | Out-Host
-
-        # appcmd returns before w3wp releases the dll locks.
-        $deadline = (Get-Date).AddSeconds(90)
-        do {
-          $state = (& $appcmd list apppool "${{ inputs.app-pool }}" /text:state)
-          if ($state -eq 'Stopped') { break }
-          Start-Sleep -Seconds 2
-        } while ((Get-Date) -lt $deadline)
-
-        if ($state -ne 'Stopped') { throw "App pool ${{ inputs.app-pool }} is still '$state' after 90s." }
-        Start-Sleep -Seconds 3
-        Write-Host "App pool ${{ inputs.app-pool }} stopped."
-        exit 0
+        Stop-Service -InputObject $service
+        $service.WaitForStatus('Stopped', [timespan]::FromSeconds(90))
+        Write-Host '${{ inputs.service }} stopped.'
 
     - name: Mirror bundle into site
       shell: pwsh
@@ -113,19 +96,19 @@ runs:
         # pwsh exits with $LASTEXITCODE, which robocopy leaves non-zero on success.
         exit 0
 
-    # An app pool may only read its site's folder, and the app keeps its own files under App_Data.
+    # The service may only read its site's folder, and the app keeps its own files under App_Data.
     - name: Let the app write to its App_Data
       shell: pwsh
       run: |
         $appData = Join-Path '${{ inputs.site-path }}' 'App_Data'
         New-Item -ItemType Directory -Force -Path $appData | Out-Null
-        icacls $appData /grant 'IIS AppPool\${{ inputs.app-pool }}:(OI)(CI)M' /Q
+        icacls $appData /grant 'NT SERVICE\${{ inputs.service }}:(OI)(CI)M' /Q
         if ($LASTEXITCODE -ne 0) { throw "icacls failed with exit code $LASTEXITCODE." }
 
     # The app purges a page from Cloudflare's cache once it is edited, with the token and zone this deployment purges
-    # with below, rather than with a copy kept in the server's appsettings.json. web.config, which every deployment
-    # replaces, hands them to the app as environment variables, which win over appsettings.json: the token lives in
-    # GitHub alone, and a new one reaches the app with the next deployment.
+    # with below, rather than with a copy kept in the server's appsettings.json. The service's own file, which only
+    # administrators and the service read, hands them to the app as environment variables, which win over
+    # appsettings.json: a new token reaches the app with the next deployment.
     - name: Give the app its Cloudflare settings
       if: inputs.app-cloudflare == 'true'
       shell: pwsh
@@ -133,38 +116,28 @@ runs:
         CF_ZONE_ID: ${{ inputs.cloudflare-zone-id }}
         CF_TOKEN: ${{ inputs.cloudflare-token }}
       run: |
-        $path = Join-Path '${{ inputs.site-path }}' 'web.config'
+        # The service's file has the name of its .exe and is next to it.
+        $exe = (Get-CimInstance Win32_Service -Filter "Name='${{ inputs.service }}'").PathName.Trim('"')
+        $path = [IO.Path]::ChangeExtension($exe, '.xml')
         $config = [xml](Get-Content -LiteralPath $path -Raw)
-        $aspNetCore = $config.SelectSingleNode('//aspNetCore')
-        if (-not $aspNetCore) { throw "$path has no aspNetCore element to give the app its environment variables in." }
-
-        $variables = $aspNetCore.SelectSingleNode('environmentVariables')
-        if (-not $variables) { $variables = $aspNetCore.AppendChild($config.CreateElement('environmentVariables')) }
 
         $settings = [ordered]@{ Cloudflare__ApiToken = $env:CF_TOKEN; Cloudflare__ZoneIds__0 = $env:CF_ZONE_ID }
         foreach ($name in $settings.Keys) {
-          $variable = $variables.SelectSingleNode("environmentVariable[@name='$name']")
-          if (-not $variable) { $variable = $variables.AppendChild($config.CreateElement('environmentVariable')) }
+          $variable = $config.DocumentElement.SelectSingleNode("env[@name='$name']")
+          if (-not $variable) { $variable = $config.DocumentElement.AppendChild($config.CreateElement('env')) }
           $variable.SetAttribute('name', $name)
           $variable.SetAttribute('value', $settings[$name])
         }
 
         $config.Save($path)
-        Write-Host "web.config gives the app Cloudflare's token and the zone $env:CF_ZONE_ID."
+        Write-Host "The service gives the app Cloudflare's token and the zone $env:CF_ZONE_ID."
 
-    - name: Start app pool
+    - name: Start the service
       if: always()
       shell: pwsh
       run: |
-        # Exit codes are read below, not thrown on.
-        $PSNativeCommandUseErrorActionPreference = $false
-        $appcmd = "$env:windir\system32\inetsrv\appcmd.exe"
-        & $appcmd start apppool /apppool.name:"${{ inputs.app-pool }}" | Out-Host
-
-        $state = (& $appcmd list apppool "${{ inputs.app-pool }}" /text:state)
-        if ($state -ne 'Started') { throw "App pool ${{ inputs.app-pool }} is '$state' after start." }
-        Write-Host "App pool ${{ inputs.app-pool }} started."
-        exit 0
+        Start-Service -Name '${{ inputs.service }}'
+        Write-Host '${{ inputs.service }} started.'
 
     - name: Health check
       shell: pwsh

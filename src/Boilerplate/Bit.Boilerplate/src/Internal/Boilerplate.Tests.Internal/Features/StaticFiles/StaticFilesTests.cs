@@ -4,7 +4,7 @@ namespace Boilerplate.Tests.Internal.Features.StaticFiles;
 
 /// <summary>
 /// The Brotli files the publish produced are what a browser gets. The publish compresses every static web asset at the
-/// highest Brotli level (the <c>.br</c> next to each file in the IIS site's wwwroot); Server.Web serves those bytes as
+/// highest Brotli level (the <c>.br</c> next to each file in the site's wwwroot); Server.Web serves those bytes as
 /// they are, and Cloudflare in front of it must not decompress them and re-encode on its own - it may, unless the
 /// response says <c>no-transform</c>, and for a browser that offers zstd it does.
 /// <para>
@@ -14,7 +14,7 @@ namespace Boilerplate.Tests.Internal.Features.StaticFiles;
 /// nothing asks for, is left out of this on purpose.
 /// </para>
 /// <para>
-/// The IIS sites are on this machine (See DeployedApps.DeploymentOfApi and .github/actions/deploy-demo-to-iis), so the
+/// The sites are on this machine (See .github/actions/deploy-demo), so the
 /// published <c>.br</c> is read straight from the site folder and compared byte for byte with what the internet gets.
 /// </para>
 /// </summary>
