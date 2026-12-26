@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutBitFabricPageTitle" xml:space="preserve">
+    <value>关于 bit Fabric：名字的含义，以及谁在开发它</value>
+  </data>
+  <data name="AboutBitFabricPageDescription" xml:space="preserve">
+    <value>bit Fabric 这个名字的含义、它所遵循的原则，以及谁在开发它：位于荷兰的 BitPlatform，bit platform 背后的团队。</value>
+  </data>
+  <data name="AboutEyebrow" xml:space="preserve">
+    <value>关于 bit Fabric</value>
+  </data>
+  <data name="AboutLead" xml:space="preserve">
+    <value>bit Fabric 为你提供经线：一个从第一天起就功能齐全的应用，覆盖 Web、Android、iOS、Windows 和 macOS。你自己的 AI 在你的电脑上把你的产品织进去，它运行在你自己的服务器上。这就是这个名字的含义。</value>
+  </data>
+  <data name="AboutStoryTitle" xml:space="preserve">
+    <value>名字的含义</value>
+  </data>
+  <data name="AboutStoryIntro" xml:space="preserve">
+    <value>在织布机上，经线是在织造开始前绷紧的一组线，纬线则是穿过它们织出图案的线。一块织物两者缺一不可。</value>
+  </data>
+  <data name="AboutWarpTitle" xml:space="preserve">
+    <value>经线：第一天就已就绪</value>
+  </data>
+  <data name="AboutWarpText" xml:space="preserve">
+    <value>每个应用都需要的东西，在你的第一条提示词之前就已构建并测试好：完整的身份认证解决方案、一个应用服务多家公司、管理面板、AI 助手、任意语言，以及适用于每种设备的应用。</value>
+  </data>
+  <data name="AboutWeftTitle" xml:space="preserve">
+    <value>纬线：你的想法</value>
+  </data>
+  <data name="AboutWeftText" xml:space="preserve">
+    <value>让你的产品与众不同的页面、规则和外观。你的 AI 在你的电脑上把它们织进去，把时间花在只有你才能描述的东西上。</value>
+  </data>
+  <data name="AboutFabricTitle" xml:space="preserve">
+    <value>织物：完全属于你</value>
+  </data>
+  <data name="AboutFabricText" xml:space="preserve">
+    <value>浑然一体，每一根线都属于你：代码在你的代码仓库中，应用在你的服务器上，用户在你自己的数据库中。我们这里没有任何部分。</value>
+  </data>
+  <data name="AboutPrinciplesTitle" xml:space="preserve">
+    <value>它所遵循的原则</value>
+  </data>
+  <data name="AboutPrinciplesIntro" xml:space="preserve">
+    <value>当两种构建方式各有取舍时，由这些原则来决定。</value>
+  </data>
+  <data name="AboutPrincipleYoursTitle" xml:space="preserve">
+    <value>从一开始就属于你</value>
+  </data>
+  <data name="AboutPrincipleYoursText" xml:space="preserve">
+    <value>你的代码、代码仓库、数据库、服务器和密钥都在你自己的账户中创建。没有“导出”按钮，因为你的任何东西都不在我们这里。</value>
+  </data>
+  <data name="AboutPrincipleProductFirstTitle" xml:space="preserve">
+    <value>先说你能得到什么</value>
+  </data>
+  <data name="AboutPrincipleProductFirstText" xml:space="preserve">
+    <value>每个页面都先展示你能得到什么，再说明如何得到。你要粘贴的那一行命令放在最后，并用浅显的话说明粘贴到哪里。</value>
+  </data>
+  <data name="AboutPrincipleQuietTitle" xml:space="preserve">
+    <value>一行命令，然后安静运行</value>
+  </data>
+  <data name="AboutPrincipleQuietText" xml:space="preserve">
+    <value>你粘贴的那一行命令不会问你任何问题，并会逐步显示进展。如果某一步失败，它会说明失败的原因，以及能修复它的确切命令。</value>
+  </data>
+  <data name="AboutPrincipleExplainTitle" xml:space="preserve">
+    <value>事前说明</value>
+  </data>
+  <data name="AboutPrincipleExplainText" xml:space="preserve">
+    <value>在安装任何东西之前，你都会看到它是什么、有多大以及需要多长时间。在做出较大更改之前，你的 AI 会先告诉你它的计划。</value>
+  </data>
+  <data name="AboutPrincipleWordsTitle" xml:space="preserve">
+    <value>用你的话，而不是术语</value>
+  </data>
+  <data name="AboutPrincipleWordsText" xml:space="preserve">
+    <value>问你的是关于你的业务，而不是技术。在技术术语有帮助的地方，它会放在括号中，例如：服务多家客户公司的应用（多租户）。</value>
+  </data>
+  <data name="AboutPrincipleReadOnlyTitle" xml:space="preserve">
+    <value>你的线上应用对 AI 是只读的</value>
+  </data>
+  <data name="AboutPrincipleReadOnlyText" xml:space="preserve">
+    <value>你的 AI 可以读取线上应用的数据和日志来查找问题，但不能更改它们。任何能让 AI 更改线上应用的操作，每次都必须先征得你的同意。</value>
+  </data>
+  <data name="AboutPrincipleCostTitle" xml:space="preserve">
+    <value>花钱之前先知道费用</value>
+  </data>
+  <data name="AboutPrincipleCostText" xml:space="preserve">
+    <value>你的 AI 套餐、服务器、应用商店账户以及每条短信的费用，都会在你做出任何承诺之前列明。</value>
+  </data>
+  <data name="AboutPrincipleSafeTitle" xml:space="preserve">
+    <value>从第一个版本起就安全</value>
+  </data>
+  <data name="AboutPrincipleSafeText" xml:space="preserve">
+    <value>项目一开始具备的东西就必须对真实用户安全：在服务器上检查登录、加密连接，以及对重复尝试的限制。安全绝不能取决于你是否以正确的方式询问 AI。</value>
+  </data>
+  <data name="AboutPrincipleReplaceableTitle" xml:space="preserve">
+    <value>我们的一切都可以被替换</value>
+  </data>
+  <data name="AboutPrincipleReplaceableText" xml:space="preserve">
+    <value>监控读取的是标准的健康报告，任何其他监控工具也能读取；你的状态页面及其历史记录也可以导出。如果你离开 bit Fabric，你的应用甚至不会察觉。</value>
+  </data>
+  <data name="AboutWhoTitle" xml:space="preserve">
+    <value>谁在开发它</value>
+  </data>
+  <data name="AboutWhoIntro" xml:space="preserve">
+    <value>bit Fabric 由位于荷兰吕伐登的 {0} 开发：bit platform 背后的团队，bit platform 是每个用 bit Fabric 制作的应用所基于的开源项目。</value>
+  </data>
+  <data name="AboutSeeTrust" xml:space="preserve">
+    <value>bit Fabric 能看到什么，以及如何核实</value>
+  </data>
+</root>

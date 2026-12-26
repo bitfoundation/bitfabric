@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SignedOut" xml:space="preserve">
+    <value>Signed out</value>
+  </data>
+    <data name="AssistantDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+    <data name="AppHomeEmmaOpensTheMenuAndPicksHerOwn" xml:space="preserve">
+    <value>...Emma opens the menu and picks her own account...</value>
+  </data>
+    <data name="AppHomeAndHerTabletHitsTheWallTwoIsTheLimit" xml:space="preserve">
+    <value>...and her tablet hits the wall: two is the limit. She can sign out on one of the others...</value>
+  </data>
+    <data name="AppHomeAndLandsOnThatSameMugSignedIn" xml:space="preserve">
+    <value>...and lands on that same mug, signed in.</value>
+  </data>
+    <data name="AppHomeAndSensitiveOnesStayWithTheAdmins" xml:space="preserve">
+    <value>...and sensitive ones stay with the admins.</value>
+  </data>
+    <data name="AppHomeAndSheSInHersWhileSaraStaysSignedIn" xml:space="preserve">
+    <value>...and she's in hers, while Sara stays signed in for when she's back.</value>
+  </data>
+    <data name="AppHomeAndThenItActsForYouInsideYourApp" xml:space="preserve">
+    <value>...and then it acts for you, inside your app.</value>
+  </data>
+    <data name="AppHomeAndThenTheTabletComesInAsOnStreaming" xml:space="preserve">
+    <value>...and then the tablet comes in, as on streaming services.</value>
+  </data>
+    <data name="AppHomeAndTheyReInNoPasswordNoFormNoEmailTo" xml:space="preserve">
+    <value>...and they're in: no password, no form, no email to confirm. Their account is kept in your own database.</value>
+  </data>
+    <data name="AppHomeAndYouReIn" xml:space="preserve">
+    <value>...and you're in.</value>
+  </data>
+    <data name="AppHomeEarlyAdoptersSeeNewOnesFirst" xml:space="preserve">
+    <value>...early adopters see new ones first...</value>
+  </data>
+    <data name="AppHomeHigherPlansGetPremiumOnes" xml:space="preserve">
+    <value>...higher plans get premium ones...</value>
+  </data>
+    <data name="AppHomeItSignsInToYourAppWithOAuth21AndYou" xml:space="preserve">
+    <value>...it signs in to your app with OAuth 2.1, and you allow it once...</value>
+  </data>
+    <data name="AppHomeOpensTheEmailOnHerComputer" xml:space="preserve">
+    <value>...opens the email on her computer...</value>
+  </data>
+    <data name="AppHomePickItWithOneTap" xml:space="preserve">
+    <value>...pick it with one tap...</value>
+  </data>
+    <data name="AppHomeSoFirstTheAppAsksYouToProveItSYou" xml:space="preserve">
+    <value>...so first the app asks you to prove it's you again...</value>
+  </data>
+    <data name="AppHomeSoSheAsksForALinkByEmail" xml:space="preserve">
+    <value>...so she asks for a link by email...</value>
+  </data>
+    <data name="AppHomeThenLucasIsDeletedAndForAFewMinutes" xml:space="preserve">
+    <value>...then Lucas is deleted, and for a few minutes the app doesn't ask again.</value>
+  </data>
+    <data name="AppHomeThenOnHerLaptopTwoOfTwo" xml:space="preserve">
+    <value>...then on her laptop: two of two...</value>
+  </data>
+    <data name="AppHomeAnAttackOnAKnownSecurityFlaw" xml:space="preserve">
+    <value>An attack on a known security flaw</value>
+  </data>
+    <data name="AppHomeAWebApplicationFirewallStopsAttacks" xml:space="preserve">
+    <value>A web application firewall stops attacks before they reach your server.</value>
+  </data>
+    <data name="AppHomeAIReports" xml:space="preserve">
+    <value>AI reports</value>
+  </data>
+    <data name="AppHomeAddAnotherAccount" xml:space="preserve">
+    <value>Add another account</value>
+  </data>
+    <data name="AppHomeAndManyMoreReadyToSwitchOn" xml:space="preserve">
+    <value>And many more, ready to switch on</value>
+  </data>
+    <data name="AppHomeAuthenticatorApp" xml:space="preserve">
+    <value>Authenticator app</value>
+  </data>
+    <data name="AppHomeBlocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+    <data name="AppHomeCallTheRoaster" xml:space="preserve">
+    <value>Call the roaster</value>
+  </data>
+    <data name="AppHomeChooseAnAccount" xml:space="preserve">
+    <value>Choose an account</value>
+  </data>
+    <data name="AppHomeConfirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+    <data name="AppHomeContinueWithApple" xml:space="preserve">
+    <value>Continue with Apple</value>
+  </data>
+    <data name="AppHomeContinueWithGoogle" xml:space="preserve">
+    <value>Continue with Google</value>
+  </data>
+    <data name="AppHomeContinueWithMicrosoft" xml:space="preserve">
+    <value>Continue with Microsoft</value>
+  </data>
+    <data name="AppHomeCreateAnAccount" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+    <data name="AppHomeDeleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+    <data name="AppHomeDeletingAUserIsSensitive" xml:space="preserve">
+    <value>Deleting a user is sensitive...</value>
+  </data>
+    <data name="AppHomeDoneTwoBlueMugsArrivingOnFriday" xml:space="preserve">
+    <value>Done: two blue mugs, {0}, arriving on Friday.</value>
+  </data>
+    <data name="AppHomeEachUserSeesTheFeaturesOfTheirGroupA" xml:space="preserve">
+    <value>Each user sees the features of their group: a member sees these...</value>
+  </data>
+    <data name="AppHomeEarlyAdopter" xml:space="preserve">
+    <value>Early adopter</value>
+  </data>
+    <data name="AppHomeEmailMeALink" xml:space="preserve">
+    <value>Email me a link</value>
+  </data>
+    <data name="AppHomeEnterTheCodeFromYourApp" xml:space="preserve">
+    <value>Enter the code from your app</value>
+  </data>
+    <data name="AppHomeEnterTheCodeWeSent" xml:space="preserve">
+    <value>Enter the code we sent</value>
+  </data>
+    <data name="AppHomeEnterTheCodeWeSentBeforeYouDelete" xml:space="preserve">
+    <value>Enter the code we sent before you delete Lucas.</value>
+  </data>
+    <data name="AppHomeExports" xml:space="preserve">
+    <value>Exports</value>
+  </data>
+    <data name="AppHomeFaceID" xml:space="preserve">
+    <value>Face ID</value>
+  </data>
+    <data name="AppHomeFri" xml:space="preserve">
+    <value>Fri</value>
+  </data>
+    <data name="AppHomeGoogleAppleMicrosoftGitHubXFacebook" xml:space="preserve">
+    <value>Google, Apple, Microsoft, GitHub, X, Facebook, LinkedIn, Instagram, and many more.</value>
+  </data>
+    <data name="AppHomeGrokWantsToSeeYourOrdersAndOrderFor" xml:space="preserve">
+    <value>Grok wants to see your orders and order for you.</value>
+  </data>
+    <data name="AppHomeHoldThePhoneInFrontOfYou" xml:space="preserve">
+    <value>Hold the phone in front of you</value>
+  </data>
+    <data name="AppHomeHome" xml:space="preserve">
+    <value>Home</value>
+  </data>
+    <data name="AppHomeINeedToSignInToYourappComForYouFirst" xml:space="preserve">
+    <value>I need to sign in to yourapp.com for you first.</value>
+  </data>
+    <data name="AppHomeInbox" xml:space="preserve">
+    <value>Inbox</value>
+  </data>
+    <data name="AppHomeIsItReallyYou" xml:space="preserve">
+    <value>Is it really you?</value>
+  </data>
+    <data name="AppHomeLaptop" xml:space="preserve">
+    <value>Laptop</value>
+  </data>
+    <data name="AppHomeLetTheAppReadThisOneCode" xml:space="preserve">
+    <value>Let the app read this one code?</value>
+  </data>
+    <data name="AppHomeMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+    <data name="AppHomeMon" xml:space="preserve">
+    <value>Mon</value>
+  </data>
+    <data name="AppHomeNoExtraSteps" xml:space="preserve">
+    <value>No extra steps</value>
+  </data>
+    <data name="AppHomeNoPasswordToRememberTheAppEmailsYouA" xml:space="preserve">
+    <value>No password to remember: the app emails you a link...</value>
+  </data>
+    <data name="AppHomeOneMoreWayToProveItSYou" xml:space="preserve">
+    <value>One more way to prove it's you</value>
+  </data>
+    <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
+    <value>One tap, and the code is in. Nothing to copy.</value>
+  </data>
+    <data name="AppHomeOrderMeTwoBlueMugsOnYourappCom" xml:space="preserve">
+    <value>Order me two blue mugs on yourapp.com</value>
+  </data>
+    <data name="AppHomePhone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+    <data name="AppHomePremium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
+    <data name="AppHomeReplyToNoah" xml:space="preserve">
+    <value>Reply to Noah</value>
+  </data>
+    <data name="AppHomeSaraAndEmmaShareTheShopSTabletSaraIs" xml:space="preserve">
+    <value>Sara and Emma share the shop's tablet. Sara is signed in...</value>
+  </data>
+    <data name="AppHomeSaraLikesAMugOnHerPhoneAndHasToSign" xml:space="preserve">
+    <value>Sara likes a mug on her phone, and has to sign in to add it to her cart...</value>
+  </data>
+    <data name="AppHomeSaySaraSPlanAllowsTwoDevicesAtOnce" xml:space="preserve">
+    <value>Say Sara's plan allows two devices at once. She signs in on her phone...</value>
+  </data>
+    <data name="AppHomeSendCode" xml:space="preserve">
+    <value>Send code</value>
+  </data>
+    <data name="AppHomeServed" xml:space="preserve">
+    <value>Served</value>
+  </data>
+    <data name="AppHomeShipTheSpringMenu" xml:space="preserve">
+    <value>Ship the spring menu</value>
+  </data>
+    <data name="AppHomeSignInWithFaceID" xml:space="preserve">
+    <value>Sign in with Face ID</value>
+  </data>
+    <data name="AppHomeSignInWithYourCompany" xml:space="preserve">
+    <value>Sign in with your company</value>
+  </data>
+    <data name="AppHomeSignInWithoutAPassword" xml:space="preserve">
+    <value>Sign in without a password...</value>
+  </data>
+    <data name="AppHomeSignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+    <data name="AppHomeSignedIn2HoursAgo" xml:space="preserve">
+    <value>Signed in 2 hours ago</value>
+  </data>
+    <data name="AppHomeSignedInOn" xml:space="preserve">
+    <value>Signed in on</value>
+  </data>
+    <data name="AppHomeSignedInWithTwoDifferentProofs" xml:space="preserve">
+    <value>Signed in, with two different proofs.</value>
+  </data>
+    <data name="AppHomeSingleSignOnWithKeycloakStaffSignIn" xml:space="preserve">
+    <value>Single sign-on with Keycloak: staff sign in with their company account.</value>
+  </data>
+    <data name="AppHomeStep1Of2" xml:space="preserve">
+    <value>Step 1 of 2</value>
+  </data>
+    <data name="AppHomeStep2Of2" xml:space="preserve">
+    <value>Step 2 of 2</value>
+  </data>
+    <data name="AppHomeTablet" xml:space="preserve">
+    <value>Tablet</value>
+  </data>
+    <data name="AppHomeTapToSignInToYourApp" xml:space="preserve">
+    <value>Tap to sign in to your app</value>
+  </data>
+    <data name="AppHomeTasks" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+    <data name="AppHomeTextMessage" xml:space="preserve">
+    <value>Text message</value>
+  </data>
+    <data name="AppHomeTheCodeArrivesBySMSAndThePhoneOffers" xml:space="preserve">
+    <value>The code arrives by SMS, and the phone offers to hand it to the app.</value>
+  </data>
+    <data name="AppHomeTheCodeFromAnAuthenticatorAppProves" xml:space="preserve">
+    <value>The code from an authenticator app proves it's really you.</value>
+  </data>
+    <data name="AppHomeTheSecondStepMustBeAnotherWaySMSWas" xml:space="preserve">
+    <value>The second step must be another way: SMS was used already.</value>
+  </data>
+    <data name="AppHomeThisDevice" xml:space="preserve">
+    <value>This device</value>
+  </data>
+    <data name="AppHomeTooManyDevices" xml:space="preserve">
+    <value>Too many devices</value>
+  </data>
+    <data name="AppHomeTraffic" xml:space="preserve">
+    <value>Traffic</value>
+  </data>
+    <data name="AppHomeUnlockedFor500" xml:space="preserve">
+    <value>Unlocked for 5:00</value>
+  </data>
+    <data name="AppHomeUpdateThePrices" xml:space="preserve">
+    <value>Update the prices</value>
+  </data>
+    <data name="AppHomeUseAnotherAccount" xml:space="preserve">
+    <value>Use another account</value>
+  </data>
+    <data name="AppHomeUsedInStep1" xml:space="preserve">
+    <value>Used in step 1</value>
+  </data>
+    <data name="AppHomeUsersAndRoles" xml:space="preserve">
+    <value>Users and roles</value>
+  </data>
+    <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
+    <value>Users sign in with an account they already have...</value>
+  </data>
+    <data name="AppHomeWelcomeBack" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+    <data name="AppHomeWelcomeSara" xml:space="preserve">
+    <value>Welcome, Sara</value>
+  </data>
+    <data name="AppHomeYou" xml:space="preserve">
+    <value>You</value>
+  </data>
+    <data name="AppHomeYouAskTheAIYouUseEveryDay" xml:space="preserve">
+    <value>You ask the AI you use every day...</value>
+  </data>
+    <data name="AppHomeYouSignInWithYourPhoneNumber" xml:space="preserve">
+    <value>You sign in with your phone number.</value>
+  </data>
+    <data name="AppHomeYouReSignedIn" xml:space="preserve">
+    <value>You're signed in</value>
+  </data>
+    <data name="AppHomeYourCodeIs" xml:space="preserve">
+    <value>Your code is {0}</value>
+  </data>
+    <data name="AppHomeYourPlanAllowsAtOnce" xml:space="preserve">
+    <value>Your plan allows {0} at once.</value>
+  </data>
+    <data name="AppHomeYourUsers" xml:space="preserve">
+    <value>Your users</value>
+  </data>
+    <data name="AppHomeOrWithYourEmail" xml:space="preserve">
+    <value>or with your email</value>
+  </data>
+    <data name="AppHomeOfDevices" xml:space="preserve">
+    <value>{0} of {1} devices</value>
+  </data>
+    <data name="AppHomeFilledInByItself" xml:space="preserve">
+    <value>✓ Filled in by itself</value>
+  </data>
+    <data name="AppHomeIMNotARobot" xml:space="preserve">
+    <value>✓ I'm not a robot</value>
+  </data>
+    <data name="AppHomeLucasWasDeleted" xml:space="preserve">
+    <value>✓ Lucas was deleted</value>
+  </data>
+    <data name="AppHomeSignedIn" xml:space="preserve">
+    <value>✓ Signed in</value>
+  </data>
+    <data name="AppHomeSignedInNothingLost" xml:space="preserve">
+    <value>✓ Signed in, nothing lost</value>
+  </data>
+    <data name="AppHomeSwitchedSaraIsStillSignedIn" xml:space="preserve">
+    <value>✓ Switched, Sara is still signed in</value>
+  </data>
+    <data name="AppHomeACodeBySMSEmailOrAnAuthenticatorApp" xml:space="preserve">
+    <value>A code by SMS, email or an authenticator app. The SMS code fills itself in.</value>
+  </data>
+    <data name="AppHomeBackOnTheSamePage" xml:space="preserve">
+    <value>Back on the same page</value>
+  </data>
+    <data name="AppHomeBeforeSomethingSensitiveProveItSYou" xml:space="preserve">
+    <value>Before something sensitive, prove it's you again.</value>
+  </data>
+    <data name="AppHomeElevatedSessions" xml:space="preserve">
+    <value>Elevated sessions</value>
+  </data>
+    <data name="AppHomeFeaturesByUserGroup" xml:space="preserve">
+    <value>Features by user group</value>
+  </data>
+    <data name="AppHomeLimitHowManyDevicesAnAccountCanUseAt" xml:space="preserve">
+    <value>Limit how many devices an account can use at once, as streaming services do.</value>
+  </data>
+    <data name="AppHomeNoIdentityProviderToPayAndYourUsers" xml:space="preserve">
+    <value>No identity provider charging you per user as you grow, and your users' accounts stay in your own database. Sign-up and onboarding are your own code, so your AI shapes them however you like, which matters to every startup.</value>
+  </data>
+    <data name="AppHomeOneTapWithGoogleAppleMicrosoftAndThe" xml:space="preserve">
+    <value>One tap with Google, Apple, Microsoft and the rest, and the user is in, without the extra steps others add.</value>
+  </data>
+    <data name="AppHomePrivilegedSessions" xml:space="preserve">
+    <value>Privileged sessions</value>
+  </data>
+    <data name="AppHomeSensitiveFeaturesForAdminsNewOnesFor" xml:space="preserve">
+    <value>Sensitive features for admins, new ones for early adopters, premium ones for higher plans.</value>
+  </data>
+    <data name="AppHomeSeveralAccounts" xml:space="preserve">
+    <value>Several accounts</value>
+  </data>
+    <data name="AppHomeSignInFromYourAI" xml:space="preserve">
+    <value>Sign in from your AI</value>
+  </data>
+    <data name="AppHomeACompleteIdentitySolutionInsideYourProject" xml:space="preserve">
+    <value>A complete identity solution, inside your project</value>
+  </data>
+    <data name="AppHomeSocialSignIn" xml:space="preserve">
+    <value>Social sign-in</value>
+  </data>
+    <data name="AppHomeStartSigningInOnYourPhoneOpenThe" xml:space="preserve">
+    <value>Start signing in on your phone, open the email on your computer, and you land on the page you were on.</value>
+  </data>
+    <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
+    <value>Switch between accounts without signing out.</value>
+  </data>
+    <data name="AppHomeTwoStepSignIn" xml:space="preserve">
+    <value>Two-step sign-in</value>
+  </data>
+    <data name="AppHomeWithOAuth21TheAIYouUseEveryDayCan" xml:space="preserve">
+    <value>With OAuth 2.1, the AI you use every day can sign in to your app and act for you.</value>
+  </data>
+    <data name="AppHomeFaceIDText" xml:space="preserve">
+    <value>Sign in by looking at the phone, without a password.</value>
+  </data>
+    <data name="AppHomeFingerprint" xml:space="preserve">
+    <value>Fingerprint</value>
+  </data>
+    <data name="AppHomeFingerprintText" xml:space="preserve">
+    <value>Sign in with a touch, without a password.</value>
+  </data>
+    <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
+    <value>The phone looks at your face...</value>
+  </data>
+    <data name="AppHomeSignInWithYourFingerprint" xml:space="preserve">
+    <value>Sign in with your fingerprint</value>
+  </data>
+    <data name="AppHomeYouTouchTheSensor" xml:space="preserve">
+    <value>You touch the sensor...</value>
+  </data>
+    <data name="AppHomeTouchTheSensorWithYourFinger" xml:space="preserve">
+    <value>Touch the sensor with your finger</value>
+  </data>
+    <data name="AppHomeMagicLinks" xml:space="preserve">
+    <value>Magic links</value>
+  </data>
+    <data name="AppHomeMagicLinksText" xml:space="preserve">
+    <value>A link by email signs users in with one tap, and the same email carries a 6-digit code too.</value>
+  </data>
+    <data name="AppHomeTheSameEmailHasA6DigitCode" xml:space="preserve">
+    <value>...to tap, with a 6-digit code in the same email for when you read it on another device...</value>
+  </data>
+    <data name="AppHomeOrEnterThisCode" xml:space="preserve">
+    <value>Or enter this code:</value>
+  </data>
+    <data name="AppHomeOneTapOnTheLinkOrTheCodeAndYouReIn" xml:space="preserve">
+    <value>...one tap on the link, or the code typed in, and you're in.</value>
+  </data>
+    <data name="AppHomeQuickSignIn" xml:space="preserve">
+    <value>Quick sign-in</value>
+  </data>
+    <data name="AppHomeQuickSignInText" xml:space="preserve">
+    <value>Sign-in opens in a dialog anywhere in your app, and the user carries on right where they were: a half-filled form, a chat, whatever they were doing, with nothing lost.</value>
+  </data>
+    <data name="AppHomeSaraIsChattingWithYourAppSAIAssistant" xml:space="preserve">
+    <value>Sara is chatting with your app's AI assistant...</value>
+  </data>
+    <data name="AppHomeYes4LargeOnesAreLeft" xml:space="preserve">
+    <value>Yes, there are 4 large ones left.</value>
+  </data>
+    <data name="AppHomePutOneAsideForMe" xml:space="preserve">
+    <value>Put one aside for me.</value>
+  </data>
+    <data name="AppHomeAtHerThirdMessageItAsksHerToSignIn" xml:space="preserve">
+    <value>...and at her third message, it asks her to sign in, in a dialog right there...</value>
+  </data>
+    <data name="AppHomeSignInAndIllPutItAsideForYou" xml:space="preserve">
+    <value>Sign in, and I'll put it aside for you.</value>
+  </data>
+    <data name="AppHomeSignInToContinue" xml:space="preserve">
+    <value>Sign in to continue</value>
+  </data>
+    <data name="AppHomeAndTheChatGoesOnWhereItWas" xml:space="preserve">
+    <value>...and the chat goes on where it was: no other page, nothing lost.</value>
+  </data>
+    <data name="AppHomeDoneSaraALargeBlueMugIsYoursUntil" xml:space="preserve">
+    <value>Done, Sara: a large blue mug is yours until Friday.</value>
+  </data>
+    <data name="AppHomeEnterpriseSingleSignOn" xml:space="preserve">
+    <value>Enterprise single sign-on</value>
+  </data>
+    <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
+    <value>Staff sign in with their company account, through Keycloak.</value>
+  </data>
+    <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
+    <value>...on their company's own sign-in page, with one account for every app at work...</value>
+  </data>
+    <data name="AppHomeAndTheyReInWithNoNewPasswordToKeep" xml:space="preserve">
+    <value>...and they're in, with no new password to keep.</value>
+  </data>
+    <data name="AppHomeReCAPTCHAText" xml:space="preserve">
+    <value>Bots are kept out of sign-up and sign-in, while people get through with a tap.</value>
+  </data>
+    <data name="AppHomePeopleGetThroughWithOneTap" xml:space="preserve">
+    <value>With Google reCAPTCHA, people get through with one tap...</value>
+  </data>
+    <data name="AppHomeWhileBotsAreTurnedAwayBeforeTheyMake" xml:space="preserve">
+    <value>...while bots are turned away before they make a single account.</value>
+  </data>
+    <data name="AppHomeSignUpsToday" xml:space="preserve">
+    <value>Sign-ups today</value>
+  </data>
+    <data name="AppHomeAttemptsByBots" xml:space="preserve">
+    <value>{0} attempts by bots</value>
+  </data>
+    <data name="AppHomeFirewallAndDDoSProtection" xml:space="preserve">
+    <value>A firewall and DDoS protection</value>
+  </data>
+    <data name="AppHomeFirewallAndDDoSProtectionText" xml:space="preserve">
+    <value>Attacks and floods of traffic are stopped before they reach your server, and your users are served as usual.</value>
+  </data>
+    <data name="AppHomeAndAFloodOfTrafficMeantToTakeItDown" xml:space="preserve">
+    <value>...and a flood of traffic meant to take it down passes your users by: they're served as usual.</value>
+  </data>
+    <data name="AppHomeAFloodOf2MillionRequestsAMinute" xml:space="preserve">
+    <value>A flood of 2 million requests a minute</value>
+  </data>
+</root>

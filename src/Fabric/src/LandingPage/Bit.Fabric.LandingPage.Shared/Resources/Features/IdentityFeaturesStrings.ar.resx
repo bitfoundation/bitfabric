@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="SignedOut" xml:space="preserve">
+    <value>غير مسجل الدخول</value>
+  </data>
+    <data name="AssistantDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+    <data name="AppHomeEmmaOpensTheMenuAndPicksHerOwn" xml:space="preserve">
+    <value>...تفتح إيما القائمة وتختار حسابها الخاص...</value>
+  </data>
+    <data name="AppHomeAndHerTabletHitsTheWallTwoIsTheLimit" xml:space="preserve">
+    <value>...ويصطدم جهازها اللوحي بالحائط: الحد الأقصى جهازان. يمكنها تسجيل الخروج من أحد الأجهزة الأخرى...</value>
+  </data>
+    <data name="AppHomeAndLandsOnThatSameMugSignedIn" xml:space="preserve">
+    <value>...ويصل إلى ذلك الكوب نفسه، مع تسجيل الدخول.</value>
+  </data>
+    <data name="AppHomeAndSensitiveOnesStayWithTheAdmins" xml:space="preserve">
+    <value>...وتبقى العناصر الحساسة مع المسؤولين.</value>
+  </data>
+    <data name="AppHomeAndSheSInHersWhileSaraStaysSignedIn" xml:space="preserve">
+    <value>...وتكون في حسابها، بينما تظل سارة مسجّلة الدخول لوقت عودتها.</value>
+  </data>
+    <data name="AppHomeAndThenItActsForYouInsideYourApp" xml:space="preserve">
+    <value>...ثم يتصرف نيابةً عنك داخل تطبيقك.</value>
+  </data>
+    <data name="AppHomeAndThenTheTabletComesInAsOnStreaming" xml:space="preserve">
+    <value>...ثم ينضم الجهاز اللوحي، كما في خدمات البث.</value>
+  </data>
+    <data name="AppHomeAndTheyReInNoPasswordNoFormNoEmailTo" xml:space="preserve">
+    <value>...ويدخلون: بلا كلمة مرور، ولا نموذج، ولا بريد إلكتروني للتأكيد. يُحفظ حسابهم في قاعدة بياناتك الخاصة.</value>
+  </data>
+    <data name="AppHomeAndYouReIn" xml:space="preserve">
+    <value>...وتدخل إلى التطبيق.</value>
+  </data>
+    <data name="AppHomeEarlyAdoptersSeeNewOnesFirst" xml:space="preserve">
+    <value>...ويرى المستخدمون الأوائل العناصر الجديدة أولًا...</value>
+  </data>
+    <data name="AppHomeHigherPlansGetPremiumOnes" xml:space="preserve">
+    <value>...وتحصل الخطط الأعلى على عناصر مميزة...</value>
+  </data>
+    <data name="AppHomeItSignsInToYourAppWithOAuth21AndYou" xml:space="preserve">
+    <value>...ويسجّل الدخول إلى تطبيقك باستخدام OAuth 2.1، وتسمح له بذلك مرة واحدة...</value>
+  </data>
+    <data name="AppHomeOpensTheEmailOnHerComputer" xml:space="preserve">
+    <value>...وتفتح البريد الإلكتروني على حاسوبها...</value>
+  </data>
+    <data name="AppHomePickItWithOneTap" xml:space="preserve">
+    <value>...واختره بنقرة واحدة...</value>
+  </data>
+    <data name="AppHomeSoFirstTheAppAsksYouToProveItSYou" xml:space="preserve">
+    <value>...لذلك يطلب التطبيق أولًا أن تثبت أنك أنت مرة أخرى...</value>
+  </data>
+    <data name="AppHomeSoSheAsksForALinkByEmail" xml:space="preserve">
+    <value>...لذلك تطلب رابطًا عبر البريد الإلكتروني...</value>
+  </data>
+    <data name="AppHomeThenLucasIsDeletedAndForAFewMinutes" xml:space="preserve">
+    <value>...ثم يُحذف لوكاس، ولا يطلب التطبيق ذلك مجددًا لبضع دقائق.</value>
+  </data>
+    <data name="AppHomeThenOnHerLaptopTwoOfTwo" xml:space="preserve">
+    <value>...ثم على حاسوبها المحمول: اثنان من اثنين...</value>
+  </data>
+    <data name="AppHomeAnAttackOnAKnownSecurityFlaw" xml:space="preserve">
+    <value>هجوم على ثغرة أمنية معروفة</value>
+  </data>
+    <data name="AppHomeAWebApplicationFirewallStopsAttacks" xml:space="preserve">
+    <value>يوقف جدار حماية تطبيقات الويب الهجمات قبل وصولها إلى خادمك.</value>
+  </data>
+    <data name="AppHomeAIReports" xml:space="preserve">
+    <value>تقارير الذكاء الاصطناعي</value>
+  </data>
+    <data name="AppHomeAddAnotherAccount" xml:space="preserve">
+    <value>إضافة حساب آخر</value>
+  </data>
+    <data name="AppHomeAndManyMoreReadyToSwitchOn" xml:space="preserve">
+    <value>وغيرها الكثير، جاهزة للتفعيل</value>
+  </data>
+    <data name="AppHomeAuthenticatorApp" xml:space="preserve">
+    <value>تطبيق المصادقة</value>
+  </data>
+    <data name="AppHomeBlocked" xml:space="preserve">
+    <value>محظور</value>
+  </data>
+    <data name="AppHomeCallTheRoaster" xml:space="preserve">
+    <value>اتصل بمحمصة القهوة</value>
+  </data>
+    <data name="AppHomeChooseAnAccount" xml:space="preserve">
+    <value>اختر حسابًا</value>
+  </data>
+    <data name="AppHomeConfirm" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
+    <data name="AppHomeContinueWithApple" xml:space="preserve">
+    <value>المتابعة باستخدام Apple</value>
+  </data>
+    <data name="AppHomeContinueWithGoogle" xml:space="preserve">
+    <value>المتابعة باستخدام Google</value>
+  </data>
+    <data name="AppHomeContinueWithMicrosoft" xml:space="preserve">
+    <value>المتابعة باستخدام Microsoft</value>
+  </data>
+    <data name="AppHomeCreateAnAccount" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+    <data name="AppHomeDeleted" xml:space="preserve">
+    <value>تم الحذف</value>
+  </data>
+    <data name="AppHomeDeletingAUserIsSensitive" xml:space="preserve">
+    <value>حذف مستخدم إجراء حساس...</value>
+  </data>
+    <data name="AppHomeDoneTwoBlueMugsArrivingOnFriday" xml:space="preserve">
+    <value>تم: سيصل كوبان أزرقان، {0}، يوم الجمعة.</value>
+  </data>
+    <data name="AppHomeEachUserSeesTheFeaturesOfTheirGroupA" xml:space="preserve">
+    <value>يرى كل مستخدم ميزات مجموعته: يرى العضو هذه الميزات...</value>
+  </data>
+    <data name="AppHomeEarlyAdopter" xml:space="preserve">
+    <value>من أوائل المستخدمين</value>
+  </data>
+    <data name="AppHomeEmailMeALink" xml:space="preserve">
+    <value>أرسل إليّ رابطًا بالبريد الإلكتروني</value>
+  </data>
+    <data name="AppHomeEnterTheCodeFromYourApp" xml:space="preserve">
+    <value>أدخل الرمز من تطبيقك</value>
+  </data>
+    <data name="AppHomeEnterTheCodeWeSent" xml:space="preserve">
+    <value>أدخل الرمز الذي أرسلناه</value>
+  </data>
+    <data name="AppHomeEnterTheCodeWeSentBeforeYouDelete" xml:space="preserve">
+    <value>أدخل الرمز الذي أرسلناه قبل حذف Lucas.</value>
+  </data>
+    <data name="AppHomeExports" xml:space="preserve">
+    <value>التصديرات</value>
+  </data>
+    <data name="AppHomeFaceID" xml:space="preserve">
+    <value>Face ID</value>
+  </data>
+    <data name="AppHomeFri" xml:space="preserve">
+    <value>الجمعة</value>
+  </data>
+    <data name="AppHomeGoogleAppleMicrosoftGitHubXFacebook" xml:space="preserve">
+    <value>Google وApple وMicrosoft وGitHub وX وFacebook وLinkedIn وInstagram، وغير ذلك الكثير.</value>
+  </data>
+    <data name="AppHomeGrokWantsToSeeYourOrdersAndOrderFor" xml:space="preserve">
+    <value>يريد Grok رؤية طلباتك وتقديم الطلبات نيابةً عنك.</value>
+  </data>
+    <data name="AppHomeHoldThePhoneInFrontOfYou" xml:space="preserve">
+    <value>أمسك الهاتف أمامك</value>
+  </data>
+    <data name="AppHomeHome" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+    <data name="AppHomeINeedToSignInToYourappComForYouFirst" xml:space="preserve">
+    <value>أحتاج أولًا إلى تسجيل الدخول إلى yourapp.com نيابةً عنك.</value>
+  </data>
+    <data name="AppHomeInbox" xml:space="preserve">
+    <value>صندوق الوارد</value>
+  </data>
+    <data name="AppHomeIsItReallyYou" xml:space="preserve">
+    <value>هل أنت فعلًا؟</value>
+  </data>
+    <data name="AppHomeLaptop" xml:space="preserve">
+    <value>الحاسوب المحمول</value>
+  </data>
+    <data name="AppHomeLetTheAppReadThisOneCode" xml:space="preserve">
+    <value>هل تسمح للتطبيق بقراءة هذا الرمز؟</value>
+  </data>
+    <data name="AppHomeMember" xml:space="preserve">
+    <value>عضو</value>
+  </data>
+    <data name="AppHomeMon" xml:space="preserve">
+    <value>الإثنين</value>
+  </data>
+    <data name="AppHomeNoExtraSteps" xml:space="preserve">
+    <value>لا توجد خطوات إضافية</value>
+  </data>
+    <data name="AppHomeNoPasswordToRememberTheAppEmailsYouA" xml:space="preserve">
+    <value>لا حاجة لتذكر كلمة مرور: يرسل التطبيق رابطًا إليك بالبريد الإلكتروني...</value>
+  </data>
+    <data name="AppHomeOneMoreWayToProveItSYou" xml:space="preserve">
+    <value>طريقة أخرى لإثبات هويتك</value>
+  </data>
+    <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
+    <value>بنقرة واحدة، يتم إدخال الرمز. لا حاجة لنسخه.</value>
+  </data>
+    <data name="AppHomeOrderMeTwoBlueMugsOnYourappCom" xml:space="preserve">
+    <value>اطلب لي كوبين أزرقين على yourapp.com</value>
+  </data>
+    <data name="AppHomePhone" xml:space="preserve">
+    <value>الهاتف</value>
+  </data>
+    <data name="AppHomePremium" xml:space="preserve">
+    <value>مميز</value>
+  </data>
+    <data name="AppHomeReplyToNoah" xml:space="preserve">
+    <value>الرد على Noah</value>
+  </data>
+    <data name="AppHomeSaraAndEmmaShareTheShopSTabletSaraIs" xml:space="preserve">
+    <value>تشارك Sara وEmma جهاز المتجر اللوحي. Sara مسجّلة الدخول...</value>
+  </data>
+    <data name="AppHomeSaraLikesAMugOnHerPhoneAndHasToSign" xml:space="preserve">
+    <value>تعجب Sara إحدى الأكواب على هاتفها، وتحتاج إلى تسجيل الدخول لإضافته إلى سلتها...</value>
+  </data>
+    <data name="AppHomeSaySaraSPlanAllowsTwoDevicesAtOnce" xml:space="preserve">
+    <value>لنفترض أن خطة Sara تسمح بجهازين في الوقت نفسه. تسجّل الدخول على هاتفها...</value>
+  </data>
+    <data name="AppHomeSendCode" xml:space="preserve">
+    <value>إرسال الرمز</value>
+  </data>
+    <data name="AppHomeServed" xml:space="preserve">
+    <value>تمت الخدمة</value>
+  </data>
+    <data name="AppHomeShipTheSpringMenu" xml:space="preserve">
+    <value>شحن قائمة الربيع</value>
+  </data>
+    <data name="AppHomeSignInWithFaceID" xml:space="preserve">
+    <value>تسجيل الدخول باستخدام Face ID</value>
+  </data>
+    <data name="AppHomeSignInWithYourCompany" xml:space="preserve">
+    <value>تسجيل الدخول باستخدام شركتك</value>
+  </data>
+    <data name="AppHomeSignInWithoutAPassword" xml:space="preserve">
+    <value>تسجيل الدخول دون كلمة مرور...</value>
+  </data>
+    <data name="AppHomeSignOut" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+    <data name="AppHomeSignedIn2HoursAgo" xml:space="preserve">
+    <value>تم تسجيل الدخول قبل ساعتين</value>
+  </data>
+    <data name="AppHomeSignedInOn" xml:space="preserve">
+    <value>تم تسجيل الدخول على</value>
+  </data>
+    <data name="AppHomeSignedInWithTwoDifferentProofs" xml:space="preserve">
+    <value>تم تسجيل الدخول باستخدام وسيلتي إثبات مختلفتين.</value>
+  </data>
+    <data name="AppHomeSingleSignOnWithKeycloakStaffSignIn" xml:space="preserve">
+    <value>تسجيل دخول موحّد باستخدام Keycloak: يسجّل الموظفون الدخول بحساب شركتهم.</value>
+  </data>
+    <data name="AppHomeStep1Of2" xml:space="preserve">
+    <value>الخطوة 1 من 2</value>
+  </data>
+    <data name="AppHomeStep2Of2" xml:space="preserve">
+    <value>الخطوة 2 من 2</value>
+  </data>
+    <data name="AppHomeTablet" xml:space="preserve">
+    <value>جهاز لوحي</value>
+  </data>
+    <data name="AppHomeTapToSignInToYourApp" xml:space="preserve">
+    <value>اضغط لتسجيل الدخول إلى تطبيقك</value>
+  </data>
+    <data name="AppHomeTasks" xml:space="preserve">
+    <value>المهام</value>
+  </data>
+    <data name="AppHomeTextMessage" xml:space="preserve">
+    <value>رسالة نصية</value>
+  </data>
+    <data name="AppHomeTheCodeArrivesBySMSAndThePhoneOffers" xml:space="preserve">
+    <value>يصل الرمز عبر رسالة SMS، ويقترح الهاتف تسليمه إلى التطبيق.</value>
+  </data>
+    <data name="AppHomeTheCodeFromAnAuthenticatorAppProves" xml:space="preserve">
+    <value>يثبت الرمز من تطبيق المصادقة أنك أنت فعلًا.</value>
+  </data>
+    <data name="AppHomeTheSecondStepMustBeAnotherWaySMSWas" xml:space="preserve">
+    <value>يجب أن تكون الخطوة الثانية بطريقة أخرى: فقد استُخدمت الرسائل النصية بالفعل.</value>
+  </data>
+    <data name="AppHomeThisDevice" xml:space="preserve">
+    <value>هذا الجهاز</value>
+  </data>
+    <data name="AppHomeTooManyDevices" xml:space="preserve">
+    <value>أجهزة كثيرة جدًا</value>
+  </data>
+    <data name="AppHomeTraffic" xml:space="preserve">
+    <value>حركة المرور</value>
+  </data>
+    <data name="AppHomeUnlockedFor500" xml:space="preserve">
+    <value>مفتوح لمدة 5:00</value>
+  </data>
+    <data name="AppHomeUpdateThePrices" xml:space="preserve">
+    <value>تحديث الأسعار</value>
+  </data>
+    <data name="AppHomeUseAnotherAccount" xml:space="preserve">
+    <value>استخدام حساب آخر</value>
+  </data>
+    <data name="AppHomeUsedInStep1" xml:space="preserve">
+    <value>مُستخدم في الخطوة 1</value>
+  </data>
+    <data name="AppHomeUsersAndRoles" xml:space="preserve">
+    <value>المستخدمون والأدوار</value>
+  </data>
+    <data name="AppHomeUsersSignInWithAnAccountTheyAlready" xml:space="preserve">
+    <value>يسجّل المستخدمون الدخول باستخدام حساب لديهم بالفعل...</value>
+  </data>
+    <data name="AppHomeWelcomeBack" xml:space="preserve">
+    <value>مرحبًا بعودتك</value>
+  </data>
+    <data name="AppHomeWelcomeSara" xml:space="preserve">
+    <value>مرحبًا، سارة</value>
+  </data>
+    <data name="AppHomeYou" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+    <data name="AppHomeYouAskTheAIYouUseEveryDay" xml:space="preserve">
+    <value>تطرح أسئلتك على الذكاء الاصطناعي الذي تستخدمه كل يوم...</value>
+  </data>
+    <data name="AppHomeYouSignInWithYourPhoneNumber" xml:space="preserve">
+    <value>تسجّل الدخول باستخدام رقم هاتفك.</value>
+  </data>
+    <data name="AppHomeYouReSignedIn" xml:space="preserve">
+    <value>تم تسجيل دخولك</value>
+  </data>
+    <data name="AppHomeYourCodeIs" xml:space="preserve">
+    <value>رمزك هو {0}</value>
+  </data>
+    <data name="AppHomeYourPlanAllowsAtOnce" xml:space="preserve">
+    <value>تسمح خطتك باستخدام {0} في الوقت نفسه.</value>
+  </data>
+    <data name="AppHomeYourUsers" xml:space="preserve">
+    <value>مستخدموك</value>
+  </data>
+    <data name="AppHomeOrWithYourEmail" xml:space="preserve">
+    <value>أو باستخدام بريدك الإلكتروني</value>
+  </data>
+    <data name="AppHomeOfDevices" xml:space="preserve">
+    <value>{0} من أصل {1} جهازًا</value>
+  </data>
+    <data name="AppHomeFilledInByItself" xml:space="preserve">
+    <value>✓ تم ملؤه تلقائيًا</value>
+  </data>
+    <data name="AppHomeIMNotARobot" xml:space="preserve">
+    <value>✓ لست روبوتًا</value>
+  </data>
+    <data name="AppHomeLucasWasDeleted" xml:space="preserve">
+    <value>✓ تم حذف Lucas</value>
+  </data>
+    <data name="AppHomeSignedIn" xml:space="preserve">
+    <value>✓ تم تسجيل الدخول</value>
+  </data>
+    <data name="AppHomeSignedInNothingLost" xml:space="preserve">
+    <value>✓ تم تسجيل الدخول، ولم يُفقد شيء</value>
+  </data>
+    <data name="AppHomeSwitchedSaraIsStillSignedIn" xml:space="preserve">
+    <value>✓ تم التبديل، ولا تزال سارة مسجلة الدخول</value>
+  </data>
+    <data name="AppHomeACodeBySMSEmailOrAnAuthenticatorApp" xml:space="preserve">
+    <value>رمز عبر SMS أو البريد الإلكتروني أو تطبيق مصادقة. يُملأ رمز SMS تلقائيًا.</value>
+  </data>
+    <data name="AppHomeBackOnTheSamePage" xml:space="preserve">
+    <value>العودة إلى الصفحة نفسها</value>
+  </data>
+    <data name="AppHomeBeforeSomethingSensitiveProveItSYou" xml:space="preserve">
+    <value>قبل إجراء شيء حساس، أثبت أنك أنت مرة أخرى.</value>
+  </data>
+    <data name="AppHomeElevatedSessions" xml:space="preserve">
+    <value>جلسات بصلاحيات مرتفعة</value>
+  </data>
+    <data name="AppHomeFeaturesByUserGroup" xml:space="preserve">
+    <value>الميزات حسب مجموعة المستخدمين</value>
+  </data>
+    <data name="AppHomeLimitHowManyDevicesAnAccountCanUseAt" xml:space="preserve">
+    <value>حدّد عدد الأجهزة التي يمكن للحساب استخدامها في الوقت نفسه، كما تفعل خدمات البث.</value>
+  </data>
+    <data name="AppHomeNoIdentityProviderToPayAndYourUsers" xml:space="preserve">
+    <value>لا موفر هوية يتقاضى منك رسومًا لكل مستخدم كلما نموت، وتبقى حسابات مستخدميك في قاعدة بياناتك الخاصة. التسجيل والتهيئة الأولى هما شفرتك أنت، فيشكّلهما ذكاؤك الاصطناعي كما تشاء، وهذا مهم لكل شركة ناشئة.</value>
+  </data>
+    <data name="AppHomeOneTapWithGoogleAppleMicrosoftAndThe" xml:space="preserve">
+    <value>نقرة واحدة باستخدام Google وApple وMicrosoft وغيرها، ويدخل المستخدم دون الخطوات الإضافية التي تفرضها الخدمات الأخرى.</value>
+  </data>
+    <data name="AppHomePrivilegedSessions" xml:space="preserve">
+    <value>جلسات مميّزة</value>
+  </data>
+    <data name="AppHomeSensitiveFeaturesForAdminsNewOnesFor" xml:space="preserve">
+    <value>ميزات حساسة للمشرفين، وميزات جديدة للمتبنين الأوائل، وميزات متميزة للخطط الأعلى.</value>
+  </data>
+    <data name="AppHomeSeveralAccounts" xml:space="preserve">
+    <value>عدة حسابات</value>
+  </data>
+    <data name="AppHomeSignInFromYourAI" xml:space="preserve">
+    <value>سجّل الدخول من خلال ذكائك الاصطناعي</value>
+  </data>
+    <data name="AppHomeACompleteIdentitySolutionInsideYourProject" xml:space="preserve">
+    <value>حل هوية متكامل داخل مشروعك</value>
+  </data>
+    <data name="AppHomeSocialSignIn" xml:space="preserve">
+    <value>تسجيل الدخول عبر الشبكات الاجتماعية</value>
+  </data>
+    <data name="AppHomeStartSigningInOnYourPhoneOpenThe" xml:space="preserve">
+    <value>ابدأ تسجيل الدخول على هاتفك، وافتح البريد الإلكتروني على جهاز الكمبيوتر، وستصل إلى الصفحة التي كنت عليها.</value>
+  </data>
+    <data name="AppHomeSwitchBetweenAccountsWithoutSigning" xml:space="preserve">
+    <value>بدّل بين الحسابات دون تسجيل الخروج.</value>
+  </data>
+    <data name="AppHomeTwoStepSignIn" xml:space="preserve">
+    <value>تسجيل الدخول بخطوتين</value>
+  </data>
+    <data name="AppHomeWithOAuth21TheAIYouUseEveryDayCan" xml:space="preserve">
+    <value>باستخدام OAuth 2.1، يمكن للذكاء الاصطناعي الذي تستخدمه يوميًا تسجيل الدخول إلى تطبيقك والتصرّف نيابةً عنك.</value>
+  </data>
+    <data name="AppHomeFaceIDText" xml:space="preserve">
+    <value>سجّل الدخول بالنظر إلى الهاتف، دون كلمة مرور.</value>
+  </data>
+    <data name="AppHomeFingerprint" xml:space="preserve">
+    <value>بصمة الإصبع</value>
+  </data>
+    <data name="AppHomeFingerprintText" xml:space="preserve">
+    <value>سجّل الدخول بلمسة، دون كلمة مرور.</value>
+  </data>
+    <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
+    <value>ينظر الهاتف إلى وجهك...</value>
+  </data>
+    <data name="AppHomeSignInWithYourFingerprint" xml:space="preserve">
+    <value>تسجيل الدخول ببصمة إصبعك</value>
+  </data>
+    <data name="AppHomeYouTouchTheSensor" xml:space="preserve">
+    <value>تلمس المستشعر...</value>
+  </data>
+    <data name="AppHomeTouchTheSensorWithYourFinger" xml:space="preserve">
+    <value>المس المستشعر بإصبعك</value>
+  </data>
+    <data name="AppHomeMagicLinks" xml:space="preserve">
+    <value>روابط تسجيل الدخول السحرية</value>
+  </data>
+    <data name="AppHomeMagicLinksText" xml:space="preserve">
+    <value>رابط في البريد الإلكتروني يُدخل المستخدمين بلمسة واحدة، ويحمل البريد نفسه رمزًا من 6 أرقام أيضًا.</value>
+  </data>
+    <data name="AppHomeTheSameEmailHasA6DigitCode" xml:space="preserve">
+    <value>...لتلمسه، مع رمز من 6 أرقام في البريد نفسه إن قرأته على جهاز آخر...</value>
+  </data>
+    <data name="AppHomeOrEnterThisCode" xml:space="preserve">
+    <value>أو أدخل هذا الرمز:</value>
+  </data>
+    <data name="AppHomeOneTapOnTheLinkOrTheCodeAndYouReIn" xml:space="preserve">
+    <value>...لمسة على الرابط، أو كتابة الرمز، وتكون قد دخلت.</value>
+  </data>
+    <data name="AppHomeQuickSignIn" xml:space="preserve">
+    <value>تسجيل دخول سريع</value>
+  </data>
+    <data name="AppHomeQuickSignInText" xml:space="preserve">
+    <value>يُفتح تسجيل الدخول في نافذة أينما احتاجه تطبيقك، ويكمل المستخدم من حيث كان: نموذج نصف مكتمل، أو محادثة، أو أي شيء كان يفعله، دون أن يضيع شيء.</value>
+  </data>
+    <data name="AppHomeSaraIsChattingWithYourAppSAIAssistant" xml:space="preserve">
+    <value>سارة تتحدث مع مساعد الذكاء الاصطناعي في تطبيقك...</value>
+  </data>
+    <data name="AppHomeYes4LargeOnesAreLeft" xml:space="preserve">
+    <value>نعم، تبقّى 4 من الحجم الكبير.</value>
+  </data>
+    <data name="AppHomePutOneAsideForMe" xml:space="preserve">
+    <value>احجز لي واحدًا.</value>
+  </data>
+    <data name="AppHomeAtHerThirdMessageItAsksHerToSignIn" xml:space="preserve">
+    <value>...وعند رسالتها الثالثة يطلب منها تسجيل الدخول، في نافذة هناك مباشرة...</value>
+  </data>
+    <data name="AppHomeSignInAndIllPutItAsideForYou" xml:space="preserve">
+    <value>سجّلي الدخول وسأحجزه لك.</value>
+  </data>
+    <data name="AppHomeSignInToContinue" xml:space="preserve">
+    <value>سجّل الدخول للمتابعة</value>
+  </data>
+    <data name="AppHomeAndTheChatGoesOnWhereItWas" xml:space="preserve">
+    <value>...وتستمر المحادثة من حيث كانت: لا صفحة أخرى، ولا شيء ضاع.</value>
+  </data>
+    <data name="AppHomeDoneSaraALargeBlueMugIsYoursUntil" xml:space="preserve">
+    <value>تم يا سارة: كوب أزرق كبير محجوز لك حتى الجمعة.</value>
+  </data>
+    <data name="AppHomeEnterpriseSingleSignOn" xml:space="preserve">
+    <value>تسجيل دخول موحّد للمؤسسات</value>
+  </data>
+    <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
+    <value>يسجّل الموظفون الدخول بحساب شركتهم، عبر Keycloak.</value>
+  </data>
+    <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
+    <value>...في صفحة تسجيل الدخول الخاصة بشركتهم، بحساب واحد لكل تطبيقات العمل...</value>
+  </data>
+    <data name="AppHomeAndTheyReInWithNoNewPasswordToKeep" xml:space="preserve">
+    <value>...ويدخلون، دون كلمة مرور جديدة يحفظونها.</value>
+  </data>
+    <data name="AppHomeReCAPTCHAText" xml:space="preserve">
+    <value>تُبعد الروبوتات عن التسجيل وتسجيل الدخول، بينما يعبر الناس بلمسة.</value>
+  </data>
+    <data name="AppHomePeopleGetThroughWithOneTap" xml:space="preserve">
+    <value>مع Google reCAPTCHA، يعبر الناس بلمسة واحدة...</value>
+  </data>
+    <data name="AppHomeWhileBotsAreTurnedAwayBeforeTheyMake" xml:space="preserve">
+    <value>...بينما تُردّ الروبوتات قبل أن تنشئ حسابًا واحدًا.</value>
+  </data>
+    <data name="AppHomeSignUpsToday" xml:space="preserve">
+    <value>تسجيلات اليوم</value>
+  </data>
+    <data name="AppHomeAttemptsByBots" xml:space="preserve">
+    <value>{0} محاولة من الروبوتات</value>
+  </data>
+    <data name="AppHomeFirewallAndDDoSProtection" xml:space="preserve">
+    <value>جدار حماية وحماية من هجمات DDoS</value>
+  </data>
+    <data name="AppHomeFirewallAndDDoSProtectionText" xml:space="preserve">
+    <value>تُوقف الهجمات وموجات الزيارات قبل أن تصل إلى خادمك، ويُخدم مستخدموك كالمعتاد.</value>
+  </data>
+    <data name="AppHomeAndAFloodOfTrafficMeantToTakeItDown" xml:space="preserve">
+    <value>...وموجة الزيارات التي تريد إسقاطه لا تمسّ مستخدميك: يُخدمون كالمعتاد.</value>
+  </data>
+    <data name="AppHomeAFloodOf2MillionRequestsAMinute" xml:space="preserve">
+    <value>موجة من مليوني طلب في الدقيقة</value>
+  </data>
+</root>

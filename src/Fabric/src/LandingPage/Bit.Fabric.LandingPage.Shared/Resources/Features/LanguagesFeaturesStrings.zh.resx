@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHomeAndInAnotherCalendarIfTheyLike" xml:space="preserve">
+    <value>……也可以在另一份日历中查看。</value>
+  </data>
+    <data name="AppHomeAndYourAppSpeaksIt" xml:space="preserve">
+    <value>……你的应用也会使用这种语言。</value>
+  </data>
+    <data name="AppHomeEveryTimeInTheAppIsShownInIt" xml:space="preserve">
+    <value>……应用中的每次操作都会在其中显示……</value>
+  </data>
+    <data name="AppHomeInPersianAndArabicTheWholeAppTurns" xml:space="preserve">
+    <value>……在波斯语和阿拉伯语中，整个应用会从右向左显示，看起来同样自然。</value>
+  </data>
+    <data name="AppHomeInMoments" xml:space="preserve">
+    <value>……转眼之间……</value>
+  </data>
+    <data name="AppHomeSoPeopleFindYouInTheirOwnLanguage" xml:space="preserve">
+    <value>……因此用户可以用自己的语言找到你。</value>
+  </data>
+    <data name="AppHome1030TehranTime" xml:space="preserve">
+    <value>10:30，德黑兰时间</value>
+  </data>
+    <data name="AppHome7November" xml:space="preserve">
+    <value>11 月 7 日</value>
+  </data>
+    <data name="AppHomeAddALanguageAndTheAITranslatesThe" xml:space="preserve">
+    <value>添加一种语言，AI 就会翻译整个应用……</value>
+  </data>
+    <data name="AppHomeCalendar" xml:space="preserve">
+    <value>日历</value>
+  </data>
+    <data name="AppHomeEachLanguageHasPagesOfItsOwnWhich" xml:space="preserve">
+    <value>每种语言都有自己的页面，Google 和 Bing 会将这些页面编入索引……</value>
+  </data>
+    <data name="AppHomeEachUserPicksTheTimeZoneTheyWantToSee" xml:space="preserve">
+    <value>每位用户都可以直接在应用菜单中选择想要查看的时区...</value>
+  </data>
+    <data name="AppHomeGregorian" xml:space="preserve">
+    <value>公历</value>
+  </data>
+    <data name="AppHomeInEnglishTheAppReadsFromLeftToRight" xml:space="preserve">
+    <value>英语应用从左向右读取……</value>
+  </data>
+    <data name="AppHomeLanguages" xml:space="preserve">
+    <value>语言</value>
+  </data>
+    <data name="AppHomeOrderArrives" xml:space="preserve">
+    <value>订单 {0} 已送达</value>
+  </data>
+    <data name="AppHomePersianCalendar" xml:space="preserve">
+    <value>波斯历</value>
+  </data>
+    <data name="AppHomeTehran" xml:space="preserve">
+    <value>德黑兰</value>
+  </data>
+    <data name="AppHomeTimeZone" xml:space="preserve">
+    <value>时区</value>
+  </data>
+    <data name="AppHomeTranslating" xml:space="preserve">
+    <value>正在翻译……</value>
+  </data>
+    <data name="AppHomeAnAITranslator" xml:space="preserve">
+    <value>AI 翻译器</value>
+  </data>
+    <data name="AppHomeEveryLanguageBothDirectionsAnyTime" xml:space="preserve">
+    <value>所有语言，双向翻译，支持任何时区</value>
+  </data>
+    <data name="AppHomeFoundInEveryLanguage" xml:space="preserve">
+    <value>每种语言均可找到</value>
+  </data>
+    <data name="AppHomeGoogleAndBingIndexEachLanguageSOwn" xml:space="preserve">
+    <value>Google 和 Bing 会为每种语言的独立页面建立索引。</value>
+  </data>
+    <data name="AppHomeNewLanguagesTranslatedForYou" xml:space="preserve">
+    <value>新增语言，为你完成翻译。</value>
+  </data>
+    <data name="AppHomePersianAndArabicLookAsRightAsEnglish" xml:space="preserve">
+    <value>波斯语和阿拉伯语与英语一样显示自然。</value>
+  </data>
+    <data name="AppHomeRightToLeftAndLeftToRight" xml:space="preserve">
+    <value>从右到左和从左到右</value>
+  </data>
+    <data name="AppHomeTheTimeZoneTheUserPicks" xml:space="preserve">
+    <value>用户选择的时区</value>
+  </data>
+    <data name="AppHomeSetInTheAppSMenuAndEveryDateAndTime" xml:space="preserve">
+    <value>直接在应用菜单中设置，所有日期和时间都会随之显示。还支持其他日历。</value>
+  </data>
+    <data name="AppHomeYourAppSpeaksToEachUserInTheirOwn" xml:space="preserve">
+    <value>您的应用会以每位用户自己的语言、文字和时间格式与其交流</value>
+  </data>
+</root>

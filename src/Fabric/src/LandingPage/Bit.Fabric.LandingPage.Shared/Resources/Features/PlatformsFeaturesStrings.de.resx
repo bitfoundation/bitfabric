@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AssistantStockOatMilk" xml:space="preserve">
+    <value>Hafermilch</value>
+  </data>
+    <data name="SettingsTitle" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+    <data name="ThemeStateOn" xml:space="preserve">
+    <value>Ein</value>
+  </data>
+    <data name="ThemeStateOff" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+    <data name="ThemeNotes" xml:space="preserve">
+    <value>Notizen</value>
+  </data>
+    <data name="AppHomeLucasWorksAtBloomFlowersAndSeesOnly" xml:space="preserve">
+    <value>… Lucas arbeitet bei Bloom Flowers und sieht nur die Daten von Bloom, niemals die von Acme …</value>
+  </data>
+    <data name="AppHomeATapAndTheyReOnTheNewOne" xml:space="preserve">
+    <value>… ein Tippen, und sie befinden sich auf der neuen Seite …</value>
+  </data>
+    <data name="AppHomeAndSaraWhoWorksForBothPicksThe" xml:space="preserve">
+    <value>… und Sara, die für beide arbeitet, wählt das Unternehmen aus, in dem sie gerade arbeitet …</value>
+  </data>
+    <data name="AppHomeAndDeletesTheirAccountWithAllItHeld" xml:space="preserve">
+    <value>… und löscht ihr Konto samt allen darin enthaltenen Daten selbstständig …</value>
+  </data>
+    <data name="AppHomeAndItOpensAtOnceEvenOnASlowPhone" xml:space="preserve">
+    <value>… und es öffnet sich sofort, selbst auf einem langsamen Smartphone …</value>
+  </data>
+    <data name="AppHomeAndOnTheWebAndOnWindowsTheAppUpdates" xml:space="preserve">
+    <value>… und im Web sowie unter Windows aktualisiert sich die App selbst …</value>
+  </data>
+    <data name="AppHomeAndTheSettingsInTheSameProjectAsYour" xml:space="preserve">
+    <value>… und die Einstellungen im selben Projekt wie Ihre Apps …</value>
+  </data>
+    <data name="AppHomeAndWhenItSBackEverythingSyncsBy" xml:space="preserve">
+    <value>… und wenn es wieder da ist, wird alles automatisch synchronisiert …</value>
+  </data>
+    <data name="AppHomeDownloadsEverythingTheAppKeepsAbout" xml:space="preserve">
+    <value>… lädt alles herunter, was die App über sie gespeichert hat …</value>
+  </data>
+    <data name="AppHomeEveryOrderInADataGridToSearchSortAnd" xml:space="preserve">
+    <value>… jede Bestellung in einem Datengitter, das Sie durchsuchen, sortieren und seitenweise durchblättern können …</value>
+  </data>
+    <data name="AppHomeTheUsersAndWhatEachOfThemMayDo" xml:space="preserve">
+    <value>… die Benutzer und was jeder von ihnen tun darf …</value>
+  </data>
+    <data name="AppHomeAccount" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+    <data name="AppHomeAnotherShop" xml:space="preserve">
+    <value>Anderer Shop</value>
+  </data>
+    <data name="AppHomeBackOnline" xml:space="preserve">
+    <value>Wieder online</value>
+  </data>
+    <data name="AppHomeCallTheSupplier" xml:space="preserve">
+    <value>Lieferanten anrufen</value>
+  </data>
+    <data name="AppHomeDeleteMyAccount" xml:space="preserve">
+    <value>Mein Konto löschen</value>
+  </data>
+    <data name="AppHomeDownloadMyData" xml:space="preserve">
+    <value>Meine Daten herunterladen</value>
+  </data>
+    <data name="AppHomeDownloadYourData" xml:space="preserve">
+    <value>Deine Daten herunterladen</value>
+  </data>
+    <data name="AppHomeEachUserPicksWhatTheyAllow" xml:space="preserve">
+    <value>Jeder Nutzer legt fest, was er erlaubt …</value>
+  </data>
+    <data name="AppHomeEspressoBeans" xml:space="preserve">
+    <value>Espressobohnen</value>
+  </data>
+    <data name="AppHomeFreeShipping" xml:space="preserve">
+    <value>Kostenloser Versand</value>
+  </data>
+    <data name="AppHomeItSGDPRFriendlyTooUsersCanTakeTheir" xml:space="preserve">
+    <value>Sie ist außerdem DSGVO-freundlich: Nutzer können ihre Daten mitnehmen oder ihr Konto löschen.</value>
+  </data>
+    <data name="AppHomeMadeByHandInSmallBatchesAndShippedIn" xml:space="preserve">
+    <value>In kleinen Chargen von Hand gefertigt und innerhalb eines Tages versendet.</value>
+  </data>
+    <data name="AppHomeNoConnectionTheAppKeepsWorkingAnd" xml:space="preserve">
+    <value>Keine Verbindung? Die App funktioniert weiter und behält deine Aktionen …</value>
+  </data>
+    <data name="AppHomeOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+    <data name="AppHomeOrderEmails" xml:space="preserve">
+    <value>Bestell-E-Mails</value>
+  </data>
+    <data name="AppHomeOrderMoreBoxes" xml:space="preserve">
+    <value>Weitere Kartons bestellen</value>
+  </data>
+    <data name="AppHomeOver" xml:space="preserve">
+    <value>Über {0}</value>
+  </data>
+    <data name="AppHomePersonalizedAds" xml:space="preserve">
+    <value>Personalisierte Werbung</value>
+  </data>
+    <data name="AppHomeProfileOrdersAndFiles" xml:space="preserve">
+    <value>Profil, Bestellungen und Dateien</value>
+  </data>
+    <data name="AppHomeRedRoses" xml:space="preserve">
+    <value>Rote Rosen</value>
+  </data>
+    <data name="AppHomeSavedHere" xml:space="preserve">
+    <value>Hier gespeichert</value>
+  </data>
+    <data name="AppHomeSearchEnginesReadEveryPageOfYour" xml:space="preserve">
+    <value>Suchmaschinen lesen jede Seite deiner Website …</value>
+  </data>
+    <data name="AppHomeSpringBouquet" xml:space="preserve">
+    <value>Frühlingsstrauß</value>
+  </data>
+    <data name="AppHomeSwitchCompany" xml:space="preserve">
+    <value>Unternehmen wechseln</value>
+  </data>
+    <data name="AppHomeTheBackOfficeForYouAndYourTeamThe" xml:space="preserve">
+    <value>Das Backoffice für Sie und Ihr Team: die Zahlen des Tages ...</value>
+  </data>
+    <data name="AppHomeTimeForAnUpdateThisOneIsRequiredTo" xml:space="preserve">
+    <value>Zeit für ein Update. Dieses ist erforderlich, damit Ihre App reibungslos läuft.</value>
+  </data>
+    <data name="AppHomeUpdate" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+    <data name="AppHomeUsageStatistics" xml:space="preserve">
+    <value>Nutzungsstatistiken</value>
+  </data>
+    <data name="AppHomeWhenAnOldVersionHasToGoEveryoneStill" xml:space="preserve">
+    <value>Wenn eine alte Version abgeschaltet werden muss, werden alle, die sie noch verwenden, vor dem Fortfahren zum Aktualisieren aufgefordert ...</value>
+  </data>
+    <data name="AppHomeYourData" xml:space="preserve">
+    <value>Ihre Daten</value>
+  </data>
+    <data name="AppHomeYourOneAppServesManyCompaniesEmma" xml:space="preserve">
+    <value>Ihre eine App bedient viele Unternehmen. Emma arbeitet bei Acme Coffee und sieht die Bestellungen von Acme ...</value>
+  </data>
+    <data name="AppHomeYourPrivacyChoices" xml:space="preserve">
+    <value>Ihre Datenschutzeinstellungen</value>
+  </data>
+    <data name="AppHomeHandmadeCoffeeMugs" xml:space="preserve">
+    <value>handgefertigte Kaffeebecher</value>
+  </data>
+    <data name="AppHomeSynced" xml:space="preserve">
+    <value>✓ Synchronisiert</value>
+  </data>
+    <data name="AppHomeYourAccountAndItsDataAreDeleted" xml:space="preserve">
+    <value>✓ Ihr Konto und dessen Daten wurden gelöscht</value>
+  </data>
+    <data name="AppHomeAnAdminPanel" xml:space="preserve">
+    <value>Ein Admin-Panel</value>
+  </data>
+    <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
+    <value>Android, iOS, Windows und macOS</value>
+  </data>
+    <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
+    <value>Jede Plattform aus einem einzigen Projekt</value>
+  </data>
+    <data name="AppHomeMultiTenantAndSaaSReady" xml:space="preserve">
+    <value>Multi-Tenant- und SaaS-fertig.</value>
+  </data>
+    <data name="AppHomeOneCodebaseBecomesYourAppsYour" xml:space="preserve">
+    <value>Eine Codebasis wird zu Ihren Apps, Ihrer Website und Ihrem Admin-Panel.</value>
+  </data>
+    <data name="AppHomeRealAppsWithUnlimitedAccessToNative" xml:space="preserve">
+    <value>Echte Apps mit uneingeschränktem Zugriff auf native Plattformfunktionen: Kamera, Dateien, Benachrichtigungen und mehr.</value>
+  </data>
+    <data name="AppHomeWhenAVersionHasToGoItsUsersUpdate" xml:space="preserve">
+    <value>Wenn eine Version eingestellt werden muss, aktualisieren ihre Benutzer auf jeder Plattform, bevor sie weitermachen.</value>
+  </data>
+</root>

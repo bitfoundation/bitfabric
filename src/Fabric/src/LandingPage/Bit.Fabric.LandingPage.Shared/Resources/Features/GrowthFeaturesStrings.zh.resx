@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHome50Coins" xml:space="preserve">
+    <value>+50 个金币</value>
+  </data>
+    <data name="AppHomeNoahGetsTheSameLinkButDoesnTHaveThe" xml:space="preserve">
+    <value>……Noah 获得了同一个链接，但没有安装该应用……</value>
+  </data>
+    <data name="AppHomeSaraHasYourAppSoTheLinkOpensRightIn" xml:space="preserve">
+    <value>……Sara 已安装你的应用，因此链接会直接在应用中打开，并显示那个杯子……</value>
+  </data>
+    <data name="AppHomeAndGetTheirReward" xml:space="preserve">
+    <value>……并获得奖励。</value>
+  </data>
+    <data name="AppHomeAndInsideTheOpenAppLiveAsThings" xml:space="preserve">
+    <value>……并在打开的应用中实时显示正在发生的事情。</value>
+  </data>
+    <data name="AppHomeAndTextMessagesFromYourOwnApp" xml:space="preserve">
+    <value>……以及来自你自己应用的短信。</value>
+  </data>
+    <data name="AppHomeSoItOpensTheSamePageInHisBrowserWith" xml:space="preserve">
+    <value>……因此它会在他的浏览器中打开同一个页面，并提供获取应用的方式。</value>
+  </data>
+    <data name="AppHomeTheAppAsksForARatingInTheStoreSOwn" xml:space="preserve">
+    <value>……应用会在商店自己的对话框中请求评分，无需离开应用。</value>
+  </data>
+    <data name="AppHomeTheyWatchItToTheEnd" xml:space="preserve">
+    <value>……他们会一直看到最后……</value>
+  </data>
+    <data name="AppHomeAd015" xml:space="preserve">
+    <value>广告 · 0:15</value>
+  </data>
+    <data name="AppHomeArrivingOnFriday" xml:space="preserve">
+    <value>周五送达</value>
+  </data>
+    <data name="AppHomeAtAHappyMoment" xml:space="preserve">
+    <value>在开心的时候……</value>
+  </data>
+    <data name="AppHomeCardEndingIn" xml:space="preserve">
+    <value>卡号末四位为 {0}</value>
+  </data>
+    <data name="AppHomeEmmaSendsSaraALinkToAMug" xml:space="preserve">
+    <value>Emma 给 Sara 发了一个马克杯链接……</value>
+  </data>
+    <data name="AppHomeEnjoyingTheApp" xml:space="preserve">
+    <value>喜欢这个应用吗？</value>
+  </data>
+    <data name="AppHomeGet50Coins" xml:space="preserve">
+    <value>获得 50 个硬币</value>
+  </data>
+    <data name="AppHomeGetTheApp" xml:space="preserve">
+    <value>获取应用</value>
+  </data>
+    <data name="AppHomeHasTheApp" xml:space="preserve">
+    <value>已安装应用</value>
+  </data>
+    <data name="AppHomeLockScreen" xml:space="preserve">
+    <value>锁定屏幕</value>
+  </data>
+    <data name="AppHomeLookAtThisOne" xml:space="preserve">
+    <value>看看这个：</value>
+  </data>
+    <data name="AppHomeMail" xml:space="preserve">
+    <value>邮件</value>
+  </data>
+    <data name="AppHomeNoApp" xml:space="preserve">
+    <value>没有应用</value>
+  </data>
+    <data name="AppHomeNotificationsReachUsersOnTheWeb" xml:space="preserve">
+    <value>通知可免费触达 Web、Android、iOS 和 macOS 上的用户……</value>
+  </data>
+    <data name="AppHomeOrderPlaced" xml:space="preserve">
+    <value>订单已下</value>
+  </data>
+    <data name="AppHomePay" xml:space="preserve">
+    <value>支付 {0}</value>
+  </data>
+    <data name="AppHomeSpendThemOnADiscountOnYourNextOrder" xml:space="preserve">
+    <value>用它们抵扣下一笔订单的折扣。</value>
+  </data>
+    <data name="AppHomeSubmit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+    <data name="AppHomeTapAStarToRateItOnGooglePlay" xml:space="preserve">
+    <value>点击星星，在 Google Play 上为其评分。</value>
+  </data>
+    <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
+    <value>用户可以通过观看广告获得奖励……</value>
+  </data>
+    <data name="AppHomeWatchAnAd" xml:space="preserve">
+    <value>观看广告</value>
+  </data>
+    <data name="AppHomeYourAppSendsEmails" xml:space="preserve">
+    <value>你的应用会发送电子邮件……</value>
+  </data>
+    <data name="AppHomeYourOrderIsOutForDelivery" xml:space="preserve">
+    <value>你的订单正在配送中</value>
+  </data>
+    <data name="AppHomeYourOrderIsConfirmed" xml:space="preserve">
+    <value>你的订单 {0} 已确认</value>
+  </data>
+    <data name="AppHomeYourOrderShipsToday" xml:space="preserve">
+    <value>你的订单 {0} 今天发货</value>
+  </data>
+    <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
+    <value>应用已安装时，链接会在应用中打开；未安装时，则会在浏览器中打开。</value>
+  </data>
+    <data name="AppHomeAskForARatingInsideTheAppAtTheRight" xml:space="preserve">
+    <value>在合适的时机在应用内请求评分。</value>
+  </data>
+    <data name="AppHomeEmailAndSMS" xml:space="preserve">
+    <value>电子邮件和短信</value>
+  </data>
+    <data name="AppHomeFreeOfChargeOnTheWebAndroidIOSAnd" xml:space="preserve">
+    <value>免费提供，支持 Web、Android、iOS 和 macOS，并可直接在应用内运行。</value>
+  </data>
+    <data name="AppHomeGrowKeepAndEarn" xml:space="preserve">
+    <value>增长、留存并盈利</value>
+  </data>
+    <data name="AppHomeLetUsersEarnSomethingByWatchingAnAd" xml:space="preserve">
+    <value>让用户通过观看广告获得奖励。</value>
+  </data>
+  <data name="AppHomePaymentsOnTheWeb" xml:space="preserve">
+    <value>客户在网页和应用中通过 Stripe 用银行卡为订单付款……</value>
+  </data>
+  <data name="AppHomePaymentsOnIPhone" xml:space="preserve">
+    <value>……iPhone 应用中的订阅通过 App Store 完成……</value>
+  </data>
+  <data name="AppHomePaymentsOnAndroid" xml:space="preserve">
+    <value>……Android 应用中则通过 Google Play。</value>
+  </data>
+  <data name="AppHomePaymentsInTheAdminPanel" xml:space="preserve">
+    <value>所有付款都汇总在管理面板的一个列表中，款项进入你自己的账户。</value>
+  </data>
+  <data name="AppHomeProPlan" xml:space="preserve">
+    <value>专业版套餐</value>
+  </data>
+  <data name="AppHomeProPlanText" xml:space="preserve">
+    <value>订单和报表不限量。</value>
+  </data>
+  <data name="AppHomeStorePlan" xml:space="preserve">
+    <value>{0}：专业版套餐，每月 {1}</value>
+  </data>
+  <data name="AppHomeSubscribe" xml:space="preserve">
+    <value>订阅</value>
+  </data>
+    <data name="AppHomeRewardedAds" xml:space="preserve">
+    <value>激励广告</value>
+  </data>
+    <data name="AppHomeSendThemFromYourOwnApp" xml:space="preserve">
+    <value>从您自己的应用中发送</value>
+  </data>
+    <data name="AppHomeStoreReviews" xml:space="preserve">
+    <value>商店评论</value>
+  </data>
+    <data name="AppHomeUniversalLinksAndAppLinks" xml:space="preserve">
+    <value>通用链接和应用链接</value>
+  </data>
+    <data name="AppHomeWhatBringsUsersBackIsAlreadyWiredIn" xml:space="preserve">
+    <value>吸引用户回访所需的一切都已接入</value>
+  </data>
+</root>

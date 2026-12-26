@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectQuestions" xml:space="preserve">
+    <value>有问题？</value>
+  </data>
+    <data name="NewProjectSetUpTitle" xml:space="preserve">
+    <value>设置您的产品</value>
+  </data>
+    <data name="NewProjectSteps" xml:space="preserve">
+    <value>步骤</value>
+  </data>
+    <data name="NewProjectStepOf" xml:space="preserve">
+    <value>第 {0} 步，共 {1} 步：{2}</value>
+  </data>
+    <data name="NewProjectLede" xml:space="preserve">
+    <value>用通俗的话回答几个问题，然后复制一行命令即可。不需要账户，代码会在您自己的电脑上创建。</value>
+  </data>
+    <data name="NewProjectTechnicalChoices" xml:space="preserve">
+    <value>技术选项</value>
+  </data>
+    <data name="NewProjectBack" xml:space="preserve">
+    <value>返回</value>
+  </data>
+    <data name="NewProjectShowHowToGetIt" xml:space="preserve">
+    <value>教我如何获取</value>
+  </data>
+    <data name="NewProjectStartOver" xml:space="preserve">
+    <value>重新开始</value>
+  </data>
+    <data name="NewProjectReassure" xml:space="preserve">
+    <value>不确定？保留推荐答案。之后您可以随时通过询问您的 AI 来更改任何内容。</value>
+  </data>
+    <data name="NewProjectStepProduct" xml:space="preserve">
+    <value>您的产品</value>
+  </data>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>选项</value>
+  </data>
+    <data name="NewProjectStepDevices" xml:space="preserve">
+    <value>您的设备</value>
+  </data>
+    <data name="NewProjectStepGetIt" xml:space="preserve">
+    <value>获取</value>
+  </data>
+    <data name="NewProjectComputerPick" xml:space="preserve">
+    <value>选择您要在哪台电脑上创建项目。</value>
+  </data>
+    <data name="NewProjectComputerGuessed" xml:space="preserve">
+    <value>我们根据您的浏览器进行了推测。如果不正确，请更改。</value>
+  </data>
+    <data name="NewProjectMac" xml:space="preserve">
+    <value>Mac</value>
+  </data>
+    <data name="NewProjectLinux" xml:space="preserve">
+    <value>Linux</value>
+  </data>
+    <data name="NewProjectAndroid" xml:space="preserve">
+    <value>Android</value>
+  </data>
+    <data name="NewProjectIphoneAndIpad" xml:space="preserve">
+    <value>iPhone 和 iPad</value>
+  </data>
+    <data name="NewProjectWindowsApp" xml:space="preserve">
+    <value>Windows 应用</value>
+  </data>
+    <data name="NewProjectMacApp" xml:space="preserve">
+    <value>Mac 应用</value>
+  </data>
+    <data name="NewProjectCustomersTitle" xml:space="preserve">
+    <value>谁会使用它？</value>
+  </data>
+    <data name="NewProjectRecommendedForSaas" xml:space="preserve">
+    <value>推荐用于 SaaS</value>
+  </data>
+    <data name="NewProjectCustomersManyText" xml:space="preserve">
+    <value>每家公司都有自己的用户，只能看到自己的数据。这是大多数企业软件的工作方式。</value>
+  </data>
+    <data name="NewProjectCustomersOneText" xml:space="preserve">
+    <value>一组用户和一组数据，就像供您自己公司使用的工具。</value>
+  </data>
+    <data name="NewProjectCustomersMany" xml:space="preserve">
+    <value>多家客户公司（多租户）</value>
+  </data>
+    <data name="NewProjectCustomersOne" xml:space="preserve">
+    <value>一个组织</value>
+  </data>
+    <data name="NewProjectDevicesTitle" xml:space="preserve">
+    <value>您想在自己的电脑上运行哪些应用？</value>
+  </data>
+    <data name="NewProjectDevicesLead" xml:space="preserve">
+    <value>您的项目包含全部五个应用：Web、Android、iPhone 和 iPad、Windows 以及 Mac。即使是 GitHub 私有仓库，项目的 pipeline 也会用 GitHub 的免费分钟数构建所有应用，而这些分钟数每月有限。如果愿意，也可以在您自己的电脑上设置其中一些，这样在构建过程中试用它们就不会消耗这些分钟数。其他应用随时都可以添加。</value>
+  </data>
+    <data name="NewProjectYourComputer" xml:space="preserve">
+    <value>您的电脑</value>
+  </data>
+    <data name="NewProjectWebApp" xml:space="preserve">
+    <value>Web 应用</value>
+  </data>
+    <data name="NewProjectWebAppText" xml:space="preserve">
+    <value>随时可用。您也可以通过手机上的浏览器，使用项目提供的链接打开它。</value>
+  </data>
+    <data name="NewProjectDeviceAndroidNote" xml:space="preserve">
+    <value>大约增加 8 GB 和 20 分钟。手机模拟器需要 16 GB 内存，或者您也可以连接自己的 Android 手机。</value>
+  </data>
+    <data name="NewProjectDeviceIosNote" xml:space="preserve">
+    <value>大约增加 2 GB 和 10 分钟，并且需要从 App Store 获取 Xcode。</value>
+  </data>
+    <data name="NewProjectDeviceIosNeedsMac" xml:space="preserve">
+    <value>需要 Mac，因为 Apple 的工具只能在那里运行。您拥有 Mac 后，应用已经包含在项目中。</value>
+  </data>
+    <data name="NewProjectDeviceIosNoteOnWindows" xml:space="preserve">
+    <value>在这里增加约 2 GB 和 10 分钟，并在装有 Xcode 的 Mac 上构建：您网络中的一台 Mac 即可，或使用云端 Mac。</value>
+  </data>
+    <data name="NewProjectDeviceOrSetItUpLater" xml:space="preserve">
+    <value>也可以以后在这台电脑或另一台电脑上再设置：</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNote" xml:space="preserve">
+    <value>大约增加 1 GB 和 5 分钟。</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNeedsPc" xml:space="preserve">
+    <value>需要 Windows 电脑。您拥有 Windows 电脑后，应用已经包含在项目中。</value>
+  </data>
+    <data name="NewProjectDeviceMacNote" xml:space="preserve">
+    <value>大约增加 1 GB 和 5 分钟，并且需要从 App Store 获取 Xcode。</value>
+  </data>
+    <data name="NewProjectDeviceMacNeedsMac" xml:space="preserve">
+    <value>需要 Mac。您拥有 Mac 后，应用已经包含在项目中。</value>
+  </data>
+    <data name="NewProjectErrorsTitle" xml:space="preserve">
+    <value>您的应用错误和日志应发送到哪里？</value>
+  </data>
+    <data name="NewProjectErrorsLead" xml:space="preserve">
+    <value>应用出现问题时，会保存错误信息，以便您和您的 AI 找到原因并修复。</value>
+  </data>
+    <data name="NewProjectRecommended" xml:space="preserve">
+    <value>推荐</value>
+  </data>
+    <data name="NewProjectErrorsOwnServerText" xml:space="preserve">
+    <value>保存在您的应用已经运行的服务器上，无需额外费用，也不需要其他账户。</value>
+  </data>
+    <data name="NewProjectErrorsSentryText" xml:space="preserve">
+    <value>专为应用错误设计的服务，还能捕获 Android 和 iOS 应用的崩溃，并为每个问题提供提醒和清晰的页面。单人使用且每月最多 5,000 个错误免费；团队版每月约 26 美元起。</value>
+  </data>
+    <data name="NewProjectErrorsAppInsightsText" xml:space="preserve">
+    <value>Microsoft 的服务，如果您的应用运行在 Azure 上会很合适。您只需为保存的数据付费：每月前 5 GB 免费，之后每 GB 约 2.30 美元。</value>
+  </data>
+    <data name="NewProjectErrorsOwnServer" xml:space="preserve">
+    <value>在您自己的服务器上</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>你的应用应该是什么样子？</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>Microsoft 的风格，就像 Windows 和 Office。</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>Google 的风格，就像 Android。</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>Apple 的风格，就像 iPhone 和 Mac。</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>一个简洁的起点，打造你自己的风格。</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>你可以随时更改：让你的 AI 智能体换一种风格，或让你的应用看起来像你喜欢的某个网站。</value>
+  </data>
+    <data name="NewProjectFeaturesTitle" xml:space="preserve">
+    <value>从第一天起应该具备什么？</value>
+  </data>
+    <data name="NewProjectFeaturesLead" xml:space="preserve">
+    <value>默认启用这两项，除非您将其关闭。之后移除功能比再添加功能更容易。</value>
+  </data>
+    <data name="NewProjectAssistant" xml:space="preserve">
+    <value>面向用户的 AI 助手</value>
+  </data>
+    <data name="NewProjectAssistantText" xml:space="preserve">
+    <value>根据您应用中的数据回答用户问题，并实时更新已打开的页面。它需要 AI 提供商的密钥，按使用量付费。</value>
+  </data>
+    <data name="NewProjectPushText" xml:space="preserve">
+    <value>可发送到手机、电脑和浏览器，无需按消息付费。</value>
+  </data>
+    <data name="NewProjectGetItTitle" xml:space="preserve">
+    <value>在您的电脑上创建 {0}</value>
+  </data>
+    <data name="NewProjectGetItLead" xml:space="preserve">
+    <value>只需粘贴一次的一行命令。它会在您的电脑上完成所有设置并打开您的应用。</value>
+  </data>
+    <data name="NewProjectOnPhone" xml:space="preserve">
+    <value>在手机上？</value>
+  </data>
+    <data name="NewProjectOnPhoneText" xml:space="preserve">
+    <value>您的项目会在 Windows、Mac 或 Linux 电脑上创建。将此页面发送给自己，然后在那台电脑上打开。您的回答会随页面一起带过去。</value>
+  </data>
+    <data name="NewProjectEmailIt" xml:space="preserve">
+    <value>通过电子邮件发送给我</value>
+  </data>
+    <data name="NewProjectLinkCopied" xml:space="preserve">
+    <value>链接已复制</value>
+  </data>
+    <data name="NewProjectCopyLink" xml:space="preserve">
+    <value>复制链接</value>
+  </data>
+    <data name="NewProjectCopyThisLine" xml:space="preserve">
+    <value>复制此行</value>
+  </data>
+    <data name="NewProjectGettingInstaller" xml:space="preserve">
+    <value>正在获取最新安装程序</value>
+  </data>
+    <data name="NewProjectInstallerFailed" xml:space="preserve">
+    <value>我们无法连接 bitfabric.co 来获取最新安装程序。请检查互联网连接，然后重试。</value>
+  </data>
+    <data name="NewProjectTryAgain" xml:space="preserve">
+    <value>重试</value>
+  </data>
+    <data name="NewProjectInstallerNotSigned" xml:space="preserve">
+    <value>{0} 的单行安装程序尚未签名，因此目前需要两步：先从 dot.net 安装 Microsoft 的免费开发者工具，然后粘贴下面两行。</value>
+  </data>
+    <data name="NewProjectGetDeveloperTools" xml:space="preserve">
+    <value>获取开发者工具</value>
+  </data>
+    <data name="NewProjectLineSafety" xml:space="preserve">
+    <value>请仅从 bitfabric.co 复制此行。复制前请检查地址栏。</value>
+  </data>
+    <data name="NewProjectWhatLineDoes" xml:space="preserve">
+    <value>这行命令做什么？</value>
+  </data>
+    <data name="NewProjectReadInstaller" xml:space="preserve">
+    <value>运行前先阅读安装程序</value>
+  </data>
+    <data name="NewProjectIsItSafe" xml:space="preserve">
+    <value>安全吗？</value>
+  </data>
+    <data name="NewProjectPasteInto" xml:space="preserve">
+    <value>将其粘贴到 {0} 中并按 Enter</value>
+  </data>
+    <data name="NewProjectLookAround" xml:space="preserve">
+    <value>运行时可以四处看看</value>
+  </data>
+    <data name="NewProjectLookAroundText" xml:space="preserve">
+    <value>大约 {0} 分钟后，您的应用会在浏览器中打开。随后 VS Code 会打开，您的 AI 和第一条提示已准备就绪：阅读提示并按 Enter。</value>
+  </data>
+    <data name="NewProjectNeedsTitle" xml:space="preserve">
+    <value>您需要准备什么</value>
+  </data>
+    <data name="NewProjectNeedGitHub" xml:space="preserve">
+    <value>一个免费的 GitHub 账户。设置过程要求您登录时，可以创建账户。</value>
+  </data>
+    <data name="NewProjectNeedSentry" xml:space="preserve">
+    <value>一个 Sentry 账户：单人使用且每月最多 5,000 个错误免费，团队版每月约 26 美元起。</value>
+  </data>
+    <data name="NewProjectNeedAppInsights" xml:space="preserve">
+    <value>一个用于 Application Insights 的 Azure 账户：每月前 5 GB 免费，之后每 GB 约 2.30 美元。</value>
+  </data>
+    <data name="NewProjectNeedXcode" xml:space="preserve">
+    <value>从 App Store 获取的 Xcode，用于 iPhone 和 Mac 应用。</value>
+  </data>
+    <data name="NewProjectNeedMacForIos" xml:space="preserve">
+    <value>一台装有 Xcode 的 Mac（在您的网络中或云端），用于 iPhone 应用。</value>
+  </data>
+    <data name="NewProjectNeedAgent" xml:space="preserve">
+    <value>之后使用 AI 构建所需：您自己的 AI 代理，例如 Claude Code 或 GitHub Copilot。</value>
+  </data>
+  <data name="NewProjectPrivacy" xml:space="preserve">
+    <value>无需账户。按照设计，你项目的代码、数据、用户和提示词绝不会到达 bit Fabric。</value>
+  </data>
+    <data name="NewProjectMailSubject" xml:space="preserve">
+    <value>使用 bit Fabric 创建 {0}</value>
+  </data>
+    <data name="NewProjectMailBody" xml:space="preserve">
+    <value>在您的电脑上打开此页面以创建 {0}。您的回答已预先填入：{1}</value>
+  </data>
+    <data name="NewProjectPowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+    <data name="NewProjectTerminal" xml:space="preserve">
+    <value>终端</value>
+  </data>
+    <data name="NewProjectATerminal" xml:space="preserve">
+    <value>终端</value>
+  </data>
+    <data name="NewProjectHowToWindows" xml:space="preserve">
+    <value>按 Windows 键，输入 powershell，然后按 Enter。在打开的窗口中右键单击以粘贴命令，然后按 Enter。</value>
+  </data>
+    <data name="NewProjectHowToMac" xml:space="preserve">
+    <value>同时按 Command 和空格键，输入 Terminal，然后按 Return。在打开的窗口中按 Command 和 V 粘贴命令，然后按 Return。</value>
+  </data>
+    <data name="NewProjectHowToLinux" xml:space="preserve">
+    <value>同时按 Ctrl、Alt 和 T 打开终端。按 Ctrl、Shift 和 V 粘贴命令，然后按 Enter。</value>
+  </data>
+    <data name="NewProjectNeedWindows" xml:space="preserve">
+    <value>一台具有 {0} GB 内存和 {1} GB 可用空间的 Windows 10 或 11 电脑。</value>
+  </data>
+    <data name="NewProjectNeedMac" xml:space="preserve">
+    <value>一台具有 {0} GB 内存和 {1} GB 可用空间的 Mac。</value>
+  </data>
+    <data name="NewProjectNeedLinux" xml:space="preserve">
+    <value>一台具有 {0} GB 内存和 {1} GB 可用空间的 Linux 电脑。</value>
+  </data>
+    <data name="NewProjectPlanPodman" xml:space="preserve">
+    <value>安装 Podman，这是一个免费的容器引擎，可在构建期间运行您的数据库。Windows 可能会请求一次权限以启用它。</value>
+  </data>
+    <data name="NewProjectPlanColima" xml:space="preserve">
+    <value>安装 Colima，这是一个免费的容器引擎，可在构建期间运行您的数据库。</value>
+  </data>
+    <data name="NewProjectPlanDocker" xml:space="preserve">
+    <value>安装 Docker Engine，它会在构建期间运行您的数据库。</value>
+  </data>
+    <data name="NewProjectPlanCreate" xml:space="preserve">
+    <value>使用 Git 创建 {0} 及其历史记录，构建项目并准备数据库。</value>
+  </data>
+    <data name="NewProjectPlanGitHub" xml:space="preserve">
+    <value>在您的账户中创建一个私有 GitHub 仓库。浏览器会打开一次，以便您登录。</value>
+  </data>
+    <data name="NewProjectPlanVsCode" xml:space="preserve">
+    <value>打开带有 Claude Code 的 VS Code，并准备好第一条提示供您阅读和发送。</value>
+  </data>
+    <data name="NewProjectGoalTitle" xml:space="preserve">
+    <value>这是您的正式产品，还是快速试用？</value>
+  </data>
+    <data name="NewProjectGoalRealText" xml:space="preserve">
+    <value>按照面向客户运行的方式进行设置，使用完整数据库（PostgreSQL）。</value>
+  </data>
+    <data name="NewProjectGoalTryText" xml:space="preserve">
+    <value>更快准备好，安装内容更少：您的数据保存在一个文件中，示例页面展示各部分如何配合。</value>
+  </data>
+    <data name="NewProjectGoalReal" xml:space="preserve">
+    <value>我的正式产品</value>
+  </data>
+    <data name="NewProjectGoalTry" xml:space="preserve">
+    <value>只是试用一下</value>
+  </data>
+    <data name="NewProjectDemoAdminPanel" xml:space="preserve">
+    <value>查看管理面板</value>
+  </data>
+    <data name="NewProjectDemoStore" xml:space="preserve">
+    <value>查看商店</value>
+  </data>
+    <data name="NewProjectStartStoreText" xml:space="preserve">
+    <value>一个包含产品及其页面的商店前台，可以直接改造成您自己的商店。</value>
+  </data>
+    <data name="NewProjectMySqlLicense" xml:space="preserve">
+    <value>项目通过 Oracle 的库连接 MySQL，该库采用 GPL 许可：如果应用代码保持闭源，则需要从 Oracle 获取商业许可证。</value>
+  </data>
+    <data name="NewProjectNameTitle" xml:space="preserve">
+    <value>你们的产品叫什么？</value>
+  </data>
+    <data name="NewProjectNameLabel" xml:space="preserve">
+    <value>产品名称</value>
+  </data>
+    <data name="NewProjectNamePlaceholder" xml:space="preserve">
+    <value>例如：Bluebird</value>
+  </data>
+    <data name="NewProjectNameHint" xml:space="preserve">
+    <value>这个名称会成为项目文件夹和代码的名称，因此只能使用英文字母和数字，不含空格，并以字母开头。用户在应用中看到的名称可以是任何语言，并且随时可以更改。</value>
+  </data>
+    <data name="NewProjectNameNotValid" xml:space="preserve">
+    <value>此名称不能用作项目名称：请使用英文字母和数字，不含空格，并以字母开头。用户在应用中看到的名称仍然可以是任何语言：项目打开后，让您的 AI 修改即可。</value>
+  </data>
+    <data name="NewProjectNameUseSuggestion" xml:space="preserve">
+    <value>使用 {0}</value>
+  </data>
+    <data name="NewProjectSampleCompany" xml:space="preserve">
+    <value>Acme Inc</value>
+  </data>
+    <data name="NewProjectSampleRevenue" xml:space="preserve">
+    <value>收入</value>
+  </data>
+    <data name="NewProjectSampleWelcome" xml:space="preserve">
+    <value>欢迎回来，Sara</value>
+  </data>
+    <data name="NewProjectSamplePasskeys" xml:space="preserve">
+    <value>通行密钥和两步登录</value>
+  </data>
+    <data name="NewProjectSampleLanguages" xml:space="preserve">
+    <value>12 种语言，浅色和深色模式</value>
+  </data>
+    <data name="NewProjectSampleTodo" xml:space="preserve">
+    <value>示例页面：待办事项列表</value>
+  </data>
+    <data name="NewProjectSampleAsk" xml:space="preserve">
+    <value>有任何问题都可以问我</value>
+  </data>
+    <data name="NewProjectHelpMeChooseFor" xml:space="preserve">
+    <value>帮我选择：{0}</value>
+  </data>
+    <data name="NewProjectHelpMeChoose" xml:space="preserve">
+    <value>帮我选择</value>
+  </data>
+    <data name="NewProjectStartTitle" xml:space="preserve">
+    <value>它应该从什么开始？</value>
+  </data>
+    <data name="NewProjectStartLead" xml:space="preserve">
+    <value>每个项目都已具备完整的身份认证解决方案、角色与权限、设置、12 种语言以及浅色和深色主题。</value>
+  </data>
+    <data name="NewProjectStartBlank" xml:space="preserve">
+    <value>只需基本功能</value>
+  </data>
+    <data name="NewProjectStartAdmin" xml:space="preserve">
+    <value>带仪表板的管理面板</value>
+  </data>
+    <data name="NewProjectStartStore" xml:space="preserve">
+    <value>在线商店</value>
+  </data>
+    <data name="NewProjectStartAdminText" xml:space="preserve">
+    <value>图表、产品和类别，随时可以变成你自己的应用。非常适合企业使用的工具。</value>
+  </data>
+    <data name="NewProjectStartBlankText" xml:space="preserve">
+    <value>完整的身份认证解决方案和设置都已可用。其余的由你来构建。</value>
+  </data>
+    <data name="NewProjectSummaryTry" xml:space="preserve">
+    <value>{0}，已设置好，可快速试用，并包含示例页面</value>
+  </data>
+    <data name="NewProjectSummaryReal" xml:space="preserve">
+    <value>{0}，已设置为使用 PostgreSQL 的真实产品</value>
+  </data>
+    <data name="NewProjectSummaryIdentity" xml:space="preserve">
+    <value>使用通行密钥和两步验证进行注册和登录，并包含角色和设置</value>
+  </data>
+    <data name="NewProjectSummaryTenants" xml:space="preserve">
+    <value>多个客户公司，每家公司都有自己的用户和数据</value>
+  </data>
+    <data name="NewProjectSummaryAssistant" xml:space="preserve">
+    <value>面向用户的 AI 助手和实时更新</value>
+  </data>
+    <data name="NewProjectSummaryOffline" xml:space="preserve">
+    <value>无需互联网也能运行，每台设备上都有一份数据副本</value>
+  </data>
+    <data name="NewProjectSummarySentry" xml:space="preserve">
+    <value>错误、日志以及 Android 和 iOS 应用崩溃信息将发送到你自己的 Sentry 账户</value>
+  </data>
+    <data name="NewProjectSummaryAppInsights" xml:space="preserve">
+    <value>错误和日志将发送到你自己的 Application Insights</value>
+  </data>
+    <data name="NewProjectSummaryOwnServer" xml:space="preserve">
+    <value>错误和日志保存在你自己的服务器上</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>{0} 风格，支持浅色和深色模式</value>
+  </data>
+    <data name="NewProjectSummaryWebOnly" xml:space="preserve">
+    <value>Web 应用已在这台电脑上设置完成，代码中包含全部五个应用</value>
+  </data>
+    <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
+    <value>Web 应用和 {0} 已在这台电脑上设置完成，代码中包含全部五个应用</value>
+  </data>
+    <data name="NewProjectSummaryLanding" xml:space="preserve">
+    <value>你自己的落地页，以及用于设计页面的 Workbench</value>
+  </data>
+    <data name="NewProjectSummaryGitHub" xml:space="preserve">
+    <value>你自己账户中的私有 GitHub 仓库</value>
+  </data>
+    <data name="NewProjectEstimate" xml:space="preserve">
+    <value>设置所需内容</value>
+  </data>
+    <data name="NewProjectEstimateDownload" xml:space="preserve">
+    <value>下载约 {0} GB</value>
+  </data>
+    <data name="NewProjectEstimateMinutes" xml:space="preserve">
+    <value>{0} 到 {1} 分钟</value>
+  </data>
+    <data name="NewProjectEstimateDisk" xml:space="preserve">
+    <value>{0} GB 可用空间</value>
+  </data>
+    <data name="NewProjectDatabaseTitle" xml:space="preserve">
+    <value>你的数据应该存放在哪里？</value>
+  </data>
+    <data name="NewProjectDatabaseTryNote" xml:space="preserve">
+    <value>快速试用会将数据保存在一个文件（SQLite）中，因此无需设置数据库。选择“我的真实产品”即可选择数据库。</value>
+  </data>
+    <data name="NewProjectSqlServerWarning" xml:space="preserve">
+    <value>在 Linux 服务器上，只有 SQL Server Express 免费：每个数据库最多 50 GB，并且没有计划备份。</value>
+  </data>
+    <data name="NewProjectOfflineTitle" xml:space="preserve">
+    <value>必须支持无互联网运行吗？</value>
+  </data>
+    <data name="NewProjectOfflineLabel" xml:space="preserve">
+    <value>支持离线运行</value>
+  </data>
+    <data name="NewProjectOfflineText" xml:space="preserve">
+    <value>在每位用户的手机、电脑和浏览器上保存一份其数据和文件（例如照片）的副本，因此即使没有互联网，用户也能继续工作。大多数应用不需要此功能。</value>
+  </data>
+    <data name="NewProjectOfflineWarning" xml:space="preserve">
+    <value>您的项目已内置离线工作功能，数据和照片等文件都支持。但它也会让项目的业务层面更复杂，而且无法避免：当两个人在离线时修改了同一处内容，就必须有人决定以哪个修改为准。如果您不需要它，我们真心建议您重新将其关闭。</value>
+  </data>
+    <data name="NewProjectGitHubTitle" xml:space="preserve">
+    <value>你的代码应该存放在哪里？</value>
+  </data>
+    <data name="NewProjectGitHubLabel" xml:space="preserve">
+    <value>创建私有 GitHub 仓库</value>
+  </data>
+    <data name="NewProjectGitHubText" xml:space="preserve">
+    <value>代码及其历史记录会安全地保存在你自己的 GitHub 账户中，之后还可以将应用发布到你的服务器。你只需在浏览器中登录 GitHub 一次；免费账户即可。</value>
+  </data>
+    <data name="NewProjectPostgreSqlText" xml:space="preserve">
+    <value>免费、流行，是构建真实产品的安全选择。</value>
+  </data>
+    <data name="NewProjectSqliteText" xml:space="preserve">
+    <value>所有内容都在一个文件中，无需设置任何东西。上线前迁移到 PostgreSQL。</value>
+  </data>
+    <data name="NewProjectSqlServerText" xml:space="preserve">
+    <value>微软的数据库，在企业中很常见。</value>
+  </data>
+    <data name="NewProjectMySqlText" xml:space="preserve">
+    <value>大多数托管公司都提供。</value>
+  </data>
+    <data name="NewProjectFilmTitle" xml:space="preserve">
+    <value>只看一次：在 {0} 上完成全部流程，不到一分钟</value>
+  </data>
+    <data name="NewProjectFilmRightClick" xml:space="preserve">
+    <value>右键单击</value>
+  </data>
+    <data name="NewProjectFilmUac" xml:space="preserve">
+    <value>用户账户控制</value>
+  </data>
+    <data name="NewProjectFilmUacQuestion" xml:space="preserve">
+    <value>你要允许此应用对你的设备进行更改吗？</value>
+  </data>
+    <data name="NewProjectFilmYes" xml:space="preserve">
+    <value>是</value>
+  </data>
+    <data name="NewProjectFilmNo" xml:space="preserve">
+    <value>否</value>
+  </data>
+    <data name="NewProjectFilmApp" xml:space="preserve">
+    <value>应用</value>
+  </data>
+    <data name="NewProjectFilmPay" xml:space="preserve">
+    <value>支付</value>
+  </data>
+    <data name="NewProjectFilmBuiltHere" xml:space="preserve">
+    <value>在你的电脑上构建</value>
+  </data>
+    <data name="NewProjectFilmBuiltHereText" xml:space="preserve">
+    <value>由你选择的 AI 在项目文件夹中创建。</value>
+  </data>
+    <data name="NewProjectFilmPrivate" xml:space="preserve">
+    <value>私有</value>
+  </data>
+    <data name="NewProjectFilmPrivateText" xml:space="preserve">
+    <value>bit Fabric 永远看不到你的代码、数据或提示词。由你选择使用哪个 AI。</value>
+  </data>
+    <data name="NewProjectFilmYours" xml:space="preserve">
+    <value>归你所有</value>
+  </data>
+    <data name="NewProjectFilmYoursText" xml:space="preserve">
+    <value>没有供应商锁定：把你的应用托管在你选择的任何服务器上，你项目自带的 skills 会安全地把它部署过去。</value>
+  </data>
+    <data name="NewProjectFilmPrompt" xml:space="preserve">
+    <value>为我构建结账页面</value>
+  </data>
+    <data name="NewProjectFilmPrevious" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+    <data name="NewProjectFilmNext" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+    <data name="NewProjectFilmCopy" xml:space="preserve">
+    <value>在 bitfabric.co 上点击“复制”。</value>
+  </data>
+    <data name="NewProjectFilmStart" xml:space="preserve">
+    <value>打开“开始”菜单。</value>
+  </data>
+    <data name="NewProjectFilmSearchMac" xml:space="preserve">
+    <value>输入 Terminal，然后按 Return。</value>
+  </data>
+    <data name="NewProjectFilmSearchWindows" xml:space="preserve">
+    <value>输入 powershell，然后点击 Windows PowerShell。</value>
+  </data>
+    <data name="NewProjectFilmSpotlight" xml:space="preserve">
+    <value>同时按下 Command 和空格键。</value>
+  </data>
+    <data name="NewProjectFilmOpenLinux" xml:space="preserve">
+    <value>同时按下 Ctrl、Alt 和 T。终端会打开。</value>
+  </data>
+    <data name="NewProjectFilmPasteClick" xml:space="preserve">
+    <value>在窗口内右键单击。命令行已粘贴。</value>
+  </data>
+    <data name="NewProjectFilmPasteMac" xml:space="preserve">
+    <value>按 Command 和 V。命令行已粘贴。</value>
+  </data>
+    <data name="NewProjectFilmPasteKeys" xml:space="preserve">
+    <value>按 Ctrl、Shift 和 V。命令行已粘贴。</value>
+  </data>
+    <data name="NewProjectFilmEnterMac" xml:space="preserve">
+    <value>按 Return。设置开始。</value>
+  </data>
+    <data name="NewProjectFilmEnter" xml:space="preserve">
+    <value>按 Enter。设置开始。</value>
+  </data>
+    <data name="NewProjectFilmAllow" xml:space="preserve">
+    <value>Windows 会请求一次权限。点击“是”。</value>
+  </data>
+    <data name="NewProjectFilmAppOpens" xml:space="preserve">
+    <value>你的应用会自动打开，在你的电脑上运行。</value>
+  </data>
+    <data name="NewProjectFilmPromptCaption" xml:space="preserve">
+    <value>最后，VS Code 会与 AI 一起打开。用你自己的话提出需求。</value>
+  </data>
+    <data name="NewProjectFilmYoursCaption" xml:space="preserve">
+    <value>它是在你的电脑上构建的，也归你所有。bit Fabric 永远看不到你的代码、数据或提示词。</value>
+  </data>
+    <data name="NewProjectFilmSettingUp" xml:space="preserve">
+    <value>正在设置 {0}……</value>
+  </data>
+    <data name="NewProjectWhicheverComputerYouHaveYouGetEvery" xml:space="preserve">
+    <value>在您自己的电脑上设置的每个应用都需要更大的下载量和一次安装。作为回报，在那里试用不会花您一分钱。</value>
+  </data>
+    <data name="NewProjectSuperTechnicalDefaults" xml:space="preserve">
+    <value>高级技术：模板默认值</value>
+  </data>
+    <data name="NewProjectSuperTechnicalChanged" xml:space="preserve">
+    <value>高级技术：已更改 {0} 项</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflare" xml:space="preserve">
+    <value>通过 Cloudflare 提供应用</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflareText" xml:space="preserve">
+    <value>它的网络让应用离用户更近，加载更快，你的服务器负担也更小。</value>
+  </data>
+    <data name="NewProjectOptionDefault" xml:space="preserve">
+    <value>默认</value>
+  </data>
+    <data name="NewProjectOptionBuiltIn" xml:space="preserve">
+    <value>内置</value>
+  </data>
+    <data name="NewProjectOptionFramework" xml:space="preserve">
+    <value>.NET 版本</value>
+  </data>
+    <data name="NewProjectOptionApi" xml:space="preserve">
+    <value>API 托管</value>
+  </data>
+    <data name="NewProjectOptionFilesStorage" xml:space="preserve">
+    <value>文件存储</value>
+  </data>
+    <data name="NewProjectOptionCaptcha" xml:space="preserve">
+    <value>机器人防护</value>
+  </data>
+    <data name="NewProjectOptionIntroLead" xml:space="preserve">
+    <value>项目模板的其他选项，均为默认值。大多数项目从不更改它们，你的 AI 之后也可以随时更改其中任何一项。</value>
+  </data>
+    <data name="NewProjectOptionBuiltInLead" xml:space="preserve">
+    <value>除你的功能之外，项目自带的内容。</value>
+  </data>
+    <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
+    <value>项目所基于的 .NET 版本。</value>
+  </data>
+    <data name="NewProjectOptionApiLead" xml:space="preserve">
+    <value>在需要时，API 是否可以与 Web 应用分开发布。</value>
+  </data>
+    <data name="NewProjectOptionFilesStorageLead" xml:space="preserve">
+    <value>用户上传的文件（如头像）存放的位置。</value>
+  </data>
+    <data name="NewProjectOptionCaptchaLead" xml:space="preserve">
+    <value>防止机器人在注册页面上创建账户。</value>
+  </data>
+    <data name="NewProjectOptionAspireLead" xml:space="preserve">
+    <value>在你开发时为你运行数据库、Redis、文件存储和测试邮件服务器。</value>
+  </data>
+    <data name="NewProjectOptionRedisLead" xml:space="preserve">
+    <value>共享缓存和后台任务，用于在多台服务器上运行应用。</value>
+  </data>
+    <data name="NewProjectOptionCloudflareLead" xml:space="preserve">
+    <value>通过 Cloudflare 的网络提供应用，加载更快，你的服务器负担也更小。</value>
+  </data>
+    <data name="NewProjectOptionBrouterLead" xml:space="preserve">
+    <value>嵌套页面、受保护页面以及能保留状态的页面。关闭则使用 Blazor 自带的路由。</value>
+  </data>
+    <data name="NewProjectOptionAdsLead" xml:space="preserve">
+    <value>激励广告：用户观看一则广告，换取你给予的奖励。</value>
+  </data>
+    <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
+    <value>在 Web 应用内</value>
+  </data>
+    <data name="NewProjectOptionApiStandalone" xml:space="preserve">
+    <value>独立项目</value>
+  </data>
+    <data name="NewProjectOptionStorageLocal" xml:space="preserve">
+    <value>服务器自身的磁盘</value>
+  </data>
+    <data name="NewProjectOptionStorageS3" xml:space="preserve">
+    <value>S3 兼容存储</value>
+  </data>
+    <data name="NewProjectOptionStorageOther" xml:space="preserve">
+    <value>其他存储</value>
+  </data>
+    <data name="NewProjectOptionNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+    <data name="NewProjectOptionNet10Text" xml:space="preserve">
+    <value>长期支持：提供三年更新。</value>
+  </data>
+    <data name="NewProjectOptionNet11Text" xml:space="preserve">
+    <value>最新版本，支持周期较短。</value>
+  </data>
+    <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
+    <value>API 是 Web 应用项目的一部分，因此两者总是一起发布。</value>
+  </data>
+    <data name="NewProjectOptionApiStandaloneText" xml:space="preserve">
+    <value>需要时，API 可以与 Web 应用分开发布和扩展，也可以一起发布。</value>
+  </data>
+    <data name="NewProjectOptionStorageLocalText" xml:space="preserve">
+    <value>无需其他设置。</value>
+  </data>
+    <data name="NewProjectOptionStorageS3Text" xml:space="preserve">
+    <value>Amazon S3、Cloudflare R2 或任何支持 S3 协议的存储。</value>
+  </data>
+    <data name="NewProjectOptionStorageAzureText" xml:space="preserve">
+    <value>Microsoft Azure 的文件存储。</value>
+  </data>
+    <data name="NewProjectOptionStorageOtherText" xml:space="preserve">
+    <value>FluentStorage 支持的任何存储，由你自行配置。</value>
+  </data>
+    <data name="NewProjectOptionCaptchaNoneText" xml:space="preserve">
+    <value>任何人都无需验证即可注册。</value>
+  </data>
+    <data name="NewProjectPageTitle" xml:space="preserve">
+    <value>用 bit Fabric 开始你的应用</value>
+  </data>
+    <data name="NewProjectPageDescription" xml:space="preserve">
+    <value>选择你的应用需要什么，复制一行命令：一个功能齐全的项目就会出现在你的电脑上，供你的 AI 继续构建。bit Fabric 绝不会看到它的代码、数据、用户或提示词。</value>
+  </data>
+    <data name="NewProjectSetUpExistingLink" xml:space="preserve">
+    <value>设置一个已有的项目</value>
+  </data>
+    <data name="NewProjectElsewhereTitle" xml:space="preserve">
+    <value>另一台电脑，还是同事？</value>
+  </data>
+    <data name="NewProjectElsewhereText" xml:space="preserve">
+    <value>当您的项目在 GitHub 上后，本页的一行命令即可在任何电脑上准备好它：</value>
+  </data>
+    <data name="NewProjectElsewhereLink" xml:space="preserve">
+    <value>设置一个已有的项目</value>
+  </data>
+    <data name="NewProjectSafeTitle" xml:space="preserve">
+    <value>为什么这一行是安全的？</value>
+  </data>
+    <data name="NewProjectSafeForYourUser" xml:space="preserve">
+    <value>安装程序会把来自 Microsoft 的 .NET 和来自 nuget.org 的 bit CLI 安装到您的用户文件夹中，无需管理员权限。</value>
+  </data>
+</root>

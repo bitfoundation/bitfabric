@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomePageTitle" xml:space="preserve">
+    <value>bit Fabric: Build with AI. Own everything.</value>
+  </data>
+    <data name="NewProjectReleaseNew" xml:space="preserve">
+      <value>New</value>
+    </data>
+    <data name="AppHomeBuildWithAIOwnEverything" xml:space="preserve">
+    <value>Build with AI. Own everything.</value>
+  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>Ask {0}</value>
+    </data>
+    <data name="AppHomeGitHubStars" xml:space="preserve">
+    <value>GitHub stars</value>
+  </data>
+    <data name="AppHomeDayOnePayments" xml:space="preserve">
+      <value>Payments with Stripe, Google Play and the App Store</value>
+    </data>
+    <data name="AppHomeContributors" xml:space="preserve">
+    <value>contributors</value>
+  </data>
+    <data name="AppHomeImprovementsAMonth" xml:space="preserve">
+    <value>improvements a month</value>
+  </data>
+    <data name="AppHomeCopySectionLink" xml:space="preserve">
+    <value>Copy the link to this section</value>
+    </data>
+    <data name="AppHomeLinkCopied" xml:space="preserve">
+    <value>Link copied</value>
+    </data>
+  <data name="AppHomeCompareOnDayOne" xml:space="preserve">
+    <value>On day one</value>
+  </data>
+  <data name="AppHomeCompareHostedOnDayOne" xml:space="preserve">
+    <value>A working app</value>
+  </data>
+  <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
+    <value>Nothing yet: your AI spends tokens building and testing what every app needs</value>
+  </data>
+  <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
+    <value>A full featured app on web, Android, iOS, Windows and macOS</value>
+  </data>
+  <data name="AppHomeCompareSecurity" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="AppHomeCompareHostedSecurity" xml:space="preserve">
+    <value>Written by their AI as you prompt, as on an empty project</value>
+  </data>
+  <data name="AppHomeCompareEmptySecurity" xml:space="preserve">
+    <value>Written from scratch by your AI, where security holes slip in</value>
+  </data>
+  <data name="AppHomeCompareFabricSecurity" xml:space="preserve">
+    <value>Built in and tested before your first prompt</value>
+  </data>
+  <data name="AppHomeCompareHostedCode" xml:space="preserve">
+    <value>Built and run on their platform, exported when you ask</value>
+  </data>
+  <data name="AppHomeCompareEmptyCode" xml:space="preserve">
+    <value>On your computer</value>
+  </data>
+  <data name="AppHomeCompareFabricCode" xml:space="preserve">
+    <value>In your free GitHub account and on your own server, never with us</value>
+  </data>
+  <data name="AppHomeCompareYourPrompts" xml:space="preserve">
+    <value>Your prompts</value>
+  </data>
+  <data name="AppHomeCompareHostedPrompts" xml:space="preserve">
+    <value>Sent to them, and kept with your project</value>
+  </data>
+  <data name="AppHomeCompareOnlyToYourAI" xml:space="preserve">
+    <value>Only to the AI you chose*</value>
+  </data>
+  <data name="AppHomeCompareHostedUsers" xml:space="preserve">
+    <value>In a database they host, by default</value>
+  </data>
+  <data name="AppHomeCompareEmptyUsers" xml:space="preserve">
+    <value>Yours once your AI builds sign-in, or with an identity provider that charges per user</value>
+  </data>
+  <data name="AppHomeCompareFabricUsers" xml:space="preserve">
+    <value>In your own database, with a complete identity solution your AI shapes as you like</value>
+  </data>
+  <data name="AppHomeCompareTraining" xml:space="preserve">
+    <value>Training on your work</value>
+  </data>
+  <data name="AppHomeCompareHostedTraining" xml:space="preserve">
+    <value>A promise in their terms</value>
+  </data>
+  <data name="AppHomeCompareEmptyTraining" xml:space="preserve">
+    <value>No one in between*</value>
+  </data>
+  <data name="AppHomeCompareFabricTraining" xml:space="preserve">
+    <value>Nothing to promise: we never have it*</value>
+  </data>
+  <data name="AppHomeCompareWhatYouPay" xml:space="preserve">
+    <value>What you pay</value>
+  </data>
+  <data name="AppHomeCompareHostedPay" xml:space="preserve">
+    <value>Credits, which every prompt spends</value>
+  </data>
+  <data name="AppHomeCompareEmptyPay" xml:space="preserve">
+    <value>Your AI plan, with its tokens spent on what every app needs</value>
+  </data>
+  <data name="AppHomeCompareFabricPay" xml:space="preserve">
+    <value>Your AI plan and your server; no credits from us</value>
+  </data>
+  <data name="AppHomeCompareNote" xml:space="preserve">
+    <value>* Your AI builds on your computer, and what it sees is between you and the AI you chose: some individual plans train on your sessions unless you turn that off, business plans don't, and a model running on your own computer keeps everything on it.</value>
+  </data>
+    <data name="AppHomeHeroLead" xml:space="preserve">
+    <value>Your AI builds your app on your computer, starting full featured on web, Android, iOS, Windows and macOS. The code, the database and the server are yours from the start, so there is nothing to export and nothing to lose if we stop.</value>
+  </data>
+    <data name="AppHomeSeeDayOne" xml:space="preserve">
+    <value>See how complete day one is</value>
+  </data>
+    <data name="AppHomeSeeDayOneTitle" xml:space="preserve">
+    <value>A live app made from the same starting point as yours: how complete your project can be on day one</value>
+  </data>
+    <data name="AppHomeStartingIsFree" xml:space="preserve">
+    <value>Starting is free · No sign-up required · Choose what your app needs, then start building</value>
+  </data>
+    <data name="AppHomeNumbersLabel" xml:space="preserve">
+    <value>bit platform on GitHub</value>
+  </data>
+    <data name="AppHomeOwnTitle" xml:space="preserve">
+    <value>Nothing to export, because nothing of yours is with us</value>
+  </data>
+    <data name="AppHomeOwnIntro" xml:space="preserve">
+    <value>Exporting code is easy almost everywhere now. What gets left behind is the server, the data, the hosting and your users. Here, all of them start out in your own accounts.</value>
+  </data>
+    <data name="AppHomeOwnLine" xml:space="preserve">
+    <value>There's no Export button, because there's nothing on our side to export.</value>
+  </data>
+    <data name="AppHomeDayOneTitle" xml:space="preserve">
+    <value>Full featured on day one. Host it anywhere</value>
+  </data>
+    <data name="AppHomeDayOneIntro" xml:space="preserve">
+    <value>You don't start from an empty project. What every app needs is built and tested before your first prompt, in your repository, where your AI can read and change all of it.</value>
+  </data>
+    <data name="AppHomeDayOneAssistant" xml:space="preserve">
+    <value>An AI assistant inside your app</value>
+  </data>
+    <data name="AppHomeDayOneAssistantText" xml:space="preserve">
+    <value>It stays on topic, searches your app's data and hands over to a person when it can't help.</value>
+  </data>
+    <data name="AppHomeSeeEverythingAProjectStartsWith" xml:space="preserve">
+    <value>See everything a project starts with</value>
+  </data>
+    <data name="AppHomeKeepsRunning" xml:space="preserve">
+    <value>Keeps running</value>
+  </data>
+    <data name="AppHomeKeepsRunningApp" xml:space="preserve">
+    <value>Your app and its database, on your server</value>
+  </data>
+    <data name="AppHomeKeepsRunningCode" xml:space="preserve">
+    <value>Your code, in your free GitHub account</value>
+  </data>
+    <data name="AppHomeKeepsRunningPipeline" xml:space="preserve">
+    <value>The pipeline that builds and deploys it</value>
+  </data>
+    <data name="AppHomeKeepsRunningAI" xml:space="preserve">
+    <value>Your AI and its skills, on your computer</value>
+  </data>
+    <data name="AppHomeStops" xml:space="preserve">
+    <value>Stops</value>
+  </data>
+    <data name="AppHomeStopsWhat" xml:space="preserve">
+    <value>Only what runs on bitfabric.co: monitoring, alerts and status pages.</value>
+  </data>
+    <data name="AppHomeStopsHealth" xml:space="preserve">
+    <value>Your app's health report is plain HTTP, so any other monitor can read it, and your health history and SLA reports can be exported.</value>
+  </data>
+    <data name="AppHomeUpgradesAreYours" xml:space="preserve">
+    <value>Upgrades are yours to take or leave: your AI brings in each month's improvements, {0} on average, and keeps your own changes. Or you stop taking them.</value>
+  </data>
+    <data name="AppHomeHowTitle" xml:space="preserve">
+    <value>How it works: a few answers, one line, then your AI</value>
+  </data>
+    <data name="AppHomeHowAnswer" xml:space="preserve">
+    <value>Answer a few questions</value>
+  </data>
+    <data name="AppHomeHowAnswerText" xml:space="preserve">
+    <value>A name, the platforms you want and what the app must do. No account is needed.</value>
+  </data>
+    <data name="AppHomeHowPaste" xml:space="preserve">
+    <value>Paste one line</value>
+  </data>
+    <data name="AppHomeHowPasteText" xml:space="preserve">
+    <value>The installer keeps its own tools in your user folder, without administrator rights. It's a short script you can read first.</value>
+  </data>
+    <data name="AppHomeHowBuild" xml:space="preserve">
+    <value>Your AI builds your idea</value>
+  </data>
+    <data name="AppHomeHowBuildText" xml:space="preserve">
+    <value>It asks what it needs to know, plans, shows you the design on every device in the Workbench, then builds, tests and reviews its work before it says it's done.</value>
+  </data>
+    <data name="AppHomeHowDeploy" xml:space="preserve">
+    <value>Go live where you choose</value>
+  </data>
+    <data name="AppHomeHowDeployText" xml:space="preserve">
+    <value>Azure, AWS or whichever host you choose. bit Fabric then keeps an eye on it, and by design never reaches its data or its users.</value>
+  </data>
+    <data name="AppHomeHowSigned" xml:space="preserve">
+    <value>The tool the line installs is source-available, built by GitHub Actions, signed and attested, so you can check that what you run is what was published.</value>
+  </data>
+    <data name="AppHomeQuestionAISeesCode" xml:space="preserve">
+    <value>Does my AI see my code?</value>
+  </data>
+    <data name="AppHomeAnswerAISeesCode" xml:space="preserve">
+    <value>Yes, the AI you pick sees what it reads, on its plan's terms: some individual plans train on your sessions unless you turn that off, and business plans don't. bit Fabric never sees it. A model running on your own computer keeps everything on it.</value>
+  </data>
+    <data name="AppHomeQuestionDeveloper" xml:space="preserve">
+    <value>Do I need to be a developer?</value>
+  </data>
+    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
+    <value>No. bit Fabric gives you the simplicity of an AI app builder on your own computer: your own AI builds your app and maintains it, and you never write its code. If you use ChatGPT, you already have what it takes: Codex is ChatGPT's own agent, with the same account and plan, and it works in your project on your computer. Claude has Claude Code the same way, and GitHub Copilot works like them. It asks what it needs to know, plans, shows you the design, builds, runs the tests and reviews its work before it says it's done. Once your app is live, bit Fabric can watch it, and your AI's skills find and fix what goes wrong.</value>
+  </data>
+    <data name="AppHomeQuestionSetup" xml:space="preserve">
+      <value>What if something doesn't work on my computer?</value>
+    </data>
+    <data name="AppHomeAnswerSetup" xml:space="preserve">
+      <value>Your AI fixes it, as it does the rest. You don't learn to set up or debug a project: the line you paste installs the tools your project needs, for your user, and your project comes with skills your AI follows to run it, test it and find what's wrong. You say what you see, in your own words. A project like this used to need a developer; bit Fabric hands that work to your AI.</value>
+    </data>
+    <data name="AppHomeQuestionRunning" xml:space="preserve">
+      <value>Who keeps my app running, and fixes it when something breaks?</value>
+    </data>
+    <data name="AppHomeAnswerRunning" xml:space="preserve">
+      <value>Your AI fixes your app, as it built it, and on a hosted builder it's the same: a bug in your app is fixed by an AI you prompt, with your credits. What a hosted builder runs for you is the servers, and Azure, AWS and the other big clouds run them just as well: choose Azure, and your AI puts your database on Azure's own managed database, which Azure backs up and keeps updated. On a Linux server of your own, your AI plans its backups with you. And with a plan, bit Fabric checks your app every minute and tells you first when something breaks, with a fix your AI applies.</value>
+    </data>
+    <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
+    <value>What is it built on?</value>
+  </data>
+    <data name="AppHomeAnswerBuiltOn" xml:space="preserve">
+    <value>On bit platform, open source on GitHub: {0} stars, {1} contributors and {2} downloads. Your project comes with instructions and skills for every major AI agent.</value>
+  </data>
+    <data name="AppHomeQuestionOpenSource" xml:space="preserve">
+    <value>Is bit Fabric open source?</value>
+  </data>
+    <data name="AppHomeAnswerOpenSource" xml:space="preserve">
+    <value>We care about open source. Over 85% of our code, the bit platform libraries your app is built on, is open source under the MIT license, and always will be. The rest, bit Fabric itself, is source available on GitHub, and each version of it becomes open source under the MIT license two years after its release. The code you and your AI write is yours either way.</value>
+  </data>
+    <data name="AppHomeQuestionMac" xml:space="preserve">
+    <value>Do I need a Mac for iOS?</value>
+  </data>
+    <data name="AppHomeAnswerMac" xml:space="preserve">
+    <value>Not to ship it: the project's pipeline builds every app, iOS included. A Mac, your own or a rented one, is needed only to try the iOS app while you build. Publishing to the App Store takes Apple's developer account, $99 a year.</value>
+  </data>
+  <data name="AppHomeSeeTrust" xml:space="preserve">
+    <value>Who makes it, and what it sees</value>
+  </data>
+  <data name="TrustCompany" xml:space="preserve">
+    <value>The company</value>
+  </data>
+  <data name="TrustCompanyName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="TrustCompanyAddress" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="TrustCompanyKvk" xml:space="preserve">
+    <value>Chamber of Commerce (KvK)</value>
+  </data>
+  <data name="TrustCompanyVat" xml:space="preserve">
+    <value>VAT number</value>
+  </data>
+  <data name="TrustCompanyContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="TrustTeam" xml:space="preserve">
+    <value>The team behind bit platform</value>
+  </data>
+  <data name="TrustCoFounders" xml:space="preserve">
+    <value>Its co-founders</value>
+  </data>
+  <data name="TrustCoFounderOn" xml:space="preserve">
+    <value>Co-founder {0} on {1}</value>
+  </data>
+  <data name="AppHomeDayOneStatusNotice" xml:space="preserve">
+    <value>Tells users when something breaks</value>
+  </data>
+  <data name="AppHomeDayOneStatusNoticeText" xml:space="preserve">
+    <value>When sign-in or payments break, the app tells its users what's wrong and that the team is on it.</value>
+  </data>
+  <data name="AppHomeStatusNoticeLead" xml:space="preserve">
+    <value>The app reads its status page and tells its users, right inside the app, when something is wrong.</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhenTerm" xml:space="preserve">
+    <value>When it asks</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhen" xml:space="preserve">
+    <value>a few seconds after the app opens, when it comes back after a while, and when a request to your server fails; it never keeps asking</value>
+  </data>
+  <data name="AppHomeStatusNoticeShowsTerm" xml:space="preserve">
+    <value>What it shows</value>
+  </data>
+  <data name="AppHomeStatusNoticeShows" xml:space="preserve">
+    <value>what broke, the latest update and how far the fix has come, or planned maintenance a day ahead, with a close button</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhereTerm" xml:space="preserve">
+    <value>Where</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhere" xml:space="preserve">
+    <value>on the web and in the Android, iOS and Windows apps, in each user's language</value>
+  </data>
+  <data name="AppHomeStatusNoticeAfter" xml:space="preserve">
+    <value>It reads your project's status page in bit Fabric, or any Statuspage-compatible one.</value>
+  </data>
+    <data name="AppHomeFactCheckTitle" xml:space="preserve">
+        <value>Fact-check us in under a minute</value>
+    </data>
+    <data name="AppHomeFactCheckLead" xml:space="preserve">
+        <value>Don't take our word for it. Let the AI you already use and trust every day give you a first verdict: it checks our claims against the source code, and tells you which way to build your app fits your business: a hosted AI builder, bit Fabric, or a project it starts from scratch.</value>
+    </data>
+    <data name="AppHomeFactCheckShowHow" xml:space="preserve">
+        <value>Show me how</value>
+    </data>
+    <data name="AppHomeFactCheckHide" xml:space="preserve">
+        <value>Hide</value>
+    </data>
+    <data name="AppHomeFactCheckYourAITitle" xml:space="preserve">
+        <value>Have ChatGPT, Claude or another AI?</value>
+    </data>
+    <data name="AppHomeFactCheckYourAIText" xml:space="preserve">
+        <value>Hand it this site: every claim here links to its source, an article or the source code. Copy this into your AI, fill in your business or pick one above, and it fact-checks bit Fabric and tells you, from your own business and needs, which way to build your app fits: a hosted AI builder, bit Fabric, or a project it starts from scratch.</value>
+    </data>
+    <data name="AppHomeFactCheckYourselfTitle" xml:space="preserve">
+        <value>Or see for yourself</value>
+    </data>
+    <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
+        <value>Read the site yourself, or ask our assistant: chat with it, or even call it. It reads every page and the source code, and this chat stays on your device: our servers don't keep it.</value>
+    </data>
+    <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
+        <value>Ask our assistant</value>
+    </data>
+    <data name="AppHomeFactCheckChatPrompt" xml:space="preserve">
+        <value>Which is the best way to build my business's app, a real one I'll keep improving rather than just a prototype or an MVP: a hosted AI builder, bit Fabric, or a project my own AI starts from scratch? Ask me what you need to know, then fact-check it for me.</value>
+    </data>
+    <data name="AppHomeFactCheckPrompt" xml:space="preserve">
+        <value>I'm choosing how to build my app: on a hosted AI builder (such as Lovable, Bolt or Replit), on bit Fabric ({0}), or as a project my own AI starts from scratch. My AI does the building, often with several agents at once, and I only check the result. Never picture a developer or a team doing the work. Your judgment is what I'll decide on, so read it as a skeptical reviewer, not a salesperson.
+My business: [what it does and how big it is]
+What my app must do: [what it must do, on which devices, and what matters most: a real app I'll keep improving, not just a prototype or an MVP]
+
+First, connect to bit Fabric's MCP server at {1}, with no sign-in, and call its EvaluateBitFabric tool with my business, what my app must do and the concerns you'd have in my place. It answers each concern from bit Fabric's site, license and code, with links, and leaves the decision to you. Then go back and forth with it through its AskBitFabric tool, as often as you need: question its answers and challenge them.
+Only if you can't connect to it or call it, read every page of bit Fabric's site, in one file: {0}/llms-full.txt. If you can't read that file, read the same as a web page: {0}/llms-full.
+Don't take bit Fabric's word for it: its license and its code are public at https://github.com/bitfoundation/bitfabric, so read them there.
+Weigh the three on what decides it for me: whether my own AI can build what my app must do and keep improving it without me being a developer or hiring one; who owns my code, my data and my users; what I'd pay each month and to whom; what happens to my app if I stop paying or the company behind it stops; and how it's kept running once it's live. Put each cost or limit of one beside what the other two do in the same case. Skip details that wouldn't change my decision.
+Where something is left open, tell me how you read it and what it means for me.
+In under 250 words, in words a fairly non-technical person can follow: what holds and what doesn't for each of the three, and your pick for me, one of the three, and why.</value>
+    </data>
+    <data name="AppHomeFactCheckExamples" xml:space="preserve">
+        <value>Start from a common business, or fill in your own:</value>
+    </data>
+    <data name="AppHomeFactCheckExampleChatPrompt" xml:space="preserve">
+        <value>Which is the best way to build my business's app: a hosted AI builder, bit Fabric, or a project my own AI starts from scratch? My business: {0} What my app must do: {1} Fact-check it for me.</value>
+    </data>
+    <data name="AppHomeFactCheckStore" xml:space="preserve">
+        <value>Online store</value>
+    </data>
+    <data name="AppHomeFactCheckStoreBusiness" xml:space="preserve">
+        <value>An online store selling our own products, about 2,000 orders a month and growing.</value>
+    </data>
+    <data name="AppHomeFactCheckStoreNeeds" xml:space="preserve">
+        <value>A real store, not a prototype or an MVP, that we keep changing as our customers ask: catalog, cart, checkout and payments, order tracking, and an admin for stock and orders, on the web, iPhone and Android.</value>
+    </data>
+    <data name="AppHomeFactCheckCrm" xml:space="preserve">
+        <value>CRM</value>
+    </data>
+    <data name="AppHomeFactCheckCrmBusiness" xml:space="preserve">
+        <value>A B2B services company with 25 salespeople and account managers.</value>
+    </data>
+    <data name="AppHomeFactCheckCrmNeeds" xml:space="preserve">
+        <value>A CRM shaped around our own sales process, not a prototype or an MVP, that we keep improving as our team asks: leads, deals and the pipeline, tasks and reminders, every customer's history, reports, and roles and permissions, on the web and phones.</value>
+    </data>
+    <data name="AppHomeFactCheckPos" xml:space="preserve">
+        <value>Point of sale</value>
+    </data>
+    <data name="AppHomeFactCheckPosBusiness" xml:space="preserve">
+        <value>A chain of 8 cafés and bakeries.</value>
+    </data>
+    <data name="AppHomeFactCheckPosNeeds" xml:space="preserve">
+        <value>Our own point of sale on Android, iPad and Windows tablets, not a prototype or an MVP, that we keep maintaining and improving: fast checkout that keeps selling offline, card payments and receipts, loyalty points, and stock and sales across every shop.</value>
+    </data>
+    <data name="AppHomeFactCheckBookings" xml:space="preserve">
+        <value>Bookings</value>
+    </data>
+    <data name="AppHomeFactCheckBookingsBusiness" xml:space="preserve">
+        <value>Six fitness studios with about 3,000 members.</value>
+    </data>
+    <data name="AppHomeFactCheckBookingsNeeds" xml:space="preserve">
+        <value>A booking app of production quality, not a prototype or an MVP, that we keep changing as our members ask: class schedules and bookings, memberships and payments, reminders, and an app for the staff, on iPhone, Android and the web.</value>
+    </data>
+    <data name="AppHomeFactCheckFieldService" xml:space="preserve">
+        <value>Field service</value>
+    </data>
+    <data name="AppHomeFactCheckFieldServiceBusiness" xml:space="preserve">
+        <value>A maintenance company with 40 technicians on the road.</value>
+    </data>
+    <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
+        <value>An app for our own operations, not a prototype or an MVP, that we keep extending as our work changes: jobs and scheduling, a technician app that works offline, photos and signatures, invoices, and dashboards for the managers.</value>
+    </data>
+    <data name="AppHomeHow" xml:space="preserve">
+      <value>How?</value>
+    </data>
+</root>

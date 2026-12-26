@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectHelpAdvice" xml:space="preserve">
+    <value>हमारी सलाह</value>
+  </data>
+    <data name="NewProjectHelpLater" xml:space="preserve">
+    <value>बाद में आपका विचार बदल गया?</value>
+  </data>
+    <data name="NewProjectHelpLaterText" xml:space="preserve">
+    <value>अपने प्रोजेक्ट में AI से अपने शब्दों में पूछें, उदाहरण के लिए:</value>
+  </data>
+    <data name="NewProjectHelpFaq" xml:space="preserve">
+    <value>आम सवाल</value>
+  </data>
+    <data name="NewProjectHelpStillNotSure" xml:space="preserve">
+    <value>अब भी पक्का नहीं?</value>
+  </data>
+    <data name="NewProjectHelpWriteToUs" xml:space="preserve">
+    <value>हमें लिखें</value>
+  </data>
+    <data name="NewProjectHelpPersonAnswers" xml:space="preserve">
+    <value>, कोई व्यक्ति जवाब देगा।</value>
+  </data>
+    <data name="NewProjectHelpNameTitle" xml:space="preserve">
+    <value>आपके उत्पाद का नाम</value>
+  </data>
+    <data name="NewProjectHelpNameLead" xml:space="preserve">
+    <value>यह आपके प्रोजेक्ट के फ़ोल्डर और कोड का नाम बनता है, इसलिए इसमें अंग्रेज़ी के अक्षर और अंक होने चाहिए और यह एक अक्षर से शुरू होना चाहिए: Bluebird, AcmeCrm या Contoso.Shop। आपके उपयोगकर्ता जो नाम देखते हैं वह अलग है: वह किसी भी भाषा में कुछ भी हो सकता है और आप उसे कभी भी बदल सकते हैं।</value>
+  </data>
+    <data name="NewProjectHelpNameAdvice" xml:space="preserve">
+    <value>आज आप जो नाम इस्तेमाल करना चाहेंगे, वही इस्तेमाल करें। इसे बदलना आसान है।</value>
+  </data>
+    <data name="NewProjectHelpNameLater" xml:space="preserve">
+    <value>ऐप का नाम बदलकर Bluebird Plus करें</value>
+  </data>
+    <data name="NewProjectFaqRename" xml:space="preserve">
+    <value>क्या मैं बाद में अपने प्रोजेक्ट का नाम बदल सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqRenameAnswer" xml:space="preserve">
+    <value>हाँ। अपने AI से इसका नाम बदलने को कहें। फ़ोल्डर और कोड साथ-साथ बदले जाएँगे।</value>
+  </data>
+    <data name="NewProjectFaqEnglishLetters" xml:space="preserve">
+    <value>केवल अंग्रेज़ी के अक्षर ही क्यों?</value>
+  </data>
+    <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
+    <value>नाम आपके कोड का हिस्सा बनता है, जहाँ अंग्रेज़ी के अक्षर और अंक हर जगह काम करते हैं। ऐप, स्टोर और ब्राउज़र टैब में लोगों को दिखने वाला नाम किसी भी भाषा में हो सकता है।</value>
+  </data>
+    <data name="NewProjectHelpGoalTitle" xml:space="preserve">
+    <value>असली उत्पाद या त्वरित कोशिश?</value>
+  </data>
+    <data name="NewProjectHelpGoalLead" xml:space="preserve">
+    <value>असली उत्पाद आपके ग्राहकों के लिए चलने वाले तरीके से सेट अप होता है, जिसमें पूरा डेटाबेस (PostgreSQL) होता है और बनाते समय वह आपके कंप्यूटर पर चलता है। त्वरित कोशिश में यह नहीं होता: आपका डेटा एक फ़ाइल में रहता है और कुछ उदाहरण वाले पेज दिखाते हैं कि स्क्रीन, उसका डेटा और सर्वर कैसे जुड़े हैं।</value>
+  </data>
+    <data name="NewProjectHelpGoalAdvice" xml:space="preserve">
+    <value>कुछ लॉन्च करना चाहते हैं? असली उत्पाद चुनें। केवल जिज्ञासा है? त्वरित कोशिश जल्दी तैयार होती है और कम चीज़ें इंस्टॉल करती है।</value>
+  </data>
+    <data name="NewProjectHelpGoalLater" xml:space="preserve">
+    <value>इस प्रोजेक्ट को प्रोडक्शन के लिए तैयार करें: इसे PostgreSQL पर ले जाएँ और उदाहरण वाले पेज हटाएँ</value>
+  </data>
+    <data name="NewProjectDemoSamplePages" xml:space="preserve">
+    <value>उदाहरण वाले पेज लाइव देखें</value>
+  </data>
+    <data name="NewProjectFaqTryToReal" xml:space="preserve">
+    <value>क्या त्वरित कोशिश मेरा असली उत्पाद बन सकती है?</value>
+  </data>
+    <data name="NewProjectFaqTryToRealAnswer" xml:space="preserve">
+    <value>हाँ, यह वही प्रोजेक्ट है। अपने AI से इसे PostgreSQL पर ले जाने और उदाहरण वाले पेज हटाने को कहें।</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMore" xml:space="preserve">
+    <value>असली उत्पाद अधिक चीज़ें क्यों इंस्टॉल करता है?</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMoreAnswer" xml:space="preserve">
+    <value>इसका डेटाबेस आपके कंप्यूटर पर एक कंटेनर में चलता है, इसलिए सेटअप में उसे चलाने के लिए एक मुफ़्त कंटेनर इंजन जोड़ा जाता है। यह वही डेटाबेस है जिसे प्रकाशित करने के बाद आपका सर्वर चलाता है, इसलिए तब कुछ नहीं बदलता।</value>
+  </data>
+    <data name="NewProjectFaqGoalCost" xml:space="preserve">
+    <value>क्या इनमें से किसी की कोई लागत है?</value>
+  </data>
+    <data name="NewProjectFaqGoalCostAnswer" xml:space="preserve">
+    <value>नहीं। दोनों आपके कंप्यूटर पर मुफ़्त टूल इस्तेमाल करते हैं। पैसे बाद में लगते हैं: जिस AI से आप बनाते हैं और जिस सर्वर पर प्रकाशित करते हैं।</value>
+  </data>
+    <data name="NewProjectHelpStartTitle" xml:space="preserve">
+    <value>इसमें शुरुआत से क्या होता है</value>
+  </data>
+    <data name="NewProjectHelpStartLead" xml:space="preserve">
+    <value>हर प्रोजेक्ट में पहले से passkeys और दो-चरणीय सत्यापन के साथ साइन-अप और साइन-इन, प्रोफ़ाइल, भूमिकाएँ और अनुमतियाँ, सेटिंग्स, 12 भाषाएँ तथा हल्की और गहरी थीम होती हैं। इसके अलावा, यह एडमिन पैनल या ऑनलाइन स्टोर के साथ शुरू हो सकता है।</value>
+  </data>
+    <data name="NewProjectHelpStartAdvice" xml:space="preserve">
+    <value>व्यवसायों के इस्तेमाल के लिए टूल बना रहे हैं? एडमिन पैनल से शुरू करें और उसके उत्पादों को अपनी चीज़ों में बदलें। उत्पाद बेच रहे हैं? स्टोर से शुरू करें।</value>
+  </data>
+    <data name="NewProjectHelpStartLater" xml:space="preserve">
+    <value>डैशबोर्ड के साथ एडमिन पैनल जोड़ें</value>
+  </data>
+    <data name="NewProjectFaqAdminPanel" xml:space="preserve">
+    <value>एडमिन पैनल में क्या है?</value>
+  </data>
+    <data name="NewProjectFaqAdminPanelAnswer" xml:space="preserve">
+    <value>चार्ट वाला डैशबोर्ड और खोज, क्रमबद्ध करने व पेजिंग के साथ उत्पादों और श्रेणियों को प्रबंधित करने वाले पेज। सहायक और लाइव अपडेट चालू होने पर डेटा बदलते ही डैशबोर्ड बदल जाता है।</value>
+  </data>
+    <data name="NewProjectFaqStore" xml:space="preserve">
+    <value>ऑनलाइन स्टोर में क्या है?</value>
+  </data>
+    <data name="NewProjectFaqBoth" xml:space="preserve">
+    <value>क्या मैं दोनों रख सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqBothAnswer" xml:space="preserve">
+    <value>आज एक साथ नहीं। अपने उत्पाद के सबसे करीब वाले से शुरू करें और अपने AI से बाकी बनाने को कहें।</value>
+  </data>
+    <data name="NewProjectFaqCodeMine" xml:space="preserve">
+    <value>क्या मैं कोड में बदलाव कर सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqCodeMineAnswer" xml:space="preserve">
+    <value>पूरा कोड। आप जिस चीज़ से शुरू करते हैं, वह आपके अपने रिपॉज़िटरी में आपका अपना कोड होता है।</value>
+  </data>
+    <data name="NewProjectHelpCustomersLead" xml:space="preserve">
+    <value>मल्टी-टेनेंसी के साथ एक ऐप कई कंपनियों को सेवा देता है। हर कंपनी के अपने उपयोगकर्ता होते हैं और वह केवल अपना डेटा देखती है, तथा एक व्यक्ति कई कंपनियों का सदस्य हो सकता है। व्यवसायों को बेचे जाने वाले ज़्यादातर सॉफ़्टवेयर (SaaS) इसी तरह काम करते हैं।</value>
+  </data>
+    <data name="NewProjectHelpCustomersAdvice" xml:space="preserve">
+    <value>व्यवसायों को बेच रहे हैं? कई ग्राहक कंपनियाँ रखें। अपनी कंपनी जैसे एक संगठन के लिए बना रहे हैं? एक संगठन चुनें।</value>
+  </data>
+    <data name="NewProjectHelpCustomersLater" xml:space="preserve">
+    <value>मल्टी-टेनेंसी जोड़ें, ताकि हर ग्राहक कंपनी केवल अपना डेटा देखे</value>
+  </data>
+    <data name="NewProjectDemoTenants" xml:space="preserve">
+    <value>इसे एडमिन पैनल डेमो में आज़माएँ</value>
+  </data>
+    <data name="NewProjectFaqTryDemo" xml:space="preserve">
+    <value>मैं इसे डेमो में कैसे आज़माऊँ?</value>
+  </data>
+    <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
+    <value>एडमिन पैनल डेमो में पहले willow-user@bitfabric.co से, फिर summit-user@bitfabric.co से साइन इन करें; दोनों का पासवर्ड 12345678 है। हर एक को सिर्फ़ अपनी कंपनी के प्रोडक्ट दिखते हैं।</value>
+  </data>
+    <data name="NewProjectFaqDataApart" xml:space="preserve">
+    <value>हर कंपनी का डेटा अलग कैसे रखा जाता है?</value>
+  </data>
+    <data name="NewProjectFaqDataApartAnswer" xml:space="preserve">
+    <value>सर्वर पर: ऐप केवल उस कंपनी का डेटा पढ़ता और लिखता है जिसमें उपयोगकर्ता साइन इन है, और ब्राउज़र में मौजूद कोई चीज़ इसे बदल नहीं सकती।</value>
+  </data>
+    <data name="NewProjectFaqCustomersLater" xml:space="preserve">
+    <value>क्या मैं इसे बाद में बदल सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqCustomersLaterAnswer" xml:space="preserve">
+    <value>हाँ, किसी भी दिशा में, अपने AI से पूछकर। अगर आपको लगता है कि आप व्यवसायों को बेचेंगे, तो इसे शुरू से रखना आसान है।</value>
+  </data>
+    <data name="NewProjectHelpFeaturesTitle" xml:space="preserve">
+    <value>AI सहायक और सूचनाएँ</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLead" xml:space="preserve">
+    <value>AI सहायक आपके ऐप के अंदर रहता है और आपके उपयोगकर्ताओं के सवालों के जवाब देता है तथा आपके ऐप के डेटा में जानकारी खोज सकता है। इसमें लाइव अपडेट आते हैं: डेटा बदलते ही खुले हुए स्क्रीन बदल जाते हैं। पुश सूचनाएँ आपके उपयोगकर्ताओं के फ़ोन, कंप्यूटर और ब्राउज़र तक पहुँचती हैं।</value>
+  </data>
+    <data name="NewProjectHelpFeaturesAdvice" xml:space="preserve">
+    <value>जब तक आपको पूरा यक़ीन न हो कि इनकी ज़रूरत नहीं होगी, दोनों रखें। बाद में कुछ हटाना, उसे जोड़ने से आसान है।</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLater" xml:space="preserve">
+    <value>ऐप में AI सहायक जोड़ें</value>
+  </data>
+    <data name="NewProjectFaqAssistantCost" xml:space="preserve">
+    <value>क्या AI सहायक की कोई लागत है?</value>
+  </data>
+    <data name="NewProjectFaqAssistantCostAnswer" xml:space="preserve">
+    <value>इसके लिए OpenAI जैसे AI प्रदाता की कुंजी चाहिए, जो उपयोग के अनुसार शुल्क लेता है। जब तक आप कुंजी नहीं जोड़ते, सहायक छिपा रहेगा।</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilder" xml:space="preserve">
+    <value>क्या यह वही AI है जिससे मैं अपना ऐप बनाता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilderAnswer" xml:space="preserve">
+    <value>नहीं। यह आपके ऐप का इस्तेमाल करने वाले लोगों के लिए सहायक है। आप ऐप अपने AI एजेंट, जैसे Claude Code, से बनाते हैं, जो अंत में आपके प्रोजेक्ट के साथ खुलता है।</value>
+  </data>
+    <data name="NewProjectFaqPushCost" xml:space="preserve">
+    <value>क्या पुश सूचनाओं की कोई लागत है?</value>
+  </data>
+    <data name="NewProjectFaqPushCostAnswer" xml:space="preserve">
+    <value>नहीं। आपका सर्वर उन्हें सीधे Apple, Google और ब्राउज़र को भेजता है; बीच में किसी सशुल्क सेवा की ज़रूरत नहीं होती।</value>
+  </data>
+    <data name="NewProjectHelpErrorsTitle" xml:space="preserve">
+    <value>त्रुटियाँ और लॉग</value>
+  </data>
+    <data name="NewProjectHelpErrorsLead" xml:space="preserve">
+    <value>हर ऐप में कभी-कभी त्रुटियाँ आती हैं: भुगतान विफल होना या पेज का लोड न होना। आपका ऐप हर त्रुटि और उसके कारणों को लिखकर रखता है, ताकि आप और आपका AI कारण खोजकर उसे ठीक कर सकें। यह तय करता है कि उन्हें कहाँ लिखा जाए।</value>
+  </data>
+    <data name="NewProjectHelpErrorsAdvice" xml:space="preserve">
+    <value>पक्का नहीं? उन्हें अपने सर्वर पर रखें, बिना अतिरिक्त लागत और किसी अन्य खाते के। अगर आप Android और iOS ऐप्स के क्रैश भी पकड़ना चाहते हैं, तो Sentry चुनें; या वह सेवा चुनें जिसका आपकी टीम पहले से इस्तेमाल करती है।</value>
+  </data>
+    <data name="NewProjectHelpErrorsLater" xml:space="preserve">
+    <value>ऐप की त्रुटियाँ Sentry को भेजें</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>आपके ऐप का रूप</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>हर रूप आपके ऐप के सभी बटन, फ़ील्ड और मेन्यू को एक जैसी शैली देता है, लाइट और डार्क मोड में। वह चुनें जो आपके मनचाहे रूप के सबसे क़रीब हो।</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>पक्का नहीं? Microsoft का रूप रखें, जो पहले से चुना हुआ है। अगर आपके मन में अपना खुद का रूप है तो Basic चुनें: आपका AI एजेंट उसे एक सादी शुरुआत पर बनाता है।</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>ऐप का रूप Material में बदलें</value>
+  </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>मेरे ऐप को grok.com जैसा बनाएं</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>कोई भी साइट बताएं जिसका रूप आपको पसंद हो।</value>
+  </data>
+    <data name="NewProjectFaqErrorsCost" xml:space="preserve">
+    <value>हर विकल्प की लागत क्या है?</value>
+  </data>
+    <data name="NewProjectFaqErrorsCostAnswer" xml:space="preserve">
+    <value>अपने सर्वर पर रखने के लिए आपके मौजूदा सर्वर के अतिरिक्त कुछ नहीं। Sentry एक व्यक्ति और हर महीने 5,000 तक त्रुटियों के लिए मुफ़्त है और उसका टीम प्लान लगभग $26 प्रति माह से शुरू होता है। Application Insights सुरक्षित रखे गए डेटा के लिए शुल्क लेता है: हर महीने पहले 5 GB मुफ़्त, फिर प्रत्येक GB के लिए लगभग $2.30। उनकी कीमतें बदल सकती हैं, इसलिए भुगतान करने से पहले sentry.io और azure.microsoft.com देखें।</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccount" xml:space="preserve">
+    <value>क्या मुझे Sentry या Application Insights के लिए खाता चाहिए?</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
+    <value>हाँ, अपने नाम से: Sentry के लिए sentry.io पर या Application Insights के लिए Azure खाता। आपका प्रोजेक्ट इसके लिए तैयार है और आपकी कुंजी चिपकाने की प्रक्रिया में आपका AI मार्गदर्शन करेगा।</value>
+  </data>
+    <data name="NewProjectFaqErrorsLater" xml:space="preserve">
+    <value>क्या मैं इसे बाद में बदल सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqErrorsLaterAnswer" xml:space="preserve">
+    <value>हाँ। अपने AI से उन्हें किसी दूसरी जगह भेजने को कहें और वह इसके लिए ज़रूरी चीज़ें जोड़ देगा।</value>
+  </data>
+    <data name="NewProjectHelpDevicesTitle" xml:space="preserve">
+    <value>आज आप इसे कहाँ आज़मा रहे हैं</value>
+  </data>
+    <data name="NewProjectHelpDevicesLead" xml:space="preserve">
+    <value>हर प्रोजेक्ट में पाँचों ऐप होते हैं: वेब, Android, iPhone और iPad, Windows और Mac। यह केवल तय करता है कि अभी इस कंप्यूटर पर किन ऐप्स का सेटअप किया जाए। हर नेटिव ऐप सेटअप में कुछ GB टूल और कुछ मिनट जोड़ता है।</value>
+  </data>
+    <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
+    <value>जल्दी में हैं? केवल वेब रखें। फिर भी आप अपने फ़ोन पर ऐप को उसके ब्राउज़र में, आपके प्रोजेक्ट द्वारा दिए गए लिंक से खोल सकते हैं।</value>
+  </data>
+    <data name="NewProjectHelpDevicesLater" xml:space="preserve">
+    <value>इस कंप्यूटर पर Android ऐप सेट अप करें</value>
+  </data>
+    <data name="NewProjectFaqPhone" xml:space="preserve">
+    <value>क्या इनके बिना मैं इसे अपने फ़ोन पर देख सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqPhoneAnswer" xml:space="preserve">
+    <value>हाँ। आपका ऐप चलते समय प्रोजेक्ट आपको एक सुरक्षित लिंक और QR कोड देता है। उसे फ़ोन से स्कैन करें, ऐप को उसके ब्राउज़र में इस्तेमाल करें और चाहें तो उसे होम स्क्रीन पर जोड़ें।</value>
+  </data>
+    <data name="NewProjectFaqLoseApps" xml:space="preserve">
+    <value>अगर मैं केवल वेब चुनूँ, तो क्या मोबाइल ऐप खो जाएँगे?</value>
+  </data>
+    <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
+    <value>नहीं। पाँचों ऐप्स का कोड हमेशा आपके प्रोजेक्ट में रहता है। यह केवल इस कंप्यूटर पर उन्हें बनाने के टूल सेट अप करता है।</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
+    <value>क्या मैं Windows पर iPhone ऐप बना सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindowsAnswer" xml:space="preserve">
+    <value>Windows पर स्वयं नहीं: Apple के टूल केवल Mac पर चलते हैं। आपके प्रोजेक्ट में iPhone ऐप फिर भी मौजूद रहता है और Mac मिलने पर तैयार रहता है।</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeeds" xml:space="preserve">
+    <value>Android के लिए क्या चाहिए?</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeedsAnswer" xml:space="preserve">
+    <value>लगभग 8 GB डाउनलोड और फ़ोन एमुलेटर के लिए 16 GB मेमोरी। इसके बजाय आप अपना Android फ़ोन भी कनेक्ट कर सकते हैं।</value>
+  </data>
+    <data name="NewProjectHelpDatabaseTitle" xml:space="preserve">
+    <value>आपका डेटा कहाँ रहता है</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLead" xml:space="preserve">
+    <value>PostgreSQL मुफ़्त, लोकप्रिय और असली उत्पाद के लिए सुरक्षित विकल्प है। SQLite सब कुछ एक फ़ाइल में रखता है और कुछ इंस्टॉल नहीं करता, इसलिए त्वरित कोशिश के लिए उपयुक्त है। अगर आपकी कंपनी या होस्ट पहले से इस्तेमाल करता है, तो SQL Server और MySQL भी उपलब्ध हैं।</value>
+  </data>
+    <data name="NewProjectHelpDatabaseAdvice" xml:space="preserve">
+    <value>पक्का नहीं? PostgreSQL रखें।</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLater" xml:space="preserve">
+    <value>डेटाबेस को SQLite से PostgreSQL पर ले जाएँ</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabase" xml:space="preserve">
+    <value>क्या मुझे डेटाबेस इंस्टॉल करना होगा?</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabaseAnswer" xml:space="preserve">
+    <value>नहीं। सेटअप बनाते समय इसे आपके लिए एक कंटेनर में चलाता है और प्रकाशित करने के बाद आपका सर्वर इसे चलाता है।</value>
+  </data>
+    <data name="NewProjectFaqSqlServer" xml:space="preserve">
+    <value>SQL Server के बारे में कुछ जानना चाहिए?</value>
+  </data>
+    <data name="NewProjectFaqSqlServerAnswer" xml:space="preserve">
+    <value>केवल Linux सर्वर पर SQL Server Express मुफ़्त है, जिसमें हर डेटाबेस के लिए 50 GB तक की सीमा और कोई निर्धारित बैकअप नहीं होता।</value>
+  </data>
+    <data name="NewProjectFaqMySql" xml:space="preserve">
+    <value>MySQL के बारे में कुछ जानना चाहिए?</value>
+  </data>
+    <data name="NewProjectHelpGitHubTitle" xml:space="preserve">
+    <value>एक निजी GitHub रिपॉज़िटरी</value>
+  </data>
+    <data name="NewProjectHelpGitHubLead" xml:space="preserve">
+    <value>GitHub आपके कोड और उसके पूरे इतिहास को आपके अपने खाते में सुरक्षित रखता है, फिर हर बदलाव की जाँच करता है और आपके ऐप को आपके सर्वर पर प्रकाशित करता है। सेटअप एक निजी रिपॉज़िटरी बनाकर उसमें आपका कोड डालता है; आप अपने ब्राउज़र में एक बार GitHub में साइन इन करते हैं।</value>
+  </data>
+    <data name="NewProjectHelpGitHubAdvice" xml:space="preserve">
+    <value>इसे चालू रखें। एक मुफ़्त GitHub खाता पर्याप्त है और सेटअप में साइन इन करने के लिए कहे जाने पर आप इसे बना सकते हैं।</value>
+  </data>
+    <data name="NewProjectHelpGitHubLater" xml:space="preserve">
+    <value>इस प्रोजेक्ट के लिए निजी GitHub रिपॉज़िटरी बनाएँ और उसे पुश करें</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCode" xml:space="preserve">
+    <value>मेरा कोड कौन देख सकता है?</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCodeAnswer" xml:space="preserve">
+    <value>केवल आप और वे लोग जिन्हें आप आमंत्रित करते हैं। रिपॉज़िटरी निजी है और आपके खाते में है, हमारे खाते में नहीं।</value>
+  </data>
+    <data name="NewProjectFaqGitLab" xml:space="preserve">
+    <value>मेरी टीम GitLab इस्तेमाल करती है। मुझे क्या करना चाहिए?</value>
+  </data>
+    <data name="NewProjectFaqGitLabAnswer" xml:space="preserve">
+    <value>इसे बंद करें और प्रोजेक्ट को स्वयं पुश करें। आपका AI प्रोजेक्ट के GitHub workflows को GitLab pipelines में बदल सकता है।</value>
+  </data>
+    <data name="NewProjectHelpOfflineTitle" xml:space="preserve">
+    <value>इंटरनेट के बिना काम करना</value>
+  </data>
+    <data name="NewProjectHelpOfflineLead" xml:space="preserve">
+    <value>आपका ऐप आम तौर पर सब कुछ आपके सर्वर पर पढ़ता और सहेजता है, इसलिए इंटरनेट चाहिए। इसके साथ, यह हर व्यक्ति के डेटा और फ़ाइलों, जैसे फ़ोटो, की एक कॉपी उसके फ़ोन, कंप्यूटर और ब्राउज़र पर भी रखता है: लोग ऑफ़लाइन काम करते रह सकते हैं और ऑनलाइन आने पर उनके बदलाव आपके सर्वर पर भेज दिए जाते हैं।</value>
+  </data>
+    <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
+    <value>इसे बंद रखें, जब तक लोगों को सचमुच इंटरनेट के बिना काम न करना हो, जैसे गोदाम या बाहर किसी क्षेत्र में। इससे प्रोजेक्ट का कारोबारी पक्ष ज़्यादा जटिल और वेब ऐप लगभग 2 MB बड़ा हो जाता है।</value>
+  </data>
+    <data name="NewProjectHelpOfflineLater" xml:space="preserve">
+    <value>ऑफ़लाइन डेटाबेस जोड़ें</value>
+  </data>
+    <data name="NewProjectDemoOffline" xml:space="preserve">
+    <value>ऑफ़लाइन ऐप लाइव देखें</value>
+  </data>
+    <data name="NewProjectFaqOfflineSync" xml:space="preserve">
+    <value>ऐप सर्वर के साथ बदलाव कैसे मिलाता है?</value>
+  </data>
+    <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
+    <value>लोग ऑफ़लाइन जो भी करते हैं, फ़ोटो और दूसरी फ़ाइलों समेत, वह उनके डिवाइस पर सहेजा जाता है और ऑनलाइन आने पर आपके सर्वर पर भेज दिया जाता है। फ़ोन ऐप्स यह काम बैकग्राउंड में भी करते हैं। उदाहरण वाली to-do सूची पहले से इसी तरह काम करती है, और आपका AI आपके अपने डेटा को भी इसी तरह सेट करता है।</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>अगर दो लोग एक ही चीज़ बदल दें तो क्या होगा?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>अगर वह एक ही फ़ील्ड है, जैसे फ़ोन नंबर, तो ऐप उपयोगकर्ता से पूछता है कि कौन-सा रखना है। अगर फ़ैसला किसी और को करना चाहिए, जैसे कीमत के लिए मैनेजर को, तो अपने AI को बताएँ।</value>
+  </data>
+    <data name="NewProjectFaqOfflineSize" xml:space="preserve">
+    <value>वेब ऐप कितना बड़ा हो जाएगा?</value>
+  </data>
+    <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
+    <value>डाउनलोड लगभग 2 MB ज़्यादा। पहली बार खुलने में भी ज़्यादा समय लगता है, क्योंकि पहले पूरा वेब ऐप डाउनलोड होता है, ताकि बाद में वह ऑफ़लाइन भी खुल सके।</value>
+  </data>
+    <data name="NewProjectFaqOfflineLater" xml:space="preserve">
+    <value>क्या मैं इसे बाद में जोड़ सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
+    <value>हाँ। अपने AI से ऑफ़लाइन डेटाबेस जोड़ने को कहें। अगर आपको पहले से पता है कि लोगों को इसकी ज़रूरत होगी, तो इसके साथ शुरू करने में कम काम लगता है।</value>
+  </data>
+    <data name="NewProjectHelpLineTitle" xml:space="preserve">
+    <value>आपके द्वारा चिपकाई जाने वाली पंक्ति के बारे में</value>
+  </data>
+    <data name="NewProjectHelpLineLead" xml:space="preserve">
+    <value>यह bit Fabric का इंस्टॉलर चलाती है, आपके प्रोजेक्ट के लिए ज़रूरी टूल सेट अप करती है और फिर आपके दिए गए जवाबों के साथ प्रोजेक्ट बनाती है। सब कुछ आपके कंप्यूटर पर चरण-दर-चरण होता है और हर चरण बताता है कि वह क्या कर रहा है।</value>
+  </data>
+    <data name="NewProjectFaqLineSafe" xml:space="preserve">
+    <value>क्या वेबसाइट से कोई पंक्ति चिपकाना सुरक्षित है?</value>
+  </data>
+    <data name="NewProjectFaqLineSafeAnswer" xml:space="preserve">
+    <value>केवल bitfabric.co से। धोखेबाज़ ऐसे पेज कॉपी करके पंक्ति बदल देते हैं, इसलिए कॉपी करने से पहले जाँच लें कि एड्रेस बार में bitfabric.co लिखा है। इंस्टॉलर साइन किया हुआ है और चलाने से पहले आप इसे पढ़ सकते हैं।</value>
+  </data>
+    <data name="NewProjectFaqLineChanges" xml:space="preserve">
+    <value>क्या यह मेरे कंप्यूटर में बदलाव करेगा?</value>
+  </data>
+    <data name="NewProjectFaqLineChangesAnswer" xml:space="preserve">
+    <value>यह आपके प्रोजेक्ट के ज़रूरी टूल जोड़ता है, और हर टूल केवल तभी इंस्टॉल करता है जब वह मौजूद न हो। आप उन्हें किसी अन्य ऐप की तरह हटा सकते हैं। यह और कुछ नहीं बदलता।</value>
+  </data>
+    <data name="NewProjectFaqLineAdmin" xml:space="preserve">
+    <value>क्या मुझे एडमिनिस्ट्रेटर पासवर्ड चाहिए?</value>
+  </data>
+    <data name="NewProjectFaqLineAdminAnswer" xml:space="preserve">
+    <value>ज़्यादातर नहीं, क्योंकि टूल आपके उपयोगकर्ता के लिए इंस्टॉल होते हैं। Windows किसी बदलाव की अनुमति देने के लिए एक बार पूछ सकता है, जैसे डेटाबेस कंटेनर के लिए ज़रूरी चीज़ चालू करना। हाँ चुनें।</value>
+  </data>
+    <data name="NewProjectFaqLineFails" xml:space="preserve">
+    <value>अगर कुछ विफल हो जाए तो?</value>
+  </data>
+    <data name="NewProjectFaqLineFailsAnswer" xml:space="preserve">
+    <value>बाकी चरण चलते रहते हैं। अंत में आपको बताया जाता है कि क्या विफल हुआ और उसे ठीक करने वाली सटीक पंक्ति दिखाई जाती है। अगर आप अटक जाएँ, तो हमें लिखें।</value>
+  </data>
+    <data name="NewProjectFaqCode" xml:space="preserve">
+    <value>क्या मुझे कोडिंग आना ज़रूरी है?</value>
+  </data>
+    <data name="NewProjectFaqCodeAnswer" xml:space="preserve">
+    <value>नहीं। आप अपने AI को आसान शब्दों में बताते हैं कि आपको क्या चाहिए; वह इसे बनाता है, परीक्षण चलाता है और बदलाव समझाता है। आपको केवल एक पंक्ति एक बार चिपकानी है।</value>
+  </data>
+    <data name="NewProjectFaqAccount" xml:space="preserve">
+    <value>क्या मुझे किसी खाते की ज़रूरत है?</value>
+  </data>
+  <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
+    <value>शुरू करने के लिए नहीं। आप एक खाता तब बनाते हैं जब आप अपने प्रोजेक्ट का लाइसेंस लेते हैं, आपके पहले प्रोजेक्ट का मुफ़्त लाइसेंस भी, या जब आप चाहते हैं कि हम आपके लाइव ऐप पर नज़र रखें और कुछ टूटने पर आपको बताएँ।</value>
+  </data>
+    <data name="NewProjectFaqCost" xml:space="preserve">
+    <value>इसकी लागत क्या है?</value>
+  </data>
+    <data name="NewProjectFaqCostAnswer" xml:space="preserve">
+    <value>आपका प्रोजेक्ट बनाना मुफ़्त है। उसे बनाना और चलाना मुफ़्त नहीं है: आपके AI एजेंट का प्लान, प्रकाशित करने के बाद सर्वर (लगभग {0} प्रति माह) और वहाँ प्रकाशित करने पर ऐप स्टोर शुल्क (Apple $99 प्रति वर्ष, Google एक बार $25)।</value>
+  </data>
+    <data name="NewProjectFaqReady" xml:space="preserve">
+    <value>क्या यह वास्तविक ग्राहकों के लिए तैयार है?</value>
+  </data>
+    <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
+    <value>हाँ। passkeys और दो-चरणीय सत्यापन के साथ साइन-इन, भूमिकाएँ और अनुमतियाँ, सर्वर पर हर कंपनी का डेटा अलग रखना तथा स्वचालित परीक्षण और जाँच पहले मिनट से मौजूद हैं।</value>
+  </data>
+  <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+    <value>मेरे प्रोजेक्ट का क्या कभी bit Fabric तक नहीं पहुँचता?</value>
+  </data>
+  <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+    <value>डिज़ाइन के अनुसार, उसका कोड, उसका डेटा, उसके उपयोगकर्ता और उसके प्रॉम्प्ट: वे आपके कंप्यूटर पर, आपके सर्वर पर और आपके चुने हुए AI के पास रहते हैं।</value>
+  </data>
+    <data name="NewProjectFaqDisappears" xml:space="preserve">
+    <value>अगर bit Fabric गायब हो जाए तो क्या होगा?</value>
+  </data>
+    <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
+    <value>आपका ऐप काम करता रहेगा। इसका कोड आपके रिपॉज़िटरी में और इसका डेटा आपके सर्वर पर है; इसका कुछ भी हमारे सर्वर पर नहीं चलता। और अगर लगातार 90 दिन तक हम कोई लाइसेंस जारी न करें और bit Fabric की लाइसेंसिंग किसी दूसरी कंपनी को न सौंपी हो, तो हर प्रोजेक्ट बिना लाइसेंस के आगे विकसित किया जा सकता है, और उसकी लाइसेंस कुंजी उसे सीमित नहीं करती।</value>
+  </data>
+    <data name="NewProjectFaqComputer" xml:space="preserve">
+    <value>मुझे किस कंप्यूटर की ज़रूरत है?</value>
+  </data>
+    <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
+    <value>Windows 10 या 11, Mac या Linux, जिसमें कम से कम 8 GB मेमोरी हो (Android के लिए 16 GB) और {0} GB खाली जगह हो, आप जो भी नेटिव ऐप सेट अप करें उसके लिए और ज़्यादा।</value>
+  </data>
+    <data name="NewProjectFaqOnPhone" xml:space="preserve">
+    <value>क्या मैं यह अपने फ़ोन पर कर सकता हूँ?</value>
+  </data>
+    <data name="NewProjectFaqOnPhoneAnswer" xml:space="preserve">
+    <value>आप यहाँ सवालों के जवाब दे सकते हैं और उन्हें अपने कंप्यूटर पर भेज सकते हैं। प्रोजेक्ट स्वयं कंप्यूटर पर बनाया जाता है।</value>
+  </data>
+</root>

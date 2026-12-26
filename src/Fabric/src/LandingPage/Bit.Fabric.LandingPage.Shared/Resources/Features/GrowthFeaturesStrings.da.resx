@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AppHome50Coins" xml:space="preserve">
+    <value>+50 mønter</value>
+  </data>
+    <data name="AppHomeNoahGetsTheSameLinkButDoesnTHaveThe" xml:space="preserve">
+    <value>...Noah får det samme link, men har ikke appen...</value>
+  </data>
+    <data name="AppHomeSaraHasYourAppSoTheLinkOpensRightIn" xml:space="preserve">
+    <value>...Sara har din app, så linket åbner direkte i den, på det krus...</value>
+  </data>
+    <data name="AppHomeAndGetTheirReward" xml:space="preserve">
+    <value>...og får deres belønning.</value>
+  </data>
+    <data name="AppHomeAndInsideTheOpenAppLiveAsThings" xml:space="preserve">
+    <value>...og inde i den åbne app, live, mens tingene sker.</value>
+  </data>
+    <data name="AppHomeAndTextMessagesFromYourOwnApp" xml:space="preserve">
+    <value>...og sms'er fra din egen app.</value>
+  </data>
+    <data name="AppHomeSoItOpensTheSamePageInHisBrowserWith" xml:space="preserve">
+    <value>...så den åbner den samme side i hans browser, med en mulighed for at hente appen.</value>
+  </data>
+    <data name="AppHomeTheAppAsksForARatingInTheStoreSOwn" xml:space="preserve">
+    <value>...appen beder om en bedømmelse i butikkens egen dialogboks uden at forlade appen.</value>
+  </data>
+    <data name="AppHomeTheyWatchItToTheEnd" xml:space="preserve">
+    <value>...de ser den til ende...</value>
+  </data>
+    <data name="AppHomeAd015" xml:space="preserve">
+    <value>Annonce · 0:15</value>
+  </data>
+    <data name="AppHomeArrivingOnFriday" xml:space="preserve">
+    <value>Ankommer fredag</value>
+  </data>
+    <data name="AppHomeAtAHappyMoment" xml:space="preserve">
+    <value>På et godt tidspunkt...</value>
+  </data>
+    <data name="AppHomeCardEndingIn" xml:space="preserve">
+    <value>Kort, der slutter på {0}</value>
+  </data>
+    <data name="AppHomeEmmaSendsSaraALinkToAMug" xml:space="preserve">
+    <value>Emma sender Sara et link til et krus...</value>
+  </data>
+    <data name="AppHomeEnjoyingTheApp" xml:space="preserve">
+    <value>Kan du lide appen?</value>
+  </data>
+    <data name="AppHomeGet50Coins" xml:space="preserve">
+    <value>Få 50 mønter</value>
+  </data>
+    <data name="AppHomeGetTheApp" xml:space="preserve">
+    <value>Hent appen</value>
+  </data>
+    <data name="AppHomeHasTheApp" xml:space="preserve">
+    <value>Har appen</value>
+  </data>
+    <data name="AppHomeLockScreen" xml:space="preserve">
+    <value>Låseskærm</value>
+  </data>
+    <data name="AppHomeLookAtThisOne" xml:space="preserve">
+    <value>Se denne her:</value>
+  </data>
+    <data name="AppHomeMail" xml:space="preserve">
+    <value>Mail</value>
+  </data>
+    <data name="AppHomeNoApp" xml:space="preserve">
+    <value>Ingen app</value>
+  </data>
+    <data name="AppHomeNotificationsReachUsersOnTheWeb" xml:space="preserve">
+    <value>Notifikationer når brugere på web, Android, iOS og macOS, gratis...</value>
+  </data>
+    <data name="AppHomeOrderPlaced" xml:space="preserve">
+    <value>Ordre afgivet</value>
+  </data>
+    <data name="AppHomePay" xml:space="preserve">
+    <value>Betal {0}</value>
+  </data>
+    <data name="AppHomeSpendThemOnADiscountOnYourNextOrder" xml:space="preserve">
+    <value>Brug dem på en rabat på din næste ordre.</value>
+  </data>
+    <data name="AppHomeSubmit" xml:space="preserve">
+    <value>Send</value>
+  </data>
+    <data name="AppHomeTapAStarToRateItOnGooglePlay" xml:space="preserve">
+    <value>Tryk på en stjerne for at bedømme den på Google Play.</value>
+  </data>
+    <data name="AppHomeUsersCanEarnSomethingByWatchingAnAd" xml:space="preserve">
+    <value>Brugere kan optjene noget ved at se en annonce...</value>
+  </data>
+    <data name="AppHomeWatchAnAd" xml:space="preserve">
+    <value>Se en annonce</value>
+  </data>
+    <data name="AppHomeYourAppSendsEmails" xml:space="preserve">
+    <value>Din app sender e-mails...</value>
+  </data>
+    <data name="AppHomeYourOrderIsOutForDelivery" xml:space="preserve">
+    <value>Din ordre er ude til levering</value>
+  </data>
+    <data name="AppHomeYourOrderIsConfirmed" xml:space="preserve">
+    <value>Din ordre {0} er bekræftet</value>
+  </data>
+    <data name="AppHomeYourOrderShipsToday" xml:space="preserve">
+    <value>Din ordre {0} afsendes i dag</value>
+  </data>
+    <data name="AppHomeALinkOpensInTheAppWhenItIsInstalled" xml:space="preserve">
+    <value>Et link åbner i appen, når den er installeret, og i browseren, når den ikke er.</value>
+  </data>
+    <data name="AppHomeAskForARatingInsideTheAppAtTheRight" xml:space="preserve">
+    <value>Bed om en bedømmelse inde i appen, på det rigtige tidspunkt.</value>
+  </data>
+    <data name="AppHomeEmailAndSMS" xml:space="preserve">
+    <value>E-mail og sms</value>
+  </data>
+    <data name="AppHomeFreeOfChargeOnTheWebAndroidIOSAnd" xml:space="preserve">
+    <value>Gratis, på nettet, Android, iOS og macOS, og live inde i appen.</value>
+  </data>
+    <data name="AppHomeGrowKeepAndEarn" xml:space="preserve">
+    <value>Voks, fasthold og tjen</value>
+  </data>
+    <data name="AppHomeLetUsersEarnSomethingByWatchingAnAd" xml:space="preserve">
+    <value>Lad brugerne tjene noget ved at se en reklame.</value>
+  </data>
+    <data name="AppHomePaymentsOnTheWeb" xml:space="preserve">
+      <value>Kunderne betaler for en ordre med kort via Stripe, på nettet og i dine apps...</value>
+    </data>
+    <data name="AppHomePaymentsOnIPhone" xml:space="preserve">
+      <value>...et abonnement i iPhone-appen går gennem App Store...</value>
+    </data>
+    <data name="AppHomePaymentsOnAndroid" xml:space="preserve">
+      <value>...og i Android-appen gennem Google Play.</value>
+    </data>
+    <data name="AppHomePaymentsInTheAdminPanel" xml:space="preserve">
+      <value>Alle betalinger står i én liste i dit adminpanel, og pengene går til dine egne konti.</value>
+    </data>
+    <data name="AppHomeProPlan" xml:space="preserve">
+      <value>Pro-abonnement</value>
+    </data>
+    <data name="AppHomeProPlanText" xml:space="preserve">
+      <value>Ubegrænsede ordrer og rapporter.</value>
+    </data>
+    <data name="AppHomeStorePlan" xml:space="preserve">
+      <value>{0}: Pro-abonnement, {1} om måneden</value>
+    </data>
+    <data name="AppHomeSubscribe" xml:space="preserve">
+      <value>Abonner</value>
+    </data>
+    <data name="AppHomeRewardedAds" xml:space="preserve">
+    <value>Belønnede reklamer</value>
+  </data>
+    <data name="AppHomeSendThemFromYourOwnApp" xml:space="preserve">
+    <value>Send dem fra din egen app.</value>
+  </data>
+    <data name="AppHomeStoreReviews" xml:space="preserve">
+    <value>Anmeldelser i butikkerne</value>
+  </data>
+    <data name="AppHomeUniversalLinksAndAppLinks" xml:space="preserve">
+    <value>Universal Links og App Links</value>
+  </data>
+    <data name="AppHomeWhatBringsUsersBackIsAlreadyWiredIn" xml:space="preserve">
+    <value>Det, der får brugerne tilbage, er allerede bygget ind.</value>
+  </data>
+</root>

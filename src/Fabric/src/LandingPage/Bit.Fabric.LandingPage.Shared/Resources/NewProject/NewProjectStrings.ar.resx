@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectQuestions" xml:space="preserve">
+    <value>أسئلة؟</value>
+  </data>
+    <data name="NewProjectSetUpTitle" xml:space="preserve">
+    <value>إعداد منتجك</value>
+  </data>
+    <data name="NewProjectSteps" xml:space="preserve">
+    <value>الخطوات</value>
+  </data>
+    <data name="NewProjectStepOf" xml:space="preserve">
+    <value>الخطوة {0} من {1}: {2}</value>
+  </data>
+    <data name="NewProjectLede" xml:space="preserve">
+    <value>بضع أسئلة بكلمات بسيطة، ثم سطر واحد للصقه. لا حاجة إلى حساب، وسيُنشأ الكود على جهازك أنت.</value>
+  </data>
+    <data name="NewProjectTechnicalChoices" xml:space="preserve">
+    <value>الخيارات التقنية</value>
+  </data>
+    <data name="NewProjectBack" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+    <data name="NewProjectShowHowToGetIt" xml:space="preserve">
+    <value>أرني كيفية الحصول عليه</value>
+  </data>
+    <data name="NewProjectStartOver" xml:space="preserve">
+    <value>البدء من جديد</value>
+  </data>
+    <data name="NewProjectReassure" xml:space="preserve">
+    <value>غير متأكد؟ احتفظ بالإجابات المقترحة. يمكنك تغيير أي شيء لاحقًا بسؤال الذكاء الاصطناعي الخاص بك.</value>
+  </data>
+    <data name="NewProjectStepProduct" xml:space="preserve">
+    <value>منتجك</value>
+  </data>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>الخيارات</value>
+  </data>
+    <data name="NewProjectStepDevices" xml:space="preserve">
+    <value>أجهزتك</value>
+  </data>
+    <data name="NewProjectStepGetIt" xml:space="preserve">
+    <value>الحصول عليه</value>
+  </data>
+    <data name="NewProjectComputerPick" xml:space="preserve">
+    <value>اختر الكمبيوتر الذي ستنشئ مشروعك عليه.</value>
+  </data>
+    <data name="NewProjectComputerGuessed" xml:space="preserve">
+    <value>خمّنا ذلك من متصفحك. غيّره إذا كان غير صحيح.</value>
+  </data>
+    <data name="NewProjectMac" xml:space="preserve">
+    <value>Mac</value>
+  </data>
+    <data name="NewProjectLinux" xml:space="preserve">
+    <value>Linux</value>
+  </data>
+    <data name="NewProjectAndroid" xml:space="preserve">
+    <value>Android</value>
+  </data>
+    <data name="NewProjectIphoneAndIpad" xml:space="preserve">
+    <value>iPhone وiPad</value>
+  </data>
+    <data name="NewProjectWindowsApp" xml:space="preserve">
+    <value>تطبيق Windows</value>
+  </data>
+    <data name="NewProjectMacApp" xml:space="preserve">
+    <value>تطبيق Mac</value>
+  </data>
+    <data name="NewProjectCustomersTitle" xml:space="preserve">
+    <value>من سيستخدمه؟</value>
+  </data>
+    <data name="NewProjectRecommendedForSaas" xml:space="preserve">
+    <value>موصى به للبرمجيات كخدمة (SaaS)</value>
+  </data>
+    <data name="NewProjectCustomersManyText" xml:space="preserve">
+    <value>تحصل كل شركة على مستخدميها، ولا ترى إلا بياناتها. هكذا تعمل معظم البرمجيات المخصصة للشركات.</value>
+  </data>
+    <data name="NewProjectCustomersOneText" xml:space="preserve">
+    <value>مجموعة واحدة من المستخدمين ومجموعة واحدة من البيانات، مثل أداة لشركتك أنت.</value>
+  </data>
+    <data name="NewProjectCustomersMany" xml:space="preserve">
+    <value>عدة شركات عميلة (متعدد المستأجرين)</value>
+  </data>
+    <data name="NewProjectCustomersOne" xml:space="preserve">
+    <value>مؤسسة واحدة</value>
+  </data>
+    <data name="NewProjectDevicesTitle" xml:space="preserve">
+    <value>ما التطبيقات التي تريدها على جهازك أنت؟</value>
+  </data>
+    <data name="NewProjectDevicesLead" xml:space="preserve">
+    <value>يضم مشروعك التطبيقات الخمسة كلها: الويب وAndroid وiPhone وiPad وWindows وMac. ويبنيها pipeline المشروع جميعًا، حتى في مستودع GitHub خاص، بالدقائق المجانية في GitHub، وهي محدودة كل شهر. وإن شئت، جهّز بعضها على جهازك أيضًا، حتى لا تستهلك تجربتها أثناء البناء أيًّا من تلك الدقائق. يمكنك إضافة البقية في أي وقت.</value>
+  </data>
+    <data name="NewProjectYourComputer" xml:space="preserve">
+    <value>كمبيوترك</value>
+  </data>
+    <data name="NewProjectWebApp" xml:space="preserve">
+    <value>تطبيق ويب</value>
+  </data>
+    <data name="NewProjectWebAppText" xml:space="preserve">
+    <value>جاهز دائمًا. يمكنك فتحه على هاتفك أيضًا، في متصفحه، عبر رابط يمنحه مشروعك.</value>
+  </data>
+    <data name="NewProjectDeviceAndroidNote" xml:space="preserve">
+    <value>يضيف نحو 8 غيغابايت و20 دقيقة. يحتاج محاكي الهاتف إلى ذاكرة بسعة 16 غيغابايت، أو يمكنك توصيل هاتف Android الخاص بك.</value>
+  </data>
+    <data name="NewProjectDeviceIosNote" xml:space="preserve">
+    <value>يضيف نحو 2 غيغابايت و10 دقائق، ويحتاج إلى Xcode من App Store.</value>
+  </data>
+    <data name="NewProjectDeviceIosNeedsMac" xml:space="preserve">
+    <value>يحتاج إلى جهاز Mac، حيث تعمل أدوات Apple. التطبيق موجود في مشروعك إلى أن يصبح لديك واحد.</value>
+  </data>
+    <data name="NewProjectDeviceIosNoteOnWindows" xml:space="preserve">
+    <value>يضيف نحو 2 غيغابايت و10 دقائق هنا، ويُبنى على جهاز Mac عليه Xcode: يكفي جهاز على شبكتك، أو جهاز Mac في السحابة.</value>
+  </data>
+    <data name="NewProjectDeviceOrSetItUpLater" xml:space="preserve">
+    <value>أو جهّزه لاحقًا بدلًا من ذلك، على هذا الحاسوب أو على حاسوب آخر:</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNote" xml:space="preserve">
+    <value>يضيف نحو 1 غيغابايت و5 دقائق.</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNeedsPc" xml:space="preserve">
+    <value>يحتاج إلى كمبيوتر Windows. التطبيق موجود في مشروعك إلى أن يصبح لديك واحد.</value>
+  </data>
+    <data name="NewProjectDeviceMacNote" xml:space="preserve">
+    <value>يضيف نحو 1 غيغابايت و5 دقائق، ويحتاج إلى Xcode من App Store.</value>
+  </data>
+    <data name="NewProjectDeviceMacNeedsMac" xml:space="preserve">
+    <value>يحتاج إلى جهاز Mac. التطبيق موجود في مشروعك إلى أن يصبح لديك واحد.</value>
+  </data>
+    <data name="NewProjectErrorsTitle" xml:space="preserve">
+    <value>أين ينبغي أن تذهب أخطاء تطبيقك وسجلاته؟</value>
+  </data>
+    <data name="NewProjectErrorsLead" xml:space="preserve">
+    <value>عندما يحدث خطأ ما في تطبيقك، يُحتفظ بالخطأ حتى تتمكن أنت والذكاء الاصطناعي من العثور على السبب وإصلاحه.</value>
+  </data>
+    <data name="NewProjectRecommended" xml:space="preserve">
+    <value>موصى به</value>
+  </data>
+    <data name="NewProjectErrorsOwnServerText" xml:space="preserve">
+    <value>يُحتفظ بها على الخادم الذي يعمل عليه تطبيقك بالفعل، من دون تكلفة إضافية. لا حاجة إلى حساب آخر.</value>
+  </data>
+    <data name="NewProjectErrorsSentryText" xml:space="preserve">
+    <value>خدمة مخصصة لأخطاء التطبيقات، تلتقط أيضًا تعطل تطبيقك على Android وiOS، مع تنبيه وصفحة واضحة لكل حالة. مجانية لشخص واحد ولما يصل إلى 5,000 خطأ شهريًا؛ وللفريق تبدأ من نحو 26 دولارًا شهريًا.</value>
+  </data>
+    <data name="NewProjectErrorsAppInsightsText" xml:space="preserve">
+    <value>خدمة Microsoft، وهي مناسبة إذا كان تطبيقك يعمل على Azure. تدفع مقابل ما تحتفظ به: أول 5 غيغابايت شهريًا مجانية، ثم نحو 2.30 دولار لكل غيغابايت.</value>
+  </data>
+    <data name="NewProjectErrorsOwnServer" xml:space="preserve">
+    <value>على خادمك الخاص</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>كيف تريد أن يبدو تطبيقك؟</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>مظهر Microsoft، كما في Windows وOffice.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>مظهر Google، كما في Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>مظهر Apple، كما في iPhone وMac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>بداية بسيطة لمظهر خاص بك.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>يمكنك تغييره في أي وقت: اطلب من وكيل الذكاء الاصطناعي الخاص بك أن يبدّله، أو أن يجعل تطبيقك يشبه موقعًا يعجبك.</value>
+  </data>
+    <data name="NewProjectFeaturesTitle" xml:space="preserve">
+    <value>ما الذي ينبغي أن يحتوي عليه منذ اليوم الأول؟</value>
+  </data>
+    <data name="NewProjectFeaturesLead" xml:space="preserve">
+    <value>كلاهما مفعّل ما لم توقفهما. إزالة شيء لاحقًا أسهل من إضافته.</value>
+  </data>
+    <data name="NewProjectAssistant" xml:space="preserve">
+    <value>مساعد ذكاء اصطناعي لمستخدميك</value>
+  </data>
+    <data name="NewProjectAssistantText" xml:space="preserve">
+    <value>يجيب عن أسئلتهم من بيانات تطبيقك، ويحافظ على تحديث الشاشات المفتوحة مباشرةً. يحتاج إلى مفتاح من موفر ذكاء اصطناعي، وتُحسب تكلفته حسب الاستخدام.</value>
+  </data>
+    <data name="NewProjectPushText" xml:space="preserve">
+    <value>على الهواتف وأجهزة الكمبيوتر والمتصفحات، من دون رسوم لكل رسالة.</value>
+  </data>
+    <data name="NewProjectGetItTitle" xml:space="preserve">
+    <value>أنشئ {0} على جهاز الكمبيوتر الخاص بك</value>
+  </data>
+    <data name="NewProjectGetItLead" xml:space="preserve">
+    <value>سطر واحد تلصقه مرة واحدة. يُعد كل شيء على جهاز الكمبيوتر ويفتح تطبيقك.</value>
+  </data>
+    <data name="NewProjectOnPhone" xml:space="preserve">
+    <value>على هاتفك؟</value>
+  </data>
+    <data name="NewProjectOnPhoneText" xml:space="preserve">
+    <value>يُنشأ مشروعك على كمبيوتر يعمل بنظام Windows أو Mac أو Linux. أرسل هذه الصفحة إلى نفسك وافتحها هناك. ستنتقل إجاباتك معك.</value>
+  </data>
+    <data name="NewProjectEmailIt" xml:space="preserve">
+    <value>أرسله إليّ بالبريد الإلكتروني</value>
+  </data>
+    <data name="NewProjectLinkCopied" xml:space="preserve">
+    <value>تم نسخ الرابط</value>
+  </data>
+    <data name="NewProjectCopyLink" xml:space="preserve">
+    <value>نسخ الرابط</value>
+  </data>
+    <data name="NewProjectCopyThisLine" xml:space="preserve">
+    <value>نسخ هذا السطر</value>
+  </data>
+    <data name="NewProjectGettingInstaller" xml:space="preserve">
+    <value>جارٍ الحصول على أحدث مُثبّت</value>
+  </data>
+    <data name="NewProjectInstallerFailed" xml:space="preserve">
+    <value>تعذر الوصول إلى bitfabric.co للحصول على أحدث مُثبّت. تحقق من اتصالك بالإنترنت، ثم حاول مرة أخرى.</value>
+  </data>
+    <data name="NewProjectTryAgain" xml:space="preserve">
+    <value>حاول مرة أخرى</value>
+  </data>
+    <data name="NewProjectInstallerNotSigned" xml:space="preserve">
+    <value>لم يُوقّع مُثبّت {0} ذي السطر الواحد بعد، لذا يتطلب الأمر خطوتين حاليًا: ثبّت أدوات التطوير المجانية من Microsoft عبر dot.net، ثم الصق هذين السطرين.</value>
+  </data>
+    <data name="NewProjectGetDeveloperTools" xml:space="preserve">
+    <value>الحصول على أدوات التطوير</value>
+  </data>
+    <data name="NewProjectLineSafety" xml:space="preserve">
+    <value>انسخ هذا السطر من bitfabric.co فقط. تحقق من شريط العنوان قبل القيام بذلك.</value>
+  </data>
+    <data name="NewProjectWhatLineDoes" xml:space="preserve">
+    <value>ماذا يفعل هذا السطر؟</value>
+  </data>
+    <data name="NewProjectReadInstaller" xml:space="preserve">
+    <value>اقرأ المُثبّت قبل تشغيله</value>
+  </data>
+    <data name="NewProjectIsItSafe" xml:space="preserve">
+    <value>هل هو آمن؟</value>
+  </data>
+    <data name="NewProjectPasteInto" xml:space="preserve">
+    <value>الصقه في {0} واضغط على Enter</value>
+  </data>
+    <data name="NewProjectLookAround" xml:space="preserve">
+    <value>ألقِ نظرة حولك أثناء عمله</value>
+  </data>
+    <data name="NewProjectLookAroundText" xml:space="preserve">
+    <value>خلال نحو {0} دقيقة، سيفتح تطبيقك في المتصفح. ثم سيفتح VS Code مع الذكاء الاصطناعي وأول مطالبة جاهزة: اقرأها واضغط على Enter.</value>
+  </data>
+    <data name="NewProjectNeedsTitle" xml:space="preserve">
+    <value>ما ستحتاج إليه</value>
+  </data>
+    <data name="NewProjectNeedGitHub" xml:space="preserve">
+    <value>حساب GitHub مجاني. يمكنك إنشاء حساب عندما يطلب منك الإعداد تسجيل الدخول.</value>
+  </data>
+    <data name="NewProjectNeedSentry" xml:space="preserve">
+    <value>حساب Sentry: مجاني لشخص واحد ولما يصل إلى 5,000 خطأ شهريًا، ويبدأ من نحو 26 دولارًا شهريًا للفريق.</value>
+  </data>
+    <data name="NewProjectNeedAppInsights" xml:space="preserve">
+    <value>حساب Azure لخدمة Application Insights: أول 5 غيغابايت شهريًا مجانية، ثم نحو 2.30 دولار لكل غيغابايت.</value>
+  </data>
+    <data name="NewProjectNeedXcode" xml:space="preserve">
+    <value>Xcode من App Store، لتطبيقَي iPhone وMac.</value>
+  </data>
+    <data name="NewProjectNeedMacForIos" xml:space="preserve">
+    <value>جهاز Mac عليه Xcode، على شبكتك أو في السحابة، لتطبيق iPhone.</value>
+  </data>
+    <data name="NewProjectNeedAgent" xml:space="preserve">
+    <value>للبناء باستخدام الذكاء الاصطناعي لاحقًا: وكيل ذكاء اصطناعي خاص بك، مثل Claude Code أو GitHub Copilot.</value>
+  </data>
+  <data name="NewProjectPrivacy" xml:space="preserve">
+    <value>لا حاجة إلى حساب. وبحكم التصميم، لا يصل كود مشروعك ولا بياناته ولا مستخدموه ولا مطالباته إلى bit Fabric أبدًا.</value>
+  </data>
+    <data name="NewProjectMailSubject" xml:space="preserve">
+    <value>أنشئ {0} باستخدام bit Fabric</value>
+  </data>
+    <data name="NewProjectMailBody" xml:space="preserve">
+    <value>افتح هذا على جهاز الكمبيوتر لإنشاء {0}. إجاباتك مملوءة مسبقًا: {1}</value>
+  </data>
+    <data name="NewProjectPowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+    <data name="NewProjectTerminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+    <data name="NewProjectATerminal" xml:space="preserve">
+    <value>طرفية</value>
+  </data>
+    <data name="NewProjectHowToWindows" xml:space="preserve">
+    <value>اضغط على مفتاح Windows، واكتب powershell واضغط على Enter. في النافذة التي تفتح، انقر بزر الفأرة الأيمن للصق السطر، ثم اضغط على Enter.</value>
+  </data>
+    <data name="NewProjectHowToMac" xml:space="preserve">
+    <value>اضغط على Command وSpace معًا، واكتب Terminal واضغط على Return. في النافذة التي تفتح، اضغط على Command وV للصق السطر، ثم اضغط على Return.</value>
+  </data>
+    <data name="NewProjectHowToLinux" xml:space="preserve">
+    <value>اضغط على Ctrl وAlt وT معًا لفتح طرفية. اضغط على Ctrl وShift وV للصق السطر، ثم اضغط على Enter.</value>
+  </data>
+    <data name="NewProjectNeedWindows" xml:space="preserve">
+    <value>كمبيوتر يعمل بنظام Windows 10 أو 11، بذاكرة {0} غيغابايت ومساحة خالية قدرها {1} غيغابايت.</value>
+  </data>
+    <data name="NewProjectNeedMac" xml:space="preserve">
+    <value>جهاز Mac بذاكرة {0} غيغابايت ومساحة خالية قدرها {1} غيغابايت.</value>
+  </data>
+    <data name="NewProjectNeedLinux" xml:space="preserve">
+    <value>كمبيوتر Linux بذاكرة {0} غيغابايت ومساحة خالية قدرها {1} غيغابايت.</value>
+  </data>
+    <data name="NewProjectPlanPodman" xml:space="preserve">
+    <value>يثبّت Podman، وهو محرك حاويات مجاني يشغّل قاعدة بياناتك أثناء البناء. قد يطلب Windows السماح بذلك مرة واحدة.</value>
+  </data>
+    <data name="NewProjectPlanColima" xml:space="preserve">
+    <value>يثبّت Colima، وهو محرك حاويات مجاني يشغّل قاعدة بياناتك أثناء البناء.</value>
+  </data>
+    <data name="NewProjectPlanDocker" xml:space="preserve">
+    <value>يثبّت Docker Engine، الذي يشغّل قاعدة بياناتك أثناء البناء.</value>
+  </data>
+    <data name="NewProjectPlanCreate" xml:space="preserve">
+    <value>ينشئ {0} مع سجله الكامل في Git، ويبنيه ويجهز قاعدة بياناته.</value>
+  </data>
+    <data name="NewProjectPlanGitHub" xml:space="preserve">
+    <value>ينشئ مستودع GitHub خاصًا في حسابك. سيفتح المتصفح مرة واحدة لتتمكن من تسجيل الدخول.</value>
+  </data>
+    <data name="NewProjectPlanVsCode" xml:space="preserve">
+    <value>يفتح VS Code مع Claude Code وأول مطالبة جاهزة لتقرأها وترسلها.</value>
+  </data>
+    <data name="NewProjectGoalTitle" xml:space="preserve">
+    <value>هل هذا منتجك الحقيقي أم تجربة سريعة؟</value>
+  </data>
+    <data name="NewProjectGoalRealText" xml:space="preserve">
+    <value>أعدّه بالطريقة التي سيعمل بها لعملائك، مع قاعدة بيانات كاملة (PostgreSQL).</value>
+  </data>
+    <data name="NewProjectGoalTryText" xml:space="preserve">
+    <value>أسرع جاهزية وأقل تثبيتًا: تبقى بياناتك في ملف واحد، وتوضح الصفحات النموذجية كيفية ترابط الأشياء.</value>
+  </data>
+    <data name="NewProjectGoalReal" xml:space="preserve">
+    <value>منتجي الحقيقي</value>
+  </data>
+    <data name="NewProjectGoalTry" xml:space="preserve">
+    <value>أجربه فقط</value>
+  </data>
+    <data name="NewProjectDemoAdminPanel" xml:space="preserve">
+    <value>عرض لوحة التحكم الإدارية مباشرةً</value>
+  </data>
+    <data name="NewProjectDemoStore" xml:space="preserve">
+    <value>عرض المتجر مباشرةً</value>
+  </data>
+    <data name="NewProjectStartStoreText" xml:space="preserve">
+    <value>واجهة متجر تحتوي على المنتجات وصفحاتها، جاهزة لتجعلها خاصة بك.</value>
+  </data>
+    <data name="NewProjectMySqlLicense" xml:space="preserve">
+    <value>يتصل مشروعك بـ MySQL عبر مكتبة Oracle، وهي خاضعة لترخيص GPL: يحتاج التطبيق الذي تحتفظ بكوده مغلقًا إلى ترخيص تجاري من Oracle.</value>
+  </data>
+    <data name="NewProjectNameTitle" xml:space="preserve">
+    <value>ما اسم منتجك؟</value>
+  </data>
+    <data name="NewProjectNameLabel" xml:space="preserve">
+    <value>اسم المنتج</value>
+  </data>
+    <data name="NewProjectNamePlaceholder" xml:space="preserve">
+    <value>مثلًا، Bluebird</value>
+  </data>
+    <data name="NewProjectNameHint" xml:space="preserve">
+    <value>هذا الاسم يسمّي مجلد مشروعك وشيفرته، لذا يقبل الحروف الإنجليزية والأرقام فقط، بلا مسافات، ويبدأ بحرف. أما الاسم الذي يراه الناس في التطبيق فيمكن أن يكون بأي لغة، ويمكن تغييره في أي وقت.</value>
+  </data>
+    <data name="NewProjectNameNotValid" xml:space="preserve">
+    <value>لا يصلح هذا الاسم اسمًا لمشروع: استخدم حروفًا إنجليزية وأرقامًا، بلا مسافات، وابدأ بحرف. ويمكن أن يبقى الاسم الذي يراه الناس في التطبيق بأي لغة: اطلب من الذكاء الاصطناعي تغييره بعد أن يُفتح مشروعك.</value>
+  </data>
+    <data name="NewProjectNameUseSuggestion" xml:space="preserve">
+    <value>استخدم {0}</value>
+  </data>
+    <data name="NewProjectSampleCompany" xml:space="preserve">
+    <value>Acme Inc</value>
+  </data>
+    <data name="NewProjectSampleRevenue" xml:space="preserve">
+    <value>الإيرادات</value>
+  </data>
+    <data name="NewProjectSampleWelcome" xml:space="preserve">
+    <value>مرحبًا بعودتك يا سارة</value>
+  </data>
+    <data name="NewProjectSamplePasskeys" xml:space="preserve">
+    <value>مفاتيح المرور وتسجيل الدخول بخطوتين</value>
+  </data>
+    <data name="NewProjectSampleLanguages" xml:space="preserve">
+    <value>12 لغة، ووضعان فاتح وداكن</value>
+  </data>
+    <data name="NewProjectSampleTodo" xml:space="preserve">
+    <value>صفحات نموذجية: قائمة مهام</value>
+  </data>
+    <data name="NewProjectSampleAsk" xml:space="preserve">
+    <value>اسألني عن أي شيء</value>
+  </data>
+    <data name="NewProjectHelpMeChooseFor" xml:space="preserve">
+    <value>ساعدني في الاختيار: {0}</value>
+  </data>
+    <data name="NewProjectHelpMeChoose" xml:space="preserve">
+    <value>ساعدني في الاختيار</value>
+  </data>
+    <data name="NewProjectStartTitle" xml:space="preserve">
+    <value>بماذا يجب أن يبدأ؟</value>
+  </data>
+    <data name="NewProjectStartLead" xml:space="preserve">
+    <value>يحتوي كل مشروع مسبقًا على حل هوية متكامل، والأدوار والصلاحيات، والإعدادات، و12 لغة، والمظهرين الفاتح والداكن.</value>
+  </data>
+    <data name="NewProjectStartBlank" xml:space="preserve">
+    <value>الأساسيات فقط</value>
+  </data>
+    <data name="NewProjectStartAdmin" xml:space="preserve">
+    <value>لوحة إدارة مع لوحة معلومات</value>
+  </data>
+    <data name="NewProjectStartStore" xml:space="preserve">
+    <value>متجر إلكتروني</value>
+  </data>
+    <data name="NewProjectStartAdminText" xml:space="preserve">
+    <value>مخططات ومنتجات وفئات، جاهزة لتحويلها إلى منتجك الخاص. رائعة للأدوات التي تستخدمها الشركات.</value>
+  </data>
+    <data name="NewProjectStartBlankText" xml:space="preserve">
+    <value>حل الهوية المتكامل والإعدادات تعمل مسبقًا. وأنت تبني الباقي.</value>
+  </data>
+    <data name="NewProjectSummaryTry" xml:space="preserve">
+    <value>{0}، مُعدّ لتجربة سريعة، مع صفحات نموذجية</value>
+  </data>
+    <data name="NewProjectSummaryReal" xml:space="preserve">
+    <value>{0}، مُعدّ كمنتج حقيقي مع PostgreSQL</value>
+  </data>
+    <data name="NewProjectSummaryIdentity" xml:space="preserve">
+    <value>التسجيل وتسجيل الدخول باستخدام مفاتيح المرور والتحقق بخطوتين، مع الأدوار والإعدادات</value>
+  </data>
+    <data name="NewProjectSummaryTenants" xml:space="preserve">
+    <value>عدة شركات عميلة، لكل منها مستخدموها وبياناتها الخاصة</value>
+  </data>
+    <data name="NewProjectSummaryAssistant" xml:space="preserve">
+    <value>مساعد ذكاء اصطناعي لمستخدميك، وتحديثات مباشرة</value>
+  </data>
+    <data name="NewProjectSummaryOffline" xml:space="preserve">
+    <value>يعمل دون اتصال بالإنترنت، مع نسخة من بياناته على كل جهاز</value>
+  </data>
+    <data name="NewProjectSummarySentry" xml:space="preserve">
+    <value>الأخطاء والسجلات وتعطلات تطبيقي Android وiOS تُرسل إلى حساب Sentry الخاص بك</value>
+  </data>
+    <data name="NewProjectSummaryAppInsights" xml:space="preserve">
+    <value>الأخطاء والسجلات تُرسل إلى Application Insights الخاص بك</value>
+  </data>
+    <data name="NewProjectSummaryOwnServer" xml:space="preserve">
+    <value>الأخطاء والسجلات محفوظة على خادمك الخاص</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>مظهر {0}، بالوضعين الفاتح والداكن</value>
+  </data>
+    <data name="NewProjectSummaryWebOnly" xml:space="preserve">
+    <value>تطبيق الويب مُعدّ على هذا الحاسوب، والتطبيقات الخمسة كلها في الشفرة</value>
+  </data>
+    <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
+    <value>تطبيق الويب و{0} مُعدّان على هذا الحاسوب، والتطبيقات الخمسة كلها في الشفرة</value>
+  </data>
+    <data name="NewProjectSummaryLanding" xml:space="preserve">
+    <value>صفحة الهبوط الخاصة بك، وWorkbench لتصميم الصفحات</value>
+  </data>
+    <data name="NewProjectSummaryGitHub" xml:space="preserve">
+    <value>مستودع GitHub خاص في حسابك الخاص</value>
+  </data>
+    <data name="NewProjectEstimate" xml:space="preserve">
+    <value>ما يتطلبه الإعداد</value>
+  </data>
+    <data name="NewProjectEstimateDownload" xml:space="preserve">
+    <value>نحو {0} جيجابايت للتنزيل</value>
+  </data>
+    <data name="NewProjectEstimateMinutes" xml:space="preserve">
+    <value>من {0} إلى {1} دقيقة</value>
+  </data>
+    <data name="NewProjectEstimateDisk" xml:space="preserve">
+    <value>{0} جيجابايت من المساحة الخالية</value>
+  </data>
+    <data name="NewProjectDatabaseTitle" xml:space="preserve">
+    <value>أين يجب أن توجد بياناتك؟</value>
+  </data>
+    <data name="NewProjectDatabaseTryNote" xml:space="preserve">
+    <value>تُبقي التجربة السريعة بياناتك في ملف واحد (SQLite)، لذلك لا توجد قاعدة بيانات لإعدادها. اختر «منتجي الحقيقي» لاختيار قاعدة بيانات.</value>
+  </data>
+    <data name="NewProjectSqlServerWarning" xml:space="preserve">
+    <value>على خادم Linux، SQL Server Express هو الخيار المجاني الوحيد: حتى 50 جيجابايت لكل قاعدة بيانات، ومن دون نسخ احتياطية مجدولة.</value>
+  </data>
+    <data name="NewProjectOfflineTitle" xml:space="preserve">
+    <value>هل يجب أن يستمر في العمل دون اتصال بالإنترنت؟</value>
+  </data>
+    <data name="NewProjectOfflineLabel" xml:space="preserve">
+    <value>يعمل دون اتصال</value>
+  </data>
+    <data name="NewProjectOfflineText" xml:space="preserve">
+    <value>يحتفظ بنسخة من بيانات كل مستخدم وملفاته، مثل الصور، على هاتفه وحاسوبه ومتصفحه، حتى يتمكن من مواصلة العمل دون إنترنت. معظم التطبيقات لا تحتاج إلى ذلك.</value>
+  </data>
+    <data name="NewProjectOfflineWarning" xml:space="preserve">
+    <value>العمل دون اتصال مدمج في مشروعك، للبيانات وللملفات مثل الصور. لكنه يجعل الجانب التجاري من مشروعك أكثر تعقيدًا أيضًا، ولا مفرّ من ذلك: فعندما يغيّر شخصان الشيء نفسه وهما دون اتصال، يجب أن يقرر أحد ما أيّ التغييرين يُعتمد. إذا لم تكن تحتاج إليه، فننصحك حقًا بإيقافه من جديد.</value>
+  </data>
+    <data name="NewProjectGitHubTitle" xml:space="preserve">
+    <value>أين يجب حفظ شفرتك؟</value>
+  </data>
+    <data name="NewProjectGitHubLabel" xml:space="preserve">
+    <value>إنشاء مستودع GitHub خاص</value>
+  </data>
+    <data name="NewProjectGitHubText" xml:space="preserve">
+    <value>يحفظ شفرتك وسجلها بأمان في حساب GitHub الخاص بك، وينشر تطبيقك لاحقًا إلى خادمك. تسجّل الدخول إلى GitHub مرة واحدة في متصفحك؛ والحساب المجاني كافٍ.</value>
+  </data>
+    <data name="NewProjectPostgreSqlText" xml:space="preserve">
+    <value>مجاني وشائع وخيار آمن لمنتج حقيقي.</value>
+  </data>
+    <data name="NewProjectSqliteText" xml:space="preserve">
+    <value>كل شيء في ملف واحد، ولا شيء يحتاج إلى إعداد. انتقل إلى PostgreSQL قبل الإطلاق.</value>
+  </data>
+    <data name="NewProjectSqlServerText" xml:space="preserve">
+    <value>قاعدة بيانات Microsoft الشائعة في الشركات.</value>
+  </data>
+    <data name="NewProjectMySqlText" xml:space="preserve">
+    <value>تقدّمها معظم شركات الاستضافة.</value>
+  </data>
+    <data name="NewProjectFilmTitle" xml:space="preserve">
+    <value>شاهده مرة واحدة: المسار كاملًا على {0}، في أقل من دقيقة</value>
+  </data>
+    <data name="NewProjectFilmRightClick" xml:space="preserve">
+    <value>انقر بزر الفأرة الأيمن</value>
+  </data>
+    <data name="NewProjectFilmUac" xml:space="preserve">
+    <value>التحكم في حساب المستخدم</value>
+  </data>
+    <data name="NewProjectFilmUacQuestion" xml:space="preserve">
+    <value>هل تريد السماح لهذا التطبيق بإجراء تغييرات على جهازك؟</value>
+  </data>
+    <data name="NewProjectFilmYes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+    <data name="NewProjectFilmNo" xml:space="preserve">
+    <value>لا</value>
+  </data>
+    <data name="NewProjectFilmApp" xml:space="preserve">
+    <value>التطبيق</value>
+  </data>
+    <data name="NewProjectFilmPay" xml:space="preserve">
+    <value>الدفع</value>
+  </data>
+    <data name="NewProjectFilmBuiltHere" xml:space="preserve">
+    <value>مُنشأ على حاسوبك</value>
+  </data>
+    <data name="NewProjectFilmBuiltHereText" xml:space="preserve">
+    <value>في مجلد مشروعك، بواسطة الذكاء الاصطناعي الذي اخترته.</value>
+  </data>
+    <data name="NewProjectFilmPrivate" xml:space="preserve">
+    <value>خاص</value>
+  </data>
+    <data name="NewProjectFilmPrivateText" xml:space="preserve">
+    <value>لا ترى bit Fabric شفرتك أو بياناتك أو مطالباتك البرمجية أبدًا. وأنت تختار الذكاء الاصطناعي الذي ينفذ ذلك.</value>
+  </data>
+    <data name="NewProjectFilmYours" xml:space="preserve">
+    <value>ملكك لتحتفظ به</value>
+  </data>
+    <data name="NewProjectFilmYoursText" xml:space="preserve">
+    <value>لا احتجاز لدى أي مزود: استضف تطبيقك على أي خادم تختاره، وتنشره مهارات مشروعك نفسه هناك بأمان.</value>
+  </data>
+    <data name="NewProjectFilmPrompt" xml:space="preserve">
+    <value>أنشئ لي صفحة إتمام الشراء</value>
+  </data>
+    <data name="NewProjectFilmPrevious" xml:space="preserve">
+    <value>الخطوة السابقة</value>
+  </data>
+    <data name="NewProjectFilmNext" xml:space="preserve">
+    <value>الخطوة التالية</value>
+  </data>
+    <data name="NewProjectFilmCopy" xml:space="preserve">
+    <value>على bitfabric.co، اضغط «نسخ».</value>
+  </data>
+    <data name="NewProjectFilmStart" xml:space="preserve">
+    <value>افتح قائمة ابدأ.</value>
+  </data>
+    <data name="NewProjectFilmSearchMac" xml:space="preserve">
+    <value>اكتب Terminal، ثم اضغط Return.</value>
+  </data>
+    <data name="NewProjectFilmSearchWindows" xml:space="preserve">
+    <value>اكتب powershell، ثم انقر فوق Windows PowerShell.</value>
+  </data>
+    <data name="NewProjectFilmSpotlight" xml:space="preserve">
+    <value>اضغط Command وSpace معًا.</value>
+  </data>
+    <data name="NewProjectFilmOpenLinux" xml:space="preserve">
+    <value>اضغط Ctrl وAlt وT معًا. ستُفتح نافذة طرفية.</value>
+  </data>
+    <data name="NewProjectFilmPasteClick" xml:space="preserve">
+    <value>انقر بزر الفأرة الأيمن داخل النافذة. سيُلصق السطر.</value>
+  </data>
+    <data name="NewProjectFilmPasteMac" xml:space="preserve">
+    <value>اضغط Command وV. سيُلصق السطر.</value>
+  </data>
+    <data name="NewProjectFilmPasteKeys" xml:space="preserve">
+    <value>اضغط Ctrl وShift وV. سيُلصق السطر.</value>
+  </data>
+    <data name="NewProjectFilmEnterMac" xml:space="preserve">
+    <value>اضغط Return. يبدأ الإعداد.</value>
+  </data>
+    <data name="NewProjectFilmEnter" xml:space="preserve">
+    <value>اضغط Enter. يبدأ الإعداد.</value>
+  </data>
+    <data name="NewProjectFilmAllow" xml:space="preserve">
+    <value>سيطلب Windows الإذن مرة واحدة. انقر فوق «نعم».</value>
+  </data>
+    <data name="NewProjectFilmAppOpens" xml:space="preserve">
+    <value>يفتح تطبيقك تلقائيًا، وهو يعمل على حاسوبك.</value>
+  </data>
+    <data name="NewProjectFilmPromptCaption" xml:space="preserve">
+    <value>أخيرًا، يُفتح VS Code مع الذكاء الاصطناعي الخاص بك. اطلب ما تريده بكلماتك الخاصة.</value>
+  </data>
+    <data name="NewProjectFilmYoursCaption" xml:space="preserve">
+    <value>إنه مُنشأ على حاسوبك وهو ملكك. لا ترى bit Fabric شفرتك أو بياناتك أو مطالباتك البرمجية أبدًا.</value>
+  </data>
+    <data name="NewProjectFilmSettingUp" xml:space="preserve">
+    <value>جارٍ إعداد {0}…</value>
+  </data>
+    <data name="NewProjectWhicheverComputerYouHaveYouGetEvery" xml:space="preserve">
+    <value>كل تطبيق تجهّزه على جهازك يكلّف تنزيلًا أكبر وتثبيتًا. وفي المقابل، لا تكلّفك تجربته عليه شيئًا.</value>
+  </data>
+    <data name="NewProjectSuperTechnicalDefaults" xml:space="preserve">
+    <value>تقني جدًا: الإعدادات الافتراضية للقالب</value>
+  </data>
+    <data name="NewProjectSuperTechnicalChanged" xml:space="preserve">
+    <value>تقني جدًا: تم تغيير {0}</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflare" xml:space="preserve">
+    <value>تقديم التطبيق عبر Cloudflare</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflareText" xml:space="preserve">
+    <value>تقرّب شبكته التطبيق من الناس، فيُحمَّل أسرع ويقل العبء على خادمك.</value>
+  </data>
+    <data name="NewProjectOptionDefault" xml:space="preserve">
+    <value>افتراضي</value>
+  </data>
+    <data name="NewProjectOptionBuiltIn" xml:space="preserve">
+    <value>مدمج</value>
+  </data>
+    <data name="NewProjectOptionFramework" xml:space="preserve">
+    <value>إصدار ⁦.NET⁩</value>
+  </data>
+    <data name="NewProjectOptionApi" xml:space="preserve">
+    <value>استضافة API</value>
+  </data>
+    <data name="NewProjectOptionFilesStorage" xml:space="preserve">
+    <value>تخزين الملفات</value>
+  </data>
+    <data name="NewProjectOptionCaptcha" xml:space="preserve">
+    <value>الحماية من الروبوتات</value>
+  </data>
+    <data name="NewProjectOptionIntroLead" xml:space="preserve">
+    <value>خيارات قالب المشروع الأخرى، كلٌّ منها على قيمته الافتراضية. معظم المشاريع لا تغيّرها أبدًا، ويمكن للذكاء الاصطناعي لديك تغيير أيٍّ منها لاحقًا.</value>
+  </data>
+    <data name="NewProjectOptionBuiltInLead" xml:space="preserve">
+    <value>ما يأتي مع المشروع إلى جانب ميزاتك.</value>
+  </data>
+    <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
+    <value>إصدار ⁦.NET⁩ الذي يُبنى عليه المشروع.</value>
+  </data>
+    <data name="NewProjectOptionApiLead" xml:space="preserve">
+    <value>هل يمكن نشر API بشكل منفصل عن تطبيق الويب عند الحاجة.</value>
+  </data>
+    <data name="NewProjectOptionFilesStorageLead" xml:space="preserve">
+    <value>مكان حفظ الملفات التي يرفعها الناس، مثل صور الملف الشخصي.</value>
+  </data>
+    <data name="NewProjectOptionCaptchaLead" xml:space="preserve">
+    <value>يمنع الروبوتات من إنشاء حسابات في صفحة التسجيل.</value>
+  </data>
+    <data name="NewProjectOptionAspireLead" xml:space="preserve">
+    <value>يشغّل لك قاعدة البيانات وRedis وتخزين الملفات وخادم بريد تجريبيًا أثناء البناء.</value>
+  </data>
+    <data name="NewProjectOptionRedisLead" xml:space="preserve">
+    <value>ذاكرة تخزين مؤقت مشتركة ومهام في الخلفية، لتشغيل التطبيق على أكثر من خادم.</value>
+  </data>
+    <data name="NewProjectOptionCloudflareLead" xml:space="preserve">
+    <value>يقدّم التطبيق عبر شبكة Cloudflare، فيُحمَّل أسرع ويقل العبء على خادمك.</value>
+  </data>
+    <data name="NewProjectOptionBrouterLead" xml:space="preserve">
+    <value>صفحات متداخلة وصفحات محمية وصفحات تحتفظ بحالتها. عند إيقافه يبقى موجّه Blazor الأصلي.</value>
+  </data>
+    <data name="NewProjectOptionAdsLead" xml:space="preserve">
+    <value>إعلانات بمكافأة: يشاهد الناس إعلانًا مقابل شيء تمنحه لهم.</value>
+  </data>
+    <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
+    <value>داخل تطبيق الويب</value>
+  </data>
+    <data name="NewProjectOptionApiStandalone" xml:space="preserve">
+    <value>مشروع مستقل</value>
+  </data>
+    <data name="NewProjectOptionStorageLocal" xml:space="preserve">
+    <value>قرص الخادم نفسه</value>
+  </data>
+    <data name="NewProjectOptionStorageS3" xml:space="preserve">
+    <value>تخزين متوافق مع S3</value>
+  </data>
+    <data name="NewProjectOptionStorageOther" xml:space="preserve">
+    <value>تخزين آخر</value>
+  </data>
+    <data name="NewProjectOptionNone" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+    <data name="NewProjectOptionNet10Text" xml:space="preserve">
+    <value>دعم طويل الأمد: تحديثات لمدة ثلاث سنوات.</value>
+  </data>
+    <data name="NewProjectOptionNet11Text" xml:space="preserve">
+    <value>أحدث إصدار، بفترة دعم أقصر.</value>
+  </data>
+    <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
+    <value>API جزء من مشروع تطبيق الويب، لذا يُنشران معًا دائمًا.</value>
+  </data>
+    <data name="NewProjectOptionApiStandaloneText" xml:space="preserve">
+    <value>يمكن نشر API وتوسيعها بشكل منفصل عن تطبيق الويب عند الحاجة، أو معه.</value>
+  </data>
+    <data name="NewProjectOptionStorageLocalText" xml:space="preserve">
+    <value>لا شيء آخر لإعداده.</value>
+  </data>
+    <data name="NewProjectOptionStorageS3Text" xml:space="preserve">
+    <value>Amazon S3 أو Cloudflare R2 أو أي تخزين يدعم S3.</value>
+  </data>
+    <data name="NewProjectOptionStorageAzureText" xml:space="preserve">
+    <value>تخزين الملفات من Microsoft Azure.</value>
+  </data>
+    <data name="NewProjectOptionStorageOtherText" xml:space="preserve">
+    <value>أي تخزين يدعمه FluentStorage، وتعدّه بنفسك.</value>
+  </data>
+    <data name="NewProjectOptionCaptchaNoneText" xml:space="preserve">
+    <value>يمكن لأي شخص التسجيل دون هذا التحقق.</value>
+  </data>
+    <data name="NewProjectPageTitle" xml:space="preserve">
+    <value>ابدأ تطبيقك مع bit Fabric</value>
+  </data>
+    <data name="NewProjectPageDescription" xml:space="preserve">
+    <value>اختر ما يحتاجه تطبيقك وانسخ سطرًا واحدًا: يصل مشروع بكامل ميزاته إلى حاسوبك، جاهزًا ليبني عليه الذكاء الاصطناعي الخاص بك. لا يرى bit Fabric أبدًا شفرته أو بياناته أو مستخدميه أو مطالباته.</value>
+  </data>
+    <data name="NewProjectSetUpExistingLink" xml:space="preserve">
+    <value>جهّز مشروعًا موجودًا بالفعل</value>
+  </data>
+    <data name="NewProjectElsewhereTitle" xml:space="preserve">
+    <value>حاسوب آخر، أو زميل في الفريق؟</value>
+  </data>
+    <data name="NewProjectElsewhereText" xml:space="preserve">
+    <value>عندما يكون مشروعك على GitHub، سطر واحد من هذه الصفحة يجهّزه على أي حاسوب:</value>
+  </data>
+    <data name="NewProjectElsewhereLink" xml:space="preserve">
+    <value>جهّز مشروعًا موجودًا بالفعل</value>
+  </data>
+    <data name="NewProjectSafeTitle" xml:space="preserve">
+    <value>لماذا هذا السطر آمن؟</value>
+  </data>
+    <data name="NewProjectSafeForYourUser" xml:space="preserve">
+    <value>يضع المثبّت ⁨.NET⁩ من Microsoft نفسها، وbit CLI من nuget.org، في مجلد المستخدم الخاص بك، دون صلاحيات المسؤول.</value>
+  </data>
+</root>

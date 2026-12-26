@@ -1,0 +1,793 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ForCheckedOnDate" xml:space="preserve">
+    <value>2026 年 11 月 21 日</value>
+  </data>
+  <data name="ForHubName" xml:space="preserve">
+    <value>AI 代理</value>
+  </data>
+  <data name="ForAllAgents" xml:space="preserve">
+    <value>所有代理</value>
+  </data>
+  <data name="ForPageTitle" xml:space="preserve">
+    <value>面向 {0} 的 bit Fabric：从一个已经构建好的应用开始</value>
+  </data>
+  <data name="ForTitle" xml:space="preserve">
+    <value>{0}，基于一个已经构建好的应用</value>
+  </data>
+  <data name="ForLeadStart" xml:space="preserve">
+    <value>{0} 打开的项目已经具备完整的身份认证解决方案、管理面板，以及 Web、Android、iOS、Windows 和 macOS 应用，均已构建并测试。</value>
+  </data>
+  <data name="ForReadsTitle" xml:space="preserve">
+    <value>{0} 在你的项目中会发现什么</value>
+  </data>
+  <data name="ForReadsIntro" xml:space="preserve">
+    <value>每个项目都附带这些文件，{0} 会自动读取它们。</value>
+  </data>
+  <data name="ForLineAgentsMd" xml:space="preserve">
+    <value>项目使用的技术、规则和命令。</value>
+  </data>
+  <data name="ForLineSkills" xml:space="preserve">
+    <value>skills，每个都会在你的请求与之匹配时使用。</value>
+  </data>
+  <data name="ForLineSkillsTrusted" xml:space="preserve">
+    <value>skills，在你信任该项目之后使用。</value>
+  </data>
+  <data name="ForLineTools" xml:space="preserve">
+    <value>它的工具：你所用库的文档、用于试用应用的浏览器，以及只读的线上应用状态。</value>
+  </data>
+  <data name="ForSkillsTitle" xml:space="preserve">
+    <value>从第一天起它就能做什么</value>
+  </data>
+  <data name="ForSkillAiDlcTitle" xml:space="preserve">
+    <value>像团队一样构建功能</value>
+  </data>
+  <data name="ForSkillAiDlcText" xml:space="preserve">
+    <value>它会询问需要了解的内容、制定计划、给你看设计，然后构建、测试并审查，最后才说完成。</value>
+  </data>
+  <data name="ForSkillWorkbenchTitle" xml:space="preserve">
+    <value>在构建之前就看到每个页面</value>
+  </data>
+  <data name="ForSkillWorkbenchText" xml:space="preserve">
+    <value>它会用示例数据在手机和电脑上、以浅色和深色设计页面，你可以直接在页面上评论。</value>
+  </data>
+  <data name="ForSkillDeployTitle" xml:space="preserve">
+    <value>在你选择的地方上线</value>
+  </data>
+  <data name="ForSkillDeployText" xml:space="preserve">
+    <value>你的项目可以直接发布到 Azure 和 AWS，或发布到你选择的全球任何一家优秀主机。你的 AI 会设置好机密信息和你的域名，然后从你自己的代码仓库进行部署。</value>
+  </data>
+  <data name="ForSkillDeployHow" xml:space="preserve">
+    <value>你的项目基于 Aspire 构建，这是 Microsoft 的一个成熟项目，可以轻松将其转换为面向 Kubernetes、Docker Compose、AWS 或 Azure 的部署。任何其他主机，例如 Hetzner、Contabo 或 Google Cloud，都能运行前两者之一：Docker Compose 或 Kubernetes。因此你可以选择替你运行应用的云平台，也可以选择你自己的服务器。</value>
+  </data>
+  <data name="ForSkillPortTitle" xml:space="preserve">
+    <value>迁移现有应用</value>
+  </data>
+  <data name="ForSkillPortText" xml:space="preserve">
+    <value>它会在你的项目上重建现有应用的功能，并检查没有遗漏任何东西。</value>
+  </data>
+  <data name="ForSkillTroubleshootTitle" xml:space="preserve">
+    <value>找出线上应用的问题</value>
+  </data>
+  <data name="ForSkillTroubleshootText" xml:space="preserve">
+    <value>它会读取线上应用的错误和日志，而不会在那里更改任何东西，然后通过测试修复根本原因。</value>
+  </data>
+  <data name="ForSkillRebrandTitle" xml:space="preserve">
+    <value>赋予它你品牌的外观</value>
+  </data>
+  <data name="ForSkillRebrandText" xml:space="preserve">
+    <value>它可以根据一个网站、一个设计文件或几句话，重新设计整个应用的风格，包括浅色和深色。</value>
+  </data>
+  <data name="ForSetupTitle" xml:space="preserve">
+    <value>如何开始</value>
+  </data>
+  <data name="ForStepQuestionsTitle" xml:space="preserve">
+    <value>回答几个问题</value>
+  </data>
+  <data name="ForStepQuestionsText" xml:space="preserve">
+    <value>在“开始使用”页面上：名称、你想要的平台，以及应用必须做什么。无需账户。</value>
+  </data>
+  <data name="ForStepLineTitle" xml:space="preserve">
+    <value>粘贴一行命令</value>
+  </data>
+  <data name="ForStepLineText" xml:space="preserve">
+    <value>页面会为你的电脑提供一行命令，你的项目就会出现在你的一个文件夹中。</value>
+  </data>
+  <data name="ForStepAskTitle" xml:space="preserve">
+    <value>提出你的第一个功能</value>
+  </data>
+  <data name="ForStepAskText" xml:space="preserve">
+    <value>输入 {0}，然后用你自己的话说出你想要什么。</value>
+  </data>
+  <data name="ForStepAskPlainText" xml:space="preserve">
+    <value>用你自己的话说出你想要什么，并说明它应遵循 {0} skill。</value>
+  </data>
+  <data name="ForCostTitle" xml:space="preserve">
+    <value>费用</value>
+  </data>
+  <data name="ForCostFabricText" xml:space="preserve">
+    <value>你的第一个项目免费，每月 €10 最多可用于 3 个项目，每月 €80 适用于所有项目，bit Fabric 不出售 AI 点数。</value>
+  </data>
+  <data name="ForCostServerTitle" xml:space="preserve">
+    <value>你的服务器</value>
+  </data>
+  <data name="ForCostServerValue" xml:space="preserve">
+    <value>每月约 {0}</value>
+  </data>
+  <data name="ForCostServerText" xml:space="preserve">
+    <value>一台你自己的 Linux 服务器和一个域名就能运行你的应用。</value>
+  </data>
+  <data name="ForOthersTitle" xml:space="preserve">
+    <value>同样支持这些</value>
+  </data>
+  <data name="ForSourcesIntro" xml:space="preserve">
+    <value>每个页面均阅读于 {0}。小号数字指向这里。</value>
+  </data>
+  <data name="ForSeePage" xml:space="preserve">
+    <value>了解工作方式</value>
+  </data>
+  <data name="ForQuestionSwitch" xml:space="preserve">
+    <value>以后可以换用其他代理吗？</value>
+  </data>
+  <data name="ForAnswerSwitch" xml:space="preserve">
+    <value>可以。每个代理的文件都并列放在你的项目中，并指向相同的 skills，因此一个团队甚至可以同时使用两个。</value>
+  </data>
+  <data name="ForQuestionSees" xml:space="preserve">
+    <value>bit Fabric 会看到我的提示词或代码吗？</value>
+  </data>
+  <data name="ForAnswerSees" xml:space="preserve">
+    <value>不会。bit Fabric 绝不会看到你的代码、数据或提示词。由你选择哪个 AI 能看到你的代码，以及按什么条款。</value>
+  </data>
+  <data name="ForModelsSkillLine" xml:space="preserve">
+    <value>按照你的代理的方式调用 skill：在 Copilot 和 Claude Code 中用斜杠加名称，在 Codex 中用 $ 加名称。</value>
+  </data>
+  <data name="ForHubPageTitle" xml:space="preserve">
+    <value>bit Fabric 与你的 AI 代理：Copilot、Claude Code、Codex、Cursor 等</value>
+  </data>
+  <data name="ForHubDescription" xml:space="preserve">
+    <value>每个 bit Fabric 项目都附带 GitHub Copilot、Claude Code、Codex、Cursor、Antigravity、Gemini CLI、Junie 和 Devin Desktop 会自动读取的说明、skills 和工具。你也可以使用 DeepSeek、Qwen、Kimi 或你电脑上的模型。</value>
+  </data>
+  <data name="ForHubTitle" xml:space="preserve">
+    <value>在你的第一条提示词之前，八个 AI 代理就已了解你的项目</value>
+  </data>
+  <data name="ForHubLead" xml:space="preserve">
+    <value>每个代理都能在你项目已有的文件中找到它的说明、让它像团队一样工作的 skills，以及它的工具。今天用你付费的代理打开项目，明天换另一个也可以。</value>
+  </data>
+  <data name="ForMatrixTitle" xml:space="preserve">
+    <value>每个代理会自动读取什么</value>
+  </data>
+  <data name="ForMatrixIntro" xml:space="preserve">
+    <value>无需安装或粘贴任何东西：每个项目都附带这些文件。</value>
+  </data>
+  <data name="ForColumnAgent" xml:space="preserve">
+    <value>代理</value>
+  </data>
+  <data name="ForColumnInstructions" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="ForColumnSkills" xml:space="preserve">
+    <value>Skills</value>
+  </data>
+  <data name="ForColumnCall" xml:space="preserve">
+    <value>调用 skill</value>
+  </data>
+  <data name="ForColumnTools" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="ForCallByDescription" xml:space="preserve">
+    <value>根据描述选择</value>
+  </data>
+  <data name="ForMatrixSourceLine" xml:space="preserve">
+    <value>每个单元格都来自该代理自己的文档，阅读于 {0}。</value>
+  </data>
+  <data name="ForAgentsTitle" xml:space="preserve">
+    <value>每个代理一个页面</value>
+  </data>
+  <data name="ForAgentsIntro" xml:space="preserve">
+    <value>在你使用的代理中如何开始、如何调用 skill，以及费用。</value>
+  </data>
+  <data name="ForModelsTitle" xml:space="preserve">
+    <value>或者你选择的模型</value>
+  </data>
+  <data name="ForModelsIntro" xml:space="preserve">
+    <value>Copilot、Claude Code 和 Codex 也支持你选择的模型，使用你自己的密钥或在你自己的电脑上运行。</value>
+  </data>
+  <data name="ForQuestionNotListed" xml:space="preserve">
+    <value>如果我的代理不在这里怎么办？</value>
+  </data>
+  <data name="ForAnswerNotListed" xml:space="preserve">
+    <value>大多数代理都会读取 AGENTS.md，这是代理说明的开放格式，每个项目都有一个。让你的代理指向它，以及 .agents/skills 中的 skills。</value>
+  </data>
+  <data name="ForQuestionWhich" xml:space="preserve">
+    <value>我应该选哪一个？</value>
+  </data>
+  <data name="ForAnswerWhich" xml:space="preserve">
+    <value>选你已经付费的那个：项目在每个代理中的效果都一样。每个页面都会说明其套餐的费用。</value>
+  </data>
+  <data name="ForCopilotDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上使用 GitHub Copilot：它在 VS Code、Visual Studio、JetBrains IDE 和终端中会自动读取 AGENTS.md 和项目的 skills，并可使用你自己的密钥接入你选择的模型。</value>
+  </data>
+  <data name="ForCopilotLead" xml:space="preserve">
+    <value>它会自动读取项目的说明和 skills，让你的请求专注于你的想法。</value>
+  </data>
+  <data name="ForCopilotCard" xml:space="preserve">
+    <value>在 VS Code、Visual Studio、JetBrains IDE 或终端中。</value>
+  </data>
+  <data name="ForCopilotDoesWell" xml:space="preserve">
+    <value>Copilot 可在许多团队已在使用的编辑器中工作：VS Code、Visual Studio、JetBrains IDE、Xcode、Eclipse 等。</value>
+  </data>
+  <data name="ForLineCopilotInstructions" xml:space="preserve">
+    <value>在 AGENTS.md 之外，专门给 Copilot 的几行说明。</value>
+  </data>
+  <data name="ForLineCopilotAgents" xml:space="preserve">
+    <value>以自定义代理形式提供的相同 skills，可从 Copilot 的代理列表中选择。</value>
+  </data>
+  <data name="ForCopilotSkillLine" xml:space="preserve">
+    <value>在 Copilot Chat 中输入 / 并选择 skill，或者直接提问：当你的请求与某个 skill 匹配时，Copilot 会加载它。</value>
+  </data>
+  <data name="ForCopilotStepTitle" xml:space="preserve">
+    <value>在 VS Code 中打开</value>
+  </data>
+  <data name="ForCopilotStepText" xml:space="preserve">
+    <value>打开项目文件夹，然后打开 Copilot Chat。Visual Studio、JetBrains IDE、Copilot CLI 和 GitHub.com 上的 Copilot 使用相同的 skills。</value>
+  </data>
+  <data name="ForCopilotCostValue" xml:space="preserve">
+    <value>每月 $0 起</value>
+  </data>
+  <data name="ForCopilotCostText" xml:space="preserve">
+    <value>可先用 Copilot Free；Pro 每月 $10。</value>
+  </data>
+  <data name="ForCopilotQuestionPlan" xml:space="preserve">
+    <value>我需要付费的 Copilot 套餐吗？</value>
+  </data>
+  <data name="ForCopilotAnswerPlan" xml:space="preserve">
+    <value>不需要。Copilot Free 就能用，而用你自己的密钥添加的模型即使没有 Copilot 套餐也能使用。Pro 每月 $10。</value>
+  </data>
+  <data name="ForCopilotQuestionModels" xml:space="preserve">
+    <value>Copilot 可以使用 DeepSeek、Qwen 或我电脑上的模型吗？</value>
+  </data>
+  <data name="ForCopilotAnswerModels" xml:space="preserve">
+    <value>可以。在 VS Code 中用你自己的密钥添加：Manage Language Models，然后 Add Models。费用由提供商向你收取，不计入 Copilot 的限额。</value>
+  </data>
+  <data name="ForClaudeDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上使用 Claude Code：它会自动读取 CLAUDE.md、作为斜杠命令的项目 skills 以及项目的工具，以及如何开始和费用。</value>
+  </data>
+  <data name="ForClaudeLead" xml:space="preserve">
+    <value>它会自动读取 CLAUDE.md 和项目的 skills，你可以用斜杠调用每个 skill。</value>
+  </data>
+  <data name="ForClaudeCard" xml:space="preserve">
+    <value>在终端、你的编辑器、桌面应用或浏览器中。</value>
+  </data>
+  <data name="ForClaudeDoesWell" xml:space="preserve">
+    <value>Claude Code 可在终端、你的编辑器、桌面应用和浏览器中工作。</value>
+  </data>
+  <data name="ForLineClaudeMd" xml:space="preserve">
+    <value>引入 AGENTS.md，让 Claude Code 读取与其他所有代理相同的规则。</value>
+  </data>
+  <data name="ForLineClaudeSkills" xml:space="preserve">
+    <value>skills，每个都是一个斜杠命令。</value>
+  </data>
+  <data name="ForLineClaudeSettings" xml:space="preserve">
+    <value>开启项目的工具，这样 Claude Code 就不会每次都询问。</value>
+  </data>
+  <data name="ForClaudeSkillLine" xml:space="preserve">
+    <value>输入 / 和 skill 的名称，或者直接提问：当你的请求与某个 skill 匹配时，Claude 会使用它。</value>
+  </data>
+  <data name="ForClaudeStepTitle" xml:space="preserve">
+    <value>在其中启动 Claude Code</value>
+  </data>
+  <data name="ForClaudeStepText" xml:space="preserve">
+    <value>在项目文件夹中运行 claude，或在安装了 Claude Code 扩展的 VS Code 中打开该文件夹。</value>
+  </data>
+  <data name="ForClaudeCostValue" xml:space="preserve">
+    <value>每月 $20 起</value>
+  </data>
+  <data name="ForClaudeCostText" xml:space="preserve">
+    <value>Claude Pro，含 Claude Code；按年计费每月 $17。</value>
+  </data>
+  <data name="ForClaudeQuestionModels" xml:space="preserve">
+    <value>Claude Code 可以使用其他模型吗？</value>
+  </data>
+  <data name="ForClaudeAnswerModels" xml:space="preserve">
+    <value>可以。DeepSeek、Kimi、Qwen、GLM 和 MiniMax 都公布了在其模型上运行 Claude Code 的方法，Ollama 则可以让它使用你电脑上的模型。</value>
+  </data>
+  <data name="ForCodexDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上使用 OpenAI Codex：它会自动读取 AGENTS.md、用 $ 调用的项目 skills 以及项目的工具，以及如何开始和费用。</value>
+  </data>
+  <data name="ForCodexLead" xml:space="preserve">
+    <value>它会自动读取 AGENTS.md 和项目的 skills，你可以用 $ 调用每个 skill。</value>
+  </data>
+  <data name="ForCodexCard" xml:space="preserve">
+    <value>在 Codex 应用、你的编辑器或终端中。</value>
+  </data>
+  <data name="ForCodexDoesWell" xml:space="preserve">
+    <value>Codex 可在网页、终端、你的编辑器和 iOS 上工作，使用 ChatGPT 套餐即可。</value>
+  </data>
+  <data name="ForLineCodexConfig" xml:space="preserve">
+    <value>它的工具，在你信任该项目之后使用。</value>
+  </data>
+  <data name="ForCodexSkillLine" xml:space="preserve">
+    <value>输入 $ 和 skill 的名称，或输入 /skills 进行选择。</value>
+  </data>
+  <data name="ForCodexStepTitle" xml:space="preserve">
+    <value>在 Codex 中打开</value>
+  </data>
+  <data name="ForCodexStepText" xml:space="preserve">
+    <value>在 Codex 应用、你的编辑器或终端中打开。Codex 询问时选择信任该项目，这样它会加载项目的工具。</value>
+  </data>
+  <data name="ForCodexCostValue" xml:space="preserve">
+    <value>每月 $20 起</value>
+  </data>
+  <data name="ForCodexCostText" xml:space="preserve">
+    <value>ChatGPT Plus，含 Codex；每月 $8 的 Go 适用于较轻的任务。</value>
+  </data>
+  <data name="ForCodexQuestionLocal" xml:space="preserve">
+    <value>Codex 可以使用我电脑上的模型吗？</value>
+  </data>
+  <data name="ForCodexAnswerLocal" xml:space="preserve">
+    <value>可以。Ollama 用一条命令就能让 Codex 使用本地模型启动：ollama launch codex。</value>
+  </data>
+  <data name="ForCursorDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上使用 Cursor：它会自动读取 AGENTS.md、作为斜杠命令的项目 skills 以及项目的工具，以及如何开始和各套餐包含哪些模型。</value>
+  </data>
+  <data name="ForCursorLead" xml:space="preserve">
+    <value>它会自动读取 AGENTS.md 和项目的 skills，你可以在 Agent 聊天中用斜杠调用每个 skill。</value>
+  </data>
+  <data name="ForCursorCard" xml:space="preserve">
+    <value>在 Cursor 编辑器中，使用其 Agent 聊天。</value>
+  </data>
+  <data name="ForCursorDoesWell" xml:space="preserve">
+    <value>Cursor 的付费套餐附带其自己的模型，用量额度每周刷新。</value>
+  </data>
+  <data name="ForCursorSkillLine" xml:space="preserve">
+    <value>在 Agent 聊天中输入 / 并搜索 skill。</value>
+  </data>
+  <data name="ForCursorStepTitle" xml:space="preserve">
+    <value>在 Cursor 中打开</value>
+  </data>
+  <data name="ForCursorStepText" xml:space="preserve">
+    <value>打开项目文件夹，然后打开 Agent 聊天。</value>
+  </data>
+  <data name="ForCursorCostValue" xml:space="preserve">
+    <value>每月 $8 起</value>
+  </data>
+  <data name="ForCursorCostText" xml:space="preserve">
+    <value>Plus，含 Cursor 自己的模型；每月 $30 的 Premium 增加其他开发商的模型。</value>
+  </data>
+  <data name="ForCursorQuestionModels" xml:space="preserve">
+    <value>哪个 Cursor 套餐包含 Claude 和 GPT 模型？</value>
+  </data>
+  <data name="ForCursorAnswerModels" xml:space="preserve">
+    <value>Premium 及以上套餐，按其开发商的标价从预付额度中扣费。Plus 包含 Cursor 自己的模型。</value>
+  </data>
+  <data name="ForAntigravityDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上使用 Google Antigravity：它会自动读取 AGENTS.md 和项目的 skills，并根据描述加以遵循，以及如何开始和它的免费套餐。</value>
+  </data>
+  <data name="ForAntigravityLead" xml:space="preserve">
+    <value>在其应用、CLI 或编辑器扩展中，它会自动读取 AGENTS.md 和项目的 skills。</value>
+  </data>
+  <data name="ForAntigravityCard" xml:space="preserve">
+    <value>在其应用、CLI 或编辑器扩展中。</value>
+  </data>
+  <data name="ForAntigravityDoesWell" xml:space="preserve">
+    <value>Antigravity 可以在后台并行运行多个代理，可从其应用、CLI 和编辑器扩展中使用。</value>
+  </data>
+  <data name="ForAntigravityTools" xml:space="preserve">
+    <value>工具需在 Antigravity 中添加：输入 /mcp 打开其 MCP 管理器。</value>
+  </data>
+  <data name="ForAntigravitySkillLine" xml:space="preserve">
+    <value>Antigravity 每一轮都会读取每个 skill 的名称和描述，并遵循与你的请求匹配的那个。</value>
+  </data>
+  <data name="ForAntigravityStepTitle" xml:space="preserve">
+    <value>在 Antigravity 中打开</value>
+  </data>
+  <data name="ForAntigravityStepText" xml:space="preserve">
+    <value>在应用中打开，或在项目文件夹中运行 agy。</value>
+  </data>
+  <data name="ForAntigravityCostValue" xml:space="preserve">
+    <value>每月 $0 起</value>
+  </data>
+  <data name="ForAntigravityCostText" xml:space="preserve">
+    <value>可先用免费套餐；Google AI Pro 和 Ultra 提高限额。</value>
+  </data>
+  <data name="ForAntigravityQuestionGemini" xml:space="preserve">
+    <value>我之前用的是 Gemini CLI。我的项目还能用吗？</value>
+  </data>
+  <data name="ForAntigravityAnswerGemini" xml:space="preserve">
+    <value>能。Antigravity 读取相同的 AGENTS.md 和 GEMINI.md，Google 已将 Google AI Pro 和 Ultra 从 Gemini CLI 转到 Antigravity CLI。</value>
+  </data>
+  <data name="ForGeminiDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上使用 Gemini CLI：它会自动读取 GEMINI.md、每个 skill 对应的斜杠命令以及项目的工具，以及它目前支持哪些账户。</value>
+  </data>
+  <data name="ForGeminiLead" xml:space="preserve">
+    <value>它会自动读取 GEMINI.md、项目的 skills 以及每个 skill 对应的斜杠命令。</value>
+  </data>
+  <data name="ForGeminiCard" xml:space="preserve">
+    <value>在你的终端中，使用许可证或 API 密钥。</value>
+  </data>
+  <data name="ForGeminiDoesWell" xml:space="preserve">
+    <value>Google 会为拥有 Gemini Code Assist 许可证的团队以及付费 Gemini API 密钥持续更新 Gemini CLI。</value>
+  </data>
+  <data name="ForLineGeminiMd" xml:space="preserve">
+    <value>引入 AGENTS.md，让 Gemini 读取与其他所有代理相同的规则。</value>
+  </data>
+  <data name="ForLineGeminiCommands" xml:space="preserve">
+    <value>每个 skill 对应一个斜杠命令。</value>
+  </data>
+  <data name="ForGeminiSkillLine" xml:space="preserve">
+    <value>输入 / 和 skill 的名称：项目为每个 skill 提供了一个命令。</value>
+  </data>
+  <data name="ForGeminiStepTitle" xml:space="preserve">
+    <value>在其中启动 Gemini CLI</value>
+  </data>
+  <data name="ForGeminiStepText" xml:space="preserve">
+    <value>在项目文件夹中运行 gemini。</value>
+  </data>
+  <data name="ForGeminiCostValue" xml:space="preserve">
+    <value>许可证或 API 密钥</value>
+  </data>
+  <data name="ForGeminiCostText" xml:space="preserve">
+    <value>Gemini Code Assist 许可证，或付费的 Gemini API 密钥。</value>
+  </data>
+  <data name="ForGeminiQuestionAccount" xml:space="preserve">
+    <value>Gemini CLI 能用我的个人 Google 账户吗？</value>
+  </data>
+  <data name="ForGeminiAnswerAccount" xml:space="preserve">
+    <value>自 2026 年 6 月 18 日起不能了，从那天起它不再支持 Google AI Pro、Ultra 和免费个人使用。Antigravity 可以读取同一个项目。</value>
+  </data>
+  <data name="ForJunieDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上使用 JetBrains Junie：它会自动读取 AGENTS.md、项目的 skills 和工具，以及如何开始和费用。</value>
+  </data>
+  <data name="ForJunieLead" xml:space="preserve">
+    <value>在你的 JetBrains IDE 或终端中，它会自动读取 AGENTS.md、项目的 skills 和工具。</value>
+  </data>
+  <data name="ForJunieCard" xml:space="preserve">
+    <value>在 JetBrains IDE 或终端中。</value>
+  </data>
+  <data name="ForJunieDoesWell" xml:space="preserve">
+    <value>Junie 可在 JetBrains IDE 内和终端中工作，两者使用相同的 skills。</value>
+  </data>
+  <data name="ForJunieSkillLine" xml:space="preserve">
+    <value>输入 / 和 skill 的名称，或输入 $ 进行选择。</value>
+  </data>
+  <data name="ForJunieStepTitle" xml:space="preserve">
+    <value>在你的 JetBrains IDE 中打开</value>
+  </data>
+  <data name="ForJunieStepText" xml:space="preserve">
+    <value>打开项目文件夹，然后打开 Junie。或在终端中运行 Junie。</value>
+  </data>
+  <data name="ForJunieCostValue" xml:space="preserve">
+    <value>包含在 JetBrains AI 中</value>
+  </data>
+  <data name="ForJunieCostText" xml:space="preserve">
+    <value>Junie 包含在 JetBrains AI 订阅中。</value>
+  </data>
+  <data name="ForJunieQuestionModels" xml:space="preserve">
+    <value>Junie 可以使用其他模型吗？</value>
+  </data>
+  <data name="ForJunieAnswerModels" xml:space="preserve">
+    <value>可以。Junie 可以使用你自己的密钥，接入任何兼容 OpenAI 的地址上的模型，例如 OpenRouter 的。</value>
+  </data>
+  <data name="ForDevinPageTitle" xml:space="preserve">
+    <value>面向 Devin Desktop 和 Windsurf 的 bit Fabric：从一个已经构建好的应用开始</value>
+  </data>
+  <data name="ForDevinDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上使用 Devin Desktop（windsurf.com 现在跳转到这里）：它会自动读取 AGENTS.md 和项目的 skills，可用斜杠调用，以及如何开始和它的套餐。</value>
+  </data>
+  <data name="ForDevinLead" xml:space="preserve">
+    <value>windsurf.com 现在跳转到这里。它的代理会自动读取 AGENTS.md 和项目的 skills。</value>
+  </data>
+  <data name="ForDevinCard" xml:space="preserve">
+    <value>windsurf.com 现在跳转到这里。</value>
+  </data>
+  <data name="ForDevinDoesWell" xml:space="preserve">
+    <value>Devin Desktop 与 Devin CLI 共用同一个代理，因此项目提供给其中一个的内容在另一个中同样有效。</value>
+  </data>
+  <data name="ForDevinTools" xml:space="preserve">
+    <value>工具在 Devin Desktop 的 Customize 页面中添加。</value>
+  </data>
+  <data name="ForDevinSkillLine" xml:space="preserve">
+    <value>输入 / 和 skill 的名称，或者直接提问：当你的请求与某个 skill 匹配时，它会遵循该 skill。</value>
+  </data>
+  <data name="ForDevinStepTitle" xml:space="preserve">
+    <value>在 Devin Desktop 中打开</value>
+  </data>
+  <data name="ForDevinStepText" xml:space="preserve">
+    <value>打开项目文件夹，然后打开代理。</value>
+  </data>
+  <data name="ForDevinCostValue" xml:space="preserve">
+    <value>可免费开始</value>
+  </data>
+  <data name="ForDevinCostText" xml:space="preserve">
+    <value>提供 Free 套餐；Pro 和 Max 提供更多用量。</value>
+  </data>
+  <data name="ForDevinQuestionWindsurf" xml:space="preserve">
+    <value>我之前用的是 Windsurf。有什么变化？</value>
+  </data>
+  <data name="ForDevinAnswerWindsurf" xml:space="preserve">
+    <value>windsurf.com 现在跳转到 Devin Desktop，它仍然会读取项目中旧的 .windsurf/skills 文件夹。</value>
+  </data>
+  <data name="ForLocalName" xml:space="preserve">
+    <value>你电脑上的模型</value>
+  </data>
+  <data name="ForLocalPageTitle" xml:space="preserve">
+    <value>在 Copilot、Claude Code 或 Codex 中使用你自己电脑上的模型：bit Fabric</value>
+  </data>
+  <data name="ForLocalDescription" xml:space="preserve">
+    <value>通过 Ollama 或 LM Studio 在你自己的电脑上运行模型，在 GitHub Copilot、Claude Code 或 Codex 中使用，基于一个已经构建好的 bit Fabric 项目。</value>
+  </data>
+  <data name="ForLocalLead" xml:space="preserve">
+    <value>你的提示词发送给你自己电脑上的模型，Copilot、Claude Code 和 Codex 用它在一个已经具备完整身份认证解决方案、管理面板和五个平台应用的项目上进行构建。</value>
+  </data>
+  <data name="ForLocalCard" xml:space="preserve">
+    <value>通过 Ollama 或 LM Studio，在 Copilot、Claude Code 或 Codex 中使用。</value>
+  </data>
+  <data name="ForLocalDoesWell" xml:space="preserve">
+    <value>Ollama 用一条命令就能让 Claude Code 或 Codex 使用本地模型启动，并且有自己的 VS Code 扩展。</value>
+  </data>
+  <data name="ForLocalLinesTitle" xml:space="preserve">
+    <value>哪些代理支持</value>
+  </data>
+  <data name="ForLocalLinesIntro" xml:space="preserve">
+    <value>每个代理都会像使用其他模型一样，用你的本地模型构建，并遵循项目的说明和 skills。</value>
+  </data>
+  <data name="ForLocalLineCopilot" xml:space="preserve">
+    <value>在 VS Code 中安装 Ollama 自己的扩展，或将 LM Studio 的地址添加为 Custom Endpoint。无需 Copilot 套餐即可使用。</value>
+  </data>
+  <data name="ForLocalLineCopilotCli" xml:space="preserve">
+    <value>将模型的地址添加到其 providers.json 中；Ollama、vLLM 和 Foundry Local 都适用。</value>
+  </data>
+  <data name="ForLocalLineClaude" xml:space="preserve">
+    <value>Ollama 可以让它使用本地模型启动。</value>
+  </data>
+  <data name="ForLocalLineCodex" xml:space="preserve">
+    <value>Ollama 可以让它使用本地模型启动。</value>
+  </data>
+  <data name="ForLocalStepInstallTitle" xml:space="preserve">
+    <value>安装 Ollama 和一个模型</value>
+  </data>
+  <data name="ForLocalStepInstallText" xml:space="preserve">
+    <value>选择一个能使用工具的模型：代理需要工具。</value>
+  </data>
+  <data name="ForLocalStepStartTitle" xml:space="preserve">
+    <value>让你的代理使用它启动</value>
+  </data>
+  <data name="ForLocalStepStartText" xml:space="preserve">
+    <value>一条命令就能让 Claude Code 使用它启动，ollama launch codex 则对 Codex 做同样的事。</value>
+  </data>
+  <data name="ForLocalCostValue" xml:space="preserve">
+    <value>每次请求零费用</value>
+  </data>
+  <data name="ForLocalCostText" xml:space="preserve">
+    <value>模型在你的电脑上运行；能流畅运行多大的模型取决于你的电脑。</value>
+  </data>
+  <data name="ForLocalQuestionPrivate" xml:space="preserve">
+    <value>我的提示词会留在我的电脑上吗？</value>
+  </data>
+  <data name="ForLocalAnswerPrivate" xml:space="preserve">
+    <value>它们会发送给你电脑上的模型，而不是模型开发商的服务器。无论哪种方式，bit Fabric 都不会看到它们。</value>
+  </data>
+  <data name="ForLocalQuestionPlan" xml:space="preserve">
+    <value>这需要 Copilot 套餐吗？</value>
+  </data>
+  <data name="ForLocalAnswerPlan" xml:space="preserve">
+    <value>不需要。你自己添加的模型无需 Copilot 订阅即可使用。</value>
+  </data>
+  <data name="ForChineseName" xml:space="preserve">
+    <value>DeepSeek、Qwen、Kimi、GLM 和 MiniMax</value>
+  </data>
+  <data name="ForChinesePageTitle" xml:space="preserve">
+    <value>在 Copilot 和 Claude Code 中使用 DeepSeek、Qwen、Kimi、GLM 和 MiniMax：bit Fabric</value>
+  </data>
+  <data name="ForChineseDescription" xml:space="preserve">
+    <value>在 bit Fabric 项目上，用你自己的密钥在 GitHub Copilot 或 Claude Code 中使用 DeepSeek、Qwen、Kimi、GLM 或 MiniMax：密钥填在哪里、各自如何销售，以及谁能看到你的代码。</value>
+  </data>
+  <data name="ForChineseLead" xml:space="preserve">
+    <value>你的密钥、开发商的优惠和它的条款：把密钥填入 GitHub Copilot 或 Claude Code，在一个已经具备完整身份认证解决方案、管理面板和五个平台应用的项目上进行构建。</value>
+  </data>
+  <data name="ForChineseCard" xml:space="preserve">
+    <value>使用你自己的密钥，在 Copilot 或 Claude Code 中。</value>
+  </data>
+  <data name="ForChineseDoesWell" xml:space="preserve">
+    <value>这五家都发布了在 Claude Code 中使用自家模型的指南。</value>
+  </data>
+  <data name="ForChineseLinesTitle" xml:space="preserve">
+    <value>密钥填在哪里</value>
+  </data>
+  <data name="ForChineseLinesIntro" xml:space="preserve">
+    <value>代理会用你选择的模型构建，遵循项目的说明和 skills，与使用它自己的模型时一样。</value>
+  </data>
+  <data name="ForChineseLineCopilot" xml:space="preserve">
+    <value>在 VS Code 中：Manage Language Models，Add Models，然后选择 Custom Endpoint，填入开发商的地址和你的密钥。它支持 Chat Completions、Responses 和 Anthropic Messages，无需 Copilot 套餐即可使用。</value>
+  </data>
+  <data name="ForChineseLineCopilotCli" xml:space="preserve">
+    <value>将开发商的地址和你的密钥添加到其 providers.json 中。</value>
+  </data>
+  <data name="ForChineseLineClaude" xml:space="preserve">
+    <value>每家开发商的指南都给出了要在 Claude Code 中设置的地址和模型名称。</value>
+  </data>
+  <data name="ForChineseLineOpenRouter" xml:space="preserve">
+    <value>一个密钥即可使用全部五家，VS Code 已将 OpenRouter 列为现成的提供商。</value>
+  </data>
+  <data name="ForChineseStepKeyTitle" xml:space="preserve">
+    <value>获取密钥</value>
+  </data>
+  <data name="ForChineseStepKeyText" xml:space="preserve">
+    <value>从模型开发商处获取，或从 OpenRouter 获取一个通用于全部五家的密钥。</value>
+  </data>
+  <data name="ForChineseStepAddTitle" xml:space="preserve">
+    <value>将其添加到你的代理</value>
+  </data>
+  <data name="ForChineseStepAddText" xml:space="preserve">
+    <value>在 VS Code 中：Manage Language Models，Add Models，然后选择 Custom Endpoint。在 Claude Code 中，按照开发商的指南操作。</value>
+  </data>
+  <data name="ForChineseCostValue" xml:space="preserve">
+    <value>你自己的密钥</value>
+  </data>
+  <data name="ForChineseCostText" xml:space="preserve">
+    <value>每家开发商直接向你收费，按其自己的价格，享受其自己的优惠。</value>
+  </data>
+  <data name="ForChineseModelsTitle" xml:space="preserve">
+    <value>这五家，以及各自如何销售</value>
+  </data>
+  <data name="ForChineseModelsIntro" xml:space="preserve">
+    <value>以各开发商在 2026 年 11 月 21 日公布的信息为准。价格、优惠和条款均以开发商为准。</value>
+  </data>
+  <data name="ForChineseDeepSeekValue" xml:space="preserve">
+    <value>$0.30 和 $1.20</value>
+  </data>
+  <data name="ForChineseDeepSeekText" xml:space="preserve">
+    <value>deepseek-flash 在高峰时段每百万输入和输出 token 的价格，非高峰时段减半。</value>
+  </data>
+  <data name="ForChineseGlmValue" xml:space="preserve">
+    <value>每月 $18 起</value>
+  </data>
+  <data name="ForChineseGlmText" xml:space="preserve">
+    <value>GLM Coding Plan，适用于 Claude Code 和其他编程工具。</value>
+  </data>
+  <data name="ForChineseQwenText" xml:space="preserve">
+    <value>通过阿里云百炼（Model Studio），选择 Token Plan 或按 token 计费。</value>
+  </data>
+  <data name="ForChineseKimiText" xml:space="preserve">
+    <value>按 token 计费，使用 Kimi 开放平台的密钥。</value>
+  </data>
+  <data name="ForChineseMiniMaxText" xml:space="preserve">
+    <value>Coding Plan，或按 token 计费。</value>
+  </data>
+  <data name="ForChineseQuestionWho" xml:space="preserve">
+    <value>谁能看到我的代码？</value>
+  </data>
+  <data name="ForChineseAnswerWho" xml:space="preserve">
+    <value>你所选模型的开发商，按其自己的条款：选择之前请先阅读。bit Fabric 绝不会看到你的代码、数据或提示词。</value>
+  </data>
+  <data name="ForChineseQuestionPlan" xml:space="preserve">
+    <value>这需要付费的 Copilot 套餐吗？</value>
+  </data>
+  <data name="ForChineseAnswerPlan" xml:space="preserve">
+    <value>不需要。用你自己的密钥添加的模型无需 Copilot 订阅即可使用，费用由其开发商而不是 GitHub 向你收取。</value>
+  </data>
+  <data name="ForChineseQuestionMix" xml:space="preserve">
+    <value>我可以在某些任务中使用一个模型，在其余任务中使用另一个吗？</value>
+  </data>
+  <data name="ForChineseAnswerMix" xml:space="preserve">
+    <value>可以。VS Code 的模型选择器可以随时在它们之间切换，项目的 skills 对每个模型都同样有效。</value>
+  </data>
+</root>

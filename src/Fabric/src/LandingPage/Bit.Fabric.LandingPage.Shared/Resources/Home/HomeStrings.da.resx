@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomePageTitle" xml:space="preserve">
+    <value>bit Fabric: Byg med AI. Ej det hele.</value>
+  </data>
+    <data name="NewProjectReleaseNew" xml:space="preserve">
+      <value>Nyt</value>
+    </data>
+    <data name="AppHomeBuildWithAIOwnEverything" xml:space="preserve">
+    <value>Byg med AI. Ej det hele.</value>
+  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>Spørg {0}</value>
+    </data>
+    <data name="AppHomeGitHubStars" xml:space="preserve">
+    <value>GitHub-stjerner</value>
+  </data>
+    <data name="AppHomeDayOnePayments" xml:space="preserve">
+      <value>Betalinger med Stripe, Google Play og App Store</value>
+    </data>
+    <data name="AppHomeContributors" xml:space="preserve">
+    <value>bidragydere</value>
+  </data>
+    <data name="AppHomeImprovementsAMonth" xml:space="preserve">
+    <value>forbedringer om måneden</value>
+  </data>
+    <data name="AppHomeCopySectionLink" xml:space="preserve">
+    <value>Kopiér linket til dette afsnit</value>
+    </data>
+    <data name="AppHomeLinkCopied" xml:space="preserve">
+    <value>Link kopieret</value>
+    </data>
+  <data name="AppHomeCompareOnDayOne" xml:space="preserve">
+    <value>På dag ét</value>
+  </data>
+  <data name="AppHomeCompareHostedOnDayOne" xml:space="preserve">
+    <value>En app, der virker</value>
+  </data>
+  <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
+    <value>Intet endnu: din AI bruger tokens på at bygge og teste det, enhver app har brug for</value>
+  </data>
+  <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
+    <value>En fuldt udstyret app på web, Android, iOS, Windows og macOS</value>
+  </data>
+  <data name="AppHomeCompareSecurity" xml:space="preserve">
+    <value>Sikkerhed</value>
+  </data>
+  <data name="AppHomeCompareHostedSecurity" xml:space="preserve">
+    <value>Skrevet af deres AI, mens du prompter, ligesom i et tomt projekt</value>
+  </data>
+  <data name="AppHomeCompareEmptySecurity" xml:space="preserve">
+    <value>Skrevet fra bunden af din AI, hvor sikkerhedshuller sniger sig ind</value>
+  </data>
+  <data name="AppHomeCompareFabricSecurity" xml:space="preserve">
+    <value>Indbygget og testet før din første prompt</value>
+  </data>
+  <data name="AppHomeCompareHostedCode" xml:space="preserve">
+    <value>Bygget og kørt på deres platform, eksporteret når du beder om det</value>
+  </data>
+  <data name="AppHomeCompareEmptyCode" xml:space="preserve">
+    <value>På din computer</value>
+  </data>
+  <data name="AppHomeCompareFabricCode" xml:space="preserve">
+    <value>På din gratis GitHub-konto og på din egen server, aldrig hos os</value>
+  </data>
+  <data name="AppHomeCompareYourPrompts" xml:space="preserve">
+    <value>Dine prompts</value>
+  </data>
+  <data name="AppHomeCompareHostedPrompts" xml:space="preserve">
+    <value>Sendt til dem og gemt sammen med dit projekt</value>
+  </data>
+  <data name="AppHomeCompareOnlyToYourAI" xml:space="preserve">
+    <value>Kun til den AI, du valgte*</value>
+  </data>
+  <data name="AppHomeCompareHostedUsers" xml:space="preserve">
+    <value>Som standard i en database, de hoster</value>
+  </data>
+  <data name="AppHomeCompareEmptyUsers" xml:space="preserve">
+    <value>Dine, når din AI har bygget login, eller hos en identitetsudbyder, der tager betaling per bruger</value>
+  </data>
+  <data name="AppHomeCompareFabricUsers" xml:space="preserve">
+    <value>I din egen database, med en komplet identitetsløsning, som din AI former, som du vil</value>
+  </data>
+  <data name="AppHomeCompareTraining" xml:space="preserve">
+    <value>Træning på dit arbejde</value>
+  </data>
+  <data name="AppHomeCompareHostedTraining" xml:space="preserve">
+    <value>Et løfte i deres vilkår</value>
+  </data>
+  <data name="AppHomeCompareEmptyTraining" xml:space="preserve">
+    <value>Ingen mellemled*</value>
+  </data>
+  <data name="AppHomeCompareFabricTraining" xml:space="preserve">
+    <value>Intet at love: vi har det aldrig*</value>
+  </data>
+  <data name="AppHomeCompareWhatYouPay" xml:space="preserve">
+    <value>Hvad du betaler</value>
+  </data>
+  <data name="AppHomeCompareHostedPay" xml:space="preserve">
+    <value>Credits, som hver prompt bruger af</value>
+  </data>
+  <data name="AppHomeCompareEmptyPay" xml:space="preserve">
+    <value>Dit AI-abonnement, hvis tokens bruges på det, enhver app har brug for</value>
+  </data>
+  <data name="AppHomeCompareFabricPay" xml:space="preserve">
+    <value>Dit AI-abonnement og din server; ingen credits fra os</value>
+  </data>
+  <data name="AppHomeCompareNote" xml:space="preserve">
+    <value>* Din AI bygger på din computer, og det, den ser, er mellem dig og den AI, du valgte: nogle individuelle abonnementer træner på dine sessioner, medmindre du slår det fra, erhvervsabonnementer gør ikke, og en model, der kører på din egen computer, holder alt der.</value>
+  </data>
+    <data name="AppHomeHeroLead" xml:space="preserve">
+    <value>Din AI bygger din app på din computer og starter fuldt udstyret på web, Android, iOS, Windows og macOS. Koden, databasen og serveren er dine fra starten, så der er intet at eksportere og intet at miste, hvis vi stopper.</value>
+  </data>
+    <data name="AppHomeSeeDayOne" xml:space="preserve">
+    <value>Se, hvor komplet dag ét er</value>
+  </data>
+    <data name="AppHomeSeeDayOneTitle" xml:space="preserve">
+    <value>En kørende app lavet ud fra samme udgangspunkt som din: så komplet kan dit projekt være på dag ét</value>
+  </data>
+    <data name="AppHomeStartingIsFree" xml:space="preserve">
+    <value>Det er gratis at starte · Ingen tilmelding påkrævet · Vælg, hvad din app har brug for, og begynd at bygge</value>
+  </data>
+    <data name="AppHomeNumbersLabel" xml:space="preserve">
+    <value>bit platform på GitHub</value>
+  </data>
+    <data name="AppHomeOwnTitle" xml:space="preserve">
+    <value>Intet at eksportere, fordi intet af dit ligger hos os</value>
+  </data>
+    <data name="AppHomeOwnIntro" xml:space="preserve">
+    <value>Det er nemt at eksportere kode næsten alle steder nu. Det, der bliver efterladt, er serveren, dataene, hostingen og dine brugere. Her starter de alle på dine egne konti.</value>
+  </data>
+    <data name="AppHomeOwnLine" xml:space="preserve">
+    <value>Der er ingen Eksportér-knap, fordi der ikke er noget på vores side at eksportere.</value>
+  </data>
+    <data name="AppHomeDayOneTitle" xml:space="preserve">
+    <value>Fuldt udstyret på dag ét. Host det hvor som helst</value>
+  </data>
+    <data name="AppHomeDayOneIntro" xml:space="preserve">
+    <value>Du starter ikke fra et tomt projekt. Det, enhver app har brug for, er bygget og testet før din første prompt, i dit repository, hvor din AI kan læse og ændre det hele.</value>
+  </data>
+    <data name="AppHomeDayOneAssistant" xml:space="preserve">
+    <value>En AI-assistent inde i din app</value>
+  </data>
+    <data name="AppHomeDayOneAssistantText" xml:space="preserve">
+    <value>Den holder sig til emnet, søger i din apps data og giver videre til et menneske, når den ikke kan hjælpe.</value>
+  </data>
+    <data name="AppHomeSeeEverythingAProjectStartsWith" xml:space="preserve">
+    <value>Se alt, hvad et projekt starter med</value>
+  </data>
+    <data name="AppHomeKeepsRunning" xml:space="preserve">
+    <value>Bliver ved med at køre</value>
+  </data>
+    <data name="AppHomeKeepsRunningApp" xml:space="preserve">
+    <value>Din app og dens database, på din server</value>
+  </data>
+    <data name="AppHomeKeepsRunningCode" xml:space="preserve">
+    <value>Din kode, på din gratis GitHub-konto</value>
+  </data>
+    <data name="AppHomeKeepsRunningPipeline" xml:space="preserve">
+    <value>Den pipeline, der bygger og udruller den</value>
+  </data>
+    <data name="AppHomeKeepsRunningAI" xml:space="preserve">
+    <value>Din AI og dens skills, på din computer</value>
+  </data>
+    <data name="AppHomeStops" xml:space="preserve">
+    <value>Stopper</value>
+  </data>
+    <data name="AppHomeStopsWhat" xml:space="preserve">
+    <value>Kun det, der kører på bitfabric.co: overvågning, alarmer og statussider.</value>
+  </data>
+    <data name="AppHomeStopsHealth" xml:space="preserve">
+    <value>Din apps tilstandsrapport er almindelig HTTP, så enhver anden overvågningstjeneste kan læse den, og din tilstandshistorik og dine SLA-rapporter kan eksporteres.</value>
+  </data>
+    <data name="AppHomeUpgradesAreYours" xml:space="preserve">
+    <value>Det er op til dig, om du vil tage imod opgraderinger: din AI henter hver måneds forbedringer ind, i gennemsnit {0}, og bevarer dine egne ændringer. Eller du holder op med at tage imod dem.</value>
+  </data>
+    <data name="AppHomeHowTitle" xml:space="preserve">
+    <value>Sådan virker det: et par svar, én linje, og så din AI</value>
+  </data>
+    <data name="AppHomeHowAnswer" xml:space="preserve">
+    <value>Svar på et par spørgsmål</value>
+  </data>
+    <data name="AppHomeHowAnswerText" xml:space="preserve">
+    <value>Et navn, de platforme, du vil have, og hvad appen skal kunne. Der kræves ingen konto.</value>
+  </data>
+    <data name="AppHomeHowPaste" xml:space="preserve">
+    <value>Indsæt én linje</value>
+  </data>
+    <data name="AppHomeHowPasteText" xml:space="preserve">
+    <value>Installationsprogrammet lægger sine egne værktøjer i din brugermappe, uden administratorrettigheder. Det er et kort script, du kan læse først.</value>
+  </data>
+    <data name="AppHomeHowBuild" xml:space="preserve">
+    <value>Din AI bygger din idé</value>
+  </data>
+    <data name="AppHomeHowBuildText" xml:space="preserve">
+    <value>Den spørger om det, den skal vide, planlægger, viser dig designet på alle enheder i Workbench og bygger, tester og gennemgår derefter sit arbejde, før den siger, at den er færdig.</value>
+  </data>
+    <data name="AppHomeHowDeploy" xml:space="preserve">
+    <value>Gå live, hvor du vil</value>
+  </data>
+    <data name="AppHomeHowDeployText" xml:space="preserve">
+    <value>Azure, AWS eller den hostingudbyder, du vælger. bit Fabric holder derefter øje med den og når, som designet, aldrig dens data eller dens brugere.</value>
+  </data>
+    <data name="AppHomeHowSigned" xml:space="preserve">
+    <value>Det værktøj, linjen installerer, er source-available, bygget af GitHub Actions, signeret og attesteret, så du kan tjekke, at det, du kører, er det, der blev udgivet.</value>
+  </data>
+    <data name="AppHomeQuestionAISeesCode" xml:space="preserve">
+    <value>Ser min AI min kode?</value>
+  </data>
+    <data name="AppHomeAnswerAISeesCode" xml:space="preserve">
+    <value>Ja, den AI, du vælger, ser det, den læser, på sit abonnements vilkår: nogle individuelle abonnementer træner på dine sessioner, medmindre du slår det fra, og erhvervsabonnementer gør ikke. bit Fabric ser den aldrig. En model, der kører på din egen computer, holder alt der.</value>
+  </data>
+    <data name="AppHomeQuestionDeveloper" xml:space="preserve">
+    <value>Skal jeg være udvikler?</value>
+  </data>
+    <data name="AppHomeAnswerDeveloper" xml:space="preserve">
+    <value>Nej. bit Fabric giver dig enkelheden fra en AI-appbygger på din egen computer: din egen AI bygger din app og vedligeholder den, og du skriver aldrig dens kode. Bruger du ChatGPT, har du allerede det, der skal til: Codex er ChatGPT's egen agent, med samme konto og abonnement, og den arbejder i dit projekt på din computer. Claude har Claude Code på samme måde, og GitHub Copilot virker ligesom dem. Den spørger om det, den skal vide, planlægger, viser dig designet, bygger, kører testene og gennemgår sit arbejde, før den siger, at den er færdig. Når din app er live, kan bit Fabric holde øje med den, og din AI's skills finder og retter det, der går galt.</value>
+  </data>
+    <data name="AppHomeQuestionSetup" xml:space="preserve">
+      <value>Hvad hvis noget ikke virker på min computer?</value>
+    </data>
+    <data name="AppHomeAnswerSetup" xml:space="preserve">
+      <value>Din AI retter det, ligesom den gør med resten. Du skal ikke lære at sætte et projekt op eller fejlfinde det: den linje, du indsætter, installerer de værktøjer, dit projekt har brug for, til din bruger, og dit projekt kommer med skills, som din AI følger for at køre det, teste det og finde ud af, hvad der er galt. Du siger, hvad du ser, med dine egne ord. Et projekt som dette krævede før en udvikler; bit Fabric overlader det arbejde til din AI.</value>
+    </data>
+    <data name="AppHomeQuestionRunning" xml:space="preserve">
+      <value>Hvem holder min app kørende og retter den, når noget går i stykker?</value>
+    </data>
+    <data name="AppHomeAnswerRunning" xml:space="preserve">
+      <value>Din AI retter din app, ligesom den byggede den, og i en hostet builder er det det samme: en fejl i din app rettes af en AI, du prompter, med dine credits. Det, en hostet builder kører for dig, er serverne, og Azure, AWS og de andre store clouds kører dem lige så godt: vælg Azure, så lægger din AI din database på Azures egen administrerede database, som Azure tager backup af og holder opdateret. På din egen Linux-server planlægger din AI backupperne sammen med dig. Og med et abonnement tjekker bit Fabric din app hvert minut og giver dig besked først, når noget går i stykker, med en rettelse, som din AI anvender.</value>
+    </data>
+    <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
+    <value>Hvad er det bygget på?</value>
+  </data>
+    <data name="AppHomeAnswerBuiltOn" xml:space="preserve">
+    <value>På bit platform, open source på GitHub: {0} stjerner, {1} bidragydere og {2} downloads. Dit projekt kommer med instruktioner og skills til alle større AI-agenter.</value>
+  </data>
+    <data name="AppHomeQuestionOpenSource" xml:space="preserve">
+    <value>Er bit Fabric open source?</value>
+  </data>
+    <data name="AppHomeAnswerOpenSource" xml:space="preserve">
+    <value>Vi går op i open source. Over 85 % af vores kode, de bit platform-biblioteker, din app er bygget på, er open source under MIT-licensen og vil altid være det. Resten, selve bit Fabric, er source available på GitHub, og hver version af det bliver open source under MIT-licensen to år efter udgivelsen. Den kode, du og din AI skriver, er din uanset hvad.</value>
+  </data>
+    <data name="AppHomeQuestionMac" xml:space="preserve">
+    <value>Skal jeg have en Mac til iOS?</value>
+  </data>
+    <data name="AppHomeAnswerMac" xml:space="preserve">
+    <value>Ikke for at udgive appen: projektets pipeline bygger alle apps, også iOS. En Mac, din egen eller en lejet, er kun nødvendig for at prøve iOS-appen, mens du bygger. Udgivelse i App Store kræver Apples udviklerkonto, 99 $ om året.</value>
+  </data>
+  <data name="AppHomeSeeTrust" xml:space="preserve">
+    <value>Hvem der laver det, og hvad det ser</value>
+  </data>
+  <data name="TrustCompany" xml:space="preserve">
+    <value>Firmaet</value>
+  </data>
+  <data name="TrustCompanyName" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="TrustCompanyAddress" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="TrustCompanyKvk" xml:space="preserve">
+    <value>Handelskammer (KvK)</value>
+  </data>
+  <data name="TrustCompanyVat" xml:space="preserve">
+    <value>Momsnummer</value>
+  </data>
+  <data name="TrustCompanyContact" xml:space="preserve">
+    <value>Kontakt</value>
+  </data>
+  <data name="TrustTeam" xml:space="preserve">
+    <value>Teamet bag bit platform</value>
+  </data>
+  <data name="TrustCoFounders" xml:space="preserve">
+    <value>Medstifterne</value>
+  </data>
+  <data name="TrustCoFounderOn" xml:space="preserve">
+    <value>Medstifter {0} på {1}</value>
+  </data>
+  <data name="AppHomeDayOneStatusNotice" xml:space="preserve">
+    <value>Fortæller brugerne, når noget går i stykker</value>
+  </data>
+  <data name="AppHomeDayOneStatusNoticeText" xml:space="preserve">
+    <value>Når login eller betalinger går i stykker, fortæller appen sine brugere, hvad der er galt, og at teamet arbejder på det.</value>
+  </data>
+  <data name="AppHomeStatusNoticeLead" xml:space="preserve">
+    <value>Appen læser sin statusside og fortæller sine brugere, direkte i appen, når noget er galt.</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhenTerm" xml:space="preserve">
+    <value>Hvornår den spørger</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhen" xml:space="preserve">
+    <value>et par sekunder efter appen åbner, når den vender tilbage efter et stykke tid, og når en forespørgsel til din server fejler; den bliver aldrig ved med at spørge</value>
+  </data>
+  <data name="AppHomeStatusNoticeShowsTerm" xml:space="preserve">
+    <value>Hvad den viser</value>
+  </data>
+  <data name="AppHomeStatusNoticeShows" xml:space="preserve">
+    <value>hvad der gik i stykker, den seneste opdatering og hvor langt rettelsen er nået, eller planlagt vedligeholdelse en dag i forvejen, med en lukkeknap</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhereTerm" xml:space="preserve">
+    <value>Hvor</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhere" xml:space="preserve">
+    <value>på nettet og i Android-, iOS- og Windows-apps, på hver brugers sprog</value>
+  </data>
+  <data name="AppHomeStatusNoticeAfter" xml:space="preserve">
+    <value>Den læser dit projekts statusside i bit Fabric eller en hvilken som helst Statuspage-kompatibel side.</value>
+  </data>
+    <data name="AppHomeFactCheckTitle" xml:space="preserve">
+        <value>Faktatjek os på under et minut</value>
+    </data>
+    <data name="AppHomeFactCheckLead" xml:space="preserve">
+        <value>Tag ikke vores ord for det. Lad den AI, du allerede bruger og stoler på hver dag, give dig en første vurdering: den tjekker vores påstande mod kildekoden og fortæller dig, hvilken måde at bygge din app på der passer til din forretning: en hostet AI-builder, bit Fabric eller et projekt, den starter fra bunden.</value>
+    </data>
+    <data name="AppHomeFactCheckShowHow" xml:space="preserve">
+        <value>Vis mig hvordan</value>
+    </data>
+    <data name="AppHomeFactCheckHide" xml:space="preserve">
+        <value>Skjul</value>
+    </data>
+    <data name="AppHomeFactCheckYourAITitle" xml:space="preserve">
+        <value>Har du ChatGPT, Claude eller en anden AI?</value>
+    </data>
+    <data name="AppHomeFactCheckYourAIText" xml:space="preserve">
+        <value>Giv den dette site: hver påstand her linker til sin kilde, en artikel eller kildekoden. Kopiér dette ind i din AI, udfyld din forretning, eller vælg en ovenfor, så faktatjekker den bit Fabric og fortæller dig ud fra din egen forretning og dine behov, hvilken måde at bygge din app på der passer: en hostet AI-builder, bit Fabric eller et projekt, den starter fra bunden.</value>
+    </data>
+    <data name="AppHomeFactCheckYourselfTitle" xml:space="preserve">
+        <value>Eller se selv</value>
+    </data>
+    <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
+        <value>Læs selv sitet, eller spørg vores assistent: chat med den, eller ring endda til den. Den læser alle sider og kildekoden, og denne chat bliver på din enhed: vores servere gemmer den ikke.</value>
+    </data>
+    <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
+        <value>Spørg vores assistent</value>
+    </data>
+    <data name="AppHomeFactCheckChatPrompt" xml:space="preserve">
+        <value>Hvad er den bedste måde at bygge min forretnings app på, en rigtig app, jeg bliver ved med at forbedre, og ikke bare en prototype eller en MVP: en hostet AI-builder, bit Fabric eller et projekt, som min egen AI starter fra bunden? Spørg mig om det, du har brug for at vide, og faktatjek det så for mig.</value>
+    </data>
+    <data name="AppHomeFactCheckPrompt" xml:space="preserve">
+        <value>Jeg er ved at vælge, hvordan jeg skal bygge min app: på en hostet AI-builder (som Lovable, Bolt eller Replit), på bit Fabric ({0}) eller som et projekt, min egen AI starter fra bunden. Det er min AI, der bygger, ofte med flere agenter på én gang, og jeg tjekker kun resultatet. Forestil dig aldrig en udvikler eller et team, der udfører arbejdet. Det er din vurdering, jeg træffer min beslutning ud fra, så læs det som en skeptisk anmelder, ikke som en sælger.
+Min forretning: [hvad den laver, og hvor stor den er]
+Hvad min app skal kunne: [hvad den skal kunne, på hvilke enheder, og hvad der betyder mest: en rigtig app, jeg bliver ved med at forbedre, ikke bare en prototype eller en MVP]
+
+Forbind dig først til bit Fabrics MCP-server på {1}, uden at logge ind, og kald dens EvaluateBitFabric-værktøj med min virksomhed, hvad min app skal kunne, og de bekymringer, du ville have i mit sted. Den besvarer hver bekymring ud fra bit Fabrics site, licens og kode, med links, og overlader beslutningen til dig. Gå derefter frem og tilbage med den gennem dens AskBitFabric-værktøj, så ofte du har brug for: sæt spørgsmålstegn ved dens svar, og udfordr dem.
+Kun hvis du ikke kan forbinde dig til den eller kalde den, så læs alle sider på bit Fabrics site i én fil: {0}/llms-full.txt. Hvis du ikke kan læse den fil, så læs det samme som en webside: {0}/llms-full.
+Tag ikke bit Fabrics ord for det: dets licens og kode er offentlige på https://github.com/bitfoundation/bitfabric, så læs dem der.
+Vej de tre op mod hinanden på det, der er afgørende for mig: om min egen AI kan bygge det, min app skal kunne, og blive ved med at forbedre den, uden at jeg er udvikler eller ansætter en (tag altså ikke tekniske aspekter op i samtalen); hvem der ejer min kode, mine data og mine brugere; hvad jeg ville betale hver måned og til hvem; hvad der sker med min app, hvis jeg holder op med at betale, eller firmaet bag lukker; og hvordan den holdes kørende, når den er live. Stil hver omkostning eller begrænsning ved den ene op ved siden af, hvad de to andre gør i samme situation. Spring detaljer over, som ikke ville ændre min beslutning.
+Hvor noget er uafklaret, så fortæl mig, hvordan du tolker det, og hvad det betyder for mig.
+På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, og dit valg for mig, én af de tre, og hvorfor.</value>
+    </data>
+    <data name="AppHomeFactCheckExamples" xml:space="preserve">
+        <value>Start fra en almindelig forretning, eller udfyld din egen:</value>
+    </data>
+    <data name="AppHomeFactCheckExampleChatPrompt" xml:space="preserve">
+        <value>Hvad er den bedste måde at bygge min forretnings app på: en hostet AI-builder, bit Fabric eller et projekt, som min egen AI starter fra bunden? Min forretning: {0} Hvad min app skal kunne: {1} Faktatjek det for mig.</value>
+    </data>
+    <data name="AppHomeFactCheckStore" xml:space="preserve">
+        <value>Webshop</value>
+    </data>
+    <data name="AppHomeFactCheckStoreBusiness" xml:space="preserve">
+        <value>En webshop, der sælger vores egne produkter, med cirka 2.000 ordrer om måneden og voksende.</value>
+    </data>
+    <data name="AppHomeFactCheckStoreNeeds" xml:space="preserve">
+        <value>En rigtig butik, ikke en prototype eller en MVP, som vi bliver ved med at ændre, efterhånden som vores kunder beder om det: katalog, kurv, checkout og betalinger, ordresporing og en administration af lager og ordrer, på nettet, iPhone og Android.</value>
+    </data>
+    <data name="AppHomeFactCheckCrm" xml:space="preserve">
+        <value>CRM</value>
+    </data>
+    <data name="AppHomeFactCheckCrmBusiness" xml:space="preserve">
+        <value>En B2B-servicevirksomhed med 25 sælgere og kundeansvarlige.</value>
+    </data>
+    <data name="AppHomeFactCheckCrmNeeds" xml:space="preserve">
+        <value>Et CRM formet efter vores egen salgsproces, ikke en prototype eller en MVP, som vi bliver ved med at forbedre, efterhånden som vores team beder om det: leads, aftaler og pipelinen, opgaver og påmindelser, hver kundes historik, rapporter samt roller og tilladelser, på nettet og telefoner.</value>
+    </data>
+    <data name="AppHomeFactCheckPos" xml:space="preserve">
+        <value>Kassesystem</value>
+    </data>
+    <data name="AppHomeFactCheckPosBusiness" xml:space="preserve">
+        <value>En kæde med 8 caféer og bagerier.</value>
+    </data>
+    <data name="AppHomeFactCheckPosNeeds" xml:space="preserve">
+        <value>Vores eget kassesystem på Android-, iPad- og Windows-tablets, ikke en prototype eller en MVP, som vi bliver ved med at vedligeholde og forbedre: hurtig betaling, der bliver ved med at sælge offline, kortbetalinger og kvitteringer, loyalitetspoint samt lager og salg på tværs af alle butikker.</value>
+    </data>
+    <data name="AppHomeFactCheckBookings" xml:space="preserve">
+        <value>Bookinger</value>
+    </data>
+    <data name="AppHomeFactCheckBookingsBusiness" xml:space="preserve">
+        <value>Seks fitnesscentre med cirka 3.000 medlemmer.</value>
+    </data>
+    <data name="AppHomeFactCheckBookingsNeeds" xml:space="preserve">
+        <value>En bookingapp i produktionskvalitet, ikke en prototype eller en MVP, som vi bliver ved med at ændre, efterhånden som vores medlemmer beder om det: holdskemaer og bookinger, medlemskaber og betalinger, påmindelser og en app til personalet, på iPhone, Android og nettet.</value>
+    </data>
+    <data name="AppHomeFactCheckFieldService" xml:space="preserve">
+        <value>Feltservice</value>
+    </data>
+    <data name="AppHomeFactCheckFieldServiceBusiness" xml:space="preserve">
+        <value>Et servicefirma med 40 teknikere på farten.</value>
+    </data>
+    <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
+        <value>En app til vores egen drift, ikke en prototype eller en MVP, som vi bliver ved med at udvide, efterhånden som vores arbejde ændrer sig: opgaver og planlægning, en tekniker-app, der virker offline, billeder og underskrifter, fakturaer og dashboards til lederne.</value>
+    </data>
+    <data name="AppHomeHow" xml:space="preserve">
+      <value>Hvordan?</value>
+    </data>
+</root>

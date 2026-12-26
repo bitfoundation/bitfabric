@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="NewProjectQuestions" xml:space="preserve">
+    <value>Spørgsmål?</value>
+  </data>
+    <data name="NewProjectSetUpTitle" xml:space="preserve">
+    <value>Sæt dit produkt op</value>
+  </data>
+    <data name="NewProjectSteps" xml:space="preserve">
+    <value>Trin</value>
+  </data>
+    <data name="NewProjectStepOf" xml:space="preserve">
+    <value>Trin {0} af {1}: {2}</value>
+  </data>
+    <data name="NewProjectLede" xml:space="preserve">
+    <value>Et par spørgsmål i et enkelt sprog, og så én linje at indsætte. Ingen konto nødvendig, og din kode bliver oprettet på din egen computer.</value>
+  </data>
+    <data name="NewProjectTechnicalChoices" xml:space="preserve">
+    <value>Tekniske valg</value>
+  </data>
+    <data name="NewProjectBack" xml:space="preserve">
+    <value>Tilbage</value>
+  </data>
+    <data name="NewProjectShowHowToGetIt" xml:space="preserve">
+    <value>Vis mig, hvordan jeg får det</value>
+  </data>
+    <data name="NewProjectStartOver" xml:space="preserve">
+    <value>Start forfra</value>
+  </data>
+    <data name="NewProjectReassure" xml:space="preserve">
+    <value>Ikke sikker? Behold de anbefalede svar. Du kan ændre alt senere ved at spørge din AI.</value>
+  </data>
+    <data name="NewProjectStepProduct" xml:space="preserve">
+    <value>Dit produkt</value>
+  </data>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+    <data name="NewProjectStepDevices" xml:space="preserve">
+    <value>Dine enheder</value>
+  </data>
+    <data name="NewProjectStepGetIt" xml:space="preserve">
+    <value>Hent det</value>
+  </data>
+    <data name="NewProjectComputerPick" xml:space="preserve">
+    <value>Vælg den computer, du vil oprette dit projekt på.</value>
+  </data>
+    <data name="NewProjectComputerGuessed" xml:space="preserve">
+    <value>Vi gættede ud fra din browser. Ret det, hvis det er forkert.</value>
+  </data>
+    <data name="NewProjectMac" xml:space="preserve">
+    <value>Mac</value>
+  </data>
+    <data name="NewProjectLinux" xml:space="preserve">
+    <value>Linux</value>
+  </data>
+    <data name="NewProjectAndroid" xml:space="preserve">
+    <value>Android</value>
+  </data>
+    <data name="NewProjectIphoneAndIpad" xml:space="preserve">
+    <value>iPhone og iPad</value>
+  </data>
+    <data name="NewProjectWindowsApp" xml:space="preserve">
+    <value>Windows-app</value>
+  </data>
+    <data name="NewProjectMacApp" xml:space="preserve">
+    <value>Mac-app</value>
+  </data>
+    <data name="NewProjectCustomersTitle" xml:space="preserve">
+    <value>Hvem skal bruge det?</value>
+  </data>
+    <data name="NewProjectRecommendedForSaas" xml:space="preserve">
+    <value>Anbefalet til SaaS</value>
+  </data>
+    <data name="NewProjectCustomersManyText" xml:space="preserve">
+    <value>Hver virksomhed får sine egne brugere og ser kun sine egne data. Sådan fungerer det meste software til virksomheder.</value>
+  </data>
+    <data name="NewProjectCustomersOneText" xml:space="preserve">
+    <value>Ét sæt brugere og ét sæt data, ligesom et værktøj til din egen virksomhed.</value>
+  </data>
+    <data name="NewProjectCustomersMany" xml:space="preserve">
+    <value>Flere kundevirksomheder (multi-tenancy)</value>
+  </data>
+    <data name="NewProjectCustomersOne" xml:space="preserve">
+    <value>Én organisation</value>
+  </data>
+    <data name="NewProjectDevicesTitle" xml:space="preserve">
+    <value>Hvilke apps vil du have på din egen computer?</value>
+  </data>
+    <data name="NewProjectDevicesLead" xml:space="preserve">
+    <value>Dit projekt har alle fem apps: web, Android, iPhone og iPad, Windows og Mac. Dets pipeline bygger dem alle, også i et privat GitHub-repository, på GitHubs gratis minutter, som er begrænsede hver måned. Hvis du vil, kan du også sætte nogle af dem op på din computer, så det ikke bruger af de minutter, når du prøver dem undervejs. Du kan tilføje de andre når som helst.</value>
+  </data>
+    <data name="NewProjectYourComputer" xml:space="preserve">
+    <value>Din computer</value>
+  </data>
+    <data name="NewProjectWebApp" xml:space="preserve">
+    <value>Webapp</value>
+  </data>
+    <data name="NewProjectWebAppText" xml:space="preserve">
+    <value>Altid klar. Du kan også åbne den på din telefon, i dens browser, via et link, dit projekt giver dig.</value>
+  </data>
+    <data name="NewProjectDeviceAndroidNote" xml:space="preserve">
+    <value>Tilføjer cirka 8 GB og 20 minutter. Telefonemulatoren kræver 16 GB hukommelse, eller du kan tilslutte din egen Android-telefon.</value>
+  </data>
+    <data name="NewProjectDeviceIosNote" xml:space="preserve">
+    <value>Tilføjer cirka 2 GB og 10 minutter og kræver Xcode fra App Store.</value>
+  </data>
+    <data name="NewProjectDeviceIosNeedsMac" xml:space="preserve">
+    <value>Kræver en Mac, hvor Apples værktøjer kører. Appen ligger i dit projekt, til den dag du har en.</value>
+  </data>
+    <data name="NewProjectDeviceIosNoteOnWindows" xml:space="preserve">
+    <value>Tilføjer cirka 2 GB og 10 minutter her og bygger på en Mac med Xcode: én på dit netværk er nok, eller en Mac i skyen.</value>
+  </data>
+    <data name="NewProjectDeviceOrSetItUpLater" xml:space="preserve">
+    <value>Eller sæt det op senere i stedet, på denne computer eller en anden:</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNote" xml:space="preserve">
+    <value>Tilføjer cirka 1 GB og 5 minutter.</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNeedsPc" xml:space="preserve">
+    <value>Kræver en Windows-computer. Appen ligger i dit projekt, til den dag du har en.</value>
+  </data>
+    <data name="NewProjectDeviceMacNote" xml:space="preserve">
+    <value>Tilføjer cirka 1 GB og 5 minutter og kræver Xcode fra App Store.</value>
+  </data>
+    <data name="NewProjectDeviceMacNeedsMac" xml:space="preserve">
+    <value>Kræver en Mac. Appen ligger i dit projekt, til den dag du har en.</value>
+  </data>
+    <data name="NewProjectErrorsTitle" xml:space="preserve">
+    <value>Hvor skal din apps fejl og logs hen?</value>
+  </data>
+    <data name="NewProjectErrorsLead" xml:space="preserve">
+    <value>Når noget går galt i din app, gemmes fejlen, så du og din AI kan finde årsagen og rette den.</value>
+  </data>
+    <data name="NewProjectRecommended" xml:space="preserve">
+    <value>Anbefalet</value>
+  </data>
+    <data name="NewProjectErrorsOwnServerText" xml:space="preserve">
+    <value>Gemmes på den server, din app allerede kører på, uden ekstra omkostninger. Ingen anden konto nødvendig.</value>
+  </data>
+    <data name="NewProjectErrorsSentryText" xml:space="preserve">
+    <value>En tjeneste lavet til appfejl, som også fanger din apps nedbrud på Android og iOS, med en advarsel og en overskuelig side for hvert enkelt. Gratis for én person og op til 5.000 fejl om måneden; for et team fra cirka $26 om måneden.</value>
+  </data>
+    <data name="NewProjectErrorsAppInsightsText" xml:space="preserve">
+    <value>Microsofts tjeneste, et godt valg, hvis din app kører på Azure. Du betaler for det, den gemmer: de første 5 GB om måneden er gratis, derefter cirka $2,30 pr. GB.</value>
+  </data>
+    <data name="NewProjectErrorsOwnServer" xml:space="preserve">
+    <value>På din egen server</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>Hvordan skal din app se ud?</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>Microsofts udseende, som i Windows og Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>Googles udseende, som i Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>Apples udseende, som på iPhone og Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>En enkel start til dit helt eget udseende.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>Du kan altid ændre det: bed din AI-agent om at skifte det, eller om at få din app til at ligne en side, du kan lide.</value>
+  </data>
+    <data name="NewProjectFeaturesTitle" xml:space="preserve">
+    <value>Hvad skal den have fra første dag?</value>
+  </data>
+    <data name="NewProjectFeaturesLead" xml:space="preserve">
+    <value>Begge er slået til, medmindre du slår dem fra. Det er lettere at fjerne noget senere end at tilføje det.</value>
+  </data>
+    <data name="NewProjectAssistant" xml:space="preserve">
+    <value>En AI-assistent til dine brugere</value>
+  </data>
+    <data name="NewProjectAssistantText" xml:space="preserve">
+    <value>Besvarer deres spørgsmål ud fra din apps data og holder åbne skærme opdateret live. Den kræver en nøgle fra en AI-udbyder, betalt efter forbrug.</value>
+  </data>
+    <data name="NewProjectPushText" xml:space="preserve">
+    <value>På telefoner, computere og browsere, uden betaling pr. besked.</value>
+  </data>
+    <data name="NewProjectGetItTitle" xml:space="preserve">
+    <value>Opret {0} på din computer</value>
+  </data>
+    <data name="NewProjectGetItLead" xml:space="preserve">
+    <value>Én linje, indsat én gang. Den sætter alt op på din computer og åbner din app.</value>
+  </data>
+    <data name="NewProjectOnPhone" xml:space="preserve">
+    <value>På din telefon?</value>
+  </data>
+    <data name="NewProjectOnPhoneText" xml:space="preserve">
+    <value>Dit projekt oprettes på en computer: Windows, Mac eller Linux. Send denne side til dig selv, og åbn den der. Dine svar følger med.</value>
+  </data>
+    <data name="NewProjectEmailIt" xml:space="preserve">
+    <value>Send det til mig på e-mail</value>
+  </data>
+    <data name="NewProjectLinkCopied" xml:space="preserve">
+    <value>Link kopieret</value>
+  </data>
+    <data name="NewProjectCopyLink" xml:space="preserve">
+    <value>Kopiér link</value>
+  </data>
+    <data name="NewProjectCopyThisLine" xml:space="preserve">
+    <value>Kopiér denne linje</value>
+  </data>
+    <data name="NewProjectGettingInstaller" xml:space="preserve">
+    <value>Henter det nyeste installationsprogram</value>
+  </data>
+    <data name="NewProjectInstallerFailed" xml:space="preserve">
+    <value>Vi kunne ikke nå bitfabric.co for at hente det nyeste installationsprogram. Tjek din internetforbindelse, og prøv igen.</value>
+  </data>
+    <data name="NewProjectTryAgain" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+    <data name="NewProjectInstallerNotSigned" xml:space="preserve">
+    <value>Installationsprogrammet på én linje til {0} er ikke signeret endnu, så indtil videre tager det to trin: installer Microsofts gratis udviklerværktøjer med knappen nedenfor, og indsæt derefter disse to linjer.</value>
+  </data>
+    <data name="NewProjectGetDeveloperTools" xml:space="preserve">
+    <value>Hent udviklerværktøjerne</value>
+  </data>
+    <data name="NewProjectLineSafety" xml:space="preserve">
+    <value>Kopiér kun denne linje fra bitfabric.co. Tjek adresselinjen, før du gør det.</value>
+  </data>
+    <data name="NewProjectWhatLineDoes" xml:space="preserve">
+    <value>Hvad gør denne linje?</value>
+  </data>
+    <data name="NewProjectReadInstaller" xml:space="preserve">
+    <value>Læs installationsprogrammet, før du kører det</value>
+  </data>
+    <data name="NewProjectIsItSafe" xml:space="preserve">
+    <value>Er det sikkert?</value>
+  </data>
+    <data name="NewProjectPasteInto" xml:space="preserve">
+    <value>Indsæt den i {0}, og tryk på Enter</value>
+  </data>
+    <data name="NewProjectLookAround" xml:space="preserve">
+    <value>Kig dig omkring, mens den arbejder</value>
+  </data>
+    <data name="NewProjectLookAroundText" xml:space="preserve">
+    <value>Om cirka {0} minutter åbner din app i din browser. Derefter åbner VS Code med din AI og en første prompt klar: læs den, og tryk på Enter.</value>
+  </data>
+    <data name="NewProjectNeedsTitle" xml:space="preserve">
+    <value>Det skal du bruge</value>
+  </data>
+    <data name="NewProjectNeedGitHub" xml:space="preserve">
+    <value>En gratis GitHub-konto. Du kan oprette en, når opsætningen beder dig om at logge ind.</value>
+  </data>
+    <data name="NewProjectNeedSentry" xml:space="preserve">
+    <value>En Sentry-konto: gratis for én person og op til 5.000 fejl om måneden, fra cirka $26 om måneden for et team.</value>
+  </data>
+    <data name="NewProjectNeedAppInsights" xml:space="preserve">
+    <value>En Azure-konto til Application Insights: de første 5 GB om måneden er gratis, derefter cirka $2,30 pr. GB.</value>
+  </data>
+    <data name="NewProjectNeedXcode" xml:space="preserve">
+    <value>Xcode fra App Store til iPhone- og Mac-apps.</value>
+  </data>
+    <data name="NewProjectNeedMacForIos" xml:space="preserve">
+    <value>En Mac med Xcode, på dit netværk eller i skyen, til iPhone-appen.</value>
+  </data>
+    <data name="NewProjectNeedAgent" xml:space="preserve">
+    <value>For at bygge med AI bagefter: din egen AI-agent, f.eks. Claude Code eller GitHub Copilot.</value>
+  </data>
+    <data name="NewProjectPrivacy" xml:space="preserve">
+    <value>Ingen konto nødvendig. Dit projekts kode, data, brugere og prompts når aldrig frem til bit Fabric, sådan er det designet.</value>
+  </data>
+    <data name="NewProjectMailSubject" xml:space="preserve">
+    <value>Opret {0} med bit Fabric</value>
+  </data>
+    <data name="NewProjectMailBody" xml:space="preserve">
+    <value>Åbn dette på din computer for at oprette {0}. Dine svar er allerede udfyldt: {1}</value>
+  </data>
+    <data name="NewProjectPowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+    <data name="NewProjectTerminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+    <data name="NewProjectATerminal" xml:space="preserve">
+    <value>en terminal</value>
+  </data>
+    <data name="NewProjectHowToWindows" xml:space="preserve">
+    <value>Tryk på Windows-tasten, skriv powershell, og tryk på Enter. Højreklik i det vindue, der åbner, for at indsætte linjen, og tryk derefter på Enter.</value>
+  </data>
+    <data name="NewProjectHowToMac" xml:space="preserve">
+    <value>Tryk på Command og mellemrum samtidig, skriv Terminal, og tryk på Retur. Tryk på Command og V i det vindue, der åbner, for at indsætte linjen, og tryk derefter på Retur.</value>
+  </data>
+    <data name="NewProjectHowToLinux" xml:space="preserve">
+    <value>Tryk på Ctrl, Alt og T samtidig for at åbne en terminal. Tryk på Ctrl, Shift og V for at indsætte linjen, og tryk derefter på Enter.</value>
+  </data>
+    <data name="NewProjectNeedWindows" xml:space="preserve">
+    <value>En computer med Windows 10 eller 11 med {0} GB hukommelse og {1} GB ledig plads.</value>
+  </data>
+    <data name="NewProjectNeedMac" xml:space="preserve">
+    <value>En Mac med {0} GB hukommelse og {1} GB ledig plads.</value>
+  </data>
+    <data name="NewProjectNeedLinux" xml:space="preserve">
+    <value>En Linux-computer med {0} GB hukommelse og {1} GB ledig plads.</value>
+  </data>
+    <data name="NewProjectPlanPodman" xml:space="preserve">
+    <value>Installerer Podman, en gratis containermotor, der kører din database, mens du bygger. Windows beder dig måske én gang om at tillade det.</value>
+  </data>
+    <data name="NewProjectPlanColima" xml:space="preserve">
+    <value>Installerer Colima, en gratis containermotor, der kører din database, mens du bygger.</value>
+  </data>
+    <data name="NewProjectPlanDocker" xml:space="preserve">
+    <value>Installerer Docker Engine, som kører din database, mens du bygger.</value>
+  </data>
+    <data name="NewProjectPlanCreate" xml:space="preserve">
+    <value>Opretter {0} med historikken i Git, bygger det og forbereder databasen.</value>
+  </data>
+    <data name="NewProjectPlanGitHub" xml:space="preserve">
+    <value>Opretter et privat GitHub-repository på din konto. Din browser åbner én gang, så du kan logge ind.</value>
+  </data>
+    <data name="NewProjectPlanVsCode" xml:space="preserve">
+    <value>Åbner VS Code med Claude Code og en første prompt, klar til at du kan læse og sende den.</value>
+  </data>
+    <data name="NewProjectGoalTitle" xml:space="preserve">
+    <value>Er det dit rigtige produkt, eller vil du bare prøve?</value>
+  </data>
+    <data name="NewProjectGoalRealText" xml:space="preserve">
+    <value>Sat op, som det skal køre for dine kunder, med en fuld database (PostgreSQL).</value>
+  </data>
+    <data name="NewProjectGoalTryText" xml:space="preserve">
+    <value>Klar hurtigere og installerer mindre: dine data ligger i én fil, og eksempelsider viser, hvordan tingene hænger sammen.</value>
+  </data>
+    <data name="NewProjectGoalReal" xml:space="preserve">
+    <value>Mit rigtige produkt</value>
+  </data>
+    <data name="NewProjectGoalTry" xml:space="preserve">
+    <value>Jeg vil bare prøve det</value>
+  </data>
+    <data name="NewProjectDemoAdminPanel" xml:space="preserve">
+    <value>Se administrationspanelet live</value>
+  </data>
+    <data name="NewProjectDemoStore" xml:space="preserve">
+    <value>Se webshoppen live</value>
+  </data>
+    <data name="NewProjectStartStoreText" xml:space="preserve">
+    <value>En butiksfacade med produkter og deres sider, klar til at gøre til din egen.</value>
+  </data>
+    <data name="NewProjectMySqlLicense" xml:space="preserve">
+    <value>Dit projekt tilgår MySQL via Oracles bibliotek, som er under GPL: en app, hvis kode du holder lukket, kræver en kommerciel licens fra Oracle.</value>
+  </data>
+    <data name="NewProjectNameTitle" xml:space="preserve">
+    <value>Hvad hedder dit produkt?</value>
+  </data>
+    <data name="NewProjectNameLabel" xml:space="preserve">
+    <value>Produktnavn</value>
+  </data>
+    <data name="NewProjectNamePlaceholder" xml:space="preserve">
+    <value>For eksempel Bluebird</value>
+  </data>
+    <data name="NewProjectNameHint" xml:space="preserve">
+    <value>Dette navngiver dit projekts mappe og kode, så det skal bestå af engelske bogstaver og tal, uden mellemrum og starte med et bogstav. Det navn, folk ser i appen, kan være på et hvilket som helst sprog og kan ændres når som helst.</value>
+  </data>
+    <data name="NewProjectNameNotValid" xml:space="preserve">
+    <value>Dette navn kan ikke bruges til et projekt: brug engelske bogstaver og tal, uden mellemrum, og start med et bogstav. Det navn, folk ser i appen, kan stadig være på et hvilket som helst sprog: bed din AI om at ændre det, når dit projekt er åbent.</value>
+  </data>
+    <data name="NewProjectNameUseSuggestion" xml:space="preserve">
+    <value>Brug {0}</value>
+  </data>
+    <data name="NewProjectSampleCompany" xml:space="preserve">
+    <value>Acme Inc</value>
+  </data>
+    <data name="NewProjectSampleRevenue" xml:space="preserve">
+    <value>Omsætning</value>
+  </data>
+    <data name="NewProjectSampleWelcome" xml:space="preserve">
+    <value>Velkommen tilbage, Sara</value>
+  </data>
+    <data name="NewProjectSamplePasskeys" xml:space="preserve">
+    <value>Adgangsnøgler og totrinslogin</value>
+  </data>
+    <data name="NewProjectSampleLanguages" xml:space="preserve">
+    <value>12 sprog, lyst og mørkt</value>
+  </data>
+    <data name="NewProjectSampleTodo" xml:space="preserve">
+    <value>Eksempelsider: en to-do-liste</value>
+  </data>
+    <data name="NewProjectSampleAsk" xml:space="preserve">
+    <value>Spørg mig om hvad som helst</value>
+  </data>
+    <data name="NewProjectHelpMeChooseFor" xml:space="preserve">
+    <value>Hjælp mig med at vælge: {0}</value>
+  </data>
+    <data name="NewProjectHelpMeChoose" xml:space="preserve">
+    <value>Hjælp mig med at vælge</value>
+  </data>
+    <data name="NewProjectStartTitle" xml:space="preserve">
+    <value>Hvad skal det starte med?</value>
+  </data>
+    <data name="NewProjectStartLead" xml:space="preserve">
+    <value>Hvert projekt har allerede en komplet identitetsløsning, roller og tilladelser, indstillinger, 12 sprog samt lyse og mørke temaer.</value>
+  </data>
+    <data name="NewProjectStartBlank" xml:space="preserve">
+    <value>Kun det væsentlige</value>
+  </data>
+    <data name="NewProjectStartAdmin" xml:space="preserve">
+    <value>Et administrationspanel med et dashboard</value>
+  </data>
+    <data name="NewProjectStartStore" xml:space="preserve">
+    <value>En webshop</value>
+  </data>
+    <data name="NewProjectStartAdminText" xml:space="preserve">
+    <value>Diagrammer, produkter og kategorier, klar til at blive dine egne. Godt til værktøjer, som virksomheder bruger.</value>
+  </data>
+    <data name="NewProjectStartBlankText" xml:space="preserve">
+    <value>En komplet identitetsløsning og indstillingerne virker allerede. Du bygger resten.</value>
+  </data>
+    <data name="NewProjectSummaryTry" xml:space="preserve">
+    <value>{0}, sat op til en hurtig prøve, med eksempelsider</value>
+  </data>
+    <data name="NewProjectSummaryReal" xml:space="preserve">
+    <value>{0}, sat op som et rigtigt produkt med PostgreSQL</value>
+  </data>
+    <data name="NewProjectSummaryIdentity" xml:space="preserve">
+    <value>Oprettelse og login med adgangsnøgler og totrinsbekræftelse, roller og indstillinger</value>
+  </data>
+    <data name="NewProjectSummaryTenants" xml:space="preserve">
+    <value>Flere kundevirksomheder, hver med sine egne brugere og data</value>
+  </data>
+    <data name="NewProjectSummaryAssistant" xml:space="preserve">
+    <value>En AI-assistent til dine brugere og liveopdateringer</value>
+  </data>
+    <data name="NewProjectSummaryOffline" xml:space="preserve">
+    <value>Virker uden internet, med en kopi af dataene på hver enhed</value>
+  </data>
+    <data name="NewProjectSummarySentry" xml:space="preserve">
+    <value>Fejl, logs og nedbrud i Android- og iOS-apps sendt til din egen Sentry-konto</value>
+  </data>
+    <data name="NewProjectSummaryAppInsights" xml:space="preserve">
+    <value>Fejl og logs sendt til din egen Application Insights</value>
+  </data>
+    <data name="NewProjectSummaryOwnServer" xml:space="preserve">
+    <value>Fejl og logs gemt på din egen server</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>{0}-udseendet, i lys og mørk tilstand</value>
+  </data>
+    <data name="NewProjectSummaryWebOnly" xml:space="preserve">
+    <value>Webappen sat op på denne computer og alle fem apps i koden</value>
+  </data>
+    <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
+    <value>Webappen og {0} sat op på denne computer og alle fem apps i koden</value>
+  </data>
+    <data name="NewProjectSummaryLanding" xml:space="preserve">
+    <value>Din egen landingsside og Workbench til at designe sider</value>
+  </data>
+    <data name="NewProjectSummaryGitHub" xml:space="preserve">
+    <value>Et privat GitHub-repository på din egen konto</value>
+  </data>
+    <data name="NewProjectEstimate" xml:space="preserve">
+    <value>Hvad opsætningen kræver</value>
+  </data>
+    <data name="NewProjectEstimateDownload" xml:space="preserve">
+    <value>Cirka {0} GB at downloade</value>
+  </data>
+    <data name="NewProjectEstimateMinutes" xml:space="preserve">
+    <value>{0} til {1} minutter</value>
+  </data>
+    <data name="NewProjectEstimateDisk" xml:space="preserve">
+    <value>{0} GB ledig plads</value>
+  </data>
+    <data name="NewProjectDatabaseTitle" xml:space="preserve">
+    <value>Hvor skal dine data bo?</value>
+  </data>
+    <data name="NewProjectDatabaseTryNote" xml:space="preserve">
+    <value>En hurtig prøve gemmer dine data i én fil (SQLite), så der er ingen database at sætte op. Vælg “Mit rigtige produkt” for at vælge en database.</value>
+  </data>
+    <data name="NewProjectSqlServerWarning" xml:space="preserve">
+    <value>På en Linux-server er kun SQL Server Express gratis: op til 50 GB pr. database og ingen planlagte sikkerhedskopier.</value>
+  </data>
+    <data name="NewProjectOfflineTitle" xml:space="preserve">
+    <value>Skal den kunne fungere uden internet?</value>
+  </data>
+    <data name="NewProjectOfflineLabel" xml:space="preserve">
+    <value>Virker offline</value>
+  </data>
+    <data name="NewProjectOfflineText" xml:space="preserve">
+    <value>Gemmer en kopi af hver brugers data og filer, f.eks. billeder, på deres telefon, computer og browser, så de kan arbejde videre uden internet. De fleste apps har ikke brug for det.</value>
+  </data>
+    <data name="NewProjectOfflineWarning" xml:space="preserve">
+    <value>Offlinearbejde er indbygget i dit projekt, både for data og for filer som billeder. Men det gør også forretningssiden af dit projekt mere kompliceret, og det kan ikke undgås: Når to personer ændrer det samme, mens de er offline, skal nogen afgøre, hvilken ændring der gælder. Har du ikke brug for det, anbefaler vi virkelig, at du slår det fra igen.</value>
+  </data>
+    <data name="NewProjectGitHubTitle" xml:space="preserve">
+    <value>Hvor skal din kode opbevares?</value>
+  </data>
+    <data name="NewProjectGitHubLabel" xml:space="preserve">
+    <value>Opret et privat GitHub-repository</value>
+  </data>
+    <data name="NewProjectGitHubText" xml:space="preserve">
+    <value>Holder din kode og dens historik sikker på din egen GitHub-konto og udgiver senere din app til din server. Du logger ind på GitHub én gang, i din browser; en gratis konto er nok.</value>
+  </data>
+    <data name="NewProjectPostgreSqlText" xml:space="preserve">
+    <value>Gratis, populær og det sikre valg til et rigtigt produkt.</value>
+  </data>
+    <data name="NewProjectSqliteText" xml:space="preserve">
+    <value>Alt i én fil, intet at sætte op. Flyt til PostgreSQL, før du lancerer.</value>
+  </data>
+    <data name="NewProjectSqlServerText" xml:space="preserve">
+    <value>Microsofts database, udbredt i virksomheder.</value>
+  </data>
+    <data name="NewProjectMySqlText" xml:space="preserve">
+    <value>Tilbydes af de fleste hostingfirmaer.</value>
+  </data>
+    <data name="NewProjectFilmTitle" xml:space="preserve">
+    <value>Se det én gang: hele vejen på {0}, på under et minut</value>
+  </data>
+    <data name="NewProjectFilmRightClick" xml:space="preserve">
+    <value>Højreklik</value>
+  </data>
+    <data name="NewProjectFilmUac" xml:space="preserve">
+    <value>Kontrol af brugerkonti</value>
+  </data>
+    <data name="NewProjectFilmUacQuestion" xml:space="preserve">
+    <value>Vil du tillade, at denne app foretager ændringer på din enhed?</value>
+  </data>
+    <data name="NewProjectFilmYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+    <data name="NewProjectFilmNo" xml:space="preserve">
+    <value>Nej</value>
+  </data>
+    <data name="NewProjectFilmApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+    <data name="NewProjectFilmPay" xml:space="preserve">
+    <value>Betal</value>
+  </data>
+    <data name="NewProjectFilmBuiltHere" xml:space="preserve">
+    <value>Bygget på din computer</value>
+  </data>
+    <data name="NewProjectFilmBuiltHereText" xml:space="preserve">
+    <value>I dit projekts mappe, af den AI, du har valgt.</value>
+  </data>
+    <data name="NewProjectFilmPrivate" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+    <data name="NewProjectFilmPrivateText" xml:space="preserve">
+    <value>bit Fabric ser aldrig din kode, dine data eller dine prompts. Du vælger, hvilken AI der gør.</value>
+  </data>
+    <data name="NewProjectFilmYours" xml:space="preserve">
+    <value>Dit at beholde</value>
+  </data>
+    <data name="NewProjectFilmYoursText" xml:space="preserve">
+    <value>Ingen leverandørbinding: host din app på en hvilken som helst server, du vælger, og dit projekts egne skills udruller den sikkert dertil.</value>
+  </data>
+    <data name="NewProjectFilmPrompt" xml:space="preserve">
+    <value>Byg kassesiden til mig</value>
+  </data>
+    <data name="NewProjectFilmPrevious" xml:space="preserve">
+    <value>Forrige trin</value>
+  </data>
+    <data name="NewProjectFilmNext" xml:space="preserve">
+    <value>Næste trin</value>
+  </data>
+    <data name="NewProjectFilmCopy" xml:space="preserve">
+    <value>Tryk på Kopiér på bitfabric.co.</value>
+  </data>
+    <data name="NewProjectFilmStart" xml:space="preserve">
+    <value>Åbn menuen Start.</value>
+  </data>
+    <data name="NewProjectFilmSearchMac" xml:space="preserve">
+    <value>Skriv Terminal, og tryk derefter på Retur.</value>
+  </data>
+    <data name="NewProjectFilmSearchWindows" xml:space="preserve">
+    <value>Skriv powershell, og klik derefter på Windows PowerShell.</value>
+  </data>
+    <data name="NewProjectFilmSpotlight" xml:space="preserve">
+    <value>Tryk på Command og mellemrum samtidig.</value>
+  </data>
+    <data name="NewProjectFilmOpenLinux" xml:space="preserve">
+    <value>Tryk på Ctrl, Alt og T samtidig. En terminal åbner.</value>
+  </data>
+    <data name="NewProjectFilmPasteClick" xml:space="preserve">
+    <value>Højreklik inde i vinduet. Linjen bliver indsat.</value>
+  </data>
+    <data name="NewProjectFilmPasteMac" xml:space="preserve">
+    <value>Tryk på Command og V. Linjen bliver indsat.</value>
+  </data>
+    <data name="NewProjectFilmPasteKeys" xml:space="preserve">
+    <value>Tryk på Ctrl, Shift og V. Linjen bliver indsat.</value>
+  </data>
+    <data name="NewProjectFilmEnterMac" xml:space="preserve">
+    <value>Tryk på Retur. Opsætningen starter.</value>
+  </data>
+    <data name="NewProjectFilmEnter" xml:space="preserve">
+    <value>Tryk på Enter. Opsætningen starter.</value>
+  </data>
+    <data name="NewProjectFilmAllow" xml:space="preserve">
+    <value>Windows beder én gang om tilladelse. Klik på Ja.</value>
+  </data>
+    <data name="NewProjectFilmAppOpens" xml:space="preserve">
+    <value>Din app åbner af sig selv og kører på din computer.</value>
+  </data>
+    <data name="NewProjectFilmPromptCaption" xml:space="preserve">
+    <value>Til sidst åbner VS Code med din AI. Bed om det, du vil have, med dine egne ord.</value>
+  </data>
+    <data name="NewProjectFilmYoursCaption" xml:space="preserve">
+    <value>Den er bygget på din computer, og den er din. bit Fabric ser aldrig din kode, dine data eller dine prompts.</value>
+  </data>
+    <data name="NewProjectFilmSettingUp" xml:space="preserve">
+    <value>Sætter {0} op…</value>
+  </data>
+    <data name="NewProjectWhicheverComputerYouHaveYouGetEvery" xml:space="preserve">
+    <value>Hver app, du sætter op på din computer, kræver en større download og en installation. Til gengæld koster det dig intet at prøve den der.</value>
+  </data>
+    <data name="NewProjectSuperTechnicalDefaults" xml:space="preserve">
+    <value>Supertekniske: skabelonens standardindstillinger</value>
+  </data>
+    <data name="NewProjectSuperTechnicalChanged" xml:space="preserve">
+    <value>Supertekniske: {0} ændret</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflare" xml:space="preserve">
+    <value>Lever appen via Cloudflare</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflareText" xml:space="preserve">
+    <value>Dets netværk bringer appen tættere på folk, så den indlæses hurtigere, og din server har mindre at lave.</value>
+  </data>
+    <data name="NewProjectOptionDefault" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+    <data name="NewProjectOptionBuiltIn" xml:space="preserve">
+    <value>Indbygget</value>
+  </data>
+    <data name="NewProjectOptionFramework" xml:space="preserve">
+    <value>C# .NET-version</value>
+  </data>
+    <data name="NewProjectOptionApi" xml:space="preserve">
+    <value>API-hosting</value>
+  </data>
+    <data name="NewProjectOptionFilesStorage" xml:space="preserve">
+    <value>Fillager</value>
+  </data>
+    <data name="NewProjectOptionCaptcha" xml:space="preserve">
+    <value>Beskyttelse mod bots</value>
+  </data>
+    <data name="NewProjectOptionIntroLead" xml:space="preserve">
+    <value>Projektskabelonens øvrige indstillinger, hver sat til sin standard. De fleste projekter ændrer dem aldrig, og din AI kan ændre dem alle senere.</value>
+  </data>
+    <data name="NewProjectOptionBuiltInLead" xml:space="preserve">
+    <value>Det, projektet kommer med ud over dine funktioner.</value>
+  </data>
+    <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
+    <value>Den version af C# .NET, projektet er bygget på. Din apps UI kører i browseren og, i dens apps, i en WebView, så HTML, CSS og JavaScript virker der, og det gør C# .NET også: via WebAssembly i browseren og native i apps. Uden for browseren kører koden native, så Java- og Kotlin-biblioteker virker på Android, og Swift- og Objective-C-biblioteker på iPhone, iPad og Mac.</value>
+  </data>
+    <data name="NewProjectOptionApiLead" xml:space="preserve">
+    <value>Om API'et kan udgives separat fra webappen, når der er behov for det.</value>
+  </data>
+    <data name="NewProjectOptionFilesStorageLead" xml:space="preserve">
+    <value>Hvor de filer, folk uploader, fx profilbilleder, opbevares.</value>
+  </data>
+    <data name="NewProjectOptionCaptchaLead" xml:space="preserve">
+    <value>Forhindrer bots i at oprette konti på tilmeldingssiden.</value>
+  </data>
+    <data name="NewProjectOptionAspireLead" xml:space="preserve">
+    <value>Kører databasen, Redis, fillageret og en testmailserver for dig, mens du bygger.</value>
+  </data>
+    <data name="NewProjectOptionRedisLead" xml:space="preserve">
+    <value>En delt cache og baggrundsjob, så appen kan køre på mere end én server.</value>
+  </data>
+    <data name="NewProjectOptionCloudflareLead" xml:space="preserve">
+    <value>Leverer appen via Cloudflares netværk, så den indlæses hurtigere, og din server har mindre at lave.</value>
+  </data>
+    <data name="NewProjectOptionBrouterLead" xml:space="preserve">
+    <value>Indlejrede sider, beskyttede sider og sider, der bevarer deres tilstand. Fra beholder Blazors egen router.</value>
+  </data>
+    <data name="NewProjectOptionAdsLead" xml:space="preserve">
+    <value>Belønnede reklamer: folk ser en til gengæld for noget, du giver dem.</value>
+  </data>
+    <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
+    <value>Inde i webappen</value>
+  </data>
+    <data name="NewProjectOptionApiStandalone" xml:space="preserve">
+    <value>Et selvstændigt projekt</value>
+  </data>
+    <data name="NewProjectOptionStorageLocal" xml:space="preserve">
+    <value>Serverens egen disk</value>
+  </data>
+    <data name="NewProjectOptionStorageS3" xml:space="preserve">
+    <value>S3-kompatibelt lager</value>
+  </data>
+    <data name="NewProjectOptionStorageOther" xml:space="preserve">
+    <value>Et andet lager</value>
+  </data>
+    <data name="NewProjectOptionNone" xml:space="preserve">
+    <value>Ingen</value>
+  </data>
+    <data name="NewProjectOptionNet10Text" xml:space="preserve">
+    <value>Langtidssupport: opdateringer i tre år.</value>
+  </data>
+    <data name="NewProjectOptionNet11Text" xml:space="preserve">
+    <value>Den nyeste version, med en kortere supportperiode.</value>
+  </data>
+    <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
+    <value>API'et er en del af webappens projekt, så de to altid udgives sammen.</value>
+  </data>
+    <data name="NewProjectOptionApiStandaloneText" xml:space="preserve">
+    <value>API'et kan udgives og skaleres separat fra webappen efter behov eller sammen med den.</value>
+  </data>
+    <data name="NewProjectOptionStorageLocalText" xml:space="preserve">
+    <value>Intet andet at sætte op.</value>
+  </data>
+    <data name="NewProjectOptionStorageS3Text" xml:space="preserve">
+    <value>Amazon S3, Cloudflare R2 eller ethvert lager, der taler S3.</value>
+  </data>
+    <data name="NewProjectOptionStorageAzureText" xml:space="preserve">
+    <value>Microsoft Azures fillager.</value>
+  </data>
+    <data name="NewProjectOptionStorageOtherText" xml:space="preserve">
+    <value>Ethvert lager, som FluentStorage understøtter, og som du selv sætter op.</value>
+  </data>
+    <data name="NewProjectOptionCaptchaNoneText" xml:space="preserve">
+    <value>Alle kan tilmelde sig uden tjekket.</value>
+  </data>
+    <data name="NewProjectPageTitle" xml:space="preserve">
+    <value>Start din app med bit Fabric</value>
+  </data>
+    <data name="NewProjectPageDescription" xml:space="preserve">
+    <value>Vælg, hvad din app har brug for, og kopiér én linje: et fuldt udstyret projekt lander på din computer, klar til, at din AI bygger videre på det. bit Fabric ser aldrig dets kode, dets data, dets brugere eller dets prompts.</value>
+  </data>
+    <data name="NewProjectSetUpExistingLink" xml:space="preserve">
+    <value>sætte et projekt op, der allerede findes</value>
+  </data>
+    <data name="NewProjectElsewhereTitle" xml:space="preserve">
+    <value>En anden computer eller en holdkammerat?</value>
+  </data>
+    <data name="NewProjectElsewhereText" xml:space="preserve">
+    <value>Når dit projekt ligger på GitHub, gør én linje fra denne side det klar på enhver computer:</value>
+  </data>
+    <data name="NewProjectElsewhereLink" xml:space="preserve">
+    <value>Sæt et projekt op, der allerede findes</value>
+  </data>
+    <data name="NewProjectSafeTitle" xml:space="preserve">
+    <value>Hvorfor er denne linje sikker?</value>
+  </data>
+    <data name="NewProjectSafeForYourUser" xml:space="preserve">
+    <value>Installationsprogrammet lægger Microsofts gratis udviklerværktøjer, fra Microsoft, og bit CLI, fra nuget.org, i din brugers mappe, uden administratorrettigheder.</value>
+  </data>
+</root>

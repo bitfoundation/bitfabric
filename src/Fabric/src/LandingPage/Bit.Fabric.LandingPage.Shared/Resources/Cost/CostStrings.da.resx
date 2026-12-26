@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+  <data name="CostPageTitle" xml:space="preserve">
+    <value>Hvorfor en rigtig app koster mindre med bit Fabric</value>
+  </data>
+  <data name="CostPageDescription" xml:space="preserve">
+    <value>Vurder prisen på dit projekt, ikke hvad et enkelt token koster: hvor mange tokens en opgave kræver, ifølge Anthropics egne tal, og hvor mange et helt projekt kræver, når bit Fabric allerede har bygget meget af det og skærer ned på omgangene med omarbejde.</value>
+  </data>
+  <data name="CostLead" xml:space="preserve">
+    <value>Prisen på et token er det første tal, du ser. Det, du reelt betaler, afhænger af, hvor mange tokens hver opgave kræver, og hvor mange opgaver hele dit projekt kræver. Det er dér, bit Fabric gør forskellen.</value>
+  </data>
+  <data name="CostBuiltTitle" xml:space="preserve">
+    <value>Allerede bygget, så din AI bruger intet på det</value>
+  </data>
+  <data name="CostBuiltIntro" xml:space="preserve">
+    <value>Bygget og testet før din første prompt. Deres tokens går i stedet til din idé, og deres sikkerhed hviler ikke på din AI alene.</value>
+  </data>
+  <data name="CostBuiltPlatforms" xml:space="preserve">
+    <value>Fem platforme, én kodebase</value>
+  </data>
+  <data name="CostBuiltPlatformsText" xml:space="preserve">
+    <value>Web, Android, iOS, Windows og macOS, alt fra den samme kode.</value>
+  </data>
+  <data name="CostBuiltTests" xml:space="preserve">
+    <value>Tests og en pipeline</value>
+  </data>
+  <data name="CostBuiltTestsText" xml:space="preserve">
+    <value>Tests, der kører før hver udgivelse, og en pipeline, der bygger og udruller din app.</value>
+  </data>
+  <data name="CostRoundsTitle" xml:space="preserve">
+    <value>Færre omgange med trial and error</value>
+  </data>
+  <data name="CostRoundsIntro" xml:space="preserve">
+    <value>Hver omgang af "det var ikke det, jeg mente" betales to gange: én gang for at bygge det og én gang for at bygge det igen. bit Fabrics AI arbejder, som et omhyggeligt team gør, så hver del bygges én gang.</value>
+  </data>
+  <data name="CostTrialTitle" xml:space="preserve">
+    <value>At bygge ved at prøve sig frem</value>
+  </data>
+  <data name="CostTrialPrompt" xml:space="preserve">
+    <value>Prompt</value>
+  </data>
+  <data name="CostTrialBuilt" xml:space="preserve">
+    <value>Bygget</value>
+  </data>
+  <data name="CostTrialNotIt" xml:space="preserve">
+    <value>Ikke det, jeg mente</value>
+  </data>
+  <data name="CostTrialAgain" xml:space="preserve">
+    <value>Bygget igen</value>
+  </data>
+  <data name="CostTrialBroke" xml:space="preserve">
+    <value>Ødelagde noget andet</value>
+  </data>
+  <data name="CostTrialRepeat" xml:space="preserve">
+    <value>Og en omgang til</value>
+  </data>
+  <data name="CostWayTitle" xml:space="preserve">
+    <value>Med bit Fabric</value>
+  </data>
+  <data name="CostWayPlan" xml:space="preserve">
+    <value>Planlægger det med dig</value>
+  </data>
+  <data name="CostWayPlanText" xml:space="preserve">
+    <value>Den spørger om det, den har brug for at vide, og skriver beslutningerne ind i dit projekt, så næste session ikke starter forfra.</value>
+  </data>
+  <data name="CostWayShow" xml:space="preserve">
+    <value>Viser dig det først</value>
+  </data>
+  <data name="CostWayShowText" xml:space="preserve">
+    <value>Skærmene på eksempeldata, på alle enheder, i Workbench, før der skrives kode.</value>
+  </data>
+  <data name="CostWayBuild" xml:space="preserve">
+    <value>Bygger det</value>
+  </data>
+  <data name="CostWayBuildText" xml:space="preserve">
+    <value>På det, der allerede er bygget og testet.</value>
+  </data>
+  <data name="CostWayCheck" xml:space="preserve">
+    <value>Gennemgår og tester</value>
+  </data>
+  <data name="CostWayCheckText" xml:space="preserve">
+    <value>Den tjekker sit eget arbejde og tilføjer tests, før den siger, at den er færdig.</value>
+  </data>
+  <data name="CostWayDone" xml:space="preserve">
+    <value>Færdig</value>
+  </data>
+  <data name="CostWayDoneText" xml:space="preserve">
+    <value>Bygget én gang, og det bliver ved med at virke.</value>
+  </data>
+  <data name="CostRoundsLine" xml:space="preserve">
+    <value>En fejl fundet i planen koster en sætning. Fundet efter lanceringen koster den en genopbygning.</value>
+  </data>
+  <data name="CostModelsTitle" xml:space="preserve">
+    <value>Tokens pr. opgave tæller mere end prisen pr. token</value>
+  </data>
+  <data name="CostModelsIntro" xml:space="preserve">
+    <value>Ved første øjekast ser prisen pr. token ud til at være det, der afgør omkostningen. Det, du reelt betaler, er de tokens, en opgave kræver. Anthropic, der laver Claude, viser det med sine egne modeller og anbefaler at sammenligne dem ud fra, hvad en færdig opgave koster.</value>
+  </data>
+  <data name="CostModelsTokenTitle" xml:space="preserve">
+    <value>Pris pr. million tokens, input / output</value>
+  </data>
+  <data name="CostModelsTokenLine" xml:space="preserve">
+    <value>Dobbelt pris for hvert token.</value>
+  </data>
+  <data name="CostModelsTaskTitle" xml:space="preserve">
+    <value>Pris pr. løst kodeopgave</value>
+  </data>
+  <data name="CostModelsTaskLine" xml:space="preserve">
+    <value>Cirka {0} mere pr. løst opgave, med næsten samme andel af løste opgaver: {1} og {2}.</value>
+  </data>
+  <data name="CostModelsDefaultEffort" xml:space="preserve">
+    <value>ved standardindsats</value>
+  </data>
+  <data name="CostModelsLowEffort" xml:space="preserve">
+    <value>ved lav indsats</value>
+  </data>
+  <data name="CostModelsEarlier" xml:space="preserve">
+    <value>Da Opus 4.5 kom, rapporterede Anthropic, at den ved middel indsats matchede Sonnet 4.5's bedste kodescore med {0} færre output-tokens.</value>
+  </data>
+  <data name="CostModelsWhy" xml:space="preserve">
+    <value>Så prisen pr. token er kun der, hvor omkostningen starter. Det, der afgør den, er, hvor mange tokens hele dit projekt kræver.</value>
+  </data>
+  <data name="CostQuestionModel" xml:space="preserve">
+    <value>Hvilken model skal jeg bygge med?</value>
+  </data>
+  <data name="CostAnswerModel" xml:space="preserve">
+    <value>Den stærkeste, din plan tilbyder. Anthropics eget råd er at starte det meste agentarbejde på Opus og sammenligne modeller ud fra, hvad en færdig opgave koster. bit Fabric fungerer med alle agenter, så valget forbliver dit, og du kan ændre det når som helst.</value>
+  </data>
+  <data name="CostQuestionPay" xml:space="preserve">
+    <value>Hvad betaler jeg for?</value>
+  </data>
+  <data name="CostAnswerPay" xml:space="preserve">
+    <value>Din AI-plan, direkte fra dens udvikler, en server direkte fra en host, cirka {0} om måneden, og et domæne. bit Fabrics licens er gratis for dit første projekt og 10 € eller 80 € om måneden for flere. Prissiden viser alle omkostninger.</value>
+  </data>
+  <data name="CostSourcesIntro" xml:space="preserve">
+    <value>Anthropics egne sider, hver læst den {0}. Tallene på denne side fører hertil.</value>
+  </data>
+  <data name="CostCachedTitle" xml:space="preserve">
+    <value>Dens instruktioner koster lidt og sparer meget</value>
+  </data>
+  <data name="CostCachedIntro" xml:space="preserve">
+    <value>Dit bit Fabric-projekt giver din AI mange instruktioner, skills og værktøjer, som den læser ved hver forespørgsel. De ændrer sig sjældent, så AI-udbydere holder dem i deres prompt-cache, hvor det kun koster en brøkdel af den normale pris at læse dem igen.</value>
+  </data>
+  <data name="CostCachedPanelTitle" xml:space="preserve">
+    <value>En million tokens instruktioner, på {0}</value>
+  </data>
+  <data name="CostCachedWithout" xml:space="preserve">
+    <value>Uden cachen</value>
+  </data>
+  <data name="CostCachedFrom" xml:space="preserve">
+    <value>Fra cachen</value>
+  </data>
+  <data name="CostCachedPanelLine" xml:space="preserve">
+    <value>En tyvendedel af prisen, ved hver forespørgsel efter den første.</value>
+  </data>
+  <data name="CostCachedLine" xml:space="preserve">
+    <value>De holder din AI på planen, dit projekts konventioner og dets tests, så hver del bygges rigtigt første gang. Det sparer langt mere, end de koster.</value>
+  </data>
+  <data name="CostReadDate" xml:space="preserve">
+    <value>27. november 2026</value>
+  </data>
+  <data name="CostPublishedOn" xml:space="preserve">
+    <value>Udgivet den {0}.</value>
+  </data>
+  <data name="CostOpus45Date" xml:space="preserve">
+    <value>24. november 2025</value>
+  </data>
+  <data name="CostProjectTitle" xml:space="preserve">
+    <value>Tokens pr. projekt tæller endnu mere</value>
+  </data>
+  <data name="CostProjectIntro" xml:space="preserve">
+    <value>Et rigtigt produkt består af mange funktioner, og hver af dem kræver tokens. bit Fabric starter dit projekt med mange af dem allerede bygget og testet og arbejder på en måde, der skærer ned på omgangene med omarbejde.</value>
+  </data>
+  <data name="CostLessTitle" xml:space="preserve">
+    <value>Så dit projekt koster mindre</value>
+  </data>
+  <data name="CostLessText" xml:space="preserve">
+    <value>Færre tokens til hver opgave, ingen til det, der allerede er bygget, færre omgange med omarbejde og den bedste AI-aftale, når en dukker op. Samlet set en lavere regning for hele projektet.</value>
+  </data>
+  <data name="CostLessLink" xml:space="preserve">
+    <value>Se regningen, linje for linje</value>
+  </data>
+  <data name="CostSwitchTitle" xml:space="preserve">
+    <value>Og du skifter til den bedste AI-aftale uden at miste noget</value>
+  </data>
+  <data name="CostSwitchIntro" xml:space="preserve">
+    <value>bit Fabric opbevarer dine specifikationer, dokumenter og beslutninger som filer på din gratis GitHub-konto, ikke i én AI's chat. Så når Claude, Codex eller en anden har et bedre tilbud, skifter du til den og fortsætter, hvor du slap, med den samme Workbench, dens Progress-side og dens boards.</value>
+  </data>
+  <data name="CostSwitchLine" xml:space="preserve">
+    <value>En lavere regning, uden at dit projekts kvalitet falder.</value>
+  </data>
+  <data name="CostSwitchLink" xml:space="preserve">
+    <value>Se dem i Workbench</value>
+  </data>
+</root>

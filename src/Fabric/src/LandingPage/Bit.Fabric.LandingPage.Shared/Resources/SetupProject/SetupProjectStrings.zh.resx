@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="SetupProjectTitle" xml:space="preserve">
+    <value>在这台电脑上设置您的项目</value>
+  </data>
+    <data name="SetupProjectPageTitle" xml:space="preserve">
+    <value>用 bit Fabric 设置您的项目</value>
+  </data>
+    <data name="SetupProjectPageDescription" xml:space="preserve">
+    <value>同事的项目，或您在另一台电脑上的项目：粘贴其仓库地址，复制一行命令，即可克隆并准备好它。bit Fabric 绝不会看到您输入的地址。</value>
+  </data>
+    <data name="SetupProjectLede" xml:space="preserve">
+    <value>无论是为同事、为您的另一台电脑，还是为您之前留待以后的应用：一行命令就能在这里准备好您的项目及其工具和应用，就像在创建它的那台电脑上一样。</value>
+  </data>
+    <data name="SetupProjectWhereTitle" xml:space="preserve">
+    <value>您的项目现在在哪里？</value>
+  </data>
+    <data name="SetupProjectInRepository" xml:space="preserve">
+    <value>在它的仓库中，例如 GitHub 上</value>
+  </data>
+    <data name="SetupProjectOnThisComputer" xml:space="preserve">
+    <value>已经在这台电脑上</value>
+  </data>
+    <data name="SetupProjectOnThisComputerHint" xml:space="preserve">
+    <value>在项目文件夹（包含 .slnx 文件的那个）中打开终端，并在那里粘贴这一行。</value>
+  </data>
+    <data name="SetupProjectRepositoryLabel" xml:space="preserve">
+    <value>您的仓库地址</value>
+  </data>
+    <data name="SetupProjectRepositoryHint" xml:space="preserve">
+    <value>从仓库页面复制：在 GitHub 上，它在绿色的 Code 按钮下。</value>
+  </data>
+    <data name="SetupProjectRepositoryNotValid" xml:space="preserve">
+    <value>这看起来不像仓库地址。仓库地址类似 https://github.com/acme/Bluebird，各部分只包含字母、数字和 . - _ ~。</value>
+  </data>
+    <data name="SetupProjectTrustWarning" xml:space="preserve">
+    <value>这一行会把 {0} 复制到这台电脑并在此运行其代码。请仅对您信任的仓库粘贴它。</value>
+  </data>
+    <data name="SetupProjectGetItTitle" xml:space="preserve">
+    <value>在这台电脑上准备好它</value>
+  </data>
+    <data name="SetupProjectLookAroundText" xml:space="preserve">
+    <value>几分钟后，您的应用会在浏览器中打开，VS Code 也会打开您的项目。</value>
+  </data>
+    <data name="SetupProjectWaitingForAddress" xml:space="preserve">
+    <value>在上方粘贴您的仓库地址，这台电脑对应的那一行就会显示在这里。</value>
+  </data>
+    <data name="SetupProjectPrivacy" xml:space="preserve">
+    <value>无需账号。你的代码仓库地址只会出现在你复制的那一行命令里，bit Fabric 绝不会看到你项目的代码、数据、用户或提示词。</value>
+  </data>
+    <data name="SetupProjectPlanClone" xml:space="preserve">
+    <value>如果缺少 Git，会先安装它，然后把 {0} 复制到这台电脑上的单独文件夹中。对于 GitHub 上的私有仓库，浏览器会打开一次，以便您登录。</value>
+  </data>
+    <data name="SetupProjectPlanContainers" xml:space="preserve">
+    <value>当项目的数据库需要时，安装一个免费的容器引擎。</value>
+  </data>
+    <data name="SetupProjectPlanBuild" xml:space="preserve">
+    <value>构建项目并准备其数据库。</value>
+  </data>
+    <data name="SetupProjectPlanVsCode" xml:space="preserve">
+    <value>在 VS Code 中打开您的项目。</value>
+  </data>
+</root>

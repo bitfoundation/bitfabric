@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHomeCostPerMonth" xml:space="preserve">
+    <value>شهريًا</value>
+    </data>
+    <data name="AppHomeCostFreeTitle" xml:space="preserve">
+    <value>مجاني هنا، ومدفوع في أماكن أخرى</value>
+    </data>
+    <data name="AppHomeCostFreeIntro" xml:space="preserve">
+      <value>هذه مجانية إما لأنها Built-in، وإما لأن البنية السليمة والاستخدام الأمثل يجعلان حتى الخطة المجانية لدى جهة خارجية كافية حقاً، لا من تلك الخطط المجانية بالاسم فقط.</value>
+    </data>
+    <data name="AppHomeCostServerText" xml:space="preserve">
+    <value>لقاعدة البيانات وAPI.</value>
+    </data>
+    <data name="AppHomeCostServerSpec" xml:space="preserve">
+      <value>2GB RAM و1 Core CPU</value>
+    </data>
+    <data name="AppHomeCostOptional" xml:space="preserve">
+      <value>اختياري</value>
+    </data>
+    <data name="AppHomeCostMessages" xml:space="preserve">
+    <value>الرسائل النصية والبريد الإلكتروني</value>
+    </data>
+    <data name="AppHomeCostMessagesText" xml:space="preserve">
+    <value>في المتوسط (تُحتسب رسائل البريد الترويجية منفصلة*)</value>
+    </data>
+    <data name="AppHomeCostAiText" xml:space="preserve">
+    <value>مساعد الذكاء الاصطناعي والبحث الذكي.</value>
+    </data>
+    <data name="AppHomeCostStorage" xml:space="preserve">
+    <value>تخزين S3</value>
+    </data>
+    <data name="AppHomeCostStorageText" xml:space="preserve">
+    <value>الصور والملفات المرفوعة والنسخ الاحتياطية لقاعدة البيانات.</value>
+    </data>
+    <data name="AppHomeCostDomain" xml:space="preserve">
+    <value>نطاقك</value>
+    </data>
+    <data name="AppHomeCostDomainText" xml:space="preserve">
+    <value>يُجدَّد مرة كل عام.</value>
+    </data>
+    <data name="AppHomeCostStores" xml:space="preserve">
+    <value>متاجر التطبيقات</value>
+    </data>
+    <data name="AppHomeCostStoresText" xml:space="preserve">
+    <value>فقط إذا كان تطبيقك فيها: نحو 99 يورو سنويًا لـ Apple ودفعة واحدة لـ Google Play.</value>
+    </data>
+    <data name="AppHomeCostFootnote" xml:space="preserve">
+    <value>* تعتمد تكلفة الحملة الترويجية على عدد من تصل إليهم.</value>
+    </data>
+    <data name="AppHomeCostCloudflareText" xml:space="preserve">
+    <value>Storage وCDN والحماية من DDoS وأكثر من ذلك بكثير.</value>
+    </data>
+    <data name="AppHomeCostGitHubText" xml:space="preserve">
+    <value>مستودع الشيفرة والنشر.</value>
+    </data>
+    <data name="AppHomeCostSignIn" xml:space="preserve">
+    <value>الهوية وحسابات المستخدمين</value>
+    </data>
+    <data name="AppHomeCostSignInText" xml:space="preserve">
+    <value>Built-in، دون مزوّد تدفع له.</value>
+    </data>
+    <data name="AppHomeCostTelemetryText" xml:space="preserve">
+    <value>سجلات الأخطاء والمقاييس والمزيد، محفوظة على الـ VM نفسه.</value>
+    </data>
+    <data name="AppHomeCostHttps" xml:space="preserve">
+    <value>شهادات HTTPS</value>
+    </data>
+    <data name="AppHomeCostDashboardAccess" xml:space="preserve">
+    <value>وصول آمن إلى لوحات المعلومات</value>
+    </data>
+  <data name="PricingPageTitle" xml:space="preserve">
+    <value>خطط bit Fabric: مشروعك الأول مجاني، وما تدفعه لغيرنا</value>
+  </data>
+  <data name="PricingPageDescription" xml:space="preserve">
+    <value>مشروعك الأول مجاني، و⁦€10⁩ شهريًا لما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و⁦€80⁩ شهريًا لكل المشاريع. يبدأ كل مشروع جديد بفترة تجريبية، ولا يبيع bit Fabric أي رصيد للذكاء الاصطناعي. وما تدفعه لغيرنا، مكتوب بالتفصيل.</value>
+  </data>
+  <data name="PricingTitle" xml:space="preserve">
+    <value>مشروعك الأول مجاني. أبقِه تحت المراقبة بدءًا من ⁦€10⁩ شهريًا.</value>
+  </data>
+  <data name="PricingLead" xml:space="preserve">
+    <value>ترخيص مشروعك الأول مجاني، مع شهر من المراقبة لتجربته متى كنت مستعدًا. ⁦€10⁩ شهريًا تغطي ما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و⁦€80⁩ شهريًا تغطي كل المشاريع. أما الذكاء الاصطناعي والخادم والنطاق، فتدفع ثمنها للشركات التي تختارها.</value>
+  </data>
+  <data name="PricingNoCreditsTitle" xml:space="preserve">
+    <value>لا رصيد للذكاء الاصطناعي</value>
+  </data>
+  <data name="PricingNoCreditsText" xml:space="preserve">
+    <value>أنت تحضر خطة الذكاء الاصطناعي التي لديك بالفعل. لا يبيع bit Fabric أي رصيد، ولا تمر مطالباتك عبره أبدًا.</value>
+  </data>
+  <data name="PricingAlwaysTitle" xml:space="preserve">
+    <value>ما يبقى ثابتًا، أيًّا كان ما تدفعه</value>
+  </data>
+  <data name="PricingAlwaysYoursTitle" xml:space="preserve">
+    <value>كودك وبياناتك وخادمك ملكك</value>
+  </data>
+  <data name="PricingAlwaysYoursText" xml:space="preserve">
+    <value>كودك في مستودعك، ومستخدموك وبياناتهم في قاعدة بياناتك على خادمك الخاص، والمفاتيح تبقى معك.</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesTitle" xml:space="preserve">
+    <value>لا يرى bit Fabric أبدًا كودك أو بياناتك أو مطالباتك</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesText" xml:space="preserve">
+    <value>يبني الذكاء الاصطناعي لديك على حاسوبك. وأنت تختار أي ذكاء اصطناعي يرى كودك، وبأي شروط.</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingTitle" xml:space="preserve">
+    <value>يستمر تطبيقك في العمل</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingText" xml:space="preserve">
+    <value>إذا توقفت عن استخدام bit Fabric، أو إذا اختفى، يستمر تطبيقك في العمل على خادمك، دون تغيير.</value>
+  </data>
+  <data name="PricingOthersTitle" xml:space="preserve">
+    <value>ما تدفعه لغيرنا</value>
+  </data>
+  <data name="PricingOthersIntro" xml:space="preserve">
+    <value>bit Fabric بند واحد في فاتورتك. وإليك البنود الأخرى، مكتوبة بالتفصيل.</value>
+  </data>
+  <data name="PricingAiPlanTitle" xml:space="preserve">
+    <value>خطة الذكاء الاصطناعي لديك</value>
+  </data>
+  <data name="PricingAiPlanValue" xml:space="preserve">
+    <value>بدءًا من ⁦$10⁩ شهريًا</value>
+  </data>
+  <data name="PricingAiPlanText" xml:space="preserve">
+    <value>الخطة التي لديك بالفعل مع الذكاء الاصطناعي الذي اخترته: Copilot Pro بسعر ⁦$10⁩ شهريًا وClaude Pro بسعر ⁦$20⁩، كما أدرجتها مواقعها في 19 نوفمبر 2026.</value>
+  </data>
+  <data name="PricingAiFreedomTitle" xml:space="preserve">
+    <value>اختر أفضل عرض للذكاء الاصطناعي، في أي وقت</value>
+  </data>
+  <data name="PricingAiFreedomText" xml:space="preserve">
+    <value>استخدم شركة الذكاء الاصطناعي التي تقدم أفضل عرض في حينه. مشروعك بالكامل، بما في ذلك مواصفاته وقراراته، موجود في حساب GitHub المجاني الخاص بك، فلا تخسر شيئًا بالانتقال. وأيًّا كان الذكاء الاصطناعي الذي تستخدمه، يمنحك bit Fabric ما يقدمه Claude Design وClaude Artifacts: صفحات مصممة في Workbench الخاص بمشروعك، ولوحات تعرض لك خطة أو تقريرًا، على حاسوبك ودون أن تُرسل إلينا أبدًا.</value>
+  </data>
+  <data name="PricingQuestionsTitle" xml:space="preserve">
+    <value>أسئلة حول السعر</value>
+  </data>
+  <data name="PricingQuestionFree" xml:space="preserve">
+    <value>هل هو مجاني حقًا؟</value>
+  </data>
+  <data name="PricingAnswerFree" xml:space="preserve">
+    <value>ترخيص مشروعك الأول مجاني، وكذلك شهر من مراقبته وفحوصاته. لكن ليس كل شيء مجانيًا: خطة الذكاء الاصطناعي والخادم والنطاق ومتاجر التطبيقات، إذا نشرت فيها، تكلف مالًا. وتدفعه للشركات التي تختارها.</value>
+  </data>
+  <data name="PricingQuestionAccount" xml:space="preserve">
+    <value>هل أحتاج إلى حساب؟</value>
+  </data>
+  <data name="PricingAnswerAccount" xml:space="preserve">
+    <value>ليس للبدء. أجب عن بضعة أسئلة والصق سطرًا واحدًا، وسيفتح مشروعك على حاسوبك في فترته التجريبية، دون حساب ودون بطاقة. تحتاج إلى حساب عندما تحصل على ترخيصه، بما في ذلك الترخيص المجاني لمشروعك الأول، أو عندما تريد من bit Fabric مراقبة تطبيقك المباشر.</value>
+  </data>
+  <data name="PricingQuestionEarn" xml:space="preserve">
+    <value>من أين يربح bit Fabric؟</value>
+  </data>
+  <data name="PricingAnswerEarn" xml:space="preserve">
+    <value>من التراخيص ومن مراقبة تطبيقك المباشر. وليس أبدًا من بياناتك أو مطالباتك أو رصيد الذكاء الاصطناعي أو استضافة تطبيقك.</value>
+  </data>
+  <data name="PricingNotInTotal" xml:space="preserve">
+    <value>غير مشمول في الإجمالي</value>
+  </data>
+  <data name="PricingPlansTitle" xml:space="preserve">
+    <value>الخطط</value>
+  </data>
+  <data name="PricingPlansNote" xml:space="preserve">
+    <value>يبدأ كل مشروع جديد بفترة تجريبية لترخيصه مدتها {0} يومًا، دون حساب ودون بطاقة. المشروع هو تطبيق واحد مصنوع من قالب مشروعنا، الذي يتضمن تطبيقات Android وiOS وWindows وmacOS والويب، وخادمًا، وصفحة هبوط، وWorkbench، واختبارات آلية، ويعمل في كل بيئة، مثل Test وProduction. الأسعار باليورو، دون ضريبة القيمة المضافة.</value>
+  </data>
+  <data name="PricingPerMonth" xml:space="preserve">
+    <value>شهريًا</value>
+  </data>
+  <data name="PricingAMonth" xml:space="preserve">
+    <value>{0} شهريًا</value>
+  </data>
+  <data name="PricingOrAYear" xml:space="preserve">
+    <value>أو {0} سنويًا، بخصم شهرين</value>
+  </data>
+  <data name="PricingRecommended" xml:space="preserve">
+    <value>موصى بها</value>
+  </data>
+  <data name="PricingPlanCoreName" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="PricingPlanCoreAudience" xml:space="preserve">
+    <value>مشروعك الأول</value>
+  </data>
+  <data name="PricingPlanCoreOne" xml:space="preserve">
+    <value>مشروع واحد، لك أو لشركتك</value>
+  </data>
+  <data name="PricingPlanCoreTrial" xml:space="preserve">
+    <value>شهر من المراقبة والفحوصات للتجربة، بدءًا من اليوم الذي تختاره</value>
+  </data>
+  <data name="PricingPlanProName" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="PricingPlanProAudience" xml:space="preserve">
+    <value>ما يصل إلى {0} مشاريع، ما دام إجمالي إيراداتك مع التمويل الذي جمعته خلال آخر 12 شهرًا أقل من مليون يورو</value>
+  </data>
+  <data name="PricingPlanProEverything" xml:space="preserve">
+    <value>كل ما في Core، لكل مشروع</value>
+  </data>
+  <data name="PricingPlanCoreUpgrades" xml:space="preserve">
+    <value>كل ترقية، يطبقها الذكاء الاصطناعي لديك</value>
+  </data>
+  <data name="PricingPlanCoreSkills" xml:space="preserve">
+    <value>المهارات والمكتبات لمواصلة البناء</value>
+  </data>
+  <data name="PricingPlanProWatched" xml:space="preserve">
+    <value>فحوصات السلامة، والتنبيهات عبر الإشعارات الفورية والبريد الإلكتروني والرسائل النصية، وصفحة حالة</value>
+  </data>
+  <data name="PricingPlanProMetrics" xml:space="preserve">
+    <value>لوحة معلومات مباشرة لمقاييس عملك</value>
+  </data>
+  <data name="PricingPlanProScans" xml:space="preserve">
+    <value>فحوصات الأمان والسرعة وتحسين محركات البحث وإمكانية الوصول</value>
+  </data>
+  <data name="PricingPlanAllowance" xml:space="preserve">
+    <value>{0} تنبيه عبر الرسائل النصية و{1} GB من بيانات القياس عن بُعد شهريًا</value>
+  </data>
+  <data name="PricingPlanScaleName" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="PricingPlanScaleAudience" xml:space="preserve">
+    <value>كل المشاريع، أو بمجرد أن يبلغ إجمالي إيراداتك مع التمويل الذي جمعته خلال آخر 12 شهرًا مليون يورو</value>
+  </data>
+  <data name="PricingPlanScaleNoLimit" xml:space="preserve">
+    <value>لا حد لعدد المشاريع</value>
+  </data>
+  <data name="PricingPlanScaleEverything" xml:space="preserve">
+    <value>كل ما في Pro</value>
+  </data>
+  <data name="PricingPlansMore" xml:space="preserve">
+    <value>تحتاج إلى المزيد؟ بيانات القياس عن بُعد التي تتجاوز خطتك بسعر {0} لكل GB شهريًا، و{2} تنبيه إضافي عبر الرسائل النصية بسعر {1}. وسعر الـ GB ليس القصة كلها: القياس عن بُعد هنا ذكي، يحتفظ بما يهم فقط وللمدة التي تختارها، بينما تحتفظ أدوات كثيرة بكل شيء، بما في ذلك البيانات عديمة الفائدة، أو بحصة عشوائية منه.</value>
+  </data>
+  <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
+    <value>لماذا القياس عن بُعد لدينا ذكي؟</value>
+  </data>
+  <data name="PricingTelemetrySmartAnswer" xml:space="preserve">
+    <value>بدلًا من حصة عشوائية، يحتفظ بما تحتاجه لإصلاح مشكلة. كل خطأ لم يتوقعه أحد، وكل خطوة تستغرق أكثر من ثانية، يُحتفظ بها دائمًا. ومن كل ما عدا ذلك، أي الطلبات التي سارت على ما يرام والأخطاء التي يتوقعها تطبيقك أو يتعافى منها، مثل كلمة مرور خاطئة أو اتصال منقطع، يُحتفظ بنسبة {0}%، كل منها مع كل خطوات طلبه. ومن متصفح كل مستخدم أو تطبيقه، يُحتفظ بالخطأ نفسه مرة كل {1} ثانية وبما لا يزيد على {2} خطأ في الدقيقة، فلا يمكن لخطأ يتكرر في حلقة أن يستنفد خطتك. والأرقام في لوحة معلوماتك، مثل الطلبات وأزمنة الاستجابة ونسب الأخطاء ورموز الذكاء الاصطناعي لديك، لا تُؤخذ منها عينات أبدًا، فتبقى دقيقة. ويُحتفظ ببيانات القياس عن بُعد {3} يومًا ما لم تختر مدة أخرى.</value>
+  </data>
+  <data name="PricingExamplesTitle" xml:space="preserve">
+    <value>من يدفع ماذا</value>
+  </data>
+  <data name="PricingExamplesIntro" xml:space="preserve">
+    <value>بضعة أمثلة، لتجد نفسك فيها.</value>
+  </data>
+  <data name="PricingExampleStudentTitle" xml:space="preserve">
+    <value>طالب يتعلم البناء</value>
+  </data>
+  <data name="PricingExampleStudentText" xml:space="preserve">
+    <value>مشروعه الأول، مجانًا.</value>
+  </data>
+  <data name="PricingExampleFoundersTitle" xml:space="preserve">
+    <value>مؤسسان مشاركان في منتجهما الأول</value>
+  </data>
+  <data name="PricingExampleFoundersText" xml:space="preserve">
+    <value>مشروعهما الأول مجاني. ثم Pro بمجرد أن يحتاج تطبيقهما المباشر إلى المراقبة، مع متسع لمشروعين آخرين.</value>
+  </data>
+  <data name="PricingExampleCompanyTitle" xml:space="preserve">
+    <value>شركة ممولة لديها خمسة منتجات</value>
+  </data>
+  <data name="PricingExampleCompanyText" xml:space="preserve">
+    <value>Scale، دون حد لعدد المشاريع.</value>
+  </data>
+  <data name="PricingExampleOpenTitle" xml:space="preserve">
+    <value>مشروع مفتوح المصدر أو مؤسسة خيرية</value>
+  </data>
+  <data name="PricingExampleOpenText" xml:space="preserve">
+    <value>مجانًا، دون حد لعدد المشاريع.</value>
+  </data>
+  <data name="PricingSavingTitle" xml:space="preserve">
+    <value>لماذا يكلف المنتج الجاد أقل هنا</value>
+  </data>
+  <data name="PricingSavingIntro" xml:space="preserve">
+    <value>لمنتج جاد، تأتي فاتورتك الشهرية أقل مما هي في أداة بناء مستضافة، وهذا هو السبب.</value>
+  </data>
+  <data name="PricingSavingWhyAi" xml:space="preserve">
+    <value>تأتي خطة الذكاء الاصطناعي مباشرة من صانعها، والخطة تذهب أبعد بكثير من المبلغ نفسه المُنفق على الرصيد.</value>
+  </data>
+  <data name="PricingSavingWhyServer" xml:space="preserve">
+    <value>يأتي خادمك مباشرة من المستضيف، بنحو {0} شهريًا، دون حصة لأحد فوقه.</value>
+  </data>
+  <data name="PricingSavingWhyTests" xml:space="preserve">
+    <value>تعمل اختباراتك على الكمبيوتر الذي لديك بالفعل، فلا تكلف شيئًا إضافيًا.</value>
+  </data>
+  <data name="PricingSavingWhyBills" xml:space="preserve">
+    <value>كل فاتورة تأتي ممن يؤدي العمل، فترى ما يكلفه كل جزء.</value>
+  </data>
+  <data name="PricingSavingWhyContext" xml:space="preserve">
+    <value>مواصفاتك ووثائقك وقراراتك ملفات في حساب GitHub المجاني الخاص بك، فيمكنك الانتقال إلى أفضل عرض للذكاء الاصطناعي، Claude أو Codex أو غيرهما، دون أن تفقد أي سياق.</value>
+  </data>
+  <data name="PricingSavingHonest" xml:space="preserve">
+    <value>تصنع صفحة هبوط أو تطبيقًا صغيرًا وبسيطًا؟ أداة البناء المستضافة تكلف أقل لذلك، وهي الاختيار الأفضل.</value>
+  </data>
+  <data name="PricingLicenseTitle" xml:space="preserve">
+    <value>ما تدفع مقابله</value>
+  </data>
+  <data name="PricingLicenseIntro" xml:space="preserve">
+    <value>يعمل تطبيقك على خادمك الخاص، فلا يتقاضى منك bit Fabric شيئًا لاستضافته. أنت تدفع مقابل ما يُبقي المنتج الجاد آمنًا ومتقدمًا.</value>
+  </data>
+  <data name="PricingLicenseUpgradesTitle" xml:space="preserve">
+    <value>كل ترقية</value>
+  </data>
+  <data name="PricingLicenseUpgradesText" xml:space="preserve">
+    <value>يصل كل إصدار إلى مشروعك عبر الذكاء الاصطناعي لديك، مع كل إصلاح فيه.</value>
+  </data>
+  <data name="PricingLicenseSkillsTitle" xml:space="preserve">
+    <value>المهارات والمكتبات</value>
+  </data>
+  <data name="PricingLicenseSkillsText" xml:space="preserve">
+    <value>الميزات التي يحتاجها كل تطبيق جاد، مبنية بالفعل مع حالاتها الحدّية، من حل هوية متكامل إلى النشر.</value>
+  </data>
+  <data name="PricingLicenseSkillsLink" xml:space="preserve">
+    <value>اعرض كل ميزة</value>
+  </data>
+  <data name="PricingLicenseWatchedTitle" xml:space="preserve">
+    <value>تطبيقك المباشر تحت المراقبة</value>
+  </data>
+  <data name="PricingLicenseWatchedText" xml:space="preserve">
+    <value>فحوصات سلامة على مدار الساعة، وتنبيهات عبر الإشعارات الفورية والبريد الإلكتروني والرسائل النصية لحظة تعطل أي جزء.</value>
+  </data>
+  <data name="PricingLicenseMetricsTitle" xml:space="preserve">
+    <value>عملك في لمحة</value>
+  </data>
+  <data name="PricingLicenseMetricsText" xml:space="preserve">
+    <value>بطاقات مباشرة مثل المحادثات الجارية الآن، ومحاولات تسجيل الدخول الفاشلة، وتكلفة الذكاء الاصطناعي لديك، والصور المرفوعة اليوم.</value>
+  </data>
+  <data name="PricingLicenseScansTitle" xml:space="preserve">
+    <value>فحص مرة بعد مرة</value>
+  </data>
+  <data name="PricingLicenseScansText" xml:space="preserve">
+    <value>الأمان والسرعة وتحسين محركات البحث وإمكانية الوصول، تُفحص على تطبيقك المباشر.</value>
+  </data>
+  <data name="PricingLicenseNote" xml:space="preserve">
+    <value>يحتاج المنتج الجاد إلى مراقبة سلامته وفحص أمانه، أيًّا كان من يتولى ذلك؛ وهنا هو جزء من الخطة. وإرسال الرسائل النصية وتخزين بيانات القياس عن بُعد يكلفان مالًا، لذا تتضمن كل خطة حصتها ويُباع المزيد بشكل منفصل.</value>
+  </data>
+  <data name="PricingQuestionProject" xml:space="preserve">
+    <value>ما الذي يُعدّ مشروعًا؟</value>
+  </data>
+  <data name="PricingAnswerProject" xml:space="preserve">
+    <value>المشروع هو تطبيق واحد مصنوع من قالب مشروعنا، الذي يتضمن تطبيقات Android وiOS وWindows وmacOS والويب، وخادمًا، وصفحة هبوط، وWorkbench، واختبارات آلية، ويعمل في كل بيئة، مثل Test وProduction. والتطبيق الجديد المصنوع منه، بنسخه وإعادة تسميته، أو المصنوع من قالب المشروع باستخدام CLI الخاص بنا أو أي CLI آخر، هو مشروع جديد ويحتاج إلى ترخيص خاص به.</value>
+  </data>
+  <data name="PricingQuestionWhichPlan" xml:space="preserve">
+    <value>Pro أم Scale: أيهما لي؟</value>
+  </data>
+  <data name="PricingAnswerWhichPlan" xml:space="preserve">
+    <value>Pro، ما دام لديك ما يصل إلى {0} مشاريع وكان إجمالي إيراداتك (حجم المبيعات، لا الربح) مع التمويل الذي جمعته خلال آخر 12 شهرًا أقل من مليون يورو، مع احتساب كل الشركات الخاضعة للسيطرة نفسها؛ وفي عامك الأول، تقديرك له بحسن نية. وScale، بمجرد أن تريد مشاريع أكثر أو يبلغ ذلك الرقم مليون يورو. أنت تقرر: نحن لا نرى أبدًا كودك أو دفاترك.</value>
+  </data>
+  <data name="PricingQuestionFirstProject" xml:space="preserve">
+    <value>ماذا يتضمن المشروع الأول المجاني؟</value>
+  </data>
+  <data name="PricingAnswerFirstProject" xml:space="preserve">
+    <value>ترخيصه، طوال مدة بنائك له: كل ترقية، والمهارات والمكتبات. أما المراقبة والتنبيهات ومقاييس العمل والفحوصات فيمكنك تجربتها لمدة شهر، بدءًا من اليوم الذي تفعّلها فيه، إذ لا يكون لدى التطبيق الجديد الكثير ليُراقَب في البداية. وتضيف بطاقة لذلك الشهر، يُخصم منها {0}.</value>
+  </data>
+  <data name="PricingQuestionCheaper" xml:space="preserve">
+    <value>هل تكون أداة البناء المستضافة أرخص أحيانًا؟</value>
+  </data>
+  <data name="PricingAnswerCheaper" xml:space="preserve">
+    <value>نعم، لصفحة هبوط أو تطبيق صغير وبسيط. أما لمنتج جاد، منتج يهمك مستقبله، فيكلف bit Fabric أقل بكثير: تأتي خطة الذكاء الاصطناعي وخادمك مباشرة من صانعيهما، وتعمل اختباراتك على الكمبيوتر الذي لديك بالفعل، والترخيص بسعر {0} أو {1} شهريًا.</value>
+  </data>
+  <data name="PricingQuestionFreeLicense" xml:space="preserve">
+    <value>هل أحتاج إلى ترخيص إذا كنت لا أدفع شيئًا؟</value>
+  </data>
+  <data name="PricingAnswerFreeLicense" xml:space="preserve">
+    <value>نعم، ترخيص مجاني. يبدأ كل مشروع جديد بفترة تجريبية مدتها {0} يومًا، دون حساب ودون بطاقة، والترخيص المجاني لمشروعك الأول بعدها يستغرق بضع نقرات.</value>
+  </data>
+  <data name="PricingQuestionStop" xml:space="preserve">
+    <value>ماذا يحدث لتطبيقي إذا توقفت عن الدفع؟</value>
+  </data>
+  <data name="PricingAnswerStop" xml:space="preserve">
+    <value>الكود الذي تكتبه أنت والذكاء الاصطناعي لديك ملكك، ويستمر تطبيقك في العمل في الإنتاج وفي متاجر التطبيقات دون ترخيص. أما إضافة ميزة، أو إصلاح خلل، أو إصدار نسخة جديدة من تطبيقك فيحتاج إلى ترخيص. ويذهب ذلك المال إلى المكتبات التي بُني عليها قالب مشروعك وإلى نسخ جديدة من القالب، يمكن لمشروعك أن يستوعب تحسينات أمانها وأدائها وميزاتها تلقائيًا. وتأتي المراقبة والفحوصات مع خطة. قارن بأداتَي بناء مستضافتين، من وثائقهما نفسها، المقروءة في 30 نوفمبر 2026. في Lovable، تستمر صفحاتك في العمل، لكن بمجرد نفاد أرصدة الواجهة الخلفية الشهرية في الخطة المجانية، تتوقف قاعدة بيانات تطبيقك وتسجيل الدخول والتخزين، ولا يمكنك الوصول إلى بياناته أو تصديرها حتى تعود للعمل. وفي Base44، يبقى تطبيقك متاحًا، لكن نطاقك المخصص يتوقف عن العمل، ولا يمكنك تغيير كوده بنفسك، وتتسع قاعدة بياناته لـ 200 MB على الأكثر، وتتشارك دوال الواجهة الخلفية والبريد الإلكتروني والرفع واستدعاءات الذكاء الاصطناعي 100 رصيد شهريًا وتفشل لمستخدميك بمجرد نفادها. لذا عمليًا، التطبيق الذي يستخدمه الناس فعلًا يتوقف عن العمل على أي منهما بمجرد توقفك عن الدفع: فقليل من التطبيقات الحقيقية تتسع لـ 200 MB من البيانات أو لأرصدة خطة مجانية شهرية. والمشروع الذي يبدؤه الذكاء الاصطناعي لديك من الصفر لا يحتاج إلى ترخيص، ولا يبدأ بأي من هذا.</value>
+  </data>
+  <data name="PricingQuestionMore" xml:space="preserve">
+    <value>ماذا لو احتجت إلى المزيد من الرسائل النصية أو القياس عن بُعد؟</value>
+  </data>
+  <data name="PricingAnswerMore" xml:space="preserve">
+    <value>بيانات القياس عن بُعد التي تتجاوز خطتك بسعر {0} لكل GB شهريًا، و{2} تنبيه إضافي عبر الرسائل النصية بسعر {1}، تُستخدم حتى تنفد. والقياس عن بُعد يحتفظ بما يهم فقط، لذا قليل من المشاريع يحتاج إلى المزيد.</value>
+  </data>
+  <data name="PricingQuestionOpenSource" xml:space="preserve">
+    <value>هل هو مجاني للمشاريع مفتوحة المصدر والمؤسسات الخيرية؟</value>
+  </data>
+  <data name="PricingAnswerOpenSource" xml:space="preserve">
+    <value>نعم، دون حد لعدد المشاريع: مشروع كوده عام، أو تطبيقات المؤسسة الخيرية الخاصة.</value>
+  </data>
+  <data name="PricingQuestionClients" xml:space="preserve">
+    <value>أبني تطبيقات للعملاء. من يدفع؟</value>
+  </data>
+  <data name="PricingAnswerClients" xml:space="preserve">
+    <value>تعمل بترخيصك الخاص أثناء البناء. وعند التسليم يحصل عميلك على ترخيص خاص به، بالقواعد نفسها: مشروعه الأول مجاني، وإلا فبسعر {0} أو {1} شهريًا.</value>
+  </data>
+  <data name="PricingQuestionForLife" xml:space="preserve">
+    <value>هل يوجد ترخيص مدى الحياة؟</value>
+  </data>
+  <data name="PricingAnswerForLife" xml:space="preserve">
+    <value>نعم، لأول {0}: ما يعادل نحو عامين من خطتك، يُدفع مرة واحدة، {1} أو {2}، ولا ينتهي أبدًا.</value>
+  </data>
+  <data name="PricingQuestionRefund" xml:space="preserve">
+    <value>هل يوجد استرداد للمبلغ؟</value>
+  </data>
+  <data name="PricingAnswerRefund" xml:space="preserve">
+    <value>نعم. اطلب خلال {0} يومًا من الدفع وستسترد المبلغ كاملًا.</value>
+  </data>
+  <data name="PricingQuestionInvoice" xml:space="preserve">
+    <value>هل يمكنني الحصول على فاتورة برقم ضريبة القيمة المضافة الخاص بي؟</value>
+  </data>
+  <data name="PricingAnswerInvoice" xml:space="preserve">
+    <value>نعم. الأسعار هنا لا تشمل ضريبة القيمة المضافة، وتحمل كل فاتورة من شركتنا في هولندا اسم شركتك ورقم ضريبة القيمة المضافة الخاص بها.</value>
+  </data>
+</root>
