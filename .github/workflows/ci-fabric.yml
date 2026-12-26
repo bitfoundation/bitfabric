@@ -3,7 +3,9 @@ name: ci-fabric
 # bit Fabric's build, formatting and tests, on every pull request that touches it. A merge into main runs nothing: the
 # build of a Production tag runs these checks itself. Standard GitHub-hosted runners cost nothing on a public repository.
 # One run per pull request: a newer push replaces the run it outdates. A build reads this workflow's result for its
-# commit instead of running the tests again.
+# commit instead of running the tests again, or for another commit with the same files, as the squashed one on main is
+# when nothing else was merged meanwhile: a run that passes keeps an artifact named after git's id of all the files
+# (tests-passed-<id>) for 7 days.
 on:
   pull_request:
     paths:
@@ -102,3 +104,20 @@ jobs:
         name: tests-artifact
         path: ./src/Fabric/src/Tests/TestResults
         retention-days: 14
+
+    - name: Name what passed after its files
+      id: files
+      working-directory: ${{ github.workspace }}
+      run: |
+        git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/tests-passed"
+        echo "id=$(cat "$RUNNER_TEMP/tests-passed")" >> "$GITHUB_OUTPUT"
+
+    - name: Record that these files passed
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      continue-on-error: true
+      timeout-minutes: 10
+      with:
+        name: tests-passed-${{ steps.files.outputs.id }}
+        path: ${{ runner.temp }}/tests-passed
+        overwrite: true
+        retention-days: 7

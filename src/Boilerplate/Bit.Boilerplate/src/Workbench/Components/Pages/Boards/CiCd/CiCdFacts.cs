@@ -224,17 +224,20 @@ public static class CiCdFacts
           echo "::error::Production deploys the tag v$version, the version in src/Directory.Build.props, and this run is on $REF_TYPE $REF_NAME."
           exit 1
         fi
-        if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-          echo "::error::$REF_NAME points to $GITHUB_SHA, which isn't on main. Tag a commit of main."
+        sha="$(git rev-parse HEAD)"
+        if ! git merge-base --is-ancestor "$sha" origin/main; then
+          echo "::error::$REF_NAME points to $sha, which isn't on main. Tag a commit of main."
           exit 1
         fi
         if [ ! -f "openapi/$version.json" ]; then
           echo "::error::openapi/$version.json isn't in the repository. Run bit api release, commit the file it writes, and tag that commit of main."
           exit 1
         fi
-        """, [2, 6, 10]);
+        """, [2, 7, 11]);
 
     public static readonly GuideExcerpt RollBack = new(Terminal, "gh workflow run cd-production.yml --ref v1.2.2", []);
+
+    public static readonly GuideExcerpt OnePart = new(Terminal, "gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f parts=android", []);
 
     public static readonly GuideExcerpt CiSteps = new(CiFile, """
         - name: Verify formatting
@@ -263,9 +266,9 @@ public static class CiCdFacts
     public static readonly GuideExcerpt AppJobOff = new(CdTemplateFile, """
         build_blazor_hybrid_android:
           name: build blazor hybrid (android)
-          # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-          # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set its secrets (the CI/CD board, /boards/ci-cd).
-          if: false
+          # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
+          # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
+          if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'android')
           needs: ci
         """, [5, 6]);
 

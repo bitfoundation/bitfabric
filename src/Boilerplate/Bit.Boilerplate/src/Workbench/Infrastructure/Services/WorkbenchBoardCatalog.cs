@@ -313,16 +313,17 @@ public static class WorkbenchBoardCatalog
                 new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
                 new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app's job and LINUX_UPDATE_FILES_URL."),
                 //#if (aspire == true)
-                new(3, "2026-12-13T18:10:00+01:00", "Adds Zero downtime: why a new required column takes two releases. A setting only the server reads goes out by re-running deploy server, with no build.")
+                new(3, "2026-12-13T18:10:00+01:00", "Adds Zero downtime: why a new required column takes two releases. A setting only the server reads goes out by re-running deploy server, with no build."),
                 //#else
                 //#if (IsInsideProjectTemplate == true)
                 /*
                 //#endif
-                new(3, "2026-12-13T18:10:00+01:00", "Settings and secrets: a value built into the apps needs a new build.")
+                new(3, "2026-12-13T18:10:00+01:00", "Settings and secrets: a value built into the apps needs a new build."),
                 //#if (IsInsideProjectTemplate == true)
                 */
                 //#endif
                 //#endif
+                new(4, "2026-12-26T15:10:00+01:00", "Production: how to run one failed part of a release again. CI in CD: files that passed in the last 7 days aren't tested again.")
             ]
         },
         new("automated-testing", "Automated testing (Unitigration tests)", "How the tests run the real app and fake only what they must: the test server, AppClient, Playwright, bUnit, unit tests, fast tests, running them and CI, stop by stop.", BitIconName.TestBeaker, typeof(TestingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)

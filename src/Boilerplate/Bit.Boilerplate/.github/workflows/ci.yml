@@ -6,15 +6,24 @@ name: Boilerplate CI
 # as part of a CD, never on a pull request or a push: cd-template.yml calls it before every deployment, which goes out
 # only once it passes. Start it by hand (`gh workflow run ci.yml --ref <branch>`) only when there's no other way. Before a
 # pull request, run the change's own tests and `dotnet format whitespace --folder . --verify-no-changes`.
+# A CD doesn't test the same files twice, either: a run that passes keeps an artifact named after git's id of all the
+# files (tests-passed-<id>) for 7 days, and a CD whose commit has that id skips the steps below. So a second try of a
+# release, or a version Test already ran, costs a minute here. A run by hand always tests.
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      CODE_SHA:
+        description: The commit to test.
+        required: true
+        type: string
 
 env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
 
 permissions:
   contents: read
+  actions: read # To find the run that tested the same files
 
 jobs:
 
@@ -28,36 +37,61 @@ jobs:
     - name: Checkout source code
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
+          ref: ${{ inputs.CODE_SHA }}
           persist-credentials: false
+
+    # When GitHub doesn't answer, the tests run. An artifact of a fork's run doesn't count: anyone could have made it.
+    - name: Look for a run that tested the same files
+      id: passed
+      env:
+        GH_TOKEN: ${{ github.token }}
+        CODE_SHA: ${{ inputs.CODE_SHA }}
+      run: |
+        files="$(git rev-parse 'HEAD^{tree}')"
+        echo "$files" > "$RUNNER_TEMP/tests-passed"
+        echo "files=$files" >> "$GITHUB_OUTPUT"
+        if [ -z "$CODE_SHA" ]; then exit 0; fi
+        run="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tests-passed-$files" \
+          --jq '[.artifacts[] | select((.expired | not) and .workflow_run.head_repository_id == .workflow_run.repository_id)][0].workflow_run.id // empty')" || run=""
+        if [ -n "$run" ]; then
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "[Run $run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run) tested the same files and passed, so nothing is tested again." >> "$GITHUB_STEP_SUMMARY"
+        fi
 
     # The runner's preinstalled toolchains leave a thin margin once the tests are built, so drop the ones no project here uses.
     - name: Free disk space
+      if: steps.passed.outputs.run == ''
       run: |
         sudo rm -rf /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/share/powershell /usr/share/miniconda /opt/az /usr/local/lib/android/sdk/ndk
         df -h /
 
     - name: Setup .NET
+      if: steps.passed.outputs.run == ''
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
         global-json-file: global.json
 
     - name: Verify formatting
+      if: steps.passed.outputs.run == ''
       run: dotnet format whitespace --folder . --verify-no-changes
 
     # This step and the other long ones have a time limit of their own, well past their usual time (about 10 minutes for
     # this one), so a step that gets stuck fails under its own name instead of running to the job's limit.
     - name: Set up and build with bit setup
+      if: steps.passed.outputs.run == ''
       uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-12.0.0-pre-01
       timeout-minutes: 25
       with:
         arguments: --platforms android -p:EnforceCodeStyleInBuild=true
 
     - name: Check that the api still works for the app versions it supports
+      if: steps.passed.outputs.run == ''
       run: bit api check
       timeout-minutes: 10
 
     - name: Test
       id: test
+      if: steps.passed.outputs.run == ''
       run: cd src/Tests && dotnet test
       timeout-minutes: 20
 
@@ -71,5 +105,17 @@ jobs:
         retention-days: 14
 
     - name: Test the landing page
+      if: steps.passed.outputs.run == ''
       run: cd src/LandingPage/Boilerplate.LandingPage.Tests && dotnet test
       timeout-minutes: 15
+
+    - name: Record that these files passed
+      if: steps.passed.outputs.run == ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      continue-on-error: true
+      timeout-minutes: 10
+      with:
+        name: tests-passed-${{ steps.passed.outputs.files }}
+        path: ${{ runner.temp }}/tests-passed
+        overwrite: true
+        retention-days: 7

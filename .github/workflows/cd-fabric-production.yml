@@ -60,6 +60,7 @@ jobs:
     needs: check_tag
     permissions:
       contents: read
+      actions: read
       id-token: write
       attestations: write
       # build_server pushes the server's images to GitHub Container Registry.

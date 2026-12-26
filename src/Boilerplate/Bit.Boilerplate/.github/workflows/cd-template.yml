@@ -6,6 +6,14 @@ on:
       ENV_NAME:
         required: true
         type: string
+      CODE_SHA:
+        description: The commit to build and deploy. The workflows themselves are those of the commit the run is on.
+        required: true
+        type: string
+      PARTS:
+        description: What to build and deploy, "everything" or one of cd-production.yml's other parts.
+        default: everything
+        type: string
 
 env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
@@ -44,7 +52,10 @@ jobs:
     needs: check_environment
     permissions:
       contents: read
+      actions: read
     uses: ./.github/workflows/ci.yml
+    with:
+      CODE_SHA: ${{ inputs.CODE_SHA }}
 
 #if (aspire == true)
   # The server is a Docker Compose project that .NET Aspire publishes from the app host. This job builds its images on
@@ -52,6 +63,7 @@ jobs:
   # hands the Compose file to deploy_server, which runs on the environment's own server and builds nothing.
   build_server:
     name: build server
+    if: inputs.PARTS == 'everything' || inputs.PARTS == 'server'
     needs: check_environment
     runs-on: ubuntu-26.04
     timeout-minutes: 30
@@ -71,6 +83,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.CODE_SHA }}
           persist-credentials: false
 
       - name: Setup .NET
@@ -161,11 +174,12 @@ jobs:
           echo "$RUNNER_TEMP/aspire-cli" >> "$GITHUB_PATH"
 
       # Every dotnet build and publish from here on reads Directory.Build.rsp - the ones Aspire runs to build the images
-      # included - which gives them the environment the other jobs pass with -p.
+      # included - which gives them the environment, and the commit the About page names, that the other jobs pass with -p.
       - name: Pass the environment to the builds
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
-        run: echo "-p:Environment=$ENV_NAME" > Directory.Build.rsp
+          CODE_SHA: ${{ inputs.CODE_SHA }}
+        run: printf '%s\n' "-p:Environment=$ENV_NAME" "-p:GITHUB_SHA=$CODE_SHA" > Directory.Build.rsp
 
       # The web app's WebAssembly part runs on the interpreter. To compile it ahead of time, its methods that run at least,
       # uncomment this step, and raise the job's timeout-minutes to 75 and the images' step's to 45: the app runs faster in
@@ -199,8 +213,9 @@ jobs:
           ENV_NAME: ${{ inputs.ENV_NAME }}
           # The processor of the environment's server, x64 or arm64, which the images are built for: x64 when it isn't set.
           SERVER_ARCHITECTURE: ${{ vars.SERVER_ARCHITECTURE }}
+          CODE_SHA: ${{ inputs.CODE_SHA }}
         run: |
-          export REGISTRY_ENDPOINT=ghcr.io REGISTRY_REPOSITORY="${GITHUB_REPOSITORY,,}" IMAGE_TAG="${ENV_NAME,,}-$GITHUB_SHA"
+          export REGISTRY_ENDPOINT=ghcr.io REGISTRY_REPOSITORY="${GITHUB_REPOSITORY,,}" IMAGE_TAG="${ENV_NAME,,}-$CODE_SHA"
           # shellcheck disable=SC1010 # `do` is the aspire subcommand here, not the shell keyword.
           aspire do push --apphost src/Server/Boilerplate.Server.AppHost/Boilerplate.Server.AppHost.csproj --environment "$ENV_NAME" --non-interactive
 
@@ -269,6 +284,7 @@ jobs:
       - name: Write the Compose project
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
+          CODE_SHA: ${{ inputs.CODE_SHA }}
           SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
           LANDING_PAGE_ADDRESS: ${{ vars.LANDING_PAGE_ADDRESS }}
           SMTP: ${{ secrets.SMTP_CONNECTION_STRING }}
@@ -345,7 +361,7 @@ jobs:
           : > "$deploy_dir/.env.new"
           while IFS= read -r key; do
             case "$key" in
-              *_IMAGE) value="$repository/$(printf '%s' "${key%_IMAGE}" | tr '[:upper:]_' '[:lower:]-'):${ENV_NAME,,}-$GITHUB_SHA" ;;
+              *_IMAGE) value="$repository/$(printf '%s' "${key%_IMAGE}" | tr '[:upper:]_' '[:lower:]-'):${ENV_NAME,,}-$CODE_SHA" ;;
               *_PORT) value=8080 ;;
               *) value="${!key:-}" ;;
             esac
@@ -783,9 +799,9 @@ jobs:
 
   build_blazor_hybrid_windows:
     name: build blazor hybrid (windows)
-    # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
-    if: false
+    # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
+    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
+    if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'windows')
     needs: ci
     runs-on: windows-2025
     timeout-minutes: 60
@@ -799,6 +815,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.CODE_SHA }}
           persist-credentials: false
   
       - name: Setup .NET
@@ -861,7 +878,7 @@ jobs:
           # A self-contained publish is Native AOT: one 64-bit executable, which starts fastest, for Windows 10 and later.
           # For Windows 7 and 8, add -r win-x86 -p:PublishAot=false here and use -r win-x86 on vpk pack: the app then runs on CoreCLR, in 32-bit.
           # Adding -p:PublishReadyToRun=true -p:PublishReadyToRunComposite=true to that build precompiles it, so it starts faster.
-          dotnet publish Boilerplate.Client.Windows.csproj -c Release -o .\publish-result --self-contained -p:Environment=${{ inputs.ENV_NAME }}
+          dotnet publish Boilerplate.Client.Windows.csproj -c Release -o .\publish-result --self-contained -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ inputs.CODE_SHA }}
           $version = dotnet msbuild Boilerplate.Client.Windows.csproj -getProperty:Version
           if ($env:BUILD_NUMBER) { $version = "$version-build.$env:BUILD_NUMBER" }
           # Every environment's executable but Production's is named after it, such as Boilerplate.Client.Windows.Test.exe.
@@ -888,9 +905,9 @@ jobs:
 
   build_blazor_hybrid_linux:
     name: build blazor hybrid (linux)
-    # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the variables its steps read.
-    if: false
+    # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
+    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the variables its steps read.
+    if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'linux')
     needs: ci
     runs-on: ubuntu-26.04
     timeout-minutes: 45
@@ -904,6 +921,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.CODE_SHA }}
           persist-credentials: false
 
       - name: Setup .NET
@@ -954,7 +972,7 @@ jobs:
           DOTNET_ROLL_FORWARD: Major
         run: |
           cd src/Client/Boilerplate.Client.Linux
-          dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:ApplicationId=${{ vars.APP_ID }} -p:Environment=${{ inputs.ENV_NAME }}
+          dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:ApplicationId=${{ vars.APP_ID }} -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ inputs.CODE_SHA }}
           version=$(dotnet msbuild Boilerplate.Client.Linux.csproj -getProperty:Version)
           if [ -n "$BUILD_NUMBER" ]; then version="$version-build.$BUILD_NUMBER"; fi
           # Every environment's executable but Production's is named after it, such as Boilerplate.Client.Linux.Test.
@@ -987,9 +1005,9 @@ jobs:
 
   build_blazor_hybrid_android:
     name: build blazor hybrid (android)
-    # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
-    if: false
+    # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
+    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
+    if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'android')
     needs: ci
     runs-on: ubuntu-26.04
     timeout-minutes: 75
@@ -1024,6 +1042,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.CODE_SHA }}
           persist-credentials: false
 
       - name: Setup .NET
@@ -1090,7 +1109,7 @@ jobs:
           # quotes of its own, so a comma in it doesn't end the property.
           APP_TITLE: ${{ vars.APP_TITLE }}
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
-        run: dotnet publish src/Client/Boilerplate.Client.Maui/Boilerplate.Client.Maui.csproj -c Release -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=\"$APP_TITLE\"" ${BUILD_NUMBER:+-p:ApplicationVersion=$BUILD_NUMBER} -r android-arm64 -p:AndroidPackageFormat=aab -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="Boilerplate.keystore" -p:AndroidSigningKeyAlias=Boilerplate -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Environment=${{ inputs.ENV_NAME }} -f net11.0-android
+        run: dotnet publish src/Client/Boilerplate.Client.Maui/Boilerplate.Client.Maui.csproj -c Release -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=\"$APP_TITLE\"" ${BUILD_NUMBER:+-p:ApplicationVersion=$BUILD_NUMBER} -r android-arm64 -p:AndroidPackageFormat=aab -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="Boilerplate.keystore" -p:AndroidSigningKeyAlias=Boilerplate -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ inputs.CODE_SHA }} -f net11.0-android
 
       - name: Upload artifact
         id: artifact
@@ -1111,9 +1130,9 @@ jobs:
 
   build_blazor_hybrid_iOS:
     name: build blazor hybrid (iOS)
-    # Off until the app ships on this platform: every run spends Actions minutes. Turn it on for the environments that
-    # build it, such as `if: inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
-    if: false
+    # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
+    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
+    if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'iOS')
     needs: ci
     runs-on: xcode-27
     timeout-minutes: 60
@@ -1128,6 +1147,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.CODE_SHA }}
           persist-credentials: false
 
       - name: Setup .NET
@@ -1189,7 +1209,7 @@ jobs:
           # As for Android.
           APP_TITLE: ${{ vars.APP_TITLE }}
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
-        run: dotnet publish src/Client/Boilerplate.Client.Maui/Boilerplate.Client.Maui.csproj -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=\"$APP_TITLE\"" ${BUILD_NUMBER:+-p:ApplicationVersion=$BUILD_NUMBER} -p:RuntimeIdentifier=ios-arm64 -c Release -p:ArchiveOnBuild=true -p:CodesignKey="iPhone Distribution" -p:CodesignProvision="${{ vars.IOS_CODE_SIGN_PROVISION }}" -p:Environment=${{ inputs.ENV_NAME }} -f net11.0-ios
+        run: dotnet publish src/Client/Boilerplate.Client.Maui/Boilerplate.Client.Maui.csproj -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=\"$APP_TITLE\"" ${BUILD_NUMBER:+-p:ApplicationVersion=$BUILD_NUMBER} -p:RuntimeIdentifier=ios-arm64 -c Release -p:ArchiveOnBuild=true -p:CodesignKey="iPhone Distribution" -p:CodesignProvision="${{ vars.IOS_CODE_SIGN_PROVISION }}" -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ inputs.CODE_SHA }} -f net11.0-ios
 
       - name: Upload artifact
         id: artifact

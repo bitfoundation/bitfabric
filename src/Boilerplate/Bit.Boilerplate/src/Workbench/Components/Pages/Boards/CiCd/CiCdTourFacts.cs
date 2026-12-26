@@ -36,13 +36,13 @@ public static class CiCdTourFacts
             new GuideTable(["Workflow", "What it does, and what runs it"],
             [
                 ["`cd-test.yml`", "Deploys a commit to the Test environment. Runs on the tag `test-<short commit id>` pushed on the commit to try, or by hand on such a tag to go back to it."],
-                ["`cd-production.yml`", "Deploys a version to the Production environment. Runs on the tag `v<Version>` pushed on a commit of `main`, or by hand on such a tag to roll back."],
+                ["`cd-production.yml`", "Deploys a version to the Production environment. Runs on the tag `v<Version>` pushed on a commit of `main`, or by hand: on such a tag to roll back, or on `main` to run one part of a release again."],
                 ["`cd-template.yml`", "The jobs both deployments share, with `ENV_NAME` naming the environment. Called by the two above."],
                 ["`ci.yml`", "Checks the formatting, builds the whole solution with the code style enforced, checks the api's compatibility and runs the tests, but the Workbench's. Called by `cd-template.yml` before every deployment; by hand only when truly needed."],
                 ["`ci-workbench.yml`", "Runs the Workbench's tests, which no deployment waits on. By hand only: `gh workflow run ci-workbench.yml --ref <branch>`."]
             ]),
             new GuideVisual(CiCdVisuals.Pipeline),
-            new GuideText("The two CD workflows only check their tag, then call `cd-template.yml` with `ENV_NAME` set to `Test` or `Production`. So a job you add, or one you turn on, goes in `cd-template.yml`, and both environments get it; an `if:` on `inputs.ENV_NAME` keeps it to one."),
+            new GuideText("The two CD workflows only check their tag, then call `cd-template.yml` with that commit and `ENV_NAME` set to `Test` or `Production`. So a job you add, or one you turn on, goes in `cd-template.yml`, and both environments get it; an `if:` on `inputs.ENV_NAME` keeps it to one."),
             new GuideText("The runs of one workflow queue up instead of overlapping, and one that has started is never cancelled halfway: two tags pushed close together would otherwise finish out of order and leave the older commit deployed."),
             new GuideCode(CiCdFacts.Queue),
             new GuideText("Two steps use short composite actions from [bitfoundation/bitfabric](https://github.com/bitfoundation/bitfabric/tree/main/.github/actions/bit-bp), at the release tag of the template version `bit.json` records, so the workflows stay short and get their fixes with each upgrade:"),
@@ -104,7 +104,9 @@ public static class CiCdTourFacts
                 //#if (aspire == true)
                 "Production deploys only a recorded api: `bit api check --release` stops the deployment unless the release kept the api it ships as `openapi/<version>.json` and that api still works for every app version the server supports (the Force update board, `/boards/force-update`)."
                 //#endif
-            ])
+            ]),
+            new GuideText("When only one part of a release failed, such as the Android app, run that part alone, by hand on `main`. The workflows are then `main`'s and the code is the tag's, so a fix to a workflow needs no new tag:"),
+            new GuideCode(CiCdFacts.OnePart)
         ],
         new("branch", "You pushed v1.4.0 on your branch's last commit, the one the pull request squashed into main. What happens?",
         [
@@ -123,6 +125,7 @@ public static class CiCdTourFacts
             new GuideText("`bit check` checks the code style of the changed C# files and the formatting, runs `bit api check`, and runs the tests that cover the change in each test project, found by the types and components the changed files declare."),
             new GuideList(
                 "Every test but the Workbench's then runs in the CI of the next deployment, the Test CD of the branch's commit included, which deploys nothing until it passes.",
+                "A deployment doesn't test the same files twice: when a run of the last 7 days passed them, on Test or in an earlier try of the release, CI skips its steps and links to that run.",
                 "To run CI on GitHub without deploying, only when it is truly needed: `gh workflow run ci.yml --ref <branch>`, since it spends the minutes the deployments need.",
                 "In a public repository, every build also gets a signed attestation of the commit and the run that made it, which `gh attestation verify` checks, and the About page links to them.")
         ],
@@ -249,9 +252,9 @@ public static class CiCdTourFacts
         ],
         new("ios", "You want the iOS app built only when Production deploys. What do you change?",
         [
-            new("if", "Its job's if: false becomes if: inputs.ENV_NAME == 'Production'", true, "Both environments run cd-template.yml; the condition on ENV_NAME keeps the job to one.", IsCode: true),
+            new("if", "The false in its job's if becomes inputs.ENV_NAME == 'Production'", true, "Both environments run cd-template.yml; the condition on ENV_NAME keeps the job to one.", IsCode: true),
             new("test", "Remove the job from cd-test.yml", false, "cd-test.yml has no app jobs: it calls cd-template.yml, as cd-production.yml does."),
-            new("off", "Nothing: if: false only skips Test", false, "false is false in every environment: the job never runs until you change it.")
+            new("off", "Nothing: the false in its if only skips Test", false, "false is false in every environment: the job never runs until you change it.")
         ]));
 
     public static readonly GuideStop Settings = new("settings", "Settings and secrets", BitIconName.SettingsSecure, "Settings and secrets, per environment",

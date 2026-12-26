@@ -40,6 +40,7 @@ jobs:
     needs: check_test_tag
     permissions:
       contents: read
+      actions: read
       id-token: write
       attestations: write
 #if (aspire == true)
@@ -49,4 +50,5 @@ jobs:
     uses: ./.github/workflows/cd-template.yml
     with:
       ENV_NAME: Test
+      CODE_SHA: ${{ github.sha }}
     secrets: inherit
