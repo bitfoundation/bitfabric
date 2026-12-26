@@ -1,0 +1,777 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Rotate" xml:space="preserve">
+        <value>Draaien</value>
+    </data>
+    <data name="OpenInNewTab" xml:space="preserve">
+        <value>Openen in een nieuw tabblad</value>
+    </data>
+    <data name="RemoveView" xml:space="preserve">
+        <value>Deze weergave verwijderen</value>
+    </data>
+    <data name="NoChrome" xml:space="preserve">
+        <value>Zonder app-kader</value>
+    </data>
+    <data name="Device" xml:space="preserve">
+        <value>Apparaat</value>
+    </data>
+    <data name="Portrait" xml:space="preserve">
+        <value>Staand</value>
+    </data>
+    <data name="Landscape" xml:space="preserve">
+        <value>Liggend</value>
+    </data>
+    <data name="DeviceFrame" xml:space="preserve">
+        <value>Apparaatkader</value>
+    </data>
+    <data name="DataState" xml:space="preserve">
+        <value>Gegevens</value>
+    </data>
+    <data name="DataStateHint" xml:space="preserve">
+        <value>Pagina's lezen hun gegevens na een korte vertraging uit het geheugen, dus elke toestand is hier te zien, ook die in een echte app lastig te vangen zijn.</value>
+    </data>
+    <data name="AppSection" xml:space="preserve">
+        <value>App</value>
+    </data>
+    <data name="AppChrome" xml:space="preserve">
+        <value>App-kader</value>
+    </data>
+    <data name="AppChromeHint" xml:space="preserve">
+        <value>Navigatiepaneel, kopbalk, accountmenu en onderbalk van de app.</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>Toestemmingsbanner</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>De privacyvraag van de app, zoals bij een eerste bezoek.</value>
+    </data>
+    <data name="SignInState" xml:space="preserve">
+        <value>Aanmelding</value>
+    </data>
+    <data name="Theme" xml:space="preserve">
+        <value>Thema</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>Taal</value>
+    </data>
+    <data name="Reset" xml:space="preserve">
+        <value>Herstellen</value>
+    </data>
+    <data name="DeviceGroupPhone" xml:space="preserve">
+        <value>Telefoons</value>
+    </data>
+    <data name="DeviceGroupFoldable" xml:space="preserve">
+        <value>Vouwbare toestellen</value>
+    </data>
+    <data name="DeviceGroupTablet" xml:space="preserve">
+        <value>Tablets</value>
+    </data>
+    <data name="DeviceGroupLaptop" xml:space="preserve">
+        <value>Laptops</value>
+    </data>
+    <data name="DeviceGroupDesktop" xml:space="preserve">
+        <value>Desktops</value>
+    </data>
+    <data name="DeviceGroupStore" xml:space="preserve">
+        <value>Store-formaten</value>
+    </data>
+    <data name="SearchPages" xml:space="preserve">
+        <value>Pagina's zoeken</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>Niets komt overeen met je zoekopdracht.</value>
+    </data>
+    <data name="ToggleWorkbenchTheme" xml:space="preserve">
+        <value>Werkbank wisselen tussen licht en donker</value>
+    </data>
+    <data name="Backdrop" xml:space="preserve">
+        <value>Achtergrond</value>
+    </data>
+    <data name="BackdropHint" xml:space="preserve">
+        <value>Zet de pagina in een apparaat op een gekleurde achtergrond met een bijschrift, zoals de stores het laten zien.</value>
+    </data>
+    <data name="BackdropBrand" xml:space="preserve">
+        <value>App-kleur</value>
+    </data>
+    <data name="BackdropMidnight" xml:space="preserve">
+        <value>Middernacht</value>
+    </data>
+    <data name="BackdropSunset" xml:space="preserve">
+        <value>Zonsondergang</value>
+    </data>
+    <data name="BackdropOcean" xml:space="preserve">
+        <value>Oceaan</value>
+    </data>
+    <data name="BackdropForest" xml:space="preserve">
+        <value>Bos</value>
+    </data>
+    <data name="BackdropPaper" xml:space="preserve">
+        <value>Papier</value>
+    </data>
+    <data name="Caption" xml:space="preserve">
+        <value>Bijschrift</value>
+    </data>
+    <data name="CaptionHint" xml:space="preserve">
+        <value>Laat een bijschrift leeg om de vertaalde standaardtekst te gebruiken.</value>
+    </data>
+    <data name="StoreRuleAppStore" xml:space="preserve">
+        <value>Frames en bijschriften zijn welkom. De eerste drie schermafbeeldingen tellen het meest.</value>
+    </data>
+    <data name="StoreRuleGooglePlay" xml:space="preserve">
+        <value>Google Play raadt apparaatframes af. Houd bijschriften kort, zonder woorden als Beste of Nieuw.</value>
+    </data>
+    <data name="StoreRuleMicrosoftStore" xml:space="preserve">
+        <value>De Microsoft Store staat geen toegevoegde tekst of logo's toe. Voeg bijschriften toe in Partner Center.</value>
+    </data>
+    <data name="SignedInAs" xml:space="preserve">
+        <value>Ingelogd als</value>
+    </data>
+    <data name="Width" xml:space="preserve">
+        <value>Breedte</value>
+    </data>
+    <data name="Height" xml:space="preserve">
+        <value>Hoogte</value>
+    </data>
+    <data name="CustomSizeHint" xml:space="preserve">
+        <value>Sleep aan de rand of hoek van de weergave om het formaat te wijzigen, of typ de afmetingen.</value>
+    </data>
+    <data name="PageSection" xml:space="preserve">
+        <value>Deze pagina</value>
+    </data>
+    <data name="Variant" xml:space="preserve">
+        <value>Ontwerpoptie</value>
+    </data>
+    <data name="PageSectionHint" xml:space="preserve">
+        <value>De pagina bepaalt deze zelf, voor de gevallen waarin hij er goed uit moet zien. Elke keuze gaat mee in de link en de schermafbeeldingen.</value>
+    </data>
+    <data name="AccentColor" xml:space="preserve">
+        <value>Primaire kleur</value>
+    </data>
+    <data name="Accessibility" xml:space="preserve">
+        <value>Toegankelijkheid</value>
+    </data>
+    <data name="TextSize" xml:space="preserve">
+        <value>Tekstgrootte</value>
+    </data>
+    <data name="ReduceMotion" xml:space="preserve">
+        <value>Verminder beweging</value>
+    </data>
+    <data name="ColorVision" xml:space="preserve">
+        <value>Kleurenzien</value>
+    </data>
+    <data name="AccessibilityHint" xml:space="preserve">
+        <value>Grotere tekst zoals een instelling van telefoon of browser die maakt, geen animaties, en hoe mensen met kleurenblindheid de pagina zien.</value>
+    </data>
+    <data name="DeviceGroupCustom" xml:space="preserve">
+        <value>Elk formaat</value>
+    </data>
+    <data name="CustomSize" xml:space="preserve">
+        <value>Aangepast formaat</value>
+    </data>
+    <data name="VisionTypical" xml:space="preserve">
+        <value>Normaal</value>
+    </data>
+    <data name="VisionProtanopia" xml:space="preserve">
+        <value>Geen rood (protanopie)</value>
+    </data>
+    <data name="VisionDeuteranopia" xml:space="preserve">
+        <value>Geen groen (deuteranopie)</value>
+    </data>
+    <data name="VisionTritanopia" xml:space="preserve">
+        <value>Geen blauw (tritanopie)</value>
+    </data>
+    <data name="VisionAchromatopsia" xml:space="preserve">
+        <value>Geen kleur (achromatopsie)</value>
+    </data>
+    <data name="Breakpoints" xml:space="preserve">
+        <value>Breakpoints van de app</value>
+    </data>
+    <data name="PageStatus" xml:space="preserve">
+        <value>Beoordelingsstatus</value>
+    </data>
+    <data name="NoAgentListening" xml:space="preserve">
+        <value>Er luistert geen agent. Vraag je agent om de beoordelingsopmerkingen op de werkbank door te nemen, dan beantwoordt hij ze hier een voor een.</value>
+    </data>
+    <data name="CommentWaitsForAgent" xml:space="preserve">
+        <value>Begrepen. Zodra een AI-agent verbinding maakt, regelt hij dit voor je. Vraag daarvoor gewoon de AI die je gebruikt om het project Workbench te starten.</value>
+    </data>
+    <data name="CommentStaysInTab" xml:space="preserve">
+        <value>Deze kopie is gedeeld, dus je opmerking blijft in dit tabblad. Vraag in je eigen project gewoon de AI die je gebruikt om het project Workbench te starten, dan regelt die opmerkingen zoals deze.</value>
+    </data>
+    <data name="AgentListening" xml:space="preserve">
+        <value>{0} luistert naar opmerkingen</value>
+    </data>
+    <data name="AgentWorkingOn" xml:space="preserve">
+        <value>{0} werkt aan #{1}</value>
+    </data>
+    <data name="NewComment" xml:space="preserve">
+        <value>Nieuwe opmerking</value>
+    </data>
+    <data name="YourName" xml:space="preserve">
+        <value>Je naam</value>
+    </data>
+    <data name="CommentPlaceholder" xml:space="preserve">
+        <value>Wat moet hier anders?</value>
+    </data>
+    <data name="OpenComments" xml:space="preserve">
+        <value>Open ({0})</value>
+    </data>
+    <data name="DoneComments" xml:space="preserve">
+        <value>Klaar ({0})</value>
+    </data>
+    <data name="NoComments" xml:space="preserve">
+        <value>Nog geen opmerkingen. Kies bovenaan Opmerking en klik ergens op de pagina.</value>
+    </data>
+    <data name="NoDoneComments" xml:space="preserve">
+        <value>Nog niets klaar.</value>
+    </data>
+    <data name="ReviewStatusOpen" xml:space="preserve">
+        <value>Open</value>
+    </data>
+    <data name="ReviewStatusWorking" xml:space="preserve">
+        <value>Bezig</value>
+    </data>
+    <data name="ReviewStatusDone" xml:space="preserve">
+        <value>Klaar</value>
+    </data>
+    <data name="AgentTasks" xml:space="preserve">
+        <value>Het plan van de agent</value>
+    </data>
+    <data name="ReplyPlaceholder" xml:space="preserve">
+        <value>Antwoorden</value>
+    </data>
+    <data name="Reply" xml:space="preserve">
+        <value>Antwoorden</value>
+    </data>
+    <data name="Reopen" xml:space="preserve">
+        <value>Heropenen</value>
+    </data>
+    <data name="Resolve" xml:space="preserve">
+        <value>Klaar</value>
+    </data>
+    <data name="ShowView" xml:space="preserve">
+        <value>Weergave tonen</value>
+    </data>
+    <data name="DeleteComment" xml:space="preserve">
+        <value>Opmerking verwijderen</value>
+    </data>
+    <data name="ChecksTitle" xml:space="preserve">
+        <value>Deze weergave controleren</value>
+    </data>
+    <data name="ChecksHint" xml:space="preserve">
+        <value>Voor de geselecteerde weergave, met het apparaat, thema, de taal en de gegevens ervan, en om de beurt voor elk van de tabbladen, panelen en menu's: een toegankelijkheidscontrole (axe-core) en een zoektocht naar kleuren die niet uit het thema komen.</value>
+    </data>
+    <data name="RunChecks" xml:space="preserve">
+        <value>Controles uitvoeren</value>
+    </data>
+    <data name="ChecksFailed" xml:space="preserve">
+        <value>De controles konden niet draaien op deze weergave. Wacht tot die geladen is en probeer het opnieuw.</value>
+    </data>
+    <data name="AccessibilityFindings" xml:space="preserve">
+        <value>Toegankelijkheid ({0})</value>
+    </data>
+    <data name="NoAccessibilityFindings" xml:space="preserve">
+        <value>Geen problemen gevonden.</value>
+    </data>
+    <data name="ImpactCritical" xml:space="preserve">
+        <value>Kritiek</value>
+    </data>
+    <data name="ImpactSerious" xml:space="preserve">
+        <value>Ernstig</value>
+    </data>
+    <data name="ImpactModerate" xml:space="preserve">
+        <value>Matig</value>
+    </data>
+    <data name="ImpactMinor" xml:space="preserve">
+        <value>Gering</value>
+    </data>
+    <data name="ShowOnPage" xml:space="preserve">
+        <value>Tonen</value>
+    </data>
+    <data name="LearnMore" xml:space="preserve">
+        <value>Meer informatie</value>
+    </data>
+    <data name="ThemeFindings" xml:space="preserve">
+        <value>Kleuren buiten het thema ({0})</value>
+    </data>
+    <data name="ThemeFindingsHint" xml:space="preserve">
+        <value>Kleuren die de pagina zelf instelt en die niet uit het thema komen en ook geen mengsel zijn van een themakleur met wit, zwart of de achtergrond. Zonder bit-componenten, grafieken en kleuren die als --data-color worden doorgegeven.</value>
+    </data>
+    <data name="EditText" xml:space="preserve">
+        <value>Tekst bewerken</value>
+    </data>
+    <data name="EditTextHint" xml:space="preserve">
+        <value>Klik op een tekst op de pagina om die in elke taal te wijzigen.</value>
+    </data>
+    <data name="TextNotTranslated" xml:space="preserve">
+        <value>Deze tekst staat in de pagina zelf en zit nog niet in de vertaalbestanden, dus hij ziet er in elke taal hetzelfde uit.</value>
+    </data>
+    <data name="MoveTextRequest" xml:space="preserve">
+        <value>Verplaats deze tekst naar de vertaalbestanden en vertaal hem: “{0}”</value>
+    </data>
+    <data name="AskTheAgent" xml:space="preserve">
+        <value>Vraag de agent</value>
+    </data>
+    <data name="TextKey" xml:space="preserve">
+        <value>Welke tekst</value>
+    </data>
+    <data name="SaveTranslations" xml:space="preserve">
+        <value>Opslaan</value>
+    </data>
+    <data name="SaveTranslationsHint" xml:space="preserve">
+        <value>Slaat op in de vertaalbestanden en laadt de weergaven opnieuw. Je agent ziet de wijziging in git.</value>
+    </data>
+    <data name="ChangeTextRequest" xml:space="preserve">
+        <value>Wijzig de tekst {0} · {1}:</value>
+    </data>
+    <data name="AgentOffline" xml:space="preserve">
+        <value>De agent is offline</value>
+    </data>
+    <data name="NoCommentsYet" xml:space="preserve">
+        <value>Nog geen opmerkingen.</value>
+    </data>
+    <data name="PinComment" xml:space="preserve">
+        <value>Opmerking vastpinnen</value>
+    </data>
+    <data name="ReplyNotifications" xml:space="preserve">
+        <value>Laat het me weten als de agent antwoordt</value>
+    </data>
+    <data name="NotificationsBlocked" xml:space="preserve">
+        <value>De browser blokkeert meldingen van deze site. Sta ze toe in de site-instellingen.</value>
+    </data>
+    <data name="AgentRepliedOn" xml:space="preserve">
+        <value>{0} heeft gereageerd op {1}</value>
+    </data>
+    <data name="DeleteCommentConfirm" xml:space="preserve">
+        <value>Deze opmerking verwijderen?</value>
+    </data>
+    <data name="SaveTranslationsFailed" xml:space="preserve">
+        <value>De vertalingen konden niet worden opgeslagen.</value>
+    </data>
+    <data name="DeviceLaptop" xml:space="preserve">
+        <value>Laptop {0}</value>
+    </data>
+    <data name="DeviceDesktop" xml:space="preserve">
+        <value>Desktop {0}</value>
+    </data>
+    <data name="DevicePhone" xml:space="preserve">
+        <value>Telefoon {0}</value>
+    </data>
+    <data name="DeviceTablet" xml:space="preserve">
+        <value>Tablet {0}</value>
+    </data>
+    <data name="DeviceOpen" xml:space="preserve">
+        <value>{0} (opengeklapt)</value>
+    </data>
+    <data name="TextKeepPlaceholders" xml:space="preserve">
+        <value>Laat de plaatsaanduidingen tussen accolades staan zoals in de oorspronkelijke tekst, anders kan de pagina deze tekst niet tonen.</value>
+    </data>
+    <data name="MuteReplySound" xml:space="preserve">
+        <value>Geluid bij antwoorden van de agent dempen</value>
+    </data>
+    <data name="ComponentPanelNote" xml:space="preserve">
+        <value>Alleen voor snelle/eenvoudige wijzigingen. Schrijf al het andere in het tabblad Beoordeling, dan regelt de agent het.</value>
+    </data>
+    <data name="ComponentPanelHint" xml:space="preserve">
+        <value>Klik op een component in een weergave om de parameters te zien en te wijzigen.</value>
+    </data>
+    <data name="ComponentNotReadable" xml:space="preserve">
+        <value>Dit is geen bit BlazorUI-component, of het staat niet meer op de pagina, dus er zijn geen parameters om te tonen.</value>
+    </data>
+    <data name="ComponentDrawnBy" xml:space="preserve">
+        <value>{0} tekent dit deel zelf, dus het verandert via de parameters van {0}.</value>
+    </data>
+    <data name="ComponentTagNotFound" xml:space="preserve">
+        <value>De tag is niet in de code gevonden, dus de waarden zijn hier alleen-lezen.</value>
+    </data>
+    <data name="ComponentFilter" xml:space="preserve">
+        <value>Filteren</value>
+    </data>
+    <data name="ComponentParameters" xml:space="preserve">
+        <value>Parameters</value>
+    </data>
+    <data name="ComponentInheritedParameters" xml:space="preserve">
+        <value>Overgeërfde parameters</value>
+    </data>
+    <data name="ComponentStyles" xml:space="preserve">
+        <value>Stijlen en klassen</value>
+    </data>
+    <data name="ComponentCssVariables" xml:space="preserve">
+        <value>CSS-variabelen</value>
+    </data>
+    <data name="ComponentVariablesHint" xml:space="preserve">
+        <value>Een waarde die je hier instelt, komt in de Style van het component.</value>
+    </data>
+    <data name="ComponentVariablesReadOnly" xml:space="preserve">
+        <value>Deze kunnen hier alleen veranderen als de Style van het component dat kan.</value>
+    </data>
+    <data name="ComponentThemeVariables" xml:space="preserve">
+        <value>Uit het thema</value>
+    </data>
+    <data name="ComponentSetByCode" xml:space="preserve">
+        <value>Ingesteld door code</value>
+    </data>
+    <data name="ComponentReset" xml:space="preserve">
+        <value>Terug naar standaard</value>
+    </data>
+    <data name="ComponentNotSet" xml:space="preserve">
+        <value>Niet ingesteld</value>
+    </data>
+    <data name="ComponentSavedHotReload" xml:space="preserve">
+        <value>Opgeslagen in {0}. Hot reload toont het zo meteen.</value>
+    </data>
+    <data name="ComponentSaveFailed" xml:space="preserve">
+        <value>De wijziging kon niet worden opgeslagen; de tag is misschien verplaatst. Klik opnieuw op het component.</value>
+    </data>
+    <data name="IconPick" xml:space="preserve">
+        <value>Kies een pictogram</value>
+    </data>
+    <data name="IconSearch" xml:space="preserve">
+        <value>Pictogrammen zoeken</value>
+    </data>
+    <data name="IconMore" xml:space="preserve">
+        <value>Nog {0}. Typ om ze te beperken.</value>
+    </data>
+    <data name="ColorPick" xml:space="preserve">
+        <value>Kies een kleur</value>
+    </data>
+    <data name="SuggestShow" xml:space="preserve">
+        <value>Voorgestelde waarden</value>
+    </data>
+    <data name="AgentNotConnected" xml:space="preserve">
+        <value>Agent is niet verbonden</value>
+    </data>
+    <data name="LimitedExperience" xml:space="preserve">
+        <value>Beperkte ervaring</value>
+    </data>
+    <data name="AgentNotConnectedHint" xml:space="preserve">
+        <value>Je kunt rondkijken, van weergave wisselen, schermafbeeldingen maken en opmerkingen schrijven. Om iets anders te wijzigen moet een AI-agent de Workbench uitvoeren.</value>
+    </data>
+    <data name="WorkbenchLanguage" xml:space="preserve">
+        <value>Taal van de werkbank</value>
+    </data>
+    <data name="ChecksExportAll" xml:space="preserve">
+        <value>Alles exporteren</value>
+    </data>
+    <data name="ChecksExportHint" xml:space="preserve">
+        <value>Kopieert één prompt voor een AI-agent met alle bevindingen: wat er mis is en waar.</value>
+    </data>
+    <data name="ChecksExported" xml:space="preserve">
+        <value>Gekopieerd</value>
+    </data>
+    <data name="ChecksAsked" xml:space="preserve">
+        <value>Gevraagd</value>
+    </data>
+    <data name="ChecksStopped" xml:space="preserve">
+        <value>Gestopt na {0} controles, dus sommige delen van de pagina zijn niet geopend.</value>
+    </data>
+    <data name="ChecksPromptTitle" xml:space="preserve">
+        <value>Controles van de pagina {0}</value>
+    </data>
+    <data name="ChecksPromptIntro" xml:space="preserve">
+        <value>De Workbench heeft de pagina {0} gecontroleerd in de weergave {1}, die het apparaat, thema, de taal en de gegevens bepaalt. Hij opende de tabbladen, panelen en menu's van de pagina een voor een, en een bevinding uit een ervan zegt welke.</value>
+    </data>
+    <data name="ChecksPromptAsk" xml:space="preserve">
+        <value>Herstel wat de eigen opmaak van de pagina veroorzaakt en voer daarna {0} opnieuw uit. Meld een bevinding die uit een bit BlazorUI-component of het app-kader komt, in plaats van er in de pagina omheen te werken. Een kleur die voor gegevens staat, zoals die van een categorie, hoort in een custom property --data-color.</value>
+    </data>
+    <data name="ChecksPromptWhere" xml:space="preserve">
+        <value>Waar: {0}</value>
+    </data>
+    <data name="ChecksPromptRule" xml:space="preserve">
+        <value>Regel: {0}</value>
+    </data>
+    <data name="ChecksPromptExample" xml:space="preserve">
+        <value>Bijvoorbeeld {0}: {1}</value>
+    </data>
+    <data name="ChecksAskAccessibility" xml:space="preserve">
+        <value>Het tabblad Controles vond hier dit toegankelijkheidsprobleem. Herstel het als de eigen opmaak van de pagina het veroorzaakt; komt het uit een bit BlazorUI-component of het app-kader, laat het me dan weten.</value>
+    </data>
+    <data name="ChecksAskTheme" xml:space="preserve">
+        <value>Het tabblad Controles vond hier deze kleur, die bij geen enkele themakleur past. Gebruik in plaats daarvan een themakleur; staat ze voor gegevens, zoals die van een categorie, zet haar dan in een custom property --data-color.</value>
+    </data>
+    <data name="ProgressGroupNeedsYou" xml:space="preserve">
+        <value>Wacht op jou</value>
+    </data>
+    <data name="ProgressGroupWorking" xml:space="preserve">
+        <value>Bezig</value>
+    </data>
+    <data name="ProgressGroupFinished" xml:space="preserve">
+        <value>Afgerond</value>
+    </data>
+    <data name="ProgressAgentNeedsYou" xml:space="preserve">
+        <value>{0} heeft je nodig</value>
+    </data>
+    <data name="ProgressAgentFinished" xml:space="preserve">
+        <value>{0} heeft een taak afgerond</value>
+    </data>
+    <data name="ProgressAgentStopped" xml:space="preserve">
+        <value>{0} heeft een taak gestopt</value>
+    </data>
+    <data name="Dictate" xml:space="preserve">
+        <value>Dicteren</value>
+    </data>
+    <data name="DictateIn" xml:space="preserve">
+        <value>Spreek in plaats van typen ({0})</value>
+    </data>
+    <data name="StopDictation" xml:space="preserve">
+        <value>Stoppen met luisteren</value>
+    </data>
+    <data name="DictationLanguage" xml:space="preserve">
+        <value>Dicteertaal</value>
+    </data>
+    <data name="Listening" xml:space="preserve">
+        <value>Luistert…</value>
+    </data>
+    <data name="MicrophoneBlocked" xml:space="preserve">
+        <value>De browser heeft de microfoon geblokkeerd. Sta hem voor deze site toe via de adresbalk en probeer het opnieuw.</value>
+    </data>
+    <data name="DictationNeedsNetwork" xml:space="preserve">
+        <value>Dicteren heeft in deze browser een internetverbinding nodig.</value>
+    </data>
+    <data name="DictationLanguageNotSupported" xml:space="preserve">
+        <value>Deze browser kan niet dicteren in het {0}.</value>
+    </data>
+    <data name="DictationFailed" xml:space="preserve">
+        <value>Dicteren is niet gestart. Probeer het opnieuw of typ.</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>Onderdelen van de werkbank</value>
+    </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>De werkbank delen</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>Gedeeld met {0}</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>Delen kan alleen met een AI-agent die met de werkbank verbonden is</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>Je agent wordt om een link gevraagd…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} maakt je link…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>Alleen {0} kan hem openen.</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>Nog geen agent heeft het opgepakt. Doet de jouwe dat niet, vraag hem dan in de chat om de werkbank te delen met bit share.</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>QR-code van de link</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>Link</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>Gekopieerd</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>Kopiëren</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>Openen</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>Alleen {0} kan hem openen, ieder na een code die Cloudflare mailt. Hij werkt zolang deze computer, de werkbank en de bit share van de agent blijven draaien.</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>Wat ze kunnen doen</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>Alleen bekijken</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>Bekijken en reageren</value>
+    </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>Een link naar Voortgang toont hun de taken van de agents en laat hen de agents antwoorden en schrijven.</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>Stoppen met delen</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>{0} wordt gevraagd de link te stoppen…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>De agent wordt gevraagd de link te stoppen…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>Nog geen agent heeft hem gestopt. Hij werkt tot de bit share erachter stopt; vergeet hem om een nieuwe te maken.</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>Vergeten</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>De agent kon de link niet maken</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>Je agent maakt met bit share een openbare link naar deze werkbank. Alleen de e-mailadressen hieronder kunnen hem openen: Cloudflare mailt elk adres eerst een code.</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>Wie hem kan openen</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>Scheid adressen met komma's. *@ en een domein laat iedereen daar binnen.</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>Schrijf e-mailadressen, zoals you@example.com, of *@ en een domein.</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>Er is geen AI-agent met de werkbank verbonden. Vraag de jouwe om hem te starten.</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>Opnieuw proberen</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>Link maken</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>Je link naar de werkbank is klaar</value>
+    </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Alle {0} tonen</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Minder tonen</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>Ook in {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>‘{0}’ verwijderen</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Verwijder het bord ‘{0}’</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Verwijder de pagina ‘{0}’</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Je agent verwijdert het</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Kopieer dit naar de chat van je agent en druk op Enter:</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>In de browser van de telefoon</value>
+    </data>
+</root>

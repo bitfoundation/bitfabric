@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ScreenshotAllViews" xml:space="preserve">
+        <value>لقطات شاشة لكل العروض (ZIP)</value>
+    </data>
+    <data name="PageNotFound" xml:space="preserve">
+        <value>هذه الصفحة غير موجودة في منضدة العمل.</value>
+    </data>
+    <data name="BackToHome" xml:space="preserve">
+        <value>العودة إلى الصفحة الرئيسية لمنضدة العمل</value>
+    </data>
+    <data name="Tools" xml:space="preserve">
+        <value>الأدوات</value>
+    </data>
+    <data name="Compare" xml:space="preserve">
+        <value>مقارنة</value>
+    </data>
+    <data name="CompareSingle" xml:space="preserve">
+        <value>عرض واحد</value>
+    </data>
+    <data name="CompareDevices" xml:space="preserve">
+        <value>هاتف وجهاز لوحي وحاسوب مكتبي</value>
+    </data>
+    <data name="CompareLanguages" xml:space="preserve">
+        <value>اللغات جنبًا إلى جنب</value>
+    </data>
+    <data name="CompareStates" xml:space="preserve">
+        <value>كل حالات البيانات</value>
+    </data>
+    <data name="CompareSignIn" xml:space="preserve">
+        <value>غير مسجل الدخول، مسجل الدخول، عدة حسابات</value>
+    </data>
+    <data name="AddView" xml:space="preserve">
+        <value>إضافة عرض</value>
+    </data>
+    <data name="Screenshot" xml:space="preserve">
+        <value>لقطة شاشة</value>
+    </data>
+    <data name="CopyLink" xml:space="preserve">
+        <value>نسخ رابط لهذا الإعداد</value>
+    </data>
+    <data name="HomeWhyAgentsTitle" xml:space="preserve">
+        <value>اعمل مع أي وكيل ذكاء اصطناعي</value>
+    </data>
+    <data name="HomeWhyAgentsText" xml:space="preserve">
+        <value>Claude Code أو Codex أو Copilot أو Gemini أو Junie أو Cursor: يصمّم وكيلك الصفحات هنا ويراها في متصفح حقيقي، ويُريك سير مهامه الطويلة ويسألك عمّا يحتاجه. لا تحتاج إلى Claude Design أو Figma.</value>
+    </data>
+    <data name="HomeWhyRealTitle" xml:space="preserve">
+        <value>مكونات حقيقية، لا نماذج تصميمية</value>
+    </data>
+    <data name="HomeWhyRealText" xml:space="preserve">
+        <value>تستخدم الصفحات نفس مكونات bit BlazorUI والمظهر والأنماط التي يستخدمها تطبيقك، لذا فإن ما تعتمده هنا يبدو بالشكل نفسه بعد بنائه في التطبيق.</value>
+    </data>
+    <data name="HomeWhyStatesTitle" xml:space="preserve">
+        <value>كل حالة عند الطلب</value>
+    </data>
+    <data name="HomeWhyStatesText" xml:space="preserve">
+        <value>حالات التحميل والفراغ والخطأ والبيانات الجزئية والبطيئة على بُعد نقرة واحدة، بما فيها الحالات التي يصعب رصدها في تطبيق قيد التشغيل.</value>
+    </data>
+    <data name="HomeWhyDevicesTitle" xml:space="preserve">
+        <value>كل الأجهزة جنبًا إلى جنب</value>
+    </data>
+    <data name="HomeWhyDevicesText" xml:space="preserve">
+        <value>الهواتف والأجهزة اللوحية والحواسيب المكتبية بمقاساتها الحقيقية، بالوضعين الفاتح والداكن، وبكل لغة يدعمها تطبيقك.</value>
+    </data>
+    <data name="HomeWhyStoresTitle" xml:space="preserve">
+        <value>لقطات شاشة للمتاجر</value>
+    </data>
+    <data name="HomeWhyStoresText" xml:space="preserve">
+        <value>صدّر صورًا دقيقة حتى البكسل بمقاسات App Store و Google Play و Microsoft Store، مع خلفية ملونة وعنوان إن أردت، يرسمها متصفح حقيقي.</value>
+    </data>
+    <data name="HomeWhyHeadStartTitle" xml:space="preserve">
+        <value>انطلاقة سريعة مع bitplatform</value>
+    </data>
+    <data name="HomeWhyHeadStartText" xml:space="preserve">
+        <value>تبدأ بصفحات جاهزة، مثل مساعد ذكاء اصطناعي وصفحة الإعدادات الخاصة بتطبيقك. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
+    </data>
+    <data name="HomeWhySafeTitle" xml:space="preserve">
+        <value>جرّب بأمان</value>
+    </data>
+    <data name="HomeWhySafeText" xml:space="preserve">
+        <value>لا شيء هنا يتصل بواجهة API أو بقاعدة البيانات الخاصة بك، لذا فإن تجربة فكرة جديدة لا تُعطّل تطبيقك أو بياناتك أبدًا.</value>
+    </data>
+    <data name="HomeWhyCustomizeTitle" xml:space="preserve">
+        <value>خصّص منضدة العمل نفسها بالذكاء الاصطناعي</value>
+    </data>
+    <data name="HomeWhyCustomizeText" xml:space="preserve">
+        <value>يمكنك تغيير الأداة نفسها، لا صفحاتها فقط. اطلب من وكيل الذكاء الاصطناعي تغيير ميزات منضدة العمل أو إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>
+    </data>
+    <data name="CompareVariants" xml:space="preserve">
+        <value>خيارات التصميم</value>
+    </data>
+    <data name="Mode" xml:space="preserve">
+        <value>الوضع</value>
+    </data>
+    <data name="ModeBrowse" xml:space="preserve">
+        <value>استخدام الصفحة</value>
+    </data>
+    <data name="ModeComment" xml:space="preserve">
+        <value>تعليق</value>
+    </data>
+    <data name="ModeInspect" xml:space="preserve">
+        <value>فحص</value>
+    </data>
+    <data name="ModeText" xml:space="preserve">
+        <value>تحرير النص</value>
+    </data>
+    <data name="ViewTab" xml:space="preserve">
+        <value>العرض</value>
+    </data>
+    <data name="ReviewTab" xml:space="preserve">
+        <value>المراجعة</value>
+    </data>
+    <data name="NotFromTheme" xml:space="preserve">
+        <value>ليس من المظهر</value>
+    </data>
+    <data name="ChecksTab" xml:space="preserve">
+        <value>التحقق</value>
+    </data>
+    <data name="ReviewSheetHtml" xml:space="preserve">
+        <value>تقرير المراجعة (HTML)</value>
+    </data>
+    <data name="ReviewSheetPdf" xml:space="preserve">
+        <value>تقرير المراجعة (PDF)</value>
+    </data>
+    <data name="HomeWhyLiveTitle" xml:space="preserve">
+        <value>راجع مباشرةً مع وكيل الذكاء الاصطناعي الخاص بك</value>
+    </data>
+    <data name="TourLiveText" xml:space="preserve">
+        <value>ثبّت تعليقًا على أي موضع في الصفحة، كتابةً أو صوتًا: يحوّل الميكروفون بجانب زر الإرسال صوتك إلى نص. على حاسوبك، يتلقاه وكيل البرمجة أثناء كتابتك، فيغيّر الصفحة ويرد على التعليق ويعلّمه منجزًا. يعمل مع Claude Code وCodex وCopilot وGemini وJunie وCursor. جرّب الآن: اكتب تعليقك وأرسله.</value>
+    </data>
+    <data name="TapToComment" xml:space="preserve">
+        <value>المس المكان الذي تريد التعليق عليه</value>
+    </data>
+    <data name="ComponentTab" xml:space="preserve">
+        <value>المكوّن</value>
+    </data>
+    <data name="TourCaption" xml:space="preserve">
+        <value>كل عملية بيع، مباشرة</value>
+    </data>
+    <data name="HomeWhyManyAppsTitle" xml:space="preserve">
+        <value>مصمم لعدة تطبيقات</value>
+    </data>
+    <data name="HomeWhyManyAppsText" xml:space="preserve">
+        <value>أضف تطبيقاتك المختلفة هنا، لكل منها سمة خاصة بها، تمامًا كما يحتفظ Workbench هذا بصفحة هبوط بمظهرها الخاص بجانب صفحات التطبيق.</value>
+    </data>
+    <data name="HomeWhyProgressTitle" xml:space="preserve">
+        <value>تابع المهام الطويلة وأجب بنقرة</value>
+    </data>
+    <data name="TourProgressText" xml:space="preserve">
+        <value>يحتاج النشر أو ميزة جديدة إلى خطوات كثيرة، وبعضها لا يقوم به إلا أنت. تعرض هنا كل محادثة مع وكيل ما أنجزته وما تبقى وما تحتاجه منك. أجب بنقرة أو ببضع كلمات أو بصوتك، فيتابع فورًا.</value>
+    </data>
+</root>

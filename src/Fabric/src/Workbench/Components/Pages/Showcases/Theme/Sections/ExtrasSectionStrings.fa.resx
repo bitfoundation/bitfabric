@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ShiftsHeading" xml:space="preserve">
+        <value>برنامه کاری کارکنان</value>
+    </data>
+    <data name="ShiftsOpening" xml:space="preserve">
+        <value>شروع روز</value>
+    </data>
+    <data name="ShiftsMidday" xml:space="preserve">
+        <value>میان‌روز</value>
+    </data>
+    <data name="ShiftsBakery" xml:space="preserve">
+        <value>نانوایی</value>
+    </data>
+    <data name="ShiftsClosing" xml:space="preserve">
+        <value>پایان روز</value>
+    </data>
+    <data name="ThemeExtrasLatestOrders" xml:space="preserve">
+        <value>آخرین سفارش‌ها</value>
+    </data>
+    <data name="ThemeExtrasCustomer" xml:space="preserve">
+        <value>مشتری</value>
+    </data>
+    <data name="ThemeExtrasNoOrdersYetToday" xml:space="preserve">
+        <value>امروز هنوز سفارشی نیست.</value>
+    </data>
+    <data name="ThemeExtrasTheComponentsOfTheBit" xml:space="preserve">
+        <value>کامپوننت‌های بستهٔ Bit.BlazorUI.Extras: جدول‌ها، نمودارها، تقویم‌ها، نقشه‌ها، ویرایشگرها و نمایشگرها.</value>
+    </data>
+    <data name="ThemeExtrasBars" xml:space="preserve">
+        <value>میله‌ای</value>
+    </data>
+    <data name="ThemeExtrasRevenuePerMonth" xml:space="preserve">
+        <value>درآمد ماهانه</value>
+    </data>
+    <data name="ThemeExtrasLines" xml:space="preserve">
+        <value>خطی</value>
+    </data>
+    <data name="ThemeExtrasVisitorsPerDay" xml:space="preserve">
+        <value>بازدیدکننده در روز</value>
+    </data>
+    <data name="ThemeExtrasDoughnut" xml:space="preserve">
+        <value>دونات</value>
+    </data>
+    <data name="ThemeExtrasSalesByPaymentMethod" xml:space="preserve">
+        <value>فروش به تفکیک روش پرداخت</value>
+    </data>
+    <data name="ThemeExtrasNoSalesYetThisMonth" xml:space="preserve">
+        <value>این ماه هنوز فروشی نیست.</value>
+    </data>
+    <data name="ThemeExtrasWeDonTShipThere" xml:space="preserve">
+        <value>هنوز به آن‌جا ارسال نداریم.</value>
+    </data>
+    <data name="ThemeExtrasSortedByTotalOneOrder" xml:space="preserve">
+        <value>مرتب بر اساس جمع، یک سفارش انتخاب‌شده</value>
+    </data>
+    <data name="ThemeExtrasTodaySSalesCouldnT" xml:space="preserve">
+        <value>فروش امروز بارگذاری نشد. کمی بعد دوباره امتحان کنید.</value>
+    </data>
+    <data name="ThemeExtrasBesideAName" xml:space="preserve">
+        <value>کنار یک نام</value>
+    </data>
+    <data name="ThemeExtrasShapes" xml:space="preserve">
+        <value>شکل‌ها</value>
+    </data>
+    <data name="ThemeExtrasLoadingMoreOrders" xml:space="preserve">
+        <value>در حال بارگذاری سفارش‌های بیشتر...</value>
+    </data>
+    <data name="ThemeExtrasThatSEveryOrderOf" xml:space="preserve">
+        <value>سفارش‌های امروز همین بود.</value>
+    </data>
+    <data name="ThemeExtrasHoldCtrlWhileScrollingTo" xml:space="preserve">
+        <value>برای بزرگ‌نمایی نقشه، هنگام پیمایش Ctrl را نگه دارید</value>
+    </data>
+    <data name="ThemeExtrasUseTwoFingersToMove" xml:space="preserve">
+        <value>برای جابه‌جا کردن نقشه از دو انگشت استفاده کنید</value>
+    </data>
+    <data name="ThemeExtrasOurStores" xml:space="preserve">
+        <value>فروشگاه‌های ما</value>
+    </data>
+    <data name="ThemeExtrasPreview" xml:space="preserve">
+        <value>پیش‌نمایش</value>
+    </data>
+    <data name="ThemeExtrasSaveYourChanges" xml:space="preserve">
+        <value>تغییرات ذخیره شود؟</value>
+    </data>
+    <data name="ThemeExtrasTheProductHasEditsThat" xml:space="preserve">
+        <value>این محصول تغییراتی دارد که هنوز ذخیره نشده‌اند.</value>
+    </data>
+    <data name="ThemeExtrasInvoice" xml:space="preserve">
+        <value>فاکتور {0}</value>
+    </data>
+    <data name="ThemeExtrasEnterTheWholePhoneNumber" xml:space="preserve">
+        <value>شمارهٔ تلفن را کامل وارد کنید.</value>
+    </data>
+    <data name="ThemeExtrasWriteAFewLinesBefore" xml:space="preserve">
+        <value>پیش از ارسال، چند خطی بنویسید.</value>
+    </data>
+    <data name="ThemeExtrasLookingThroughThisWeekS" xml:space="preserve">
+        <value>در حال مرور سفارش‌های این هفته...</value>
+    </data>
+    <data name="ThemeExtrasDraftingAReply" xml:space="preserve">
+        <value>در حال نوشتن پاسخ...</value>
+    </data>
+    <data name="ThemeExtrasPickTheTimeZoneYour" xml:space="preserve">
+        <value>منطقهٔ زمانی فروشگاهتان را انتخاب کنید.</value>
+    </data>
+    <data name="ThemeExtrasAllOrders" xml:space="preserve">
+        <value>همهٔ سفارش‌ها</value>
+    </data>
+    <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
+        <value>این‌جا نشان داده نشده: {0}، که پیمایش با صفحه‌کلید را در صفحه‌ای که در آن است به دست می‌گیرد. قاب خود برنامه یکی از همین‌هاست.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>بیش از سقف</value>
+    </data>
+    <data name="ThemeExtrasCountry" xml:space="preserve">
+        <value>کشور</value>
+    </data>
+    <data name="ThemeExtrasPickACountry" xml:space="preserve">
+        <value>یک کشور انتخاب کنید</value>
+    </data>
+    <data name="ThemeExtrasWeeklyUpdate" xml:space="preserve">
+        <value>گزارش هفتگی</value>
+    </data>
+    <data name="ThemeExtrasWriteTheUpdateInMarkdown" xml:space="preserve">
+        <value>گزارش را با Markdown بنویسید</value>
+    </data>
+    <data name="ThemeExtrasNewsletter" xml:space="preserve">
+        <value>خبرنامه</value>
+    </data>
+    <data name="ThemeExtrasWriteSomethingWorthReading" xml:space="preserve">
+        <value>چیزی بنویسید که ارزش خواندن داشته باشد</value>
+    </data>
+    <data name="ThemeExtrasTodaySSales" xml:space="preserve">
+        <value>فروش امروز</value>
+    </data>
+    <data name="ThemeExtrasANewVersionIsReady" xml:space="preserve">
+        <value>نسخهٔ جدیدی آماده است</value>
+    </data>
+    <data name="ThemeExtrasRestartTheAppToStart" xml:space="preserve">
+        <value>برای استفاده از آن، برنامه را دوباره راه‌اندازی کنید.</value>
+    </data>
+    <data name="ThemeExtrasPaymentReceived" xml:space="preserve">
+        <value>پرداخت دریافت شد</value>
+    </data>
+    <data name="ThemeExtrasOrder8042IsPaidAnd" xml:space="preserve">
+        <value>سفارش 8042 پرداخت شده و در راه پیشخوان است.</value>
+    </data>
+    <data name="ThemeExtrasStorageAlmostFull" xml:space="preserve">
+        <value>فضای ذخیره‌سازی تقریباً پر است</value>
+    </data>
+    <data name="ThemeExtrasDeleteOldExportsToKeep" xml:space="preserve">
+        <value>خروجی‌های قدیمی را پاک کنید تا ذخیرهٔ رسیدها ادامه پیدا کند.</value>
+    </data>
+    <data name="ThemeExtrasYourPlanEndsTomorrow" xml:space="preserve">
+        <value>اشتراکتان فردا تمام می‌شود</value>
+    </data>
+    <data name="ThemeExtrasRenewItTodayToKeep" xml:space="preserve">
+        <value>امروز تمدیدش کنید تا همچنان سفارش بگیرید.</value>
+    </data>
+    <data name="ThemeExtrasTheCardWasDeclinedAsk" xml:space="preserve">
+        <value>کارت پذیرفته نشد. روش پرداخت دیگری بخواهید.</value>
+    </data>
+    <data name="ThemeExtrasSalesGrewAgainThisWeek" xml:space="preserve">
+        <value>فروش این هفته هم بیشتر شد و لاته با شیر جو پیشتاز بود.</value>
+    </data>
+    <data name="ThemeExtrasRevenue" xml:space="preserve">
+        <value>درآمد</value>
+    </data>
+    <data name="ThemeExtrasNewCustomers" xml:space="preserve">
+        <value>مشتری‌های جدید</value>
+    </data>
+    <data name="ThemeExtrasNextStep" xml:space="preserve">
+        <value>گام بعدی</value>
+    </data>
+    <data name="ThemeExtrasPlanTheSummerMenu" xml:space="preserve">
+        <value>برنامه‌ریزی منوی تابستانی</value>
+    </data>
+    <data name="ThemeExtrasReleaseNotes" xml:space="preserve">
+        <value>یادداشت‌های انتشار</value>
+    </data>
+    <data name="ThemeExtrasVersion24IsOut" xml:space="preserve">
+        <value>نسخهٔ 2.4 منتشر شد، با سفارش آفلاین و داشبوردی سریع‌تر.</value>
+    </data>
+    <data name="ThemeExtrasWhatSNew" xml:space="preserve">
+        <value>تازه‌ها</value>
+    </data>
+    <data name="ThemeExtrasOfflineOrders" xml:space="preserve">
+        <value>سفارش آفلاین</value>
+    </data>
+    <data name="ThemeExtrasKeepSellingWhenTheConnection" xml:space="preserve">
+        <value>حتی با قطع شدن اتصال به فروش ادامه دهید.</value>
+    </data>
+    <data name="ThemeExtrasFasterDashboard" xml:space="preserve">
+        <value>داشبورد سریع‌تر</value>
+    </data>
+    <data name="ThemeExtrasReportsOpenInUnderA" xml:space="preserve">
+        <value>گزارش‌ها در کمتر از یک ثانیه باز می‌شوند.</value>
+    </data>
+    <data name="ThemeExtrasExport" xml:space="preserve">
+        <value>خروجی</value>
+    </data>
+    <data name="ThemeExtrasNowWritesExcelFilesToo" xml:space="preserve">
+        <value>حالا فایل Excel هم می‌سازد.</value>
+    </data>
+    <data name="ThemeExtrasTipSearchTheWholeApp" xml:space="preserve">
+        <value>نکته: از کادر بالای صفحه در کل برنامه جست‌وجو کنید.</value>
+    </data>
+    <data name="ThemeExtrasPlan" xml:space="preserve">
+        <value>طرح</value>
+    </data>
+    <data name="ThemeExtrasStores" xml:space="preserve">
+        <value>فروشگاه‌ها</value>
+    </data>
+    <data name="ThemeExtrasPricePerMonth" xml:space="preserve">
+        <value>قیمت ماهانه</value>
+    </data>
+    <data name="ThemeExtrasStarter" xml:space="preserve">
+        <value>پایه</value>
+    </data>
+    <data name="ThemeExtrasReadTheFullChangelog" xml:space="preserve">
+        <value>خواندن فهرست کامل تغییرات</value>
+    </data>
+    <data name="ThemeExtrasSummerMenu" xml:space="preserve">
+        <value>منوی تابستانی</value>
+    </data>
+    <data name="ThemeExtrasFromJuneEveryStoreServes" xml:space="preserve">
+        <value>از ژوئن، همهٔ فروشگاه‌ها سه نوشیدنی سرد سرو می‌کنند:</value>
+    </data>
+    <data name="ThemeExtrasIcedOatMilkLatte" xml:space="preserve">
+        <value>لاته سرد با شیر جو</value>
+    </data>
+    <data name="ThemeExtrasFreshLemonade" xml:space="preserve">
+        <value>لیموناد تازه</value>
+    </data>
+    <data name="ThemeExtrasWhenDoesMyOrderArrive" xml:space="preserve">
+        <value>سفارشم کی می‌رسد؟</value>
+    </data>
+    <data name="ThemeExtrasOrdersPlacedBefore4Pm" xml:space="preserve">
+        <value>سفارش‌هایی که پیش از ساعت ۴ بعدازظهر ثبت شوند، همان روز ارسال می‌شوند و ظرف دو روز کاری می‌رسند.</value>
+    </data>
+    <data name="ThemeExtrasCanIReturnSomething" xml:space="preserve">
+        <value>می‌توانم چیزی را پس بدهم؟</value>
+    </data>
+    <data name="ThemeExtrasReturns" xml:space="preserve">
+        <value>مرجوعی</value>
+    </data>
+    <data name="ThemeExtrasSendItBackWithin30" xml:space="preserve">
+        <value>تا ۳۰ روز، رایگان و در بسته‌بندی اصلی‌اش پس بفرستید.</value>
+    </data>
+    <data name="ThemeExtrasHowCanIPay" xml:space="preserve">
+        <value>چطور می‌توانم پرداخت کنم؟</value>
+    </data>
+    <data name="ThemeExtrasByCardMobileWalletOr" xml:space="preserve">
+        <value>با کارت، کیف پول همراه یا کارت هدیه، آنلاین و در همهٔ فروشگاه‌ها.</value>
+    </data>
+    <data name="ThemeExtrasCatalog" xml:space="preserve">
+        <value>کاتالوگ</value>
+    </data>
+    <data name="ThemeExtrasThisYear" xml:space="preserve">
+        <value>امسال</value>
+    </data>
+    <data name="ThemeExtrasLastYear" xml:space="preserve">
+        <value>پارسال</value>
+    </data>
+    <data name="ThemeExtrasLastWeek" xml:space="preserve">
+        <value>هفتهٔ قبل</value>
+    </data>
+    <data name="ThemeExtrasTeamStandUp" xml:space="preserve">
+        <value>جلسهٔ کوتاه تیم</value>
+    </data>
+    <data name="ThemeExtrasPlansForTheDay" xml:space="preserve">
+        <value>برنامه‌های امروز</value>
+    </data>
+    <data name="ThemeExtrasMenuTasting" xml:space="preserve">
+        <value>چشیدن منو</value>
+    </data>
+    <data name="ThemeExtrasThreeNewSummerDrinks" xml:space="preserve">
+        <value>سه نوشیدنی تابستانی جدید</value>
+    </data>
+    <data name="ThemeExtrasSupplierCall" xml:space="preserve">
+        <value>تماس با تأمین‌کننده</value>
+    </data>
+    <data name="ThemeExtrasBeansForTheNextQuarter" xml:space="preserve">
+        <value>دانهٔ قهوهٔ فصل بعد</value>
+    </data>
+    <data name="ThemeExtrasBaristaTraining" xml:space="preserve">
+        <value>آموزش باریستا</value>
+    </data>
+    <data name="ThemeExtrasMilkTextureAndLatteArt" xml:space="preserve">
+        <value>بافت شیر و لاته‌آرت</value>
+    </data>
+    <data name="ThemeExtrasStockDelivery" xml:space="preserve">
+        <value>رسیدن بار</value>
+    </data>
+    <data name="ThemeExtrasCupsLidsAndOatMilk" xml:space="preserve">
+        <value>لیوان، درپوش و شیر جو</value>
+    </data>
+    <data name="ThemeExtrasFoodSafetyInspection" xml:space="preserve">
+        <value>بازرسی بهداشت مواد غذایی</value>
+    </data>
+    <data name="ThemeExtrasLatteArtWorkshop" xml:space="preserve">
+        <value>کارگاه لاته‌آرت</value>
+    </data>
+    <data name="ThemeExtrasForCustomersTwelveSeats" xml:space="preserve">
+        <value>برای مشتری‌ها، دوازده نفر</value>
+    </data>
+    <data name="NotchDemoWeek" xml:space="preserve">
+        <value>این هفته</value>
+    </data>
+    <data name="PosOrderStatusPaid" xml:space="preserve">
+        <value>پرداخت شده</value>
+    </data>
+    <data name="PosOrderStatusPending" xml:space="preserve">
+        <value>در انتظار</value>
+    </data>
+    <data name="PosOrderStatusRefunded" xml:space="preserve">
+        <value>بازپرداخت شده</value>
+    </data>
+    <data name="PosOrdersCount" xml:space="preserve">
+        <value>{0} سفارش</value>
+    </data>
+    <data name="PosPaymentCash" xml:space="preserve">
+        <value>نقد</value>
+    </data>
+    <data name="PosPaymentGiftCard" xml:space="preserve">
+        <value>کارت هدیه</value>
+    </data>
+    <data name="PosPaymentWallet" xml:space="preserve">
+        <value>کیف پول همراه</value>
+    </data>
+    <data name="PosProductAppleTart" xml:space="preserve">
+        <value>پای سیب هلندی</value>
+    </data>
+    <data name="PosProductCappuccino" xml:space="preserve">
+        <value>کاپوچینو</value>
+    </data>
+    <data name="PosProductColdBrew" xml:space="preserve">
+        <value>کلد برو</value>
+    </data>
+    <data name="PosProductCroissant" xml:space="preserve">
+        <value>کروسان کره‌ای</value>
+    </data>
+    <data name="PosProductFlatWhite" xml:space="preserve">
+        <value>فلت وایت</value>
+    </data>
+    <data name="PosProductOatLatte" xml:space="preserve">
+        <value>لاته با شیر جو</value>
+    </data>
+    <data name="PosProductSourdough" xml:space="preserve">
+        <value>نان خمیرترش</value>
+    </data>
+    <data name="PosProductStroopwafel" xml:space="preserve">
+        <value>استروپ‌وافل</value>
+    </data>
+    <data name="PosStatus" xml:space="preserve">
+        <value>وضعیت</value>
+    </data>
+    <data name="PosStoreAll" xml:space="preserve">
+        <value>همه شعبه‌ها</value>
+    </data>
+    <data name="PosStoreAmsterdam" xml:space="preserve">
+        <value>آمستردام، یوردان</value>
+    </data>
+    <data name="PosStoreRotterdam" xml:space="preserve">
+        <value>روتردام، مارکت‌هال</value>
+    </data>
+    <data name="PosStoreUtrecht" xml:space="preserve">
+        <value>اوترخت، اودخراخت</value>
+    </data>
+    <data name="PosTotal" xml:space="preserve">
+        <value>جمع</value>
+    </data>
+    <data name="ThemeExtrasCategories" xml:space="preserve">
+        <value>دسته ها</value>
+    </data>
+    <data name="ThemeExtrasProducts" xml:space="preserve">
+        <value>محصولات</value>
+    </data>
+    <data name="ThemeExtrasLoadingTheSchedule" xml:space="preserve">
+        <value>در حال بارگذاری برنامه...</value>
+    </data>
+    <data name="ThemeExtrasRightClickOrPressAnd" xml:space="preserve">
+        <value>کلیک راست کنید یا لمس کنید و نگه دارید</value>
+    </data>
+    <data name="ThemeExtrasListsWhatTheSnackBars" xml:space="preserve">
+        <value>فهرست پیام‌های پایین صفحه‌ای که نمایش داده شدند</value>
+    </data>
+    <data name="ThemeExtrasUnreadCount" xml:space="preserve">
+        <value>{0} خوانده‌نشده</value>
+    </data>
+    <data name="ThemeExtrasDeleteProductTitle" xml:space="preserve">
+        <value>این محصول حذف شود؟</value>
+    </data>
+    <data name="ThemeExtrasDeleteProductBody" xml:space="preserve">
+        <value>{0} از منو حذف می‌شود.</value>
+    </data>
+    <data name="ProgressStepDoing" xml:space="preserve">
+        <value>در حال انجام</value>
+    </data>
+    <data name="PosNoDataYet" xml:space="preserve">
+        <value>هنوز چیزی نیست</value>
+    </data>
+</root>

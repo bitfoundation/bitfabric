@@ -1,0 +1,1209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ThemeHeading" xml:space="preserve">
+        <value>المظهر والمكونات</value>
+    </data>
+    <data name="ThemeSubtitle" xml:space="preserve">
+        <value>كل ما هنا يأتي من مظهر التطبيق نفسه. جرّب خيارات المظهر في منضدة العمل لترى كيف يتغير.</value>
+    </data>
+    <data name="ThemePrimary" xml:space="preserve">
+        <value>الأساسي</value>
+    </data>
+    <data name="ThemeSecondary" xml:space="preserve">
+        <value>الثانوي</value>
+    </data>
+    <data name="ThemeTertiary" xml:space="preserve">
+        <value>الثالثي</value>
+    </data>
+    <data name="ThemeInfo" xml:space="preserve">
+        <value>المعلومات</value>
+    </data>
+    <data name="ThemeSuccess" xml:space="preserve">
+        <value>النجاح</value>
+    </data>
+    <data name="ThemeWarning" xml:space="preserve">
+        <value>التحذير</value>
+    </data>
+    <data name="ThemeSevereWarning" xml:space="preserve">
+        <value>التحذير الشديد</value>
+    </data>
+    <data name="ThemeError" xml:space="preserve">
+        <value>الخطأ</value>
+    </data>
+    <data name="ThemeForeground" xml:space="preserve">
+        <value>النص</value>
+    </data>
+    <data name="ThemeBackground" xml:space="preserve">
+        <value>الخلفيات</value>
+    </data>
+    <data name="ThemeBorder" xml:space="preserve">
+        <value>الحدود</value>
+    </data>
+    <data name="ThemeSampleText" xml:space="preserve">
+        <value>نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق</value>
+    </data>
+    <data name="ThemeDisabled" xml:space="preserve">
+        <value>معطّل</value>
+    </data>
+    <data name="ThemeIconButton" xml:space="preserve">
+        <value>الإعدادات</value>
+    </data>
+    <data name="ThemeName" xml:space="preserve">
+        <value>الاسم</value>
+    </data>
+    <data name="ThemeNamePlaceholder" xml:space="preserve">
+        <value>اكتب اسمًا</value>
+    </data>
+    <data name="ThemeChoice" xml:space="preserve">
+        <value>الاختيار</value>
+    </data>
+    <data name="ThemeChoicePlaceholder" xml:space="preserve">
+        <value>اختر واحدًا</value>
+    </data>
+    <data name="ThemeSearch" xml:space="preserve">
+        <value>بحث</value>
+    </data>
+    <data name="ThemeAmount" xml:space="preserve">
+        <value>الكمية</value>
+    </data>
+    <data name="ThemeOption" xml:space="preserve">
+        <value>الخيار {0}</value>
+    </data>
+    <data name="ThemeToggle" xml:space="preserve">
+        <value>الإشعارات</value>
+    </data>
+    <data name="ThemeMessage" xml:space="preserve">
+        <value>رسالة {0} كما يعرضها التطبيق.</value>
+    </data>
+    <data name="ThemeProgress" xml:space="preserve">
+        <value>جارٍ الرفع</value>
+    </data>
+    <data name="ThemeTab" xml:space="preserve">
+        <value>التبويب {0}</value>
+    </data>
+    <data name="ThemeStatesNote" xml:space="preserve">
+        <value>تُرسم حالات «التمرير» و«التركيز» و«الضغط» دون لمس عنصر التحكم، لذا تظهر على الهاتف أيضًا ولا تنفتح لوحة المفاتيح.</value>
+    </data>
+    <data name="ThemeStateHover" xml:space="preserve">
+        <value>التمرير</value>
+    </data>
+    <data name="ThemeStateFocused" xml:space="preserve">
+        <value>التركيز</value>
+    </data>
+    <data name="ThemeStatePressed" xml:space="preserve">
+        <value>الضغط</value>
+    </data>
+    <data name="ThemeStateLoading" xml:space="preserve">
+        <value>جارٍ التحميل</value>
+    </data>
+    <data name="ThemeStatePlaceholder" xml:space="preserve">
+        <value>نص إرشادي</value>
+    </data>
+    <data name="ThemeStateFilled" xml:space="preserve">
+        <value>مُعبّأ</value>
+    </data>
+    <data name="ThemeStateError" xml:space="preserve">
+        <value>خطأ</value>
+    </data>
+    <data name="ThemeStateRequired" xml:space="preserve">
+        <value>مطلوب</value>
+    </data>
+    <data name="ThemeStateReadOnly" xml:space="preserve">
+        <value>للقراءة فقط</value>
+    </data>
+    <data name="ThemeStatePassword" xml:space="preserve">
+        <value>كلمة المرور</value>
+    </data>
+    <data name="ThemeStateMultiline" xml:space="preserve">
+        <value>عدة أسطر</value>
+    </data>
+    <data name="ThemeStateEmpty" xml:space="preserve">
+        <value>فارغ</value>
+    </data>
+    <data name="ThemeStateSelected" xml:space="preserve">
+        <value>محدد</value>
+    </data>
+    <data name="ThemeStateMultiple" xml:space="preserve">
+        <value>عدة اختيارات</value>
+    </data>
+    <data name="ThemeStateChecked" xml:space="preserve">
+        <value>مؤشَّر عليه</value>
+    </data>
+    <data name="ThemeStateUnchecked" xml:space="preserve">
+        <value>غير مؤشَّر عليه</value>
+    </data>
+    <data name="ThemeStateIndeterminate" xml:space="preserve">
+        <value>مؤشَّر عليه جزئيًا</value>
+    </data>
+    <data name="ThemeStateOn" xml:space="preserve">
+        <value>تشغيل</value>
+    </data>
+    <data name="ThemeStateOff" xml:space="preserve">
+        <value>إيقاف</value>
+    </data>
+    <data name="ThemeStateDisabledOn" xml:space="preserve">
+        <value>معطّل، قيد التشغيل</value>
+    </data>
+    <data name="ThemeStateDisabledChecked" xml:space="preserve">
+        <value>معطّل، مؤشَّر عليه</value>
+    </data>
+    <data name="ThemeStateExpanded" xml:space="preserve">
+        <value>موسّع</value>
+    </data>
+    <data name="ThemeStateCollapsed" xml:space="preserve">
+        <value>مطويّ</value>
+    </data>
+    <data name="ThemeLoaders" xml:space="preserve">
+        <value>مؤشرات التحميل</value>
+    </data>
+    <data name="ThemeOverlaysHint" xml:space="preserve">
+        <value>افتح واحدة هنا، أو اخترها من «فتح نافذة منبثقة» لتظهر مفتوحة في الروابط ولقطات الشاشة.</value>
+    </data>
+    <data name="ThemeDialogTitle" xml:space="preserve">
+        <value>حذف هذا المبنى؟</value>
+    </data>
+    <data name="ThemeDialogMessage" xml:space="preserve">
+        <value>سيختفي من القائمة والخريطة لدى الجميع.</value>
+    </data>
+    <data name="ThemeActions" xml:space="preserve">
+        <value>إجراءات</value>
+    </data>
+    <data name="ThemeNameError" xml:space="preserve">
+        <value>أدخل حرفين على الأقل.</value>
+    </data>
+    <data name="ThemeQuantity" xml:space="preserve">
+        <value>الكمية</value>
+    </data>
+    <data name="ThemeQuantityError" xml:space="preserve">
+        <value>اطلب واحدًا على الأقل.</value>
+    </data>
+    <data name="ThemeCode" xml:space="preserve">
+        <value>رمز التحقق</value>
+    </data>
+    <data name="ThemeNotes" xml:space="preserve">
+        <value>ملاحظات</value>
+    </data>
+    <data name="ThemeDateError" xml:space="preserve">
+        <value>اختر تاريخًا في الماضي.</value>
+    </data>
+    <data name="ThemeChoiceError" xml:space="preserve">
+        <value>اختر أحد الخيارات.</value>
+    </data>
+    <data name="ThemeLinkText" xml:space="preserve">
+        <value>اقرأ الشروط</value>
+    </data>
+    <data name="ThemeFavorite" xml:space="preserve">
+        <value>المفضلة</value>
+    </data>
+    <data name="ThemeTooltipText" xml:space="preserve">
+        <value>حُفظ قبل دقيقة</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>يتغير هذا العرض فقط. وعندما يعجبك خيار، اطلب من وكيلك إضافته إلى مظهر التطبيق.</value>
+    </data>
+    <data name="ThemeAiDraftTheHolidayOpeningHours" xml:space="preserve">
+        <value>اكتب مسودة ساعات العمل في العطلات</value>
+    </data>
+    <data name="ThemeAiRestockTheUtrechtStore" xml:space="preserve">
+        <value>تجديد مخزون فرع Utrecht</value>
+    </data>
+    <data name="ThemeAiOpeningHours" xml:space="preserve">
+        <value>ساعات العمل</value>
+    </data>
+    <data name="ThemeAiFriday700" xml:space="preserve">
+        <value>الجمعة، 7:00</value>
+    </data>
+    <data name="ThemeAiSendTheOrderToThe" xml:space="preserve">
+        <value>إرسال الطلب إلى المورّد</value>
+    </data>
+    <data name="ThemeAiClosed" xml:space="preserve">
+        <value>مغلق</value>
+    </data>
+    <data name="ThemeAiDeliveryDate" xml:space="preserve">
+        <value>تاريخ التوصيل</value>
+    </data>
+    <data name="ThemeAiOrderTheOatMilk" xml:space="preserve">
+        <value>طلب حليب الشوفان</value>
+    </data>
+    <data name="ThemeAiNoLookOfTheirOwn" xml:space="preserve">
+        <value>ليس لها مظهر خاص: {0}.</value>
+    </data>
+    <data name="ThemeButtonsColored" xml:space="preserve">
+        <value>ملوّن</value>
+    </data>
+    <data name="ThemeButtonsWithASecondLine" xml:space="preserve">
+        <value>مع سطر ثانٍ</value>
+    </data>
+    <data name="ThemeButtonsEveryChangeIsKeptFor" xml:space="preserve">
+        <value>يُحفظ كل تغيير لمدة 30 يومًا</value>
+    </data>
+    <data name="ThemeButtonsBackUpNow" xml:space="preserve">
+        <value>انسخ احتياطيًا الآن</value>
+    </data>
+    <data name="ThemeButtonsRoundedIconAtTheEnd" xml:space="preserve">
+        <value>مستدير، والأيقونة في النهاية</value>
+    </data>
+    <data name="ThemeButtonsContinue" xml:space="preserve">
+        <value>متابعة</value>
+    </data>
+    <data name="ThemeButtonsFullWidth" xml:space="preserve">
+        <value>بعرض كامل</value>
+    </data>
+    <data name="ThemeButtonsAddABuilding" xml:space="preserve">
+        <value>إضافة مبنى</value>
+    </data>
+    <data name="ThemeButtonsAsALink" xml:space="preserve">
+        <value>كرابط</value>
+    </data>
+    <data name="ThemeButtonsOpenTheGuide" xml:space="preserve">
+        <value>فتح الدليل</value>
+    </data>
+    <data name="ThemeButtonsIconsOnly" xml:space="preserve">
+        <value>أيقونات فقط</value>
+    </data>
+    <data name="ThemeButtonsSplit" xml:space="preserve">
+        <value>مقسوم</value>
+    </data>
+    <data name="ThemeButtonsOnOutline" xml:space="preserve">
+        <value>قيد التشغيل، بإطار</value>
+    </data>
+    <data name="ThemeButtonsMute" xml:space="preserve">
+        <value>كتم الصوت</value>
+    </data>
+    <data name="ThemeButtonsAlignStart" xml:space="preserve">
+        <value>محاذاة للبداية</value>
+    </data>
+    <data name="ThemeButtonsAlignCenter" xml:space="preserve">
+        <value>محاذاة للوسط</value>
+    </data>
+    <data name="ThemeButtonsAlignEnd" xml:space="preserve">
+        <value>محاذاة للنهاية</value>
+    </data>
+    <data name="ThemeButtonsShare" xml:space="preserve">
+        <value>مشاركة</value>
+    </data>
+    <data name="ThemeColorsEveryColorOfTheTheme" xml:space="preserve">
+        <value>كل ألوان المظهر بالقيمة التي تأخذها في هذا العرض: لكل دور حالاته ودرجاته وألوان نصه وصبغته وحالة تعطيله، ثم الألوان المحايدة، ودرجات الرمادي التي تأتي منها، وأسماء الدلالات.</value>
+    </data>
+    <data name="ThemeColorsGrays" xml:space="preserve">
+        <value>درجات الرمادي</value>
+    </data>
+    <data name="ThemeColorsSpecialPurpose" xml:space="preserve">
+        <value>لأغراض خاصة</value>
+    </data>
+    <data name="ThemeColorsIntent" xml:space="preserve">
+        <value>الدلالة</value>
+    </data>
+    <data name="ThemeExtrasTodaySOrders" xml:space="preserve">
+        <value>طلبات اليوم</value>
+    </data>
+    <data name="ThemeExtrasPaymentFailed" xml:space="preserve">
+        <value>فشل الدفع</value>
+    </data>
+    <data name="ThemeExtrasDelivery" xml:space="preserve">
+        <value>التوصيل</value>
+    </data>
+    <data name="ThemeExtrasOrders" xml:space="preserve">
+        <value>الطلبات</value>
+    </data>
+    <data name="ThemeInputsWeekNumbersTime" xml:space="preserve">
+        <value>أرقام الأسابيع، الوقت</value>
+    </data>
+    <data name="ThemeInputsWithADescription" xml:space="preserve">
+        <value>مع وصف</value>
+    </data>
+    <data name="ThemeInputsEmailMeReceipts" xml:space="preserve">
+        <value>أرسل لي الإيصالات بالبريد</value>
+    </data>
+    <data name="ThemeInputsOneAMonthNeverMore" xml:space="preserve">
+        <value>رسالة واحدة شهريًا، لا أكثر.</value>
+    </data>
+    <data name="ThemeInputsHorizontal" xml:space="preserve">
+        <value>أفقي</value>
+    </data>
+    <data name="ThemeInputsWithIcons" xml:space="preserve">
+        <value>مع أيقونات</value>
+    </data>
+    <data name="ThemeInputsChips" xml:space="preserve">
+        <value>شرائح</value>
+    </data>
+    <data name="ThemeInputsDropZone" xml:space="preserve">
+        <value>منطقة الإفلات</value>
+    </data>
+    <data name="ThemeInputsAttachTheInvoice" xml:space="preserve">
+        <value>أرفق الفاتورة</value>
+    </data>
+    <data name="ThemeInputsWithFiles" xml:space="preserve">
+        <value>مع ملفات</value>
+    </data>
+    <data name="ThemeInputsUploadPhotos" xml:space="preserve">
+        <value>رفع الصور</value>
+    </data>
+    <data name="ThemeInputsPrefixSuffixSteps" xml:space="preserve">
+        <value>بادئة، لاحقة، خطوات</value>
+    </data>
+    <data name="ThemeInputsPrice" xml:space="preserve">
+        <value>السعر</value>
+    </data>
+    <data name="ThemeInputsPerKg" xml:space="preserve">
+        <value>لكل كغ</value>
+    </data>
+    <data name="ThemeInputsHalfStars" xml:space="preserve">
+        <value>أنصاف النجوم</value>
+    </data>
+    <data name="ThemeInputsWithASearchButton" xml:space="preserve">
+        <value>مع زر بحث</value>
+    </data>
+    <data name="ThemeInputsRangeWithMarks" xml:space="preserve">
+        <value>نطاق مع علامات</value>
+    </data>
+    <data name="ThemeInputsPriceRange" xml:space="preserve">
+        <value>نطاق السعر</value>
+    </data>
+    <data name="ThemeInputsTypeATagAndPress" xml:space="preserve">
+        <value>اكتب وسمًا واضغط Enter</value>
+    </data>
+    <data name="ThemeInputsIconPrefixClearAndCount" xml:space="preserve">
+        <value>أيقونة، بادئة، مسح وعدّاد</value>
+    </data>
+    <data name="ThemeInputsWebsite" xml:space="preserve">
+        <value>الموقع الإلكتروني</value>
+    </data>
+    <data name="ThemeInputsUnderlined" xml:space="preserve">
+        <value>مسطّر</value>
+    </data>
+    <data name="ThemeInputsWithOnAndOffText" xml:space="preserve">
+        <value>مع نص للتشغيل والإيقاف</value>
+    </data>
+    <data name="ThemeInputsDarkMap" xml:space="preserve">
+        <value>خريطة داكنة</value>
+    </data>
+    <data name="ThemeInputsRateYourVisit" xml:space="preserve">
+        <value>قيّم زيارتك</value>
+    </data>
+    <data name="ThemeInputsTags" xml:space="preserve">
+        <value>الوسوم</value>
+    </data>
+    <data name="ThemeInputsBike" xml:space="preserve">
+        <value>دراجة</value>
+    </data>
+    <data name="ThemeInputsVan" xml:space="preserve">
+        <value>شاحنة صغيرة</value>
+    </data>
+    <data name="ThemeInputsPickUp" xml:space="preserve">
+        <value>استلام</value>
+    </data>
+    <data name="ThemeInputsVegan" xml:space="preserve">
+        <value>نباتي</value>
+    </data>
+    <data name="ThemeInputsGlutenFree" xml:space="preserve">
+        <value>خالٍ من الغلوتين</value>
+    </data>
+    <data name="ThemeInputsOrganic" xml:space="preserve">
+        <value>عضوي</value>
+    </data>
+    <data name="ThemeLayersWhatFloatsOverWhatHow" xml:space="preserve">
+        <value>ما الذي يطفو فوق ماذا، ومقدار بهتان العنصر المعطّل، والعروض التي يتغير عندها التخطيط، وكيف يرتّب مربع الحوار نصه وأزراره.</value>
+    </data>
+    <data name="ThemeLayersLayers" xml:space="preserve">
+        <value>الطبقات</value>
+    </data>
+    <data name="ThemeLayersScreenBreakpoints" xml:space="preserve">
+        <value>نقاط توقف الشاشة</value>
+    </data>
+    <data name="ThemeLayersDialogLayout" xml:space="preserve">
+        <value>تخطيط مربع الحوار</value>
+    </data>
+    <data name="ThemeLayoutsPrivacy" xml:space="preserve">
+        <value>الخصوصية</value>
+    </data>
+    <data name="ThemeLayoutsBorderedAndElevated" xml:space="preserve">
+        <value>بحدود ومرتفع</value>
+    </data>
+    <data name="ThemeLayoutsTwelveColumns" xml:space="preserve">
+        <value>اثنا عشر عمودًا</value>
+    </data>
+    <data name="ThemeLayoutsColoredAndElevated" xml:space="preserve">
+        <value>ملوّن ومرتفع</value>
+    </data>
+    <data name="ThemeLayoutsBordered" xml:space="preserve">
+        <value>بحدود</value>
+    </data>
+    <data name="ThemeLayoutsHeaderNavPanelMainAnd" xml:space="preserve">
+        <value>الرأس ولوحة التنقل والمحتوى الرئيسي والتذييل</value>
+    </data>
+    <data name="ThemeLayoutsPushingTheActionsToThe" xml:space="preserve">
+        <value>دفع الإجراءات إلى النهاية</value>
+    </data>
+    <data name="ThemeLayouts3Selected" xml:space="preserve">
+        <value>3 محددة</value>
+    </data>
+    <data name="ThemeLayoutsHorizontalCenteredWrapping" xml:space="preserve">
+        <value>أفقي، في الوسط، مع الالتفاف</value>
+    </data>
+    <data name="ThemeLayoutsVertical" xml:space="preserve">
+        <value>عمودي</value>
+    </data>
+    <data name="ThemeLayoutsBread" xml:space="preserve">
+        <value>الخبز</value>
+    </data>
+    <data name="ThemeLayoutsPastry" xml:space="preserve">
+        <value>المعجنات</value>
+    </data>
+    <data name="ThemeLayoutsCoffee" xml:space="preserve">
+        <value>القهوة</value>
+    </data>
+    <data name="ThemeLayoutsTea" xml:space="preserve">
+        <value>الشاي</value>
+    </data>
+    <data name="ThemeLayoutsCakes" xml:space="preserve">
+        <value>الكعك</value>
+    </data>
+    <data name="ThemeListsNobodyIsOnShiftYet" xml:space="preserve">
+        <value>لا أحد في المناوبة بعد.</value>
+    </data>
+    <data name="ThemeListsTwoAtATime" xml:space="preserve">
+        <value>اثنان في كل مرة</value>
+    </data>
+    <data name="ThemeListsThisWeekSSpecials" xml:space="preserve">
+        <value>عروض هذا الأسبوع</value>
+    </data>
+    <data name="ThemeListsWithDots" xml:space="preserve">
+        <value>مع نقاط</value>
+    </data>
+    <data name="ThemeListsTodaySSpecials" xml:space="preserve">
+        <value>عروض اليوم</value>
+    </data>
+    <data name="ThemeListsBreakfastBox" xml:space="preserve">
+        <value>علبة الإفطار</value>
+    </data>
+    <data name="ThemeListsCroissantJuiceAndCoffee" xml:space="preserve">
+        <value>كرواسون وعصير وقهوة</value>
+    </data>
+    <data name="ThemeListsOatFlatWhite" xml:space="preserve">
+        <value>فلات وايت بالشوفان</value>
+    </data>
+    <data name="ThemeListsTwoForOneBeforeTen" xml:space="preserve">
+        <value>اثنان بسعر واحد قبل العاشرة</value>
+    </data>
+    <data name="ThemeListsCarrotCake" xml:space="preserve">
+        <value>كعكة الجزر</value>
+    </data>
+    <data name="ThemeListsBakedEveryMorning" xml:space="preserve">
+        <value>تُخبز كل صباح</value>
+    </data>
+    <data name="ThemeListsClickAndCollect" xml:space="preserve">
+        <value>اطلب واستلم</value>
+    </data>
+    <data name="ThemeListsReadyInFifteenMinutes" xml:space="preserve">
+        <value>جاهز خلال خمس عشرة دقيقة</value>
+    </data>
+    <data name="ThemeListsBaked" xml:space="preserve">
+        <value>خُبز</value>
+    </data>
+    <data name="ThemeListsOnItsWay" xml:space="preserve">
+        <value>في الطريق</value>
+    </data>
+    <data name="ThemeListsDelivered" xml:space="preserve">
+        <value>تم التسليم</value>
+    </data>
+    <data name="ThemeListsAbout1030" xml:space="preserve">
+        <value>نحو 10:30</value>
+    </data>
+    <data name="ThemeMotionHowLongTheThemeS" xml:space="preserve">
+        <value>المدة التي تستغرقها حركات المظهر وكيف تتسارع أو تتباطأ. يوضح كل صف أين تستخدمها المكونات؛ ويحرّك «تشغيل» كل نقطة بمدة صفها ومنحنى تسارعه. فعّل «تقليل الحركة» ضمن «تجربة المظهر» لترى المدد تنخفض إلى الصفر.</value>
+    </data>
+    <data name="ThemeMotionPlay" xml:space="preserve">
+        <value>تشغيل</value>
+    </data>
+    <data name="ThemeMotionLoops" xml:space="preserve">
+        <value>الحلقات المتكررة</value>
+    </data>
+    <data name="ThemeMotionSpinnersLikeAButtonThat" xml:space="preserve">
+        <value>مؤشرات الدوران، مثل زر قيد الحفظ: تستغرق الدورة الواحدة هذه المدة وتتسارع بهذا الشكل</value>
+    </data>
+    <data name="ThemeMotionSaving" xml:space="preserve">
+        <value>جارٍ الحفظ...</value>
+    </data>
+    <data name="ThemeMotionSpeedFactors" xml:space="preserve">
+        <value>عوامل السرعة</value>
+    </data>
+    <data name="ThemeMotionEveryAnimationSDurationIs" xml:space="preserve">
+        <value>تُضرب مدة كل حركة في هذه القيمة؛ ويضبطها «تقليل الحركة» على 0.</value>
+    </data>
+    <data name="ThemeMotionAnimationsThatRepeatLikeSpinners" xml:space="preserve">
+        <value>تُضرب في هذه القيمة الحركات المتكررة، مثل مؤشرات الدوران والشارات النابضة وخطوط التقدم.</value>
+    </data>
+    <data name="ThemeMotionQuickFeedbackLikeAButton" xml:space="preserve">
+        <value>استجابة سريعة، مثل لون الزر عند التمرير فوقه أو الضغط عليه</value>
+    </data>
+    <data name="ThemeMotionMostChangesLikeAToggle" xml:space="preserve">
+        <value>معظم التغييرات، مثل تبديل مفتاح أو توسيع قسم</value>
+    </data>
+    <data name="ThemeMotionBiggerMovesLikeACalendar" xml:space="preserve">
+        <value>حركات أكبر، مثل انزلاق التقويم إلى الشهر التالي</value>
+    </data>
+    <data name="ThemeMotionComingInStartsFastAnd" xml:space="preserve">
+        <value>الدخول: تبدأ سريعة ثم تتباطأ، مثل فتح قائمة أو فقاعة توضيحية</value>
+    </data>
+    <data name="ThemeMotionGoingOutStartsSlowAnd" xml:space="preserve">
+        <value>الخروج: تبدأ بطيئة ثم تتسارع، مثل مغادرة نافذة مشروطة أو لوحة أو إشعار منبثق</value>
+    </data>
+    <data name="ThemeNavsFilters" xml:space="preserve">
+        <value>عوامل التصفية</value>
+    </data>
+    <data name="ThemeNavsInStock" xml:space="preserve">
+        <value>متوفر</value>
+    </data>
+    <data name="ThemeNavsOnSale" xml:space="preserve">
+        <value>مخفّض</value>
+    </data>
+    <data name="ThemeNavsFilled" xml:space="preserve">
+        <value>ممتلئ</value>
+    </data>
+    <data name="ThemeNavsFirstLastAndSummary" xml:space="preserve">
+        <value>الأولى والأخيرة والملخص</value>
+    </data>
+    <data name="ThemeNavsIconsAndCounts" xml:space="preserve">
+        <value>أيقونات وأعداد</value>
+    </data>
+    <data name="ThemeNavsInbox" xml:space="preserve">
+        <value>البريد الوارد</value>
+    </data>
+    <data name="ThemeNavsSent" xml:space="preserve">
+        <value>المرسَل</value>
+    </data>
+    <data name="ThemeNavsShops" xml:space="preserve">
+        <value>المتاجر</value>
+    </data>
+    <data name="ThemeNavsReports" xml:space="preserve">
+        <value>التقارير</value>
+    </data>
+    <data name="ThemeNotificationsMessages" xml:space="preserve">
+        <value>الرسائل</value>
+    </data>
+    <data name="ThemeNotificationsOverTheMaximum" xml:space="preserve">
+        <value>فوق الحد الأقصى</value>
+    </data>
+    <data name="ThemeNotificationsDot" xml:space="preserve">
+        <value>نقطة</value>
+    </data>
+    <data name="ThemeNotificationsOnItsOwn" xml:space="preserve">
+        <value>بمفرده</value>
+    </data>
+    <data name="ThemeNotificationsNew" xml:space="preserve">
+        <value>جديد</value>
+    </data>
+    <data name="ThemeNotificationsTitleActionsAndDismiss" xml:space="preserve">
+        <value>عنوان وإجراءات وإغلاق</value>
+    </data>
+    <data name="ThemeNotificationsYourCardExpiresSoon" xml:space="preserve">
+        <value>تنتهي صلاحية بطاقتك قريبًا</value>
+    </data>
+    <data name="ThemeNotificationsUpdateItBeforeJune1" xml:space="preserve">
+        <value>حدّثها قبل 1 يونيو ليتم طلبك التالي بنجاح.</value>
+    </data>
+    <data name="ThemeNotificationsUpdateCard" xml:space="preserve">
+        <value>تحديث البطاقة</value>
+    </data>
+    <data name="ThemeNotificationsEveryLine" xml:space="preserve">
+        <value>كل الأسطر</value>
+    </data>
+    <data name="ThemeNotificationsOwner" xml:space="preserve">
+        <value>المالك</value>
+    </data>
+    <data name="ThemeNotificationsInTheAmsterdamShop" xml:space="preserve">
+        <value>في فرع Amsterdam</value>
+    </data>
+    <data name="ThemeNotificationsBackAt1400" xml:space="preserve">
+        <value>يعود الساعة 14:00</value>
+    </data>
+    <data name="ThemeNotificationsInitials" xml:space="preserve">
+        <value>الأحرف الأولى</value>
+    </data>
+    <data name="ThemeNotificationsShownFromAButton" xml:space="preserve">
+        <value>يظهر من زر</value>
+    </data>
+    <data name="ThemeNotificationsDismissible" xml:space="preserve">
+        <value>قابل للإغلاق</value>
+    </data>
+    <data name="ThemeOverlaysDeliveryTimes" xml:space="preserve">
+        <value>مواعيد التوصيل</value>
+    </data>
+    <data name="ThemeOverlaysOrdersBefore1000Arrive" xml:space="preserve">
+        <value>الطلبات قبل 10:00 تصل في اليوم نفسه.</value>
+    </data>
+    <data name="ThemePickersInlineDial" xml:space="preserve">
+        <value>قرص مضمّن</value>
+    </data>
+    <data name="ThemePickersEveryPart" xml:space="preserve">
+        <value>كل الأجزاء</value>
+    </data>
+    <data name="ThemePickersBrandColor" xml:space="preserve">
+        <value>لون العلامة التجارية</value>
+    </data>
+    <data name="ThemePickersInlineCalendar" xml:space="preserve">
+        <value>تقويم مضمّن</value>
+    </data>
+    <data name="ThemePickersPickTheDates" xml:space="preserve">
+        <value>اختر التواريخ</value>
+    </data>
+    <data name="ThemePickersTheShopClosesAt18" xml:space="preserve">
+        <value>يُغلق المتجر الساعة 18:00.</value>
+    </data>
+    <data name="ThemePickersInline" xml:space="preserve">
+        <value>مضمّن</value>
+    </data>
+    <data name="ThemePickersOpensAt" xml:space="preserve">
+        <value>يفتح الساعة</value>
+    </data>
+    <data name="ThemePickersPickATime" xml:space="preserve">
+        <value>اختر وقتًا</value>
+    </data>
+    <data name="ThemePickersStay" xml:space="preserve">
+        <value>الإقامة</value>
+    </data>
+    <data name="ThemeProgressDeterminate" xml:space="preserve">
+        <value>محدد</value>
+    </data>
+    <data name="ThemeProgressIndeterminate" xml:space="preserve">
+        <value>غير محدد</value>
+    </data>
+    <data name="ThemeProgressSyncing" xml:space="preserve">
+        <value>جارٍ المزامنة</value>
+    </data>
+    <data name="ThemeProgressUploadFailed" xml:space="preserve">
+        <value>فشل الرفع</value>
+    </data>
+    <data name="ThemeProgressTheConnectionDropped" xml:space="preserve">
+        <value>انقطع الاتصال.</value>
+    </data>
+    <data name="ThemeProgressCircular" xml:space="preserve">
+        <value>دائري</value>
+    </data>
+    <data name="ThemeProgressStorage" xml:space="preserve">
+        <value>التخزين</value>
+    </data>
+    <data name="ThemeProgressSegments" xml:space="preserve">
+        <value>مقاطع</value>
+    </data>
+    <data name="ThemeProgressStep3Of5" xml:space="preserve">
+        <value>الخطوة 3 من 5</value>
+    </data>
+    <data name="ThemeProgressStriped" xml:space="preserve">
+        <value>مخطّط</value>
+    </data>
+    <data name="ThemeProgressDownloadingTheMenu" xml:space="preserve">
+        <value>جارٍ تنزيل القائمة</value>
+    </data>
+    <data name="ThemeProgressLine" xml:space="preserve">
+        <value>سطر</value>
+    </data>
+    <data name="ThemeProgressParagraph" xml:space="preserve">
+        <value>فقرة</value>
+    </data>
+    <data name="ThemeProgressAvatarAndLines" xml:space="preserve">
+        <value>صورة رمزية وأسطر</value>
+    </data>
+    <data name="ThemeProgressLoaded" xml:space="preserve">
+        <value>تم التحميل</value>
+    </data>
+    <data name="ThemeShadowsTheShadowEachSurfaceLifts" xml:space="preserve">
+        <value>الظل الذي يرتفع به كل سطح، والمقياس العام، ودرجات الارتفاع الـ24.</value>
+    </data>
+    <data name="ThemeShapeTheCornerRadiusScaleAnd" xml:space="preserve">
+        <value>مقياس نصف قطر الزوايا ونصف القطر الذي تأخذه كل عائلة من المكونات، ثم عروض الحدود وحلقة التركيز.</value>
+    </data>
+    <data name="ThemeShapeBordersAndFocus" xml:space="preserve">
+        <value>الحدود والتركيز</value>
+    </data>
+    <data name="ThemeSizesTheSizesComponentsAreBuilt" xml:space="preserve">
+        <value>الأحجام التي تُبنى منها المكونات، كلٌّ منها مرسوم كشريط بطوله، ثم وحدة المسافات والكثافة والهوامش الداخلية للبطاقات ومربعات الحوار. جرّب مفتاح «الكثافة» لترى كيف تتغير.</value>
+    </data>
+    <data name="ThemeSizesSpacing" xml:space="preserve">
+        <value>المسافات</value>
+    </data>
+    <data name="ThemeSurfacesTheSurfacesThatFloatOver" xml:space="preserve">
+        <value>الأسطح التي تطفو فوق الصفحة تُفتح من أزرارها هنا؛ ومفتاح «فتح نافذة منبثقة» يفتحها للروابط ولقطات الشاشة.</value>
+    </data>
+    <data name="ThemeSurfacesIconAndDescription" xml:space="preserve">
+        <value>أيقونة ووصف</value>
+    </data>
+    <data name="ThemeSurfacesVisaEndingIn4242" xml:space="preserve">
+        <value>Visa تنتهي بـ 4242</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromItsAnchor" xml:space="preserve">
+        <value>تُفتح من نقطة ارتكازها</value>
+    </data>
+    <data name="ThemeSurfacesTitleBodyAndActions" xml:space="preserve">
+        <value>عنوان ونص وإجراءات</value>
+    </data>
+    <data name="ThemeSurfacesAutumnMenu" xml:space="preserve">
+        <value>قائمة الخريف</value>
+    </data>
+    <data name="ThemeSurfacesStartsOnMonday" xml:space="preserve">
+        <value>تبدأ يوم الاثنين</value>
+    </data>
+    <data name="ThemeSurfacesPublish" xml:space="preserve">
+        <value>نشر</value>
+    </data>
+    <data name="ThemeSurfacesWithAnImage" xml:space="preserve">
+        <value>مع صورة</value>
+    </data>
+    <data name="ThemeSurfacesMonthlySalesReport" xml:space="preserve">
+        <value>تقرير المبيعات الشهري</value>
+    </data>
+    <data name="ThemeSurfacesReadyToShare" xml:space="preserve">
+        <value>جاهز للمشاركة</value>
+    </data>
+    <data name="ThemeSurfacesTwoPeopleReadingTheSales" xml:space="preserve">
+        <value>شخصان يقرآن مخططات المبيعات</value>
+    </data>
+    <data name="ThemeSurfacesSalesGrew12OnLast" xml:space="preserve">
+        <value>نمت المبيعات 12% عن الشهر الماضي.</value>
+    </data>
+    <data name="ThemeSurfacesOutlined" xml:space="preserve">
+        <value>بإطار</value>
+    </data>
+    <data name="ThemeSurfacesCollapsedToAPeek" xml:space="preserve">
+        <value>مطويّ مع جزء ظاهر</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromAButton" xml:space="preserve">
+        <value>تُفتح من زر</value>
+    </data>
+    <data name="ThemeSurfacesShowLess" xml:space="preserve">
+        <value>عرض أقل</value>
+    </data>
+    <data name="ThemeSurfacesShowMore" xml:space="preserve">
+        <value>عرض المزيد</value>
+    </data>
+    <data name="ThemeSurfacesDiscardChanges" xml:space="preserve">
+        <value>تجاهل التغييرات</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromCode" xml:space="preserve">
+        <value>تُفتح من الشيفرة</value>
+    </data>
+    <data name="ThemeSurfacesModalFromTheService" xml:space="preserve">
+        <value>نافذة مشروطة من الخدمة</value>
+    </data>
+    <data name="ThemeSurfacesFadedEdges" xml:space="preserve">
+        <value>حواف باهتة</value>
+    </data>
+    <data name="ThemeSurfacesSideBySide" xml:space="preserve">
+        <value>جنبًا إلى جنب</value>
+    </data>
+    <data name="ThemeSurfacesResizeThePanels" xml:space="preserve">
+        <value>غيّر حجم اللوحات</value>
+    </data>
+    <data name="ThemeSurfacesOrderDetails" xml:space="preserve">
+        <value>تفاصيل الطلب</value>
+    </data>
+    <data name="ThemeSurfacesStacked" xml:space="preserve">
+        <value>مكدّسة</value>
+    </data>
+    <data name="ThemeSurfacesDiscardYourChanges" xml:space="preserve">
+        <value>تجاهل تغييراتك؟</value>
+    </data>
+    <data name="ThemeSurfacesWhatYouTypedSinceThe" xml:space="preserve">
+        <value>سيضيع ما كتبته منذ آخر حفظ.</value>
+    </data>
+    <data name="ThemeSurfacesDiscard" xml:space="preserve">
+        <value>تجاهل</value>
+    </data>
+    <data name="ThemeOpenedByBitModalService" xml:space="preserve">
+        <value>فُتحت بواسطة BitModalService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
+        <value>يمكن عرض أي مكوّن في نافذة مشروطة من الشيفرة، دون ترميز في الصفحة.</value>
+    </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>لوحة من الخدمة</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>فُتحت بواسطة BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>يمكن عرض أي مكوّن في لوحة جانبية من الكود، دون ترميز في الصفحة.</value>
+    </data>
+    <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
+        <value>سلّم الخطوط الذي يرسمه BitText، ثم الخطوط والأحجام والأوزان التي يُبنى منها، وأخيرًا رموز التصميم التي تنسّق النص داخل بعض المكونات.</value>
+    </data>
+    <data name="ThemeTypographyFonts" xml:space="preserve">
+        <value>الخطوط</value>
+    </data>
+    <data name="ThemeTypographyFontSizes" xml:space="preserve">
+        <value>أحجام الخط</value>
+    </data>
+    <data name="ThemeTypographyFontWeights" xml:space="preserve">
+        <value>أوزان الخط</value>
+    </data>
+    <data name="ThemeTypographyTextInsideComponents" xml:space="preserve">
+        <value>النص داخل المكونات</value>
+    </data>
+    <data name="ThemeTypographyButtonsMenusAndOtherControls" xml:space="preserve">
+        <value>الأزرار والقوائم وعناصر التحكم الأخرى: وزن نصها وتباعد أحرفه وحالتها</value>
+    </data>
+    <data name="ThemeTypographyDialogsTheSizeAndWeight" xml:space="preserve">
+        <value>مربعات الحوار: حجم عنوانها ووزنه</value>
+    </data>
+    <data name="ThemeTypographyInputsTheWeightOfThe" xml:space="preserve">
+        <value>حقول الإدخال: وزن التسمية فوق الحقل</value>
+    </data>
+    <data name="ThemeTypographyHeadersAndFootersTheLine" xml:space="preserve">
+        <value>الرؤوس والتذييلات: ارتفاع سطر نصها</value>
+    </data>
+    <data name="ThemeTypographyBitTextWithGutterTheSpace" xml:space="preserve">
+        <value>BitText مع Gutter: المسافة أسفل الفقرة</value>
+    </data>
+    <data name="ThemeUtilitiesAnyTagStyledLikeA" xml:space="preserve">
+        <value>أي وسم، منسّق كمكوّن</value>
+    </data>
+    <data name="ThemeUtilitiesTheBestCroissantIHad" xml:space="preserve">
+        <value>أفضل كرواسون تذوقته خارج Paris.</value>
+    </data>
+    <data name="ThemeUtilitiesSpinning" xml:space="preserve">
+        <value>دوّار</value>
+    </data>
+    <data name="ThemeUtilitiesCoverRoundedWithAShadow" xml:space="preserve">
+        <value>تغطية، بزوايا مستديرة، مع ظل</value>
+    </data>
+    <data name="ThemeUtilitiesContainBordered" xml:space="preserve">
+        <value>احتواء، بحدود</value>
+    </data>
+    <data name="ThemeUtilitiesUnderlinedWithAnIcon" xml:space="preserve">
+        <value>مسطّر، مع أيقونة</value>
+    </data>
+    <data name="ThemeUtilitiesReportAProblem" xml:space="preserve">
+        <value>الإبلاغ عن مشكلة</value>
+    </data>
+    <data name="ThemeUtilitiesWhatThisViewSWidth" xml:space="preserve">
+        <value>ما يطابقه اتساع هذا العرض</value>
+    </data>
+    <data name="ThemeUtilitiesNarrowerThanMd" xml:space="preserve">
+        <value>أضيق من md</value>
+    </data>
+    <data name="ThemeUtilitiesMdOrWider" xml:space="preserve">
+        <value>md أو أوسع</value>
+    </data>
+    <data name="ThemeUtilitiesOverABox" xml:space="preserve">
+        <value>فوق مربع</value>
+    </data>
+    <data name="ThemeUtilitiesPullTheListDown" xml:space="preserve">
+        <value>اسحب القائمة لأسفل</value>
+    </data>
+    <data name="ThemeUtilitiesWithText" xml:space="preserve">
+        <value>مع نص</value>
+    </data>
+    <data name="ThemeUtilitiesOr" xml:space="preserve">
+        <value>أو</value>
+    </data>
+    <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
+        <value>مرّر المربع</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>العودة إلى الأعلى</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>في المنتصف، بعرض 24rem على الأكثر</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>بدون هوامش جانبية</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>الطرفية</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>خريطة {0}</value>
+    </data>
+    <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
+        <value>اسحب داخل المربع</value>
+    </data>
+    <data name="ThemeUtilitiesSwipeOrDragHere" xml:space="preserve">
+        <value>مرّر بإصبعك أو اسحب هنا</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedUp" xml:space="preserve">
+        <value>تم السحب نحو الأعلى</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedDown" xml:space="preserve">
+        <value>تم السحب نحو الأسفل</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedLeft" xml:space="preserve">
+        <value>تم السحب نحو اليسار</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedRight" xml:space="preserve">
+        <value>تم السحب نحو اليمين</value>
+    </data>
+    <data name="ThemeUtilitiesForegrounds" xml:space="preserve">
+        <value>ألوان المقدمة</value>
+    </data>
+    <data name="ThemeUtilitiesPrimaryText" xml:space="preserve">
+        <value>النص الأساسي</value>
+    </data>
+    <data name="ThemeUtilitiesSecondaryText" xml:space="preserve">
+        <value>النص الثانوي</value>
+    </data>
+    <data name="ThemeUtilitiesTertiaryText" xml:space="preserve">
+        <value>النص الثالثي</value>
+    </data>
+    <data name="ThemeUtilitiesSaved" xml:space="preserve">
+        <value>تم الحفظ</value>
+    </data>
+    <data name="ThemeUtilitiesStyles" xml:space="preserve">
+        <value>الأنماط</value>
+    </data>
+    <data name="ThemeUtilitiesBold" xml:space="preserve">
+        <value>عريض</value>
+    </data>
+    <data name="ThemeUtilitiesItalic" xml:space="preserve">
+        <value>مائل</value>
+    </data>
+    <data name="ThemeUtilitiesClampedToTwoLines" xml:space="preserve">
+        <value>مقتصر على سطرين</value>
+    </data>
+    <data name="ThemeSectionsOfThisPage" xml:space="preserve">
+        <value>أقسام هذه الصفحة</value>
+    </data>
+    <data name="ThemeRenameTheShop" xml:space="preserve">
+        <value>إعادة تسمية المتجر</value>
+    </data>
+    <data name="ThemeTheNewNameShowsOn" xml:space="preserve">
+        <value>يظهر الاسم الجديد على الإيصالات بدءًا من الغد.</value>
+    </data>
+    <data name="ThemeTokensScale" xml:space="preserve">
+        <value>المقياس</value>
+    </data>
+    <data name="ThemeTokensFamilies" xml:space="preserve">
+        <value>العائلات</value>
+    </data>
+    <data name="ThemeTokensElevation" xml:space="preserve">
+        <value>الارتفاع</value>
+    </data>
+    <data name="ThemeTokensControlHeight" xml:space="preserve">
+        <value>ارتفاع عناصر التحكم</value>
+    </data>
+    <data name="ThemeTokensControlPadding" xml:space="preserve">
+        <value>حشوة عناصر التحكم</value>
+    </data>
+    <data name="ThemeTokensIcons" xml:space="preserve">
+        <value>الأيقونات</value>
+    </data>
+    <data name="ThemeTokensCheckboxesAndRadios" xml:space="preserve">
+        <value>مربعات الاختيار وأزرار الاختيار</value>
+    </data>
+    <data name="ThemeTokensListRows" xml:space="preserve">
+        <value>صفوف القوائم</value>
+    </data>
+    <data name="ThemeTokensTabs" xml:space="preserve">
+        <value>التبويبات</value>
+    </data>
+    <data name="ThemeTokensLinesAndTracks" xml:space="preserve">
+        <value>الخطوط والمسارات</value>
+    </data>
+    <data name="ThemeTokensSwitches" xml:space="preserve">
+        <value>المفاتيح</value>
+    </data>
+    <data name="ThemeTokensSliderThumbs" xml:space="preserve">
+        <value>مقابض المنزلقات</value>
+    </data>
+    <data name="ThemeTokensBadges" xml:space="preserve">
+        <value>الشارات</value>
+    </data>
+    <data name="ThemeTokensLimits" xml:space="preserve">
+        <value>الحدود القصوى</value>
+    </data>
+    <data name="ThemeLocalizationNote" xml:space="preserve">
+        <value>لم تُترجَم كل نصوص المكونات في هذه الصفحة إلى كل اللغات. وهذا لا يعني غياب هذه الميزة: فكل مكوّن هنا قابل للتعريب، لكن ترجمة كل نصوصه لم تكن تضيف الكثير إلى الغرض من هذه الصفحة. اطلب من وكيل الذكاء الاصطناعي لديك إكمال الترجمات متى احتجت إليها.</value>
+    </data>
+    <data name="AppDashboardTitle" xml:space="preserve">
+        <value>لوحة التحكم</value>
+    </data>
+    <data name="BuildingsMapView" xml:space="preserve">
+        <value>خريطة</value>
+    </data>
+    <data name="BuildingsTitle" xml:space="preserve">
+        <value>المباني</value>
+    </data>
+    <data name="LandingContact" xml:space="preserve">
+        <value>اتصل بنا</value>
+    </data>
+    <data name="PosOrder" xml:space="preserve">
+        <value>الطلب</value>
+    </data>
+    <data name="PosOrdered" xml:space="preserve">
+        <value>تم الطلب</value>
+    </data>
+    <data name="PosPayment" xml:space="preserve">
+        <value>الدفع</value>
+    </data>
+    <data name="PosPaymentCard" xml:space="preserve">
+        <value>بطاقة</value>
+    </data>
+    <data name="PosRecentOrders" xml:space="preserve">
+        <value>الطلبات الأخيرة</value>
+    </data>
+    <data name="PosTeam" xml:space="preserve">
+        <value>الفريق</value>
+    </data>
+    <data name="TourBack" xml:space="preserve">
+        <value>السابق</value>
+    </data>
+    <data name="ThemeInputsCheckThisToContinue" xml:space="preserve">
+        <value>حدّد هذا الخيار للمتابعة.</value>
+    </data>
+    <data name="ThemeInputsAttachAPdfOfUpTo5Mb" xml:space="preserve">
+        <value>أرفق ملف PDF لا يتجاوز 5 ميغابايت.</value>
+    </data>
+    <data name="ThemeInputsPickAtLeastOneStar" xml:space="preserve">
+        <value>اختر نجمة واحدة على الأقل.</value>
+    </data>
+    <data name="ThemeInputsTypeAtLeastThreeLetters" xml:space="preserve">
+        <value>اكتب ثلاثة أحرف على الأقل.</value>
+    </data>
+    <data name="ThemeInputsKeepItAt80OrBelow" xml:space="preserve">
+        <value>اجعلها 80 أو أقل.</value>
+    </data>
+    <data name="ThemeInputsTurnNotificationsOnToGet" xml:space="preserve">
+        <value>فعّل الإشعارات لتصلك تحديثات الطلبات.</value>
+    </data>
+    <data name="ThemeNotificationsSetAGoal" xml:space="preserve">
+        <value>حدّد هدفًا</value>
+    </data>
+    <data name="ThemePickersTooLightToReadOnWhite" xml:space="preserve">
+        <value>فاتح جدًا بحيث لا يُقرأ على الأبيض.</value>
+    </data>
+    <data name="ThemePickersStayAtLeastTwoNights" xml:space="preserve">
+        <value>أقم ليلتين على الأقل.</value>
+    </data>
+    <data name="ThemeUtilitiesPressAndHoldTheBox" xml:space="preserve">
+        <value>اضغط مطولًا على المربع</value>
+    </data>
+    <data name="ThemeUtilitiesPressAndHoldHere" xml:space="preserve">
+        <value>اضغط مطولًا هنا</value>
+    </data>
+    <data name="ThemeUtilitiesPressedAndHeld" xml:space="preserve">
+        <value>تم الضغط المطوّل</value>
+    </data>
+    <data name="PosNoGoalSet" xml:space="preserve">
+        <value>لا يوجد هدف محدد</value>
+    </data>
+    <data name="PosNoGoalSetDescription" xml:space="preserve">
+        <value>حدد هدفًا للمبيعات لترى مدى اقتراب الفرع منه.</value>
+    </data>
+</root>

@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AssistantConversations" xml:space="preserve">
+        <value>Gesprekken</value>
+    </data>
+    <data name="AssistantNewChat" xml:space="preserve">
+        <value>Nieuw gesprek</value>
+    </data>
+    <data name="AssistantNoHistory" xml:space="preserve">
+        <value>Nog geen gesprekken</value>
+    </data>
+    <data name="AssistantHistoryFailed" xml:space="preserve">
+        <value>De gesprekken konden niet worden geladen.</value>
+    </data>
+    <data name="AssistantRetry" xml:space="preserve">
+        <value>Opnieuw proberen</value>
+    </data>
+    <data name="AssistantModel" xml:space="preserve">
+        <value>Model</value>
+    </data>
+    <data name="AssistantWelcomeText" xml:space="preserve">
+        <value>Vraag naar verkoop, voorraad, acties of je team.</value>
+    </data>
+    <data name="AssistantPromptPlaceholder" xml:space="preserve">
+        <value>Vraag iets over je winkels</value>
+    </data>
+    <data name="AssistantSend" xml:space="preserve">
+        <value>Versturen</value>
+    </data>
+    <data name="AssistantStop" xml:space="preserve">
+        <value>Stoppen</value>
+    </data>
+    <data name="AssistantThinking" xml:space="preserve">
+        <value>Aan het nadenken</value>
+    </data>
+    <data name="AssistantDisclaimer" xml:space="preserve">
+        <value>Voorbeeldantwoorden, geschreven voor het ontwerp.</value>
+    </data>
+    <data name="AssistantAnswerFailed" xml:space="preserve">
+        <value>Dit antwoord is niet aangekomen.</value>
+    </data>
+    <data name="AssistantCopy" xml:space="preserve">
+        <value>Kopiëren</value>
+    </data>
+    <data name="AssistantCopied" xml:space="preserve">
+        <value>Gekopieerd</value>
+    </data>
+    <data name="AssistantHelpful" xml:space="preserve">
+        <value>Nuttig</value>
+    </data>
+    <data name="AssistantNotHelpful" xml:space="preserve">
+        <value>Niet nuttig</value>
+    </data>
+    <data name="AssistantToday" xml:space="preserve">
+        <value>Vandaag</value>
+    </data>
+    <data name="AssistantYesterday" xml:space="preserve">
+        <value>Gisteren</value>
+    </data>
+    <data name="AssistantHistoryWeekly" xml:space="preserve">
+        <value>Weekoverzicht verkoop</value>
+    </data>
+    <data name="AssistantHistoryRestock" xml:space="preserve">
+        <value>Voorraad voor het weekend</value>
+    </data>
+    <data name="AssistantHistoryTeam" xml:space="preserve">
+        <value>Topverkopers van vandaag</value>
+    </data>
+    <data name="AssistantSalesPrompt" xml:space="preserve">
+        <value>Verkoop deze week?</value>
+    </data>
+    <data name="AssistantSalesAnswer" xml:space="preserve">
+        <value>Nettoverkoop: **€ 34.820**, **8,4%** meer dan vorige week [1].</value>
+    </data>
+    <data name="AssistantStockPrompt" xml:space="preserve">
+        <value>Wat raakt op?</value>
+    </data>
+    <data name="AssistantStockAnswer" xml:space="preserve">
+        <value>Drie producten raken voor maandag op [1]:</value>
+    </data>
+    <data name="AssistantPromoPrompt" xml:space="preserve">
+        <value>Schrijf een actie voor havermelk-latte</value>
+    </data>
+    <data name="AssistantPromoAnswer" xml:space="preserve">
+        <value>Hier is een korte tekst:</value>
+    </data>
+    <data name="AssistantPromoDraft" xml:space="preserve">
+        <value>De herfst smaakt beter met haver. Havermelk-latte de hele week € 3,50.</value>
+    </data>
+    <data name="AssistantStaffPrompt" xml:space="preserve">
+        <value>Wie verkoopt vandaag het meest?</value>
+    </data>
+    <data name="AssistantStaffAnswer" xml:space="preserve">
+        <value>**Saleh** staat bovenaan met **64 bestellingen** en € 1.180 omzet [1].</value>
+    </data>
+    <data name="AssistantFallbackAnswer" xml:space="preserve">
+        <value>Hier ken ik alleen de voorgestelde vragen. Probeer er een.</value>
+    </data>
+    <data name="AssistantSalesCardTitle" xml:space="preserve">
+        <value>Nettoverkoop, laatste 7 dagen</value>
+    </data>
+    <data name="AssistantUnitsLeft" xml:space="preserve">
+        <value>nog {0}</value>
+    </data>
+    <data name="AssistantStockOatMilk" xml:space="preserve">
+        <value>Havermelk</value>
+    </data>
+    <data name="AssistantModelThoroughDescription" xml:space="preserve">
+        <value>Denkt eerst goed na voordat het antwoordt</value>
+    </data>
+    <data name="AssistantModelQuickDescription" xml:space="preserve">
+        <value>Antwoordt meteen</value>
+    </data>
+    <data name="AssistantToolSales" xml:space="preserve">
+        <value>Verkooprapport</value>
+    </data>
+    <data name="AssistantToolStock" xml:space="preserve">
+        <value>Voorraad</value>
+    </data>
+    <data name="AssistantToolTeam" xml:space="preserve">
+        <value>Teamverkoop</value>
+    </data>
+    <data name="AssistantToolOrder" xml:space="preserve">
+        <value>Bestelling bij leverancier</value>
+    </data>
+    <data name="AssistantSourceStock" xml:space="preserve">
+        <value>Voorraadtelling en leveringen</value>
+    </data>
+    <data name="AssistantSourceTeam" xml:space="preserve">
+        <value>Bestellingen per teamlid, vandaag</value>
+    </data>
+    <data name="AssistantSalesReasoning" xml:space="preserve">
+        <value>De laatste 7 dagen per winkel optellen en vergelijken met vorige week.</value>
+    </data>
+    <data name="AssistantStockReasoning" xml:space="preserve">
+        <value>Voorraad naast de verkoop en de levering van maandag leggen.</value>
+    </data>
+    <data name="AssistantPromoReasoning" xml:space="preserve">
+        <value>Kort houden: het seizoen, de prijs, alle winkels.</value>
+    </data>
+    <data name="AssistantStaffReasoning" xml:space="preserve">
+        <value>De bestellingen van vandaag per teamlid rangschikken.</value>
+    </data>
+    <data name="AssistantOrderReason" xml:space="preserve">
+        <value>Deze drie bestellen voor vrijdag?</value>
+    </data>
+    <data name="AssistantOrderPlaced" xml:space="preserve">
+        <value>Klaar. Bestelling **PO-1042** komt vrijdag.</value>
+    </data>
+    <data name="AssistantOrderSkipped" xml:space="preserve">
+        <value>Oké, ik heb niets besteld.</value>
+    </data>
+    <data name="AssistantPromoTitle" xml:space="preserve">
+        <value>Actie havermelk-latte</value>
+    </data>
+    <data name="AssistantSeconds" xml:space="preserve">
+        <value>{0} s</value>
+    </data>
+    <data name="AssistantRegenerate" xml:space="preserve">
+        <value>Opnieuw genereren</value>
+    </data>
+    <data name="AssistantEdit" xml:space="preserve">
+        <value>Bewerken</value>
+    </data>
+    <data name="AssistantSave" xml:space="preserve">
+        <value>Opslaan</value>
+    </data>
+    <data name="AssistantCancel" xml:space="preserve">
+        <value>Annuleren</value>
+    </data>
+    <data name="AssistantScrollToLatest" xml:space="preserve">
+        <value>Naar het nieuwste</value>
+    </data>
+    <data name="AssistantReasoning" xml:space="preserve">
+        <value>Redenering</value>
+    </data>
+    <data name="AssistantReasonedFor" xml:space="preserve">
+        <value>{0} nagedacht</value>
+    </data>
+    <data name="AssistantSources" xml:space="preserve">
+        <value>Bronnen</value>
+    </data>
+    <data name="AssistantCitationLabel" xml:space="preserve">
+        <value>Bron {0}: {1}</value>
+    </data>
+    <data name="AssistantAttachFile" xml:space="preserve">
+        <value>Bestanden bijvoegen</value>
+    </data>
+    <data name="AssistantRemove" xml:space="preserve">
+        <value>Verwijderen</value>
+    </data>
+    <data name="AssistantDropFiles" xml:space="preserve">
+        <value>Zet bestanden hier neer om ze bij te voegen</value>
+    </data>
+    <data name="AssistantDismiss" xml:space="preserve">
+        <value>Sluiten</value>
+    </data>
+    <data name="AssistantAttachmentTooLarge" xml:space="preserve">
+        <value>{0} is te groot. Bestanden mogen maximaal {1} zijn.</value>
+    </data>
+    <data name="AssistantAttachmentTypeNotAllowed" xml:space="preserve">
+        <value>{0} is geen ondersteund bestandstype.</value>
+    </data>
+    <data name="AssistantAttachmentReadFailed" xml:space="preserve">
+        <value>{0} kon niet worden gelezen.</value>
+    </data>
+    <data name="AssistantAttachmentTooMany" xml:space="preserve">
+        <value>{0} is niet bijgevoegd. Je kunt maximaal {1} bestanden tegelijk bijvoegen.</value>
+    </data>
+    <data name="AssistantCallingTool" xml:space="preserve">
+        <value>{0} wordt gebruikt</value>
+    </data>
+    <data name="AssistantCalledTool" xml:space="preserve">
+        <value>{0} gebruikt</value>
+    </data>
+    <data name="AssistantToolFailed" xml:space="preserve">
+        <value>{0} mislukt</value>
+    </data>
+    <data name="AssistantToolCancelled" xml:space="preserve">
+        <value>{0} gestopt</value>
+    </data>
+    <data name="AssistantToolRejected" xml:space="preserve">
+        <value>{0} geweigerd</value>
+    </data>
+    <data name="AssistantToolAwaitingApproval" xml:space="preserve">
+        <value>{0} wacht op je goedkeuring</value>
+    </data>
+    <data name="AssistantApproveTool" xml:space="preserve">
+        <value>{0} toestaan?</value>
+    </data>
+    <data name="AssistantApprove" xml:space="preserve">
+        <value>Toestaan</value>
+    </data>
+    <data name="AssistantApproveAlways" xml:space="preserve">
+        <value>Altijd toestaan</value>
+    </data>
+    <data name="AssistantReject" xml:space="preserve">
+        <value>Weigeren</value>
+    </data>
+    <data name="AssistantToolDeclined" xml:space="preserve">
+        <value>Je hebt dit geweigerd.</value>
+    </data>
+    <data name="AssistantArguments" xml:space="preserve">
+        <value>Invoer</value>
+    </data>
+    <data name="AssistantResult" xml:space="preserve">
+        <value>Resultaat</value>
+    </data>
+    <data name="AssistantJsonRoot" xml:space="preserve">
+        <value>Gegevens</value>
+    </data>
+    <data name="AssistantDownload" xml:space="preserve">
+        <value>Downloaden</value>
+    </data>
+    <data name="AssistantExpand" xml:space="preserve">
+        <value>Vergroten</value>
+    </data>
+    <data name="AssistantCollapse" xml:space="preserve">
+        <value>Verkleinen</value>
+    </data>
+    <data name="AssistantVersion" xml:space="preserve">
+        <value>Versie</value>
+    </data>
+    <data name="AssistantDelete" xml:space="preserve">
+        <value>Verwijderen</value>
+    </data>
+    <data name="AssistantUntitled" xml:space="preserve">
+        <value>Zonder titel</value>
+    </data>
+    <data name="AssistantPreviousSevenDays" xml:space="preserve">
+        <value>Afgelopen 7 dagen</value>
+    </data>
+    <data name="AssistantPreviousThirtyDays" xml:space="preserve">
+        <value>Afgelopen 30 dagen</value>
+    </data>
+    <data name="AssistantSomethingWentWrong" xml:space="preserve">
+        <value>Er ging iets mis</value>
+    </data>
+    <data name="AssistantTokens" xml:space="preserve">
+        <value>tokens</value>
+    </data>
+    <data name="AssistantTokensPerSecond" xml:space="preserve">
+        <value>{0} tokens/s</value>
+    </data>
+    <data name="AssistantInputTokens" xml:space="preserve">
+        <value>Invoer</value>
+    </data>
+    <data name="AssistantOutputTokens" xml:space="preserve">
+        <value>Uitvoer</value>
+    </data>
+    <data name="AssistantUsageLine" xml:space="preserve">
+        <value>{0}: {1}</value>
+    </data>
+    <data name="AssistantContext" xml:space="preserve">
+        <value>Context</value>
+    </data>
+    <data name="AssistantContextUsage" xml:space="preserve">
+        <value>{0} van {1} tokens</value>
+    </data>
+    <data name="AssistantContextWarning" xml:space="preserve">
+        <value>Het gesprek wordt lang</value>
+    </data>
+    <data name="AssistantContextCritical" xml:space="preserve">
+        <value>Het gesprek is bijna te lang om verder te gaan</value>
+    </data>
+    <data name="AssistantKilobytes" xml:space="preserve">
+        <value>{0} kB</value>
+    </data>
+    <data name="AssistantMegabytes" xml:space="preserve">
+        <value>{0} MB</value>
+    </data>
+</root>

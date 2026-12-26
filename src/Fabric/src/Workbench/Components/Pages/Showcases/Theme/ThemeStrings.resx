@@ -1,0 +1,1209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ThemeHeading" xml:space="preserve">
+        <value>Theme and components</value>
+    </data>
+    <data name="ThemeSubtitle" xml:space="preserve">
+        <value>Everything here comes from the app's own theme. Try the Workbench's theme options to see it change.</value>
+    </data>
+    <data name="ThemePrimary" xml:space="preserve">
+        <value>Primary</value>
+    </data>
+    <data name="ThemeSecondary" xml:space="preserve">
+        <value>Secondary</value>
+    </data>
+    <data name="ThemeTertiary" xml:space="preserve">
+        <value>Tertiary</value>
+    </data>
+    <data name="ThemeInfo" xml:space="preserve">
+        <value>Info</value>
+    </data>
+    <data name="ThemeSuccess" xml:space="preserve">
+        <value>Success</value>
+    </data>
+    <data name="ThemeWarning" xml:space="preserve">
+        <value>Warning</value>
+    </data>
+    <data name="ThemeSevereWarning" xml:space="preserve">
+        <value>Severe warning</value>
+    </data>
+    <data name="ThemeError" xml:space="preserve">
+        <value>Error</value>
+    </data>
+    <data name="ThemeForeground" xml:space="preserve">
+        <value>Text</value>
+    </data>
+    <data name="ThemeBackground" xml:space="preserve">
+        <value>Backgrounds</value>
+    </data>
+    <data name="ThemeBorder" xml:space="preserve">
+        <value>Borders</value>
+    </data>
+    <data name="ThemeSampleText" xml:space="preserve">
+        <value>The quick brown fox jumps over the lazy dog</value>
+    </data>
+    <data name="ThemeDisabled" xml:space="preserve">
+        <value>Disabled</value>
+    </data>
+    <data name="ThemeIconButton" xml:space="preserve">
+        <value>Settings</value>
+    </data>
+    <data name="ThemeName" xml:space="preserve">
+        <value>Name</value>
+    </data>
+    <data name="ThemeNamePlaceholder" xml:space="preserve">
+        <value>Type a name</value>
+    </data>
+    <data name="ThemeChoice" xml:space="preserve">
+        <value>Choice</value>
+    </data>
+    <data name="ThemeChoicePlaceholder" xml:space="preserve">
+        <value>Pick one</value>
+    </data>
+    <data name="ThemeSearch" xml:space="preserve">
+        <value>Search</value>
+    </data>
+    <data name="ThemeAmount" xml:space="preserve">
+        <value>Amount</value>
+    </data>
+    <data name="ThemeOption" xml:space="preserve">
+        <value>Option {0}</value>
+    </data>
+    <data name="ThemeToggle" xml:space="preserve">
+        <value>Notifications</value>
+    </data>
+    <data name="ThemeMessage" xml:space="preserve">
+        <value>{0} message, the way the app shows it.</value>
+    </data>
+    <data name="ThemeProgress" xml:space="preserve">
+        <value>Uploading</value>
+    </data>
+    <data name="ThemeTab" xml:space="preserve">
+        <value>Tab {0}</value>
+    </data>
+    <data name="ThemeStatesNote" xml:space="preserve">
+        <value>Hover, Focused and Pressed are drawn without touching the control, so a phone shows them too and no keyboard opens.</value>
+    </data>
+    <data name="ThemeStateHover" xml:space="preserve">
+        <value>Hover</value>
+    </data>
+    <data name="ThemeStateFocused" xml:space="preserve">
+        <value>Focused</value>
+    </data>
+    <data name="ThemeStatePressed" xml:space="preserve">
+        <value>Pressed</value>
+    </data>
+    <data name="ThemeStateLoading" xml:space="preserve">
+        <value>Loading</value>
+    </data>
+    <data name="ThemeStatePlaceholder" xml:space="preserve">
+        <value>Placeholder</value>
+    </data>
+    <data name="ThemeStateFilled" xml:space="preserve">
+        <value>Filled in</value>
+    </data>
+    <data name="ThemeStateError" xml:space="preserve">
+        <value>Error</value>
+    </data>
+    <data name="ThemeStateRequired" xml:space="preserve">
+        <value>Required</value>
+    </data>
+    <data name="ThemeStateReadOnly" xml:space="preserve">
+        <value>Read-only</value>
+    </data>
+    <data name="ThemeStatePassword" xml:space="preserve">
+        <value>Password</value>
+    </data>
+    <data name="ThemeStateMultiline" xml:space="preserve">
+        <value>Several lines</value>
+    </data>
+    <data name="ThemeStateEmpty" xml:space="preserve">
+        <value>Empty</value>
+    </data>
+    <data name="ThemeStateSelected" xml:space="preserve">
+        <value>Selected</value>
+    </data>
+    <data name="ThemeStateMultiple" xml:space="preserve">
+        <value>Several selected</value>
+    </data>
+    <data name="ThemeStateChecked" xml:space="preserve">
+        <value>Checked</value>
+    </data>
+    <data name="ThemeStateUnchecked" xml:space="preserve">
+        <value>Unchecked</value>
+    </data>
+    <data name="ThemeStateIndeterminate" xml:space="preserve">
+        <value>Partly checked</value>
+    </data>
+    <data name="ThemeStateOn" xml:space="preserve">
+        <value>On</value>
+    </data>
+    <data name="ThemeStateOff" xml:space="preserve">
+        <value>Off</value>
+    </data>
+    <data name="ThemeStateDisabledOn" xml:space="preserve">
+        <value>Disabled, on</value>
+    </data>
+    <data name="ThemeStateDisabledChecked" xml:space="preserve">
+        <value>Disabled, checked</value>
+    </data>
+    <data name="ThemeStateExpanded" xml:space="preserve">
+        <value>Expanded</value>
+    </data>
+    <data name="ThemeStateCollapsed" xml:space="preserve">
+        <value>Collapsed</value>
+    </data>
+    <data name="ThemeLoaders" xml:space="preserve">
+        <value>Loading indicators</value>
+    </data>
+    <data name="ThemeOverlaysHint" xml:space="preserve">
+        <value>Open one here, or pick it under Open overlay so links and screenshots show it open.</value>
+    </data>
+    <data name="ThemeDialogTitle" xml:space="preserve">
+        <value>Delete this building?</value>
+    </data>
+    <data name="ThemeDialogMessage" xml:space="preserve">
+        <value>It disappears from the list and the map for everyone.</value>
+    </data>
+    <data name="ThemeActions" xml:space="preserve">
+        <value>Actions</value>
+    </data>
+    <data name="ThemeNameError" xml:space="preserve">
+        <value>Enter at least two letters.</value>
+    </data>
+    <data name="ThemeQuantity" xml:space="preserve">
+        <value>Quantity</value>
+    </data>
+    <data name="ThemeQuantityError" xml:space="preserve">
+        <value>Order at least one.</value>
+    </data>
+    <data name="ThemeCode" xml:space="preserve">
+        <value>Verification code</value>
+    </data>
+    <data name="ThemeNotes" xml:space="preserve">
+        <value>Notes</value>
+    </data>
+    <data name="ThemeDateError" xml:space="preserve">
+        <value>Pick a date in the past.</value>
+    </data>
+    <data name="ThemeChoiceError" xml:space="preserve">
+        <value>Pick one of the options.</value>
+    </data>
+    <data name="ThemeLinkText" xml:space="preserve">
+        <value>Read the terms</value>
+    </data>
+    <data name="ThemeFavorite" xml:space="preserve">
+        <value>Favorite</value>
+    </data>
+    <data name="ThemeTooltipText" xml:space="preserve">
+        <value>Saved a minute ago</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>Only this view changes. When you like one, ask your agent to put it in the app's theme.</value>
+    </data>
+    <data name="ThemeAiDraftTheHolidayOpeningHours" xml:space="preserve">
+        <value>Draft the holiday opening hours</value>
+    </data>
+    <data name="ThemeAiRestockTheUtrechtStore" xml:space="preserve">
+        <value>Restock the Utrecht store</value>
+    </data>
+    <data name="ThemeAiOpeningHours" xml:space="preserve">
+        <value>Opening hours</value>
+    </data>
+    <data name="ThemeAiFriday700" xml:space="preserve">
+        <value>Friday, 7:00</value>
+    </data>
+    <data name="ThemeAiSendTheOrderToThe" xml:space="preserve">
+        <value>Send the order to the supplier</value>
+    </data>
+    <data name="ThemeAiClosed" xml:space="preserve">
+        <value>Closed</value>
+    </data>
+    <data name="ThemeAiDeliveryDate" xml:space="preserve">
+        <value>Delivery date</value>
+    </data>
+    <data name="ThemeAiOrderTheOatMilk" xml:space="preserve">
+        <value>Order the oat milk</value>
+    </data>
+    <data name="ThemeAiNoLookOfTheirOwn" xml:space="preserve">
+        <value>No look of their own: {0}.</value>
+    </data>
+    <data name="ThemeButtonsColored" xml:space="preserve">
+        <value>Colored</value>
+    </data>
+    <data name="ThemeButtonsWithASecondLine" xml:space="preserve">
+        <value>With a second line</value>
+    </data>
+    <data name="ThemeButtonsEveryChangeIsKeptFor" xml:space="preserve">
+        <value>Every change is kept for 30 days</value>
+    </data>
+    <data name="ThemeButtonsBackUpNow" xml:space="preserve">
+        <value>Back up now</value>
+    </data>
+    <data name="ThemeButtonsRoundedIconAtTheEnd" xml:space="preserve">
+        <value>Rounded, icon at the end</value>
+    </data>
+    <data name="ThemeButtonsContinue" xml:space="preserve">
+        <value>Continue</value>
+    </data>
+    <data name="ThemeButtonsFullWidth" xml:space="preserve">
+        <value>Full width</value>
+    </data>
+    <data name="ThemeButtonsAddABuilding" xml:space="preserve">
+        <value>Add a building</value>
+    </data>
+    <data name="ThemeButtonsAsALink" xml:space="preserve">
+        <value>As a link</value>
+    </data>
+    <data name="ThemeButtonsOpenTheGuide" xml:space="preserve">
+        <value>Open the guide</value>
+    </data>
+    <data name="ThemeButtonsIconsOnly" xml:space="preserve">
+        <value>Icons only</value>
+    </data>
+    <data name="ThemeButtonsSplit" xml:space="preserve">
+        <value>Split</value>
+    </data>
+    <data name="ThemeButtonsOnOutline" xml:space="preserve">
+        <value>On, outline</value>
+    </data>
+    <data name="ThemeButtonsMute" xml:space="preserve">
+        <value>Mute</value>
+    </data>
+    <data name="ThemeButtonsAlignStart" xml:space="preserve">
+        <value>Align start</value>
+    </data>
+    <data name="ThemeButtonsAlignCenter" xml:space="preserve">
+        <value>Align center</value>
+    </data>
+    <data name="ThemeButtonsAlignEnd" xml:space="preserve">
+        <value>Align end</value>
+    </data>
+    <data name="ThemeButtonsShare" xml:space="preserve">
+        <value>Share</value>
+    </data>
+    <data name="ThemeColorsEveryColorOfTheTheme" xml:space="preserve">
+        <value>Every color of the theme with the value it has in this view: each role's states, shades, text, tint and disabled colors, the neutrals, the grays they come from and the intent names.</value>
+    </data>
+    <data name="ThemeColorsGrays" xml:space="preserve">
+        <value>Grays</value>
+    </data>
+    <data name="ThemeColorsSpecialPurpose" xml:space="preserve">
+        <value>Special purpose</value>
+    </data>
+    <data name="ThemeColorsIntent" xml:space="preserve">
+        <value>Intent</value>
+    </data>
+    <data name="ThemeExtrasTodaySOrders" xml:space="preserve">
+        <value>Today's orders</value>
+    </data>
+    <data name="ThemeExtrasPaymentFailed" xml:space="preserve">
+        <value>Payment failed</value>
+    </data>
+    <data name="ThemeExtrasDelivery" xml:space="preserve">
+        <value>Delivery</value>
+    </data>
+    <data name="ThemeExtrasOrders" xml:space="preserve">
+        <value>Orders</value>
+    </data>
+    <data name="ThemeInputsWeekNumbersTime" xml:space="preserve">
+        <value>Week numbers, time</value>
+    </data>
+    <data name="ThemeInputsWithADescription" xml:space="preserve">
+        <value>With a description</value>
+    </data>
+    <data name="ThemeInputsEmailMeReceipts" xml:space="preserve">
+        <value>Email me receipts</value>
+    </data>
+    <data name="ThemeInputsOneAMonthNeverMore" xml:space="preserve">
+        <value>One a month, never more.</value>
+    </data>
+    <data name="ThemeInputsHorizontal" xml:space="preserve">
+        <value>horizontal</value>
+    </data>
+    <data name="ThemeInputsWithIcons" xml:space="preserve">
+        <value>With icons</value>
+    </data>
+    <data name="ThemeInputsChips" xml:space="preserve">
+        <value>Chips</value>
+    </data>
+    <data name="ThemeInputsDropZone" xml:space="preserve">
+        <value>Drop zone</value>
+    </data>
+    <data name="ThemeInputsAttachTheInvoice" xml:space="preserve">
+        <value>Attach the invoice</value>
+    </data>
+    <data name="ThemeInputsWithFiles" xml:space="preserve">
+        <value>With files</value>
+    </data>
+    <data name="ThemeInputsUploadPhotos" xml:space="preserve">
+        <value>Upload photos</value>
+    </data>
+    <data name="ThemeInputsPrefixSuffixSteps" xml:space="preserve">
+        <value>Prefix, suffix, steps</value>
+    </data>
+    <data name="ThemeInputsPrice" xml:space="preserve">
+        <value>Price</value>
+    </data>
+    <data name="ThemeInputsPerKg" xml:space="preserve">
+        <value>per kg</value>
+    </data>
+    <data name="ThemeInputsHalfStars" xml:space="preserve">
+        <value>Half stars</value>
+    </data>
+    <data name="ThemeInputsWithASearchButton" xml:space="preserve">
+        <value>With a search button</value>
+    </data>
+    <data name="ThemeInputsRangeWithMarks" xml:space="preserve">
+        <value>Range with marks</value>
+    </data>
+    <data name="ThemeInputsPriceRange" xml:space="preserve">
+        <value>Price range</value>
+    </data>
+    <data name="ThemeInputsTypeATagAndPress" xml:space="preserve">
+        <value>Type a tag and press Enter</value>
+    </data>
+    <data name="ThemeInputsIconPrefixClearAndCount" xml:space="preserve">
+        <value>Icon, prefix, clear and count</value>
+    </data>
+    <data name="ThemeInputsWebsite" xml:space="preserve">
+        <value>Website</value>
+    </data>
+    <data name="ThemeInputsUnderlined" xml:space="preserve">
+        <value>Underlined</value>
+    </data>
+    <data name="ThemeInputsWithOnAndOffText" xml:space="preserve">
+        <value>With on and off text</value>
+    </data>
+    <data name="ThemeInputsDarkMap" xml:space="preserve">
+        <value>Dark map</value>
+    </data>
+    <data name="ThemeInputsRateYourVisit" xml:space="preserve">
+        <value>Rate your visit</value>
+    </data>
+    <data name="ThemeInputsTags" xml:space="preserve">
+        <value>Tags</value>
+    </data>
+    <data name="ThemeInputsBike" xml:space="preserve">
+        <value>Bike</value>
+    </data>
+    <data name="ThemeInputsVan" xml:space="preserve">
+        <value>Van</value>
+    </data>
+    <data name="ThemeInputsPickUp" xml:space="preserve">
+        <value>Pick up</value>
+    </data>
+    <data name="ThemeInputsVegan" xml:space="preserve">
+        <value>Vegan</value>
+    </data>
+    <data name="ThemeInputsGlutenFree" xml:space="preserve">
+        <value>Gluten free</value>
+    </data>
+    <data name="ThemeInputsOrganic" xml:space="preserve">
+        <value>Organic</value>
+    </data>
+    <data name="ThemeLayersWhatFloatsOverWhatHow" xml:space="preserve">
+        <value>What floats over what, how much a disabled element fades, the widths the layout changes at, and how a dialog lays out its text and buttons.</value>
+    </data>
+    <data name="ThemeLayersLayers" xml:space="preserve">
+        <value>Layers</value>
+    </data>
+    <data name="ThemeLayersScreenBreakpoints" xml:space="preserve">
+        <value>Screen breakpoints</value>
+    </data>
+    <data name="ThemeLayersDialogLayout" xml:space="preserve">
+        <value>Dialog layout</value>
+    </data>
+    <data name="ThemeLayoutsPrivacy" xml:space="preserve">
+        <value>Privacy</value>
+    </data>
+    <data name="ThemeLayoutsBorderedAndElevated" xml:space="preserve">
+        <value>Bordered and elevated</value>
+    </data>
+    <data name="ThemeLayoutsTwelveColumns" xml:space="preserve">
+        <value>Twelve columns</value>
+    </data>
+    <data name="ThemeLayoutsColoredAndElevated" xml:space="preserve">
+        <value>Colored and elevated</value>
+    </data>
+    <data name="ThemeLayoutsBordered" xml:space="preserve">
+        <value>Bordered</value>
+    </data>
+    <data name="ThemeLayoutsHeaderNavPanelMainAnd" xml:space="preserve">
+        <value>Header, nav panel, main and footer</value>
+    </data>
+    <data name="ThemeLayoutsPushingTheActionsToThe" xml:space="preserve">
+        <value>Pushing the actions to the end</value>
+    </data>
+    <data name="ThemeLayouts3Selected" xml:space="preserve">
+        <value>3 selected</value>
+    </data>
+    <data name="ThemeLayoutsHorizontalCenteredWrapping" xml:space="preserve">
+        <value>Horizontal, centered, wrapping</value>
+    </data>
+    <data name="ThemeLayoutsVertical" xml:space="preserve">
+        <value>Vertical</value>
+    </data>
+    <data name="ThemeLayoutsBread" xml:space="preserve">
+        <value>Bread</value>
+    </data>
+    <data name="ThemeLayoutsPastry" xml:space="preserve">
+        <value>Pastry</value>
+    </data>
+    <data name="ThemeLayoutsCoffee" xml:space="preserve">
+        <value>Coffee</value>
+    </data>
+    <data name="ThemeLayoutsTea" xml:space="preserve">
+        <value>Tea</value>
+    </data>
+    <data name="ThemeLayoutsCakes" xml:space="preserve">
+        <value>Cakes</value>
+    </data>
+    <data name="ThemeListsNobodyIsOnShiftYet" xml:space="preserve">
+        <value>Nobody is on shift yet.</value>
+    </data>
+    <data name="ThemeListsTwoAtATime" xml:space="preserve">
+        <value>Two at a time</value>
+    </data>
+    <data name="ThemeListsThisWeekSSpecials" xml:space="preserve">
+        <value>This week's specials</value>
+    </data>
+    <data name="ThemeListsWithDots" xml:space="preserve">
+        <value>With dots</value>
+    </data>
+    <data name="ThemeListsTodaySSpecials" xml:space="preserve">
+        <value>Today's specials</value>
+    </data>
+    <data name="ThemeListsBreakfastBox" xml:space="preserve">
+        <value>Breakfast box</value>
+    </data>
+    <data name="ThemeListsCroissantJuiceAndCoffee" xml:space="preserve">
+        <value>Croissant, juice and coffee</value>
+    </data>
+    <data name="ThemeListsOatFlatWhite" xml:space="preserve">
+        <value>Oat flat white</value>
+    </data>
+    <data name="ThemeListsTwoForOneBeforeTen" xml:space="preserve">
+        <value>Two for one before ten</value>
+    </data>
+    <data name="ThemeListsCarrotCake" xml:space="preserve">
+        <value>Carrot cake</value>
+    </data>
+    <data name="ThemeListsBakedEveryMorning" xml:space="preserve">
+        <value>Baked every morning</value>
+    </data>
+    <data name="ThemeListsClickAndCollect" xml:space="preserve">
+        <value>Click and collect</value>
+    </data>
+    <data name="ThemeListsReadyInFifteenMinutes" xml:space="preserve">
+        <value>Ready in fifteen minutes</value>
+    </data>
+    <data name="ThemeListsBaked" xml:space="preserve">
+        <value>Baked</value>
+    </data>
+    <data name="ThemeListsOnItsWay" xml:space="preserve">
+        <value>On its way</value>
+    </data>
+    <data name="ThemeListsDelivered" xml:space="preserve">
+        <value>Delivered</value>
+    </data>
+    <data name="ThemeListsAbout1030" xml:space="preserve">
+        <value>About 10:30</value>
+    </data>
+    <data name="ThemeMotionHowLongTheThemeS" xml:space="preserve">
+        <value>How long the theme's animations take and how they speed up or slow down. Each row says where the components use it; Play moves every dot with its row's duration and easing. Turn on Reduced motion under Try the theme to see the durations drop to zero.</value>
+    </data>
+    <data name="ThemeMotionPlay" xml:space="preserve">
+        <value>Play</value>
+    </data>
+    <data name="ThemeMotionLoops" xml:space="preserve">
+        <value>Loops</value>
+    </data>
+    <data name="ThemeMotionSpinnersLikeAButtonThat" xml:space="preserve">
+        <value>Spinners, like a button that is saving: one turn takes this long and eases this way</value>
+    </data>
+    <data name="ThemeMotionSaving" xml:space="preserve">
+        <value>Saving...</value>
+    </data>
+    <data name="ThemeMotionSpeedFactors" xml:space="preserve">
+        <value>Speed factors</value>
+    </data>
+    <data name="ThemeMotionEveryAnimationSDurationIs" xml:space="preserve">
+        <value>Every animation's duration is multiplied by this; Reduced motion sets it to 0.</value>
+    </data>
+    <data name="ThemeMotionAnimationsThatRepeatLikeSpinners" xml:space="preserve">
+        <value>Animations that repeat, like spinners, pulsing badges and progress stripes, are multiplied by this.</value>
+    </data>
+    <data name="ThemeMotionQuickFeedbackLikeAButton" xml:space="preserve">
+        <value>Quick feedback, like a button's color when it is hovered or pressed</value>
+    </data>
+    <data name="ThemeMotionMostChangesLikeAToggle" xml:space="preserve">
+        <value>Most changes, like a toggle switching or a section expanding</value>
+    </data>
+    <data name="ThemeMotionBiggerMovesLikeACalendar" xml:space="preserve">
+        <value>Bigger moves, like a calendar sliding to the next month</value>
+    </data>
+    <data name="ThemeMotionComingInStartsFastAnd" xml:space="preserve">
+        <value>Coming in: starts fast and slows down, like a menu or a callout opening</value>
+    </data>
+    <data name="ThemeMotionGoingOutStartsSlowAnd" xml:space="preserve">
+        <value>Going out: starts slow and speeds up, like a modal, a panel or a snack bar leaving</value>
+    </data>
+    <data name="ThemeNavsFilters" xml:space="preserve">
+        <value>Filters</value>
+    </data>
+    <data name="ThemeNavsInStock" xml:space="preserve">
+        <value>In stock</value>
+    </data>
+    <data name="ThemeNavsOnSale" xml:space="preserve">
+        <value>On sale</value>
+    </data>
+    <data name="ThemeNavsFilled" xml:space="preserve">
+        <value>Filled</value>
+    </data>
+    <data name="ThemeNavsFirstLastAndSummary" xml:space="preserve">
+        <value>First, last and summary</value>
+    </data>
+    <data name="ThemeNavsIconsAndCounts" xml:space="preserve">
+        <value>Icons and counts</value>
+    </data>
+    <data name="ThemeNavsInbox" xml:space="preserve">
+        <value>Inbox</value>
+    </data>
+    <data name="ThemeNavsSent" xml:space="preserve">
+        <value>Sent</value>
+    </data>
+    <data name="ThemeNavsShops" xml:space="preserve">
+        <value>Shops</value>
+    </data>
+    <data name="ThemeNavsReports" xml:space="preserve">
+        <value>Reports</value>
+    </data>
+    <data name="ThemeNotificationsMessages" xml:space="preserve">
+        <value>Messages</value>
+    </data>
+    <data name="ThemeNotificationsOverTheMaximum" xml:space="preserve">
+        <value>Over the maximum</value>
+    </data>
+    <data name="ThemeNotificationsDot" xml:space="preserve">
+        <value>Dot</value>
+    </data>
+    <data name="ThemeNotificationsOnItsOwn" xml:space="preserve">
+        <value>On its own</value>
+    </data>
+    <data name="ThemeNotificationsNew" xml:space="preserve">
+        <value>New</value>
+    </data>
+    <data name="ThemeNotificationsTitleActionsAndDismiss" xml:space="preserve">
+        <value>Title, actions and dismiss</value>
+    </data>
+    <data name="ThemeNotificationsYourCardExpiresSoon" xml:space="preserve">
+        <value>Your card expires soon</value>
+    </data>
+    <data name="ThemeNotificationsUpdateItBeforeJune1" xml:space="preserve">
+        <value>Update it before June 1 so your next order goes through.</value>
+    </data>
+    <data name="ThemeNotificationsUpdateCard" xml:space="preserve">
+        <value>Update card</value>
+    </data>
+    <data name="ThemeNotificationsEveryLine" xml:space="preserve">
+        <value>Every line</value>
+    </data>
+    <data name="ThemeNotificationsOwner" xml:space="preserve">
+        <value>Owner</value>
+    </data>
+    <data name="ThemeNotificationsInTheAmsterdamShop" xml:space="preserve">
+        <value>In the Amsterdam shop</value>
+    </data>
+    <data name="ThemeNotificationsBackAt1400" xml:space="preserve">
+        <value>Back at 14:00</value>
+    </data>
+    <data name="ThemeNotificationsInitials" xml:space="preserve">
+        <value>Initials</value>
+    </data>
+    <data name="ThemeNotificationsShownFromAButton" xml:space="preserve">
+        <value>Shown from a button</value>
+    </data>
+    <data name="ThemeNotificationsDismissible" xml:space="preserve">
+        <value>Dismissible</value>
+    </data>
+    <data name="ThemeOverlaysDeliveryTimes" xml:space="preserve">
+        <value>Delivery times</value>
+    </data>
+    <data name="ThemeOverlaysOrdersBefore1000Arrive" xml:space="preserve">
+        <value>Orders before 10:00 arrive the same day.</value>
+    </data>
+    <data name="ThemePickersInlineDial" xml:space="preserve">
+        <value>Inline dial</value>
+    </data>
+    <data name="ThemePickersEveryPart" xml:space="preserve">
+        <value>Every part</value>
+    </data>
+    <data name="ThemePickersBrandColor" xml:space="preserve">
+        <value>Brand color</value>
+    </data>
+    <data name="ThemePickersInlineCalendar" xml:space="preserve">
+        <value>Inline calendar</value>
+    </data>
+    <data name="ThemePickersPickTheDates" xml:space="preserve">
+        <value>Pick the dates</value>
+    </data>
+    <data name="ThemePickersTheShopClosesAt18" xml:space="preserve">
+        <value>The shop closes at 18:00.</value>
+    </data>
+    <data name="ThemePickersInline" xml:space="preserve">
+        <value>Inline</value>
+    </data>
+    <data name="ThemePickersOpensAt" xml:space="preserve">
+        <value>Opens at</value>
+    </data>
+    <data name="ThemePickersPickATime" xml:space="preserve">
+        <value>Pick a time</value>
+    </data>
+    <data name="ThemePickersStay" xml:space="preserve">
+        <value>Stay</value>
+    </data>
+    <data name="ThemeProgressDeterminate" xml:space="preserve">
+        <value>Determinate</value>
+    </data>
+    <data name="ThemeProgressIndeterminate" xml:space="preserve">
+        <value>Indeterminate</value>
+    </data>
+    <data name="ThemeProgressSyncing" xml:space="preserve">
+        <value>Syncing</value>
+    </data>
+    <data name="ThemeProgressUploadFailed" xml:space="preserve">
+        <value>Upload failed</value>
+    </data>
+    <data name="ThemeProgressTheConnectionDropped" xml:space="preserve">
+        <value>The connection dropped.</value>
+    </data>
+    <data name="ThemeProgressCircular" xml:space="preserve">
+        <value>Circular</value>
+    </data>
+    <data name="ThemeProgressStorage" xml:space="preserve">
+        <value>Storage</value>
+    </data>
+    <data name="ThemeProgressSegments" xml:space="preserve">
+        <value>Segments</value>
+    </data>
+    <data name="ThemeProgressStep3Of5" xml:space="preserve">
+        <value>Step 3 of 5</value>
+    </data>
+    <data name="ThemeProgressStriped" xml:space="preserve">
+        <value>Striped</value>
+    </data>
+    <data name="ThemeProgressDownloadingTheMenu" xml:space="preserve">
+        <value>Downloading the menu</value>
+    </data>
+    <data name="ThemeProgressLine" xml:space="preserve">
+        <value>Line</value>
+    </data>
+    <data name="ThemeProgressParagraph" xml:space="preserve">
+        <value>Paragraph</value>
+    </data>
+    <data name="ThemeProgressAvatarAndLines" xml:space="preserve">
+        <value>Avatar and lines</value>
+    </data>
+    <data name="ThemeProgressLoaded" xml:space="preserve">
+        <value>Loaded</value>
+    </data>
+    <data name="ThemeShadowsTheShadowEachSurfaceLifts" xml:space="preserve">
+        <value>The shadow each surface lifts with, the general scale, and the 24 elevation steps.</value>
+    </data>
+    <data name="ThemeShapeTheCornerRadiusScaleAnd" xml:space="preserve">
+        <value>The corner radius scale and the radius each family of components takes, then the border widths and the focus ring.</value>
+    </data>
+    <data name="ThemeShapeBordersAndFocus" xml:space="preserve">
+        <value>Borders and focus</value>
+    </data>
+    <data name="ThemeSizesTheSizesComponentsAreBuilt" xml:space="preserve">
+        <value>The sizes components are built from, each drawn as a bar of its length, then the spacing unit, the density and the insets of cards and dialogs. Try the Density switch to see them change.</value>
+    </data>
+    <data name="ThemeSizesSpacing" xml:space="preserve">
+        <value>Spacing</value>
+    </data>
+    <data name="ThemeSurfacesTheSurfacesThatFloatOver" xml:space="preserve">
+        <value>The surfaces that float over the page open from their buttons here; the Open overlay switch opens them for links and screenshots.</value>
+    </data>
+    <data name="ThemeSurfacesIconAndDescription" xml:space="preserve">
+        <value>Icon and description</value>
+    </data>
+    <data name="ThemeSurfacesVisaEndingIn4242" xml:space="preserve">
+        <value>Visa ending in 4242</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromItsAnchor" xml:space="preserve">
+        <value>Opens from its anchor</value>
+    </data>
+    <data name="ThemeSurfacesTitleBodyAndActions" xml:space="preserve">
+        <value>Title, body and actions</value>
+    </data>
+    <data name="ThemeSurfacesAutumnMenu" xml:space="preserve">
+        <value>Autumn menu</value>
+    </data>
+    <data name="ThemeSurfacesStartsOnMonday" xml:space="preserve">
+        <value>Starts on Monday</value>
+    </data>
+    <data name="ThemeSurfacesPublish" xml:space="preserve">
+        <value>Publish</value>
+    </data>
+    <data name="ThemeSurfacesWithAnImage" xml:space="preserve">
+        <value>With an image</value>
+    </data>
+    <data name="ThemeSurfacesMonthlySalesReport" xml:space="preserve">
+        <value>Monthly sales report</value>
+    </data>
+    <data name="ThemeSurfacesReadyToShare" xml:space="preserve">
+        <value>Ready to share</value>
+    </data>
+    <data name="ThemeSurfacesTwoPeopleReadingTheSales" xml:space="preserve">
+        <value>Two people reading the sales charts</value>
+    </data>
+    <data name="ThemeSurfacesSalesGrew12OnLast" xml:space="preserve">
+        <value>Sales grew 12% on last month.</value>
+    </data>
+    <data name="ThemeSurfacesOutlined" xml:space="preserve">
+        <value>Outlined</value>
+    </data>
+    <data name="ThemeSurfacesCollapsedToAPeek" xml:space="preserve">
+        <value>Collapsed to a peek</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromAButton" xml:space="preserve">
+        <value>Opens from a button</value>
+    </data>
+    <data name="ThemeSurfacesShowLess" xml:space="preserve">
+        <value>Show less</value>
+    </data>
+    <data name="ThemeSurfacesShowMore" xml:space="preserve">
+        <value>Show more</value>
+    </data>
+    <data name="ThemeSurfacesDiscardChanges" xml:space="preserve">
+        <value>Discard changes</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromCode" xml:space="preserve">
+        <value>Opens from code</value>
+    </data>
+    <data name="ThemeSurfacesModalFromTheService" xml:space="preserve">
+        <value>Modal from the service</value>
+    </data>
+    <data name="ThemeSurfacesFadedEdges" xml:space="preserve">
+        <value>Faded edges</value>
+    </data>
+    <data name="ThemeSurfacesSideBySide" xml:space="preserve">
+        <value>Side by side</value>
+    </data>
+    <data name="ThemeSurfacesResizeThePanels" xml:space="preserve">
+        <value>Resize the panels</value>
+    </data>
+    <data name="ThemeSurfacesOrderDetails" xml:space="preserve">
+        <value>Order details</value>
+    </data>
+    <data name="ThemeSurfacesStacked" xml:space="preserve">
+        <value>Stacked</value>
+    </data>
+    <data name="ThemeSurfacesDiscardYourChanges" xml:space="preserve">
+        <value>Discard your changes?</value>
+    </data>
+    <data name="ThemeSurfacesWhatYouTypedSinceThe" xml:space="preserve">
+        <value>What you typed since the last save is lost.</value>
+    </data>
+    <data name="ThemeSurfacesDiscard" xml:space="preserve">
+        <value>Discard</value>
+    </data>
+    <data name="ThemeOpenedByBitModalService" xml:space="preserve">
+        <value>Opened by BitModalService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
+        <value>Any component can be shown in a modal from code, without markup on the page.</value>
+    </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Panel from the service</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Opened by BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>Any component can be shown in a side panel from code, without markup on the page.</value>
+    </data>
+    <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
+        <value>The type ramp BitText draws, then the fonts, sizes and weights it is built from, and last the tokens that style the text inside certain components.</value>
+    </data>
+    <data name="ThemeTypographyFonts" xml:space="preserve">
+        <value>Fonts</value>
+    </data>
+    <data name="ThemeTypographyFontSizes" xml:space="preserve">
+        <value>Font sizes</value>
+    </data>
+    <data name="ThemeTypographyFontWeights" xml:space="preserve">
+        <value>Font weights</value>
+    </data>
+    <data name="ThemeTypographyTextInsideComponents" xml:space="preserve">
+        <value>Text inside components</value>
+    </data>
+    <data name="ThemeTypographyButtonsMenusAndOtherControls" xml:space="preserve">
+        <value>Buttons, menus and other controls: the weight, letter spacing and case of their text</value>
+    </data>
+    <data name="ThemeTypographyDialogsTheSizeAndWeight" xml:space="preserve">
+        <value>Dialogs: the size and weight of their title</value>
+    </data>
+    <data name="ThemeTypographyInputsTheWeightOfThe" xml:space="preserve">
+        <value>Inputs: the weight of the label over the field</value>
+    </data>
+    <data name="ThemeTypographyHeadersAndFootersTheLine" xml:space="preserve">
+        <value>Headers and footers: the line height of their text</value>
+    </data>
+    <data name="ThemeTypographyBitTextWithGutterTheSpace" xml:space="preserve">
+        <value>BitText with Gutter: the space under a paragraph</value>
+    </data>
+    <data name="ThemeUtilitiesAnyTagStyledLikeA" xml:space="preserve">
+        <value>Any tag, styled like a component</value>
+    </data>
+    <data name="ThemeUtilitiesTheBestCroissantIHad" xml:space="preserve">
+        <value>The best croissant I had outside Paris.</value>
+    </data>
+    <data name="ThemeUtilitiesSpinning" xml:space="preserve">
+        <value>Spinning</value>
+    </data>
+    <data name="ThemeUtilitiesCoverRoundedWithAShadow" xml:space="preserve">
+        <value>Cover, rounded, with a shadow</value>
+    </data>
+    <data name="ThemeUtilitiesContainBordered" xml:space="preserve">
+        <value>Contain, bordered</value>
+    </data>
+    <data name="ThemeUtilitiesUnderlinedWithAnIcon" xml:space="preserve">
+        <value>Underlined, with an icon</value>
+    </data>
+    <data name="ThemeUtilitiesReportAProblem" xml:space="preserve">
+        <value>Report a problem</value>
+    </data>
+    <data name="ThemeUtilitiesWhatThisViewSWidth" xml:space="preserve">
+        <value>What this view's width matches</value>
+    </data>
+    <data name="ThemeUtilitiesNarrowerThanMd" xml:space="preserve">
+        <value>Narrower than md</value>
+    </data>
+    <data name="ThemeUtilitiesMdOrWider" xml:space="preserve">
+        <value>md or wider</value>
+    </data>
+    <data name="ThemeUtilitiesOverABox" xml:space="preserve">
+        <value>Over a box</value>
+    </data>
+    <data name="ThemeUtilitiesPullTheListDown" xml:space="preserve">
+        <value>Pull the list down</value>
+    </data>
+    <data name="ThemeUtilitiesWithText" xml:space="preserve">
+        <value>With text</value>
+    </data>
+    <data name="ThemeUtilitiesOr" xml:space="preserve">
+        <value>or</value>
+    </data>
+    <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
+        <value>Scroll the box</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Back to top</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Centered, at most 24rem wide</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Without gutters</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Map of {0}</value>
+    </data>
+    <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
+        <value>Swipe in the box</value>
+    </data>
+    <data name="ThemeUtilitiesSwipeOrDragHere" xml:space="preserve">
+        <value>Swipe or drag here</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedUp" xml:space="preserve">
+        <value>Swiped up</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedDown" xml:space="preserve">
+        <value>Swiped down</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedLeft" xml:space="preserve">
+        <value>Swiped left</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedRight" xml:space="preserve">
+        <value>Swiped right</value>
+    </data>
+    <data name="ThemeUtilitiesForegrounds" xml:space="preserve">
+        <value>Foregrounds</value>
+    </data>
+    <data name="ThemeUtilitiesPrimaryText" xml:space="preserve">
+        <value>Primary text</value>
+    </data>
+    <data name="ThemeUtilitiesSecondaryText" xml:space="preserve">
+        <value>Secondary text</value>
+    </data>
+    <data name="ThemeUtilitiesTertiaryText" xml:space="preserve">
+        <value>Tertiary text</value>
+    </data>
+    <data name="ThemeUtilitiesSaved" xml:space="preserve">
+        <value>Saved</value>
+    </data>
+    <data name="ThemeUtilitiesStyles" xml:space="preserve">
+        <value>Styles</value>
+    </data>
+    <data name="ThemeUtilitiesBold" xml:space="preserve">
+        <value>Bold</value>
+    </data>
+    <data name="ThemeUtilitiesItalic" xml:space="preserve">
+        <value>Italic</value>
+    </data>
+    <data name="ThemeUtilitiesClampedToTwoLines" xml:space="preserve">
+        <value>Clamped to two lines</value>
+    </data>
+    <data name="ThemeSectionsOfThisPage" xml:space="preserve">
+        <value>Sections of this page</value>
+    </data>
+    <data name="ThemeRenameTheShop" xml:space="preserve">
+        <value>Rename the shop</value>
+    </data>
+    <data name="ThemeTheNewNameShowsOn" xml:space="preserve">
+        <value>The new name shows on receipts from tomorrow.</value>
+    </data>
+    <data name="ThemeTokensScale" xml:space="preserve">
+        <value>Scale</value>
+    </data>
+    <data name="ThemeTokensFamilies" xml:space="preserve">
+        <value>Families</value>
+    </data>
+    <data name="ThemeTokensElevation" xml:space="preserve">
+        <value>Elevation</value>
+    </data>
+    <data name="ThemeTokensControlHeight" xml:space="preserve">
+        <value>Control height</value>
+    </data>
+    <data name="ThemeTokensControlPadding" xml:space="preserve">
+        <value>Control padding</value>
+    </data>
+    <data name="ThemeTokensIcons" xml:space="preserve">
+        <value>Icons</value>
+    </data>
+    <data name="ThemeTokensCheckboxesAndRadios" xml:space="preserve">
+        <value>Checkboxes and radios</value>
+    </data>
+    <data name="ThemeTokensListRows" xml:space="preserve">
+        <value>List rows</value>
+    </data>
+    <data name="ThemeTokensTabs" xml:space="preserve">
+        <value>Tabs</value>
+    </data>
+    <data name="ThemeTokensLinesAndTracks" xml:space="preserve">
+        <value>Lines and tracks</value>
+    </data>
+    <data name="ThemeTokensSwitches" xml:space="preserve">
+        <value>Switches</value>
+    </data>
+    <data name="ThemeTokensSliderThumbs" xml:space="preserve">
+        <value>Slider thumbs</value>
+    </data>
+    <data name="ThemeTokensBadges" xml:space="preserve">
+        <value>Badges</value>
+    </data>
+    <data name="ThemeTokensLimits" xml:space="preserve">
+        <value>Limits</value>
+    </data>
+    <data name="ThemeLocalizationNote" xml:space="preserve">
+        <value>Not every text of the components on this page is translated into every language. That doesn't mean they can't be: every component here can be localized, but translating all of their texts added little to what this page is for. Ask your AI agent to complete the translations when you need them.</value>
+    </data>
+    <data name="AppDashboardTitle" xml:space="preserve">
+        <value>Dashboard</value>
+    </data>
+    <data name="BuildingsMapView" xml:space="preserve">
+        <value>Map</value>
+    </data>
+    <data name="BuildingsTitle" xml:space="preserve">
+        <value>Buildings</value>
+    </data>
+    <data name="LandingContact" xml:space="preserve">
+        <value>Contact</value>
+    </data>
+    <data name="PosOrder" xml:space="preserve">
+        <value>Order</value>
+    </data>
+    <data name="PosOrdered" xml:space="preserve">
+        <value>Ordered</value>
+    </data>
+    <data name="PosPayment" xml:space="preserve">
+        <value>Payment</value>
+    </data>
+    <data name="PosPaymentCard" xml:space="preserve">
+        <value>Card</value>
+    </data>
+    <data name="PosRecentOrders" xml:space="preserve">
+        <value>Recent orders</value>
+    </data>
+    <data name="PosTeam" xml:space="preserve">
+        <value>Team</value>
+    </data>
+    <data name="TourBack" xml:space="preserve">
+        <value>Back</value>
+    </data>
+    <data name="ThemeInputsCheckThisToContinue" xml:space="preserve">
+        <value>Check this to continue.</value>
+    </data>
+    <data name="ThemeInputsAttachAPdfOfUpTo5Mb" xml:space="preserve">
+        <value>Attach a PDF of up to 5 MB.</value>
+    </data>
+    <data name="ThemeInputsPickAtLeastOneStar" xml:space="preserve">
+        <value>Pick at least one star.</value>
+    </data>
+    <data name="ThemeInputsTypeAtLeastThreeLetters" xml:space="preserve">
+        <value>Type at least three letters.</value>
+    </data>
+    <data name="ThemeInputsKeepItAt80OrBelow" xml:space="preserve">
+        <value>Keep it at 80 or below.</value>
+    </data>
+    <data name="ThemeInputsTurnNotificationsOnToGet" xml:space="preserve">
+        <value>Turn notifications on to get order updates.</value>
+    </data>
+    <data name="ThemeNotificationsSetAGoal" xml:space="preserve">
+        <value>Set a goal</value>
+    </data>
+    <data name="ThemePickersTooLightToReadOnWhite" xml:space="preserve">
+        <value>Too light to read on white.</value>
+    </data>
+    <data name="ThemePickersStayAtLeastTwoNights" xml:space="preserve">
+        <value>Stay at least two nights.</value>
+    </data>
+    <data name="ThemeUtilitiesPressAndHoldTheBox" xml:space="preserve">
+        <value>Press and hold the box</value>
+    </data>
+    <data name="ThemeUtilitiesPressAndHoldHere" xml:space="preserve">
+        <value>Press and hold here</value>
+    </data>
+    <data name="ThemeUtilitiesPressedAndHeld" xml:space="preserve">
+        <value>Pressed and held</value>
+    </data>
+    <data name="PosNoGoalSet" xml:space="preserve">
+        <value>No goal set</value>
+    </data>
+    <data name="PosNoGoalSetDescription" xml:space="preserve">
+        <value>Set a sales goal to see how close the store is.</value>
+    </data>
+</root>

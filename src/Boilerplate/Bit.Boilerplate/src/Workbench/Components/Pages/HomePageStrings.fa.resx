@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeEyebrow" xml:space="preserve">
+        <value>بخشی از پروژه شما</value>
+    </data>
+    <data name="HomeStartHere" xml:space="preserve">
+        <value>از اینجا شروع کنید</value>
+    </data>
+    <data name="HomeWhyButton" xml:space="preserve">
+        <value>چرا میز کار؟</value>
+    </data>
+    <data name="HomeFactNoServer" xml:space="preserve">
+        <value>بدون نیاز به API، پایگاه داده یا ورود</value>
+    </data>
+    <data name="HomeFactThemes" xml:space="preserve">
+        <value>روشن، تیره و راست‌به‌چپ</value>
+    </data>
+    <data name="HomeFactStores" xml:space="preserve">
+        <value>اندازه‌های دقیق App Store، Google Play و Microsoft Store</value>
+    </data>
+    <data name="HomeChipDark" xml:space="preserve">
+        <value>حالت تیره</value>
+    </data>
+    <data name="HomeChipRtl" xml:space="preserve">
+        <value>راست‌به‌چپ</value>
+    </data>
+    <data name="HomeChipLoading" xml:space="preserve">
+        <value>حالت بارگذاری</value>
+    </data>
+    <data name="HomeChipStore" xml:space="preserve">
+        <value>PNG با ابعاد ۱۳۲۰ × ۲۸۶۸</value>
+    </data>
+    <data name="HomeHowTitle" xml:space="preserve">
+        <value>چطور در روند کار شما جا می‌افتد</value>
+    </data>
+    <data name="HomeHowStep1Title" xml:space="preserve">
+        <value>از هوش مصنوعی بخواهید</value>
+    </data>
+    <data name="HomeHowStep1Text" xml:space="preserve">
+        <value>از Claude، Codex، GitHub Copilot، Gemini یا Junie یک صفحه، یک قابلیت یا یک استقرار بخواهید. صفحه‌ها اینجا روی داده نمونه‌ای ساخته می‌شوند که مثل داده واقعی بارگذاری می‌شود.</value>
+    </data>
+    <data name="HomeHowStep2Title" xml:space="preserve">
+        <value>همه حالت‌ها را بازبینی کنید</value>
+    </data>
+    <data name="HomeHowStep2Text" xml:space="preserve">
+        <value>آن را روی هر دستگاه، پوسته، زبان و حالت داده، تک‌به‌تک یا کنار هم بررسی کنید.</value>
+    </data>
+    <data name="HomeHowStep3Title" xml:space="preserve">
+        <value>به برنامه منتقلش کنید</value>
+    </data>
+    <data name="HomeHowStep3Text" xml:space="preserve">
+        <value>طراحی تأییدشده را به همان روشی که بقیه برنامه ساخته شده، در برنامه‌تان دوباره بسازید و به داده واقعی وصلش کنید. عامل هوش مصنوعی شما هم همین مراحل را دنبال می‌کند.</value>
+    </data>
+    <data name="HomePagesTitle" xml:space="preserve">
+        <value>صفحه‌های این میز کار</value>
+    </data>
+    <data name="HomePagesSubtitle" xml:space="preserve">
+        <value>از این‌ها شروع کنید و بعد صفحه‌های خودتان را کنارشان بگذارید.</value>
+    </data>
+    <data name="HomeFooter" xml:space="preserve">
+        <value>میز کار بخشی از هر پروژه‌ای است که از قالب پروژه bit ساخته می‌شود و فقط روی سیستم شما اجرا می‌شود، مگر خودتان بخواهید منتشرش کنید.</value>
+    </data>
+    <data name="HomeCtaTitle" xml:space="preserve">
+        <value>صفحه بعدی شما از این‌جا شروع می‌شود</value>
+    </data>
+    <data name="HomeCtaText" xml:space="preserve">
+        <value>از عامل هوش مصنوعی‌تان بخواهید آن را در میز کار طراحی کند. صفحه را با داده نمونه می‌سازد، همه حالت‌ها را در مرورگر واقعی بررسی می‌کند و پیش از نوشتن هر کد بک‌اندی، اسکرین‌شات‌ها را نشانتان می‌دهد.</value>
+    </data>
+    <data name="HomeCtaOpen" xml:space="preserve">
+        <value>باز کردن میز کار</value>
+    </data>
+    <data name="HomeCtaPrompt" xml:space="preserve">
+        <value>یک صفحه تاریخچه سفارش‌ها در میز کار طراحی کن، با حالت‌های بارگذاری، خالی و خطا، و اسکرین‌شات‌های گوشی و رومیزی را نشانم بده.</value>
+    </data>
+    <data name="HomeCtaCopy" xml:space="preserve">
+        <value>کپی</value>
+    </data>
+    <data name="HomeCtaCopied" xml:space="preserve">
+        <value>کپی شد</value>
+    </data>
+    <data name="HomeFooterExplore" xml:space="preserve">
+        <value>کاوش</value>
+    </data>
+    <data name="HomeFooterLearn" xml:space="preserve">
+        <value>یادگیری</value>
+    </data>
+    <data name="HomeFooterDocs" xml:space="preserve">
+        <value>مستندات قالب پروژه bit</value>
+    </data>
+    <data name="HomeFooterComponents" xml:space="preserve">
+        <value>کامپوننت‌های bit BlazorUI</value>
+    </data>
+    <data name="HomeFooterSource" xml:space="preserve">
+        <value>کد منبع در GitHub</value>
+    </data>
+    <data name="OpenCommentsCount" xml:space="preserve">
+        <value>{0} نظر باز</value>
+    </data>
+    <data name="HomeChipLive" xml:space="preserve">
+        <value>بازبینی زنده با هوش مصنوعی</value>
+    </data>
+    <data name="HomeFactAgent" xml:space="preserve">
+        <value>پیشرفت و سؤال‌های عامل‌هایتان در یک جا</value>
+    </data>
+    <data name="HomeHowStepAnswerTitle" xml:space="preserve">
+        <value>دنبالش کنید و جواب بدهید</value>
+    </data>
+    <data name="HomeHowStepAnswerText" xml:space="preserve">
+        <value>پیشرفتش را ببینید، به سؤال‌هایش با یک کلیک یا صدایتان جواب بدهید و روی صفحه نظر بگذارید تا همان‌طور که می‌نویسید جواب بدهد.</value>
+    </data>
+    <data name="HomeProgressSubtitle" xml:space="preserve">
+        <value>کارهای طولانی مثل اولین استقرار یا یک قابلیت جدید، همان‌طور که پیش می‌روند اینجا کنار هم گزارش می‌دهند، هر چند گفتگو که داشته باشید.</value>
+    </data>
+    <data name="HomeProgressPointSteps" xml:space="preserve">
+        <value>همه مرحله‌ها، مرحله فعلی و آنچه مانده</value>
+    </data>
+    <data name="HomeProgressPointAnswer" xml:space="preserve">
+        <value>سؤال‌هایی که با یک کلیک یا صدایتان جواب می‌دهید</value>
+    </data>
+    <data name="HomeProgressPointSound" xml:space="preserve">
+        <value>یک صدا و یک شمارنده روی زبانه وقتی به شما نیاز دارد</value>
+    </data>
+    <data name="HomeProgressPointSecrets" xml:space="preserve">
+        <value>کلیدها و رمزها مستقیم سر جایشان می‌روند، نه از راه گفتگو</value>
+    </data>
+    <data name="HomeProgressOpen" xml:space="preserve">
+        <value>باز کردن پیشرفت کارها</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>تابلو، به‌جای دیوار متن</value>
+    </data>
+    <data name="HomeBoardsSubtitle" xml:space="preserve">
+        <value>از عاملتان بخواهید چیزی را توضیح دهد تا به‌جای یک جواب طولانی، اینجا یک تابلو بسازد، با کامپوننت‌ها و تم خود اپتان.</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>یک جریان یا معماری، کشیده‌شده و در حرکت</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>گزینه‌ها کنار هم، در یک نگاه</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>عددهایی که می‌شود امتحانشان کرد، مثل یک ماشین‌حساب</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>باز کردن تابلوها</value>
+    </data>
+    <data name="HomeAgentPageTitle" xml:space="preserve">
+        <value>میز کار · جایی که عامل AI شما روی برنامه کار می‌کند و شما هدایتش می‌کنید</value>
+    </data>
+    <data name="HomeAgentHeadline" xml:space="preserve">
+        <value>جایی که عامل AI شما روی برنامه کار می‌کند و شما هدایتش می‌کنید.</value>
+    </data>
+    <data name="HomeAgentLead" xml:space="preserve">
+        <value>عامل AI شما هر صفحه را این‌جا روی داده نمونه، در هر سناریو و هر حالت می‌سازد و بعد از تغییرهای بعدی دوباره بررسی‌اش می‌کند. چیزها را با تابلوهای تعاملی برایتان توضیح می‌دهد، و شما نشان می‌دهید چه چیزی باید عوض شود، حتی با صدایتان، کارهای طولانی‌اش را دنبال می‌کنید، تصمیم می‌گیرید و جواب می‌دهید. همه داخل پروژه خودتان، با همان کامپوننت‌ها و تم برنامه‌تان.</value>
+    </data>
+    <data name="HomeForWhoTitle" xml:space="preserve">
+        <value>میز کار برای کیست</value>
+    </data>
+    <data name="HomeForWhoSubtitle" xml:space="preserve">
+        <value>بیشتر برای عامل AI شما. شما می‌آیید تا نشان بدهید، تصمیم بگیرید، جواب بدهید و ببینید چه توضیح می‌دهد.</value>
+    </data>
+    <data name="HomeBigAgentBadge" xml:space="preserve">
+        <value>کاربر اصلی‌اش</value>
+    </data>
+    <data name="HomeBigAgentTitle" xml:space="preserve">
+        <value>عامل AI شما</value>
+    </data>
+    <data name="HomeBigAgentText" xml:space="preserve">
+        <value>هر صفحه را این‌جا در سناریوها و حالت‌های مختلف داده می‌سازد. بعد از تغییرهای بعدی برمی‌گردد و در یک مرورگر واقعی دستی امتحانشان می‌کند تا ببیند چیزی خراب نشده باشد.</value>
+    </data>
+    <data name="HomeBigAgentNote" xml:space="preserve">
+        <value>پروژه شما تست خودکار هم دارد.</value>
+    </data>
+    <data name="HomeBigYouBadge" xml:space="preserve">
+        <value>برای شما</value>
+    </data>
+    <data name="HomeBigFeedbackTitle" xml:space="preserve">
+        <value>نشانش بدهید و بگویید چه عوض شود</value>
+    </data>
+    <data name="HomeBigFeedbackText" xml:space="preserve">
+        <value>هر بخشی از صفحه را انتخاب کنید و نظرتان را بنویسید یا بگویید. عامل‌تان همان‌طور که می‌نویسید آن را می‌گیرد، صفحه را تغییر می‌دهد و همان‌جا جوابتان را می‌دهد.</value>
+    </data>
+    <data name="HomeBigProgressTitle" xml:space="preserve">
+        <value>کار را دنبال کنید و تصمیم بگیرید</value>
+    </data>
+    <data name="HomeBigProgressText" xml:space="preserve">
+        <value>ببینید یک کار طولانی، مثل یک استقرار یا یک قابلیت جدید، به کجا رسیده، تصمیم‌هایی را که لازم دارد بگیرید و سؤال‌هایش را با یک کلیک، چند کلمه یا صدایتان جواب بدهید.</value>
+    </data>
+    <data name="HomeCardRealTitle" xml:space="preserve">
+        <value>کامپوننت واقعی</value>
+    </data>
+    <data name="HomeCardRealText" xml:space="preserve">
+        <value>همان کامپوننت‌های bit BlazorUI، تم و استایل‌های برنامه‌تان، پس آنچه تأیید می‌کنید بعد از ساخته شدن هم همین شکل را دارد.</value>
+    </data>
+    <data name="HomeCardStatesTitle" xml:space="preserve">
+        <value>هر حالتی</value>
+    </data>
+    <data name="HomeCardStatesText" xml:space="preserve">
+        <value>بارگذاری، خالی، خطا، نیمه‌کامل و داده کند، با یک کلیک.</value>
+    </data>
+    <data name="HomeCardDevicesTitle" xml:space="preserve">
+        <value>هر دستگاهی</value>
+    </data>
+    <data name="HomeCardDevicesText" xml:space="preserve">
+        <value>گوشی، تبلت و رومیزی با اندازه واقعی، در حالت روشن و تیره و به هر زبان.</value>
+    </data>
+    <data name="HomeCardStoresTitle" xml:space="preserve">
+        <value>اسکرین‌شات فروشگاه‌ها</value>
+    </data>
+    <data name="HomeCardStoresText" xml:space="preserve">
+        <value>تصویرهای پیکسل‌دقیق برای App Store، Google Play و Microsoft Store، با پس‌زمینه و عنوان.</value>
+    </data>
+    <data name="HomeCardHeadStartTitle" xml:space="preserve">
+        <value>یک قدم جلوتر</value>
+    </data>
+    <data name="HomeCardHeadStartText" xml:space="preserve">
+        <value>صفحه‌های آماده برای استفاده یا یاد گرفتن، مثل پوسته و کامپوننت‌های برنامه‌تان و صفحه تنظیماتش.</value>
+    </data>
+    <data name="HomeCardSafeTitle" xml:space="preserve">
+        <value>بی‌خطر برای امتحان</value>
+    </data>
+    <data name="HomeCardSafeText" xml:space="preserve">
+        <value>هیچ‌چیز این‌جا با API یا پایگاه داده‌تان حرف نمی‌زند، پس یک ایده هیچ‌وقت برنامه یا داده‌اش را خراب نمی‌کند.</value>
+    </data>
+    <data name="HomeCardManyAppsTitle" xml:space="preserve">
+        <value>چند برنامه</value>
+    </data>
+    <data name="HomeCardManyAppsText" xml:space="preserve">
+        <value>همه برنامه‌هایتان کنار هم، هر کدام با تم خودش.</value>
+    </data>
+    <data name="HomeCardAgentsTitle" xml:space="preserve">
+        <value>هر عامل AI</value>
+    </data>
+    <data name="HomeCardAgentsText" xml:space="preserve">
+        <value>Claude Code، Codex، Copilot، Gemini، Junie یا Cursor. به Claude Design یا Figma نیازی نیست.</value>
+    </data>
+    <data name="HomeCardCustomizeTitle" xml:space="preserve">
+        <value>تغییر خود میز کار</value>
+    </data>
+    <data name="HomeCardCustomizeText" xml:space="preserve">
+        <value>از عامل‌تان بخواهید ابزارها، دستگاه‌ها و حالت‌هایی را که تیمتان لازم دارد اضافه کند.</value>
+    </data>
+    <data name="HomeBoardsPointPages" xml:space="preserve">
+        <value>یک فرایند روی صفحه‌های خود اپ، با فلش بین آن‌ها</value>
+    </data>
+</root>

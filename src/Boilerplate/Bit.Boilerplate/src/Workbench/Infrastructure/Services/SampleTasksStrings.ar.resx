@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SampleDeployTitle" xml:space="preserve">
+        <value>النشر إلى بيئتي الاختبار والإنتاج</value>
+    </data>
+    <data name="SampleDeploySummary" xml:space="preserve">
+        <value>تجهيز بيئتي الاختبار والإنتاج على خادمك الخاص، مع تشغيل التطبيق على نطاقك.</value>
+    </data>
+    <data name="SampleDeployStepServices" xml:space="preserve">
+        <value>تحديد الخدمات الخارجية التي يحتاجها التطبيق ومفاتيحها</value>
+    </data>
+    <data name="SampleDeployStepEnvironments" xml:space="preserve">
+        <value>إنشاء بيئتي الاختبار والإنتاج على GitHub</value>
+    </data>
+    <data name="SampleDeployStepServer" xml:space="preserve">
+        <value>الحصول على خادم Linux ومشاركة عنوانه</value>
+    </data>
+    <data name="SampleDeployStepToken" xml:space="preserve">
+        <value>إنشاء رمز API في Cloudflare</value>
+    </data>
+    <data name="SampleDeployStepTokenDetail" xml:space="preserve">
+        <value>في لوحة Cloudflare افتح My Profile ثم API Tokens، وأنشئ رمزًا يمكنه تعديل DNS وCloudflare Tunnel. ثم الصقه في الأسفل.</value>
+    </data>
+    <data name="SampleDeployStepRunner" xml:space="preserve">
+        <value>تثبيت Docker ومشغّل GitHub Actions على الخادم</value>
+    </data>
+    <data name="SampleDeployStepTunnel" xml:space="preserve">
+        <value>تقديم التطبيق على نطاقك عبر Cloudflare Tunnel</value>
+    </data>
+    <data name="SampleDeployStepFirst" xml:space="preserve">
+        <value>النشر إلى بيئة الاختبار ثم الإنتاج</value>
+    </data>
+    <data name="SampleDeployAskEmail" xml:space="preserve">
+        <value>ما الخدمة التي ترسل رسائل التطبيق الإلكترونية؟</value>
+    </data>
+    <data name="SampleDeployAskEmailDetail" xml:space="preserve">
+        <value>يرسل التطبيق رموز تسجيل الدخول وإعادة تعيين كلمات المرور بالبريد. يمكنك تغيير هذا لاحقًا.</value>
+    </data>
+    <data name="SampleDeployAskEmailOption1" xml:space="preserve">
+        <value>حساب مجاني لدى خدمة بريد إلكتروني</value>
+    </data>
+    <data name="SampleDeployAskEmailOption2" xml:space="preserve">
+        <value>خادم بريد شركتنا</value>
+    </data>
+    <data name="SampleDeployAskEmailOption3" xml:space="preserve">
+        <value>لا شيء الآن: أظهر الرسائل في السجلات</value>
+    </data>
+    <data name="SampleDeployAskEmailSuggestion" xml:space="preserve">
+        <value>خدمة بريد إلكتروني مجانية إلى أن يصبح النطاق جاهزًا</value>
+    </data>
+    <data name="SampleDeployAskSsh" xml:space="preserve">
+        <value>هل أغلق منفذ SSH على الخادم بعد أن يعمل النفق؟</value>
+    </data>
+    <data name="SampleDeployAskSshDetail" xml:space="preserve">
+        <value>ستظل تصل إلى الخادم عبر النفق وعبر لوحة الويب لدى مزوّدك.</value>
+    </data>
+    <data name="SampleDeployAskToken" xml:space="preserve">
+        <value>الصق رمز Cloudflare</value>
+    </data>
+    <data name="SampleDeployNoteSecrets" xml:space="preserve">
+        <value>لا توضع المفاتيح وكلمات المرور في أي محادثة. تلصقها هنا، فيذهب كلٌّ منها مباشرة إلى مكانه دون أن أراه.</value>
+    </data>
+    <data name="SampleDeployNoteOneServer" xml:space="preserve">
+        <value>خادم واحد للبيئتين، لتقليل التكلفة.</value>
+    </data>
+    <data name="SampleDeployLinkCloudflare" xml:space="preserve">
+        <value>لوحة Cloudflare</value>
+    </data>
+    <data name="SampleDeployFeed1" xml:space="preserve">
+        <value>يستخدم التطبيق 6 خدمات خارجية، 3 منها تحتاج مفاتيح من حساباتك الخاصة.</value>
+    </data>
+    <data name="SampleDeployFeed2" xml:space="preserve">
+        <value>الخادم جاهز على 203.0.113.24.</value>
+    </data>
+    <data name="SampleDeployFeed3" xml:space="preserve">
+        <value>سجّلت الدخول إلى الخادم بالمفتاح الذي أضفته، وأوقفت تسجيل الدخول بكلمة المرور.</value>
+    </data>
+    <data name="SampleDeployFeed4" xml:space="preserve">
+        <value>بانتظار رمز Cloudflare لإعداد النفق.</value>
+    </data>
+    <data name="SampleFeatureTitle" xml:space="preserve">
+        <value>ميزة جديدة: نقاط الولاء</value>
+    </data>
+    <data name="SampleFeatureSummary" xml:space="preserve">
+        <value>يكسب العملاء نقاطًا مع كل طلب وينفقونها عند الدفع. أبنيها الآن بعد أن وافقت على التصميم.</value>
+    </data>
+    <data name="SampleFeatureStepRequirements" xml:space="preserve">
+        <value>حسم المتطلبات وكتابتها في المواصفات</value>
+    </data>
+    <data name="SampleFeatureStepPlan" xml:space="preserve">
+        <value>تخطيط العمل في 6 مهام</value>
+    </data>
+    <data name="SampleFeatureStepDesign" xml:space="preserve">
+        <value>الموافقة على التصميم في منضدة العمل</value>
+    </data>
+    <data name="SampleFeatureStepLedger" xml:space="preserve">
+        <value>بناء سجل النقاط وواجهته البرمجية</value>
+    </data>
+    <data name="SampleFeatureStepCheckout" xml:space="preserve">
+        <value>إنفاق النقاط عند الدفع</value>
+    </data>
+    <data name="SampleFeatureStepTests" xml:space="preserve">
+        <value>اختبارات على الهواتف وأجهزة سطح المكتب</value>
+    </data>
+    <data name="SampleStepTryOnTest" xml:space="preserve">
+        <value>التجربة على بيئة الاختبار</value>
+    </data>
+    <data name="SampleFeatureAskWorth" xml:space="preserve">
+        <value>كم تساوي النقطة عند الدفع؟</value>
+    </data>
+    <data name="SampleFeatureAskWorthDetail" xml:space="preserve">
+        <value>سيُحفظ في الإعدادات، لتتمكن من تغييره لاحقًا.</value>
+    </data>
+    <data name="SampleFeatureAskWorthPlaceholder" xml:space="preserve">
+        <value>مثلًا: 100 نقطة = 1 دولار</value>
+    </data>
+    <data name="SampleFeatureAskOrders" xml:space="preserve">
+        <value>ما الطلبات التي تكسب نقاطًا؟</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption1" xml:space="preserve">
+        <value>الطلبات عبر الإنترنت</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption2" xml:space="preserve">
+        <value>الطلبات في المتجر</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption3" xml:space="preserve">
+        <value>الطلبات المدفوعة ببطاقة هدية</value>
+    </data>
+    <data name="SampleFeatureNoteExpiry" xml:space="preserve">
+        <value>تنتهي صلاحية النقاط بعد 12 شهرًا من كسبها.</value>
+    </data>
+    <data name="SampleFeatureNoteSpec" xml:space="preserve">
+        <value>كل ما تقرر حتى الآن موجود في مواصفات الميزة، مع الأسئلة التي ما زالت مفتوحة.</value>
+    </data>
+    <data name="SampleFeatureLinkDesign" xml:space="preserve">
+        <value>التصميم المعتمد</value>
+    </data>
+    <data name="SampleFeatureFeed1" xml:space="preserve">
+        <value>كتبت المتطلبات في المواصفات؛ بقيت 3 أسئلة لك.</value>
+    </data>
+    <data name="SampleFeatureFeed2" xml:space="preserve">
+        <value>يبدو جيدًا. صغّر شارة النقاط قليلًا.</value>
+    </data>
+    <data name="SampleFeatureFeed3" xml:space="preserve">
+        <value>صغّرت الشارة وبدأت البناء.</value>
+    </data>
+    <data name="SampleFeatureFeed4" xml:space="preserve">
+        <value>تمت إضافة السجل وترحيل قاعدة بياناته. أكتب واجهته البرمجية الآن.</value>
+    </data>
+    <data name="SampleFixTitle" xml:space="preserve">
+        <value>إصلاح: المبالغ المستردة مفقودة من تقرير المبيعات اليومي</value>
+    </data>
+    <data name="SampleFixSummary" xml:space="preserve">
+        <value>كانت المبالغ المستردة بعد منتصف الليل تُحسب في اليوم الخطأ. تم الإصلاح والتجربة على بيئة الاختبار والدمج.</value>
+    </data>
+    <data name="SampleFixStepLogs" xml:space="preserve">
+        <value>إيجاد السبب في سجلات الإنتاج</value>
+    </data>
+    <data name="SampleFixStepTest" xml:space="preserve">
+        <value>كتابة اختبار يفشل دون الإصلاح</value>
+    </data>
+    <data name="SampleFixStepFix" xml:space="preserve">
+        <value>حساب المبالغ المستردة بتوقيت المتجر نفسه</value>
+    </data>
+    <data name="SampleFixStepMerge" xml:space="preserve">
+        <value>الدمج ونشر نسخة جديدة</value>
+    </data>
+    <data name="SampleFixAskMerge" xml:space="preserve">
+        <value>هل أدمجه في main وأنشر نسخة جديدة؟ هذا يحدّث بيئة الإنتاج.</value>
+    </data>
+    <data name="SampleFixNoteDone" xml:space="preserve">
+        <value>تعمل بيئة الإنتاج بالإصلاح. ويمنع الاختبار عودة الخطأ.</value>
+    </data>
+    <data name="SampleFixLinkPullRequest" xml:space="preserve">
+        <value>طلب الدمج</value>
+    </data>
+    <data name="SampleFixLinkTest" xml:space="preserve">
+        <value>بيئة الاختبار</value>
+    </data>
+    <data name="SampleFixFeed1" xml:space="preserve">
+        <value>وجدته: كان التقرير يستخدم توقيت الخادم لا توقيت المتجر.</value>
+    </data>
+    <data name="SampleFixFeed2" xml:space="preserve">
+        <value>على بيئة الاختبار الآن. جرّب استردادًا بعد منتصف الليل.</value>
+    </data>
+    <data name="SampleFixFeed3" xml:space="preserve">
+        <value>تم الدمج والنشر. بيئة الإنتاج محدّثة.</value>
+    </data>
+    <data name="SampleFixReport" xml:space="preserve">
+        <value>**السبب:** كان التقرير يجمع المبيعات حسب يوم الخادم الذي يعمل بتوقيت UTC، فكان الاسترداد الذي يتم بعد منتصف الليل في المتجر يُحسب في اليوم السابق.
+
+**الإصلاح:** تُحسب المبالغ المستردة الآن بالمنطقة الزمنية للمتجر نفسه، واختبار جديد ينفّذ استردادًا في الساعة 00:30 بتوقيت المتجر ويتحقق من اليوم الذي يظهر فيه.
+
+| الفحص | النتيجة |
+| --- | --- |
+| كل الاختبارات | نجحت |
+| استرداد بعد منتصف الليل على Test | في اليوم الصحيح |
+| Production بعد الدمج | محدَّث |</value>
+    </data>
+</root>

@@ -132,16 +132,17 @@ public sealed partial class WorkbenchTextEdits
 
         var file = Path.GetFullPath(Path.Combine(projectFolder, entry.Folder, $"{resource}.resx"));
 
-        return resource is nameof(AppStrings) && key is not null ? AppStringsFile(Path.GetDirectoryName(Path.GetDirectoryName(file))!, key) ?? file : file;
+        return key is null ? file : PartFile(Path.GetDirectoryName(Path.GetDirectoryName(file))!, key) ?? file;
     }
 
-    /// <summary>AppStrings is built from every *Strings.resx in Shared, a feature's own included, so a key is saved into the file it is in.</summary>
-    private static string? AppStringsFile(string sharedFolder, string key)
+    /// <summary>Each resource is built from every *Strings.resx of its project (See src/Strings.targets), so a key is saved into the file it is in.</summary>
+    private static string? PartFile(string projectFolder, string key)
     {
         var entry = $"<data name=\"{SecurityElement.Escape(key)}\"";
 
-        return Directory.EnumerateFiles(sharedFolder, "*Strings.resx", SearchOption.AllDirectories)
-                        .Where(file => Path.GetRelativePath(sharedFolder, file).Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj") is false)
+        return Directory.EnumerateDirectories(projectFolder)
+                        .Where(folder => Path.GetFileName(folder) is not ("bin" or "obj" or "node_modules"))
+                        .SelectMany(folder => Directory.EnumerateFiles(folder, "*Strings.resx", SearchOption.AllDirectories))
                         .FirstOrDefault(file => File.ReadAllText(file).Contains(entry, StringComparison.Ordinal));
     }
 

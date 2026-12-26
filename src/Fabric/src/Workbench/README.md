@@ -87,7 +87,9 @@ On a phone the view fills the screen, with a floating button for the tools, and 
 2. Keep what the user can change on the page in a bit Blex store of its own, so it survives reloads and reaches the
    screenshots.
 3. Add the page to `Infrastructure/Services/WorkbenchPageCatalog.cs`.
-4. Put its text in `Resources/WorkbenchStrings.resx`.
+4. Put its text in a `<Page>Strings.resx` in its folder, and the texts its catalog entry names in
+   `Resources/WorkbenchStrings.resx`. The build makes all of the Workbench's `*Strings.resx` files the one
+   `WorkbenchStrings` class.
 
 The page uses the project's components and theme the way any page of the app does, and calls nothing the app's server
 provides. When the design is approved, the page is rebuilt in the app the way the rest of the app is built and gets

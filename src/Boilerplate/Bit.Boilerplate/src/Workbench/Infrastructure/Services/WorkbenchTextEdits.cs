@@ -131,21 +131,22 @@ public sealed partial class WorkbenchTextEdits
 
         var folder = Path.GetFullPath(Path.Combine(projectFolder, entry.Folder));
 
-        return resource is nameof(AppStrings) ? AppStringsFile(Path.GetDirectoryName(folder)!, key) : Path.Combine(folder, $"{resource}.resx");
+        return resource is nameof(AppStrings) or nameof(WorkbenchStrings) ? PartFile(Path.GetDirectoryName(folder)!, resource, key) : Path.Combine(folder, $"{resource}.resx");
     }
 
     /// <summary>
-    /// AppStrings is built from every *Strings.resx in Shared, a feature's own included, so a key is saved into the file it
-    /// is in, and a new key into Resources/AppStrings.resx.
+    /// AppStrings and WorkbenchStrings are each built from every *Strings.resx of their project (See src/Strings.targets), so a
+    /// key is saved into the file it is in, and a new key into the one in Resources.
     /// </summary>
-    private static string AppStringsFile(string sharedFolder, string key)
+    private static string PartFile(string projectFolder, string resource, string key)
     {
         var entry = $"<data name=\"{SecurityElement.Escape(key)}\"";
 
-        return Directory.EnumerateFiles(sharedFolder, "*Strings.resx", SearchOption.AllDirectories)
-                        .Where(file => Path.GetRelativePath(sharedFolder, file).Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj") is false)
+        return Directory.EnumerateDirectories(projectFolder)
+                        .Where(folder => Path.GetFileName(folder) is not ("bin" or "obj" or "node_modules"))
+                        .SelectMany(folder => Directory.EnumerateFiles(folder, "*Strings.resx", SearchOption.AllDirectories))
                         .FirstOrDefault(file => File.ReadAllText(file).Contains(entry, StringComparison.Ordinal))
-               ?? Path.Combine(sharedFolder, "Resources", $"{nameof(AppStrings)}.resx");
+               ?? Path.Combine(projectFolder, "Resources", $"{resource}.resx");
     }
 
     /// <summary>A culture's resx next to the neutral one: the neutral file itself for the default culture's language.</summary>

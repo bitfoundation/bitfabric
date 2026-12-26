@@ -1,0 +1,543 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="CalendarViewDay" xml:space="preserve">
+        <value>روز</value>
+    </data>
+    <data name="CalendarViewWeek" xml:space="preserve">
+        <value>هفته</value>
+    </data>
+    <data name="CalendarViewMonth" xml:space="preserve">
+        <value>ماه</value>
+    </data>
+    <data name="CalendarViewYear" xml:space="preserve">
+        <value>سال</value>
+    </data>
+    <data name="CalendarViewAgenda" xml:space="preserve">
+        <value>برنامه زمانی</value>
+    </data>
+    <data name="CalendarModeEvent" xml:space="preserve">
+        <value>رویدادها</value>
+    </data>
+    <data name="CalendarModeTimeline" xml:space="preserve">
+        <value>خط زمانی</value>
+    </data>
+    <data name="CalendarViewTabsAriaLabel" xml:space="preserve">
+        <value>نماها</value>
+    </data>
+    <data name="CalendarModeTabsAriaLabel" xml:space="preserve">
+        <value>حالت‌ها</value>
+    </data>
+    <data name="CalendarTodayButton" xml:space="preserve">
+        <value>امروز</value>
+    </data>
+    <data name="CalendarAddEventButton" xml:space="preserve">
+        <value>افزودن رویداد</value>
+    </data>
+    <data name="CalendarAddEventHoverHint" xml:space="preserve">
+        <value>افزودن رویداد</value>
+    </data>
+    <data name="CalendarPreviousButtonTitle" xml:space="preserve">
+        <value>قبلی</value>
+    </data>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+        <value>بعدی</value>
+    </data>
+    <data name="CalendarPreviousMonthAriaLabel" xml:space="preserve">
+        <value>ماه قبل</value>
+    </data>
+    <data name="CalendarNextMonthAriaLabel" xml:space="preserve">
+        <value>ماه بعد</value>
+    </data>
+    <data name="CalendarPickerHourAriaLabel" xml:space="preserve">
+        <value>ساعت</value>
+    </data>
+    <data name="CalendarPickerMinuteAriaLabel" xml:space="preserve">
+        <value>دقیقه</value>
+    </data>
+    <data name="CalendarPickerMeridiemAriaLabel" xml:space="preserve">
+        <value>قبل/بعد از ظهر</value>
+    </data>
+    <data name="CalendarPickerSelectedDayAriaLabel" xml:space="preserve">
+        <value>انتخاب‌شده</value>
+    </data>
+    <data name="CalendarSettingsButtonTitle" xml:space="preserve">
+        <value>تنظیمات</value>
+    </data>
+    <data name="CalendarFilterByColorAriaLabel" xml:space="preserve">
+        <value>فیلتر رویدادها بر اساس رنگ</value>
+    </data>
+    <data name="CalendarFilterByPersonAriaLabel" xml:space="preserve">
+        <value>فیلتر رویدادها بر اساس شخص در نمای فعلی</value>
+    </data>
+    <data name="CalendarAllColorsOption" xml:space="preserve">
+        <value>همه رنگ‌ها</value>
+    </data>
+    <data name="CalendarAllPeopleOption" xml:space="preserve">
+        <value>همه افراد</value>
+    </data>
+    <data name="CalendarUnnamedAttendee" xml:space="preserve">
+        <value>(بدون نام)</value>
+    </data>
+    <data name="CalendarCalendarSettingsLabel" xml:space="preserve">
+        <value>تنظیمات تقویم</value>
+    </data>
+    <data name="CalendarDotBadgeLabel" xml:space="preserve">
+        <value>نشان نقطه‌ای</value>
+    </data>
+    <data name="CalendarTwentyFourHourFormatLabel" xml:space="preserve">
+        <value>قالب ۲۴ ساعته</value>
+    </data>
+    <data name="CalendarDayStartsAtLabel" xml:space="preserve">
+        <value>شروع روز از</value>
+    </data>
+    <data name="CalendarHourSuffix" xml:space="preserve">
+        <value>ساعت</value>
+    </data>
+    <data name="CalendarAgendaGroupByLabel" xml:space="preserve">
+        <value>گروه‌بندی برنامه زمانی بر اساس</value>
+    </data>
+    <data name="CalendarAgendaGroupByDate" xml:space="preserve">
+        <value>تاریخ</value>
+    </data>
+    <data name="CalendarAgendaGroupByColor" xml:space="preserve">
+        <value>رنگ</value>
+    </data>
+    <data name="CalendarStackedEventsLabel" xml:space="preserve">
+        <value>روی هم چیدن رویدادهای هم‌پوشان</value>
+    </data>
+    <data name="CalendarShowDayViewCalendarLabel" xml:space="preserve">
+        <value>نمایش تقویم در نمای روز</value>
+    </data>
+    <data name="CalendarShowWeekNumbersLabel" xml:space="preserve">
+        <value>نمایش شماره هفته‌ها</value>
+    </data>
+    <data name="CalendarShowCurrentTimeIndicatorLabel" xml:space="preserve">
+        <value>نمایش زمان فعلی</value>
+    </data>
+    <data name="CalendarSlotDurationLabel" xml:space="preserve">
+        <value>طول بازه</value>
+    </data>
+    <data name="CalendarMinuteSuffix" xml:space="preserve">
+        <value>دقیقه</value>
+    </data>
+    <data name="CalendarWeekMobileWarning" xml:space="preserve">
+        <value>نمای هفتگی برای دستگاه‌های کوچک توصیه نمی‌شود. لطفاً از رایانه رومیزی استفاده کنید یا نمای روزانه را انتخاب کنید.</value>
+    </data>
+    <data name="CalendarHappeningNowTitle" xml:space="preserve">
+        <value>در حال انجام</value>
+    </data>
+    <data name="CalendarNoAppointmentsNow" xml:space="preserve">
+        <value>در حال حاضر قراری نیست</value>
+    </data>
+    <data name="CalendarSearchEventsPlaceholder" xml:space="preserve">
+        <value>جست‌وجوی رویدادها...</value>
+    </data>
+    <data name="CalendarNoEventsFound" xml:space="preserve">
+        <value>رویدادی پیدا نشد.</value>
+    </data>
+    <data name="CalendarEventListTitleFormat" xml:space="preserve">
+        <value>رویدادهای {0}</value>
+    </data>
+    <data name="CalendarEventListCountFormat" xml:space="preserve">
+        <value>{0} رویداد</value>
+    </data>
+    <data name="CalendarMoreEventsFormat" xml:space="preserve">
+        <value>+{0} دیگر</value>
+    </data>
+    <data name="CalendarAddEventDialogTitle" xml:space="preserve">
+        <value>افزودن رویداد جدید</value>
+    </data>
+    <data name="CalendarEditEventDialogTitle" xml:space="preserve">
+        <value>ویرایش رویداد</value>
+    </data>
+    <data name="CalendarAddEventDialogSubtitle" xml:space="preserve">
+        <value>یک رویداد جدید برای تقویمتان بسازید.</value>
+    </data>
+    <data name="CalendarEditEventDialogSubtitle" xml:space="preserve">
+        <value>رویداد فعلی‌تان را تغییر دهید.</value>
+    </data>
+    <data name="CalendarCloseAriaLabel" xml:space="preserve">
+        <value>بستن</value>
+    </data>
+    <data name="CalendarCloseButton" xml:space="preserve">
+        <value>بستن</value>
+    </data>
+    <data name="CalendarCancelButton" xml:space="preserve">
+        <value>انصراف</value>
+    </data>
+    <data name="CalendarEditButton" xml:space="preserve">
+        <value>ویرایش</value>
+    </data>
+    <data name="CalendarDeleteButton" xml:space="preserve">
+        <value>حذف</value>
+    </data>
+    <data name="CalendarCreateEventButton" xml:space="preserve">
+        <value>ایجاد رویداد</value>
+    </data>
+    <data name="CalendarSaveChangesButton" xml:space="preserve">
+        <value>ذخیره تغییرات</value>
+    </data>
+    <data name="CalendarTitleLabel" xml:space="preserve">
+        <value>عنوان</value>
+    </data>
+    <data name="CalendarEventTitlePlaceholder" xml:space="preserve">
+        <value>عنوان رویداد</value>
+    </data>
+    <data name="CalendarStartDateTimeLabel" xml:space="preserve">
+        <value>تاریخ و ساعت شروع</value>
+    </data>
+    <data name="CalendarEndDateTimeLabel" xml:space="preserve">
+        <value>تاریخ و ساعت پایان</value>
+    </data>
+    <data name="CalendarColorLabel" xml:space="preserve">
+        <value>رنگ</value>
+    </data>
+    <data name="CalendarEventColorAriaLabel" xml:space="preserve">
+        <value>رنگ رویداد</value>
+    </data>
+    <data name="CalendarDescriptionLabel" xml:space="preserve">
+        <value>توضیحات</value>
+    </data>
+    <data name="CalendarEventDescriptionPlaceholder" xml:space="preserve">
+        <value>توضیحات رویداد</value>
+    </data>
+    <data name="CalendarAttendeesLabel" xml:space="preserve">
+        <value>شرکت‌کنندگان</value>
+    </data>
+    <data name="CalendarNoAttendeesText" xml:space="preserve">
+        <value>بدون شرکت‌کننده</value>
+    </data>
+    <data name="CalendarFirstNamePlaceholder" xml:space="preserve">
+        <value>نام</value>
+    </data>
+    <data name="CalendarLastNamePlaceholder" xml:space="preserve">
+        <value>نام خانوادگی</value>
+    </data>
+    <data name="CalendarIdOptionalPlaceholder" xml:space="preserve">
+        <value>شناسه (اختیاری)</value>
+    </data>
+    <data name="CalendarAddButton" xml:space="preserve">
+        <value>افزودن</value>
+    </data>
+    <data name="CalendarRemoveAttendeeAriaLabel" xml:space="preserve">
+        <value>حذف شرکت‌کننده</value>
+    </data>
+    <data name="CalendarStartDateLabel" xml:space="preserve">
+        <value>تاریخ شروع</value>
+    </data>
+    <data name="CalendarEndDateLabel" xml:space="preserve">
+        <value>تاریخ پایان</value>
+    </data>
+    <data name="CalendarAtWord" xml:space="preserve">
+        <value>ساعت</value>
+    </data>
+    <data name="CalendarAllDayLabel" xml:space="preserve">
+        <value>تمام روز</value>
+    </data>
+    <data name="CalendarWeekNumberFormat" xml:space="preserve">
+        <value>ه{0}</value>
+    </data>
+    <data name="CalendarWeekNumberAriaLabelFormat" xml:space="preserve">
+        <value>هفته {0}</value>
+    </data>
+    <data name="CalendarEventOverlapMessage" xml:space="preserve">
+        <value>این بازه زمانی برای آن منبع قبلاً رزرو شده است.</value>
+    </data>
+    <data name="CalendarOutOfRangeMessage" xml:space="preserve">
+        <value>این تاریخ خارج از بازه مجاز است.</value>
+    </data>
+    <data name="CalendarOutsideBusinessHoursMessage" xml:space="preserve">
+        <value>این زمان خارج از ساعات کاری است.</value>
+    </data>
+    <data name="CalendarBlockedMessage" xml:space="preserve">
+        <value>این زمان در دسترس نیست.</value>
+    </data>
+    <data name="CalendarHighlightBusinessHoursLabel" xml:space="preserve">
+        <value>برجسته‌سازی ساعات کاری</value>
+    </data>
+    <data name="CalendarNavLinkDayAriaLabelFormat" xml:space="preserve">
+        <value>رفتن به {0}</value>
+    </data>
+    <data name="CalendarNavLinkWeekAriaLabelFormat" xml:space="preserve">
+        <value>رفتن به هفته {0}</value>
+    </data>
+    <data name="CalendarValidationTitleRequired" xml:space="preserve">
+        <value>عنوان الزامی است</value>
+    </data>
+    <data name="CalendarValidationDescriptionRequired" xml:space="preserve">
+        <value>توضیحات الزامی است</value>
+    </data>
+    <data name="CalendarValidationEndAfterStart" xml:space="preserve">
+        <value>تاریخ پایان باید بعد از تاریخ شروع باشد</value>
+    </data>
+    <data name="CalendarValidationAttendeeNameRequired" xml:space="preserve">
+        <value>نام یا نام خانوادگی الزامی است</value>
+    </data>
+    <data name="CalendarResizePreviewAriaLabel" xml:space="preserve">
+        <value>بازه زمانی جدید</value>
+    </data>
+    <data name="CalendarRepeatsLabel" xml:space="preserve">
+        <value>تکرار</value>
+    </data>
+    <data name="CalendarRepeatsDaily" xml:space="preserve">
+        <value>روزانه</value>
+    </data>
+    <data name="CalendarRepeatsWeekly" xml:space="preserve">
+        <value>هفتگی</value>
+    </data>
+    <data name="CalendarRepeatsMonthly" xml:space="preserve">
+        <value>ماهانه</value>
+    </data>
+    <data name="CalendarRepeatsYearly" xml:space="preserve">
+        <value>سالانه</value>
+    </data>
+    <data name="CalendarRepeatsIntervalFormat" xml:space="preserve">
+        <value>هر {0} دوره یک‌بار</value>
+    </data>
+    <data name="CalendarRepeatsCountFormat" xml:space="preserve">
+        <value>{0} بار</value>
+    </data>
+    <data name="CalendarRepeatsUntilFormat" xml:space="preserve">
+        <value>تا {0}</value>
+    </data>
+    <data name="CalendarRepeatsOnDaysFormat" xml:space="preserve">
+        <value>روزهای {0}</value>
+    </data>
+    <data name="CalendarRepeatsOnWeekOfMonthFormat" xml:space="preserve">
+        <value>{0} {1}</value>
+    </data>
+    <data name="CalendarListSeparator" xml:space="preserve">
+        <value>، </value>
+    </data>
+    <data name="CalendarWeekOfMonthFirst" xml:space="preserve">
+        <value>اولین</value>
+    </data>
+    <data name="CalendarWeekOfMonthSecond" xml:space="preserve">
+        <value>دومین</value>
+    </data>
+    <data name="CalendarWeekOfMonthThird" xml:space="preserve">
+        <value>سومین</value>
+    </data>
+    <data name="CalendarWeekOfMonthFourth" xml:space="preserve">
+        <value>چهارمین</value>
+    </data>
+    <data name="CalendarWeekOfMonthLast" xml:space="preserve">
+        <value>آخرین</value>
+    </data>
+    <data name="CalendarRepeatLabel" xml:space="preserve">
+        <value>تکرار</value>
+    </data>
+    <data name="CalendarDoesNotRepeatOption" xml:space="preserve">
+        <value>بدون تکرار</value>
+    </data>
+    <data name="CalendarRepeatEveryLabel" xml:space="preserve">
+        <value>تکرار هر</value>
+    </data>
+    <data name="CalendarRepeatDaysUnit" xml:space="preserve">
+        <value>روز</value>
+    </data>
+    <data name="CalendarRepeatWeeksUnit" xml:space="preserve">
+        <value>هفته</value>
+    </data>
+    <data name="CalendarRepeatMonthsUnit" xml:space="preserve">
+        <value>ماه</value>
+    </data>
+    <data name="CalendarRepeatYearsUnit" xml:space="preserve">
+        <value>سال</value>
+    </data>
+    <data name="CalendarRepeatOnLabel" xml:space="preserve">
+        <value>تکرار در</value>
+    </data>
+    <data name="CalendarRepeatOnDayOfMonthFormat" xml:space="preserve">
+        <value>روز {0}</value>
+    </data>
+    <data name="CalendarRepeatOnWeekOfMonthFormat" xml:space="preserve">
+        <value>{0}</value>
+    </data>
+    <data name="CalendarEndsLabel" xml:space="preserve">
+        <value>پایان</value>
+    </data>
+    <data name="CalendarEndsNeverOption" xml:space="preserve">
+        <value>هرگز</value>
+    </data>
+    <data name="CalendarEndsOnDateOption" xml:space="preserve">
+        <value>در تاریخ</value>
+    </data>
+    <data name="CalendarEndsAfterOption" xml:space="preserve">
+        <value>پس از</value>
+    </data>
+    <data name="CalendarOccurrencesLabel" xml:space="preserve">
+        <value>بار</value>
+    </data>
+    <data name="CalendarRepeatExceptionsLabel" xml:space="preserve">
+        <value>استثناها</value>
+    </data>
+    <data name="CalendarSkipDateButton" xml:space="preserve">
+        <value>رد کردن تاریخ</value>
+    </data>
+    <data name="CalendarAddDateButton" xml:space="preserve">
+        <value>افزودن تاریخ</value>
+    </data>
+    <data name="CalendarSkippedDatesLabel" xml:space="preserve">
+        <value>تاریخ‌های ردشده</value>
+    </data>
+    <data name="CalendarAddedDatesLabel" xml:space="preserve">
+        <value>تاریخ‌های افزوده‌شده</value>
+    </data>
+    <data name="CalendarRemoveDateAriaLabel" xml:space="preserve">
+        <value>حذف تاریخ</value>
+    </data>
+    <data name="CalendarValidationRepeatAtLeastOne" xml:space="preserve">
+        <value>باید دست‌کم ۱ باشد</value>
+    </data>
+    <data name="CalendarValidationUntilBeforeStart" xml:space="preserve">
+        <value>سری نمی‌تواند پیش از شروعش تمام شود</value>
+    </data>
+    <data name="CalendarRecurringEditTitle" xml:space="preserve">
+        <value>ویرایش رویداد تکرارشونده</value>
+    </data>
+    <data name="CalendarRecurringDeleteTitle" xml:space="preserve">
+        <value>حذف رویداد تکرارشونده</value>
+    </data>
+    <data name="CalendarThisOccurrenceOption" xml:space="preserve">
+        <value>همین رویداد</value>
+    </data>
+    <data name="CalendarAllOccurrencesOption" xml:space="preserve">
+        <value>همه رویدادهای این سری</value>
+    </data>
+    <data name="CalendarOkButton" xml:space="preserve">
+        <value>تأیید</value>
+    </data>
+    <data name="CalendarResourceLabel" xml:space="preserve">
+        <value>منبع</value>
+    </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+        <value>کارکنان</value>
+    </data>
+    <data name="CalendarNoResourceLabel" xml:space="preserve">
+        <value>تخصیص‌نیافته</value>
+    </data>
+    <data name="CalendarNoResourceOption" xml:space="preserve">
+        <value>(هیچ‌کدام)</value>
+    </data>
+    <data name="CalendarNoResourcesMessage" xml:space="preserve">
+        <value>منبعی برای نمایش نیست.</value>
+    </data>
+</root>

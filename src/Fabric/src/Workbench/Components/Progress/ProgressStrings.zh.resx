@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SearchTasks" xml:space="preserve">
+        <value>搜索任务</value>
+    </data>
+    <data name="ProgressLead" xml:space="preserve">
+        <value>您的 AI 智能体运行的每个长任务，每个对话一个：完成了什么、正在做什么、还剩什么，以及需要您做什么。</value>
+    </data>
+    <data name="ProgressTasks" xml:space="preserve">
+        <value>任务</value>
+    </data>
+    <data name="ProgressAllTasks" xml:space="preserve">
+        <value>全部任务</value>
+    </data>
+    <data name="ProgressNeedsYou" xml:space="preserve">
+        <value>等您处理</value>
+    </data>
+    <data name="ProgressWorking" xml:space="preserve">
+        <value>进行中</value>
+    </data>
+    <data name="ProgressDone" xml:space="preserve">
+        <value>已完成</value>
+    </data>
+    <data name="ProgressFailed" xml:space="preserve">
+        <value>失败</value>
+    </data>
+    <data name="ProgressStopped" xml:space="preserve">
+        <value>已停止</value>
+    </data>
+    <data name="ProgressAgentActive" xml:space="preserve">
+        <value>当前在线</value>
+    </data>
+    <data name="ProgressAgentLastSeen" xml:space="preserve">
+        <value>最后活动 {0}</value>
+    </data>
+    <data name="ProgressStarted" xml:space="preserve">
+        <value>开始于 {0}</value>
+    </data>
+    <data name="ProgressUpdated" xml:space="preserve">
+        <value>更新于 {0}</value>
+    </data>
+    <data name="ProgressYourTurn" xml:space="preserve">
+        <value>轮到您了</value>
+    </data>
+    <data name="ProgressYourTurnHint" xml:space="preserve">
+        <value>您一回复，{0} 就会继续。</value>
+    </data>
+    <data name="ProgressOpenLink" xml:space="preserve">
+        <value>打开</value>
+    </data>
+    <data name="ProgressDidIt" xml:space="preserve">
+        <value>我已完成</value>
+    </data>
+    <data name="ProgressNothingForYou" xml:space="preserve">
+        <value>您尽管忙别的。{0} 会继续工作，遇到需要您决定或亲自处理的事时，会响起提示音叫您回来。</value>
+    </data>
+    <data name="ProgressSteps" xml:space="preserve">
+        <value>步骤</value>
+    </data>
+    <data name="ProgressNoSteps" xml:space="preserve">
+        <value>智能体还没有列出步骤。</value>
+    </data>
+    <data name="ProgressStepBlocked" xml:space="preserve">
+        <value>受阻</value>
+    </data>
+    <data name="ProgressStepSkipped" xml:space="preserve">
+        <value>已跳过</value>
+    </data>
+    <data name="ProgressKeepInMind" xml:space="preserve">
+        <value>请留意</value>
+    </data>
+    <data name="ProgressNoteInfo" xml:space="preserve">
+        <value>说明</value>
+    </data>
+    <data name="ProgressNoteWarning" xml:space="preserve">
+        <value>警告</value>
+    </data>
+    <data name="ProgressNoteDecision" xml:space="preserve">
+        <value>决定</value>
+    </data>
+    <data name="ProgressNoteSuccess" xml:space="preserve">
+        <value>完成</value>
+    </data>
+    <data name="ProgressNoteError" xml:space="preserve">
+        <value>问题</value>
+    </data>
+    <data name="ProgressLinks" xml:space="preserve">
+        <value>链接</value>
+    </data>
+    <data name="ProgressActivity" xml:space="preserve">
+        <value>动态</value>
+    </data>
+    <data name="ProgressMessagePlaceholder" xml:space="preserve">
+        <value>给 {0} 留言</value>
+    </data>
+    <data name="ProgressDelete" xml:space="preserve">
+        <value>删除此任务</value>
+    </data>
+    <data name="ProgressDeleteConfirm" xml:space="preserve">
+        <value>确定永久删除？</value>
+    </data>
+    <data name="ProgressRemoveNote" xml:space="preserve">
+        <value>移除此说明</value>
+    </data>
+    <data name="ProgressRemoveEntry" xml:space="preserve">
+        <value>从动态中移除</value>
+    </data>
+    <data name="ProgressTaskGone" xml:space="preserve">
+        <value>此任务已不存在。它的智能体可能已完成并将其移除。</value>
+    </data>
+    <data name="ProgressAddNote" xml:space="preserve">
+        <value>添加备注</value>
+    </data>
+    <data name="ProgressAnswerPlaceholder" xml:space="preserve">
+        <value>您的回答</value>
+    </data>
+    <data name="ProgressNotePlaceholder" xml:space="preserve">
+        <value>还有补充吗？（可选）</value>
+    </data>
+    <data name="ProgressYes" xml:space="preserve">
+        <value>是</value>
+    </data>
+    <data name="ProgressNo" xml:space="preserve">
+        <value>否</value>
+    </data>
+    <data name="ProgressSendAnswer" xml:space="preserve">
+        <value>发送回答</value>
+    </data>
+    <data name="ProgressUseSuggestion" xml:space="preserve">
+        <value>使用建议</value>
+    </data>
+    <data name="ProgressRecommended" xml:space="preserve">
+        <value>推荐</value>
+    </data>
+    <data name="ProgressSent" xml:space="preserve">
+        <value>已发送给 {0}。</value>
+    </data>
+    <data name="ProgressSecretToGitHubEnvironment" xml:space="preserve">
+        <value>它会直接存入 GitHub，作为 {1} 环境的 secret {0}。{2} 永远看不到它。</value>
+    </data>
+    <data name="ProgressSecretToGitHub" xml:space="preserve">
+        <value>它会直接存入 GitHub，作为仓库的 secret {0}。{1} 永远看不到它。</value>
+    </data>
+    <data name="ProgressSecretToFile" xml:space="preserve">
+        <value>它会存入项目之外的一个文件，{0} 在命令中使用它，却始终看不到它。</value>
+    </data>
+    <data name="ProgressSecretToUserSecrets" xml:space="preserve">
+        <value>它只留在这台电脑上，以 {0} 的名称存入 {1} 的 user secrets。{2} 始终看不到它。</value>
+    </data>
+    <data name="ProgressSecretPlaceholder" xml:space="preserve">
+        <value>粘贴到这里</value>
+    </data>
+    <data name="ProgressSecretStore" xml:space="preserve">
+        <value>保存</value>
+    </data>
+    <data name="ProgressSecretStored" xml:space="preserve">
+        <value>已保存。{0} 会继续，且始终看不到它。</value>
+    </data>
+    <data name="ProgressSecretOnlyHere" xml:space="preserve">
+        <value>只有运行此工作台的电脑才能接收密钥。</value>
+    </data>
+    <data name="ProgressSecretAnswered" xml:space="preserve">
+        <value>已保存，从不显示</value>
+    </data>
+    <data name="ProgressEntryStepDone" xml:space="preserve">
+        <value>已完成：{0}</value>
+    </data>
+    <data name="ProgressEntryBoardSubmitted" xml:space="preserve">
+        <value>已提交：{0}</value>
+    </data>
+    <data name="ProgressGuideListTitle" xml:space="preserve">
+        <value>所有对话，一个列表</value>
+    </data>
+    <data name="ProgressGuideListText" xml:space="preserve">
+        <value>每个运行长任务的 AI 对话，比如首次部署或新功能，都会在这里与其他对话并排显示进度。需要您处理的排在最前。</value>
+    </data>
+    <data name="ProgressGuideTurnTitle" xml:space="preserve">
+        <value>轮到您了</value>
+    </data>
+    <data name="ProgressGuideTurnText" xml:space="preserve">
+        <value>用一次点击、几句话或语音回答智能体的问题，完成您的部分后告诉它。您一发送，它就继续。</value>
+    </data>
+    <data name="ProgressGuideStepsTitle" xml:space="preserve">
+        <value>已完成与待完成</value>
+    </data>
+    <data name="ProgressGuideStepsText" xml:space="preserve">
+        <value>智能体走过的每一步、当前所在的步骤以及后面还剩什么。只有您能完成的步骤会被标出。</value>
+    </data>
+    <data name="ProgressGuideActivityTitle" xml:space="preserve">
+        <value>与智能体交流</value>
+    </data>
+    <data name="ProgressGuideActivityText" xml:space="preserve">
+        <value>在这里给智能体写下或说出任何话，并查看它做了什么、何时做的。它下次查看时就会读到您的消息。</value>
+    </data>
+    <data name="ProgressGuideSoundTitle" xml:space="preserve">
+        <value>需要时它会叫您</value>
+    </data>
+    <data name="ProgressGuideSoundText" xml:space="preserve">
+        <value>智能体向您提问时会播放提示音（除非工作台已静音），标签页标题会显示等您处理的数量。在任一页面的评审标签中打开通知，即使在其他应用中也能收到提醒。</value>
+    </data>
+    <data name="ProgressRunningFrom" xml:space="preserve">
+        <value>此工作台显示的是 {0} 的代码</value>
+    </data>
+    <data name="ProgressReport" xml:space="preserve">
+        <value>报告</value>
+    </data>
+    <data name="ProgressPlan" xml:space="preserve">
+        <value>计划</value>
+    </data>
+    <data name="ProgressPlanRead" xml:space="preserve">
+        <value>全屏阅读</value>
+    </data>
+    <data name="ProgressPlanTasksDone" xml:space="preserve">
+        <value>已完成 {0}/{1} 项任务</value>
+    </data>
+    <data name="ProgressPlanShowAll" xml:space="preserve">
+        <value>全部显示</value>
+    </data>
+    <data name="ProgressPlanShowLess" xml:space="preserve">
+        <value>收起</value>
+    </data>
+    <data name="ProgressPlanClose" xml:space="preserve">
+        <value>关闭</value>
+    </data>
+    <data name="ProgressPlanOutline" xml:space="preserve">
+        <value>目录</value>
+    </data>
+</root>

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="BuildingsFailedDescription" xml:space="preserve">
+        <value>Vuelve a intentarlo en un momento.</value>
+    </data>
+    <data name="BuildingsHeading" xml:space="preserve">
+        <value>Edificios emblemáticos</value>
+    </data>
+    <data name="BuildingsSubtitle" xml:space="preserve">
+        <value>{0} edificios en {1} provincias</value>
+    </data>
+    <data name="BuildingsSearch" xml:space="preserve">
+        <value>Buscar por nombre, ciudad o tipo</value>
+    </data>
+    <data name="BuildingsListView" xml:space="preserve">
+        <value>Lista</value>
+    </data>
+    <data name="BuildingsFailedTitle" xml:space="preserve">
+        <value>No se pudieron cargar los edificios</value>
+    </data>
+    <data name="BuildingsEmptyTitle" xml:space="preserve">
+        <value>Aún no hay edificios</value>
+    </data>
+    <data name="BuildingsEmptyDescription" xml:space="preserve">
+        <value>Haz doble clic en cualquier punto de los Países Bajos en el mapa para agregar el primero.</value>
+    </data>
+    <data name="BuildingName" xml:space="preserve">
+        <value>Nombre</value>
+    </data>
+    <data name="BuildingCity" xml:space="preserve">
+        <value>Ciudad</value>
+    </data>
+    <data name="BuildingProvince" xml:space="preserve">
+        <value>Provincia</value>
+    </data>
+    <data name="BuildingType" xml:space="preserve">
+        <value>Tipo</value>
+    </data>
+    <data name="BuildingYear" xml:space="preserve">
+        <value>Año</value>
+    </data>
+    <data name="BuildingHeight" xml:space="preserve">
+        <value>Altura (m)</value>
+    </data>
+    <data name="BuildingFloors" xml:space="preserve">
+        <value>Pisos</value>
+    </data>
+    <data name="BuildingLatitude" xml:space="preserve">
+        <value>Latitud</value>
+    </data>
+    <data name="BuildingLongitude" xml:space="preserve">
+        <value>Longitud</value>
+    </data>
+    <data name="BuildingsEdit" xml:space="preserve">
+        <value>Editar</value>
+    </data>
+    <data name="BuildingsDelete" xml:space="preserve">
+        <value>Eliminar</value>
+    </data>
+    <data name="BuildingsMapHint" xml:space="preserve">
+        <value>Haz doble clic o toca dos veces dentro de los Países Bajos para agregar un edificio. Para eliminar uno, selecciónalo y presiona Supr, o usa su botón de eliminar en la lista.</value>
+    </data>
+    <data name="BuildingsSaved" xml:space="preserve">
+        <value>Se guardó {0}</value>
+    </data>
+    <data name="BuildingsDeleteTitle" xml:space="preserve">
+        <value>¿Eliminar este edificio?</value>
+    </data>
+    <data name="BuildingsDeleteBody" xml:space="preserve">
+        <value>{0} se quitará de la lista y del mapa.</value>
+    </data>
+    <data name="BuildingsDeleted" xml:space="preserve">
+        <value>Se eliminó {0}</value>
+    </data>
+    <data name="BuildingsOutsideTitle" xml:space="preserve">
+        <value>Fuera de los Países Bajos</value>
+    </data>
+    <data name="BuildingsOutsideBody" xml:space="preserve">
+        <value>Solo se pueden agregar edificios dentro de la frontera de los Países Bajos.</value>
+    </data>
+    <data name="BuildingsAddTitle" xml:space="preserve">
+        <value>Nuevo edificio</value>
+    </data>
+    <data name="BuildingsEditTitle" xml:space="preserve">
+        <value>Editar edificio</value>
+    </data>
+    <data name="BuildingsLocationHint" xml:space="preserve">
+        <value>Haz doble clic en el mapa para elegir un punto o escribe las coordenadas. Solo se aceptan puntos dentro de los Países Bajos.</value>
+    </data>
+    <data name="BuildingsNameRequired" xml:space="preserve">
+        <value>Escribe un nombre.</value>
+    </data>
+    <data name="BuildingsCityRequired" xml:space="preserve">
+        <value>Escribe una ciudad.</value>
+    </data>
+    <data name="BuildingsYearInvalid" xml:space="preserve">
+        <value>Escribe un año entre 1000 y el año actual.</value>
+    </data>
+    <data name="BuildingTypeMuseum" xml:space="preserve">
+        <value>Museo</value>
+    </data>
+    <data name="BuildingTypeChurch" xml:space="preserve">
+        <value>Iglesia</value>
+    </data>
+    <data name="BuildingTypeTower" xml:space="preserve">
+        <value>Torre</value>
+    </data>
+    <data name="BuildingTypeStation" xml:space="preserve">
+        <value>Estación</value>
+    </data>
+    <data name="BuildingTypeStadium" xml:space="preserve">
+        <value>Estadio</value>
+    </data>
+    <data name="BuildingTypePalace" xml:space="preserve">
+        <value>Palacio</value>
+    </data>
+    <data name="BuildingTypeOffice" xml:space="preserve">
+        <value>Torre de oficinas</value>
+    </data>
+    <data name="BuildingTypeCityHall" xml:space="preserve">
+        <value>Ayuntamiento</value>
+    </data>
+    <data name="BuildingTypeLandmark" xml:space="preserve">
+        <value>Monumento</value>
+    </data>
+    <data name="ProvinceGroningen" xml:space="preserve">
+        <value>Groninga</value>
+    </data>
+    <data name="ProvinceFriesland" xml:space="preserve">
+        <value>Frisia</value>
+    </data>
+    <data name="ProvinceDrenthe" xml:space="preserve">
+        <value>Drente</value>
+    </data>
+    <data name="ProvinceOverijssel" xml:space="preserve">
+        <value>Overijssel</value>
+    </data>
+    <data name="ProvinceFlevoland" xml:space="preserve">
+        <value>Flevoland</value>
+    </data>
+    <data name="ProvinceGelderland" xml:space="preserve">
+        <value>Güeldres</value>
+    </data>
+    <data name="ProvinceUtrecht" xml:space="preserve">
+        <value>Utrecht</value>
+    </data>
+    <data name="ProvinceNorthHolland" xml:space="preserve">
+        <value>Holanda Septentrional</value>
+    </data>
+    <data name="ProvinceSouthHolland" xml:space="preserve">
+        <value>Holanda Meridional</value>
+    </data>
+    <data name="ProvinceZeeland" xml:space="preserve">
+        <value>Zelanda</value>
+    </data>
+    <data name="ProvinceNorthBrabant" xml:space="preserve">
+        <value>Brabante Septentrional</value>
+    </data>
+    <data name="ProvinceLimburg" xml:space="preserve">
+        <value>Limburgo</value>
+    </data>
+    <data name="BuildingsViewSwitch" xml:space="preserve">
+        <value>Mostrar los edificios como</value>
+    </data>
+</root>

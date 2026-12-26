@@ -1,0 +1,1194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="PosPaymentCard" xml:space="preserve">
+        <value>Kort</value>
+    </data>
+    <data name="PosRecentOrders" xml:space="preserve">
+        <value>Seneste ordrer</value>
+    </data>
+    <data name="PosTeam" xml:space="preserve">
+        <value>Team</value>
+    </data>
+    <data name="PosNoGoalSet" xml:space="preserve">
+        <value>Intet mål sat</value>
+    </data>
+    <data name="PosNoGoalSetDescription" xml:space="preserve">
+        <value>Sæt et salgsmål for at se, hvor tæt butikken er på det.</value>
+    </data>
+    <data name="PosOrder" xml:space="preserve">
+        <value>Ordre</value>
+    </data>
+    <data name="PosPayment" xml:space="preserve">
+        <value>Betaling</value>
+    </data>
+    <data name="PosOrdered" xml:space="preserve">
+        <value>Bestilt</value>
+    </data>
+    <data name="ThemeHeading" xml:space="preserve">
+        <value>Tema og komponenter</value>
+    </data>
+    <data name="ThemeSubtitle" xml:space="preserve">
+        <value>Alt her kommer fra appens eget tema. Prøv arbejdsbænkens temaindstillinger for at se det ændre sig.</value>
+    </data>
+    <data name="ThemePrimary" xml:space="preserve">
+        <value>Primær</value>
+    </data>
+    <data name="ThemeSecondary" xml:space="preserve">
+        <value>Sekundær</value>
+    </data>
+    <data name="ThemeTertiary" xml:space="preserve">
+        <value>Tertiær</value>
+    </data>
+    <data name="ThemeInfo" xml:space="preserve">
+        <value>Info</value>
+    </data>
+    <data name="ThemeSuccess" xml:space="preserve">
+        <value>Succes</value>
+    </data>
+    <data name="ThemeWarning" xml:space="preserve">
+        <value>Advarsel</value>
+    </data>
+    <data name="ThemeSevereWarning" xml:space="preserve">
+        <value>Alvorlig advarsel</value>
+    </data>
+    <data name="ThemeError" xml:space="preserve">
+        <value>Fejl</value>
+    </data>
+    <data name="ThemeForeground" xml:space="preserve">
+        <value>Tekst</value>
+    </data>
+    <data name="ThemeBackground" xml:space="preserve">
+        <value>Baggrunde</value>
+    </data>
+    <data name="ThemeBorder" xml:space="preserve">
+        <value>Kanter</value>
+    </data>
+    <data name="ThemeSampleText" xml:space="preserve">
+        <value>Quizdeltagerne spiste jordbær med fløde, mens cirkusklovnen Walther spillede på xylofon</value>
+    </data>
+    <data name="ThemeDisabled" xml:space="preserve">
+        <value>Deaktiveret</value>
+    </data>
+    <data name="ThemeIconButton" xml:space="preserve">
+        <value>Indstillinger</value>
+    </data>
+    <data name="ThemeName" xml:space="preserve">
+        <value>Navn</value>
+    </data>
+    <data name="ThemeNamePlaceholder" xml:space="preserve">
+        <value>Skriv et navn</value>
+    </data>
+    <data name="ThemeChoice" xml:space="preserve">
+        <value>Valg</value>
+    </data>
+    <data name="ThemeChoicePlaceholder" xml:space="preserve">
+        <value>Vælg en mulighed</value>
+    </data>
+    <data name="ThemeSearch" xml:space="preserve">
+        <value>Søg</value>
+    </data>
+    <data name="ThemeAmount" xml:space="preserve">
+        <value>Beløb</value>
+    </data>
+    <data name="ThemeOption" xml:space="preserve">
+        <value>Mulighed {0}</value>
+    </data>
+    <data name="ThemeToggle" xml:space="preserve">
+        <value>Notifikationer</value>
+    </data>
+    <data name="ThemeMessage" xml:space="preserve">
+        <value>Besked af typen {0}, sådan som appen viser den.</value>
+    </data>
+    <data name="ThemeProgress" xml:space="preserve">
+        <value>Uploader</value>
+    </data>
+    <data name="ThemeTab" xml:space="preserve">
+        <value>Fane {0}</value>
+    </data>
+    <data name="ThemeStatesNote" xml:space="preserve">
+        <value>Hover, Fokuseret og Nedtrykket tegnes uden at røre kontrollen, så en telefon også viser dem, og der åbnes intet tastatur.</value>
+    </data>
+    <data name="ThemeStateHover" xml:space="preserve">
+        <value>Hover</value>
+    </data>
+    <data name="ThemeStateFocused" xml:space="preserve">
+        <value>Fokuseret</value>
+    </data>
+    <data name="ThemeStatePressed" xml:space="preserve">
+        <value>Nedtrykket</value>
+    </data>
+    <data name="ThemeStateLoading" xml:space="preserve">
+        <value>Indlæser</value>
+    </data>
+    <data name="ThemeStatePlaceholder" xml:space="preserve">
+        <value>Pladsholder</value>
+    </data>
+    <data name="ThemeStateFilled" xml:space="preserve">
+        <value>Udfyldt</value>
+    </data>
+    <data name="ThemeStateError" xml:space="preserve">
+        <value>Fejl</value>
+    </data>
+    <data name="ThemeStateRequired" xml:space="preserve">
+        <value>Påkrævet</value>
+    </data>
+    <data name="ThemeStateReadOnly" xml:space="preserve">
+        <value>Skrivebeskyttet</value>
+    </data>
+    <data name="ThemeStatePassword" xml:space="preserve">
+        <value>Adgangskode</value>
+    </data>
+    <data name="ThemeStateMultiline" xml:space="preserve">
+        <value>Flere linjer</value>
+    </data>
+    <data name="ThemeStateEmpty" xml:space="preserve">
+        <value>Tom</value>
+    </data>
+    <data name="ThemeStateSelected" xml:space="preserve">
+        <value>Valgt</value>
+    </data>
+    <data name="ThemeStateMultiple" xml:space="preserve">
+        <value>Flere valgt</value>
+    </data>
+    <data name="ThemeStateChecked" xml:space="preserve">
+        <value>Markeret</value>
+    </data>
+    <data name="ThemeStateUnchecked" xml:space="preserve">
+        <value>Ikke markeret</value>
+    </data>
+    <data name="ThemeStateIndeterminate" xml:space="preserve">
+        <value>Delvist markeret</value>
+    </data>
+    <data name="ThemeStateOn" xml:space="preserve">
+        <value>Til</value>
+    </data>
+    <data name="ThemeStateOff" xml:space="preserve">
+        <value>Fra</value>
+    </data>
+    <data name="ThemeStateDisabledOn" xml:space="preserve">
+        <value>Deaktiveret, til</value>
+    </data>
+    <data name="ThemeStateDisabledChecked" xml:space="preserve">
+        <value>Deaktiveret, markeret</value>
+    </data>
+    <data name="ThemeStateExpanded" xml:space="preserve">
+        <value>Foldet ud</value>
+    </data>
+    <data name="ThemeStateCollapsed" xml:space="preserve">
+        <value>Foldet sammen</value>
+    </data>
+    <data name="ThemeLoaders" xml:space="preserve">
+        <value>Indlæsningsindikatorer</value>
+    </data>
+    <data name="ThemeOverlaysHint" xml:space="preserve">
+        <value>Åbn et her, eller vælg det under Åbn overlay, så links og skærmbilleder viser det åbent.</value>
+    </data>
+    <data name="ThemeDialogTitle" xml:space="preserve">
+        <value>Vil du slette denne bygning?</value>
+    </data>
+    <data name="ThemeDialogMessage" xml:space="preserve">
+        <value>Den forsvinder fra listen og kortet for alle.</value>
+    </data>
+    <data name="ThemeActions" xml:space="preserve">
+        <value>Handlinger</value>
+    </data>
+    <data name="ThemeNameError" xml:space="preserve">
+        <value>Skriv mindst to bogstaver.</value>
+    </data>
+    <data name="ThemeQuantity" xml:space="preserve">
+        <value>Antal</value>
+    </data>
+    <data name="ThemeQuantityError" xml:space="preserve">
+        <value>Bestil mindst én.</value>
+    </data>
+    <data name="ThemeCode" xml:space="preserve">
+        <value>Bekræftelseskode</value>
+    </data>
+    <data name="ThemeNotes" xml:space="preserve">
+        <value>Noter</value>
+    </data>
+    <data name="ThemeDateError" xml:space="preserve">
+        <value>Vælg en dato i fortiden.</value>
+    </data>
+    <data name="ThemeChoiceError" xml:space="preserve">
+        <value>Vælg en af mulighederne.</value>
+    </data>
+    <data name="ThemeLinkText" xml:space="preserve">
+        <value>Læs vilkårene</value>
+    </data>
+    <data name="ThemeFavorite" xml:space="preserve">
+        <value>Favorit</value>
+    </data>
+    <data name="ThemeTooltipText" xml:space="preserve">
+        <value>Gemt for et minut siden</value>
+    </data>
+    <data name="LandingContact" xml:space="preserve">
+        <value>Kontakt</value>
+    </data>
+    <data name="ThemeAiDraftTheHolidayOpeningHours" xml:space="preserve">
+        <value>Lav et udkast til åbningstiderne i helligdagene</value>
+    </data>
+    <data name="ThemeAiRestockTheUtrechtStore" xml:space="preserve">
+        <value>Genopfyld butikken i Utrecht</value>
+    </data>
+    <data name="ThemeAiOpeningHours" xml:space="preserve">
+        <value>Åbningstider</value>
+    </data>
+    <data name="ThemeAiFriday700" xml:space="preserve">
+        <value>Fredag kl. 7:00</value>
+    </data>
+    <data name="ThemeAiSendTheOrderToThe" xml:space="preserve">
+        <value>Send ordren til leverandøren</value>
+    </data>
+    <data name="ThemeAiClosed" xml:space="preserve">
+        <value>Lukket</value>
+    </data>
+    <data name="ThemeAiDeliveryDate" xml:space="preserve">
+        <value>Leveringsdato</value>
+    </data>
+    <data name="ThemeAiOrderTheOatMilk" xml:space="preserve">
+        <value>Bestil havremælken</value>
+    </data>
+    <data name="ThemeAiNoLookOfTheirOwn" xml:space="preserve">
+        <value>Uden eget udseende: {0}.</value>
+    </data>
+    <data name="ThemeButtonsColored" xml:space="preserve">
+        <value>Farvet</value>
+    </data>
+    <data name="ThemeButtonsWithASecondLine" xml:space="preserve">
+        <value>Med en ekstra linje</value>
+    </data>
+    <data name="ThemeButtonsEveryChangeIsKeptFor" xml:space="preserve">
+        <value>Alle ændringer gemmes i 30 dage</value>
+    </data>
+    <data name="ThemeButtonsBackUpNow" xml:space="preserve">
+        <value>Sikkerhedskopiér nu</value>
+    </data>
+    <data name="ThemeButtonsRoundedIconAtTheEnd" xml:space="preserve">
+        <value>Afrundet, ikon i slutningen</value>
+    </data>
+    <data name="ThemeButtonsContinue" xml:space="preserve">
+        <value>Fortsæt</value>
+    </data>
+    <data name="ThemeButtonsFullWidth" xml:space="preserve">
+        <value>Fuld bredde</value>
+    </data>
+    <data name="ThemeButtonsAddABuilding" xml:space="preserve">
+        <value>Tilføj en bygning</value>
+    </data>
+    <data name="ThemeButtonsAsALink" xml:space="preserve">
+        <value>Som link</value>
+    </data>
+    <data name="ThemeButtonsOpenTheGuide" xml:space="preserve">
+        <value>Åbn vejledningen</value>
+    </data>
+    <data name="ThemeButtonsIconsOnly" xml:space="preserve">
+        <value>Kun ikoner</value>
+    </data>
+    <data name="ThemeButtonsSplit" xml:space="preserve">
+        <value>Delt</value>
+    </data>
+    <data name="ThemeButtonsOnOutline" xml:space="preserve">
+        <value>Til, kontur</value>
+    </data>
+    <data name="ThemeButtonsMute" xml:space="preserve">
+        <value>Slå lyden fra</value>
+    </data>
+    <data name="ThemeButtonsAlignStart" xml:space="preserve">
+        <value>Juster til start</value>
+    </data>
+    <data name="ThemeButtonsAlignCenter" xml:space="preserve">
+        <value>Centrer</value>
+    </data>
+    <data name="ThemeButtonsAlignEnd" xml:space="preserve">
+        <value>Juster til slut</value>
+    </data>
+    <data name="ThemeButtonsShare" xml:space="preserve">
+        <value>Del</value>
+    </data>
+    <data name="ThemeColorsEveryColorOfTheTheme" xml:space="preserve">
+        <value>Alle temaets farver med den værdi, de har i denne visning: hver rolles tilstande, nuancer, tekst-, tone- og deaktiveringsfarver, de neutrale farver, de gråtoner, de bygger på, og de semantiske navne.</value>
+    </data>
+    <data name="ThemeColorsGrays" xml:space="preserve">
+        <value>Gråtoner</value>
+    </data>
+    <data name="ThemeColorsSpecialPurpose" xml:space="preserve">
+        <value>Særlige formål</value>
+    </data>
+    <data name="ThemeColorsIntent" xml:space="preserve">
+        <value>Semantiske</value>
+    </data>
+    <data name="ThemeExtrasTodaySOrders" xml:space="preserve">
+        <value>Dagens ordrer</value>
+    </data>
+    <data name="ThemeExtrasPaymentFailed" xml:space="preserve">
+        <value>Betalingen mislykkedes</value>
+    </data>
+    <data name="ThemeExtrasDelivery" xml:space="preserve">
+        <value>Levering</value>
+    </data>
+    <data name="ThemeExtrasOrders" xml:space="preserve">
+        <value>Ordrer</value>
+    </data>
+    <data name="ThemeInputsWeekNumbersTime" xml:space="preserve">
+        <value>Ugenumre, tid</value>
+    </data>
+    <data name="ThemeInputsWithADescription" xml:space="preserve">
+        <value>Med en beskrivelse</value>
+    </data>
+    <data name="ThemeInputsEmailMeReceipts" xml:space="preserve">
+        <value>Send mig kvitteringer på e-mail</value>
+    </data>
+    <data name="ThemeInputsOneAMonthNeverMore" xml:space="preserve">
+        <value>Én om måneden, aldrig flere.</value>
+    </data>
+    <data name="ThemeInputsHorizontal" xml:space="preserve">
+        <value>vandret</value>
+    </data>
+    <data name="ThemeInputsWithIcons" xml:space="preserve">
+        <value>Med ikoner</value>
+    </data>
+    <data name="ThemeInputsChips" xml:space="preserve">
+        <value>Chips</value>
+    </data>
+    <data name="ThemeInputsDropZone" xml:space="preserve">
+        <value>Slipområde</value>
+    </data>
+    <data name="ThemeInputsAttachTheInvoice" xml:space="preserve">
+        <value>Vedhæft fakturaen</value>
+    </data>
+    <data name="ThemeInputsWithFiles" xml:space="preserve">
+        <value>Med filer</value>
+    </data>
+    <data name="ThemeInputsUploadPhotos" xml:space="preserve">
+        <value>Upload billeder</value>
+    </data>
+    <data name="ThemeInputsPrefixSuffixSteps" xml:space="preserve">
+        <value>Præfiks, suffiks, trin</value>
+    </data>
+    <data name="ThemeInputsPrice" xml:space="preserve">
+        <value>Pris</value>
+    </data>
+    <data name="ThemeInputsPerKg" xml:space="preserve">
+        <value>pr. kg</value>
+    </data>
+    <data name="ThemeInputsHalfStars" xml:space="preserve">
+        <value>Halve stjerner</value>
+    </data>
+    <data name="ThemeInputsWithASearchButton" xml:space="preserve">
+        <value>Med en søgeknap</value>
+    </data>
+    <data name="ThemeInputsRangeWithMarks" xml:space="preserve">
+        <value>Interval med markeringer</value>
+    </data>
+    <data name="ThemeInputsPriceRange" xml:space="preserve">
+        <value>Prisinterval</value>
+    </data>
+    <data name="ThemeInputsTypeATagAndPress" xml:space="preserve">
+        <value>Skriv et tag, og tryk på Enter</value>
+    </data>
+    <data name="ThemeInputsIconPrefixClearAndCount" xml:space="preserve">
+        <value>Ikon, præfiks, ryd og tæller</value>
+    </data>
+    <data name="ThemeInputsWebsite" xml:space="preserve">
+        <value>Websted</value>
+    </data>
+    <data name="ThemeInputsUnderlined" xml:space="preserve">
+        <value>Understreget</value>
+    </data>
+    <data name="ThemeInputsCheckThisToContinue" xml:space="preserve">
+        <value>Markér dette for at fortsætte.</value>
+    </data>
+    <data name="ThemeInputsAttachAPdfOfUpTo5Mb" xml:space="preserve">
+        <value>Vedhæft en PDF på op til 5 MB.</value>
+    </data>
+    <data name="ThemeInputsPickAtLeastOneStar" xml:space="preserve">
+        <value>Vælg mindst én stjerne.</value>
+    </data>
+    <data name="ThemeInputsTypeAtLeastThreeLetters" xml:space="preserve">
+        <value>Skriv mindst tre bogstaver.</value>
+    </data>
+    <data name="ThemeInputsKeepItAt80OrBelow" xml:space="preserve">
+        <value>Hold det på 80 eller derunder.</value>
+    </data>
+    <data name="ThemeInputsTurnNotificationsOnToGet" xml:space="preserve">
+        <value>Slå notifikationer til for at få opdateringer om dine ordrer.</value>
+    </data>
+    <data name="ThemeInputsWithOnAndOffText" xml:space="preserve">
+        <value>Med tekst for til og fra</value>
+    </data>
+    <data name="ThemeInputsDarkMap" xml:space="preserve">
+        <value>Mørkt kort</value>
+    </data>
+    <data name="ThemeInputsRateYourVisit" xml:space="preserve">
+        <value>Bedøm dit besøg</value>
+    </data>
+    <data name="ThemeInputsTags" xml:space="preserve">
+        <value>Tags</value>
+    </data>
+    <data name="ThemeInputsBike" xml:space="preserve">
+        <value>Cykel</value>
+    </data>
+    <data name="ThemeInputsVan" xml:space="preserve">
+        <value>Varevogn</value>
+    </data>
+    <data name="ThemeInputsPickUp" xml:space="preserve">
+        <value>Afhentning</value>
+    </data>
+    <data name="ThemeInputsVegan" xml:space="preserve">
+        <value>Vegansk</value>
+    </data>
+    <data name="ThemeInputsGlutenFree" xml:space="preserve">
+        <value>Glutenfri</value>
+    </data>
+    <data name="ThemeInputsOrganic" xml:space="preserve">
+        <value>Økologisk</value>
+    </data>
+    <data name="ThemeLayersWhatFloatsOverWhatHow" xml:space="preserve">
+        <value>Hvad der ligger oven på hvad, hvor meget et deaktiveret element tones ned, de bredder, layoutet skifter ved, og hvordan en dialog placerer sin tekst og sine knapper.</value>
+    </data>
+    <data name="ThemeLayersLayers" xml:space="preserve">
+        <value>Lag</value>
+    </data>
+    <data name="ThemeLayersScreenBreakpoints" xml:space="preserve">
+        <value>Skærmbreakpoints</value>
+    </data>
+    <data name="ThemeLayersDialogLayout" xml:space="preserve">
+        <value>Dialoglayout</value>
+    </data>
+    <data name="ThemeLayoutsPrivacy" xml:space="preserve">
+        <value>Privatliv</value>
+    </data>
+    <data name="ThemeLayoutsBorderedAndElevated" xml:space="preserve">
+        <value>Med kant og hævet</value>
+    </data>
+    <data name="ThemeLayoutsTwelveColumns" xml:space="preserve">
+        <value>Tolv kolonner</value>
+    </data>
+    <data name="ThemeLayoutsColoredAndElevated" xml:space="preserve">
+        <value>Farvet og hævet</value>
+    </data>
+    <data name="ThemeLayoutsBordered" xml:space="preserve">
+        <value>Med kant</value>
+    </data>
+    <data name="ThemeLayoutsHeaderNavPanelMainAnd" xml:space="preserve">
+        <value>Sidehoved, navigationspanel, hovedindhold og sidefod</value>
+    </data>
+    <data name="ThemeLayoutsPushingTheActionsToThe" xml:space="preserve">
+        <value>Handlingerne skubbet hen til enden</value>
+    </data>
+    <data name="ThemeLayouts3Selected" xml:space="preserve">
+        <value>3 valgt</value>
+    </data>
+    <data name="ThemeLayoutsHorizontalCenteredWrapping" xml:space="preserve">
+        <value>Vandret, centreret, med ombrydning</value>
+    </data>
+    <data name="ThemeLayoutsVertical" xml:space="preserve">
+        <value>Lodret</value>
+    </data>
+    <data name="ThemeLayoutsBread" xml:space="preserve">
+        <value>Brød</value>
+    </data>
+    <data name="ThemeLayoutsPastry" xml:space="preserve">
+        <value>Bagværk</value>
+    </data>
+    <data name="ThemeLayoutsCoffee" xml:space="preserve">
+        <value>Kaffe</value>
+    </data>
+    <data name="ThemeLayoutsTea" xml:space="preserve">
+        <value>Te</value>
+    </data>
+    <data name="ThemeLayoutsCakes" xml:space="preserve">
+        <value>Kager</value>
+    </data>
+    <data name="ThemeListsNobodyIsOnShiftYet" xml:space="preserve">
+        <value>Ingen er på vagt endnu.</value>
+    </data>
+    <data name="ThemeListsTwoAtATime" xml:space="preserve">
+        <value>To ad gangen</value>
+    </data>
+    <data name="ThemeListsThisWeekSSpecials" xml:space="preserve">
+        <value>Ugens tilbud</value>
+    </data>
+    <data name="ThemeListsWithDots" xml:space="preserve">
+        <value>Med prikker</value>
+    </data>
+    <data name="ThemeListsTodaySSpecials" xml:space="preserve">
+        <value>Dagens tilbud</value>
+    </data>
+    <data name="ThemeListsBreakfastBox" xml:space="preserve">
+        <value>Morgenmadsboks</value>
+    </data>
+    <data name="ThemeListsCroissantJuiceAndCoffee" xml:space="preserve">
+        <value>Croissant, juice og kaffe</value>
+    </data>
+    <data name="ThemeListsOatFlatWhite" xml:space="preserve">
+        <value>Flat white med havremælk</value>
+    </data>
+    <data name="ThemeListsTwoForOneBeforeTen" xml:space="preserve">
+        <value>To for én før kl. ti</value>
+    </data>
+    <data name="ThemeListsCarrotCake" xml:space="preserve">
+        <value>Gulerodskage</value>
+    </data>
+    <data name="ThemeListsBakedEveryMorning" xml:space="preserve">
+        <value>Bagt hver morgen</value>
+    </data>
+    <data name="ThemeListsClickAndCollect" xml:space="preserve">
+        <value>Klik og hent</value>
+    </data>
+    <data name="ThemeListsReadyInFifteenMinutes" xml:space="preserve">
+        <value>Klar om femten minutter</value>
+    </data>
+    <data name="ThemeListsBaked" xml:space="preserve">
+        <value>Bagt</value>
+    </data>
+    <data name="ThemeListsOnItsWay" xml:space="preserve">
+        <value>På vej</value>
+    </data>
+    <data name="ThemeListsDelivered" xml:space="preserve">
+        <value>Leveret</value>
+    </data>
+    <data name="ThemeListsAbout1030" xml:space="preserve">
+        <value>Omkring kl. 10:30</value>
+    </data>
+    <data name="ThemeMotionHowLongTheThemeS" xml:space="preserve">
+        <value>Hvor lang tid temaets animationer tager, og hvordan de sætter farten op eller ned. Hver række fortæller, hvor komponenterne bruger den; Afspil flytter hver prik med rækkens varighed og easing. Slå Reducer bevægelse til under Prøv temaet for at se varighederne falde til nul.</value>
+    </data>
+    <data name="ThemeMotionPlay" xml:space="preserve">
+        <value>Afspil</value>
+    </data>
+    <data name="ThemeMotionLoops" xml:space="preserve">
+        <value>Loops</value>
+    </data>
+    <data name="ThemeMotionSpinnersLikeAButtonThat" xml:space="preserve">
+        <value>Spinnere, som en knap, der gemmer: én omgang tager så lang tid og har denne easing</value>
+    </data>
+    <data name="ThemeMotionSaving" xml:space="preserve">
+        <value>Gemmer...</value>
+    </data>
+    <data name="ThemeMotionSpeedFactors" xml:space="preserve">
+        <value>Hastighedsfaktorer</value>
+    </data>
+    <data name="ThemeMotionEveryAnimationSDurationIs" xml:space="preserve">
+        <value>Hver animations varighed ganges med denne; Reducer bevægelse sætter den til 0.</value>
+    </data>
+    <data name="ThemeMotionAnimationsThatRepeatLikeSpinners" xml:space="preserve">
+        <value>Animationer, der gentages, som spinnere, pulserende badges og striber på statuslinjer, ganges med denne.</value>
+    </data>
+    <data name="ThemeMotionQuickFeedbackLikeAButton" xml:space="preserve">
+        <value>Hurtig feedback, som en knaps farve, når markøren holdes over den, eller den trykkes ned</value>
+    </data>
+    <data name="ThemeMotionMostChangesLikeAToggle" xml:space="preserve">
+        <value>De fleste ændringer, som en kontakt, der slås om, eller en sektion, der foldes ud</value>
+    </data>
+    <data name="ThemeMotionBiggerMovesLikeACalendar" xml:space="preserve">
+        <value>Større bevægelser, som en kalender, der glider videre til næste måned</value>
+    </data>
+    <data name="ThemeMotionComingInStartsFastAnd" xml:space="preserve">
+        <value>Ind: starter hurtigt og sætter farten ned, som en menu eller en infoboble, der åbner</value>
+    </data>
+    <data name="ThemeMotionGoingOutStartsSlowAnd" xml:space="preserve">
+        <value>Ud: starter langsomt og sætter farten op, som en modal, et panel eller en snackbar, der forsvinder</value>
+    </data>
+    <data name="ThemeNavsFilters" xml:space="preserve">
+        <value>Filtre</value>
+    </data>
+    <data name="ThemeNavsInStock" xml:space="preserve">
+        <value>På lager</value>
+    </data>
+    <data name="ThemeNavsOnSale" xml:space="preserve">
+        <value>På tilbud</value>
+    </data>
+    <data name="ThemeNavsFilled" xml:space="preserve">
+        <value>Udfyldt</value>
+    </data>
+    <data name="ThemeNavsFirstLastAndSummary" xml:space="preserve">
+        <value>Første, sidste og oversigt</value>
+    </data>
+    <data name="ThemeNavsIconsAndCounts" xml:space="preserve">
+        <value>Ikoner og antal</value>
+    </data>
+    <data name="ThemeNavsInbox" xml:space="preserve">
+        <value>Indbakke</value>
+    </data>
+    <data name="ThemeNavsSent" xml:space="preserve">
+        <value>Sendt</value>
+    </data>
+    <data name="ThemeNavsShops" xml:space="preserve">
+        <value>Butikker</value>
+    </data>
+    <data name="ThemeNavsReports" xml:space="preserve">
+        <value>Rapporter</value>
+    </data>
+    <data name="ThemeNotificationsMessages" xml:space="preserve">
+        <value>Beskeder</value>
+    </data>
+    <data name="ThemeNotificationsOverTheMaximum" xml:space="preserve">
+        <value>Over maksimum</value>
+    </data>
+    <data name="ThemeNotificationsDot" xml:space="preserve">
+        <value>Prik</value>
+    </data>
+    <data name="ThemeNotificationsOnItsOwn" xml:space="preserve">
+        <value>Fritstående</value>
+    </data>
+    <data name="ThemeNotificationsNew" xml:space="preserve">
+        <value>Ny</value>
+    </data>
+    <data name="ThemeNotificationsTitleActionsAndDismiss" xml:space="preserve">
+        <value>Titel, handlinger og luk</value>
+    </data>
+    <data name="ThemeNotificationsYourCardExpiresSoon" xml:space="preserve">
+        <value>Dit kort udløber snart</value>
+    </data>
+    <data name="ThemeNotificationsUpdateItBeforeJune1" xml:space="preserve">
+        <value>Opdater det inden 1. juni, så din næste ordre går igennem.</value>
+    </data>
+    <data name="ThemeNotificationsUpdateCard" xml:space="preserve">
+        <value>Opdater kort</value>
+    </data>
+    <data name="ThemeNotificationsEveryLine" xml:space="preserve">
+        <value>Alle linjer</value>
+    </data>
+    <data name="ThemeNotificationsOwner" xml:space="preserve">
+        <value>Ejer</value>
+    </data>
+    <data name="ThemeNotificationsInTheAmsterdamShop" xml:space="preserve">
+        <value>I butikken i Amsterdam</value>
+    </data>
+    <data name="ThemeNotificationsBackAt1400" xml:space="preserve">
+        <value>Tilbage kl. 14:00</value>
+    </data>
+    <data name="ThemeNotificationsInitials" xml:space="preserve">
+        <value>Initialer</value>
+    </data>
+    <data name="ThemeNotificationsShownFromAButton" xml:space="preserve">
+        <value>Vises fra en knap</value>
+    </data>
+    <data name="ThemeNotificationsDismissible" xml:space="preserve">
+        <value>Kan lukkes</value>
+    </data>
+    <data name="ThemeNotificationsSetAGoal" xml:space="preserve">
+        <value>Sæt et mål</value>
+    </data>
+    <data name="ThemeOverlaysDeliveryTimes" xml:space="preserve">
+        <value>Leveringstider</value>
+    </data>
+    <data name="ThemeOverlaysOrdersBefore1000Arrive" xml:space="preserve">
+        <value>Ordrer før kl. 10:00 når frem samme dag.</value>
+    </data>
+    <data name="ThemePickersInlineDial" xml:space="preserve">
+        <value>Indlejret urskive</value>
+    </data>
+    <data name="ThemePickersEveryPart" xml:space="preserve">
+        <value>Alle dele</value>
+    </data>
+    <data name="ThemePickersBrandColor" xml:space="preserve">
+        <value>Brandfarve</value>
+    </data>
+    <data name="ThemePickersInlineCalendar" xml:space="preserve">
+        <value>Indlejret kalender</value>
+    </data>
+    <data name="ThemePickersPickTheDates" xml:space="preserve">
+        <value>Vælg datoerne</value>
+    </data>
+    <data name="ThemePickersTheShopClosesAt18" xml:space="preserve">
+        <value>Butikken lukker kl. 18:00.</value>
+    </data>
+    <data name="ThemePickersInline" xml:space="preserve">
+        <value>Indlejret</value>
+    </data>
+    <data name="ThemePickersTooLightToReadOnWhite" xml:space="preserve">
+        <value>For lys til at kunne læses på hvidt.</value>
+    </data>
+    <data name="ThemePickersStayAtLeastTwoNights" xml:space="preserve">
+        <value>Opholdet skal vare mindst to nætter.</value>
+    </data>
+    <data name="ThemePickersOpensAt" xml:space="preserve">
+        <value>Åbner kl.</value>
+    </data>
+    <data name="ThemePickersPickATime" xml:space="preserve">
+        <value>Vælg et tidspunkt</value>
+    </data>
+    <data name="ThemePickersStay" xml:space="preserve">
+        <value>Ophold</value>
+    </data>
+    <data name="ThemeProgressDeterminate" xml:space="preserve">
+        <value>Bestemt</value>
+    </data>
+    <data name="ThemeProgressIndeterminate" xml:space="preserve">
+        <value>Ubestemt</value>
+    </data>
+    <data name="ThemeProgressSyncing" xml:space="preserve">
+        <value>Synkroniserer</value>
+    </data>
+    <data name="ThemeProgressUploadFailed" xml:space="preserve">
+        <value>Upload mislykkedes</value>
+    </data>
+    <data name="ThemeProgressTheConnectionDropped" xml:space="preserve">
+        <value>Forbindelsen blev afbrudt.</value>
+    </data>
+    <data name="ThemeProgressCircular" xml:space="preserve">
+        <value>Cirkulær</value>
+    </data>
+    <data name="ThemeProgressStorage" xml:space="preserve">
+        <value>Lagerplads</value>
+    </data>
+    <data name="ThemeProgressSegments" xml:space="preserve">
+        <value>Segmenter</value>
+    </data>
+    <data name="ThemeProgressStep3Of5" xml:space="preserve">
+        <value>Trin 3 af 5</value>
+    </data>
+    <data name="ThemeProgressStriped" xml:space="preserve">
+        <value>Stribet</value>
+    </data>
+    <data name="ThemeProgressDownloadingTheMenu" xml:space="preserve">
+        <value>Henter menuen</value>
+    </data>
+    <data name="ThemeProgressLine" xml:space="preserve">
+        <value>Linje</value>
+    </data>
+    <data name="ThemeProgressParagraph" xml:space="preserve">
+        <value>Afsnit</value>
+    </data>
+    <data name="ThemeProgressAvatarAndLines" xml:space="preserve">
+        <value>Avatar og linjer</value>
+    </data>
+    <data name="ThemeProgressLoaded" xml:space="preserve">
+        <value>Indlæst</value>
+    </data>
+    <data name="ThemeShadowsTheShadowEachSurfaceLifts" xml:space="preserve">
+        <value>Den skygge, hver flade løftes med, den generelle skala og de 24 elevationstrin.</value>
+    </data>
+    <data name="ThemeShapeTheCornerRadiusScaleAnd" xml:space="preserve">
+        <value>Skalaen for hjørneradier og den radius, hver komponentfamilie får, derefter kantbredderne og fokusringen.</value>
+    </data>
+    <data name="ThemeShapeBordersAndFocus" xml:space="preserve">
+        <value>Kanter og fokus</value>
+    </data>
+    <data name="ThemeSizesTheSizesComponentsAreBuilt" xml:space="preserve">
+        <value>De størrelser, komponenterne er bygget af, hver tegnet som en bjælke i sin længde, derefter afstandsenheden, tætheden og de indvendige margener i kort og dialoger. Prøv kontakten Tæthed for at se dem ændre sig.</value>
+    </data>
+    <data name="ThemeSizesSpacing" xml:space="preserve">
+        <value>Afstand</value>
+    </data>
+    <data name="ThemeSurfacesTheSurfacesThatFloatOver" xml:space="preserve">
+        <value>De flader, der svæver over siden, åbnes her fra deres knapper; kontakten Åbn overlay åbner dem til links og skærmbilleder.</value>
+    </data>
+    <data name="ThemeSurfacesIconAndDescription" xml:space="preserve">
+        <value>Ikon og beskrivelse</value>
+    </data>
+    <data name="ThemeSurfacesVisaEndingIn4242" xml:space="preserve">
+        <value>Visa, der slutter på 4242</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromItsAnchor" xml:space="preserve">
+        <value>Åbner fra sit anker</value>
+    </data>
+    <data name="ThemeSurfacesTitleBodyAndActions" xml:space="preserve">
+        <value>Titel, indhold og handlinger</value>
+    </data>
+    <data name="ThemeSurfacesAutumnMenu" xml:space="preserve">
+        <value>Efterårsmenu</value>
+    </data>
+    <data name="ThemeSurfacesStartsOnMonday" xml:space="preserve">
+        <value>Starter på mandag</value>
+    </data>
+    <data name="ThemeSurfacesPublish" xml:space="preserve">
+        <value>Udgiv</value>
+    </data>
+    <data name="ThemeSurfacesWithAnImage" xml:space="preserve">
+        <value>Med et billede</value>
+    </data>
+    <data name="ThemeSurfacesMonthlySalesReport" xml:space="preserve">
+        <value>Månedlig salgsrapport</value>
+    </data>
+    <data name="ThemeSurfacesReadyToShare" xml:space="preserve">
+        <value>Klar til at blive delt</value>
+    </data>
+    <data name="ThemeSurfacesTwoPeopleReadingTheSales" xml:space="preserve">
+        <value>To personer, der læser salgsdiagrammerne</value>
+    </data>
+    <data name="ThemeSurfacesSalesGrew12OnLast" xml:space="preserve">
+        <value>Salget steg 12 % i forhold til sidste måned.</value>
+    </data>
+    <data name="ThemeSurfacesOutlined" xml:space="preserve">
+        <value>Med omrids</value>
+    </data>
+    <data name="ThemeSurfacesCollapsedToAPeek" xml:space="preserve">
+        <value>Foldet sammen, delvist synlig</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromAButton" xml:space="preserve">
+        <value>Åbner fra en knap</value>
+    </data>
+    <data name="ThemeSurfacesShowLess" xml:space="preserve">
+        <value>Vis mindre</value>
+    </data>
+    <data name="ThemeSurfacesShowMore" xml:space="preserve">
+        <value>Vis mere</value>
+    </data>
+    <data name="ThemeSurfacesDiscardChanges" xml:space="preserve">
+        <value>Kassér ændringer</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromCode" xml:space="preserve">
+        <value>Åbner fra kode</value>
+    </data>
+    <data name="ThemeSurfacesModalFromTheService" xml:space="preserve">
+        <value>Modal fra tjenesten</value>
+    </data>
+    <data name="ThemeSurfacesFadedEdges" xml:space="preserve">
+        <value>Udtonede kanter</value>
+    </data>
+    <data name="ThemeSurfacesSideBySide" xml:space="preserve">
+        <value>Side om side</value>
+    </data>
+    <data name="ThemeSurfacesResizeThePanels" xml:space="preserve">
+        <value>Tilpas panelernes størrelse</value>
+    </data>
+    <data name="ThemeSurfacesOrderDetails" xml:space="preserve">
+        <value>Ordredetaljer</value>
+    </data>
+    <data name="ThemeSurfacesStacked" xml:space="preserve">
+        <value>Stablet</value>
+    </data>
+    <data name="ThemeSurfacesDiscardYourChanges" xml:space="preserve">
+        <value>Vil du kassere dine ændringer?</value>
+    </data>
+    <data name="ThemeSurfacesWhatYouTypedSinceThe" xml:space="preserve">
+        <value>Det, du har skrevet, siden du sidst gemte, går tabt.</value>
+    </data>
+    <data name="ThemeSurfacesDiscard" xml:space="preserve">
+        <value>Kassér</value>
+    </data>
+    <data name="ThemeOpenedByBitModalService" xml:space="preserve">
+        <value>Åbnet af BitModalService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
+        <value>Enhver komponent kan vises i en modal fra kode, uden markup på siden.</value>
+    </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Panel fra tjenesten</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Åbnet af BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>Enhver komponent kan vises i et sidepanel fra kode, uden markup på siden.</value>
+    </data>
+    <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
+        <value>Den typografiske skala, som BitText tegner, derefter de skrifttyper, størrelser og vægte, den er bygget af, og til sidst de tokens, der styler teksten i bestemte komponenter.</value>
+    </data>
+    <data name="ThemeTypographyFonts" xml:space="preserve">
+        <value>Skrifttyper</value>
+    </data>
+    <data name="ThemeTypographyFontSizes" xml:space="preserve">
+        <value>Skriftstørrelser</value>
+    </data>
+    <data name="ThemeTypographyFontWeights" xml:space="preserve">
+        <value>Skriftvægte</value>
+    </data>
+    <data name="ThemeTypographyTextInsideComponents" xml:space="preserve">
+        <value>Tekst i komponenter</value>
+    </data>
+    <data name="ThemeTypographyButtonsMenusAndOtherControls" xml:space="preserve">
+        <value>Knapper, menuer og andre kontrolelementer: vægt, bogstavafstand og store/små bogstaver i deres tekst</value>
+    </data>
+    <data name="ThemeTypographyDialogsTheSizeAndWeight" xml:space="preserve">
+        <value>Dialoger: størrelse og vægt på deres titel</value>
+    </data>
+    <data name="ThemeTypographyInputsTheWeightOfThe" xml:space="preserve">
+        <value>Inputfelter: vægten på etiketten over feltet</value>
+    </data>
+    <data name="ThemeTypographyHeadersAndFootersTheLine" xml:space="preserve">
+        <value>Sidehoveder og sidefødder: linjehøjden i deres tekst</value>
+    </data>
+    <data name="ThemeTypographyBitTextWithGutterTheSpace" xml:space="preserve">
+        <value>BitText med Gutter: afstanden under et afsnit</value>
+    </data>
+    <data name="ThemeUtilitiesAnyTagStyledLikeA" xml:space="preserve">
+        <value>Et hvilket som helst tag, stylet som en komponent</value>
+    </data>
+    <data name="ThemeUtilitiesTheBestCroissantIHad" xml:space="preserve">
+        <value>Den bedste croissant, jeg har fået uden for Paris.</value>
+    </data>
+    <data name="ThemeUtilitiesSpinning" xml:space="preserve">
+        <value>Snurrer</value>
+    </data>
+    <data name="ThemeUtilitiesCoverRoundedWithAShadow" xml:space="preserve">
+        <value>Cover, afrundet, med skygge</value>
+    </data>
+    <data name="ThemeUtilitiesContainBordered" xml:space="preserve">
+        <value>Contain, med kant</value>
+    </data>
+    <data name="ThemeUtilitiesUnderlinedWithAnIcon" xml:space="preserve">
+        <value>Understreget, med et ikon</value>
+    </data>
+    <data name="ThemeUtilitiesReportAProblem" xml:space="preserve">
+        <value>Rapportér et problem</value>
+    </data>
+    <data name="ThemeUtilitiesWhatThisViewSWidth" xml:space="preserve">
+        <value>Hvad denne visnings bredde matcher</value>
+    </data>
+    <data name="ThemeUtilitiesNarrowerThanMd" xml:space="preserve">
+        <value>Smallere end md</value>
+    </data>
+    <data name="ThemeUtilitiesMdOrWider" xml:space="preserve">
+        <value>md eller bredere</value>
+    </data>
+    <data name="ThemeUtilitiesOverABox" xml:space="preserve">
+        <value>Over en boks</value>
+    </data>
+    <data name="ThemeUtilitiesPullTheListDown" xml:space="preserve">
+        <value>Træk listen ned</value>
+    </data>
+    <data name="ThemeUtilitiesWithText" xml:space="preserve">
+        <value>Med tekst</value>
+    </data>
+    <data name="ThemeUtilitiesOr" xml:space="preserve">
+        <value>eller</value>
+    </data>
+    <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
+        <value>Scroll i boksen</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Tilbage til toppen</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Centreret, højst 24rem bred</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Uden sidemargener</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Kort over {0}</value>
+    </data>
+    <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
+        <value>Swipe i boksen</value>
+    </data>
+    <data name="ThemeUtilitiesSwipeOrDragHere" xml:space="preserve">
+        <value>Swipe eller træk her</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedUp" xml:space="preserve">
+        <value>Swipede op</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedDown" xml:space="preserve">
+        <value>Swipede ned</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedLeft" xml:space="preserve">
+        <value>Swipede til venstre</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedRight" xml:space="preserve">
+        <value>Swipede til højre</value>
+    </data>
+    <data name="ThemeUtilitiesForegrounds" xml:space="preserve">
+        <value>Forgrundsfarver</value>
+    </data>
+    <data name="ThemeUtilitiesPrimaryText" xml:space="preserve">
+        <value>Primær tekst</value>
+    </data>
+    <data name="ThemeUtilitiesSecondaryText" xml:space="preserve">
+        <value>Sekundær tekst</value>
+    </data>
+    <data name="ThemeUtilitiesTertiaryText" xml:space="preserve">
+        <value>Tertiær tekst</value>
+    </data>
+    <data name="ThemeUtilitiesSaved" xml:space="preserve">
+        <value>Gemt</value>
+    </data>
+    <data name="ThemeUtilitiesStyles" xml:space="preserve">
+        <value>Stilarter</value>
+    </data>
+    <data name="ThemeUtilitiesBold" xml:space="preserve">
+        <value>Fed</value>
+    </data>
+    <data name="ThemeUtilitiesItalic" xml:space="preserve">
+        <value>Kursiv</value>
+    </data>
+    <data name="ThemeUtilitiesClampedToTwoLines" xml:space="preserve">
+        <value>Begrænset til to linjer</value>
+    </data>
+    <data name="ThemeUtilitiesPressAndHoldTheBox" xml:space="preserve">
+        <value>Tryk og hold på boksen</value>
+    </data>
+    <data name="ThemeUtilitiesPressAndHoldHere" xml:space="preserve">
+        <value>Tryk og hold her</value>
+    </data>
+    <data name="ThemeUtilitiesPressedAndHeld" xml:space="preserve">
+        <value>Trykket og holdt</value>
+    </data>
+    <data name="ThemeSectionsOfThisPage" xml:space="preserve">
+        <value>Afsnit på denne side</value>
+    </data>
+    <data name="ThemeRenameTheShop" xml:space="preserve">
+        <value>Omdøb butikken</value>
+    </data>
+    <data name="ThemeTheNewNameShowsOn" xml:space="preserve">
+        <value>Det nye navn vises på kvitteringer fra i morgen.</value>
+    </data>
+    <data name="ThemeTokensScale" xml:space="preserve">
+        <value>Skala</value>
+    </data>
+    <data name="ThemeTokensFamilies" xml:space="preserve">
+        <value>Familier</value>
+    </data>
+    <data name="ThemeTokensElevation" xml:space="preserve">
+        <value>Elevation</value>
+    </data>
+    <data name="ThemeTokensControlHeight" xml:space="preserve">
+        <value>Kontrolhøjde</value>
+    </data>
+    <data name="ThemeTokensControlPadding" xml:space="preserve">
+        <value>Kontrolpadding</value>
+    </data>
+    <data name="ThemeTokensIcons" xml:space="preserve">
+        <value>Ikoner</value>
+    </data>
+    <data name="ThemeTokensCheckboxesAndRadios" xml:space="preserve">
+        <value>Afkrydsningsfelter og radioknapper</value>
+    </data>
+    <data name="ThemeTokensListRows" xml:space="preserve">
+        <value>Listerækker</value>
+    </data>
+    <data name="ThemeTokensTabs" xml:space="preserve">
+        <value>Faner</value>
+    </data>
+    <data name="ThemeTokensLinesAndTracks" xml:space="preserve">
+        <value>Linjer og spor</value>
+    </data>
+    <data name="ThemeTokensSwitches" xml:space="preserve">
+        <value>Kontakter</value>
+    </data>
+    <data name="ThemeTokensSliderThumbs" xml:space="preserve">
+        <value>Skyderhåndtag</value>
+    </data>
+    <data name="ThemeTokensBadges" xml:space="preserve">
+        <value>Badges</value>
+    </data>
+    <data name="ThemeTokensLimits" xml:space="preserve">
+        <value>Grænser</value>
+    </data>
+    <data name="ThemeLocalizationNote" xml:space="preserve">
+        <value>Ikke alle tekster i komponenterne på denne side er oversat til alle sprog. Det betyder ikke, at de ikke kan blive det: alle komponenter her kan lokaliseres, men at oversætte alle deres tekster ville kun have tilføjet lidt til det, siden er til for. Bed din AI-agent om at gøre oversættelserne færdige, når du har brug for dem.</value>
+    </data>
+</root>

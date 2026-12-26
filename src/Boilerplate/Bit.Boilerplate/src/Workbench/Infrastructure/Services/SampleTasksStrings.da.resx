@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SampleDeployTitle" xml:space="preserve">
+        <value>Udrul til Test og Produktion</value>
+    </data>
+    <data name="SampleDeploySummary" xml:space="preserve">
+        <value>Sætter Test- og Produktionsmiljøet op på din egen server, med appen på dit domæne.</value>
+    </data>
+    <data name="SampleDeployStepServices" xml:space="preserve">
+        <value>Find de eksterne tjenester, appen har brug for, og deres nøgler</value>
+    </data>
+    <data name="SampleDeployStepEnvironments" xml:space="preserve">
+        <value>Opret Test- og Produktionsmiljøet på GitHub</value>
+    </data>
+    <data name="SampleDeployStepServer" xml:space="preserve">
+        <value>Skaf en Linux-server, og del dens adresse</value>
+    </data>
+    <data name="SampleDeployStepToken" xml:space="preserve">
+        <value>Opret et API-token i Cloudflare</value>
+    </data>
+    <data name="SampleDeployStepTokenDetail" xml:space="preserve">
+        <value>Åbn My Profile og derefter API Tokens i Cloudflare-dashboardet, og opret et, der kan redigere DNS og Cloudflare Tunnel. Indsæt det så nedenfor.</value>
+    </data>
+    <data name="SampleDeployStepRunner" xml:space="preserve">
+        <value>Installer Docker og GitHub Actions-runneren på serveren</value>
+    </data>
+    <data name="SampleDeployStepTunnel" xml:space="preserve">
+        <value>Gør appen tilgængelig på dit domæne via en Cloudflare Tunnel</value>
+    </data>
+    <data name="SampleDeployStepFirst" xml:space="preserve">
+        <value>Udrul til Test og derefter til Produktion</value>
+    </data>
+    <data name="SampleDeployAskEmail" xml:space="preserve">
+        <value>Hvilken tjeneste skal sende appens e-mails?</value>
+    </data>
+    <data name="SampleDeployAskEmailDetail" xml:space="preserve">
+        <value>Appen sender koder til log-ind og nulstilling af adgangskoder på e-mail. Du kan ændre det senere.</value>
+    </data>
+    <data name="SampleDeployAskEmailOption1" xml:space="preserve">
+        <value>En gratis konto hos en e-mailtjeneste</value>
+    </data>
+    <data name="SampleDeployAskEmailOption2" xml:space="preserve">
+        <value>Vores virksomheds mailserver</value>
+    </data>
+    <data name="SampleDeployAskEmailOption3" xml:space="preserve">
+        <value>Ingen lige nu: vis e-mails i loggene</value>
+    </data>
+    <data name="SampleDeployAskEmailSuggestion" xml:space="preserve">
+        <value>En gratis e-mailtjeneste, indtil domænet er klar</value>
+    </data>
+    <data name="SampleDeployAskSsh" xml:space="preserve">
+        <value>Skal serverens SSH-port lukkes, når tunnelen virker?</value>
+    </data>
+    <data name="SampleDeployAskSshDetail" xml:space="preserve">
+        <value>Du kan stadig nå serveren gennem tunnelen og gennem din udbyders webkonsol.</value>
+    </data>
+    <data name="SampleDeployAskToken" xml:space="preserve">
+        <value>Indsæt Cloudflare-tokenet</value>
+    </data>
+    <data name="SampleDeployNoteSecrets" xml:space="preserve">
+        <value>Nøgler og adgangskoder kommer aldrig ind i en chat. Du indsætter dem her, og hver af dem går direkte derhen, hvor den hører til, uden at jeg ser den.</value>
+    </data>
+    <data name="SampleDeployNoteOneServer" xml:space="preserve">
+        <value>Én server til begge miljøer for at holde omkostningerne nede.</value>
+    </data>
+    <data name="SampleDeployLinkCloudflare" xml:space="preserve">
+        <value>Cloudflare-dashboard</value>
+    </data>
+    <data name="SampleDeployFeed1" xml:space="preserve">
+        <value>Appen bruger 6 eksterne tjenester; 3 af dem kræver nøgler fra dine egne konti.</value>
+    </data>
+    <data name="SampleDeployFeed2" xml:space="preserve">
+        <value>Serveren er klar på 203.0.113.24.</value>
+    </data>
+    <data name="SampleDeployFeed3" xml:space="preserve">
+        <value>Loggede ind på serveren med den nøgle, du tilføjede, og slog log-ind med adgangskode fra.</value>
+    </data>
+    <data name="SampleDeployFeed4" xml:space="preserve">
+        <value>Venter på Cloudflare-tokenet for at sætte tunnelen op.</value>
+    </data>
+    <data name="SampleFeatureTitle" xml:space="preserve">
+        <value>Ny funktion: loyalitetspoint</value>
+    </data>
+    <data name="SampleFeatureSummary" xml:space="preserve">
+        <value>Kunderne optjener point på hver ordre og bruger dem ved kassen. Bygger den nu, hvor du har godkendt designet.</value>
+    </data>
+    <data name="SampleFeatureStepRequirements" xml:space="preserve">
+        <value>Fastlæg kravene, og skriv dem ind i specifikationen</value>
+    </data>
+    <data name="SampleFeatureStepPlan" xml:space="preserve">
+        <value>Planlæg arbejdet i 6 opgaver</value>
+    </data>
+    <data name="SampleFeatureStepDesign" xml:space="preserve">
+        <value>Godkend designet i arbejdsbænken</value>
+    </data>
+    <data name="SampleFeatureStepLedger" xml:space="preserve">
+        <value>Byg pointregnskabet og dets API</value>
+    </data>
+    <data name="SampleFeatureStepCheckout" xml:space="preserve">
+        <value>Brug point ved kassen</value>
+    </data>
+    <data name="SampleFeatureStepTests" xml:space="preserve">
+        <value>Tests på telefoner og computere</value>
+    </data>
+    <data name="SampleStepTryOnTest" xml:space="preserve">
+        <value>Prøv det i Test-miljøet</value>
+    </data>
+    <data name="SampleFeatureAskWorth" xml:space="preserve">
+        <value>Hvor meget er et point værd ved kassen?</value>
+    </data>
+    <data name="SampleFeatureAskWorthDetail" xml:space="preserve">
+        <value>Det kommer ind i indstillingerne, så du kan ændre det senere.</value>
+    </data>
+    <data name="SampleFeatureAskWorthPlaceholder" xml:space="preserve">
+        <value>For eksempel: 100 point = $1</value>
+    </data>
+    <data name="SampleFeatureAskOrders" xml:space="preserve">
+        <value>Hvilke ordrer giver point?</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption1" xml:space="preserve">
+        <value>Onlineordrer</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption2" xml:space="preserve">
+        <value>Ordrer i butikken</value>
+    </data>
+    <data name="SampleFeatureAskOrdersOption3" xml:space="preserve">
+        <value>Ordrer betalt med gavekort</value>
+    </data>
+    <data name="SampleFeatureNoteExpiry" xml:space="preserve">
+        <value>Point udløber 12 måneder efter, at de er optjent.</value>
+    </data>
+    <data name="SampleFeatureNoteSpec" xml:space="preserve">
+        <value>Alt, der er besluttet indtil nu, står i funktionens specifikation sammen med de spørgsmål, der stadig er åbne.</value>
+    </data>
+    <data name="SampleFeatureLinkDesign" xml:space="preserve">
+        <value>Godkendt design</value>
+    </data>
+    <data name="SampleFeatureFeed1" xml:space="preserve">
+        <value>Skrev kravene ind i specifikationen; 3 spørgsmål venter på dig.</value>
+    </data>
+    <data name="SampleFeatureFeed2" xml:space="preserve">
+        <value>Ser godt ud. Gør pointmærket lidt mindre.</value>
+    </data>
+    <data name="SampleFeatureFeed3" xml:space="preserve">
+        <value>Gjorde mærket mindre og gik i gang med at bygge.</value>
+    </data>
+    <data name="SampleFeatureFeed4" xml:space="preserve">
+        <value>Pointregnskabet og dets databasemigrering er på plads. Skriver dets API nu.</value>
+    </data>
+    <data name="SampleFixTitle" xml:space="preserve">
+        <value>Rettelse: refunderinger mangler i den daglige salgsrapport</value>
+    </data>
+    <data name="SampleFixSummary" xml:space="preserve">
+        <value>Refunderinger efter midnat blev talt med på den forkerte dag. Rettet, prøvet på Test og merget.</value>
+    </data>
+    <data name="SampleFixStepLogs" xml:space="preserve">
+        <value>Find årsagen i loggene fra Produktion</value>
+    </data>
+    <data name="SampleFixStepTest" xml:space="preserve">
+        <value>Skriv en test, der fejler uden rettelsen</value>
+    </data>
+    <data name="SampleFixStepFix" xml:space="preserve">
+        <value>Tæl refunderinger i butikkens egen tidszone</value>
+    </data>
+    <data name="SampleFixStepMerge" xml:space="preserve">
+        <value>Merge den og udgiv en ny version</value>
+    </data>
+    <data name="SampleFixAskMerge" xml:space="preserve">
+        <value>Skal den merges ind i main og udgives som en ny version? Det opdaterer Produktion.</value>
+    </data>
+    <data name="SampleFixNoteDone" xml:space="preserve">
+        <value>Produktion kører rettelsen. Testen forhindrer fejlen i at komme igen.</value>
+    </data>
+    <data name="SampleFixLinkPullRequest" xml:space="preserve">
+        <value>Pull request</value>
+    </data>
+    <data name="SampleFixLinkTest" xml:space="preserve">
+        <value>Test-miljø</value>
+    </data>
+    <data name="SampleFixFeed1" xml:space="preserve">
+        <value>Fundet: rapporten brugte serverens tidszone, ikke butikkens.</value>
+    </data>
+    <data name="SampleFixFeed2" xml:space="preserve">
+        <value>På Test nu. Prøv en refundering efter midnat.</value>
+    </data>
+    <data name="SampleFixFeed3" xml:space="preserve">
+        <value>Merget og udgivet. Produktion er opdateret.</value>
+    </data>
+    <data name="SampleFixReport" xml:space="preserve">
+        <value>**Årsag:** rapporten grupperede salget efter serverens dag, som kører på UTC, så en refundering foretaget efter midnat i butikken blev talt med på dagen før.
+
+**Rettelse:** refunderinger tælles nu i butikkens egen tidszone, og en ny test laver en refundering kl. 00:30 butikstid og kontrollerer, hvilken dag den lander på.
+
+| Kontrol | Resultat |
+| --- | --- |
+| Alle tests | Bestået |
+| En refundering efter midnat på Test | På den rigtige dag |
+| Produktion efter merge | Opdateret |</value>
+    </data>
+</root>
