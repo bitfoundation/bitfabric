@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="WaitlistEmailLabel" xml:space="preserve">
+        <value>ईमेल</value>
+    </data>
+    <data name="WaitlistNameLabel" xml:space="preserve">
+        <value>पहला नाम (वैकल्पिक)</value>
+    </data>
+    <data name="WaitlistPlatformsLabel" xml:space="preserve">
+        <value>मुझे बताएँ जब यह इन पर उपलब्ध हो</value>
+    </data>
+    <data name="WaitlistUpdatesLabel" xml:space="preserve">
+        <value>मुझे कभी-कभार प्रोडक्ट अपडेट भी भेजें</value>
+    </data>
+    <data name="WaitlistSubmit" xml:space="preserve">
+        <value>वेटलिस्ट में शामिल हों</value>
+    </data>
+    <data name="WaitlistSubmitting" xml:space="preserve">
+        <value>आपको जोड़ा जा रहा है…</value>
+    </data>
+    <data name="WaitlistPromise" xml:space="preserve">
+        <value>लॉन्च होने पर एक ईमेल। कोई स्पैम नहीं, और आप कभी भी सूची छोड़ सकते हैं।</value>
+    </data>
+    <data name="WaitlistDoneTitle" xml:space="preserve">
+        <value>अपना इनबॉक्स देखें</value>
+    </data>
+    <data name="WaitlistDoneBody" xml:space="preserve">
+        <value>हमने {0} पर पुष्टि लिंक भेजा है। अपनी जगह पक्की रखने के लिए इसे खोलें: नंबर {1}।</value>
+    </data>
+    <data name="WaitlistAlreadyJoined" xml:space="preserve">
+        <value>आप पहले से सूची में हैं, नंबर {0} पर।</value>
+    </data>
+    <data name="WaitlistSharePrompt" xml:space="preserve">
+        <value>किसी ऐसे व्यक्ति को जानते हैं जिसे यह भी पसंद आएगा?</value>
+    </data>
+    <data name="WaitlistConfirmTitle" xml:space="preserve">
+        <value>बस एक आख़िरी कदम</value>
+    </data>
+    <data name="WaitlistConfirmBody" xml:space="preserve">
+        <value>सूची में अपनी जगह बनाए रखने के लिए पुष्टि करें कि यह ईमेल पता आपका है।</value>
+    </data>
+    <data name="WaitlistConfirmButton" xml:space="preserve">
+        <value>मेरे ईमेल की पुष्टि करें</value>
+    </data>
+    <data name="WaitlistConfirmedTitle" xml:space="preserve">
+        <value>आप सूची में हैं</value>
+    </data>
+    <data name="WaitlistConfirmedBody" xml:space="preserve">
+        <value>पुष्टि करने के लिए धन्यवाद। आप नंबर {0} पर हैं, और लॉन्च के दिन आपको हमारी ओर से खबर मिलेगी।</value>
+    </data>
+    <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
+        <value>वेटलिस्ट छोड़ें?</value>
+    </data>
+    <data name="WaitlistUnsubscribeBody" xml:space="preserve">
+        <value>इस बारे में आपको हमसे और कोई ईमेल नहीं मिलेगा।</value>
+    </data>
+    <data name="WaitlistUnsubscribeButton" xml:space="preserve">
+        <value>अनसब्सक्राइब करें</value>
+    </data>
+    <data name="WaitlistUnsubscribedTitle" xml:space="preserve">
+        <value>आप सूची से हट गए हैं</value>
+    </data>
+    <data name="WaitlistOffline" xml:space="preserve">
+        <value>लगता है आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</value>
+    </data>
+    <data name="WaitlistTooManyRequests" xml:space="preserve">
+        <value>बहुत सारी कोशिशें हो गईं। कृपया कुछ मिनट बाद फिर से कोशिश करें।</value>
+    </data>
+    <data name="WaitlistInvalidEmail" xml:space="preserve">
+        <value>यह ईमेल पता सही नहीं लगता।</value>
+    </data>
+    <data name="WaitlistLinkExpired" xml:space="preserve">
+        <value>यह लिंक अब मान्य नहीं है।</value>
+    </data>
+    <data name="WaitlistFailed" xml:space="preserve">
+        <value>हमारी ओर से कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।</value>
+    </data>
+    <data name="WaitlistEmailSubject" xml:space="preserve">
+        <value>{0} की वेटलिस्ट में अपनी जगह की पुष्टि करें</value>
+    </data>
+    <data name="WaitlistEmailPreview" xml:space="preserve">
+        <value>एक क्लिक, और आप {0} की सूची में हैं।</value>
+    </data>
+    <data name="WaitlistEmailTitle" xml:space="preserve">
+        <value>अपने ईमेल की पुष्टि करें</value>
+    </data>
+    <data name="WaitlistEmailBody" xml:space="preserve">
+        <value>आपने कहा था कि {0} आने पर आपको बताया जाए। पुष्टि करें कि यह पता आपका है, और आप सूची में शामिल हो जाएँगे।</value>
+    </data>
+    <data name="WaitlistEmailButton" xml:space="preserve">
+        <value>मेरे ईमेल की पुष्टि करें</value>
+    </data>
+    <data name="WaitlistEmailPosition" xml:space="preserve">
+        <value>सूची में आप नंबर {0} पर हैं।</value>
+    </data>
+    <data name="WaitlistEmailIgnore" xml:space="preserve">
+        <value>आपने साइन अप नहीं किया? इस ईमेल को अनदेखा करें, कुछ नहीं होगा।</value>
+    </data>
+    <data name="LaunchEmailSubject" xml:space="preserve">
+        <value>{0} आ गया है</value>
+    </data>
+    <data name="LaunchEmailPreview" xml:space="preserve">
+        <value>इंतज़ार ख़त्म: {0} इंस्टॉल करने के लिए तैयार है।</value>
+    </data>
+    <data name="LaunchEmailTitle" xml:space="preserve">
+        <value>{0} लॉन्च हो गया है</value>
+    </data>
+    <data name="LaunchEmailBody" xml:space="preserve">
+        <value>इंतज़ार करने के लिए धन्यवाद। आप सूची में थे, इसलिए आप सबसे पहले जानने वालों में हैं: ऐप तैयार है।</value>
+    </data>
+    <data name="EmailFooter" xml:space="preserve">
+        <value>आपको यह ईमेल इसलिए मिला क्योंकि आप {0} की वेटलिस्ट में शामिल हुए थे।</value>
+    </data>
+    <data name="EmailUnsubscribe" xml:space="preserve">
+        <value>अनसब्सक्राइब करें</value>
+    </data>
+</root>

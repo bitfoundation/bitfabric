@@ -29,7 +29,9 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 - **Shared parts** are in `Components/Common/`: the head tags (`LandingHead`: title, description, canonical and
   language links, social previews, structured data), navigation, footer, store badges, the download QR code, the
   App Store rating, the waitlist form, FAQ, countdown, announcement bar, share buttons, the consent banner and the
-  legal pages. Their texts are in `Resources/LandingStrings.resx` with its translations.
+  legal pages. The build makes their texts one `LandingStrings` class out of a `.resx` file per part, each with its
+  translations: `Components/Common/LegalStrings` and `WaitlistStrings`, `Components/Chat/ChatStrings`, and
+  `Resources/LandingStrings` for the small parts and what several share.
 - **The chat** is `Components/Chat/`, in three looks (bubble, inline, concierge) that the samples pick from, built on
   Bit.BlazorUI.AI with a WebSocket per question (`MapBitAiWebSocket` in
   `src/LandingPage/Boilerplate.LandingPage.Server/Features/Chat/LandingChatService.cs`). It loads only when a visitor
@@ -61,9 +63,10 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
   (`.github/agents/workbench.agent.md`).
 - **Its own conventions** where `AGENTS.md` section 5 names the app's types: components inherit
   `LandingComponentBase` and pages `LandingPageBase`, and text goes into resx keys, read through `nameof`: a
-  sample's own text into its `<Sample>Strings`, shared text into `LandingStrings`, in every language the site has, in
-  the same change. Bit.BlazorUI components first, code-behind files and scoped SCSS still apply. Keep the `[mirror]`
-  comments in step.
+  sample's own text into its `<Sample>Strings`, the gallery's into `GalleryStrings`, and shared text into
+  `LandingStrings`, in the `.resx` file of the part that shows it, in every language the site has, in the same change.
+  A new part with more than a few texts gets a `<Part>Strings.resx` next to it. Bit.BlazorUI components first,
+  code-behind files and scoped SCSS still apply. Keep the `[mirror]` comments in step.
 - **Every language, both directions, both color schemes, phone to desktop**, for every change.
 - **What a crawler or a link preview should see is in the prerendered page**: no text that appears only after the
   app loads, every page with its own title, description and preview image through `LandingHead`, and one `h1`.
@@ -105,13 +108,13 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 3. Delete `Components/Pages/Gallery/`, every other sample's folder, styles, images and chat facts, and their entries
    in `LandingSites.cs` and the project file. When Minimal is one of them, give its host in the Workbench
    (`src/Workbench/Components/Pages/LandingPages/MinimalHost.razor`) the sample you keep instead, with its catalog
-   entry and its strings in `WorkbenchTextEdits`. `Components/Layout/SiteLayout.razor` and the gallery's texts in
-   `LandingStrings` go with the gallery when nothing else uses them, and so does its chat
-   (`LandingChatPrompts.GetGallery`, the `ShowSamples` tool in `LandingChatService`,
+   entry and its strings in `WorkbenchTextEdits` and its test. `Components/Layout/SiteLayout.razor` and the gallery's
+   texts left in `Resources/LandingStrings` and `ChatStrings` go with the gallery when nothing else uses them, and so
+   does its chat (`LandingChatPrompts.GetGallery`, the `ShowSamples` tool in `LandingChatService`,
    `Components/Chat/LandingChatSamples` and the `Gallery` handling in `LandingChatSurface`) and its tour:
    `Components/Tour/`, `<LandingTour />` in `Components/Routes.razor`, `LandingTourLauncher` and its registration, and
-   the `Bit.Bonboarding` and `TourStrings` lines in the client's project file. The tests of what is deleted go with
-   it.
+   the `Bit.Bonboarding` lines and `Components/Tour/**` in the client's project file. The tests of what is deleted go
+   with it.
 4. Replace the sample's name, logo, texts, images (its link preview included), company details, store links and chat
    facts with the product's, in every language, and give it the product's brand, or the look of a site the user points
    to, through the palette, fonts and shapes in its `Styles/sites/_<sample>.scss`.

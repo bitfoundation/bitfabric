@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ChatGallerySuggestion1" xml:space="preserve">
+        <value>کدام نمونه به یک کافه یا رستوران می‌خورد؟</value>
+    </data>
+    <data name="ChatGallerySuggestion2" xml:space="preserve">
+        <value>کدام نمونه‌ها پیش از عرضه لیست انتظار دارند؟</value>
+    </data>
+    <data name="ChatGallerySuggestion3" xml:space="preserve">
+        <value>چطور یک نمونه را صفحه‌ی اصلی محصولم کنم؟</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>لندینگ‌پیج‌هایی آماده که مال شما شوند</value>
+    </data>
+    <data name="GalleryDescription" xml:space="preserve">
+        <value>لندینگ‌پیج‌های نمونه برای نه نوع محصول: فهرست انتظار و پیوند فروشگاه‌ها، گفتگوی هوش مصنوعی، دو زبان، حالت تیره و صفحه‌هایی که موتورهای جستجو می‌خوانند.</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>هر نمونه یک سایت کامل برای نوع متفاوتی از محصول است، پیش یا پس از انتشار. آن‌هایی را که به کارتان نزدیک‌ترند باز کنید و از هر کدام هر چه لازم دارید بردارید.</value>
+    </data>
+    <data name="GalleryFilterAll" xml:space="preserve">
+        <value>همه‌ی نمونه‌ها</value>
+    </data>
+    <data name="GalleryFilterLaunched" xml:space="preserve">
+        <value>پس از انتشار</value>
+    </data>
+    <data name="GalleryFilterPreLaunch" xml:space="preserve">
+        <value>پیش از انتشار</value>
+    </data>
+    <data name="GalleryModeLaunched" xml:space="preserve">
+        <value>منتشرشده</value>
+    </data>
+    <data name="GalleryModePreLaunch" xml:space="preserve">
+        <value>فهرست انتظار</value>
+    </data>
+    <data name="GalleryModeStaged" xml:space="preserve">
+        <value>انتشار مرحله‌ای</value>
+    </data>
+    <data name="GalleryHowTitle" xml:space="preserve">
+        <value>هر چه دوست دارید، از هر جا</value>
+    </data>
+    <data name="GalleryHowSamplesTitle" xml:space="preserve">
+        <value>از نمونه‌ها</value>
+    </data>
+    <data name="GalleryHowSamples1" xml:space="preserve">
+        <value>صفحه‌ها: قیمت، فروشگاه‌ها، رسانه، حقوقی</value>
+    </data>
+    <data name="GalleryHowSamples2" xml:space="preserve">
+        <value>ظاهر: نه پالت، فونت و شکل</value>
+    </data>
+    <data name="GalleryHowSamples3" xml:space="preserve">
+        <value>امکانات: شمارش معکوس، فهرست انتظار، چت، ماشین‌حساب</value>
+    </data>
+    <data name="GalleryHowYouTitle" xml:space="preserve">
+        <value>از شما</value>
+    </data>
+    <data name="GalleryHowYou1" xml:space="preserve">
+        <value>اطلاعات محصول و پیوند فروشگاه‌هایتان</value>
+    </data>
+    <data name="GalleryHowYou2" xml:space="preserve">
+        <value>برندتان، یا سایتی که سبکش را دوست دارید</value>
+    </data>
+    <data name="GalleryHowYou3" xml:space="preserve">
+        <value>امکاناتی که فقط محصول شما دارد</value>
+    </data>
+    <data name="GalleryHowResultTitle" xml:space="preserve">
+        <value>لندینگ‌پیج شما</value>
+    </data>
+    <data name="GalleryHowResultBody" xml:space="preserve">
+        <value>agentتان با skillهای پروژه آن را سر هم می‌کند، به هر دو زبان، و همراه بقیه‌ی پروژه منتشر می‌شود.</value>
+    </data>
+    <data name="GalleryScoresTitle" xml:space="preserve">
+        <value>نمره‌ی کامل، روی گوشی</value>
+    </data>
+    <data name="GalleryScoreMobile" xml:space="preserve">
+        <value>موبایل</value>
+    </data>
+    <data name="GalleryScorePerformance" xml:space="preserve">
+        <value>عملکرد</value>
+    </data>
+    <data name="GalleryScoreAccessibility" xml:space="preserve">
+        <value>دسترس‌پذیری</value>
+    </data>
+    <data name="GalleryScoreBestPractices" xml:space="preserve">
+        <value>بهترین شیوه‌ها</value>
+    </data>
+    <data name="GalleryScoreSeo" xml:space="preserve">
+        <value>سئو</value>
+    </data>
+    <data name="GalleryScoreAgentic" xml:space="preserve">
+        <value>مرور با عامل هوشمند</value>
+    </data>
+    <data name="GalleryScoreSource" xml:space="preserve">
+        <value>منبع:</value>
+    </data>
+    <data name="GalleryScoreTestYourself" xml:space="preserve">
+        <value>خودتان تست کنید</value>
+    </data>
+    <data name="GalleryScoreTested" xml:space="preserve">
+        <value>، موبایل، سنجیده‌شده در {0}</value>
+    </data>
+</root>

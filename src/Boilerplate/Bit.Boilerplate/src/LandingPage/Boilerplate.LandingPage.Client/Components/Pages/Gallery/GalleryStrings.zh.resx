@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ChatGallerySuggestion1" xml:space="preserve">
+        <value>哪个示例适合咖啡馆或餐厅？</value>
+    </data>
+    <data name="ChatGallerySuggestion2" xml:space="preserve">
+        <value>哪些示例在上线前提供候补名单？</value>
+    </data>
+    <data name="ChatGallerySuggestion3" xml:space="preserve">
+        <value>如何把一个示例变成我产品的首页？</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>落地页，随时可以变成你的</value>
+    </data>
+    <data name="GalleryDescription" xml:space="preserve">
+        <value>适用于九类产品的示例落地页：候补名单和商店链接、AI 聊天、双语、深色模式，以及搜索引擎能读懂的页面。</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>每个示例都是为一类不同产品打造的完整网站，有上线前的，也有上线后的。打开与你的产品最接近的几个，从每个中取你所需。</value>
+    </data>
+    <data name="GalleryFilterAll" xml:space="preserve">
+        <value>全部示例</value>
+    </data>
+    <data name="GalleryFilterLaunched" xml:space="preserve">
+        <value>上线后</value>
+    </data>
+    <data name="GalleryFilterPreLaunch" xml:space="preserve">
+        <value>上线前</value>
+    </data>
+    <data name="GalleryModeLaunched" xml:space="preserve">
+        <value>已上线</value>
+    </data>
+    <data name="GalleryModePreLaunch" xml:space="preserve">
+        <value>候补名单</value>
+    </data>
+    <data name="GalleryModeStaged" xml:space="preserve">
+        <value>分阶段上线</value>
+    </data>
+    <data name="GalleryHowTitle" xml:space="preserve">
+        <value>喜欢什么就拿什么，来源不限</value>
+    </data>
+    <data name="GalleryHowSamplesTitle" xml:space="preserve">
+        <value>来自示例</value>
+    </data>
+    <data name="GalleryHowSamples1" xml:space="preserve">
+        <value>页面：价格、商店、媒体、法律</value>
+    </data>
+    <data name="GalleryHowSamples2" xml:space="preserve">
+        <value>外观：九套配色、字体和形状</value>
+    </data>
+    <data name="GalleryHowSamples3" xml:space="preserve">
+        <value>功能：倒计时、候补名单、聊天、计算器</value>
+    </data>
+    <data name="GalleryHowYouTitle" xml:space="preserve">
+        <value>来自你</value>
+    </data>
+    <data name="GalleryHowYou1" xml:space="preserve">
+        <value>你的产品信息和商店链接</value>
+    </data>
+    <data name="GalleryHowYou2" xml:space="preserve">
+        <value>你的品牌，或你喜欢其风格的网站</value>
+    </data>
+    <data name="GalleryHowYou3" xml:space="preserve">
+        <value>只有你的产品才有的功能</value>
+    </data>
+    <data name="GalleryHowResultTitle" xml:space="preserve">
+        <value>你的落地页</value>
+    </data>
+    <data name="GalleryHowResultBody" xml:space="preserve">
+        <value>你的智能体借助项目的智能体技能把它组合起来，提供两种语言，并随项目的其余部分一起部署。</value>
+    </data>
+    <data name="GalleryScoresTitle" xml:space="preserve">
+        <value>手机上的满分成绩</value>
+    </data>
+    <data name="GalleryScoreMobile" xml:space="preserve">
+        <value>移动设备</value>
+    </data>
+    <data name="GalleryScorePerformance" xml:space="preserve">
+        <value>性能</value>
+    </data>
+    <data name="GalleryScoreAccessibility" xml:space="preserve">
+        <value>无障碍</value>
+    </data>
+    <data name="GalleryScoreBestPractices" xml:space="preserve">
+        <value>最佳做法</value>
+    </data>
+    <data name="GalleryScoreSeo" xml:space="preserve">
+        <value>SEO</value>
+    </data>
+    <data name="GalleryScoreAgentic" xml:space="preserve">
+        <value>智能体浏览</value>
+    </data>
+    <data name="GalleryScoreSource" xml:space="preserve">
+        <value>来源：</value>
+    </data>
+    <data name="GalleryScoreTestYourself" xml:space="preserve">
+        <value>亲自测试</value>
+    </data>
+    <data name="GalleryScoreTested" xml:space="preserve">
+        <value>，移动设备，测试于 {0}</value>
+    </data>
+</root>

@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="LegalSampleNotice" xml:space="preserve">
+        <value>Texte d’exemple. Remplacez-le par le vôtre, vérifié par un avocat.</value>
+    </data>
+    <data name="LastUpdated" xml:space="preserve">
+        <value>Dernière mise à jour : {0}</value>
+    </data>
+    <data name="LegalPrivacyTitle" xml:space="preserve">
+        <value>Politique de confidentialité</value>
+    </data>
+    <data name="LegalPrivacyLede" xml:space="preserve">
+        <value>Ce que {3} collecte lorsque vous utilisez ce site, pourquoi, et ce que vous pouvez y faire.</value>
+    </data>
+    <data name="LegalPrivacy1Title" xml:space="preserve">
+        <value>Qui nous sommes</value>
+    </data>
+    <data name="LegalPrivacy1Body" xml:space="preserve">
+        <value>{0} ({2}) exploite ce site et décide de l’utilisation des données qui y sont collectées. Écrivez à {1} pour toute question sur cette politique.</value>
+    </data>
+    <data name="LegalPrivacy2Title" xml:space="preserve">
+        <value>Ce que nous collectons</value>
+    </data>
+    <data name="LegalPrivacy2Body" xml:space="preserve">
+        <value>Lorsque vous rejoignez la liste d’attente : votre adresse e-mail, votre prénom si vous l’indiquez, les plateformes choisies, votre langue et la page qui vous a amené ici. Lorsque vous utilisez le chat : vos questions, envoyées à un fournisseur d’IA pour obtenir une réponse et non conservées de notre côté. Votre navigateur garde la conversation jusqu’à ce que vous fermiez l’onglet. Uniquement avec votre consentement : les pages qui sont lues et les boutons sur lesquels on clique, sans cookies et sans révéler qui vous êtes. Toujours : la vitesse de chargement des pages et les erreurs que le site rencontre dans votre navigateur, sans révéler qui vous êtes, et les journaux des requêtes du serveur, adresses IP comprises, conservés peu de temps pour des raisons de sécurité.</value>
+    </data>
+    <data name="LegalPrivacy3Title" xml:space="preserve">
+        <value>Pourquoi nous pouvons les utiliser</value>
+    </data>
+    <data name="LegalPrivacy3Body" xml:space="preserve">
+        <value>Votre consentement, pour la liste d’attente et les statistiques d’utilisation. Notre intérêt légitime à garder le site sûr, fonctionnel et rapide, pour les journaux du serveur, les rapports d’erreurs et les mesures de vitesse des pages.</value>
+    </data>
+    <data name="LegalPrivacy4Title" xml:space="preserve">
+        <value>Qui d’autre les traite</value>
+    </data>
+    <data name="LegalPrivacy4Body" xml:space="preserve">
+        <value>Les entreprises qui hébergent le site, envoient nos e-mails, répondent dans le chat et stockent les statistiques d’utilisation, uniquement sur nos instructions. Nous ne vendons aucune donnée à personne.</value>
+    </data>
+    <data name="LegalPrivacy5Title" xml:space="preserve">
+        <value>Combien de temps nous les conservons</value>
+    </data>
+    <data name="LegalPrivacy5Body" xml:space="preserve">
+        <value>Les informations de la liste d’attente, jusqu’à votre désinscription ou jusqu’au lancement et à l’envoi du dernier e-mail. Les journaux du serveur et les rapports d’erreurs, 30 jours. Les questions posées dans le chat, pas du tout : seul votre navigateur garde la conversation, jusqu’à ce que vous fermiez l’onglet.</value>
+    </data>
+    <data name="LegalPrivacy6Title" xml:space="preserve">
+        <value>Vos droits</value>
+    </data>
+    <data name="LegalPrivacy6Body" xml:space="preserve">
+        <value>Vous pouvez demander une copie de vos données, les faire corriger ou supprimer, vous opposer à leur utilisation et retirer votre consentement à tout moment depuis les paramètres de confidentialité en bas de page. Vous pouvez aussi déposer une réclamation auprès de votre autorité de protection des données.</value>
+    </data>
+    <data name="LegalTermsTitle" xml:space="preserve">
+        <value>Conditions d’utilisation</value>
+    </data>
+    <data name="LegalTermsLede" xml:space="preserve">
+        <value>Les règles d’utilisation de ce site web. L’application a ses propres conditions, affichées lors de son installation.</value>
+    </data>
+    <data name="LegalTerms1Title" xml:space="preserve">
+        <value>Utiliser ce site</value>
+    </data>
+    <data name="LegalTerms1Body" xml:space="preserve">
+        <value>Vous pouvez lire ce site, le partager et créer des liens vers lui. N’essayez pas de le casser, de le surcharger ou de contourner ses limites, et n’utilisez ni le chat ni la liste d’attente pour envoyer quoi que ce soit d’illégal.</value>
+    </data>
+    <data name="LegalTerms2Title" xml:space="preserve">
+        <value>Son contenu</value>
+    </data>
+    <data name="LegalTerms2Body" xml:space="preserve">
+        <value>Nous veillons à ce qu’il soit exact, mais les prix, les dates et les fonctionnalités peuvent changer avant le lancement, et les réponses du chat peuvent être erronées. Seules la page de l’application dans la boutique et ses propres conditions font foi.</value>
+    </data>
+    <data name="LegalTerms3Title" xml:space="preserve">
+        <value>Notre nom et notre travail</value>
+    </data>
+    <data name="LegalTerms3Body" xml:space="preserve">
+        <value>Le nom, le logo, les textes et les images de {3} appartiennent à {0}. Les badges des boutiques appartiennent à leurs propriétaires et servent à renvoyer vers l’application.</value>
+    </data>
+    <data name="LegalTerms4Title" xml:space="preserve">
+        <value>Responsabilité</value>
+    </data>
+    <data name="LegalTerms4Body" xml:space="preserve">
+        <value>Ce site est proposé tel quel. Dans les limites autorisées par la loi, {0} n’est pas responsable des pertes liées à son utilisation ou aux sites vers lesquels il renvoie.</value>
+    </data>
+    <data name="LegalTerms5Title" xml:space="preserve">
+        <value>Modifications et droit applicable</value>
+    </data>
+    <data name="LegalTerms5Body" xml:space="preserve">
+        <value>Nous pouvons mettre à jour ces conditions, et la date en haut de page indique quand. Le droit du pays de {2} s’applique.</value>
+    </data>
+    <data name="LegalCookiesTitle" xml:space="preserve">
+        <value>Cookies et stockage local</value>
+    </data>
+    <data name="LegalCookiesLede" xml:space="preserve">
+        <value>Ce site ne dépose aucun cookie. Voici ce qu’il conserve à la place dans votre navigateur.</value>
+    </data>
+    <data name="LegalCookies1Title" xml:space="preserve">
+        <value>Vos choix</value>
+    </data>
+    <data name="LegalCookies1Body" xml:space="preserve">
+        <value>Le mode clair ou sombre, votre réponse à la question sur la confidentialité et les messages que vous avez fermés, pour ne pas vous les reposer ni les réafficher. Ils restent sur votre appareil et ne nous sont jamais envoyés.</value>
+    </data>
+    <data name="LegalCookies2Title" xml:space="preserve">
+        <value>Statistiques d’utilisation</value>
+    </data>
+    <data name="LegalCookies2Body" xml:space="preserve">
+        <value>Uniquement si vous acceptez : un identifiant de la visite en cours, conservé jusqu’à la fermeture de l’onglet, pour que les pages vues pendant une même visite soient comptées ensemble.</value>
+    </data>
+    <data name="LegalCookies3Title" xml:space="preserve">
+        <value>Fichiers hors ligne</value>
+    </data>
+    <data name="LegalCookies3Body" xml:space="preserve">
+        <value>Les fichiers dont la page a besoin sont conservés pour votre prochaine visite, afin qu’elle s’ouvre plus vite. Effacez-les quand vous voulez depuis les paramètres du site dans votre navigateur.</value>
+    </data>
+    <data name="LegalCookies4Title" xml:space="preserve">
+        <value>Votre chat</value>
+    </data>
+    <data name="LegalCookies4Body" xml:space="preserve">
+        <value>Votre conversation avec le chat, pour qu’elle se poursuive après un rechargement ou sur une autre page du même exemple. Elle n’est conservée que dans cet onglet, disparaît à sa fermeture et ne nous parvient qu’avec votre question suivante.</value>
+    </data>
+    <data name="LegalImprintTitle" xml:space="preserve">
+        <value>Mentions légales</value>
+    </data>
+    <data name="LegalImprintLede" xml:space="preserve">
+        <value>Les informations légales de l’entreprise qui édite ce site.</value>
+    </data>
+    <data name="LegalImprintEmail" xml:space="preserve">
+        <value>E-mail</value>
+    </data>
+    <data name="LegalImprintPhone" xml:space="preserve">
+        <value>Téléphone</value>
+    </data>
+    <data name="LegalAccessibilityTitle" xml:space="preserve">
+        <value>Déclaration d’accessibilité</value>
+    </data>
+    <data name="LegalAccessibilityLede" xml:space="preserve">
+        <value>Nous voulons que tout le monde puisse utiliser {3}, y compris les personnes qui utilisent un lecteur d’écran, un clavier ou le zoom.</value>
+    </data>
+    <data name="LegalAccessibility1Title" xml:space="preserve">
+        <value>Notre objectif</value>
+    </data>
+    <data name="LegalAccessibility1Body" xml:space="preserve">
+        <value>Ce site vise la conformité aux Règles pour l’accessibilité des contenus web (WCAG) 2.2, niveau AA : un contraste suffisant, chaque action accessible au clavier, des alternatives textuelles pour les images, et des pages qui fonctionnent avec un zoom à 400 % et dans les langues qui s’écrivent de droite à gauche.</value>
+    </data>
+    <data name="LegalAccessibility2Title" xml:space="preserve">
+        <value>Limites connues</value>
+    </data>
+    <data name="LegalAccessibility2Body" xml:space="preserve">
+        <value>Les aperçus interactifs de l’application sont des copies simplifiées, qu’un lecteur d’écran décrit moins en détail que l’application elle-même.</value>
+    </data>
+    <data name="LegalAccessibility3Title" xml:space="preserve">
+        <value>Écrivez-nous</value>
+    </data>
+    <data name="LegalAccessibility3Body" xml:space="preserve">
+        <value>Si quelque chose ici est difficile à utiliser, écrivez à {1}. Nous répondons sous cinq jours ouvrés.</value>
+    </data>
+</root>

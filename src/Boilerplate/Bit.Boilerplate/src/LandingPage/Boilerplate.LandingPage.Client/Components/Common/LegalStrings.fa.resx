@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="LegalSampleNotice" xml:space="preserve">
+        <value>این متن نمونه است. آن را با متن خودتان که یک وکیل بررسی کرده جایگزین کنید.</value>
+    </data>
+    <data name="LastUpdated" xml:space="preserve">
+        <value>آخرین به‌روزرسانی {0}</value>
+    </data>
+    <data name="LegalPrivacyTitle" xml:space="preserve">
+        <value>سیاست حریم خصوصی</value>
+    </data>
+    <data name="LegalPrivacyLede" xml:space="preserve">
+        <value>این‌که {3} هنگام استفاده‌ی شما از این سایت چه اطلاعاتی جمع می‌کند، چرا، و شما چه اختیاری دارید.</value>
+    </data>
+    <data name="LegalPrivacy1Title" xml:space="preserve">
+        <value>ما چه کسی هستیم</value>
+    </data>
+    <data name="LegalPrivacy1Body" xml:space="preserve">
+        <value>{0} ({2}) این سایت را اداره می‌کند و تصمیم می‌گیرد اطلاعاتی که در آن جمع می‌شود چطور استفاده شود. برای هر موضوعی درباره‌ی این سیاست به {1} ایمیل بزنید.</value>
+    </data>
+    <data name="LegalPrivacy2Title" xml:space="preserve">
+        <value>چه چیزی جمع می‌کنیم</value>
+    </data>
+    <data name="LegalPrivacy2Body" xml:space="preserve">
+        <value>وقتی عضو فهرست انتظار می‌شوید: ایمیلتان، نامتان اگر بدهید، پلتفرم‌هایی که انتخاب کرده‌اید، زبانتان و صفحه‌ای که شما را به این‌جا آورد. وقتی از گفتگو استفاده می‌کنید: سؤال‌هایتان، که برای پاسخ به یک سرویس هوش مصنوعی فرستاده می‌شوند و نزد ما نگه داشته نمی‌شوند. مرورگرتان گفتگو را تا بستن تب نگه می‌دارد. فقط با موافقت شما: این‌که کدام صفحه‌ها خوانده و کدام دکمه‌ها زده می‌شوند، بدون کوکی و بدون شناسایی شما. همیشه: سرعت بارگذاری صفحه‌ها و خطاهایی که سایت در مرورگرتان به آن‌ها برمی‌خورد، بدون شناسایی شما، و گزارش درخواست‌ها در سرور، همراه با نشانی IP، که برای امنیت مدت کوتاهی نگه داشته می‌شود.</value>
+    </data>
+    <data name="LegalPrivacy3Title" xml:space="preserve">
+        <value>چرا اجازه‌ی استفاده داریم</value>
+    </data>
+    <data name="LegalPrivacy3Body" xml:space="preserve">
+        <value>رضایت شما، برای فهرست انتظار و آمار استفاده. منفعت مشروع ما در امن، سالم و سریع نگه داشتن سایت، برای گزارش‌های سرور، گزارش خطاها و اندازه‌گیری سرعت صفحه‌ها.</value>
+    </data>
+    <data name="LegalPrivacy4Title" xml:space="preserve">
+        <value>چه کسان دیگری با آن سروکار دارند</value>
+    </data>
+    <data name="LegalPrivacy4Body" xml:space="preserve">
+        <value>شرکت‌هایی که سایت را میزبانی می‌کنند، ایمیل‌های ما را می‌فرستند، به گفتگو پاسخ می‌دهند و آمار استفاده را نگه می‌دارند، و فقط طبق دستور ما. هیچ داده‌ای را به کسی نمی‌فروشیم.</value>
+    </data>
+    <data name="LegalPrivacy5Title" xml:space="preserve">
+        <value>تا کی نگهش می‌داریم</value>
+    </data>
+    <data name="LegalPrivacy5Body" xml:space="preserve">
+        <value>اطلاعات فهرست انتظار تا وقتی اشتراک را لغو کنید یا محصول منتشر شود و آخرین ایمیل فرستاده شود. گزارش‌های سرور و گزارش خطاها تا ۳۰ روز. سؤال‌های گفتگو اصلاً: فقط مرورگرتان گفتگو را تا بستن تب نگه می‌دارد.</value>
+    </data>
+    <data name="LegalPrivacy6Title" xml:space="preserve">
+        <value>حقوق شما</value>
+    </data>
+    <data name="LegalPrivacy6Body" xml:space="preserve">
+        <value>می‌توانید نسخه‌ای از اطلاعاتتان را بخواهید، اصلاح یا حذفش را بخواهید، با استفاده از آن مخالفت کنید و هر وقت خواستید از «تنظیمات حریم خصوصی» در پایین صفحه رضایتتان را پس بگیرید. می‌توانید به نهاد حفاظت از داده‌ی کشورتان هم شکایت کنید.</value>
+    </data>
+    <data name="LegalTermsTitle" xml:space="preserve">
+        <value>شرایط استفاده</value>
+    </data>
+    <data name="LegalTermsLede" xml:space="preserve">
+        <value>قوانین استفاده از این وب‌سایت. اپ شرایط جداگانه‌ی خودش را دارد که هنگام نصب نشان داده می‌شود.</value>
+    </data>
+    <data name="LegalTerms1Title" xml:space="preserve">
+        <value>استفاده از این سایت</value>
+    </data>
+    <data name="LegalTerms1Body" xml:space="preserve">
+        <value>می‌توانید این سایت را بخوانید، به اشتراک بگذارید و به آن پیوند بدهید. سعی نکنید آن را از کار بیندازید، بیش از حد بارش کنید یا محدودیت‌هایش را دور بزنید، و از گفتگو یا فهرست انتظار برای فرستادن چیز غیرقانونی استفاده نکنید.</value>
+    </data>
+    <data name="LegalTerms2Title" xml:space="preserve">
+        <value>محتوای سایت</value>
+    </data>
+    <data name="LegalTerms2Body" xml:space="preserve">
+        <value>تلاش می‌کنیم محتوا دقیق بماند، اما قیمت‌ها، تاریخ‌ها و امکانات ممکن است تا انتشار تغییر کنند و پاسخ‌های گفتگو ممکن است اشتباه باشد. ملاک، صفحه‌ی اپ در فروشگاه و شرایط خود اپ است.</value>
+    </data>
+    <data name="LegalTerms3Title" xml:space="preserve">
+        <value>نام و آثار ما</value>
+    </data>
+    <data name="LegalTerms3Body" xml:space="preserve">
+        <value>نام، لوگو، متن‌ها و تصویرهای {3} متعلق به {0} است. نشان‌های فروشگاه‌ها متعلق به صاحبانشان است و فقط برای معرفی اپ استفاده شده‌اند.</value>
+    </data>
+    <data name="LegalTerms4Title" xml:space="preserve">
+        <value>مسئولیت</value>
+    </data>
+    <data name="LegalTerms4Body" xml:space="preserve">
+        <value>این سایت همان‌طور که هست ارائه می‌شود. تا جایی که قانون اجازه می‌دهد، {0} مسئول زیان ناشی از استفاده از آن یا از سایت‌هایی که به آن‌ها پیوند داده نیست.</value>
+    </data>
+    <data name="LegalTerms5Title" xml:space="preserve">
+        <value>تغییرات و قانون</value>
+    </data>
+    <data name="LegalTerms5Body" xml:space="preserve">
+        <value>ممکن است این شرایط را به‌روز کنیم و تاریخ بالای صفحه زمانش را نشان می‌دهد. قانون کشور محل {2} حاکم است.</value>
+    </data>
+    <data name="LegalCookiesTitle" xml:space="preserve">
+        <value>کوکی‌ها و ذخیره‌سازی محلی</value>
+    </data>
+    <data name="LegalCookiesLede" xml:space="preserve">
+        <value>این سایت هیچ کوکی‌ای ذخیره نمی‌کند. این‌ها چیزهایی است که به‌جایش در مرورگرتان نگه می‌دارد.</value>
+    </data>
+    <data name="LegalCookies1Title" xml:space="preserve">
+        <value>انتخاب‌های شما</value>
+    </data>
+    <data name="LegalCookies1Body" xml:space="preserve">
+        <value>حالت روشن یا تیره، پاسخ شما به سؤال حریم خصوصی و اعلان‌هایی که بسته‌اید، تا دوباره پرسیده یا نشان داده نشوند. این‌ها روی دستگاه خودتان می‌مانند و هرگز برای ما فرستاده نمی‌شوند.</value>
+    </data>
+    <data name="LegalCookies2Title" xml:space="preserve">
+        <value>آمار استفاده</value>
+    </data>
+    <data name="LegalCookies2Body" xml:space="preserve">
+        <value>فقط اگر موافقت کنید: یک شناسه برای همین بازدید که تا بستن تب نگه داشته می‌شود، تا صفحه‌های دیده‌شده در یک بازدید با هم شمرده شوند.</value>
+    </data>
+    <data name="LegalCookies3Title" xml:space="preserve">
+        <value>فایل‌های آفلاین</value>
+    </data>
+    <data name="LegalCookies3Body" xml:space="preserve">
+        <value>فایل‌هایی که صفحه با آن‌ها کار می‌کند برای بازدید بعدی نگه داشته می‌شوند تا سریع‌تر باز شود. هر وقت خواستید از تنظیمات سایت در مرورگرتان پاکشان کنید.</value>
+    </data>
+    <data name="LegalCookies4Title" xml:space="preserve">
+        <value>گفتگوی شما</value>
+    </data>
+    <data name="LegalCookies4Body" xml:space="preserve">
+        <value>گفتگویتان با دستیار، تا با بارگذاری دوباره یا رفتن به صفحهٔ دیگری از همین نمونه ادامه پیدا کند. فقط در همین تب نگه داشته می‌شود، با بستن آن پاک می‌شود و فقط همراه سؤال بعدی‌تان به ما می‌رسد.</value>
+    </data>
+    <data name="LegalImprintTitle" xml:space="preserve">
+        <value>اطلاعات حقوقی</value>
+    </data>
+    <data name="LegalImprintLede" xml:space="preserve">
+        <value>اطلاعات حقوقی شرکتی که پشت این سایت است.</value>
+    </data>
+    <data name="LegalImprintEmail" xml:space="preserve">
+        <value>ایمیل</value>
+    </data>
+    <data name="LegalImprintPhone" xml:space="preserve">
+        <value>تلفن</value>
+    </data>
+    <data name="LegalAccessibilityTitle" xml:space="preserve">
+        <value>بیانیه‌ی دسترس‌پذیری</value>
+    </data>
+    <data name="LegalAccessibilityLede" xml:space="preserve">
+        <value>می‌خواهیم همه بتوانند از {3} استفاده کنند، از جمله کسانی که از صفحه‌خوان، صفحه‌کلید یا بزرگ‌نمایی استفاده می‌کنند.</value>
+    </data>
+    <data name="LegalAccessibility1Title" xml:space="preserve">
+        <value>هدف ما</value>
+    </data>
+    <data name="LegalAccessibility1Body" xml:space="preserve">
+        <value>هدف این سایت رعایت راهنمای دسترس‌پذیری محتوای وب (WCAG) نسخه‌ی ۲.۲ در سطح AA است: کنتراست کافی، دسترسی به همه‌ی کارها با صفحه‌کلید، متن جایگزین برای تصویرها و صفحه‌هایی که در بزرگ‌نمایی ۴۰۰ درصد و زبان‌های راست‌به‌چپ هم کار می‌کنند.</value>
+    </data>
+    <data name="LegalAccessibility2Title" xml:space="preserve">
+        <value>کمبودهای شناخته‌شده</value>
+    </data>
+    <data name="LegalAccessibility2Body" xml:space="preserve">
+        <value>پیش‌نمایش‌های تعاملی اپ نسخه‌های ساده‌شده‌اند و صفحه‌خوان آن‌ها را با جزئیات کمتری از خود اپ توصیف می‌کند.</value>
+    </data>
+    <data name="LegalAccessibility3Title" xml:space="preserve">
+        <value>به ما بگویید</value>
+    </data>
+    <data name="LegalAccessibility3Body" xml:space="preserve">
+        <value>اگر استفاده از بخشی از این‌جا سخت است، به {1} ایمیل بزنید. ظرف پنج روز کاری پاسخ می‌دهیم.</value>
+    </data>
+</root>

@@ -34,6 +34,7 @@ public class WorkbenchTextTests
     [TestMethod, DoNotParallelize]
     [DataRow(nameof(AppStrings), "Shared", "Features/Todo/TodoStrings")]
     [DataRow(nameof(WorkbenchStrings), "Workbench", "Components/Pages/Todo/TodoStrings")]
+    [DataRow(nameof(LandingStrings), "LandingPage/Boilerplate.LandingPage.Client", "Components/Common/TodoStrings")]
     public async Task AText_Should_BeSavedIntoTheFileItIsIn(string resource, string project, string part)
     {
         var src = Directory.CreateTempSubdirectory("bit-workbench-texts-").FullName;
@@ -43,14 +44,17 @@ public class WorkbenchTextTests
             WriteTexts($"{project}/Resources/{resource}", "SharedText");
             WriteTexts($"{project}/{part}", "TodoText");
             WriteTexts($"{project}/obj/Debug/Strings/{resource}", "TodoText");
+            WriteTexts($"LandingPage/Boilerplate.LandingPage.Client/Components/Pages/Minimal/{nameof(MinimalStrings)}", "SharedText");
             WorkbenchFolders.Project = Path.Combine(src, "Workbench");
 
             Assert.IsTrue(await TextEdits().Save(resource, "TodoText", "fa-IR", "کارها"));
+            Assert.IsTrue(await TextEdits().Save(resource, "SharedText", "fa-IR", "مشترک"));
             Assert.IsTrue(await TextEdits().Save(resource, "NewText", CultureInfoManager.DefaultCulture.Name, "New"));
 
             Assert.Contains("کارها", File.ReadAllText(Path.Combine(src, $"{project}/{part}.fa.resx")));
             Assert.DoesNotContain("TodoText", File.ReadAllText(Path.Combine(src, $"{project}/Resources/{resource}.fa.resx")));
             Assert.DoesNotContain("کارها", File.ReadAllText(Path.Combine(src, $"{project}/obj/Debug/Strings/{resource}.fa.resx")));
+            Assert.Contains("مشترک", File.ReadAllText(Path.Combine(src, $"{project}/Resources/{resource}.fa.resx")), "A sample's file has a class of its own, so it doesn't get the text.");
             Assert.Contains("NewText", File.ReadAllText(Path.Combine(src, $"{project}/Resources/{resource}.resx")));
         }
         finally

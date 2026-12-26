@@ -3,17 +3,17 @@
 <section class="scores @Class" aria-labelledby="gallery-scores-title">
     <div class="score-card-bar">
         <span class="score-address"><BitIcon IconName="@BitIconName.Lock" Class="score-icon" /> <bdi dir="ltr">@TestedAddress</bdi></span>
-        <span class="score-chip"><BitIcon IconName="@BitIconName.CellPhone" Class="score-icon" /> @Localizer[nameof(LandingStrings.GalleryScoreMobile)]</span>
+        <span class="score-chip"><BitIcon IconName="@BitIconName.CellPhone" Class="score-icon" /> @G[nameof(GalleryStrings.GalleryScoreMobile)]</span>
     </div>
     <div class="score-card-body">
-        <h2 id="gallery-scores-title">@Localizer[nameof(LandingStrings.GalleryScoresTitle)]</h2>
+        <h2 id="gallery-scores-title">@G[nameof(GalleryStrings.GalleryScoresTitle)]</h2>
         <ul class="score-rings">
             @foreach (var (label, index) in Labels().Select((label, index) => (label, index)))
             {
                 <GalleryScoreRing Label="@label" Index="index" />
             }
         </ul>
-        <span class="score-pill"><BitIcon IconName="@BitIconName.Robot" Class="score-icon" /> <span>3/3</span> @Localizer[nameof(LandingStrings.GalleryScoreAgentic)]</span>
+        <span class="score-pill"><BitIcon IconName="@BitIconName.Robot" Class="score-icon" /> <span>3/3</span> @G[nameof(GalleryStrings.GalleryScoreAgentic)]</span>
     </div>
-    <p class="score-source">@Localizer[nameof(LandingStrings.GalleryScoreSource)] <a href="@RunItYourself" rel="noopener" target="_blank"><bdi dir="ltr">pagespeed.web.dev</bdi></a>@TestedText() <a href="@RunItYourself" rel="noopener" target="_blank">@Localizer[nameof(LandingStrings.GalleryScoreTestYourself)]</a></p>
+    <p class="score-source">@G[nameof(GalleryStrings.GalleryScoreSource)] <a href="@RunItYourself" rel="noopener" target="_blank"><bdi dir="ltr">pagespeed.web.dev</bdi></a>@TestedText() <a href="@RunItYourself" rel="noopener" target="_blank">@G[nameof(GalleryStrings.GalleryScoreTestYourself)]</a></p>
 </section>

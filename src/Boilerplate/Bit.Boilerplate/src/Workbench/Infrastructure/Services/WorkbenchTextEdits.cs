@@ -131,22 +131,25 @@ public sealed partial class WorkbenchTextEdits
 
         var folder = Path.GetFullPath(Path.Combine(projectFolder, entry.Folder));
 
-        return resource is nameof(AppStrings) or nameof(WorkbenchStrings) ? PartFile(Path.GetDirectoryName(folder)!, resource, key) : Path.Combine(folder, $"{resource}.resx");
+        return resource is nameof(MinimalStrings) ? Path.Combine(folder, $"{resource}.resx") : PartFile(Path.GetDirectoryName(folder)!, entry.Type, key);
     }
 
     /// <summary>
-    /// AppStrings and WorkbenchStrings are each built from every *Strings.resx of their project (See src/Strings.targets), so a
-    /// key is saved into the file it is in, and a new key into the one in Resources.
+    /// AppStrings, WorkbenchStrings and LandingStrings are each built from the *Strings.resx files of their project (See
+    /// src/Strings.targets), so a key is saved into the file it is in, and a new key into the one in Resources. A file with a
+    /// class of its own, such as a landing page sample's, is no part of them.
     /// </summary>
-    private static string PartFile(string projectFolder, string resource, string key)
+    private static string PartFile(string projectFolder, Type resource, string key)
     {
         var entry = $"<data name=\"{SecurityElement.Escape(key)}\"";
+        var otherClasses = resource.Assembly.GetManifestResourceNames().Where(name => name != $"{resource.FullName}.resources").ToArray();
 
         return Directory.EnumerateDirectories(projectFolder)
                         .Where(folder => Path.GetFileName(folder) is not ("bin" or "obj" or "node_modules"))
                         .SelectMany(folder => Directory.EnumerateFiles(folder, "*Strings.resx", SearchOption.AllDirectories))
+                        .Where(file => otherClasses.Any(name => name.EndsWith($".{Path.GetFileNameWithoutExtension(file)}.resources", StringComparison.Ordinal)) is false)
                         .FirstOrDefault(file => File.ReadAllText(file).Contains(entry, StringComparison.Ordinal))
-               ?? Path.Combine(projectFolder, "Resources", $"{resource}.resx");
+               ?? Path.Combine(projectFolder, "Resources", $"{resource.Name}.resx");
     }
 
     /// <summary>A culture's resx next to the neutral one: the neutral file itself for the default culture's language.</summary>

@@ -9,6 +9,7 @@ public partial class GalleryPage
     private const string PreLaunch = "pre-launch";
 
     [AutoInject] private LandingTourLauncher tourLauncher = default!;
+    [AutoInject] private IStringLocalizer<GalleryStrings> G = default!;
     [AutoInject] private IStringLocalizer<TourStrings> T = default!;
     [AutoInject] private IStringLocalizerFactory localizerFactory = default!;
 
@@ -20,16 +21,16 @@ public partial class GalleryPage
     {
         filters =
         [
-            new() { Value = All, Text = Localizer[nameof(LandingStrings.GalleryFilterAll)] },
-            new() { Value = Launched, Text = Localizer[nameof(LandingStrings.GalleryFilterLaunched)] },
-            new() { Value = PreLaunch, Text = Localizer[nameof(LandingStrings.GalleryFilterPreLaunch)] }
+            new() { Value = All, Text = G[nameof(GalleryStrings.GalleryFilterAll)] },
+            new() { Value = Launched, Text = G[nameof(GalleryStrings.GalleryFilterLaunched)] },
+            new() { Value = PreLaunch, Text = G[nameof(GalleryStrings.GalleryFilterPreLaunch)] }
         ];
 
         chatSuggestions =
         [
-            Localizer[nameof(LandingStrings.ChatGallerySuggestion1)],
-            Localizer[nameof(LandingStrings.ChatGallerySuggestion2)],
-            Localizer[nameof(LandingStrings.ChatGallerySuggestion3)]
+            G[nameof(GalleryStrings.ChatGallerySuggestion1)],
+            G[nameof(GalleryStrings.ChatGallerySuggestion2)],
+            G[nameof(GalleryStrings.ChatGallerySuggestion3)]
         ];
 
         base.OnParametersSet();
@@ -42,10 +43,10 @@ public partial class GalleryPage
         _ => LandingSites.All
     };
 
-    private GallerySample[] Samples() => [.. Shown().Select(site => new GallerySample(site, localizerFactory.Create(site.Strings), Localizer[site.Mode switch
+    private GallerySample[] Samples() => [.. Shown().Select(site => new GallerySample(site, localizerFactory.Create(site.Strings), G[site.Mode switch
     {
-        LandingLaunchMode.Launched => nameof(LandingStrings.GalleryModeLaunched),
-        LandingLaunchMode.Staged => nameof(LandingStrings.GalleryModeStaged),
-        _ => nameof(LandingStrings.GalleryModePreLaunch)
+        LandingLaunchMode.Launched => nameof(GalleryStrings.GalleryModeLaunched),
+        LandingLaunchMode.Staged => nameof(GalleryStrings.GalleryModeStaged),
+        _ => nameof(GalleryStrings.GalleryModePreLaunch)
     }], LocalUrl(site.Path)))];
 }
