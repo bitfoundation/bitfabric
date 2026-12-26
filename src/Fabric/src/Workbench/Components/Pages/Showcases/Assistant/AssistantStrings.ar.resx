@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AssistantConversations" xml:space="preserve">
+        <value>المحادثات</value>
+    </data>
+    <data name="AssistantNewChat" xml:space="preserve">
+        <value>محادثة جديدة</value>
+    </data>
+    <data name="AssistantNoHistory" xml:space="preserve">
+        <value>لا توجد محادثات بعد</value>
+    </data>
+    <data name="AssistantHistoryFailed" xml:space="preserve">
+        <value>تعذر تحميل المحادثات.</value>
+    </data>
+    <data name="AssistantRetry" xml:space="preserve">
+        <value>حاول مرة أخرى</value>
+    </data>
+    <data name="AssistantModel" xml:space="preserve">
+        <value>النموذج</value>
+    </data>
+    <data name="AssistantWelcomeText" xml:space="preserve">
+        <value>اسأل عن المبيعات أو المخزون أو العروض أو فريقك.</value>
+    </data>
+    <data name="AssistantPromptPlaceholder" xml:space="preserve">
+        <value>اسأل عن فروعك</value>
+    </data>
+    <data name="AssistantSend" xml:space="preserve">
+        <value>إرسال</value>
+    </data>
+    <data name="AssistantStop" xml:space="preserve">
+        <value>إيقاف</value>
+    </data>
+    <data name="AssistantThinking" xml:space="preserve">
+        <value>جارٍ التفكير</value>
+    </data>
+    <data name="AssistantDisclaimer" xml:space="preserve">
+        <value>إجابات نموذجية معدة مسبقًا لأغراض التصميم.</value>
+    </data>
+    <data name="AssistantAnswerFailed" xml:space="preserve">
+        <value>لم تصل هذه الإجابة.</value>
+    </data>
+    <data name="AssistantCopy" xml:space="preserve">
+        <value>نسخ</value>
+    </data>
+    <data name="AssistantCopied" xml:space="preserve">
+        <value>تم النسخ</value>
+    </data>
+    <data name="AssistantHelpful" xml:space="preserve">
+        <value>مفيد</value>
+    </data>
+    <data name="AssistantNotHelpful" xml:space="preserve">
+        <value>غير مفيد</value>
+    </data>
+    <data name="AssistantToday" xml:space="preserve">
+        <value>اليوم</value>
+    </data>
+    <data name="AssistantYesterday" xml:space="preserve">
+        <value>أمس</value>
+    </data>
+    <data name="AssistantHistoryWeekly" xml:space="preserve">
+        <value>ملخص المبيعات الأسبوعي</value>
+    </data>
+    <data name="AssistantHistoryRestock" xml:space="preserve">
+        <value>تجهيز المخزون لعطلة الأسبوع</value>
+    </data>
+    <data name="AssistantHistoryTeam" xml:space="preserve">
+        <value>الأكثر مبيعًا اليوم</value>
+    </data>
+    <data name="AssistantSalesPrompt" xml:space="preserve">
+        <value>المبيعات هذا الأسبوع؟</value>
+    </data>
+    <data name="AssistantSalesAnswer" xml:space="preserve">
+        <value>صافي المبيعات **34,820 يورو**، بزيادة **8.4%** عن الأسبوع الماضي [1].</value>
+    </data>
+    <data name="AssistantStockPrompt" xml:space="preserve">
+        <value>ما الذي أوشك على النفاد؟</value>
+    </data>
+    <data name="AssistantStockAnswer" xml:space="preserve">
+        <value>ثلاثة منتجات ستنفد قبل يوم الاثنين [1]:</value>
+    </data>
+    <data name="AssistantPromoPrompt" xml:space="preserve">
+        <value>اكتب عرضًا للاتيه بالشوفان</value>
+    </data>
+    <data name="AssistantPromoAnswer" xml:space="preserve">
+        <value>إليك نصًا قصيرًا:</value>
+    </data>
+    <data name="AssistantPromoDraft" xml:space="preserve">
+        <value>الخريف ألذ مع الشوفان. لاتيه الشوفان بـ 3.50 يورو طوال الأسبوع.</value>
+    </data>
+    <data name="AssistantStaffPrompt" xml:space="preserve">
+        <value>من الأعلى مبيعًا اليوم؟</value>
+    </data>
+    <data name="AssistantStaffAnswer" xml:space="preserve">
+        <value>يتصدر **صالح** بـ **64 طلبًا** ومبيعات بقيمة 1,180 يورو [1].</value>
+    </data>
+    <data name="AssistantFallbackAnswer" xml:space="preserve">
+        <value>هنا أعرف الأسئلة المقترحة فقط. جرّب واحدًا منها.</value>
+    </data>
+    <data name="AssistantSalesCardTitle" xml:space="preserve">
+        <value>صافي المبيعات، آخر 7 أيام</value>
+    </data>
+    <data name="AssistantUnitsLeft" xml:space="preserve">
+        <value>يتبقى {0}</value>
+    </data>
+    <data name="AssistantStockOatMilk" xml:space="preserve">
+        <value>حليب الشوفان</value>
+    </data>
+    <data name="AssistantModelThoroughDescription" xml:space="preserve">
+        <value>يفكر مليًا قبل أن يجيب</value>
+    </data>
+    <data name="AssistantModelQuickDescription" xml:space="preserve">
+        <value>يجيب على الفور</value>
+    </data>
+    <data name="AssistantToolSales" xml:space="preserve">
+        <value>تقرير المبيعات</value>
+    </data>
+    <data name="AssistantToolStock" xml:space="preserve">
+        <value>مستويات المخزون</value>
+    </data>
+    <data name="AssistantToolTeam" xml:space="preserve">
+        <value>مبيعات الفريق</value>
+    </data>
+    <data name="AssistantToolOrder" xml:space="preserve">
+        <value>طلب من المورّدين</value>
+    </data>
+    <data name="AssistantSourceStock" xml:space="preserve">
+        <value>جرد المخزون ومواعيد التوريد</value>
+    </data>
+    <data name="AssistantSourceTeam" xml:space="preserve">
+        <value>الطلبات حسب أعضاء الفريق، اليوم</value>
+    </data>
+    <data name="AssistantSalesReasoning" xml:space="preserve">
+        <value>سأجمع آخر 7 أيام لكل فرع وأقارنها بالأسبوع الماضي.</value>
+    </data>
+    <data name="AssistantStockReasoning" xml:space="preserve">
+        <value>سأقارن المخزون بالمبيعات وبتوريد يوم الاثنين.</value>
+    </data>
+    <data name="AssistantPromoReasoning" xml:space="preserve">
+        <value>سأجعله قصيرًا: الموسم والسعر وكل الفروع.</value>
+    </data>
+    <data name="AssistantStaffReasoning" xml:space="preserve">
+        <value>سأرتب طلبات اليوم حسب أعضاء الفريق.</value>
+    </data>
+    <data name="AssistantOrderReason" xml:space="preserve">
+        <value>هل أطلب هذه الثلاثة لتصل يوم الجمعة؟</value>
+    </data>
+    <data name="AssistantOrderPlaced" xml:space="preserve">
+        <value>تم. يصل الطلب **PO-1042** يوم الجمعة.</value>
+    </data>
+    <data name="AssistantOrderSkipped" xml:space="preserve">
+        <value>حسنًا، لم أطلب أي شيء.</value>
+    </data>
+    <data name="AssistantPromoTitle" xml:space="preserve">
+        <value>عرض لاتيه حليب الشوفان</value>
+    </data>
+    <data name="AssistantSeconds" xml:space="preserve">
+        <value>{0} ث</value>
+    </data>
+    <data name="AssistantRegenerate" xml:space="preserve">
+        <value>إعادة الإنشاء</value>
+    </data>
+    <data name="AssistantEdit" xml:space="preserve">
+        <value>تعديل</value>
+    </data>
+    <data name="AssistantSave" xml:space="preserve">
+        <value>حفظ</value>
+    </data>
+    <data name="AssistantCancel" xml:space="preserve">
+        <value>إلغاء</value>
+    </data>
+    <data name="AssistantScrollToLatest" xml:space="preserve">
+        <value>الانتقال إلى الأحدث</value>
+    </data>
+    <data name="AssistantReasoning" xml:space="preserve">
+        <value>الاستدلال</value>
+    </data>
+    <data name="AssistantReasonedFor" xml:space="preserve">
+        <value>فكّر لمدة {0}</value>
+    </data>
+    <data name="AssistantSources" xml:space="preserve">
+        <value>المصادر</value>
+    </data>
+    <data name="AssistantCitationLabel" xml:space="preserve">
+        <value>المصدر {0}: {1}</value>
+    </data>
+    <data name="AssistantAttachFile" xml:space="preserve">
+        <value>إرفاق ملفات</value>
+    </data>
+    <data name="AssistantRemove" xml:space="preserve">
+        <value>إزالة</value>
+    </data>
+    <data name="AssistantDropFiles" xml:space="preserve">
+        <value>أفلت الملفات لإرفاقها</value>
+    </data>
+    <data name="AssistantDismiss" xml:space="preserve">
+        <value>إغلاق</value>
+    </data>
+    <data name="AssistantAttachmentTooLarge" xml:space="preserve">
+        <value>الملف {0} كبير جدًا. يمكن أن يصل حجم الملفات إلى {1}.</value>
+    </data>
+    <data name="AssistantAttachmentTypeNotAllowed" xml:space="preserve">
+        <value>نوع الملف {0} غير مدعوم.</value>
+    </data>
+    <data name="AssistantAttachmentReadFailed" xml:space="preserve">
+        <value>تعذرت قراءة {0}.</value>
+    </data>
+    <data name="AssistantAttachmentTooMany" xml:space="preserve">
+        <value>لم يُرفق {0}. يمكنك إرفاق {1} ملفًا كحد أقصى في المرة الواحدة.</value>
+    </data>
+    <data name="AssistantCallingTool" xml:space="preserve">
+        <value>جارٍ استخدام {0}</value>
+    </data>
+    <data name="AssistantCalledTool" xml:space="preserve">
+        <value>تم استخدام {0}</value>
+    </data>
+    <data name="AssistantToolFailed" xml:space="preserve">
+        <value>فشل {0}</value>
+    </data>
+    <data name="AssistantToolCancelled" xml:space="preserve">
+        <value>أُوقف {0}</value>
+    </data>
+    <data name="AssistantToolRejected" xml:space="preserve">
+        <value>رُفض {0}</value>
+    </data>
+    <data name="AssistantToolAwaitingApproval" xml:space="preserve">
+        <value>{0} بانتظار موافقتك</value>
+    </data>
+    <data name="AssistantApproveTool" xml:space="preserve">
+        <value>هل تسمح بـ {0}؟</value>
+    </data>
+    <data name="AssistantApprove" xml:space="preserve">
+        <value>اسمح</value>
+    </data>
+    <data name="AssistantApproveAlways" xml:space="preserve">
+        <value>اسمح دائمًا</value>
+    </data>
+    <data name="AssistantReject" xml:space="preserve">
+        <value>رفض</value>
+    </data>
+    <data name="AssistantToolDeclined" xml:space="preserve">
+        <value>لقد رفضت هذا.</value>
+    </data>
+    <data name="AssistantArguments" xml:space="preserve">
+        <value>المدخلات</value>
+    </data>
+    <data name="AssistantResult" xml:space="preserve">
+        <value>النتيجة</value>
+    </data>
+    <data name="AssistantJsonRoot" xml:space="preserve">
+        <value>البيانات</value>
+    </data>
+    <data name="AssistantDownload" xml:space="preserve">
+        <value>تنزيل</value>
+    </data>
+    <data name="AssistantExpand" xml:space="preserve">
+        <value>توسيع</value>
+    </data>
+    <data name="AssistantCollapse" xml:space="preserve">
+        <value>تصغير</value>
+    </data>
+    <data name="AssistantVersion" xml:space="preserve">
+        <value>الإصدار</value>
+    </data>
+    <data name="AssistantDelete" xml:space="preserve">
+        <value>حذف</value>
+    </data>
+    <data name="AssistantUntitled" xml:space="preserve">
+        <value>بلا عنوان</value>
+    </data>
+    <data name="AssistantPreviousSevenDays" xml:space="preserve">
+        <value>آخر 7 أيام</value>
+    </data>
+    <data name="AssistantPreviousThirtyDays" xml:space="preserve">
+        <value>آخر 30 يومًا</value>
+    </data>
+    <data name="AssistantSomethingWentWrong" xml:space="preserve">
+        <value>حدث خطأ ما</value>
+    </data>
+    <data name="AssistantTokens" xml:space="preserve">
+        <value>رمز</value>
+    </data>
+    <data name="AssistantTokensPerSecond" xml:space="preserve">
+        <value>{0} رمز/ث</value>
+    </data>
+    <data name="AssistantInputTokens" xml:space="preserve">
+        <value>الإدخال</value>
+    </data>
+    <data name="AssistantOutputTokens" xml:space="preserve">
+        <value>الإخراج</value>
+    </data>
+    <data name="AssistantUsageLine" xml:space="preserve">
+        <value>{0}: {1}</value>
+    </data>
+    <data name="AssistantContext" xml:space="preserve">
+        <value>السياق</value>
+    </data>
+    <data name="AssistantContextUsage" xml:space="preserve">
+        <value>{0} من {1} رمز</value>
+    </data>
+    <data name="AssistantContextWarning" xml:space="preserve">
+        <value>المحادثة أصبحت طويلة</value>
+    </data>
+    <data name="AssistantContextCritical" xml:space="preserve">
+        <value>المحادثة على وشك أن تصبح أطول من أن تستمر</value>
+    </data>
+    <data name="AssistantKilobytes" xml:space="preserve">
+        <value>{0} ك.ب</value>
+    </data>
+    <data name="AssistantMegabytes" xml:space="preserve">
+        <value>{0} م.ب</value>
+    </data>
+</root>

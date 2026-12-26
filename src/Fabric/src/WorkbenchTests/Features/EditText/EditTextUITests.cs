@@ -9,6 +9,8 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 {
     private const string WorkbenchTexts = "Workbench/Resources/WorkbenchStrings.resx";
 
+    private const string ThemeTexts = "Workbench/Components/Pages/Showcases/Theme/ThemeStrings.resx";
+
     private static readonly string defaultLanguage = CultureInfoManager.SupportedCultures[0].DisplayName;
 
     private ILocator Panel => Page.Locator(".text-panel");
@@ -375,7 +377,7 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(Page.GetByText(WorkbenchStrings.TextKeepPlaceholders).First).ToBeVisibleAsync();
         await Expect(Field(defaultLanguage)).ToHaveValueAsync("A tab");
         await Expect(SaveButton).ToBeEnabledAsync();
-        Assert.AreEqual(WorkbenchStrings.ThemeTab, Entry(WorkbenchTexts, nameof(WorkbenchStrings.ThemeTab)));
+        Assert.AreEqual(WorkbenchStrings.ThemeTab, Entry(ThemeTexts, nameof(WorkbenchStrings.ThemeTab)));
 
         var kept = $"{{0}} tab {Guid.NewGuid():N}";
 
@@ -383,7 +385,7 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Press(SaveButton);
 
         await Expect(View().GetByText(string.Format(CultureInfo.InvariantCulture, kept, 1), new() { Exact = true }).First).ToBeVisibleAsync();
-        Assert.AreEqual(kept, Entry(WorkbenchTexts, nameof(WorkbenchStrings.ThemeTab)));
+        Assert.AreEqual(kept, Entry(ThemeTexts, nameof(WorkbenchStrings.ThemeTab)));
     }
 
     [TestMethod]

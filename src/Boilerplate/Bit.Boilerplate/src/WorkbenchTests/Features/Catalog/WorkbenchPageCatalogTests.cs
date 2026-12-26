@@ -1,5 +1,7 @@
 //+:cnd:noEmit
 using System.Resources;
+using System.Xml.Linq;
+using Boilerplate.WorkbenchTests.Features.Inspect;
 using Microsoft.AspNetCore.Components.Routing;
 
 namespace Boilerplate.WorkbenchTests.Features.Catalog;
@@ -66,6 +68,22 @@ public class WorkbenchPageCatalogTests
                 Assert.IsFalse(string.IsNullOrWhiteSpace(strings.GetString(key, CultureInfoManager.DefaultCulture)), $"{page.Key} names {key}, which WorkbenchStrings lacks.");
             }
         }
+    }
+
+    /// <summary>bit's VS Code extension names the boards and pages of a branch nobody runs from this one file of the branch.</summary>
+    [TestMethod]
+    public void EveryTextTheCatalogsName_Should_BeInTheFileTheExtensionReads()
+    {
+        var file = Path.Combine(WorkbenchCodeCopyPageTest.ProjectSource, "Workbench", "Resources", "WorkbenchStrings.resx");
+        var texts = XDocument.Load(file).Root!.Elements("data").Select(data => (string)data.Attribute("name")!).ToHashSet();
+
+        string?[] keys = [.. WorkbenchPageCatalog.Pages.SelectMany(page => new[] { page.TitleKey, page.CategoryKey }),
+                          .. WorkbenchBoardCatalog.Boards.SelectMany(board => new[] { board.TitleKey, board.SummaryKey, board.Version?.NoteKey, WorkbenchBoardCatalog.TitleKeyOf(board.Kind) })];
+
+        // An entry may carry its text as it is, which is no key.
+        var elsewhere = keys.OfType<string>().Distinct().Where(key => strings.GetString(key, CultureInfoManager.DefaultCulture) is not null && texts.Contains(key) is false).ToArray();
+
+        Assert.IsEmpty(elsewhere, $"Move these texts into Resources/WorkbenchStrings.resx: {string.Join(", ", elsewhere)}.");
     }
 
     [TestMethod]

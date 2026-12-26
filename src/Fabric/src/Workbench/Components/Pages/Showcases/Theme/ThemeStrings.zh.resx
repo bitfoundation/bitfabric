@@ -1,0 +1,1209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ThemeHeading" xml:space="preserve">
+        <value>主题与组件</value>
+    </data>
+    <data name="ThemeSubtitle" xml:space="preserve">
+        <value>这里的一切都来自应用自己的主题。试试工作台的主题选项，看看它如何变化。</value>
+    </data>
+    <data name="ThemePrimary" xml:space="preserve">
+        <value>主色</value>
+    </data>
+    <data name="ThemeSecondary" xml:space="preserve">
+        <value>辅助色</value>
+    </data>
+    <data name="ThemeTertiary" xml:space="preserve">
+        <value>第三色</value>
+    </data>
+    <data name="ThemeInfo" xml:space="preserve">
+        <value>信息</value>
+    </data>
+    <data name="ThemeSuccess" xml:space="preserve">
+        <value>成功</value>
+    </data>
+    <data name="ThemeWarning" xml:space="preserve">
+        <value>警告</value>
+    </data>
+    <data name="ThemeSevereWarning" xml:space="preserve">
+        <value>严重警告</value>
+    </data>
+    <data name="ThemeError" xml:space="preserve">
+        <value>错误</value>
+    </data>
+    <data name="ThemeForeground" xml:space="preserve">
+        <value>文本</value>
+    </data>
+    <data name="ThemeBackground" xml:space="preserve">
+        <value>背景</value>
+    </data>
+    <data name="ThemeBorder" xml:space="preserve">
+        <value>边框</value>
+    </data>
+    <data name="ThemeSampleText" xml:space="preserve">
+        <value>敏捷的棕色狐狸跳过了懒狗</value>
+    </data>
+    <data name="ThemeDisabled" xml:space="preserve">
+        <value>已禁用</value>
+    </data>
+    <data name="ThemeIconButton" xml:space="preserve">
+        <value>设置</value>
+    </data>
+    <data name="ThemeName" xml:space="preserve">
+        <value>名称</value>
+    </data>
+    <data name="ThemeNamePlaceholder" xml:space="preserve">
+        <value>输入名称</value>
+    </data>
+    <data name="ThemeChoice" xml:space="preserve">
+        <value>选择</value>
+    </data>
+    <data name="ThemeChoicePlaceholder" xml:space="preserve">
+        <value>请选择一项</value>
+    </data>
+    <data name="ThemeSearch" xml:space="preserve">
+        <value>搜索</value>
+    </data>
+    <data name="ThemeAmount" xml:space="preserve">
+        <value>数量</value>
+    </data>
+    <data name="ThemeOption" xml:space="preserve">
+        <value>选项 {0}</value>
+    </data>
+    <data name="ThemeToggle" xml:space="preserve">
+        <value>通知</value>
+    </data>
+    <data name="ThemeMessage" xml:space="preserve">
+        <value>一条 {0} 消息，与应用中的显示效果相同。</value>
+    </data>
+    <data name="ThemeProgress" xml:space="preserve">
+        <value>上传中</value>
+    </data>
+    <data name="ThemeTab" xml:space="preserve">
+        <value>标签页 {0}</value>
+    </data>
+    <data name="ThemeStatesNote" xml:space="preserve">
+        <value>“悬停”“聚焦”和“按下”无需触碰控件即可绘制，因此手机上也能看到，且不会弹出键盘。</value>
+    </data>
+    <data name="ThemeStateHover" xml:space="preserve">
+        <value>悬停</value>
+    </data>
+    <data name="ThemeStateFocused" xml:space="preserve">
+        <value>聚焦</value>
+    </data>
+    <data name="ThemeStatePressed" xml:space="preserve">
+        <value>按下</value>
+    </data>
+    <data name="ThemeStateLoading" xml:space="preserve">
+        <value>加载中</value>
+    </data>
+    <data name="ThemeStatePlaceholder" xml:space="preserve">
+        <value>占位文字</value>
+    </data>
+    <data name="ThemeStateFilled" xml:space="preserve">
+        <value>已填写</value>
+    </data>
+    <data name="ThemeStateError" xml:space="preserve">
+        <value>错误</value>
+    </data>
+    <data name="ThemeStateRequired" xml:space="preserve">
+        <value>必填</value>
+    </data>
+    <data name="ThemeStateReadOnly" xml:space="preserve">
+        <value>只读</value>
+    </data>
+    <data name="ThemeStatePassword" xml:space="preserve">
+        <value>密码</value>
+    </data>
+    <data name="ThemeStateMultiline" xml:space="preserve">
+        <value>多行</value>
+    </data>
+    <data name="ThemeStateEmpty" xml:space="preserve">
+        <value>空</value>
+    </data>
+    <data name="ThemeStateSelected" xml:space="preserve">
+        <value>已选择</value>
+    </data>
+    <data name="ThemeStateMultiple" xml:space="preserve">
+        <value>多选</value>
+    </data>
+    <data name="ThemeStateChecked" xml:space="preserve">
+        <value>已勾选</value>
+    </data>
+    <data name="ThemeStateUnchecked" xml:space="preserve">
+        <value>未勾选</value>
+    </data>
+    <data name="ThemeStateIndeterminate" xml:space="preserve">
+        <value>部分勾选</value>
+    </data>
+    <data name="ThemeStateOn" xml:space="preserve">
+        <value>开</value>
+    </data>
+    <data name="ThemeStateOff" xml:space="preserve">
+        <value>关</value>
+    </data>
+    <data name="ThemeStateDisabledOn" xml:space="preserve">
+        <value>已禁用，开</value>
+    </data>
+    <data name="ThemeStateDisabledChecked" xml:space="preserve">
+        <value>已禁用，已勾选</value>
+    </data>
+    <data name="ThemeStateExpanded" xml:space="preserve">
+        <value>已展开</value>
+    </data>
+    <data name="ThemeStateCollapsed" xml:space="preserve">
+        <value>已折叠</value>
+    </data>
+    <data name="ThemeLoaders" xml:space="preserve">
+        <value>加载指示器</value>
+    </data>
+    <data name="ThemeOverlaysHint" xml:space="preserve">
+        <value>在这里打开一个，或在“打开浮层”中选择它，让链接和截图显示其打开状态。</value>
+    </data>
+    <data name="ThemeDialogTitle" xml:space="preserve">
+        <value>删除这栋建筑？</value>
+    </data>
+    <data name="ThemeDialogMessage" xml:space="preserve">
+        <value>它将从所有人的列表和地图中消失。</value>
+    </data>
+    <data name="ThemeActions" xml:space="preserve">
+        <value>操作</value>
+    </data>
+    <data name="ThemeNameError" xml:space="preserve">
+        <value>请至少输入两个字母。</value>
+    </data>
+    <data name="ThemeQuantity" xml:space="preserve">
+        <value>数量</value>
+    </data>
+    <data name="ThemeQuantityError" xml:space="preserve">
+        <value>请至少订购一件。</value>
+    </data>
+    <data name="ThemeCode" xml:space="preserve">
+        <value>验证码</value>
+    </data>
+    <data name="ThemeNotes" xml:space="preserve">
+        <value>备注</value>
+    </data>
+    <data name="ThemeDateError" xml:space="preserve">
+        <value>请选择一个过去的日期。</value>
+    </data>
+    <data name="ThemeChoiceError" xml:space="preserve">
+        <value>请选择其中一个选项。</value>
+    </data>
+    <data name="ThemeLinkText" xml:space="preserve">
+        <value>阅读条款</value>
+    </data>
+    <data name="ThemeFavorite" xml:space="preserve">
+        <value>收藏</value>
+    </data>
+    <data name="ThemeTooltipText" xml:space="preserve">
+        <value>一分钟前已保存</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>只有此视图会改变。看到满意的效果后，请让您的智能体把它写进应用的主题。</value>
+    </data>
+    <data name="ThemeAiDraftTheHolidayOpeningHours" xml:space="preserve">
+        <value>起草节假日营业时间</value>
+    </data>
+    <data name="ThemeAiRestockTheUtrechtStore" xml:space="preserve">
+        <value>为 Utrecht 门店补货</value>
+    </data>
+    <data name="ThemeAiOpeningHours" xml:space="preserve">
+        <value>营业时间</value>
+    </data>
+    <data name="ThemeAiFriday700" xml:space="preserve">
+        <value>周五 7:00</value>
+    </data>
+    <data name="ThemeAiSendTheOrderToThe" xml:space="preserve">
+        <value>将订单发送给供应商</value>
+    </data>
+    <data name="ThemeAiClosed" xml:space="preserve">
+        <value>不营业</value>
+    </data>
+    <data name="ThemeAiDeliveryDate" xml:space="preserve">
+        <value>送货日期</value>
+    </data>
+    <data name="ThemeAiOrderTheOatMilk" xml:space="preserve">
+        <value>订购燕麦奶</value>
+    </data>
+    <data name="ThemeAiNoLookOfTheirOwn" xml:space="preserve">
+        <value>这些组件没有自己的外观：{0}。</value>
+    </data>
+    <data name="ThemeButtonsColored" xml:space="preserve">
+        <value>彩色</value>
+    </data>
+    <data name="ThemeButtonsWithASecondLine" xml:space="preserve">
+        <value>带第二行文字</value>
+    </data>
+    <data name="ThemeButtonsEveryChangeIsKeptFor" xml:space="preserve">
+        <value>每次更改都会保留 30 天</value>
+    </data>
+    <data name="ThemeButtonsBackUpNow" xml:space="preserve">
+        <value>立即备份</value>
+    </data>
+    <data name="ThemeButtonsRoundedIconAtTheEnd" xml:space="preserve">
+        <value>圆角，图标在末尾</value>
+    </data>
+    <data name="ThemeButtonsContinue" xml:space="preserve">
+        <value>继续</value>
+    </data>
+    <data name="ThemeButtonsFullWidth" xml:space="preserve">
+        <value>全宽</value>
+    </data>
+    <data name="ThemeButtonsAddABuilding" xml:space="preserve">
+        <value>添加建筑</value>
+    </data>
+    <data name="ThemeButtonsAsALink" xml:space="preserve">
+        <value>作为链接</value>
+    </data>
+    <data name="ThemeButtonsOpenTheGuide" xml:space="preserve">
+        <value>打开指南</value>
+    </data>
+    <data name="ThemeButtonsIconsOnly" xml:space="preserve">
+        <value>仅图标</value>
+    </data>
+    <data name="ThemeButtonsSplit" xml:space="preserve">
+        <value>拆分式</value>
+    </data>
+    <data name="ThemeButtonsOnOutline" xml:space="preserve">
+        <value>开，描边</value>
+    </data>
+    <data name="ThemeButtonsMute" xml:space="preserve">
+        <value>静音</value>
+    </data>
+    <data name="ThemeButtonsAlignStart" xml:space="preserve">
+        <value>起始对齐</value>
+    </data>
+    <data name="ThemeButtonsAlignCenter" xml:space="preserve">
+        <value>居中对齐</value>
+    </data>
+    <data name="ThemeButtonsAlignEnd" xml:space="preserve">
+        <value>末尾对齐</value>
+    </data>
+    <data name="ThemeButtonsShare" xml:space="preserve">
+        <value>分享</value>
+    </data>
+    <data name="ThemeColorsEveryColorOfTheTheme" xml:space="preserve">
+        <value>主题中的每种颜色及其在此视图中的值：每个角色的状态色、深浅色、文字色、淡色和禁用色，中性色、它们所源自的灰阶，以及意图名称。</value>
+    </data>
+    <data name="ThemeColorsGrays" xml:space="preserve">
+        <value>灰阶</value>
+    </data>
+    <data name="ThemeColorsSpecialPurpose" xml:space="preserve">
+        <value>特殊用途</value>
+    </data>
+    <data name="ThemeColorsIntent" xml:space="preserve">
+        <value>意图</value>
+    </data>
+    <data name="ThemeExtrasTodaySOrders" xml:space="preserve">
+        <value>今日订单</value>
+    </data>
+    <data name="ThemeExtrasPaymentFailed" xml:space="preserve">
+        <value>付款失败</value>
+    </data>
+    <data name="ThemeExtrasDelivery" xml:space="preserve">
+        <value>配送</value>
+    </data>
+    <data name="ThemeExtrasOrders" xml:space="preserve">
+        <value>订单</value>
+    </data>
+    <data name="ThemeInputsWeekNumbersTime" xml:space="preserve">
+        <value>周数、时间</value>
+    </data>
+    <data name="ThemeInputsWithADescription" xml:space="preserve">
+        <value>带说明</value>
+    </data>
+    <data name="ThemeInputsEmailMeReceipts" xml:space="preserve">
+        <value>通过邮件给我发送收据</value>
+    </data>
+    <data name="ThemeInputsOneAMonthNeverMore" xml:space="preserve">
+        <value>每月一封，绝不多发。</value>
+    </data>
+    <data name="ThemeInputsHorizontal" xml:space="preserve">
+        <value>水平</value>
+    </data>
+    <data name="ThemeInputsWithIcons" xml:space="preserve">
+        <value>带图标</value>
+    </data>
+    <data name="ThemeInputsChips" xml:space="preserve">
+        <value>纸片</value>
+    </data>
+    <data name="ThemeInputsDropZone" xml:space="preserve">
+        <value>拖放区</value>
+    </data>
+    <data name="ThemeInputsAttachTheInvoice" xml:space="preserve">
+        <value>附上发票</value>
+    </data>
+    <data name="ThemeInputsWithFiles" xml:space="preserve">
+        <value>含文件</value>
+    </data>
+    <data name="ThemeInputsUploadPhotos" xml:space="preserve">
+        <value>上传照片</value>
+    </data>
+    <data name="ThemeInputsPrefixSuffixSteps" xml:space="preserve">
+        <value>前缀、后缀、步进</value>
+    </data>
+    <data name="ThemeInputsPrice" xml:space="preserve">
+        <value>价格</value>
+    </data>
+    <data name="ThemeInputsPerKg" xml:space="preserve">
+        <value>每公斤</value>
+    </data>
+    <data name="ThemeInputsHalfStars" xml:space="preserve">
+        <value>半星</value>
+    </data>
+    <data name="ThemeInputsWithASearchButton" xml:space="preserve">
+        <value>带搜索按钮</value>
+    </data>
+    <data name="ThemeInputsRangeWithMarks" xml:space="preserve">
+        <value>带刻度的范围</value>
+    </data>
+    <data name="ThemeInputsPriceRange" xml:space="preserve">
+        <value>价格区间</value>
+    </data>
+    <data name="ThemeInputsTypeATagAndPress" xml:space="preserve">
+        <value>输入标签后按 Enter</value>
+    </data>
+    <data name="ThemeInputsIconPrefixClearAndCount" xml:space="preserve">
+        <value>图标、前缀、清除和计数</value>
+    </data>
+    <data name="ThemeInputsWebsite" xml:space="preserve">
+        <value>网站</value>
+    </data>
+    <data name="ThemeInputsUnderlined" xml:space="preserve">
+        <value>下划线</value>
+    </data>
+    <data name="ThemeInputsWithOnAndOffText" xml:space="preserve">
+        <value>带开关文字</value>
+    </data>
+    <data name="ThemeInputsDarkMap" xml:space="preserve">
+        <value>深色地图</value>
+    </data>
+    <data name="ThemeInputsRateYourVisit" xml:space="preserve">
+        <value>评价您的到店体验</value>
+    </data>
+    <data name="ThemeInputsTags" xml:space="preserve">
+        <value>标签</value>
+    </data>
+    <data name="ThemeInputsBike" xml:space="preserve">
+        <value>自行车</value>
+    </data>
+    <data name="ThemeInputsVan" xml:space="preserve">
+        <value>货车</value>
+    </data>
+    <data name="ThemeInputsPickUp" xml:space="preserve">
+        <value>自取</value>
+    </data>
+    <data name="ThemeInputsVegan" xml:space="preserve">
+        <value>纯素</value>
+    </data>
+    <data name="ThemeInputsGlutenFree" xml:space="preserve">
+        <value>无麸质</value>
+    </data>
+    <data name="ThemeInputsOrganic" xml:space="preserve">
+        <value>有机</value>
+    </data>
+    <data name="ThemeLayersWhatFloatsOverWhatHow" xml:space="preserve">
+        <value>哪些元素浮于哪些之上、禁用元素淡化多少、布局在哪些宽度下变化，以及对话框如何排布文字和按钮。</value>
+    </data>
+    <data name="ThemeLayersLayers" xml:space="preserve">
+        <value>层级</value>
+    </data>
+    <data name="ThemeLayersScreenBreakpoints" xml:space="preserve">
+        <value>屏幕断点</value>
+    </data>
+    <data name="ThemeLayersDialogLayout" xml:space="preserve">
+        <value>对话框布局</value>
+    </data>
+    <data name="ThemeLayoutsPrivacy" xml:space="preserve">
+        <value>隐私</value>
+    </data>
+    <data name="ThemeLayoutsBorderedAndElevated" xml:space="preserve">
+        <value>带边框和阴影</value>
+    </data>
+    <data name="ThemeLayoutsTwelveColumns" xml:space="preserve">
+        <value>十二列</value>
+    </data>
+    <data name="ThemeLayoutsColoredAndElevated" xml:space="preserve">
+        <value>彩色带阴影</value>
+    </data>
+    <data name="ThemeLayoutsBordered" xml:space="preserve">
+        <value>带边框</value>
+    </data>
+    <data name="ThemeLayoutsHeaderNavPanelMainAnd" xml:space="preserve">
+        <value>页眉、导航面板、主体和页脚</value>
+    </data>
+    <data name="ThemeLayoutsPushingTheActionsToThe" xml:space="preserve">
+        <value>将操作推到末尾</value>
+    </data>
+    <data name="ThemeLayouts3Selected" xml:space="preserve">
+        <value>已选择 3 项</value>
+    </data>
+    <data name="ThemeLayoutsHorizontalCenteredWrapping" xml:space="preserve">
+        <value>水平、居中、换行</value>
+    </data>
+    <data name="ThemeLayoutsVertical" xml:space="preserve">
+        <value>垂直</value>
+    </data>
+    <data name="ThemeLayoutsBread" xml:space="preserve">
+        <value>面包</value>
+    </data>
+    <data name="ThemeLayoutsPastry" xml:space="preserve">
+        <value>酥皮点心</value>
+    </data>
+    <data name="ThemeLayoutsCoffee" xml:space="preserve">
+        <value>咖啡</value>
+    </data>
+    <data name="ThemeLayoutsTea" xml:space="preserve">
+        <value>茶</value>
+    </data>
+    <data name="ThemeLayoutsCakes" xml:space="preserve">
+        <value>蛋糕</value>
+    </data>
+    <data name="ThemeListsNobodyIsOnShiftYet" xml:space="preserve">
+        <value>还没有人当班。</value>
+    </data>
+    <data name="ThemeListsTwoAtATime" xml:space="preserve">
+        <value>一次两个</value>
+    </data>
+    <data name="ThemeListsThisWeekSSpecials" xml:space="preserve">
+        <value>本周特惠</value>
+    </data>
+    <data name="ThemeListsWithDots" xml:space="preserve">
+        <value>带圆点</value>
+    </data>
+    <data name="ThemeListsTodaySSpecials" xml:space="preserve">
+        <value>今日特惠</value>
+    </data>
+    <data name="ThemeListsBreakfastBox" xml:space="preserve">
+        <value>早餐盒</value>
+    </data>
+    <data name="ThemeListsCroissantJuiceAndCoffee" xml:space="preserve">
+        <value>可颂、果汁和咖啡</value>
+    </data>
+    <data name="ThemeListsOatFlatWhite" xml:space="preserve">
+        <value>燕麦澳白</value>
+    </data>
+    <data name="ThemeListsTwoForOneBeforeTen" xml:space="preserve">
+        <value>十点前买一送一</value>
+    </data>
+    <data name="ThemeListsCarrotCake" xml:space="preserve">
+        <value>胡萝卜蛋糕</value>
+    </data>
+    <data name="ThemeListsBakedEveryMorning" xml:space="preserve">
+        <value>每天早上现烤</value>
+    </data>
+    <data name="ThemeListsClickAndCollect" xml:space="preserve">
+        <value>线上下单，到店自取</value>
+    </data>
+    <data name="ThemeListsReadyInFifteenMinutes" xml:space="preserve">
+        <value>十五分钟即可取餐</value>
+    </data>
+    <data name="ThemeListsBaked" xml:space="preserve">
+        <value>已烤好</value>
+    </data>
+    <data name="ThemeListsOnItsWay" xml:space="preserve">
+        <value>配送中</value>
+    </data>
+    <data name="ThemeListsDelivered" xml:space="preserve">
+        <value>已送达</value>
+    </data>
+    <data name="ThemeListsAbout1030" xml:space="preserve">
+        <value>约 10:30</value>
+    </data>
+    <data name="ThemeMotionHowLongTheThemeS" xml:space="preserve">
+        <value>主题动画的时长，以及它们如何加速或减速。每一行都注明了组件在何处使用它；点击“播放”，每个圆点都会按所在行的时长和缓动曲线移动。在“试试主题”中开启“减弱动态效果”，即可看到时长降为零。</value>
+    </data>
+    <data name="ThemeMotionPlay" xml:space="preserve">
+        <value>播放</value>
+    </data>
+    <data name="ThemeMotionLoops" xml:space="preserve">
+        <value>循环</value>
+    </data>
+    <data name="ThemeMotionSpinnersLikeAButtonThat" xml:space="preserve">
+        <value>旋转指示器，比如正在保存的按钮：转一圈的时长和缓动方式如下</value>
+    </data>
+    <data name="ThemeMotionSaving" xml:space="preserve">
+        <value>正在保存...</value>
+    </data>
+    <data name="ThemeMotionSpeedFactors" xml:space="preserve">
+        <value>速度系数</value>
+    </data>
+    <data name="ThemeMotionEveryAnimationSDurationIs" xml:space="preserve">
+        <value>每个动画的时长都会乘以此值；“减弱动态效果”会把它设为 0。</value>
+    </data>
+    <data name="ThemeMotionAnimationsThatRepeatLikeSpinners" xml:space="preserve">
+        <value>重复播放的动画（如旋转指示器、脉动徽标和进度条纹）会乘以此值。</value>
+    </data>
+    <data name="ThemeMotionQuickFeedbackLikeAButton" xml:space="preserve">
+        <value>快速反馈，比如按钮在悬停或按下时的颜色</value>
+    </data>
+    <data name="ThemeMotionMostChangesLikeAToggle" xml:space="preserve">
+        <value>大多数变化，比如开关切换或区块展开</value>
+    </data>
+    <data name="ThemeMotionBiggerMovesLikeACalendar" xml:space="preserve">
+        <value>较大的移动，比如日历滑到下个月</value>
+    </data>
+    <data name="ThemeMotionComingInStartsFastAnd" xml:space="preserve">
+        <value>进入：先快后慢，比如菜单或气泡框打开</value>
+    </data>
+    <data name="ThemeMotionGoingOutStartsSlowAnd" xml:space="preserve">
+        <value>退出：先慢后快，比如模态框、面板或底部提示条离开</value>
+    </data>
+    <data name="ThemeNavsFilters" xml:space="preserve">
+        <value>筛选</value>
+    </data>
+    <data name="ThemeNavsInStock" xml:space="preserve">
+        <value>有货</value>
+    </data>
+    <data name="ThemeNavsOnSale" xml:space="preserve">
+        <value>促销中</value>
+    </data>
+    <data name="ThemeNavsFilled" xml:space="preserve">
+        <value>填充</value>
+    </data>
+    <data name="ThemeNavsFirstLastAndSummary" xml:space="preserve">
+        <value>首页、末页和摘要</value>
+    </data>
+    <data name="ThemeNavsIconsAndCounts" xml:space="preserve">
+        <value>图标和计数</value>
+    </data>
+    <data name="ThemeNavsInbox" xml:space="preserve">
+        <value>收件箱</value>
+    </data>
+    <data name="ThemeNavsSent" xml:space="preserve">
+        <value>已发送</value>
+    </data>
+    <data name="ThemeNavsShops" xml:space="preserve">
+        <value>门店</value>
+    </data>
+    <data name="ThemeNavsReports" xml:space="preserve">
+        <value>报表</value>
+    </data>
+    <data name="ThemeNotificationsMessages" xml:space="preserve">
+        <value>消息</value>
+    </data>
+    <data name="ThemeNotificationsOverTheMaximum" xml:space="preserve">
+        <value>超过上限</value>
+    </data>
+    <data name="ThemeNotificationsDot" xml:space="preserve">
+        <value>圆点</value>
+    </data>
+    <data name="ThemeNotificationsOnItsOwn" xml:space="preserve">
+        <value>单独使用</value>
+    </data>
+    <data name="ThemeNotificationsNew" xml:space="preserve">
+        <value>新</value>
+    </data>
+    <data name="ThemeNotificationsTitleActionsAndDismiss" xml:space="preserve">
+        <value>标题、操作和关闭</value>
+    </data>
+    <data name="ThemeNotificationsYourCardExpiresSoon" xml:space="preserve">
+        <value>您的银行卡即将过期</value>
+    </data>
+    <data name="ThemeNotificationsUpdateItBeforeJune1" xml:space="preserve">
+        <value>请在 6 月 1 日前更新，以确保下一笔订单顺利完成。</value>
+    </data>
+    <data name="ThemeNotificationsUpdateCard" xml:space="preserve">
+        <value>更新银行卡</value>
+    </data>
+    <data name="ThemeNotificationsEveryLine" xml:space="preserve">
+        <value>所有行</value>
+    </data>
+    <data name="ThemeNotificationsOwner" xml:space="preserve">
+        <value>店主</value>
+    </data>
+    <data name="ThemeNotificationsInTheAmsterdamShop" xml:space="preserve">
+        <value>在 Amsterdam 门店</value>
+    </data>
+    <data name="ThemeNotificationsBackAt1400" xml:space="preserve">
+        <value>14:00 回来</value>
+    </data>
+    <data name="ThemeNotificationsInitials" xml:space="preserve">
+        <value>姓名首字母</value>
+    </data>
+    <data name="ThemeNotificationsShownFromAButton" xml:space="preserve">
+        <value>通过按钮显示</value>
+    </data>
+    <data name="ThemeNotificationsDismissible" xml:space="preserve">
+        <value>可关闭</value>
+    </data>
+    <data name="ThemeOverlaysDeliveryTimes" xml:space="preserve">
+        <value>送货时间</value>
+    </data>
+    <data name="ThemeOverlaysOrdersBefore1000Arrive" xml:space="preserve">
+        <value>10:00 前下的订单当天送达。</value>
+    </data>
+    <data name="ThemePickersInlineDial" xml:space="preserve">
+        <value>内嵌表盘</value>
+    </data>
+    <data name="ThemePickersEveryPart" xml:space="preserve">
+        <value>所有部件</value>
+    </data>
+    <data name="ThemePickersBrandColor" xml:space="preserve">
+        <value>品牌色</value>
+    </data>
+    <data name="ThemePickersInlineCalendar" xml:space="preserve">
+        <value>内嵌日历</value>
+    </data>
+    <data name="ThemePickersPickTheDates" xml:space="preserve">
+        <value>选择日期</value>
+    </data>
+    <data name="ThemePickersTheShopClosesAt18" xml:space="preserve">
+        <value>本店 18:00 打烊。</value>
+    </data>
+    <data name="ThemePickersInline" xml:space="preserve">
+        <value>内嵌</value>
+    </data>
+    <data name="ThemePickersOpensAt" xml:space="preserve">
+        <value>开门时间</value>
+    </data>
+    <data name="ThemePickersPickATime" xml:space="preserve">
+        <value>选择时间</value>
+    </data>
+    <data name="ThemePickersStay" xml:space="preserve">
+        <value>入住日期</value>
+    </data>
+    <data name="ThemeProgressDeterminate" xml:space="preserve">
+        <value>确定进度</value>
+    </data>
+    <data name="ThemeProgressIndeterminate" xml:space="preserve">
+        <value>不确定进度</value>
+    </data>
+    <data name="ThemeProgressSyncing" xml:space="preserve">
+        <value>正在同步</value>
+    </data>
+    <data name="ThemeProgressUploadFailed" xml:space="preserve">
+        <value>上传失败</value>
+    </data>
+    <data name="ThemeProgressTheConnectionDropped" xml:space="preserve">
+        <value>连接已断开。</value>
+    </data>
+    <data name="ThemeProgressCircular" xml:space="preserve">
+        <value>环形</value>
+    </data>
+    <data name="ThemeProgressStorage" xml:space="preserve">
+        <value>存储空间</value>
+    </data>
+    <data name="ThemeProgressSegments" xml:space="preserve">
+        <value>分段</value>
+    </data>
+    <data name="ThemeProgressStep3Of5" xml:space="preserve">
+        <value>第 3 步，共 5 步</value>
+    </data>
+    <data name="ThemeProgressStriped" xml:space="preserve">
+        <value>条纹</value>
+    </data>
+    <data name="ThemeProgressDownloadingTheMenu" xml:space="preserve">
+        <value>正在下载菜单</value>
+    </data>
+    <data name="ThemeProgressLine" xml:space="preserve">
+        <value>单行</value>
+    </data>
+    <data name="ThemeProgressParagraph" xml:space="preserve">
+        <value>段落</value>
+    </data>
+    <data name="ThemeProgressAvatarAndLines" xml:space="preserve">
+        <value>头像和多行</value>
+    </data>
+    <data name="ThemeProgressLoaded" xml:space="preserve">
+        <value>已加载</value>
+    </data>
+    <data name="ThemeShadowsTheShadowEachSurfaceLifts" xml:space="preserve">
+        <value>每种容器浮起时所用的阴影、通用等级，以及 24 级投影高度。</value>
+    </data>
+    <data name="ThemeShapeTheCornerRadiusScaleAnd" xml:space="preserve">
+        <value>圆角半径等级以及每类组件采用的半径，然后是边框宽度和焦点环。</value>
+    </data>
+    <data name="ThemeShapeBordersAndFocus" xml:space="preserve">
+        <value>边框和焦点</value>
+    </data>
+    <data name="ThemeSizesTheSizesComponentsAreBuilt" xml:space="preserve">
+        <value>构成组件的各种尺寸（每种都画成对应长度的条形），然后是间距单位、密度以及卡片和对话框的内边距。试试“密度”开关，看看它们如何变化。</value>
+    </data>
+    <data name="ThemeSizesSpacing" xml:space="preserve">
+        <value>间距</value>
+    </data>
+    <data name="ThemeSurfacesTheSurfacesThatFloatOver" xml:space="preserve">
+        <value>浮于页面之上的容器可以在这里通过各自的按钮打开；“打开浮层”开关可以让它们在链接和截图中保持打开。</value>
+    </data>
+    <data name="ThemeSurfacesIconAndDescription" xml:space="preserve">
+        <value>图标和说明</value>
+    </data>
+    <data name="ThemeSurfacesVisaEndingIn4242" xml:space="preserve">
+        <value>尾号 4242 的 Visa 卡</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromItsAnchor" xml:space="preserve">
+        <value>从锚点处打开</value>
+    </data>
+    <data name="ThemeSurfacesTitleBodyAndActions" xml:space="preserve">
+        <value>标题、正文和操作</value>
+    </data>
+    <data name="ThemeSurfacesAutumnMenu" xml:space="preserve">
+        <value>秋季菜单</value>
+    </data>
+    <data name="ThemeSurfacesStartsOnMonday" xml:space="preserve">
+        <value>周一开始</value>
+    </data>
+    <data name="ThemeSurfacesPublish" xml:space="preserve">
+        <value>发布</value>
+    </data>
+    <data name="ThemeSurfacesWithAnImage" xml:space="preserve">
+        <value>带图片</value>
+    </data>
+    <data name="ThemeSurfacesMonthlySalesReport" xml:space="preserve">
+        <value>月度销售报表</value>
+    </data>
+    <data name="ThemeSurfacesReadyToShare" xml:space="preserve">
+        <value>可以分享了</value>
+    </data>
+    <data name="ThemeSurfacesTwoPeopleReadingTheSales" xml:space="preserve">
+        <value>两个人在看销售图表</value>
+    </data>
+    <data name="ThemeSurfacesSalesGrew12OnLast" xml:space="preserve">
+        <value>销售额比上月增长 12%。</value>
+    </data>
+    <data name="ThemeSurfacesOutlined" xml:space="preserve">
+        <value>描边</value>
+    </data>
+    <data name="ThemeSurfacesCollapsedToAPeek" xml:space="preserve">
+        <value>收起，露出一部分</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromAButton" xml:space="preserve">
+        <value>通过按钮打开</value>
+    </data>
+    <data name="ThemeSurfacesShowLess" xml:space="preserve">
+        <value>收起</value>
+    </data>
+    <data name="ThemeSurfacesShowMore" xml:space="preserve">
+        <value>显示更多</value>
+    </data>
+    <data name="ThemeSurfacesDiscardChanges" xml:space="preserve">
+        <value>放弃更改</value>
+    </data>
+    <data name="ThemeSurfacesOpensFromCode" xml:space="preserve">
+        <value>通过代码打开</value>
+    </data>
+    <data name="ThemeSurfacesModalFromTheService" xml:space="preserve">
+        <value>由服务打开的模态框</value>
+    </data>
+    <data name="ThemeSurfacesFadedEdges" xml:space="preserve">
+        <value>边缘渐隐</value>
+    </data>
+    <data name="ThemeSurfacesSideBySide" xml:space="preserve">
+        <value>并排</value>
+    </data>
+    <data name="ThemeSurfacesResizeThePanels" xml:space="preserve">
+        <value>调整面板大小</value>
+    </data>
+    <data name="ThemeSurfacesOrderDetails" xml:space="preserve">
+        <value>订单详情</value>
+    </data>
+    <data name="ThemeSurfacesStacked" xml:space="preserve">
+        <value>上下排列</value>
+    </data>
+    <data name="ThemeSurfacesDiscardYourChanges" xml:space="preserve">
+        <value>放弃您的更改？</value>
+    </data>
+    <data name="ThemeSurfacesWhatYouTypedSinceThe" xml:space="preserve">
+        <value>自上次保存以来输入的内容将会丢失。</value>
+    </data>
+    <data name="ThemeSurfacesDiscard" xml:space="preserve">
+        <value>放弃</value>
+    </data>
+    <data name="ThemeOpenedByBitModalService" xml:space="preserve">
+        <value>由 BitModalService 打开</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
+        <value>任何组件都可以通过代码显示在模态框中，无需在页面上编写标记。</value>
+    </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>来自服务的面板</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>由 BitPanelService 打开</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>任何组件都可以通过代码显示在侧边面板中，无需在页面中编写标记。</value>
+    </data>
+    <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
+        <value>BitText 绘制的字体层级，然后是构成它的字体、字号和字重，最后是为某些组件内文字设置样式的设计令牌。</value>
+    </data>
+    <data name="ThemeTypographyFonts" xml:space="preserve">
+        <value>字体</value>
+    </data>
+    <data name="ThemeTypographyFontSizes" xml:space="preserve">
+        <value>字号</value>
+    </data>
+    <data name="ThemeTypographyFontWeights" xml:space="preserve">
+        <value>字重</value>
+    </data>
+    <data name="ThemeTypographyTextInsideComponents" xml:space="preserve">
+        <value>组件内的文字</value>
+    </data>
+    <data name="ThemeTypographyButtonsMenusAndOtherControls" xml:space="preserve">
+        <value>按钮、菜单和其他控件：文字的字重、字间距和大小写</value>
+    </data>
+    <data name="ThemeTypographyDialogsTheSizeAndWeight" xml:space="preserve">
+        <value>对话框：标题的字号和字重</value>
+    </data>
+    <data name="ThemeTypographyInputsTheWeightOfThe" xml:space="preserve">
+        <value>输入控件：字段上方标签的字重</value>
+    </data>
+    <data name="ThemeTypographyHeadersAndFootersTheLine" xml:space="preserve">
+        <value>页眉和页脚：文字的行高</value>
+    </data>
+    <data name="ThemeTypographyBitTextWithGutterTheSpace" xml:space="preserve">
+        <value>带 Gutter 的 BitText：段落下方的间距</value>
+    </data>
+    <data name="ThemeUtilitiesAnyTagStyledLikeA" xml:space="preserve">
+        <value>任意标签，套用组件样式</value>
+    </data>
+    <data name="ThemeUtilitiesTheBestCroissantIHad" xml:space="preserve">
+        <value>这是我在 Paris 以外吃过最好吃的可颂。</value>
+    </data>
+    <data name="ThemeUtilitiesSpinning" xml:space="preserve">
+        <value>旋转</value>
+    </data>
+    <data name="ThemeUtilitiesCoverRoundedWithAShadow" xml:space="preserve">
+        <value>裁剪填充，圆角，带阴影</value>
+    </data>
+    <data name="ThemeUtilitiesContainBordered" xml:space="preserve">
+        <value>完整显示，带边框</value>
+    </data>
+    <data name="ThemeUtilitiesUnderlinedWithAnIcon" xml:space="preserve">
+        <value>带下划线和图标</value>
+    </data>
+    <data name="ThemeUtilitiesReportAProblem" xml:space="preserve">
+        <value>报告问题</value>
+    </data>
+    <data name="ThemeUtilitiesWhatThisViewSWidth" xml:space="preserve">
+        <value>此视图宽度符合的条件</value>
+    </data>
+    <data name="ThemeUtilitiesNarrowerThanMd" xml:space="preserve">
+        <value>窄于 md</value>
+    </data>
+    <data name="ThemeUtilitiesMdOrWider" xml:space="preserve">
+        <value>md 或更宽</value>
+    </data>
+    <data name="ThemeUtilitiesOverABox" xml:space="preserve">
+        <value>覆盖在方框上</value>
+    </data>
+    <data name="ThemeUtilitiesPullTheListDown" xml:space="preserve">
+        <value>向下拉动列表</value>
+    </data>
+    <data name="ThemeUtilitiesWithText" xml:space="preserve">
+        <value>带文字</value>
+    </data>
+    <data name="ThemeUtilitiesOr" xml:space="preserve">
+        <value>或</value>
+    </data>
+    <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
+        <value>滚动方框</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>返回顶部</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>居中，最宽 24rem</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>无侧边距</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>终端</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>{0}的地图</value>
+    </data>
+    <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
+        <value>在方框内滑动</value>
+    </data>
+    <data name="ThemeUtilitiesSwipeOrDragHere" xml:space="preserve">
+        <value>在这里滑动或拖动</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedUp" xml:space="preserve">
+        <value>已向上滑动</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedDown" xml:space="preserve">
+        <value>已向下滑动</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedLeft" xml:space="preserve">
+        <value>已向左滑动</value>
+    </data>
+    <data name="ThemeUtilitiesSwipedRight" xml:space="preserve">
+        <value>已向右滑动</value>
+    </data>
+    <data name="ThemeUtilitiesForegrounds" xml:space="preserve">
+        <value>前景色</value>
+    </data>
+    <data name="ThemeUtilitiesPrimaryText" xml:space="preserve">
+        <value>主要文字</value>
+    </data>
+    <data name="ThemeUtilitiesSecondaryText" xml:space="preserve">
+        <value>次要文字</value>
+    </data>
+    <data name="ThemeUtilitiesTertiaryText" xml:space="preserve">
+        <value>第三级文字</value>
+    </data>
+    <data name="ThemeUtilitiesSaved" xml:space="preserve">
+        <value>已保存</value>
+    </data>
+    <data name="ThemeUtilitiesStyles" xml:space="preserve">
+        <value>样式</value>
+    </data>
+    <data name="ThemeUtilitiesBold" xml:space="preserve">
+        <value>粗体</value>
+    </data>
+    <data name="ThemeUtilitiesItalic" xml:space="preserve">
+        <value>斜体</value>
+    </data>
+    <data name="ThemeUtilitiesClampedToTwoLines" xml:space="preserve">
+        <value>最多显示两行</value>
+    </data>
+    <data name="ThemeSectionsOfThisPage" xml:space="preserve">
+        <value>本页各部分</value>
+    </data>
+    <data name="ThemeRenameTheShop" xml:space="preserve">
+        <value>重命名门店</value>
+    </data>
+    <data name="ThemeTheNewNameShowsOn" xml:space="preserve">
+        <value>新名称将从明天起显示在收据上。</value>
+    </data>
+    <data name="ThemeTokensScale" xml:space="preserve">
+        <value>等级</value>
+    </data>
+    <data name="ThemeTokensFamilies" xml:space="preserve">
+        <value>组件类别</value>
+    </data>
+    <data name="ThemeTokensElevation" xml:space="preserve">
+        <value>投影高度</value>
+    </data>
+    <data name="ThemeTokensControlHeight" xml:space="preserve">
+        <value>控件高度</value>
+    </data>
+    <data name="ThemeTokensControlPadding" xml:space="preserve">
+        <value>控件内边距</value>
+    </data>
+    <data name="ThemeTokensIcons" xml:space="preserve">
+        <value>图标</value>
+    </data>
+    <data name="ThemeTokensCheckboxesAndRadios" xml:space="preserve">
+        <value>复选框和单选按钮</value>
+    </data>
+    <data name="ThemeTokensListRows" xml:space="preserve">
+        <value>列表行</value>
+    </data>
+    <data name="ThemeTokensTabs" xml:space="preserve">
+        <value>标签页</value>
+    </data>
+    <data name="ThemeTokensLinesAndTracks" xml:space="preserve">
+        <value>线条和轨道</value>
+    </data>
+    <data name="ThemeTokensSwitches" xml:space="preserve">
+        <value>开关</value>
+    </data>
+    <data name="ThemeTokensSliderThumbs" xml:space="preserve">
+        <value>滑块手柄</value>
+    </data>
+    <data name="ThemeTokensBadges" xml:space="preserve">
+        <value>徽标</value>
+    </data>
+    <data name="ThemeTokensLimits" xml:space="preserve">
+        <value>上限</value>
+    </data>
+    <data name="ThemeLocalizationNote" xml:space="preserve">
+        <value>本页组件的文本并未全部翻译成每种语言。这并不代表不支持本地化：这里的每个组件都可以本地化，只是把它们的文本全部翻译出来，对本页的用途帮助不大。需要时，请让您的 AI 智能体补全翻译。</value>
+    </data>
+    <data name="AppDashboardTitle" xml:space="preserve">
+        <value>仪表板</value>
+    </data>
+    <data name="BuildingsMapView" xml:space="preserve">
+        <value>地图</value>
+    </data>
+    <data name="BuildingsTitle" xml:space="preserve">
+        <value>建筑</value>
+    </data>
+    <data name="LandingContact" xml:space="preserve">
+        <value>联系我们</value>
+    </data>
+    <data name="PosOrder" xml:space="preserve">
+        <value>订单</value>
+    </data>
+    <data name="PosOrdered" xml:space="preserve">
+        <value>已订购</value>
+    </data>
+    <data name="PosPayment" xml:space="preserve">
+        <value>支付方式</value>
+    </data>
+    <data name="PosPaymentCard" xml:space="preserve">
+        <value>银行卡</value>
+    </data>
+    <data name="PosRecentOrders" xml:space="preserve">
+        <value>最近订单</value>
+    </data>
+    <data name="PosTeam" xml:space="preserve">
+        <value>团队</value>
+    </data>
+    <data name="TourBack" xml:space="preserve">
+        <value>上一步</value>
+    </data>
+    <data name="ThemeInputsCheckThisToContinue" xml:space="preserve">
+        <value>请勾选此项以继续。</value>
+    </data>
+    <data name="ThemeInputsAttachAPdfOfUpTo5Mb" xml:space="preserve">
+        <value>请附上不超过 5 MB 的 PDF 文件。</value>
+    </data>
+    <data name="ThemeInputsPickAtLeastOneStar" xml:space="preserve">
+        <value>请至少选择一颗星。</value>
+    </data>
+    <data name="ThemeInputsTypeAtLeastThreeLetters" xml:space="preserve">
+        <value>请至少输入三个字母。</value>
+    </data>
+    <data name="ThemeInputsKeepItAt80OrBelow" xml:space="preserve">
+        <value>请保持在 80 或以下。</value>
+    </data>
+    <data name="ThemeInputsTurnNotificationsOnToGet" xml:space="preserve">
+        <value>请开启通知以接收订单动态。</value>
+    </data>
+    <data name="ThemeNotificationsSetAGoal" xml:space="preserve">
+        <value>设定目标</value>
+    </data>
+    <data name="ThemePickersTooLightToReadOnWhite" xml:space="preserve">
+        <value>颜色太浅，在白色背景上难以阅读。</value>
+    </data>
+    <data name="ThemePickersStayAtLeastTwoNights" xml:space="preserve">
+        <value>请至少入住两晚。</value>
+    </data>
+    <data name="ThemeUtilitiesPressAndHoldTheBox" xml:space="preserve">
+        <value>长按方框</value>
+    </data>
+    <data name="ThemeUtilitiesPressAndHoldHere" xml:space="preserve">
+        <value>在这里长按</value>
+    </data>
+    <data name="ThemeUtilitiesPressedAndHeld" xml:space="preserve">
+        <value>已长按</value>
+    </data>
+    <data name="PosNoGoalSet" xml:space="preserve">
+        <value>未设定目标</value>
+    </data>
+    <data name="PosNoGoalSetDescription" xml:space="preserve">
+        <value>设定销售目标，即可查看门店离目标还有多远。</value>
+    </data>
+</root>

@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="PosStockOatMilk" xml:space="preserve">
+        <value>ओट मिल्क</value>
+    </data>
+    <data name="PosBusy" xml:space="preserve">
+        <value>व्यस्त</value>
+    </data>
+    <data name="PosStore" xml:space="preserve">
+        <value>स्टोर</value>
+    </data>
+    <data name="ThemeAiHowDidTheStoresDo" xml:space="preserve">
+        <value>इस हफ़्ते स्टोर कैसे चले?</value>
+    </data>
+    <data name="ThemeAiWhatRunsOutBeforeFriday" xml:space="preserve">
+        <value>शुक्रवार से पहले क्या ख़त्म हो जाएगा?</value>
+    </data>
+    <data name="ThemeAiOverThe100MBLimit" xml:space="preserve">
+        <value>100 एमबी की सीमा से ज़्यादा</value>
+    </data>
+    <data name="ThemeAiCanYouCheckThisDelivery" xml:space="preserve">
+        <value>क्या आप इस डिलीवरी नोट को हमारे ऑर्डर से मिला सकते हैं?</value>
+    </data>
+    <data name="ThemeAiTheDeliveryNoteLists24" xml:space="preserve">
+        <value>डिलीवरी नोट में ऑर्डर के मुताबिक़ **24 ओट मिल्क** और **60 क्रोइसैंट** हैं। पेपर कप</value>
+    </data>
+    <data name="ThemeAiCheckingTheStockInUtrecht" xml:space="preserve">
+        <value>Utrecht में स्टॉक जाँचा जा रहा है</value>
+    </data>
+    <data name="ThemeAiTheAssistantCouldNotAnswer" xml:space="preserve">
+        <value>असिस्टेंट जवाब नहीं दे सका। थोड़ी देर में फिर से कोशिश करें।</value>
+    </data>
+    <data name="ThemeAiJoinedTheConversation" xml:space="preserve">
+        <value>{0} बातचीत में शामिल हुए।</value>
+    </data>
+    <data name="ThemeAiWeeklySalesReview" xml:space="preserve">
+        <value>हफ़्ते की बिक्री की समीक्षा</value>
+    </data>
+    <data name="ThemeAiRotterdamGrewMostThanksTo" xml:space="preserve">
+        <value>टैरेस की बदौलत Rotterdam में सबसे ज़्यादा बढ़त हुई।</value>
+    </data>
+    <data name="ThemeAiOrderPlacedForFridayMorning" xml:space="preserve">
+        <value>शुक्रवार सुबह के लिए ऑर्डर दे दिया गया।</value>
+    </data>
+    <data name="ThemeAiTwoDraftsOfThePoster" xml:space="preserve">
+        <value>पोस्टर के टेक्स्ट के दो ड्राफ़्ट।</value>
+    </data>
+    <data name="ThemeAiHolidayOpeningHours" xml:space="preserve">
+        <value>छुट्टियों में खुलने का समय</value>
+    </data>
+    <data name="ThemeAiPublishedOnEveryStorePage" xml:space="preserve">
+        <value>हर स्टोर पेज पर प्रकाशित।</value>
+    </data>
+    <data name="ThemeAiTeamScheduleForJune" xml:space="preserve">
+        <value>जून के लिए टीम का शेड्यूल</value>
+    </data>
+    <data name="ThemeAiThreeShiftsStillOpen" xml:space="preserve">
+        <value>तीन शिफ़्ट अभी भी खाली हैं।</value>
+    </data>
+    <data name="ThemeAiCompareTheBakeries" xml:space="preserve">
+        <value>बेकरियों की तुलना करें</value>
+    </data>
+    <data name="ThemeAiDekkerDeliversEarliest" xml:space="preserve">
+        <value>Dekker सबसे जल्दी डिलीवर करता है।</value>
+    </data>
+    <data name="ThemeAiSunny" xml:space="preserve">
+        <value>धूप</value>
+    </data>
+    <data name="ThemeAiTwoPeopleReadingASales" xml:space="preserve">
+        <value>दो लोग आवर्धक लेंस से बिक्री का चार्ट पढ़ते हुए</value>
+    </data>
+    <data name="ThemeAiTheWeeklyReportAsAn" xml:space="preserve">
+        <value>साप्ताहिक रिपोर्ट, एक चित्र के रूप में</value>
+    </data>
+    <data name="ThemeAiRotterdamGrewMostThisWeek" xml:space="preserve">
+        <value>इस हफ़्ते Rotterdam में सबसे ज़्यादा बढ़त हुई, **नए टैरेस** और शनिवार को देर तक खुले रहने की बदौलत।</value>
+    </data>
+    <data name="ThemeAiRotterdamGrewMostThisWeekThanksTo" xml:space="preserve">
+        <value>इस हफ़्ते Rotterdam में सबसे ज़्यादा बढ़त हुई, **नए टैरेस** और</value>
+    </data>
+    <data name="ThemeAiOrderPO1042IsBooked" xml:space="preserve">
+        <value>ऑर्डर PO-1042 शुक्रवार 7:00 बजे के लिए बुक है।</value>
+    </data>
+    <data name="ThemeAiHereIsTheOrderI" xml:space="preserve">
+        <value>यह रहा मेरा तैयार किया ऑर्डर, उस डिलीवरी नोट के साथ जिसके आधार पर यह बना है।</value>
+    </data>
+    <data name="ThemeAiTheWeekSSalesAre" xml:space="preserve">
+        <value>हफ़्ते की बिक्री के आँकड़े आ गए हैं। अब हर स्टोर की पिछले हफ़्ते से तुलना करूँ और देखूँ कि सबसे ज़्यादा क्या बदला।</value>
+    </data>
+    <data name="ThemeAiCompareEachStoreSNet" xml:space="preserve">
+        <value>हर स्टोर की शुद्ध बिक्री की पिछले हफ़्ते से तुलना करूँ, फिर बताऊँ कि सबसे ज़्यादा क्या बदला और क्यों।</value>
+    </data>
+    <data name="ThemeAiUtrechtHadItsBestSaturday" xml:space="preserve">
+        <value>**Utrecht** में मार्च के बाद सबसे अच्छा शनिवार रहा: 412 ऑर्डर, ज़्यादातर दोपहर से पहले।</value>
+    </data>
+    <data name="ThemeAiUtrechtHadItsBestSaturdaySinceMarch" xml:space="preserve">
+        <value>**Utrecht** में मार्च के बाद सबसे अच्छा शनिवार रहा: 412 ऑर्डर, ज़्यादातर</value>
+    </data>
+    <data name="ThemeAiPlaceTheOrder" xml:space="preserve">
+        <value>ऑर्डर दें</value>
+    </data>
+    <data name="ThemeAiOrder24OatMilk60" xml:space="preserve">
+        <value>Dekker से शुक्रवार 7:00 बजे के लिए 24 ओट मिल्क, 60 क्रोइसैंट और 20 पेपर कप ऑर्डर करें?</value>
+    </data>
+    <data name="ThemeAiDeleteAPriceList" xml:space="preserve">
+        <value>प्राइस लिस्ट हटाएँ</value>
+    </data>
+    <data name="ThemeAiPermanentlyDeleteTheMarchPrice" xml:space="preserve">
+        <value>मार्च की प्राइस लिस्ट हमेशा के लिए हटाएँ? इसे वापस नहीं लिया जा सकता।</value>
+    </data>
+    <data name="ThemeAiSales" xml:space="preserve">
+        <value>बिक्री</value>
+    </data>
+    <data name="ThemeAiReading18Of30Days" xml:space="preserve">
+        <value>30 में से 18 दिन पढ़े जा रहे हैं</value>
+    </data>
+    <data name="ThemeAiStock" xml:space="preserve">
+        <value>स्टॉक</value>
+    </data>
+    <data name="ThemeAiDeliveries" xml:space="preserve">
+        <value>डिलीवरी</value>
+    </data>
+    <data name="ThemeAiTheSupplierSSystemDid" xml:space="preserve">
+        <value>सप्लायर के सिस्टम ने जवाब नहीं दिया।</value>
+    </data>
+    <data name="ThemeAiYouDeclinedThisToolCall" xml:space="preserve">
+        <value>आपने इस टूल कॉल को अस्वीकार किया।</value>
+    </data>
+    <data name="ThemeAiExportTheReport" xml:space="preserve">
+        <value>रिपोर्ट एक्सपोर्ट करें</value>
+    </data>
+    <data name="ThemeAiUtrechtHas4CartonsOf" xml:space="preserve">
+        <value>Utrecht में ओट मिल्क के 4 कार्टन बचे हैं, गुरुवार तक के लिए काफ़ी।</value>
+    </data>
+    <data name="ThemeAiThereIsNoStoreCalled" xml:space="preserve">
+        <value>Haarlem नाम का कोई स्टोर नहीं है।</value>
+    </data>
+    <data name="ThemeAiTheSalesServiceDidNot" xml:space="preserve">
+        <value>बिक्री सेवा ने समय पर जवाब नहीं दिया।</value>
+    </data>
+    <data name="ThemeAiTheProviderSContentFilter" xml:space="preserve">
+        <value>प्रोवाइडर के कंटेंट फ़िल्टर ने यह अनुरोध रोक दिया।</value>
+    </data>
+    <data name="ThemeAiSalesReportWeek20" xml:space="preserve">
+        <value>बिक्री रिपोर्ट, हफ़्ता 20</value>
+    </data>
+    <data name="ThemeAiNetSalesOfEveryStore" xml:space="preserve">
+        <value>हर स्टोर की शुद्ध बिक्री, दिन के हिसाब से।</value>
+    </data>
+    <data name="ThemeAiSupplierPriceList2026" xml:space="preserve">
+        <value>सप्लायर प्राइस लिस्ट 2026</value>
+    </data>
+    <data name="ThemeAiPurchasing" xml:space="preserve">
+        <value>ख़रीद</value>
+    </data>
+    <data name="ThemeAiOpeningHoursOfTheStores" xml:space="preserve">
+        <value>स्टोरों के खुलने का समय</value>
+    </data>
+    <data name="ThemeAiStoreWebsite" xml:space="preserve">
+        <value>स्टोर वेबसाइट</value>
+    </data>
+    <data name="ThemeAiRotterdamNetSalesUp12" xml:space="preserve">
+        <value>Rotterdam: शुद्ध बिक्री पिछले हफ़्ते से 12.1% ज़्यादा।</value>
+    </data>
+    <data name="ThemeAiOatMilkPerCartonOf" xml:space="preserve">
+        <value>ओट मिल्क, 12 का एक कार्टन: €21.60।</value>
+    </data>
+    <data name="ThemeAiStoreAssistant" xml:space="preserve">
+        <value>स्टोर असिस्टेंट</value>
+    </data>
+    <data name="ThemeAiThinksItThroughAndUses" xml:space="preserve">
+        <value>अच्छी तरह सोचता है और स्टोर के टूल इस्तेमाल करता है।</value>
+    </data>
+    <data name="ThemeAiShortAnswersRightAway" xml:space="preserve">
+        <value>छोटे जवाब, तुरंत।</value>
+    </data>
+    <data name="ThemeAiVision" xml:space="preserve">
+        <value>विज़न</value>
+    </data>
+    <data name="ThemeAiReadsPhotosOfShelvesAnd" xml:space="preserve">
+        <value>शेल्फ़ और रसीदों की फ़ोटो पढ़ता है।</value>
+    </data>
+    <data name="ThemeAi3ProductsRunOutBefore" xml:space="preserve">
+        <value>3 उत्पाद शुक्रवार से पहले ख़त्म हो जाएँगे।</value>
+    </data>
+    <data name="ThemeAi2Of3StorePages" xml:space="preserve">
+        <value>3 में से 2 स्टोर पेज सहेजे नहीं जा सके।</value>
+    </data>
+    <data name="ThemeAiRotterdamThePageIsOpen" xml:space="preserve">
+        <value>Rotterdam: पेज किसी दूसरे एडिटर में खुला है।</value>
+    </data>
+    <data name="ThemeAiUtrechtThePageIsOpen" xml:space="preserve">
+        <value>Utrecht: पेज किसी दूसरे एडिटर में खुला है।</value>
+    </data>
+    <data name="ThemeAiReadThisWeekSSales" xml:space="preserve">
+        <value>इस हफ़्ते की बिक्री पढ़ें</value>
+    </data>
+    <data name="ThemeAiCroissantsUp18OatMilk" xml:space="preserve">
+        <value>क्रोइसैंट 18% ऊपर, ओट मिल्क 9% ऊपर</value>
+    </data>
+    <data name="ThemeAiCheckTheStockInThe" xml:space="preserve">
+        <value>पीछे वाले कमरे में स्टॉक जाँचें</value>
+    </data>
+    <data name="ThemeAi3ProductsRunOutBeforeFriday" xml:space="preserve">
+        <value>3 उत्पाद शुक्रवार से पहले ख़त्म होंगे</value>
+    </data>
+    <data name="ThemeAiDraftTheOrder" xml:space="preserve">
+        <value>ऑर्डर का ड्राफ़्ट बनाएँ</value>
+    </data>
+    <data name="ThemeAiSendItToTheSupplier" xml:space="preserve">
+        <value>इसे सप्लायर को भेजें</value>
+    </data>
+    <data name="ThemeAi24OatMilk60Croissants" xml:space="preserve">
+        <value>24 ओट मिल्क, 60 क्रोइसैंट, 20 पेपर कप</value>
+    </data>
+    <data name="ThemeAiPickADeliverySlot" xml:space="preserve">
+        <value>डिलीवरी का समय चुनें</value>
+    </data>
+    <data name="ThemeAiDekkerCanDeliverOnFriday" xml:space="preserve">
+        <value>Dekker शुक्रवार 7:00 बजे या शनिवार 9:00 बजे डिलीवर कर सकता है। मैं कौन-सा बुक करूँ?</value>
+    </data>
+    <data name="ThemeAiSaturday900" xml:space="preserve">
+        <value>शनिवार, 9:00</value>
+    </data>
+    <data name="ThemeAiOrderPO1042ConfirmedFor" xml:space="preserve">
+        <value>ऑर्डर PO-1042 शुक्रवार 7:00 बजे के लिए पक्का</value>
+    </data>
+    <data name="ThemeAiOpeningHoursAgent" xml:space="preserve">
+        <value>खुलने के समय वाला एजेंट</value>
+    </data>
+    <data name="ThemeAiPublishTheHolidayOpeningHours" xml:space="preserve">
+        <value>छुट्टियों में खुलने का समय हर स्टोर पेज पर प्रकाशित करें</value>
+    </data>
+    <data name="ThemeAiTheRunStoppedBeforeAnnouncing" xml:space="preserve">
+        <value>नए समय की घोषणा से पहले ही रन रुक गया।</value>
+    </data>
+    <data name="ThemeAiCollectTheHoursFromThe" xml:space="preserve">
+        <value>स्टोर मैनेजरों से समय इकट्ठा करें</value>
+    </data>
+    <data name="ThemeAiHoursFromAll3Store" xml:space="preserve">
+        <value>सभी 3 स्टोर मैनेजरों से मिला समय</value>
+    </data>
+    <data name="ThemeAiUpdateTheStorePages" xml:space="preserve">
+        <value>स्टोर पेज अपडेट करें</value>
+    </data>
+    <data name="ThemeAiAnnounceTheNewHours" xml:space="preserve">
+        <value>नए समय की घोषणा करें</value>
+    </data>
+    <data name="ThemeAiComparedWithTheSameWeek" xml:space="preserve">
+        <value>पिछले साल के इसी हफ़्ते की तुलना में।</value>
+    </data>
+    <data name="ThemeAiRestockAgent" xml:space="preserve">
+        <value>स्टॉक भरने वाला एजेंट</value>
+    </data>
+    <data name="ThemeAiRestockTheUtrechtStoreBefore" xml:space="preserve">
+        <value>सप्ताहांत से पहले Utrecht स्टोर में फिर से स्टॉक भरें</value>
+    </data>
+    <data name="ThemeAiEveryStoreKeepsItsUsual" xml:space="preserve">
+        <value>हर स्टोर अपने सामान्य समय पर खुलेगा, सिवाय इन दिनों के:</value>
+    </data>
+    <data name="ThemeAiOrdersPlacedInTheApp" xml:space="preserve">
+        <value>उन दिनों ऐप में दिए गए ऑर्डर सामान्य से एक घंटा देर से तैयार होंगे।</value>
+    </data>
+    <data name="ThemeAiFirstDraft" xml:space="preserve">
+        <value>पहला ड्राफ़्ट</value>
+    </data>
+    <data name="ThemeAiPriceChangesForJune" xml:space="preserve">
+        <value>जून के लिए कीमतों में बदलाव</value>
+    </data>
+    <data name="ThemeAiNoChange" xml:space="preserve">
+        <value>कोई बदलाव नहीं</value>
+    </data>
+    <data name="ThemeAiFromTheSupplierSNew" xml:space="preserve">
+        <value>सप्लायर की नई प्राइस लिस्ट से</value>
+    </data>
+    <data name="ThemeAiByWhatSells" xml:space="preserve">
+        <value>बिक्री के हिसाब से</value>
+    </data>
+    <data name="ThemeAiUntilTheNextDelivery" xml:space="preserve">
+        <value>अगली डिलीवरी तक</value>
+    </data>
+    <data name="ThemeAiEmailToTheSupplier" xml:space="preserve">
+        <value>सप्लायर को ईमेल</value>
+    </data>
+    <data name="ThemeAiDearDekkerTeam" xml:space="preserve">
+        <value>प्रिय Dekker टीम,</value>
+    </data>
+    <data name="ThemeAiCouldYouDeliverTheOrder" xml:space="preserve">
+        <value>क्या आप नीचे दिया गया ऑर्डर शुक्रवार 7:00 बजे हमारे Utrecht स्टोर पर पहुँचा सकते हैं? पीछे का दरवाज़ा</value>
+    </data>
+    <data name="ThemeAiNetSalesCameTo34" xml:space="preserve">
+        <value>शुद्ध बिक्री **€34,820** रही, पिछले हफ़्ते से 8.4% ज़्यादा।</value>
+    </data>
+    <data name="ThemeAiRotterdamGrewMostThanksToTheNew" xml:space="preserve">
+        <value>नए टैरेस की बदौलत Rotterdam में सबसे ज़्यादा बढ़त हुई।</value>
+    </data>
+    <data name="ThemeAiWillItBeWarmEnough" xml:space="preserve">
+        <value>क्या कल Amsterdam में टैरेस के लिए मौसम काफ़ी गर्म रहेगा?</value>
+    </data>
+    <data name="ThemeAiYesItWillBeMild" xml:space="preserve">
+        <value>हाँ। मौसम सुहाना और ज़्यादातर सूखा रहेगा, इसलिए टैरेस दोपहर में खुल सकता है।</value>
+    </data>
+    <data name="ThemeAiPartlyCloudy" xml:space="preserve">
+        <value>आंशिक रूप से बादल</value>
+    </data>
+    <data name="ThemeAiThreeProductsRunOutBefore" xml:space="preserve">
+        <value>तीन उत्पाद शुक्रवार की डिलीवरी से पहले ख़त्म हो जाएँगे:</value>
+    </data>
+    <data name="ThemeAi4CartonsLeftEnoughUntil" xml:space="preserve">
+        <value>4 कार्टन बचे, गुरुवार तक के लिए काफ़ी</value>
+    </data>
+    <data name="ThemeAiRotterdamGrewMostThisWeek2" xml:space="preserve">
+        <value>इस हफ़्ते Rotterdam में सबसे ज़्यादा बढ़त हुई।</value>
+    </data>
+    <data name="ThemeAiOatMilkCosts2160" xml:space="preserve">
+        <value>Dekker से ओट मिल्क का 12 वाला कार्टन €21.60 का पड़ता है।</value>
+    </data>
+    <data name="ThemeAiBookTheDelivery" xml:space="preserve">
+        <value>डिलीवरी बुक करें</value>
+    </data>
+    <data name="ThemeAiCheckWhatIFilledIn" xml:space="preserve">
+        <value>ऑर्डर भेजने से पहले देख लें कि मैंने क्या भरा है।</value>
+    </data>
+    <data name="ThemeAiSendTheOrder" xml:space="preserve">
+        <value>ऑर्डर भेजें</value>
+    </data>
+    <data name="ThemeAiCrates" xml:space="preserve">
+        <value>क्रेट</value>
+    </data>
+    <data name="ThemeAiBeforeOpeningTime" xml:space="preserve">
+        <value>खुलने के समय से पहले</value>
+    </data>
+    <data name="ThemeAiTheDriverHasAKey" xml:space="preserve">
+        <value>ड्राइवर के पास पीछे के दरवाज़े की चाबी है।</value>
+    </data>
+    <data name="ThemeAiNotesForTheDriver" xml:space="preserve">
+        <value>ड्राइवर के लिए नोट्स</value>
+    </data>
+    <data name="ThemeAiAnythingTheDriverShouldKnow" xml:space="preserve">
+        <value>ड्राइवर को जो कुछ भी पता होना चाहिए</value>
+    </data>
+    <data name="ThemeAiWeekendChecklist" xml:space="preserve">
+        <value>सप्ताहांत की चेकलिस्ट</value>
+    </data>
+    <data name="ThemeAiBeforeSaturdayEveryStoreChecks" xml:space="preserve">
+        <value>**शनिवार** से पहले हर स्टोर अपना स्टॉक, टैरेस और टीम जाँचता है। *Rotterdam* एक घंटा पहले खुलता है।</value>
+    </data>
+    <data name="ThemeAiBookTheFridayDelivery" xml:space="preserve">
+        <value>शुक्रवार की डिलीवरी बुक करें</value>
+    </data>
+    <data name="ThemeAiPutTheTerraceHeatersOut" xml:space="preserve">
+        <value>टैरेस हीटर बाहर लगाएँ</value>
+    </data>
+    <data name="ThemeAiAFullShelfAtOpening" xml:space="preserve">
+        <value>खुलते वक़्त भरी शेल्फ़, बंद होते वक़्त की छूट से ज़्यादा बिक्री लाती है।</value>
+    </data>
+    <data name="ThemeAiEverySampleHereIsStatic" xml:space="preserve">
+        <value>यहाँ हर नमूना स्थिर है: इस पेज पर कुछ भी किसी मॉडल को कॉल नहीं करता।</value>
+    </data>
+    <data name="ThemeAiWithToolCalls" xml:space="preserve">
+        <value>टूल कॉल के साथ</value>
+    </data>
+    <data name="ThemeAiNotInTheConversation" xml:space="preserve">
+        <value>बातचीत में नहीं</value>
+    </data>
+    <data name="ThemeAiDocument" xml:space="preserve">
+        <value>दस्तावेज़</value>
+    </data>
+    <data name="ThemeAiSeveralVersions" xml:space="preserve">
+        <value>कई संस्करण</value>
+    </data>
+    <data name="ThemeAiBeingWritten" xml:space="preserve">
+        <value>लिखा जा रहा है</value>
+    </data>
+    <data name="ThemeAiImage" xml:space="preserve">
+        <value>इमेज</value>
+    </data>
+    <data name="ThemeAiRemovable" xml:space="preserve">
+        <value>हटाने योग्य</value>
+    </data>
+    <data name="ThemeAiAskAboutSalesStockThe" xml:space="preserve">
+        <value>बिक्री, स्टॉक, टीम या टैरेस के लिए मौसम के बारे में पूछें।</value>
+    </data>
+    <data name="ThemeAiTheAssistantCanMakeMistakes" xml:space="preserve">
+        <value>असिस्टेंट से गलती हो सकती है। ज़रूरी बातें जाँच लें।</value>
+    </data>
+    <data name="ThemeAiFromTheUser" xml:space="preserve">
+        <value>उपयोगकर्ता की ओर से</value>
+    </data>
+    <data name="ThemeAiFromTheSystem" xml:space="preserve">
+        <value>सिस्टम की ओर से</value>
+    </data>
+    <data name="ThemeAiWithAFileName" xml:space="preserve">
+        <value>फ़ाइल नाम के साथ</value>
+    </data>
+    <data name="ThemeAiWithoutAHeader" xml:space="preserve">
+        <value>हेडर के बिना</value>
+    </data>
+    <data name="ThemeAiLineNumbers" xml:space="preserve">
+        <value>पंक्ति संख्याएँ</value>
+    </data>
+    <data name="ThemeAiPlentyLeft" xml:space="preserve">
+        <value>काफ़ी बाकी</value>
+    </data>
+    <data name="ThemeAiFillingUp" xml:space="preserve">
+        <value>भर रहा है</value>
+    </data>
+    <data name="ThemeAiAlmostFull" xml:space="preserve">
+        <value>लगभग भरा</value>
+    </data>
+    <data name="ThemeAiWithTheUnsentPrompt" xml:space="preserve">
+        <value>बिना भेजे प्रॉम्प्ट के साथ</value>
+    </data>
+    <data name="ThemeAiWithItsLabel" xml:space="preserve">
+        <value>अपने लेबल के साथ</value>
+    </data>
+    <data name="ThemeAiWithRetry" xml:space="preserve">
+        <value>फिर से कोशिश के साथ</value>
+    </data>
+    <data name="ThemeAiWithoutRetry" xml:space="preserve">
+        <value>फिर से कोशिश के बिना</value>
+    </data>
+    <data name="ThemeAiSubmitted" xml:space="preserve">
+        <value>जमा किया गया</value>
+    </data>
+    <data name="ThemeAiRegistered" xml:space="preserve">
+        <value>पंजीकृत</value>
+    </data>
+    <data name="ThemeAiNotRegistered" xml:space="preserve">
+        <value>पंजीकृत नहीं</value>
+    </data>
+    <data name="ThemeAiPropsThatDonTFit" xml:space="preserve">
+        <value>मेल न खाने वाले प्रॉप्स</value>
+    </data>
+    <data name="ThemeAiAFormattedAnswer" xml:space="preserve">
+        <value>फ़ॉर्मैट किया हुआ जवाब</value>
+    </data>
+    <data name="ThemeAiPinned" xml:space="preserve">
+        <value>पिन किया हुआ</value>
+    </data>
+    <data name="ThemeAiRated" xml:space="preserve">
+        <value>रेटिंग दी हुई</value>
+    </data>
+    <data name="ThemeAiAPartOfEachKind" xml:space="preserve">
+        <value>हर तरह का एक हिस्सा</value>
+    </data>
+    <data name="ThemeAiGenerating" xml:space="preserve">
+        <value>जनरेट हो रहा है</value>
+    </data>
+    <data name="ThemeAiWithoutALink" xml:space="preserve">
+        <value>लिंक के बिना</value>
+    </data>
+    <data name="ThemeAiRecord" xml:space="preserve">
+        <value>रिकॉर्ड</value>
+    </data>
+    <data name="ThemeAiWithCitations" xml:space="preserve">
+        <value>उद्धरणों के साथ</value>
+    </data>
+    <data name="ThemeAiWithALabel" xml:space="preserve">
+        <value>लेबल के साथ</value>
+    </data>
+    <data name="ThemeAiReadingTheSalesReport" xml:space="preserve">
+        <value>बिक्री रिपोर्ट पढ़ी जा रही है</value>
+    </data>
+    <data name="ThemeAiTokens" xml:space="preserve">
+        <value>टोकन</value>
+    </data>
+    <data name="ThemeAiWithTheCost" xml:space="preserve">
+        <value>लागत के साथ</value>
+    </data>
+    <data name="ThemeAiWithSpeedAndLatency" xml:space="preserve">
+        <value>गति और लेटेंसी के साथ</value>
+    </data>
+    <data name="ThemeAiInDetail" xml:space="preserve">
+        <value>विस्तार से</value>
+    </data>
+    <data name="ThemeAiAskTheStoreAssistant" xml:space="preserve">
+        <value>स्टोर असिस्टेंट से पूछें...</value>
+    </data>
+    <data name="ThemeAiWhatTheAssistantCanSee" xml:space="preserve">
+        <value>असिस्टेंट क्या देख सकता है</value>
+    </data>
+    <data name="ThemeAiSalesStockAndTheTeam" xml:space="preserve">
+        <value>आपके स्टोरों की बिक्री, स्टॉक और टीम का शेड्यूल। आपके ग्राहकों के भुगतान विवरण कभी नहीं।</value>
+    </data>
+    <data name="ThemeAiRotterdamGrewMostThisWeek3" xml:space="preserve">
+        <value>इस हफ़्ते Rotterdam में सबसे ज़्यादा बढ़त</value>
+    </data>
+    <data name="ThemeAiThisChatIsASample" xml:space="preserve">
+        <value>यह चैट थीम पेज पर एक नमूना है, इसलिए कोई मॉडल इसका जवाब नहीं देता।</value>
+    </data>
+    <data name="ThemeAiHigh" xml:space="preserve">
+        <value>अधिकतम {0}</value>
+    </data>
+    <data name="ThemeAiLow" xml:space="preserve">
+        <value>न्यूनतम {0}</value>
+    </data>
+    <data name="ThemeAiChanceOfRain" xml:space="preserve">
+        <value>बारिश की संभावना {0}%</value>
+    </data>
+</root>

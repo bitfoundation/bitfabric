@@ -132,7 +132,7 @@ to set up, and `AddBuilding`, how someone adds a building, told on the demo's bu
 ## 6. Keep it or let it go
 
 - When the user wants to keep it in the repository, move its catalog entry's title, summary and version notes into
-  `WorkbenchStrings.resx` in every language the Workbench has, which its tests check, and commit it with the work it
+  `Resources/WorkbenchStrings.resx` in every language the Workbench has, which its tests check, and commit it with the work it
   explains.
 - Otherwise delete its folder and its catalog entry once the user is done with it, and its file in the `Boards` folder.
 - A board that holds what must not be public, like figures not announced yet or a customer's data, starts with the line

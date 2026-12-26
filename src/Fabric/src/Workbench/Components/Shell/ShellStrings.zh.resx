@@ -1,0 +1,777 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Rotate" xml:space="preserve">
+        <value>旋转</value>
+    </data>
+    <data name="OpenInNewTab" xml:space="preserve">
+        <value>在新标签页中打开</value>
+    </data>
+    <data name="RemoveView" xml:space="preserve">
+        <value>移除此视图</value>
+    </data>
+    <data name="NoChrome" xml:space="preserve">
+        <value>无应用外壳</value>
+    </data>
+    <data name="Device" xml:space="preserve">
+        <value>设备</value>
+    </data>
+    <data name="Portrait" xml:space="preserve">
+        <value>纵向</value>
+    </data>
+    <data name="Landscape" xml:space="preserve">
+        <value>横向</value>
+    </data>
+    <data name="DeviceFrame" xml:space="preserve">
+        <value>设备外框</value>
+    </data>
+    <data name="DataState" xml:space="preserve">
+        <value>数据</value>
+    </data>
+    <data name="DataStateHint" xml:space="preserve">
+        <value>页面会在短暂延迟后从内存读取数据，因此这里可以展示每种状态，包括在真实应用中难以捕捉的状态。</value>
+    </data>
+    <data name="AppSection" xml:space="preserve">
+        <value>应用</value>
+    </data>
+    <data name="AppChrome" xml:space="preserve">
+        <value>应用外壳</value>
+    </data>
+    <data name="AppChromeHint" xml:space="preserve">
+        <value>应用的导航面板、页眉、账户菜单和底部栏。</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>同意横幅</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>应用的隐私询问，就像首次访问时一样。</value>
+    </data>
+    <data name="SignInState" xml:space="preserve">
+        <value>登录状态</value>
+    </data>
+    <data name="Theme" xml:space="preserve">
+        <value>主题</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>语言</value>
+    </data>
+    <data name="Reset" xml:space="preserve">
+        <value>重置</value>
+    </data>
+    <data name="DeviceGroupPhone" xml:space="preserve">
+        <value>手机</value>
+    </data>
+    <data name="DeviceGroupFoldable" xml:space="preserve">
+        <value>折叠屏</value>
+    </data>
+    <data name="DeviceGroupTablet" xml:space="preserve">
+        <value>平板电脑</value>
+    </data>
+    <data name="DeviceGroupLaptop" xml:space="preserve">
+        <value>笔记本电脑</value>
+    </data>
+    <data name="DeviceGroupDesktop" xml:space="preserve">
+        <value>台式机</value>
+    </data>
+    <data name="DeviceGroupStore" xml:space="preserve">
+        <value>应用商店尺寸</value>
+    </data>
+    <data name="SearchPages" xml:space="preserve">
+        <value>搜索页面</value>
+    </data>
+    <data name="NoSearchMatches" xml:space="preserve">
+        <value>没有与你的搜索匹配的内容。</value>
+    </data>
+    <data name="ToggleWorkbenchTheme" xml:space="preserve">
+        <value>在浅色和深色之间切换工作台</value>
+    </data>
+    <data name="Backdrop" xml:space="preserve">
+        <value>背景</value>
+    </data>
+    <data name="BackdropHint" xml:space="preserve">
+        <value>将页面置于设备外框中，配上彩色背景和说明文字，呈现方式与应用商店详情页一致。</value>
+    </data>
+    <data name="BackdropBrand" xml:space="preserve">
+        <value>应用主色</value>
+    </data>
+    <data name="BackdropMidnight" xml:space="preserve">
+        <value>午夜</value>
+    </data>
+    <data name="BackdropSunset" xml:space="preserve">
+        <value>日落</value>
+    </data>
+    <data name="BackdropOcean" xml:space="preserve">
+        <value>海洋</value>
+    </data>
+    <data name="BackdropForest" xml:space="preserve">
+        <value>森林</value>
+    </data>
+    <data name="BackdropPaper" xml:space="preserve">
+        <value>纸张</value>
+    </data>
+    <data name="Caption" xml:space="preserve">
+        <value>说明文字</value>
+    </data>
+    <data name="CaptionHint" xml:space="preserve">
+        <value>说明文字留空时，将使用已翻译的默认文字。</value>
+    </data>
+    <data name="StoreRuleAppStore" xml:space="preserve">
+        <value>欢迎使用外框和说明文字。前三张截图最为重要。</value>
+    </data>
+    <data name="StoreRuleGooglePlay" xml:space="preserve">
+        <value>Google Play 不建议使用设备外框。说明文字要简短，不要使用最佳或全新这类词。</value>
+    </data>
+    <data name="StoreRuleMicrosoftStore" xml:space="preserve">
+        <value>Microsoft Store 不允许额外添加文字或徽标。请改在 Partner Center 中添加说明文字。</value>
+    </data>
+    <data name="SignedInAs" xml:space="preserve">
+        <value>登录身份</value>
+    </data>
+    <data name="Width" xml:space="preserve">
+        <value>宽度</value>
+    </data>
+    <data name="Height" xml:space="preserve">
+        <value>高度</value>
+    </data>
+    <data name="CustomSizeHint" xml:space="preserve">
+        <value>拖动视图的边缘或角落来调整大小，或直接输入尺寸。</value>
+    </data>
+    <data name="PageSection" xml:space="preserve">
+        <value>此页面</value>
+    </data>
+    <data name="Variant" xml:space="preserve">
+        <value>设计方案</value>
+    </data>
+    <data name="PageSectionHint" xml:space="preserve">
+        <value>这些选项由页面自己定义，用于它必须正确呈现的各种情况。每个选择都会写入链接和截图。</value>
+    </data>
+    <data name="AccentColor" xml:space="preserve">
+        <value>主色</value>
+    </data>
+    <data name="Accessibility" xml:space="preserve">
+        <value>无障碍</value>
+    </data>
+    <data name="TextSize" xml:space="preserve">
+        <value>文字大小</value>
+    </data>
+    <data name="ReduceMotion" xml:space="preserve">
+        <value>减弱动态效果</value>
+    </data>
+    <data name="ColorVision" xml:space="preserve">
+        <value>色觉</value>
+    </data>
+    <data name="AccessibilityHint" xml:space="preserve">
+        <value>像手机或浏览器设置那样放大文字、关闭动画，并查看色盲人士眼中的页面。</value>
+    </data>
+    <data name="DeviceGroupCustom" xml:space="preserve">
+        <value>任意尺寸</value>
+    </data>
+    <data name="CustomSize" xml:space="preserve">
+        <value>自定义尺寸</value>
+    </data>
+    <data name="VisionTypical" xml:space="preserve">
+        <value>正常</value>
+    </data>
+    <data name="VisionProtanopia" xml:space="preserve">
+        <value>无红色（红色盲）</value>
+    </data>
+    <data name="VisionDeuteranopia" xml:space="preserve">
+        <value>无绿色（绿色盲）</value>
+    </data>
+    <data name="VisionTritanopia" xml:space="preserve">
+        <value>无蓝色（蓝色盲）</value>
+    </data>
+    <data name="VisionAchromatopsia" xml:space="preserve">
+        <value>无色彩（全色盲）</value>
+    </data>
+    <data name="Breakpoints" xml:space="preserve">
+        <value>应用的断点</value>
+    </data>
+    <data name="PageStatus" xml:space="preserve">
+        <value>评审状态</value>
+    </data>
+    <data name="NoAgentListening" xml:space="preserve">
+        <value>没有智能体在监听。请让您的智能体处理工作台里的评论，它会在这里逐条回复。</value>
+    </data>
+    <data name="CommentWaitsForAgent" xml:space="preserve">
+        <value>已收到。一旦有 AI 智能体连接，它就会为您处理。要连接智能体，只需让您使用的 AI 运行 Workbench 项目。</value>
+    </data>
+    <data name="CommentStaysInTab" xml:space="preserve">
+        <value>此副本是共享的，因此您的评论只保留在此标签页中。在您自己的项目中，只需让您使用的 AI 运行 Workbench 项目，它就会处理此类评论。</value>
+    </data>
+    <data name="AgentListening" xml:space="preserve">
+        <value>{0} 正在监听评论</value>
+    </data>
+    <data name="AgentWorkingOn" xml:space="preserve">
+        <value>{0} 正在处理 #{1}</value>
+    </data>
+    <data name="NewComment" xml:space="preserve">
+        <value>新评论</value>
+    </data>
+    <data name="YourName" xml:space="preserve">
+        <value>您的名字</value>
+    </data>
+    <data name="CommentPlaceholder" xml:space="preserve">
+        <value>这里需要改什么？</value>
+    </data>
+    <data name="OpenComments" xml:space="preserve">
+        <value>待处理（{0}）</value>
+    </data>
+    <data name="DoneComments" xml:space="preserve">
+        <value>已完成（{0}）</value>
+    </data>
+    <data name="NoComments" xml:space="preserve">
+        <value>还没有评论。点击顶部的“评论”，然后点击页面上的任意位置。</value>
+    </data>
+    <data name="NoDoneComments" xml:space="preserve">
+        <value>还没有已完成的评论。</value>
+    </data>
+    <data name="ReviewStatusOpen" xml:space="preserve">
+        <value>待处理</value>
+    </data>
+    <data name="ReviewStatusWorking" xml:space="preserve">
+        <value>处理中</value>
+    </data>
+    <data name="ReviewStatusDone" xml:space="preserve">
+        <value>已完成</value>
+    </data>
+    <data name="AgentTasks" xml:space="preserve">
+        <value>智能体的计划</value>
+    </data>
+    <data name="ReplyPlaceholder" xml:space="preserve">
+        <value>回复</value>
+    </data>
+    <data name="Reply" xml:space="preserve">
+        <value>回复</value>
+    </data>
+    <data name="Reopen" xml:space="preserve">
+        <value>重新打开</value>
+    </data>
+    <data name="Resolve" xml:space="preserve">
+        <value>完成</value>
+    </data>
+    <data name="ShowView" xml:space="preserve">
+        <value>显示视图</value>
+    </data>
+    <data name="DeleteComment" xml:space="preserve">
+        <value>删除评论</value>
+    </data>
+    <data name="ChecksTitle" xml:space="preserve">
+        <value>检测此视图</value>
+    </data>
+    <data name="ChecksHint" xml:space="preserve">
+        <value>在所选视图上运行，沿用它的设备、主题、语言和数据，并依次在它的每个标签页、面板和菜单上运行：一项无障碍检测（axe-core），以及查找不来自主题的颜色。</value>
+    </data>
+    <data name="RunChecks" xml:space="preserve">
+        <value>运行检测</value>
+    </data>
+    <data name="ChecksFailed" xml:space="preserve">
+        <value>无法在此视图上运行检测。请等视图加载完成后重试。</value>
+    </data>
+    <data name="AccessibilityFindings" xml:space="preserve">
+        <value>无障碍（{0}）</value>
+    </data>
+    <data name="NoAccessibilityFindings" xml:space="preserve">
+        <value>未发现问题。</value>
+    </data>
+    <data name="ImpactCritical" xml:space="preserve">
+        <value>致命</value>
+    </data>
+    <data name="ImpactSerious" xml:space="preserve">
+        <value>严重</value>
+    </data>
+    <data name="ImpactModerate" xml:space="preserve">
+        <value>中等</value>
+    </data>
+    <data name="ImpactMinor" xml:space="preserve">
+        <value>轻微</value>
+    </data>
+    <data name="ShowOnPage" xml:space="preserve">
+        <value>显示</value>
+    </data>
+    <data name="LearnMore" xml:space="preserve">
+        <value>了解详情</value>
+    </data>
+    <data name="ThemeFindings" xml:space="preserve">
+        <value>主题之外的颜色（{0}）</value>
+    </data>
+    <data name="ThemeFindingsHint" xml:space="preserve">
+        <value>页面自行设置、既不来自主题、也不是主题颜色与白色、黑色或背景混合而成的颜色。不包括 bit 组件、图表以及通过 --data-color 传入的颜色。</value>
+    </data>
+    <data name="EditText" xml:space="preserve">
+        <value>编辑文本</value>
+    </data>
+    <data name="EditTextHint" xml:space="preserve">
+        <value>点击页面上的任意文字，即可在所有语言中修改它。</value>
+    </data>
+    <data name="TextNotTranslated" xml:space="preserve">
+        <value>这段文字直接写在页面里，还没有放进翻译文件，因此在每种语言下都显示相同。</value>
+    </data>
+    <data name="MoveTextRequest" xml:space="preserve">
+        <value>把这段文字移到翻译文件中并翻译：“{0}”</value>
+    </data>
+    <data name="AskTheAgent" xml:space="preserve">
+        <value>交给智能体</value>
+    </data>
+    <data name="TextKey" xml:space="preserve">
+        <value>哪段文字</value>
+    </data>
+    <data name="SaveTranslations" xml:space="preserve">
+        <value>保存</value>
+    </data>
+    <data name="SaveTranslationsHint" xml:space="preserve">
+        <value>保存到翻译文件并重新加载视图。您的智能体会在 git 中看到这项更改。</value>
+    </data>
+    <data name="ChangeTextRequest" xml:space="preserve">
+        <value>修改文本 {0} · {1}：</value>
+    </data>
+    <data name="AgentOffline" xml:space="preserve">
+        <value>智能体离线</value>
+    </data>
+    <data name="NoCommentsYet" xml:space="preserve">
+        <value>还没有评论。</value>
+    </data>
+    <data name="PinComment" xml:space="preserve">
+        <value>在页面上添加评论</value>
+    </data>
+    <data name="ReplyNotifications" xml:space="preserve">
+        <value>智能体回复时通知我</value>
+    </data>
+    <data name="NotificationsBlocked" xml:space="preserve">
+        <value>浏览器阻止了此网站的通知。请在网站设置中允许通知。</value>
+    </data>
+    <data name="AgentRepliedOn" xml:space="preserve">
+        <value>{0} 在“{1}”上回复了</value>
+    </data>
+    <data name="DeleteCommentConfirm" xml:space="preserve">
+        <value>删除这条评论？</value>
+    </data>
+    <data name="SaveTranslationsFailed" xml:space="preserve">
+        <value>无法保存翻译。</value>
+    </data>
+    <data name="DeviceLaptop" xml:space="preserve">
+        <value>笔记本电脑 {0}</value>
+    </data>
+    <data name="DeviceDesktop" xml:space="preserve">
+        <value>台式机 {0}</value>
+    </data>
+    <data name="DevicePhone" xml:space="preserve">
+        <value>手机 {0}</value>
+    </data>
+    <data name="DeviceTablet" xml:space="preserve">
+        <value>平板电脑 {0}</value>
+    </data>
+    <data name="DeviceOpen" xml:space="preserve">
+        <value>{0}（展开）</value>
+    </data>
+    <data name="TextKeepPlaceholders" xml:space="preserve">
+        <value>请保留原文中花括号内的占位符，否则页面无法显示这段文字。</value>
+    </data>
+    <data name="MuteReplySound" xml:space="preserve">
+        <value>关闭代理回复的提示音</value>
+    </data>
+    <data name="ComponentPanelNote" xml:space="preserve">
+        <value>仅用于快速/简单的修改。其他需求请写在“评审”标签页，智能体会处理。</value>
+    </data>
+    <data name="ComponentPanelHint" xml:space="preserve">
+        <value>在视图中点击一个组件，即可查看并修改它的参数。</value>
+    </data>
+    <data name="ComponentNotReadable" xml:space="preserve">
+        <value>这不是 bit BlazorUI 组件，或者它已不在页面上，因此没有可显示的参数。</value>
+    </data>
+    <data name="ComponentDrawnBy" xml:space="preserve">
+        <value>这一部分由 {0} 自己绘制，因此要通过 {0} 的参数来修改。</value>
+    </data>
+    <data name="ComponentTagNotFound" xml:space="preserve">
+        <value>未在代码中找到它的标签，因此这里的值为只读。</value>
+    </data>
+    <data name="ComponentFilter" xml:space="preserve">
+        <value>筛选</value>
+    </data>
+    <data name="ComponentParameters" xml:space="preserve">
+        <value>参数</value>
+    </data>
+    <data name="ComponentInheritedParameters" xml:space="preserve">
+        <value>继承的参数</value>
+    </data>
+    <data name="ComponentStyles" xml:space="preserve">
+        <value>样式和类</value>
+    </data>
+    <data name="ComponentCssVariables" xml:space="preserve">
+        <value>CSS 变量</value>
+    </data>
+    <data name="ComponentVariablesHint" xml:space="preserve">
+        <value>在此设置的值会写入组件的 Style。</value>
+    </data>
+    <data name="ComponentVariablesReadOnly" xml:space="preserve">
+        <value>只有当组件的 Style 可以修改时，这些才能在这里修改。</value>
+    </data>
+    <data name="ComponentThemeVariables" xml:space="preserve">
+        <value>来自主题</value>
+    </data>
+    <data name="ComponentSetByCode" xml:space="preserve">
+        <value>由代码设置</value>
+    </data>
+    <data name="ComponentReset" xml:space="preserve">
+        <value>恢复默认</value>
+    </data>
+    <data name="ComponentNotSet" xml:space="preserve">
+        <value>未设置</value>
+    </data>
+    <data name="ComponentSavedHotReload" xml:space="preserve">
+        <value>已保存到 {0}。热重载稍后会显示它。</value>
+    </data>
+    <data name="ComponentSaveFailed" xml:space="preserve">
+        <value>无法保存修改；它的标签可能已移动。请再次点击该组件。</value>
+    </data>
+    <data name="IconPick" xml:space="preserve">
+        <value>选择图标</value>
+    </data>
+    <data name="IconSearch" xml:space="preserve">
+        <value>搜索图标</value>
+    </data>
+    <data name="IconMore" xml:space="preserve">
+        <value>还有 {0} 个。输入文字可缩小范围。</value>
+    </data>
+    <data name="ColorPick" xml:space="preserve">
+        <value>选择颜色</value>
+    </data>
+    <data name="SuggestShow" xml:space="preserve">
+        <value>建议的值</value>
+    </data>
+    <data name="AgentNotConnected" xml:space="preserve">
+        <value>智能体未连接</value>
+    </data>
+    <data name="LimitedExperience" xml:space="preserve">
+        <value>功能受限</value>
+    </data>
+    <data name="AgentNotConnectedHint" xml:space="preserve">
+        <value>你可以浏览、切换视图、截图和写评论。要进行其他修改，需要由 AI 智能体运行 Workbench。</value>
+    </data>
+    <data name="WorkbenchLanguage" xml:space="preserve">
+        <value>工作台语言</value>
+    </data>
+    <data name="ChecksExportAll" xml:space="preserve">
+        <value>全部导出</value>
+    </data>
+    <data name="ChecksExportHint" xml:space="preserve">
+        <value>复制一段给 AI 智能体的提示词，包含所有发现：问题是什么、在哪里。</value>
+    </data>
+    <data name="ChecksExported" xml:space="preserve">
+        <value>已复制</value>
+    </data>
+    <data name="ChecksAsked" xml:space="preserve">
+        <value>已交给智能体</value>
+    </data>
+    <data name="ChecksStopped" xml:space="preserve">
+        <value>检测在 {0} 次后停止，页面的部分内容没有打开。</value>
+    </data>
+    <data name="ChecksPromptTitle" xml:space="preserve">
+        <value>{0} 页面的检测结果</value>
+    </data>
+    <data name="ChecksPromptIntro" xml:space="preserve">
+        <value>Workbench 在视图 {1} 中检测了 {0} 页面，该视图决定了设备、主题、语言和数据。它逐一打开了页面的标签页、面板和菜单，在其中某处发现的问题会注明是哪一处。</value>
+    </data>
+    <data name="ChecksPromptAsk" xml:space="preserve">
+        <value>修复由页面自身标记造成的问题，然后再运行 {0} 检查一遍。来自 bit BlazorUI 组件内部或应用外壳的问题请报告出来，不要在页面里绕开。代表数据的颜色（例如某个类别的颜色）放进 --data-color 自定义属性。</value>
+    </data>
+    <data name="ChecksPromptWhere" xml:space="preserve">
+        <value>位置：{0}</value>
+    </data>
+    <data name="ChecksPromptRule" xml:space="preserve">
+        <value>规则：{0}</value>
+    </data>
+    <data name="ChecksPromptExample" xml:space="preserve">
+        <value>例如 {0}：{1}</value>
+    </data>
+    <data name="ChecksAskAccessibility" xml:space="preserve">
+        <value>检测标签页在这里发现了这个无障碍问题。如果是页面自身的标记造成的，请修复；如果来自 bit BlazorUI 组件内部或应用外壳，请告诉我。</value>
+    </data>
+    <data name="ChecksAskTheme" xml:space="preserve">
+        <value>检测标签页在这里发现了这个颜色，它与主题中的任何颜色都不匹配。请改用主题颜色；如果它代表数据（例如某个类别的颜色），请把它放进 --data-color 自定义属性。</value>
+    </data>
+    <data name="ProgressGroupNeedsYou" xml:space="preserve">
+        <value>等您处理</value>
+    </data>
+    <data name="ProgressGroupWorking" xml:space="preserve">
+        <value>进行中</value>
+    </data>
+    <data name="ProgressGroupFinished" xml:space="preserve">
+        <value>已结束</value>
+    </data>
+    <data name="ProgressAgentNeedsYou" xml:space="preserve">
+        <value>{0} 需要您</value>
+    </data>
+    <data name="ProgressAgentFinished" xml:space="preserve">
+        <value>{0} 完成了一个任务</value>
+    </data>
+    <data name="ProgressAgentStopped" xml:space="preserve">
+        <value>{0} 停止了一个任务</value>
+    </data>
+    <data name="Dictate" xml:space="preserve">
+        <value>语音输入</value>
+    </data>
+    <data name="DictateIn" xml:space="preserve">
+        <value>用说话代替打字（{0}）</value>
+    </data>
+    <data name="StopDictation" xml:space="preserve">
+        <value>停止聆听</value>
+    </data>
+    <data name="DictationLanguage" xml:space="preserve">
+        <value>语音输入语言</value>
+    </data>
+    <data name="Listening" xml:space="preserve">
+        <value>正在聆听…</value>
+    </data>
+    <data name="MicrophoneBlocked" xml:space="preserve">
+        <value>浏览器阻止了麦克风。请在地址栏中允许此网站使用麦克风，然后重试。</value>
+    </data>
+    <data name="DictationNeedsNetwork" xml:space="preserve">
+        <value>在此浏览器中，语音输入需要联网。</value>
+    </data>
+    <data name="DictationLanguageNotSupported" xml:space="preserve">
+        <value>此浏览器不支持{0}语音输入。</value>
+    </data>
+    <data name="DictationFailed" xml:space="preserve">
+        <value>语音输入未能启动。请重试，或改用打字。</value>
+    </data>
+    <data name="WorkbenchSections" xml:space="preserve">
+        <value>工作台的各部分</value>
+    </data>
+    <data name="ShareTitle" xml:space="preserve">
+        <value>分享工作台</value>
+    </data>
+    <data name="ShareSharedWith" xml:space="preserve">
+        <value>已与 {0} 分享</value>
+    </data>
+    <data name="ShareNeedsAgent" xml:space="preserve">
+        <value>分享需要一个已连接到工作台的 AI 智能体</value>
+    </data>
+    <data name="ShareAsking" xml:space="preserve">
+        <value>正在向您的智能体请求链接…</value>
+    </data>
+    <data name="ShareMaking" xml:space="preserve">
+        <value>{0} 正在生成您的链接…</value>
+    </data>
+    <data name="ShareOnlyThem" xml:space="preserve">
+        <value>只有 {0} 可以打开它。</value>
+    </data>
+    <data name="ShareNotTaken" xml:space="preserve">
+        <value>还没有智能体接手。如果您的智能体没有接手，请在聊天中让它用 bit share 分享工作台。</value>
+    </data>
+    <data name="ShareQrCode" xml:space="preserve">
+        <value>链接的二维码</value>
+    </data>
+    <data name="ShareLinkLabel" xml:space="preserve">
+        <value>链接</value>
+    </data>
+    <data name="ShareCopied" xml:space="preserve">
+        <value>已复制</value>
+    </data>
+    <data name="ShareCopy" xml:space="preserve">
+        <value>复制</value>
+    </data>
+    <data name="ShareOpen" xml:space="preserve">
+        <value>打开</value>
+    </data>
+    <data name="ShareReadyNote" xml:space="preserve">
+        <value>只有 {0} 可以打开它，每个人都要先输入 Cloudflare 通过邮件发送的验证码。只要这台电脑、工作台和智能体的 bit share 保持运行，它就可用。</value>
+    </data>
+    <data name="ShareCanDo" xml:space="preserve">
+        <value>他们可以做什么</value>
+    </data>
+    <data name="ShareViewOnly" xml:space="preserve">
+        <value>仅查看</value>
+    </data>
+    <data name="ShareViewAndComment" xml:space="preserve">
+        <value>查看和评论</value>
+    </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>进度页面的链接会向他们显示智能体的任务，并让他们可以回答智能体的问题、给智能体留言。</value>
+    </data>
+    <data name="ShareStop" xml:space="preserve">
+        <value>停止分享</value>
+    </data>
+    <data name="ShareStopping" xml:space="preserve">
+        <value>正在请 {0} 停止该链接…</value>
+    </data>
+    <data name="ShareStoppingAgent" xml:space="preserve">
+        <value>正在请智能体停止该链接…</value>
+    </data>
+    <data name="ShareNotStopped" xml:space="preserve">
+        <value>还没有智能体停止它。它会一直可用，直到背后的 bit share 停止；忘掉它即可生成新的链接。</value>
+    </data>
+    <data name="ShareForget" xml:space="preserve">
+        <value>忘掉它</value>
+    </data>
+    <data name="ShareFailed" xml:space="preserve">
+        <value>智能体无法生成链接</value>
+    </data>
+    <data name="ShareLead" xml:space="preserve">
+        <value>您的智能体会用 bit share 为这个工作台生成一个公开链接。只有下面的邮箱地址可以打开它：Cloudflare 会先给每个地址发送一个验证码。</value>
+    </data>
+    <data name="ShareWho" xml:space="preserve">
+        <value>谁可以打开</value>
+    </data>
+    <data name="ShareWhoHint" xml:space="preserve">
+        <value>用逗号分隔地址。*@ 加域名表示该域名下的所有人都可以进入。</value>
+    </data>
+    <data name="ShareWhoInvalid" xml:space="preserve">
+        <value>请填写邮箱地址，例如 you@example.com，或 *@ 加域名。</value>
+    </data>
+    <data name="ShareNoAgent" xml:space="preserve">
+        <value>没有 AI 智能体连接到工作台。请让您的智能体运行它。</value>
+    </data>
+    <data name="ShareTryAgain" xml:space="preserve">
+        <value>重试</value>
+    </data>
+    <data name="ShareMake" xml:space="preserve">
+        <value>生成链接</value>
+    </data>
+    <data name="ShareReady" xml:space="preserve">
+        <value>您的工作台链接已就绪</value>
+    </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>显示全部 {0} 个</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>收起</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>{0}中也有</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>删除“{0}”</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>删除展板“{0}”</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>删除页面“{0}”</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>由您的智能体删除</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>把这段复制到您的智能体的聊天中，然后按 Enter：</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>在手机浏览器中</value>
+    </data>
+</root>

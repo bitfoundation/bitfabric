@@ -117,10 +117,12 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
 - Follow `AGENTS.md` section 5 as for any page of the app: bit BlazorUI components as they are, styled through their
   parameters and the theme tokens, never through their internal classes, and no color the theme already has. That is
   what makes the page follow the app's theme now and change with it later.
-- Write text as `Localizer["..."]` literals while the design moves, and put it into `WorkbenchStrings.resx` once the
-  user approves it. The catalog entry's texts wait the same way: the plain text where its `nameof(WorkbenchStrings.…)`
-  key goes, which the Workbench shows as written, until it moves into the `.resx` with the rest. A `.resx` edit restarts
-  the Workbench, and its tests check that every entry's texts are there.
+- Write text as `Localizer["..."]` literals while the design moves, and put it into a `<Page>Strings.resx` in the page's
+  folder once the user approves it; the build makes all of the Workbench's `*Strings.resx` files the one
+  `WorkbenchStrings` class. The catalog entry's texts wait the same way: the plain text where its
+  `nameof(WorkbenchStrings.…)` key goes, which the Workbench shows as written, until it moves into
+  `Resources/WorkbenchStrings.resx`, the file bit's VS Code extension reads them from. A `.resx` edit restarts the
+  Workbench, and its tests check that every entry's texts are there.
 - A package the page needs goes into the Workbench's project only, never into Client.Core: the app's size must not grow
   for a page that is only being designed.
 - A test of what a Workbench page or the Workbench itself does goes in `src/WorkbenchTests/Features`, next to those of
@@ -355,5 +357,5 @@ as its host here. The rest of this section is for a page of the Workbench's own.
   right-to-left culture, and the user has approved it.
 - Its own markup causes no serious or critical accessibility finding, and every review comment is done or answered.
 - A screenshot shows what the view showed when it was taken, including what the user typed or chose on the page.
-- Its text is in `WorkbenchStrings.resx`, or in the app's resources once it has been rebuilt there, and a page that stays
+- Its text is in the Workbench's `.resx` files, or in the app's resources once it has been rebuilt there, and a page that stays
   in the Workbench changed nothing outside `src/Workbench`.

@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeEyebrow" xml:space="preserve">
+        <value>En del av ditt projekt</value>
+    </data>
+    <data name="HomeStartHere" xml:space="preserve">
+        <value>Börja här</value>
+    </data>
+    <data name="HomeWhyButton" xml:space="preserve">
+        <value>Varför en arbetsbänk?</value>
+    </data>
+    <data name="HomeFactNoServer" xml:space="preserve">
+        <value>Varken API, databas eller inloggning behövs</value>
+    </data>
+    <data name="HomeFactThemes" xml:space="preserve">
+        <value>Ljust, mörkt och höger till vänster</value>
+    </data>
+    <data name="HomeFactStores" xml:space="preserve">
+        <value>Exakta storlekar för App Store, Google Play och Microsoft Store</value>
+    </data>
+    <data name="HomeChipDark" xml:space="preserve">
+        <value>Mörkt läge</value>
+    </data>
+    <data name="HomeChipRtl" xml:space="preserve">
+        <value>Höger till vänster</value>
+    </data>
+    <data name="HomeChipLoading" xml:space="preserve">
+        <value>Laddningsläge</value>
+    </data>
+    <data name="HomeChipStore" xml:space="preserve">
+        <value>1320 × 2868 PNG</value>
+    </data>
+    <data name="HomeHowTitle" xml:space="preserve">
+        <value>Så passar den in i ditt arbetsflöde</value>
+    </data>
+    <data name="HomeHowStep1Title" xml:space="preserve">
+        <value>Fråga din AI</value>
+    </data>
+    <data name="HomeHowStep1Text" xml:space="preserve">
+        <value>Be Claude, Codex, GitHub Copilot, Gemini eller Junie om en sida, en funktion eller en driftsättning. Sidor byggs här på exempeldata som laddas som den riktiga.</value>
+    </data>
+    <data name="HomeHowStep2Title" xml:space="preserve">
+        <value>Granska varje läge</value>
+    </data>
+    <data name="HomeHowStep2Text" xml:space="preserve">
+        <value>Kontrollera den på varje enhet, tema, språk och dataläge, ett i taget eller sida vid sida.</value>
+    </data>
+    <data name="HomeHowStep3Title" xml:space="preserve">
+        <value>Flytta in den i appen</value>
+    </data>
+    <data name="HomeHowStep3Text" xml:space="preserve">
+        <value>Bygg den godkända designen i din app på samma sätt som resten av appen är byggd, och koppla den till riktiga data. Din AI-agent följer samma steg.</value>
+    </data>
+    <data name="HomePagesTitle" xml:space="preserve">
+        <value>Sidor på den här arbetsbänken</value>
+    </data>
+    <data name="HomePagesSubtitle" xml:space="preserve">
+        <value>Börja med de här och lägg sedan till dina egna sidor bredvid dem.</value>
+    </data>
+    <data name="HomeFooter" xml:space="preserve">
+        <value>Arbetsbänken ingår i varje projekt som skapas från bits projektmall. Den körs bara på din dator, om du inte väljer att publicera den.</value>
+    </data>
+    <data name="HomeCtaTitle" xml:space="preserve">
+        <value>Din nästa sida börjar här</value>
+    </data>
+    <data name="HomeCtaText" xml:space="preserve">
+        <value>Be din AI-agent att designa sidan på arbetsbänken. Agenten bygger den med exempeldata, kontrollerar varje läge i en riktig webbläsare och visar dig skärmbilder innan någon backendkod har skrivits.</value>
+    </data>
+    <data name="HomeCtaOpen" xml:space="preserve">
+        <value>Öppna arbetsbänken</value>
+    </data>
+    <data name="HomeCtaPrompt" xml:space="preserve">
+        <value>Designa en sida för beställningshistorik på arbetsbänken, med lägen för laddning, tomt och fel, och visa mig skärmbilder för telefon och dator.</value>
+    </data>
+    <data name="HomeCtaCopy" xml:space="preserve">
+        <value>Kopiera</value>
+    </data>
+    <data name="HomeCtaCopied" xml:space="preserve">
+        <value>Kopierat</value>
+    </data>
+    <data name="HomeFooterExplore" xml:space="preserve">
+        <value>Utforska</value>
+    </data>
+    <data name="HomeFooterLearn" xml:space="preserve">
+        <value>Lär dig mer</value>
+    </data>
+    <data name="HomeFooterDocs" xml:space="preserve">
+        <value>Dokumentation för bits projektmall</value>
+    </data>
+    <data name="HomeFooterComponents" xml:space="preserve">
+        <value>bit BlazorUI-komponenter</value>
+    </data>
+    <data name="HomeFooterSource" xml:space="preserve">
+        <value>Källkod på GitHub</value>
+    </data>
+    <data name="OpenCommentsCount" xml:space="preserve">
+        <value>{0} öppna kommentarer</value>
+    </data>
+    <data name="HomeChipLive" xml:space="preserve">
+        <value>Livegranskning med AI</value>
+    </data>
+    <data name="HomeFactAgent" xml:space="preserve">
+        <value>Dina agenters förlopp och frågor på ett ställe</value>
+    </data>
+    <data name="HomeHowStepAnswerTitle" xml:space="preserve">
+        <value>Följ och svara</value>
+    </data>
+    <data name="HomeHowStepAnswerText" xml:space="preserve">
+        <value>Följ förloppet, svara på frågorna med ett klick eller din röst och fäst kommentarer på sidan, som agenten svarar på medan du skriver.</value>
+    </data>
+    <data name="HomeProgressSubtitle" xml:space="preserve">
+        <value>Långa uppgifter som en första driftsättning eller en ny funktion rapporterar här medan de pågår, sida vid sida, hur många chattar du än kör.</value>
+    </data>
+    <data name="HomeProgressPointSteps" xml:space="preserve">
+        <value>Varje steg, det aktuella och vad som återstår</value>
+    </data>
+    <data name="HomeProgressPointAnswer" xml:space="preserve">
+        <value>Frågor du svarar på med ett klick eller din röst</value>
+    </data>
+    <data name="HomeProgressPointSound" xml:space="preserve">
+        <value>Ett ljud och en räknare på fliken när den behöver dig</value>
+    </data>
+    <data name="HomeProgressPointSecrets" xml:space="preserve">
+        <value>Nycklar och lösenord hamnar där de ska, aldrig via chatten</value>
+    </data>
+    <data name="HomeProgressOpen" xml:space="preserve">
+        <value>Öppna förloppet</value>
+    </data>
+    <data name="HomeAgentPageTitle" xml:space="preserve">
+        <value>Arbetsbänk · Där din AI-agent arbetar med appen och du styr den</value>
+    </data>
+    <data name="HomeAgentHeadline" xml:space="preserve">
+        <value>Där din AI-agent arbetar med appen och du styr den.</value>
+    </data>
+    <data name="HomeAgentLead" xml:space="preserve">
+        <value>Din AI-agent bygger varje sida här på exempeldata, i varje scenario och tillstånd, och kontrollerar den igen efter senare ändringar. Den förklarar saker för dig som interaktiva tavlor, och du pekar ut vad som ska ändras, även med rösten, följer dess långa uppgifter, fattar beslut och svarar. Allt i ditt eget projekt, med appens egna komponenter och tema.</value>
+    </data>
+    <data name="HomeForWhoTitle" xml:space="preserve">
+        <value>Vem arbetsbänken är till för</value>
+    </data>
+    <data name="HomeForWhoSubtitle" xml:space="preserve">
+        <value>Främst din AI-agent. Du kommer in för att peka, bestämma, svara och se vad den förklarar.</value>
+    </data>
+    <data name="HomeBigAgentBadge" xml:space="preserve">
+        <value>Huvudanvändaren</value>
+    </data>
+    <data name="HomeBigAgentTitle" xml:space="preserve">
+        <value>Din AI-agent</value>
+    </data>
+    <data name="HomeBigAgentText" xml:space="preserve">
+        <value>Den bygger varje sida här i olika scenarier och datalägen. Efter senare ändringar kommer den tillbaka och provar dem för hand i en riktig webbläsare, för att se att inget har gått sönder.</value>
+    </data>
+    <data name="HomeBigAgentNote" xml:space="preserve">
+        <value>Ditt projekt har även automatiska tester.</value>
+    </data>
+    <data name="HomeBigYouBadge" xml:space="preserve">
+        <value>För dig</value>
+    </data>
+    <data name="HomeBigFeedbackTitle" xml:space="preserve">
+        <value>Peka på det och säg vad som ska ändras</value>
+    </data>
+    <data name="HomeBigFeedbackText" xml:space="preserve">
+        <value>Markera valfri del av en sida och lämna din feedback, skriven eller talad. Din agent får den medan du skriver, ändrar sidan och svarar dig direkt där.</value>
+    </data>
+    <data name="HomeBigProgressTitle" xml:space="preserve">
+        <value>Följ en uppgift och bestäm</value>
+    </data>
+    <data name="HomeBigProgressText" xml:space="preserve">
+        <value>Se hur en lång uppgift går, som en driftsättning eller en ny funktion, fatta de beslut den behöver och svara på dess frågor med ett klick, några ord eller din röst.</value>
+    </data>
+    <data name="HomeCardRealTitle" xml:space="preserve">
+        <value>Riktiga komponenter</value>
+    </data>
+    <data name="HomeCardRealText" xml:space="preserve">
+        <value>Samma bit BlazorUI-komponenter, tema och stilar som din app, så det du godkänner ser likadant ut när det väl är byggt.</value>
+    </data>
+    <data name="HomeCardStatesTitle" xml:space="preserve">
+        <value>Varje läge</value>
+    </data>
+    <data name="HomeCardStatesText" xml:space="preserve">
+        <value>Laddning, tomt läge, fel, ofullständiga och långsamma data, ett klick bort.</value>
+    </data>
+    <data name="HomeCardDevicesTitle" xml:space="preserve">
+        <value>Varje enhet</value>
+    </data>
+    <data name="HomeCardDevicesText" xml:space="preserve">
+        <value>Telefoner, surfplattor och datorer i verklig storlek, i ljust och mörkt läge och på alla språk.</value>
+    </data>
+    <data name="HomeCardStoresTitle" xml:space="preserve">
+        <value>Skärmbilder för appbutiker</value>
+    </data>
+    <data name="HomeCardStoresText" xml:space="preserve">
+        <value>Pixelexakta bilder för App Store, Google Play och Microsoft Store, med bakgrund och bildtext.</value>
+    </data>
+    <data name="HomeCardHeadStartTitle" xml:space="preserve">
+        <value>Ett försprång</value>
+    </data>
+    <data name="HomeCardHeadStartText" xml:space="preserve">
+        <value>Färdiga sidor att återanvända eller lära av, till exempel en AI-assistent och appens egen inställningssida.</value>
+    </data>
+    <data name="HomeCardSafeTitle" xml:space="preserve">
+        <value>Tryggt att prova</value>
+    </data>
+    <data name="HomeCardSafeText" xml:space="preserve">
+        <value>Inget här pratar med ditt API eller din databas, så en idé förstör aldrig din app eller dess data.</value>
+    </data>
+    <data name="HomeCardManyAppsTitle" xml:space="preserve">
+        <value>Flera appar</value>
+    </data>
+    <data name="HomeCardManyAppsText" xml:space="preserve">
+        <value>Alla dina appar sida vid sida, var och en med sitt eget tema.</value>
+    </data>
+    <data name="HomeCardAgentsTitle" xml:space="preserve">
+        <value>Valfri AI-agent</value>
+    </data>
+    <data name="HomeCardAgentsText" xml:space="preserve">
+        <value>Claude Code, Codex, Copilot, Gemini, Junie eller Cursor. Varken Claude Design eller Figma behövs.</value>
+    </data>
+    <data name="HomeCardCustomizeTitle" xml:space="preserve">
+        <value>Ändra själva arbetsbänken</value>
+    </data>
+    <data name="HomeCardCustomizeText" xml:space="preserve">
+        <value>Be din agent lägga till de verktyg, enheter och tillstånd som ditt team behöver.</value>
+    </data>
+    <data name="HomeBoardsTitle" xml:space="preserve">
+        <value>Tavlor, inte textväggar</value>
+    </data>
+    <data name="HomeBoardsSubtitle" xml:space="preserve">
+        <value>Be din agent förklara något, så bygger den en tavla här i stället för ett långt svar, med appens egna komponenter och tema.</value>
+    </data>
+    <data name="HomeBoardsPointDiagram" xml:space="preserve">
+        <value>Ett flöde eller en arkitektur, ritat och i rörelse</value>
+    </data>
+    <data name="HomeBoardsPointCompare" xml:space="preserve">
+        <value>Alternativ sida vid sida, med en blick</value>
+    </data>
+    <data name="HomeBoardsPointTry" xml:space="preserve">
+        <value>Siffror att pröva, som en kalkylator</value>
+    </data>
+    <data name="HomeBoardsOpen" xml:space="preserve">
+        <value>Öppna tavlorna</value>
+    </data>
+    <data name="HomeBoardsPointPages" xml:space="preserve">
+        <value>En process på appens egna sidor, sammanbundna med pilar</value>
+    </data>
+</root>
