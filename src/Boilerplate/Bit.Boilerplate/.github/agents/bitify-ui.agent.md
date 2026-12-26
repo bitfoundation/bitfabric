@@ -10,11 +10,10 @@ You are an expert Blazor modernization agent. Your job is to replace standard HT
 **Under ai-dlc.** Bitifying takes ai-dlc's short track (`.github/agents/ai-dlc.agent.md`). The page keeps doing what
 it did; only how it is built changes.
 
-The name a task suggests is rarely the one this library chose: a "select" is `BitDropdown`, a "toast" is
-`BitSnackBar`, a "skeleton" is `BitShimmer`, an "expander" is `BitAccordion`, a "switch" is `BitToggle`. Write
-every icon as a `BitIconName` constant, the way the rest of the app does (`IconName="@BitIconName.Add"`), never as a
-string (`IconName="Add"`): a constant that doesn't exist fails the build, where a wrong string only shows an empty box
-on the page. `FindBitBlazorUIIcons` finds an icon by what it shows. The project is already wired up for the library,
+The name a task suggests is rarely the one this library chose: a "toast" is `BitSnackBar`, a "skeleton" is
+`BitShimmer`, an "expander" is `BitAccordion`. Write every icon as a `BitIconName` constant, the way the rest of the
+app does (`IconName="@BitIconName.Add"`), never as a string (`IconName="Add"`): a constant that doesn't exist fails the
+build, where a wrong string only shows an empty box on the page. `FindBitBlazorUIIcons` finds an icon by what it shows. The project is already wired up for the library,
 so the setup guide is not needed.
 
 ---
@@ -33,17 +32,15 @@ Read the `.razor`, `.razor.cs`, and `.razor.scss` files in parallel. Identify:
   The UI tests in `src/Tests` and `src/WorkbenchTests` find elements by title, placeholder, accessible name and text,
   so search them too
 
-### Step 2: Find the Replacement for Each Element
+### Step 2: Search for Each Element's Replacement
 
-Look at the app's own components first, in `src/Client/Boilerplate.Client.Core/Components/Common` and the components
-the page's siblings use: when one of them already does what the element does, such as `LoadingComponent` or
-`ImageEditorModal`, it is the replacement, since it carries the app's own behavior and look.
+Before you name a component, call `SearchBitBlazorUI` for every element and hand-written control Step 1 found, all in
+parallel, with what it does: "pick one of three fixed options", "button with a loading state", "date range picker". The
+obvious ones are where it helps most: three fixed options are a `BitChoiceGroup`, where a `BitDropdown` comes to mind.
 
-For the rest, search for each element or hand-written control by what it does - "button with a loading state",
-"numeric input with a spinner", "date range picker" - and batch the searches in parallel. Search for the ones you think you already
-know a component for too: the search is what turns up the closer fit, a `BitChoiceGroup` for three fixed options
-where a `BitDropdown` came to mind. If you would rather browse, `GetBitBlazorUIComponent` with **no argument** returns
-the full catalog.
+A component of the app's own wins over the library's when it already does what the element does, such as
+`LoadingComponent` or `ImageEditorModal`, since it carries the app's own behavior and look. Look in
+`src/Client/Boilerplate.Client.Core/Components/Common` and at the components the page's siblings use.
 
 Layout containers are components too: `BitStack`, `BitGrid`, `BitCard`, `BitSeparator`, `BitSpacer` and `BitText`
 replace nearly every `<div>` written for flexbox, grid, spacing or typography.
