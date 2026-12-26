@@ -72,16 +72,33 @@ public class TenantAccentStyleTests
 
             foreach (var variable in variables.Keys)
             {
-                Assert.MatchesRegex(new Regex($@"{variable}(?![\w-])"), styles, $"{designSystem.Name}'s styles don't know {variable}.");
+                Assert.MatchesRegex(new Regex($@"\b{variable.TrimStart('-')}(?![\w-])"), styles, $"{designSystem.Name}'s styles don't know {variable}.");
             }
         }
+    }
+
+    /// <summary>The app's menu offers a blue beside a tenant's color, unless the tenant's color is one.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow("#c2541d", true)]
+    [DataRow("#6750a4", true)]
+    [DataRow("#808080", true)]
+    [DataRow("#1276c6", false)]
+    [DataRow("#2563eb", false)]
+    [DataRow("#0a1f44", false)]
+    public void TheMenuOffersABlueBesideAnotherColor(string accentColor, bool offersBlue)
+    {
+        var accents = TenantAccentStyle.GetAccents(accentColor);
+
+        Assert.AreSame(BitAccentColorSwitcher.DefaultAccents[0], accents[0], "The first one no longer clears the picked color.");
+        Assert.AreEqual(offersBlue, accents[1].Name is "Blue");
+        Assert.HasCount(BitAccentColorSwitcher.DefaultAccents.Count + (offersBlue ? 1 : 0), accents);
     }
 
     private static string DesignSystemFolder(string name)
     {
         for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
         {
-            var designSystem = Path.Combine(folder.FullName, "Client", "Boilerplate.Client.Core", "DesignSystems", name);
+            var designSystem = Path.Combine(folder.FullName, "Client", "Boilerplate.Client.Core", "DesignSystems", name.Replace(" ", ""));
             if (Directory.Exists(designSystem))
                 return designSystem;
         }

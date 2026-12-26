@@ -2,6 +2,7 @@
 @* [mirror] account menu - keep in sync with: *@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/Header/AppMenu.razor *@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/Header/SignOutConfirmDialog.razor *@
+@using Boilerplate.Client.Core.Components.Common
 @inherits WorkbenchComponentBase
 
 <section class="app-menu">
@@ -211,7 +212,7 @@
                             <BitToggle AriaLabel="@ThemeToggleLabel" OnChange="ToggleTheme" Value="isDark is false" />
                         </BitStack>
 
-                        <BitAccentColorSwitcher Class="accent-color-switcher" Styles="@(new() { Swatch = "width:20px;height:20px" })" />
+                        <AppAccentColorSwitcher Class="accent-color-switcher" />
 
                         @if (Shell.IsSignedIn)
                         {
