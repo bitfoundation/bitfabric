@@ -226,9 +226,13 @@ public partial class FeatureGrantsTests : AppPageTest
         await Expect(featureCheckbox).ToBeCheckedAsync(new() { Checked = granted is false });
         await Expect(otherFeature).ToBeHiddenAsync();
 
+        var grantedCount = page.Locator(".features-editor [aria-live]");
+        var grantedCountBefore = await grantedCount.InnerTextAsync();
+
         await page.GetByText(AppStrings.FeatureRolesManage, new() { Exact = true }).ClickAsync();
 
-        // The change runs over the circuit, out of Playwright's sight, so its checkbox flipping is what says it was saved.
+        // The change runs over the circuit, out of Playwright's sight. The checkbox flips at once, and the count only once it's saved.
+        await Expect(grantedCount).Not.ToHaveTextAsync(grantedCountBefore);
         await Expect(featureCheckbox).ToBeCheckedAsync(new() { Checked = granted });
     }
 }

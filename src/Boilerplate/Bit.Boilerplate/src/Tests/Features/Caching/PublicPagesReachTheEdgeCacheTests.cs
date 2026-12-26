@@ -113,7 +113,7 @@ public class PublicPagesReachTheEdgeCacheTests
             //#if (multitenant == true)
             categories = categories.Where(c => c.TenantId == TenantConfiguration.FallbackTenantId);
             //#endif
-            var last = await categories.Where(c => c.Products.Any()).OrderByDescending(c => c.Name).Select(c => new { c.Id, c.Name }).FirstAsync(TestContext.CancellationToken);
+            var last = await categories.Where(c => c.Products.Any(p => p.IsPublished)).OrderByDescending(c => c.Name).Select(c => new { c.Id, c.Name }).FirstAsync(TestContext.CancellationToken);
             category = (last.Id, last.Name!);
         }
 

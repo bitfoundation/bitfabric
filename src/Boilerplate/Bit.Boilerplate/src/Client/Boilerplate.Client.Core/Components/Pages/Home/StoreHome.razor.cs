@@ -91,6 +91,8 @@ public partial class StoreHome
         // The assistant finds products by what they are for, not only by the words they are described with.
         if (search is not null && await CanAskAiAssistant())
         {
+            // The box has to render the typed text first: on WebAssembly it would otherwise see no change, and keep showing it.
+            await Task.Yield();
             searchText = null;
             PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, search);
             return;
