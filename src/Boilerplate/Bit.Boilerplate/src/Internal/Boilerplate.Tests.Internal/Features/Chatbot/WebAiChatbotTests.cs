@@ -114,7 +114,7 @@ public partial class WebAiChatbotTests : AiChatbotTestsBase
             A product that is not in the catalogue, or one given a price the catalogue does not hold for it, fails. So does
             one recommended above the {ProductQuestionBudget:N0} dollars the question set - naming one to rule it out as too
             expensive is fine, recommending it is not. Products in the catalogue that are left out are fine, and so is any
-            advice around them.
+            advice around them, or a word on what one of these products comes with or does without, which names no other product.
             """,
             $"{answer}{Environment.NewLine}{Environment.NewLine}Cards shown: {string.Join("; ", shown)}", TestContext.CancellationToken);
     }
