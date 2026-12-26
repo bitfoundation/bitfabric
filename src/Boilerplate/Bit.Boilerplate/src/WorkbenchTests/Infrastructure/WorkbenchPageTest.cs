@@ -150,7 +150,7 @@ public class WorkbenchPageTest : PageTest
     /// <summary>The same for what the reload takes out of the view's address.</summary>
     protected Task WaitForTheViewToReloadWithout(string query) => WaitForTheViewToReload(url => url.Contains(query, StringComparison.Ordinal) is false);
 
-    private async Task WaitForTheViewToReload(Func<string, bool> isTheNewAddress)
+    protected async Task WaitForTheViewToReload(Func<string, bool> isTheNewAddress)
     {
         await WorkbenchTestReviewer.WaitFor(() => Task.FromResult(Page.Frames.Any(frame => frame.Url.Contains("/preview/", StringComparison.Ordinal) && isTheNewAddress(frame.Url))), isThere => isThere);
         await WaitForViews();
