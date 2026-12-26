@@ -69,7 +69,7 @@ public class PageThatThrowsUITests : ShellPageTest
         await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeDark, Exact = true }));
         await CloseTools();
 
-        await WaitForViews();
+        await WaitForTheViewToReloadWith("theme=dark");
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
         await Expect(ViewError).ToBeVisibleAsync();
     }

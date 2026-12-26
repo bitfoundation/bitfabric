@@ -30,7 +30,7 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
         */
         //#endif
         //#else
-        var menu = Page.Locator(".nav-panel");
+        var menu = Page.Locator(".nav-panel").First;
         //#endif
         var management = menu.GetByRole(AriaRole.Button, new() { Name = AppStrings.Management, Exact = true });
 

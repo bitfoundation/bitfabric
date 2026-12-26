@@ -31,6 +31,7 @@ Several companies or stores share one app and one database, each seeing only its
   - The assistant's name is part of it, a setting of its own beside them (`ai-chat.md`).
 <!--#endif-->
   - The logo uploads at once and can be removed; the color (`#rrggbb`) is saved on its own, and Reset goes back to the app's own. Everyone who uses the tenant sees them: the logo in place of the app's in the navigation, the top bar and the browser tab, and the color as the app's primary color, in every design system, in light and dark, with text on it that stays readable. A user who picked an accent color of their own keeps it.
+  - The accent colors of the app's menu start with the tenant's color, and a blue comes next unless that color is blue itself.
   - A change of them, or a switch of tenants, shows without a reload. The prerendered page has them already, so nothing flashes in the app's own colors first, but for a signed-in user in Blazor Server, whose pages are prerendered as a visitor's.
   - Acceptance: a tenant's admin uploads a logo and saves a color; the next visitor of its host gets a page with both, though that page was cached before, and the cached pages of other hosts stay cached. A replaced or removed logo is deleted, and someone who doesn't manage the tenant is refused.
 - **A tenant is edited on App settings** (`app-settings.md`), This tenant: its brand first, then its name, title and domain, then its settings. Whoever has `Tenant_Manage` there changes the first two, `AppSettings_Manage` the settings, and the page opens to either.

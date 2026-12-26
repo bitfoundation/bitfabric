@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Text.RegularExpressions;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 
@@ -20,6 +21,27 @@ public static partial class TenantAccentStyle
 
         return new($"<style>{root}:not([bit-theme$=dark]){{{Declarations(BitThemeFactory.CreateLightTheme(accentColor), accentColor, isDark: false)}}}"
             + $"{root}[bit-theme$=dark]{{{Declarations(BitThemeFactory.CreateDarkTheme(accentColor), accentColor, isDark: true)}}}</style>");
+    }
+
+    /// <summary>
+    /// The accent colors the app's menu offers under a tenant's color. The first clears the picked one, so it is the tenant's
+    /// here rather than bit's blue, and a blue follows it unless the tenant's color is one.
+    /// </summary>
+    public static IReadOnlyList<BitAccentColorItem> GetAccents(string accentColor)
+    {
+        var accents = BitAccentColorSwitcher.DefaultAccents;
+
+        return IsBlue(accentColor) ? accents : [accents[0], new() { Name = "Blue", Color = Blue }, .. accents.Skip(1)];
+    }
+
+    // Fluent 2's own brand blue: the switcher takes BitAccentColorPresets.Blue for "no picked color".
+    private const string Blue = "#0F6CBD";
+
+    private static bool IsBlue(string accentColor)
+    {
+        var color = ColorTranslator.FromHtml(accentColor);
+
+        return color.GetHue() is > 195 and < 240 && color.GetSaturation() > 0.3f;
     }
 
     private static string Declarations(BitTheme theme, string accentColor, bool isDark)
