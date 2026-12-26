@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Compare" xml:space="preserve">
+    <value>المقارنة</value>
+  </data>
+  <data name="CompareCheckedOnDate" xml:space="preserve">
+    <value>19 نوفمبر 2026</value>
+  </data>
+  <data name="CompareAllComparisons" xml:space="preserve">
+    <value>كل المقارنات</value>
+  </data>
+  <data name="CompareSideBySide" xml:space="preserve">
+    <value>جنبًا إلى جنب</value>
+  </data>
+  <data name="CompareSeeComparison" xml:space="preserve">
+    <value>اعرض المقارنة</value>
+  </data>
+  <data name="CompareOneByOneTitle" xml:space="preserve">
+    <value>مقارنة واحدًا تلو الآخر</value>
+  </data>
+  <data name="CompareOneByOneIntro" xml:space="preserve">
+    <value>تضع كل صفحة واحدًا منها بجانب bit Fabric، صفًا بصف، مع مصدر كل معلومة.</value>
+  </data>
+  <data name="CompareLacksTitle" xml:space="preserve">
+    <value>مبني بهذه الطريقة، عن قصد</value>
+  </data>
+  <data name="CompareLacksIntro" xml:space="preserve">
+    <value>كل واحد من هذه اختيار، وإليك ما يمنحك إياه.</value>
+  </data>
+  <data name="CompareCostTitle" xml:space="preserve">
+    <value>ما يكلفه bit Fabric</value>
+  </data>
+  <data name="CompareCostText" xml:space="preserve">
+    <value>ترخيص مشروعك الأول مجاني؛ و⁦€10⁩ شهريًا تغطي ما يصل إلى 3 مشاريع مع المراقبة والفحوصات، و⁦€80⁩ شهريًا تغطي كل المشاريع. يكلف تشغيل تطبيقك خادم Linux، بنحو {0} شهريًا، ونطاقًا، إضافةً إلى خطة الذكاء الاصطناعي التي لديك بالفعل، بدءًا من ⁦$10⁩ شهريًا. لا يوجد أي رصيد نبيعه.</value>
+  </data>
+  <data name="CompareSourcesIntro" xml:space="preserve">
+    <value>قُرئت كل صفحة في {0}. وتقود الأرقام في الجدول إلى هنا.</value>
+  </data>
+  <data name="CompareColumnKit" xml:space="preserve">
+    <value>حزمة بداية</value>
+  </data>
+  <data name="CompareTopicDoesWell" xml:space="preserve">
+    <value>ما يتقنه</value>
+  </data>
+  <data name="CompareTopicDayOne" xml:space="preserve">
+    <value>ما لديك في اليوم الأول</value>
+  </data>
+  <data name="CompareTopicWhere" xml:space="preserve">
+    <value>أين يعمل تطبيقك، وأين توجد بياناته ومفاتيحه</value>
+  </data>
+  <data name="CompareTopicStopPaying" xml:space="preserve">
+    <value>عندما تتوقف عن الدفع، أو تبلغ حدًا</value>
+  </data>
+  <data name="CompareTopicPlatforms" xml:space="preserve">
+    <value>الويب والهواتف وأجهزة الكمبيوتر</value>
+  </data>
+  <data name="CompareTopicCost" xml:space="preserve">
+    <value>ما يكلفه</value>
+  </data>
+  <data name="CompareTopicAi" xml:space="preserve">
+    <value>أي ذكاء اصطناعي يبنيه، ومن يرى مطالباتك</value>
+  </data>
+  <data name="CompareTopicGoingLive" xml:space="preserve">
+    <value>الإطلاق</value>
+  </data>
+  <data name="CompareTopicSecurity" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="CompareTopicLeaving" xml:space="preserve">
+    <value>إذا غادرت، أو توقفت الشركة التي تقف وراءه</value>
+  </data>
+  <data name="CompareTopicTerms" xml:space="preserve">
+    <value>الشروط</value>
+  </data>
+  <data name="CompareTopicUpdates" xml:space="preserve">
+    <value>التحديثات</value>
+  </data>
+  <data name="CompareOursDoesWell" xml:space="preserve">
+    <value>يبدأ بكامل الميزات على خمس منصات، وكل جزء منه في حساباتك الخاصة</value>
+  </data>
+  <data name="CompareOursDayOne" xml:space="preserve">
+    <value>حل هوية متكامل، وشركات كثيرة في تطبيق واحد، ولوحة إدارة، ومساعد ذكاء اصطناعي، ولغات كثيرة، ومزامنة دون اتصال، مبنية ومختبرة</value>
+  </data>
+  <data name="CompareOursWhere" xml:space="preserve">
+    <value>يعمل تطبيقك على خادمك الخاص. قاعدة بيانات تطبيقك وحسابات مستخدميك ومفاتيحك ملكك، وكل سطر في مستودعك الخاص</value>
+  </data>
+  <data name="CompareOursStopPaying" xml:space="preserve">
+    <value>يستمر تطبيقك في العمل على خادمك وفي المتاجر، دون أي رصيد منا قد ينفد. تتوقف المراقبة، وتنتظر أي ميزة جديدة أو إصلاح حتى تجدد.</value>
+  </data>
+  <data name="CompareOursPlatforms" xml:space="preserve">
+    <value>الويب وAndroid وiOS وWindows وmacOS، من قاعدة كود واحدة</value>
+  </data>
+  <data name="CompareOursCost" xml:space="preserve">
+    <value>مشروعك الأول مجاني؛ و⁦€10⁩ شهريًا لما يصل إلى 3 مشاريع، و⁦€80⁩ لكل المشاريع. خادمك بنحو {0} شهريًا، وخطة الذكاء الاصطناعي بدءًا من ⁦$10⁩ شهريًا؛ ولا رصيد نبيعه</value>
+  </data>
+  <data name="CompareOursAi" xml:space="preserve">
+    <value>اختيارك: Copilot أو Codex أو Claude أو Gemini أو Antigravity أو Cursor، أو نموذج على حاسوبك. لا يرى bit Fabric مطالباتك أبدًا</value>
+  </data>
+  <data name="CompareOursGoingLive" xml:space="preserve">
+    <value>يُعد الذكاء الاصطناعي لديك pipeline الذي ينشر تطبيقك على خادم Linux تستأجره، عبر GitHub. وتطبيقك المباشر للقراءة فقط بالنسبة للذكاء الاصطناعي لديك</value>
+  </data>
+  <data name="CompareOursSecurity" xml:space="preserve">
+    <value>مبني ومختبر قبل مطالبتك الأولى: لا يصل أي مفتاح لقاعدة البيانات إلى المتصفح، وتطبيقك المباشر للقراءة فقط بالنسبة للذكاء الاصطناعي لديك</value>
+  </data>
+  <data name="CompareOursLeaving" xml:space="preserve">
+    <value>لا شيء لنقله: كل شيء في حساباتك منذ البداية. وإذا توقف bit Fabric، يستمر تطبيقك في العمل دون تغيير</value>
+  </data>
+  <data name="CompareOursTerms" xml:space="preserve">
+    <value>ترخيص لكل مشروع، ومشروعك الأول مجاني. والعميل الذي تسلّمه مشروعًا يحصل على ترخيص خاص به، بالقواعد نفسها</value>
+  </data>
+  <data name="CompareOursUpdates" xml:space="preserve">
+    <value>يُدخل الذكاء الاصطناعي لديك كل نسخة جديدة، بأكثر من 500 تحسين شهريًا، ويحافظ على التغييرات التي أجريتها</value>
+  </data>
+  <data name="CompareGapPreviewTitle" xml:space="preserve">
+    <value>يعمل تطبيقك على حاسوبك أولًا</value>
+  </data>
+  <data name="CompareGapPreviewText" xml:space="preserve">
+    <value>الصق سطرًا واحدًا، وسيفتح تطبيقك على حاسوبك، حيث يبنيه الذكاء الاصطناعي الخاص بك.</value>
+  </data>
+  <data name="CompareGapInstallTitle" xml:space="preserve">
+    <value>سطر واحد يثبّت كل شيء</value>
+  </data>
+  <data name="CompareGapInstallText" xml:space="preserve">
+    <value>كل ما يحتاجه مشروعك يذهب إلى مجلد المستخدم الخاص بك، دون صلاحيات المسؤول.</value>
+  </data>
+  <data name="CompareGapServerTitle" xml:space="preserve">
+    <value>خادمك الخاص، بنحو {0} شهريًا</value>
+  </data>
+  <data name="CompareGapServerText" xml:space="preserve">
+    <value>أي خادم Linux لدى مستضيف تختاره، فيبقى تطبيقك وبيانات مستخدميك معك. ويُعد الذكاء الاصطناعي لديك النشر معك.</value>
+  </data>
+  <data name="CompareGapStackTitle" xml:space="preserve">
+    <value>حزمة تقنيات واحدة، مختارة ومختبرة لك</value>
+  </data>
+  <data name="CompareGapStackText" xml:space="preserve">
+    <value>كل جزء مختار ليعمل مع الأجزاء الأخرى على خمس منصات ومختبر قبل مطالبتك الأولى، فيقضي الذكاء الاصطناعي لديك وقته على منتجك، لا على الأساسات.</value>
+  </data>
+  <data name="CompareGapMoreInstallTitle" xml:space="preserve">
+    <value>جاهز للبناء بعد سطر واحد</value>
+  </data>
+  <data name="CompareGapMoreInstallText" xml:space="preserve">
+    <value>إلى جانب وكيلك، يثبّت السطر الأدوات التي يحتاجها مشروعك، في مجلد المستخدم الخاص بك، دون صلاحيات المسؤول.</value>
+  </data>
+  <data name="CompareQuestionWhichAi" xml:space="preserve">
+    <value>أي ذكاء اصطناعي يمكنني استخدامه؟</value>
+  </data>
+  <data name="CompareAnswerWhichAi" xml:space="preserve">
+    <value>الذكاء الاصطناعي الذي تستخدمه بالفعل: ChatGPT، الذي يأتي Codex الخاص به مع الخطة نفسها، أو Claude مع Claude Code، أو Copilot أو Gemini أو Antigravity أو Cursor، أو نموذج على حاسوبك، فيبقى كل شيء هناك. يحمل المشروع تعليماته ومهاراته الخاصة، لذا يعمل بالطريقة نفسها أيًّا كان اختيارك. ومنذ 18 يونيو 2026، لم يعد Gemini CLI يخدم حسابات Google الشخصية، وتوجّهها Google إلى Antigravity.</value>
+  </data>
+  <data name="CompareQuestionFree" xml:space="preserve">
+    <value>هل bit Fabric مجاني؟</value>
+  </data>
+  <data name="CompareAnswerFree" xml:space="preserve">
+    <value>ترخيص مشروعك الأول مجاني، ويبدأ كل مشروع جديد بفترة تجريبية مدتها {0} يومًا، دون حساب ودون بطاقة. {1} شهريًا تغطي ما يصل إلى {2} مشاريع مع المراقبة والفحوصات، و{3} شهريًا تغطي كل المشاريع. أما خطة الذكاء الاصطناعي والخادم والنطاق، فتدفع ثمنها للشركات التي تختارها. وأيًّا كان ما تدفعه، يبقى التطبيق الذي بنيته ملكك ويستمر في العمل.</value>
+  </data>
+  <data name="CompareQuestionHosting" xml:space="preserve">
+    <value>هل يستضيف bit Fabric تطبيقي؟</value>
+  </data>
+  <data name="CompareAnswerHosting" xml:space="preserve">
+    <value>لا، بحكم التصميم. يعمل تطبيقك على خادم Linux تختاره، مستأجرًا أو خاصًا بك، فلا شيء منه لدينا. ويُعد الذكاء الاصطناعي لديك نشره عبر GitHub.</value>
+  </data>
+  <data name="CompareQuestionReplaceAgent" xml:space="preserve">
+    <value>هل يحل bit Fabric محل وكيل الذكاء الاصطناعي لديّ؟</value>
+  </data>
+  <data name="CompareAnswerReplaceAgent" xml:space="preserve">
+    <value>لا. bit Fabric هو ما يبدأ منه وكيلك. ولا يزال وكيلك هو من يتولى البناء، على حاسوبك، مسترشدًا بتعليمات المشروع ومهاراته الخاصة.</value>
+  </data>
+  <data name="CompareQuestionChangeAnything" xml:space="preserve">
+    <value>هل لا يزال بإمكاني تغيير أي شيء؟</value>
+  </data>
+  <data name="CompareAnswerChangeAnything" xml:space="preserve">
+    <value>نعم. كل شيء في مستودعك الخاص، ويغيّر الذكاء الاصطناعي لديك أي جزء منه كما يفعل في مشروع فارغ. لا شيء يربطه بنا أو بمستضيف واحد.</value>
+  </data>
+  <data name="CompareQuestionIsKit" xml:space="preserve">
+    <value>هل bit Fabric حزمة بداية؟</value>
+  </data>
+  <data name="CompareAnswerIsKit" xml:space="preserve">
+    <value>لا. لا يبيع bit Fabric الكود. يُنشأ مشروعك على حاسوبك وفي حساباتك الخاصة، وما يأتي معه هو الطريق من الفكرة إلى تطبيق مباشر: التصميم، وذكاء اصطناعي يعمل كفريق، والنشر، والترقيات، والمراقبة.</value>
+  </data>
+  <data name="CompareQuestionNewVersions" xml:space="preserve">
+    <value>كيف تصل النسخ الجديدة إلى مشروع غيّرته؟</value>
+  </data>
+  <data name="CompareAnswerNewVersions" xml:space="preserve">
+    <value>يُدخل الذكاء الاصطناعي لديك كل نسخة جديدة باستخدام مهارة template-diff، محافظًا على التغييرات التي أجريتها، ويشغّل الاختبارات قبل أن يقول إنه انتهى.</value>
+  </data>
+  <data name="CompareQuestionWhichOne" xml:space="preserve">
+    <value>أيهما يجب أن أختار؟</value>
+  </data>
+  <data name="CompareAnswerWhichOne" xml:space="preserve">
+    <value>إذا أردت أن يُشغَّل تطبيقك وبياناته نيابةً عنك، فأداة بناء مستضافة. وإذا أردت اختيار كل جزء وبناء الأساسات بنفسك، فالذكاء الاصطناعي لديك على مشروع فارغ. وإذا أردت كودًا تبني عليه، فحزمة بداية. وإذا أردت كل شيء في حساباتك الخاصة وبكامل الميزات على خمس منصات من اليوم الأول، فـ bit Fabric.</value>
+  </data>
+  <data name="CompareLovablePageTitle" xml:space="preserve">
+    <value>مقارنة bit Fabric وLovable: أين يوجد تطبيقك وبياناته ومستخدموك</value>
+  </data>
+  <data name="CompareLovableDescription" xml:space="preserve">
+    <value>Lovable وbit Fabric جنبًا إلى جنب، كل معلومة من صفحات Lovable نفسها مع مصدرها: أين يوجد تطبيقك وبياناته، وما الذي يتوقف عند نفاد الرصيد، والتكلفة.</value>
+  </data>
+  <data name="CompareLovableTitle" xml:space="preserve">
+    <value>bit Fabric وLovable، جنبًا إلى جنب</value>
+  </data>
+  <data name="CompareLovableAnswer" xml:space="preserve">
+    <value>Lovable هو الخيار الأفضل إذا أردت تطبيق ويب يُبنى ويُشغَّل لك على سحابة Lovable، مع مزامنة الكود مع Git حتى في خطته المجانية. وbit Fabric هو الخيار الأفضل إذا أردت تطبيقك على كل جهاز وفي حساباتك الخاصة، يبنيه الذكاء الاصطناعي الخاص بك.</value>
+  </data>
+  <data name="CompareLovableCard" xml:space="preserve">
+    <value>أين يوجد تطبيقك وبياناته ومفاتيحه، وما الذي يتوقف عند نفاد الرصيد</value>
+  </data>
+  <data name="CompareLovableDoesWell" xml:space="preserve">
+    <value>مزامنة Git في الاتجاهين في كل الخطط، بما فيها المجانية؛ ويحمل تصديره مستخدميك وتجزئات كلمات مرورهم؛ ومنطقة أوروبية لبيانات تطبيقك</value>
+  </data>
+  <data name="CompareLovableDayOne" xml:space="preserve">
+    <value>تطبيق ويب مبني من مطالباتك، مع قاعدة بيانات وحسابات مستخدمين وتخزين ملفات ودوال خادم يشغّلها Lovable</value>
+  </data>
+  <data name="CompareLovableWhere" xml:space="preserve">
+    <value>تشغّل Lovable Cloud قاعدة بيانات تطبيقك وحسابات مستخدميك ومفاتيحك، في منطقة تختارها مرة واحدة؛ أو تربط Supabase الخاص بك</value>
+  </data>
+  <data name="CompareLovableStopPaying" xml:space="preserve">
+    <value>عند نفاد الرصيد، يتوقف البناء، ويفشل الذكاء الاصطناعي في تطبيقك، وتتوقف قاعدة بيانات تطبيقك وملفاته وحسابات مستخدميه: لا يمكن الوصول إلى البيانات أو تصديرها حتى تعود للعمل. وتستمر الصفحات المنشورة في العمل</value>
+  </data>
+  <data name="CompareLovablePlatforms" xml:space="preserve">
+    <value>الويب. تطبيقاته الخاصة لـ iOS وAndroid وسطح المكتب مخصصة للبناء؛ ولم يُعثر في وثائقه على نشر تطبيقك في المتاجر</value>
+  </data>
+  <data name="CompareLovableCost" xml:space="preserve">
+    <value>خطة مجانية بـ 5 أرصدة يوميًا. Pro بدءًا من ⁦$25⁩ شهريًا مقابل 100 رصيد، وحتى ⁦$2,250⁩ مقابل 10,000؛ والأرصدة نفسها تدفع ثمن البناء والاستضافة وقاعدة بيانات تطبيقك والذكاء الاصطناعي في تطبيقك</value>
+  </data>
+  <data name="CompareLovableAi" xml:space="preserve">
+    <value>وكيل Lovable الخاص، يُدفع ثمنه بالرصيد لكل رسالة، لذا تذهب مطالباتك إلى Lovable؛ ويعمل الذكاء الاصطناعي في تطبيقك عبر بوابة الذكاء الاصطناعي في Lovable</value>
+  </data>
+  <data name="CompareLovableGoingLive" xml:space="preserve">
+    <value>النشر مدمج. الاستضافة مجانية لمعظم التطبيقات الصغيرة أو الجديدة، وحركة المرور الأثقل تُدفع بالرصيد، والنطاقات المخصصة تبدأ من Pro</value>
+  </data>
+  <data name="CompareLovableLeaving" xml:space="preserve">
+    <value>ينتقل الكود عبر مزامنة Git، ومستخدموك مع تجزئات كلمات مرورهم. أما قاعدة بيانات تطبيقك فتُنقل يدويًا، وإلى Supabase فقط؛ والمفاتيح المخزنة في Lovable واستدعاءات بوابة الذكاء الاصطناعي فيه واتصالاته بالخدمات الأخرى لا تنتقل</value>
+  </data>
+  <data name="CompareLovableSourceLine" xml:space="preserve">
+    <value>كل معلومة عن Lovable مأخوذة من وثائقه وأسعاره، وقُرئت في {0}. ويقود كل رقم إلى مصدره.</value>
+  </data>
+  <data name="CompareLovableMoveQuestion" xml:space="preserve">
+    <value>هل يمكنني نقل تطبيق Lovable الخاص بي إلى bit Fabric؟</value>
+  </data>
+  <data name="CompareLovableMoveAnswer" xml:space="preserve">
+    <value>نعم، بإعادة بنائه بدلًا من استيراده. كود تطبيق Lovable الخاص بك في مستودع Git لديك، لذا يمكن للذكاء الاصطناعي لديك قراءته، وإعادة بناء ميزاته على bit Fabric باستخدام مهارة port، ثم المساعدة في نقل بياناتك.</value>
+  </data>
+  <data name="CompareBoltPageTitle" xml:space="preserve">
+    <value>مقارنة bit Fabric وBolt: أين يوجد تطبيقك وبياناته ومستخدموك</value>
+  </data>
+  <data name="CompareBoltDescription" xml:space="preserve">
+    <value>Bolt وbit Fabric جنبًا إلى جنب، كل معلومة من صفحات Bolt نفسها مع مصدرها: الاستضافة وBolt Database، والرموز والحدود، وتطبيقات الهاتف، والتكلفة.</value>
+  </data>
+  <data name="CompareBoltTitle" xml:space="preserve">
+    <value>bit Fabric وBolt، جنبًا إلى جنب</value>
+  </data>
+  <data name="CompareBoltAnswer" xml:space="preserve">
+    <value>Bolt هو الخيار الأفضل إذا أردت استضافة وقاعدة بيانات تُشغَّل لك، مع تطبيقات هاتف في App Store وGoogle Play عبر Expo. وbit Fabric هو الخيار الأفضل إذا أردت تطبيقك في حساباتك الخاصة، مع تطبيقات Windows وmacOS أيضًا ودون رموز تشتريها.</value>
+  </data>
+  <data name="CompareBoltCard" xml:space="preserve">
+    <value>الاستضافة وBolt Database والرموز، بجانب خادمك الخاص وخطة الذكاء الاصطناعي الخاصة بك</value>
+  </data>
+  <data name="CompareBoltDoesWell" xml:space="preserve">
+    <value>تطبيقات هاتف عبر Expo، تُنشر في App Store وGoogle Play؛ ومزامنة GitHub في الاتجاهين؛ وتعديل الكود يدويًا لا يستهلك رموزًا</value>
+  </data>
+  <data name="CompareBoltDayOne" xml:space="preserve">
+    <value>مشروع مبني من مطالباتك، مع Bolt Database مدمجة: جداول وحسابات مستخدمين وتخزين ملفات ودوال خادم ومفاتيح</value>
+  </data>
+  <data name="CompareBoltWhere" xml:space="preserve">
+    <value>تستضيف Bolt Cloud تطبيقك، وتحفظ Bolt Database بياناته وحسابات مستخدميك ومفاتيحك. ويحتاج استخدام Supabase الخاص بك، أو نقل قاعدة البيانات إليه، إلى Pro أو Teams</value>
+  </data>
+  <data name="CompareBoltStopPaying" xml:space="preserve">
+    <value>إلغاء خطة مدفوعة يُفقدك كل رمز كان لديك، بما فيها المرحّلة. ويتوقف الموقع المجاني عند حد بياناته الشهري؛ وفي Pro، يتوقف الموقع عند تجاوز سقف إنفاقه</value>
+  </data>
+  <data name="CompareBoltPlatforms" xml:space="preserve">
+    <value>الويب، والهاتف عبر Expo لـ App Store وGoogle Play. ولم يُعثر في وثائقه على تطبيقات سطح مكتب لمستخدميك</value>
+  </data>
+  <data name="CompareBoltCost" xml:space="preserve">
+    <value>خطة مجانية بمليون رمز شهريًا. Pro بدءًا من ⁦$25⁩ شهريًا، بدءًا من 10 ملايين رمز؛ والمشاريع الأكبر تستهلك رموزًا أكثر لكل رسالة، إذ يقرأ Bolt ملفاتك ويزامنها</value>
+  </data>
+  <data name="CompareBoltAi" xml:space="preserve">
+    <value>وكيل Bolt الخاص، الذي يقرأ ملفات مشروعك ليعمل، لذا تذهب مطالباتك إلى Bolt</value>
+  </data>
+  <data name="CompareBoltGoingLive" xml:space="preserve">
+    <value>الاستضافة مدمجة: 10 GB و333,333 طلبًا شهريًا مجانًا، و30 GB ومليون طلب في Pro، ثم الدفع حسب الاستخدام حتى سقف معين. والنطاقات المخصصة تبدأ من Pro</value>
+  </data>
+  <data name="CompareBoltLeaving" xml:space="preserve">
+    <value>تُزامَن تعديلاتك (commits) مع GitHub. وتعمل الاستضافة وBolt Database على Bolt؛ وتغادر قاعدة البيانات بنقلها إلى Supabase الخاص بك، في Pro أو Teams</value>
+  </data>
+  <data name="CompareBoltSourceLine" xml:space="preserve">
+    <value>كل معلومة عن Bolt مأخوذة من أسعاره ومركز المساعدة الخاص به، وقُرئت في {0}. ويقود كل رقم إلى مصدره.</value>
+  </data>
+  <data name="CompareBoltMoveQuestion" xml:space="preserve">
+    <value>هل يمكنني نقل تطبيق Bolt الخاص بي إلى bit Fabric؟</value>
+  </data>
+  <data name="CompareBoltMoveAnswer" xml:space="preserve">
+    <value>نعم، بإعادة بنائه بدلًا من استيراده. تعديلات Bolt الخاصة بك في GitHub، لذا يمكن للذكاء الاصطناعي لديك قراءتها، وإعادة بناء الميزات على bit Fabric باستخدام مهارة port، ثم المساعدة في نقل بياناتك.</value>
+  </data>
+  <data name="CompareBase44PageTitle" xml:space="preserve">
+    <value>مقارنة bit Fabric وBase44: أين يوجد تطبيقك وبياناته ومستخدموك</value>
+  </data>
+  <data name="CompareBase44Description" xml:space="preserve">
+    <value>Base44 وbit Fabric جنبًا إلى جنب، كل معلومة من صفحات Base44 نفسها مع مصدرها: ما الذي يشغّل تطبيقك، والرصيد والخطط، وتطبيقات الهاتف، والمغادرة.</value>
+  </data>
+  <data name="CompareBase44Title" xml:space="preserve">
+    <value>bit Fabric وBase44، جنبًا إلى جنب</value>
+  </data>
+  <data name="CompareBase44Answer" xml:space="preserve">
+    <value>Base44 هو الخيار الأفضل إذا أردت أن تُشغَّل لك قاعدة بيانات تطبيقك وحسابات مستخدميه وتخزين ملفاته بخطة واحدة، بدءًا من ⁦$16⁩ شهريًا تُدفع سنويًا. وbit Fabric هو الخيار الأفضل إذا أردت كل ذلك على خادمك الخاص، مع تطبيقات لكل جهاز.</value>
+  </data>
+  <data name="CompareBase44Card" xml:space="preserve">
+    <value>كل شيء يُشغَّل لك بخطة واحدة، بجانب كل شيء على خادمك الخاص</value>
+  </data>
+  <data name="CompareBase44DoesWell" xml:space="preserve">
+    <value>قاعدة بيانات تطبيقك وحسابات مستخدميه وتخزين ملفاته تُشغَّل لك في كل الخطط؛ ونطاق مخصص بدءًا من Starter، سنته الأولى مجانية؛ وملفات لـ App Store وGoogle Play في Builder</value>
+  </data>
+  <data name="CompareBase44DayOne" xml:space="preserve">
+    <value>تطبيق مبني من مطالباتك، مع قاعدة بياناته وحسابات مستخدميك وتخزين الملفات التي يشغّلها Base44</value>
+  </data>
+  <data name="CompareBase44Where" xml:space="preserve">
+    <value>يشغّل Base44 تطبيقك وبياناته وحسابات مستخدميك، كخدمة تجريبية (beta) تُدفع من أرصدة التكامل. ولم يُعثر في وثائقه على طريقة لتشغيلها على خادمك الخاص</value>
+  </data>
+  <data name="CompareBase44StopPaying" xml:space="preserve">
+    <value>عند بلوغ حد رصيدك الشهري، الطريق إلى الأمام هو خطة أعلى؛ ولا توجد عمليات شحن موصوفة</value>
+  </data>
+  <data name="CompareBase44Platforms" xml:space="preserve">
+    <value>الويب، وتطبيق هاتف يعرض تطبيقك المنشور، مع ملفات للمتاجر في Builder. ولم يُعثر في وثائقه على تطبيقات سطح مكتب لمستخدميك</value>
+  </data>
+  <data name="CompareBase44Cost" xml:space="preserve">
+    <value>خطة مجانية بـ 25 رصيد رسائل. Starter بسعر ⁦$16⁩ شهريًا تُدفع سنويًا، مع 100 رصيد رسائل؛ ومزامنة GitHub بدءًا من Builder، بسعر ⁦$40⁩ شهريًا تُدفع سنويًا</value>
+  </data>
+  <data name="CompareBase44Ai" xml:space="preserve">
+    <value>وكيل Base44 الخاص، لذا تذهب مطالباتك إلى Base44</value>
+  </data>
+  <data name="CompareBase44GoingLive" xml:space="preserve">
+    <value>النشر مدمج، مع نطاق مخصص بدءًا من Starter، سنته الأولى مجانية</value>
+  </data>
+  <data name="CompareBase44Leaving" xml:space="preserve">
+    <value>تحتاج مزامنة GitHub في الاتجاهين إلى Builder أو أعلى. والإخراج (eject) يُنشئ تطبيقًا جديدًا مع نسخ بنية بياناتك، وقاعدة بيانات فارغة</value>
+  </data>
+  <data name="CompareBase44SourceLine" xml:space="preserve">
+    <value>كل معلومة عن Base44 مأخوذة من أسعاره ووثائقه وسياسة الخصوصية الخاصة به، وقُرئت في {0}. ويقود كل رقم إلى مصدره.</value>
+  </data>
+  <data name="CompareBase44MoveQuestion" xml:space="preserve">
+    <value>هل يمكنني نقل تطبيق Base44 الخاص بي إلى bit Fabric؟</value>
+  </data>
+  <data name="CompareBase44MoveAnswer" xml:space="preserve">
+    <value>نعم، بإعادة بنائه بدلًا من استيراده. مع مزامنة GitHub في Base44 يكون كود تطبيقك في مستودعك، لذا يمكن للذكاء الاصطناعي لديك قراءته، وإعادة بناء الميزات على bit Fabric باستخدام مهارة port، ثم المساعدة في نقل بياناتك.</value>
+  </data>
+  <data name="CompareReplitPageTitle" xml:space="preserve">
+    <value>مقارنة bit Fabric وReplit: أين يوجد تطبيقك وبياناته ومستخدموك</value>
+  </data>
+  <data name="CompareReplitDescription" xml:space="preserve">
+    <value>Replit وbit Fabric جنبًا إلى جنب، كل معلومة من صفحات Replit نفسها مع مصدرها: الاستضافة وقواعد البيانات، والرصيد والحدود، وتطبيقات الهاتف، والتكلفة.</value>
+  </data>
+  <data name="CompareReplitTitle" xml:space="preserve">
+    <value>bit Fabric وReplit، جنبًا إلى جنب</value>
+  </data>
+  <data name="CompareReplitAnswer" xml:space="preserve">
+    <value>Replit هو الخيار الأفضل إذا أردت البناء والاستضافة في مكان واحد، مع قاعدتَي بيانات منفصلتين للتطوير والإنتاج مُعدّتين لك. وbit Fabric هو الخيار الأفضل إذا أردت تطبيقك على خادمك الخاص من اليوم الأول، مع تطبيقات Windows وmacOS أيضًا.</value>
+  </data>
+  <data name="CompareReplitCard" xml:space="preserve">
+    <value>الاستضافة وقواعد البيانات على Replit، بجانب الشيء نفسه على خادمك الخاص</value>
+  </data>
+  <data name="CompareReplitDoesWell" xml:space="preserve">
+    <value>قاعدتا بيانات منفصلتان للتطوير والإنتاج؛ وتطبيقات هاتف باستخدام Expo، مع توثيق TestFlight والإرسال إلى App Store؛ والأعمال الأكبر في وضعَي Power وMax يُحدَّد سعرها قبل أن تبدأ</value>
+  </data>
+  <data name="CompareReplitDayOne" xml:space="preserve">
+    <value>تطبيق مبني من مطالباتك، يستضيفه Replit مع قاعدتَي بيانات خاصتين به للتطوير والإنتاج</value>
+  </data>
+  <data name="CompareReplitWhere" xml:space="preserve">
+    <value>يستضيف Replit تطبيقك وقواعد بياناته. أما تشغيله في سحابتك الخاصة فمخصص لعملاء المؤسسات، في معاينة خاصة أو وصول مبكر</value>
+  </data>
+  <data name="CompareReplitStopPaying" xml:space="preserve">
+    <value>توقف حدود الاستخدام الخدمات القائمة على الاستخدام حتى دورة الفوترة التالية، ويمكن إيقاف قاعدة بيانات بسبب فاتورة غير مدفوعة. وفي الخطة المجانية، يتوقف التطبيق المنشور الوحيد بعد 30 يومًا</value>
+  </data>
+  <data name="CompareReplitPlatforms" xml:space="preserve">
+    <value>الويب، وتطبيقات الهاتف باستخدام Expo، مع توثيق TestFlight والإرسال إلى App Store. ولم يُعثر في وثائقه على تطبيقات سطح مكتب لمستخدميك</value>
+  </data>
+  <data name="CompareReplitCost" xml:space="preserve">
+    <value>خطة مجانية بحصة يومية من الذكاء الاصطناعي. Core بسعر ⁦$20⁩ شهريًا مع ⁦$20⁩ من الرصيد لا تُرحَّل؛ وPro بسعر ⁦$100⁩. ويُحاسَب الذكاء الاصطناعي في تطبيقك من رصيدك بسعر المزوّد</value>
+  </data>
+  <data name="CompareReplitAi" xml:space="preserve">
+    <value>وكيل Replit الخاص، لذا تذهب مطالباتك إلى Replit؛ ويُحاسَب الذكاء الاصطناعي في تطبيقك عبر Replit أيضًا</value>
+  </data>
+  <data name="CompareReplitGoingLive" xml:space="preserve">
+    <value>النشر والاستضافة مدمجان، وقد خفّض Replit أسعار سحابته اعتبارًا من 1 أغسطس 2026</value>
+  </data>
+  <data name="CompareReplitLeaving" xml:space="preserve">
+    <value>يمكنك ربط GitHub أو GitLab للكود. وتعمل الاستضافة وقواعد البيانات على Replit؛ أما سحابتك الخاصة فمخصصة لعملاء المؤسسات</value>
+  </data>
+  <data name="CompareReplitSourceLine" xml:space="preserve">
+    <value>كل معلومة عن Replit مأخوذة من أسعاره ووثائقه ومدونته، وقُرئت في {0}. ويقود كل رقم إلى مصدره.</value>
+  </data>
+  <data name="CompareReplitMoveQuestion" xml:space="preserve">
+    <value>هل يمكنني نقل تطبيق Replit الخاص بي إلى bit Fabric؟</value>
+  </data>
+  <data name="CompareReplitMoveAnswer" xml:space="preserve">
+    <value>نعم، بإعادة بنائه بدلًا من استيراده. اربط تطبيق Replit الخاص بك بـ GitHub أو GitLab، ويمكن للذكاء الاصطناعي لديك قراءة كوده، وإعادة بناء الميزات على bit Fabric باستخدام مهارة port، ثم المساعدة في نقل بياناتك.</value>
+  </data>
+  <data name="CompareV0PageTitle" xml:space="preserve">
+    <value>مقارنة bit Fabric وv0: أين يوجد تطبيقك وبياناته ومستخدموك</value>
+  </data>
+  <data name="CompareV0Description" xml:space="preserve">
+    <value>v0 وbit Fabric جنبًا إلى جنب، كل معلومة من صفحات v0 نفسها مع مصدرها: مزامنة GitHub واستضافة Vercel، والرصيد، والمنصات، والتكلفة.</value>
+  </data>
+  <data name="CompareV0Title" xml:space="preserve">
+    <value>bit Fabric وv0، جنبًا إلى جنب</value>
+  </data>
+  <data name="CompareV0Answer" xml:space="preserve">
+    <value>v0 هو الخيار الأفضل إذا كنت تبني تطبيقات ويب وتريد مزامنة GitHub في الاتجاهين واستضافة Vercel وحرية نشر الكود في مكان آخر. وbit Fabric هو الخيار الأفضل إذا أردت تطبيقات للهاتف والكمبيوتر من الكود نفسه، مع بياناتك على خادمك الخاص.</value>
+  </data>
+  <data name="CompareV0Card" xml:space="preserve">
+    <value>تطبيقات ويب على Vercel، بجانب خمس منصات على خادمك الخاص</value>
+  </data>
+  <data name="CompareV0DoesWell" xml:space="preserve">
+    <value>يُزامَن الكود في الاتجاهين مع GitHub، و"لا يزال بإمكانك تصدير الكود ونشره في مكان آخر"؛ وقواعد بيانات من Neon أو Supabase أو Upstash</value>
+  </data>
+  <data name="CompareV0DayOne" xml:space="preserve">
+    <value>تطبيق ويب مبني من مطالباتك، منشور على Vercel، مع قاعدة بيانات من Vercel Marketplace</value>
+  </data>
+  <data name="CompareV0Where" xml:space="preserve">
+    <value>تستضيف Vercel تطبيقك وتحتفظ بإعداداته ومفاتيحه (متغيرات البيئة)؛ وتأتي قاعدة البيانات من مزوّد في Vercel Marketplace</value>
+  </data>
+  <data name="CompareV0StopPaying" xml:space="preserve">
+    <value>يتوقف التوليد عند نفاد الرصيد. وتنتهي صلاحية الرصيد الشهري بعد 65 يومًا، والرصيد المشترى يحتاج إلى خطة مدفوعة نشطة</value>
+  </data>
+  <data name="CompareV0Platforms" xml:space="preserve">
+    <value>الويب. تطبيقه الخاص لـ iOS مخصص للبناء؛ ولم يُعثر في وثائقه على بناء تطبيقات لمستخدميك</value>
+  </data>
+  <data name="CompareV0Cost" xml:space="preserve">
+    <value>خطة مجانية بـ 7 رسائل يوميًا. Plus بسعر ⁦$30⁩ لكل مستخدم شهريًا، مع ⁦$30⁩ من الرصيد لكل منهم و⁦$2⁩ يوميًا من الرصيد مقابل تسجيل الدخول؛ وتُحاسَب الرموز بسعر كل نموذج</value>
+  </data>
+  <data name="CompareV0Ai" xml:space="preserve">
+    <value>نماذج v0 الخاصة، لذا تذهب مطالباتك إلى Vercel</value>
+  </data>
+  <data name="CompareV0GoingLive" xml:space="preserve">
+    <value>ينشر على Vercel، أو تصدّر الكود وتنشره في مكان آخر</value>
+  </data>
+  <data name="CompareV0Leaving" xml:space="preserve">
+    <value>الكود في GitHub ويُنشر في مكان آخر؛ أما الاستضافة وإعداداتها ومفاتيحها فعلى Vercel</value>
+  </data>
+  <data name="CompareV0SourceLine" xml:space="preserve">
+    <value>كل معلومة عن v0 مأخوذة من أسعاره ووثائقه، وقُرئت في {0}. ويقود كل رقم إلى مصدره.</value>
+  </data>
+  <data name="CompareV0MoveQuestion" xml:space="preserve">
+    <value>هل يمكنني نقل تطبيق v0 الخاص بي إلى bit Fabric؟</value>
+  </data>
+  <data name="CompareV0MoveAnswer" xml:space="preserve">
+    <value>نعم، بإعادة بنائه بدلًا من استيراده. كود تطبيق v0 الخاص بك في GitHub، لذا يمكن للذكاء الاصطناعي لديك قراءته، وإعادة بناء الميزات على bit Fabric باستخدام مهارة port، ثم المساعدة في نقل بياناتك.</value>
+  </data>
+  <data name="CompareEmptyPageTitle" xml:space="preserve">
+    <value>مقارنة bit Fabric والذكاء الاصطناعي لديك على مشروع فارغ</value>
+  </data>
+  <data name="CompareEmptyDescription" xml:space="preserve">
+    <value>وكيل الذكاء الاصطناعي لديك على مشروع فارغ، والوكيل نفسه على bit Fabric، جنبًا إلى جنب: ما يبدأ منه، والأمان، والمنصات، وما يكلفه، وما تحتفظ به.</value>
+  </data>
+  <data name="CompareEmptyTitle" xml:space="preserve">
+    <value>bit Fabric ومشروع فارغ، جنبًا إلى جنب</value>
+  </data>
+  <data name="CompareEmptyAnswer" xml:space="preserve">
+    <value>المشروع الفارغ هو الخيار الأفضل إذا أردت اختيار كل جزء وبناء الأساسات مع الذكاء الاصطناعي لديك. وbit Fabric هو الخيار الأفضل إذا أردت أن يبدأ الذكاء الاصطناعي نفسه من تطبيق مبني ومختبر بالفعل على خمس منصات.</value>
+  </data>
+  <data name="CompareEmptyCard" xml:space="preserve">
+    <value>الذكاء الاصطناعي نفسه، يبدأ من لا شيء أو من تطبيق مبني ومختبر</value>
+  </data>
+  <data name="CompareEmptyDoesWell" xml:space="preserve">
+    <value>كل جزء ملكك من السطر الأول، بأي حزمة تقنيات تختارها، وخطة الذكاء الاصطناعي هي الفاتورة الوحيدة أثناء البناء</value>
+  </data>
+  <data name="CompareEmptyDayOne" xml:space="preserve">
+    <value>مجلد فارغ. الهوية والأدوار والشركات الكثيرة في تطبيق واحد واللغات وكل منصة تُبنى من الصفر، مطالبةً تلو الأخرى</value>
+  </data>
+  <data name="CompareEmptyWhere" xml:space="preserve">
+    <value>حيثما تضعها أنت والذكاء الاصطناعي لديك؛ وكل ذلك ملكك</value>
+  </data>
+  <data name="CompareEmptyStopPaying" xml:space="preserve">
+    <value>لا يتوقف أي شيء في تطبيقك؛ فقط البناء ينتظر خطة الذكاء الاصطناعي، أو يستمر بنموذج على حاسوبك</value>
+  </data>
+  <data name="CompareEmptyStopPayingOurs" xml:space="preserve">
+    <value>يستمر تطبيقك في العمل، كما لو بدأ من مشروع فارغ. تتوقف المراقبة، وتنتظر أي ميزة جديدة أو إصلاح حتى تجدد؛ والبناء ينتظر خطة الذكاء الاصطناعي في الحالتين، أو يستمر بنموذج على حاسوبك.</value>
+  </data>
+  <data name="CompareEmptyPlatforms" xml:space="preserve">
+    <value>كل منصة هي تطبيق آخر على الذكاء الاصطناعي لديك أن يبنيه ويختبره</value>
+  </data>
+  <data name="CompareEmptyCost" xml:space="preserve">
+    <value>خطة الذكاء الاصطناعي: Copilot Pro بسعر ⁦$10⁩ شهريًا، وClaude Pro أو ChatGPT Plus بسعر ⁦$20⁩؛ ثم خادم بمجرد إطلاق تطبيقك</value>
+  </data>
+  <data name="CompareEmptyAi" xml:space="preserve">
+    <value>الوكيل الذي تختاره؛ ويرى صانعه مطالباتك، وفق شروط خطته</value>
+  </data>
+  <data name="CompareEmptyAiOurs" xml:space="preserve">
+    <value>الوكلاء أنفسهم، أو نموذج على حاسوبك: Copilot أو Codex أو Claude أو Gemini أو Antigravity أو Cursor. لا يرى bit Fabric مطالباتك أبدًا</value>
+  </data>
+  <data name="CompareEmptySecurity" xml:space="preserve">
+    <value>يكتب الذكاء الاصطناعي لديك الأمان بحسب مطالباتك. وقد جاءت التسريبات الكبرى للتطبيقات المبنية بالذكاء الاصطناعي من مفتاح قاعدة بيانات في المتصفح دون قواعد وصول: وجدت UpGuard 16,326 قاعدة بيانات Supabase تكشف جداول قابلة للقراءة</value>
+  </data>
+  <data name="CompareEmptyUpdates" xml:space="preserve">
+    <value>تحديث ما بُني عليه مسؤوليتك، مع الذكاء الاصطناعي لديك</value>
+  </data>
+  <data name="CompareEmptyLeaving" xml:space="preserve">
+    <value>لا شيء لتغادره: لا توجد شركة بينك وبين مشروعك</value>
+  </data>
+  <data name="CompareEmptySourceLine" xml:space="preserve">
+    <value>أسعار خطط الذكاء الاصطناعي مأخوذة من صفحات صانعيها، ورقم التسريب من UpGuard، وكلها قُرئت في {0}. ويقود كل رقم إلى مصدره.</value>
+  </data>
+  <data name="CompareKitsPageTitle" xml:space="preserve">
+    <value>مقارنة bit Fabric وحزم بداية SaaS</value>
+  </data>
+  <data name="CompareKitsDescription" xml:space="preserve">
+    <value>حزم بداية SaaS مثل ShipFast وMakerkit وsupastarter، وbit Fabric، جنبًا إلى جنب: ما تحصل عليه، وما يكلفه، والشروط والتحديثات، كل معلومة من صفحات الحزم نفسها.</value>
+  </data>
+  <data name="CompareKitsTitle" xml:space="preserve">
+    <value>bit Fabric وحزم بداية SaaS، جنبًا إلى جنب</value>
+  </data>
+  <data name="CompareKitsAnswer" xml:space="preserve">
+    <value>حزمة البداية هي الخيار الأفضل إذا أردت الدفع مرة واحدة مقابل الكود والانطلاق منه. وbit Fabric هو الخيار الأفضل إذا أردت الطريق كاملًا إلى تطبيق مباشر: صفحات مصممة أولًا، وذكاء اصطناعي يختبر ويراجع، والنشر، والترقيات، والمراقبة.</value>
+  </data>
+  <data name="CompareKitsCard" xml:space="preserve">
+    <value>كود تشتريه مرة واحدة، بجانب الطريق كاملًا من الفكرة إلى تطبيق مباشر</value>
+  </data>
+  <data name="CompareKitsDoesWell" xml:space="preserve">
+    <value>تدفع مرة واحدة وتحصل على التحديثات مدى الحياة؛ ويسمح ShipFast وMakerkit بمشاريع غير محدودة، وخطة Agency في supastarter بمشاريع عملاء غير محدودة</value>
+  </data>
+  <data name="CompareKitsDayOne" xml:space="preserve">
+    <value>كود الحزمة، لتبني عليه أنت والذكاء الاصطناعي لديك</value>
+  </data>
+  <data name="CompareKitsWhere" xml:space="preserve">
+    <value>حيثما تنشره، وفق شروط الحزمة</value>
+  </data>
+  <data name="CompareKitsStopPaying" xml:space="preserve">
+    <value>لا شيء يتوقف: لقد دفعت مرة واحدة</value>
+  </data>
+  <data name="CompareKitsCost" xml:space="preserve">
+    <value>مرة واحدة: ShipFast بدءًا من ⁦$199⁩، وMakerkit بسعر ⁦$349⁩ لمستخدم واحد أو ⁦$649⁩ لخمسة، وsupastarter من ⁦€349⁩ لمقعد واحد إلى ⁦€1,499⁩ لعشرة</value>
+  </data>
+  <data name="CompareKitsTerms" xml:space="preserve">
+    <value>Makerkit وsupastarter حسب المستخدم أو المقعد. ويمنع ShipFast وsupastarter إعادة بيع الكود؛ ومع Makerkit، يحتاج العميل الذي يتلقى الكود إلى ترخيص خاص به</value>
+  </data>
+  <data name="CompareKitsUpdates" xml:space="preserve">
+    <value>تحديثات مدى الحياة</value>
+  </data>
+  <data name="CompareKitsAi" xml:space="preserve">
+    <value>الوكيل الذي تختاره. يسمح ترخيص Makerkit باستخدام Copilot أو Cursor أثناء البناء، ويمنع تدريب الذكاء الاصطناعي على كوده</value>
+  </data>
+  <data name="CompareKitsSourceLine" xml:space="preserve">
+    <value>كل معلومة عن الحزم مأخوذة من صفحاتها وتراخيصها، وقُرئت في {0}. ويقود كل رقم إلى مصدره.</value>
+  </data>
+  <data name="CompareKitsMoreTitle" xml:space="preserve">
+    <value>أكثر من مجرد كود: الطريق كاملًا إلى تطبيق مباشر</value>
+  </data>
+  <data name="CompareKitsMoreIntro" xml:space="preserve">
+    <value>لا يبيع bit Fabric الكود. يأتي كل مشروع مع الطريق من الفكرة إلى تطبيق مباشر وتحت المراقبة.</value>
+  </data>
+  <data name="CompareKitsMoreDesignTitle" xml:space="preserve">
+    <value>التصميم في Workbench</value>
+  </data>
+  <data name="CompareKitsMoreDesignText" xml:space="preserve">
+    <value>تُصمَّم صفحاتك على بيانات نموذجية، على كل جهاز ومظهر ولغة وحالة بيانات، قبل أن تُبنى.</value>
+  </data>
+  <data name="CompareKitsMoreTeamTitle" xml:space="preserve">
+    <value>ذكاء اصطناعي يعمل كفريق</value>
+  </data>
+  <data name="CompareKitsMoreTeamText" xml:space="preserve">
+    <value>يسأل، ويخطط، ويصمم، ويبني، ويشغّل الاختبارات ويراجع عمله قبل أن يقول إنه انتهى.</value>
+  </data>
+  <data name="CompareKitsMoreDeployTitle" xml:space="preserve">
+    <value>النشر على خادمك الخاص</value>
+  </data>
+  <data name="CompareKitsMoreDeployText" xml:space="preserve">
+    <value>يُعد الذكاء الاصطناعي لديك pipeline الذي يبني تطبيقك وينشره على خادم تستأجره، عبر GitHub.</value>
+  </data>
+  <data name="CompareKitsMoreUpgradesTitle" xml:space="preserve">
+    <value>ترقيات تحافظ على تغييراتك</value>
+  </data>
+  <data name="CompareKitsMoreUpgradesText" xml:space="preserve">
+    <value>يُدخل الذكاء الاصطناعي لديك كل نسخة جديدة، بأكثر من 500 تحسين شهريًا، ويحافظ على ما غيّرته.</value>
+  </data>
+  <data name="CompareKitsMoreWatchedTitle" xml:space="preserve">
+    <value>تطبيقك المباشر، تحت المراقبة</value>
+  </data>
+  <data name="CompareKitsMoreWatchedText" xml:space="preserve">
+    <value>فحوصات سلامة وتنبيهات لا تصل أبدًا بحكم التصميم إلى بيانات تطبيقك أو مستخدميه، وصفحة حالة لهم.</value>
+  </data>
+  <data name="CompareHubPageTitle" xml:space="preserve">
+    <value>مقارنة bit Fabric بأدوات البناء بالذكاء الاصطناعي المستضافة والوكلاء وحزم البداية</value>
+  </data>
+  <data name="CompareHubDescription" xml:space="preserve">
+    <value>كيف يُقارَن bit Fabric بـ Lovable وBolt وBase44 وReplit وv0، وبالذكاء الاصطناعي الخاص بك على مشروع فارغ، وبحزم البداية: جنبًا إلى جنب، كل معلومة مع مصدرها.</value>
+  </data>
+  <data name="CompareHubTitle" xml:space="preserve">
+    <value>كيف يُقارَن bit Fabric</value>
+  </data>
+  <data name="CompareHubAnswer" xml:space="preserve">
+    <value>تناسبك أداة البناء المستضافة إذا أردت أن يُشغَّل تطبيقك وبياناته نيابةً عنك، والذكاء الاصطناعي لديك على مشروع فارغ إذا أردت اختيار كل جزء بنفسك، وحزمة البداية إذا أردت شراء الكود مرة واحدة. ويناسبك bit Fabric إذا أردت أن يبدأ الذكاء الاصطناعي الخاص بك من تطبيق كامل على خمس منصات، مع كل شيء في حساباتك الخاصة.</value>
+  </data>
+  <data name="CompareHubTableTitle" xml:space="preserve">
+    <value>ثلاث طرق، وbit Fabric</value>
+  </data>
+  <data name="CompareHubSourceLine" xml:space="preserve">
+    <value>كل معلومة عن منتج مذكور مأخوذة من صفحات صانعه، وقُرئت في {0}؛ وكل صفحة أدناه تتناول واحدًا منها. ويقود كل رقم إلى مصدره.</value>
+  </data>
+  <data name="CompareHubHostedDoesWell" xml:space="preserve">
+    <value>تطبيقك وقاعدة بياناته وحسابات مستخدميك تُشغَّل لك، على منصة واحدة</value>
+  </data>
+  <data name="CompareHubEmptyDoesWell" xml:space="preserve">
+    <value>كل جزء ملكك، بأي حزمة تقنيات تختارها</value>
+  </data>
+  <data name="CompareHubKitDoesWell" xml:space="preserve">
+    <value>تدفع مرة واحدة وتحتفظ بالتحديثات مدى الحياة</value>
+  </data>
+  <data name="CompareHubHostedDayOne" xml:space="preserve">
+    <value>ما تكتبه في مطالباتك، يعمل على منصة أداة البناء</value>
+  </data>
+  <data name="CompareHubEmptyDayOne" xml:space="preserve">
+    <value>مجلد فارغ</value>
+  </data>
+  <data name="CompareHubKitDayOne" xml:space="preserve">
+    <value>كود الحزمة، لتبني عليه</value>
+  </data>
+  <data name="CompareHubHostedWhere" xml:space="preserve">
+    <value>يُزامَن الكود مع Git في الخمسة كلها، وفي Base44 بدءًا من خطته بسعر ⁦$40⁩ شهريًا تُدفع سنويًا؛ ويعمل تطبيقك على منصة أداة البناء</value>
+  </data>
+  <data name="CompareHubEmptyWhere" xml:space="preserve">
+    <value>حيثما تضعه أنت والذكاء الاصطناعي لديك</value>
+  </data>
+  <data name="CompareHubKitWhere" xml:space="preserve">
+    <value>حيثما تنشره</value>
+  </data>
+  <data name="CompareHubHostedStopPaying" xml:space="preserve">
+    <value>في Lovable، عند نفاد الرصيد تتوقف قاعدة بيانات تطبيقك وملفاته وحسابات مستخدميه، ولا يمكن تصدير البيانات حتى تعود للعمل</value>
+  </data>
+  <data name="CompareHubEmptyStopPaying" xml:space="preserve">
+    <value>لا يتوقف أي شيء في تطبيقك؛ فقط البناء ينتظر</value>
+  </data>
+  <data name="CompareHubKitStopPaying" xml:space="preserve">
+    <value>لا شيء يتوقف: لقد دفعت مرة واحدة</value>
+  </data>
+  <data name="CompareHubHostedPlatforms" xml:space="preserve">
+    <value>الويب؛ ويصنع Bolt وReplit أيضًا تطبيقات هاتف عبر Expo، وBase44 تطبيق هاتف يعرض تطبيق الويب الخاص بك. ولم يُعثر في وثائق أي من الخمسة على تطبيقات سطح مكتب لمستخدميك</value>
+  </data>
+  <data name="CompareHubEmptyPlatforms" xml:space="preserve">
+    <value>كل منصة هي تطبيق آخر يجب بناؤه واختباره</value>
+  </data>
+  <data name="CompareHubKitPlatforms" xml:space="preserve">
+    <value>غير مقارَن هنا</value>
+  </data>
+  <data name="CompareHubHostedCost" xml:space="preserve">
+    <value>خطط مدفوعة من ⁦$16⁩ إلى ⁦$30⁩ شهريًا للبدء؛ وفي Lovable، الرصيد نفسه يدفع ثمن تشغيل تطبيقك</value>
+  </data>
+  <data name="CompareHubEmptyCost" xml:space="preserve">
+    <value>خطة الذكاء الاصطناعي، بدءًا من ⁦$10⁩ شهريًا</value>
+  </data>
+  <data name="CompareHubKitCost" xml:space="preserve">
+    <value>من ⁦$199⁩ إلى ⁦€1,499⁩، مرة واحدة</value>
+  </data>
+  <data name="CompareHubHostedLeaving" xml:space="preserve">
+    <value>تغادر بيانات تطبيقك يدويًا: إلى Supabase فقط في Lovable، وإلى Supabase الخاص بك في خطة Pro من Bolt، والإخراج في Base44 لا ينسخ أي بيانات</value>
+  </data>
+  <data name="CompareHubEmptyLeaving" xml:space="preserve">
+    <value>لا شيء لتغادره: لا توجد شركة بينك وبين مشروعك</value>
+  </data>
+  <data name="CompareHubKitLeaving" xml:space="preserve">
+    <value>الكود الذي اشتريته يبقى معك</value>
+  </data>
+</root>

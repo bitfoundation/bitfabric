@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHomeEmmaChangesThePriceTo26AndSavesIt" xml:space="preserve">
+    <value>… Emma ändert den Preis auf 26 $ und speichert ihn …</value>
+  </data>
+    <data name="AppHomeLucasOpensTheSamePageAtTheSameTime" xml:space="preserve">
+    <value>… Lucas öffnet gleichzeitig dieselbe Seite und sieht ebenfalls 24 $ …</value>
+  </data>
+    <data name="AppHomeAndUpdatesByItselfAsAnOrderComesIn" xml:space="preserve">
+    <value>… und aktualisiert sich selbst, sobald eine Bestellung eingeht …</value>
+  </data>
+    <data name="AppHomeThenLucasStillOnTheOldPageChangesIt" xml:space="preserve">
+    <value>… dann ändert Lucas, noch auf der alten Seite, den Preis auf 22 $ und speichert ihn: Er wird darüber informiert, dass sich der Preis geändert hat, anstatt Emmas Änderung zu überschreiben …</value>
+  </data>
+    <data name="AppHomeEmmaChangedThePriceTo26WhileYouWere" xml:space="preserve">
+    <value>Emma hat den Preis während deiner Bearbeitung auf 26 $ geändert. Sieh dir ihre Änderung an, bevor du deine speicherst.</value>
+  </data>
+    <data name="AppHomeEmmaOpensTheBlueMugSPageItS24" xml:space="preserve">
+    <value>Emma öffnet die Seite der blauen Tasse: Sie kostet 24 $ …</value>
+  </data>
+    <data name="AppHomePrice" xml:space="preserve">
+    <value>Preis</value>
+  </data>
+    <data name="AppHomeSeeTheChange" xml:space="preserve">
+    <value>Änderung ansehen</value>
+  </data>
+    <data name="AppHomeTheDashboardShowsWhatIsHappening" xml:space="preserve">
+    <value>Das Dashboard zeigt, was passiert ...</value>
+  </data>
+    <data name="AppHomeThisChanged" xml:space="preserve">
+    <value>Das hat sich geändert</value>
+  </data>
+    <data name="AppHomeOrders" xml:space="preserve">
+    <value>Bestellungen</value>
+  </data>
+    <data name="AppHomeALiveDashboard" xml:space="preserve">
+    <value>Ein Live-Dashboard</value>
+  </data>
+    <data name="AppHomeAnAdminPanelThatKeepsUp" xml:space="preserve">
+    <value>Ein aktuelles Admin-Panel</value>
+  </data>
+    <data name="AppHomeForThePeopleWhoRunTheBusinessEvery" xml:space="preserve">
+    <value>Für die Menschen, die das Geschäft täglich führen.</value>
+  </data>
+    <data name="AppHomeIfAClientOfYoursWantsAnotherDatabase" xml:space="preserve">
+    <value>Wenn ein Kunde von Ihnen eine andere Datenbank für sein Projekt möchte, stehen SQL Server, MySQL und SQLite bereits zur Verfügung.</value>
+  </data>
+    <data name="AppHomeNoLostChanges" xml:space="preserve">
+    <value>Keine verlorenen Änderungen</value>
+  </data>
+    <data name="AppHomeNumbersUpdateByThemselvesAsThings" xml:space="preserve">
+    <value>Zahlen werden automatisch aktualisiert, sobald etwas passiert.</value>
+  </data>
+    <data name="AppHomeSQLServerPostgreSQLMySQLOrSQLite" xml:space="preserve">
+    <value>SQL Server, PostgreSQL, MySQL oder SQLite.</value>
+  </data>
+    <data name="AppHomeWhenTwoPeopleEditTheSameThingThe" xml:space="preserve">
+    <value>Wenn zwei Personen dasselbe bearbeiten, wird die zweite Person darüber informiert, dass es geändert wurde, statt die Änderung zu überschreiben.</value>
+  </data>
+    <data name="AppHomeYourAppComesWithPostgreSQLFastProven" xml:space="preserve">
+    <value>Deine App wird mit PostgreSQL geliefert: schnell, bewährt und kostenlos.</value>
+  </data>
+    <data name="AppHomeYourChoiceOfDatabase" xml:space="preserve">
+    <value>Deine Datenbank – deine Wahl</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>KI-Chat</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Sprachanrufe mit der KI</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>Funktionen ausschalten, Kosten senken</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>Treibt die KI die Rechnung in die Höhe? Schalten Sie Sprachanrufe aus oder beschränken Sie den KI-Chat auf angemeldete Benutzer, auf der Einstellungsseite Ihrer App. Der Server weist die nächste Frage oder den nächsten Anruf sofort ab, ohne Entwickler und ohne neues Release.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>Die Einstellungsseite Ihrer App bringt diese Schalter mit, und die KI, mit der Sie bauen, fügt einen für jede Ihrer eigenen Funktionen hinzu. Wer das Geschäft führt, ändert sie selbst.</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>Alle, nur angemeldete Benutzer oder niemand.</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>Angemeldete Benutzer oder niemand. Wie lange ein Anruf dauert, legen Sie ebenfalls fest, für alle oder für jede Benutzergruppe.</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>Registrierung</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>Offen oder nur auf Einladung.</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>Geburtsdatum und Geschlecht</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>Im Profil abgefragt oder nicht, um weniger personenbezogene Daten zu erheben.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>Der Server setzt jeden Schalter durch, sodass eine bereits geöffnete App ihn nicht umgehen kann. Ein laufender Anruf endet an seinem Zeitlimit.</value>
+  </data>
+</root>

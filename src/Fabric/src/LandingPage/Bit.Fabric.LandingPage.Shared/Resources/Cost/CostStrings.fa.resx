@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+  <data name="CostPageTitle" xml:space="preserve">
+    <value>چرا ساختن یک اپ واقعی با bit Fabric کمتر خرج دارد</value>
+  </data>
+  <data name="CostPageDescription" xml:space="preserve">
+    <value>هزینهٔ کل پروژه‌تان را بسنجید، نه هزینهٔ یک token را: هر task چند token می‌برد، با عددهای خودِ Anthropic، و کل پروژه چند token، جایی که bit Fabric بخش بزرگی از آن را از قبل ساخته و دورهای دوباره‌کاری را کم می‌کند.</value>
+  </data>
+  <data name="CostLead" xml:space="preserve">
+    <value>قیمت یک token اولین عددی است که می‌بینید. آنچه واقعاً می‌پردازید به این بستگی دارد که هر task چند token می‌برد و کل پروژهٔ شما چند task دارد. bit Fabric همین‌جا فرق را می‌سازد.</value>
+  </data>
+  <data name="CostBuiltTitle" xml:space="preserve">
+    <value>از قبل ساخته شده، پس AI شما tokenی صرفشان نمی‌کند</value>
+  </data>
+  <data name="CostBuiltIntro" xml:space="preserve">
+    <value>ساخته‌شده و تست‌شده پیش از اولین prompt شما. tokenهایشان صرف ایدهٔ شما می‌شود، و امنیتشان فقط به AI شما بسته نیست.</value>
+  </data>
+  <data name="CostBuiltPlatforms" xml:space="preserve">
+    <value>پنج platform، یک codebase</value>
+  </data>
+  <data name="CostBuiltPlatformsText" xml:space="preserve">
+    <value>Web، Android، iOS، Windows و macOS، همه از یک کد.</value>
+  </data>
+  <data name="CostBuiltTests" xml:space="preserve">
+    <value>تست‌ها و pipeline</value>
+  </data>
+  <data name="CostBuiltTestsText" xml:space="preserve">
+    <value>تست‌هایی که پیش از هر انتشار اجرا می‌شوند، و pipelineی که اپ شما را build و deploy می‌کند.</value>
+  </data>
+  <data name="CostRoundsTitle" xml:space="preserve">
+    <value>آزمون و خطای کمتر</value>
+  </data>
+  <data name="CostRoundsIntro" xml:space="preserve">
+    <value>هر دورِ «این چیزی نبود که می‌خواستم» دو بار پول می‌خورد: یک بار برای ساختن و یک بار برای دوباره ساختن. AI در bit Fabric مثل یک تیم دقیق کار می‌کند، پس هر بخش یک بار ساخته می‌شود.</value>
+  </data>
+  <data name="CostTrialTitle" xml:space="preserve">
+    <value>ساختن با آزمون و خطا</value>
+  </data>
+  <data name="CostTrialPrompt" xml:space="preserve">
+    <value>Prompt</value>
+  </data>
+  <data name="CostTrialBuilt" xml:space="preserve">
+    <value>ساخته شد</value>
+  </data>
+  <data name="CostTrialNotIt" xml:space="preserve">
+    <value>این نبود که می‌خواستم</value>
+  </data>
+  <data name="CostTrialAgain" xml:space="preserve">
+    <value>دوباره ساخته شد</value>
+  </data>
+  <data name="CostTrialBroke" xml:space="preserve">
+    <value>چیز دیگری خراب شد</value>
+  </data>
+  <data name="CostTrialRepeat" xml:space="preserve">
+    <value>و باز از نو</value>
+  </data>
+  <data name="CostWayTitle" xml:space="preserve">
+    <value>با bit Fabric</value>
+  </data>
+  <data name="CostWayPlan" xml:space="preserve">
+    <value>با شما plan می‌کند</value>
+  </data>
+  <data name="CostWayPlanText" xml:space="preserve">
+    <value>آنچه باید بداند را می‌پرسد و تصمیم‌ها را در پروژهٔ شما می‌نویسد، تا session بعدی از صفر شروع نکند.</value>
+  </data>
+  <data name="CostWayShow" xml:space="preserve">
+    <value>اول نشانتان می‌دهد</value>
+  </data>
+  <data name="CostWayShowText" xml:space="preserve">
+    <value>صفحه‌ها با دادهٔ نمونه، روی همهٔ دستگاه‌ها، در Workbench، پیش از هر خط کد.</value>
+  </data>
+  <data name="CostWayBuild" xml:space="preserve">
+    <value>می‌سازد</value>
+  </data>
+  <data name="CostWayBuildText" xml:space="preserve">
+    <value>روی آنچه از قبل ساخته و تست شده است.</value>
+  </data>
+  <data name="CostWayCheck" xml:space="preserve">
+    <value>review و تست می‌کند</value>
+  </data>
+  <data name="CostWayCheckText" xml:space="preserve">
+    <value>کار خودش را بررسی می‌کند و پیش از آنکه بگوید تمام شد، تست می‌نویسد.</value>
+  </data>
+  <data name="CostWayDone" xml:space="preserve">
+    <value>تمام</value>
+  </data>
+  <data name="CostWayDoneText" xml:space="preserve">
+    <value>یک بار ساخته شده، و کار می‌کند.</value>
+  </data>
+  <data name="CostRoundsLine" xml:space="preserve">
+    <value>اشتباهی که در plan پیدا شود یک جمله خرج دارد. همان اشتباه پس از انتشار، از نو ساختن خرج دارد.</value>
+  </data>
+  <data name="CostModelsTitle" xml:space="preserve">
+    <value>token به ازای هر task، مهم‌تر از قیمت یک token</value>
+  </data>
+  <data name="CostModelsIntro" xml:space="preserve">
+    <value>در نگاه اول، قیمت هر token به نظر می‌رسد چیزی است که هزینه را تعیین می‌کند. آنچه واقعاً می‌پردازید tokenهایی است که یک task می‌برد. Anthropic، سازندهٔ Claude، این را با مدل‌های خودش نشان می‌دهد و توصیه می‌کند مدل‌ها را با هزینهٔ یک کارِ تمام‌شده مقایسه کنید.</value>
+  </data>
+  <data name="CostModelsTokenTitle" xml:space="preserve">
+    <value>قیمت هر یک میلیون token، ورودی / خروجی</value>
+  </data>
+  <data name="CostModelsTokenLine" xml:space="preserve">
+    <value>قیمت هر token دو برابر است.</value>
+  </data>
+  <data name="CostModelsTaskTitle" xml:space="preserve">
+    <value>هزینهٔ هر task برنامه‌نویسیِ حل‌شده</value>
+  </data>
+  <data name="CostModelsTaskLine" xml:space="preserve">
+    <value>حدود {0} بیشتر به ازای هر task حل‌شده، با سهمی تقریباً برابر از taskهای حل‌شده: {1} و {2}.</value>
+  </data>
+  <data name="CostModelsDefaultEffort" xml:space="preserve">
+    <value>با effort پیش‌فرض</value>
+  </data>
+  <data name="CostModelsLowEffort" xml:space="preserve">
+    <value>با effort پایین</value>
+  </data>
+  <data name="CostModelsEarlier" xml:space="preserve">
+    <value>وقتی Opus 4.5 آمد، Anthropic گزارش داد که با effort متوسط به بهترین امتیاز برنامه‌نویسیِ Sonnet 4.5 رسید، با {0} token خروجی کمتر.</value>
+  </data>
+  <data name="CostModelsWhy" xml:space="preserve">
+    <value>پس قیمت یک token فقط شروع هزینه است. آنچه تعیینش می‌کند این است که کل پروژهٔ شما چند token می‌برد.</value>
+  </data>
+  <data name="CostQuestionModel" xml:space="preserve">
+    <value>با کدام مدل بسازم؟</value>
+  </data>
+  <data name="CostAnswerModel" xml:space="preserve">
+    <value>قوی‌ترین مدلی که پلنتان می‌دهد. توصیهٔ خودِ Anthropic این است که بیشترِ کارهای agent را با Opus شروع کنید و مدل‌ها را با هزینهٔ یک کارِ تمام‌شده مقایسه کنید. bit Fabric با هر agentی کار می‌کند، پس انتخاب با شماست و هر روز می‌توانید عوضش کنید.</value>
+  </data>
+  <data name="CostQuestionPay" xml:space="preserve">
+    <value>بابت چه چیزهایی پول می‌دهم؟</value>
+  </data>
+  <data name="CostAnswerPay" xml:space="preserve">
+    <value>پلن AI شما، مستقیم از سازنده‌اش؛ یک سرور، مستقیم از یک میزبان، حدود ماهی {0}؛ و یک دامنه. لایسنس bit Fabric برای پروژه اولتان رایگان است، و برای پروژه‌های بیشتر ماهی ⁦€10⁩ یا ⁦€80⁩. صفحهٔ قیمت‌ها همهٔ هزینه‌ها را نوشته است.</value>
+  </data>
+  <data name="CostSourcesIntro" xml:space="preserve">
+    <value>صفحه‌های خودِ Anthropic، هر کدام خوانده‌شده در {0}. شماره‌های این صفحه به این‌جا می‌رسند.</value>
+  </data>
+  <data name="CostCachedTitle" xml:space="preserve">
+    <value>دستورالعمل‌هایش هزینهٔ کمی دارند و هزینهٔ زیادی را کم می‌کنند</value>
+  </data>
+  <data name="CostCachedIntro" xml:space="preserve">
+    <value>پروژهٔ bit Fabric شما دستورالعمل‌ها، skillها و ابزارهای زیادی به AI شما می‌دهد که آن‌ها را با هر درخواست می‌خواند. این‌ها به‌ندرت تغییر می‌کنند، پس سرویس‌های AI آن‌ها را در prompt cache نگه می‌دارند و خواندن دوباره‌شان کسری از قیمت معمول خرج دارد.</value>
+  </data>
+  <data name="CostCachedPanelTitle" xml:space="preserve">
+    <value>یک میلیون token دستورالعمل، روی {0}</value>
+  </data>
+  <data name="CostCachedWithout" xml:space="preserve">
+    <value>بدون cache</value>
+  </data>
+  <data name="CostCachedFrom" xml:space="preserve">
+    <value>از cache</value>
+  </data>
+  <data name="CostCachedPanelLine" xml:space="preserve">
+    <value>یک‌بیستم قیمت، در هر درخواست پس از درخواست اول.</value>
+  </data>
+  <data name="CostCachedLine" xml:space="preserve">
+    <value>همین‌ها AI شما را روی plan، قواعد پروژه و تست‌هایش نگه می‌دارند تا هر بخش همان بار اول درست ساخته شود. این خیلی بیشتر از هزینه‌شان صرفه‌جویی می‌کند.</value>
+  </data>
+  <data name="CostReadDate" xml:space="preserve">
+    <value>27 نوامبر 2026</value>
+  </data>
+  <data name="CostPublishedOn" xml:space="preserve">
+    <value>منتشرشده در {0}.</value>
+  </data>
+  <data name="CostOpus45Date" xml:space="preserve">
+    <value>24 نوامبر 2025</value>
+  </data>
+  <data name="CostProjectTitle" xml:space="preserve">
+    <value>token به ازای کل پروژه، از آن هم مهم‌تر</value>
+  </data>
+  <data name="CostProjectIntro" xml:space="preserve">
+    <value>یک محصول واقعی قابلیت‌های زیادی دارد و هر کدام token می‌برد. bit Fabric پروژهٔ شما را با بسیاری از آن‌ها، ساخته‌شده و تست‌شده، شروع می‌کند و طوری کار می‌کند که دورهای دوباره‌کاری کم شوند.</value>
+  </data>
+  <data name="CostLessTitle" xml:space="preserve">
+    <value>پس پروژهٔ شما کمتر خرج دارد</value>
+  </data>
+  <data name="CostLessText" xml:space="preserve">
+    <value>token کمتر برای هر task، هیچ tokenی برای آنچه از قبل ساخته شده، دورهای دوباره‌کاری کمتر، و بهترین پیشنهاد AI هر وقت که بیاید. روی هم، صورت‌حساب کمتری برای کل پروژه.</value>
+  </data>
+  <data name="CostLessLink" xml:space="preserve">
+    <value>صورت‌حساب را ردیف به ردیف ببینید</value>
+  </data>
+  <data name="CostSwitchTitle" xml:space="preserve">
+    <value>و سراغ بهترین پیشنهاد AI می‌روید، بی آن‌که چیزی از دست بدهید</value>
+  </data>
+  <data name="CostSwitchIntro" xml:space="preserve">
+    <value>bit Fabric، Spec‌ها، مستندات و تصمیم‌هایتان را به شکل فایل در حساب رایگان GitHub شما نگه می‌دارد، نه در chat یک AI. پس وقتی Claude، Codex یا هر کدام دیگر پیشنهاد بهتری دارد، سراغش می‌روید و از همان جا که بودید ادامه می‌دهید، با همان Workbench، صفحهٔ Progress و تابلوهایش.</value>
+  </data>
+  <data name="CostSwitchLine" xml:space="preserve">
+    <value>صورت‌حساب کمتر، بی آن‌که کیفیت پروژه‌تان پایین بیاید.</value>
+  </data>
+  <data name="CostSwitchLink" xml:space="preserve">
+    <value>در Workbench ببینیدشان</value>
+  </data>
+</root>

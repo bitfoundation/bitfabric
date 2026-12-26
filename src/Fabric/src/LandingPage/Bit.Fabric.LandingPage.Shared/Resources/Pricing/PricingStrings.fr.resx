@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHomeCostPerMonth" xml:space="preserve">
+    <value>par mois</value>
+    </data>
+    <data name="AppHomeCostFreeTitle" xml:space="preserve">
+    <value>Gratuit ici, payant ailleurs</value>
+    </data>
+    <data name="AppHomeCostFreeIntro" xml:space="preserve">
+      <value>Ils sont gratuits soit parce qu'ils sont Built-in, soit parce qu'une architecture solide et un usage optimisé rendent même l'offre gratuite d'un tiers vraiment suffisante, pas une de ces offres gratuites qui ne le sont que de nom.</value>
+    </data>
+    <data name="AppHomeCostServerText" xml:space="preserve">
+    <value>Pour la base de données et l'API.</value>
+    </data>
+    <data name="AppHomeCostServerSpec" xml:space="preserve">
+      <value>2GB RAM et 1 Core CPU</value>
+    </data>
+    <data name="AppHomeCostOptional" xml:space="preserve">
+      <value>Facultatif</value>
+    </data>
+    <data name="AppHomeCostMessages" xml:space="preserve">
+    <value>SMS et e-mail</value>
+    </data>
+    <data name="AppHomeCostMessagesText" xml:space="preserve">
+    <value>En moyenne (les e-mails promotionnels sont facturés à part*)</value>
+    </data>
+    <data name="AppHomeCostAiText" xml:space="preserve">
+    <value>Votre assistant IA et la recherche intelligente.</value>
+    </data>
+    <data name="AppHomeCostStorage" xml:space="preserve">
+    <value>Stockage S3</value>
+    </data>
+    <data name="AppHomeCostStorageText" xml:space="preserve">
+    <value>Images, fichiers envoyés et sauvegardes de la base de données.</value>
+    </data>
+    <data name="AppHomeCostDomain" xml:space="preserve">
+    <value>Votre domaine</value>
+    </data>
+    <data name="AppHomeCostDomainText" xml:space="preserve">
+    <value>Renouvelé une fois par an.</value>
+    </data>
+    <data name="AppHomeCostStores" xml:space="preserve">
+    <value>Boutiques d'applications</value>
+    </data>
+    <data name="AppHomeCostStoresText" xml:space="preserve">
+    <value>Seulement si votre application y figure : environ 99 € par an pour Apple et un paiement unique pour Google Play.</value>
+    </data>
+    <data name="AppHomeCostFootnote" xml:space="preserve">
+    <value>* Le coût d'une campagne promotionnelle dépend du nombre de destinataires.</value>
+    </data>
+    <data name="AppHomeCostCloudflareText" xml:space="preserve">
+    <value>Storage, CDN, protection DDoS et bien plus.</value>
+    </data>
+    <data name="AppHomeCostGitHubText" xml:space="preserve">
+    <value>Dépôt de code et déploiement.</value>
+    </data>
+    <data name="AppHomeCostSignIn" xml:space="preserve">
+    <value>Identité et comptes utilisateurs</value>
+    </data>
+    <data name="AppHomeCostSignInText" xml:space="preserve">
+    <value>Built-in, sans fournisseur à payer.</value>
+    </data>
+    <data name="AppHomeCostTelemetryText" xml:space="preserve">
+    <value>Journaux d'erreurs, métriques et plus, stockés sur la VM elle-même.</value>
+    </data>
+    <data name="AppHomeCostHttps" xml:space="preserve">
+    <value>Certificats HTTPS</value>
+    </data>
+    <data name="AppHomeCostDashboardAccess" xml:space="preserve">
+    <value>Accès sécurisé à vos tableaux de bord</value>
+    </data>
+  <data name="PricingPageTitle" xml:space="preserve">
+    <value>Les forfaits de bit Fabric : votre premier projet gratuit, et ce que vous payez à d’autres</value>
+  </data>
+  <data name="PricingPageDescription" xml:space="preserve">
+    <value>Votre premier projet gratuit, 10 € par mois pour jusqu’à 3 projets avec surveillance et scans, 80 € par mois pour tous vos projets. Chaque nouveau projet commence par un essai, et bit Fabric ne vend aucun crédit IA. Ce que vous payez à d’autres, en détail.</value>
+  </data>
+  <data name="PricingTitle" xml:space="preserve">
+    <value>Votre premier projet est gratuit. Faites-le surveiller à partir de 10 € par mois.</value>
+  </data>
+  <data name="PricingLead" xml:space="preserve">
+    <value>La licence de votre premier projet est gratuite, avec un mois de surveillance à essayer quand vous êtes prêt. 10 € par mois couvrent jusqu’à 3 projets avec surveillance et scans, et 80 € par mois tous vos projets. Votre IA, votre serveur et votre domaine, vous les payez aux entreprises de votre choix.</value>
+  </data>
+  <data name="PricingNoCreditsTitle" xml:space="preserve">
+    <value>Aucun crédit IA</value>
+  </data>
+  <data name="PricingNoCreditsText" xml:space="preserve">
+    <value>Vous utilisez l’abonnement IA que vous avez déjà. bit Fabric ne vend aucun crédit, et vos prompts ne passent jamais par lui.</value>
+  </data>
+  <data name="PricingAlwaysTitle" xml:space="preserve">
+    <value>Ce qui reste vrai, quel que soit votre forfait</value>
+  </data>
+  <data name="PricingAlwaysYoursTitle" xml:space="preserve">
+    <value>Votre code, vos données et votre serveur vous appartiennent</value>
+  </data>
+  <data name="PricingAlwaysYoursText" xml:space="preserve">
+    <value>Votre code est dans votre dépôt, vos utilisateurs et leurs données sont dans votre propre base de données sur votre propre serveur, et les clés restent chez vous.</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesTitle" xml:space="preserve">
+    <value>bit Fabric ne voit jamais votre code, vos données ni vos prompts</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesText" xml:space="preserve">
+    <value>Votre IA construit sur votre ordinateur. Vous choisissez quelle IA voit votre code, et à quelles conditions.</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingTitle" xml:space="preserve">
+    <value>Votre application continue de fonctionner</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingText" xml:space="preserve">
+    <value>Si vous arrêtez d’utiliser bit Fabric, ou s’il disparaît, votre application continue de tourner sur votre serveur, sans changement.</value>
+  </data>
+  <data name="PricingOthersTitle" xml:space="preserve">
+    <value>Ce que vous payez à d’autres</value>
+  </data>
+  <data name="PricingOthersIntro" xml:space="preserve">
+    <value>bit Fabric n’est qu’une ligne de votre facture. Voici les autres, en détail.</value>
+  </data>
+  <data name="PricingAiPlanTitle" xml:space="preserve">
+    <value>Votre abonnement IA</value>
+  </data>
+  <data name="PricingAiPlanValue" xml:space="preserve">
+    <value>À partir de 10 $ par mois</value>
+  </data>
+  <data name="PricingAiPlanText" xml:space="preserve">
+    <value>L’abonnement que vous avez déjà avec l’IA de votre choix : Copilot Pro à 10 $ par mois et Claude Pro à 20 $, selon les tarifs affichés sur leurs sites le 19 novembre 2026.</value>
+  </data>
+  <data name="PricingAiFreedomTitle" xml:space="preserve">
+    <value>Profitez de la meilleure offre IA, à tout moment</value>
+  </data>
+  <data name="PricingAiFreedomText" xml:space="preserve">
+    <value>Utilisez l’entreprise d’IA qui propose la meilleure offre du moment. Tout votre projet, y compris ses spécifications et ses décisions, se trouve dans votre propre compte GitHub gratuit : changer ne fait rien perdre. Et quelle que soit l’IA que vous utilisez, bit Fabric vous donne ce qu’offrent Claude Design et Claude Artifacts : des pages conçues dans le Workbench de votre projet, et des tableaux qui vous montrent un plan ou un rapport, sur votre propre ordinateur et jamais envoyés chez nous.</value>
+  </data>
+  <data name="PricingQuestionsTitle" xml:space="preserve">
+    <value>Questions sur le prix</value>
+  </data>
+  <data name="PricingQuestionFree" xml:space="preserve">
+    <value>Est-ce vraiment gratuit ?</value>
+  </data>
+  <data name="PricingAnswerFree" xml:space="preserve">
+    <value>La licence de votre premier projet est gratuite, tout comme un mois de surveillance et de scans. L’ensemble ne l’est pas : votre abonnement IA, votre serveur, votre domaine et les stores d’applications, si vous y publiez, coûtent de l’argent. Vous les payez aux entreprises de votre choix.</value>
+  </data>
+  <data name="PricingQuestionAccount" xml:space="preserve">
+    <value>Ai-je besoin d’un compte ?</value>
+  </data>
+  <data name="PricingAnswerAccount" xml:space="preserve">
+    <value>Pas pour commencer. Répondez à quelques questions et collez une ligne, et votre projet s’ouvre sur votre ordinateur en période d’essai, sans compte ni carte. Un compte devient nécessaire lorsque vous prenez sa licence, y compris la licence gratuite de votre premier projet, ou lorsque vous voulez que bit Fabric surveille votre application en production.</value>
+  </data>
+  <data name="PricingQuestionEarn" xml:space="preserve">
+    <value>Comment bit Fabric gagne-t-il de l’argent ?</value>
+  </data>
+  <data name="PricingAnswerEarn" xml:space="preserve">
+    <value>Grâce aux licences et à la surveillance de votre application en production. Jamais grâce à vos données, vos prompts, des crédits IA ou l’hébergement de votre application.</value>
+  </data>
+  <data name="PricingNotInTotal" xml:space="preserve">
+    <value>non inclus dans le total</value>
+  </data>
+  <data name="PricingPlansTitle" xml:space="preserve">
+    <value>Les forfaits</value>
+  </data>
+  <data name="PricingPlansNote" xml:space="preserve">
+    <value>Chaque nouveau projet commence par un essai de {0} jours de sa licence, sans compte ni carte. Un projet est une application créée à partir de notre template de projet, qui comprend des applications Android, iOS, Windows, macOS et web, un serveur, une page d’accueil, un Workbench et des tests automatisés, et qui tourne dans tous les environnements, comme Test et Production. Prix en euros, hors TVA.</value>
+  </data>
+  <data name="PricingPerMonth" xml:space="preserve">
+    <value>par mois</value>
+  </data>
+  <data name="PricingAMonth" xml:space="preserve">
+    <value>{0} par mois</value>
+  </data>
+  <data name="PricingOrAYear" xml:space="preserve">
+    <value>Ou {0} par an, 2 mois offerts</value>
+  </data>
+  <data name="PricingRecommended" xml:space="preserve">
+    <value>Recommandé</value>
+  </data>
+  <data name="PricingPlanCoreName" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="PricingPlanCoreAudience" xml:space="preserve">
+    <value>Votre premier projet</value>
+  </data>
+  <data name="PricingPlanCoreOne" xml:space="preserve">
+    <value>Un projet, pour vous ou votre entreprise</value>
+  </data>
+  <data name="PricingPlanCoreTrial" xml:space="preserve">
+    <value>Un mois de surveillance et de scans à essayer, à partir du jour de votre choix</value>
+  </data>
+  <data name="PricingPlanProName" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="PricingPlanProAudience" xml:space="preserve">
+    <value>Jusqu’à {0} projets, tant que votre chiffre d’affaires brut plus les fonds levés sur les 12 derniers mois reste inférieur à 1 million d’euros</value>
+  </data>
+  <data name="PricingPlanProEverything" xml:space="preserve">
+    <value>Tout ce qu’inclut Core, pour chaque projet</value>
+  </data>
+  <data name="PricingPlanCoreUpgrades" xml:space="preserve">
+    <value>Chaque mise à niveau, appliquée par votre IA</value>
+  </data>
+  <data name="PricingPlanCoreSkills" xml:space="preserve">
+    <value>Les skills et les bibliothèques pour continuer à construire</value>
+  </data>
+  <data name="PricingPlanProWatched" xml:space="preserve">
+    <value>Contrôles d’état de santé, alertes par push, e-mail et SMS, et une page d’état</value>
+  </data>
+  <data name="PricingPlanProMetrics" xml:space="preserve">
+    <value>Un tableau de bord en direct de vos indicateurs métier</value>
+  </data>
+  <data name="PricingPlanProScans" xml:space="preserve">
+    <value>Scans de sécurité, de vitesse, de SEO et d’accessibilité</value>
+  </data>
+  <data name="PricingPlanAllowance" xml:space="preserve">
+    <value>{0} alertes SMS et {1} Go de télémétrie par mois</value>
+  </data>
+  <data name="PricingPlanScaleName" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="PricingPlanScaleAudience" xml:space="preserve">
+    <value>Tous vos projets, ou dès que votre chiffre d’affaires brut plus les fonds levés sur les 12 derniers mois atteint 1 million d’euros</value>
+  </data>
+  <data name="PricingPlanScaleNoLimit" xml:space="preserve">
+    <value>Aucune limite de projets</value>
+  </data>
+  <data name="PricingPlanScaleEverything" xml:space="preserve">
+    <value>Tout ce qu’inclut Pro</value>
+  </data>
+  <data name="PricingPlansMore" xml:space="preserve">
+    <value>Besoin de plus ? La télémétrie au-delà de votre forfait coûte {0} par Go et par mois, et {2} alertes SMS supplémentaires coûtent {1}. Le prix d’un Go ne dit pas tout : ici, la télémétrie est intelligente et ne conserve que ce qui compte, aussi longtemps que vous le décidez, alors que beaucoup d’outils conservent tout, y compris l’inutile, ou une part aléatoire.</value>
+  </data>
+  <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
+    <value>Pourquoi notre télémétrie est-elle intelligente ?</value>
+  </data>
+  <data name="PricingTelemetrySmartAnswer" xml:space="preserve">
+    <value>Plutôt qu’une part aléatoire, elle conserve ce dont vous avez besoin pour corriger un problème. Chaque erreur que personne n’attendait, et chaque étape qui prend plus d’une seconde, est toujours conservée. Pour tout le reste, les requêtes qui se sont bien passées et les erreurs que votre application attend ou dont elle se remet, comme un mot de passe erroné ou une connexion interrompue, {0} % est conservé, chacune avec toutes les étapes de sa requête. Depuis le navigateur ou l’application de chaque utilisateur, la même erreur est conservée une fois toutes les {1} secondes et pas plus de {2} erreurs par minute, si bien qu’une erreur qui se répète en boucle ne peut pas épuiser votre forfait. Les chiffres de votre tableau de bord, comme les requêtes, les temps de réponse, les taux d’erreur et les jetons de votre IA, ne sont jamais échantillonnés : ils restent exacts. La télémétrie est conservée {3} jours, sauf si vous choisissez une autre durée.</value>
+  </data>
+  <data name="PricingExamplesTitle" xml:space="preserve">
+    <value>Qui paie quoi</value>
+  </data>
+  <data name="PricingExamplesIntro" xml:space="preserve">
+    <value>Quelques exemples, pour vous y retrouver.</value>
+  </data>
+  <data name="PricingExampleStudentTitle" xml:space="preserve">
+    <value>Un étudiant qui apprend à construire</value>
+  </data>
+  <data name="PricingExampleStudentText" xml:space="preserve">
+    <value>Son premier projet, gratuit.</value>
+  </data>
+  <data name="PricingExampleFoundersTitle" xml:space="preserve">
+    <value>Deux cofondateurs sur leur premier produit</value>
+  </data>
+  <data name="PricingExampleFoundersText" xml:space="preserve">
+    <value>Leur premier projet est gratuit. Pro dès que leur application en production doit être surveillée, avec de la place pour deux de plus.</value>
+  </data>
+  <data name="PricingExampleCompanyTitle" xml:space="preserve">
+    <value>Une entreprise financée avec cinq produits</value>
+  </data>
+  <data name="PricingExampleCompanyText" xml:space="preserve">
+    <value>Scale, sans limite de projets.</value>
+  </data>
+  <data name="PricingExampleOpenTitle" xml:space="preserve">
+    <value>Un projet open source ou une association caritative</value>
+  </data>
+  <data name="PricingExampleOpenText" xml:space="preserve">
+    <value>Gratuit, sans limite de projets.</value>
+  </data>
+  <data name="PricingSavingTitle" xml:space="preserve">
+    <value>Pourquoi un produit sérieux coûte moins cher ici</value>
+  </data>
+  <data name="PricingSavingIntro" xml:space="preserve">
+    <value>Pour un produit sérieux, votre facture mensuelle est plus basse que sur un générateur hébergé, et voici pourquoi.</value>
+  </data>
+  <data name="PricingSavingWhyAi" xml:space="preserve">
+    <value>Votre abonnement IA vient directement de son éditeur, et un abonnement va bien plus loin que la même somme dépensée en crédits.</value>
+  </data>
+  <data name="PricingSavingWhyServer" xml:space="preserve">
+    <value>Votre serveur vient directement d’un hébergeur, environ {0} par mois, sans commission de qui que ce soit.</value>
+  </data>
+  <data name="PricingSavingWhyTests" xml:space="preserve">
+    <value>Vos tests tournent sur l’ordinateur que vous avez déjà, ils ne coûtent donc rien de plus.</value>
+  </data>
+  <data name="PricingSavingWhyBills" xml:space="preserve">
+    <value>Chaque facture vient de celui qui fait le travail, vous voyez donc ce que coûte chaque élément.</value>
+  </data>
+  <data name="PricingSavingWhyContext" xml:space="preserve">
+    <value>Vos spécifications, votre documentation et vos décisions sont des fichiers dans votre compte GitHub gratuit : vous pouvez donc passer à la meilleure offre IA, Claude, Codex ou une autre, sans perdre aucun contexte.</value>
+  </data>
+  <data name="PricingSavingHonest" xml:space="preserve">
+    <value>Vous créez une page d’accueil ou une petite application simple ? Un générateur hébergé coûte moins cher pour cela, et c’est le meilleur choix.</value>
+  </data>
+  <data name="PricingLicenseTitle" xml:space="preserve">
+    <value>Ce que vous payez</value>
+  </data>
+  <data name="PricingLicenseIntro" xml:space="preserve">
+    <value>Votre application tourne sur votre propre serveur : bit Fabric ne vous facture donc rien pour l’héberger. Vous payez ce qui garde un produit sérieux sûr et en mouvement.</value>
+  </data>
+  <data name="PricingLicenseUpgradesTitle" xml:space="preserve">
+    <value>Chaque mise à niveau</value>
+  </data>
+  <data name="PricingLicenseUpgradesText" xml:space="preserve">
+    <value>Chaque version arrive dans votre projet via votre IA, avec tous ses correctifs.</value>
+  </data>
+  <data name="PricingLicenseSkillsTitle" xml:space="preserve">
+    <value>Les skills et les bibliothèques</value>
+  </data>
+  <data name="PricingLicenseSkillsText" xml:space="preserve">
+    <value>Les fonctionnalités dont toute application sérieuse a besoin, déjà construites avec leurs cas limites, d’une solution d’identité complète jusqu’au déploiement.</value>
+  </data>
+  <data name="PricingLicenseSkillsLink" xml:space="preserve">
+    <value>Voir toutes les fonctionnalités</value>
+  </data>
+  <data name="PricingLicenseWatchedTitle" xml:space="preserve">
+    <value>Votre application en production surveillée</value>
+  </data>
+  <data name="PricingLicenseWatchedText" xml:space="preserve">
+    <value>Des contrôles d’état de santé 24 h/24, et des alertes par push, e-mail et SMS dès qu’une partie tombe en panne.</value>
+  </data>
+  <data name="PricingLicenseMetricsTitle" xml:space="preserve">
+    <value>Votre activité en un coup d’œil</value>
+  </data>
+  <data name="PricingLicenseMetricsText" xml:space="preserve">
+    <value>Des cartes en direct, comme les chats en cours, les connexions échouées, le coût de votre IA et les photos envoyées aujourd’hui.</value>
+  </data>
+  <data name="PricingLicenseScansTitle" xml:space="preserve">
+    <value>Scannée, encore et encore</value>
+  </data>
+  <data name="PricingLicenseScansText" xml:space="preserve">
+    <value>Sécurité, vitesse, SEO et accessibilité, vérifiés sur votre application en production.</value>
+  </data>
+  <data name="PricingLicenseNote" xml:space="preserve">
+    <value>Un produit sérieux a besoin que son état de santé soit surveillé et sa sécurité vérifiée, quel que soit celui qui s’en charge ; ici, c’est inclus dans le forfait. Les SMS et la télémétrie stockée coûtent de l’argent à envoyer et à conserver : chaque forfait inclut donc sa part, et le supplément est vendu à part.</value>
+  </data>
+  <data name="PricingQuestionProject" xml:space="preserve">
+    <value>Qu’est-ce qui compte comme un projet ?</value>
+  </data>
+  <data name="PricingAnswerProject" xml:space="preserve">
+    <value>Un projet est une application créée à partir de notre template de projet, qui comprend des applications Android, iOS, Windows, macOS et web, un serveur, une page d’accueil, un Workbench et des tests automatisés, et qui tourne dans tous les environnements, comme Test et Production. Une nouvelle application créée à partir de lui, en le copiant et en le renommant, ou créée à partir du template de projet avec notre CLI ou toute autre CLI, est un nouveau projet et nécessite sa propre licence.</value>
+  </data>
+  <data name="PricingQuestionWhichPlan" xml:space="preserve">
+    <value>Pro ou Scale : lequel est le mien ?</value>
+  </data>
+  <data name="PricingAnswerWhichPlan" xml:space="preserve">
+    <value>Pro, tant que vous avez jusqu’à {0} projets et que votre chiffre d’affaires brut (et non votre bénéfice) plus les fonds que vous avez levés sur les 12 derniers mois reste inférieur à 1 million d’euros, en comptant toutes les entreprises sous le même contrôle ; la première année, votre estimation de bonne foi. Scale, dès que vous voulez plus de projets ou que ce chiffre atteint 1 million d’euros. C’est vous qui décidez : nous ne voyons jamais votre code ni vos comptes.</value>
+  </data>
+  <data name="PricingQuestionFirstProject" xml:space="preserve">
+    <value>Que comprend le premier projet gratuit ?</value>
+  </data>
+  <data name="PricingAnswerFirstProject" xml:space="preserve">
+    <value>Sa licence, aussi longtemps que vous le construisez : chaque mise à niveau, les skills et les bibliothèques. La surveillance, les alertes, les indicateurs métier et les scans sont à essayer pendant un mois, à partir du jour où vous les activez, car une nouvelle application a peu de choses à surveiller au début. Vous ajoutez une carte pour ce mois, débitée de {0}.</value>
+  </data>
+  <data name="PricingQuestionCheaper" xml:space="preserve">
+    <value>Un générateur hébergé est-il parfois moins cher ?</value>
+  </data>
+  <data name="PricingAnswerCheaper" xml:space="preserve">
+    <value>Oui, pour une page d’accueil ou une petite application simple. Pour un produit sérieux, dont l’avenir compte pour vous, bit Fabric coûte bien moins cher : votre abonnement IA et votre serveur viennent directement de leurs fournisseurs, vos tests tournent sur l’ordinateur que vous avez déjà, et la licence coûte {0} ou {1} par mois.</value>
+  </data>
+  <data name="PricingQuestionFreeLicense" xml:space="preserve">
+    <value>Ai-je besoin d’une licence si je ne paie rien ?</value>
+  </data>
+  <data name="PricingAnswerFreeLicense" xml:space="preserve">
+    <value>Oui, une licence gratuite. Chaque nouveau projet commence par un essai de {0} jours, sans compte ni carte, et la licence gratuite de votre premier projet s’obtient ensuite en quelques clics.</value>
+  </data>
+  <data name="PricingQuestionStop" xml:space="preserve">
+    <value>Qu’advient-il de mon application si j’arrête de payer ?</value>
+  </data>
+  <data name="PricingAnswerStop" xml:space="preserve">
+    <value>Le code que vous et votre IA écrivez vous appartient, et votre application continue de tourner en production et dans les stores d’applications sans licence. Ajouter une fonctionnalité, corriger un bug ou publier une nouvelle version de votre application en nécessite une. Cet argent finance les bibliothèques sur lesquelles repose votre template de projet et les nouvelles versions du template, dont votre projet peut intégrer automatiquement les améliorations de sécurité, de performances et de fonctionnalités. La surveillance et les scans sont inclus dans un forfait. Comparez avec deux générateurs hébergés, d’après leur propre documentation, consultée le 30 novembre 2026. Sur Lovable, vos pages restent servies, mais une fois les crédits backend mensuels du forfait gratuit épuisés, la base de données, la connexion et le stockage de votre application se mettent en pause, et vous ne pouvez plus accéder à ses données ni les exporter jusqu’à leur redémarrage. Sur Base44, votre application reste en ligne, mais votre domaine personnalisé cesse de fonctionner, vous ne pouvez plus modifier son code vous-même, sa base de données contient au plus 200 Mo, et ses fonctions backend, e-mails, envois de fichiers et appels IA se partagent 100 crédits par mois et échouent pour vos utilisateurs une fois ceux-ci épuisés. En pratique, une application vraiment utilisée cesse donc de fonctionner sur l’un comme sur l’autre dès que vous arrêtez de payer : peu d’applications réelles tiennent dans 200 Mo de données ou dans les crédits mensuels d’un forfait gratuit. Un projet que votre IA démarre de zéro ne nécessite aucune licence, et ne démarre avec rien de tout cela.</value>
+  </data>
+  <data name="PricingQuestionMore" xml:space="preserve">
+    <value>Et si j’ai besoin de plus de SMS ou de télémétrie ?</value>
+  </data>
+  <data name="PricingAnswerMore" xml:space="preserve">
+    <value>La télémétrie au-delà de votre forfait coûte {0} par Go et par mois, et {2} alertes SMS supplémentaires coûtent {1}, utilisables jusqu’à épuisement. La télémétrie ne conserve que ce qui compte, si bien que peu de projets ont besoin de plus.</value>
+  </data>
+  <data name="PricingQuestionOpenSource" xml:space="preserve">
+    <value>Est-ce gratuit pour les projets open source et les associations caritatives ?</value>
+  </data>
+  <data name="PricingAnswerOpenSource" xml:space="preserve">
+    <value>Oui, sans limite de projets : un projet dont le code est public, ou les propres applications d’une association caritative.</value>
+  </data>
+  <data name="PricingQuestionClients" xml:space="preserve">
+    <value>Je crée des applications pour des clients. Qui paie ?</value>
+  </data>
+  <data name="PricingAnswerClients" xml:space="preserve">
+    <value>Vous travaillez avec votre propre licence pendant la construction. À la livraison, votre client prend sa propre licence, selon les mêmes règles : son premier projet gratuit, sinon {0} ou {1} par mois.</value>
+  </data>
+  <data name="PricingQuestionForLife" xml:space="preserve">
+    <value>Existe-t-il une licence à vie ?</value>
+  </data>
+  <data name="PricingAnswerForLife" xml:space="preserve">
+    <value>Oui, pour les {0} premiers : environ deux ans de votre forfait, payés une seule fois, {1} ou {2}, et elle n’expire jamais.</value>
+  </data>
+  <data name="PricingQuestionRefund" xml:space="preserve">
+    <value>Existe-t-il un remboursement ?</value>
+  </data>
+  <data name="PricingAnswerRefund" xml:space="preserve">
+    <value>Oui. Faites-en la demande dans les {0} jours suivant un paiement et vous êtes intégralement remboursé.</value>
+  </data>
+  <data name="PricingQuestionInvoice" xml:space="preserve">
+    <value>Puis-je obtenir une facture avec mon numéro de TVA ?</value>
+  </data>
+  <data name="PricingAnswerInvoice" xml:space="preserve">
+    <value>Oui. Les prix affichés ici sont hors TVA, et chaque facture de notre entreprise aux Pays-Bas porte le nom et le numéro de TVA de votre entreprise.</value>
+  </data>
+</root>

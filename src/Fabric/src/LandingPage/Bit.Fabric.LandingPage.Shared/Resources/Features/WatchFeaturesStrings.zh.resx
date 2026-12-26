@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="Accessibility" xml:space="preserve">
+    <value>无障碍</value>
+  </data>
+    <data name="ThemeToggle" xml:space="preserve">
+    <value>通知</value>
+  </data>
+    <data name="AppHomeAndTellsYouWhatBrokeForYourUsersAnd" xml:space="preserve">
+    <value>……在用户告诉你之前，就告诉你哪里出了问题、哪些功能仍然正常。</value>
+  </data>
+    <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
+    <value>……下一次扫描就会显示它。</value>
+  </data>
+    <data name="AppHomeAndOnceItSBackHowReliableYouVeBeen" xml:space="preserve">
+    <value>……恢复连接后，还能看到你的可靠性表现。</value>
+  </data>
+    <data name="AppHomeEachFindingComesWithAFixYourAI" xml:space="preserve">
+    <value>……每个发现的问题都会附带修复方案：你的 AI 会全部应用，然后构建并测试应用……</value>
+  </data>
+    <data name="AppHomeSeesTheMomentOneOfThemStopsAnswering" xml:space="preserve">
+    <value>……看到其中一个停止响应的瞬间……</value>
+  </data>
+    <data name="AppHomeThatSaysWhatIsBrokenInTheirWordsThe" xml:space="preserve">
+    <value>……在问题出现的瞬间，用用户自己的话说明出了什么问题……</value>
+  </data>
+    <data name="AppHomeAButtonHasNoNameForScreenReaders" xml:space="preserve">
+    <value>按钮没有供屏幕阅读器读取的名称</value>
+  </data>
+    <data name="AppHomeAScriptHoldsUpTheFirstPage" xml:space="preserve">
+    <value>脚本阻塞了第一页的加载</value>
+  </data>
+    <data name="AppHomeFixTheSEOFindings" xml:space="preserve">
+    <value>修复 SEO 问题</value>
+  </data>
+    <data name="AppHomeFixTheAccessibilityFindings" xml:space="preserve">
+    <value>修复无障碍问题</value>
+  </data>
+    <data name="AppHomeFixThePerformanceFindings" xml:space="preserve">
+    <value>修复性能问题</value>
+  </data>
+    <data name="AppHomeFixed" xml:space="preserve">
+    <value>已修复</value>
+  </data>
+    <data name="AppHomeFixedAt1041After39Minutes" xml:space="preserve">
+    <value>10:41 修复，耗时 39 分钟</value>
+  </data>
+    <data name="AppHomeGoogleSees3PagesEmpty" xml:space="preserve">
+    <value>Google 发现 3 个空页面</value>
+  </data>
+    <data name="AppHomeGreyPricesAreHardToRead" xml:space="preserve">
+    <value>灰色价格难以阅读</value>
+  </data>
+    <data name="AppHomeImagesAreBiggerThanTheyNeedToBe" xml:space="preserve">
+    <value>图片尺寸超过所需大小</value>
+  </data>
+    <data name="AppHomeImportant" xml:space="preserve">
+    <value>重要</value>
+  </data>
+    <data name="AppHomeNotAnsweringSince1002" xml:space="preserve">
+    <value>自 10:02 起没有响应</value>
+  </data>
+  <data name="AppHomeNeverYourDataOrYourUsers" xml:space="preserve">
+    <value>绝不触及你的数据或用户</value>
+  </data>
+    <data name="AppHomePagesArenTCached" xml:space="preserve">
+    <value>页面未缓存</value>
+  </data>
+    <data name="AppHomePartialOutage" xml:space="preserve">
+    <value>部分服务中断</value>
+  </data>
+    <data name="AppHomePerformance" xml:space="preserve">
+    <value>性能</value>
+  </data>
+    <data name="AppHomeProductPagesHaveNoDescription" xml:space="preserve">
+    <value>产品页面没有描述</value>
+  </data>
+    <data name="AppHomeSEO" xml:space="preserve">
+    <value>SEO</value>
+  </data>
+    <data name="AppHomeSignInWithEmail" xml:space="preserve">
+    <value>使用电子邮件登录</value>
+  </data>
+    <data name="AppHomeSignInWithEmailIsnTWorkingSMSAnd" xml:space="preserve">
+    <value>电子邮件登录无法使用。短信和通行密钥可以正常使用。</value>
+  </data>
+    <data name="AppHomeSince1002From3Regions" xml:space="preserve">
+    <value>自 10:02 起，来自 3 个区域</value>
+  </data>
+    <data name="AppHomeSince1003" xml:space="preserve">
+    <value>自 10:03 起</value>
+  </data>
+    <data name="AppHomeTwoImagesHaveNoDescription" xml:space="preserve">
+    <value>有两张图片没有描述</value>
+  </data>
+    <data name="AppHomeTwoPagesShareOneTitle" xml:space="preserve">
+    <value>有两个页面共用同一个标题</value>
+  </data>
+    <data name="AppHomeUrgent" xml:space="preserve">
+    <value>紧急</value>
+  </data>
+    <data name="AppHomeWorking" xml:space="preserve">
+    <value>工作中</value>
+  </data>
+    <data name="AppHomeYourAppSStatus" xml:space="preserve">
+    <value>你的应用状态</value>
+  </data>
+    <data name="AppHomeYourCustomersGetAStatusPageOnYourOwn" xml:space="preserve">
+    <value>你的客户会在自己的域名上获得一个状态页面，该页面根据应用的运行状况生成……</value>
+  </data>
+    <data name="AppHomeBitFabricChecksEveryPartOfYourApp" xml:space="preserve">
+    <value>bit Fabric 每分钟从三个区域检查应用的每个部分……</value>
+  </data>
+    <data name="AppHomeBitFabricChecksThatEveryoneCanUse" xml:space="preserve">
+    <value>bit Fabric 会检查所有人是否都能使用你的线上应用，包括屏幕阅读器用户和低视力用户……</value>
+  </data>
+    <data name="AppHomeBitFabricReadsYourLiveAppTheWay" xml:space="preserve">
+    <value>bit Fabric 会在每次部署后以及每周按照 Google 和 Bing 的方式读取你的线上应用……</value>
+  </data>
+    <data name="AppHomeBitFabricTimesYourLiveAppSPagesAfter" xml:space="preserve">
+    <value>bit Fabric 会在每次部署后以及每周测量线上应用页面的加载时间……</value>
+  </data>
+    <data name="AppHomeWorkingTheLast90Days" xml:space="preserve">
+    <value>过去 90 天均正常运行</value>
+  </data>
+    <data name="AppHomeYourappComSignInWithAnEmailedCodeIs" xml:space="preserve">
+    <value>yourapp.com：通过电子邮件验证码登录自 10:02 起无法使用。通过短信和通行密钥登录正常。</value>
+  </data>
+    <data name="AppHomeMs" xml:space="preserve">
+    <value>{0} 毫秒</value>
+  </data>
+    <data name="AppHomeEverythingIsWorking" xml:space="preserve">
+    <value>✓ 一切运行正常</value>
+  </data>
+    <data name="AppHomeAStatusPage" xml:space="preserve">
+    <value>状态页面</value>
+  </data>
+    <data name="AppHomeAccessibilityScanner" xml:space="preserve">
+    <value>无障碍扫描器</value>
+  </data>
+    <data name="AppHomeHealthMonitoring" xml:space="preserve">
+    <value>健康监控</value>
+  </data>
+    <data name="AppHomeHowFastYourPagesOpenWithAFixYourAI" xml:space="preserve">
+    <value>页面打开的速度，以及 AI 针对每个发现的问题应用的修复方案。</value>
+  </data>
+    <data name="AppHomeOnYourOwnDomainSoYourCustomersSee" xml:space="preserve">
+    <value>使用你自己的域名，让客户看到当前正常运行的内容以及你的可靠程度。</value>
+  </data>
+  <data name="AppHomeYourAppTellsItsUsersWhenItSDown" xml:space="preserve">
+    <value>应用宕机时，你的应用会告诉它的用户</value>
+  </data>
+  <data name="AppHomeEvenWithYourServerCompletelyDown" xml:space="preserve">
+    <value>即使服务器完全宕机，用户已安装的应用也会告诉他们出了什么问题，以及你发布的每条更新。</value>
+  </data>
+  <data name="AppHomeYourServerIsCompletelyDownYetYourApp" xml:space="preserve">
+    <value>你的服务器完全宕机了，但应用仍会告诉用户出了什么问题，这些信息从 bit Fabric 读取，而不是从你的服务器……</value>
+  </data>
+  <data name="AppHomePlacingOrdersIsnTWorkingRightNow" xml:space="preserve">
+    <value>目前无法下单。我们正在处理。</value>
+  </data>
+  <data name="AppHomeAndEachUpdateYouPostOnYourStatusPage" xml:space="preserve">
+    <value>……以及你在状态页面上发布的每条更新，Web、Android、iOS 和 Windows 上都一样。</value>
+  </data>
+  <data name="AppHomeUpdateOrdersShouldGoThroughAgain" xml:space="preserve">
+    <value>更新：订单应会在 30 分钟内恢复正常。</value>
+  </data>
+    <data name="AppHomePerformanceScanner" xml:space="preserve">
+    <value>性能扫描器</value>
+  </data>
+    <data name="AppHomeSEOScanner" xml:space="preserve">
+    <value>SEO 扫描器</value>
+  </data>
+    <data name="AppHomeTheDatabaseEmailSMSAndTheRestChecked" xml:space="preserve">
+    <value>数据库、电子邮件、短信及其他服务都会从多个区域进行检查，并在用户遇到问题时发出警报</value>
+  </data>
+    <data name="AppHomeWeWatchOverItOnceItSLive" xml:space="preserve">
+    <value>应用上线后，我们会持续守护它</value>
+  </data>
+    <data name="AppHomeWhatKeepsYourPagesOutOfGoogleAndBing" xml:space="preserve">
+    <value>让您的页面不被 Google 和 Bing 收录的方法，以及解决办法</value>
+  </data>
+    <data name="AppHomeWhetherEveryoneCanUseYourAppScreen" xml:space="preserve">
+    <value>无论所有人是否都能使用您的应用，包括屏幕阅读器用户和低视力用户</value>
+  </data>
+  <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
+    <value>bit Fabric 会盯着你的线上应用，抢在用户之前告诉你。按照设计，它绝不会触及你的数据或用户。</value>
+  </data>
+  <data name="AppHomeAlertsInSlackTeamsAndDiscord" xml:space="preserve">
+    <value>在 Slack、Teams 和 Discord 中提醒</value>
+  </data>
+  <data name="AppHomeYourTeamHearsItWhereItAlreadyTalks" xml:space="preserve">
+    <value>您的团队在日常沟通的地方就能获知，也可以通过推送、电子邮件和短信接收。</value>
+  </data>
+  <data name="AppHomeYourAppSEmailStopsAnswering" xml:space="preserve">
+    <value>您应用的电子邮件停止响应……</value>
+  </data>
+  <data name="AppHomeYourTeamHearsItInSlack" xml:space="preserve">
+    <value>……您的团队在 Slack 中获知，以及哪些功能仍然正常……</value>
+  </data>
+  <data name="AppHomeAndInTeamsWhenItSOver" xml:space="preserve">
+    <value>……结束时在 Teams 中通知，并附上一条给您的 AI 的提示。</value>
+  </data>
+  <data name="AppHomeIMOnIt" xml:space="preserve">
+    <value>我来处理</value>
+  </data>
+  <data name="AppHomeEmmaIsOnIt" xml:space="preserve">
+    <value>Emma 正在处理</value>
+  </data>
+  <data name="AppHomeEmailWorksAgainFixedAt1041After39" xml:space="preserve">
+    <value>电子邮件已恢复：于 10:41 修复，历时 39 分钟。</value>
+  </data>
+  <data name="AppHomeAPromptForYourAIIsReady" xml:space="preserve">
+    <value>给您的 AI 的提示已准备好</value>
+  </data>
+  <data name="AppHomeWhyWasEmailDownFrom1002To1041" xml:space="preserve">
+    <value>为什么电子邮件在 10:02 到 10:41 之间无法使用？找出原因并修复。</value>
+  </data>
+  <data name="AppHomeGermanyNorthAmericaOceania" xml:space="preserve">
+    <value>德国 · 北美 · 大洋洲</value>
+  </data>
+  <data name="AppHomeSecurityScanner" xml:space="preserve">
+    <value>安全扫描器</value>
+  </data>
+  <data name="AppHomeAdminPagesLeftOpenDefaultPasswords" xml:space="preserve">
+    <value>未受保护的管理页面、默认密码和缺失的防护措施，并附带由你的 AI 应用的修复方案。</value>
+  </data>
+  <data name="AppHomeBitFabricLooksAtYourLiveAppTheWay" xml:space="preserve">
+    <value>bit Fabric 会在每次部署后以及每周，以攻击者的视角审视你的线上应用……</value>
+  </data>
+  <data name="AppHomeTheDemoAdminSPasswordStillWorks" xml:space="preserve">
+    <value>演示管理员的密码仍然有效</value>
+  </data>
+  <data name="AppHomeYourAPISDocsAreOpenToEveryone" xml:space="preserve">
+    <value>你的 API 文档对所有人开放</value>
+  </data>
+  <data name="AppHomeNoContentSecurityPolicy" xml:space="preserve">
+    <value>未设置 Content-Security-Policy</value>
+  </data>
+  <data name="AppHomeFixTheSecurityFindings" xml:space="preserve">
+    <value>修复安全问题</value>
+  </data>
+  <data name="AppHomeBitFabricSeesEveryNewDeploymentOfYours" xml:space="preserve">
+    <value>bit Fabric 会在它持续读取的健康检查中看到你的每次新部署，并在你允许时对每次部署运行这些扫描器。</value>
+  </data>
+  <data name="AppHomeEverythingYouRunEvenAWordPressBlog" xml:space="preserve">
+    <value>你运行的一切，甚至 WordPress 博客</value>
+  </data>
+  <data name="AppHomeListYourLandingPageBlogAndDocsIn" xml:space="preserve">
+    <value>在应用中列出你的着陆页、博客和文档，无论它们用什么构建，bit Fabric 都会连同应用一起监控它们。</value>
+  </data>
+  <data name="AppHomeYourLandingPageBlogAndDocsWatchedWith" xml:space="preserve">
+    <value>你的着陆页、博客和文档，与应用一起受到监控</value>
+  </data>
+  <data name="AppHomeYourBlogStopsAnswering" xml:space="preserve">
+    <value>你的博客停止响应</value>
+  </data>
+  <data name="AppHomeAndYouHearWhatWentWrong" xml:space="preserve">
+    <value>你会得知出了什么问题</value>
+  </data>
+  <data name="AppHomeYourBlogIsnTAnswering" xml:space="preserve">
+    <value>你的博客没有响应</value>
+  </data>
+  <data name="AppHomeBlogYourappComAnswers503ServiceUnavailable" xml:space="preserve">
+    <value>blog.yourapp.com 返回 503 Service Unavailable</value>
+  </data>
+  <data name="AppHomeLandingPage" xml:space="preserve">
+    <value>着陆页</value>
+  </data>
+  <data name="AppHomeDocs" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="AppHomeEmailThatReachesTheInbox" xml:space="preserve">
+    <value>能送达收件箱的电子邮件：SPF 和 DMARC</value>
+  </data>
+  <data name="AppHomeYourDomainSSPFAndDMARCChecked" xml:space="preserve">
+    <value>你域名的 SPF 和 DMARC 会与应用的其他部分一起检查，让登录验证码和收据不会进入垃圾邮件。</value>
+  </data>
+  <data name="AppHomeBitFabricChecksYourEmailSSPFAndDMARC" xml:space="preserve">
+    <value>bit Fabric 检查你电子邮件的 SPF 和 DMARC</value>
+  </data>
+  <data name="AppHomeWhoMaySendEmailAsYourappCom" xml:space="preserve">
+    <value>谁可以以 yourapp.com 的名义发送电子邮件</value>
+  </data>
+  <data name="AppHomeWhatInboxesDoWithAFake" xml:space="preserve">
+    <value>收件箱如何处理伪造邮件</value>
+  </data>
+  <data name="AppHomeSeesTheMomentOneGoesMissing" xml:space="preserve">
+    <value>一旦缺失立即发现</value>
+  </data>
+  <data name="AppHomeMissingFromYourappComSDNS" xml:space="preserve">
+    <value>yourapp.com 的 DNS 中缺失</value>
+  </data>
+  <data name="AppHomeAndTellsYouBeforeYourCodesLandInSpam" xml:space="preserve">
+    <value>并在你的验证码进入垃圾邮件之前告诉你</value>
+  </data>
+  <data name="AppHomeYourEmailsMayLandInSpam" xml:space="preserve">
+    <value>你的电子邮件可能会进入垃圾邮件</value>
+  </data>
+  <data name="AppHomeDMARCIsMissingOnYourappCom" xml:space="preserve">
+    <value>yourapp.com 缺少 DMARC</value>
+  </data>
+  <data name="AppHomeYourappComSignInCodesMayLandInSpam" xml:space="preserve">
+    <value>yourapp.com：登录验证码和收据可能会进入垃圾邮件。请在其 DNS 中添加 DMARC 记录。</value>
+  </data>
+</root>

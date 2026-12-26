@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Dark" xml:space="preserve">
+    <value>Sombre</value>
+  </data>
+    <data name="DataLoading" xml:space="preserve">
+    <value>Chargement</value>
+  </data>
+    <data name="DataEmpty" xml:space="preserve">
+    <value>Vide</value>
+  </data>
+    <data name="PosRetry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+    <data name="AppHomeAndInYourAppItSTheVerySameCalendarSo" xml:space="preserve">
+    <value>...et dans votre application, c'est exactement le même calendrier : la page que vous approuvez est celle que vous obtenez.</value>
+  </data>
+    <data name="AppHomeDesignsYourPagesInTheWorkbenchNotIn" xml:space="preserve">
+    <value>...conçoit vos pages dans le Workbench, et non dans l’outil de design d’une seule entreprise.</value>
+  </data>
+    <data name="AppHomeEmpty" xml:space="preserve">
+    <value>...vide...</value>
+  </data>
+    <data name="AppHomeLoading" xml:space="preserve">
+    <value>...chargement...</value>
+  </data>
+    <data name="AppHomeOrFailedOnPhonesTabletsAndDesktopsIn" xml:space="preserve">
+    <value>...ou échoué sur les téléphones, tablettes et ordinateurs, en mode clair comme en mode sombre. Votre équipe QA va adorer.</value>
+  </data>
+    <data name="AppHomeAddAProduct" xml:space="preserve">
+    <value>Ajouter un produit</value>
+  </data>
+    <data name="AppHomeCouldnTLoadTheOrders" xml:space="preserve">
+    <value>Impossible de charger les commandes</value>
+  </data>
+    <data name="AppHomeCreateMyAccount" xml:space="preserve">
+    <value>Créer mon compte</value>
+  </data>
+    <data name="AppHomeCreateYourAccount" xml:space="preserve">
+    <value>Créer votre compte</value>
+  </data>
+    <data name="AppHomeEveryStateOfAPageIsOneClickAwayReady" xml:space="preserve">
+    <value>Chaque état d’une page est accessible en un clic : prêt…</value>
+  </data>
+    <data name="AppHomeFailed" xml:space="preserve">
+    <value>Échec</value>
+  </data>
+    <data name="AppHomeHereItIsInTheWorkbenchOnEveryDevice" xml:space="preserve">
+    <value>La voici dans le Workbench, sur tous les appareils.</value>
+  </data>
+    <data name="AppHomeInTheWorkbench" xml:space="preserve">
+    <value>Dans le Workbench</value>
+  </data>
+    <data name="AppHomeInTheWorkbenchPagesAreDrawnWithYour" xml:space="preserve">
+    <value>Dans le Workbench, les pages sont conçues avec les propres composants de votre application : faites glisser un événement dans le calendrier et il se déplace…</value>
+  </data>
+    <data name="AppHomeInYourApp" xml:space="preserve">
+    <value>Dans votre application</value>
+  </data>
+    <data name="AppHomeMakeTheSignUpPageFriendlier" xml:space="preserve">
+    <value>Rends la page d’inscription plus conviviale</value>
+  </data>
+    <data name="AppHomeNoOrdersYet" xml:space="preserve">
+    <value>Aucune commande pour le moment</value>
+  </data>
+    <data name="AppHomeWhicheverAIYouUse" xml:space="preserve">
+    <value>Quelle que soit l’IA que vous utilisez...</value>
+  </data>
+    <data name="AppHomeDesignWithTheRealThing" xml:space="preserve">
+    <value>Concevez avec le produit réel</value>
+  </data>
+    <data name="AppHomeEveryStateEveryDevice" xml:space="preserve">
+    <value>Tous les états, sur tous les appareils</value>
+  </data>
+    <data name="AppHomeNotTiedToOneCompanySDesignTool" xml:space="preserve">
+    <value>Pas lié à l’outil de conception d’une seule entreprise.</value>
+  </data>
+    <data name="AppHomePagesAreDrawnWithTheComponentsTheApp" xml:space="preserve">
+    <value>Les pages sont conçues avec les composants fournis par l’application, pour réduire les essais et erreurs.</value>
+  </data>
+    <data name="AppHomePhonesTabletsAndDesktopsLightAndDark" xml:space="preserve">
+    <value>Téléphones, tablettes et ordinateurs, modes clair et sombre, états de chargement, vide et erreur, en un clic. Votre équipe QA va adorer.</value>
+  </data>
+    <data name="AppHomeRealComponents" xml:space="preserve">
+    <value>De vrais composants</value>
+  </data>
+    <data name="AppHomeTheWorkbenchShowsYourPagesOnSample" xml:space="preserve">
+    <value>Workbench affiche vos pages avec des données d’exemple avant leur création.</value>
+  </data>
+    <data name="AppHomeWorksWithAnyAI" xml:space="preserve">
+    <value>Compatible avec toutes les IA</value>
+  </data>
+    <data name="AppHomeSideBySideOnEveryDevice" xml:space="preserve">
+    <value>Côte à côte sur chaque appareil</value>
+  </data>
+    <data name="AppHomeSideBySideOnEveryDeviceText" xml:space="preserve">
+    <value>Voyez une page sur téléphones, tablettes et ordinateurs côte à côte, toutes à la fois.</value>
+  </data>
+    <data name="AppHomeTheWorkbenchShowsOnePageOnAPhoneA" xml:space="preserve">
+    <value>Workbench affiche une page sur un téléphone, une tablette et un ordinateur, côte à côte...</value>
+  </data>
+    <data name="AppHomeInLightDarkAndRightToLeftTooSoA" xml:space="preserve">
+    <value>...en clair, en sombre et de droite à gauche aussi, pour voir un changement partout à la fois.</value>
+  </data>
+    <data name="AppHomeStoreScreenshots" xml:space="preserve">
+    <value>Captures d’écran pour les stores</value>
+  </data>
+    <data name="AppHomeStoreScreenshotsText" xml:space="preserve">
+    <value>Des images pour l’App Store, Google Play et le Microsoft Store, au pixel près, avec un fond coloré et une légende.</value>
+  </data>
+    <data name="AppHomeAskYourAIForTheStoreScreenshots" xml:space="preserve">
+    <value>Demandez à votre IA les captures pour les stores...</value>
+  </data>
+    <data name="AppHomeMakeTheStoreScreenshots" xml:space="preserve">
+    <value>Fais les captures pour les stores.</value>
+  </data>
+    <data name="AppHomeAndTheWorkbenchMakesThemPixelExact" xml:space="preserve">
+    <value>...et Workbench les produit, au pixel près, avec un fond coloré et une légende.</value>
+  </data>
+    <data name="AppHomeAllYourOrders" xml:space="preserve">
+    <value>Toutes vos commandes</value>
+  </data>
+    <data name="AppHomePayInOneTap" xml:space="preserve">
+    <value>Payez d’une touche</value>
+  </data>
+    <data name="AppHomeFlowsBetweenYourPages" xml:space="preserve">
+    <value>Les parcours entre vos pages</value>
+  </data>
+    <data name="AppHomeFlowsBetweenYourPagesText" xml:space="preserve">
+    <value>Comment une page mène à la suivante, dessiné à partir des vraies pages, pour comprendre l’application ou la présenter en réunion.</value>
+  </data>
+  <data name="AppHomeBoards" xml:space="preserve">
+    <value>Tableaux</value>
+  </data>
+  <data name="AppHomeBoardsText" xml:space="preserve">
+    <value>Ce que votre IA vous montre sous forme de page plutôt que d’une longue réponse : un flux dessiné, des options côte à côte, des chiffres à tester.</value>
+  </data>
+  <data name="AppHomeAProgressPage" xml:space="preserve">
+    <value>Une page Progression</value>
+  </data>
+  <data name="AppHomeAProgressPageText" xml:space="preserve">
+    <value>Les étapes d’une longue tâche à mesure que votre IA les accomplit, et les questions auxquelles vous seul pouvez répondre, d’un clic ou en quelques mots.</value>
+  </data>
+    <data name="AppHomeTheWorkbenchDrawsHowYourPagesLeadTo" xml:space="preserve">
+    <value>Workbench dessine comment vos pages mènent les unes aux autres, à partir des vraies pages...</value>
+  </data>
+    <data name="AppHomeSoTheWholeTeamSeesTheJourneyAtA" xml:space="preserve">
+    <value>...pour que toute l’équipe voie le parcours d’un coup d’œil, ou que vous le présentiez en réunion.</value>
+  </data>
+    <data name="AppHomeProducts" xml:space="preserve">
+    <value>Produits</value>
+  </data>
+    <data name="AppHomeCart" xml:space="preserve">
+    <value>Panier</value>
+  </data>
+    <data name="AppHomeSharedWithTheTeam" xml:space="preserve">
+    <value>Partagé avec l’équipe</value>
+  </data>
+</root>

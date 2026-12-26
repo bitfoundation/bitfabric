@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppHomeShowcaseTitle" xml:space="preserve">
+    <value>细看其中一些组件</value>
+  </data>
+  <data name="AppHomeShowcaseIntro" xml:space="preserve">
+    <value>它们是你的 AI 消耗更少 token、你花费更少的原因之一：它直接放入一个现成且经过测试的组件，而不是自己写一个。</value>
+  </data>
+  <data name="AppHomeShowcaseYourAIAddsThem" xml:space="preserve">
+    <value>打开任意一个即可试用。你的 AI 会替你把它们加入项目，而且每一个都遵循项目的主题，看起来与应用的其他部分一致。</value>
+  </data>
+  <data name="AppHomeDataGrid" xml:space="preserve">
+    <value>数据网格</value>
+  </data>
+  <data name="AppHomeDataGridText" xml:space="preserve">
+    <value>排序、筛选、带合计的分组、行内编辑、冻结列、树形数据、虚拟化以及导出到 Excel。</value>
+  </data>
+  <data name="AppHomeFullCalendar" xml:space="preserve">
+    <value>完整日历</value>
+  </data>
+  <data name="AppHomeFullCalendarText" xml:space="preserve">
+    <value>日、周、月、年和议程视图，拖放，重复事件，营业时间和预订规则。</value>
+  </data>
+  <data name="AppHomeMap" xml:space="preserve">
+    <value>地图</value>
+  </data>
+  <data name="AppHomeMapText" xml:space="preserve">
+    <value>同一套代码支持七种地图服务，包括 Leaflet、Mapbox 和 Azure Maps，并提供标记、聚合、图形和弹出框。</value>
+  </data>
+  <data name="AppHomePdfViewer" xml:space="preserve">
+    <value>PDF 查看器</value>
+  </data>
+  <data name="AppHomePdfViewerText" xml:space="preserve">
+    <value>PDF 直接在你的应用内打开，离线也行，无需插件：大文件和受密码保护的文件也不例外，一切由你掌控，包括打印和下载。</value>
+  </data>
+  <data name="AppHomeCharts" xml:space="preserve">
+    <value>图表</value>
+  </data>
+  <data name="AppHomeChartsText" xml:space="preserve">
+    <value>折线图、柱状图、面积图、饼图、环形图、雷达图、散点图和气泡图，可由屏幕阅读器朗读，并可导出为 PNG、SVG 或 CSV。</value>
+  </data>
+  <data name="AppHomeFileUpload" xml:space="preserve">
+    <value>文件上传</value>
+  </data>
+  <data name="AppHomeFileUploadText" xml:space="preserve">
+    <value>拖放或粘贴，从中断处继续的上传，进度、暂停和重试，以及对每个文件的检查。</value>
+  </data>
+  <data name="AppHomeResourceTimeline" xml:space="preserve">
+    <value>资源时间线</value>
+  </data>
+  <data name="AppHomeAndManyOtherComponents" xml:space="preserve">
+    <value>以及许多在别处很少能找到的其他组件。</value>
+  </data>
+</root>

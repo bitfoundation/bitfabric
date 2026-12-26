@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CliPageTitle" xml:space="preserve">
+    <value>bit CLI, la ligne de commande de chaque projet bit Fabric</value>
+  </data>
+  <data name="CliPageDescription" xml:space="preserve">
+    <value>bit CLI crée votre projet bit Fabric, le prépare sur n’importe quel ordinateur, génère ses clés et ses secrets, et le maintient à jour. C’est généralement votre agent IA qui l’exécute pour vous.</value>
+  </data>
+  <data name="CliTitle" xml:space="preserve">
+    <value>L’outil qui configure votre projet et en prend soin. Votre IA l’exécute pour vous.</value>
+  </data>
+  <data name="CliLead" xml:space="preserve">
+    <value>bit CLI crée votre projet bit Fabric, le fait tourner sur n’importe quel ordinateur, génère ses clés et ses secrets pour la mise en ligne, et vérifie qu’une modification ne cassera pas l’application que vos utilisateurs ont déjà. Les skills de votre projet indiquent à votre agent IA quand exécuter chaque commande : vous en tapez donc rarement une vous-même.</value>
+  </data>
+  <data name="CliInstall" xml:space="preserve">
+    <value>Installer bit CLI</value>
+  </data>
+  <data name="CliYourAgent" xml:space="preserve">
+    <value>Votre agent IA</value>
+  </data>
+  <data name="CliChatSetupAsk" xml:space="preserve">
+    <value>Configure notre projet sur cet ordinateur.</value>
+  </data>
+  <data name="CliChatSetupReply" xml:space="preserve">
+    <value>C’est fait. Votre application tourne et est ouverte dans votre navigateur.</value>
+  </data>
+  <data name="CliChatRatingAsk" xml:space="preserve">
+    <value>Les produits ont besoin d’une note, de 1 à 5.</value>
+  </data>
+  <data name="CliChatRatingReply" xml:space="preserve">
+    <value>Ajouté : la note, sa modification de base de données et ses tests.</value>
+  </data>
+  <data name="CliWhatTitle" xml:space="preserve">
+    <value>Ce qu’il fait pour vous</value>
+  </data>
+  <data name="CliWhatIntro" xml:space="preserve">
+    <value>Chaque commande accomplit une tâche pour votre projet, de sa création à sa mise à jour.</value>
+  </data>
+  <data name="CliStageStart" xml:space="preserve">
+    <value>Démarrer</value>
+  </data>
+  <data name="CliStageStartText" xml:space="preserve">
+    <value>Votre projet, sur n’importe quel ordinateur, en fonctionnement.</value>
+  </data>
+  <data name="CliStageLive" xml:space="preserve">
+    <value>Mettre en ligne</value>
+  </data>
+  <data name="CliStageLiveText" xml:space="preserve">
+    <value>Prêt pour votre serveur et les stores d’applications.</value>
+  </data>
+  <data name="CliStageGrow" xml:space="preserve">
+    <value>Continuer à construire</value>
+  </data>
+  <data name="CliStageGrowText" xml:space="preserve">
+    <value>Votre application grandit et reste à jour.</value>
+  </data>
+  <data name="CliNewTitle" xml:space="preserve">
+    <value>Crée votre projet</value>
+  </data>
+  <data name="CliNewText" xml:space="preserve">
+    <value>Crée votre projet sur votre ordinateur avec tout ce dont il a besoin : les outils de développement, la première compilation, git, et votre application en fonctionnement, ouverte dans votre navigateur.</value>
+  </data>
+  <data name="CliSetupTitle" xml:space="preserve">
+    <value>Le prépare sur n’importe quel ordinateur</value>
+  </data>
+  <data name="CliSetupText" xml:space="preserve">
+    <value>Prépare un projet qui existe déjà, celui d’un coéquipier ou le vôtre sur un autre ordinateur. Si vous lui donnez l’adresse de son dépôt, il le clone d’abord.</value>
+  </data>
+  <data name="CliRunTitle" xml:space="preserve">
+    <value>Lance votre application</value>
+  </data>
+  <data name="CliRunText" xml:space="preserve">
+    <value>Lance le site web et son serveur, ou l’application Android, iOS, macOS ou Windows, avec un émulateur Android préparé lorsqu’aucun téléphone n’est connecté.</value>
+  </data>
+  <data name="CliKeysTitle" xml:space="preserve">
+    <value>Génère vos clés</value>
+  </data>
+  <data name="CliKeysText" xml:space="preserve">
+    <value>Crée les clés et certificats avec lesquels votre application signe et chiffre, la clé de signature de l’application Android, et la signature de l’application iOS sans Mac.</value>
+  </data>
+  <data name="CliPipelineTitle" xml:space="preserve">
+    <value>Renseigne les secrets de votre pipeline</value>
+  </data>
+  <data name="CliPipelineText" xml:space="preserve">
+    <value>Lit ce dont vos workflows GitHub Actions ont besoin, génère les clés qu’il peut, vous demande le reste et les enregistre comme secrets GitHub. Il verrouille aussi le dépôt.</value>
+  </data>
+  <data name="CliApiTitle" xml:space="preserve">
+    <value>Garde les applications installées fonctionnelles</value>
+  </data>
+  <data name="CliApiText" xml:space="preserve">
+    <value>Vous indique si une modification de votre serveur casse une version de l’application que vos utilisateurs ont encore installée, avant sa mise en ligne.</value>
+  </data>
+  <data name="CliMigrationTitle" xml:space="preserve">
+    <value>Modifie votre base de données en toute sécurité</value>
+  </data>
+  <data name="CliMigrationText" xml:space="preserve">
+    <value>Ajoute une migration lorsque les données de votre application changent, pour que la base de données de votre serveur suive lors de la mise en ligne de la nouvelle version.</value>
+  </data>
+  <data name="CliTranslateTitle" xml:space="preserve">
+    <value>Traduit votre application</value>
+  </data>
+  <data name="CliTranslateText" xml:space="preserve">
+    <value>Complète les traductions manquantes des textes de votre application avec le modèle d’IA de votre choix, et conserve celles que vous avez.</value>
+  </data>
+  <data name="CliDiffTitle" xml:space="preserve">
+    <value>Intègre les nouveautés</value>
+  </data>
+  <data name="CliDiffText" xml:space="preserve">
+    <value>Montre ce qui a changé dans le point de départ à partir duquel votre projet a été créé, pour que votre IA intègre chaque amélioration en conservant vos propres modifications.</value>
+  </data>
+  <data name="CliYourAITitle" xml:space="preserve">
+    <value>Vous demandez avec vos mots. Votre IA exécute la commande.</value>
+  </data>
+  <data name="CliYourAIIntro" xml:space="preserve">
+    <value>Vous en taperez rarement une vous-même. Votre agent IA les exécute pendant qu’il construit, comme le ferait un développeur de votre équipe.</value>
+  </data>
+  <data name="CliKnowsWhen" xml:space="preserve">
+    <value>Votre IA sait quand</value>
+  </data>
+  <data name="CliKnowsWhenText" xml:space="preserve">
+    <value>Les instructions et les skills de votre projet indiquent à votre agent IA quelle commande une tâche nécessite. Vous demandez avec vos propres mots, et il exécute la bonne.</value>
+  </data>
+  <data name="CliStuckStep" xml:space="preserve">
+    <value>Une étape bloquée indique la suite</value>
+  </data>
+  <data name="CliStuckStepText" xml:space="preserve">
+    <value>Lorsqu’une étape échoue, bit CLI indique ce qu’il faisait et la commande exacte qui la termine, et les étapes suivantes s’exécutent quand même. Votre IA reprend à partir de là.</value>
+  </data>
+  <data name="CliRightVersion" xml:space="preserve">
+    <value>Toujours la bonne version</value>
+  </data>
+  <data name="CliRightVersionText" xml:space="preserve">
+    <value>Dans votre projet, bit CLI exécute la version qui lui correspond et se tient à jour tout seul : ni vous ni votre IA n’avez à le faire.</value>
+  </data>
+  <data name="CliCommandsTitle" xml:space="preserve">
+    <value>Toutes les commandes</value>
+  </data>
+  <data name="CliCommandsIntro" xml:space="preserve">
+    <value>Une ligne pour chacune, dans l’ordre où {0} les liste. {1} affiche les options d’une commande.</value>
+  </data>
+  <data name="CliCommandColumn" xml:space="preserve">
+    <value>Commande</value>
+  </data>
+  <data name="CliGuideLink" xml:space="preserve">
+    <value>Toutes les options, dans le guide de bit CLI</value>
+  </data>
+  <data name="CliRefNew" xml:space="preserve">
+    <value>Crée un projet et le prépare à s’exécuter : les outils dont il a besoin, la compilation, git, sa base de données et votre éditeur.</value>
+  </data>
+  <data name="CliRefSetup" xml:space="preserve">
+    <value>Prépare sur cet ordinateur un projet qui existe déjà, en le clonant d’abord si vous lui donnez l’adresse de son dépôt. Il ajoute aussi une application plus tard, comme Android.</value>
+  </data>
+  <data name="CliRefRun" xml:space="preserve">
+    <value>Compile et lance le projet : le site web et son serveur, ou l’application Android, iOS, macOS ou Windows.</value>
+  </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>Donne à une adresse de cet ordinateur un lien qui s’ouvre sur votre téléphone ou l’ordinateur d’un collègue, ouvert à tous ou seulement aux adresses e-mail que vous choisissez, jusqu’à ce que vous l’arrêtiez.</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>Donne à chaque tâche son propre dossier et sa propre branche, à partir d’un main à jour, les liste avec leurs modifications et leurs pull requests, et en supprime un définitivement, même si une application s’exécute encore depuis celui-ci.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>Vérifie une modification avant sa pull request : la mise en forme, si l’api fonctionne toujours avec les versions de l’application qu’utilisent vos utilisateurs, et les tests qui couvrent la modification.</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Exécute les vérifications des git hooks du projet, qui arrêtent un commit ou un push contenant un fichier .env, une clé, un jeton ou un fichier de plus de 10 Mo.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>Réinitialise la base de données de développement, pour que l’application la recrée et y remette ses données initiales à son prochain démarrage, ou l’ouvre dans DbGate.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>Liste les versions fixées par votre projet dont une plus récente est sortie (packages, GitHub Actions et le SDK pour C# .NET), chacune avec son fichier et sa ligne, ainsi que celles retenues volontairement, avec la raison.</value>
+  </data>
+  <data name="CliRefCodespace" xml:space="preserve">
+    <value>Exécute le projet sur GitHub Codespaces, dans le codespace de sa branche, qu’il réutilise et ne crée que s’il n’en existe pas, avec les adresses de l’application fonctionnelles sur cet ordinateur.</value>
+  </data>
+  <data name="CliRefDiff" xml:space="preserve">
+    <value>Montre ce qui a changé dans le point de départ du projet entre deux versions, sous forme d’un commit que votre IA intègre dans votre projet.</value>
+  </data>
+  <data name="CliRefDoctor" xml:space="preserve">
+    <value>Vérifie que cet ordinateur dispose des outils dont un projet a besoin, et installe ce qui manque avec --fix.</value>
+  </data>
+  <data name="CliRefTrust" xml:space="preserve">
+    <value>Marque le dossier d’un projet comme approuvé pour VS Code, Claude Code, Copilot CLI, Codex et Gemini CLI.</value>
+  </data>
+  <data name="CliRefClean" xml:space="preserve">
+    <value>Supprime les résultats de compilation et les packages téléchargés du projet, pour que la prochaine compilation reparte de zéro.</value>
+  </data>
+  <data name="CliRefRename" xml:space="preserve">
+    <value>Renomme le projet partout où son nom apparaît : fichiers, dossiers, code, base de données et identifiant de l’application.</value>
+  </data>
+  <data name="CliRefRemove" xml:space="preserve">
+    <value>Supprime définitivement un dossier en 10 secondes au maximum, en arrêtant les applications qui utilisent ses fichiers.</value>
+  </data>
+  <data name="CliRefMigration" xml:space="preserve">
+    <value>Ajoute et supprime les migrations de la base de données, et les regroupe pour la base de données de votre serveur.</value>
+  </data>
+  <data name="CliRefApi" xml:space="preserve">
+    <value>Vérifie que l’api du serveur fonctionne toujours pour les versions de l’application qu’utilisent vos utilisateurs, et conserve l’api de chaque version.</value>
+  </data>
+  <data name="CliRefTranslate" xml:space="preserve">
+    <value>Complète les traductions manquantes des textes de l’application avec un modèle d’IA, et vérifie qu’il n’en manque aucune.</value>
+  </data>
+  <data name="CliRefDecode" xml:space="preserve">
+    <value>Retraduit le rapport d’erreur d’une application minifiée avec les noms de son code.</value>
+  </data>
+  <data name="CliRefKeys" xml:space="preserve">
+    <value>Crée les clés et certificats avec lesquels le projet signe et chiffre : web push, le certificat du serveur, et la signature des applications Android et iOS.</value>
+  </data>
+  <data name="CliRefPipeline" xml:space="preserve">
+    <value>Renseigne les secrets qu’utilisent les workflows GitHub Actions, et verrouille le dépôt.</value>
+  </data>
+  <data name="CliRefAotProfile" xml:space="preserve">
+    <value>Écrit le profil qui rend l’application web rapide tout en gardant son téléchargement léger.</value>
+  </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>Installe l’extension VS Code de bit.</value>
+  </data>
+  <data name="CliRefTelemetry" xml:space="preserve">
+    <value>Montre ce que bit CLI transmet à l’équipe bit platform, et permet de le modifier.</value>
+  </data>
+  <data name="CliRefUpdate" xml:space="preserve">
+    <value>Met à jour bit CLI vers la dernière version. bit new et les commandes d’un projet le font tout seuls.</value>
+  </data>
+  <data name="CliRefLicense" xml:space="preserve">
+    <value>Affiche la licence du projet, et le lien qui lui en procure une, gratuitement.</value>
+  </data>
+  <data name="CliRefAbout" xml:space="preserve">
+    <value>Indique d’où vient cette build de bit CLI, et comment la vérifier.</value>
+  </data>
+  <data name="CliInstallIntro" xml:space="preserve">
+    <value>Vous en avez rarement besoin : la ligne que vous donne Commencer installe bit CLI avec tout le reste. Pour l’installer seul :</value>
+  </data>
+  <data name="CliInstallWindowsText" xml:space="preserve">
+    <value>Collez-la dans PowerShell ou l’invite de commandes. Elle installe les outils de développement gratuits de Microsoft et bit CLI pour votre utilisateur, sans droits d’administrateur.</value>
+  </data>
+  <data name="CliInstallUnixText" xml:space="preserve">
+    <value>Collez-la dans un terminal. Elle installe la même chose pour votre utilisateur, sans sudo.</value>
+  </data>
+  <data name="CliInstallSdk" xml:space="preserve">
+    <value>Si les outils de développement de Microsoft sont déjà installés</value>
+  </data>
+  <data name="CliInstallSdkText" xml:space="preserve">
+    <value>La version 10 ou ultérieure du SDK pour C# .NET. bit CLI s’installe depuis nuget.org comme outil pour votre utilisateur. L’interface de votre application s’exécute dans le navigateur et, dans ses applications, dans une WebView : HTML, CSS et JavaScript y fonctionnent, tout comme C# .NET, via WebAssembly dans le navigateur et en natif dans les applications. Hors du navigateur, son code s’exécute en natif : les bibliothèques Java et Kotlin fonctionnent donc sur Android, et les bibliothèques Swift et Objective-C sur iPhone, iPad et Mac.</value>
+  </data>
+  <data name="CliInstallThen" xml:space="preserve">
+    <value>Ouvrez ensuite un nouveau terminal : {0} liste toutes les commandes.</value>
+  </data>
+  <data name="CliPackageLink" xml:space="preserve">
+    <value>Bit.Cli sur nuget.org</value>
+  </data>
+  <data name="CliSourceLink" xml:space="preserve">
+    <value>Son code source sur GitHub</value>
+  </data>
+  <data name="CliCheckTitle" xml:space="preserve">
+    <value>Vérifiez ce que vous exécutez</value>
+  </data>
+  <data name="CliCheckIntro" xml:space="preserve">
+    <value>Ne nous croyez pas sur parole : le code source, la build et ce qu’il transmet sont tous vérifiables.</value>
+  </data>
+  <data name="CliCheckSource" xml:space="preserve">
+    <value>Le code source est public</value>
+  </data>
+  <data name="CliCheckSourceText" xml:space="preserve">
+    <value>Le code source de bit CLI est sur GitHub, dans le dépôt de bit Fabric, sous licence {0}. Lisez ce que fait une commande avant de l’exécuter.</value>
+  </data>
+  <data name="CliCheckBuild" xml:space="preserve">
+    <value>Compilé, signé et attesté</value>
+  </data>
+  <data name="CliCheckBuildText" xml:space="preserve">
+    <value>GitHub Actions compile chaque version à partir de ce code source, la signe et enregistre une attestation sur GitHub. bit about affiche la build que vous exécutez et la ligne qui la vérifie :</value>
+  </data>
+  <data name="CliCheckReports" xml:space="preserve">
+    <value>Ce qu’il transmet, et ce qu’il ne transmet jamais</value>
+  </data>
+  <data name="CliCheckReportsText" xml:space="preserve">
+    <value>Si chaque étape a fonctionné, combien de temps elle a pris et ses erreurs, pour que les exécutions en échec soient corrigées, ainsi que les options de modèle et les outils que vous choisissez. Jamais vos chemins, fichiers, prompts ou clés. Ceci désactive tout sauf les rapports d'erreur :</value>
+  </data>
+  <data name="CliQuestionLearn" xml:space="preserve">
+    <value>Dois-je apprendre ces commandes ?</value>
+  </data>
+  <data name="CliAnswerLearn" xml:space="preserve">
+    <value>Non. Votre agent IA les exécute pendant qu’il travaille, guidé par les instructions et les skills de votre projet, et vous dit ce qu’il a fait. Cette page est là si vous êtes curieux, ou si vous voulez en exécuter une vous-même.</value>
+  </data>
+  <data name="CliQuestionComputers" xml:space="preserve">
+    <value>Sur quels ordinateurs fonctionne-t-il ?</value>
+  </data>
+  <data name="CliAnswerComputers" xml:space="preserve">
+    <value>Windows, macOS et Linux. Ce que vous pouvez exécuter pendant la construction dépend de l’ordinateur : Windows exécute les applications web, Android et Windows, macOS les applications web, Android, iOS et macOS, et Linux les applications web et Android. Le pipeline de votre projet compile toutes les applications pour la publication, quel que soit l’ordinateur utilisé.</value>
+  </data>
+  <data name="CliQuestionChanges" xml:space="preserve">
+    <value>Que modifie-t-il sur mon ordinateur ?</value>
+  </data>
+  <data name="CliAnswerChanges" xml:space="preserve">
+    <value>Ce dont votre projet a besoin et que vous acceptez : il liste les outils qu’il installerait, et installe ceux que vous cochez. Il conserve ses propres fichiers dans un dossier .bitplatform du dossier de votre utilisateur. Lorsqu’une étape nécessite des droits d’administrateur, votre ordinateur vous le demande une fois.</value>
+  </data>
+  <data name="CliQuestionBitPlatform" xml:space="preserve">
+    <value>S’agit-il du bit CLI de bit platform ?</value>
+  </data>
+  <data name="CliAnswerBitPlatform" xml:space="preserve">
+    <value>Oui. Son code source a été déplacé du dépôt de bit platform vers celui de bit Fabric, bitfoundation/bitfabric sur GitHub. Le package est toujours Bit.Cli sur nuget.org, et la commande est toujours bit.</value>
+  </data>
+</root>

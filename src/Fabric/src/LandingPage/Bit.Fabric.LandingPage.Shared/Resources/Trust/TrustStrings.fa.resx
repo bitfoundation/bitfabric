@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+  <data name="TrustPageDescription" xml:space="preserve">
+    <value>شرکت پشت bit Fabric، آنچه از شما بنا به طراحی هرگز به آن نمی‌رسد، جای همهٔ چیزهای شما، و اینکه چطور خودتان بررسی‌اش کنید.</value>
+  </data>
+  <data name="TrustEyebrow" xml:space="preserve">
+    <value>ساخت هلند</value>
+  </data>
+  <data name="TrustLead" xml:space="preserve">
+    <value>هاستینگ، داده‌ها، کاربران و promptهای شما هرگز به bit Fabric نمی‌رسند: نه با یک قول، بلکه بنا به طراحی. خودتان انتخاب می‌کنید کدام AI کدتان را ببیند و با چه شرایطی. این‌جا می‌گوییم چه کسی هستیم.</value>
+  </data>
+  <data name="TrustWhoTitle" xml:space="preserve">
+    <value>چه کسی bit Fabric را می‌سازد</value>
+  </data>
+  <data name="TrustWhoIntro" xml:space="preserve">
+    <value>bit Fabric محصولی تازه است، از تیم bit platform: همان تیمی که bit platform را می‌سازد، پروژهٔ open source‌ای که هر اپ ساخته‌شده با bit Fabric روی آن بنا شده است. شرکت آن، {0}، از سال ۲۰۲۳ در هلند ثبت شده و هم‌بنیان‌گذارانش روی هم بیش از ۴۵ سال در توسعهٔ نرم‌افزار کار کرده‌اند.</value>
+  </data>
+  <data name="TrustSeesTitle" xml:space="preserve">
+    <value>آنچه هرگز به bit Fabric نمی‌رسد</value>
+  </data>
+  <data name="TrustSeesIntro" xml:space="preserve">
+    <value>بنا به طراحی: هر کدام از این‌ها پیش شما و سرویس‌هایی که خودتان انتخاب می‌کنید می‌ماند، پس چیزی از آن سمت ما نیست که ببینیم، نگه داریم یا از دست بدهیم.</value>
+  </data>
+  <data name="TrustSeesOfYours" xml:space="preserve">
+    <value>از شما</value>
+  </data>
+  <data name="TrustSeesColumn" xml:space="preserve">
+    <value>کجا می‌ماند</value>
+  </data>
+  <data name="TrustNeverCode" xml:space="preserve">
+    <value>کد شما و تاریخچهٔ Git آن</value>
+  </data>
+  <data name="TrustNeverPrompts" xml:space="preserve">
+    <value>promptها و گفت‌وگوهای شما با AI</value>
+  </data>
+  <data name="TrustNeverData" xml:space="preserve">
+    <value>ردیف‌های پایگاه داده و فایل‌هایتان</value>
+  </data>
+  <data name="TrustNeverKeys" xml:space="preserve">
+    <value>کلیدها و secretهای پروژه‌تان</value>
+  </data>
+  <data name="TrustNeverHosting" xml:space="preserve">
+    <value>هاستینگ شما</value>
+  </data>
+  <data name="TrustNeverHostingText" xml:space="preserve">
+    <value>اپ و پایگاه داده‌اش روی سروری که خودتان انتخاب می‌کنید و در حساب خودتان اجرا می‌شوند، هرگز روی سرور bit Fabric.</value>
+  </data>
+  <data name="TrustNeverDataText" xml:space="preserve">
+    <value>در پایگاه دادهٔ شما و روی سرور شما.</value>
+  </data>
+  <data name="TrustNeverUsers" xml:space="preserve">
+    <value>کاربران شما و داده‌هایشان</value>
+  </data>
+  <data name="TrustNeverUsersText" xml:space="preserve">
+    <value>آن‌ها در اپ شما و روی سرور شما وارد می‌شوند، هرگز در bit Fabric.</value>
+  </data>
+  <data name="TrustNeverPromptsText" xml:space="preserve">
+    <value>بین رایانهٔ شما و AIای که انتخاب می‌کنید.</value>
+  </data>
+  <data name="TrustNeverCodeText" xml:space="preserve">
+    <value>روی رایانهٔ شما و در حساب GitHub خودتان.</value>
+  </data>
+  <data name="TrustNeverKeysText" xml:space="preserve">
+    <value>روی رایانهٔ شما ساخته می‌شوند و همان‌جا و در حساب GitHub خودتان می‌مانند.</value>
+  </data>
+  <data name="TrustWhereTitle" xml:space="preserve">
+    <value>همهٔ چیزهای شما کجاست</value>
+  </data>
+  <data name="TrustWhereIntro" xml:space="preserve">
+    <value>هر بخش از همان اول در حساب‌ها و روی ماشین‌های خودتان است، پس چیزی سمت ما منتظر خروجی گرفتن نیست.</value>
+  </data>
+  <data name="TrustWhereServer" xml:space="preserve">
+    <value>جایی که اپ شما اجرا می‌شود</value>
+  </data>
+  <data name="TrustWhereServerText" xml:space="preserve">
+    <value>Azure، AWS یا هر Hosting که خودتان انتخاب کنید: cloudی که اپتان را برایتان اجرا می‌کند، یا یک سرور Linux از خودتان که فقط Docker، اپ شما و یک runner که خودتان ثبت می‌کنید رویش می‌رود، بی هیچ dashboard از ما.</value>
+  </data>
+  <data name="TrustWhereCloudflare" xml:space="preserve">
+    <value>به‌طور پیش‌فرض اپ شما از راه یک Cloudflare Tunnel رایگان آنلاین می‌شود که اتصال رمزنگاری‌شده را در لبهٔ Cloudflare باز می‌کند، پس Cloudflare ترافیک اپ شما را هنگام عبور می‌بیند. bit Fabric باز هم هیچ‌کدام از آن را نمی‌بیند.</value>
+  </data>
+  <data name="TrustCheckTitle" xml:space="preserve">
+    <value>خودتان بررسی کنید</value>
+  </data>
+  <data name="TrustCheckIntro" xml:space="preserve">
+    <value>به حرف ما بسنده نکنید: هر بخش باز است تا پیش از اعتماد کردن، خودتان آن را بخوانید.</value>
+  </data>
+  <data name="TrustCheckScript" xml:space="preserve">
+    <value>اسکریپتی کوتاه که می‌توانید بخوانید</value>
+  </data>
+  <data name="TrustCheckOpen" xml:space="preserve">
+    <value>source-available، ساخته‌شده جلوی چشم همه</value>
+  </data>
+  <data name="TrustCheckSigned" xml:space="preserve">
+    <value>امضاشده و attestشده</value>
+  </data>
+  <data name="TrustSecurityTitle" xml:space="preserve">
+    <value>مشکل امنیتی پیدا کرده‌اید؟</value>
+  </data>
+  <data name="TrustSecurityText" xml:space="preserve">
+    <value>با ایمیل خبرمان کنید، به همان نشانی‌ای که security.txt سایت bitfabric.co نام می‌برد.</value>
+  </data>
+  <data name="TrustLegalTitle" xml:space="preserve">
+    <value>آنچه خود bitfabric.co نگه می‌دارد</value>
+  </data>
+  <data name="TrustLegalText" xml:space="preserve">
+    <value>این صفحه دربارهٔ پروژهٔ شماست. اینکه خود bitfabric.co چه چیزی از شما، چرا و تا کی نگه می‌دارد، در اطلاعیهٔ حریم خصوصی و شرایط استفادهٔ آن آمده است.</value>
+  </data>
+</root>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AssistantSomethingWentWrong" xml:space="preserve">
+    <value>Un problème est survenu</value>
+  </data>
+    <data name="AppHomeAfterThatItComesFromCloseToTheUser" xml:space="preserve">
+    <value>...ensuite, elle vient de plus près de l'utilisateur : il attend moins longtemps et vous payez moins.</value>
+  </data>
+    <data name="AppHomeYouHearAboutItFirstWithWhatItTakesTo" xml:space="preserve">
+    <value>…vous l'apprenez en premier, avec ce qu'il faut pour le corriger, tandis qu'un échantillonnage intelligent réduit les coûts.</value>
+  </data>
+    <data name="AppHomeAndroid15Version" xml:space="preserve">
+    <value>Android 15 · version {0}</value>
+  </data>
+    <data name="AppHomeCheckoutFailed" xml:space="preserve">
+    <value>Échec du paiement</value>
+  </data>
+    <data name="AppHomeFromTheCache" xml:space="preserve">
+    <value>Depuis le cache</value>
+  </data>
+    <data name="AppHomeTheFirstVisitLoadsThePageFromYour" xml:space="preserve">
+    <value>La première visite charge la page depuis votre serveur…</value>
+  </data>
+    <data name="AppHomeWeVeBeenToldAndWeReOnIt" xml:space="preserve">
+    <value>Nous avons été informés et nous nous en occupons.</value>
+  </data>
+    <data name="AppHomeWhenSomethingBreaksForAUser" xml:space="preserve">
+    <value>Lorsqu’un problème survient pour un utilisateur...</value>
+  </data>
+    <data name="AppHomeEveryVisitAfterIt" xml:space="preserve">
+    <value>chaque visite qui suit</value>
+  </data>
+    <data name="AppHomeTheFirstVisit" xml:space="preserve">
+    <value>la première visite</value>
+  </data>
+    <data name="AppHomeS" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+    <data name="AppHomeUsers2" xml:space="preserve">
+    <value>{0} utilisateurs</value>
+  </data>
+    <data name="AppHomeCaching" xml:space="preserve">
+    <value>Mise en cache</value>
+  </data>
+    <data name="AppHomeErrorsCaughtAndReportedWithSmart" xml:space="preserve">
+    <value>Les erreurs sont détectées et signalées grâce à un échantillonnage intelligent, pour un suivi peu coûteux.</value>
+  </data>
+    <data name="AppHomeFastAndWatchedOver" xml:space="preserve">
+    <value>Rapide et surveillé</value>
+  </data>
+    <data name="AppHomeLowerCostsFasterPagesAndErrorsYou" xml:space="preserve">
+    <value>Des coûts réduits, des pages plus rapides et des erreurs dont vous êtes informé en premier.</value>
+  </data>
+    <data name="AppHomePagesFilesAndDataServedFromCloseTo" xml:space="preserve">
+    <value>Pages, fichiers et données diffusés depuis un emplacement proche de vos utilisateurs, pour réduire vos coûts et leur attente.</value>
+  </data>
+  <data name="AppHomeZeroDowntimeDeployment" xml:space="preserve">
+    <value>Déploiement sans interruption</value>
+  </data>
+  <data name="AppHomeNewVersionsGoLiveWhileYourUsersKeep" xml:space="preserve">
+    <value>Les nouvelles versions sont mises en ligne pendant que vos utilisateurs continuent de travailler.</value>
+  </data>
+    <data name="AppHomeSaraIsInTheMiddleOfAChatOnVersion" xml:space="preserve">
+    <value>Sara est au milieu d’une conversation sur la version {0}...</value>
+  </data>
+    <data name="AppHomeWhileVersionStartsNextToItTheDatabase" xml:space="preserve">
+    <value>...pendant que la version {0} démarre à côté, que la base de données est mise à jour, et qu’elle ne prend le relais qu’une fois saine...</value>
+  </data>
+    <data name="AppHomeServing" xml:space="preserve">
+    <value>En service</value>
+  </data>
+    <data name="AppHomeUpdated" xml:space="preserve">
+    <value>Mise à jour</value>
+  </data>
+    <data name="AppHomeAndHerChatReconnectsByItselfWithin" xml:space="preserve">
+    <value>...et sa conversation se reconnecte d’elle-même en quelques secondes, sur la nouvelle version : ni page d’erreur, ni avis de maintenance.</value>
+  </data>
+    <data name="AppHomeThanks" xml:space="preserve">
+    <value>Merci !</value>
+  </data>
+</root>

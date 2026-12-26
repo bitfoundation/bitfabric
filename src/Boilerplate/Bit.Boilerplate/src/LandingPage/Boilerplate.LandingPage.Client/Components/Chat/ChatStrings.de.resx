@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ChatOpen" xml:space="preserve">
+        <value>Eine Frage stellen</value>
+    </data>
+    <data name="ChatClose" xml:space="preserve">
+        <value>Chat schließen</value>
+    </data>
+    <data name="ChatTitle" xml:space="preserve">
+        <value>{0} fragen</value>
+    </data>
+    <data name="ChatAiNotice" xml:space="preserve">
+        <value>Hier antwortet ein KI-Assistent. Er kann Fehler machen, prüfen Sie Wichtiges also mit dem Team.</value>
+    </data>
+    <data name="ChatPlaceholder" xml:space="preserve">
+        <value>Ihre Frage eingeben</value>
+    </data>
+    <data name="ChatLoading" xml:space="preserve">
+        <value>Chat wird geöffnet …</value>
+    </data>
+    <data name="ChatHandoff" xml:space="preserve">
+        <value>Mit einem Menschen sprechen</value>
+    </data>
+    <data name="ChatSend" xml:space="preserve">
+        <value>Fragen</value>
+    </data>
+    <data name="ChatInvalidQuestion" xml:space="preserve">
+        <value>Diese Frage ist zu lang, um sie hier zu beantworten. Bitte fassen Sie sie kürzer.</value>
+    </data>
+    <data name="ChatFailed" xml:space="preserve">
+        <value>Der Assistent konnte gerade nicht antworten. Versuchen Sie es gleich noch einmal.</value>
+    </data>
+    <data name="ChatTooManyQuestions" xml:space="preserve">
+        <value>Das waren viele Fragen in kurzer Zeit. Bitte warten Sie ein paar Minuten oder wenden Sie sich direkt an das Team.</value>
+    </data>
+    <data name="ChatNoModelAnswer" xml:space="preserve">
+        <value>Danke für Ihre Frage. Mit diesem Chat ist noch kein KI-Modell verbunden, daher ist dies eine Beispielantwort. Sobald der Server eines hat (AI:OpenAI:ChatApiKey in seinen Einstellungen), beantworte ich Fragen zu {0} anhand der Fakten, die das Team geschrieben hat. Bis dahin beantwortet die Seite die wichtigsten Fragen.</value>
+    </data>
+    <data name="ChatStop" xml:space="preserve">
+        <value>Stopp</value>
+    </data>
+    <data name="ChatRetry" xml:space="preserve">
+        <value>Erneut versuchen</value>
+    </data>
+    <data name="ChatCopy" xml:space="preserve">
+        <value>Kopieren</value>
+    </data>
+    <data name="ChatScrollToLatest" xml:space="preserve">
+        <value>Zur neuesten Nachricht</value>
+    </data>
+    <data name="ChatThinking" xml:space="preserve">
+        <value>Denkt nach …</value>
+    </data>
+    <data name="ChatReasoning" xml:space="preserve">
+        <value>Überlegungen</value>
+    </data>
+    <data name="ChatReasonedFor" xml:space="preserve">
+        <value>{0} nachgedacht</value>
+    </data>
+    <data name="ChatDurationSeconds" xml:space="preserve">
+        <value>{0} Sek.</value>
+    </data>
+    <data name="ChatDurationMinutes" xml:space="preserve">
+        <value>{0} Min.</value>
+    </data>
+    <data name="ChatStopped" xml:space="preserve">
+        <value>Gestoppt</value>
+    </data>
+    <data name="ChatEmptyTitle" xml:space="preserve">
+        <value>Wie kann ich helfen?</value>
+    </data>
+    <data name="ChatEmptyBody" xml:space="preserve">
+        <value>Fragen Sie alles zu {0}: was es kann, was es kostet oder wie Sie es bekommen.</value>
+    </data>
+    <data name="ChatGalleryTitle" xml:space="preserve">
+        <value>Fragen zu den Beispielen</value>
+    </data>
+    <data name="ChatGalleryEmptyBody" xml:space="preserve">
+        <value>Erzählen Sie mir, was Ihr Produkt macht, und ich zeige Ihnen die Beispiele, die ihm am nächsten kommen.</value>
+    </data>
+    <data name="ChatOpenSample" xml:space="preserve">
+        <value>Beispiel {0} öffnen</value>
+    </data>
+    <data name="ChatOpenSampleShort" xml:space="preserve">
+        <value>Öffnen</value>
+    </data>
+    <data name="ChatRegenerate" xml:space="preserve">
+        <value>Erneut antworten</value>
+    </data>
+    <data name="ChatCopied" xml:space="preserve">
+        <value>Kopiert</value>
+    </data>
+    <data name="ChatEdit" xml:space="preserve">
+        <value>Bearbeiten</value>
+    </data>
+    <data name="ChatSave" xml:space="preserve">
+        <value>Erneut fragen</value>
+    </data>
+    <data name="ChatCancel" xml:space="preserve">
+        <value>Abbrechen</value>
+    </data>
+    <data name="ChatFollowUps" xml:space="preserve">
+        <value>Mögliche nächste Fragen</value>
+    </data>
+    <data name="ChatStartDictation" xml:space="preserve">
+        <value>Per Sprache fragen</value>
+    </data>
+    <data name="ChatStopDictation" xml:space="preserve">
+        <value>Zuhören beenden</value>
+    </data>
+    <data name="ChatListening" xml:space="preserve">
+        <value>Hört zu</value>
+    </data>
+    <data name="ChatDictationStopped" xml:space="preserve">
+        <value>Zuhören beendet</value>
+    </data>
+    <data name="ChatDictationFailed" xml:space="preserve">
+        <value>Der Browser konnte Sie nicht hören. Prüfen Sie, ob die Seite das Mikrofon verwenden darf, und versuchen Sie es dann erneut.</value>
+    </data>
+</root>

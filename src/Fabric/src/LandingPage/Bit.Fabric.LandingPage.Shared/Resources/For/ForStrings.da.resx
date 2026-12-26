@@ -1,0 +1,793 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+  <data name="ForCheckedOnDate" xml:space="preserve">
+    <value>21. november 2026</value>
+  </data>
+  <data name="ForHubName" xml:space="preserve">
+    <value>AI-agenter</value>
+  </data>
+  <data name="ForAllAgents" xml:space="preserve">
+    <value>Alle agenter</value>
+  </data>
+  <data name="ForPageTitle" xml:space="preserve">
+    <value>bit Fabric til {0}: start på en app, der allerede er bygget</value>
+  </data>
+  <data name="ForTitle" xml:space="preserve">
+    <value>{0} på en app, der allerede er bygget</value>
+  </data>
+  <data name="ForLeadStart" xml:space="preserve">
+    <value>{0} åbner et projekt, der allerede har en komplet identitetsløsning, et adminpanel og apps til web, Android, iOS, Windows og macOS, bygget og testet.</value>
+  </data>
+  <data name="ForReadsTitle" xml:space="preserve">
+    <value>Hvad {0} finder i dit projekt</value>
+  </data>
+  <data name="ForReadsIntro" xml:space="preserve">
+    <value>Hvert projekt kommer med disse filer, og {0} læser dem af sig selv.</value>
+  </data>
+  <data name="ForLineAgentsMd" xml:space="preserve">
+    <value>Hvad dit projekt er bygget med, dets regler og dets kommandoer.</value>
+  </data>
+  <data name="ForLineSkills" xml:space="preserve">
+    <value>Skills, som hver især bruges, når din forespørgsel passer til dem.</value>
+  </data>
+  <data name="ForLineSkillsTrusted" xml:space="preserve">
+    <value>Skills, når du har givet projektet tillid.</value>
+  </data>
+  <data name="ForLineTools" xml:space="preserve">
+    <value>Dens værktøjer: dokumentationen til dine biblioteker, en browser til at prøve din app og din live-apps tilstand, kun til læsning.</value>
+  </data>
+  <data name="ForSkillsTitle" xml:space="preserve">
+    <value>Hvad den kan fra første dag</value>
+  </data>
+  <data name="ForSkillAiDlcTitle" xml:space="preserve">
+    <value>Byg en funktion som et team</value>
+  </data>
+  <data name="ForSkillAiDlcText" xml:space="preserve">
+    <value>Den spørger om det, den har brug for at vide, planlægger, viser dig designet og bygger, tester og gennemgår derefter, før den siger, at den er færdig.</value>
+  </data>
+  <data name="ForSkillWorkbenchTitle" xml:space="preserve">
+    <value>Se hver side, før den bygges</value>
+  </data>
+  <data name="ForSkillWorkbenchText" xml:space="preserve">
+    <value>Den designer siden på eksempeldata, på telefoner og computere, i lyst og mørkt, og du kommenterer direkte på den.</value>
+  </data>
+  <data name="ForSkillDeployTitle" xml:space="preserve">
+    <value>Gå live, hvor du vil</value>
+  </data>
+  <data name="ForSkillDeployText" xml:space="preserve">
+    <value>Dit projekt er bygget til at udgive direkte til Azure og AWS eller til den af verdens bedste hosts, du vælger. Din AI sætter dets hemmeligheder og dit domæne op og udruller derefter fra dit eget repository.</value>
+  </data>
+  <data name="ForSkillDeployHow" xml:space="preserve">
+    <value>Dit projekt er bygget på Aspire, et modent projekt fra Microsoft, som med lille indsats gør det til en udrulning til Kubernetes, Docker Compose, AWS eller Azure. Enhver anden host, som Hetzner, Contabo eller Google Cloud, kører en af de to første, Docker Compose eller Kubernetes. Så du kan vælge en sky, der kører din app for dig, eller din egen server.</value>
+  </data>
+  <data name="ForSkillPortTitle" xml:space="preserve">
+    <value>Flyt en eksisterende app over</value>
+  </data>
+  <data name="ForSkillPortText" xml:space="preserve">
+    <value>Den genopbygger en eksisterende apps funktioner i dit projekt og tjekker, at intet er blevet glemt.</value>
+  </data>
+  <data name="ForSkillTroubleshootTitle" xml:space="preserve">
+    <value>Find ud af, hvad der gik galt i live-appen</value>
+  </data>
+  <data name="ForSkillTroubleshootText" xml:space="preserve">
+    <value>Den læser live-appens fejl og logs uden at ændre noget der og retter derefter årsagen med en test.</value>
+  </data>
+  <data name="ForSkillRebrandTitle" xml:space="preserve">
+    <value>Giv den dit brands udseende</value>
+  </data>
+  <data name="ForSkillRebrandText" xml:space="preserve">
+    <value>Den giver hele appen nyt udseende ud fra et website, en designfil eller nogle få ord, i lyst og mørkt.</value>
+  </data>
+  <data name="ForSetupTitle" xml:space="preserve">
+    <value>Sådan kommer du i gang</value>
+  </data>
+  <data name="ForStepQuestionsTitle" xml:space="preserve">
+    <value>Besvar et par spørgsmål</value>
+  </data>
+  <data name="ForStepQuestionsText" xml:space="preserve">
+    <value>På siden Kom i gang: et navn, de platforme, du vil have, og hvad appen skal kunne. Ingen konto nødvendig.</value>
+  </data>
+  <data name="ForStepLineTitle" xml:space="preserve">
+    <value>Indsæt én linje</value>
+  </data>
+  <data name="ForStepLineText" xml:space="preserve">
+    <value>Siden giver dig én linje til din computer, og dit projekt havner i en af dine mapper.</value>
+  </data>
+  <data name="ForStepAskTitle" xml:space="preserve">
+    <value>Bed om din første funktion</value>
+  </data>
+  <data name="ForStepAskText" xml:space="preserve">
+    <value>Skriv {0}, og sig, hvad du vil have, med dine egne ord.</value>
+  </data>
+  <data name="ForStepAskPlainText" xml:space="preserve">
+    <value>Sig, hvad du vil have, med dine egne ord, og at den skal følge skillen {0}.</value>
+  </data>
+  <data name="ForCostTitle" xml:space="preserve">
+    <value>Hvad det koster</value>
+  </data>
+  <data name="ForCostFabricText" xml:space="preserve">
+    <value>Dit første projekt er gratis, 10 € om måneden dækker op til 3 projekter og 80 € alle projekter, og bit Fabric sælger ingen AI-credits.</value>
+  </data>
+  <data name="ForCostServerTitle" xml:space="preserve">
+    <value>Din server</value>
+  </data>
+  <data name="ForCostServerValue" xml:space="preserve">
+    <value>Cirka {0} om måneden</value>
+  </data>
+  <data name="ForCostServerText" xml:space="preserve">
+    <value>Din egen Linux-server og et domæne kører din app.</value>
+  </data>
+  <data name="ForOthersTitle" xml:space="preserve">
+    <value>Også klar til disse</value>
+  </data>
+  <data name="ForSourcesIntro" xml:space="preserve">
+    <value>Hver side blev læst den {0}. De små tal fører hertil.</value>
+  </data>
+  <data name="ForSeePage" xml:space="preserve">
+    <value>Se, hvordan det fungerer</value>
+  </data>
+  <data name="ForQuestionSwitch" xml:space="preserve">
+    <value>Kan jeg skifte til en anden agent senere?</value>
+  </data>
+  <data name="ForAnswerSwitch" xml:space="preserve">
+    <value>Ja. Filerne til hver agent ligger side om side i dit projekt og fører til de samme skills, så et team kan endda bruge to på én gang.</value>
+  </data>
+  <data name="ForQuestionSees" xml:space="preserve">
+    <value>Ser bit Fabric mine prompts eller min kode?</value>
+  </data>
+  <data name="ForAnswerSees" xml:space="preserve">
+    <value>Nej. bit Fabric ser aldrig din kode, dine data eller dine prompts. Du vælger, hvilken AI der ser din kode, og på hvilke vilkår.</value>
+  </data>
+  <data name="ForModelsSkillLine" xml:space="preserve">
+    <value>Kald en skill, som din agent gør det: en skråstreg og dens navn i Copilot og Claude Code, $ og dens navn i Codex.</value>
+  </data>
+  <data name="ForHubPageTitle" xml:space="preserve">
+    <value>bit Fabric med din AI-agent: Copilot, Claude Code, Codex, Cursor og flere</value>
+  </data>
+  <data name="ForHubDescription" xml:space="preserve">
+    <value>Hvert bit Fabric-projekt kommer med de instruktioner, skills og værktøjer, som GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie og Devin Desktop læser af sig selv. Eller tag DeepSeek, Qwen, Kimi eller en model på din computer med.</value>
+  </data>
+  <data name="ForHubTitle" xml:space="preserve">
+    <value>Otte AI-agenter kender dit projekt før din første prompt</value>
+  </data>
+  <data name="ForHubLead" xml:space="preserve">
+    <value>Hver af dem finder sine instruktioner, de skills, der får den til at arbejde som et team, og sine værktøjer i filer, dit projekt allerede har. Åbn projektet i den agent, du betaler for i dag, og i en anden i morgen.</value>
+  </data>
+  <data name="ForMatrixTitle" xml:space="preserve">
+    <value>Hvad hver af dem læser af sig selv</value>
+  </data>
+  <data name="ForMatrixIntro" xml:space="preserve">
+    <value>Intet at installere eller indsætte: disse filer følger med hvert projekt.</value>
+  </data>
+  <data name="ForColumnAgent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="ForColumnInstructions" xml:space="preserve">
+    <value>Instruktioner</value>
+  </data>
+  <data name="ForColumnSkills" xml:space="preserve">
+    <value>Skills</value>
+  </data>
+  <data name="ForColumnCall" xml:space="preserve">
+    <value>Kald af en skill</value>
+  </data>
+  <data name="ForColumnTools" xml:space="preserve">
+    <value>Værktøjer</value>
+  </data>
+  <data name="ForCallByDescription" xml:space="preserve">
+    <value>Vælges ud fra sin beskrivelse</value>
+  </data>
+  <data name="ForMatrixSourceLine" xml:space="preserve">
+    <value>Hver celle er fra agentens egen dokumentation, læst den {0}.</value>
+  </data>
+  <data name="ForAgentsTitle" xml:space="preserve">
+    <value>En side til hver</value>
+  </data>
+  <data name="ForAgentsIntro" xml:space="preserve">
+    <value>Sådan kommer du i gang, sådan kalder du en skill, og hvad det koster, i den agent, du bruger.</value>
+  </data>
+  <data name="ForModelsTitle" xml:space="preserve">
+    <value>Eller en model efter eget valg</value>
+  </data>
+  <data name="ForModelsIntro" xml:space="preserve">
+    <value>Copilot, Claude Code og Codex kan også bruge en model, du vælger, med din egen nøgle eller på din egen computer.</value>
+  </data>
+  <data name="ForQuestionNotListed" xml:space="preserve">
+    <value>Hvad hvis min agent ikke er her?</value>
+  </data>
+  <data name="ForAnswerNotListed" xml:space="preserve">
+    <value>De fleste agenter læser AGENTS.md, det åbne format til en agents instruktioner, og hvert projekt har en. Henvis din agent til den og til skills i .agents/skills.</value>
+  </data>
+  <data name="ForQuestionWhich" xml:space="preserve">
+    <value>Hvilken skal jeg vælge?</value>
+  </data>
+  <data name="ForAnswerWhich" xml:space="preserve">
+    <value>Den, du allerede betaler for: et projekt fungerer på samme måde i hver af dem. Hver side fortæller, hvad planen koster.</value>
+  </data>
+  <data name="ForCopilotDescription" xml:space="preserve">
+    <value>GitHub Copilot på et bit Fabric-projekt: den læser AGENTS.md og projektets skills af sig selv i VS Code, Visual Studio, JetBrains IDE'er og terminalen og kan bruge en model efter eget valg med din egen nøgle.</value>
+  </data>
+  <data name="ForCopilotLead" xml:space="preserve">
+    <value>Den læser projektets instruktioner og skills af sig selv, så dine forespørgsler handler om din idé.</value>
+  </data>
+  <data name="ForCopilotCard" xml:space="preserve">
+    <value>I VS Code, Visual Studio, JetBrains IDE'er eller terminalen.</value>
+  </data>
+  <data name="ForCopilotDoesWell" xml:space="preserve">
+    <value>Copilot fungerer i de editorer, mange teams allerede bruger: VS Code, Visual Studio, JetBrains IDE'er, Xcode, Eclipse og flere.</value>
+  </data>
+  <data name="ForLineCopilotInstructions" xml:space="preserve">
+    <value>Et par linjer kun til Copilot, oven i AGENTS.md.</value>
+  </data>
+  <data name="ForLineCopilotAgents" xml:space="preserve">
+    <value>De samme skills som brugerdefinerede agenter, som du kan vælge fra Copilots liste over agenter.</value>
+  </data>
+  <data name="ForCopilotSkillLine" xml:space="preserve">
+    <value>Skriv / i Copilot Chat og vælg skillen, eller spørg bare: Copilot indlæser en, når din forespørgsel passer til den.</value>
+  </data>
+  <data name="ForCopilotStepTitle" xml:space="preserve">
+    <value>Åbn det i VS Code</value>
+  </data>
+  <data name="ForCopilotStepText" xml:space="preserve">
+    <value>Åbn projektets mappe og derefter Copilot Chat. Visual Studio, JetBrains IDE'er, Copilot CLI og Copilot på GitHub.com bruger de samme skills.</value>
+  </data>
+  <data name="ForCopilotCostValue" xml:space="preserve">
+    <value>Fra 0 $ om måneden</value>
+  </data>
+  <data name="ForCopilotCostText" xml:space="preserve">
+    <value>Copilot Free til at starte med; Pro koster 10 $ om måneden.</value>
+  </data>
+  <data name="ForCopilotQuestionPlan" xml:space="preserve">
+    <value>Skal jeg have en betalt Copilot-plan?</value>
+  </data>
+  <data name="ForCopilotAnswerPlan" xml:space="preserve">
+    <value>Nej. Copilot Free fungerer, og en model, du tilføjer med din egen nøgle, fungerer endda uden en Copilot-plan. Pro koster 10 $ om måneden.</value>
+  </data>
+  <data name="ForCopilotQuestionModels" xml:space="preserve">
+    <value>Kan Copilot bruge DeepSeek, Qwen eller en model på min computer?</value>
+  </data>
+  <data name="ForCopilotAnswerModels" xml:space="preserve">
+    <value>Ja. Tilføj den i VS Code med din egen nøgle: Manage Language Models og derefter Add Models. Udbyderen fakturerer dig, og det tæller ikke med i Copilots grænser.</value>
+  </data>
+  <data name="ForClaudeDescription" xml:space="preserve">
+    <value>Claude Code på et bit Fabric-projekt: CLAUDE.md, projektets skills som skråstregskommandoer og dets værktøjer, læst af sig selv, og derefter hvordan du kommer i gang, og hvad det koster.</value>
+  </data>
+  <data name="ForClaudeLead" xml:space="preserve">
+    <value>Den læser CLAUDE.md og projektets skills af sig selv, og du kalder hver skill med en skråstreg.</value>
+  </data>
+  <data name="ForClaudeCard" xml:space="preserve">
+    <value>I terminalen, din editor, desktop-appen eller browseren.</value>
+  </data>
+  <data name="ForClaudeDoesWell" xml:space="preserve">
+    <value>Claude Code fungerer i terminalen, i din editor, i desktop-appen og i browseren.</value>
+  </data>
+  <data name="ForLineClaudeMd" xml:space="preserve">
+    <value>Henter AGENTS.md ind, så Claude Code læser de samme regler som alle andre agenter.</value>
+  </data>
+  <data name="ForLineClaudeSkills" xml:space="preserve">
+    <value>Skills, hver især en skråstregskommando.</value>
+  </data>
+  <data name="ForLineClaudeSettings" xml:space="preserve">
+    <value>Slår projektets værktøjer til, så Claude Code ikke spørger hver gang.</value>
+  </data>
+  <data name="ForClaudeSkillLine" xml:space="preserve">
+    <value>Skriv / og skillens navn, eller spørg bare: Claude bruger en skill, når din forespørgsel passer til den.</value>
+  </data>
+  <data name="ForClaudeStepTitle" xml:space="preserve">
+    <value>Start Claude Code i det</value>
+  </data>
+  <data name="ForClaudeStepText" xml:space="preserve">
+    <value>Kør claude i projektets mappe, eller åbn mappen i VS Code med Claude Code-udvidelsen.</value>
+  </data>
+  <data name="ForClaudeCostValue" xml:space="preserve">
+    <value>Fra 20 $ om måneden</value>
+  </data>
+  <data name="ForClaudeCostText" xml:space="preserve">
+    <value>Claude Pro, med Claude Code; 17 $ om måneden ved årlig betaling.</value>
+  </data>
+  <data name="ForClaudeQuestionModels" xml:space="preserve">
+    <value>Kan Claude Code bruge en anden model?</value>
+  </data>
+  <data name="ForClaudeAnswerModels" xml:space="preserve">
+    <value>Ja. DeepSeek, Kimi, Qwen, GLM og MiniMax beskriver hver især, hvordan du kører den på deres, og Ollama kører den på en model på din computer.</value>
+  </data>
+  <data name="ForCodexDescription" xml:space="preserve">
+    <value>OpenAI Codex på et bit Fabric-projekt: AGENTS.md, projektets skills kaldt med $ og dets værktøjer, læst af sig selv, og derefter hvordan du kommer i gang, og hvad det koster.</value>
+  </data>
+  <data name="ForCodexLead" xml:space="preserve">
+    <value>Den læser AGENTS.md og projektets skills af sig selv, og du kalder hver skill med $.</value>
+  </data>
+  <data name="ForCodexCard" xml:space="preserve">
+    <value>I Codex-appen, din editor eller terminalen.</value>
+  </data>
+  <data name="ForCodexDoesWell" xml:space="preserve">
+    <value>Codex fungerer på nettet, i terminalen, i din editor og på iOS, med en ChatGPT-plan.</value>
+  </data>
+  <data name="ForLineCodexConfig" xml:space="preserve">
+    <value>Dens værktøjer, når du har givet projektet tillid.</value>
+  </data>
+  <data name="ForCodexSkillLine" xml:space="preserve">
+    <value>Skriv $ og skillens navn, eller /skills for at vælge en.</value>
+  </data>
+  <data name="ForCodexStepTitle" xml:space="preserve">
+    <value>Åbn det i Codex</value>
+  </data>
+  <data name="ForCodexStepText" xml:space="preserve">
+    <value>I Codex-appen, din editor eller terminalen. Giv projektet tillid, når Codex spørger, så den indlæser projektets værktøjer.</value>
+  </data>
+  <data name="ForCodexCostValue" xml:space="preserve">
+    <value>Fra 20 $ om måneden</value>
+  </data>
+  <data name="ForCodexCostText" xml:space="preserve">
+    <value>ChatGPT Plus, med Codex; Go, til 8 $ om måneden, er til lettere opgaver.</value>
+  </data>
+  <data name="ForCodexQuestionLocal" xml:space="preserve">
+    <value>Kan Codex bruge en model på min computer?</value>
+  </data>
+  <data name="ForCodexAnswerLocal" xml:space="preserve">
+    <value>Ja. Ollama starter Codex på en lokal model med én kommando: ollama launch codex.</value>
+  </data>
+  <data name="ForCursorDescription" xml:space="preserve">
+    <value>Cursor på et bit Fabric-projekt: AGENTS.md, projektets skills som skråstregskommandoer og dets værktøjer, læst af sig selv, og derefter hvordan du kommer i gang, og hvilken plan der har hvilke modeller.</value>
+  </data>
+  <data name="ForCursorLead" xml:space="preserve">
+    <value>Den læser AGENTS.md og projektets skills af sig selv, og du kalder hver skill med en skråstreg i Agent-chatten.</value>
+  </data>
+  <data name="ForCursorCard" xml:space="preserve">
+    <value>I Cursors editor, med dens Agent-chat.</value>
+  </data>
+  <data name="ForCursorDoesWell" xml:space="preserve">
+    <value>Cursors betalte planer kommer med dens egne modeller, i en forbrugspulje, der fornyes hver uge.</value>
+  </data>
+  <data name="ForCursorSkillLine" xml:space="preserve">
+    <value>Skriv / i Agent-chatten, og søg efter skillen.</value>
+  </data>
+  <data name="ForCursorStepTitle" xml:space="preserve">
+    <value>Åbn det i Cursor</value>
+  </data>
+  <data name="ForCursorStepText" xml:space="preserve">
+    <value>Åbn projektets mappe og derefter Agent-chatten.</value>
+  </data>
+  <data name="ForCursorCostValue" xml:space="preserve">
+    <value>Fra 8 $ om måneden</value>
+  </data>
+  <data name="ForCursorCostText" xml:space="preserve">
+    <value>Plus, med Cursors egne modeller; Premium, til 30 $ om måneden, tilføjer modeller fra andre udviklere.</value>
+  </data>
+  <data name="ForCursorQuestionModels" xml:space="preserve">
+    <value>Hvilken Cursor-plan har Claude- og GPT-modeller?</value>
+  </data>
+  <data name="ForCursorAnswerModels" xml:space="preserve">
+    <value>Premium og derover, til udviklernes listepriser fra forudbetalt kredit. Plus har Cursors egne modeller.</value>
+  </data>
+  <data name="ForAntigravityDescription" xml:space="preserve">
+    <value>Google Antigravity på et bit Fabric-projekt: AGENTS.md og projektets skills, læst af sig selv og fulgt ud fra deres beskrivelse, og derefter hvordan du kommer i gang, og dens gratis plan.</value>
+  </data>
+  <data name="ForAntigravityLead" xml:space="preserve">
+    <value>I sin app, sin CLI eller sine editorudvidelser læser den AGENTS.md og projektets skills af sig selv.</value>
+  </data>
+  <data name="ForAntigravityCard" xml:space="preserve">
+    <value>I sin app, sin CLI eller sine editorudvidelser.</value>
+  </data>
+  <data name="ForAntigravityDoesWell" xml:space="preserve">
+    <value>Antigravity kører agenter parallelt i baggrunden fra sin app, sin CLI og sine editorudvidelser.</value>
+  </data>
+  <data name="ForAntigravityTools" xml:space="preserve">
+    <value>Værktøjer tilføjes i Antigravity selv: skriv /mcp for at åbne dens MCP-manager.</value>
+  </data>
+  <data name="ForAntigravitySkillLine" xml:space="preserve">
+    <value>Antigravity læser hver skills navn og beskrivelse ved hver tur og følger den, din forespørgsel passer til.</value>
+  </data>
+  <data name="ForAntigravityStepTitle" xml:space="preserve">
+    <value>Åbn det i Antigravity</value>
+  </data>
+  <data name="ForAntigravityStepText" xml:space="preserve">
+    <value>I appen, eller kør agy i projektets mappe.</value>
+  </data>
+  <data name="ForAntigravityCostValue" xml:space="preserve">
+    <value>Fra 0 $ om måneden</value>
+  </data>
+  <data name="ForAntigravityCostText" xml:space="preserve">
+    <value>En gratis plan til at starte med; Google AI Pro og Ultra hæver grænserne.</value>
+  </data>
+  <data name="ForAntigravityQuestionGemini" xml:space="preserve">
+    <value>Jeg brugte Gemini CLI. Virker mit projekt stadig?</value>
+  </data>
+  <data name="ForAntigravityAnswerGemini" xml:space="preserve">
+    <value>Ja. Antigravity læser de samme AGENTS.md og GEMINI.md, og Google har flyttet Google AI Pro og Ultra fra Gemini CLI til Antigravity CLI.</value>
+  </data>
+  <data name="ForGeminiDescription" xml:space="preserve">
+    <value>Gemini CLI på et bit Fabric-projekt: GEMINI.md, en skråstregskommando for hver skill og dens værktøjer, læst af sig selv, og hvilke konti den understøtter i dag.</value>
+  </data>
+  <data name="ForGeminiLead" xml:space="preserve">
+    <value>Den læser GEMINI.md, projektets skills og en skråstregskommando for hver af dem af sig selv.</value>
+  </data>
+  <data name="ForGeminiCard" xml:space="preserve">
+    <value>I din terminal, med en licens eller en API-nøgle.</value>
+  </data>
+  <data name="ForGeminiDoesWell" xml:space="preserve">
+    <value>Google holder Gemini CLI opdateret for teams med en Gemini Code Assist-licens og for betalte Gemini API-nøgler.</value>
+  </data>
+  <data name="ForLineGeminiMd" xml:space="preserve">
+    <value>Henter AGENTS.md ind, så Gemini læser de samme regler som alle andre agenter.</value>
+  </data>
+  <data name="ForLineGeminiCommands" xml:space="preserve">
+    <value>En skråstregskommando for hver skill.</value>
+  </data>
+  <data name="ForGeminiSkillLine" xml:space="preserve">
+    <value>Skriv / og skillens navn: projektet giver hver skill en kommando.</value>
+  </data>
+  <data name="ForGeminiStepTitle" xml:space="preserve">
+    <value>Start Gemini CLI i det</value>
+  </data>
+  <data name="ForGeminiStepText" xml:space="preserve">
+    <value>Kør gemini i projektets mappe.</value>
+  </data>
+  <data name="ForGeminiCostValue" xml:space="preserve">
+    <value>En licens eller en API-nøgle</value>
+  </data>
+  <data name="ForGeminiCostText" xml:space="preserve">
+    <value>En Gemini Code Assist-licens eller en betalt Gemini API-nøgle.</value>
+  </data>
+  <data name="ForGeminiQuestionAccount" xml:space="preserve">
+    <value>Virker Gemini CLI med min personlige Google-konto?</value>
+  </data>
+  <data name="ForGeminiAnswerAccount" xml:space="preserve">
+    <value>Ikke siden 18. juni 2026, hvor den holdt op med at understøtte Google AI Pro, Ultra og gratis personlig brug. Antigravity læser det samme projekt.</value>
+  </data>
+  <data name="ForJunieDescription" xml:space="preserve">
+    <value>JetBrains Junie på et bit Fabric-projekt: AGENTS.md, projektets skills og dets værktøjer, læst af sig selv, og derefter hvordan du kommer i gang, og hvad det koster.</value>
+  </data>
+  <data name="ForJunieLead" xml:space="preserve">
+    <value>I din JetBrains IDE eller terminalen læser den AGENTS.md, projektets skills og dets værktøjer af sig selv.</value>
+  </data>
+  <data name="ForJunieCard" xml:space="preserve">
+    <value>I JetBrains IDE'er eller terminalen.</value>
+  </data>
+  <data name="ForJunieDoesWell" xml:space="preserve">
+    <value>Junie fungerer i JetBrains IDE'er og i terminalen, med de samme skills begge steder.</value>
+  </data>
+  <data name="ForJunieSkillLine" xml:space="preserve">
+    <value>Skriv / og skillens navn, eller $ for at vælge en.</value>
+  </data>
+  <data name="ForJunieStepTitle" xml:space="preserve">
+    <value>Åbn det i din JetBrains IDE</value>
+  </data>
+  <data name="ForJunieStepText" xml:space="preserve">
+    <value>Åbn projektets mappe og derefter Junie. Eller kør Junie i terminalen.</value>
+  </data>
+  <data name="ForJunieCostValue" xml:space="preserve">
+    <value>Med JetBrains AI</value>
+  </data>
+  <data name="ForJunieCostText" xml:space="preserve">
+    <value>Junie følger med et JetBrains AI-abonnement.</value>
+  </data>
+  <data name="ForJunieQuestionModels" xml:space="preserve">
+    <value>Kan Junie bruge en anden model?</value>
+  </data>
+  <data name="ForJunieAnswerModels" xml:space="preserve">
+    <value>Ja. Junie kan bruge en model fra enhver OpenAI-kompatibel adresse, som OpenRouters, med din egen nøgle.</value>
+  </data>
+  <data name="ForDevinPageTitle" xml:space="preserve">
+    <value>bit Fabric til Devin Desktop og Windsurf: start på en app, der allerede er bygget</value>
+  </data>
+  <data name="ForDevinDescription" xml:space="preserve">
+    <value>Devin Desktop, som windsurf.com nu fører til, på et bit Fabric-projekt: AGENTS.md og projektets skills, læst af sig selv og kaldt med en skråstreg, og derefter hvordan du kommer i gang, og dens planer.</value>
+  </data>
+  <data name="ForDevinLead" xml:space="preserve">
+    <value>windsurf.com fører nu hertil. Dens agent læser AGENTS.md og projektets skills af sig selv.</value>
+  </data>
+  <data name="ForDevinCard" xml:space="preserve">
+    <value>Hvor windsurf.com nu fører hen.</value>
+  </data>
+  <data name="ForDevinDoesWell" xml:space="preserve">
+    <value>Devin Desktop deler sin agent med Devin CLI, så det, et projekt giver den ene, virker i den anden.</value>
+  </data>
+  <data name="ForDevinTools" xml:space="preserve">
+    <value>Værktøjer tilføjes på Devin Desktops Customize-side.</value>
+  </data>
+  <data name="ForDevinSkillLine" xml:space="preserve">
+    <value>Skriv / og skillens navn, eller spørg bare: den følger en skill, når din forespørgsel passer til den.</value>
+  </data>
+  <data name="ForDevinStepTitle" xml:space="preserve">
+    <value>Åbn det i Devin Desktop</value>
+  </data>
+  <data name="ForDevinStepText" xml:space="preserve">
+    <value>Åbn projektets mappe og derefter agenten.</value>
+  </data>
+  <data name="ForDevinCostValue" xml:space="preserve">
+    <value>Gratis at starte</value>
+  </data>
+  <data name="ForDevinCostText" xml:space="preserve">
+    <value>En Free-plan; Pro og Max for mere.</value>
+  </data>
+  <data name="ForDevinQuestionWindsurf" xml:space="preserve">
+    <value>Jeg brugte Windsurf. Hvad er der ændret?</value>
+  </data>
+  <data name="ForDevinAnswerWindsurf" xml:space="preserve">
+    <value>windsurf.com fører nu til Devin Desktop, som stadig læser et projekts gamle .windsurf/skills-mappe.</value>
+  </data>
+  <data name="ForLocalName" xml:space="preserve">
+    <value>En model på din computer</value>
+  </data>
+  <data name="ForLocalPageTitle" xml:space="preserve">
+    <value>En model på din egen computer med Copilot, Claude Code eller Codex: bit Fabric</value>
+  </data>
+  <data name="ForLocalDescription" xml:space="preserve">
+    <value>Kør en model på din egen computer via Ollama eller LM Studio, i GitHub Copilot, Claude Code eller Codex, på et bit Fabric-projekt, der allerede er bygget.</value>
+  </data>
+  <data name="ForLocalLead" xml:space="preserve">
+    <value>Dine prompts går til en model på din egen computer, og Copilot, Claude Code og Codex bygger med den på et projekt, der allerede har en komplet identitetsløsning, et adminpanel og apps til fem platforme.</value>
+  </data>
+  <data name="ForLocalCard" xml:space="preserve">
+    <value>Via Ollama eller LM Studio, i Copilot, Claude Code eller Codex.</value>
+  </data>
+  <data name="ForLocalDoesWell" xml:space="preserve">
+    <value>Ollama starter Claude Code eller Codex på en lokal model med én kommando og har sin egen udvidelse til VS Code.</value>
+  </data>
+  <data name="ForLocalLinesTitle" xml:space="preserve">
+    <value>Hvilke agenter der kan bruge den</value>
+  </data>
+  <data name="ForLocalLinesIntro" xml:space="preserve">
+    <value>Hver af dem bygger med din lokale model, som den ville gøre med enhver anden, med projektets instruktioner og skills.</value>
+  </data>
+  <data name="ForLocalLineCopilot" xml:space="preserve">
+    <value>I VS Code skal du installere Ollamas egen udvidelse eller tilføje LM Studios adresse som Custom Endpoint. Det virker uden en Copilot-plan.</value>
+  </data>
+  <data name="ForLocalLineCopilotCli" xml:space="preserve">
+    <value>Tilføj modellens adresse til dens providers.json; Ollama, vLLM og Foundry Local passer alle.</value>
+  </data>
+  <data name="ForLocalLineClaude" xml:space="preserve">
+    <value>Ollama starter den på en lokal model.</value>
+  </data>
+  <data name="ForLocalLineCodex" xml:space="preserve">
+    <value>Ollama starter den på en lokal model.</value>
+  </data>
+  <data name="ForLocalStepInstallTitle" xml:space="preserve">
+    <value>Installer Ollama og en model</value>
+  </data>
+  <data name="ForLocalStepInstallText" xml:space="preserve">
+    <value>Vælg en model, der kan bruge værktøjer: agenter har brug for dem.</value>
+  </data>
+  <data name="ForLocalStepStartTitle" xml:space="preserve">
+    <value>Start din agent på den</value>
+  </data>
+  <data name="ForLocalStepStartText" xml:space="preserve">
+    <value>Én kommando starter Claude Code på den, og ollama launch codex gør det samme for Codex.</value>
+  </data>
+  <data name="ForLocalCostValue" xml:space="preserve">
+    <value>Intet pr. forespørgsel</value>
+  </data>
+  <data name="ForLocalCostText" xml:space="preserve">
+    <value>Modellen kører på din computer; hvor stor en model der kører godt, afhænger af den computer, du har.</value>
+  </data>
+  <data name="ForLocalQuestionPrivate" xml:space="preserve">
+    <value>Bliver mine prompts på min computer?</value>
+  </data>
+  <data name="ForLocalAnswerPrivate" xml:space="preserve">
+    <value>De går til modellen på din computer, ikke til en modeludviklers servere. bit Fabric ser dem aldrig under nogen omstændigheder.</value>
+  </data>
+  <data name="ForLocalQuestionPlan" xml:space="preserve">
+    <value>Skal jeg have en Copilot-plan til dette?</value>
+  </data>
+  <data name="ForLocalAnswerPlan" xml:space="preserve">
+    <value>Nej. En model, du selv tilføjer, virker uden et Copilot-abonnement.</value>
+  </data>
+  <data name="ForChineseName" xml:space="preserve">
+    <value>DeepSeek, Qwen, Kimi, GLM og MiniMax</value>
+  </data>
+  <data name="ForChinesePageTitle" xml:space="preserve">
+    <value>DeepSeek, Qwen, Kimi, GLM og MiniMax i Copilot og Claude Code: bit Fabric</value>
+  </data>
+  <data name="ForChineseDescription" xml:space="preserve">
+    <value>Brug DeepSeek, Qwen, Kimi, GLM eller MiniMax med din egen nøgle i GitHub Copilot eller Claude Code på et bit Fabric-projekt: hvor nøglen skal hen, hvordan hver af dem sælges, og hvem der ser din kode.</value>
+  </data>
+  <data name="ForChineseLead" xml:space="preserve">
+    <value>Din nøgle, udviklerens kampagner og dens vilkår: sæt nøglen ind i GitHub Copilot eller Claude Code, og byg på et projekt, der allerede har en komplet identitetsløsning, et adminpanel og apps til fem platforme.</value>
+  </data>
+  <data name="ForChineseCard" xml:space="preserve">
+    <value>Med din egen nøgle, i Copilot eller Claude Code.</value>
+  </data>
+  <data name="ForChineseDoesWell" xml:space="preserve">
+    <value>Hver af de fem udgiver sin egen guide til at bruge den i Claude Code.</value>
+  </data>
+  <data name="ForChineseLinesTitle" xml:space="preserve">
+    <value>Hvor din nøgle skal hen</value>
+  </data>
+  <data name="ForChineseLinesIntro" xml:space="preserve">
+    <value>Agenten bygger med den model, du vælger, med projektets instruktioner og skills, på samme måde som med sin egen.</value>
+  </data>
+  <data name="ForChineseLineCopilot" xml:space="preserve">
+    <value>I VS Code: Manage Language Models, Add Models og derefter Custom Endpoint, med udviklerens adresse og din nøgle. Den understøtter Chat Completions, Responses og Anthropic Messages og virker uden en Copilot-plan.</value>
+  </data>
+  <data name="ForChineseLineCopilotCli" xml:space="preserve">
+    <value>Tilføj udviklerens adresse og din nøgle til dens providers.json.</value>
+  </data>
+  <data name="ForChineseLineClaude" xml:space="preserve">
+    <value>Hver udviklers guide angiver adressen og de modelnavne, der skal sættes i Claude Code.</value>
+  </data>
+  <data name="ForChineseLineOpenRouter" xml:space="preserve">
+    <value>Én nøgle giver adgang til alle fem, og VS Code har OpenRouter på listen som en færdig udbyder.</value>
+  </data>
+  <data name="ForChineseStepKeyTitle" xml:space="preserve">
+    <value>Skaf en nøgle</value>
+  </data>
+  <data name="ForChineseStepKeyText" xml:space="preserve">
+    <value>Fra modellens udvikler, eller én fra OpenRouter til alle fem.</value>
+  </data>
+  <data name="ForChineseStepAddTitle" xml:space="preserve">
+    <value>Tilføj den til din agent</value>
+  </data>
+  <data name="ForChineseStepAddText" xml:space="preserve">
+    <value>I VS Code: Manage Language Models, Add Models og derefter Custom Endpoint. I Claude Code skal du følge udviklerens guide.</value>
+  </data>
+  <data name="ForChineseCostValue" xml:space="preserve">
+    <value>Din egen nøgle</value>
+  </data>
+  <data name="ForChineseCostText" xml:space="preserve">
+    <value>Hver udvikler fakturerer dig direkte, til sine egne priser og med sine egne kampagner.</value>
+  </data>
+  <data name="ForChineseModelsTitle" xml:space="preserve">
+    <value>De fem, og hvordan hver af dem sælges</value>
+  </data>
+  <data name="ForChineseModelsIntro" xml:space="preserve">
+    <value>Som hver udvikler angav det den 21. november 2026. Priser, kampagner og vilkår er udviklerens.</value>
+  </data>
+  <data name="ForChineseDeepSeekValue" xml:space="preserve">
+    <value>0,30 $ og 1,20 $</value>
+  </data>
+  <data name="ForChineseDeepSeekText" xml:space="preserve">
+    <value>Pr. million tokens ind og ud for deepseek-flash i spidsbelastningstimer og det halve uden for spidsbelastning.</value>
+  </data>
+  <data name="ForChineseGlmValue" xml:space="preserve">
+    <value>Fra 18 $ om måneden</value>
+  </data>
+  <data name="ForChineseGlmText" xml:space="preserve">
+    <value>GLM Coding Plan, til Claude Code og andre kodeværktøjer.</value>
+  </data>
+  <data name="ForChineseQwenText" xml:space="preserve">
+    <value>En Token Plan eller betaling pr. token via Alibaba Cloud Model Studio.</value>
+  </data>
+  <data name="ForChineseKimiText" xml:space="preserve">
+    <value>Betaling pr. token, med en nøgle fra Kimi-platformen.</value>
+  </data>
+  <data name="ForChineseMiniMaxText" xml:space="preserve">
+    <value>En Coding Plan eller betaling pr. token.</value>
+  </data>
+  <data name="ForChineseQuestionWho" xml:space="preserve">
+    <value>Hvem ser min kode?</value>
+  </data>
+  <data name="ForChineseAnswerWho" xml:space="preserve">
+    <value>Udvikleren af den model, du vælger, på sine egne vilkår: læs dem, før du vælger. bit Fabric ser aldrig din kode, dine data eller dine prompts.</value>
+  </data>
+  <data name="ForChineseQuestionPlan" xml:space="preserve">
+    <value>Skal jeg have en betalt Copilot-plan til dette?</value>
+  </data>
+  <data name="ForChineseAnswerPlan" xml:space="preserve">
+    <value>Nej. En model, du tilføjer med din egen nøgle, virker uden et Copilot-abonnement, og det er dens udvikler, der fakturerer dig, ikke GitHub.</value>
+  </data>
+  <data name="ForChineseQuestionMix" xml:space="preserve">
+    <value>Kan jeg bruge én model til nogle opgaver og en anden til resten?</value>
+  </data>
+  <data name="ForChineseAnswerMix" xml:space="preserve">
+    <value>Ja. VS Codes modelvælger skifter mellem dem, når du vil, og projektets skills fungerer på samme måde med hver af dem.</value>
+  </data>
+</root>

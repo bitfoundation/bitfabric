@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+  <data name="CliPageTitle" xml:space="preserve">
+    <value>bit CLI, kommandolinjen i hvert bit Fabric-projekt</value>
+  </data>
+  <data name="CliPageDescription" xml:space="preserve">
+    <value>bit CLI opretter dit bit Fabric-projekt, gør det klar på enhver computer, laver dets nøgler og hemmeligheder og holder det opdateret. Din AI-agent kører det som regel for dig.</value>
+  </data>
+  <data name="CliTitle" xml:space="preserve">
+    <value>Værktøjet, der sætter dit projekt op og passer på det. Din AI kører det for dig.</value>
+  </data>
+  <data name="CliLead" xml:space="preserve">
+    <value>bit CLI opretter dit bit Fabric-projekt, får det til at køre på enhver computer, laver dets nøgler og hemmeligheder til at gå live og tjekker, at en ændring ikke ødelægger den app, dine brugere allerede har. Dit projekts skills fortæller din AI-agent, hvornår hver kommando skal køres, så du sjældent selv skriver en.</value>
+  </data>
+  <data name="CliInstall" xml:space="preserve">
+    <value>Installer bit CLI</value>
+  </data>
+  <data name="CliYourAgent" xml:space="preserve">
+    <value>Din AI-agent</value>
+  </data>
+  <data name="CliChatSetupAsk" xml:space="preserve">
+    <value>Sæt vores projekt op på denne computer.</value>
+  </data>
+  <data name="CliChatSetupReply" xml:space="preserve">
+    <value>Færdig. Din app kører og er åben i din browser.</value>
+  </data>
+  <data name="CliChatRatingAsk" xml:space="preserve">
+    <value>Produkter skal have en bedømmelse fra 1 til 5.</value>
+  </data>
+  <data name="CliChatRatingReply" xml:space="preserve">
+    <value>Tilføjet: bedømmelsen, dens databaseændring og dens tests.</value>
+  </data>
+  <data name="CliWhatTitle" xml:space="preserve">
+    <value>Hvad det gør for dig</value>
+  </data>
+  <data name="CliWhatIntro" xml:space="preserve">
+    <value>Hver kommando udfører én opgave for dit projekt, fra at oprette det til at holde det opdateret.</value>
+  </data>
+  <data name="CliStageStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="CliStageStartText" xml:space="preserve">
+    <value>Dit projekt, på enhver computer, kørende.</value>
+  </data>
+  <data name="CliStageLive" xml:space="preserve">
+    <value>Gå live</value>
+  </data>
+  <data name="CliStageLiveText" xml:space="preserve">
+    <value>Klar til din server og app-butikkerne.</value>
+  </data>
+  <data name="CliStageGrow" xml:space="preserve">
+    <value>Byg videre</value>
+  </data>
+  <data name="CliStageGrowText" xml:space="preserve">
+    <value>Din app vokser og holdes opdateret.</value>
+  </data>
+  <data name="CliNewTitle" xml:space="preserve">
+    <value>Opretter dit projekt</value>
+  </data>
+  <data name="CliNewText" xml:space="preserve">
+    <value>Laver dit projekt på din computer med alt, hvad det har brug for: udviklerværktøjerne, det første build, git og din app kørende, åben i din browser.</value>
+  </data>
+  <data name="CliSetupTitle" xml:space="preserve">
+    <value>Gør det klar på enhver computer</value>
+  </data>
+  <data name="CliSetupText" xml:space="preserve">
+    <value>Gør et projekt, der allerede findes, klar, en holdkammerats eller dit eget på en anden computer. Får det adressen på repositoriet, kloner det det først.</value>
+  </data>
+  <data name="CliRunTitle" xml:space="preserve">
+    <value>Starter din app</value>
+  </data>
+  <data name="CliRunText" xml:space="preserve">
+    <value>Starter websitet og dets server eller Android-, iOS-, macOS- eller Windows-appen, med en Android-emulator gjort klar, når der ikke er tilsluttet en telefon.</value>
+  </data>
+  <data name="CliKeysTitle" xml:space="preserve">
+    <value>Laver dine nøgler</value>
+  </data>
+  <data name="CliKeysText" xml:space="preserve">
+    <value>Opretter de nøgler og certifikater, din app signerer og krypterer med, Android-appens signeringsnøgle og signering af iOS-appen uden en Mac.</value>
+  </data>
+  <data name="CliPipelineTitle" xml:space="preserve">
+    <value>Udfylder din pipelines hemmeligheder</value>
+  </data>
+  <data name="CliPipelineText" xml:space="preserve">
+    <value>Læser, hvad dine GitHub Actions-workflows har brug for, laver de nøgler, det kan, spørger dig om resten og gemmer dem som GitHub-secrets. Det låser også repositoriet ned.</value>
+  </data>
+  <data name="CliApiTitle" xml:space="preserve">
+    <value>Holder installerede apps kørende</value>
+  </data>
+  <data name="CliApiText" xml:space="preserve">
+    <value>Fortæller dig, om en ændring af din server ødelægger en appversion, som dine brugere stadig har installeret, før den går live.</value>
+  </data>
+  <data name="CliMigrationTitle" xml:space="preserve">
+    <value>Ændrer din database sikkert</value>
+  </data>
+  <data name="CliMigrationText" xml:space="preserve">
+    <value>Tilføjer en migration, når din apps data ændres, så databasen på din server følger med, når den nye version går live.</value>
+  </data>
+  <data name="CliTranslateTitle" xml:space="preserve">
+    <value>Oversætter din app</value>
+  </data>
+  <data name="CliTranslateText" xml:space="preserve">
+    <value>Udfylder de manglende oversættelser af din apps tekster med den AI-model, du vælger, og beholder dem, du har.</value>
+  </data>
+  <data name="CliDiffTitle" xml:space="preserve">
+    <value>Henter det nye ind</value>
+  </data>
+  <data name="CliDiffText" xml:space="preserve">
+    <value>Viser, hvad der er ændret i det udgangspunkt, dit projekt blev lavet ud fra, så din AI henter hver forbedring ind og bevarer dine egne ændringer.</value>
+  </data>
+  <data name="CliYourAITitle" xml:space="preserve">
+    <value>Du spørger med dine egne ord. Din AI kører kommandoen.</value>
+  </data>
+  <data name="CliYourAIIntro" xml:space="preserve">
+    <value>Du kommer sjældent selv til at skrive nogen af disse. Din AI-agent kører dem, mens den bygger, som en udvikler på dit team ville gøre.</value>
+  </data>
+  <data name="CliKnowsWhen" xml:space="preserve">
+    <value>Din AI ved hvornår</value>
+  </data>
+  <data name="CliKnowsWhenText" xml:space="preserve">
+    <value>Dit projekts instruktioner og skills fortæller din AI-agent, hvilken kommando en opgave kræver. Du spørger med dine egne ord, og den kører den rigtige.</value>
+  </data>
+  <data name="CliStuckStep" xml:space="preserve">
+    <value>Et trin, der sidder fast, siger, hvad der skal ske</value>
+  </data>
+  <data name="CliStuckStepText" xml:space="preserve">
+    <value>Når et trin fejler, siger bit CLI, hvad det var i gang med, og præcis hvilken kommando der gør det færdigt, og trinnene efter kører stadig. Din AI tager over derfra.</value>
+  </data>
+  <data name="CliRightVersion" xml:space="preserve">
+    <value>Altid den rigtige version</value>
+  </data>
+  <data name="CliRightVersionText" xml:space="preserve">
+    <value>I dit projekt kører bit CLI den version, der passer til det, og holder sig selv opdateret, så hverken du eller din AI behøver at gøre det.</value>
+  </data>
+  <data name="CliCommandsTitle" xml:space="preserve">
+    <value>Alle kommandoer</value>
+  </data>
+  <data name="CliCommandsIntro" xml:space="preserve">
+    <value>Én linje hver, i den rækkefølge {0} viser dem. {1} viser en kommandos indstillinger.</value>
+  </data>
+  <data name="CliCommandColumn" xml:space="preserve">
+    <value>Kommando</value>
+  </data>
+  <data name="CliGuideLink" xml:space="preserve">
+    <value>Alle indstillinger, i bit CLI's egen guide</value>
+  </data>
+  <data name="CliRefNew" xml:space="preserve">
+    <value>Opretter et projekt og gør det klar til at køre: de værktøjer, det har brug for, buildet, git, dets database og din editor.</value>
+  </data>
+  <data name="CliRefSetup" xml:space="preserve">
+    <value>Gør et eksisterende projekt klar på denne computer og kloner det først, når det får adressen på dets repository. Det tilføjer også en app senere, som Android.</value>
+  </data>
+  <data name="CliRefRun" xml:space="preserve">
+    <value>Bygger og starter projektet: websitet og dets server eller Android-, iOS-, macOS- eller Windows-appen.</value>
+  </data>
+  <data name="CliRefShare" xml:space="preserve">
+    <value>Giver en adresse på denne computer et link, der åbner på din telefon eller en kollegas computer, åbent for alle eller kun for de e-mailadresser, du vælger, indtil du stopper det.</value>
+  </data>
+  <data name="CliRefWorktree" xml:space="preserve">
+    <value>Giver hver opgave sin egen mappe og branch ud fra en opdateret main, viser dem med deres ændringer og pull requests og fjerner en for altid, selv mens en app stadig kører fra den.</value>
+  </data>
+  <data name="CliRefCheck" xml:space="preserve">
+    <value>Tjekker en ændring før dens pull request: formateringen, om api'et stadig virker med de appversioner, dine brugere kører, og de tests, der dækker ændringen.</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Kører kontrollerne i projektets git hooks, som stopper et commit eller et push med en .env-fil, en nøgle, et token eller en fil over 10 MB.</value>
+  </data>
+  <data name="CliRefDb" xml:space="preserve">
+    <value>Nulstiller udviklingsdatabasen, så appens næste start opretter den og fylder den med data igen, eller åbner den i DbGate.</value>
+  </data>
+  <data name="CliRefOutdated" xml:space="preserve">
+    <value>Viser de versioner, dit projekt fastlåser, som der er kommet en nyere af, pakker, GitHub Actions og SDK'et til C# .NET, hver med sin fil og linje, og dem, der bevidst holdes tilbage, med begrundelsen.</value>
+  </data>
+  <data name="CliRefCodespace" xml:space="preserve">
+    <value>Kører projektet på GitHub Codespaces, i dets branchs codespace, som det genbruger og kun opretter, når der ikke er et, med appens adresser fungerende på denne computer.</value>
+  </data>
+  <data name="CliRefDiff" xml:space="preserve">
+    <value>Viser, hvad der er ændret i projektets udgangspunkt mellem to versioner, som ét commit, din AI henter ind i dit projekt.</value>
+  </data>
+  <data name="CliRefDoctor" xml:space="preserve">
+    <value>Tjekker denne computer for de værktøjer, et projekt har brug for, og installerer det, der mangler, med --fix.</value>
+  </data>
+  <data name="CliRefTrust" xml:space="preserve">
+    <value>Markerer et projekts mappe som betroet for VS Code, Claude Code, Copilot CLI, Codex og Gemini CLI.</value>
+  </data>
+  <data name="CliRefClean" xml:space="preserve">
+    <value>Sletter projektets build-output og downloadede pakker, så næste build starter forfra.</value>
+  </data>
+  <data name="CliRefRename" xml:space="preserve">
+    <value>Omdøber projektet overalt, hvor dets navn optræder: filer, mapper, kode, databasen og appens id.</value>
+  </data>
+  <data name="CliRefRemove" xml:space="preserve">
+    <value>Sletter en mappe permanent på højst 10 sekunder og stopper de apps, der holder dens filer i brug.</value>
+  </data>
+  <data name="CliRefMigration" xml:space="preserve">
+    <value>Tilføjer og fjerner databasens migrationer og pakker dem til databasen på din server.</value>
+  </data>
+  <data name="CliRefApi" xml:space="preserve">
+    <value>Tjekker, at serverens api stadig fungerer for de appversioner, dine brugere kører, og gemmer hver udgivelses api.</value>
+  </data>
+  <data name="CliRefTranslate" xml:space="preserve">
+    <value>Udfylder de manglende oversættelser af appens tekster med en AI-model og tjekker, at ingen mangler.</value>
+  </data>
+  <data name="CliRefDecode" xml:space="preserve">
+    <value>Oversætter en fejlrapport fra en minificeret app tilbage til de navne, dens kode har.</value>
+  </data>
+  <data name="CliRefKeys" xml:space="preserve">
+    <value>Opretter de nøgler og certifikater, projektet signerer og krypterer med: web push, serverens certifikat og signering af Android- og iOS-apps.</value>
+  </data>
+  <data name="CliRefPipeline" xml:space="preserve">
+    <value>Udfylder de hemmeligheder, GitHub Actions-workflowene bruger, og låser repositoriet ned.</value>
+  </data>
+  <data name="CliRefAotProfile" xml:space="preserve">
+    <value>Skriver den profil, der gør webappen hurtig, mens dens download forbliver lille.</value>
+  </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>Installerer bits VS Code-udvidelse.</value>
+  </data>
+  <data name="CliRefTelemetry" xml:space="preserve">
+    <value>Viser, hvad bit CLI rapporterer til bit platform-teamet, og ændrer det.</value>
+  </data>
+  <data name="CliRefUpdate" xml:space="preserve">
+    <value>Opdaterer bit CLI til den nyeste version. bit new og et projekts kommandoer gør det af sig selv.</value>
+  </data>
+  <data name="CliRefLicense" xml:space="preserve">
+    <value>Viser projektets licens og linket, der giver det en, gratis.</value>
+  </data>
+  <data name="CliRefAbout" xml:space="preserve">
+    <value>Viser, hvor dette build af bit CLI kommer fra, og hvordan du verificerer det.</value>
+  </data>
+  <data name="CliInstallIntro" xml:space="preserve">
+    <value>Det behøver du sjældent: den ene linje, Kom i gang giver dig, installerer bit CLI sammen med alt det andet. For at installere det alene:</value>
+  </data>
+  <data name="CliInstallWindowsText" xml:space="preserve">
+    <value>Indsæt den i PowerShell eller Kommandoprompt. Den installerer Microsofts gratis udviklerværktøjer og bit CLI for din bruger, uden administratorrettigheder.</value>
+  </data>
+  <data name="CliInstallUnixText" xml:space="preserve">
+    <value>Indsæt den i en terminal. Den installerer det samme for din bruger, uden sudo.</value>
+  </data>
+  <data name="CliInstallSdk" xml:space="preserve">
+    <value>Når Microsofts udviklerværktøjer allerede er installeret</value>
+  </data>
+  <data name="CliInstallSdkText" xml:space="preserve">
+    <value>Version 10 eller nyere af SDK'et til C# .NET. bit CLI installeres fra nuget.org som et værktøj for din bruger. Din apps brugerflade kører i browseren og, i dens apps, i et WebView, så HTML, CSS og JavaScript fungerer der, og det gør C# .NET også: via WebAssembly i browseren og native i apps. Uden for browseren kører dens kode native, så Java- og Kotlin-biblioteker fungerer på Android, og Swift- og Objective-C-biblioteker på iPhone, iPad og Mac.</value>
+  </data>
+  <data name="CliInstallThen" xml:space="preserve">
+    <value>Åbn derefter en ny terminal: {0} viser alle kommandoer.</value>
+  </data>
+  <data name="CliPackageLink" xml:space="preserve">
+    <value>Bit.Cli på nuget.org</value>
+  </data>
+  <data name="CliSourceLink" xml:space="preserve">
+    <value>Kildekoden på GitHub</value>
+  </data>
+  <data name="CliCheckTitle" xml:space="preserve">
+    <value>Tjek det, du kører</value>
+  </data>
+  <data name="CliCheckIntro" xml:space="preserve">
+    <value>Tag ikke vores ord for det: kildekoden, buildet og det, det rapporterer, er alt sammen åbent for kontrol.</value>
+  </data>
+  <data name="CliCheckSource" xml:space="preserve">
+    <value>Kildekoden er offentlig</value>
+  </data>
+  <data name="CliCheckSourceText" xml:space="preserve">
+    <value>bit CLI's kildekode ligger på GitHub, i bit Fabrics eget repository, under {0}-licensen. Læs, hvad en kommando gør, før du kører den.</value>
+  </data>
+  <data name="CliCheckBuild" xml:space="preserve">
+    <value>Bygget, signeret og attesteret</value>
+  </data>
+  <data name="CliCheckBuildText" xml:space="preserve">
+    <value>GitHub Actions bygger hver udgivelse fra den kildekode, signerer den og registrerer en attestation på GitHub. bit about viser det build, du kører, og den linje, der verificerer det:</value>
+  </data>
+  <data name="CliCheckReports" xml:space="preserve">
+    <value>Hvad det rapporterer, og hvad aldrig</value>
+  </data>
+  <data name="CliCheckReportsText" xml:space="preserve">
+    <value>Om hvert trin lykkedes, hvor lang tid det tog, og dets fejl, så mislykkede kørsler bliver rettet, samt de skabelonvalg og værktøjer, du vælger. Aldrig dine stier, filer, prompts eller nøgler. Dette slår alt andet end fejlrapporterne fra:</value>
+  </data>
+  <data name="CliQuestionLearn" xml:space="preserve">
+    <value>Skal jeg lære disse kommandoer?</value>
+  </data>
+  <data name="CliAnswerLearn" xml:space="preserve">
+    <value>Nej. Din AI-agent kører dem, mens den arbejder, guidet af dit projekts instruktioner og skills, og fortæller dig, hvad den har gjort. Denne side er til, når du er nysgerrig eller selv vil køre en.</value>
+  </data>
+  <data name="CliQuestionComputers" xml:space="preserve">
+    <value>Hvilke computere kører det på?</value>
+  </data>
+  <data name="CliAnswerComputers" xml:space="preserve">
+    <value>Windows, macOS og Linux. Hvad du kan køre, mens du bygger, afhænger af computeren: Windows kører web-, Android- og Windows-apps, macOS web-, Android-, iOS- og macOS-apps, og Linux web- og Android-apps. Dit projekts pipeline bygger alle apps til udgivelse, uanset hvilken du bruger.</value>
+  </data>
+  <data name="CliQuestionChanges" xml:space="preserve">
+    <value>Hvad ændrer det på min computer?</value>
+  </data>
+  <data name="CliAnswerChanges" xml:space="preserve">
+    <value>Det, dit projekt har brug for, og som du accepterer: det viser de værktøjer, det ville installere, og installerer dem, du sætter flueben ved. Det opbevarer sine egne filer i en .bitplatform-mappe i din brugers mappe. Hvor et trin kræver administratorrettigheder, spørger din computer dig én gang.</value>
+  </data>
+  <data name="CliQuestionBitPlatform" xml:space="preserve">
+    <value>Er det her den bit CLI fra bit platform?</value>
+  </data>
+  <data name="CliAnswerBitPlatform" xml:space="preserve">
+    <value>Ja. Kildekoden er flyttet fra bit platform-repositoriet til bit Fabrics eget, bitfoundation/bitfabric på GitHub. Pakken hedder stadig Bit.Cli på nuget.org, og kommandoen er stadig bit.</value>
+  </data>
+</root>

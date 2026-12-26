@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectHelpAdvice" xml:space="preserve">
+    <value>Nuestro consejo</value>
+  </data>
+    <data name="NewProjectHelpLater" xml:space="preserve">
+    <value>¿Has cambiado de opinión?</value>
+  </data>
+    <data name="NewProjectHelpLaterText" xml:space="preserve">
+    <value>Pídeselo a la IA de tu proyecto con tus propias palabras, por ejemplo:</value>
+  </data>
+    <data name="NewProjectHelpFaq" xml:space="preserve">
+    <value>Preguntas frecuentes</value>
+  </data>
+    <data name="NewProjectHelpStillNotSure" xml:space="preserve">
+    <value>¿Sigues sin tenerlo claro?</value>
+  </data>
+    <data name="NewProjectHelpWriteToUs" xml:space="preserve">
+    <value>Escríbenos</value>
+  </data>
+    <data name="NewProjectHelpPersonAnswers" xml:space="preserve">
+    <value>, te responderá una persona.</value>
+  </data>
+    <data name="NewProjectHelpNameTitle" xml:space="preserve">
+    <value>El nombre de tu producto</value>
+  </data>
+    <data name="NewProjectHelpNameLead" xml:space="preserve">
+    <value>Da nombre a la carpeta y al código de tu proyecto, por lo que usa letras inglesas y números, y empieza por una letra: Bluebird, AcmeCrm o Contoso.Shop. El nombre que ven tus usuarios es independiente: puede ser cualquier cosa, en cualquier idioma, y puedes cambiarlo en cualquier momento.</value>
+  </data>
+    <data name="NewProjectHelpNameAdvice" xml:space="preserve">
+    <value>Usa el nombre que utilizarías hoy. Es fácil cambiarlo.</value>
+  </data>
+    <data name="NewProjectHelpNameLater" xml:space="preserve">
+    <value>Cambia el nombre de la aplicación a Bluebird Plus</value>
+  </data>
+    <data name="NewProjectFaqRename" xml:space="preserve">
+    <value>¿Puedo cambiar el nombre de mi proyecto más adelante?</value>
+  </data>
+    <data name="NewProjectFaqRenameAnswer" xml:space="preserve">
+    <value>Sí. Pídele a tu IA que lo cambie. Las carpetas y el código se renombran juntos.</value>
+  </data>
+    <data name="NewProjectFaqEnglishLetters" xml:space="preserve">
+    <value>¿Por qué solo letras inglesas?</value>
+  </data>
+    <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
+    <value>El nombre pasa a formar parte de tu código, donde las letras inglesas y los números funcionan en todas partes. El nombre que la gente ve en la aplicación, las tiendas y la pestaña del navegador puede estar en cualquier idioma.</value>
+  </data>
+    <data name="NewProjectHelpGoalTitle" xml:space="preserve">
+    <value>¿Un producto real o una prueba rápida?</value>
+  </data>
+    <data name="NewProjectHelpGoalLead" xml:space="preserve">
+    <value>Un producto real se configura como funcionará para tus clientes, con una base de datos completa (PostgreSQL) que funciona en tu ordenador mientras desarrollas. Una prueba rápida omite eso: tus datos se guardan en un solo archivo y unas cuantas páginas de ejemplo muestran cómo encajan una pantalla, sus datos y el servidor.</value>
+  </data>
+    <data name="NewProjectHelpGoalAdvice" xml:space="preserve">
+    <value>¿Estás creando algo que quieres lanzar? Elige producto real. ¿Solo tienes curiosidad? Una prueba rápida está lista antes e instala menos.</value>
+  </data>
+    <data name="NewProjectHelpGoalLater" xml:space="preserve">
+    <value>Prepara este proyecto para producción: pásalo a PostgreSQL y elimina las páginas de ejemplo</value>
+  </data>
+    <data name="NewProjectDemoSamplePages" xml:space="preserve">
+    <value>Ver las páginas de ejemplo en directo</value>
+  </data>
+    <data name="NewProjectFaqTryToReal" xml:space="preserve">
+    <value>¿Puede una prueba rápida convertirse en mi producto real?</value>
+  </data>
+    <data name="NewProjectFaqTryToRealAnswer" xml:space="preserve">
+    <value>Sí, es el mismo proyecto. Pídele a tu IA que lo pase a PostgreSQL y elimine las páginas de ejemplo.</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMore" xml:space="preserve">
+    <value>¿Por qué instala más cosas un producto real?</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMoreAnswer" xml:space="preserve">
+    <value>Su base de datos funciona en tu ordenador dentro de un contenedor, por lo que la configuración añade un motor de contenedores gratuito para ejecutarla. Es la misma base de datos que ejecutará tu servidor cuando publiques, así que entonces no cambia nada.</value>
+  </data>
+    <data name="NewProjectFaqGoalCost" xml:space="preserve">
+    <value>¿Cuesta algo alguna de las dos opciones?</value>
+  </data>
+    <data name="NewProjectFaqGoalCostAnswer" xml:space="preserve">
+    <value>No. Ambas utilizan herramientas gratuitas en tu ordenador. Los costes llegan después: la IA con la que desarrollas y el servidor donde publicas.</value>
+  </data>
+    <data name="NewProjectHelpStartTitle" xml:space="preserve">
+    <value>Con qué empieza</value>
+  </data>
+    <data name="NewProjectHelpStartLead" xml:space="preserve">
+    <value>Todos los proyectos ya incluyen registro e inicio de sesión con claves de acceso y verificación en dos pasos, perfiles, roles y permisos, ajustes, 12 idiomas y temas claro y oscuro. Además, puede comenzar con un panel de administración o una tienda en línea.</value>
+  </data>
+    <data name="NewProjectHelpStartAdvice" xml:space="preserve">
+    <value>¿Estás creando una herramienta para empresas? Empieza con el panel de administración y convierte sus productos en tus propias entidades. ¿Vendes productos? Empieza con la tienda.</value>
+  </data>
+    <data name="NewProjectHelpStartLater" xml:space="preserve">
+    <value>Añadir el panel de administración con su panel de control</value>
+  </data>
+    <data name="NewProjectFaqAdminPanel" xml:space="preserve">
+    <value>¿Qué incluye el panel de administración?</value>
+  </data>
+    <data name="NewProjectFaqAdminPanelAnswer" xml:space="preserve">
+    <value>Un panel de control con gráficos y páginas para gestionar productos y categorías, con búsqueda, ordenación y paginación. Con el asistente y las actualizaciones en directo activados, el panel cambia en cuanto cambian los datos.</value>
+  </data>
+    <data name="NewProjectFaqStore" xml:space="preserve">
+    <value>¿Qué incluye la tienda en línea?</value>
+  </data>
+    <data name="NewProjectFaqBoth" xml:space="preserve">
+    <value>¿Puedo tener ambas cosas?</value>
+  </data>
+    <data name="NewProjectFaqBothAnswer" xml:space="preserve">
+    <value>Hoy no de una sola vez. Empieza con la que más se parezca a tu producto y pídele a tu IA que cree el resto.</value>
+  </data>
+    <data name="NewProjectFaqCodeMine" xml:space="preserve">
+    <value>¿Puedo modificar el código?</value>
+  </data>
+    <data name="NewProjectFaqCodeMineAnswer" xml:space="preserve">
+    <value>Todo. Sea cual sea el punto de partida, el código es tuyo y está en tu propio repositorio.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLead" xml:space="preserve">
+    <value>Con el modelo multiinquilino, una aplicación presta servicio a muchas empresas. Cada empresa tiene sus propios usuarios y solo ve sus propios datos, y una persona puede pertenecer a varias empresas. La mayoría del software vendido a empresas (SaaS) funciona así.</value>
+  </data>
+    <data name="NewProjectHelpCustomersAdvice" xml:space="preserve">
+    <value>¿Vendes a empresas? Mantén varias empresas clientes. ¿Estás creando algo para una sola organización, como tu propia empresa? Elige una organización.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLater" xml:space="preserve">
+    <value>Añadir multiinquilino para que cada empresa cliente solo vea sus propios datos</value>
+  </data>
+    <data name="NewProjectDemoTenants" xml:space="preserve">
+    <value>Probarlo en la demostración del panel de administración</value>
+  </data>
+    <data name="NewProjectFaqTryDemo" xml:space="preserve">
+    <value>¿Cómo lo pruebo en la demostración?</value>
+  </data>
+    <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
+    <value>Inicia sesión en la demostración del panel de administración como willow-user@bitfabric.co y después como summit-user@bitfabric.co, ambos con la contraseña 12345678. Cada uno ve solo los productos de su propia empresa.</value>
+  </data>
+    <data name="NewProjectFaqDataApart" xml:space="preserve">
+    <value>¿Cómo se mantienen separados los datos de cada empresa?</value>
+  </data>
+    <data name="NewProjectFaqDataApartAnswer" xml:space="preserve">
+    <value>En el servidor: la aplicación solo lee y escribe los datos de la empresa en la que el usuario ha iniciado sesión, y nada en el navegador puede cambiarlo.</value>
+  </data>
+    <data name="NewProjectFaqCustomersLater" xml:space="preserve">
+    <value>¿Puedo cambiar esto más adelante?</value>
+  </data>
+    <data name="NewProjectFaqCustomersLaterAnswer" xml:space="preserve">
+    <value>Sí, de cualquiera de las dos formas, pidiéndoselo a tu IA. Si crees que venderás a empresas, empezar con ello es más sencillo.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesTitle" xml:space="preserve">
+    <value>El asistente de IA y las notificaciones</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLead" xml:space="preserve">
+    <value>El asistente de IA vive dentro de tu aplicación, responde a las preguntas de tus usuarios y puede buscar información en los datos de tu aplicación. Incluye actualizaciones en directo: las pantallas abiertas cambian en cuanto cambian los datos. Las notificaciones push llegan a tus usuarios en sus teléfonos, ordenadores y navegadores.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesAdvice" xml:space="preserve">
+    <value>Mantén ambas opciones salvo que estés seguro de que no las necesitarás. Quitar algo más adelante es más fácil que añadirlo.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLater" xml:space="preserve">
+    <value>Añadir el asistente de IA a la aplicación</value>
+  </data>
+    <data name="NewProjectFaqAssistantCost" xml:space="preserve">
+    <value>¿Cuesta algo el asistente de IA?</value>
+  </data>
+    <data name="NewProjectFaqAssistantCostAnswer" xml:space="preserve">
+    <value>Necesita una clave de un proveedor de IA, como OpenAI, que cobra según el uso. Hasta que añadas una clave, el asistente permanece oculto.</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilder" xml:space="preserve">
+    <value>¿Es la IA con la que creo mi aplicación?</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilderAnswer" xml:space="preserve">
+    <value>No. Es un asistente para las personas que utilizan tu aplicación. Tú creas la aplicación con tu propio agente de IA, como Claude Code, que se abre con tu proyecto al final.</value>
+  </data>
+    <data name="NewProjectFaqPushCost" xml:space="preserve">
+    <value>¿Cuestan algo las notificaciones push?</value>
+  </data>
+    <data name="NewProjectFaqPushCostAnswer" xml:space="preserve">
+    <value>No. Tu servidor las envía directamente a Apple, Google y los navegadores, sin ningún servicio de pago intermedio.</value>
+  </data>
+    <data name="NewProjectHelpErrorsTitle" xml:space="preserve">
+    <value>Errores y registros</value>
+  </data>
+    <data name="NewProjectHelpErrorsLead" xml:space="preserve">
+    <value>Todas las aplicaciones tienen errores alguna vez: un pago que falla o una página que no carga. Tu aplicación anota cada uno junto con lo que lo provocó, para que tú y tu IA podáis encontrar la causa y solucionarlo. Esto decide dónde se escriben.</value>
+  </data>
+    <data name="NewProjectHelpErrorsAdvice" xml:space="preserve">
+    <value>¿No estás seguro? Guárdalos en tu propio servidor, sin coste adicional ni ninguna otra cuenta. Elige Sentry si quieres detectar también los fallos de tus aplicaciones Android e iOS, o el servicio que ya utiliza tu equipo.</value>
+  </data>
+    <data name="NewProjectHelpErrorsLater" xml:space="preserve">
+    <value>Enviar los errores de la aplicación a Sentry</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>El aspecto de tu aplicación</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Cada aspecto da a todos los botones, campos y menús de tu aplicación un mismo estilo, en modo claro y oscuro. Elige el más cercano al aspecto que buscas.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>¿No estás seguro? Mantén el aspecto de Microsoft, que ya está elegido. Elige Basic si tienes en mente un aspecto propio: tu agente de IA lo construye sobre un punto de partida sencillo.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Cambiar el aspecto de la aplicación a Material</value>
+  </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>Hacer que mi aplicación se parezca a grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>Nombra cualquier sitio cuyo aspecto te guste.</value>
+  </data>
+    <data name="NewProjectFaqErrorsCost" xml:space="preserve">
+    <value>¿Cuánto cuesta cada opción?</value>
+  </data>
+    <data name="NewProjectFaqErrorsCostAnswer" xml:space="preserve">
+    <value>En tu propio servidor, nada más que el servidor que ya pagas. Sentry es gratis para una persona y hasta 5.000 errores al mes, y su plan para equipos empieza en unos 26 $ al mes. Application Insights cobra por lo que almacena: los primeros 5 GB al mes son gratis y después cuesta aproximadamente 2,30 $ por cada GB. Sus precios cambian, así que consulta sentry.io y azure.microsoft.com antes de pagar.</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccount" xml:space="preserve">
+    <value>¿Necesito una cuenta para Sentry o Application Insights?</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
+    <value>Sí, a tu propio nombre: la de Sentry en sentry.io o una cuenta de Azure para Application Insights. Tu proyecto está preparado para ello y tu IA te guiará para pegar la clave.</value>
+  </data>
+    <data name="NewProjectFaqErrorsLater" xml:space="preserve">
+    <value>¿Puedo cambiarlo más adelante?</value>
+  </data>
+    <data name="NewProjectFaqErrorsLaterAnswer" xml:space="preserve">
+    <value>Sí. Pídele a tu IA que los envíe a otro sitio y añadirá lo necesario.</value>
+  </data>
+    <data name="NewProjectHelpDevicesTitle" xml:space="preserve">
+    <value>Dónde lo pruebas hoy</value>
+  </data>
+    <data name="NewProjectHelpDevicesLead" xml:space="preserve">
+    <value>Cada proyecto tiene las cinco aplicaciones: web, Android, iPhone y iPad, Windows y Mac. Esto solo decide cuáles se configurarán ahora en este ordenador. Cada aplicación nativa añade unos GB de herramientas y unos minutos a la configuración.</value>
+  </data>
+    <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
+    <value>¿Tienes prisa? Mantén solo la web. Aun así podrás abrir tu aplicación en el teléfono, en su navegador, mediante un enlace que proporciona tu proyecto.</value>
+  </data>
+    <data name="NewProjectHelpDevicesLater" xml:space="preserve">
+    <value>Configurar la aplicación Android en este ordenador</value>
+  </data>
+    <data name="NewProjectFaqPhone" xml:space="preserve">
+    <value>¿Puedo verla en mi teléfono sin hacer esto?</value>
+  </data>
+    <data name="NewProjectFaqPhoneAnswer" xml:space="preserve">
+    <value>Sí. Mientras tu aplicación está en funcionamiento, el proyecto te proporciona un enlace seguro y un código QR. Escanéalo con tu teléfono, usa la aplicación en su navegador y añádela a la pantalla de inicio si quieres.</value>
+  </data>
+    <data name="NewProjectFaqLoseApps" xml:space="preserve">
+    <value>¿Pierdo las aplicaciones móviles si elijo solo la web?</value>
+  </data>
+    <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
+    <value>No. El código de las cinco aplicaciones siempre está en tu proyecto. Esto solo configura las herramientas para crearlas en este ordenador.</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
+    <value>¿Puedo crear la aplicación para iPhone en Windows?</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindowsAnswer" xml:space="preserve">
+    <value>No en Windows: las herramientas de Apple solo funcionan en un Mac. Tu proyecto sigue teniendo la aplicación para iPhone, lista para cuando tengas uno.</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeeds" xml:space="preserve">
+    <value>¿Qué necesita Android?</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeedsAnswer" xml:space="preserve">
+    <value>Unos 8 GB de descargas y 16 GB de memoria para el emulador de teléfono. También puedes conectar tu propio teléfono Android.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseTitle" xml:space="preserve">
+    <value>Dónde viven tus datos</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLead" xml:space="preserve">
+    <value>PostgreSQL es gratuito, popular y la opción segura para un producto real. SQLite lo guarda todo en un solo archivo y no instala nada, por lo que es adecuado para una prueba rápida. SQL Server y MySQL están disponibles si tu empresa o tu proveedor de alojamiento ya los utiliza.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseAdvice" xml:space="preserve">
+    <value>¿No estás seguro? Mantén PostgreSQL.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLater" xml:space="preserve">
+    <value>Pasar la base de datos de SQLite a PostgreSQL</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabase" xml:space="preserve">
+    <value>¿Tengo que instalar una base de datos?</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabaseAnswer" xml:space="preserve">
+    <value>No. La configuración la ejecuta por ti en un contenedor mientras desarrollas, y tu servidor la ejecutará cuando publiques.</value>
+  </data>
+    <data name="NewProjectFaqSqlServer" xml:space="preserve">
+    <value>¿Hay algo que deba saber sobre SQL Server?</value>
+  </data>
+    <data name="NewProjectFaqSqlServerAnswer" xml:space="preserve">
+    <value>En un servidor Linux, solo SQL Server Express es gratuito, con hasta 50 GB por base de datos y sin copias de seguridad programadas.</value>
+  </data>
+    <data name="NewProjectFaqMySql" xml:space="preserve">
+    <value>¿Hay algo que deba saber sobre MySQL?</value>
+  </data>
+    <data name="NewProjectHelpGitHubTitle" xml:space="preserve">
+    <value>Un repositorio privado de GitHub</value>
+  </data>
+    <data name="NewProjectHelpGitHubLead" xml:space="preserve">
+    <value>GitHub mantiene tu código y todo su historial a salvo en tu propia cuenta y, más adelante, comprueba cada cambio y publica tu aplicación en tu servidor. La configuración crea un repositorio privado y coloca tu código en él; iniciarás sesión en GitHub una vez, en el navegador.</value>
+  </data>
+    <data name="NewProjectHelpGitHubAdvice" xml:space="preserve">
+    <value>Déjalo activado. Una cuenta gratuita de GitHub es suficiente y puedes crearla cuando la configuración te pida iniciar sesión.</value>
+  </data>
+    <data name="NewProjectHelpGitHubLater" xml:space="preserve">
+    <value>Crear un repositorio privado de GitHub para este proyecto y subirlo</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCode" xml:space="preserve">
+    <value>¿Quién puede ver mi código?</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCodeAnswer" xml:space="preserve">
+    <value>Solo tú y las personas a las que invites. El repositorio es privado y está en tu cuenta, no en la nuestra.</value>
+  </data>
+    <data name="NewProjectFaqGitLab" xml:space="preserve">
+    <value>Mi equipo usa GitLab. ¿Qué debo hacer?</value>
+  </data>
+    <data name="NewProjectFaqGitLabAnswer" xml:space="preserve">
+    <value>Desactiva esta opción y sube el proyecto tú mismo. Tu IA puede convertir los flujos de trabajo de GitHub del proyecto en pipelines de GitLab.</value>
+  </data>
+    <data name="NewProjectHelpOfflineTitle" xml:space="preserve">
+    <value>Trabajar sin Internet</value>
+  </data>
+    <data name="NewProjectHelpOfflineLead" xml:space="preserve">
+    <value>Normalmente tu aplicación lee y guarda todo en tu servidor, por lo que necesita Internet. Con esta opción, también guarda una copia de los datos y archivos de cada persona, como sus fotos, en su teléfono, ordenador y navegador: las personas pueden seguir trabajando sin conexión y sus cambios se envían a tu servidor cuando vuelven a conectarse.</value>
+  </data>
+    <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
+    <value>Déjalo desactivado salvo que realmente necesiten trabajar sin Internet, por ejemplo en un almacén o sobre el terreno. Complica la parte de negocio de tu proyecto y hace que la aplicación web ocupe alrededor de 2 MB más.</value>
+  </data>
+    <data name="NewProjectHelpOfflineLater" xml:space="preserve">
+    <value>Añadir la base de datos sin conexión</value>
+  </data>
+    <data name="NewProjectDemoOffline" xml:space="preserve">
+    <value>Ver una aplicación sin conexión en directo</value>
+  </data>
+    <data name="NewProjectFaqOfflineSync" xml:space="preserve">
+    <value>¿Cómo se pone al día la aplicación con el servidor?</value>
+  </data>
+    <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
+    <value>Lo que las personas hacen sin conexión, incluidas las fotos y otros archivos, se guarda en su dispositivo y se envía a tu servidor cuando vuelven a conectarse. Las aplicaciones del teléfono también lo hacen en segundo plano. La lista de tareas de ejemplo ya funciona así, y tu IA configura tus propios datos de la misma manera.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>¿Y si dos personas cambian lo mismo?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>Si es el mismo campo, como un número de teléfono, la aplicación pregunta al usuario cuál conservar. Si debe decidirlo otra persona, como un responsable en el caso de un precio, díselo a tu IA.</value>
+  </data>
+    <data name="NewProjectFaqOfflineSize" xml:space="preserve">
+    <value>¿Cuánto hace más pesada la aplicación web?</value>
+  </data>
+    <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
+    <value>Alrededor de 2 MB más de descarga. La primera visita también tarda más en abrirse, porque primero se descarga toda la aplicación web para que después pueda abrirse sin conexión.</value>
+  </data>
+    <data name="NewProjectFaqOfflineLater" xml:space="preserve">
+    <value>¿Puedo añadirlo más adelante?</value>
+  </data>
+    <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
+    <value>Sí. Pídele a tu IA que añada la base de datos sin conexión. Si ya sabes que hará falta, empezar con ella da menos trabajo.</value>
+  </data>
+    <data name="NewProjectHelpLineTitle" xml:space="preserve">
+    <value>Acerca de la línea que pegas</value>
+  </data>
+    <data name="NewProjectHelpLineLead" xml:space="preserve">
+    <value>Ejecuta el instalador de bit Fabric, que configura las herramientas que necesita tu proyecto y después crea el proyecto con las respuestas que has dado. Todo ocurre en tu ordenador, paso a paso, y cada paso indica lo que está haciendo.</value>
+  </data>
+    <data name="NewProjectFaqLineSafe" xml:space="preserve">
+    <value>¿Es seguro pegar una línea de un sitio web?</value>
+  </data>
+    <data name="NewProjectFaqLineSafeAnswer" xml:space="preserve">
+    <value>Solo si procede de bitfabric.co. Los estafadores copian páginas como esta y cambian la línea, así que comprueba que la barra de direcciones indique bitfabric.co antes de copiarla. El instalador está firmado y puedes leerlo antes de ejecutarlo.</value>
+  </data>
+    <data name="NewProjectFaqLineChanges" xml:space="preserve">
+    <value>¿Cambiará algo en mi ordenador?</value>
+  </data>
+    <data name="NewProjectFaqLineChangesAnswer" xml:space="preserve">
+    <value>Añade las herramientas que necesita tu proyecto, cada una solo si no está instalada, y puedes eliminarlas como cualquier otra aplicación. No cambia nada más.</value>
+  </data>
+    <data name="NewProjectFaqLineAdmin" xml:space="preserve">
+    <value>¿Necesito una contraseña de administrador?</value>
+  </data>
+    <data name="NewProjectFaqLineAdminAnswer" xml:space="preserve">
+    <value>Por lo general, no, ya que las herramientas se instalan para tu usuario. Windows puede pedirte permiso una vez para permitir un cambio, como activar lo que necesita el contenedor de la base de datos. Elige Sí.</value>
+  </data>
+    <data name="NewProjectFaqLineFails" xml:space="preserve">
+    <value>¿Qué ocurre si algo falla?</value>
+  </data>
+    <data name="NewProjectFaqLineFailsAnswer" xml:space="preserve">
+    <value>Los demás pasos continúan. Al final verás qué ha fallado, junto con la línea exacta que lo soluciona. Si te quedas atascado, escríbenos.</value>
+  </data>
+    <data name="NewProjectFaqCode" xml:space="preserve">
+    <value>¿Necesito saber programar?</value>
+  </data>
+    <data name="NewProjectFaqCodeAnswer" xml:space="preserve">
+    <value>No. Le dices a tu IA lo que quieres con palabras sencillas; ella lo crea, ejecuta las pruebas y explica el cambio. Pegas una línea, una sola vez.</value>
+  </data>
+    <data name="NewProjectFaqAccount" xml:space="preserve">
+    <value>¿Necesito una cuenta?</value>
+  </data>
+  <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
+    <value>No para empezar. Creas una cuando obtienes la licencia de tu proyecto, incluida la gratuita para tu primer proyecto, o cuando quieres que vigilemos tu aplicación en producción y te avisemos cuando algo falle.</value>
+  </data>
+    <data name="NewProjectFaqCost" xml:space="preserve">
+    <value>¿Cuánto cuesta?</value>
+  </data>
+    <data name="NewProjectFaqCostAnswer" xml:space="preserve">
+    <value>Crear tu proyecto no cuesta nada. Crear y ejecutarlo sí: el plan de tu agente de IA, un servidor cuando publiques (unos {0} al mes) y las tiendas de aplicaciones si publicas allí (Apple, 99 $ al año; Google, 25 $ una sola vez).</value>
+  </data>
+    <data name="NewProjectFaqReady" xml:space="preserve">
+    <value>¿Está listo para clientes reales?</value>
+  </data>
+    <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
+    <value>Sí. El inicio de sesión con claves de acceso y verificación en dos pasos, los roles y permisos, la separación de los datos de cada empresa en el servidor y las pruebas y comprobaciones automáticas están disponibles desde el primer minuto.</value>
+  </data>
+  <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+    <value>¿Qué de mi proyecto nunca llega a bit Fabric?</value>
+  </data>
+  <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+    <value>Por diseño, su código, sus datos, sus usuarios y sus prompts: se quedan en tu ordenador, en tu servidor y con la IA que elijas.</value>
+  </data>
+    <data name="NewProjectFaqDisappears" xml:space="preserve">
+    <value>¿Qué pasa si bit Fabric desaparece?</value>
+  </data>
+    <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
+    <value>Tu aplicación sigue funcionando. Su código está en tu repositorio y sus datos, en tu servidor; nada de ella se ejecuta en los nuestros. Y si durante 90 días seguidos no emitimos licencias ni hemos pasado la concesión de licencias de bit Fabric a otra empresa, cualquier proyecto puede seguir desarrollándose sin licencia, y su clave de licencia deja de limitarlo.</value>
+  </data>
+    <data name="NewProjectFaqComputer" xml:space="preserve">
+    <value>¿Qué ordenador necesito?</value>
+  </data>
+    <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
+    <value>Windows 10 u 11, un Mac o Linux, con al menos 8 GB de memoria (16 GB para Android) y {0} GB de espacio libre, más por cada aplicación nativa que prepares.</value>
+  </data>
+    <data name="NewProjectFaqOnPhone" xml:space="preserve">
+    <value>¿Puedo hacer esto desde mi teléfono?</value>
+  </data>
+    <data name="NewProjectFaqOnPhoneAnswer" xml:space="preserve">
+    <value>Puedes responder aquí a las preguntas y enviarlas a tu ordenador. El proyecto se crea en un ordenador.</value>
+  </data>
+</root>

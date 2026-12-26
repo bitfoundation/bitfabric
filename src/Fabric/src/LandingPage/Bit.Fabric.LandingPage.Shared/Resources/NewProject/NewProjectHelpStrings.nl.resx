@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectHelpAdvice" xml:space="preserve">
+    <value>Ons advies</value>
+  </data>
+    <data name="NewProjectHelpLater" xml:space="preserve">
+    <value>Van gedachten veranderd?</value>
+  </data>
+    <data name="NewProjectHelpLaterText" xml:space="preserve">
+    <value>Vraag het aan de AI in je project, in je eigen woorden, bijvoorbeeld:</value>
+  </data>
+    <data name="NewProjectHelpFaq" xml:space="preserve">
+    <value>Veelgestelde vragen</value>
+  </data>
+    <data name="NewProjectHelpStillNotSure" xml:space="preserve">
+    <value>Nog steeds niet zeker?</value>
+  </data>
+    <data name="NewProjectHelpWriteToUs" xml:space="preserve">
+    <value>Schrijf ons</value>
+  </data>
+    <data name="NewProjectHelpPersonAnswers" xml:space="preserve">
+    <value>; een persoon antwoordt.</value>
+  </data>
+    <data name="NewProjectHelpNameTitle" xml:space="preserve">
+    <value>De naam van je product</value>
+  </data>
+    <data name="NewProjectHelpNameLead" xml:space="preserve">
+    <value>Hiermee worden de map en de code van je project benoemd. Daarom gebruikt de naam Engelse letters en cijfers en begint hij met een letter: Bluebird, AcmeCrm of Contoso.Shop. De naam die je gebruikers zien staat hier los van: die mag alles zijn, in elke taal, en je kunt hem altijd wijzigen.</value>
+  </data>
+    <data name="NewProjectHelpNameAdvice" xml:space="preserve">
+    <value>Gebruik de naam die je vandaag zou gebruiken. Die is eenvoudig te wijzigen.</value>
+  </data>
+    <data name="NewProjectHelpNameLater" xml:space="preserve">
+    <value>Hernoem de app naar Bluebird Plus</value>
+  </data>
+    <data name="NewProjectFaqRename" xml:space="preserve">
+    <value>Kan ik mijn project later hernoemen?</value>
+  </data>
+    <data name="NewProjectFaqRenameAnswer" xml:space="preserve">
+    <value>Ja. Vraag je AI om het te hernoemen. De mappen en de code worden samen hernoemd.</value>
+  </data>
+    <data name="NewProjectFaqEnglishLetters" xml:space="preserve">
+    <value>Waarom alleen Engelse letters?</value>
+  </data>
+    <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
+    <value>De naam wordt onderdeel van je code, waarin Engelse letters en cijfers overal werken. De naam die mensen in de app, de stores en het browsertabblad zien, mag in elke taal zijn.</value>
+  </data>
+    <data name="NewProjectHelpGoalTitle" xml:space="preserve">
+    <value>Een echt product of een snelle proef?</value>
+  </data>
+    <data name="NewProjectHelpGoalLead" xml:space="preserve">
+    <value>Een echt product wordt ingesteld zoals het voor je klanten zal draaien, met een volledige database (PostgreSQL) die tijdens het bouwen op je computer draait. Een snelle proef slaat dat over: je gegevens staan in één bestand en enkele voorbeeldpagina's laten zien hoe een scherm, de bijbehorende gegevens en de server samenhangen.</value>
+  </data>
+    <data name="NewProjectHelpGoalAdvice" xml:space="preserve">
+    <value>Wil je iets bouwen dat je wilt lanceren? Kies dan een echt product. Alleen nieuwsgierig? Een snelle proef is sneller klaar en installeert minder.</value>
+  </data>
+    <data name="NewProjectHelpGoalLater" xml:space="preserve">
+    <value>Maak dit project klaar voor productie: verplaats het naar PostgreSQL en verwijder de voorbeeldpagina's</value>
+  </data>
+    <data name="NewProjectDemoSamplePages" xml:space="preserve">
+    <value>Bekijk de voorbeeldpagina's live</value>
+  </data>
+    <data name="NewProjectFaqTryToReal" xml:space="preserve">
+    <value>Kan een snelle proef mijn echte product worden?</value>
+  </data>
+    <data name="NewProjectFaqTryToRealAnswer" xml:space="preserve">
+    <value>Ja, het is hetzelfde project. Vraag je AI om het naar PostgreSQL te verplaatsen en de voorbeeldpagina's te verwijderen.</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMore" xml:space="preserve">
+    <value>Waarom installeert een echt product meer?</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMoreAnswer" xml:space="preserve">
+    <value>De database draait op je computer in een container. Daarom voegt de installatie een gratis containerengine toe om hem uit te voeren. Het is dezelfde database die je server gebruikt zodra je publiceert, dus dan verandert er niets.</value>
+  </data>
+    <data name="NewProjectFaqGoalCost" xml:space="preserve">
+    <value>Kost een van beide iets?</value>
+  </data>
+    <data name="NewProjectFaqGoalCostAnswer" xml:space="preserve">
+    <value>Nee. Beide gebruiken gratis tools op je computer. Kosten ontstaan later: voor de AI waarmee je bouwt en voor de server waarop je publiceert.</value>
+  </data>
+    <data name="NewProjectHelpStartTitle" xml:space="preserve">
+    <value>Waarmee het begint</value>
+  </data>
+    <data name="NewProjectHelpStartLead" xml:space="preserve">
+    <value>Elk project heeft al registratie en aanmelden met passkeys en tweestapsverificatie, profielen, rollen en machtigingen, instellingen, 12 talen en lichte en donkere thema's. Daarbovenop kan het beginnen met een beheerpaneel of een online winkel.</value>
+  </data>
+    <data name="NewProjectHelpStartAdvice" xml:space="preserve">
+    <value>Bouw je een hulpmiddel dat bedrijven gebruiken? Begin dan met het beheerpaneel en maak van de producten daarin je eigen producten. Verkoop je producten? Begin dan met de winkel.</value>
+  </data>
+    <data name="NewProjectHelpStartLater" xml:space="preserve">
+    <value>Het beheerpaneel met dashboard toevoegen</value>
+  </data>
+    <data name="NewProjectFaqAdminPanel" xml:space="preserve">
+    <value>Wat staat er in het beheerpaneel?</value>
+  </data>
+    <data name="NewProjectFaqAdminPanelAnswer" xml:space="preserve">
+    <value>Een dashboard met grafieken en pagina's om producten en categorieën te beheren, met zoeken, sorteren en paginering. Als de assistent en live-updates zijn ingeschakeld, verandert het dashboard zodra de gegevens veranderen.</value>
+  </data>
+    <data name="NewProjectFaqStore" xml:space="preserve">
+    <value>Wat staat er in de online winkel?</value>
+  </data>
+    <data name="NewProjectFaqBoth" xml:space="preserve">
+    <value>Kan ik beide hebben?</value>
+  </data>
+    <data name="NewProjectFaqBothAnswer" xml:space="preserve">
+    <value>Niet in één keer vandaag. Begin met degene die het dichtst bij je product ligt en vraag je AI om de rest te bouwen.</value>
+  </data>
+    <data name="NewProjectFaqCodeMine" xml:space="preserve">
+    <value>Mag ik de code aanpassen?</value>
+  </data>
+    <data name="NewProjectFaqCodeMineAnswer" xml:space="preserve">
+    <value>Alles. Wat je ook als uitgangspunt kiest, het is je eigen code in je eigen repository.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLead" xml:space="preserve">
+    <value>Met multi-tenancy bedient één app meerdere bedrijven. Elk bedrijf heeft zijn eigen gebruikers en ziet alleen zijn eigen gegevens, en één persoon kan bij meerdere bedrijven horen. De meeste software die aan bedrijven wordt verkocht (SaaS) werkt zo.</value>
+  </data>
+    <data name="NewProjectHelpCustomersAdvice" xml:space="preserve">
+    <value>Verkoop je aan bedrijven? Houd dan meerdere klantbedrijven. Bouw je voor één organisatie, zoals je eigen bedrijf? Kies dan één organisatie.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLater" xml:space="preserve">
+    <value>Multi-tenancy toevoegen, zodat elk klantbedrijf alleen zijn eigen gegevens ziet</value>
+  </data>
+    <data name="NewProjectDemoTenants" xml:space="preserve">
+    <value>Uitproberen in de demo van het beheerpaneel</value>
+  </data>
+    <data name="NewProjectFaqTryDemo" xml:space="preserve">
+    <value>Hoe probeer ik dit uit in de demo?</value>
+  </data>
+    <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
+    <value>Meld je aan bij de demo van het beheerpaneel als willow-user@bitfabric.co en daarna als summit-user@bitfabric.co, allebei met het wachtwoord 12345678. Ieder ziet alleen de producten van het eigen bedrijf.</value>
+  </data>
+    <data name="NewProjectFaqDataApart" xml:space="preserve">
+    <value>Hoe worden de gegevens van elk bedrijf gescheiden gehouden?</value>
+  </data>
+    <data name="NewProjectFaqDataApartAnswer" xml:space="preserve">
+    <value>Op de server: de app leest en schrijft alleen de gegevens van het bedrijf waarbij de gebruiker is aangemeld. Niets in de browser kan dat veranderen.</value>
+  </data>
+    <data name="NewProjectFaqCustomersLater" xml:space="preserve">
+    <value>Kan ik dit later wijzigen?</value>
+  </data>
+    <data name="NewProjectFaqCustomersLaterAnswer" xml:space="preserve">
+    <value>Ja, op beide manieren, door het aan je AI te vragen. Als je denkt dat je aan bedrijven gaat verkopen, is beginnen met deze optie eenvoudiger.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesTitle" xml:space="preserve">
+    <value>De AI-assistent en meldingen</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLead" xml:space="preserve">
+    <value>De AI-assistent bevindt zich in je app, beantwoordt vragen van je gebruikers en kan gegevens in je app opzoeken. Hij wordt geleverd met live-updates: geopende schermen veranderen zodra de gegevens veranderen. Pushmeldingen bereiken je gebruikers op hun telefoons, computers en in browsers.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesAdvice" xml:space="preserve">
+    <value>Houd beide aan tenzij je zeker weet dat je ze niet nodig hebt. Iets later verwijderen is eenvoudiger dan het toevoegen.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLater" xml:space="preserve">
+    <value>De AI-assistent aan de app toevoegen</value>
+  </data>
+    <data name="NewProjectFaqAssistantCost" xml:space="preserve">
+    <value>Kost de AI-assistent iets?</value>
+  </data>
+    <data name="NewProjectFaqAssistantCostAnswer" xml:space="preserve">
+    <value>De assistent heeft een sleutel nodig van een AI-provider zoals OpenAI, die kosten per gebruik in rekening brengt. Tot je een sleutel toevoegt, blijft de assistent verborgen.</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilder" xml:space="preserve">
+    <value>Is dit de AI waarmee ik mijn app bouw?</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilderAnswer" xml:space="preserve">
+    <value>Nee. Het is een assistent voor de mensen die je app gebruiken. Je bouwt de app met een eigen AI-agent, zoals Claude Code, die aan het einde samen met je project wordt geopend.</value>
+  </data>
+    <data name="NewProjectFaqPushCost" xml:space="preserve">
+    <value>Kostten pushmeldingen iets?</value>
+  </data>
+    <data name="NewProjectFaqPushCostAnswer" xml:space="preserve">
+    <value>Nee. Je server stuurt ze rechtstreeks naar Apple, Google en de browsers, zonder betaalde tussenliggende dienst.</value>
+  </data>
+    <data name="NewProjectHelpErrorsTitle" xml:space="preserve">
+    <value>Fouten en logboeken</value>
+  </data>
+    <data name="NewProjectHelpErrorsLead" xml:space="preserve">
+    <value>Elke app krijgt soms met fouten te maken: een mislukte betaling of een pagina die niet laadt. Je app noteert elke fout en wat eraan voorafging, zodat jij en je AI de oorzaak kunnen vinden en oplossen. Dit bepaalt waar de fouten worden opgeslagen.</value>
+  </data>
+    <data name="NewProjectHelpErrorsAdvice" xml:space="preserve">
+    <value>Weet je het niet zeker? Houd ze op je eigen server, zonder extra kosten en zonder ander account. Kies Sentry als je ook crashes van je Android- en iOS-apps wilt laten opvangen, of kies de dienst die je team al gebruikt.</value>
+  </data>
+    <data name="NewProjectHelpErrorsLater" xml:space="preserve">
+    <value>De fouten van de app naar Sentry sturen</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>Het uiterlijk van je app</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Elk uiterlijk geeft alle knoppen, velden en menu's van je app één stijl, in lichte en donkere modus. Kies het uiterlijk dat het dichtst bij je wens ligt.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>Weet je het niet zeker? Houd het uiterlijk van Microsoft, dat al gekozen is. Kies Basic als je een eigen uiterlijk in gedachten hebt: je AI-agent bouwt het op een eenvoudig begin.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Het uiterlijk van de app op Material zetten</value>
+  </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>Mijn app op grok.com laten lijken</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>Noem elke site waarvan je het uiterlijk mooi vindt.</value>
+  </data>
+    <data name="NewProjectFaqErrorsCost" xml:space="preserve">
+    <value>Wat kost elke optie?</value>
+  </data>
+    <data name="NewProjectFaqErrorsCostAnswer" xml:space="preserve">
+    <value>Op je eigen server kost het niets meer dan de server waarvoor je al betaalt. Sentry is gratis voor één persoon en tot 5.000 fouten per maand; het teamabonnement begint bij ongeveer $26 per maand. Application Insights rekent kosten voor wat het bewaart: de eerste 5 GB per maand zijn gratis, daarna ongeveer $2,30 per GB. Hun prijzen veranderen, dus controleer sentry.io en azure.microsoft.com voordat je betaalt.</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccount" xml:space="preserve">
+    <value>Heb ik een account nodig voor Sentry of Application Insights?</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
+    <value>Ja, op je eigen naam: Sentry via sentry.io, of een Azure-account voor Application Insights. Je project is erop voorbereid en je AI begeleidt je bij het plakken van de sleutel.</value>
+  </data>
+    <data name="NewProjectFaqErrorsLater" xml:space="preserve">
+    <value>Kan ik dit later wijzigen?</value>
+  </data>
+    <data name="NewProjectFaqErrorsLaterAnswer" xml:space="preserve">
+    <value>Ja. Vraag je AI om ze ergens anders naartoe te sturen; de AI voegt toe wat daarvoor nodig is.</value>
+  </data>
+    <data name="NewProjectHelpDevicesTitle" xml:space="preserve">
+    <value>Waar je het vandaag uitprobeert</value>
+  </data>
+    <data name="NewProjectHelpDevicesLead" xml:space="preserve">
+    <value>Elk project heeft alle vijf apps: web, Android, iPhone en iPad, Windows en Mac. Dit bepaalt alleen welke apps nu op deze computer worden ingesteld. Elke native app voegt enkele GB aan tools en enkele minuten aan de installatie toe.</value>
+  </data>
+    <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
+    <value>Heb je haast? Houd dan alleen het web. Je kunt je app nog steeds op je telefoon openen in de browser, via een link die je project je geeft.</value>
+  </data>
+    <data name="NewProjectHelpDevicesLater" xml:space="preserve">
+    <value>De Android-app op deze computer instellen</value>
+  </data>
+    <data name="NewProjectFaqPhone" xml:space="preserve">
+    <value>Kan ik de app op mijn telefoon zien zonder deze apps?</value>
+  </data>
+    <data name="NewProjectFaqPhoneAnswer" xml:space="preserve">
+    <value>Ja. Terwijl je app draait, geeft het project je een beveiligde link en een QR-code. Scan die met je telefoon, gebruik de app in de browser en voeg hem desgewenst toe aan je startscherm.</value>
+  </data>
+    <data name="NewProjectFaqLoseApps" xml:space="preserve">
+    <value>Verlies ik de mobiele apps als ik alleen het web kies?</value>
+  </data>
+    <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
+    <value>Nee. De code van alle vijf apps staat altijd in je project. Dit stelt alleen de tools in om ze op deze computer te bouwen.</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
+    <value>Kan ik de iPhone-app op Windows bouwen?</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindowsAnswer" xml:space="preserve">
+    <value>Niet op Windows zelf: de tools van Apple draaien alleen op een Mac. Je project bevat nog steeds de iPhone-app, klaar voor wanneer je een Mac hebt.</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeeds" xml:space="preserve">
+    <value>Wat heeft Android nodig?</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeedsAnswer" xml:space="preserve">
+    <value>Ongeveer 8 GB aan downloads en 16 GB geheugen voor de telefoonemulator. Je kunt ook je eigen Android-telefoon aansluiten.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseTitle" xml:space="preserve">
+    <value>Waar je gegevens staan</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLead" xml:space="preserve">
+    <value>PostgreSQL is gratis, populair en de veilige keuze voor een echt product. SQLite bewaart alles in één bestand en installeert niets, wat geschikt is voor een snelle proef. SQL Server en MySQL zijn beschikbaar als je bedrijf of host die al gebruikt.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseAdvice" xml:space="preserve">
+    <value>Weet je het niet zeker? Houd PostgreSQL.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLater" xml:space="preserve">
+    <value>De database van SQLite naar PostgreSQL verplaatsen</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabase" xml:space="preserve">
+    <value>Moet ik een database installeren?</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabaseAnswer" xml:space="preserve">
+    <value>Nee. De installatie voert de database voor je uit in een container tijdens het bouwen en je server voert hem uit zodra je publiceert.</value>
+  </data>
+    <data name="NewProjectFaqSqlServer" xml:space="preserve">
+    <value>Is er iets dat ik moet weten over SQL Server?</value>
+  </data>
+    <data name="NewProjectFaqSqlServerAnswer" xml:space="preserve">
+    <value>Op een Linux-server is alleen SQL Server Express gratis, met maximaal 50 GB per database en zonder geplande back-ups.</value>
+  </data>
+    <data name="NewProjectFaqMySql" xml:space="preserve">
+    <value>Is er iets dat ik moet weten over MySQL?</value>
+  </data>
+    <data name="NewProjectHelpGitHubTitle" xml:space="preserve">
+    <value>Een privé-GitHub-repository</value>
+  </data>
+    <data name="NewProjectHelpGitHubLead" xml:space="preserve">
+    <value>GitHub bewaart je code en de volledige geschiedenis veilig in je eigen account en controleert later elke wijziging en publiceert je app naar je server. De installatie maakt een privé-repository en zet je code daarin; je meldt je één keer via je browser aan bij GitHub.</value>
+  </data>
+    <data name="NewProjectHelpGitHubAdvice" xml:space="preserve">
+    <value>Laat dit aanstaan. Een gratis GitHub-account is voldoende en je kunt er een maken wanneer de installatie je vraagt om in te loggen.</value>
+  </data>
+    <data name="NewProjectHelpGitHubLater" xml:space="preserve">
+    <value>Maak een privé-GitHub-repository voor dit project en push het</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCode" xml:space="preserve">
+    <value>Wie kan mijn code zien?</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCodeAnswer" xml:space="preserve">
+    <value>Alleen jij en de mensen die je uitnodigt. De repository is privé en staat in jouw account, niet in dat van ons.</value>
+  </data>
+    <data name="NewProjectFaqGitLab" xml:space="preserve">
+    <value>Mijn team gebruikt GitLab. Wat moet ik doen?</value>
+  </data>
+    <data name="NewProjectFaqGitLabAnswer" xml:space="preserve">
+    <value>Schakel dit uit en push het project zelf. Je AI kan de GitHub-workflows van het project omzetten naar GitLab-pipelines.</value>
+  </data>
+    <data name="NewProjectHelpOfflineTitle" xml:space="preserve">
+    <value>Zonder internet werken</value>
+  </data>
+    <data name="NewProjectHelpOfflineLead" xml:space="preserve">
+    <value>Je app leest en bewaart normaal alles op je server en heeft daarom internet nodig. Met deze optie bewaart de app ook een kopie van ieders gegevens en bestanden, zoals foto's, op hun telefoon, op hun computer en in hun browser. Mensen kunnen offline blijven werken en hun wijzigingen worden naar je server gestuurd zodra ze weer online zijn.</value>
+  </data>
+    <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
+    <value>Laat dit uitgeschakeld tenzij mensen echt zonder internet moeten werken, bijvoorbeeld in een magazijn of op locatie. Het maakt de zakelijke kant van je project ingewikkelder en de webapp ongeveer 2 MB groter.</value>
+  </data>
+    <data name="NewProjectHelpOfflineLater" xml:space="preserve">
+    <value>De offline database toevoegen</value>
+  </data>
+    <data name="NewProjectDemoOffline" xml:space="preserve">
+    <value>Een offline app live bekijken</value>
+  </data>
+    <data name="NewProjectFaqOfflineSync" xml:space="preserve">
+    <value>Hoe loopt de app weer gelijk met de server?</value>
+  </data>
+    <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
+    <value>Wat mensen offline doen, ook foto's en andere bestanden, wordt op hun apparaat bewaard en naar je server gestuurd zodra ze weer online zijn. De telefoonapps doen dit ook op de achtergrond. De voorbeeldlijst met taken werkt al zo, en je AI stelt je eigen gegevens op dezelfde manier in.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>Wat als twee mensen hetzelfde wijzigen?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>Is het hetzelfde veld, zoals een telefoonnummer, dan vraagt de app de gebruiker welke waarde moet blijven. Moet iemand anders beslissen, zoals een manager over een prijs, zeg dat dan tegen je AI.</value>
+  </data>
+    <data name="NewProjectFaqOfflineSize" xml:space="preserve">
+    <value>Hoeveel groter wordt de webapp?</value>
+  </data>
+    <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
+    <value>Ongeveer 2 MB extra om te downloaden. Ook duurt het eerste bezoek langer, omdat eerst de hele webapp wordt gedownload, zodat die later offline kan openen.</value>
+  </data>
+    <data name="NewProjectFaqOfflineLater" xml:space="preserve">
+    <value>Kan ik dit later toevoegen?</value>
+  </data>
+    <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
+    <value>Ja. Vraag je AI om de offline database toe te voegen. Weet je nu al dat mensen die nodig hebben, dan is het minder werk om ermee te beginnen.</value>
+  </data>
+    <data name="NewProjectHelpLineTitle" xml:space="preserve">
+    <value>Over de regel die je plakt</value>
+  </data>
+    <data name="NewProjectHelpLineLead" xml:space="preserve">
+    <value>Deze voert het installatieprogramma van bit Fabric uit. Dat stelt de tools in die je project nodig heeft en maakt daarna je project met de antwoorden die je hebt gegeven. Alles gebeurt stap voor stap op je computer en elke stap vermeldt wat hij doet.</value>
+  </data>
+    <data name="NewProjectFaqLineSafe" xml:space="preserve">
+    <value>Is het veilig om een regel van een website te plakken?</value>
+  </data>
+    <data name="NewProjectFaqLineSafeAnswer" xml:space="preserve">
+    <value>Alleen van bitfabric.co. Oplichters kopiëren pagina's zoals deze en wijzigen de regel. Controleer daarom vóór het kopiëren of bitfabric.co in de adresbalk staat. Het installatieprogramma is ondertekend en je kunt het lezen voordat je het uitvoert.</value>
+  </data>
+    <data name="NewProjectFaqLineChanges" xml:space="preserve">
+    <value>Verandert dit mijn computer?</value>
+  </data>
+    <data name="NewProjectFaqLineChangesAnswer" xml:space="preserve">
+    <value>Het voegt de tools toe die je project nodig heeft, elk alleen als het ontbreekt, en je kunt ze net als elke andere app verwijderen. Verder verandert het niets.</value>
+  </data>
+    <data name="NewProjectFaqLineAdmin" xml:space="preserve">
+    <value>Heb ik een beheerderswachtwoord nodig?</value>
+  </data>
+    <data name="NewProjectFaqLineAdminAnswer" xml:space="preserve">
+    <value>Meestal niet, omdat de tools voor jouw gebruiker worden geïnstalleerd. Windows kan één keer vragen om toestemming voor een wijziging, bijvoorbeeld om in te schakelen wat de databasecontainer nodig heeft. Kies Ja.</value>
+  </data>
+    <data name="NewProjectFaqLineFails" xml:space="preserve">
+    <value>Wat gebeurt er als er iets mislukt?</value>
+  </data>
+    <data name="NewProjectFaqLineFailsAnswer" xml:space="preserve">
+    <value>De andere stappen gaan door. Aan het einde zie je wat is mislukt, met de exacte regel waarmee je het oplost. Als je vastloopt, schrijf ons dan.</value>
+  </data>
+    <data name="NewProjectFaqCode" xml:space="preserve">
+    <value>Moet ik kunnen programmeren?</value>
+  </data>
+    <data name="NewProjectFaqCodeAnswer" xml:space="preserve">
+    <value>Nee. Je vertelt je AI in gewone woorden wat je wilt; de AI bouwt het, voert de tests uit en legt de wijziging uit. Je plakt één regel, één keer.</value>
+  </data>
+    <data name="NewProjectFaqAccount" xml:space="preserve">
+    <value>Heb ik een account nodig?</value>
+  </data>
+  <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
+    <value>Niet om te beginnen. Je maakt er een aan wanneer je de licentie van je project neemt, de gratis licentie voor je eerste project inbegrepen, of als je wilt dat wij je live-app in de gaten houden en je laten weten wanneer er iets misgaat.</value>
+  </data>
+    <data name="NewProjectFaqCost" xml:space="preserve">
+    <value>Wat kost het?</value>
+  </data>
+    <data name="NewProjectFaqCostAnswer" xml:space="preserve">
+    <value>Je project maken kost niets. Het bouwen en uitvoeren ervan wel: het abonnement van je AI-agent, een server zodra je publiceert (ongeveer {0} per maand) en de appstores als je daar publiceert (Apple $99 per jaar, Google $25 eenmalig).</value>
+  </data>
+    <data name="NewProjectFaqReady" xml:space="preserve">
+    <value>Is het klaar voor echte klanten?</value>
+  </data>
+    <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
+    <value>Ja. Aanmelden met passkeys en tweestapsverificatie, rollen en machtigingen, gescheiden gegevens per bedrijf op de server en automatische tests en controles zijn vanaf de eerste minuut aanwezig.</value>
+  </data>
+  <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+    <value>Wat van mijn project bereikt bit Fabric nooit?</value>
+  </data>
+  <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+    <value>Door het ontwerp de code, de gegevens, de gebruikers en de prompts: die blijven op je computer, op je server en bij de AI die je kiest.</value>
+  </data>
+    <data name="NewProjectFaqDisappears" xml:space="preserve">
+    <value>Wat als bit Fabric verdwijnt?</value>
+  </data>
+    <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
+    <value>Je app blijft werken. De code staat in je repository en de gegevens op je server; niets ervan draait op die van ons. En als wij 90 dagen achter elkaar geen licenties uitgeven en de licentieverlening van bit Fabric niet aan een ander bedrijf hebben overgedragen, mag elk project zonder licentie verder worden ontwikkeld, en beperkt de licentiesleutel het niet meer.</value>
+  </data>
+    <data name="NewProjectFaqComputer" xml:space="preserve">
+    <value>Welke computer heb ik nodig?</value>
+  </data>
+    <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
+    <value>Windows 10 of 11, een Mac of Linux, met minstens 8 GB geheugen (16 GB voor Android) en {0} GB vrije ruimte, meer voor elke native app die je instelt.</value>
+  </data>
+    <data name="NewProjectFaqOnPhone" xml:space="preserve">
+    <value>Kan ik dit op mijn telefoon doen?</value>
+  </data>
+    <data name="NewProjectFaqOnPhoneAnswer" xml:space="preserve">
+    <value>Je kunt de vragen hier beantwoorden en ze naar je computer sturen. Het project zelf wordt op een computer gemaakt.</value>
+  </data>
+</root>

@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="Accessibility" xml:space="preserve">
+    <value>एक्सेसिबिलिटी</value>
+  </data>
+    <data name="ThemeToggle" xml:space="preserve">
+    <value>सूचनाएँ</value>
+  </data>
+    <data name="AppHomeAndTellsYouWhatBrokeForYourUsersAnd" xml:space="preserve">
+    <value>...और आपके उपयोगकर्ताओं को बताने से पहले आपको बता देता है कि क्या टूटा और क्या अभी भी काम कर रहा है।</value>
+  </data>
+    <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
+    <value>...और अगला स्कैन उसे दिखा देता है।</value>
+  </data>
+    <data name="AppHomeAndOnceItSBackHowReliableYouVeBeen" xml:space="preserve">
+    <value>...और वापस आने के बाद यह भी बताता है कि आप कितने विश्वसनीय रहे हैं।</value>
+  </data>
+    <data name="AppHomeEachFindingComesWithAFixYourAI" xml:space="preserve">
+    <value>...हर खोज के साथ एक समाधान मिलता है: आपका AI उन सभी को लागू करता है, फिर ऐप बनाता और टेस्ट करता है...</value>
+  </data>
+    <data name="AppHomeSeesTheMomentOneOfThemStopsAnswering" xml:space="preserve">
+    <value>...देखता है कि उनमें से कोई जवाब देना कब बंद करता है...</value>
+  </data>
+    <data name="AppHomeThatSaysWhatIsBrokenInTheirWordsThe" xml:space="preserve">
+    <value>...जो उसी क्षण उनकी अपनी भाषा में बताता है कि क्या टूटा है...</value>
+  </data>
+    <data name="AppHomeAButtonHasNoNameForScreenReaders" xml:space="preserve">
+    <value>स्क्रीन रीडर के लिए बटन का कोई नाम नहीं है</value>
+  </data>
+    <data name="AppHomeAScriptHoldsUpTheFirstPage" xml:space="preserve">
+    <value>एक स्क्रिप्ट पहले पेज को रोक रही है</value>
+  </data>
+    <data name="AppHomeFixTheSEOFindings" xml:space="preserve">
+    <value>SEO संबंधी निष्कर्ष ठीक करें</value>
+  </data>
+    <data name="AppHomeFixTheAccessibilityFindings" xml:space="preserve">
+    <value>ऐक्सेसिबिलिटी संबंधी निष्कर्ष ठीक करें</value>
+  </data>
+    <data name="AppHomeFixThePerformanceFindings" xml:space="preserve">
+    <value>प्रदर्शन संबंधी निष्कर्ष ठीक करें</value>
+  </data>
+    <data name="AppHomeFixed" xml:space="preserve">
+    <value>ठीक किया गया</value>
+  </data>
+    <data name="AppHomeFixedAt1041After39Minutes" xml:space="preserve">
+    <value>39 मिनट बाद, 10:41 पर ठीक किया गया</value>
+  </data>
+    <data name="AppHomeGoogleSees3PagesEmpty" xml:space="preserve">
+    <value>Google को 3 पेज खाली दिखाई देते हैं</value>
+  </data>
+    <data name="AppHomeGreyPricesAreHardToRead" xml:space="preserve">
+    <value>धूसर कीमतें पढ़ना कठिन है</value>
+  </data>
+    <data name="AppHomeImagesAreBiggerThanTheyNeedToBe" xml:space="preserve">
+    <value>इमेज अपनी ज़रूरत से बड़ी हैं</value>
+  </data>
+    <data name="AppHomeImportant" xml:space="preserve">
+    <value>महत्वपूर्ण</value>
+  </data>
+    <data name="AppHomeNotAnsweringSince1002" xml:space="preserve">
+    <value>10:02 से जवाब नहीं दे रहा</value>
+  </data>
+  <data name="AppHomeNeverYourDataOrYourUsers" xml:space="preserve">
+    <value>आपका डेटा या आपके उपयोगकर्ता कभी नहीं</value>
+  </data>
+    <data name="AppHomePagesArenTCached" xml:space="preserve">
+    <value>पेज कैश नहीं किए गए हैं</value>
+  </data>
+    <data name="AppHomePartialOutage" xml:space="preserve">
+    <value>आंशिक आउटेज</value>
+  </data>
+    <data name="AppHomePerformance" xml:space="preserve">
+    <value>प्रदर्शन</value>
+  </data>
+    <data name="AppHomeProductPagesHaveNoDescription" xml:space="preserve">
+    <value>उत्पाद पेजों पर कोई विवरण नहीं है</value>
+  </data>
+    <data name="AppHomeSEO" xml:space="preserve">
+    <value>SEO</value>
+  </data>
+    <data name="AppHomeSignInWithEmail" xml:space="preserve">
+    <value>ईमेल से साइन-इन</value>
+  </data>
+    <data name="AppHomeSignInWithEmailIsnTWorkingSMSAnd" xml:space="preserve">
+    <value>ईमेल से साइन-इन काम नहीं कर रहा। SMS और पासकी काम करते हैं।</value>
+  </data>
+    <data name="AppHomeSince1002From3Regions" xml:space="preserve">
+    <value>10:02 से, 3 क्षेत्रों से</value>
+  </data>
+    <data name="AppHomeSince1003" xml:space="preserve">
+    <value>10:03 से</value>
+  </data>
+    <data name="AppHomeTwoImagesHaveNoDescription" xml:space="preserve">
+    <value>दो इमेज का कोई विवरण नहीं है</value>
+  </data>
+    <data name="AppHomeTwoPagesShareOneTitle" xml:space="preserve">
+    <value>दो पेज एक ही शीर्षक साझा करते हैं</value>
+  </data>
+    <data name="AppHomeUrgent" xml:space="preserve">
+    <value>तत्काल</value>
+  </data>
+    <data name="AppHomeWorking" xml:space="preserve">
+    <value>काम जारी है</value>
+  </data>
+    <data name="AppHomeYourAppSStatus" xml:space="preserve">
+    <value>आपके ऐप की स्थिति</value>
+  </data>
+    <data name="AppHomeYourCustomersGetAStatusPageOnYourOwn" xml:space="preserve">
+    <value>आपके ग्राहक आपके ऐप की स्थिति के आधार पर, आपके अपने डोमेन पर बनी स्टेटस पेज देखते हैं...</value>
+  </data>
+    <data name="AppHomeBitFabricChecksEveryPartOfYourApp" xml:space="preserve">
+    <value>bit Fabric आपके ऐप के हर हिस्से की हर मिनट तीन क्षेत्रों से जाँच करता है...</value>
+  </data>
+    <data name="AppHomeBitFabricChecksThatEveryoneCanUse" xml:space="preserve">
+    <value>bit Fabric जाँचता है कि हर कोई आपके लाइव ऐप का उपयोग कर सकता है, जिसमें स्क्रीन रीडर और कम दृष्टि वाले उपयोगकर्ता भी शामिल हैं...</value>
+  </data>
+    <data name="AppHomeBitFabricReadsYourLiveAppTheWay" xml:space="preserve">
+    <value>bit Fabric हर डिप्लॉयमेंट के बाद और हर सप्ताह आपके लाइव ऐप को Google और Bing की तरह पढ़ता है...</value>
+  </data>
+    <data name="AppHomeBitFabricTimesYourLiveAppSPagesAfter" xml:space="preserve">
+    <value>bit Fabric हर डिप्लॉयमेंट के बाद और हर सप्ताह आपके लाइव ऐप के पेजों का समय मापता है...</value>
+  </data>
+    <data name="AppHomeWorkingTheLast90Days" xml:space="preserve">
+    <value>पिछले 90 दिनों से काम कर रहा है</value>
+  </data>
+    <data name="AppHomeYourappComSignInWithAnEmailedCodeIs" xml:space="preserve">
+    <value>yourapp.com: ईमेल किए गए कोड से साइन-इन 10:02 से खराब है। SMS और पासकी से साइन-इन काम कर रहा है।</value>
+  </data>
+    <data name="AppHomeMs" xml:space="preserve">
+    <value>{0} मि.से.</value>
+  </data>
+    <data name="AppHomeEverythingIsWorking" xml:space="preserve">
+    <value>✓ सब कुछ काम कर रहा है</value>
+  </data>
+    <data name="AppHomeAStatusPage" xml:space="preserve">
+    <value>एक स्टेटस पेज</value>
+  </data>
+    <data name="AppHomeAccessibilityScanner" xml:space="preserve">
+    <value>एक्सेसिबिलिटी स्कैनर</value>
+  </data>
+    <data name="AppHomeHealthMonitoring" xml:space="preserve">
+    <value>हेल्थ मॉनिटरिंग</value>
+  </data>
+    <data name="AppHomeHowFastYourPagesOpenWithAFixYourAI" xml:space="preserve">
+    <value>आपके पेज कितनी तेज़ी से खुलते हैं, और हर समस्या के लिए आपका AI उसे कैसे ठीक करता है।</value>
+  </data>
+    <data name="AppHomeOnYourOwnDomainSoYourCustomersSee" xml:space="preserve">
+    <value>आपके अपने डोमेन पर, ताकि आपके ग्राहक देख सकें कि अभी क्या काम कर रहा है और आप कितने विश्वसनीय हैं।</value>
+  </data>
+  <data name="AppHomeYourAppTellsItsUsersWhenItSDown" xml:space="preserve">
+    <value>आपका ऐप बंद होने पर अपने उपयोगकर्ताओं को बताता है</value>
+  </data>
+  <data name="AppHomeEvenWithYourServerCompletelyDown" xml:space="preserve">
+    <value>आपका सर्वर पूरी तरह बंद होने पर भी, आपके उपयोगकर्ताओं के पास पहले से मौजूद ऐप उन्हें दिखाता है कि क्या गड़बड़ है, और आपकी पोस्ट की गई हर अपडेट भी।</value>
+  </data>
+  <data name="AppHomeYourServerIsCompletelyDownYetYourApp" xml:space="preserve">
+    <value>आपका सर्वर पूरी तरह बंद है, फिर भी आपका ऐप अपने उपयोगकर्ताओं को बताता है कि क्या गड़बड़ है, जो आपके सर्वर के बजाय bit Fabric से पढ़ा जाता है...</value>
+  </data>
+  <data name="AppHomePlacingOrdersIsnTWorkingRightNow" xml:space="preserve">
+    <value>अभी ऑर्डर देना काम नहीं कर रहा है। हम इस पर काम कर रहे हैं।</value>
+  </data>
+  <data name="AppHomeAndEachUpdateYouPostOnYourStatusPage" xml:space="preserve">
+    <value>...और आपके स्टेटस पेज पर पोस्ट की गई हर अपडेट, वेब, Android, iOS और Windows पर एक जैसी।</value>
+  </data>
+  <data name="AppHomeUpdateOrdersShouldGoThroughAgain" xml:space="preserve">
+    <value>अपडेट: 30 मिनट के अंदर ऑर्डर फिर से होने लगेंगे।</value>
+  </data>
+    <data name="AppHomePerformanceScanner" xml:space="preserve">
+    <value>परफ़ॉर्मेंस स्कैनर</value>
+  </data>
+    <data name="AppHomeSEOScanner" xml:space="preserve">
+    <value>SEO स्कैनर</value>
+  </data>
+    <data name="AppHomeTheDatabaseEmailSMSAndTheRestChecked" xml:space="preserve">
+    <value>डेटाबेस, ईमेल, SMS और बाकी सब कुछ कई क्षेत्रों से जाँचा जाता है, और अलर्ट बताते हैं कि आपके उपयोगकर्ताओं के लिए क्या खराब हुआ।</value>
+  </data>
+    <data name="AppHomeWeWatchOverItOnceItSLive" xml:space="preserve">
+    <value>लाइव होने के बाद हम इसकी निगरानी करते हैं</value>
+  </data>
+    <data name="AppHomeWhatKeepsYourPagesOutOfGoogleAndBing" xml:space="preserve">
+    <value>आपके पेजों को Google और Bing से दूर रखने वाली चीज़ क्या है और उसे कैसे ठीक करें।</value>
+  </data>
+    <data name="AppHomeWhetherEveryoneCanUseYourAppScreen" xml:space="preserve">
+    <value>हर कोई आपके ऐप का उपयोग कर सकता है या नहीं, इसमें स्क्रीन रीडर और कम दृष्टि वाले उपयोगकर्ता भी शामिल हैं।</value>
+  </data>
+  <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
+    <value>bit Fabric आपके लाइव ऐप पर नज़र रखता है और आपके उपयोगकर्ताओं से पहले आपको बताता है। डिज़ाइन के अनुसार, यह कभी आपके डेटा या आपके उपयोगकर्ताओं तक नहीं पहुँचता।</value>
+  </data>
+  <data name="AppHomeAlertsInSlackTeamsAndDiscord" xml:space="preserve">
+    <value>Slack, Teams और Discord में अलर्ट</value>
+  </data>
+  <data name="AppHomeYourTeamHearsItWhereItAlreadyTalks" xml:space="preserve">
+    <value>आपकी टीम को वहीं पता चलता है जहाँ वह पहले से बात करती है, साथ ही push, ईमेल और SMS से भी।</value>
+  </data>
+  <data name="AppHomeYourAppSEmailStopsAnswering" xml:space="preserve">
+    <value>आपके ऐप का ईमेल जवाब देना बंद कर देता है...</value>
+  </data>
+  <data name="AppHomeYourTeamHearsItInSlack" xml:space="preserve">
+    <value>...आपकी टीम को Slack में पता चलता है, साथ ही यह भी कि क्या अब भी काम कर रहा है...</value>
+  </data>
+  <data name="AppHomeAndInTeamsWhenItSOver" xml:space="preserve">
+    <value>...और खत्म होने पर Teams में, आपके AI के लिए एक prompt के साथ।</value>
+  </data>
+  <data name="AppHomeIMOnIt" xml:space="preserve">
+    <value>मैं देख रहा हूँ</value>
+  </data>
+  <data name="AppHomeEmmaIsOnIt" xml:space="preserve">
+    <value>Emma इसे देख रही हैं</value>
+  </data>
+  <data name="AppHomeEmailWorksAgainFixedAt1041After39" xml:space="preserve">
+    <value>ईमेल फिर से काम कर रहा है: 10:41 पर ठीक हुआ, 39 मिनट बाद।</value>
+  </data>
+  <data name="AppHomeAPromptForYourAIIsReady" xml:space="preserve">
+    <value>आपके AI के लिए एक prompt तैयार है</value>
+  </data>
+  <data name="AppHomeWhyWasEmailDownFrom1002To1041" xml:space="preserve">
+    <value>10:02 से 10:41 तक ईमेल क्यों बंद था? कारण ढूँढो और उसे ठीक करो।</value>
+  </data>
+  <data name="AppHomeGermanyNorthAmericaOceania" xml:space="preserve">
+    <value>जर्मनी · उत्तरी अमेरिका · ओशिनिया</value>
+  </data>
+  <data name="AppHomeSecurityScanner" xml:space="preserve">
+    <value>सुरक्षा स्कैनर</value>
+  </data>
+  <data name="AppHomeAdminPagesLeftOpenDefaultPasswords" xml:space="preserve">
+    <value>खुले छोड़े गए एडमिन पेज, डिफ़ॉल्ट पासवर्ड और गायब सुरक्षा उपाय, एक समाधान के साथ जिसे आपका AI लागू करता है।</value>
+  </data>
+  <data name="AppHomeBitFabricLooksAtYourLiveAppTheWay" xml:space="preserve">
+    <value>bit Fabric हर डिप्लॉयमेंट के बाद, और हर हफ़्ते, आपके लाइव ऐप को वैसे देखता है जैसे कोई हमलावर देखेगा...</value>
+  </data>
+  <data name="AppHomeTheDemoAdminSPasswordStillWorks" xml:space="preserve">
+    <value>डेमो एडमिन का पासवर्ड अभी भी काम करता है</value>
+  </data>
+  <data name="AppHomeYourAPISDocsAreOpenToEveryone" xml:space="preserve">
+    <value>आपके API के docs सभी के लिए खुले हैं</value>
+  </data>
+  <data name="AppHomeNoContentSecurityPolicy" xml:space="preserve">
+    <value>कोई Content-Security-Policy सेट नहीं है</value>
+  </data>
+  <data name="AppHomeFixTheSecurityFindings" xml:space="preserve">
+    <value>सुरक्षा से जुड़ी खोजों को ठीक करें</value>
+  </data>
+  <data name="AppHomeBitFabricSeesEveryNewDeploymentOfYours" xml:space="preserve">
+    <value>bit Fabric आपका हर नया डिप्लॉयमेंट उस हेल्थ चेक में देखता है जिसे वह हर समय पढ़ता है, और जब भी आप अनुमति दें, हर एक पर ये स्कैनर चलाता है।</value>
+  </data>
+  <data name="AppHomeEverythingYouRunEvenAWordPressBlog" xml:space="preserve">
+    <value>आप जो कुछ भी चलाते हैं, WordPress ब्लॉग भी</value>
+  </data>
+  <data name="AppHomeListYourLandingPageBlogAndDocsIn" xml:space="preserve">
+    <value>अपना लैंडिंग पेज, ब्लॉग और docs अपने ऐप में सूचीबद्ध करें, और bit Fabric उनकी भी आपके ऐप के साथ निगरानी करता है, चाहे वे किसी भी चीज़ से बने हों।</value>
+  </data>
+  <data name="AppHomeYourLandingPageBlogAndDocsWatchedWith" xml:space="preserve">
+    <value>आपका लैंडिंग पेज, ब्लॉग और docs, आपके ऐप के साथ निगरानी में</value>
+  </data>
+  <data name="AppHomeYourBlogStopsAnswering" xml:space="preserve">
+    <value>आपका ब्लॉग जवाब देना बंद कर देता है</value>
+  </data>
+  <data name="AppHomeAndYouHearWhatWentWrong" xml:space="preserve">
+    <value>और आपको पता चलता है कि क्या गड़बड़ हुई</value>
+  </data>
+  <data name="AppHomeYourBlogIsnTAnswering" xml:space="preserve">
+    <value>आपका ब्लॉग जवाब नहीं दे रहा है</value>
+  </data>
+  <data name="AppHomeBlogYourappComAnswers503ServiceUnavailable" xml:space="preserve">
+    <value>blog.yourapp.com 503 Service Unavailable का जवाब देता है</value>
+  </data>
+  <data name="AppHomeLandingPage" xml:space="preserve">
+    <value>लैंडिंग पेज</value>
+  </data>
+  <data name="AppHomeDocs" xml:space="preserve">
+    <value>Docs</value>
+  </data>
+  <data name="AppHomeEmailThatReachesTheInbox" xml:space="preserve">
+    <value>इनबॉक्स तक पहुँचने वाला ईमेल: SPF और DMARC</value>
+  </data>
+  <data name="AppHomeYourDomainSSPFAndDMARCChecked" xml:space="preserve">
+    <value>आपके डोमेन के SPF और DMARC की जाँच आपके बाकी ऐप के साथ होती है, ताकि साइन-इन कोड और रसीदें स्पैम में न जाएँ।</value>
+  </data>
+  <data name="AppHomeBitFabricChecksYourEmailSSPFAndDMARC" xml:space="preserve">
+    <value>bit Fabric आपके ईमेल के SPF और DMARC की जाँच करता है</value>
+  </data>
+  <data name="AppHomeWhoMaySendEmailAsYourappCom" xml:space="preserve">
+    <value>yourapp.com के नाम से कौन ईमेल भेज सकता है</value>
+  </data>
+  <data name="AppHomeWhatInboxesDoWithAFake" xml:space="preserve">
+    <value>इनबॉक्स नकली ईमेल के साथ क्या करते हैं</value>
+  </data>
+  <data name="AppHomeSeesTheMomentOneGoesMissing" xml:space="preserve">
+    <value>इनमें से कोई गायब होते ही देख लेता है</value>
+  </data>
+  <data name="AppHomeMissingFromYourappComSDNS" xml:space="preserve">
+    <value>yourapp.com के DNS से गायब</value>
+  </data>
+  <data name="AppHomeAndTellsYouBeforeYourCodesLandInSpam" xml:space="preserve">
+    <value>और आपके कोड स्पैम में जाने से पहले आपको बताता है</value>
+  </data>
+  <data name="AppHomeYourEmailsMayLandInSpam" xml:space="preserve">
+    <value>आपके ईमेल स्पैम में जा सकते हैं</value>
+  </data>
+  <data name="AppHomeDMARCIsMissingOnYourappCom" xml:space="preserve">
+    <value>yourapp.com पर DMARC नहीं है</value>
+  </data>
+  <data name="AppHomeYourappComSignInCodesMayLandInSpam" xml:space="preserve">
+    <value>yourapp.com: साइन-इन कोड और रसीदें स्पैम में जा सकती हैं। इसके DNS में एक DMARC record जोड़ें।</value>
+  </data>
+</root>

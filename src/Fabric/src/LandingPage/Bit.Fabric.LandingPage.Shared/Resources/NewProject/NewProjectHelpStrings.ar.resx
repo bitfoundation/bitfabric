@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectHelpAdvice" xml:space="preserve">
+    <value>نصيحتنا</value>
+  </data>
+    <data name="NewProjectHelpLater" xml:space="preserve">
+    <value>غيّرت رأيك لاحقًا؟</value>
+  </data>
+    <data name="NewProjectHelpLaterText" xml:space="preserve">
+    <value>اسأل الذكاء الاصطناعي في مشروعك، بكلماتك الخاصة، مثلًا:</value>
+  </data>
+    <data name="NewProjectHelpFaq" xml:space="preserve">
+    <value>الأسئلة الشائعة</value>
+  </data>
+    <data name="NewProjectHelpStillNotSure" xml:space="preserve">
+    <value>ما زلت غير متأكد؟</value>
+  </data>
+    <data name="NewProjectHelpWriteToUs" xml:space="preserve">
+    <value>اكتب إلينا</value>
+  </data>
+    <data name="NewProjectHelpPersonAnswers" xml:space="preserve">
+    <value>، وسيرد عليك شخص.</value>
+  </data>
+    <data name="NewProjectHelpNameTitle" xml:space="preserve">
+    <value>اسم منتجك</value>
+  </data>
+    <data name="NewProjectHelpNameLead" xml:space="preserve">
+    <value>يسمي مجلد مشروعك وكوده، لذلك يستخدم أحرفًا إنجليزية وأرقامًا ويبدأ بحرف: Bluebird أو AcmeCrm أو Contoso.Shop. أما الاسم الذي يراه المستخدمون فهو منفصل: يمكن أن يكون بأي شكل وبأي لغة، ويمكنك تغييره في أي وقت.</value>
+  </data>
+    <data name="NewProjectHelpNameAdvice" xml:space="preserve">
+    <value>استخدم الاسم الذي ستستخدمه اليوم. تغييره سهل.</value>
+  </data>
+    <data name="NewProjectHelpNameLater" xml:space="preserve">
+    <value>أعد تسمية التطبيق إلى Bluebird Plus</value>
+  </data>
+    <data name="NewProjectFaqRename" xml:space="preserve">
+    <value>هل يمكنني إعادة تسمية مشروعي لاحقًا؟</value>
+  </data>
+    <data name="NewProjectFaqRenameAnswer" xml:space="preserve">
+    <value>نعم. اطلب من الذكاء الاصطناعي إعادة تسميته. ستُعاد تسمية المجلدات والكود معًا.</value>
+  </data>
+    <data name="NewProjectFaqEnglishLetters" xml:space="preserve">
+    <value>لماذا الأحرف الإنجليزية فقط؟</value>
+  </data>
+    <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
+    <value>يصبح الاسم جزءًا من كودك، حيث تعمل الأحرف الإنجليزية والأرقام فقط في كل مكان. أما الاسم الذي يراه الناس في التطبيق والمتاجر وعلامة تبويب المتصفح، فيمكن أن يكون بأي لغة.</value>
+  </data>
+    <data name="NewProjectHelpGoalTitle" xml:space="preserve">
+    <value>منتج حقيقي أم تجربة سريعة؟</value>
+  </data>
+    <data name="NewProjectHelpGoalLead" xml:space="preserve">
+    <value>يُعد المنتج الحقيقي بالطريقة التي سيعمل بها لعملائك، مع قاعدة بيانات كاملة (PostgreSQL) تعمل على جهاز الكمبيوتر أثناء البناء. أما التجربة السريعة فتتخطى ذلك: تبقى بياناتك في ملف واحد، وتوضح بضع صفحات نموذجية كيفية ترابط الشاشة وبياناتها والخادم.</value>
+  </data>
+    <data name="NewProjectHelpGoalAdvice" xml:space="preserve">
+    <value>هل تبني شيئًا تريد إطلاقه؟ اختر منتجًا حقيقيًا. هل أنت فضولي فقط؟ التجربة السريعة تصبح جاهزة أسرع وتثبّت مكونات أقل.</value>
+  </data>
+    <data name="NewProjectHelpGoalLater" xml:space="preserve">
+    <value>اجعل هذا المشروع جاهزًا للإنتاج: انقله إلى PostgreSQL وأزل الصفحات النموذجية</value>
+  </data>
+    <data name="NewProjectDemoSamplePages" xml:space="preserve">
+    <value>عرض الصفحات النموذجية مباشرةً</value>
+  </data>
+    <data name="NewProjectFaqTryToReal" xml:space="preserve">
+    <value>هل يمكن أن تصبح التجربة السريعة منتجي الحقيقي؟</value>
+  </data>
+    <data name="NewProjectFaqTryToRealAnswer" xml:space="preserve">
+    <value>نعم، إنه المشروع نفسه. اطلب من الذكاء الاصطناعي نقله إلى PostgreSQL وإزالة الصفحات النموذجية.</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMore" xml:space="preserve">
+    <value>لماذا يثبّت المنتج الحقيقي مكونات أكثر؟</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMoreAnswer" xml:space="preserve">
+    <value>تعمل قاعدة بياناته على جهاز الكمبيوتر داخل حاوية، لذلك يضيف الإعداد محرك حاويات مجانيًا لتشغيلها. إنها قاعدة البيانات نفسها التي سيشغلها خادمك بعد النشر، لذا لن يتغير شيء حينها.</value>
+  </data>
+    <data name="NewProjectFaqGoalCost" xml:space="preserve">
+    <value>هل يكلف أيٌّ منهما شيئًا؟</value>
+  </data>
+    <data name="NewProjectFaqGoalCostAnswer" xml:space="preserve">
+    <value>لا. كلاهما يستخدم أدوات مجانية على جهاز الكمبيوتر. ما يكلف المال يأتي لاحقًا: الذكاء الاصطناعي الذي تبني به، والخادم الذي تنشر عليه.</value>
+  </data>
+    <data name="NewProjectHelpStartTitle" xml:space="preserve">
+    <value>ما يبدأ به</value>
+  </data>
+    <data name="NewProjectHelpStartLead" xml:space="preserve">
+    <value>يحتوي كل مشروع مسبقًا على التسجيل وتسجيل الدخول باستخدام مفاتيح المرور والتحقق بخطوتين، والملفات الشخصية والأدوار والأذونات والإعدادات و12 لغة والمظهرين الفاتح والداكن. وفوق ذلك، يمكن أن يبدأ بلوحة تحكم إدارية أو متجر إلكتروني.</value>
+  </data>
+    <data name="NewProjectHelpStartAdvice" xml:space="preserve">
+    <value>هل تبني أداة تستخدمها الشركات؟ ابدأ بلوحة التحكم الإدارية وحوّل منتجاتها إلى أشياء خاصة بك. هل تبيع منتجات؟ ابدأ بالمتجر.</value>
+  </data>
+    <data name="NewProjectHelpStartLater" xml:space="preserve">
+    <value>أضف لوحة التحكم الإدارية مع لوحة معلوماتها</value>
+  </data>
+    <data name="NewProjectFaqAdminPanel" xml:space="preserve">
+    <value>ما الذي تحتويه لوحة التحكم الإدارية؟</value>
+  </data>
+    <data name="NewProjectFaqAdminPanelAnswer" xml:space="preserve">
+    <value>لوحة معلومات تحتوي على مخططات، وصفحات لإدارة المنتجات والفئات مع البحث والفرز وتقسيم الصفحات. ومع تفعيل المساعد والتحديثات المباشرة، تتغير لوحة المعلومات لحظة تغير البيانات.</value>
+  </data>
+    <data name="NewProjectFaqStore" xml:space="preserve">
+    <value>ما الذي يحتويه المتجر الإلكتروني؟</value>
+  </data>
+    <data name="NewProjectFaqBoth" xml:space="preserve">
+    <value>هل يمكنني الحصول على كليهما؟</value>
+  </data>
+    <data name="NewProjectFaqBothAnswer" xml:space="preserve">
+    <value>ليس دفعة واحدة اليوم. ابدأ بالأقرب إلى منتجك واطلب من الذكاء الاصطناعي بناء الباقي.</value>
+  </data>
+    <data name="NewProjectFaqCodeMine" xml:space="preserve">
+    <value>هل الكود ملكي ويمكنني تغييره؟</value>
+  </data>
+    <data name="NewProjectFaqCodeMineAnswer" xml:space="preserve">
+    <value>كله ملكك. أيًا كان ما تبدأ به، فهو كودك أنت في مستودعك أنت.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLead" xml:space="preserve">
+    <value>مع تعدد المستأجرين، يخدم تطبيق واحد عدة شركات. لكل شركة مستخدموها، ولا ترى إلا بياناتها، ويمكن لشخص واحد الانتماء إلى عدة شركات. تعمل معظم البرمجيات المباعة للشركات (SaaS) بهذه الطريقة.</value>
+  </data>
+    <data name="NewProjectHelpCustomersAdvice" xml:space="preserve">
+    <value>هل تبيع للشركات؟ احتفظ بعدة شركات عميلة. هل تبني لمؤسسة واحدة، مثل شركتك؟ اختر مؤسسة واحدة.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLater" xml:space="preserve">
+    <value>أضف تعدد المستأجرين، حتى ترى كل شركة عميلة بياناتها فقط</value>
+  </data>
+    <data name="NewProjectDemoTenants" xml:space="preserve">
+    <value>جرّبه في العرض التوضيحي للوحة التحكم الإدارية</value>
+  </data>
+    <data name="NewProjectFaqTryDemo" xml:space="preserve">
+    <value>كيف أجربه في العرض التوضيحي؟</value>
+  </data>
+    <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
+    <value>سجّل الدخول إلى العرض التوضيحي للوحة التحكم الإدارية باسم willow-user@bitfabric.co، ثم باسم summit-user@bitfabric.co، وكلاهما بكلمة المرور 12345678. يرى كل منهما منتجات شركته فقط.</value>
+  </data>
+    <data name="NewProjectFaqDataApart" xml:space="preserve">
+    <value>كيف تُحفظ بيانات كل شركة منفصلة؟</value>
+  </data>
+    <data name="NewProjectFaqDataApartAnswer" xml:space="preserve">
+    <value>على الخادم: لا يقرأ التطبيق ولا يكتب إلا بيانات الشركة التي سجّل المستخدم الدخول إليها، ولا يمكن لأي شيء في المتصفح تغيير ذلك.</value>
+  </data>
+    <data name="NewProjectFaqCustomersLater" xml:space="preserve">
+    <value>هل يمكنني تغيير هذا لاحقًا؟</value>
+  </data>
+    <data name="NewProjectFaqCustomersLaterAnswer" xml:space="preserve">
+    <value>نعم، في كلتا الحالتين، بسؤال الذكاء الاصطناعي. إذا كنت تعتقد أنك ستبيع للشركات، فمن الأسهل البدء به.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesTitle" xml:space="preserve">
+    <value>مساعد الذكاء الاصطناعي والإشعارات</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLead" xml:space="preserve">
+    <value>يعيش مساعد الذكاء الاصطناعي داخل تطبيقك ويجيب عن أسئلة المستخدمين، ويمكنه البحث في بيانات تطبيقك. ويأتي مع تحديثات مباشرة: تتغير الشاشات المفتوحة لحظة تغير البيانات. تصل الإشعارات الفورية إلى مستخدميك على هواتفهم وأجهزة الكمبيوتر والمتصفحات.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesAdvice" xml:space="preserve">
+    <value>احتفظ بكليهما ما لم تكن متأكدًا من أنك لن تحتاج إليهما. إزالة شيء لاحقًا أسهل من إضافته.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLater" xml:space="preserve">
+    <value>أضف مساعد الذكاء الاصطناعي إلى التطبيق</value>
+  </data>
+    <data name="NewProjectFaqAssistantCost" xml:space="preserve">
+    <value>هل يكلف مساعد الذكاء الاصطناعي شيئًا؟</value>
+  </data>
+    <data name="NewProjectFaqAssistantCostAnswer" xml:space="preserve">
+    <value>يحتاج إلى مفتاح من موفر ذكاء اصطناعي مثل OpenAI، الذي يفرض رسومًا حسب الاستخدام. وحتى تضيف مفتاحًا، يظل المساعد مخفيًا.</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilder" xml:space="preserve">
+    <value>هل هو الذكاء الاصطناعي الذي أبني به تطبيقي؟</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilderAnswer" xml:space="preserve">
+    <value>لا. إنه مساعد للأشخاص الذين يستخدمون تطبيقك. أنت تبني التطبيق باستخدام وكيل ذكاء اصطناعي خاص بك، مثل Claude Code، الذي يفتح مع مشروعك في النهاية.</value>
+  </data>
+    <data name="NewProjectFaqPushCost" xml:space="preserve">
+    <value>هل تكلف الإشعارات الفورية شيئًا؟</value>
+  </data>
+    <data name="NewProjectFaqPushCostAnswer" xml:space="preserve">
+    <value>لا. يرسلها خادمك مباشرةً إلى Apple وGoogle والمتصفحات، من دون خدمة مدفوعة بينهما.</value>
+  </data>
+    <data name="NewProjectHelpErrorsTitle" xml:space="preserve">
+    <value>الأخطاء والسجلات</value>
+  </data>
+    <data name="NewProjectHelpErrorsLead" xml:space="preserve">
+    <value>يواجه كل تطبيق أخطاء أحيانًا: دفعة تفشل أو صفحة لا تُحمّل. يدوّن تطبيقك كل خطأ مع ما أدى إليه، حتى تتمكن أنت والذكاء الاصطناعي من العثور على السبب وإصلاحه. يحدد هذا المكان الذي يكتبها فيه.</value>
+  </data>
+    <data name="NewProjectHelpErrorsAdvice" xml:space="preserve">
+    <value>غير متأكد؟ احتفظ بها على خادمك، من دون تكلفة إضافية أو حساب آخر. اختر Sentry إذا أردت أيضًا التقاط أعطال تطبيقَي Android وiOS، أو اختر الخدمة التي يستخدمها فريقك بالفعل.</value>
+  </data>
+    <data name="NewProjectHelpErrorsLater" xml:space="preserve">
+    <value>أرسل أخطاء التطبيق إلى Sentry</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>مظهر تطبيقك</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>يمنح كل مظهر أزرار تطبيقك وحقوله وقوائمه نمطًا واحدًا، في الوضعين الفاتح والداكن. اختر الأقرب إلى المظهر الذي تريده.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>غير متأكد؟ احتفظ بمظهر Microsoft المختار مسبقًا. اختر Basic إن كان في ذهنك مظهر خاص بك: يبنيه وكيل الذكاء الاصطناعي الخاص بك على بداية بسيطة.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>غيّر مظهر التطبيق إلى Material</value>
+  </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>اجعل تطبيقي يشبه grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>اذكر أي موقع يعجبك مظهره.</value>
+  </data>
+    <data name="NewProjectFaqErrorsCost" xml:space="preserve">
+    <value>ما تكلفة كل خيار؟</value>
+  </data>
+    <data name="NewProjectFaqErrorsCostAnswer" xml:space="preserve">
+    <value>على خادمك الخاص، لن تدفع أكثر من تكلفة الخادم الذي تدفعها بالفعل. Sentry مجاني لشخص واحد ولما يصل إلى 5,000 خطأ شهريًا، وتبدأ خطته للفرق من نحو 26 دولارًا شهريًا. تفرض Application Insights رسومًا مقابل ما تحتفظ به: أول 5 غيغابايت شهريًا مجانية، ثم نحو 2.30 دولار لكل غيغابايت. تتغير أسعارها، لذا تحقق من sentry.io وazure.microsoft.com قبل الدفع.</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccount" xml:space="preserve">
+    <value>هل أحتاج إلى حساب لـ Sentry أو Application Insights؟</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
+    <value>نعم، باسمك أنت: حساب Sentry على sentry.io، أو حساب Azure لـ Application Insights. مشروعك جاهز لذلك، وسيرشدك الذكاء الاصطناعي إلى لصق مفتاحه.</value>
+  </data>
+    <data name="NewProjectFaqErrorsLater" xml:space="preserve">
+    <value>هل يمكنني تغييره لاحقًا؟</value>
+  </data>
+    <data name="NewProjectFaqErrorsLaterAnswer" xml:space="preserve">
+    <value>نعم. اطلب من الذكاء الاصطناعي إرسالها إلى مكان آخر، وسيضيف ما يلزم لذلك.</value>
+  </data>
+    <data name="NewProjectHelpDevicesTitle" xml:space="preserve">
+    <value>أين تجربه اليوم</value>
+  </data>
+    <data name="NewProjectHelpDevicesLead" xml:space="preserve">
+    <value>يحتوي كل مشروع على التطبيقات الخمسة: الويب وAndroid وiPhone وiPad وWindows وMac. يحدد هذا فقط التطبيقات التي ستُعد على هذا الكمبيوتر الآن. يضيف كل تطبيق أصلي بضعة غيغابايت من الأدوات وبضع دقائق إلى الإعداد.</value>
+  </data>
+    <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
+    <value>هل أنت مستعجل؟ احتفظ بالويب فقط. سيظل بإمكانك فتح تطبيقك على هاتفك، في متصفحه، عبر رابط يمنحه مشروعك.</value>
+  </data>
+    <data name="NewProjectHelpDevicesLater" xml:space="preserve">
+    <value>أعد تطبيق Android على هذا الكمبيوتر</value>
+  </data>
+    <data name="NewProjectFaqPhone" xml:space="preserve">
+    <value>هل يمكنني رؤيته على هاتفي من دون هذه التطبيقات؟</value>
+  </data>
+    <data name="NewProjectFaqPhoneAnswer" xml:space="preserve">
+    <value>نعم. أثناء تشغيل تطبيقك، يمنحك المشروع رابطًا آمنًا ورمز QR. امسحه بهاتفك، واستخدم التطبيق في متصفحه، وأضفه إلى شاشتك الرئيسية إن شئت.</value>
+  </data>
+    <data name="NewProjectFaqLoseApps" xml:space="preserve">
+    <value>هل أفقد تطبيقات الهاتف إذا اخترت الويب فقط؟</value>
+  </data>
+    <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
+    <value>لا. يظل كود التطبيقات الخمسة كلها موجودًا في مشروعك دائمًا. يقتصر هذا على إعداد الأدوات اللازمة لبنائها على هذا الكمبيوتر.</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
+    <value>هل يمكنني بناء تطبيق iPhone على Windows؟</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindowsAnswer" xml:space="preserve">
+    <value>ليس على Windows نفسه: تعمل أدوات Apple على جهاز Mac فقط. يظل تطبيق iPhone موجودًا في مشروعك، جاهزًا عندما يتوفر لديك جهاز Mac.</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeeds" xml:space="preserve">
+    <value>ماذا يحتاج Android؟</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeedsAnswer" xml:space="preserve">
+    <value>نحو 8 غيغابايت من التنزيلات، وذاكرة قدرها 16 غيغابايت لمحاكي الهاتف. ويمكنك أيضًا توصيل هاتف Android الخاص بك بدلًا من ذلك.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseTitle" xml:space="preserve">
+    <value>أين توجد بياناتك</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLead" xml:space="preserve">
+    <value>PostgreSQL مجاني وشائع وخيار آمن لمنتج حقيقي. يحتفظ SQLite بكل شيء في ملف واحد ولا يثبت أي شيء، ما يجعله مناسبًا لتجربة سريعة. ويتوفر SQL Server وMySQL إذا كانت شركتك أو مضيفك يستخدم أحدهما بالفعل.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseAdvice" xml:space="preserve">
+    <value>غير متأكد؟ احتفظ بـ PostgreSQL.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLater" xml:space="preserve">
+    <value>انقل قاعدة البيانات من SQLite إلى PostgreSQL</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabase" xml:space="preserve">
+    <value>هل يجب أن أثبّت قاعدة بيانات؟</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabaseAnswer" xml:space="preserve">
+    <value>لا. يشغّلها الإعداد نيابةً عنك داخل حاوية أثناء البناء، ويشغّلها خادمك بعد النشر.</value>
+  </data>
+    <data name="NewProjectFaqSqlServer" xml:space="preserve">
+    <value>هل هناك شيء ينبغي معرفته عن SQL Server؟</value>
+  </data>
+    <data name="NewProjectFaqSqlServerAnswer" xml:space="preserve">
+    <value>على خادم Linux، الإصدار المجاني الوحيد هو SQL Server Express، بحد أقصى 50 غيغابايت لكل قاعدة بيانات ومن دون نسخ احتياطية مجدولة.</value>
+  </data>
+    <data name="NewProjectFaqMySql" xml:space="preserve">
+    <value>هل هناك شيء ينبغي معرفته عن MySQL؟</value>
+  </data>
+    <data name="NewProjectHelpGitHubTitle" xml:space="preserve">
+    <value>مستودع GitHub خاص</value>
+  </data>
+    <data name="NewProjectHelpGitHubLead" xml:space="preserve">
+    <value>يحافظ GitHub على أمان كودك وسجله الكامل في حسابك أنت، ثم يفحص كل تغيير وينشر تطبيقك على خادمك لاحقًا. ينشئ الإعداد مستودعًا خاصًا ويضع كودك فيه؛ ستسجّل الدخول إلى GitHub مرة واحدة في متصفحك.</value>
+  </data>
+    <data name="NewProjectHelpGitHubAdvice" xml:space="preserve">
+    <value>أبقِه مفعّلًا. يكفي حساب GitHub مجاني، ويمكنك إنشاء واحد عندما يطلب منك الإعداد تسجيل الدخول.</value>
+  </data>
+    <data name="NewProjectHelpGitHubLater" xml:space="preserve">
+    <value>أنشئ مستودع GitHub خاصًا لهذا المشروع وادفع الكود إليه</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCode" xml:space="preserve">
+    <value>من يمكنه رؤية الكود الخاص بي؟</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCodeAnswer" xml:space="preserve">
+    <value>أنت والأشخاص الذين تدعوهم فقط. المستودع خاص، وهو موجود في حسابك وليس حسابنا.</value>
+  </data>
+    <data name="NewProjectFaqGitLab" xml:space="preserve">
+    <value>يستخدم فريقي GitLab. ماذا أفعل؟</value>
+  </data>
+    <data name="NewProjectFaqGitLabAnswer" xml:space="preserve">
+    <value>عطّل هذا الخيار وادفع المشروع بنفسك. يمكن للذكاء الاصطناعي تحويل مهام GitHub الخاصة بالمشروع إلى مسارات GitLab.</value>
+  </data>
+    <data name="NewProjectHelpOfflineTitle" xml:space="preserve">
+    <value>العمل دون إنترنت</value>
+  </data>
+    <data name="NewProjectHelpOfflineLead" xml:space="preserve">
+    <value>يقرأ تطبيقك كل شيء ويحفظه عادةً على خادمك، لذلك يحتاج إلى الإنترنت. مع هذا الخيار، يحتفظ أيضًا بنسخة من بيانات كل مستخدم وملفاته، مثل الصور، على هاتفه وحاسوبه ومتصفحه: يواصل المستخدمون العمل دون اتصال، وتُرسل تغييراتهم إلى خادمك عند عودتهم إلى الاتصال.</value>
+  </data>
+    <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
+    <value>اتركه متوقفًا ما لم يكن العمل دون إنترنت ضروريًا فعلًا، مثل العمل في مستودع أو في الميدان. فهو يجعل الجانب التجاري من مشروعك أكثر تعقيدًا، وتطبيق الويب أكبر بنحو 2 ميغابايت.</value>
+  </data>
+    <data name="NewProjectHelpOfflineLater" xml:space="preserve">
+    <value>أضف قاعدة البيانات غير المتصلة</value>
+  </data>
+    <data name="NewProjectDemoOffline" xml:space="preserve">
+    <value>عرض تطبيق غير متصل مباشرةً</value>
+  </data>
+    <data name="NewProjectFaqOfflineSync" xml:space="preserve">
+    <value>كيف يواكب التطبيق الخادم؟</value>
+  </data>
+    <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
+    <value>ما يفعله المستخدمون دون اتصال، بما فيه الصور والملفات الأخرى، يُحفظ على أجهزتهم ويُرسل إلى خادمك عند عودتهم إلى الاتصال. وتفعل تطبيقات الهاتف ذلك في الخلفية أيضًا. تعمل قائمة المهام النموذجية بهذه الطريقة من البداية، ويُعدّ الذكاء الاصطناعي بياناتك الخاصة بالطريقة نفسها.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>ماذا لو غيّر شخصان الشيء نفسه؟</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>إذا كان الحقل نفسه، مثل رقم هاتف، يسأل التطبيق المستخدم أيهما يُبقي. وإذا كان يجب أن يقرر شخص آخر، مثل المدير في حالة السعر، فأخبر الذكاء الاصطناعي بذلك.</value>
+  </data>
+    <data name="NewProjectFaqOfflineSize" xml:space="preserve">
+    <value>ما مقدار زيادة حجم تطبيق الويب؟</value>
+  </data>
+    <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
+    <value>نحو 2 ميغابايت إضافية للتنزيل. كما تستغرق الزيارة الأولى وقتًا أطول، لأن تطبيق الويب يُنزَّل كاملًا أولًا حتى يمكن فتحه لاحقًا دون اتصال.</value>
+  </data>
+    <data name="NewProjectFaqOfflineLater" xml:space="preserve">
+    <value>هل يمكنني إضافته لاحقًا؟</value>
+  </data>
+    <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
+    <value>نعم. اطلب من الذكاء الاصطناعي إضافة قاعدة البيانات غير المتصلة. وإذا كنت تعرف من الآن أن المستخدمين يحتاجون إليها، فالبدء بها أقل عملًا.</value>
+  </data>
+    <data name="NewProjectHelpLineTitle" xml:space="preserve">
+    <value>حول السطر الذي تلصقه</value>
+  </data>
+    <data name="NewProjectHelpLineLead" xml:space="preserve">
+    <value>يشغّل مُثبّت bit Fabric، الذي يُعد الأدوات التي يحتاج إليها مشروعك، ثم ينشئ مشروعك بالإجابات التي قدمتها. يحدث كل شيء على جهاز الكمبيوتر، خطوةً بخطوة، وتوضح كل خطوة ما تفعله.</value>
+  </data>
+    <data name="NewProjectFaqLineSafe" xml:space="preserve">
+    <value>هل من الآمن لصق سطر من موقع إلكتروني؟</value>
+  </data>
+    <data name="NewProjectFaqLineSafeAnswer" xml:space="preserve">
+    <value>من bitfabric.co فقط. ينسخ المحتالون صفحات مثل هذه ويغيرون السطر، لذا تحقق من أن شريط العنوان يعرض bitfabric.co قبل النسخ. المُثبّت موقّع، ويمكنك قراءته قبل تشغيله.</value>
+  </data>
+    <data name="NewProjectFaqLineChanges" xml:space="preserve">
+    <value>هل سيغير ذلك جهاز الكمبيوتر؟</value>
+  </data>
+    <data name="NewProjectFaqLineChangesAnswer" xml:space="preserve">
+    <value>يضيف الأدوات التي يحتاج إليها مشروعك، كل أداة فقط إذا لم تكن موجودة، ويمكنك إزالتها مثل أي تطبيق آخر. ولا يغير أي شيء آخر.</value>
+  </data>
+    <data name="NewProjectFaqLineAdmin" xml:space="preserve">
+    <value>هل أحتاج إلى كلمة مرور المسؤول؟</value>
+  </data>
+    <data name="NewProjectFaqLineAdminAnswer" xml:space="preserve">
+    <value>غالبًا لا، إذ تُثبّت الأدوات لمستخدمك. قد يطلب Windows السماح بتغيير مرة واحدة، مثل تشغيل ما تحتاج إليه حاوية قاعدة البيانات. اختر نعم.</value>
+  </data>
+    <data name="NewProjectFaqLineFails" xml:space="preserve">
+    <value>ماذا يحدث إذا فشل شيء ما؟</value>
+  </data>
+    <data name="NewProjectFaqLineFailsAnswer" xml:space="preserve">
+    <value>تتابع الخطوات الأخرى عملها. وفي النهاية ترى ما فشل، مع السطر الدقيق الذي يصلحه. إذا تعثرت، اكتب إلينا.</value>
+  </data>
+    <data name="NewProjectFaqCode" xml:space="preserve">
+    <value>هل أحتاج إلى معرفة البرمجة؟</value>
+  </data>
+    <data name="NewProjectFaqCodeAnswer" xml:space="preserve">
+    <value>لا. تخبر الذكاء الاصطناعي بما تريده بكلمات بسيطة؛ فيبنيه ويشغّل الاختبارات ويشرح التغيير. تلصق سطرًا واحدًا مرة واحدة.</value>
+  </data>
+    <data name="NewProjectFaqAccount" xml:space="preserve">
+    <value>هل أحتاج إلى حساب؟</value>
+  </data>
+  <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
+    <value>ليس للبدء. تنشئ حسابًا عندما تحصل على ترخيص مشروعك، بما في ذلك الترخيص المجاني لمشروعك الأول، أو عندما تريد منا مراقبة تطبيقك المباشر وإخبارك عندما يتعطل شيء.</value>
+  </data>
+    <data name="NewProjectFaqCost" xml:space="preserve">
+    <value>ما التكلفة؟</value>
+  </data>
+    <data name="NewProjectFaqCostAnswer" xml:space="preserve">
+    <value>إنشاء مشروعك لا يكلف شيئًا. أما بناؤه وتشغيله فيكلفان: خطة وكيل الذكاء الاصطناعي لديك، وخادمًا بعد النشر (نحو {0} شهريًا)، ومتاجر التطبيقات إذا نشرت فيها (Apple بسعر 99 دولارًا سنويًا، وGoogle بسعر 25 دولارًا لمرة واحدة).</value>
+  </data>
+    <data name="NewProjectFaqReady" xml:space="preserve">
+    <value>هل هو جاهز للعملاء الحقيقيين؟</value>
+  </data>
+    <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
+    <value>نعم. يتوفر تسجيل الدخول باستخدام مفاتيح المرور والتحقق بخطوتين، والأدوار والأذونات، وفصل بيانات كل شركة على الخادم، والاختبارات والفحوصات التلقائية منذ الدقيقة الأولى.</value>
+  </data>
+  <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+    <value>ما الذي لا يصل أبدًا من مشروعي إلى bit Fabric؟</value>
+  </data>
+  <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+    <value>بحكم التصميم، كوده وبياناته ومستخدموه ومطالباته: تبقى على حاسوبك، وعلى خادمك، ومع الذكاء الاصطناعي الذي تختاره.</value>
+  </data>
+    <data name="NewProjectFaqDisappears" xml:space="preserve">
+    <value>ماذا لو اختفت bit Fabric؟</value>
+  </data>
+    <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
+    <value>سيستمر تطبيقك في العمل. شفرته موجودة في مستودعك وبياناته على خادمك؛ ولا شيء منه يعمل على خوادمنا. وإذا لم نُصدر أي ترخيص لمدة 90 يومًا متتالية ولم ننقل ترخيص bit Fabric إلى شركة أخرى، يمكن مواصلة تطوير كل مشروع دون ترخيص، ولا يعود مفتاح الترخيص يقيّده.</value>
+  </data>
+    <data name="NewProjectFaqComputer" xml:space="preserve">
+    <value>ما الحاسوب الذي أحتاج إليه؟</value>
+  </data>
+    <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
+    <value>نظام Windows 10 أو 11، أو جهاز Mac، أو Linux، مع ذاكرة لا تقل عن 8 جيجابايت (16 جيجابايت لنظام Android) و{0} جيجابايت من المساحة الخالية، وأكثر لكل تطبيق أصلي تُعدّه.</value>
+  </data>
+    <data name="NewProjectFaqOnPhone" xml:space="preserve">
+    <value>هل يمكنني فعل ذلك على هاتفي؟</value>
+  </data>
+    <data name="NewProjectFaqOnPhoneAnswer" xml:space="preserve">
+    <value>يمكنك الإجابة عن الأسئلة هنا وإرسالها إلى حاسوبك. يُنشأ المشروع نفسه على حاسوب.</value>
+  </data>
+</root>

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="CalendarNextButtonTitle" xml:space="preserve">
+    <value>Nästa</value>
+  </data>
+    <data name="AppHomeAFullCalendar" xml:space="preserve">
+    <value>...en fullständig kalender...</value>
+  </data>
+    <data name="AppHomeAndEveryPageOfYourAppTakesIt" xml:space="preserve">
+    <value>...och varje sida i din app använder det.</value>
+  </data>
+    <data name="AppHomeAndItRunsOnEveryPlatform" xml:space="preserve">
+    <value>...och den körs på alla plattformar.</value>
+  </data>
+    <data name="AppHomeAndTheAppReadsItAtOnce" xml:space="preserve">
+    <value>...och appen läser det direkt.</value>
+  </data>
+    <data name="AppHomeAskItToGiveYourAppThatLook" xml:space="preserve">
+    <value>...be den ge din app det utseendet...</value>
+  </data>
+    <data name="AppHomeChartsAnd100MoreReadyToUse" xml:space="preserve">
+    <value>...diagram och 100 till, redo att användas.</value>
+  </data>
+    <data name="AppHomeFeatureByFeatureWithItsBusinessRules" xml:space="preserve">
+    <value>...funktion för funktion, med dess verksamhetsregler...</value>
+  </data>
+    <data name="AppHomeFindsTheCauseAndFixesItWithATestThat" xml:space="preserve">
+    <value>...hittar orsaken och åtgärdar den med ett test som misslyckas utan korrigeringen...</value>
+  </data>
+    <data name="AppHomeItGoesToYourOwnServerAndDomain" xml:space="preserve">
+    <value>...går den säkert och till låg kostnad till din egen server och domän.</value>
+  </data>
+    <data name="AppHomeResizeItDrawOnItAndMoreWithout" xml:space="preserve">
+    <value>...ändra storlek på den, rita på den och mer, utan en annan app.</value>
+  </data>
+    <data name="AppHomeSoCheckoutWorksAgainAndStaysThatWay" xml:space="preserve">
+    <value>...så att kassan fungerar igen och fortsätter att göra det.</value>
+  </data>
+    <data name="AppHomeThenTheCodeWithAutomatedUITests" xml:space="preserve">
+    <value>...sedan koden, med automatiserade UI-tester bakom varje ändring.</value>
+  </data>
+    <data name="AppHomeTurnIt" xml:space="preserve">
+    <value>...vänd den...</value>
+  </data>
+    <data name="AppHomeYourAIBringsThemIntoYourProjectKeeps" xml:space="preserve">
+    <value>...din AI tar in dem i projektet, behåller ditt teams egna ändringar och bygger och testar allt.</value>
+  </data>
+    <data name="AppHomeADataGridToSearchSortAndPageThrough" xml:space="preserve">
+    <value>Ett datarutnät, för att söka, sortera och bläddra mellan sidor...</value>
+  </data>
+    <data name="AppHomeATestThatFailsWithoutTheFix" xml:space="preserve">
+    <value>Ett test som misslyckas utan korrigeringen</value>
+  </data>
+    <data name="AppHomeAddDiscountCodes" xml:space="preserve">
+    <value>Lägg till rabattkoder</value>
+  </data>
+    <data name="AppHomeAddStock" xml:space="preserve">
+    <value>Lägg till lager</value>
+  </data>
+    <data name="AppHomeAskYourAIToPutTheAppOnline" xml:space="preserve">
+    <value>Be din AI att lägga ut appen online …</value>
+  </data>
+    <data name="AppHomeBringOverAnAppYouAlreadyHave" xml:space="preserve">
+    <value>Flytta över en app du redan har …</value>
+  </data>
+    <data name="AppHomeBringOverOurOldInvoicingApp" xml:space="preserve">
+    <value>Flytta över vår gamla faktureringsapp</value>
+  </data>
+    <data name="AppHomeCheckoutFailedUsers" xml:space="preserve">
+    <value>Kassan misslyckades · {0} användare</value>
+  </data>
+    <data name="AppHomeCode" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+    <data name="AppHomeCropAPhotoInTheApp" xml:space="preserve">
+    <value>Beskär ett foto i appen …</value>
+  </data>
+    <data name="AppHomeDesign" xml:space="preserve">
+    <value>Design</value>
+  </data>
+    <data name="AppHomeDiscountCodesWithASpaceAtTheEnd" xml:space="preserve">
+    <value>Rabattkoder med ett mellanslag i slutet</value>
+  </data>
+    <data name="AppHomeFasterPages" xml:space="preserve">
+    <value>Snabbare sidor</value>
+  </data>
+    <data name="AppHomeFirewall" xml:space="preserve">
+    <value>Brandvägg</value>
+  </data>
+    <data name="AppHomeFreshFlowersDeliveredToday" xml:space="preserve">
+    <value>Färska blommor, levererade idag.</value>
+  </data>
+    <data name="AppHomeHandmadeMugsShippedInADay" xml:space="preserve">
+    <value>Handgjorda muggar, skickas inom en dag.</value>
+  </data>
+    <data name="AppHomeHoldTheBarcodeInTheFrame" xml:space="preserve">
+    <value>Håll streckkoden i ramen</value>
+  </data>
+    <data name="AppHomeInvoices" xml:space="preserve">
+    <value>Fakturor</value>
+  </data>
+    <data name="AppHomeKept" xml:space="preserve">
+    <value>Behållen</value>
+  </data>
+    <data name="AppHomeLogsAndBackgroundJobs" xml:space="preserve">
+    <value>Loggar och bakgrundsjobb</value>
+  </data>
+    <data name="AppHomeMakeMyAppLookLikeBloomflowersCom" xml:space="preserve">
+    <value>Få min app att se ut som bloomflowers.com</value>
+  </data>
+    <data name="AppHomeNewComponents" xml:space="preserve">
+    <value>Nya komponenter</value>
+  </data>
+    <data name="AppHomeNow" xml:space="preserve">
+    <value>Nu</value>
+  </data>
+    <data name="AppHomeOnItItsColorsFontsAndCornersOnEvery" xml:space="preserve">
+    <value>Jag tar hand om det: dess färger, typsnitt och hörn på varje sida.</value>
+  </data>
+    <data name="AppHomeOurTeamMakes500ImprovementsAMonth" xml:space="preserve">
+    <value>Vårt team gör över 500 förbättringar i månaden …</value>
+  </data>
+    <data name="AppHomePlaceOrder" xml:space="preserve">
+    <value>Lägg beställning</value>
+  </data>
+    <data name="AppHomePlan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+    <data name="AppHomePointTheCameraAtACode" xml:space="preserve">
+    <value>Rikta kameran mot en kod …</value>
+  </data>
+    <data name="AppHomeProductPhoto" xml:space="preserve">
+    <value>Produktfoto</value>
+  </data>
+    <data name="AppHomePutMyAppOnline" xml:space="preserve">
+    <value>Lägg ut min app online</value>
+  </data>
+    <data name="AppHomeRead" xml:space="preserve">
+    <value>Läs</value>
+  </data>
+    <data name="AppHomeReadyToShip" xml:space="preserve">
+    <value>Redo att skickas</value>
+  </data>
+    <data name="AppHomeReports" xml:space="preserve">
+    <value>Rapporter</value>
+  </data>
+    <data name="AppHomeRequirements" xml:space="preserve">
+    <value>Krav</value>
+  </data>
+    <data name="AppHomeSales" xml:space="preserve">
+    <value>Försäljning</value>
+  </data>
+    <data name="AppHomeSecurityFixes" xml:space="preserve">
+    <value>Säkerhetsåtgärder</value>
+  </data>
+    <data name="AppHomeSettingUp" xml:space="preserve">
+    <value>Konfigurerar …</value>
+  </data>
+    <data name="AppHomeShowTheAIASiteOrADesignYouLike" xml:space="preserve">
+    <value>Visa AI:n en webbplats eller design du gillar …</value>
+  </data>
+    <data name="AppHomeSomeUsersCanTCheckOutSinceThis" xml:space="preserve">
+    <value>Vissa användare kan inte slutföra köp sedan i morse</value>
+  </data>
+    <data name="AppHomeSomethingSWrongOnYourLiveAppTellYour" xml:space="preserve">
+    <value>Är något fel i din liveapp? Berätta för din AI: den läser fel och loggar utan att ändra något där …</value>
+  </data>
+    <data name="AppHomeTheAIWorksLikeATeamOfExperienced" xml:space="preserve">
+    <value>AI:n fungerar som ett team av erfarna utvecklare: först frågorna, planen och en design som du godkänner...</value>
+  </data>
+    <data name="AppHomeTheCause" xml:space="preserve">
+    <value>Orsaken</value>
+  </data>
+    <data name="AppHomeTheFix" xml:space="preserve">
+    <value>Lösningen</value>
+  </data>
+    <data name="AppHomeTheOldApp" xml:space="preserve">
+    <value>Den gamla appen</value>
+  </data>
+    <data name="AppHomeThisMonthSImprovements" xml:space="preserve">
+    <value>Förbättringarna den här månaden</value>
+  </data>
+    <data name="AppHomeUITests" xml:space="preserve">
+    <value>UI-tester</value>
+  </data>
+    <data name="AppHomeUpdateMyProject" xml:space="preserve">
+    <value>Uppdatera mitt projekt</value>
+  </data>
+    <data name="AppHomeWaitingForYou" xml:space="preserve">
+    <value>Väntar på dig</value>
+  </data>
+    <data name="AppHomeWhatSNew" xml:space="preserve">
+    <value>Vad är nytt</value>
+  </data>
+    <data name="AppHomeYourOrder" xml:space="preserve">
+    <value>Din beställning</value>
+  </data>
+    <data name="AppHomeYourShop" xml:space="preserve">
+    <value>Din butik</value>
+  </data>
+    <data name="AppHomeYourTeamSChanges" xml:space="preserve">
+    <value>Ditt teams ändringar</value>
+  </data>
+    <data name="AppHomeImprovementsThisMonth" xml:space="preserve">
+    <value>förbättringar den här månaden</value>
+  </data>
+    <data name="AppHomeThisMonth" xml:space="preserve">
+    <value>den här månaden</value>
+  </data>
+    <data name="AppHomeInStock" xml:space="preserve">
+    <value>{0} i lager</value>
+  </data>
+    <data name="AppHomePassed" xml:space="preserve">
+    <value>{0} godkända</value>
+  </data>
+    <data name="AppHomeOrderPlaced2" xml:space="preserve">
+    <value>✓ Beställning lagd</value>
+  </data>
+    <data name="AppHome100Components" xml:space="preserve">
+    <value>100+ komponenter</value>
+  </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>White label</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>Var och en av dina kunder får din app under sitt eget varumärke: sin logotyp, sin färg, sin AI-assistents namn och sin domän.</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>De här två butikerna är en och samma app. Var och en har sina egna produkter och data, och projektets egna tester kontrollerar att ingen av dem ser den andras. Ägaren väljer logotyp, färg och AI-assistentens namn på en inställningssida, utan utvecklare, och kan ansluta en egen domän. Öppna båda och jämför.</value>
+  </data>
+    <data name="AppHomeAIDLC" xml:space="preserve">
+    <value>AI som din utvecklare</value>
+  </data>
+    <data name="AppHomeAlwaysUpToDate" xml:space="preserve">
+    <value>Alltid uppdaterad</value>
+  </data>
+    <data name="AppHomeBarcodeScanner" xml:space="preserve">
+    <value>Streckkodsläsare</value>
+  </data>
+    <data name="AppHomeBatteriesIncluded" xml:space="preserve">
+    <value>Allt ingår</value>
+  </data>
+    <data name="AppHomeBringAnAppYouAlreadyHaveOverFeature" xml:space="preserve">
+    <value>Flytta över en app du redan har, funktion för funktion. Flera agenter arbetar med den samtidigt, var och en med sin del, så det går snabbt och varje funktion kontrolleras.</value>
+  </data>
+    <data name="AppHomeCropResizeAndDrawOnImagesInTheApp" xml:space="preserve">
+    <value>Beskär, ändra storlek på och rita på bilder i appen.</value>
+  </data>
+    <data name="AppHomeDataGridSchedulerChartsRichText" xml:space="preserve">
+    <value>Datagrid, schemaläggare, diagram, RTF-redigerare, datumintervallväljare, trädvy och över 2 300 ikoner.</value>
+  </data>
+    <data name="AppHomeDeploy" xml:space="preserve">
+    <value>Distribuera</value>
+  </data>
+    <data name="AppHomeImageEditor" xml:space="preserve">
+    <value>Bildredigerare</value>
+  </data>
+    <data name="AppHomeOurTeamMakes500ImprovementsAMonthOn" xml:space="preserve">
+    <value>Vårt team gör i genomsnitt över 500 förbättringar i månaden. Din AI tar in dem i ditt projekt och bevarar dina egna ändringar.</value>
+  </data>
+    <data name="AppHomePort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+    <data name="AppHomeRebrand" xml:space="preserve">
+    <value>Byt varumärke</value>
+  </data>
+    <data name="AppHomeScanQRCodesAndBarcodesWithTheCamera" xml:space="preserve">
+    <value>Skanna QR-koder och streckkoder med kameran.</value>
+  </data>
+    <data name="AppHomeSeeEveryComponent" xml:space="preserve">
+    <value>Se varje komponent</value>
+  </data>
+    <data name="AppHomeShowTheAIASiteOrADesignYouLikeAnd" xml:space="preserve">
+    <value>Visa AI:n en webbplats eller design du gillar, så får din app dess utseende.</value>
+  </data>
+    <data name="AppHomeTellYourAIWhatWentWrongOnTheLiveApp" xml:space="preserve">
+    <value>Berätta för din AI vad som gick fel i den aktiva appen: den hittar orsaken utan att ändra något där och åtgärdar det med ett test, så att problemet förblir löst.</value>
+  </data>
+    <data name="AppHomeTheAIWorksLikeATeamOfExperienced2" xml:space="preserve">
+    <value>Så att du får arbete av hög kvalitet utan att vara teknisk: AI:n arbetar som ett team av erfarna utvecklare, med automatiska UI-tester bakom varje ändring.</value>
+  </data>
+    <data name="AppHomeThePartsOfAnAppNobodyWantsToBuild" xml:space="preserve">
+    <value>De delar av en app som ingen vill bygga igen. Varje färdig del är tokens och tid som din AI inte lägger, och säkerhet, tillgänglighet och GDPR som den inte behöver få rätt på egen hand.</value>
+  </data>
+    <data name="AppHomeToYourOwnServerEasilyAndSecurelyAtA" xml:space="preserve">
+    <value>Till din egen server, enkelt och säkert, till låg kostnad.</value>
+  </data>
+    <data name="AppHomeTroubleshoot" xml:space="preserve">
+    <value>Felsökning</value>
+  </data>
+    <data name="AppHomeYourAILooksIntoTheLiveApp" xml:space="preserve">
+    <value>Din AI tittar in i den aktiva appen</value>
+  </data>
+    <data name="AppHomeYourAILooksIntoTheLiveAppText" xml:space="preserve">
+    <value>dev-mcp låter din egen AI, inte bit Fabric, läsa den aktiva appens data och loggar, skrivskyddat, hitta vad som gick sönder och åtgärda det.</value>
+  </data>
+    <data name="AppHomeAThirdPartyServiceStoppedWorkingThis" xml:space="preserve">
+    <value>Har en tredjepartstjänst slutat fungera i morse? Fråga din AI i VS Code: dev-mcp låter den läsa den aktiva appens loggar och data, skrivskyddat...</value>
+  </data>
+    <data name="AppHomeShippingRatesFromShipFastHavenTWorked" xml:space="preserve">
+    <value>Fraktpriserna från ShipFast har inte fungerat sedan i morse.</value>
+  </data>
+    <data name="AppHomeProductionReadOnly" xml:space="preserve">
+    <value>Produktion · skrivskyddat</value>
+  </data>
+    <data name="AppHomeShipFastAnswersWithAnErrorSince0800" xml:space="preserve">
+    <value>ShipFast svarar med ett fel sedan 08:00</value>
+  </data>
+    <data name="AppHomeOrdersWaitingForARate" xml:space="preserve">
+    <value>{0} beställningar väntar på ett pris</value>
+  </data>
+    <data name="AppHomeSoYourOwnAINotBitFabricFindsThe" xml:space="preserve">
+    <value>...så att din egen AI, inte bit Fabric, hittar orsaken och åtgärdar den, utan att ändra något där.</value>
+  </data>
+    <data name="AppHomeShipFastMovedToANewVersionOfIts" xml:space="preserve">
+    <value>ShipFast bytte till en ny version av sitt API i morse</value>
+  </data>
+    <data name="AppHomeNothingChangedOnTheLiveApp" xml:space="preserve">
+    <value>Inget ändrades i den aktiva appen</value>
+  </data>
+  <data name="AppHomeAddingALibraryTakesALittleSetup" xml:space="preserve">
+    <value>Att lägga till ett bibliotek kräver lite konfiguration, som din AI gör åt dig.</value>
+  </data>
+  <data name="AppHomeAnyLibraryYouNeed" xml:space="preserve">
+    <value>Vilket bibliotek du än behöver</value>
+  </data>
+  <data name="AppHomeAnyLibraryYouNeedText" xml:space="preserve">
+    <value>Inte bara våra: din AI kan ta in vilket användbart bibliotek som helst, på webben, servern och i varje app.</value>
+  </data>
+  <data name="AppHomeAnyLibraryLead" xml:space="preserve">
+    <value>Din apps gränssnitt körs i webbläsaren och, i dess appar, i en WebView, så HTML, CSS och JavaScript fungerar där, och det gör även C# .NET: via WebAssembly i webbläsaren och nativt i apparna. Utanför webbläsaren körs dess kod nativt, så Java- och Kotlin-bibliotek fungerar på Android, och Swift- och Objective-C-bibliotek på iPhone, iPad och Mac. Den kör redan sin egen JavaScript i webbläsaren och i WebView, och Firebases eget native-bibliotek för pushnotiser på Android. Den tar även alla andra bibliotek:</value>
+  </data>
+  <data name="AppHomeAnyLibraryCSharp" xml:space="preserve">
+    <value>Vilket paket som helst, direkt från NuGet</value>
+  </data>
+  <data name="AppHomeAnyLibraryJavaScript" xml:space="preserve">
+    <value>Vilket paket som helst, direkt från npm</value>
+  </data>
+  <data name="AppHomeAnyLibraryJavaAndKotlin" xml:space="preserve">
+    <value>Android-bibliotek, direkt från Maven</value>
+  </data>
+  <data name="AppHomeAnyLibraryObjectiveC" xml:space="preserve">
+    <value>Bibliotek för iPhone, iPad och Mac, via en bindning som din AI skriver</value>
+  </data>
+</root>

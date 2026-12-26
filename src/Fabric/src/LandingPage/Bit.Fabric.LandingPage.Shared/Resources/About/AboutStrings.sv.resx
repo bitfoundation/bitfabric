@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutBitFabricPageTitle" xml:space="preserve">
+    <value>Om bit Fabric: vad namnet betyder, och vem som gör det</value>
+  </data>
+  <data name="AboutBitFabricPageDescription" xml:space="preserve">
+    <value>Vad namnet bit Fabric betyder, principerna det är byggt på och vem som gör det: BitPlatform, i Nederländerna, teamet bakom bit platform.</value>
+  </data>
+  <data name="AboutEyebrow" xml:space="preserve">
+    <value>Om bit Fabric</value>
+  </data>
+  <data name="AboutLead" xml:space="preserve">
+    <value>bit Fabric ger dig varpen: en app med full funktionalitet från dag ett, på webben, Android, iOS, Windows och macOS. Din egen AI väver in din produkt i den på din dator, och den körs på din egen server. Det är vad namnet betyder.</value>
+  </data>
+  <data name="AboutStoryTitle" xml:space="preserve">
+    <value>Vad namnet betyder</value>
+  </data>
+  <data name="AboutStoryIntro" xml:space="preserve">
+    <value>I en vävstol är varpen de trådar som spänns innan vävningen börjar, och inslaget är tråden som vävs genom dem och skapar mönstret. Ett tyg behöver båda.</value>
+  </data>
+  <data name="AboutWarpTitle" xml:space="preserve">
+    <value>Varpen: klar från dag ett</value>
+  </data>
+  <data name="AboutWarpText" xml:space="preserve">
+    <value>Det som varje app behöver, byggt och testat före din första prompt: en komplett identitetslösning, många företag i en app, en adminpanel, en AI-assistent, alla språk och appar för alla enheter.</value>
+  </data>
+  <data name="AboutWeftTitle" xml:space="preserve">
+    <value>Inslaget: din idé</value>
+  </data>
+  <data name="AboutWeftText" xml:space="preserve">
+    <value>Sidorna, reglerna och utseendet som gör din produkt till din. Din AI väver in dem på din dator och lägger sin tid på det som bara du kan beskriva.</value>
+  </data>
+  <data name="AboutFabricTitle" xml:space="preserve">
+    <value>Tyget: helt ditt</value>
+  </data>
+  <data name="AboutFabricText" xml:space="preserve">
+    <value>Ett stycke, och varje tråd i det är din: koden i ditt kodförråd, appen på din server, dina användare i din egen databas. Ingenting av det finns hos oss.</value>
+  </data>
+  <data name="AboutPrinciplesTitle" xml:space="preserve">
+    <value>Principerna det är byggt på</value>
+  </data>
+  <data name="AboutPrinciplesIntro" xml:space="preserve">
+    <value>När två sätt att bygga något drar åt olika håll är det de här som avgör.</value>
+  </data>
+  <data name="AboutPrincipleYoursTitle" xml:space="preserve">
+    <value>Ditt från början</value>
+  </data>
+  <data name="AboutPrincipleYoursText" xml:space="preserve">
+    <value>Din kod, ditt kodförråd, din databas, din server och dina nycklar skapas i dina egna konton. Det finns ingen exportknapp, eftersom ingenting av ditt finns hos oss.</value>
+  </data>
+  <data name="AboutPrincipleProductFirstTitle" xml:space="preserve">
+    <value>Det du får kommer först</value>
+  </data>
+  <data name="AboutPrincipleProductFirstText" xml:space="preserve">
+    <value>Varje sida visar vad du får innan den visar hur du får det. Den enda raden du klistrar in kommer sist, med enkla ord om var du ska klistra in den.</value>
+  </data>
+  <data name="AboutPrincipleQuietTitle" xml:space="preserve">
+    <value>En rad, sedan tystnad</value>
+  </data>
+  <data name="AboutPrincipleQuietText" xml:space="preserve">
+    <value>Raden du klistrar in frågar dig ingenting och visar varje steg medan det pågår. Om ett steg misslyckas säger den vad som misslyckades och exakt vilken rad som åtgärdar det.</value>
+  </data>
+  <data name="AboutPrincipleExplainTitle" xml:space="preserve">
+    <value>Förklarat innan det händer</value>
+  </data>
+  <data name="AboutPrincipleExplainText" xml:space="preserve">
+    <value>Innan något installeras ser du vad det är, hur stort det är och hur lång tid det tar. Före en stor ändring berättar din AI sin plan för dig.</value>
+  </data>
+  <data name="AboutPrincipleWordsTitle" xml:space="preserve">
+    <value>Dina ord, inte jargong</value>
+  </data>
+  <data name="AboutPrincipleWordsText" xml:space="preserve">
+    <value>Du får frågor om din verksamhet, inte om teknik. Där en teknisk term hjälper står den inom parentes, som i: en app för flera kundföretag (flera klienter).</value>
+  </data>
+  <data name="AboutPrincipleReadOnlyTitle" xml:space="preserve">
+    <value>Din liveapp är skrivskyddad för AI</value>
+  </data>
+  <data name="AboutPrincipleReadOnlyText" xml:space="preserve">
+    <value>Din AI kan läsa din liveapps data och loggar för att hitta ett problem, men kan inte ändra dem. Allt som skulle låta en AI ändra din liveapp måste fråga dig först, varje gång.</value>
+  </data>
+  <data name="AboutPrincipleCostTitle" xml:space="preserve">
+    <value>Kostnaden före utgiften</value>
+  </data>
+  <data name="AboutPrincipleCostText" xml:space="preserve">
+    <value>Ditt AI-abonnemang, din server, appbutikernas konton och kostnaden för varje sms redovisas i klartext innan du binder dig till något av dem.</value>
+  </data>
+  <data name="AboutPrincipleSafeTitle" xml:space="preserve">
+    <value>Säkert från första versionen</value>
+  </data>
+  <data name="AboutPrincipleSafeText" xml:space="preserve">
+    <value>Det ett projekt börjar med måste vara säkert för riktiga användare: inloggning som kontrolleras på servern, krypterade anslutningar och gränser för upprepade försök. Säkerheten får aldrig bero på att du frågar din AI på rätt sätt.</value>
+  </data>
+  <data name="AboutPrincipleReplaceableTitle" xml:space="preserve">
+    <value>Allt vårt kan ersättas</value>
+  </data>
+  <data name="AboutPrincipleReplaceableText" xml:space="preserve">
+    <value>Övervakningen läser en standardiserad hälsorapport som vilken annan övervakning som helst också kan läsa, och din statussida och dess historik kan exporteras. Om du lämnar bit Fabric märker din app det inte ens.</value>
+  </data>
+  <data name="AboutWhoTitle" xml:space="preserve">
+    <value>Vem som gör det</value>
+  </data>
+  <data name="AboutWhoIntro" xml:space="preserve">
+    <value>bit Fabric görs av {0}, i Leeuwarden i Nederländerna: teamet bakom bit platform, öppen källkod-projektet som varje app som skapas med bit Fabric är byggd på.</value>
+  </data>
+  <data name="AboutSeeTrust" xml:space="preserve">
+    <value>Vad bit Fabric ser, och hur du kontrollerar det</value>
+  </data>
+</root>

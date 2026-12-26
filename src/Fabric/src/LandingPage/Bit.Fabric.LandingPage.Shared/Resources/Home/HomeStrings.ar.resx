@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HomePageTitle" xml:space="preserve">
+    <value>bit Fabric: أنشئ باستخدام الذكاء الاصطناعي. وامتلك كل شيء.</value>
+  </data>
+  <data name="NewProjectReleaseNew" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+    <data name="AppHomeBuildWithAIOwnEverything" xml:space="preserve">
+    <value>أنشئ باستخدام الذكاء الاصطناعي. وامتلك كل شيء.</value>
+  </data>
+    <data name="AppHomeWhiteLabelAsk" xml:space="preserve">
+      <value>اسأل {0}</value>
+    </data>
+    <data name="AppHomeGitHubStars" xml:space="preserve">
+    <value>نجوم GitHub</value>
+  </data>
+  <data name="AppHomeDayOnePayments" xml:space="preserve">
+    <value>المدفوعات عبر Stripe وGoogle Play وApp Store</value>
+  </data>
+    <data name="AppHomeContributors" xml:space="preserve">
+    <value>المساهمون</value>
+  </data>
+    <data name="AppHomeImprovementsAMonth" xml:space="preserve">
+    <value>تحسينات شهريًا</value>
+  </data>
+    <data name="AppHomeCopySectionLink" xml:space="preserve">
+    <value>نسخ رابط هذا القسم</value>
+    </data>
+    <data name="AppHomeLinkCopied" xml:space="preserve">
+    <value>تم نسخ الرابط</value>
+    </data>
+  <data name="AppHomeCompareOnDayOne" xml:space="preserve">
+    <value>في اليوم الأول</value>
+  </data>
+  <data name="AppHomeCompareHostedOnDayOne" xml:space="preserve">
+    <value>تطبيق يعمل</value>
+  </data>
+  <data name="AppHomeCompareEmptyOnDayOne" xml:space="preserve">
+    <value>لا شيء بعد: ينفق الذكاء الاصطناعي لديك الرموز في بناء واختبار ما يحتاجه كل تطبيق</value>
+  </data>
+  <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
+    <value>تطبيق كامل الميزات على الويب وAndroid وiOS وWindows وmacOS</value>
+  </data>
+  <data name="AppHomeCompareSecurity" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="AppHomeCompareHostedSecurity" xml:space="preserve">
+    <value>يكتبه ذكاؤهم الاصطناعي من مطالباتك، كما في مشروع فارغ</value>
+  </data>
+  <data name="AppHomeCompareEmptySecurity" xml:space="preserve">
+    <value>مكتوب من الصفر بواسطة ذكائك الاصطناعي، حيث تتسلل الثغرات الأمنية</value>
+  </data>
+  <data name="AppHomeCompareFabricSecurity" xml:space="preserve">
+    <value>مدمج ومختبر قبل أول مطالبة منك</value>
+  </data>
+  <data name="AppHomeCompareHostedCode" xml:space="preserve">
+    <value>تُبنى وتعمل على منصتهم، وتُصدَّر عند الطلب</value>
+  </data>
+  <data name="AppHomeCompareEmptyCode" xml:space="preserve">
+    <value>على حاسوبك</value>
+  </data>
+  <data name="AppHomeCompareFabricCode" xml:space="preserve">
+    <value>على حاسوبك وخادمك الخاص، ولا تكون لدينا أبدًا</value>
+  </data>
+  <data name="AppHomeCompareYourPrompts" xml:space="preserve">
+    <value>مطالباتك</value>
+  </data>
+  <data name="AppHomeCompareHostedPrompts" xml:space="preserve">
+    <value>تُرسل إليهم وتُحفظ مع مشروعك</value>
+  </data>
+  <data name="AppHomeCompareOnlyToYourAI" xml:space="preserve">
+    <value>إلى الذكاء الاصطناعي الذي اخترته فقط*</value>
+  </data>
+  <data name="AppHomeCompareHostedUsers" xml:space="preserve">
+    <value>في قاعدة بيانات يستضيفونها، افتراضيًا</value>
+  </data>
+  <data name="AppHomeCompareEmptyUsers" xml:space="preserve">
+    <value>لك بعد أن يبني ذكاؤك الاصطناعي تسجيل الدخول، أو لدى موفر هوية يتقاضى رسومًا لكل مستخدم</value>
+  </data>
+  <data name="AppHomeCompareFabricUsers" xml:space="preserve">
+    <value>في قاعدة بياناتك الخاصة، مع حل هوية متكامل يشكّله ذكاؤك الاصطناعي كما تشاء</value>
+  </data>
+  <data name="AppHomeCompareTraining" xml:space="preserve">
+    <value>التدريب على عملك</value>
+  </data>
+  <data name="AppHomeCompareHostedTraining" xml:space="preserve">
+    <value>وعد في شروطهم</value>
+  </data>
+  <data name="AppHomeCompareEmptyTraining" xml:space="preserve">
+    <value>لا أحد في الوسط*</value>
+  </data>
+  <data name="AppHomeCompareFabricTraining" xml:space="preserve">
+    <value>لا شيء نعد به: فهو ليس لدينا أبدًا*</value>
+  </data>
+  <data name="AppHomeCompareWhatYouPay" xml:space="preserve">
+    <value>ما تدفعه</value>
+  </data>
+  <data name="AppHomeCompareHostedPay" xml:space="preserve">
+    <value>أرصدة تستهلكها كل مطالبة</value>
+  </data>
+  <data name="AppHomeCompareEmptyPay" xml:space="preserve">
+    <value>خطة الذكاء الاصطناعي لديك، ورموزها تُنفق على ما يحتاجه كل تطبيق</value>
+  </data>
+  <data name="AppHomeCompareFabricPay" xml:space="preserve">
+    <value>خطة الذكاء الاصطناعي لديك وخادمك؛ ولا أرصدة منا</value>
+  </data>
+  <data name="AppHomeCompareNote" xml:space="preserve">
+    <value>* يبني الذكاء الاصطناعي لديك على حاسوبك، وما يراه أمر بينك وبين الذكاء الاصطناعي الذي اخترته: بعض الخطط الفردية تتدرب على جلساتك ما لم توقف ذلك، وخطط الأعمال لا تفعل، والنموذج الذي يعمل على حاسوبك يُبقي كل شيء عليه.</value>
+  </data>
+    <data name="AppHomeHeroLead" xml:space="preserve">
+    <value>يبني الذكاء الاصطناعي الخاص بك تطبيقك على حاسوبك، ويبدأ متكاملًا على الويب وAndroid وiOS وWindows وmacOS. الشفرة وقاعدة البيانات والخادم ملكك من البداية، فلا شيء تحتاج إلى تصديره ولا شيء تخسره إن توقفنا.</value>
+  </data>
+    <data name="AppHomeSeeDayOne" xml:space="preserve">
+    <value>شاهد مدى اكتمال اليوم الأول</value>
+  </data>
+    <data name="AppHomeSeeDayOneTitle" xml:space="preserve">
+    <value>تطبيق حقيقي بُني من نقطة البداية نفسها التي يبدأ منها مشروعك: إلى هذا الحد يمكن أن يكون مشروعك مكتملًا منذ اليوم الأول</value>
+  </data>
+    <data name="AppHomeStartingIsFree" xml:space="preserve">
+    <value>البدء مجاني · لا حاجة إلى التسجيل · اختر ما يحتاجه تطبيقك، ثم ابدأ البناء</value>
+  </data>
+    <data name="AppHomeNumbersLabel" xml:space="preserve">
+    <value>bit platform على GitHub</value>
+  </data>
+    <data name="AppHomeOwnTitle" xml:space="preserve">
+    <value>لا شيء لتصديره، لأن لا شيء يخصّك موجود لدينا</value>
+  </data>
+    <data name="AppHomeOwnIntro" xml:space="preserve">
+    <value>أصبح تصدير الشفرة سهلًا في كل مكان تقريبًا. ما يبقى خلفك هو الخادم والبيانات والاستضافة ومستخدموك. هنا، يبدأ كل ذلك في حساباتك أنت.</value>
+  </data>
+    <data name="AppHomeOwnLine" xml:space="preserve">
+    <value>لا يوجد زر تصدير، لأنه لا شيء لدينا لتصديره.</value>
+  </data>
+    <data name="AppHomeDayOneTitle" xml:space="preserve">
+    <value>متكامل من اليوم الأول. استضفه أينما شئت</value>
+  </data>
+    <data name="AppHomeDayOneIntro" xml:space="preserve">
+    <value>لا تبدأ من مشروع فارغ. ما يحتاجه كل تطبيق مبنيّ ومُختبَر قبل أول طلب منك، في مستودعك، حيث يستطيع ذكاؤك الاصطناعي قراءته كله وتغييره.</value>
+  </data>
+    <data name="AppHomeDayOneAssistant" xml:space="preserve">
+    <value>مساعد ذكاء اصطناعي داخل تطبيقك</value>
+  </data>
+    <data name="AppHomeDayOneAssistantText" xml:space="preserve">
+    <value>يلتزم بالموضوع، ويبحث في بيانات تطبيقك، ويحيل الأمر إلى شخص حين لا يستطيع المساعدة.</value>
+  </data>
+    <data name="AppHomeSeeEverythingAProjectStartsWith" xml:space="preserve">
+    <value>اطّلع على كل ما يبدأ به المشروع</value>
+  </data>
+    <data name="AppHomeKeepsRunning" xml:space="preserve">
+    <value>يستمر في العمل</value>
+  </data>
+    <data name="AppHomeKeepsRunningApp" xml:space="preserve">
+    <value>تطبيقك وقاعدة بياناته، على خادمك</value>
+  </data>
+    <data name="AppHomeKeepsRunningCode" xml:space="preserve">
+    <value>شفرتك، في مستودعك</value>
+  </data>
+    <data name="AppHomeKeepsRunningPipeline" xml:space="preserve">
+    <value>خط الإنتاج الذي يبنيه وينشره</value>
+  </data>
+    <data name="AppHomeKeepsRunningAI" xml:space="preserve">
+    <value>ذكاؤك الاصطناعي ومهاراته، على حاسوبك</value>
+  </data>
+    <data name="AppHomeStops" xml:space="preserve">
+    <value>يتوقف</value>
+  </data>
+    <data name="AppHomeStopsWhat" xml:space="preserve">
+    <value>فقط ما يعمل على bitfabric.co: المراقبة والتنبيهات وصفحات الحالة.</value>
+  </data>
+    <data name="AppHomeStopsHealth" xml:space="preserve">
+    <value>تقرير صحة تطبيقك عبر HTTP عادي، فتستطيع أي أداة مراقبة أخرى قراءته، ويمكن تصدير سجل الصحة وتقارير SLA.</value>
+  </data>
+    <data name="AppHomeUpgradesAreYours" xml:space="preserve">
+    <value>التحديثات لك أن تأخذها أو تتركها: يجلب ذكاؤك الاصطناعي تحسينات كل شهر، ⁦{0}⁩ في المتوسط، ويحافظ على تغييراتك. أو تتوقف عن أخذها.</value>
+  </data>
+    <data name="AppHomeHowTitle" xml:space="preserve">
+    <value>كيف يعمل: بضع إجابات، سطر واحد، ثم ذكاؤك الاصطناعي</value>
+  </data>
+    <data name="AppHomeHowAnswer" xml:space="preserve">
+    <value>أجب عن بضعة أسئلة</value>
+  </data>
+    <data name="AppHomeHowAnswerText" xml:space="preserve">
+    <value>اسم، والمنصات التي تريدها، وما يجب أن يفعله التطبيق. لا حاجة إلى حساب.</value>
+  </data>
+    <data name="AppHomeHowPaste" xml:space="preserve">
+    <value>الصق سطرًا واحدًا</value>
+  </data>
+    <data name="AppHomeHowPasteText" xml:space="preserve">
+    <value>يحتفظ المثبّت بأدواته الخاصة في مجلد المستخدم لديك، دون صلاحيات المسؤول. وهو سكربت قصير يمكنك قراءته أولًا.</value>
+  </data>
+    <data name="AppHomeHowBuild" xml:space="preserve">
+    <value>يبني ذكاؤك الاصطناعي فكرتك</value>
+  </data>
+    <data name="AppHomeHowBuildText" xml:space="preserve">
+    <value>يسأل عمّا يحتاج إلى معرفته، ويخطّط، ويعرض عليك التصميم على كل جهاز في Workbench، ثم يبني ويختبر ويراجع عمله قبل أن يقول إنه انتهى.</value>
+  </data>
+  <data name="AppHomeHowDeploy" xml:space="preserve">
+    <value>أطلق تطبيقك حيث تختار</value>
+  </data>
+  <data name="AppHomeHowDeployText" xml:space="preserve">
+    <value>Azure أو AWS أو أي مستضيف تختاره. ثم يراقبه bit Fabric، وبحكم التصميم لا يصل أبدًا إلى بياناته أو مستخدميه.</value>
+  </data>
+    <data name="AppHomeHowSigned" xml:space="preserve">
+    <value>الأداة التي يثبّتها هذا السطر مفتوحة المصدر، تبنيها GitHub Actions، وهي موقّعة ومُصدَّقة، فتستطيع التحقق من أن ما تشغّله هو ما نُشر.</value>
+  </data>
+    <data name="AppHomeQuestionAISeesCode" xml:space="preserve">
+    <value>هل يرى ذكائي الاصطناعي شفرتي؟</value>
+  </data>
+    <data name="AppHomeAnswerAISeesCode" xml:space="preserve">
+    <value>نعم، يرى الذكاء الاصطناعي الذي تختاره ما يقرؤه، وفق شروط خطته: بعض الخطط الفردية تتدرّب على جلساتك ما لم توقف ذلك، وخطط الأعمال لا تفعل. أما bit Fabric فلا يراها أبدًا. والنموذج الذي يعمل على حاسوبك يُبقي كل شيء عليه.</value>
+  </data>
+    <data name="AppHomeQuestionDeveloper" xml:space="preserve">
+    <value>هل يجب أن أكون مطوّرًا؟</value>
+  </data>
+  <data name="AppHomeAnswerDeveloper" xml:space="preserve">
+    <value>لا. يمنحك bit Fabric بساطة أداة بناء التطبيقات بالذكاء الاصطناعي على حاسوبك أنت: الذكاء الاصطناعي الخاص بك يبني تطبيقك ويصونه، ولا تكتب كوده أبدًا. إذا كنت تستخدم ChatGPT، فلديك بالفعل ما يلزم: Codex هو وكيل ChatGPT نفسه، بالحساب والخطة نفسيهما، ويعمل في مشروعك على حاسوبك. ولدى Claude بالطريقة نفسها Claude Code، ويعمل GitHub Copilot مثلهما. يسأل عما يحتاج إلى معرفته، ويخطط، ويعرض عليك التصميم، ويبني، ويشغّل الاختبارات ويراجع عمله قبل أن يقول إنه انتهى. وبمجرد إطلاق تطبيقك، يمكن لـ bit Fabric مراقبته، وتجد مهارات الذكاء الاصطناعي لديك ما يتعطل وتصلحه.</value>
+  </data>
+  <data name="AppHomeQuestionSetup" xml:space="preserve">
+    <value>ماذا لو لم يعمل شيء على حاسوبي؟</value>
+  </data>
+  <data name="AppHomeAnswerSetup" xml:space="preserve">
+    <value>يصلحه الذكاء الاصطناعي لديك، كما يفعل مع الباقي. لا تحتاج إلى تعلّم إعداد المشروع أو تصحيح أخطائه: السطر الذي تلصقه يثبّت الأدوات التي يحتاجها مشروعك، لمستخدمك أنت، ويأتي مشروعك بمهارات يتبعها الذكاء الاصطناعي لديك لتشغيله واختباره ومعرفة الخلل. أنت تقول ما تراه، بكلماتك الخاصة. كان مشروع كهذا يحتاج في السابق إلى مطوّر؛ أما bit Fabric فيسلّم هذا العمل إلى الذكاء الاصطناعي لديك.</value>
+  </data>
+  <data name="AppHomeQuestionRunning" xml:space="preserve">
+    <value>من يُبقي تطبيقي يعمل، ويصلحه عندما يتعطل شيء؟</value>
+  </data>
+  <data name="AppHomeAnswerRunning" xml:space="preserve">
+    <value>يصلح الذكاء الاصطناعي لديك تطبيقك، كما بناه، والأمر نفسه في أدوات البناء المستضافة: الخلل في تطبيقك يصلحه ذكاء اصطناعي تكتب له المطالبات، برصيدك. ما تشغّله لك أداة البناء المستضافة هو الخوادم، وAzure وAWS والسحابات الكبرى الأخرى تشغّلها بالقدر نفسه من الجودة: اختر Azure، وسيضع الذكاء الاصطناعي لديك قاعدة بياناتك على قاعدة البيانات المُدارة من Azure نفسها، التي تنسخها Azure احتياطيًا وتحدّثها. وعلى خادم Linux خاص بك، يخطط الذكاء الاصطناعي لديك نسخها الاحتياطية معك. ومع خطة، يفحص bit Fabric تطبيقك كل دقيقة ويخبرك أولًا عندما يتعطل شيء، مع إصلاح يطبقه الذكاء الاصطناعي لديك.</value>
+  </data>
+    <data name="AppHomeQuestionBuiltOn" xml:space="preserve">
+    <value>على أي أساس بُني؟</value>
+  </data>
+    <data name="AppHomeAnswerBuiltOn" xml:space="preserve">
+    <value>على bit platform، المفتوح المصدر على GitHub: ⁦{0}⁩ نجمة، و⁦{1}⁩ مساهم، و⁦{2}⁩ تنزيل. ويأتي مشروعك بتعليمات ومهارات لكل وكيل ذكاء اصطناعي رئيسي.</value>
+  </data>
+  <data name="AppHomeQuestionOpenSource" xml:space="preserve">
+    <value>هل bit Fabric مفتوح المصدر؟</value>
+  </data>
+  <data name="AppHomeAnswerOpenSource" xml:space="preserve">
+    <value>نحن نهتم بالمصادر المفتوحة. أكثر من 85% من كودنا، أي مكتبات bit platform التي يُبنى عليها تطبيقك، مفتوح المصدر بموجب ترخيص MIT، وسيبقى كذلك دائمًا. أما الباقي، أي bit Fabric نفسه، فمصدره متاح على GitHub، وتصبح كل نسخة منه مفتوحة المصدر بموجب ترخيص MIT بعد عامين من إصدارها. والكود الذي تكتبه أنت والذكاء الاصطناعي لديك ملكك في الحالتين.</value>
+  </data>
+    <data name="AppHomeQuestionMac" xml:space="preserve">
+    <value>هل أحتاج إلى Mac من أجل iOS؟</value>
+  </data>
+    <data name="AppHomeAnswerMac" xml:space="preserve">
+    <value>ليس لإصداره: خط إنتاج المشروع يبني كل التطبيقات، بما فيها iOS. تحتاج إلى Mac، تملكه أو تستأجره، فقط لتجربة تطبيق iOS أثناء البناء. أما النشر على App Store فيتطلب حساب مطوّر لدى Apple بسعر 99 دولارًا سنويًا.</value>
+  </data>
+  <data name="AppHomeSeeTrust" xml:space="preserve">
+    <value>من يصنعه، وما الذي يراه</value>
+  </data>
+  <data name="TrustCompany" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="TrustCompanyName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="TrustCompanyAddress" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="TrustCompanyKvk" xml:space="preserve">
+    <value>غرفة التجارة (KvK)</value>
+  </data>
+  <data name="TrustCompanyVat" xml:space="preserve">
+    <value>رقم ضريبة القيمة المضافة</value>
+  </data>
+  <data name="TrustCompanyContact" xml:space="preserve">
+    <value>التواصل</value>
+  </data>
+  <data name="TrustTeam" xml:space="preserve">
+    <value>الفريق الذي يقف وراء bit platform</value>
+  </data>
+  <data name="TrustCoFounders" xml:space="preserve">
+    <value>مؤسسوها المشاركون</value>
+  </data>
+  <data name="TrustCoFounderOn" xml:space="preserve">
+    <value>المؤسس المشارك {0} على {1}</value>
+  </data>
+  <data name="AppHomeDayOneStatusNotice" xml:space="preserve">
+    <value>يخبر المستخدمين عندما يتعطل شيء</value>
+  </data>
+  <data name="AppHomeDayOneStatusNoticeText" xml:space="preserve">
+    <value>عندما يتعطل تسجيل الدخول أو المدفوعات، يخبر التطبيق مستخدميه بما الخطأ وأن الفريق يعمل على ذلك.</value>
+  </data>
+  <data name="AppHomeStatusNoticeLead" xml:space="preserve">
+    <value>يقرأ التطبيق صفحة حالته ويخبر مستخدميه، داخل التطبيق مباشرة، عندما يكون هناك خطأ.</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhenTerm" xml:space="preserve">
+    <value>متى يسأل</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhen" xml:space="preserve">
+    <value>بعد بضع ثوانٍ من فتح التطبيق، وعندما يعود إليه المستخدم بعد فترة، وعندما يفشل طلب إلى خادمك؛ ولا يظل يسأل باستمرار</value>
+  </data>
+  <data name="AppHomeStatusNoticeShowsTerm" xml:space="preserve">
+    <value>ما يعرضه</value>
+  </data>
+  <data name="AppHomeStatusNoticeShows" xml:space="preserve">
+    <value>ما تعطل، وآخر تحديث، ومدى تقدم الإصلاح، أو الصيانة المخطط لها قبل يوم، مع زر إغلاق</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhereTerm" xml:space="preserve">
+    <value>أين</value>
+  </data>
+  <data name="AppHomeStatusNoticeWhere" xml:space="preserve">
+    <value>على الويب وفي تطبيقات Android وiOS وWindows، بلغة كل مستخدم</value>
+  </data>
+  <data name="AppHomeStatusNoticeAfter" xml:space="preserve">
+    <value>يقرأ صفحة حالة مشروعك في bit Fabric، أو أي صفحة متوافقة مع Statuspage.</value>
+  </data>
+  <data name="AppHomeFactCheckTitle" xml:space="preserve">
+    <value>تحقق من كلامنا في أقل من دقيقة</value>
+  </data>
+  <data name="AppHomeFactCheckLead" xml:space="preserve">
+    <value>لا تأخذ كلامنا على محمل الثقة. دع الذكاء الاصطناعي الذي تستخدمه وتثق به كل يوم يعطيك حكمًا أوليًا: يتحقق من ادعاءاتنا مقابل الكود المصدري، ويخبرك أي طريقة لبناء تطبيقك تناسب عملك: أداة بناء مستضافة بالذكاء الاصطناعي، أو bit Fabric، أو مشروع يبدؤه من الصفر.</value>
+  </data>
+  <data name="AppHomeFactCheckShowHow" xml:space="preserve">
+    <value>أرني كيف</value>
+  </data>
+  <data name="AppHomeFactCheckHide" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="AppHomeFactCheckYourAITitle" xml:space="preserve">
+    <value>لديك ChatGPT أو Claude أو ذكاء اصطناعي آخر؟</value>
+  </data>
+  <data name="AppHomeFactCheckYourAIText" xml:space="preserve">
+    <value>سلّمه هذا الموقع: كل ادعاء هنا مرتبط بمصدره، مقالًا كان أو الكود المصدري. انسخ هذا إلى الذكاء الاصطناعي لديك، واملأ بيانات عملك أو اختر أحد الأعمال أعلاه، وسيتحقق من bit Fabric ويخبرك، بناءً على عملك واحتياجاتك، أي طريقة لبناء تطبيقك تناسبك: أداة بناء مستضافة بالذكاء الاصطناعي، أو bit Fabric، أو مشروع يبدؤه من الصفر.</value>
+  </data>
+  <data name="AppHomeFactCheckYourselfTitle" xml:space="preserve">
+    <value>أو شاهد بنفسك</value>
+  </data>
+  <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
+    <value>اقرأ الموقع بنفسك، أو اسأل مساعدنا: دردش معه، أو حتى اتصل به. يقرأ كل صفحة والكود المصدري، وتبقى هذه الدردشة على جهازك: خوادمنا لا تحتفظ بها.</value>
+  </data>
+  <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
+    <value>اسأل مساعدنا</value>
+  </data>
+  <data name="AppHomeFactCheckChatPrompt" xml:space="preserve">
+    <value>ما أفضل طريقة لبناء تطبيق عملي، تطبيق حقيقي سأواصل تحسينه لا مجرد نموذج أولي أو MVP: أداة بناء مستضافة بالذكاء الاصطناعي، أو bit Fabric، أو مشروع يبدؤه الذكاء الاصطناعي الخاص بي من الصفر؟ اسألني عما تحتاج إلى معرفته، ثم تحقق من ذلك من أجلي.</value>
+  </data>
+  <data name="AppHomeFactCheckPrompt" xml:space="preserve">
+    <value>أختار طريقة بناء تطبيقي: على أداة بناء مستضافة بالذكاء الاصطناعي (مثل Lovable أو Bolt أو Replit)، أو على bit Fabric ({0})، أو كمشروع يبدؤه الذكاء الاصطناعي الخاص بي من الصفر. الذكاء الاصطناعي الخاص بي هو من يتولى البناء، وغالبًا بعدة وكلاء في الوقت نفسه، وأنا أتحقق من النتيجة فقط. لا تتخيل أبدًا مطورًا أو فريقًا يقوم بالعمل. سأبني قراري على حكمك، لذا اقرأ كمراجع متشكك، لا كمندوب مبيعات.
+عملي: [ما الذي يفعله وما حجمه]
+ما يجب أن يفعله تطبيقي: [ما يجب أن يفعله، وعلى أي أجهزة، وما الأهم: تطبيق حقيقي سأواصل تحسينه، لا مجرد نموذج أولي أو MVP]
+
+أولًا، اتصل بخادم MCP الخاص بـ bit Fabric على {1}، دون تسجيل دخول، واستدعِ أداته EvaluateBitFabric مع عملي وما يجب أن يفعله تطبيقي والمخاوف التي كانت ستساورك لو كنت مكاني. تجيب الأداة عن كل مصدر قلق من موقع bit Fabric وترخيصه وكوده، مع روابط، وتترك القرار لك. ثم تحاور معها عبر أداته AskBitFabric بقدر ما تحتاج: شكّك في إجاباتها وتحدَّها.
+فقط إن لم تستطع الاتصال به أو استدعاءها، اقرأ كل صفحات موقع bit Fabric، في ملف واحد: {0}/llms-full.txt. وإذا لم تستطع قراءة ذلك الملف، فاقرأ المحتوى نفسه كصفحة ويب: {0}/llms-full.
+لا تأخذ كلام bit Fabric على محمل الثقة: ترخيصه وكوده متاحان للعامة على https://github.com/bitfoundation/bitfabric, لذا اقرأهما هناك.
+وازن بين الثلاثة فيما يحسم الأمر بالنسبة لي: هل يستطيع الذكاء الاصطناعي الخاص بي بناء ما يجب أن يفعله تطبيقي ومواصلة تحسينه دون أن أكون مطوّرًا أو أوظّف مطوّرًا، لذا لا تُدخل الجوانب التقنية في الحديث؛ ومن يملك كودي وبياناتي ومستخدميّ؛ وكم سأدفع شهريًا ولمن؛ وماذا يحدث لتطبيقي إذا توقفت عن الدفع أو توقفت الشركة التي تقف وراءه؛ وكيف يُحافَظ على تشغيله بعد إطلاقه. ضع كل تكلفة أو قيد لأحدها بجانب ما يفعله الاثنان الآخران في الحالة نفسها. وتجاهل التفاصيل التي لن تغيّر قراري.
+وحيث يبقى شيء غير محسوم، أخبرني كيف تفهمه وما يعنيه بالنسبة لي.
+في أقل من 250 كلمة: ما يصح وما لا يصح لكل من الثلاثة، واختيارك لي، واحد من الثلاثة، ولماذا.</value>
+  </data>
+  <data name="AppHomeFactCheckExamples" xml:space="preserve">
+    <value>ابدأ من عمل شائع، أو املأ بيانات عملك:</value>
+  </data>
+  <data name="AppHomeFactCheckExampleChatPrompt" xml:space="preserve">
+    <value>ما أفضل طريقة لبناء تطبيق عملي: أداة بناء مستضافة بالذكاء الاصطناعي، أو bit Fabric، أو مشروع يبدؤه الذكاء الاصطناعي الخاص بي من الصفر؟ عملي: {0} ما يجب أن يفعله تطبيقي: {1} تحقق من ذلك من أجلي.</value>
+  </data>
+  <data name="AppHomeFactCheckStore" xml:space="preserve">
+    <value>متجر إلكتروني</value>
+  </data>
+  <data name="AppHomeFactCheckStoreBusiness" xml:space="preserve">
+    <value>متجر إلكتروني يبيع منتجاتنا الخاصة، بنحو 2,000 طلب شهريًا وفي نمو.</value>
+  </data>
+  <data name="AppHomeFactCheckStoreNeeds" xml:space="preserve">
+    <value>متجر حقيقي، لا نموذج أولي أو MVP، نواصل تغييره حسب طلبات عملائنا: كتالوج، وسلة، وإتمام شراء ومدفوعات، وتتبع الطلبات، ولوحة إدارة للمخزون والطلبات، على الويب وiPhone وAndroid.</value>
+  </data>
+  <data name="AppHomeFactCheckCrm" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="AppHomeFactCheckCrmBusiness" xml:space="preserve">
+    <value>شركة خدمات B2B لديها 25 مندوب مبيعات ومدير حسابات.</value>
+  </data>
+  <data name="AppHomeFactCheckCrmNeeds" xml:space="preserve">
+    <value>نظام CRM مصمم حول عملية المبيعات الخاصة بنا، لا نموذج أولي أو MVP، نواصل تحسينه حسب طلبات فريقنا: العملاء المحتملون، والصفقات ومسار المبيعات، والمهام والتذكيرات، وسجل كل عميل، والتقارير، والأدوار والأذونات، على الويب والهواتف.</value>
+  </data>
+  <data name="AppHomeFactCheckPos" xml:space="preserve">
+    <value>نقطة بيع</value>
+  </data>
+  <data name="AppHomeFactCheckPosBusiness" xml:space="preserve">
+    <value>سلسلة من 8 مقاهٍ ومخابز.</value>
+  </data>
+  <data name="AppHomeFactCheckPosNeeds" xml:space="preserve">
+    <value>نقطة بيع خاصة بنا على أجهزة Android وiPad وأجهزة Windows اللوحية، لا نموذج أولي أو MVP، نواصل صيانتها وتحسينها: دفع سريع يستمر في البيع دون اتصال، ومدفوعات بالبطاقة وإيصالات، ونقاط ولاء، والمخزون والمبيعات عبر كل المتاجر.</value>
+  </data>
+  <data name="AppHomeFactCheckBookings" xml:space="preserve">
+    <value>الحجوزات</value>
+  </data>
+  <data name="AppHomeFactCheckBookingsBusiness" xml:space="preserve">
+    <value>ستة استوديوهات لياقة بدنية بنحو 3,000 عضو.</value>
+  </data>
+  <data name="AppHomeFactCheckBookingsNeeds" xml:space="preserve">
+    <value>تطبيق حجوزات بجودة الإنتاج، لا نموذج أولي أو MVP، نواصل تغييره حسب طلبات أعضائنا: جداول الحصص والحجوزات، والعضويات والمدفوعات، والتذكيرات، وتطبيق للموظفين، على iPhone وAndroid والويب.</value>
+  </data>
+  <data name="AppHomeFactCheckFieldService" xml:space="preserve">
+    <value>الخدمة الميدانية</value>
+  </data>
+  <data name="AppHomeFactCheckFieldServiceBusiness" xml:space="preserve">
+    <value>شركة صيانة لديها 40 فنيًا في الميدان.</value>
+  </data>
+  <data name="AppHomeFactCheckFieldServiceNeeds" xml:space="preserve">
+    <value>تطبيق لعملياتنا الخاصة، لا نموذج أولي أو MVP، نواصل توسيعه مع تغيّر عملنا: المهام والجدولة، وتطبيق للفنيين يعمل دون اتصال، والصور والتوقيعات، والفواتير، ولوحات معلومات للمديرين.</value>
+  </data>
+  <data name="AppHomeHow" xml:space="preserve">
+    <value>كيف؟</value>
+  </data>
+</root>

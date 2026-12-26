@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Compare" xml:space="preserve">
+    <value>तुलना</value>
+  </data>
+  <data name="CompareCheckedOnDate" xml:space="preserve">
+    <value>19 नवंबर 2026</value>
+  </data>
+  <data name="CompareAllComparisons" xml:space="preserve">
+    <value>सभी तुलनाएँ</value>
+  </data>
+  <data name="CompareSideBySide" xml:space="preserve">
+    <value>साथ-साथ</value>
+  </data>
+  <data name="CompareSeeComparison" xml:space="preserve">
+    <value>तुलना देखें</value>
+  </data>
+  <data name="CompareOneByOneTitle" xml:space="preserve">
+    <value>एक-एक करके तुलना</value>
+  </data>
+  <data name="CompareOneByOneIntro" xml:space="preserve">
+    <value>हर पेज इनमें से एक को bit Fabric के बगल में रखता है, पंक्ति दर पंक्ति, हर तथ्य के स्रोत के साथ।</value>
+  </data>
+  <data name="CompareLacksTitle" xml:space="preserve">
+    <value>जानबूझकर इसी तरह बनाया गया</value>
+  </data>
+  <data name="CompareLacksIntro" xml:space="preserve">
+    <value>इनमें से हर एक एक विकल्प है, और यह रहा कि यह आपको क्या देता है।</value>
+  </data>
+  <data name="CompareCostTitle" xml:space="preserve">
+    <value>bit Fabric की लागत</value>
+  </data>
+  <data name="CompareCostText" xml:space="preserve">
+    <value>आपके पहले प्रोजेक्ट का लाइसेंस मुफ़्त है; €10 प्रति माह में मॉनिटरिंग और स्कैन के साथ 3 प्रोजेक्ट तक आते हैं, और €80 प्रति माह में हर प्रोजेक्ट। अपना ऐप चलाने में एक Linux सर्वर, लगभग {0} प्रति माह, और एक डोमेन लगता है, ऊपर से आपका मौजूदा AI प्लान, $10 प्रति माह से। हमारी ओर से कोई credits नहीं हैं।</value>
+  </data>
+  <data name="CompareSourcesIntro" xml:space="preserve">
+    <value>हर पेज {0} को पढ़ा गया। तालिका की संख्याएँ यहाँ ले आती हैं।</value>
+  </data>
+  <data name="CompareColumnKit" xml:space="preserve">
+    <value>एक स्टार्टर किट</value>
+  </data>
+  <data name="CompareTopicDoesWell" xml:space="preserve">
+    <value>यह क्या अच्छा करता है</value>
+  </data>
+  <data name="CompareTopicDayOne" xml:space="preserve">
+    <value>पहले दिन आपके पास क्या होता है</value>
+  </data>
+  <data name="CompareTopicWhere" xml:space="preserve">
+    <value>आपका ऐप कहाँ चलता है, और उसका डेटा और keys कहाँ रहती हैं</value>
+  </data>
+  <data name="CompareTopicStopPaying" xml:space="preserve">
+    <value>जब आप भुगतान बंद करते हैं, या किसी सीमा तक पहुँचते हैं</value>
+  </data>
+  <data name="CompareTopicPlatforms" xml:space="preserve">
+    <value>वेब, फ़ोन और कंप्यूटर</value>
+  </data>
+  <data name="CompareTopicCost" xml:space="preserve">
+    <value>इसकी लागत</value>
+  </data>
+  <data name="CompareTopicAi" xml:space="preserve">
+    <value>कौन-सा AI इसे बनाता है, और आपके प्रॉम्प्ट कौन देखता है</value>
+  </data>
+  <data name="CompareTopicGoingLive" xml:space="preserve">
+    <value>लाइव होना</value>
+  </data>
+  <data name="CompareTopicSecurity" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="CompareTopicLeaving" xml:space="preserve">
+    <value>अगर आप छोड़ दें, या इसके पीछे की कंपनी बंद हो जाए</value>
+  </data>
+  <data name="CompareTopicTerms" xml:space="preserve">
+    <value>शर्तें</value>
+  </data>
+  <data name="CompareTopicUpdates" xml:space="preserve">
+    <value>अपडेट</value>
+  </data>
+  <data name="CompareOursDoesWell" xml:space="preserve">
+    <value>पाँच प्लेटफ़ॉर्म पर पूरी सुविधाओं के साथ शुरू होता है, और इसका हर हिस्सा आपके अपने खातों में होता है</value>
+  </data>
+  <data name="CompareOursDayOne" xml:space="preserve">
+    <value>एक पूरा identity समाधान, एक ऐप में कई कंपनियाँ, एक एडमिन पैनल, एक AI सहायक, कई भाषाएँ और offline sync, बना और टेस्ट किया हुआ</value>
+  </data>
+  <data name="CompareOursWhere" xml:space="preserve">
+    <value>आपका ऐप आपके अपने सर्वर पर चलता है। आपके ऐप का डेटाबेस, आपके उपयोगकर्ताओं के खाते और आपकी keys आपकी हैं, और हर पंक्ति आपकी अपनी repository में है</value>
+  </data>
+  <data name="CompareOursStopPaying" xml:space="preserve">
+    <value>आपका ऐप आपके सर्वर पर और स्टोर में चलता रहता है, और हमारी ओर से कोई credits नहीं जो खत्म हो जाएँ। मॉनिटरिंग रुक जाती है, और कोई नई सुविधा या सुधार आपके रिन्यू करने तक इंतज़ार करता है।</value>
+  </data>
+  <data name="CompareOursPlatforms" xml:space="preserve">
+    <value>वेब, Android, iOS, Windows और macOS, एक ही codebase से</value>
+  </data>
+  <data name="CompareOursCost" xml:space="preserve">
+    <value>आपका पहला प्रोजेक्ट मुफ़्त; 3 प्रोजेक्ट तक के लिए €10 प्रति माह, हर प्रोजेक्ट के लिए €80। आपका सर्वर लगभग {0} प्रति माह, और आपका AI प्लान $10 प्रति माह से; हमारी ओर से कोई credits नहीं</value>
+  </data>
+  <data name="CompareOursAi" xml:space="preserve">
+    <value>आपकी पसंद: Copilot, Codex, Claude, Gemini, Antigravity या Cursor, या आपके अपने कंप्यूटर पर कोई मॉडल। bit Fabric कभी आपके प्रॉम्प्ट नहीं देखता</value>
+  </data>
+  <data name="CompareOursGoingLive" xml:space="preserve">
+    <value>आपका AI वह pipeline सेट अप करता है जो GitHub के ज़रिए आपके ऐप को आपके किराए के Linux सर्वर पर डिप्लॉय करती है। आपका लाइव ऐप आपके AI के लिए read-only है</value>
+  </data>
+  <data name="CompareOursSecurity" xml:space="preserve">
+    <value>आपके पहले प्रॉम्प्ट से पहले बना और टेस्ट किया हुआ: कोई डेटाबेस key ब्राउज़र तक नहीं पहुँचती, और आपका लाइव ऐप आपके AI के लिए read-only है</value>
+  </data>
+  <data name="CompareOursLeaving" xml:space="preserve">
+    <value>कुछ भी ले जाने की ज़रूरत नहीं: सब कुछ शुरू से आपके खातों में है। अगर bit Fabric बंद हो जाए, तो आपका ऐप बिना बदले चलता रहता है</value>
+  </data>
+  <data name="CompareOursTerms" xml:space="preserve">
+    <value>हर प्रोजेक्ट के लिए एक लाइसेंस, आपका पहला मुफ़्त। जिस क्लाइंट को आप प्रोजेक्ट सौंपते हैं वह उन्हीं नियमों पर अपना लाइसेंस लेता है</value>
+  </data>
+  <data name="CompareOursUpdates" xml:space="preserve">
+    <value>आपका AI हर नया वर्शन लाता है, हर महीने 500+ सुधार, और आपके किए बदलाव बनाए रखता है</value>
+  </data>
+  <data name="CompareGapPreviewTitle" xml:space="preserve">
+    <value>आपका ऐप पहले आपके कंप्यूटर पर चलता है</value>
+  </data>
+  <data name="CompareGapPreviewText" xml:space="preserve">
+    <value>एक पंक्ति पेस्ट करें, और आपका ऐप आपके अपने कंप्यूटर पर खुलता है, जहाँ आपका अपना AI उसे बनाता है।</value>
+  </data>
+  <data name="CompareGapInstallTitle" xml:space="preserve">
+    <value>एक पंक्ति सब कुछ इंस्टॉल करती है</value>
+  </data>
+  <data name="CompareGapInstallText" xml:space="preserve">
+    <value>आपके प्रोजेक्ट को जो कुछ चाहिए वह आपके उपयोगकर्ता फ़ोल्डर में जाता है, बिना administrator अधिकारों के।</value>
+  </data>
+  <data name="CompareGapServerTitle" xml:space="preserve">
+    <value>आपका अपना सर्वर, लगभग {0} प्रति माह</value>
+  </data>
+  <data name="CompareGapServerText" xml:space="preserve">
+    <value>आपके चुने हुए होस्ट पर कोई भी Linux सर्वर, ताकि आपका ऐप और आपके उपयोगकर्ताओं का डेटा आपके पास रहे। आपका AI आपके साथ डिप्लॉयमेंट सेट अप करता है।</value>
+  </data>
+  <data name="CompareGapStackTitle" xml:space="preserve">
+    <value>एक स्टैक, आपके लिए चुना और टेस्ट किया हुआ</value>
+  </data>
+  <data name="CompareGapStackText" xml:space="preserve">
+    <value>हर हिस्सा पाँच प्लेटफ़ॉर्म पर एक साथ काम करने के लिए चुना गया है और आपके पहले प्रॉम्प्ट से पहले टेस्ट किया गया है, ताकि आपका AI अपना समय आपके उत्पाद पर लगाए, नींव पर नहीं।</value>
+  </data>
+  <data name="CompareGapMoreInstallTitle" xml:space="preserve">
+    <value>एक पंक्ति के बाद बनाने के लिए तैयार</value>
+  </data>
+  <data name="CompareGapMoreInstallText" xml:space="preserve">
+    <value>आपके एजेंट के अलावा, यह पंक्ति आपके प्रोजेक्ट को चाहिए टूल आपके उपयोगकर्ता फ़ोल्डर में इंस्टॉल करती है, बिना administrator अधिकारों के।</value>
+  </data>
+  <data name="CompareQuestionWhichAi" xml:space="preserve">
+    <value>मैं कौन-सा AI इस्तेमाल कर सकता हूँ?</value>
+  </data>
+  <data name="CompareAnswerWhichAi" xml:space="preserve">
+    <value>वह AI जो आप पहले से इस्तेमाल करते हैं: ChatGPT, जिसका Codex उसी प्लान के साथ आता है, Claude Code के साथ Claude, Copilot, Gemini, Antigravity या Cursor, या आपके अपने कंप्यूटर पर कोई मॉडल, जो सब कुछ वहीं रखता है। प्रोजेक्ट अपने निर्देश और skills साथ रखता है, इसलिए आप कोई भी चुनें, यह एक जैसा काम करता है। 18 जून 2026 से, Gemini CLI निजी Google खातों को सेवा नहीं देता, और Google उन्हें Antigravity की ओर भेजता है।</value>
+  </data>
+  <data name="CompareQuestionFree" xml:space="preserve">
+    <value>क्या bit Fabric मुफ़्त है?</value>
+  </data>
+  <data name="CompareAnswerFree" xml:space="preserve">
+    <value>आपके पहले प्रोजेक्ट का लाइसेंस मुफ़्त है, और हर नया प्रोजेक्ट {0}-दिन के ट्रायल से शुरू होता है, बिना खाते और बिना कार्ड के। {1} प्रति माह में मॉनिटरिंग और स्कैन के साथ {2} प्रोजेक्ट तक आते हैं, और {3} प्रति माह में हर प्रोजेक्ट। अपना AI प्लान, अपना सर्वर और अपना डोमेन आप अपनी चुनी हुई कंपनियों को चुकाते हैं। आप जो भी चुकाएँ, आपका बनाया ऐप आपका रहता है और काम करता रहता है।</value>
+  </data>
+  <data name="CompareQuestionHosting" xml:space="preserve">
+    <value>क्या bit Fabric मेरा ऐप होस्ट करता है?</value>
+  </data>
+  <data name="CompareAnswerHosting" xml:space="preserve">
+    <value>नहीं, डिज़ाइन के अनुसार। आपका ऐप आपके चुने हुए Linux सर्वर पर चलता है, किराए का या आपका अपना, इसलिए उसका कुछ भी हमारे पास नहीं है। आपका AI GitHub के ज़रिए उसका डिप्लॉयमेंट सेट अप करता है।</value>
+  </data>
+  <data name="CompareQuestionReplaceAgent" xml:space="preserve">
+    <value>क्या bit Fabric मेरे AI एजेंट की जगह लेता है?</value>
+  </data>
+  <data name="CompareAnswerReplaceAgent" xml:space="preserve">
+    <value>नहीं। bit Fabric वह है जिससे आपका एजेंट शुरू करता है। बनाने का काम अब भी आपका एजेंट ही करता है, आपके कंप्यूटर पर, प्रोजेक्ट के अपने निर्देशों और skills के मार्गदर्शन में।</value>
+  </data>
+  <data name="CompareQuestionChangeAnything" xml:space="preserve">
+    <value>क्या मैं अब भी कुछ भी बदल सकता हूँ?</value>
+  </data>
+  <data name="CompareAnswerChangeAnything" xml:space="preserve">
+    <value>हाँ। सब कुछ आपकी अपनी repository में है, और आपका AI इसका कोई भी हिस्सा वैसे ही बदलता है जैसे खाली प्रोजेक्ट पर बदलता। कुछ भी इसे हमसे या किसी एक होस्ट से नहीं बाँधता।</value>
+  </data>
+  <data name="CompareQuestionIsKit" xml:space="preserve">
+    <value>क्या bit Fabric एक स्टार्टर किट है?</value>
+  </data>
+  <data name="CompareAnswerIsKit" xml:space="preserve">
+    <value>नहीं। bit Fabric कोड नहीं बेचता। आपका प्रोजेक्ट आपके कंप्यूटर पर और आपके अपने खातों में बनता है, और इसके साथ जो आता है वह एक विचार से लाइव ऐप तक का रास्ता है: डिज़ाइन, एक AI जो टीम की तरह काम करता है, डिप्लॉयमेंट, अपग्रेड और मॉनिटरिंग।</value>
+  </data>
+  <data name="CompareQuestionNewVersions" xml:space="preserve">
+    <value>जिस प्रोजेक्ट को मैंने बदला है, उस तक नए वर्शन कैसे पहुँचते हैं?</value>
+  </data>
+  <data name="CompareAnswerNewVersions" xml:space="preserve">
+    <value>आपका AI template-diff skill से हर नया वर्शन लाता है, आपके किए बदलाव बनाए रखते हुए, और काम पूरा बताने से पहले टेस्ट चलाता है।</value>
+  </data>
+  <data name="CompareQuestionWhichOne" xml:space="preserve">
+    <value>मुझे कौन-सा चुनना चाहिए?</value>
+  </data>
+  <data name="CompareAnswerWhichOne" xml:space="preserve">
+    <value>अगर आप चाहते हैं कि आपका ऐप और उसका डेटा आपके लिए कोई और चलाए, तो एक होस्टेड बिल्डर। अगर आप हर हिस्सा खुद चुनना और नींव खुद बनाना चाहते हैं, तो खाली प्रोजेक्ट पर आपका AI। अगर आप आगे बनाने के लिए कोड चाहते हैं, तो एक स्टार्टर किट। अगर आप यह सब अपने खातों में और पहले दिन से पाँच प्लेटफ़ॉर्म पर पूरी सुविधाओं के साथ चाहते हैं, तो bit Fabric।</value>
+  </data>
+  <data name="CompareLovablePageTitle" xml:space="preserve">
+    <value>bit Fabric और Lovable की तुलना: आपका ऐप, उसका डेटा और आपके उपयोगकर्ता कहाँ रहते हैं</value>
+  </data>
+  <data name="CompareLovableDescription" xml:space="preserve">
+    <value>Lovable और bit Fabric साथ-साथ, हर तथ्य Lovable के अपने पेजों से उसके स्रोत के साथ: आपका ऐप और उसका डेटा कहाँ रहते हैं, credits खत्म होने पर क्या रुकता है, और लागत।</value>
+  </data>
+  <data name="CompareLovableTitle" xml:space="preserve">
+    <value>bit Fabric और Lovable, साथ-साथ</value>
+  </data>
+  <data name="CompareLovableAnswer" xml:space="preserve">
+    <value>अगर आप चाहते हैं कि वेब ऐप Lovable के क्लाउड पर आपके लिए बने और चले, और कोड उसके मुफ़्त प्लान पर भी Git से sync हो, तो Lovable बेहतर विकल्प है। अगर आप अपना ऐप हर डिवाइस पर और अपने खातों में चाहते हैं, आपके अपने AI से बना, तो bit Fabric बेहतर विकल्प है।</value>
+  </data>
+  <data name="CompareLovableCard" xml:space="preserve">
+    <value>आपका ऐप, उसका डेटा और उसकी keys कहाँ रहती हैं, और credits खत्म होने पर क्या रुकता है</value>
+  </data>
+  <data name="CompareLovableDoesWell" xml:space="preserve">
+    <value>हर प्लान पर दो-तरफ़ा Git sync, मुफ़्त वाले पर भी; इसका export आपके उपयोगकर्ताओं और उनके password hashes को साथ ले जाता है; आपके ऐप के डेटा के लिए एक Europe region</value>
+  </data>
+  <data name="CompareLovableDayOne" xml:space="preserve">
+    <value>आपके प्रॉम्प्ट से बना एक वेब ऐप, जिसका डेटाबेस, उपयोगकर्ताओं के खाते, फ़ाइल स्टोरेज और server functions Lovable चलाता है</value>
+  </data>
+  <data name="CompareLovableWhere" xml:space="preserve">
+    <value>Lovable Cloud आपके ऐप का डेटाबेस, आपके उपयोगकर्ताओं के खाते और आपकी keys चलाता है, उस region में जिसे आप एक बार चुनते हैं; या आप अपना Supabase कनेक्ट करते हैं</value>
+  </data>
+  <data name="CompareLovableStopPaying" xml:space="preserve">
+    <value>शून्य credits पर, बनाना रुक जाता है, आपके ऐप में AI विफल होता है, और आपके ऐप का डेटाबेस, फ़ाइलें और उपयोगकर्ताओं के खाते रुक जाते हैं: जब तक वे फिर से न चलें, डेटा तक पहुँचा या export नहीं किया जा सकता। प्रकाशित पेज दिखते रहते हैं</value>
+  </data>
+  <data name="CompareLovablePlatforms" xml:space="preserve">
+    <value>वेब। iOS, Android और डेस्कटॉप के लिए इसके अपने ऐप बनाने के लिए हैं; आपके ऐप को स्टोर में प्रकाशित करना इसके documentation में नहीं मिला</value>
+  </data>
+  <data name="CompareLovableCost" xml:space="preserve">
+    <value>रोज़ 5 credits वाला एक मुफ़्त प्लान। Pro $25 प्रति माह से 100 credits के लिए, 10,000 के लिए $2,250 तक; वही credits बनाने, होस्टिंग, आपके ऐप के डेटाबेस और आपके ऐप में AI का भुगतान करते हैं</value>
+  </data>
+  <data name="CompareLovableAi" xml:space="preserve">
+    <value>Lovable का अपना एजेंट, प्रति संदेश credits में भुगतान, इसलिए आपके प्रॉम्प्ट Lovable को जाते हैं; आपके ऐप में AI, Lovable के AI gateway से चलता है</value>
+  </data>
+  <data name="CompareLovableGoingLive" xml:space="preserve">
+    <value>प्रकाशन अंतर्निहित है। ज़्यादातर छोटे या नए ऐप के लिए होस्टिंग मुफ़्त है, ज़्यादा ट्रैफ़िक का भुगतान credits में होता है, और custom डोमेन Pro से शुरू होते हैं</value>
+  </data>
+  <data name="CompareLovableLeaving" xml:space="preserve">
+    <value>कोड Git sync से जाता है, और आपके उपयोगकर्ता अपने password hashes के साथ। आपके ऐप का डेटाबेस हाथ से जाता है, और सिर्फ़ Supabase तक; Lovable में रखी keys, उसके AI gateway calls और दूसरी सेवाओं से उसके कनेक्शन नहीं जाते</value>
+  </data>
+  <data name="CompareLovableSourceLine" xml:space="preserve">
+    <value>Lovable के बारे में हर तथ्य उसके अपने documentation और pricing से आता है, {0} को पढ़ा गया। हर संख्या अपने स्रोत तक ले जाती है।</value>
+  </data>
+  <data name="CompareLovableMoveQuestion" xml:space="preserve">
+    <value>क्या मैं अपना Lovable ऐप bit Fabric पर ला सकता हूँ?</value>
+  </data>
+  <data name="CompareLovableMoveAnswer" xml:space="preserve">
+    <value>हाँ, import करके नहीं, बल्कि फिर से बनाकर। आपके Lovable ऐप का कोड आपकी Git repository में है, इसलिए आपका AI उसे पढ़ सकता है, port skill से bit Fabric पर उसकी सुविधाएँ फिर से बना सकता है, और फिर आपका डेटा लाने में मदद कर सकता है।</value>
+  </data>
+  <data name="CompareBoltPageTitle" xml:space="preserve">
+    <value>bit Fabric और Bolt की तुलना: आपका ऐप, उसका डेटा और आपके उपयोगकर्ता कहाँ रहते हैं</value>
+  </data>
+  <data name="CompareBoltDescription" xml:space="preserve">
+    <value>Bolt और bit Fabric साथ-साथ, हर तथ्य Bolt के अपने पेजों से उसके स्रोत के साथ: होस्टिंग और Bolt Database, tokens और सीमाएँ, मोबाइल ऐप, और लागत।</value>
+  </data>
+  <data name="CompareBoltTitle" xml:space="preserve">
+    <value>bit Fabric और Bolt, साथ-साथ</value>
+  </data>
+  <data name="CompareBoltAnswer" xml:space="preserve">
+    <value>अगर आप चाहते हैं कि होस्टिंग और डेटाबेस आपके लिए चलाए जाएँ, और Expo के ज़रिए App Store और Google Play में मोबाइल ऐप हों, तो Bolt बेहतर विकल्प है। अगर आप अपना ऐप अपने खातों में चाहते हैं, Windows और macOS ऐप के साथ भी और बिना tokens खरीदे, तो bit Fabric बेहतर विकल्प है।</value>
+  </data>
+  <data name="CompareBoltCard" xml:space="preserve">
+    <value>होस्टिंग, Bolt Database और tokens, आपके अपने सर्वर और आपके अपने AI प्लान के बगल में</value>
+  </data>
+  <data name="CompareBoltDoesWell" xml:space="preserve">
+    <value>Expo के ज़रिए मोबाइल ऐप, App Store और Google Play पर प्रकाशित; दोनों तरफ़ GitHub sync; हाथ से कोड बदलने पर कोई tokens खर्च नहीं होते</value>
+  </data>
+  <data name="CompareBoltDayOne" xml:space="preserve">
+    <value>आपके प्रॉम्प्ट से बना एक प्रोजेक्ट, अंतर्निहित Bolt Database के साथ: tables, उपयोगकर्ताओं के खाते, फ़ाइल स्टोरेज, server functions और keys</value>
+  </data>
+  <data name="CompareBoltWhere" xml:space="preserve">
+    <value>Bolt Cloud आपका ऐप होस्ट करता है, और Bolt Database उसका डेटा, आपके उपयोगकर्ताओं के खाते और आपकी keys रखता है। आपके अपने Supabase, या डेटाबेस को उसमें ले जाने के लिए Pro या Teams चाहिए</value>
+  </data>
+  <data name="CompareBoltStopPaying" xml:space="preserve">
+    <value>पेड प्लान रद्द करने पर आपके सारे tokens चले जाते हैं, rollover सहित। मुफ़्त साइट अपनी मासिक डेटा सीमा पर दिखना बंद हो जाती है; Pro पर, साइट अपनी खर्च सीमा पार करने पर रुक जाती है</value>
+  </data>
+  <data name="CompareBoltPlatforms" xml:space="preserve">
+    <value>वेब, और App Store और Google Play के लिए Expo के ज़रिए मोबाइल। आपके उपयोगकर्ताओं के लिए डेस्कटॉप ऐप इसके documentation में नहीं मिले</value>
+  </data>
+  <data name="CompareBoltCost" xml:space="preserve">
+    <value>हर महीने 1M tokens वाला एक मुफ़्त प्लान। Pro $25 प्रति माह से, 10M tokens से शुरू; बड़े प्रोजेक्ट प्रति संदेश ज़्यादा tokens इस्तेमाल करते हैं, क्योंकि Bolt आपकी फ़ाइलें पढ़ता और sync करता है</value>
+  </data>
+  <data name="CompareBoltAi" xml:space="preserve">
+    <value>Bolt का अपना एजेंट, जो काम करने के लिए आपके प्रोजेक्ट की फ़ाइलें पढ़ता है, इसलिए आपके प्रॉम्प्ट Bolt को जाते हैं</value>
+  </data>
+  <data name="CompareBoltGoingLive" xml:space="preserve">
+    <value>होस्टिंग अंतर्निहित है: हर महीने 10 GB और 333,333 requests मुफ़्त, Pro पर 30 GB और 1M, फिर एक सीमा तक जितना इस्तेमाल उतना भुगतान। custom डोमेन Pro से शुरू होते हैं</value>
+  </data>
+  <data name="CompareBoltLeaving" xml:space="preserve">
+    <value>आपके commits GitHub से sync होते हैं। होस्टिंग और Bolt Database, Bolt पर चलते हैं; डेटाबेस आपके अपने Supabase में जाकर बाहर निकलता है, Pro या Teams पर</value>
+  </data>
+  <data name="CompareBoltSourceLine" xml:space="preserve">
+    <value>Bolt के बारे में हर तथ्य उसकी अपनी pricing और help center से आता है, {0} को पढ़ा गया। हर संख्या अपने स्रोत तक ले जाती है।</value>
+  </data>
+  <data name="CompareBoltMoveQuestion" xml:space="preserve">
+    <value>क्या मैं अपना Bolt ऐप bit Fabric पर ला सकता हूँ?</value>
+  </data>
+  <data name="CompareBoltMoveAnswer" xml:space="preserve">
+    <value>हाँ, import करके नहीं, बल्कि फिर से बनाकर। आपके Bolt commits GitHub में हैं, इसलिए आपका AI उन्हें पढ़ सकता है, port skill से bit Fabric पर सुविधाएँ फिर से बना सकता है, और फिर आपका डेटा लाने में मदद कर सकता है।</value>
+  </data>
+  <data name="CompareBase44PageTitle" xml:space="preserve">
+    <value>bit Fabric और Base44 की तुलना: आपका ऐप, उसका डेटा और आपके उपयोगकर्ता कहाँ रहते हैं</value>
+  </data>
+  <data name="CompareBase44Description" xml:space="preserve">
+    <value>Base44 और bit Fabric साथ-साथ, हर तथ्य Base44 के अपने पेजों से उसके स्रोत के साथ: आपका ऐप क्या चलाता है, credits और प्लान, मोबाइल ऐप, और छोड़ना।</value>
+  </data>
+  <data name="CompareBase44Title" xml:space="preserve">
+    <value>bit Fabric और Base44, साथ-साथ</value>
+  </data>
+  <data name="CompareBase44Answer" xml:space="preserve">
+    <value>अगर आप चाहते हैं कि आपके ऐप का डेटाबेस, उपयोगकर्ताओं के खाते और फ़ाइल स्टोरेज एक ही प्लान पर आपके लिए चलाए जाएँ, सालाना बिलिंग पर $16 प्रति माह से, तो Base44 बेहतर विकल्प है। अगर आप यह सब अपने सर्वर पर चाहते हैं, हर डिवाइस के लिए ऐप के साथ, तो bit Fabric बेहतर विकल्प है।</value>
+  </data>
+  <data name="CompareBase44Card" xml:space="preserve">
+    <value>एक प्लान पर आपके लिए सब कुछ चलाया हुआ, आपके अपने सर्वर पर सब कुछ के बगल में</value>
+  </data>
+  <data name="CompareBase44DoesWell" xml:space="preserve">
+    <value>हर प्लान पर आपके ऐप का डेटाबेस, उपयोगकर्ताओं के खाते और फ़ाइल स्टोरेज आपके लिए चलाए जाते हैं; Starter से custom डोमेन, पहला साल मुफ़्त; Builder पर App Store और Google Play के लिए फ़ाइलें</value>
+  </data>
+  <data name="CompareBase44DayOne" xml:space="preserve">
+    <value>आपके प्रॉम्प्ट से बना एक ऐप, जिसका डेटाबेस, आपके उपयोगकर्ताओं के खाते और फ़ाइल स्टोरेज Base44 चलाता है</value>
+  </data>
+  <data name="CompareBase44Where" xml:space="preserve">
+    <value>Base44 आपका ऐप, उसका डेटा और आपके उपयोगकर्ताओं के खाते चलाता है, beta में एक सेवा के रूप में जिसका भुगतान integration credits से होता है। इन्हें आपके अपने सर्वर पर चलाने का तरीका इसके documentation में नहीं मिला</value>
+  </data>
+  <data name="CompareBase44StopPaying" xml:space="preserve">
+    <value>आपकी मासिक credit सीमा पर, आगे बढ़ने का तरीका ऊँचा प्लान है; कोई top-ups नहीं बताए गए</value>
+  </data>
+  <data name="CompareBase44Platforms" xml:space="preserve">
+    <value>वेब, और एक मोबाइल ऐप जो आपका प्रकाशित ऐप दिखाता है, Builder पर स्टोर के लिए फ़ाइलों के साथ। आपके उपयोगकर्ताओं के लिए डेस्कटॉप ऐप इसके documentation में नहीं मिले</value>
+  </data>
+  <data name="CompareBase44Cost" xml:space="preserve">
+    <value>25 message credits वाला एक मुफ़्त प्लान। Starter सालाना बिलिंग पर $16 प्रति माह, 100 message credits के साथ; Builder से GitHub sync, सालाना बिलिंग पर $40 प्रति माह</value>
+  </data>
+  <data name="CompareBase44Ai" xml:space="preserve">
+    <value>Base44 का अपना एजेंट, इसलिए आपके प्रॉम्प्ट Base44 को जाते हैं</value>
+  </data>
+  <data name="CompareBase44GoingLive" xml:space="preserve">
+    <value>प्रकाशन अंतर्निहित है, Starter से custom डोमेन के साथ, पहला साल मुफ़्त</value>
+  </data>
+  <data name="CompareBase44Leaving" xml:space="preserve">
+    <value>दो-तरफ़ा GitHub sync के लिए Builder या उससे ऊपर चाहिए। Eject करने से एक नया ऐप बनता है जिसमें आपके डेटा का ढाँचा कॉपी होता है, और एक खाली डेटाबेस</value>
+  </data>
+  <data name="CompareBase44SourceLine" xml:space="preserve">
+    <value>Base44 के बारे में हर तथ्य उसकी अपनी pricing, documentation और privacy policy से आता है, {0} को पढ़ा गया। हर संख्या अपने स्रोत तक ले जाती है।</value>
+  </data>
+  <data name="CompareBase44MoveQuestion" xml:space="preserve">
+    <value>क्या मैं अपना Base44 ऐप bit Fabric पर ला सकता हूँ?</value>
+  </data>
+  <data name="CompareBase44MoveAnswer" xml:space="preserve">
+    <value>हाँ, import करके नहीं, बल्कि फिर से बनाकर। Base44 के GitHub sync से आपके ऐप का कोड आपकी repository में है, इसलिए आपका AI उसे पढ़ सकता है, port skill से bit Fabric पर सुविधाएँ फिर से बना सकता है, और फिर आपका डेटा लाने में मदद कर सकता है।</value>
+  </data>
+  <data name="CompareReplitPageTitle" xml:space="preserve">
+    <value>bit Fabric और Replit की तुलना: आपका ऐप, उसका डेटा और आपके उपयोगकर्ता कहाँ रहते हैं</value>
+  </data>
+  <data name="CompareReplitDescription" xml:space="preserve">
+    <value>Replit और bit Fabric साथ-साथ, हर तथ्य Replit के अपने पेजों से उसके स्रोत के साथ: होस्टिंग और डेटाबेस, credits और सीमाएँ, मोबाइल ऐप, और लागत।</value>
+  </data>
+  <data name="CompareReplitTitle" xml:space="preserve">
+    <value>bit Fabric और Replit, साथ-साथ</value>
+  </data>
+  <data name="CompareReplitAnswer" xml:space="preserve">
+    <value>अगर आप एक ही जगह बनाना और होस्ट करना चाहते हैं, आपके लिए सेट किए गए अलग development और production डेटाबेस के साथ, तो Replit बेहतर विकल्प है। अगर आप पहले दिन से अपना ऐप अपने सर्वर पर चाहते हैं, Windows और macOS ऐप के साथ भी, तो bit Fabric बेहतर विकल्प है।</value>
+  </data>
+  <data name="CompareReplitCard" xml:space="preserve">
+    <value>Replit पर होस्टिंग और डेटाबेस, आपके अपने सर्वर पर उन्हीं के बगल में</value>
+  </data>
+  <data name="CompareReplitDoesWell" xml:space="preserve">
+    <value>अलग development और production डेटाबेस; Expo के साथ मोबाइल ऐप, TestFlight और App Store submission के documentation के साथ; इसके Power और Max modes में बड़ा काम, शुरू होने से पहले कीमत तय</value>
+  </data>
+  <data name="CompareReplitDayOne" xml:space="preserve">
+    <value>आपके प्रॉम्प्ट से बना एक ऐप, Replit द्वारा होस्ट किया गया, उसके अपने development और production डेटाबेस के साथ</value>
+  </data>
+  <data name="CompareReplitWhere" xml:space="preserve">
+    <value>Replit आपका ऐप और उसके डेटाबेस होस्ट करता है। इसे आपके अपने क्लाउड में चलाना enterprise ग्राहकों के लिए है, private preview या early access में</value>
+  </data>
+  <data name="CompareReplitStopPaying" xml:space="preserve">
+    <value>उपयोग सीमाएँ अगले billing cycle तक उपयोग-आधारित सेवाओं को रोक देती हैं, और बिना भुगतान वाले invoice के लिए डेटाबेस रोका जा सकता है। मुफ़्त प्लान पर, एक प्रकाशित ऐप 30 दिनों के बाद बंद हो जाता है</value>
+  </data>
+  <data name="CompareReplitPlatforms" xml:space="preserve">
+    <value>वेब, और Expo के साथ मोबाइल ऐप, TestFlight और App Store submission के documentation के साथ। आपके उपयोगकर्ताओं के लिए डेस्कटॉप ऐप इसके documentation में नहीं मिले</value>
+  </data>
+  <data name="CompareReplitCost" xml:space="preserve">
+    <value>रोज़ाना AI भत्ते वाला एक मुफ़्त प्लान। Core $20 प्रति माह, $20 के credits के साथ जो अगले महीने नहीं जाते; Pro $100। आपके ऐप में AI का बिल provider की दर पर आपके credits से कटता है</value>
+  </data>
+  <data name="CompareReplitAi" xml:space="preserve">
+    <value>Replit का अपना एजेंट, इसलिए आपके प्रॉम्प्ट Replit को जाते हैं; आपके ऐप में AI का बिल भी Replit के ज़रिए आता है</value>
+  </data>
+  <data name="CompareReplitGoingLive" xml:space="preserve">
+    <value>प्रकाशन और होस्टिंग अंतर्निहित हैं, और Replit ने 1 अगस्त 2026 से अपनी क्लाउड कीमतें कम कीं</value>
+  </data>
+  <data name="CompareReplitLeaving" xml:space="preserve">
+    <value>कोड के लिए आप GitHub या GitLab कनेक्ट कर सकते हैं। होस्टिंग और डेटाबेस Replit पर चलते हैं; आपका अपना क्लाउड enterprise ग्राहकों के लिए है</value>
+  </data>
+  <data name="CompareReplitSourceLine" xml:space="preserve">
+    <value>Replit के बारे में हर तथ्य उसकी अपनी pricing, documentation और blog से आता है, {0} को पढ़ा गया। हर संख्या अपने स्रोत तक ले जाती है।</value>
+  </data>
+  <data name="CompareReplitMoveQuestion" xml:space="preserve">
+    <value>क्या मैं अपना Replit ऐप bit Fabric पर ला सकता हूँ?</value>
+  </data>
+  <data name="CompareReplitMoveAnswer" xml:space="preserve">
+    <value>हाँ, import करके नहीं, बल्कि फिर से बनाकर। अपने Replit ऐप को GitHub या GitLab से कनेक्ट करें, और आपका AI उसका कोड पढ़ सकता है, port skill से bit Fabric पर सुविधाएँ फिर से बना सकता है, और फिर आपका डेटा लाने में मदद कर सकता है।</value>
+  </data>
+  <data name="CompareV0PageTitle" xml:space="preserve">
+    <value>bit Fabric और v0 की तुलना: आपका ऐप, उसका डेटा और आपके उपयोगकर्ता कहाँ रहते हैं</value>
+  </data>
+  <data name="CompareV0Description" xml:space="preserve">
+    <value>v0 और bit Fabric साथ-साथ, हर तथ्य v0 के अपने पेजों से उसके स्रोत के साथ: GitHub sync और Vercel होस्टिंग, credits, प्लेटफ़ॉर्म, और लागत।</value>
+  </data>
+  <data name="CompareV0Title" xml:space="preserve">
+    <value>bit Fabric और v0, साथ-साथ</value>
+  </data>
+  <data name="CompareV0Answer" xml:space="preserve">
+    <value>अगर आप वेब ऐप बनाते हैं और दो-तरफ़ा GitHub sync, Vercel की होस्टिंग और कोड को कहीं और डिप्लॉय करने की आज़ादी चाहते हैं, तो v0 बेहतर विकल्प है। अगर आप उसी कोड से फ़ोन और कंप्यूटर ऐप चाहते हैं, अपने डेटा के साथ अपने सर्वर पर, तो bit Fabric बेहतर विकल्प है।</value>
+  </data>
+  <data name="CompareV0Card" xml:space="preserve">
+    <value>Vercel पर वेब ऐप, आपके अपने सर्वर पर पाँच प्लेटफ़ॉर्म के बगल में</value>
+  </data>
+  <data name="CompareV0DoesWell" xml:space="preserve">
+    <value>कोड GitHub के साथ दोनों तरफ़ sync होता है, और आप "अब भी कोड export करके कहीं और डिप्लॉय कर सकते हैं"; Neon, Supabase या Upstash से डेटाबेस</value>
+  </data>
+  <data name="CompareV0DayOne" xml:space="preserve">
+    <value>आपके प्रॉम्प्ट से बना एक वेब ऐप, Vercel पर डिप्लॉय किया गया, Vercel Marketplace के एक डेटाबेस के साथ</value>
+  </data>
+  <data name="CompareV0Where" xml:space="preserve">
+    <value>Vercel आपका ऐप होस्ट करता है और उसकी सेटिंग्स और keys (environment variables) रखता है; डेटाबेस Vercel Marketplace के किसी provider से आता है</value>
+  </data>
+  <data name="CompareV0StopPaying" xml:space="preserve">
+    <value>credits खत्म होने पर generation रुक जाता है। मासिक credits 65 दिनों के बाद समाप्त होते हैं, और खरीदे गए credits के लिए एक सक्रिय पेड प्लान चाहिए</value>
+  </data>
+  <data name="CompareV0Platforms" xml:space="preserve">
+    <value>वेब। इसका अपना iOS ऐप बनाने के लिए है; आपके उपयोगकर्ताओं के लिए ऐप builds इसके documentation में नहीं मिले</value>
+  </data>
+  <data name="CompareV0Cost" xml:space="preserve">
+    <value>रोज़ 7 संदेशों वाला एक मुफ़्त प्लान। Plus $30 प्रति उपयोगकर्ता प्रति माह, हर एक के लिए $30 के credits और लॉग इन करने पर रोज़ $2 के credits; tokens का बिल हर मॉडल की दर पर आता है</value>
+  </data>
+  <data name="CompareV0Ai" xml:space="preserve">
+    <value>v0 के अपने मॉडल, इसलिए आपके प्रॉम्प्ट Vercel को जाते हैं</value>
+  </data>
+  <data name="CompareV0GoingLive" xml:space="preserve">
+    <value>Vercel पर डिप्लॉय होता है, या आप कोड export करके कहीं और डिप्लॉय करते हैं</value>
+  </data>
+  <data name="CompareV0Leaving" xml:space="preserve">
+    <value>कोड GitHub में है और कहीं और डिप्लॉय होता है; होस्टिंग और उसकी सेटिंग्स और keys Vercel पर हैं</value>
+  </data>
+  <data name="CompareV0SourceLine" xml:space="preserve">
+    <value>v0 के बारे में हर तथ्य उसकी अपनी pricing और documentation से आता है, {0} को पढ़ा गया। हर संख्या अपने स्रोत तक ले जाती है।</value>
+  </data>
+  <data name="CompareV0MoveQuestion" xml:space="preserve">
+    <value>क्या मैं अपना v0 ऐप bit Fabric पर ला सकता हूँ?</value>
+  </data>
+  <data name="CompareV0MoveAnswer" xml:space="preserve">
+    <value>हाँ, import करके नहीं, बल्कि फिर से बनाकर। आपके v0 ऐप का कोड GitHub में है, इसलिए आपका AI उसे पढ़ सकता है, port skill से bit Fabric पर सुविधाएँ फिर से बना सकता है, और फिर आपका डेटा लाने में मदद कर सकता है।</value>
+  </data>
+  <data name="CompareEmptyPageTitle" xml:space="preserve">
+    <value>bit Fabric और खाली प्रोजेक्ट पर आपके AI की तुलना</value>
+  </data>
+  <data name="CompareEmptyDescription" xml:space="preserve">
+    <value>खाली प्रोजेक्ट पर आपका AI एजेंट, और bit Fabric पर वही एजेंट, साथ-साथ: यह किससे शुरू करता है, सुरक्षा, प्लेटफ़ॉर्म, लागत और आपके पास क्या रहता है।</value>
+  </data>
+  <data name="CompareEmptyTitle" xml:space="preserve">
+    <value>bit Fabric और खाली प्रोजेक्ट, साथ-साथ</value>
+  </data>
+  <data name="CompareEmptyAnswer" xml:space="preserve">
+    <value>अगर आप हर हिस्सा खुद चुनना और अपने AI के साथ नींव बनाना चाहते हैं, तो खाली प्रोजेक्ट बेहतर विकल्प है। अगर आप चाहते हैं कि वही AI पाँच प्लेटफ़ॉर्म पर पहले से बने और टेस्ट किए ऐप से शुरू करे, तो bit Fabric बेहतर विकल्प है।</value>
+  </data>
+  <data name="CompareEmptyCard" xml:space="preserve">
+    <value>वही AI, शून्य से या बने और टेस्ट किए ऐप से शुरू करता हुआ</value>
+  </data>
+  <data name="CompareEmptyDoesWell" xml:space="preserve">
+    <value>पहली पंक्ति से हर हिस्सा आपका है, आपके चुने किसी भी स्टैक में, और बनाते समय आपका AI प्लान ही एकमात्र बिल है</value>
+  </data>
+  <data name="CompareEmptyDayOne" xml:space="preserve">
+    <value>एक खाली फ़ोल्डर। Identity, roles, एक ऐप में कई कंपनियाँ, भाषाएँ और हर प्लेटफ़ॉर्म शून्य से बनते हैं, एक-एक प्रॉम्प्ट करके</value>
+  </data>
+  <data name="CompareEmptyWhere" xml:space="preserve">
+    <value>जहाँ भी आप और आपका AI उन्हें रखें; सब कुछ आपका है</value>
+  </data>
+  <data name="CompareEmptyStopPaying" xml:space="preserve">
+    <value>आपके ऐप का कुछ भी नहीं रुकता; सिर्फ़ बनाना आपके AI प्लान का इंतज़ार करता है, या आपके अपने कंप्यूटर पर किसी मॉडल के साथ जारी रहता है</value>
+  </data>
+  <data name="CompareEmptyStopPayingOurs" xml:space="preserve">
+    <value>आपका ऐप चलता रहता है, जैसे खाली प्रोजेक्ट से बना ऐप चलता। मॉनिटरिंग रुक जाती है, और कोई नई सुविधा या सुधार आपके रिन्यू करने तक इंतज़ार करता है; बनाना दोनों ही तरह से आपके AI प्लान का इंतज़ार करता है, या आपके अपने कंप्यूटर पर किसी मॉडल के साथ जारी रहता है।</value>
+  </data>
+  <data name="CompareEmptyPlatforms" xml:space="preserve">
+    <value>हर प्लेटफ़ॉर्म आपके AI के लिए बनाने और टेस्ट करने को एक और ऐप है</value>
+  </data>
+  <data name="CompareEmptyCost" xml:space="preserve">
+    <value>आपका AI प्लान: Copilot Pro $10 प्रति माह, Claude Pro या ChatGPT Plus $20; फिर आपका ऐप लाइव होने पर एक सर्वर</value>
+  </data>
+  <data name="CompareEmptyAi" xml:space="preserve">
+    <value>आपका चुना हुआ एजेंट; उसका निर्माता उसके प्लान की शर्तों पर आपके प्रॉम्प्ट देखता है</value>
+  </data>
+  <data name="CompareEmptyAiOurs" xml:space="preserve">
+    <value>वही एजेंट, या आपके अपने कंप्यूटर पर कोई मॉडल: Copilot, Codex, Claude, Gemini, Antigravity या Cursor। bit Fabric कभी आपके प्रॉम्प्ट नहीं देखता</value>
+  </data>
+  <data name="CompareEmptySecurity" xml:space="preserve">
+    <value>आप जैसे प्रॉम्प्ट करते हैं, आपका AI वैसे सुरक्षा लिखता है। AI से बने ऐप के बड़े leaks ब्राउज़र में मौजूद एक डेटाबेस key से आए जिसके कोई access नियम नहीं थे: UpGuard को 16,326 Supabase डेटाबेस मिले जिनकी tables पढ़ी जा सकती थीं</value>
+  </data>
+  <data name="CompareEmptyUpdates" xml:space="preserve">
+    <value>यह जिस पर बना है, उसे अपने AI के साथ अप-टू-डेट रखना आपकी ज़िम्मेदारी है</value>
+  </data>
+  <data name="CompareEmptyLeaving" xml:space="preserve">
+    <value>छोड़ने को कुछ नहीं: आपके और आपके प्रोजेक्ट के बीच कोई कंपनी नहीं है</value>
+  </data>
+  <data name="CompareEmptySourceLine" xml:space="preserve">
+    <value>AI प्लान की कीमतें उनके निर्माताओं के अपने पेजों से आती हैं, और leak का आँकड़ा UpGuard से, सब {0} को पढ़ा गया। हर संख्या अपने स्रोत तक ले जाती है।</value>
+  </data>
+  <data name="CompareKitsPageTitle" xml:space="preserve">
+    <value>bit Fabric और SaaS स्टार्टर किट की तुलना</value>
+  </data>
+  <data name="CompareKitsDescription" xml:space="preserve">
+    <value>ShipFast, Makerkit और supastarter जैसे SaaS स्टार्टर किट, और bit Fabric, साथ-साथ: आपको क्या मिलता है, लागत, शर्तें और अपडेट, हर तथ्य किट के अपने पेजों से।</value>
+  </data>
+  <data name="CompareKitsTitle" xml:space="preserve">
+    <value>bit Fabric और SaaS स्टार्टर किट, साथ-साथ</value>
+  </data>
+  <data name="CompareKitsAnswer" xml:space="preserve">
+    <value>अगर आप कोड के लिए एक बार भुगतान करके वहाँ से आगे बढ़ना चाहते हैं, तो स्टार्टर किट बेहतर विकल्प है। अगर आप लाइव ऐप तक का पूरा रास्ता चाहते हैं: पहले डिज़ाइन किए गए पेज, टेस्ट और समीक्षा करने वाला AI, डिप्लॉयमेंट, अपग्रेड और मॉनिटरिंग, तो bit Fabric बेहतर विकल्प है।</value>
+  </data>
+  <data name="CompareKitsCard" xml:space="preserve">
+    <value>एक बार खरीदा गया कोड, विचार से लाइव ऐप तक के पूरे रास्ते के बगल में</value>
+  </data>
+  <data name="CompareKitsDoesWell" xml:space="preserve">
+    <value>आप एक बार भुगतान करते हैं और जीवन भर अपडेट पाते हैं; ShipFast और Makerkit असीमित प्रोजेक्ट की अनुमति देते हैं, और supastarter का Agency प्लान असीमित क्लाइंट प्रोजेक्ट की</value>
+  </data>
+  <data name="CompareKitsDayOne" xml:space="preserve">
+    <value>किट का कोड, जिस पर आप और आपका AI आगे बनाएँ</value>
+  </data>
+  <data name="CompareKitsWhere" xml:space="preserve">
+    <value>जहाँ भी आप उसे डिप्लॉय करें, किट की शर्तों के तहत</value>
+  </data>
+  <data name="CompareKitsStopPaying" xml:space="preserve">
+    <value>कुछ नहीं रुकता: आपने एक बार भुगतान किया</value>
+  </data>
+  <data name="CompareKitsCost" xml:space="preserve">
+    <value>एक बार: ShipFast $199 से, Makerkit एक उपयोगकर्ता के लिए $349 या पाँच के लिए $649, supastarter एक seat के लिए €349 से दस के लिए €1,499 तक</value>
+  </data>
+  <data name="CompareKitsTerms" xml:space="preserve">
+    <value>Makerkit और supastarter प्रति उपयोगकर्ता या seat। ShipFast और supastarter कोड को दोबारा बेचने से मना करते हैं; Makerkit के साथ, कोड पाने वाले क्लाइंट को अपना लाइसेंस चाहिए</value>
+  </data>
+  <data name="CompareKitsUpdates" xml:space="preserve">
+    <value>जीवन भर अपडेट</value>
+  </data>
+  <data name="CompareKitsAi" xml:space="preserve">
+    <value>आपका चुना हुआ एजेंट। Makerkit का लाइसेंस बनाते समय Copilot या Cursor की अनुमति देता है, और उसके कोड पर AI को train करने से मना करता है</value>
+  </data>
+  <data name="CompareKitsSourceLine" xml:space="preserve">
+    <value>किट के बारे में हर तथ्य उनके अपने पेजों और लाइसेंस से आता है, {0} को पढ़ा गया। हर संख्या अपने स्रोत तक ले जाती है।</value>
+  </data>
+  <data name="CompareKitsMoreTitle" xml:space="preserve">
+    <value>कोड से ज़्यादा: लाइव ऐप तक का पूरा रास्ता</value>
+  </data>
+  <data name="CompareKitsMoreIntro" xml:space="preserve">
+    <value>bit Fabric कोड नहीं बेचता। हर प्रोजेक्ट के साथ एक विचार से ऐसे ऐप तक का रास्ता आता है जो लाइव है और जिस पर नज़र रखी जाती है।</value>
+  </data>
+  <data name="CompareKitsMoreDesignTitle" xml:space="preserve">
+    <value>Workbench में डिज़ाइन</value>
+  </data>
+  <data name="CompareKitsMoreDesignText" xml:space="preserve">
+    <value>आपके पेज बनने से पहले नमूना डेटा पर, हर डिवाइस, थीम, भाषा और डेटा स्थिति में डिज़ाइन किए जाते हैं।</value>
+  </data>
+  <data name="CompareKitsMoreTeamTitle" xml:space="preserve">
+    <value>एक AI जो टीम की तरह काम करता है</value>
+  </data>
+  <data name="CompareKitsMoreTeamText" xml:space="preserve">
+    <value>यह पूछता है, योजना बनाता है, डिज़ाइन करता है, बनाता है, टेस्ट चलाता है और काम पूरा बताने से पहले अपने काम की समीक्षा करता है।</value>
+  </data>
+  <data name="CompareKitsMoreDeployTitle" xml:space="preserve">
+    <value>आपके अपने सर्वर पर डिप्लॉयमेंट</value>
+  </data>
+  <data name="CompareKitsMoreDeployText" xml:space="preserve">
+    <value>आपका AI वह pipeline सेट अप करता है जो GitHub के ज़रिए आपका ऐप बनाती है और उसे आपके किराए के सर्वर पर डिप्लॉय करती है।</value>
+  </data>
+  <data name="CompareKitsMoreUpgradesTitle" xml:space="preserve">
+    <value>अपग्रेड जो आपके बदलाव बनाए रखते हैं</value>
+  </data>
+  <data name="CompareKitsMoreUpgradesText" xml:space="preserve">
+    <value>आपका AI हर नया वर्शन लाता है, हर महीने 500+ सुधार, और आपके बदलाव बनाए रखता है।</value>
+  </data>
+  <data name="CompareKitsMoreWatchedTitle" xml:space="preserve">
+    <value>आपका लाइव ऐप, निगरानी में</value>
+  </data>
+  <data name="CompareKitsMoreWatchedText" xml:space="preserve">
+    <value>हेल्थ चेक और अलर्ट जो डिज़ाइन के अनुसार कभी आपके ऐप के डेटा या उसके उपयोगकर्ताओं तक नहीं पहुँचते, और उनके लिए एक स्टेटस पेज।</value>
+  </data>
+  <data name="CompareHubPageTitle" xml:space="preserve">
+    <value>होस्टेड AI बिल्डर, एजेंट और स्टार्टर किट से bit Fabric की तुलना</value>
+  </data>
+  <data name="CompareHubDescription" xml:space="preserve">
+    <value>bit Fabric की Lovable, Bolt, Base44, Replit और v0 से, खाली प्रोजेक्ट पर आपके अपने AI से, और स्टार्टर किट से तुलना: साथ-साथ, हर तथ्य उसके स्रोत के साथ।</value>
+  </data>
+  <data name="CompareHubTitle" xml:space="preserve">
+    <value>bit Fabric की तुलना</value>
+  </data>
+  <data name="CompareHubAnswer" xml:space="preserve">
+    <value>अगर आप चाहते हैं कि आपका ऐप और उसका डेटा आपके लिए कोई और चलाए तो होस्टेड बिल्डर, अगर आप हर हिस्सा खुद चुनना चाहते हैं तो खाली प्रोजेक्ट पर आपका AI, और अगर आप एक बार कोड खरीदना चाहते हैं तो स्टार्टर किट आपके लिए सही है। अगर आप चाहते हैं कि आपका अपना AI पाँच प्लेटफ़ॉर्म पर पूरे ऐप से शुरू करे, सब कुछ आपके अपने खातों में, तो bit Fabric आपके लिए सही है।</value>
+  </data>
+  <data name="CompareHubTableTitle" xml:space="preserve">
+    <value>तीन तरीके, और bit Fabric</value>
+  </data>
+  <data name="CompareHubSourceLine" xml:space="preserve">
+    <value>किसी नामित उत्पाद के बारे में हर तथ्य उसके निर्माता के अपने पेजों से आता है, {0} को पढ़ा गया; नीचे का हर पेज उनमें से एक में जाता है। हर संख्या अपने स्रोत तक ले जाती है।</value>
+  </data>
+  <data name="CompareHubHostedDoesWell" xml:space="preserve">
+    <value>आपका ऐप, उसका डेटाबेस और आपके उपयोगकर्ताओं के खाते आपके लिए एक ही प्लेटफ़ॉर्म पर चलाए जाते हैं</value>
+  </data>
+  <data name="CompareHubEmptyDoesWell" xml:space="preserve">
+    <value>हर हिस्सा आपका है, आपके चुने किसी भी स्टैक में</value>
+  </data>
+  <data name="CompareHubKitDoesWell" xml:space="preserve">
+    <value>आप एक बार भुगतान करते हैं और जीवन भर अपडेट पाते हैं</value>
+  </data>
+  <data name="CompareHubHostedDayOne" xml:space="preserve">
+    <value>जो आप प्रॉम्प्ट करते हैं, बिल्डर के प्लेटफ़ॉर्म पर चलता हुआ</value>
+  </data>
+  <data name="CompareHubEmptyDayOne" xml:space="preserve">
+    <value>एक खाली फ़ोल्डर</value>
+  </data>
+  <data name="CompareHubKitDayOne" xml:space="preserve">
+    <value>किट का कोड, आगे बनाने के लिए</value>
+  </data>
+  <data name="CompareHubHostedWhere" xml:space="preserve">
+    <value>पाँचों पर कोड Git से sync होता है, Base44 पर सालाना बिलिंग वाले उसके $40-प्रति-माह प्लान से; आपका ऐप बिल्डर के प्लेटफ़ॉर्म पर चलता है</value>
+  </data>
+  <data name="CompareHubEmptyWhere" xml:space="preserve">
+    <value>जहाँ भी आप और आपका AI उसे रखें</value>
+  </data>
+  <data name="CompareHubKitWhere" xml:space="preserve">
+    <value>जहाँ भी आप उसे डिप्लॉय करें</value>
+  </data>
+  <data name="CompareHubHostedStopPaying" xml:space="preserve">
+    <value>Lovable पर, शून्य credits पर आपके ऐप का डेटाबेस, फ़ाइलें और उपयोगकर्ताओं के खाते रुक जाते हैं, और जब तक वे फिर से न चलें, डेटा export नहीं किया जा सकता</value>
+  </data>
+  <data name="CompareHubEmptyStopPaying" xml:space="preserve">
+    <value>आपके ऐप का कुछ भी नहीं रुकता; सिर्फ़ बनाना इंतज़ार करता है</value>
+  </data>
+  <data name="CompareHubKitStopPaying" xml:space="preserve">
+    <value>कुछ नहीं रुकता: आपने एक बार भुगतान किया</value>
+  </data>
+  <data name="CompareHubHostedPlatforms" xml:space="preserve">
+    <value>वेब; Bolt और Replit Expo के ज़रिए मोबाइल ऐप भी बनाते हैं, और Base44 एक मोबाइल ऐप जो आपका वेब ऐप दिखाता है। आपके उपयोगकर्ताओं के लिए डेस्कटॉप ऐप पाँचों में से किसी के documentation में नहीं मिले</value>
+  </data>
+  <data name="CompareHubEmptyPlatforms" xml:space="preserve">
+    <value>हर प्लेटफ़ॉर्म बनाने और टेस्ट करने को एक और ऐप है</value>
+  </data>
+  <data name="CompareHubKitPlatforms" xml:space="preserve">
+    <value>यहाँ तुलना नहीं की गई</value>
+  </data>
+  <data name="CompareHubHostedCost" xml:space="preserve">
+    <value>शुरुआत में पेड प्लान $16 से $30 प्रति माह; Lovable पर, वही credits आपका ऐप चलाने का भुगतान करते हैं</value>
+  </data>
+  <data name="CompareHubEmptyCost" xml:space="preserve">
+    <value>आपका AI प्लान, $10 प्रति माह से</value>
+  </data>
+  <data name="CompareHubKitCost" xml:space="preserve">
+    <value>$199 से €1,499 तक, एक बार</value>
+  </data>
+  <data name="CompareHubHostedLeaving" xml:space="preserve">
+    <value>आपके ऐप का डेटा हाथ से बाहर जाता है: Lovable पर सिर्फ़ Supabase तक, Bolt के Pro पर आपके अपने Supabase में, और Base44 का eject कोई डेटा कॉपी नहीं करता</value>
+  </data>
+  <data name="CompareHubEmptyLeaving" xml:space="preserve">
+    <value>छोड़ने को कुछ नहीं: आपके और आपके प्रोजेक्ट के बीच कोई कंपनी नहीं है</value>
+  </data>
+  <data name="CompareHubKitLeaving" xml:space="preserve">
+    <value>आपका खरीदा कोड आपके पास रहता है</value>
+  </data>
+</root>

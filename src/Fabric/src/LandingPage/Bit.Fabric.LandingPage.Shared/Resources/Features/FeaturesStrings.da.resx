@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="LearnMore" xml:space="preserve">
+    <value>Læs mere</value>
+  </data>
+    <data name="Save" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+    <data name="ThemeLight" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+    <data name="AssistantToday" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+    <data name="AssistantApprove" xml:space="preserve">
+    <value>Tillad</value>
+  </data>
+    <data name="AppDashboardTitle" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+    <value>Personale</value>
+  </data>
+    <data name="RoleDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+    <data name="ReviewTab" xml:space="preserve">
+    <value>Gennemgang</value>
+  </data>
+    <data name="ThemeOverlayMenu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+    <data name="AppHomeMoreAbout" xml:space="preserve">
+    <value>Mere om {0}</value>
+  </data>
+    <data name="AppHomeSeeHowWorks" xml:space="preserve">
+    <value>Se, hvordan {0} virker</value>
+  </data>
+    <data name="AppHomeChat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+    <data name="AppHomeReplay" xml:space="preserve">
+    <value>Afspil igen</value>
+  </data>
+    <data name="AppHomeScene" xml:space="preserve">
+    <value>Scene {0}</value>
+  </data>
+    <data name="AppHomeALandingPageThatScores100" xml:space="preserve">
+    <value>En landingsside, der scorer 100</value>
+  </data>
+    <data name="AppHomeAgenticBrowsing" xml:space="preserve">
+    <value>Agentisk browsing</value>
+  </data>
+    <data name="AppHomeAnswerAFewQuestionsPasteOneLineAnd" xml:space="preserve">
+    <value>Besvar et par spørgsmål, indsæt én linje, og dit projekt åbner på din computer.</value>
+  </data>
+    <data name="AppHomeBuiltOnBitPlatform" xml:space="preserve">
+    <value>Bygget på bit platform</value>
+  </data>
+    <data name="AppHomeEveryProjectGetsItsOwnLandingPageIn" xml:space="preserve">
+    <value>Hvert projekt får sin egen landingsside, på alle de sprog, det taler, med sin egen AI-chat. På en telefon scorer den:</value>
+  </data>
+    <data name="AppHomeMeasuredWithPageSpeedOnAPhone" xml:space="preserve">
+    <value>Målt med PageSpeed på en telefon.</value>
+  </data>
+    <data name="AppHomeOpenSourceAndTrusted" xml:space="preserve">
+    <value>Open source og betroet</value>
+  </data>
+    <data name="AppHomeOpen" xml:space="preserve">
+    <value>Åbn {0}</value>
+  </data>
+    <data name="AppHomeProjectsBuiltOnBitPlatform" xml:space="preserve">
+    <value>Projekter bygget på bit platform</value>
+  </data>
+    <data name="AppHomeRealAppsBuiltTheWayYoursWillBeOpen" xml:space="preserve">
+    <value>Rigtige apps, bygget sådan som din bliver. Åbn dem på dine egne enheder.</value>
+  </data>
+    <data name="AppHomeSeeItForYourself" xml:space="preserve">
+    <value>Se det selv</value>
+  </data>
+    <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
+    <value>Se landingssiderne</value>
+  </data>
+    <data name="AppHomeStartWithEverythingOwnAllOfIt" xml:space="preserve">
+    <value>Start med alt, ej det hele.</value>
+  </data>
+    <data name="AppHomeVisit" xml:space="preserve">
+    <value>Besøg</value>
+  </data>
+    <data name="AppHomeYourAppStartsFullFeaturedNotFromAn" xml:space="preserve">
+    <value>Din app starter med alle funktioner, ikke fra et tomt projekt: apps til alle enheder, en komplet identitetsløsning, en AI-assistent og et administrationspanel, bygget på din computer og kørt på din egen server.</value>
+  </data>
+    <data name="AppHomeALocalModel" xml:space="preserve">
+    <value>En lokal model</value>
+  </data>
+    <data name="AppHomeAddToCart" xml:space="preserve">
+    <value>Læg i kurv</value>
+  </data>
+    <data name="AppHomeAdmin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+    <data name="AppHomeBlueMug" xml:space="preserve">
+    <value>Blåt krus</value>
+  </data>
+    <data name="AppHomeBuildAndTests" xml:space="preserve">
+    <value>Build og tests</value>
+  </data>
+    <data name="AppHomeCall" xml:space="preserve">
+    <value>Ring</value>
+  </data>
+    <data name="AppHomeCustomer" xml:space="preserve">
+    <value>Kunde</value>
+  </data>
+    <data name="AppHomeDatabase" xml:space="preserve">
+    <value>Database</value>
+  </data>
+    <data name="AppHomeDoYouHaveTheBlueMugInStock" xml:space="preserve">
+    <value>Har I det blå krus på lager?</value>
+  </data>
+    <data name="AppHomeEmail" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+    <data name="AppHomeEmailIsnTAnswering" xml:space="preserve">
+    <value>E-mail svarer ikke</value>
+  </data>
+    <data name="AppHomeEmma2Mugs" xml:space="preserve">
+    <value>Emma · 2 krus</value>
+  </data>
+    <data name="AppHomeErrors" xml:space="preserve">
+    <value>Fejl</value>
+  </data>
+    <data name="AppHomeHandmadeMugsMadeToOrder" xml:space="preserve">
+    <value>Håndlavede krus, lavet på bestilling</value>
+  </data>
+    <data name="AppHomeHandmade350Ml" xml:space="preserve">
+    <value>Håndlavet, 350 ml · {0}</value>
+  </data>
+    <data name="AppHomeJustPlaced" xml:space="preserve">
+    <value>Lige afgivet</value>
+  </data>
+    <data name="AppHomeLaunch" xml:space="preserve">
+    <value>Lancering</value>
+  </data>
+    <data name="AppHomeLunch" xml:space="preserve">
+    <value>Frokost</value>
+  </data>
+    <data name="AppHomeMessages" xml:space="preserve">
+    <value>Beskeder</value>
+  </data>
+    <data name="AppHomeNew" xml:space="preserve">
+    <value>Ny</value>
+  </data>
+    <data name="AppHomeNoahATeapot" xml:space="preserve">
+    <value>Noah · en tekande</value>
+  </data>
+    <data name="AppHomeNovember" xml:space="preserve">
+    <value>November</value>
+  </data>
+    <data name="AppHomeOnItsWayItArrivesOnFridayMorning" xml:space="preserve">
+    <value>På vej: den ankommer fredag morgen.</value>
+  </data>
+    <data name="AppHomeOrder" xml:space="preserve">
+    <value>Ordre</value>
+  </data>
+    <data name="AppHomeOrder2" xml:space="preserve">
+    <value>Ordre {0}</value>
+  </data>
+    <data name="AppHomePaid" xml:space="preserve">
+    <value>Betalt</value>
+  </data>
+    <data name="AppHomeReady" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+    <data name="AppHomeShipped" xml:space="preserve">
+    <value>Afsendt</value>
+  </data>
+    <data name="AppHomeShopNow" xml:space="preserve">
+    <value>Køb nu</value>
+  </data>
+    <data name="AppHomeSignIn" xml:space="preserve">
+    <value>Log ind</value>
+  </data>
+    <data name="AppHomeStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+    <data name="AppHomeTotal" xml:space="preserve">
+    <value>I alt</value>
+  </data>
+    <data name="AppHomeTrip" xml:space="preserve">
+    <value>Rejse</value>
+  </data>
+    <data name="AppHomeUpdatedToVersion" xml:space="preserve">
+    <value>Opdateret til version {0}</value>
+  </data>
+    <data name="AppHomeUsers" xml:space="preserve">
+    <value>Brugere</value>
+  </data>
+    <data name="AppHomeVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+    <data name="AppHomeWhereSMyOrder" xml:space="preserve">
+    <value>Hvor er min ordre?</value>
+  </data>
+    <data name="AppHomeYourServer" xml:space="preserve">
+    <value>Din server</value>
+  </data>
+    <data name="AppHomeOrdersThisWeek" xml:space="preserve">
+    <value>ordrer denne uge</value>
+  </data>
+    <data name="AppHomeOf" xml:space="preserve">
+    <value>{0}–{1} af {2}</value>
+  </data>
+    <data name="AppHomeSaved" xml:space="preserve">
+    <value>✓ Gemt</value>
+  </data>
+    <data name="AppHomeABackOfficeBuiltOnTheSameTemplateA" xml:space="preserve">
+    <value>Et backoffice bygget på den samme skabelon: et live dashboard, produkter, brugere og deres roller.</value>
+  </data>
+    <data name="AppHomeAProTeamOfAIAgents" xml:space="preserve">
+    <value>Et professionelt team af AI-agenter</value>
+  </data>
+    <data name="AppHomeAShopBuiltOnTheSameTemplateProduct" xml:space="preserve">
+    <value>En butik bygget på den samme skabelon: produktsider, der åbner med det samme, og som Google læser.</value>
+  </data>
+    <data name="AppHomeAdminPanelDemo" xml:space="preserve">
+    <value>Demo af administrationspanel</value>
+  </data>
+    <data name="AppHomeAgentsThatWorkLikeASeasonedProduct" xml:space="preserve">
+    <value>Agenter, der arbejder som en erfaren produktdesigner og en senior softwareudvikler, hjælper dig med at bygge et produkt, der er veldesignet, sikkert og solidt.</value>
+  </data>
+    <data name="AppHomeAnIoTAndMachineLearningPlatformFor" xml:space="preserve">
+    <value>En IoT- og machine learning-platform til minedrift.</value>
+  </data>
+    <data name="AppHomeAppsForDrivers" xml:space="preserve">
+    <value>Apps til chauffører.</value>
+  </data>
+    <data name="AppHomeAppsForMoreThan500000Students" xml:space="preserve">
+    <value>Apps til mere end 500.000 studerende.</value>
+  </data>
+    <data name="AppHomeBestPractices" xml:space="preserve">
+    <value>Bedste praksis</value>
+  </data>
+    <data name="AppHomeEveryAppItBuildsAgentStudioAmongThem" xml:space="preserve">
+    <value>Alle de apps, den bygger, Agent Studio iblandt.</value>
+  </data>
+    <data name="AppHomeFullFeaturedFromDayOne" xml:space="preserve">
+    <value>Fuldt udstyret fra dag ét</value>
+  </data>
+    <data name="AppHomeSalesDemo" xml:space="preserve">
+    <value>Salgsdemo</value>
+  </data>
+    <data name="AppHomeStandardOpenCodeThatRunsAnywhereKeep" xml:space="preserve">
+    <value>Standard, åben kode, der kører overalt. Byg videre med os, uden os eller med hvem som helst andre.</value>
+  </data>
+    <data name="AppHomeTheCodeTheServerAndYourUsersDataAre" xml:space="preserve">
+    <value>Koden, serveren og dine brugeres data er dine, i din egen database.</value>
+  </data>
+    <data name="AppHomeWeb" xml:space="preserve">
+    <value>Web</value>
+  </data>
+    <data name="AppHomeYouNeverStartFromAnEmptyProjectWhat" xml:space="preserve">
+    <value>Du starter aldrig fra et tomt projekt: det, enhver app har brug for, er allerede bygget og testet, så AI'en bygger din idé.</value>
+  </data>
+    <data name="AppHomeZeroLockIn" xml:space="preserve">
+    <value>Ingen lock-in</value>
+  </data>
+    <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
+    <value>bit Fabric er selv bygget med bit Fabric. Du er på dets website nu, og det findes også på Android, iOS, Windows og macOS.</value>
+  </data>
+    <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
+    <value>bit Fabric ser aldrig din kode, dine data eller dine prompts.</value>
+  </data>
+    <data name="AppHomeGoingLiveTitle" xml:space="preserve">
+    <value>Nye versioner går live, mens dine brugere arbejder videre</value>
+    </data>
+    <data name="AppHomeGoingLiveIntro" xml:space="preserve">
+    <value>Ingen ser en vedligeholdelsesside, og hvis noget går galt, ændrer intet sig for dem.</value>
+    </data>
+    <data name="AppHomeGoingLivePicture" xml:space="preserve">
+    <value>Dine besøgende bliver betjent hele tiden, mens en ny version går live</value>
+    </data>
+    <data name="AppHomeGoingLiveServed" xml:space="preserve">
+      <value>Dine besøgende bliver betjent hele tiden</value>
+    </data>
+    <data name="AppHomeGoingLiveServedText" xml:space="preserve">
+      <value>Ingen vedligeholdelsesside og ingen ventetid.</value>
+    </data>
+    <data name="AppHomeGoingLiveOld" xml:space="preserve">
+      <value>Den gamle version bliver ved med at virke</value>
+    </data>
+    <data name="AppHomeGoingLiveNew" xml:space="preserve">
+      <value>Den nye version starter ved siden af</value>
+    </data>
+    <data name="AppHomeGoingLiveBoth" xml:space="preserve">
+      <value>Et øjeblik kører begge, så ingen bliver afbrudt</value>
+    </data>
+    <data name="AppHomeGoingLiveGone" xml:space="preserve">
+      <value>Derefter træder den gamle til side</value>
+    </data>
+    <data name="AppHomeGoingLiveData" xml:space="preserve">
+    <value>Dine data gøres klar først</value>
+    </data>
+    <data name="AppHomeProtectionTitle" xml:space="preserve">
+    <value>Din kørende app, sikkert bag lukkede døre</value>
+    </data>
+    <data name="AppHomeProtectionIntro" xml:space="preserve">
+    <value>Besøgende kommer ind gennem én beskyttet dør, dit team gennem en anden, og ingen andre finder en vej ind.</value>
+    </data>
+    <data name="AppHomeProtectionPicture" xml:space="preserve">
+    <value>De to døre ind til din app</value>
+    </data>
+    <data name="AppHomeProtectionAnyone" xml:space="preserve">
+      <value>Alle andre på internettet</value>
+    </data>
+    <data name="AppHomeProtectionAnyoneText" xml:space="preserve">
+      <value>Finder slet ingen dør.</value>
+    </data>
+    <data name="AppHomeProtectionFront" xml:space="preserve">
+      <value>Hoveddøren</value>
+    </data>
+    <data name="AppHomeProtectionFrontText" xml:space="preserve">
+      <value>Cloudflare lukker besøgende ind og stopper angreb.</value>
+    </data>
+    <data name="AppHomeProtectionDashboards" xml:space="preserve">
+      <value>Dashboards og værktøjer</value>
+    </data>
+    <data name="AppHomeProtectionStaff" xml:space="preserve">
+      <value>Personaledøren</value>
+    </data>
+    <data name="AppHomeProtectionStaffText" xml:space="preserve">
+      <value>Dit team logger ind først. Ingen andre når så langt.</value>
+    </data>
+    <data name="AppHomeProtectionTeam" xml:space="preserve">
+      <value>Dit team</value>
+    </data>
+    <data name="AppHomeProtectionNoWayIn" xml:space="preserve">
+      <value>Ingen vej ind</value>
+    </data>
+    <data name="AppHomeProtectionVisitors" xml:space="preserve">
+    <value>Dine besøgende</value>
+    </data>
+    <data name="AppHomeProtectionServer" xml:space="preserve">
+    <value>Din server</value>
+    </data>
+    <data name="AppHomeProtectionWebsite" xml:space="preserve">
+    <value>Dit website og din app</value>
+    </data>
+    <data name="AppHomeProtectionData" xml:space="preserve">
+    <value>Dine data</value>
+    </data>
+    <data name="AppHomeTestItYourself" xml:space="preserve">
+    <value>Test det selv</value>
+    </data>
+    <data name="AppHomeAiDlcTitle" xml:space="preserve">
+    <value>AI som din udvikler</value>
+  </data>
+    <data name="AppHomeAiDlcIntro" xml:space="preserve">
+    <value>Lavet, så en, der ikke er teknisk, får arbejde af høj kvalitet. Din AI bygger hver funktion, som et team af erfarne udviklere ville: den spørger, før den bygger, får først din feedback på designet og tester og gennemgår derefter sit eget arbejde.</value>
+  </data>
+    <data name="AppHomeAiDlcPicture" xml:space="preserve">
+    <value>Sådan bygger din AI en funktion, trin for trin</value>
+  </data>
+    <data name="AppHomeAiDlcAsk" xml:space="preserve">
+    <value>Du beder om en funktion</value>
+  </data>
+    <data name="AppHomeAiDlcAskText" xml:space="preserve">
+    <value>Med dine egne ord.</value>
+  </data>
+    <data name="AppHomeAiDlcQuestions" xml:space="preserve">
+    <value>Den spørger om det, den skal vide</value>
+  </data>
+    <data name="AppHomeAiDlcQuestionsText" xml:space="preserve">
+    <value>Alle tilfælde, før der skrives kode.</value>
+  </data>
+    <data name="AppHomeAiDlcPlan" xml:space="preserve">
+    <value>Den planlægger arbejdet</value>
+  </data>
+    <data name="AppHomeAiDlcPlanText" xml:space="preserve">
+    <value>Små trin, i rækkefølge, som du godkender.</value>
+  </data>
+    <data name="AppHomeAiDlcDesign" xml:space="preserve">
+    <value>Du giver feedback på designet i Workbench</value>
+  </data>
+    <data name="AppHomeAiDlcDesignText" xml:space="preserve">
+    <value>I alle tilstande, på alle enheder, lyst og mørkt.</value>
+  </data>
+    <data name="AppHomeAiDlcBuild" xml:space="preserve">
+    <value>Den bygger det ind i din app</value>
+  </data>
+    <data name="AppHomeAiDlcBuildText" xml:space="preserve">
+    <value>Når du har godkendt designet, ikke før.</value>
+  </data>
+    <data name="AppHomeAiDlcTests" xml:space="preserve">
+    <value>Automatiserede tests</value>
+  </data>
+    <data name="AppHomeAiDlcTestsText" xml:space="preserve">
+    <value>Som en rigtig bruger, på nettet og på telefoner.</value>
+  </data>
+    <data name="AppHomeAiDlcReview" xml:space="preserve">
+    <value>Den gennemgår sit eget arbejde</value>
+  </data>
+    <data name="AppHomeAiDlcReviewText" xml:space="preserve">
+    <value>Ud fra dit projekts regler.</value>
+  </data>
+    <data name="AppHomeAiDlcReady" xml:space="preserve">
+    <value>Klar til at prøve</value>
+  </data>
+    <data name="AppHomeAiDlcReadyText" xml:space="preserve">
+    <value>På dit testsite.</value>
+  </data>
+    <data name="AppHomeAiDlcYouApprove" xml:space="preserve">
+    <value>Du godkender</value>
+  </data>
+    <data name="AppHomeCostOptimizedText" xml:space="preserve">
+    <value>Ingen credits fra os og en arkitektur, der holder regningerne nede: meget af det, andre tager betaling for, er gratis her, som dette websites egen månedlige regning nedenfor viser.</value>
+  </data>
+    <data name="ContentsPageTitle" xml:space="preserve">
+    <value>bit Fabric, det hele på én side</value>
+  </data>
+    <data name="ContentsPageDescription" xml:space="preserve">
+    <value>Alt om bit Fabric på én side: hvad det tilføjer, hvordan det klarer sig i sammenligning, alle de funktioner et projekt starter med, hver med en kort film, og hvad dit projekt sandsynligvis vil koste.</value>
+  </data>
+    <data name="FeaturesPageTitle" xml:space="preserve">
+    <value>bit Fabric: Det får hvert projekt med</value>
+  </data>
+    <data name="FeaturesPageDescription" xml:space="preserve">
+    <value>Identitet, multi-tenancy, et adminpanel, en AI-assistent og apps til web, Android, iOS, Windows og macOS, bygget og testet før din første prompt. Hver med en kort film.</value>
+  </data>
+    <data name="FeaturesLead" xml:space="preserve">
+    <value>Det hele er bygget og testet før din første prompt, i dit eget repository, hvor din AI kan læse og ændre hver eneste linje. Tryk på ⓘ på et kort for at se det i en kort film.</value>
+  </data>
+</root>

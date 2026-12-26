@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AppHomeCostPerMonth" xml:space="preserve">
+    <value>om måneden</value>
+    </data>
+    <data name="AppHomeCostFreeTitle" xml:space="preserve">
+    <value>Gratis her, faktureret andetsteds</value>
+    </data>
+    <data name="AppHomeCostFreeIntro" xml:space="preserve">
+      <value>Disse er gratis, enten fordi de er indbygget, eller fordi en solid arkitektur og omhyggelig brug gør selv en tredjeparts gratis niveau reelt tilstrækkeligt, ikke den slags gratis abonnement, der kun er gratis af navn.</value>
+    </data>
+    <data name="AppHomeCostServerText" xml:space="preserve">
+    <value>Til databasen og API'et.</value>
+    </data>
+    <data name="AppHomeCostServerSpec" xml:space="preserve">
+      <value>2 GB RAM og 1 CPU-kerne</value>
+    </data>
+    <data name="AppHomeCostOptional" xml:space="preserve">
+      <value>Valgfrit</value>
+    </data>
+    <data name="AppHomeCostMessages" xml:space="preserve">
+    <value>Sms og e-mail</value>
+    </data>
+    <data name="AppHomeCostMessagesText" xml:space="preserve">
+    <value>I gennemsnit (salgsfremmende e-mails afregnes separat*)</value>
+    </data>
+    <data name="AppHomeCostAiText" xml:space="preserve">
+    <value>Din AI-assistent og smart søgning.</value>
+    </data>
+    <data name="AppHomeCostStorage" xml:space="preserve">
+    <value>S3-lager</value>
+    </data>
+    <data name="AppHomeCostStorageText" xml:space="preserve">
+    <value>Billeder, uploads og databasebackups.</value>
+    </data>
+    <data name="AppHomeCostDomain" xml:space="preserve">
+    <value>Dit domæne</value>
+    </data>
+    <data name="AppHomeCostDomainText" xml:space="preserve">
+    <value>Fornyes én gang om året.</value>
+    </data>
+    <data name="AppHomeCostStores" xml:space="preserve">
+    <value>App-butikker</value>
+    </data>
+    <data name="AppHomeCostStoresText" xml:space="preserve">
+    <value>Kun hvis din app er i dem: omkring 99 € om året for Apple og en engangsbetaling for Google Play.</value>
+    </data>
+    <data name="AppHomeCostFootnote" xml:space="preserve">
+    <value>* En salgsfremmende kampagne koster efter, hvor mange personer den sendes til.</value>
+    </data>
+    <data name="AppHomeCostCloudflareText" xml:space="preserve">
+    <value>Lager, CDN, DDoS-beskyttelse og meget mere.</value>
+    </data>
+    <data name="AppHomeCostGitHubText" xml:space="preserve">
+    <value>Kildekoderepository og udrulning.</value>
+    </data>
+    <data name="AppHomeCostSignIn" xml:space="preserve">
+    <value>Identitet og brugerkonti</value>
+    </data>
+    <data name="AppHomeCostSignInText" xml:space="preserve">
+    <value>Indbygget, uden en udbyder at betale.</value>
+    </data>
+    <data name="AppHomeCostTelemetryText" xml:space="preserve">
+    <value>Fejllogs, målinger og meget mere, gemt på selve VM'en.</value>
+    </data>
+    <data name="AppHomeCostHttps" xml:space="preserve">
+    <value>HTTPS-certifikater</value>
+    </data>
+    <data name="AppHomeCostDashboardAccess" xml:space="preserve">
+    <value>Sikker adgang til dine dashboards</value>
+    </data>
+  <data name="PricingPageTitle" xml:space="preserve">
+    <value>bit Fabrics planer: dit første projekt gratis, og hvad du betaler andre</value>
+  </data>
+  <data name="PricingPageDescription" xml:space="preserve">
+    <value>Dit første projekt gratis, 10 € om måneden for op til 3 projekter med overvågning og scanninger, 80 € om måneden for alle projekter. Hvert nyt projekt starter med en prøveperiode, og bit Fabric sælger ingen AI-credits. Hvad du betaler andre, skrevet ud.</value>
+  </data>
+  <data name="PricingTitle" xml:space="preserve">
+    <value>Dit første projekt er gratis. Hold øje med det fra 10 € om måneden.</value>
+  </data>
+  <data name="PricingLead" xml:space="preserve">
+    <value>Licensen til dit første projekt er gratis, med en måneds overvågning, som du kan prøve, når du er klar. 10 € om måneden dækker op til 3 projekter med overvågning og scanninger, og 80 € om måneden alle projekter. Din AI, din server og dit domæne betaler du til de firmaer, du vælger.</value>
+  </data>
+  <data name="PricingNoCreditsTitle" xml:space="preserve">
+    <value>Ingen AI-credits</value>
+  </data>
+  <data name="PricingNoCreditsText" xml:space="preserve">
+    <value>Du bruger den AI-plan, du allerede har. bit Fabric sælger ingen credits, og dine prompts går aldrig gennem den.</value>
+  </data>
+  <data name="PricingAlwaysTitle" xml:space="preserve">
+    <value>Det, der altid gælder, uanset hvad du betaler</value>
+  </data>
+  <data name="PricingAlwaysYoursTitle" xml:space="preserve">
+    <value>Din kode, dine data og din server er dine</value>
+  </data>
+  <data name="PricingAlwaysYoursText" xml:space="preserve">
+    <value>Din kode ligger i dit repository, dine brugere og deres data ligger i din egen database på din egen server, og nøglerne bliver hos dig.</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesTitle" xml:space="preserve">
+    <value>bit Fabric ser aldrig din kode, dine data eller dine prompts</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesText" xml:space="preserve">
+    <value>Din AI bygger på din computer. Du vælger, hvilken AI der ser din kode, og på hvilke vilkår.</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingTitle" xml:space="preserve">
+    <value>Din app bliver ved med at virke</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingText" xml:space="preserve">
+    <value>Hvis du holder op med at bruge bit Fabric, eller hvis det forsvinder, kører din app videre på din server, uændret.</value>
+  </data>
+  <data name="PricingOthersTitle" xml:space="preserve">
+    <value>Hvad du betaler andre</value>
+  </data>
+  <data name="PricingOthersIntro" xml:space="preserve">
+    <value>bit Fabric er én linje på din regning. Her er de andre, skrevet ud.</value>
+  </data>
+  <data name="PricingAiPlanTitle" xml:space="preserve">
+    <value>Din AI-plan</value>
+  </data>
+  <data name="PricingAiPlanValue" xml:space="preserve">
+    <value>Fra 10 $ om måneden</value>
+  </data>
+  <data name="PricingAiPlanText" xml:space="preserve">
+    <value>Den plan, du allerede har hos den AI, du har valgt: Copilot Pro 10 $ om måneden og Claude Pro 20 $, som deres sider angav dem den 19. november 2026.</value>
+  </data>
+  <data name="PricingAiFreedomTitle" xml:space="preserve">
+    <value>Tag det bedste AI-tilbud, når som helst</value>
+  </data>
+  <data name="PricingAiFreedomText" xml:space="preserve">
+    <value>Brug det AI-firma, der har det bedste tilbud lige nu. Hele dit projekt, inklusive specifikationer og beslutninger, ligger på din egen gratis GitHub-konto, så du mister intet ved at skifte. Og uanset hvilken AI du bruger, giver bit Fabric dig det, som Claude Design og Claude Artifacts tilbyder: sider designet i dit projekts Workbench og boards, der viser dig en plan eller en rapport, på din egen computer og aldrig sendt til os.</value>
+  </data>
+  <data name="PricingQuestionsTitle" xml:space="preserve">
+    <value>Spørgsmål om prisen</value>
+  </data>
+  <data name="PricingQuestionFree" xml:space="preserve">
+    <value>Er det virkelig gratis?</value>
+  </data>
+  <data name="PricingAnswerFree" xml:space="preserve">
+    <value>Licensen til dit første projekt er gratis, og det samme er en måneds overvågning og scanninger af det. Det hele er det ikke: din AI-plan, din server, dit domæne og app-butikkerne, hvis du udgiver der, koster penge. Dem betaler du til de firmaer, du vælger.</value>
+  </data>
+  <data name="PricingQuestionAccount" xml:space="preserve">
+    <value>Skal jeg have en konto?</value>
+  </data>
+  <data name="PricingAnswerAccount" xml:space="preserve">
+    <value>Ikke for at komme i gang. Besvar et par spørgsmål og indsæt én linje, så åbner dit projekt på din computer i sin prøveperiode, uden konto og uden kort. En konto skal du først bruge, når du tager dets licens, inklusive den gratis til dit første projekt, eller vil have bit Fabric til at holde øje med din live-app.</value>
+  </data>
+  <data name="PricingQuestionEarn" xml:space="preserve">
+    <value>Hvad tjener bit Fabric penge på?</value>
+  </data>
+  <data name="PricingAnswerEarn" xml:space="preserve">
+    <value>På licenser og på at holde øje med din live-app. Aldrig på dine data, dine prompts, AI-credits eller hosting af din app.</value>
+  </data>
+  <data name="PricingNotInTotal" xml:space="preserve">
+    <value>ikke med i totalen</value>
+  </data>
+  <data name="PricingPlansTitle" xml:space="preserve">
+    <value>Planerne</value>
+  </data>
+  <data name="PricingPlansNote" xml:space="preserve">
+    <value>Hvert nyt projekt starter med en prøveperiode på {0} dage for sin licens, uden konto og uden kort. Et projekt er én app lavet ud fra vores projektskabelon, som har Android-, iOS-, Windows-, macOS- og webapps, en server, en landingsside, en Workbench og automatiserede tests, kørende i alle miljøer, som Test og Production. Priser i euro, ekskl. moms.</value>
+  </data>
+  <data name="PricingPerMonth" xml:space="preserve">
+    <value>om måneden</value>
+  </data>
+  <data name="PricingAMonth" xml:space="preserve">
+    <value>{0} om måneden</value>
+  </data>
+  <data name="PricingOrAYear" xml:space="preserve">
+    <value>Eller {0} om året, 2 måneder gratis</value>
+  </data>
+  <data name="PricingRecommended" xml:space="preserve">
+    <value>Anbefalet</value>
+  </data>
+  <data name="PricingPlanCoreName" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="PricingPlanCoreAudience" xml:space="preserve">
+    <value>Dit første projekt</value>
+  </data>
+  <data name="PricingPlanCoreOne" xml:space="preserve">
+    <value>Ét projekt, til dig eller dit firma</value>
+  </data>
+  <data name="PricingPlanCoreTrial" xml:space="preserve">
+    <value>En måneds overvågning og scanninger at prøve, fra den dag, du vælger</value>
+  </data>
+  <data name="PricingPlanProName" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="PricingPlanProAudience" xml:space="preserve">
+    <value>Op til {0} projekter, så længe din bruttoomsætning plus rejst finansiering de seneste 12 måneder er under 1 million €</value>
+  </data>
+  <data name="PricingPlanProEverything" xml:space="preserve">
+    <value>Alt i Core, for hvert projekt</value>
+  </data>
+  <data name="PricingPlanCoreUpgrades" xml:space="preserve">
+    <value>Alle opgraderinger, udført af din AI</value>
+  </data>
+  <data name="PricingPlanCoreSkills" xml:space="preserve">
+    <value>De skills og biblioteker, du skal bruge for at bygge videre</value>
+  </data>
+  <data name="PricingPlanProWatched" xml:space="preserve">
+    <value>Sundhedstjek, alarmer via push, e-mail og SMS og en statusside</value>
+  </data>
+  <data name="PricingPlanProMetrics" xml:space="preserve">
+    <value>Et live-dashboard over dine forretningsnøgletal</value>
+  </data>
+  <data name="PricingPlanProScans" xml:space="preserve">
+    <value>Scanninger af sikkerhed, hastighed, SEO og tilgængelighed</value>
+  </data>
+  <data name="PricingPlanAllowance" xml:space="preserve">
+    <value>{0} SMS-alarmer og {1} GB telemetri om måneden</value>
+  </data>
+  <data name="PricingPlanScaleName" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="PricingPlanScaleAudience" xml:space="preserve">
+    <value>Alle projekter, eller når din bruttoomsætning plus rejst finansiering de seneste 12 måneder når 1 million €</value>
+  </data>
+  <data name="PricingPlanScaleNoLimit" xml:space="preserve">
+    <value>Ingen grænse for antal projekter</value>
+  </data>
+  <data name="PricingPlanScaleEverything" xml:space="preserve">
+    <value>Alt i Pro</value>
+  </data>
+  <data name="PricingPlansMore" xml:space="preserve">
+    <value>Har du brug for mere? Telemetri ud over din plan koster {0} pr. GB om måneden, og {2} ekstra SMS-alarmer koster {1}. Prisen pr. GB er ikke hele historien: telemetrien her er smart og gemmer kun det, der betyder noget, så længe du vælger, mens mange værktøjer gemmer alt, skrald inklusive, eller en tilfældig andel af det.</value>
+  </data>
+  <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
+    <value>Hvorfor er vores telemetri smart?</value>
+  </data>
+  <data name="PricingTelemetrySmartAnswer" xml:space="preserve">
+    <value>I stedet for en tilfældig andel gemmer den det, du har brug for til at løse et problem. Hver fejl, som ingen forventede, og hvert trin, der tager mere end et sekund, gemmes altid. Af alt det andet, de forespørgsler, der gik fint, og de fejl, din app forventer eller kommer sig over, som en forkert adgangskode eller en afbrudt forbindelse, gemmes {0} %, hver med alle trin i sin forespørgsel. Fra hver brugers browser eller app gemmes den samme fejl én gang hvert {1}. sekund og højst {2} fejl i minuttet, så en fejl, der gentager sig i en løkke, ikke kan bruge din plan op. Tallene på dit dashboard, som forespørgsler, svartider, fejlrater og din AI's tokens, bliver aldrig samplet, så de forbliver præcise. Telemetri gemmes i {3} dage, medmindre du vælger en anden periode.</value>
+  </data>
+  <data name="PricingExamplesTitle" xml:space="preserve">
+    <value>Hvem betaler hvad</value>
+  </data>
+  <data name="PricingExamplesIntro" xml:space="preserve">
+    <value>Et par eksempler, så du kan finde dig selv.</value>
+  </data>
+  <data name="PricingExampleStudentTitle" xml:space="preserve">
+    <value>En studerende, der lærer at bygge</value>
+  </data>
+  <data name="PricingExampleStudentText" xml:space="preserve">
+    <value>Deres første projekt, gratis.</value>
+  </data>
+  <data name="PricingExampleFoundersTitle" xml:space="preserve">
+    <value>To medstiftere på deres første produkt</value>
+  </data>
+  <data name="PricingExampleFoundersText" xml:space="preserve">
+    <value>Deres første projekt er gratis. Pro, når deres live-app skal overvåges, med plads til to mere.</value>
+  </data>
+  <data name="PricingExampleCompanyTitle" xml:space="preserve">
+    <value>Et finansieret firma med fem produkter</value>
+  </data>
+  <data name="PricingExampleCompanyText" xml:space="preserve">
+    <value>Scale, uden grænse for antal projekter.</value>
+  </data>
+  <data name="PricingExampleOpenTitle" xml:space="preserve">
+    <value>Et open source-projekt eller en velgørende organisation</value>
+  </data>
+  <data name="PricingExampleOpenText" xml:space="preserve">
+    <value>Gratis, uden grænse for antal projekter.</value>
+  </data>
+  <data name="PricingSavingTitle" xml:space="preserve">
+    <value>Hvorfor et seriøst produkt koster mindre her</value>
+  </data>
+  <data name="PricingSavingIntro" xml:space="preserve">
+    <value>For et seriøst produkt bliver din månedlige regning lavere end hos en hostet builder, og her er hvorfor.</value>
+  </data>
+  <data name="PricingSavingWhyAi" xml:space="preserve">
+    <value>Din AI-plan kommer direkte fra dens udvikler, og en plan rækker meget længere end de samme penge brugt på credits.</value>
+  </data>
+  <data name="PricingSavingWhyServer" xml:space="preserve">
+    <value>Din server kommer direkte fra en host, cirka {0} om måneden, uden at nogen tager en bid oveni.</value>
+  </data>
+  <data name="PricingSavingWhyTests" xml:space="preserve">
+    <value>Dine tests kører på den computer, du allerede har, så de koster ikke noget ekstra.</value>
+  </data>
+  <data name="PricingSavingWhyBills" xml:space="preserve">
+    <value>Hver regning kommer fra den, der udfører arbejdet, så du kan se, hvad hver del koster.</value>
+  </data>
+  <data name="PricingSavingWhyContext" xml:space="preserve">
+    <value>Dine specifikationer, dokumenter og beslutninger er filer på din gratis GitHub-konto, så du kan skifte til den AI-aftale, der er bedst, Claude, Codex eller en anden, uden at miste nogen kontekst.</value>
+  </data>
+  <data name="PricingSavingHonest" xml:space="preserve">
+    <value>Laver du en landingsside eller en lille, enkel app? Så koster en hostet builder mindre, og den er det bedre valg.</value>
+  </data>
+  <data name="PricingLicenseTitle" xml:space="preserve">
+    <value>Hvad du betaler for</value>
+  </data>
+  <data name="PricingLicenseIntro" xml:space="preserve">
+    <value>Din app kører på din egen server, så bit Fabric tager intet for at hoste den. Du betaler for det, der holder et seriøst produkt sikkert og i bevægelse.</value>
+  </data>
+  <data name="PricingLicenseUpgradesTitle" xml:space="preserve">
+    <value>Alle opgraderinger</value>
+  </data>
+  <data name="PricingLicenseUpgradesText" xml:space="preserve">
+    <value>Hver udgivelse når frem til dit projekt gennem din AI, med alle rettelser i den.</value>
+  </data>
+  <data name="PricingLicenseSkillsTitle" xml:space="preserve">
+    <value>Skills og biblioteker</value>
+  </data>
+  <data name="PricingLicenseSkillsText" xml:space="preserve">
+    <value>De funktioner, som enhver seriøs app har brug for, allerede bygget med deres særtilfælde, fra en komplet identitetsløsning til udrulning.</value>
+  </data>
+  <data name="PricingLicenseSkillsLink" xml:space="preserve">
+    <value>Se alle funktioner</value>
+  </data>
+  <data name="PricingLicenseWatchedTitle" xml:space="preserve">
+    <value>Din live-app overvåget</value>
+  </data>
+  <data name="PricingLicenseWatchedText" xml:space="preserve">
+    <value>Sundhedstjek døgnet rundt og alarmer via push, e-mail og SMS, i det øjeblik en del fejler.</value>
+  </data>
+  <data name="PricingLicenseMetricsTitle" xml:space="preserve">
+    <value>Din forretning på et øjeblik</value>
+  </data>
+  <data name="PricingLicenseMetricsText" xml:space="preserve">
+    <value>Live-kort som chats lige nu, mislykkede logins, din AI's omkostninger og billeder uploadet i dag.</value>
+  </data>
+  <data name="PricingLicenseScansTitle" xml:space="preserve">
+    <value>Scannet, igen og igen</value>
+  </data>
+  <data name="PricingLicenseScansText" xml:space="preserve">
+    <value>Sikkerhed, hastighed, SEO og tilgængelighed, tjekket på din live-app.</value>
+  </data>
+  <data name="PricingLicenseNote" xml:space="preserve">
+    <value>Et seriøst produkt skal have sit helbred overvåget og sin sikkerhed tjekket, uanset hvem der gør det; her er det en del af planen. SMS-beskeder og gemt telemetri koster penge at sende og opbevare, så hver plan indeholder sin andel, og mere sælges separat.</value>
+  </data>
+  <data name="PricingQuestionProject" xml:space="preserve">
+    <value>Hvad tæller som et projekt?</value>
+  </data>
+  <data name="PricingAnswerProject" xml:space="preserve">
+    <value>Et projekt er én app lavet ud fra vores projektskabelon, som har Android-, iOS-, Windows-, macOS- og webapps, en server, en landingsside, en Workbench og automatiserede tests, kørende i alle miljøer, som Test og Production. En ny app lavet ud fra det, ved at kopiere og omdøbe det, eller lavet ud fra projektskabelonen med vores CLI eller en hvilken som helst anden CLI, er et nyt projekt og skal have sin egen licens.</value>
+  </data>
+  <data name="PricingQuestionWhichPlan" xml:space="preserve">
+    <value>Pro eller Scale: hvilken er min?</value>
+  </data>
+  <data name="PricingAnswerWhichPlan" xml:space="preserve">
+    <value>Pro, så længe du har op til {0} projekter, og din bruttoomsætning (omsætning, ikke overskud) plus den finansiering, du har rejst de seneste 12 måneder, er under 1 million €, medregnet alle firmaer under samme kontrol; i dit første år dit ærlige skøn over det. Scale, når du vil have flere projekter, eller tallet når 1 million €. Du bestemmer: vi ser aldrig din kode eller dit regnskab.</value>
+  </data>
+  <data name="PricingQuestionFirstProject" xml:space="preserve">
+    <value>Hvad indeholder det gratis første projekt?</value>
+  </data>
+  <data name="PricingAnswerFirstProject" xml:space="preserve">
+    <value>Dets licens, så længe du bygger på det: alle opgraderinger, skills og biblioteker. Overvågning, alarmer, forretningsnøgletallene og scanningerne kan du prøve i en måned, fra den dag du slår dem til, da en ny app ikke har meget at overvåge i starten. Du tilføjer et kort for den måned, som bliver trukket {0}.</value>
+  </data>
+  <data name="PricingQuestionCheaper" xml:space="preserve">
+    <value>Er en hostet builder nogensinde billigere?</value>
+  </data>
+  <data name="PricingAnswerCheaper" xml:space="preserve">
+    <value>Ja, til en landingsside eller en lille, enkel app. Til et seriøst produkt, et hvis fremtid betyder noget for dig, koster bit Fabric langt mindre: din AI-plan og din server kommer direkte fra deres udbydere, dine tests kører på den computer, du allerede har, og licensen koster {0} eller {1} om måneden.</value>
+  </data>
+  <data name="PricingQuestionFreeLicense" xml:space="preserve">
+    <value>Skal jeg have en licens, hvis jeg intet betaler?</value>
+  </data>
+  <data name="PricingAnswerFreeLicense" xml:space="preserve">
+    <value>Ja, en gratis en. Hvert nyt projekt starter med en prøveperiode på {0} dage, uden konto og uden kort, og bagefter tager dit første projekts gratis licens kun et par klik.</value>
+  </data>
+  <data name="PricingQuestionStop" xml:space="preserve">
+    <value>Hvad sker der med min app, hvis jeg holder op med at betale?</value>
+  </data>
+  <data name="PricingAnswerStop" xml:space="preserve">
+    <value>Den kode, du og din AI skriver, er din, og din app kører videre i produktion og i app-butikkerne uden en licens. At tilføje en funktion, rette en fejl eller udgive en ny version af din app kræver en. De penge går til de biblioteker, din projektskabelon er bygget på, og til nye versioner af skabelonen, hvis forbedringer af sikkerhed, ydeevne og funktioner dit projekt kan tage ind automatisk. Overvågning og scanninger følger med en plan. Sammenlign med to hostede buildere, ud fra deres egen dokumentation, læst den 30. november 2026. Hos Lovable bliver dine sider ved med at blive vist, men når den gratis plans månedlige backend-credits slipper op, sættes din apps database, login og lagring på pause, og du kan ikke tilgå eller eksportere dens data, før de kører igen. Hos Base44 forbliver din app live, men dit eget domæne holder op med at virke, du kan ikke selv ændre dens kode, dens database rummer højst 200 MB, og dens backend-funktioner, e-mails, uploads og AI-kald deler 100 credits om måneden og fejler for dine brugere, når de slipper op. Så i praksis holder en app, som folk virkelig bruger, op med at virke på begge, når du holder op med at betale: få rigtige apps kan være i 200 MB data eller i en gratis plans månedlige credits. Et projekt, som din AI starter fra bunden, kræver ingen licens og starter uden noget af dette.</value>
+  </data>
+  <data name="PricingQuestionMore" xml:space="preserve">
+    <value>Hvad hvis jeg har brug for flere SMS'er eller mere telemetri?</value>
+  </data>
+  <data name="PricingAnswerMore" xml:space="preserve">
+    <value>Telemetri ud over din plan koster {0} pr. GB om måneden, og {2} ekstra SMS-alarmer koster {1}, som bruges, indtil de slipper op. Telemetrien gemmer kun det, der betyder noget, så få projekter har brug for mere.</value>
+  </data>
+  <data name="PricingQuestionOpenSource" xml:space="preserve">
+    <value>Er det gratis for open source-projekter og velgørende organisationer?</value>
+  </data>
+  <data name="PricingAnswerOpenSource" xml:space="preserve">
+    <value>Ja, uden grænse for antal projekter: et projekt, hvis kode er offentlig, eller en velgørende organisations egne apps.</value>
+  </data>
+  <data name="PricingQuestionClients" xml:space="preserve">
+    <value>Jeg bygger apps til kunder. Hvem betaler?</value>
+  </data>
+  <data name="PricingAnswerClients" xml:space="preserve">
+    <value>Du arbejder på din egen licens, mens du bygger. Ved overdragelsen tager din kunde sin egen licens på de samme regler: deres første projekt gratis, ellers {0} eller {1} om måneden.</value>
+  </data>
+  <data name="PricingQuestionForLife" xml:space="preserve">
+    <value>Findes der en livstidslicens?</value>
+  </data>
+  <data name="PricingAnswerForLife" xml:space="preserve">
+    <value>Ja, for de første {0}: cirka to års plan, betalt én gang, {1} eller {2}, og den udløber aldrig.</value>
+  </data>
+  <data name="PricingQuestionRefund" xml:space="preserve">
+    <value>Kan jeg få pengene tilbage?</value>
+  </data>
+  <data name="PricingAnswerRefund" xml:space="preserve">
+    <value>Ja. Spørg inden for {0} dage efter en betaling, så får du det hele tilbage.</value>
+  </data>
+  <data name="PricingQuestionInvoice" xml:space="preserve">
+    <value>Kan jeg få en faktura med mit momsnummer?</value>
+  </data>
+  <data name="PricingAnswerInvoice" xml:space="preserve">
+    <value>Ja. Priserne her er ekskl. moms, og hver faktura fra vores firma i Nederlandene bærer dit firmas navn og momsnummer.</value>
+  </data>
+</root>

@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="NewProjectHelpAdvice" xml:space="preserve">
+    <value>پیشنهاد ما</value>
+  </data>
+    <data name="NewProjectHelpLater" xml:space="preserve">
+    <value>بعداً نظرتان عوض شد؟</value>
+  </data>
+    <data name="NewProjectHelpLaterText" xml:space="preserve">
+    <value>به زبان خودتان از هوش مصنوعی پروژه‌تان بخواهید، مثلاً:</value>
+  </data>
+    <data name="NewProjectHelpFaq" xml:space="preserve">
+    <value>پرسش‌های رایج</value>
+  </data>
+    <data name="NewProjectHelpStillNotSure" xml:space="preserve">
+    <value>هنوز مطمئن نیستید؟</value>
+  </data>
+    <data name="NewProjectHelpWriteToUs" xml:space="preserve">
+    <value>برایمان بنویسید</value>
+  </data>
+    <data name="NewProjectHelpPersonAnswers" xml:space="preserve">
+    <value>، یک آدم واقعی جوابتان را می‌دهد.</value>
+  </data>
+    <data name="NewProjectHelpNameTitle" xml:space="preserve">
+    <value>نام محصولتان</value>
+  </data>
+    <data name="NewProjectHelpNameLead" xml:space="preserve">
+    <value>پوشهٔ پروژه و کدش با این نام ساخته می‌شوند، پس فقط حروف و عددهای انگلیسی دارد و با یک حرف شروع می‌شود: Bluebird، AcmeCrm یا Contoso.Shop. نامی که کاربرانتان می‌بینند جداست: هر چیزی می‌تواند باشد، به هر زبانی، و هر وقت خواستید عوضش کنید.</value>
+  </data>
+    <data name="NewProjectHelpNameAdvice" xml:space="preserve">
+    <value>همان نامی را بنویسید که امروز به کار می‌برید. عوض کردنش آسان است.</value>
+  </data>
+    <data name="NewProjectHelpNameLater" xml:space="preserve">
+    <value>اسم اپ را بگذار «بلوبرد پلاس»</value>
+  </data>
+    <data name="NewProjectFaqRename" xml:space="preserve">
+    <value>بعداً می‌توانم نام پروژه‌ام را عوض کنم؟</value>
+  </data>
+    <data name="NewProjectFaqRenameAnswer" xml:space="preserve">
+    <value>بله. از هوش مصنوعی‌تان بخواهید نامش را عوض کند. پوشه‌ها و کد با هم تغییر نام می‌دهند.</value>
+  </data>
+    <data name="NewProjectFaqEnglishLetters" xml:space="preserve">
+    <value>چرا فقط حروف انگلیسی؟</value>
+  </data>
+    <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
+    <value>این نام بخشی از کدتان می‌شود و در کد فقط حروف و عددهای انگلیسی همه‌جا درست کار می‌کنند. نامی که مردم در اپ، استورها و زبانهٔ مرورگر می‌بینند می‌تواند به هر زبانی باشد.</value>
+  </data>
+    <data name="NewProjectHelpGoalTitle" xml:space="preserve">
+    <value>محصول واقعی یا امتحان سریع؟</value>
+  </data>
+    <data name="NewProjectHelpGoalLead" xml:space="preserve">
+    <value>محصول واقعی همان‌طور آماده می‌شود که برای مشتریانتان اجرا خواهد شد، با یک دیتابیس کامل (PostgreSQL) که تا وقتی می‌سازید روی کامپیوترتان اجرا می‌شود. امتحان سریع از این مرحله می‌گذرد: داده‌هایتان در یک فایل می‌ماند و چند صفحهٔ نمونه نشان می‌دهند یک صفحه، داده‌اش و سرور چطور کنار هم کار می‌کنند.</value>
+  </data>
+    <data name="NewProjectHelpGoalAdvice" xml:space="preserve">
+    <value>چیزی می‌سازید که می‌خواهید عرضه‌اش کنید؟ محصول واقعی را انتخاب کنید. فقط کنجکاوید؟ امتحان سریع زودتر آماده می‌شود و کمتر نصب می‌کند.</value>
+  </data>
+    <data name="NewProjectHelpGoalLater" xml:space="preserve">
+    <value>این پروژه را برای انتشار آماده کن: آن را به PostgreSQL ببر و صفحه‌های نمونه را حذف کن</value>
+  </data>
+    <data name="NewProjectDemoSamplePages" xml:space="preserve">
+    <value>صفحه‌های نمونه را زنده ببینید</value>
+  </data>
+    <data name="NewProjectFaqTryToReal" xml:space="preserve">
+    <value>امتحان سریع می‌تواند محصول واقعی‌ام شود؟</value>
+  </data>
+    <data name="NewProjectFaqTryToRealAnswer" xml:space="preserve">
+    <value>بله، همان پروژه است. از هوش مصنوعی‌تان بخواهید آن را به PostgreSQL ببرد و صفحه‌های نمونه را حذف کند.</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMore" xml:space="preserve">
+    <value>چرا محصول واقعی بیشتر نصب می‌کند؟</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMoreAnswer" xml:space="preserve">
+    <value>دیتابیسش در یک کانتینر روی کامپیوترتان اجرا می‌شود، پس نصب یک موتور کانتینر رایگان هم برای اجرایش اضافه می‌کند. این همان دیتابیسی است که بعد از انتشار روی سرورتان اجرا می‌شود، پس آن موقع چیزی عوض نمی‌شود.</value>
+  </data>
+    <data name="NewProjectFaqGoalCost" xml:space="preserve">
+    <value>هیچ‌کدام هزینه‌ای دارد؟</value>
+  </data>
+    <data name="NewProjectFaqGoalCostAnswer" xml:space="preserve">
+    <value>نه. هر دو از ابزارهای رایگان روی کامپیوترتان استفاده می‌کنند. هزینه‌ها بعداً می‌آیند: هوش مصنوعی‌ای که با آن می‌سازید و سروری که اپ را رویش منتشر می‌کنید.</value>
+  </data>
+    <data name="NewProjectHelpStartTitle" xml:space="preserve">
+    <value>با چه چیزی شروع می‌شود</value>
+  </data>
+    <data name="NewProjectHelpStartLead" xml:space="preserve">
+    <value>هر پروژه از قبل ثبت‌نام و ورود با Passkey و تأیید دومرحله‌ای، پروفایل، نقش‌ها و دسترسی‌ها، تنظیمات، ۱۲ زبان و تم روشن و تیره را دارد. علاوه بر این‌ها، می‌تواند با یک پنل ادمین یا یک فروشگاه آنلاین شروع شود.</value>
+  </data>
+    <data name="NewProjectHelpStartAdvice" xml:space="preserve">
+    <value>ابزاری برای کسب‌وکارها می‌سازید؟ با پنل ادمین شروع کنید و محصولاتش را به چیزهای خودتان تبدیل کنید. محصول می‌فروشید؟ با فروشگاه شروع کنید.</value>
+  </data>
+    <data name="NewProjectHelpStartLater" xml:space="preserve">
+    <value>پنل ادمین را با داشبوردش اضافه کن</value>
+  </data>
+    <data name="NewProjectFaqAdminPanel" xml:space="preserve">
+    <value>در پنل ادمین چه هست؟</value>
+  </data>
+    <data name="NewProjectFaqAdminPanelAnswer" xml:space="preserve">
+    <value>یک داشبورد با نمودار، و صفحه‌هایی برای مدیریت محصولات و دسته‌بندی‌ها با جست‌وجو، مرتب‌سازی و صفحه‌بندی. اگر دستیار و به‌روزرسانی زنده روشن باشد، داشبورد همان لحظه‌ای که داده‌ها عوض شوند تغییر می‌کند.</value>
+  </data>
+    <data name="NewProjectFaqStore" xml:space="preserve">
+    <value>در فروشگاه آنلاین چه هست؟</value>
+  </data>
+    <data name="NewProjectFaqBoth" xml:space="preserve">
+    <value>می‌توانم هر دو را داشته باشم؟</value>
+  </data>
+    <data name="NewProjectFaqBothAnswer" xml:space="preserve">
+    <value>فعلاً نه یک‌جا. با آنکه به محصولتان نزدیک‌تر است شروع کنید و از هوش مصنوعی‌تان بخواهید بقیه را بسازد.</value>
+  </data>
+    <data name="NewProjectFaqCodeMine" xml:space="preserve">
+    <value>کدش مال خودم است و می‌توانم تغییرش بدهم؟</value>
+  </data>
+    <data name="NewProjectFaqCodeMineAnswer" xml:space="preserve">
+    <value>همه‌اش. با هر چه شروع کنید، کد خود شماست، در حساب رایگان GitHub خودتان.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLead" xml:space="preserve">
+    <value>با Multi-tenancy یک اپ به چند شرکت خدمت می‌دهد. هر شرکت کاربران خودش را دارد و فقط داده‌های خودش را می‌بیند، و یک نفر می‌تواند عضو چند شرکت باشد. بیشتر نرم‌افزارهایی که به کسب‌وکارها فروخته می‌شوند (SaaS) همین‌طور کار می‌کنند.</value>
+  </data>
+    <data name="NewProjectHelpCustomersAdvice" xml:space="preserve">
+    <value>به کسب‌وکارها می‌فروشید؟ «چند شرکت مشتری» را نگه دارید. برای یک سازمان می‌سازید، مثلاً شرکت خودتان؟ «یک سازمان» را انتخاب کنید.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLater" xml:space="preserve">
+    <value>Multi-tenancy را اضافه کن تا هر شرکت مشتری فقط داده‌های خودش را ببیند</value>
+  </data>
+    <data name="NewProjectDemoTenants" xml:space="preserve">
+    <value>در دموی پنل ادمین امتحانش کنید</value>
+  </data>
+    <data name="NewProjectFaqTryDemo" xml:space="preserve">
+    <value>چطور در دمو امتحانش کنم؟</value>
+  </data>
+    <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
+    <value>با willow-user@bitfabric.co و بعد با summit-user@bitfabric.co وارد دموی پنل ادمین شوید؛ رمز هر دو 12345678 است. هر کدام فقط محصولات شرکت خودش را می‌بیند.</value>
+  </data>
+    <data name="NewProjectFaqDataApart" xml:space="preserve">
+    <value>داده‌های هر شرکت چطور جدا نگه داشته می‌شود؟</value>
+  </data>
+    <data name="NewProjectFaqDataApartAnswer" xml:space="preserve">
+    <value>در سمت سرور: اپ فقط داده‌های شرکتی را می‌خواند و می‌نویسد که کاربر با آن وارد شده است، و هیچ چیزی در مرورگر نمی‌تواند این را تغییر دهد.</value>
+  </data>
+    <data name="NewProjectFaqCustomersLater" xml:space="preserve">
+    <value>بعداً می‌توانم عوضش کنم؟</value>
+  </data>
+    <data name="NewProjectFaqCustomersLaterAnswer" xml:space="preserve">
+    <value>بله، در هر دو جهت، با یک درخواست از هوش مصنوعی‌تان. اگر فکر می‌کنید به کسب‌وکارها خواهید فروخت، شروع با آن ساده‌تر است.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesTitle" xml:space="preserve">
+    <value>دستیار هوش مصنوعی و اعلان‌ها</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLead" xml:space="preserve">
+    <value>دستیار هوش مصنوعی داخل اپ‌تان است، به سؤال‌های کاربرانتان جواب می‌دهد و می‌تواند در داده‌های اپ‌تان جست‌وجو کند. همراهش به‌روزرسانی زنده هم می‌آید: صفحه‌های باز همان لحظه‌ای که داده‌ها عوض شوند تغییر می‌کنند. اعلان‌های Push روی گوشی، کامپیوتر و مرورگر به کاربرانتان می‌رسند.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesAdvice" xml:space="preserve">
+    <value>هر دو را نگه دارید، مگر مطمئن باشید لازمشان ندارید. بعداً برداشتن چیزی آسان‌تر از اضافه کردنش است.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLater" xml:space="preserve">
+    <value>دستیار هوش مصنوعی را به اپ اضافه کن</value>
+  </data>
+    <data name="NewProjectFaqAssistantCost" xml:space="preserve">
+    <value>دستیار هوش مصنوعی هزینه‌ای دارد؟</value>
+  </data>
+    <data name="NewProjectFaqAssistantCostAnswer" xml:space="preserve">
+    <value>یک کلید از یک ارائه‌دهندهٔ هوش مصنوعی مثل OpenAI لازم دارد که به اندازهٔ مصرف پول می‌گیرد. تا کلیدی اضافه نکنید، دستیار پنهان می‌ماند.</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilder" xml:space="preserve">
+    <value>همان هوش مصنوعی‌ای است که اپم را با آن می‌سازم؟</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilderAnswer" xml:space="preserve">
+    <value>نه. این دستیار برای کسانی است که از اپ‌تان استفاده می‌کنند. اپ را با Agent هوش مصنوعی خودتان می‌سازید، مثل Claude Code، که در پایان همراه پروژه‌تان باز می‌شود.</value>
+  </data>
+    <data name="NewProjectFaqPushCost" xml:space="preserve">
+    <value>اعلان‌های Push هزینه‌ای دارند؟</value>
+  </data>
+    <data name="NewProjectFaqPushCostAnswer" xml:space="preserve">
+    <value>نه. سرورتان آن‌ها را مستقیم به Apple، Google و مرورگرها می‌فرستد، بدون هیچ سرویس پولی در میان.</value>
+  </data>
+    <data name="NewProjectHelpErrorsTitle" xml:space="preserve">
+    <value>خطاها و لاگ‌ها</value>
+  </data>
+    <data name="NewProjectHelpErrorsLead" xml:space="preserve">
+    <value>هر اپی گاهی به خطا می‌خورد: پرداختی که انجام نمی‌شود، صفحه‌ای که باز نمی‌شود. اپ‌تان هر خطا را همراه آنچه به آن رسیده یادداشت می‌کند تا شما و هوش مصنوعی‌تان علتش را پیدا کنید و درستش کنید. این انتخاب تعیین می‌کند آن‌ها کجا نوشته شوند.</value>
+  </data>
+    <data name="NewProjectHelpErrorsAdvice" xml:space="preserve">
+    <value>مطمئن نیستید؟ روی سرور خودتان نگهشان دارید، بدون هزینهٔ اضافه و بدون حساب دیگر. اگر می‌خواهید Crashهای اپ‌هایتان روی Android و iOS هم گرفته شود Sentry را انتخاب کنید، یا هر سرویسی که تیمتان از قبل از آن استفاده می‌کند.</value>
+  </data>
+    <data name="NewProjectHelpErrorsLater" xml:space="preserve">
+    <value>خطاهای اپ را به Sentry بفرست</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>ظاهر اپ‌تان</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>هر ظاهر به همهٔ دکمه‌ها، فیلدها و منوهای اپ‌تان یک سبک یکدست می‌دهد، با حالت روشن و تیره. ظاهری را انتخاب کنید که به چیزی که در ذهن دارید نزدیک‌تر است.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>مطمئن نیستید؟ ظاهر Microsoft را که از قبل انتخاب شده نگه دارید. اگر ظاهری مخصوص خودتان در ذهن دارید Basic را انتخاب کنید: AI خودتان آن را روی یک شروع ساده می‌سازد.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>ظاهر اپ را به Material عوض کن</value>
+  </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>اپ من را شبیه grok.com کن</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>هر سایتی را که ظاهرش را دوست دارید نام ببرید.</value>
+  </data>
+    <data name="NewProjectFaqErrorsCost" xml:space="preserve">
+    <value>هر کدام چقدر هزینه دارد؟</value>
+  </data>
+    <data name="NewProjectFaqErrorsCostAnswer" xml:space="preserve">
+    <value>روی سرور خودتان، هیچ هزینه‌ای جز همان سروری که از قبل پولش را می‌دهید. Sentry برای یک نفر و تا ۵٬۰۰۰ خطا در ماه رایگان است و پلن تیمی‌اش از حدود ۲۶ دلار در ماه شروع می‌شود. Application Insights به اندازهٔ چیزی که نگه می‌دارد پول می‌گیرد: ۵ گیگابایت اول هر ماه رایگان است، بعد حدود ۲٫۳۰ دلار برای هر گیگابایت. قیمت‌هایشان تغییر می‌کند، پس پیش از پرداخت sentry.io و azure.microsoft.com را ببینید.</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccount" xml:space="preserve">
+    <value>برای Sentry یا Application Insights حساب لازم دارم؟</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
+    <value>بله، به نام خودتان: حساب Sentry در sentry.io، یا یک حساب Azure برای Application Insights. پروژه‌تان برایش آماده است و هوش مصنوعی‌تان قدم‌به‌قدم کمکتان می‌کند کلیدش را بچسبانید.</value>
+  </data>
+    <data name="NewProjectFaqErrorsLater" xml:space="preserve">
+    <value>بعداً می‌توانم عوضش کنم؟</value>
+  </data>
+    <data name="NewProjectFaqErrorsLaterAnswer" xml:space="preserve">
+    <value>بله. از هوش مصنوعی‌تان بخواهید آن‌ها را جای دیگری بفرستد؛ هر چه لازم باشد خودش اضافه می‌کند.</value>
+  </data>
+    <data name="NewProjectHelpDevicesTitle" xml:space="preserve">
+    <value>جایی که امروز امتحانش می‌کنید</value>
+  </data>
+    <data name="NewProjectHelpDevicesLead" xml:space="preserve">
+    <value>هر پروژه هر پنج اپ را دارد: وب، Android، iPhone و iPad، Windows و Mac. این فقط تعیین می‌کند کدام‌ها همین حالا روی این کامپیوتر آماده شوند. هر اپ نصبی چند گیگابایت ابزار و چند دقیقه به نصب اضافه می‌کند.</value>
+  </data>
+    <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
+    <value>عجله دارید؟ فقط وب را نگه دارید. باز هم می‌توانید با لینکی که پروژه‌تان به شما می‌دهد، اپ‌تان را در مرورگر گوشی‌تان باز کنید.</value>
+  </data>
+    <data name="NewProjectHelpDevicesLater" xml:space="preserve">
+    <value>اپ Android را روی این کامپیوتر آماده کن</value>
+  </data>
+    <data name="NewProjectFaqPhone" xml:space="preserve">
+    <value>بدون این‌ها می‌توانم روی گوشی‌ام ببینمش؟</value>
+  </data>
+    <data name="NewProjectFaqPhoneAnswer" xml:space="preserve">
+    <value>بله. تا وقتی اپ‌تان در حال اجراست، پروژه یک لینک امن و یک کد QR به شما می‌دهد. آن را با گوشی‌تان اسکن کنید، اپ را در مرورگر گوشی به کار ببرید و اگر خواستید آن را به صفحهٔ اصلی گوشی اضافه کنید.</value>
+  </data>
+    <data name="NewProjectFaqLoseApps" xml:space="preserve">
+    <value>اگر فقط وب را انتخاب کنم، اپ‌های موبایل را از دست می‌دهم؟</value>
+  </data>
+    <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
+    <value>نه. کد هر پنج اپ همیشه در پروژه‌تان هست. این فقط ابزارهای ساختنشان را روی این کامپیوتر آماده می‌کند.</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
+    <value>می‌توانم اپ iPhone را روی Windows بسازم؟</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindowsAnswer" xml:space="preserve">
+    <value>روی خود Windows نه: ابزارهای Apple فقط روی Mac اجرا می‌شوند. اپ iPhone همچنان در پروژه‌تان هست، آماده برای وقتی که Mac داشته باشید.</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeeds" xml:space="preserve">
+    <value>Android چه چیزهایی لازم دارد؟</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeedsAnswer" xml:space="preserve">
+    <value>حدود ۸ گیگابایت دانلود و ۱۶ گیگابایت حافظه برای شبیه‌ساز گوشی. به جایش می‌توانید گوشی Android خودتان را هم وصل کنید.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseTitle" xml:space="preserve">
+    <value>جایی که داده‌هایتان می‌ماند</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLead" xml:space="preserve">
+    <value>PostgreSQL رایگان و محبوب است و برای محصول واقعی انتخاب مطمئنی است. SQLite همه چیز را در یک فایل نگه می‌دارد و چیزی نصب نمی‌کند، که برای امتحان سریع مناسب است. SQL Server و MySQL هم هستند، اگر شرکتتان یا شرکت میزبانتان از قبل از آن‌ها استفاده می‌کند.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseAdvice" xml:space="preserve">
+    <value>مطمئن نیستید؟ PostgreSQL را نگه دارید.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLater" xml:space="preserve">
+    <value>دیتابیس را از SQLite به PostgreSQL ببر</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabase" xml:space="preserve">
+    <value>باید دیتابیس نصب کنم؟</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabaseAnswer" xml:space="preserve">
+    <value>نه. تا وقتی می‌سازید، نصب آن را برایتان در یک کانتینر اجرا می‌کند، و بعد از انتشار، سرورتان آن را اجرا می‌کند.</value>
+  </data>
+    <data name="NewProjectFaqSqlServer" xml:space="preserve">
+    <value>دربارهٔ SQL Server چیزی هست که باید بدانم؟</value>
+  </data>
+    <data name="NewProjectFaqSqlServerAnswer" xml:space="preserve">
+    <value>روی سرور Linux فقط SQL Server Express رایگان است، با حداکثر ۵۰ گیگابایت برای هر دیتابیس و بدون پشتیبان‌گیری زمان‌بندی‌شده.</value>
+  </data>
+    <data name="NewProjectFaqMySql" xml:space="preserve">
+    <value>دربارهٔ MySQL چیزی هست که باید بدانم؟</value>
+  </data>
+    <data name="NewProjectHelpGitHubTitle" xml:space="preserve">
+    <value>یک مخزن خصوصی GitHub</value>
+  </data>
+    <data name="NewProjectHelpGitHubLead" xml:space="preserve">
+    <value>GitHub کدتان و همهٔ تاریخچه‌اش را در حساب خودتان امن نگه می‌دارد، و بعدها هر تغییر را بررسی می‌کند و اپ‌تان را روی سرورتان منتشر می‌کند. نصب یک مخزن خصوصی می‌سازد و کدتان را در آن می‌گذارد؛ شما یک بار در مرورگرتان وارد GitHub می‌شوید.</value>
+  </data>
+    <data name="NewProjectHelpGitHubAdvice" xml:space="preserve">
+    <value>روشن نگهش دارید. یک حساب رایگان GitHub کافی است و وقتی نصب از شما خواست وارد شوید، می‌توانید یکی بسازید.</value>
+  </data>
+    <data name="NewProjectHelpGitHubLater" xml:space="preserve">
+    <value>برای این پروژه یک مخزن خصوصی GitHub بساز و پروژه را در آن Push کن</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCode" xml:space="preserve">
+    <value>چه کسی کدم را می‌بیند؟</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCodeAnswer" xml:space="preserve">
+    <value>فقط شما و کسانی که دعوتشان می‌کنید. مخزن خصوصی است و در حساب شماست، نه حساب ما.</value>
+  </data>
+    <data name="NewProjectFaqGitLab" xml:space="preserve">
+    <value>تیمم از GitLab استفاده می‌کند. چه کنم؟</value>
+  </data>
+    <data name="NewProjectFaqGitLabAnswer" xml:space="preserve">
+    <value>این را خاموش کنید و پروژه را خودتان Push کنید. هوش مصنوعی‌تان می‌تواند Workflowهای GitHub پروژه را به Pipelineهای GitLab تبدیل کند.</value>
+  </data>
+    <data name="NewProjectHelpOfflineTitle" xml:space="preserve">
+    <value>کار بدون اینترنت</value>
+  </data>
+    <data name="NewProjectHelpOfflineLead" xml:space="preserve">
+    <value>اپ‌تان معمولاً همه‌چیز را از سرورتان می‌خواند و روی آن ذخیره می‌کند، پس به اینترنت نیاز دارد. با این گزینه، یک نسخه از داده‌ها و فایل‌های هر کاربر (مثل عکس‌ها) روی گوشی، کامپیوتر و مرورگر خودش هم می‌ماند: کاربران آفلاین هم به کارشان ادامه می‌دهند و تغییراتشان وقتی دوباره آنلاین شدند به سرورتان فرستاده می‌شود.</value>
+  </data>
+    <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
+    <value>خاموش نگهش دارید، مگر کاربران واقعاً مجبور باشند بدون اینترنت کار کنند، مثل کار در انبار یا کار میدانی. این گزینه پروژه را از نظر کسب‌وکار پیچیده‌تر و اپ وب را حدود ۲ مگابایت بزرگ‌تر می‌کند.</value>
+  </data>
+    <data name="NewProjectHelpOfflineLater" xml:space="preserve">
+    <value>دیتابیس آفلاین را اضافه کن</value>
+  </data>
+    <data name="NewProjectDemoOffline" xml:space="preserve">
+    <value>یک اپ آفلاین را زنده ببینید</value>
+  </data>
+    <data name="NewProjectFaqOfflineSync" xml:space="preserve">
+    <value>اپ چطور با سرور همگام می‌شود؟</value>
+  </data>
+    <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
+    <value>هر کاری که کاربران آفلاین انجام دهند، از جمله عکس‌ها و بقیهٔ فایل‌ها، روی دستگاه خودشان ذخیره می‌شود و وقتی دوباره آنلاین شدند به سرورتان فرستاده می‌شود. اپ‌های گوشی این کار را در پس‌زمینه هم انجام می‌دهند. فهرست کارهای نمونه از همان اول این‌طور کار می‌کند و هوش مصنوعی‌تان داده‌های خودتان را هم به همین شکل راه می‌اندازد.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>اگر دو نفر یک چیز را تغییر دهند چه می‌شود؟</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>اگر هر دو یک فیلد را تغییر داده باشند، مثلاً شمارهٔ تلفن، اپ از کاربر می‌پرسد کدام بماند. اگر کس دیگری باید تصمیم بگیرد، مثلاً مدیر برای قیمت، به هوش مصنوعی‌تان بگویید.</value>
+  </data>
+    <data name="NewProjectFaqOfflineSize" xml:space="preserve">
+    <value>اپ وب را چقدر سنگین‌تر می‌کند؟</value>
+  </data>
+    <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
+    <value>حدود ۲ مگابایت دانلود بیشتر. اولین بازدید هم دیرتر باز می‌شود، چون اول کل اپ وب دانلود می‌شود تا بعداً آفلاین هم باز شود.</value>
+  </data>
+    <data name="NewProjectFaqOfflineLater" xml:space="preserve">
+    <value>بعداً می‌توانم اضافه‌اش کنم؟</value>
+  </data>
+    <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
+    <value>بله. از هوش مصنوعی‌تان بخواهید دیتابیس آفلاین را اضافه کند. اگر از حالا می‌دانید کاربران لازمش دارند، شروع با آن کار کمتری دارد.</value>
+  </data>
+    <data name="NewProjectHelpLineTitle" xml:space="preserve">
+    <value>دربارهٔ خطی که می‌چسبانید</value>
+  </data>
+    <data name="NewProjectHelpLineLead" xml:space="preserve">
+    <value>نصب‌کنندهٔ bit Fabric را اجرا می‌کند که ابزارهای لازم پروژه‌تان را آماده می‌کند و بعد پروژه‌تان را با جواب‌هایی که دادید می‌سازد. همه چیز روی کامپیوتر خودتان و مرحله به مرحله اتفاق می‌افتد، و هر مرحله می‌گوید چه کار می‌کند.</value>
+  </data>
+    <data name="NewProjectFaqLineSafe" xml:space="preserve">
+    <value>چسباندن یک خط از یک وب‌سایت امن است؟</value>
+  </data>
+    <data name="NewProjectFaqLineSafeAnswer" xml:space="preserve">
+    <value>فقط از bitfabric.co. کلاه‌بردارها صفحه‌هایی مثل همین را کپی می‌کنند و خط را عوض می‌کنند، پس پیش از کپی کردن ببینید نوار نشانی bitfabric.co را نشان بدهد. نصب‌کننده امضا شده است و می‌توانید پیش از اجرا آن را بخوانید.</value>
+  </data>
+    <data name="NewProjectFaqLineChanges" xml:space="preserve">
+    <value>کامپیوترم را تغییر می‌دهد؟</value>
+  </data>
+    <data name="NewProjectFaqLineChangesAnswer" xml:space="preserve">
+    <value>ابزارهای لازم پروژه‌تان را اضافه می‌کند، هر کدام فقط اگر از قبل نباشد، و می‌توانید مثل هر برنامهٔ دیگری حذفشان کنید. چیز دیگری را تغییر نمی‌دهد.</value>
+  </data>
+    <data name="NewProjectFaqLineAdmin" xml:space="preserve">
+    <value>به رمز مدیر سیستم نیاز دارم؟</value>
+  </data>
+    <data name="NewProjectFaqLineAdminAnswer" xml:space="preserve">
+    <value>معمولاً نه، چون ابزارها برای کاربر شما نصب می‌شوند. شاید Windows یک بار برای تغییری اجازه بخواهد، مثلاً روشن کردن چیزی که کانتینر دیتابیس لازم دارد. «بله» را انتخاب کنید.</value>
+  </data>
+    <data name="NewProjectFaqLineFails" xml:space="preserve">
+    <value>اگر چیزی شکست بخورد چه؟</value>
+  </data>
+    <data name="NewProjectFaqLineFailsAnswer" xml:space="preserve">
+    <value>بقیهٔ مرحله‌ها ادامه پیدا می‌کنند. در پایان می‌بینید چه چیزی شکست خورده، همراه دقیقاً همان خطی که درستش می‌کند. اگر گیر کردید، برایمان بنویسید.</value>
+  </data>
+    <data name="NewProjectFaqCode" xml:space="preserve">
+    <value>باید برنامه‌نویسی بلد باشم؟</value>
+  </data>
+    <data name="NewProjectFaqCodeAnswer" xml:space="preserve">
+    <value>نه. آنچه می‌خواهید را به زبان ساده به هوش مصنوعی‌تان می‌گویید؛ آن را می‌سازد، تست‌ها را اجرا می‌کند و تغییر را توضیح می‌دهد. شما فقط یک خط را یک بار می‌چسبانید.</value>
+  </data>
+    <data name="NewProjectFaqAccount" xml:space="preserve">
+    <value>حساب کاربری لازم دارم؟</value>
+  </data>
+    <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
+    <value>برای شروع نه. وقتی License پروژه‌تان را بگیرید، از جمله License رایگان پروژهٔ اول، یا بخواهید ما مراقب اپ منتشرشده‌تان باشیم و وقتی چیزی خراب شد خبرتان کنیم، یکی می‌سازید.</value>
+  </data>
+    <data name="NewProjectFaqCost" xml:space="preserve">
+    <value>چقدر خرج دارد؟</value>
+  </data>
+    <data name="NewProjectFaqCostAnswer" xml:space="preserve">
+    <value>ایجاد پروژه‌تان هزینه‌ای ندارد. توسعه و اجرایش هزینه دارد: پلن Agent هوش مصنوعی‌تان، یک سرور وقتی منتشر می‌کنید (حدود ماهی {0})، و استورها اگر آن‌جا منتشر کنید (Apple سالی ۹۹ دلار، Google یک بار ۲۵ دلار).</value>
+  </data>
+    <data name="NewProjectFaqReady" xml:space="preserve">
+    <value>برای مشتری‌های واقعی آماده است؟</value>
+  </data>
+    <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
+    <value>بله. ورود با Passkey و تأیید دومرحله‌ای، نقش‌ها و دسترسی‌ها، جدا ماندن داده‌های هر شرکت در سمت سرور، و تست‌ها و بررسی‌های خودکار از همان دقیقهٔ اول آماده‌اند.</value>
+  </data>
+    <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+      <value>چه چیزی از پروژه‌ام هرگز به bit Fabric نمی‌رسد؟</value>
+    </data>
+    <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+      <value>بنا به طراحی، کد، داده، کاربران و promptهایش: روی رایانهٔ شما، روی سرور شما و پیش AIای که انتخاب می‌کنید می‌مانند.</value>
+    </data>
+    <data name="NewProjectFaqDisappears" xml:space="preserve">
+    <value>اگر bit Fabric تعطیل شود چه؟</value>
+  </data>
+    <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
+    <value>اپ‌تان به کارش ادامه می‌دهد. کدش در حساب رایگان GitHub شماست و داده‌اش روی سرور شما؛ هیچ بخشی از آن روی سرورهای ما اجرا نمی‌شود. و اگر ۹۰ روز پشت سر هم لایسنسی صادر نکنیم و صدور لایسنس bit Fabric را هم به شرکت دیگری نسپرده باشیم، توسعهٔ هر پروژه بدون لایسنس می‌تواند ادامه پیدا کند و License key آن دیگر محدودش نمی‌کند.</value>
+  </data>
+    <data name="NewProjectFaqComputer" xml:space="preserve">
+    <value>چه کامپیوتری لازم دارم؟</value>
+  </data>
+    <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
+    <value>Windows 10 یا 11، Mac یا Linux، با دست‌کم ۸ گیگابایت حافظه (۱۶ گیگابایت برای Android) و {0} گیگابایت فضای خالی، و بیشتر برای هر اپ native که راه می‌اندازید.</value>
+  </data>
+    <data name="NewProjectFaqOnPhone" xml:space="preserve">
+    <value>می‌توانم این کار را با گوشی‌ام انجام دهم؟</value>
+  </data>
+    <data name="NewProjectFaqOnPhoneAnswer" xml:space="preserve">
+    <value>می‌توانید سؤال‌ها را همین‌جا جواب دهید و برای کامپیوترتان بفرستید. خود پروژه روی کامپیوتر ساخته می‌شود.</value>
+  </data>
+</root>

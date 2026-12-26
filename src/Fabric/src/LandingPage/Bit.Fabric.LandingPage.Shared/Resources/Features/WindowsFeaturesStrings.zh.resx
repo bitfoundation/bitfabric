@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHomeAndNobodyCanLeaveItOrOpenAnything" xml:space="preserve">
+    <value>……没有人可以离开它或打开其他内容：适用于商店、接待台和信息亭。</value>
+  </data>
+    <data name="AppHomeEveryUserHasItWithoutDoingAnything" xml:space="preserve">
+    <value>……每个用户都会拥有它，无需进行任何操作。</value>
+  </data>
+    <data name="AppHomeInKioskModeYourAppAloneFillsThe" xml:space="preserve">
+    <value>……在信息亭模式下，应用会独占整个屏幕……</value>
+  </data>
+    <data name="AppHomeOpenItAndItRunsOnWindows7AndLater" xml:space="preserve">
+    <value>……打开后即可运行，支持 Windows 7 及更高版本。</value>
+  </data>
+    <data name="AppHomeAWindowsAppUsuallyHasTheTaskbarAnd" xml:space="preserve">
+    <value>Windows 应用通常会显示任务栏以及周围的其他应用……</value>
+  </data>
+    <data name="AppHomeOneFileAndNoInstaller" xml:space="preserve">
+    <value>一个文件，无需安装程序……</value>
+  </data>
+    <data name="AppHomeOnlyThisApp" xml:space="preserve">
+    <value>仅此应用</value>
+  </data>
+    <data name="AppHomeOrderHereAndPickItUpAtTheCounter" xml:space="preserve">
+    <value>在这里下单，然后到柜台取货。</value>
+  </data>
+    <data name="AppHomeStartYourOrder" xml:space="preserve">
+    <value>开始下单</value>
+  </data>
+    <data name="AppHomeUpdatingToVersion" xml:space="preserve">
+    <value>正在更新至版本 {0}……</value>
+  </data>
+    <data name="AppHomeWelcome" xml:space="preserve">
+    <value>欢迎</value>
+  </data>
+    <data name="AppHomeWhenYouReleaseANewVersion" xml:space="preserve">
+    <value>当你发布新版本时……</value>
+  </data>
+    <data name="AppHomeAWindowsAppForTheCounterToo" xml:space="preserve">
+    <value>也有适用于柜台的 Windows 应用</value>
+  </data>
+    <data name="AppHomeEveryUserGetsTheLatestVersionWithout" xml:space="preserve">
+    <value>每位用户都会自动获得最新版本。</value>
+  </data>
+    <data name="AppHomeKioskMode" xml:space="preserve">
+    <value>信息亭模式</value>
+  </data>
+    <data name="AppHomeNoInstallerNeededAndItRunsOnWindows7" xml:space="preserve">
+    <value>无需安装程序，可在 Windows 7 及更高版本上运行。</value>
+  </data>
+    <data name="AppHomeOneFileToRunAndItKeepsItselfUpToDate" xml:space="preserve">
+    <value>运行一个文件即可，并且会自动保持最新。</value>
+  </data>
+    <data name="AppHomeOnlyYourAppOnTheScreenForShops" xml:space="preserve">
+    <value>屏幕上只显示你的应用，适用于商店、前台和信息亭。</value>
+  </data>
+    <data name="AppHomePortable" xml:space="preserve">
+    <value>便携式</value>
+  </data>
+    <data name="AppHomeUpdatesItself" xml:space="preserve">
+    <value>自动更新</value>
+  </data>
+</root>

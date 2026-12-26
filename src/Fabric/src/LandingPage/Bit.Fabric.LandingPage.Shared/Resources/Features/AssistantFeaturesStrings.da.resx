@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Add" xml:space="preserve">
+    <value>Tilføj</value>
+  </data>
+    <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
+    <value>Du bliver logget ud</value>
+  </data>
+    <data name="AiChatApprovalClearAppFilesRestart" xml:space="preserve">
+    <value>Appen genstarter</value>
+  </data>
+    <data name="AiChatApprovalClearAppFilesApprove" xml:space="preserve">
+    <value>Ryd filer</value>
+  </data>
+    <data name="AssistantUnitsLeft" xml:space="preserve">
+    <value>{0} tilbage</value>
+  </data>
+    <data name="AppHomeAPersonTakesOverWithTheWhole" xml:space="preserve">
+    <value>...et menneske tager over med hele samtalen foran sig.</value>
+  </data>
+    <data name="AppHomeAndAMomentLaterItTalksToYour" xml:space="preserve">
+    <value>...og et øjeblik senere taler den sådan til dine kunder, uden en ny version.</value>
+  </data>
+    <data name="AppHomeAndOnAnAndroidPhoneTheAnswerFitsThe" xml:space="preserve">
+    <value>...og på en Android-telefon passer svaret til enheden.</value>
+  </data>
+    <data name="AppHomeAndPolitelyTurnsTheRestDown" xml:space="preserve">
+    <value>...og afviser høfligt resten.</value>
+  </data>
+    <data name="AppHomeAndTurnsInappropriateOnesAway" xml:space="preserve">
+    <value>...og afviser upassende.</value>
+  </data>
+    <data name="AppHomeBuiltOnMicrosoftAgentFramework" xml:space="preserve">
+    <value>...bygget på Microsoft Agent Framework.</value>
+  </data>
+    <data name="AppHomeHearItAnswer" xml:space="preserve">
+    <value>...hør den svare...</value>
+  </data>
+    <data name="AppHomeInTheUserSOwnLanguage" xml:space="preserve">
+    <value>...på brugerens eget sprog.</value>
+  </data>
+    <data name="AppHomeOrGiveItAFileToRead" xml:space="preserve">
+    <value>...eller giv den en fil at læse.</value>
+  </data>
+    <data name="AppHomeABlueMugOnAWoodenTableInTheSun" xml:space="preserve">
+    <value>Et blåt krus på et træbord i solen</value>
+  </data>
+    <data name="AppHomeAIAssistantSettings" xml:space="preserve">
+    <value>Indstillinger for AI-assistent</value>
+  </data>
+    <data name="AppHomeAltTextWrittenByAI" xml:space="preserve">
+    <value>Alternativ tekst, skrevet af AI</value>
+  </data>
+    <data name="AppHomeAskedInEdgeOnWindows" xml:space="preserve">
+    <value>Spurgt i Edge på Windows...</value>
+  </data>
+    <data name="AppHomeBeBriefAndWarmTellPeopleAboutThis" xml:space="preserve">
+    <value>Vær kort og venlig. Fortæl folk om denne uges tilbud.</value>
+  </data>
+    <data name="AppHomeBlueMugLarge" xml:space="preserve">
+    <value>Blåt krus, stort</value>
+  </data>
+    <data name="AppHomeBlueMugSmall" xml:space="preserve">
+    <value>Blåt krus, lille</value>
+  </data>
+    <data name="AppHomeChangeTheMugInMyLastOrderToTheBlue" xml:space="preserve">
+    <value>Skift kruset i min sidste ordre til det blå</value>
+  </data>
+    <data name="AppHomeChangingTheMug" xml:space="preserve">
+    <value>Skifter kruset…</value>
+  </data>
+    <data name="AppHomeClickTheInstallButtonAtTheEndOfEdgeS" xml:space="preserve">
+    <value>Klik på installationsknappen i enden af Edges adresselinje.</value>
+  </data>
+    <data name="AppHomeDoneOrderHasTheBlueMugNowIEmailedYou" xml:space="preserve">
+    <value>Klaret: ordre {0} har nu det blå krus. Jeg har sendt dig ændringen på e-mail.</value>
+  </data>
+    <data name="AppHomeEmmaJoinedTheChat" xml:space="preserve">
+    <value>Emma deltager i chatten</value>
+  </data>
+    <data name="AppHomeHiSaraThisWeekEveryMugIs20OffShallI" xml:space="preserve">
+    <value>Hej Sara! I denne uge er alle krus 20 % billigere. Skal jeg vise dig nogle?</value>
+  </data>
+    <data name="AppHomeHiSaraIMEmmaIVeRefundedTheSecond" xml:space="preserve">
+    <value>Hej Sara, jeg hedder Emma. Jeg har refunderet den anden opkrævning.</value>
+  </data>
+    <data name="AppHomeHi" xml:space="preserve">
+    <value>Hej!</value>
+  </data>
+    <data name="AppHomeHowDoIInstallTheApp" xml:space="preserve">
+    <value>Hvordan installerer jeg appen?</value>
+  </data>
+    <data name="AppHomeHowDoIReturnAnOrder" xml:space="preserve">
+    <value>Hvordan returnerer jeg en ordre?</value>
+  </data>
+    <data name="AppHomeICanOnlyHelpWithOurShopAnythingAbout" xml:space="preserve">
+    <value>Jeg kan kun hjælpe med vores butik. Noget om dine ordrer?</value>
+  </data>
+    <data name="AppHomeICanTLookIntoPaymentsSoIMAskingA" xml:space="preserve">
+    <value>Jeg kan ikke se på betalinger, så jeg spørger en kollega.</value>
+  </data>
+    <data name="AppHomeIWasChargedTwiceForMyOrder" xml:space="preserve">
+    <value>Jeg er blevet opkrævet to gange for min ordre.</value>
+  </data>
+    <data name="AppHomeInstructions" xml:space="preserve">
+    <value>Instruktioner</value>
+  </data>
+    <data name="AppHomeItAnswersAboutYourApp" xml:space="preserve">
+    <value>Den svarer om din app...</value>
+  </data>
+    <data name="AppHomeItDoesnTOnlyAnswerItActsWithTheTools" xml:space="preserve">
+    <value>Den svarer ikke kun: den handler, med de værktøjer, din app giver den...</value>
+  </data>
+    <data name="AppHomeItSearchesYourAppSOwnData" xml:space="preserve">
+    <value>Den søger i din apps egne data...</value>
+  </data>
+    <data name="AppHomeItWritesTheAltTextOfEveryImage" xml:space="preserve">
+    <value>Den skriver den alternative tekst til hvert billede...</value>
+  </data>
+    <data name="AppHomeListening" xml:space="preserve">
+    <value>Lytter…</value>
+  </data>
+    <data name="AppHomeLookingAtOrder" xml:space="preserve">
+    <value>Ser på ordre {0}…</value>
+  </data>
+    <data name="AppHomeNewProduct" xml:space="preserve">
+    <value>Nyt produkt</value>
+  </data>
+    <data name="AppHomeOpenChromeSMenuAndTapAddToHomeScreen" xml:space="preserve">
+    <value>Åbn Chromes menu, og tryk på Føj til startskærm.</value>
+  </data>
+    <data name="AppHomeOpenOrdersTapTheOrderThenReturnIt" xml:space="preserve">
+    <value>Åbn Ordrer, tryk på ordren, og derefter på Returnér den.</value>
+  </data>
+    <data name="AppHomeReadingItOutLoud" xml:space="preserve">
+    <value>Læser den højt</value>
+  </data>
+    <data name="AppHomeTalkToIt" xml:space="preserve">
+    <value>Tal med den...</value>
+  </data>
+    <data name="AppHomeThisImageCanTBePosted" xml:space="preserve">
+    <value>Dette billede kan ikke slås op</value>
+  </data>
+    <data name="AppHomeThisInvoiceIsDueOnMonday" xml:space="preserve">
+    <value>Denne faktura er på {0} og forfalder mandag.</value>
+  </data>
+    <data name="AppHomeWhenTheAssistantCanTHelp" xml:space="preserve">
+    <value>Når assistenten ikke kan hjælpe...</value>
+  </data>
+    <data name="AppHomeWhoWinsTheMatchTonight" xml:space="preserve">
+    <value>Hvem vinder kampen i aften?</value>
+  </data>
+    <data name="AppHomeYesInTwoSizes" xml:space="preserve">
+    <value>Ja, i to størrelser:</value>
+  </data>
+    <data name="AppHomeYouTellYourAIAssistantHowToBehaveIn" xml:space="preserve">
+    <value>Du fortæller din AI-assistent, hvordan den skal opføre sig, i dit eget administrationspanel...</value>
+  </data>
+    <data name="AppHomeSavedAndLiveNow" xml:space="preserve">
+    <value>✓ Gemt og live nu</value>
+  </data>
+    <data name="AppHomeABrainYouShape" xml:space="preserve">
+    <value>En hjerne, du former</value>
+  </data>
+    <data name="AppHomeAnAIAssistantThatStaysOnTopic" xml:space="preserve">
+    <value>En AI-assistent, der holder sig til emnet</value>
+  </data>
+    <data name="AppHomeBuiltForAgenticAIWithMicrosoftAgent" xml:space="preserve">
+    <value>Bygget til agentisk AI med Microsoft Agent Framework.</value>
+  </data>
+    <data name="AppHomeChangeHowItBehavesFromInsideYourApp" xml:space="preserve">
+    <value>Ændr, hvordan den opfører sig, inde fra din app.</value>
+  </data>
+    <data name="AppHomeHandsOverToAPerson" xml:space="preserve">
+    <value>Giver videre til et menneske</value>
+  </data>
+    <data name="AppHomeHowToInstallTheAppOnEdgeOnWindowsIs" xml:space="preserve">
+    <value>Man installerer ikke appen i Edge på Windows på samme måde som på Android, og den ved, hvilken du bruger.</value>
+  </data>
+    <data name="AppHomeItAnswersAboutYourAppAndNothingElse" xml:space="preserve">
+    <value>Den svarer om din app og intet andet. Prøv den på denne side.</value>
+  </data>
+    <data name="AppHomeItWritesTheirAltTextsAndTurns" xml:space="preserve">
+    <value>Den skriver deres alt-tekster og afviser upassende billeder.</value>
+  </data>
+    <data name="AppHomeOffTopicQuestionsArePolitelyTurned" xml:space="preserve">
+    <value>Spørgsmål uden for emnet afvises høfligt.</value>
+  </data>
+    <data name="AppHomeProductsOrdersAnythingInYourDatabase" xml:space="preserve">
+    <value>Produkter, ordrer, alt i din database, på brugerens sprog.</value>
+  </data>
+    <data name="AppHomeReadyForAIAgents" xml:space="preserve">
+    <value>Klar til AI-agenter</value>
+  </data>
+    <data name="AppHomeSafeWithImages" xml:space="preserve">
+    <value>Sikker med billeder</value>
+  </data>
+    <data name="AppHomeSearchesYourData" xml:space="preserve">
+    <value>Søger i dine data</value>
+  </data>
+    <data name="AppHomeSupportThatKnowsTheDevice" xml:space="preserve">
+    <value>Support, der kender enheden</value>
+  </data>
+    <data name="AppHomeTextToSpeechSpeechToTextLiveVoiceAnd" xml:space="preserve">
+    <value>Tekst til tale, tale til tekst, live stemme og filupload.</value>
+  </data>
+    <data name="AppHomeVoiceAndFiles" xml:space="preserve">
+    <value>Stemme og filer</value>
+  </data>
+    <data name="AppHomeWhenItCanTHelpAHumanTakesOver" xml:space="preserve">
+    <value>Når den ikke kan hjælpe, tager et menneske over.</value>
+  </data>
+    <data name="AppHomeFocused" xml:space="preserve">
+    <value>Fokuseret</value>
+  </data>
+    <data name="AppHomeHumanInTheLoop" xml:space="preserve">
+    <value>Mennesket i loopet</value>
+  </data>
+    <data name="AppHomeHumanInTheLoopText" xml:space="preserve">
+    <value>Før den gør noget, der ikke kan fortrydes, som at rydde appens data på denne enhed, beder den om et tryk på et bekræftelseskort, ikke et skrevet ja, den kunne misforstå. Sikkert og troværdigt.</value>
+  </data>
+    <data name="AppHomeClearTheAppSDataOnThisDevice" xml:space="preserve">
+    <value>Ryd appens data på denne enhed.</value>
+  </data>
+    <data name="AppHomeAskedToClearTheAppSDataOnThisDevice" xml:space="preserve">
+    <value>Når assistenten bliver bedt om at rydde appens data på denne enhed, handler den ikke på et skrevet ja...</value>
+  </data>
+    <data name="AppHomeItAsksForATapOnAConfirmCardSoNothing" xml:space="preserve">
+    <value>...den beder om et tryk på et bekræftelseskort, så intet, der ikke kan fortrydes, sker ved en misforståelse.</value>
+  </data>
+    <data name="AppHomeMcpYourAppInsideTheirAI" xml:space="preserve">
+    <value>MCP: din app inde i deres AI</value>
+  </data>
+    <data name="AppHomeMcpYourAppInsideTheirAIText" xml:space="preserve">
+    <value>Dine brugere tilføjer din app til grok.com eller en anden AI-app som en connector, logger ind og spørger den om det, de har brug for, lige der.</value>
+  </data>
+    <data name="AppHomeForExampleBitFabricItselfInGrokCom" xml:space="preserve">
+    <value>For eksempel bit Fabric selv: tilføj api.bitfabric.co/mcp som en brugerdefineret connector i grok.com...</value>
+  </data>
+    <data name="AppHomeAddCustomConnector" xml:space="preserve">
+    <value>Tilføj brugerdefineret connector</value>
+  </data>
+    <data name="AppHomeServerUrl" xml:space="preserve">
+    <value>Server-URL</value>
+  </data>
+    <data name="AppHomeSignInOnceAndAllowIt" xml:space="preserve">
+    <value>...log ind én gang og tillad det...</value>
+  </data>
+    <data name="AppHomeGrokWantsToSeeYourSitesHealth" xml:space="preserve">
+    <value>Grok vil gerne se dine sites' tilstand.</value>
+  </data>
+    <data name="AppHomeThenAskAboutYourSitesHealth" xml:space="preserve">
+    <value>...spørg så om dine sites' tilstand, og svaret kommer direkte i grok.com.</value>
+  </data>
+    <data name="AppHomeGiveMeAStatusReportOnMySitesHealth" xml:space="preserve">
+    <value>Giv mig en statusrapport om mine sites' tilstand.</value>
+  </data>
+    <data name="AppHomeHereSHowYourSitesAreDoing" xml:space="preserve">
+    <value>Sådan har dine sites det:</value>
+  </data>
+    <data name="AppHomeAllHealthy" xml:space="preserve">
+    <value>Alt er sundt</value>
+  </data>
+    <data name="AiChatApprovalClearAppFilesTitle" xml:space="preserve">
+    <value>Ryd appens filer på denne enhed?</value>
+  </data>
+    <data name="AiChatApprovalClearAppFilesApproved" xml:space="preserve">
+    <value>Rydder appens filer</value>
+  </data>
+    <data name="AiChatApprovalClearAppFilesDecline" xml:space="preserve">
+    <value>Ikke nu</value>
+  </data>
+</root>

@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="MonitoringGroupMessaging" xml:space="preserve">
+    <value>Meddelanden</value>
+  </data>
+  <data name="MonitoringGroupIdentity" xml:space="preserve">
+    <value>Identitet</value>
+  </data>
+  <data name="FeatureAuditWindowsPowerShell" xml:space="preserve">
+    <value>Windows (PowerShell)</value>
+  </data>
+  <data name="FeatureAuditPageTitle" xml:space="preserve">
+    <value>Feature Audit: kontrollera din app mot den nya standarden, med din egen AI</value>
+  </data>
+  <data name="FeatureAuditPageDescription" xml:space="preserve">
+    <value>En gratis skill för din egen AI-agent. Den kontrollerar ditt projekt mot nästan 500 funktioner som dagens appar förväntas ha och visar vad som saknas, på din egen dator.</value>
+  </data>
+  <data name="FeatureAuditShareCardAlt" xml:space="preserve">
+    <value>Feature Audit. Appar har en ny standard. Höj ribban för din. En gratis skill för din AI-agent: nästan 500 funktioner, alla språk och stackar.</value>
+  </data>
+  <data name="FeatureAuditEyebrow" xml:space="preserve">
+    <value>Feature Audit, en gratis skill för din AI-agent</value>
+  </data>
+  <data name="FeatureAuditTitleLine1" xml:space="preserve">
+    <value>Appar har en ny standard.</value>
+  </data>
+  <data name="FeatureAuditTitleLine2" xml:space="preserve">
+    <value>Höj ribban för din.</value>
+  </data>
+  <data name="FeatureAuditLead" xml:space="preserve">
+    <value>Med AI kan vem som helst bygga en app. En app som är tillräckligt bra behåller inte längre sina användare: de bygger en egen, eller byter till en konkurrent som bygger efter 2027 års standard.</value>
+  </data>
+  <data name="FeatureAuditSeeOnGitHub" xml:space="preserve">
+    <value>Se den på GitHub</value>
+  </data>
+  <data name="FeatureAuditFactFree" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="FeatureAuditFactAnyStack" xml:space="preserve">
+    <value>Alla språk och stackar</value>
+  </data>
+  <data name="FeatureAuditFactNoTelemetry" xml:space="preserve">
+    <value>Ingen telemetri och inga loggar hos oss</value>
+  </data>
+  <data name="FeatureAuditQrLarge" xml:space="preserve">
+    <value>QR-koden i stort format</value>
+  </data>
+  <data name="FeatureAuditQrAlt" xml:space="preserve">
+    <value>QR-kod som öppnar {0}</value>
+  </data>
+  <data name="FeatureAuditQrScan" xml:space="preserve">
+    <value>Skanna för att öppna den på din telefon</value>
+  </data>
+  <data name="FeatureAuditWhyTitle" xml:space="preserve">
+    <value>Ribban har höjts</value>
+  </data>
+  <data name="FeatureAuditWhyLead" xml:space="preserve">
+    <value>AI har gjort det snabbt och billigt att bygga, och nu förväntar sig folk mer av varje app, inte mindre.</value>
+  </data>
+  <data name="FeatureAuditChecksTitle" xml:space="preserve">
+    <value>Nästan 500 funktioner i 21 grupper</value>
+  </data>
+  <data name="FeatureAuditChecksLead" xml:space="preserve">
+    <value>Varje funktion har en vikt från 1, bra att ha, till 5, där användarna eller verksamheten tar skada utan den, så det viktigaste kommer först. Dina egna affärsfunktioner finns inte på listan: bara det som varje seriös app behöver.</value>
+  </data>
+  <data name="FeatureAuditHowTitle" xml:space="preserve">
+    <value>Tre steg till din rapport</value>
+  </data>
+  <data name="FeatureAuditStepInstallText" xml:space="preserve">
+    <value>Tre filer hamnar där din agent läser sina skills. En mening till din agent ordnar det åt dig.</value>
+  </data>
+  <data name="FeatureAuditStepRun" xml:space="preserve">
+    <value>Kör den</value>
+  </data>
+  <data name="FeatureAuditStepRunText" xml:space="preserve">
+    <value>Be din agent köra feature-audit. Den läser din kod, konfiguration och dokumentation, och kontrollerar varje funktion med de belägg den hittar.</value>
+  </data>
+  <data name="FeatureAuditStepRead" xml:space="preserve">
+    <value>Läs din rapport</value>
+  </data>
+  <data name="FeatureAuditStepReadText" xml:space="preserve">
+    <value>En sida på din egen dator: poäng för varje grupp, luckorna att täppa till först, och det som koden inte kan visa, till exempel ett penetrationstest eller DNS-posterna för din e-post.</value>
+  </data>
+  <data name="FeatureAuditReportExample" xml:space="preserve">
+    <value>Ett exempel på rapporten</value>
+  </data>
+  <data name="FeatureAuditReportHas" xml:space="preserve">
+    <value>{0} finns</value>
+  </data>
+  <data name="FeatureAuditReportMissing" xml:space="preserve">
+    <value>{0} saknas</value>
+  </data>
+  <data name="FeatureAuditReportCheck" xml:space="preserve">
+    <value>{0} att kontrollera själv</value>
+  </data>
+  <data name="FeatureAuditReportFirst" xml:space="preserve">
+    <value>Åtgärda de här först</value>
+  </data>
+  <data name="FeatureAuditReportOwnData" xml:space="preserve">
+    <value>Användare når bara sina egna data</value>
+  </data>
+  <data name="FeatureAuditWeightOf" xml:space="preserve">
+    <value>Vikt {0} av 5</value>
+  </data>
+  <data name="FeatureAuditWeight" xml:space="preserve">
+    <value>Vikt {0}</value>
+  </data>
+  <data name="FeatureAuditReportPasswordReset" xml:space="preserve">
+    <value>Återställning av lösenord</value>
+  </data>
+  <data name="FeatureAuditReportNote" xml:space="preserve">
+    <value>Ett exempel. Din rapport kommer från din egen kod.</value>
+  </data>
+  <data name="FeatureAuditPrivateTitle" xml:space="preserve">
+    <value>Bara din egen AI läser din kod</value>
+  </data>
+  <data name="FeatureAuditPrivateLead" xml:space="preserve">
+    <value>Skillen är vanlig text som din agent följer. Du kan läsa allt innan du kör den.</value>
+  </data>
+  <data name="FeatureAuditInstallTitle" xml:space="preserve">
+    <value>Installera den på en minut</value>
+  </data>
+  <data name="FeatureAuditInstallLead" xml:space="preserve">
+    <value>Tre filer i ditt projekt, där din agent läser sina skills.</value>
+  </data>
+  <data name="FeatureAuditAskAgent" xml:space="preserve">
+    <value>Be din agent</value>
+  </data>
+  <data name="FeatureAuditAskAgentText" xml:space="preserve">
+    <value>Klistra in det här i din agents chatt, i ditt projekt. Den hämtar filerna och lägger dem där den läser skills.</value>
+  </data>
+  <data name="FeatureAuditCopyYourself" xml:space="preserve">
+    <value>Eller kopiera dem själv</value>
+  </data>
+  <data name="FeatureAuditCopyYourselfText" xml:space="preserve">
+    <value>Kör en rad i projektets mapp.</value>
+  </data>
+  <data name="FeatureAuditOtherAgents" xml:space="preserve">
+    <value>Andra agenter</value>
+  </data>
+  <data name="FeatureAuditFolders" xml:space="preserve">
+    <value>Claude Code läser skills från {0}. Codex, GitHub Copilot, Cursor, Gemini CLI, Antigravity, Junie och Devin läser dem från {1}.</value>
+  </data>
+  <data name="FeatureAuditThenRun" xml:space="preserve">
+    <value>Kör den sedan</value>
+  </data>
+  <data name="FeatureAuditThenRunTell" xml:space="preserve">
+    <value>Öppna ditt projekt i din agent och säg:</value>
+  </data>
+  <data name="FeatureAuditThenRunText" xml:space="preserve">
+    <value>Den läser din kod, kontrollerar varje funktion och öppnar rapporten i din webbläsare. En ny session håller granskningen åtskild från annat arbete.</value>
+  </data>
+  <data name="FeatureAuditFinalTitle" xml:space="preserve">
+    <value>Kontrollera din app mot den nya standarden</value>
+  </data>
+  <data name="FeatureAuditFinalText" xml:space="preserve">
+    <value>Tre filer, en mening till din agent och en rapport på din egen dator.</value>
+  </data>
+  <data name="FeatureAuditShowQr" xml:space="preserve">
+    <value>Visa sidans QR-kod</value>
+  </data>
+  <data name="FeatureAuditIntro" xml:space="preserve">
+    <value>{0} är en gratis skill som din egen AI-agent kör på ditt projekt. Den kontrollerar koden mot nästan 500 funktioner som dagens appar förväntas ha, från tvåstegsinloggning och tvingad uppdatering till pushnotiser och rättigheter enligt GDPR, och visar dig på en sida vad som saknas och vad du ska lägga till först.</value>
+  </data>
+  <data name="FeatureAuditWhyFast" xml:space="preserve">
+    <value>Det går fort att bygga</value>
+  </data>
+  <data name="FeatureAuditWhyFastText" xml:space="preserve">
+    <value>En AI-agent gör en idé till en fungerande app på några dagar, lika mycket för dina kunder och konkurrenter som för dig.</value>
+  </data>
+  <data name="FeatureAuditWhyExpectations" xml:space="preserve">
+    <value>Förväntningarna har ökat</value>
+  </data>
+  <data name="FeatureAuditWhyExpectationsText" xml:space="preserve">
+    <value>Tvåstegsinloggning, en app på varje plattform, notiser, användning offline, en kopia av sina data på begäran, en statussida när något går sönder: det som bara de bästa produkterna hade är det som användarna nu förväntar sig.</value>
+  </data>
+  <data name="FeatureAuditWhyReach" xml:space="preserve">
+    <value>Kontrollen är inom räckhåll</value>
+  </data>
+  <data name="FeatureAuditWhyReachText" xml:space="preserve">
+    <value>Samma AI kan gå igenom allt i din egen kod i ett svep, utan att du anställer någon, och berätta vad som saknas innan dina användare gör det.</value>
+  </data>
+  <data name="FeatureAuditGroupPlatforms" xml:space="preserve">
+    <value>Plattformar &amp; enheter</value>
+  </data>
+  <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
+    <value>Appar för webb, Android, iOS, Windows och macOS, djuplänkar, installerbar webbapp</value>
+  </data>
+  <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
+    <value>Återställning av lösenord, tvåstegsinloggning, lösenordsnycklar, inloggning med sociala medier, radera mitt konto</value>
+  </data>
+  <data name="FeatureAuditGroupAccess" xml:space="preserve">
+    <value>Åtkomst &amp; klienter</value>
+  </data>
+  <data name="FeatureAuditGroupAccessExamples" xml:space="preserve">
+    <value>Roller, varje åtgärd kontrollerad på servern, stöd för flera klienter</value>
+  </data>
+  <data name="FeatureAuditGroupData" xml:space="preserve">
+    <value>Data &amp; lagring</value>
+  </data>
+  <data name="FeatureAuditGroupDataExamples" xml:space="preserve">
+    <value>Migreringar, validering på servern, redigeringskonflikter, fillagring</value>
+  </data>
+  <data name="FeatureAuditGroupBackend" xml:space="preserve">
+    <value>Backend &amp; API:er</value>
+  </data>
+  <data name="FeatureAuditGroupBackendExamples" xml:space="preserve">
+    <value>Bakgrundsjobb och schemalagda jobb, uppdateringar i realtid, nya försök</value>
+  </data>
+  <data name="FeatureAuditGroupAi" xml:space="preserve">
+    <value>AI-funktioner</value>
+  </data>
+  <data name="FeatureAuditGroupAiExamples" xml:space="preserve">
+    <value>En assistent som utför åtgärder inom användarens behörighet, strömmade svar, tal</value>
+  </data>
+  <data name="FeatureAuditGroupExperience" xml:space="preserve">
+    <value>Upplevelse &amp; språk</value>
+  </data>
+  <data name="FeatureAuditGroupExperienceExamples" xml:space="preserve">
+    <value>Responsiva skärmar, språk, tillgänglighet, mörkt läge</value>
+  </data>
+  <data name="FeatureAuditGroupMessagingExamples" xml:space="preserve">
+    <value>Transaktions-e-post, pushnotiser, sms</value>
+  </data>
+  <data name="FeatureAuditGroupPaymentsExamples" xml:space="preserve">
+    <value>Abonnemang, fakturor, moms, hantering av betalningshändelser</value>
+  </data>
+  <data name="FeatureAuditGroupAdmin" xml:space="preserve">
+    <value>Admin &amp; support</value>
+  </data>
+  <data name="FeatureAuditGroupAdminExamples" xml:space="preserve">
+    <value>Adminpanel, användarhantering, granskningslogg</value>
+  </data>
+  <data name="FeatureAuditGroupSecurityExamples" xml:space="preserve">
+    <value>Säker utdata, frågor skyddade mot injektion, hemligheter utanför koden</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacy" xml:space="preserve">
+    <value>Integritet &amp; regelefterlevnad</value>
+  </data>
+  <data name="FeatureAuditGroupPrivacyExamples" xml:space="preserve">
+    <value>Integritetspolicy, cookiesamtycke, se, ladda ned och radera mina data</value>
+  </data>
+  <data name="FeatureAuditGroupObservability" xml:space="preserve">
+    <value>Observerbarhet</value>
+  </data>
+  <data name="FeatureAuditGroupObservabilityExamples" xml:space="preserve">
+    <value>Loggar på ett ställe, felspårning, hälsokontroller, drifttid</value>
+  </data>
+  <data name="FeatureAuditGroupReleases" xml:space="preserve">
+    <value>Versioner &amp; uppdateringar</value>
+  </data>
+  <data name="FeatureAuditGroupReleasesExamples" xml:space="preserve">
+    <value>Tvingad uppdatering, uppmaning att uppdatera, funktionsflaggor</value>
+  </data>
+  <data name="FeatureAuditGroupPerformance" xml:space="preserve">
+    <value>Prestanda &amp; skalning</value>
+  </data>
+  <data name="FeatureAuditGroupPerformanceExamples" xml:space="preserve">
+    <value>Snabb första skärm, CDN, komprimering, lazy loading</value>
+  </data>
+  <data name="FeatureAuditGroupSeo" xml:space="preserve">
+    <value>SEO &amp; tillväxt</value>
+  </data>
+  <data name="FeatureAuditGroupSeoExamples" xml:space="preserve">
+    <value>Sidor som sökmotorer kan läsa, länkförhandsvisningar, webbplatskarta, analys</value>
+  </data>
+  <data name="FeatureAuditGroupTesting" xml:space="preserve">
+    <value>Testning &amp; kvalitet</value>
+  </data>
+  <data name="FeatureAuditGroupTestingExamples" xml:space="preserve">
+    <value>Enhets-, integrations- och UI-tester, kontroller före sammanslagning</value>
+  </data>
+  <data name="FeatureAuditGroupDevOps" xml:space="preserve">
+    <value>DevOps &amp; leverans</value>
+  </data>
+  <data name="FeatureAuditGroupDevOpsExamples" xml:space="preserve">
+    <value>CI/CD, en testmiljö, din domän, containrar</value>
+  </data>
+  <data name="FeatureAuditGroupAiReady" xml:space="preserve">
+    <value>AI-redo utveckling</value>
+  </data>
+  <data name="FeatureAuditGroupAiReadyExamples" xml:space="preserve">
+    <value>Instruktioner och skills för AI-agenter, inte bundna till ett enda AI-företag</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrations" xml:space="preserve">
+    <value>Integrationer &amp; samarbete</value>
+  </data>
+  <data name="FeatureAuditGroupIntegrationsExamples" xml:space="preserve">
+    <value>Slack och Teams, Zapier och n8n, kalendersynkronisering</value>
+  </data>
+  <data name="FeatureAuditGroupArchitecture" xml:space="preserve">
+    <value>Arkitektur</value>
+  </data>
+  <data name="FeatureAuditGroupArchitectureExamples" xml:space="preserve">
+    <value>En kodbas för alla plattformar, ett komponentbibliotek</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAi" xml:space="preserve">
+    <value>Din egen AI läser den</value>
+  </data>
+  <data name="FeatureAuditPrivacyOwnAiText" xml:space="preserve">
+    <value>Agenten du redan använder läser din kod, enligt din AI-leverantörs villkor, precis som vid alla andra uppgifter. Skillen drar inte in någon annan.</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothing" xml:space="preserve">
+    <value>Inget når oss</value>
+  </data>
+  <data name="FeatureAuditPrivacyNothingText" xml:space="preserve">
+    <value>Ingen telemetri och inga loggar hos oss: inget om granskningen skickas till oss. Bara lämplighetskontrollen som den erbjuder i slutet frågar oss, om du säger ja, och den skickar aldrig din kod.</value>
+  </data>
+  <data name="FeatureAuditPrivacyReads" xml:space="preserve">
+    <value>Den bara läser</value>
+  </data>
+  <data name="FeatureAuditPrivacyReadsText" xml:space="preserve">
+    <value>Den varken installerar, bygger, kör eller driftsätter något, och ändrar ingen av dina filer.</value>
+  </data>
+  <data name="FeatureAuditPrivacyFile" xml:space="preserve">
+    <value>En fil på din dator</value>
+  </data>
+  <data name="FeatureAuditPrivacyFileText" xml:space="preserve">
+    <value>Rapporten är en enda HTML-fil som din agent sparar på din dator och öppnar i din webbläsare.</value>
+  </data>
+  <data name="FeatureAuditQuestionFree" xml:space="preserve">
+    <value>Är den gratis?</value>
+  </data>
+  <data name="FeatureAuditAnswerFree" xml:space="preserve">
+    <value>Ja. Den körs av din egen AI-agent, så den räknas mot ditt AI-abonnemang eller din API-användning precis som alla andra uppgifter du ger den.</value>
+  </data>
+  <data name="FeatureAuditQuestionStacks" xml:space="preserve">
+    <value>Vilka språk och stackar fungerar den med?</value>
+  </data>
+  <data name="FeatureAuditAnswerStacks" xml:space="preserve">
+    <value>Alla. Den läser det som finns, oavsett om du skrev det för hand, byggde det med en AI-agent eller skapade det i en hostad byggare som Lovable, Bolt, Replit, Base44 eller v0. En hostad byggare håller din kod på sin plattform: exportera den till GitHub eller ladda ned den först, så berättar skillen hur.</value>
+  </data>
+  <data name="FeatureAuditQuestionAll" xml:space="preserve">
+    <value>Behöver min app allt det här innan den lanseras?</value>
+  </data>
+  <data name="FeatureAuditAnswerAll" xml:space="preserve">
+    <value>Nej. En första version behöver det som dess första användare inte klarar sig utan. Vikterna visar vad som är viktigast, så du lägger till resten i takt med att appen växer, oavsett vilket skede den är i.</value>
+  </data>
+  <data name="FeatureAuditQuestionChanges" xml:space="preserve">
+    <value>Ändrar den min kod?</value>
+  </data>
+  <data name="FeatureAuditAnswerChanges" xml:space="preserve">
+    <value>Nej. Den läser bara dina filer. Den enda fil den skriver är sin rapport, som den håller utanför det som git tar med.</value>
+  </data>
+  <data name="FeatureAuditQuestionYourself" xml:space="preserve">
+    <value>Varför ska jag kontrollera vissa funktioner själv?</value>
+  </data>
+  <data name="FeatureAuditAnswerYourself" xml:space="preserve">
+    <value>Vissa saker finns inte i koden: om säkerhetskopior körs hos din hostingleverantör, ett penetrationstest, en statussida, DNS-posterna för din e-post. Din egen AI-agent kan planera och kontrollera även dem, men den behöver mer än din källkod för det, så de ligger utanför den här skillen. Rapporten listar dem separat, anger var vart och ett avgörs och räknar inte in dem i poängen.</value>
+  </data>
+  <data name="FeatureAuditQuestionScore" xml:space="preserve">
+    <value>Hur räknas poängen ut?</value>
+  </data>
+  <data name="FeatureAuditAnswerScore" xml:space="preserve">
+    <value>Varje funktion har en vikt, från 1 för bra att ha till 5 för att användarna eller verksamheten tar skada utan den. Varje grupps poäng räknar det som ditt projekt har efter den vikten, på samma sätt som Lighthouse poängsätter en sida.</value>
+  </data>
+  <data name="FeatureAuditQuestionWho" xml:space="preserve">
+    <value>Vem står bakom den?</value>
+  </data>
+  <data name="FeatureAuditAnswerWho" xml:space="preserve">
+    <value>Teamet bakom bit Fabric. Den finns i bit Fabrics publika kodförråd på GitHub, där du kan läsa varje rad av den innan du kör den.</value>
+  </data>
+  <data name="FeatureAuditQuestionEnd" xml:space="preserve">
+    <value>Vad erbjuder den i slutet?</value>
+  </data>
+  <data name="FeatureAuditAnswerEnd" xml:space="preserve">
+    <value>Att som en skeptisk granskare kontrollera om bit Fabric passar ditt projekt, och omdömet kan bli nej. Bara om du säger ja frågar din AI bit Fabrics publika MCP-server, med en kort beskrivning av din verksamhet och din app, aldrig din kod eller något som pekar ut dig, och läser bit Fabrics licens och kod på GitHub innan den bedömer. bit Fabric sparar de farhågor den tillfrågades om, anonymiserade, och inget av sitt svar.</value>
+  </data>
+</root>

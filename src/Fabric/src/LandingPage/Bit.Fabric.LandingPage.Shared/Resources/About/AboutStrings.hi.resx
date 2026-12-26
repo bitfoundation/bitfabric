@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AboutBitFabricPageTitle" xml:space="preserve">
+    <value>bit Fabric के बारे में: नाम का मतलब क्या है, और इसे कौन बनाता है</value>
+  </data>
+  <data name="AboutBitFabricPageDescription" xml:space="preserve">
+    <value>bit Fabric नाम का मतलब क्या है, यह किन सिद्धांतों पर बना है, और इसे कौन बनाता है: नीदरलैंड्स की BitPlatform, bit platform के पीछे की टीम।</value>
+  </data>
+  <data name="AboutEyebrow" xml:space="preserve">
+    <value>bit Fabric के बारे में</value>
+  </data>
+  <data name="AboutLead" xml:space="preserve">
+    <value>bit Fabric आपको ताना देता है: एक ऐप जो पहले दिन से वेब, Android, iOS, Windows और macOS पर पूरी सुविधाओं के साथ है। आपका अपना AI आपके कंप्यूटर पर आपका उत्पाद उसमें बुनता है, और यह आपके अपने सर्वर पर चलता है। नाम का यही मतलब है।</value>
+  </data>
+  <data name="AboutStoryTitle" xml:space="preserve">
+    <value>नाम का मतलब क्या है</value>
+  </data>
+  <data name="AboutStoryIntro" xml:space="preserve">
+    <value>करघे पर, ताना वे धागे हैं जिन्हें बुनाई शुरू होने से पहले कसकर रखा जाता है, और बाना वह धागा है जो उनके बीच से बुना जाता है, जो पैटर्न बनाता है। कपड़े को दोनों चाहिए।</value>
+  </data>
+  <data name="AboutWarpTitle" xml:space="preserve">
+    <value>ताना: पहले दिन से तैयार</value>
+  </data>
+  <data name="AboutWarpText" xml:space="preserve">
+    <value>हर ऐप को जो चाहिए, आपके पहले प्रॉम्प्ट से पहले बना और टेस्ट किया हुआ: एक पूरा identity समाधान, एक ऐप में कई कंपनियाँ, एक एडमिन पैनल, एक AI सहायक, कोई भी भाषा, और हर डिवाइस के लिए ऐप।</value>
+  </data>
+  <data name="AboutWeftTitle" xml:space="preserve">
+    <value>बाना: आपका विचार</value>
+  </data>
+  <data name="AboutWeftText" xml:space="preserve">
+    <value>वे पेज, नियम और लुक जो आपके उत्पाद को आपका बनाते हैं। आपका AI उन्हें आपके कंप्यूटर पर बुनता है, और अपना समय उस पर लगाता है जिसे सिर्फ़ आप बता सकते हैं।</value>
+  </data>
+  <data name="AboutFabricTitle" xml:space="preserve">
+    <value>कपड़ा: पूरी तरह आपका</value>
+  </data>
+  <data name="AboutFabricText" xml:space="preserve">
+    <value>एक टुकड़ा, और उसका हर धागा आपका: आपकी repository में कोड, आपके सर्वर पर ऐप, आपके अपने डेटाबेस में आपके उपयोगकर्ता। इसका कुछ भी हमारे पास नहीं है।</value>
+  </data>
+  <data name="AboutPrinciplesTitle" xml:space="preserve">
+    <value>वे सिद्धांत जिन पर यह बना है</value>
+  </data>
+  <data name="AboutPrinciplesIntro" xml:space="preserve">
+    <value>जब कुछ बनाने के दो तरीके अलग-अलग दिशाओं में खींचते हैं, तो ये फ़ैसला करते हैं।</value>
+  </data>
+  <data name="AboutPrincipleYoursTitle" xml:space="preserve">
+    <value>शुरू से आपका</value>
+  </data>
+  <data name="AboutPrincipleYoursText" xml:space="preserve">
+    <value>आपका कोड, repository, डेटाबेस, सर्वर और keys आपके अपने खातों में बनते हैं। कोई Export बटन नहीं है, क्योंकि आपका कुछ भी हमारे पास नहीं है।</value>
+  </data>
+  <data name="AboutPrincipleProductFirstTitle" xml:space="preserve">
+    <value>आपको क्या मिलता है, वह पहले</value>
+  </data>
+  <data name="AboutPrincipleProductFirstText" xml:space="preserve">
+    <value>हर पेज पहले दिखाता है कि आपको क्या मिलता है, फिर उसे कैसे पाएँ। जो एक पंक्ति आप पेस्ट करते हैं वह आखिर में आती है, साफ़ शब्दों में कि उसे कहाँ पेस्ट करना है।</value>
+  </data>
+  <data name="AboutPrincipleQuietTitle" xml:space="preserve">
+    <value>एक पंक्ति, फिर शांति</value>
+  </data>
+  <data name="AboutPrincipleQuietText" xml:space="preserve">
+    <value>जो पंक्ति आप पेस्ट करते हैं वह आपसे कुछ नहीं पूछती और हर चरण को होते हुए दिखाती है। अगर कोई चरण विफल होता है, तो वह बताती है कि क्या विफल हुआ और ठीक वह पंक्ति जो उसे ठीक करती है।</value>
+  </data>
+  <data name="AboutPrincipleExplainTitle" xml:space="preserve">
+    <value>होने से पहले समझाया गया</value>
+  </data>
+  <data name="AboutPrincipleExplainText" xml:space="preserve">
+    <value>कुछ भी इंस्टॉल होने से पहले, आप देखते हैं कि वह क्या है, कितना बड़ा है और कितना समय लेता है। किसी बड़े बदलाव से पहले, आपका AI आपको अपनी योजना बताता है।</value>
+  </data>
+  <data name="AboutPrincipleWordsTitle" xml:space="preserve">
+    <value>आपके शब्द, शब्दजाल नहीं</value>
+  </data>
+  <data name="AboutPrincipleWordsText" xml:space="preserve">
+    <value>आपसे आपके व्यवसाय के बारे में पूछा जाता है, तकनीक के बारे में नहीं। जहाँ कोई तकनीकी शब्द मदद करता है, वह कोष्ठक में आता है, जैसे: कई ग्राहक कंपनियों के लिए एक ऐप (मल्टी-टेनेंसी)।</value>
+  </data>
+  <data name="AboutPrincipleReadOnlyTitle" xml:space="preserve">
+    <value>आपका लाइव ऐप AI के लिए read-only है</value>
+  </data>
+  <data name="AboutPrincipleReadOnlyText" xml:space="preserve">
+    <value>आपका AI किसी समस्या को ढूँढने के लिए आपके लाइव ऐप का डेटा और लॉग पढ़ सकता है, पर उन्हें बदल नहीं सकता। जो कुछ भी AI को आपका लाइव ऐप बदलने दे, उसे हर बार पहले आपसे पूछना होता है।</value>
+  </data>
+  <data name="AboutPrincipleCostTitle" xml:space="preserve">
+    <value>खर्च से पहले लागत</value>
+  </data>
+  <data name="AboutPrincipleCostText" xml:space="preserve">
+    <value>आपका AI प्लान, आपका सर्वर, ऐप स्टोर के खाते और हर SMS की लागत, इनमें से किसी के लिए प्रतिबद्ध होने से पहले पूरी लिखी जाती है।</value>
+  </data>
+  <data name="AboutPrincipleSafeTitle" xml:space="preserve">
+    <value>पहले वर्शन से सुरक्षित</value>
+  </data>
+  <data name="AboutPrincipleSafeText" xml:space="preserve">
+    <value>प्रोजेक्ट जिस चीज़ से शुरू होता है उसे असली उपयोगकर्ताओं के लिए सुरक्षित होना चाहिए: सर्वर पर जाँचा गया साइन-इन, एन्क्रिप्टेड कनेक्शन और बार-बार कोशिशों पर सीमाएँ। सुरक्षा कभी इस पर निर्भर नहीं होनी चाहिए कि आप अपने AI से सही तरीके से पूछें।</value>
+  </data>
+  <data name="AboutPrincipleReplaceableTitle" xml:space="preserve">
+    <value>हमारी हर चीज़ बदली जा सकती है</value>
+  </data>
+  <data name="AboutPrincipleReplaceableText" xml:space="preserve">
+    <value>मॉनिटरिंग एक मानक हेल्थ रिपोर्ट पढ़ती है जिसे कोई भी दूसरा मॉनिटर भी पढ़ सकता है, और आपका स्टेटस पेज और उसका इतिहास export किया जा सकता है। अगर आप bit Fabric छोड़ दें, तो आपके ऐप को पता भी नहीं चलता।</value>
+  </data>
+  <data name="AboutWhoTitle" xml:space="preserve">
+    <value>इसे कौन बनाता है</value>
+  </data>
+  <data name="AboutWhoIntro" xml:space="preserve">
+    <value>bit Fabric को {0} बनाती है, लीउवार्डन, नीदरलैंड्स में: bit platform के पीछे की टीम, वह ओपन सोर्स प्रोजेक्ट जिस पर bit Fabric से बना हर ऐप बना है।</value>
+  </data>
+  <data name="AboutSeeTrust" xml:space="preserve">
+    <value>bit Fabric क्या देखता है, और इसे कैसे जाँचें</value>
+  </data>
+</root>

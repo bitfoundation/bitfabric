@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="SetupProjectTitle" xml:space="preserve">
+    <value>Sätt upp ditt projekt på den här datorn</value>
+  </data>
+    <data name="SetupProjectPageTitle" xml:space="preserve">
+    <value>Sätt upp ditt projekt med bit Fabric</value>
+  </data>
+    <data name="SetupProjectPageDescription" xml:space="preserve">
+    <value>En kollegas projekt, eller ditt eget på en annan dator: klistra in adressen till dess arkiv och kopiera en rad som klonar det och gör det klart. bit Fabric ser aldrig adressen du skriver.</value>
+  </data>
+    <data name="SetupProjectLede" xml:space="preserve">
+    <value>För en kollega, för din andra dator eller för en app du sparade till senare: en rad gör ditt projekt, dess verktyg och dess appar klara här, precis som på datorn där det skapades.</value>
+  </data>
+    <data name="SetupProjectWhereTitle" xml:space="preserve">
+    <value>Var finns ditt projekt nu?</value>
+  </data>
+    <data name="SetupProjectInRepository" xml:space="preserve">
+    <value>I sitt arkiv, till exempel på GitHub</value>
+  </data>
+    <data name="SetupProjectOnThisComputer" xml:space="preserve">
+    <value>Redan på den här datorn</value>
+  </data>
+    <data name="SetupProjectOnThisComputerHint" xml:space="preserve">
+    <value>Öppna terminalen i projektets mapp, den med .slnx-filen, och klistra in raden där.</value>
+  </data>
+    <data name="SetupProjectRepositoryLabel" xml:space="preserve">
+    <value>Adressen till ditt arkiv</value>
+  </data>
+    <data name="SetupProjectRepositoryHint" xml:space="preserve">
+    <value>Kopiera den från arkivets sida: på GitHub finns den under den gröna knappen Code.</value>
+  </data>
+    <data name="SetupProjectRepositoryNotValid" xml:space="preserve">
+    <value>Det ser inte ut som adressen till ett arkiv. Den ser ut som https://github.com/acme/Bluebird, med bara bokstäver, siffror och . - _ ~ i delarna.</value>
+  </data>
+    <data name="SetupProjectTrustWarning" xml:space="preserve">
+    <value>Den här raden kopierar {0} till den här datorn och kör dess kod här. Klistra bara in den för ett arkiv du litar på.</value>
+  </data>
+    <data name="SetupProjectGetItTitle" xml:space="preserve">
+    <value>Gör det klart på den här datorn</value>
+  </data>
+    <data name="SetupProjectLookAroundText" xml:space="preserve">
+    <value>Om några minuter öppnas appen i webbläsaren, och ditt projekt öppnas i VS Code.</value>
+  </data>
+    <data name="SetupProjectWaitingForAddress" xml:space="preserve">
+    <value>Klistra in adressen till ditt arkiv ovan, så visas raden för den här datorn här.</value>
+  </data>
+    <data name="SetupProjectPrivacy" xml:space="preserve">
+    <value>Inget konto behövs. Ditt kodförråds adress hamnar bara i raden du kopierar, och bit Fabric ser aldrig ditt projekts kod, data, användare eller prompter.</value>
+  </data>
+    <data name="SetupProjectPlanClone" xml:space="preserve">
+    <value>Installerar Git om det saknas och kopierar {0} till en egen mapp på den här datorn. För ett privat arkiv på GitHub öppnas webbläsaren en gång så att du kan logga in.</value>
+  </data>
+    <data name="SetupProjectPlanContainers" xml:space="preserve">
+    <value>Installerar en gratis containermotor när projektets databas behöver en.</value>
+  </data>
+    <data name="SetupProjectPlanBuild" xml:space="preserve">
+    <value>Bygger projektet och förbereder dess databas.</value>
+  </data>
+    <data name="SetupProjectPlanVsCode" xml:space="preserve">
+    <value>Öppnar ditt projekt i VS Code.</value>
+  </data>
+</root>

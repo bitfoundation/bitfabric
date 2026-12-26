@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectHelpAdvice" xml:space="preserve">
+    <value>Vårt råd</value>
+  </data>
+    <data name="NewProjectHelpLater" xml:space="preserve">
+    <value>Ändrade du dig senare?</value>
+  </data>
+    <data name="NewProjectHelpLaterText" xml:space="preserve">
+    <value>Fråga AI:n i ditt projekt med dina egna ord, till exempel:</value>
+  </data>
+    <data name="NewProjectHelpFaq" xml:space="preserve">
+    <value>Vanliga frågor</value>
+  </data>
+    <data name="NewProjectHelpStillNotSure" xml:space="preserve">
+    <value>Fortfarande osäker?</value>
+  </data>
+    <data name="NewProjectHelpWriteToUs" xml:space="preserve">
+    <value>Skriv till oss</value>
+  </data>
+    <data name="NewProjectHelpPersonAnswers" xml:space="preserve">
+    <value>, så svarar en person.</value>
+  </data>
+    <data name="NewProjectHelpNameTitle" xml:space="preserve">
+    <value>Din produkts namn</value>
+  </data>
+    <data name="NewProjectHelpNameLead" xml:space="preserve">
+    <value>Det namnger projektets mapp och kod, så använd engelska bokstäver och siffror och börja med en bokstav: Bluebird, AcmeCrm eller Contoso.Shop. Namnet som användarna ser är separat: det kan vara vad som helst, på vilket språk som helst, och du kan ändra det när som helst.</value>
+  </data>
+    <data name="NewProjectHelpNameAdvice" xml:space="preserve">
+    <value>Använd namnet du skulle använda idag. Det är enkelt att ändra.</value>
+  </data>
+    <data name="NewProjectHelpNameLater" xml:space="preserve">
+    <value>Byt namn på appen till Bluebird Plus</value>
+  </data>
+    <data name="NewProjectFaqRename" xml:space="preserve">
+    <value>Kan jag byta namn på projektet senare?</value>
+  </data>
+    <data name="NewProjectFaqRenameAnswer" xml:space="preserve">
+    <value>Ja. Be din AI byta namn på det. Mapparna och koden byter namn tillsammans.</value>
+  </data>
+    <data name="NewProjectFaqEnglishLetters" xml:space="preserve">
+    <value>Varför bara engelska bokstäver?</value>
+  </data>
+    <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
+    <value>Namnet blir en del av koden, där endast engelska bokstäver och siffror fungerar överallt. Namnet som människor ser i appen, butikerna och webbläsarfliken kan vara på vilket språk som helst.</value>
+  </data>
+    <data name="NewProjectHelpGoalTitle" xml:space="preserve">
+    <value>En riktig produkt eller ett snabbt test?</value>
+  </data>
+    <data name="NewProjectHelpGoalLead" xml:space="preserve">
+    <value>En riktig produkt konfigureras så som den ska köras för dina kunder, med en fullständig databas (PostgreSQL) som körs på datorn medan du bygger. Ett snabbt test hoppar över detta: dina data ligger i en enda fil och några exempelsidor visar hur en skärm, dess data och servern hänger ihop.</value>
+  </data>
+    <data name="NewProjectHelpGoalAdvice" xml:space="preserve">
+    <value>Bygger du något du vill lansera? Välj riktig produkt. Bara nyfiken? Ett snabbt test blir klart tidigare och installerar mindre.</value>
+  </data>
+    <data name="NewProjectHelpGoalLater" xml:space="preserve">
+    <value>Gör det här projektet produktionsklart: flytta det till PostgreSQL och ta bort exempelsidorna</value>
+  </data>
+    <data name="NewProjectDemoSamplePages" xml:space="preserve">
+    <value>Visa exempelsidorna live</value>
+  </data>
+    <data name="NewProjectFaqTryToReal" xml:space="preserve">
+    <value>Kan ett snabbt test bli min riktiga produkt?</value>
+  </data>
+    <data name="NewProjectFaqTryToRealAnswer" xml:space="preserve">
+    <value>Ja, det är samma projekt. Be din AI flytta det till PostgreSQL och ta bort exempelsidorna.</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMore" xml:space="preserve">
+    <value>Varför installerar en riktig produkt mer?</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMoreAnswer" xml:space="preserve">
+    <value>Databasen körs på datorn i en container, så installationen lägger till en kostnadsfri container-motor för att köra den. Det är samma databas som servern kör när du publicerar, så inget ändras då.</value>
+  </data>
+    <data name="NewProjectFaqGoalCost" xml:space="preserve">
+    <value>Kostar något av alternativen något?</value>
+  </data>
+    <data name="NewProjectFaqGoalCostAnswer" xml:space="preserve">
+    <value>Nej. Båda använder kostnadsfria verktyg på datorn. Kostnaderna kommer senare: AI:n du bygger med och servern där du publicerar.</value>
+  </data>
+    <data name="NewProjectHelpStartTitle" xml:space="preserve">
+    <value>Det som ingår från början</value>
+  </data>
+    <data name="NewProjectHelpStartLead" xml:space="preserve">
+    <value>Varje projekt har redan registrering och inloggning med passkeys och tvåstegsverifiering, profiler, roller och behörigheter, inställningar, 12 språk samt ljust och mörkt tema. Dessutom kan det börja med en adminpanel eller en webbutik.</value>
+  </data>
+    <data name="NewProjectHelpStartAdvice" xml:space="preserve">
+    <value>Bygger du ett verktyg som företag ska använda? Börja med adminpanelen och gör dess produkter till dina egna saker. Säljer du produkter? Börja med butiken.</value>
+  </data>
+    <data name="NewProjectHelpStartLater" xml:space="preserve">
+    <value>Lägg till adminpanelen med dess instrumentpanel</value>
+  </data>
+    <data name="NewProjectFaqAdminPanel" xml:space="preserve">
+    <value>Vad finns i adminpanelen?</value>
+  </data>
+    <data name="NewProjectFaqAdminPanelAnswer" xml:space="preserve">
+    <value>En instrumentpanel med diagram och sidor för att hantera produkter och kategorier med sökning, sortering och sidindelning. När assistenten och liveuppdateringar är aktiverade ändras instrumentpanelen så fort data ändras.</value>
+  </data>
+    <data name="NewProjectFaqStore" xml:space="preserve">
+    <value>Vad finns i webbutiken?</value>
+  </data>
+    <data name="NewProjectFaqBoth" xml:space="preserve">
+    <value>Kan jag ha båda?</value>
+  </data>
+    <data name="NewProjectFaqBothAnswer" xml:space="preserve">
+    <value>Inte på en gång idag. Börja med den som ligger närmast din produkt och be din AI bygga resten.</value>
+  </data>
+    <data name="NewProjectFaqCodeMine" xml:space="preserve">
+    <value>Är koden min att ändra?</value>
+  </data>
+    <data name="NewProjectFaqCodeMineAnswer" xml:space="preserve">
+    <value>Alltihop. Det du börjar med är din egen kod i ditt eget arkiv.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLead" xml:space="preserve">
+    <value>Med flera klienter betjänar en app många företag. Varje företag har sina egna användare och ser bara sina egna data, och en person kan tillhöra flera företag. De flesta programvaror som säljs till företag (SaaS) fungerar så här.</value>
+  </data>
+    <data name="NewProjectHelpCustomersAdvice" xml:space="preserve">
+    <value>Säljer du till företag? Behåll flera kundföretag. Bygger du för en organisation, till exempel ditt eget företag? Välj en organisation.</value>
+  </data>
+    <data name="NewProjectHelpCustomersLater" xml:space="preserve">
+    <value>Lägg till flera klienter så att varje kundföretag bara ser sina egna data</value>
+  </data>
+    <data name="NewProjectDemoTenants" xml:space="preserve">
+    <value>Prova i adminpanelens demo</value>
+  </data>
+    <data name="NewProjectFaqTryDemo" xml:space="preserve">
+    <value>Hur provar jag i demon?</value>
+  </data>
+    <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
+    <value>Logga in i adminpanelens demo som willow-user@bitfabric.co och sedan som summit-user@bitfabric.co, båda med lösenordet 12345678. Var och en ser bara sitt eget företags produkter.</value>
+  </data>
+    <data name="NewProjectFaqDataApart" xml:space="preserve">
+    <value>Hur hålls varje företags data åtskilda?</value>
+  </data>
+    <data name="NewProjectFaqDataApartAnswer" xml:space="preserve">
+    <value>På servern: appen läser och skriver endast data för företaget som användaren är inloggad i, och inget i webbläsaren kan ändra det.</value>
+  </data>
+    <data name="NewProjectFaqCustomersLater" xml:space="preserve">
+    <value>Kan jag ändra detta senare?</value>
+  </data>
+    <data name="NewProjectFaqCustomersLaterAnswer" xml:space="preserve">
+    <value>Ja, åt båda hållen, genom att fråga din AI. Om du tror att du ska sälja till företag är det enklare att börja med detta.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesTitle" xml:space="preserve">
+    <value>AI-assistenten och aviseringar</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLead" xml:space="preserve">
+    <value>AI-assistenten finns inuti appen och besvarar användarnas frågor och kan söka efter saker i appens data. Den levereras med liveuppdateringar: öppna skärmar ändras så fort data ändras. Pushnotiser når användarna på deras telefoner, datorer och i webbläsare.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesAdvice" xml:space="preserve">
+    <value>Behåll båda om du inte är säker på att du inte kommer att behöva dem. Det är enklare att ta bort något senare än att lägga till det.</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLater" xml:space="preserve">
+    <value>Lägg till AI-assistenten i appen</value>
+  </data>
+    <data name="NewProjectFaqAssistantCost" xml:space="preserve">
+    <value>Kostar AI-assistenten något?</value>
+  </data>
+    <data name="NewProjectFaqAssistantCostAnswer" xml:space="preserve">
+    <value>Den behöver en nyckel från en AI-leverantör som OpenAI, som tar betalt efter användning. Tills du lägger till en nyckel är assistenten dold.</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilder" xml:space="preserve">
+    <value>Är det den AI jag bygger appen med?</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilderAnswer" xml:space="preserve">
+    <value>Nej. Det är en assistent för personerna som använder appen. Du bygger appen med en egen AI-agent, till exempel Claude Code, som öppnas med projektet i slutet.</value>
+  </data>
+    <data name="NewProjectFaqPushCost" xml:space="preserve">
+    <value>Kostar pushnotiser något?</value>
+  </data>
+    <data name="NewProjectFaqPushCostAnswer" xml:space="preserve">
+    <value>Nej. Servern skickar dem direkt till Apple, Google och webbläsarna, utan någon betald tjänst emellan.</value>
+  </data>
+    <data name="NewProjectHelpErrorsTitle" xml:space="preserve">
+    <value>Fel och loggar</value>
+  </data>
+    <data name="NewProjectHelpErrorsLead" xml:space="preserve">
+    <value>Alla appar stöter ibland på fel: en betalning som misslyckas eller en sida som inte läses in. Appen skriver ner varje fel och vad som ledde till det, så att du och din AI kan hitta orsaken och åtgärda det. Detta avgör var felen skrivs.</value>
+  </data>
+    <data name="NewProjectHelpErrorsAdvice" xml:space="preserve">
+    <value>Osäker? Behåll dem på din egen server, utan extra kostnad och utan något annat konto. Välj Sentry om du även vill fånga krascher i Android- och iOS-apparna, eller den tjänst som teamet redan använder.</value>
+  </data>
+    <data name="NewProjectHelpErrorsLater" xml:space="preserve">
+    <value>Skicka appens fel till Sentry</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>Appens utseende</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Varje utseende ger alla knappar, fält och menyer i din app en och samma stil, i ljust och mörkt läge. Välj det som ligger närmast det utseende du vill ha.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>Osäker? Behåll Microsofts utseende, som redan är valt. Välj Basic om du har ett eget utseende i tankarna: din AI-agent bygger det på en enkel start.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Byt appens utseende till Material</value>
+  </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>Få min app att likna grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>Nämn vilken webbplats som helst vars utseende du gillar.</value>
+  </data>
+    <data name="NewProjectFaqErrorsCost" xml:space="preserve">
+    <value>Vad kostar de olika alternativen?</value>
+  </data>
+    <data name="NewProjectFaqErrorsCostAnswer" xml:space="preserve">
+    <value>På din egen server kostar det inget utöver servern du redan betalar för. Sentry är gratis för en person och upp till 5 000 fel i månaden, och deras teamplan börjar på cirka 26 dollar i månaden. Application Insights tar betalt för det som sparas: de första 5 GB per månad är gratis, därefter cirka 2,30 dollar per GB. Priserna ändras, så kontrollera sentry.io och azure.microsoft.com innan du betalar.</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccount" xml:space="preserve">
+    <value>Behöver jag ett konto för Sentry eller Application Insights?</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
+    <value>Ja, i ditt eget namn: Sentry finns på sentry.io, eller så behöver du ett Azure-konto för Application Insights. Projektet är förberett för detta och din AI guidar dig genom att klistra in nyckeln.</value>
+  </data>
+    <data name="NewProjectFaqErrorsLater" xml:space="preserve">
+    <value>Kan jag ändra det senare?</value>
+  </data>
+    <data name="NewProjectFaqErrorsLaterAnswer" xml:space="preserve">
+    <value>Ja. Be din AI skicka dem någon annanstans, så lägger den till det som behövs.</value>
+  </data>
+    <data name="NewProjectHelpDevicesTitle" xml:space="preserve">
+    <value>Var du provar den idag</value>
+  </data>
+    <data name="NewProjectHelpDevicesLead" xml:space="preserve">
+    <value>Varje projekt har alla fem appar: webb, Android, iPhone och iPad, Windows och Mac. Detta avgör bara vilka som konfigureras på den här datorn nu. Varje inbyggd app lägger till några GB verktyg och några minuter till installationen.</value>
+  </data>
+    <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
+    <value>Har du bråttom? Behåll bara webben. Du kan fortfarande öppna appen på telefonen, i dess webbläsare, via en länk som projektet ger dig.</value>
+  </data>
+    <data name="NewProjectHelpDevicesLater" xml:space="preserve">
+    <value>Konfigurera Android-appen på den här datorn</value>
+  </data>
+    <data name="NewProjectFaqPhone" xml:space="preserve">
+    <value>Kan jag se den på telefonen utan detta?</value>
+  </data>
+    <data name="NewProjectFaqPhoneAnswer" xml:space="preserve">
+    <value>Ja. Medan appen körs ger projektet dig en säker länk och en QR-kod. Skanna den med telefonen, använd appen i webbläsaren och lägg till den på startskärmen om du vill.</value>
+  </data>
+    <data name="NewProjectFaqLoseApps" xml:space="preserve">
+    <value>Förlorar jag mobilapparna om jag bara väljer webben?</value>
+  </data>
+    <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
+    <value>Nej. Koden för alla fem appar finns alltid i projektet. Detta konfigurerar bara verktygen som behövs för att bygga dem på den här datorn.</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
+    <value>Kan jag bygga iPhone-appen på Windows?</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindowsAnswer" xml:space="preserve">
+    <value>Inte på Windows självt: Apples verktyg körs bara på Mac. Projektet innehåller fortfarande iPhone-appen, redo när du har en Mac.</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeeds" xml:space="preserve">
+    <value>Vad behöver Android?</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeedsAnswer" xml:space="preserve">
+    <value>Cirka 8 GB nedladdningar och 16 GB minne för telefonsimulatorn. Du kan också ansluta din egen Android-telefon i stället.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseTitle" xml:space="preserve">
+    <value>Var dina data finns</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLead" xml:space="preserve">
+    <value>PostgreSQL är kostnadsfritt, populärt och det säkra valet för en riktig produkt. SQLite håller allt i en enda fil och installerar ingenting, vilket passar ett snabbt test. SQL Server och MySQL finns där om företaget eller värden redan använder dem.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseAdvice" xml:space="preserve">
+    <value>Osäker? Behåll PostgreSQL.</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLater" xml:space="preserve">
+    <value>Flytta databasen från SQLite till PostgreSQL</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabase" xml:space="preserve">
+    <value>Måste jag installera en databas?</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabaseAnswer" xml:space="preserve">
+    <value>Nej. Installationen kör den åt dig i en container medan du bygger, och servern kör den när du publicerar.</value>
+  </data>
+    <data name="NewProjectFaqSqlServer" xml:space="preserve">
+    <value>Något att veta om SQL Server?</value>
+  </data>
+    <data name="NewProjectFaqSqlServerAnswer" xml:space="preserve">
+    <value>På en Linux-server är endast SQL Server Express kostnadsfri, med upp till 50 GB per databas och utan schemalagda säkerhetskopior.</value>
+  </data>
+    <data name="NewProjectFaqMySql" xml:space="preserve">
+    <value>Något att veta om MySQL?</value>
+  </data>
+    <data name="NewProjectHelpGitHubTitle" xml:space="preserve">
+    <value>Ett privat GitHub-arkiv</value>
+  </data>
+    <data name="NewProjectHelpGitHubLead" xml:space="preserve">
+    <value>GitHub håller din kod och hela dess historik säkra i ditt eget konto och kontrollerar senare varje ändring och publicerar appen på servern. Installationen skapar ett privat arkiv och lägger koden i det; du loggar in på GitHub en gång i webbläsaren.</value>
+  </data>
+    <data name="NewProjectHelpGitHubAdvice" xml:space="preserve">
+    <value>Låt det vara aktiverat. Ett kostnadsfritt GitHub-konto räcker, och du kan skapa ett när installationen ber dig logga in.</value>
+  </data>
+    <data name="NewProjectHelpGitHubLater" xml:space="preserve">
+    <value>Skapa ett privat GitHub-arkiv för det här projektet och skicka dit det</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCode" xml:space="preserve">
+    <value>Vem kan se min kod?</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCodeAnswer" xml:space="preserve">
+    <value>Bara du och personerna du bjuder in. Arkivet är privat och finns i ditt konto, inte vårt.</value>
+  </data>
+    <data name="NewProjectFaqGitLab" xml:space="preserve">
+    <value>Mitt team använder GitLab. Vad ska jag göra?</value>
+  </data>
+    <data name="NewProjectFaqGitLabAnswer" xml:space="preserve">
+    <value>Stäng av detta och skicka projektet själv. Din AI kan omvandla projektets GitHub-arbetsflöden till GitLab-pipelines.</value>
+  </data>
+    <data name="NewProjectHelpOfflineTitle" xml:space="preserve">
+    <value>Arbeta utan internet</value>
+  </data>
+    <data name="NewProjectHelpOfflineLead" xml:space="preserve">
+    <value>Appen läser och sparar normalt allt på servern och behöver därför internet. Med detta sparas även en kopia av varje användares data och filer, till exempel foton, på deras telefon och dator och i deras webbläsare: användarna kan fortsätta arbeta offline, och ändringarna skickas till servern när de är online igen.</value>
+  </data>
+    <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
+    <value>Låt det vara avstängt om användarna inte verkligen måste arbeta utan internet, till exempel i ett lager eller ute på fältet. Det gör affärssidan av ditt projekt mer komplicerad och webbappen ungefär 2 MB större.</value>
+  </data>
+    <data name="NewProjectHelpOfflineLater" xml:space="preserve">
+    <value>Lägg till offlinedatabasen</value>
+  </data>
+    <data name="NewProjectDemoOffline" xml:space="preserve">
+    <value>Visa en offline-app live</value>
+  </data>
+    <data name="NewProjectFaqOfflineSync" xml:space="preserve">
+    <value>Hur hinner appen ikapp servern?</value>
+  </data>
+    <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
+    <value>Det användarna gör offline, även foton och andra filer, sparas på deras enhet och skickas till servern när de är online igen. Telefonapparna gör det även i bakgrunden. Exemplet med att-göra-listan fungerar redan så, och din AI ställer in dina egna data på samma sätt.</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>Vad händer om två personer ändrar samma sak?</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>Är det samma fält, till exempel ett telefonnummer, frågar appen användaren vilket värde som ska behållas. Ska någon annan bestämma, till exempel en chef när det gäller ett pris, så säg det till din AI.</value>
+  </data>
+    <data name="NewProjectFaqOfflineSize" xml:space="preserve">
+    <value>Hur mycket större blir webbappen?</value>
+  </data>
+    <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
+    <value>Ungefär 2 MB mer att ladda ner. Det första besöket tar också längre tid, eftersom hela webbappen laddas ner först så att den kan öppnas offline senare.</value>
+  </data>
+    <data name="NewProjectFaqOfflineLater" xml:space="preserve">
+    <value>Kan jag lägga till det senare?</value>
+  </data>
+    <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
+    <value>Ja. Be din AI lägga till offlinedatabasen. Vet du redan att den behövs är det mindre jobb att börja med den.</value>
+  </data>
+    <data name="NewProjectHelpLineTitle" xml:space="preserve">
+    <value>Om raden du klistrar in</value>
+  </data>
+    <data name="NewProjectHelpLineLead" xml:space="preserve">
+    <value>Den kör bit Fabrics installationsprogram, som konfigurerar verktygen projektet behöver och sedan skapar projektet med svaren du gav. Allt sker på datorn, steg för steg, och varje steg säger vad det gör.</value>
+  </data>
+    <data name="NewProjectFaqLineSafe" xml:space="preserve">
+    <value>Är det säkert att klistra in en rad från en webbplats?</value>
+  </data>
+    <data name="NewProjectFaqLineSafeAnswer" xml:space="preserve">
+    <value>Endast från bitfabric.co. Bedragare kopierar sidor som denna och ändrar raden, så kontrollera att adressfältet visar bitfabric.co innan du kopierar. Installationsprogrammet är signerat och du kan läsa det innan du kör det.</value>
+  </data>
+    <data name="NewProjectFaqLineChanges" xml:space="preserve">
+    <value>Kommer den att ändra min dator?</value>
+  </data>
+    <data name="NewProjectFaqLineChangesAnswer" xml:space="preserve">
+    <value>Den lägger till verktygen som projektet behöver, vart och ett endast om det saknas, och du kan ta bort dem som vilken annan app som helst. Den ändrar inget annat.</value>
+  </data>
+    <data name="NewProjectFaqLineAdmin" xml:space="preserve">
+    <value>Behöver jag ett administratörslösenord?</value>
+  </data>
+    <data name="NewProjectFaqLineAdminAnswer" xml:space="preserve">
+    <value>För det mesta inte, eftersom verktygen installeras för din användare. Windows kan en gång be om tillåtelse för en ändring, till exempel att aktivera det som containerdatabasen behöver. Välj Ja.</value>
+  </data>
+    <data name="NewProjectFaqLineFails" xml:space="preserve">
+    <value>Vad händer om något misslyckas?</value>
+  </data>
+    <data name="NewProjectFaqLineFailsAnswer" xml:space="preserve">
+    <value>De andra stegen fortsätter. I slutet ser du vad som misslyckades, med den exakta raden som åtgärdar det. Om du fastnar, skriv till oss.</value>
+  </data>
+    <data name="NewProjectFaqCode" xml:space="preserve">
+    <value>Måste jag kunna koda?</value>
+  </data>
+    <data name="NewProjectFaqCodeAnswer" xml:space="preserve">
+    <value>Nej. Du berättar för din AI vad du vill med enkla ord; den bygger det, kör testerna och förklarar ändringen. Du klistrar in en rad, en gång.</value>
+  </data>
+    <data name="NewProjectFaqAccount" xml:space="preserve">
+    <value>Behöver jag ett konto?</value>
+  </data>
+  <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
+    <value>Inte för att börja. Du skapar ett när du tar ditt projekts licens, inklusive den kostnadsfria för ditt första projekt, eller när du vill att vi bevakar din liveapp och meddelar dig när något går sönder.</value>
+  </data>
+    <data name="NewProjectFaqCost" xml:space="preserve">
+    <value>Vad kostar det?</value>
+  </data>
+    <data name="NewProjectFaqCostAnswer" xml:space="preserve">
+    <value>Att skapa projektet kostar ingenting. Att bygga och köra det gör det: din AI-agents plan, en server när du publicerar (cirka {0} i månaden) och appbutikerna om du publicerar där (Apple 99 dollar per år, Google 25 dollar en gång).</value>
+  </data>
+    <data name="NewProjectFaqReady" xml:space="preserve">
+    <value>Är den redo för riktiga kunder?</value>
+  </data>
+    <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
+    <value>Ja. Inloggning med passkeys och tvåstegsverifiering, roller och behörigheter, åtskilda företagsdata på servern samt automatiska tester och kontroller finns från första minuten.</value>
+  </data>
+  <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+    <value>Vad i mitt projekt når aldrig bit Fabric?</value>
+  </data>
+  <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+    <value>Det är byggt så att dess kod, dess data, dess användare och dess prompter aldrig gör det: de stannar på din dator, på din server och hos den AI du väljer.</value>
+  </data>
+    <data name="NewProjectFaqDisappears" xml:space="preserve">
+    <value>Vad händer om bit Fabric försvinner?</value>
+  </data>
+    <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
+    <value>Din app fortsätter att fungera. Koden finns i ditt kodförråd och dina data på din server; inget av detta körs på våra servrar. Och om vi under 90 dagar i rad inte utfärdar några licenser och inte har lämnat över licensieringen av bit Fabric till ett annat företag, får varje projekt fortsätta att utvecklas utan licens, och dess licensnyckel begränsar det inte längre.</value>
+  </data>
+    <data name="NewProjectFaqComputer" xml:space="preserve">
+    <value>Vilken dator behöver jag?</value>
+  </data>
+    <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
+    <value>Windows 10 eller 11, en Mac eller Linux, med minst 8 GB minne (16 GB för Android) och {0} GB ledigt utrymme, mer för varje inbyggd app du sätter upp.</value>
+  </data>
+    <data name="NewProjectFaqOnPhone" xml:space="preserve">
+    <value>Kan jag göra det här på min telefon?</value>
+  </data>
+    <data name="NewProjectFaqOnPhoneAnswer" xml:space="preserve">
+    <value>Du kan besvara frågorna här och skicka dem till din dator. Själva projektet skapas på en dator.</value>
+  </data>
+</root>

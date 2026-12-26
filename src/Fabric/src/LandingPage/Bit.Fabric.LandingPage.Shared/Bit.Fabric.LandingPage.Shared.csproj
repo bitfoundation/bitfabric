@@ -3,9 +3,12 @@
     <!--
         The landing page's texts, in every language the site ships: the site, its films and its pictures read them, and
         the browser loads them with the site, as a film or a picture loaded later can't bring its own translations along.
+        A page's texts are in its folder under Resources, a band of /features in a file of its own, and what several pages
+        share in Resources/LandingStrings: Strings.targets makes them one LandingStrings class.
     -->
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
+        <StringsClassName>LandingStrings</StringsClassName>
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
     </PropertyGroup>
 
@@ -14,19 +17,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Update="Resources\LandingStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <LastGenOutput>Resources\LandingStrings.Designer.cs</LastGenOutput>
-            <StronglyTypedFileName>$(IntermediateOutputPath)\LandingStrings.Designer.cs</StronglyTypedFileName>
-            <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
-            <StronglyTypedNamespace>Bit.Fabric.LandingPage.Shared.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>LandingStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\LandingStrings.*.resx">
-            <DependentUpon>Resources\LandingStrings.resx</DependentUpon>
-        </EmbeddedResource>
         <Content Include="..\..\..\Bit.ResxTranslator.json" Link="Resources\Bit.ResxTranslator.json" />
     </ItemGroup>
+
+    <Import Project="..\..\Strings.targets" />
 
 </Project>

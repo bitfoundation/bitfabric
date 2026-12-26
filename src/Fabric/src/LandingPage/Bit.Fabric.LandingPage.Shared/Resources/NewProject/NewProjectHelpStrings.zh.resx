@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectHelpAdvice" xml:space="preserve">
+    <value>我们的建议</value>
+  </data>
+    <data name="NewProjectHelpLater" xml:space="preserve">
+    <value>之后改变主意了？</value>
+  </data>
+    <data name="NewProjectHelpLaterText" xml:space="preserve">
+    <value>用您自己的话询问项目中的 AI，例如：</value>
+  </data>
+    <data name="NewProjectHelpFaq" xml:space="preserve">
+    <value>常见问题</value>
+  </data>
+    <data name="NewProjectHelpStillNotSure" xml:space="preserve">
+    <value>仍然不确定？</value>
+  </data>
+    <data name="NewProjectHelpWriteToUs" xml:space="preserve">
+    <value>联系我们</value>
+  </data>
+    <data name="NewProjectHelpPersonAnswers" xml:space="preserve">
+    <value>，会有专人回复。</value>
+  </data>
+    <data name="NewProjectHelpNameTitle" xml:space="preserve">
+    <value>您的产品名称</value>
+  </data>
+    <data name="NewProjectHelpNameLead" xml:space="preserve">
+    <value>它会成为项目文件夹和代码的一部分，因此只能使用英文字母和数字，并且必须以字母开头，例如 Bluebird、AcmeCrm 或 Contoso.Shop。用户看到的名称是独立的：可以使用任何语言，随时都能更改。</value>
+  </data>
+    <data name="NewProjectHelpNameAdvice" xml:space="preserve">
+    <value>使用您今天会采用的名称即可。更改很容易。</value>
+  </data>
+    <data name="NewProjectHelpNameLater" xml:space="preserve">
+    <value>将应用重命名为 Bluebird Plus</value>
+  </data>
+    <data name="NewProjectFaqRename" xml:space="preserve">
+    <value>之后可以重命名项目吗？</value>
+  </data>
+    <data name="NewProjectFaqRenameAnswer" xml:space="preserve">
+    <value>可以。请让您的 AI 为其重命名。文件夹和代码会一起重命名。</value>
+  </data>
+    <data name="NewProjectFaqEnglishLetters" xml:space="preserve">
+    <value>为什么只能使用英文字母？</value>
+  </data>
+    <data name="NewProjectFaqEnglishLettersAnswer" xml:space="preserve">
+    <value>名称会成为代码的一部分，而英文字母和数字可以在任何地方正常工作。用户在应用、应用商店和浏览器标签页中看到的名称可以使用任何语言。</value>
+  </data>
+    <data name="NewProjectHelpGoalTitle" xml:space="preserve">
+    <value>正式产品，还是快速试用？</value>
+  </data>
+    <data name="NewProjectHelpGoalLead" xml:space="preserve">
+    <value>正式产品会按照面向客户运行的方式设置，使用完整数据库（PostgreSQL），在构建期间运行于您的电脑上。快速试用则跳过这些：数据存放在一个文件中，几个示例页面展示屏幕、数据和服务器如何配合。</value>
+  </data>
+    <data name="NewProjectHelpGoalAdvice" xml:space="preserve">
+    <value>正在构建准备发布的产品？请选择正式产品。只是好奇试试？快速试用准备更快且安装更少。</value>
+  </data>
+    <data name="NewProjectHelpGoalLater" xml:space="preserve">
+    <value>让此项目做好生产环境准备：迁移到 PostgreSQL 并移除示例页面</value>
+  </data>
+    <data name="NewProjectDemoSamplePages" xml:space="preserve">
+    <value>查看示例页面</value>
+  </data>
+    <data name="NewProjectFaqTryToReal" xml:space="preserve">
+    <value>快速试用可以变成正式产品吗？</value>
+  </data>
+    <data name="NewProjectFaqTryToRealAnswer" xml:space="preserve">
+    <value>可以，这是同一个项目。请让您的 AI 将其迁移到 PostgreSQL 并移除示例页面。</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMore" xml:space="preserve">
+    <value>为什么正式产品要安装更多内容？</value>
+  </data>
+    <data name="NewProjectFaqRealInstallsMoreAnswer" xml:space="preserve">
+    <value>它的数据库会在容器中运行于您的电脑上，因此设置过程会添加一个免费的容器引擎来运行它。这与发布后服务器运行的数据库相同，因此届时无需更改。</value>
+  </data>
+    <data name="NewProjectFaqGoalCost" xml:space="preserve">
+    <value>两种方式都需要付费吗？</value>
+  </data>
+    <data name="NewProjectFaqGoalCostAnswer" xml:space="preserve">
+    <value>不需要。两者都使用电脑上的免费工具。之后才会产生费用：用于构建的 AI、发布应用所用的服务器，以及应用商店。</value>
+  </data>
+    <data name="NewProjectHelpStartTitle" xml:space="preserve">
+    <value>它从哪些内容开始</value>
+  </data>
+    <data name="NewProjectHelpStartLead" xml:space="preserve">
+    <value>每个项目都已包含使用通行密钥和两步验证的注册与登录、个人资料、角色和权限、设置、12 种语言，以及浅色和深色主题。此外，还可以从管理面板或在线商店开始。</value>
+  </data>
+    <data name="NewProjectHelpStartAdvice" xml:space="preserve">
+    <value>正在构建供企业使用的工具？从管理面板开始，并将其中的产品改造成您自己的内容。要销售产品？从商店开始。</value>
+  </data>
+    <data name="NewProjectHelpStartLater" xml:space="preserve">
+    <value>添加带仪表板的管理面板</value>
+  </data>
+    <data name="NewProjectFaqAdminPanel" xml:space="preserve">
+    <value>管理面板中有什么？</value>
+  </data>
+    <data name="NewProjectFaqAdminPanelAnswer" xml:space="preserve">
+    <value>一个带图表的仪表板，以及用于管理产品和类别的页面，支持搜索、排序和分页。启用助手和实时更新后，数据一变化，仪表板就会立即更新。</value>
+  </data>
+    <data name="NewProjectFaqStore" xml:space="preserve">
+    <value>在线商店中有什么？</value>
+  </data>
+    <data name="NewProjectFaqBoth" xml:space="preserve">
+    <value>可以两者都要吗？</value>
+  </data>
+    <data name="NewProjectFaqBothAnswer" xml:space="preserve">
+    <value>今天不能一次完成。请选择最接近您产品的一项，然后让您的 AI 构建其余部分。</value>
+  </data>
+    <data name="NewProjectFaqCodeMine" xml:space="preserve">
+    <value>代码可以由我修改吗？</value>
+  </data>
+    <data name="NewProjectFaqCodeMineAnswer" xml:space="preserve">
+    <value>全部都可以。无论您从什么开始，代码都属于您，并位于您自己的仓库中。</value>
+  </data>
+    <data name="NewProjectHelpCustomersLead" xml:space="preserve">
+    <value>使用多租户时，一个应用为多家公司提供服务。每家公司都有自己的用户，只能看到自己的数据；一个人也可以属于多个公司。大多数面向企业销售的软件（SaaS）都采用这种方式。</value>
+  </data>
+    <data name="NewProjectHelpCustomersAdvice" xml:space="preserve">
+    <value>要向企业销售？保留多家客户公司。要为一个组织构建，例如您自己的公司？请选择一个组织。</value>
+  </data>
+    <data name="NewProjectHelpCustomersLater" xml:space="preserve">
+    <value>添加多租户，让每个客户公司只能看到自己的数据</value>
+  </data>
+    <data name="NewProjectDemoTenants" xml:space="preserve">
+    <value>在管理面板演示中试用</value>
+  </data>
+    <data name="NewProjectFaqTryDemo" xml:space="preserve">
+    <value>如何在演示中试用？</value>
+  </data>
+    <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
+    <value>先用 willow-user@bitfabric.co，再用 summit-user@bitfabric.co 登录管理面板演示，两者的密码都是 12345678。每个用户只能看到自己公司的产品。</value>
+  </data>
+    <data name="NewProjectFaqDataApart" xml:space="preserve">
+    <value>如何隔离每家公司的数据？</value>
+  </data>
+    <data name="NewProjectFaqDataApartAnswer" xml:space="preserve">
+    <value>在服务器上：应用只读取和写入用户登录所在公司的数据，浏览器中的任何内容都无法改变这一点。</value>
+  </data>
+    <data name="NewProjectFaqCustomersLater" xml:space="preserve">
+    <value>之后可以更改吗？</value>
+  </data>
+    <data name="NewProjectFaqCustomersLaterAnswer" xml:space="preserve">
+    <value>可以，两种方式都可以通过询问您的 AI 来更改。如果您认为将向企业销售，从一开始就启用多租户会更简单。</value>
+  </data>
+    <data name="NewProjectHelpFeaturesTitle" xml:space="preserve">
+    <value>AI 助手和通知</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLead" xml:space="preserve">
+    <value>AI 助手位于您的应用内部，可以回答用户的问题，也可以查询应用中的数据。它还带有实时更新：数据一变化，已打开的页面就会立即更新。推送通知会发送到用户的手机、电脑和浏览器。</value>
+  </data>
+    <data name="NewProjectHelpFeaturesAdvice" xml:space="preserve">
+    <value>除非确定不需要，否则请保留这两项。之后移除功能比再添加功能更容易。</value>
+  </data>
+    <data name="NewProjectHelpFeaturesLater" xml:space="preserve">
+    <value>向应用添加 AI 助手</value>
+  </data>
+    <data name="NewProjectFaqAssistantCost" xml:space="preserve">
+    <value>AI 助手需要付费吗？</value>
+  </data>
+    <data name="NewProjectFaqAssistantCostAnswer" xml:space="preserve">
+    <value>它需要 OpenAI 等 AI 提供商的密钥，并按使用量收费。在您添加密钥之前，助手会保持隐藏。</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilder" xml:space="preserve">
+    <value>这是我用来构建应用的 AI 吗？</value>
+  </data>
+    <data name="NewProjectFaqAssistantNotBuilderAnswer" xml:space="preserve">
+    <value>不是。这是供应用用户使用的助手。您使用自己的 AI 代理构建应用，例如 Claude Code；项目完成后，它会随项目一起打开。</value>
+  </data>
+    <data name="NewProjectFaqPushCost" xml:space="preserve">
+    <value>推送通知需要付费吗？</value>
+  </data>
+    <data name="NewProjectFaqPushCostAnswer" xml:space="preserve">
+    <value>不需要。您的服务器会直接将通知发送给 Apple、Google 和各个浏览器，中间不需要付费服务。</value>
+  </data>
+    <data name="NewProjectHelpErrorsTitle" xml:space="preserve">
+    <value>错误和日志</value>
+  </data>
+    <data name="NewProjectHelpErrorsLead" xml:space="preserve">
+    <value>每个应用有时都会遇到错误：付款失败、页面无法加载等。应用会记录每个错误及其发生经过，以便您和您的 AI 找到原因并修复。这项设置决定记录写入哪里。</value>
+  </data>
+    <data name="NewProjectHelpErrorsAdvice" xml:space="preserve">
+    <value>不确定？将它们保留在自己的服务器上，无需额外费用，也不需要其他账户。如果希望同时捕获 Android 和 iOS 应用的崩溃，请选择 Sentry；也可以选择团队已经在使用的服务。</value>
+  </data>
+    <data name="NewProjectHelpErrorsLater" xml:space="preserve">
+    <value>将应用错误发送到 Sentry</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>应用的外观</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>每种风格都会让应用中的所有按钮、输入框和菜单保持统一，并支持浅色和深色模式。选择最接近你想要的那一种。</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>不确定？保留已选中的 Microsoft 风格。如果你心里有自己的风格，就选 Basic：你的 AI 智能体会在一个简洁的起点上把它做出来。</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>将应用的风格换成 Material</value>
+  </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>让我的应用看起来像 grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>说出任何一个您喜欢其风格的网站即可。</value>
+  </data>
+    <data name="NewProjectFaqErrorsCost" xml:space="preserve">
+    <value>每种方式的费用是多少？</value>
+  </data>
+    <data name="NewProjectFaqErrorsCostAnswer" xml:space="preserve">
+    <value>使用自己的服务器时，除您已经支付的服务器费用外不再产生费用。Sentry 单人使用且每月最多 5,000 个错误免费，团队版每月约 26 美元起。Application Insights 按保存量收费：每月前 5 GB 免费，之后每 GB 约 2.30 美元。价格会变化，付费前请查看 sentry.io 和 azure.microsoft.com。</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccount" xml:space="preserve">
+    <value>使用 Sentry 或 Application Insights 需要账户吗？</value>
+  </data>
+    <data name="NewProjectFaqErrorsAccountAnswer" xml:space="preserve">
+    <value>需要使用您自己的姓名注册：Sentry 在 sentry.io，Application Insights 则需要 Azure 账户。项目已为此做好准备，您的 AI 会指导您粘贴密钥。</value>
+  </data>
+    <data name="NewProjectFaqErrorsLater" xml:space="preserve">
+    <value>之后可以更改吗？</value>
+  </data>
+    <data name="NewProjectFaqErrorsLaterAnswer" xml:space="preserve">
+    <value>可以。请让您的 AI 将错误发送到其他位置，它会添加所需配置。</value>
+  </data>
+    <data name="NewProjectHelpDevicesTitle" xml:space="preserve">
+    <value>您今天试用的位置</value>
+  </data>
+    <data name="NewProjectHelpDevicesLead" xml:space="preserve">
+    <value>每个项目都包含五种应用：Web、Android、iPhone 和 iPad、Windows 以及 Mac。这只决定现在要在这台电脑上设置哪些应用。每个原生应用都会为设置过程增加几 GB 的工具和几分钟时间。</value>
+  </data>
+    <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
+    <value>赶时间？只保留 Web 应用即可。您仍然可以通过项目提供的链接，在手机浏览器中打开应用。</value>
+  </data>
+    <data name="NewProjectHelpDevicesLater" xml:space="preserve">
+    <value>在此电脑上设置 Android 应用</value>
+  </data>
+    <data name="NewProjectFaqPhone" xml:space="preserve">
+    <value>没有这些应用，我可以在手机上看到它吗？</value>
+  </data>
+    <data name="NewProjectFaqPhoneAnswer" xml:space="preserve">
+    <value>可以。应用运行时，项目会提供一个安全链接和二维码。用手机扫描后即可在浏览器中使用应用，也可以根据需要将其添加到主屏幕。</value>
+  </data>
+    <data name="NewProjectFaqLoseApps" xml:space="preserve">
+    <value>如果只选择 Web 应用，会失去移动应用吗？</value>
+  </data>
+    <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
+    <value>不会。五种应用的代码始终都在项目中。这只是在此电脑上设置构建它们所需的工具。</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
+    <value>可以在 Windows 上构建 iPhone 应用吗？</value>
+  </data>
+    <data name="NewProjectFaqIphoneOnWindowsAnswer" xml:space="preserve">
+    <value>不能直接在 Windows 上构建：Apple 的工具只能在 Mac 上运行。不过项目仍然包含 iPhone 应用，等您拥有 Mac 后即可使用。</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeeds" xml:space="preserve">
+    <value>Android 需要什么？</value>
+  </data>
+    <data name="NewProjectFaqAndroidNeedsAnswer" xml:space="preserve">
+    <value>大约需要下载 8 GB，并且手机模拟器需要 16 GB 内存。您也可以改为连接自己的 Android 手机。</value>
+  </data>
+    <data name="NewProjectHelpDatabaseTitle" xml:space="preserve">
+    <value>您的数据存储在哪里</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLead" xml:space="preserve">
+    <value>PostgreSQL 免费、常用，是正式产品的安全选择。SQLite 将所有内容保存在一个文件中且无需安装，适合快速试用。如果您的公司或主机已经使用 SQL Server 或 MySQL，也可以选择它们。</value>
+  </data>
+    <data name="NewProjectHelpDatabaseAdvice" xml:space="preserve">
+    <value>不确定？保留 PostgreSQL。</value>
+  </data>
+    <data name="NewProjectHelpDatabaseLater" xml:space="preserve">
+    <value>将数据库从 SQLite 迁移到 PostgreSQL</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabase" xml:space="preserve">
+    <value>必须安装数据库吗？</value>
+  </data>
+    <data name="NewProjectFaqInstallDatabaseAnswer" xml:space="preserve">
+    <value>不需要。设置过程会在构建期间通过容器为您运行数据库，发布后服务器也会运行它。</value>
+  </data>
+    <data name="NewProjectFaqSqlServer" xml:space="preserve">
+    <value>关于 SQL Server，有什么需要了解？</value>
+  </data>
+    <data name="NewProjectFaqSqlServerAnswer" xml:space="preserve">
+    <value>在 Linux 服务器上，只有 SQL Server Express 免费；每个数据库最多 50 GB，并且没有计划备份。</value>
+  </data>
+    <data name="NewProjectFaqMySql" xml:space="preserve">
+    <value>关于 MySQL，有什么需要了解？</value>
+  </data>
+    <data name="NewProjectHelpGitHubTitle" xml:space="preserve">
+    <value>私有 GitHub 仓库</value>
+  </data>
+    <data name="NewProjectHelpGitHubLead" xml:space="preserve">
+    <value>GitHub 会在您的账户中安全保存代码及其完整历史记录，之后还会检查每次更改并将应用发布到服务器。设置过程会创建私有仓库并将代码放入其中；您只需在浏览器中登录 GitHub 一次。</value>
+  </data>
+    <data name="NewProjectHelpGitHubAdvice" xml:space="preserve">
+    <value>保持开启即可。免费的 GitHub 账户就足够，设置过程要求您登录时可以创建账户。</value>
+  </data>
+    <data name="NewProjectHelpGitHubLater" xml:space="preserve">
+    <value>为此项目创建私有 GitHub 仓库并推送代码</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCode" xml:space="preserve">
+    <value>谁可以看到我的代码？</value>
+  </data>
+    <data name="NewProjectFaqWhoSeesCodeAnswer" xml:space="preserve">
+    <value>只有您和您邀请的人。仓库是私有的，位于您的账户中，而不是我们的账户中。</value>
+  </data>
+    <data name="NewProjectFaqGitLab" xml:space="preserve">
+    <value>我的团队使用 GitLab。应该怎么办？</value>
+  </data>
+    <data name="NewProjectFaqGitLabAnswer" xml:space="preserve">
+    <value>关闭此选项，然后自行推送项目。您的 AI 可以将项目的 GitHub 工作流转换为 GitLab 流水线。</value>
+  </data>
+    <data name="NewProjectHelpOfflineTitle" xml:space="preserve">
+    <value>离线工作</value>
+  </data>
+    <data name="NewProjectHelpOfflineLead" xml:space="preserve">
+    <value>您的应用通常会在服务器上读取和保存所有内容，因此需要互联网。启用此功能后，应用还会在每位用户的手机、电脑和浏览器上保存一份其数据和文件（例如照片）的副本：用户可以继续离线工作，重新联网后所做的更改会发送到您的服务器。</value>
+  </data>
+    <data name="NewProjectHelpOfflineAdvice" xml:space="preserve">
+    <value>除非用户确实必须离线工作，例如在仓库或户外现场，否则请保持关闭。它会让项目的业务层面更复杂，并使 Web 应用增加约 2 MB。</value>
+  </data>
+    <data name="NewProjectHelpOfflineLater" xml:space="preserve">
+    <value>添加离线数据库</value>
+  </data>
+    <data name="NewProjectDemoOffline" xml:space="preserve">
+    <value>查看离线应用</value>
+  </data>
+    <data name="NewProjectFaqOfflineSync" xml:space="preserve">
+    <value>应用如何与服务器同步？</value>
+  </data>
+    <data name="NewProjectFaqOfflineSyncAnswer" xml:space="preserve">
+    <value>用户离线时所做的一切，包括照片和其他文件，都会保存在其设备上，并在重新联网后发送到您的服务器。手机应用还会在后台完成这项工作。示例待办事项列表已经这样工作，您的 AI 会以同样的方式设置您自己的数据。</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflict" xml:space="preserve">
+    <value>如果两个人修改了同一处内容怎么办？</value>
+  </data>
+    <data name="NewProjectFaqOfflineConflictAnswer" xml:space="preserve">
+    <value>如果是同一个字段，例如电话号码，应用会询问用户保留哪一个。如果应由其他人决定，例如价格由经理决定，请告诉您的 AI。</value>
+  </data>
+    <data name="NewProjectFaqOfflineSize" xml:space="preserve">
+    <value>Web 应用会增加多少大小？</value>
+  </data>
+    <data name="NewProjectFaqOfflineSizeAnswer" xml:space="preserve">
+    <value>下载量增加约 2 MB。首次访问时打开也会更慢，因为要先下载整个 Web 应用，这样之后才能离线打开。</value>
+  </data>
+    <data name="NewProjectFaqOfflineLater" xml:space="preserve">
+    <value>之后可以添加吗？</value>
+  </data>
+    <data name="NewProjectFaqOfflineLaterAnswer" xml:space="preserve">
+    <value>可以。请让您的 AI 添加离线数据库。如果您现在就知道用户需要它，从一开始就启用会更省事。</value>
+  </data>
+    <data name="NewProjectHelpLineTitle" xml:space="preserve">
+    <value>关于要粘贴的命令</value>
+  </data>
+    <data name="NewProjectHelpLineLead" xml:space="preserve">
+    <value>它会运行 bit Fabric 的安装程序，设置项目所需的工具，然后根据您提供的答案创建项目。所有操作都在您的电脑上逐步完成，每一步都会说明正在做什么。</value>
+  </data>
+    <data name="NewProjectFaqLineSafe" xml:space="preserve">
+    <value>从网站复制一行命令粘贴安全吗？</value>
+  </data>
+    <data name="NewProjectFaqLineSafeAnswer" xml:space="preserve">
+    <value>只能从 bitfabric.co 复制。诈骗者会复制类似页面并修改命令，因此复制前请检查地址栏是否显示 bitfabric.co。安装程序已签名，运行前您也可以先阅读。</value>
+  </data>
+    <data name="NewProjectFaqLineChanges" xml:space="preserve">
+    <value>它会更改我的电脑吗？</value>
+  </data>
+    <data name="NewProjectFaqLineChangesAnswer" xml:space="preserve">
+    <value>它会添加项目所需的工具，每项工具仅在缺少时安装；您可以像卸载其他应用一样移除它们。除此之外不会更改任何内容。</value>
+  </data>
+    <data name="NewProjectFaqLineAdmin" xml:space="preserve">
+    <value>需要管理员密码吗？</value>
+  </data>
+    <data name="NewProjectFaqLineAdminAnswer" xml:space="preserve">
+    <value>通常不需要，因为工具会为您的用户安装。Windows 可能会请求一次权限以允许更改，例如启用数据库容器所需的功能。请选择“是”。</value>
+  </data>
+    <data name="NewProjectFaqLineFails" xml:space="preserve">
+    <value>如果某些内容失败怎么办？</value>
+  </data>
+    <data name="NewProjectFaqLineFailsAnswer" xml:space="preserve">
+    <value>其他步骤会继续执行。最后会显示失败的内容，以及用于修复它的准确命令。如果您卡住了，请联系我们。</value>
+  </data>
+    <data name="NewProjectFaqCode" xml:space="preserve">
+    <value>需要知道如何编程吗？</value>
+  </data>
+    <data name="NewProjectFaqCodeAnswer" xml:space="preserve">
+    <value>不需要。您用通俗的话告诉 AI 想要什么；它会构建功能、运行测试并解释更改。您只需粘贴一次命令。</value>
+  </data>
+    <data name="NewProjectFaqAccount" xml:space="preserve">
+    <value>需要账户吗？</value>
+  </data>
+  <data name="NewProjectFaqAccountAnswer" xml:space="preserve">
+    <value>开始时不需要。当你获取项目的许可证（包括第一个项目的免费许可证），或希望我们监控你的线上应用并在出现问题时通知你时，再创建一个即可。</value>
+  </data>
+    <data name="NewProjectFaqCost" xml:space="preserve">
+    <value>费用是多少？</value>
+  </data>
+    <data name="NewProjectFaqCostAnswer" xml:space="preserve">
+    <value>创建项目完全免费。但构建和运行项目需要费用：您的 AI 代理的订阅、发布后每月约 {0} 的服务器，以及发布到应用商店时的费用（Apple 每年 99 美元，Google 一次性 25 美元）。</value>
+  </data>
+    <data name="NewProjectFaqReady" xml:space="preserve">
+    <value>可以用于真实客户吗？</value>
+  </data>
+    <data name="NewProjectFaqReadyAnswer" xml:space="preserve">
+    <value>可以。从第一分钟起就具备使用通行密钥和两步验证的登录、角色和权限、在服务器上隔离每家公司的数据，以及自动测试和检查。</value>
+  </data>
+  <data name="NewProjectFaqNeverReaches" xml:space="preserve">
+    <value>我项目中的哪些内容绝不会到达 bit Fabric？</value>
+  </data>
+  <data name="NewProjectFaqNeverReachesAnswer" xml:space="preserve">
+    <value>按照设计，它的代码、数据、用户和提示词都不会：它们留在你的电脑上、你的服务器上，以及你选择的 AI 那里。</value>
+  </data>
+    <data name="NewProjectFaqDisappears" xml:space="preserve">
+    <value>如果 bit Fabric 消失了怎么办？</value>
+  </data>
+    <data name="NewProjectFaqDisappearsAnswer" xml:space="preserve">
+    <value>你的应用仍会继续运行。代码在你的代码仓库中，数据在你的服务器上；没有任何内容在我们的服务器上运行。如果我们连续 90 天不签发许可证，且未将 bit Fabric 的许可业务转交给另一家公司，那么每个项目都可以在没有许可证的情况下继续开发，其许可证密钥也不再对它构成限制。</value>
+  </data>
+    <data name="NewProjectFaqComputer" xml:space="preserve">
+    <value>我需要哪种电脑？</value>
+  </data>
+    <data name="NewProjectFaqComputerAnswer" xml:space="preserve">
+    <value>Windows 10 或 11、Mac 或 Linux，至少需要 8 GB 内存（Android 需要 16 GB），并且有 {0} GB 可用空间，每设置一个原生应用还需要更多。</value>
+  </data>
+    <data name="NewProjectFaqOnPhone" xml:space="preserve">
+    <value>我可以在手机上完成吗？</value>
+  </data>
+    <data name="NewProjectFaqOnPhoneAnswer" xml:space="preserve">
+    <value>你可以在这里回答问题，然后将它们发送到你的电脑。项目本身需要在电脑上创建。</value>
+  </data>
+</root>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHomeEmmaChangesThePriceTo26AndSavesIt" xml:space="preserve">
+    <value>……Emma 将价格改为 26 美元并保存……</value>
+  </data>
+    <data name="AppHomeLucasOpensTheSamePageAtTheSameTime" xml:space="preserve">
+    <value>……Lucas 同时打开同一个页面，也看到了 24 美元……</value>
+  </data>
+    <data name="AppHomeAndUpdatesByItselfAsAnOrderComesIn" xml:space="preserve">
+    <value>……订单到达时，应用会自动更新。</value>
+  </data>
+    <data name="AppHomeThenLucasStillOnTheOldPageChangesIt" xml:space="preserve">
+    <value>……然后 Lucas 仍在旧页面上，将价格改为 22 美元并保存：系统会告诉他内容已更改，而不会覆盖 Emma 的修改。</value>
+  </data>
+    <data name="AppHomeEmmaChangedThePriceTo26WhileYouWere" xml:space="preserve">
+    <value>你编辑时 Emma 将价格改成了 $26。保存你的更改前，先查看她的更改。</value>
+  </data>
+    <data name="AppHomeEmmaOpensTheBlueMugSPageItS24" xml:space="preserve">
+    <value>Emma 打开蓝色马克杯的页面：价格是 $24……</value>
+  </data>
+    <data name="AppHomePrice" xml:space="preserve">
+    <value>价格</value>
+  </data>
+    <data name="AppHomeSeeTheChange" xml:space="preserve">
+    <value>查看更改</value>
+  </data>
+    <data name="AppHomeTheDashboardShowsWhatIsHappening" xml:space="preserve">
+    <value>仪表板显示正在发生的事情……</value>
+  </data>
+    <data name="AppHomeThisChanged" xml:space="preserve">
+    <value>已更改</value>
+  </data>
+    <data name="AppHomeOrders" xml:space="preserve">
+    <value>订单</value>
+  </data>
+    <data name="AppHomeALiveDashboard" xml:space="preserve">
+    <value>实时仪表板</value>
+  </data>
+    <data name="AppHomeAnAdminPanelThatKeepsUp" xml:space="preserve">
+    <value>持续更新的管理面板</value>
+  </data>
+    <data name="AppHomeForThePeopleWhoRunTheBusinessEvery" xml:space="preserve">
+    <value>面向每天运营业务的人们。</value>
+  </data>
+    <data name="AppHomeIfAClientOfYoursWantsAnotherDatabase" xml:space="preserve">
+    <value>如果你的客户希望项目使用其他数据库，你已经可以使用 SQL Server、MySQL 和 SQLite。</value>
+  </data>
+    <data name="AppHomeNoLostChanges" xml:space="preserve">
+    <value>更改不会丢失</value>
+  </data>
+    <data name="AppHomeNumbersUpdateByThemselvesAsThings" xml:space="preserve">
+    <value>数据发生变化时，数字会自动更新。</value>
+  </data>
+    <data name="AppHomeSQLServerPostgreSQLMySQLOrSQLite" xml:space="preserve">
+    <value>SQL Server、PostgreSQL、MySQL 或 SQLite。</value>
+  </data>
+    <data name="AppHomeWhenTwoPeopleEditTheSameThingThe" xml:space="preserve">
+    <value>当两个人编辑同一内容时，系统会告知第二个人内容已发生变化，而不是直接覆盖</value>
+  </data>
+    <data name="AppHomeYourAppComesWithPostgreSQLFastProven" xml:space="preserve">
+    <value>您的应用内置 PostgreSQL：快速、久经验证且免费</value>
+  </data>
+    <data name="AppHomeYourChoiceOfDatabase" xml:space="preserve">
+    <value>您选择的数据库</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI 聊天</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>与 AI 语音通话</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>关闭功能，削减成本</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>AI 让账单越来越高？在应用的设置页面关闭语音通话，或只让已登录用户使用 AI 聊天。服务器会立即拒绝下一个问题或通话，无需开发人员，也无需发布新版本。</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>应用的设置页面自带这些开关，你用来构建应用的 AI 还能为你的任何功能添加一个开关。经营业务的人可以自己修改。</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>所有人、仅已登录用户，或任何人都不可用。</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>已登录用户，或任何人都不可用。通话时长也由你设定，可针对所有人或每个用户组。</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>注册</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>开放，或仅限受邀。</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>出生日期和性别</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>在个人资料中询问，或不询问，以收集更少的个人数据。</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>服务器会强制执行每个开关，因此已打开的应用也无法绕过。正在进行的通话会在达到时长上限时结束。</value>
+  </data>
+</root>

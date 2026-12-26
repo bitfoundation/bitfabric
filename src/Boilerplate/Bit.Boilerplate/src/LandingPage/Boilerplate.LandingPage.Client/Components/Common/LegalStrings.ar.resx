@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="LegalSampleNotice" xml:space="preserve">
+        <value>نص نموذجي. استبدله بنصك الخاص بعد أن يراجعه محامٍ.</value>
+    </data>
+    <data name="LastUpdated" xml:space="preserve">
+        <value>آخر تحديث {0}</value>
+    </data>
+    <data name="LegalPrivacyTitle" xml:space="preserve">
+        <value>سياسة الخصوصية</value>
+    </data>
+    <data name="LegalPrivacyLede" xml:space="preserve">
+        <value>ما يجمعه {3} عند استخدامك هذا الموقع، ولماذا، وما يمكنك فعله حيال ذلك.</value>
+    </data>
+    <data name="LegalPrivacy1Title" xml:space="preserve">
+        <value>من نحن</value>
+    </data>
+    <data name="LegalPrivacy1Body" xml:space="preserve">
+        <value>تدير {0} ({2}) هذا الموقع وتقرر كيفية استخدام البيانات التي تُجمع فيه. راسل {1} بشأن أي شيء في هذه السياسة.</value>
+    </data>
+    <data name="LegalPrivacy2Title" xml:space="preserve">
+        <value>ما نجمعه</value>
+    </data>
+    <data name="LegalPrivacy2Body" xml:space="preserve">
+        <value>عند انضمامك إلى قائمة الانتظار: عنوان بريدك الإلكتروني، واسمك الأول إن ذكرته، والمنصات التي اخترتها، ولغتك، والصفحة التي أوصلتك إلى هنا. عند استخدامك المحادثة: أسئلتك، التي تُرسل إلى مزوّد ذكاء اصطناعي للإجابة عنها ولا نحتفظ بها لدينا. يحتفظ متصفحك بالمحادثة حتى تغلق علامة التبويب. بموافقتك فقط: الصفحات التي تُقرأ والأزرار التي تُضغط، دون ملفات تعريف الارتباط ودون الكشف عن هويتك. دائمًا: سرعة تحميل الصفحات والأخطاء التي يواجهها الموقع في متصفحك، دون الكشف عن هويتك، وسجلات الطلبات على الخادم، بما فيها عناوين IP، وتُحفظ لفترة وجيزة لأغراض الأمان.</value>
+    </data>
+    <data name="LegalPrivacy3Title" xml:space="preserve">
+        <value>لماذا يحق لنا استخدامها</value>
+    </data>
+    <data name="LegalPrivacy3Body" xml:space="preserve">
+        <value>موافقتك، لقائمة الانتظار وإحصاءات الاستخدام. ومصلحتنا المشروعة في إبقاء الموقع آمنًا ويعمل بسرعة، لسجلات الخادم وتقارير الأخطاء وقياسات سرعة الصفحات.</value>
+    </data>
+    <data name="LegalPrivacy4Title" xml:space="preserve">
+        <value>من يتعامل معها أيضًا</value>
+    </data>
+    <data name="LegalPrivacy4Body" xml:space="preserve">
+        <value>الشركات التي تستضيف الموقع، وترسل رسائلنا، وتجيب في المحادثة، وتخزن إحصاءات الاستخدام، وفق تعليماتنا فقط. لا نبيع أي بيانات لأي أحد.</value>
+    </data>
+    <data name="LegalPrivacy5Title" xml:space="preserve">
+        <value>مدة احتفاظنا بها</value>
+    </data>
+    <data name="LegalPrivacy5Body" xml:space="preserve">
+        <value>بيانات قائمة الانتظار حتى تلغي اشتراكك أو حتى نطلق المنتج ونرسل الرسالة الأخيرة. سجلات الخادم وتقارير الأخطاء لمدة 30 يومًا. أما أسئلة المحادثة فلا نحتفظ بها إطلاقًا: متصفحك وحده يحتفظ بالمحادثة حتى تغلق علامة التبويب.</value>
+    </data>
+    <data name="LegalPrivacy6Title" xml:space="preserve">
+        <value>حقوقك</value>
+    </data>
+    <data name="LegalPrivacy6Body" xml:space="preserve">
+        <value>يمكنك طلب نسخة من بياناتك، أو تصحيحها أو حذفها، أو الاعتراض على استخدامها، وسحب موافقتك في أي وقت من إعدادات الخصوصية في تذييل الصفحة. ويمكنك أيضًا تقديم شكوى إلى هيئة حماية البيانات لديك.</value>
+    </data>
+    <data name="LegalTermsTitle" xml:space="preserve">
+        <value>شروط الاستخدام</value>
+    </data>
+    <data name="LegalTermsLede" xml:space="preserve">
+        <value>قواعد استخدام هذا الموقع. للتطبيق شروطه الخاصة، وتظهر عند تثبيته.</value>
+    </data>
+    <data name="LegalTerms1Title" xml:space="preserve">
+        <value>استخدام هذا الموقع</value>
+    </data>
+    <data name="LegalTerms1Body" xml:space="preserve">
+        <value>يمكنك قراءة هذا الموقع ومشاركته ووضع روابط إليه. لا تحاول تعطيله أو إثقاله أو التحايل على حدوده، ولا تستخدم المحادثة أو قائمة الانتظار لإرسال أي شيء مخالف للقانون.</value>
+    </data>
+    <data name="LegalTerms2Title" xml:space="preserve">
+        <value>محتوى الموقع</value>
+    </data>
+    <data name="LegalTerms2Body" xml:space="preserve">
+        <value>نحرص على دقته، لكن الأسعار والمواعيد والميزات قد تتغير قبل الإطلاق، وقد تكون إجابات المحادثة خاطئة. المرجع هو صفحة التطبيق في المتجر وشروطه الخاصة.</value>
+    </data>
+    <data name="LegalTerms3Title" xml:space="preserve">
+        <value>اسمنا وأعمالنا</value>
+    </data>
+    <data name="LegalTerms3Body" xml:space="preserve">
+        <value>اسم {3} وشعاره ونصوصه وصوره ملك لـ {0}. شارات المتاجر ملك لأصحابها، وتُستخدم للإشارة إلى التطبيق.</value>
+    </data>
+    <data name="LegalTerms4Title" xml:space="preserve">
+        <value>المسؤولية</value>
+    </data>
+    <data name="LegalTerms4Body" xml:space="preserve">
+        <value>يُقدَّم هذا الموقع كما هو. وفي الحدود التي يسمح بها القانون، لا تتحمل {0} المسؤولية عن الخسائر الناتجة عن استخدامه أو عن المواقع التي يرتبط بها.</value>
+    </data>
+    <data name="LegalTerms5Title" xml:space="preserve">
+        <value>التغييرات والقانون</value>
+    </data>
+    <data name="LegalTerms5Body" xml:space="preserve">
+        <value>قد نحدّث هذه الشروط، ويوضح التاريخ في أعلى الصفحة موعد ذلك. ويسري قانون البلد الذي يقع فيه {2}.</value>
+    </data>
+    <data name="LegalCookiesTitle" xml:space="preserve">
+        <value>ملفات تعريف الارتباط والتخزين المحلي</value>
+    </data>
+    <data name="LegalCookiesLede" xml:space="preserve">
+        <value>لا يضع هذا الموقع أي ملفات تعريف ارتباط. وإليك ما يحفظه في متصفحك بدلًا من ذلك.</value>
+    </data>
+    <data name="LegalCookies1Title" xml:space="preserve">
+        <value>اختياراتك</value>
+    </data>
+    <data name="LegalCookies1Body" xml:space="preserve">
+        <value>الوضع الفاتح أو الداكن، وإجابتك عن سؤال الخصوصية، والإشعارات التي أغلقتها، حتى لا تُسأل عنها أو تظهر لك مجددًا. تبقى على جهازك ولا تُرسل إلينا أبدًا.</value>
+    </data>
+    <data name="LegalCookies2Title" xml:space="preserve">
+        <value>إحصاءات الاستخدام</value>
+    </data>
+    <data name="LegalCookies2Body" xml:space="preserve">
+        <value>فقط إذا وافقت: معرّف للزيارة الحالية، يُحفظ حتى تغلق علامة التبويب، كي تُحتسب مشاهدات الصفحات في الزيارة الواحدة معًا.</value>
+    </data>
+    <data name="LegalCookies3Title" xml:space="preserve">
+        <value>ملفات العمل دون اتصال</value>
+    </data>
+    <data name="LegalCookies3Body" xml:space="preserve">
+        <value>تُحفظ الملفات التي تعمل بها الصفحة لزيارتك التالية، لتفتح أسرع. امسحها من إعدادات الموقع في متصفحك متى شئت.</value>
+    </data>
+    <data name="LegalCookies4Title" xml:space="preserve">
+        <value>محادثتك</value>
+    </data>
+    <data name="LegalCookies4Body" xml:space="preserve">
+        <value>محادثتك مع المساعد، كي تستمر عند إعادة التحميل أو الانتقال إلى صفحة أخرى من النموذج نفسه. تُحفظ في علامة التبويب هذه فقط، وتختفي عند إغلاقها، ولا تصل إلينا إلا ضمن سؤالك التالي.</value>
+    </data>
+    <data name="LegalImprintTitle" xml:space="preserve">
+        <value>البيانات القانونية</value>
+    </data>
+    <data name="LegalImprintLede" xml:space="preserve">
+        <value>البيانات القانونية للشركة التي تقف وراء هذا الموقع.</value>
+    </data>
+    <data name="LegalImprintEmail" xml:space="preserve">
+        <value>البريد الإلكتروني</value>
+    </data>
+    <data name="LegalImprintPhone" xml:space="preserve">
+        <value>الهاتف</value>
+    </data>
+    <data name="LegalAccessibilityTitle" xml:space="preserve">
+        <value>بيان إمكانية الوصول</value>
+    </data>
+    <data name="LegalAccessibilityLede" xml:space="preserve">
+        <value>نريد أن يتمكن الجميع من استخدام {3}، بمن فيهم من يستخدمون قارئ الشاشة أو لوحة المفاتيح أو التكبير.</value>
+    </data>
+    <data name="LegalAccessibility1Title" xml:space="preserve">
+        <value>هدفنا</value>
+    </data>
+    <data name="LegalAccessibility1Body" xml:space="preserve">
+        <value>يسعى هذا الموقع إلى استيفاء إرشادات الوصول إلى محتوى الويب (WCAG) 2.2 بالمستوى AA: تباين كافٍ، وإمكانية تنفيذ كل إجراء من لوحة المفاتيح، وبدائل نصية للصور، وصفحات تعمل بتكبير 400% وباللغات التي تُكتب من اليمين إلى اليسار.</value>
+    </data>
+    <data name="LegalAccessibility2Title" xml:space="preserve">
+        <value>ثغرات معروفة</value>
+    </data>
+    <data name="LegalAccessibility2Body" xml:space="preserve">
+        <value>المعاينات التفاعلية للتطبيق نسخ مبسّطة، ويصفها قارئ الشاشة بتفاصيل أقل من التطبيق نفسه.</value>
+    </data>
+    <data name="LegalAccessibility3Title" xml:space="preserve">
+        <value>أخبرنا</value>
+    </data>
+    <data name="LegalAccessibility3Body" xml:space="preserve">
+        <value>إذا كان استخدام أي شيء هنا صعبًا، فراسل {1}. نرد خلال خمسة أيام عمل.</value>
+    </data>
+</root>

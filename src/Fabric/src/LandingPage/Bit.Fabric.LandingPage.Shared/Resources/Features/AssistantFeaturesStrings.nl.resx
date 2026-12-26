@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Add" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
+    <value>U wordt afgemeld</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesRestart" xml:space="preserve">
+    <value>De app wordt opnieuw gestart</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesApprove" xml:space="preserve">
+    <value>Bestanden wissen</value>
+  </data>
+    <data name="AssistantUnitsLeft" xml:space="preserve">
+    <value>nog {0}</value>
+  </data>
+    <data name="AppHomeAPersonTakesOverWithTheWhole" xml:space="preserve">
+    <value>...iemand neemt het over, met het hele gesprek voor zich.</value>
+  </data>
+    <data name="AppHomeAndAMomentLaterItTalksToYour" xml:space="preserve">
+    <value>...en even later praat het op die manier met je klanten, zonder nieuwe release.</value>
+  </data>
+    <data name="AppHomeAndOnAnAndroidPhoneTheAnswerFitsThe" xml:space="preserve">
+    <value>...en op een Android-telefoon past het antwoord bij het apparaat.</value>
+  </data>
+    <data name="AppHomeAndPolitelyTurnsTheRestDown" xml:space="preserve">
+    <value>...en wijst de rest beleefd af.</value>
+  </data>
+    <data name="AppHomeAndTurnsInappropriateOnesAway" xml:space="preserve">
+    <value>...en houdt ongepaste exemplaren tegen.</value>
+  </data>
+    <data name="AppHomeBuiltOnMicrosoftAgentFramework" xml:space="preserve">
+    <value>...gebouwd op Microsoft Agent Framework.</value>
+  </data>
+    <data name="AppHomeHearItAnswer" xml:space="preserve">
+    <value>...hoor het antwoord...</value>
+  </data>
+    <data name="AppHomeInTheUserSOwnLanguage" xml:space="preserve">
+    <value>...in de eigen taal van de gebruiker.</value>
+  </data>
+    <data name="AppHomeOrGiveItAFileToRead" xml:space="preserve">
+    <value>...of geef het een bestand om te lezen.</value>
+  </data>
+    <data name="AppHomeABlueMugOnAWoodenTableInTheSun" xml:space="preserve">
+    <value>Een blauwe mok op een houten tafel, in de zon</value>
+  </data>
+    <data name="AppHomeAIAssistantSettings" xml:space="preserve">
+    <value>Instellingen van de AI-assistent</value>
+  </data>
+    <data name="AppHomeAltTextWrittenByAI" xml:space="preserve">
+    <value>Alternatieve tekst, geschreven door AI</value>
+  </data>
+    <data name="AppHomeAskedInEdgeOnWindows" xml:space="preserve">
+    <value>Gevraagd in Edge op Windows...</value>
+  </data>
+    <data name="AppHomeBeBriefAndWarmTellPeopleAboutThis" xml:space="preserve">
+    <value>Houd het kort en warm. Vertel mensen over de aanbiedingen van deze week.</value>
+  </data>
+    <data name="AppHomeBlueMugLarge" xml:space="preserve">
+    <value>Blauwe mok, groot</value>
+  </data>
+    <data name="AppHomeBlueMugSmall" xml:space="preserve">
+    <value>Blauwe mok, klein</value>
+  </data>
+    <data name="AppHomeChangeTheMugInMyLastOrderToTheBlue" xml:space="preserve">
+    <value>Vervang de mok in mijn laatste bestelling door de blauwe</value>
+  </data>
+    <data name="AppHomeChangingTheMug" xml:space="preserve">
+    <value>De mok wordt gewijzigd…</value>
+  </data>
+    <data name="AppHomeClickTheInstallButtonAtTheEndOfEdgeS" xml:space="preserve">
+    <value>Klik op de installatieknop aan het einde van de adresbalk van Edge.</value>
+  </data>
+    <data name="AppHomeDoneOrderHasTheBlueMugNowIEmailedYou" xml:space="preserve">
+    <value>Klaar: bestelling {0} bevat nu de blauwe mok. Ik heb je de wijziging gemaild.</value>
+  </data>
+    <data name="AppHomeEmmaJoinedTheChat" xml:space="preserve">
+    <value>Emma is aan de chat toegevoegd</value>
+  </data>
+    <data name="AppHomeHiSaraThisWeekEveryMugIs20OffShallI" xml:space="preserve">
+    <value>Hoi Sara! Deze week is elke mok 20% goedkoper. Zal ik je er een paar laten zien?</value>
+  </data>
+    <data name="AppHomeHiSaraIMEmmaIVeRefundedTheSecond" xml:space="preserve">
+    <value>Hoi Sara, ik ben Emma. Ik heb de tweede afschrijving terugbetaald.</value>
+  </data>
+    <data name="AppHomeHi" xml:space="preserve">
+    <value>Hoi!</value>
+  </data>
+    <data name="AppHomeHowDoIInstallTheApp" xml:space="preserve">
+    <value>Hoe installeer ik de app?</value>
+  </data>
+    <data name="AppHomeHowDoIReturnAnOrder" xml:space="preserve">
+    <value>Hoe retourneer ik een bestelling?</value>
+  </data>
+    <data name="AppHomeICanOnlyHelpWithOurShopAnythingAbout" xml:space="preserve">
+    <value>Ik kan alleen helpen met onze winkel. Heb je vragen over je bestellingen?</value>
+  </data>
+    <data name="AppHomeICanTLookIntoPaymentsSoIMAskingA" xml:space="preserve">
+    <value>Ik kan betalingen niet onderzoeken, dus ik vraag het aan een collega.</value>
+  </data>
+    <data name="AppHomeIWasChargedTwiceForMyOrder" xml:space="preserve">
+    <value>Ik heb twee keer betaald voor mijn bestelling.</value>
+  </data>
+    <data name="AppHomeInstructions" xml:space="preserve">
+    <value>Instructies</value>
+  </data>
+    <data name="AppHomeItAnswersAboutYourApp" xml:space="preserve">
+    <value>Het beantwoordt vragen over je app...</value>
+  </data>
+    <data name="AppHomeItDoesnTOnlyAnswerItActsWithTheTools" xml:space="preserve">
+    <value>Het geeft niet alleen antwoord: het handelt ook, met de tools die je app biedt...</value>
+  </data>
+    <data name="AppHomeItSearchesYourAppSOwnData" xml:space="preserve">
+    <value>Het doorzoekt de eigen gegevens van je app...</value>
+  </data>
+    <data name="AppHomeItWritesTheAltTextOfEveryImage" xml:space="preserve">
+    <value>Het schrijft de alternatieve tekst van elke afbeelding...</value>
+  </data>
+    <data name="AppHomeListening" xml:space="preserve">
+    <value>Luisteren…</value>
+  </data>
+    <data name="AppHomeLookingAtOrder" xml:space="preserve">
+    <value>Bestelling {0} bekijken…</value>
+  </data>
+    <data name="AppHomeNewProduct" xml:space="preserve">
+    <value>Nieuw product</value>
+  </data>
+    <data name="AppHomeOpenChromeSMenuAndTapAddToHomeScreen" xml:space="preserve">
+    <value>Open het menu van Chrome en tik op 'Toevoegen aan startscherm'.</value>
+  </data>
+    <data name="AppHomeOpenOrdersTapTheOrderThenReturnIt" xml:space="preserve">
+    <value>Open Bestellingen, tik op de bestelling en vervolgens op 'Retourneren'.</value>
+  </data>
+    <data name="AppHomeReadingItOutLoud" xml:space="preserve">
+    <value>Hardop voorlezen</value>
+  </data>
+    <data name="AppHomeTalkToIt" xml:space="preserve">
+    <value>Praat ermee...</value>
+  </data>
+    <data name="AppHomeThisImageCanTBePosted" xml:space="preserve">
+    <value>Deze afbeelding kan niet worden geplaatst</value>
+  </data>
+    <data name="AppHomeThisInvoiceIsDueOnMonday" xml:space="preserve">
+    <value>Deze factuur bedraagt {0} en moet maandag worden betaald.</value>
+  </data>
+    <data name="AppHomeWhenTheAssistantCanTHelp" xml:space="preserve">
+    <value>Wanneer de assistent niet kan helpen...</value>
+  </data>
+    <data name="AppHomeWhoWinsTheMatchTonight" xml:space="preserve">
+    <value>Wie wint de wedstrijd vanavond?</value>
+  </data>
+    <data name="AppHomeYesInTwoSizes" xml:space="preserve">
+    <value>Ja, in twee formaten:</value>
+  </data>
+    <data name="AppHomeYouTellYourAIAssistantHowToBehaveIn" xml:space="preserve">
+    <value>Je vertelt je AI-assistent hoe deze zich moet gedragen, in je eigen beheerpaneel...</value>
+  </data>
+    <data name="AppHomeSavedAndLiveNow" xml:space="preserve">
+    <value>✓ Opgeslagen en nu live</value>
+  </data>
+    <data name="AppHomeABrainYouShape" xml:space="preserve">
+    <value>Een brein dat je zelf vormgeeft</value>
+  </data>
+    <data name="AppHomeAnAIAssistantThatStaysOnTopic" xml:space="preserve">
+    <value>Een AI-assistent die bij het onderwerp blijft</value>
+  </data>
+    <data name="AppHomeBuiltForAgenticAIWithMicrosoftAgent" xml:space="preserve">
+    <value>Gebouwd voor agentic AI met Microsoft Agent Framework.</value>
+  </data>
+    <data name="AppHomeChangeHowItBehavesFromInsideYourApp" xml:space="preserve">
+    <value>Wijzig het gedrag vanuit je app.</value>
+  </data>
+    <data name="AppHomeHandsOverToAPerson" xml:space="preserve">
+    <value>Draagt over aan een persoon</value>
+  </data>
+    <data name="AppHomeHowToInstallTheAppOnEdgeOnWindowsIs" xml:space="preserve">
+    <value>De installatie van de app op Edge in Windows werkt anders dan op Android, en de app weet welk apparaat je gebruikt.</value>
+  </data>
+    <data name="AppHomeItAnswersAboutYourAppAndNothingElse" xml:space="preserve">
+    <value>Het beantwoordt vragen over je app en niets anders. Probeer het op deze pagina.</value>
+  </data>
+    <data name="AppHomeItWritesTheirAltTextsAndTurns" xml:space="preserve">
+    <value>Het schrijft alt-teksten en wijst ongepaste teksten af.</value>
+  </data>
+    <data name="AppHomeOffTopicQuestionsArePolitelyTurned" xml:space="preserve">
+    <value>Vragen die niet over het onderwerp gaan, worden beleefd afgewezen.</value>
+  </data>
+    <data name="AppHomeProductsOrdersAnythingInYourDatabase" xml:space="preserve">
+    <value>Producten, bestellingen en alles in je database, in de taal van de gebruiker.</value>
+  </data>
+    <data name="AppHomeReadyForAIAgents" xml:space="preserve">
+    <value>Klaar voor AI-agents</value>
+  </data>
+    <data name="AppHomeSafeWithImages" xml:space="preserve">
+    <value>Veilig met afbeeldingen</value>
+  </data>
+    <data name="AppHomeSearchesYourData" xml:space="preserve">
+    <value>Doorzoekt je gegevens</value>
+  </data>
+    <data name="AppHomeSupportThatKnowsTheDevice" xml:space="preserve">
+    <value>Ondersteuning die het apparaat kent</value>
+  </data>
+    <data name="AppHomeTextToSpeechSpeechToTextLiveVoiceAnd" xml:space="preserve">
+    <value>Tekst naar spraak, spraak naar tekst, live spraak en bestandsuploads.</value>
+  </data>
+    <data name="AppHomeVoiceAndFiles" xml:space="preserve">
+    <value>Spraak en bestanden</value>
+  </data>
+    <data name="AppHomeWhenItCanTHelpAHumanTakesOver" xml:space="preserve">
+    <value>Wanneer het niet kan helpen, neemt een mens het over.</value>
+  </data>
+    <data name="AppHomeFocused" xml:space="preserve">
+    <value>Gefocust</value>
+  </data>
+    <data name="AppHomeHumanInTheLoop" xml:space="preserve">
+    <value>Human in the loop</value>
+  </data>
+    <data name="AppHomeHumanInTheLoopText" xml:space="preserve">
+    <value>Voor iets wat niet terug te draaien is, zoals de gegevens van de app op dit apparaat wissen, vraagt hij om een tik op een bevestigingskaart, niet om een getypt ja dat hij verkeerd kan begrijpen. Veilig en betrouwbaar.</value>
+  </data>
+    <data name="AppHomeClearTheAppSDataOnThisDevice" xml:space="preserve">
+    <value>Wis de gegevens van de app op dit apparaat.</value>
+  </data>
+    <data name="AppHomeAskedToClearTheAppSDataOnThisDevice" xml:space="preserve">
+    <value>Gevraagd om de gegevens van de app op dit apparaat te wissen, handelt de assistent niet op een getypt ja...</value>
+  </data>
+    <data name="AppHomeItAsksForATapOnAConfirmCardSoNothing" xml:space="preserve">
+    <value>...hij vraagt om een tik op een bevestigingskaart, zodat niets onomkeerbaars door een misverstand gebeurt.</value>
+  </data>
+    <data name="AppHomeMcpYourAppInsideTheirAI" xml:space="preserve">
+    <value>MCP: je app in hun AI</value>
+  </data>
+    <data name="AppHomeMcpYourAppInsideTheirAIText" xml:space="preserve">
+    <value>Je gebruikers voegen je app als connector toe aan grok.com of een andere AI-app, loggen in en vragen er daar meteen wat ze nodig hebben.</value>
+  </data>
+    <data name="AppHomeForExampleBitFabricItselfInGrokCom" xml:space="preserve">
+    <value>Bijvoorbeeld bit Fabric zelf: voeg in grok.com api.bitfabric.co/mcp toe als aangepaste connector...</value>
+  </data>
+    <data name="AppHomeAddCustomConnector" xml:space="preserve">
+    <value>Aangepaste connector toevoegen</value>
+  </data>
+    <data name="AppHomeServerUrl" xml:space="preserve">
+    <value>Server-URL</value>
+  </data>
+    <data name="AppHomeSignInOnceAndAllowIt" xml:space="preserve">
+    <value>...log één keer in en sta het toe...</value>
+  </data>
+    <data name="AppHomeGrokWantsToSeeYourSitesHealth" xml:space="preserve">
+    <value>Grok wil de gezondheid van je sites zien.</value>
+  </data>
+    <data name="AppHomeThenAskAboutYourSitesHealth" xml:space="preserve">
+    <value>...vraag dan naar de gezondheid van je sites, en het antwoord komt meteen in grok.com.</value>
+  </data>
+    <data name="AppHomeGiveMeAStatusReportOnMySitesHealth" xml:space="preserve">
+    <value>Geef me een statusrapport over de gezondheid van mijn sites.</value>
+  </data>
+    <data name="AppHomeHereSHowYourSitesAreDoing" xml:space="preserve">
+    <value>Zo gaat het met je sites:</value>
+  </data>
+    <data name="AppHomeAllHealthy" xml:space="preserve">
+    <value>Alles gezond</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesTitle" xml:space="preserve">
+    <value>De bestanden van de app op dit apparaat wissen?</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesApproved" xml:space="preserve">
+    <value>De bestanden van de app worden gewist</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesDecline" xml:space="preserve">
+    <value>Nu niet</value>
+  </data>
+</root>

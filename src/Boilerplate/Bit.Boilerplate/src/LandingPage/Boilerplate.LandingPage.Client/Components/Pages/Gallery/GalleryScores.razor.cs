@@ -7,15 +7,17 @@ public partial class GalleryScores
 
     private static readonly DateOnly testedOn = new(2026, 11, 4);
 
+    [AutoInject] private IStringLocalizer<GalleryStrings> G = default!;
+
     [Parameter] public string? Class { get; set; }
 
     private string[] Labels() =>
     [
-        Localizer[nameof(LandingStrings.GalleryScorePerformance)],
-        Localizer[nameof(LandingStrings.GalleryScoreAccessibility)],
-        Localizer[nameof(LandingStrings.GalleryScoreBestPractices)],
-        Localizer[nameof(LandingStrings.GalleryScoreSeo)]
+        G[nameof(GalleryStrings.GalleryScorePerformance)],
+        G[nameof(GalleryStrings.GalleryScoreAccessibility)],
+        G[nameof(GalleryStrings.GalleryScoreBestPractices)],
+        G[nameof(GalleryStrings.GalleryScoreSeo)]
     ];
 
-    private string TestedText() => Localizer[nameof(LandingStrings.GalleryScoreTested), testedOn.ToString("d MMMM yyyy", CurrentCulture)];
+    private string TestedText() => G[nameof(GalleryStrings.GalleryScoreTested), testedOn.ToString("d MMMM yyyy", CurrentCulture)];
 }

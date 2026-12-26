@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHomeCostPerMonth" xml:space="preserve">
+    <value>每月</value>
+    </data>
+    <data name="AppHomeCostFreeTitle" xml:space="preserve">
+    <value>这里免费，别处收费</value>
+    </data>
+    <data name="AppHomeCostFreeIntro" xml:space="preserve">
+      <value>这些之所以免费，要么因为是 Built-in 实现，要么因为合理的架构和高效的使用让第三方的免费服务也真正够用，而不是那种徒有其名的免费套餐。</value>
+    </data>
+    <data name="AppHomeCostServerText" xml:space="preserve">
+    <value>用于数据库和 API。</value>
+    </data>
+    <data name="AppHomeCostServerSpec" xml:space="preserve">
+      <value>2GB RAM 和 1 Core CPU</value>
+    </data>
+    <data name="AppHomeCostOptional" xml:space="preserve">
+      <value>可选</value>
+    </data>
+    <data name="AppHomeCostMessages" xml:space="preserve">
+    <value>短信和电子邮件</value>
+    </data>
+    <data name="AppHomeCostMessagesText" xml:space="preserve">
+    <value>平均值（推广邮件另行计费*）</value>
+    </data>
+    <data name="AppHomeCostAiText" xml:space="preserve">
+    <value>AI 助手和智能搜索。</value>
+    </data>
+    <data name="AppHomeCostStorage" xml:space="preserve">
+    <value>S3 存储</value>
+    </data>
+    <data name="AppHomeCostStorageText" xml:space="preserve">
+    <value>图片、上传文件和数据库备份。</value>
+    </data>
+    <data name="AppHomeCostDomain" xml:space="preserve">
+    <value>你的域名</value>
+    </data>
+    <data name="AppHomeCostDomainText" xml:space="preserve">
+    <value>每年续费一次。</value>
+    </data>
+    <data name="AppHomeCostStores" xml:space="preserve">
+    <value>应用商店</value>
+    </data>
+    <data name="AppHomeCostStoresText" xml:space="preserve">
+    <value>仅当应用上架时需要：Apple 每年约 99 欧元，Google Play 一次性付费。</value>
+    </data>
+    <data name="AppHomeCostFootnote" xml:space="preserve">
+    <value>* 推广活动的费用取决于发送人数。</value>
+    </data>
+    <data name="AppHomeCostCloudflareText" xml:space="preserve">
+    <value>Storage、CDN、DDoS 防护等等。</value>
+    </data>
+    <data name="AppHomeCostGitHubText" xml:space="preserve">
+    <value>源代码仓库和部署。</value>
+    </data>
+    <data name="AppHomeCostSignIn" xml:space="preserve">
+    <value>身份认证与用户账户</value>
+    </data>
+    <data name="AppHomeCostSignInText" xml:space="preserve">
+    <value>Built-in，无需向任何服务商付费。</value>
+    </data>
+    <data name="AppHomeCostTelemetryText" xml:space="preserve">
+    <value>错误日志、指标等，都存储在 VM 本身。</value>
+    </data>
+    <data name="AppHomeCostHttps" xml:space="preserve">
+    <value>HTTPS 证书</value>
+    </data>
+    <data name="AppHomeCostDashboardAccess" xml:space="preserve">
+    <value>安全访问控制台</value>
+    </data>
+  <data name="PricingPageTitle" xml:space="preserve">
+    <value>bit Fabric 的套餐：第一个项目免费，以及你要付给其他方的费用</value>
+  </data>
+  <data name="PricingPageDescription" xml:space="preserve">
+    <value>第一个项目免费；每月 €10 最多可用于 3 个项目，含监控和扫描；每月 €80 适用于所有项目。每个新项目都从试用开始，bit Fabric 不出售 AI 点数。你要付给其他方的费用，一一列明。</value>
+  </data>
+  <data name="PricingTitle" xml:space="preserve">
+    <value>你的第一个项目免费。每月 €10 起即可持续监控。</value>
+  </data>
+  <data name="PricingLead" xml:space="preserve">
+    <value>你第一个项目的许可证免费，还可以在准备好时试用一个月的监控。每月 €10 最多可用于 3 个项目，含监控和扫描；每月 €80 适用于所有项目。你的 AI、服务器和域名费用，付给你选择的公司。</value>
+  </data>
+  <data name="PricingNoCreditsTitle" xml:space="preserve">
+    <value>没有 AI 点数</value>
+  </data>
+  <data name="PricingNoCreditsText" xml:space="preserve">
+    <value>使用你已有的 AI 套餐。bit Fabric 不出售点数，你的提示词也绝不会经过它。</value>
+  </data>
+  <data name="PricingAlwaysTitle" xml:space="preserve">
+    <value>无论你付多少，始终不变的是</value>
+  </data>
+  <data name="PricingAlwaysYoursTitle" xml:space="preserve">
+    <value>你的代码、数据和服务器都归你所有</value>
+  </data>
+  <data name="PricingAlwaysYoursText" xml:space="preserve">
+    <value>你的代码在你的代码仓库中，你的用户及其数据在你自己服务器上的你自己的数据库中，密钥也留在你手里。</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesTitle" xml:space="preserve">
+    <value>bit Fabric 绝不会看到你的代码、数据或提示词</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesText" xml:space="preserve">
+    <value>你的 AI 在你的电脑上构建。由你选择哪个 AI 能看到你的代码，以及按什么条款。</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingTitle" xml:space="preserve">
+    <value>你的应用会继续运行</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingText" xml:space="preserve">
+    <value>如果你停止使用 bit Fabric，或者它消失了，你的应用仍会在你的服务器上照常运行，不受任何影响。</value>
+  </data>
+  <data name="PricingOthersTitle" xml:space="preserve">
+    <value>你要付给其他方的费用</value>
+  </data>
+  <data name="PricingOthersIntro" xml:space="preserve">
+    <value>bit Fabric 只是你账单中的一项。以下是其他各项，一一列明。</value>
+  </data>
+  <data name="PricingAiPlanTitle" xml:space="preserve">
+    <value>你的 AI 套餐</value>
+  </data>
+  <data name="PricingAiPlanValue" xml:space="preserve">
+    <value>每月 $10 起</value>
+  </data>
+  <data name="PricingAiPlanText" xml:space="preserve">
+    <value>你在所选 AI 那里已有的套餐：Copilot Pro 每月 $10，Claude Pro 每月 $20，以其官网在 2026 年 11 月 19 日公布的价格为准。</value>
+  </data>
+  <data name="PricingAiFreedomTitle" xml:space="preserve">
+    <value>随时选择最划算的 AI 方案</value>
+  </data>
+  <data name="PricingAiFreedomText" xml:space="preserve">
+    <value>哪家 AI 公司当时的方案最划算，就用哪家。你的整个项目，包括规格说明和决策，都在你自己的免费 GitHub 账户中，因此迁移不会丢失任何东西。而且无论你使用哪个 AI，bit Fabric 都能提供 Claude Design 和 Claude Artifacts 所提供的功能：在项目的 Workbench 中设计页面，以及向你展示计划或报告的看板，全部在你自己的电脑上，绝不会发送给我们。</value>
+  </data>
+  <data name="PricingQuestionsTitle" xml:space="preserve">
+    <value>关于价格的问题</value>
+  </data>
+  <data name="PricingQuestionFree" xml:space="preserve">
+    <value>真的免费吗？</value>
+  </data>
+  <data name="PricingAnswerFree" xml:space="preserve">
+    <value>你第一个项目的许可证是免费的，一个月的监控和扫描也是免费的。但并非一切都免费：你的 AI 套餐、服务器、域名，以及在应用商店发布时的费用都需要花钱。这些费用付给你选择的公司。</value>
+  </data>
+  <data name="PricingQuestionAccount" xml:space="preserve">
+    <value>我需要账户吗？</value>
+  </data>
+  <data name="PricingAnswerAccount" xml:space="preserve">
+    <value>开始时不需要。回答几个问题，粘贴一行命令，你的项目就会以试用状态在你的电脑上打开，无需账户，也无需银行卡。当你获取项目的许可证（包括第一个项目的免费许可证），或希望 bit Fabric 监控你的线上应用时，才需要账户。</value>
+  </data>
+  <data name="PricingQuestionEarn" xml:space="preserve">
+    <value>bit Fabric 靠什么赚钱？</value>
+  </data>
+  <data name="PricingAnswerEarn" xml:space="preserve">
+    <value>靠许可证和监控你的线上应用。绝不靠你的数据、提示词、AI 点数或托管你的应用。</value>
+  </data>
+  <data name="PricingNotInTotal" xml:space="preserve">
+    <value>不计入总额</value>
+  </data>
+  <data name="PricingPlansTitle" xml:space="preserve">
+    <value>套餐</value>
+  </data>
+  <data name="PricingPlansNote" xml:space="preserve">
+    <value>每个新项目都从 {0} 天的许可证试用开始，无需账户，也无需银行卡。一个项目是用我们的项目模板制作的一个应用，包含 Android、iOS、Windows、macOS 和 Web 应用、服务器、着陆页、Workbench 和自动化测试，可在 Test 和 Production 等所有环境中运行。价格以欧元计，不含增值税。</value>
+  </data>
+  <data name="PricingPerMonth" xml:space="preserve">
+    <value>每月</value>
+  </data>
+  <data name="PricingAMonth" xml:space="preserve">
+    <value>每月 {0}</value>
+  </data>
+  <data name="PricingOrAYear" xml:space="preserve">
+    <value>或每年 {0}，省 2 个月</value>
+  </data>
+  <data name="PricingRecommended" xml:space="preserve">
+    <value>推荐</value>
+  </data>
+  <data name="PricingPlanCoreName" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="PricingPlanCoreAudience" xml:space="preserve">
+    <value>你的第一个项目</value>
+  </data>
+  <data name="PricingPlanCoreOne" xml:space="preserve">
+    <value>一个项目，供你或你的公司使用</value>
+  </data>
+  <data name="PricingPlanCoreTrial" xml:space="preserve">
+    <value>一个月的监控和扫描试用，从你选择的那天开始</value>
+  </data>
+  <data name="PricingPlanProName" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="PricingPlanProAudience" xml:space="preserve">
+    <value>最多 {0} 个项目，适用于过去 12 个月总收入加融资额低于 €100 万的情况</value>
+  </data>
+  <data name="PricingPlanProEverything" xml:space="preserve">
+    <value>每个项目都包含 Core 的全部内容</value>
+  </data>
+  <data name="PricingPlanCoreUpgrades" xml:space="preserve">
+    <value>每次升级，都由你的 AI 应用</value>
+  </data>
+  <data name="PricingPlanCoreSkills" xml:space="preserve">
+    <value>继续构建所需的 skills 和库</value>
+  </data>
+  <data name="PricingPlanProWatched" xml:space="preserve">
+    <value>健康检查、通过推送、电子邮件和短信发送的提醒，以及状态页面</value>
+  </data>
+  <data name="PricingPlanProMetrics" xml:space="preserve">
+    <value>实时的业务指标仪表板</value>
+  </data>
+  <data name="PricingPlanProScans" xml:space="preserve">
+    <value>安全、速度、SEO 和无障碍扫描</value>
+  </data>
+  <data name="PricingPlanAllowance" xml:space="preserve">
+    <value>每月 {0} 条短信提醒和 {1} GB 遥测数据</value>
+  </data>
+  <data name="PricingPlanScaleName" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="PricingPlanScaleAudience" xml:space="preserve">
+    <value>所有项目，或在过去 12 个月总收入加融资额达到 €100 万时</value>
+  </data>
+  <data name="PricingPlanScaleNoLimit" xml:space="preserve">
+    <value>项目数量不限</value>
+  </data>
+  <data name="PricingPlanScaleEverything" xml:space="preserve">
+    <value>包含 Pro 的全部内容</value>
+  </data>
+  <data name="PricingPlansMore" xml:space="preserve">
+    <value>需要更多？超出套餐的遥测数据每 GB 每月 {0}，再加 {2} 条短信提醒为 {1}。每 GB 的价格并不能说明一切：这里的遥测是智能的，只按你选择的时长保留重要内容，而许多工具会保留一切（包括无用数据），或随机保留其中一部分。</value>
+  </data>
+  <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
+    <value>为什么说我们的遥测是智能的？</value>
+  </data>
+  <data name="PricingTelemetrySmartAnswer" xml:space="preserve">
+    <value>它保留的不是随机的一部分，而是你修复问题所需的内容。每个意料之外的错误，以及每个耗时超过一秒的步骤，都会被保留。至于其他内容，即顺利完成的请求，以及应用预期内或能够恢复的错误（例如密码错误或连接中断），会保留 {0}%，每条都附带其请求的每个步骤。对于每个用户的浏览器或应用，同一错误每 {1} 秒只保留一次，每分钟最多 {2} 个错误，因此循环重复的错误不会耗尽你的套餐额度。仪表板上的数字，例如请求数、响应时间、错误率和你的 AI 的 token，从不采样，因此始终精确。遥测数据保留 {3} 天，除非你选择其他期限。</value>
+  </data>
+  <data name="PricingExamplesTitle" xml:space="preserve">
+    <value>谁付多少</value>
+  </data>
+  <data name="PricingExamplesIntro" xml:space="preserve">
+    <value>几个例子，看看哪个和你相符。</value>
+  </data>
+  <data name="PricingExampleStudentTitle" xml:space="preserve">
+    <value>正在学习构建应用的学生</value>
+  </data>
+  <data name="PricingExampleStudentText" xml:space="preserve">
+    <value>第一个项目，免费。</value>
+  </data>
+  <data name="PricingExampleFoundersTitle" xml:space="preserve">
+    <value>两位联合创始人打造第一款产品</value>
+  </data>
+  <data name="PricingExampleFoundersText" xml:space="preserve">
+    <value>第一个项目免费。当线上应用需要监控时升级到 Pro，还能再加两个项目。</value>
+  </data>
+  <data name="PricingExampleCompanyTitle" xml:space="preserve">
+    <value>拥有五款产品、已获融资的公司</value>
+  </data>
+  <data name="PricingExampleCompanyText" xml:space="preserve">
+    <value>Scale，项目数量不限。</value>
+  </data>
+  <data name="PricingExampleOpenTitle" xml:space="preserve">
+    <value>开源项目或慈善机构</value>
+  </data>
+  <data name="PricingExampleOpenText" xml:space="preserve">
+    <value>免费，项目数量不限。</value>
+  </data>
+  <data name="PricingSavingTitle" xml:space="preserve">
+    <value>为什么在这里打造严肃产品成本更低</value>
+  </data>
+  <data name="PricingSavingIntro" xml:space="preserve">
+    <value>对于一个严肃的产品，你每月的账单会比在托管式构建平台上更低，原因如下。</value>
+  </data>
+  <data name="PricingSavingWhyAi" xml:space="preserve">
+    <value>你的 AI 套餐直接来自其开发商，而套餐能用的量远远超过把同样的钱花在点数上。</value>
+  </data>
+  <data name="PricingSavingWhyServer" xml:space="preserve">
+    <value>你的服务器直接来自主机商，每月约 {0}，没有任何人从中抽成。</value>
+  </data>
+  <data name="PricingSavingWhyTests" xml:space="preserve">
+    <value>你的测试在你已有的电脑上运行，因此不会产生额外费用。</value>
+  </data>
+  <data name="PricingSavingWhyBills" xml:space="preserve">
+    <value>每一笔账单都来自实际干活的一方，因此你能看到每一部分的费用。</value>
+  </data>
+  <data name="PricingSavingWhyContext" xml:space="preserve">
+    <value>你的规格说明、文档和决策都是你免费 GitHub 账户中的文件，因此你可以换用最划算的 AI 方案，无论是 Claude、Codex 还是其他，都不会丢失任何上下文。</value>
+  </data>
+  <data name="PricingSavingHonest" xml:space="preserve">
+    <value>要做着陆页或小型简单应用？那样的话托管式构建平台成本更低，是更好的选择。</value>
+  </data>
+  <data name="PricingLicenseTitle" xml:space="preserve">
+    <value>你付的是什么</value>
+  </data>
+  <data name="PricingLicenseIntro" xml:space="preserve">
+    <value>你的应用运行在你自己的服务器上，因此 bit Fabric 不会向你收取任何托管费用。你付费购买的是让一个严肃产品保持安全并持续前进的东西。</value>
+  </data>
+  <data name="PricingLicenseUpgradesTitle" xml:space="preserve">
+    <value>每次升级</value>
+  </data>
+  <data name="PricingLicenseUpgradesText" xml:space="preserve">
+    <value>每个版本都会通过你的 AI 进入你的项目，包含其中的每项修复。</value>
+  </data>
+  <data name="PricingLicenseSkillsTitle" xml:space="preserve">
+    <value>skills 和库</value>
+  </data>
+  <data name="PricingLicenseSkillsText" xml:space="preserve">
+    <value>每个严肃应用都需要的功能，已连同各种边界情况一起构建好，从完整的身份认证解决方案到部署。</value>
+  </data>
+  <data name="PricingLicenseSkillsLink" xml:space="preserve">
+    <value>查看所有功能</value>
+  </data>
+  <data name="PricingLicenseWatchedTitle" xml:space="preserve">
+    <value>你的线上应用受到监控</value>
+  </data>
+  <data name="PricingLicenseWatchedText" xml:space="preserve">
+    <value>全天候健康检查，某个部分一出故障，就立即通过推送、电子邮件和短信发送提醒。</value>
+  </data>
+  <data name="PricingLicenseMetricsTitle" xml:space="preserve">
+    <value>业务情况一目了然</value>
+  </data>
+  <data name="PricingLicenseMetricsText" xml:space="preserve">
+    <value>实时卡片，例如当前聊天数、登录失败次数、你的 AI 费用以及今天上传的照片。</value>
+  </data>
+  <data name="PricingLicenseScansTitle" xml:space="preserve">
+    <value>一次又一次的扫描</value>
+  </data>
+  <data name="PricingLicenseScansText" xml:space="preserve">
+    <value>在你的线上应用上检查安全、速度、SEO 和无障碍。</value>
+  </data>
+  <data name="PricingLicenseNote" xml:space="preserve">
+    <value>一个严肃的产品需要监控其运行状况并检查其安全性，无论由谁来做；在这里，这些都包含在套餐中。发送短信和存储遥测数据都需要花钱，因此每个套餐都包含相应额度，超出部分单独销售。</value>
+  </data>
+  <data name="PricingQuestionProject" xml:space="preserve">
+    <value>什么算一个项目？</value>
+  </data>
+  <data name="PricingAnswerProject" xml:space="preserve">
+    <value>一个项目是用我们的项目模板制作的一个应用，包含 Android、iOS、Windows、macOS 和 Web 应用、服务器、着陆页、Workbench 和自动化测试，可在 Test 和 Production 等所有环境中运行。通过复制和重命名从中制作的新应用，或用我们的 CLI 或任何其他 CLI 从项目模板制作的新应用，都是一个新项目，需要自己的许可证。</value>
+  </data>
+  <data name="PricingQuestionWhichPlan" xml:space="preserve">
+    <value>Pro 还是 Scale：我适合哪个？</value>
+  </data>
+  <data name="PricingAnswerWhichPlan" xml:space="preserve">
+    <value>Pro：当你最多有 {0} 个项目，且过去 12 个月的总收入（营业额，而非利润）加上融资额低于 €100 万时，计入同一控制下的所有公司；在第一年，以你善意估计的数字为准。Scale：当你想要更多项目，或该数字达到 €100 万时。由你自己决定：我们从不查看你的代码或账目。</value>
+  </data>
+  <data name="PricingQuestionFirstProject" xml:space="preserve">
+    <value>免费的第一个项目包含什么？</value>
+  </data>
+  <data name="PricingAnswerFirstProject" xml:space="preserve">
+    <value>它的许可证，在你构建期间一直有效：每次升级、skills 和库。监控、提醒、业务指标和扫描可以试用一个月，从你开启它们的那天开始，因为新应用一开始没什么可监控的。你需要为这个月添加一张银行卡，扣费 {0}。</value>
+  </data>
+  <data name="PricingQuestionCheaper" xml:space="preserve">
+    <value>托管式构建平台有时会更便宜吗？</value>
+  </data>
+  <data name="PricingAnswerCheaper" xml:space="preserve">
+    <value>会，对于着陆页或小型简单应用来说是这样。但对于一个严肃的产品，一个你在乎其未来的产品，bit Fabric 的成本要低得多：你的 AI 套餐和服务器直接来自其提供商，你的测试在你已有的电脑上运行，而许可证每月 {0} 或 {1}。</value>
+  </data>
+  <data name="PricingQuestionFreeLicense" xml:space="preserve">
+    <value>如果我不付任何费用，也需要许可证吗？</value>
+  </data>
+  <data name="PricingAnswerFreeLicense" xml:space="preserve">
+    <value>需要，一个免费的许可证。每个新项目都从 {0} 天试用开始，无需账户，也无需银行卡；之后获取第一个项目的免费许可证只需点几下。</value>
+  </data>
+  <data name="PricingQuestionStop" xml:space="preserve">
+    <value>如果我停止付费，我的应用会怎样？</value>
+  </data>
+  <data name="PricingAnswerStop" xml:space="preserve">
+    <value>你和你的 AI 编写的代码归你所有，你的应用在没有许可证的情况下也会继续在生产环境和应用商店中运行。添加功能、修复 bug 或发布应用的新版本则需要许可证。这笔钱用于你的项目模板所基于的库以及模板的新版本，你的项目可以自动获得其中的安全、性能和功能改进。监控和扫描包含在套餐中。对比两个托管式构建平台，根据其自己的文档，阅读于 2026 年 11 月 30 日。在 Lovable 上，你的页面会继续提供服务，但一旦免费套餐的每月后端点数用完，应用的数据库、登录和存储就会暂停，在它们重新运行之前你无法访问或导出其数据。在 Base44 上，你的应用仍然在线，但自定义域名会停止工作，你无法自己更改它的代码，数据库最多 200 MB，后端函数、电子邮件、上传和 AI 调用共享每月 100 个点数，一旦用完就会对你的用户失效。因此实际上，一旦你停止付费，一个真正有人使用的应用在这两个平台上都会停止工作：很少有真实应用能容纳在 200 MB 数据或免费套餐的每月点数之内。由你的 AI 从零开始的项目不需要许可证，但一开始也什么都没有。</value>
+  </data>
+  <data name="PricingQuestionMore" xml:space="preserve">
+    <value>如果我需要更多短信或遥测怎么办？</value>
+  </data>
+  <data name="PricingAnswerMore" xml:space="preserve">
+    <value>超出套餐的遥测数据每 GB 每月 {0}，再加 {2} 条短信提醒为 {1}，用完为止。遥测只保留重要内容，因此很少有项目需要更多。</value>
+  </data>
+  <data name="PricingQuestionOpenSource" xml:space="preserve">
+    <value>开源项目和慈善机构免费吗？</value>
+  </data>
+  <data name="PricingAnswerOpenSource" xml:space="preserve">
+    <value>是的，项目数量不限：代码公开的项目，或慈善机构自己的应用。</value>
+  </data>
+  <data name="PricingQuestionClients" xml:space="preserve">
+    <value>我为客户构建应用。谁来付费？</value>
+  </data>
+  <data name="PricingAnswerClients" xml:space="preserve">
+    <value>构建期间你使用自己的许可证。交付时，你的客户按相同规则获取自己的许可证：第一个项目免费，否则每月 {0} 或 {1}。</value>
+  </data>
+  <data name="PricingQuestionForLife" xml:space="preserve">
+    <value>有终身许可证吗？</value>
+  </data>
+  <data name="PricingAnswerForLife" xml:space="preserve">
+    <value>有，面向前 {0} 位：一次性支付约两年的套餐费用，{1} 或 {2}，永不过期。</value>
+  </data>
+  <data name="PricingQuestionRefund" xml:space="preserve">
+    <value>可以退款吗？</value>
+  </data>
+  <data name="PricingAnswerRefund" xml:space="preserve">
+    <value>可以。在付款后 {0} 天内申请，即可全额退款。</value>
+  </data>
+  <data name="PricingQuestionInvoice" xml:space="preserve">
+    <value>我可以获得带有我增值税号的发票吗？</value>
+  </data>
+  <data name="PricingAnswerInvoice" xml:space="preserve">
+    <value>可以。此处价格不含增值税，我们荷兰公司开具的每张发票都会写明你公司的名称和增值税号。</value>
+  </data>
+</root>

@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Compare" xml:space="preserve">
+    <value>比较</value>
+  </data>
+  <data name="CompareCheckedOnDate" xml:space="preserve">
+    <value>2026 年 11 月 19 日</value>
+  </data>
+  <data name="CompareAllComparisons" xml:space="preserve">
+    <value>所有比较</value>
+  </data>
+  <data name="CompareSideBySide" xml:space="preserve">
+    <value>并排比较</value>
+  </data>
+  <data name="CompareSeeComparison" xml:space="preserve">
+    <value>查看比较</value>
+  </data>
+  <data name="CompareOneByOneTitle" xml:space="preserve">
+    <value>逐一比较</value>
+  </data>
+  <data name="CompareOneByOneIntro" xml:space="preserve">
+    <value>每个页面都将其中一个与 bit Fabric 逐行并排比较，并附上每项事实的来源。</value>
+  </data>
+  <data name="CompareLacksTitle" xml:space="preserve">
+    <value>刻意如此设计</value>
+  </data>
+  <data name="CompareLacksIntro" xml:space="preserve">
+    <value>以下每一项都是一种选择，这里说明它能为你带来什么。</value>
+  </data>
+  <data name="CompareCostTitle" xml:space="preserve">
+    <value>bit Fabric 的费用</value>
+  </data>
+  <data name="CompareCostText" xml:space="preserve">
+    <value>你第一个项目的许可证免费；每月 €10 最多可用于 3 个项目，含监控和扫描；每月 €80 适用于所有项目。运行应用需要一台 Linux 服务器（每月约 {0}）和一个域名，再加上你已有的 AI 套餐（每月 $10 起）。我们不收取任何点数。</value>
+  </data>
+  <data name="CompareSourcesIntro" xml:space="preserve">
+    <value>每个页面均阅读于 {0}。表格中的编号指向这里。</value>
+  </data>
+  <data name="CompareColumnKit" xml:space="preserve">
+    <value>入门套件</value>
+  </data>
+  <data name="CompareTopicDoesWell" xml:space="preserve">
+    <value>它的优势</value>
+  </data>
+  <data name="CompareTopicDayOne" xml:space="preserve">
+    <value>第一天你就拥有的</value>
+  </data>
+  <data name="CompareTopicWhere" xml:space="preserve">
+    <value>你的应用在哪里运行，数据和密钥存放在哪里</value>
+  </data>
+  <data name="CompareTopicStopPaying" xml:space="preserve">
+    <value>当你停止付费或达到上限时</value>
+  </data>
+  <data name="CompareTopicPlatforms" xml:space="preserve">
+    <value>Web、手机和电脑</value>
+  </data>
+  <data name="CompareTopicCost" xml:space="preserve">
+    <value>费用</value>
+  </data>
+  <data name="CompareTopicAi" xml:space="preserve">
+    <value>由哪个 AI 构建，谁能看到你的提示词</value>
+  </data>
+  <data name="CompareTopicGoingLive" xml:space="preserve">
+    <value>上线</value>
+  </data>
+  <data name="CompareTopicSecurity" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="CompareTopicLeaving" xml:space="preserve">
+    <value>如果你离开，或背后的公司停止运营</value>
+  </data>
+  <data name="CompareTopicTerms" xml:space="preserve">
+    <value>条款</value>
+  </data>
+  <data name="CompareTopicUpdates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="CompareOursDoesWell" xml:space="preserve">
+    <value>一开始就在五个平台上功能齐全，每一部分都在你自己的账户中</value>
+  </data>
+  <data name="CompareOursDayOne" xml:space="preserve">
+    <value>完整的身份认证解决方案、一个应用服务多家公司、管理面板、AI 助手、多种语言和离线同步，均已构建并测试</value>
+  </data>
+  <data name="CompareOursWhere" xml:space="preserve">
+    <value>你的应用运行在你自己的服务器上。应用的数据库、用户的账户和你的密钥都归你所有，每一行代码都在你自己的代码仓库中</value>
+  </data>
+  <data name="CompareOursStopPaying" xml:space="preserve">
+    <value>你的应用会继续在你的服务器和应用商店中运行，不存在我们的点数用完的问题。监控会停止，新功能或修复会等到你续订后再提供。</value>
+  </data>
+  <data name="CompareOursPlatforms" xml:space="preserve">
+    <value>Web、Android、iOS、Windows 和 macOS，来自同一个代码库</value>
+  </data>
+  <data name="CompareOursCost" xml:space="preserve">
+    <value>第一个项目免费；每月 €10 最多 3 个项目，每月 €80 适用于所有项目。服务器每月约 {0}，AI 套餐每月 $10 起；我们不收取点数</value>
+  </data>
+  <data name="CompareOursAi" xml:space="preserve">
+    <value>由你选择：Copilot、Codex、Claude、Gemini、Antigravity 或 Cursor，或在你自己电脑上运行的模型。bit Fabric 绝不会看到你的提示词</value>
+  </data>
+  <data name="CompareOursGoingLive" xml:space="preserve">
+    <value>你的 AI 通过 GitHub 设置流水线，将应用部署到你租用的 Linux 服务器上。你的线上应用对你的 AI 是只读的</value>
+  </data>
+  <data name="CompareOursSecurity" xml:space="preserve">
+    <value>在你的第一条提示词之前就已构建并测试好：任何数据库密钥都不会到达浏览器，你的线上应用对你的 AI 是只读的</value>
+  </data>
+  <data name="CompareOursLeaving" xml:space="preserve">
+    <value>无需迁移：一切从一开始就在你的账户中。如果 bit Fabric 停止运营，你的应用仍会照常运行</value>
+  </data>
+  <data name="CompareOursTerms" xml:space="preserve">
+    <value>每个项目一个许可证，第一个免费。你把项目交付给的客户需要按相同规则获取自己的许可证</value>
+  </data>
+  <data name="CompareOursUpdates" xml:space="preserve">
+    <value>你的 AI 会引入每个新版本（每月 500 多项改进），并保留你所做的更改</value>
+  </data>
+  <data name="CompareGapPreviewTitle" xml:space="preserve">
+    <value>你的应用先在你的电脑上运行</value>
+  </data>
+  <data name="CompareGapPreviewText" xml:space="preserve">
+    <value>粘贴一行命令，你的应用就会在你自己的电脑上打开，由你自己的 AI 来构建。</value>
+  </data>
+  <data name="CompareGapInstallTitle" xml:space="preserve">
+    <value>一行命令安装全部</value>
+  </data>
+  <data name="CompareGapInstallText" xml:space="preserve">
+    <value>项目所需的一切都安装到你的用户文件夹中，无需管理员权限。</value>
+  </data>
+  <data name="CompareGapServerTitle" xml:space="preserve">
+    <value>你自己的服务器，每月约 {0}</value>
+  </data>
+  <data name="CompareGapServerText" xml:space="preserve">
+    <value>你所选主机上的任意 Linux 服务器，让你的应用和用户数据留在你手里。你的 AI 会和你一起设置部署。</value>
+  </data>
+  <data name="CompareGapStackTitle" xml:space="preserve">
+    <value>一套为你选好并测试过的技术栈</value>
+  </data>
+  <data name="CompareGapStackText" xml:space="preserve">
+    <value>每一部分都经过挑选，能在五个平台上协同工作，并在你的第一条提示词之前测试好，让你的 AI 把时间花在你的产品上，而不是基础设施上。</value>
+  </data>
+  <data name="CompareGapMoreInstallTitle" xml:space="preserve">
+    <value>一行命令后即可开始构建</value>
+  </data>
+  <data name="CompareGapMoreInstallText" xml:space="preserve">
+    <value>除了你的代理之外，这行命令还会把项目所需的工具安装到你的用户文件夹中，无需管理员权限。</value>
+  </data>
+  <data name="CompareQuestionWhichAi" xml:space="preserve">
+    <value>我可以使用哪个 AI？</value>
+  </data>
+  <data name="CompareAnswerWhichAi" xml:space="preserve">
+    <value>你已在使用的 AI：ChatGPT（其 Codex 包含在同一套餐中）、带 Claude Code 的 Claude、Copilot、Gemini、Antigravity 或 Cursor，或在你自己电脑上运行的模型，这样一切都留在那里。项目自带说明和 skills，因此无论你选择哪个，效果都一样。自 2026 年 6 月 18 日起，Gemini CLI 不再支持个人 Google 账户，Google 引导这些用户使用 Antigravity。</value>
+  </data>
+  <data name="CompareQuestionFree" xml:space="preserve">
+    <value>bit Fabric 免费吗？</value>
+  </data>
+  <data name="CompareAnswerFree" xml:space="preserve">
+    <value>你第一个项目的许可证免费，每个新项目都从 {0} 天试用开始，无需账户，也无需银行卡。每月 {1} 最多可用于 {2} 个项目，含监控和扫描；每月 {3} 适用于所有项目。你的 AI 套餐、服务器和域名费用，付给你选择的公司。无论你付多少，你构建的应用都归你所有，并会继续运行。</value>
+  </data>
+  <data name="CompareQuestionHosting" xml:space="preserve">
+    <value>bit Fabric 会托管我的应用吗？</value>
+  </data>
+  <data name="CompareAnswerHosting" xml:space="preserve">
+    <value>不会，这是刻意的设计。你的应用运行在你选择的 Linux 服务器上（租用的或你自己的），因此我们这里没有任何部分。你的 AI 会通过 GitHub 设置它的部署。</value>
+  </data>
+  <data name="CompareQuestionReplaceAgent" xml:space="preserve">
+    <value>bit Fabric 会取代我的 AI 代理吗？</value>
+  </data>
+  <data name="CompareAnswerReplaceAgent" xml:space="preserve">
+    <value>不会。bit Fabric 是你的代理的起点。构建工作仍由你的代理在你的电脑上完成，并遵循项目自带的说明和 skills。</value>
+  </data>
+  <data name="CompareQuestionChangeAnything" xml:space="preserve">
+    <value>我仍然可以更改任何东西吗？</value>
+  </data>
+  <data name="CompareAnswerChangeAnything" xml:space="preserve">
+    <value>可以。一切都在你自己的代码仓库中，你的 AI 可以像在空项目上那样更改其中任何部分。没有任何东西把它绑定在我们或某一家主机上。</value>
+  </data>
+  <data name="CompareQuestionIsKit" xml:space="preserve">
+    <value>bit Fabric 是入门套件吗？</value>
+  </data>
+  <data name="CompareAnswerIsKit" xml:space="preserve">
+    <value>不是。bit Fabric 不卖代码。你的项目在你的电脑上和你自己的账户中创建，随之而来的是从想法到线上应用的整条路径：设计、像团队一样工作的 AI、部署、升级和监控。</value>
+  </data>
+  <data name="CompareQuestionNewVersions" xml:space="preserve">
+    <value>新版本如何进入我已修改过的项目？</value>
+  </data>
+  <data name="CompareAnswerNewVersions" xml:space="preserve">
+    <value>你的 AI 会用 template-diff skill 引入每个新版本，保留你所做的更改，并在说完成之前运行测试。</value>
+  </data>
+  <data name="CompareQuestionWhichOne" xml:space="preserve">
+    <value>我应该选择哪一个？</value>
+  </data>
+  <data name="CompareAnswerWhichOne" xml:space="preserve">
+    <value>如果你希望别人替你运行应用及其数据，选择托管式构建平台。如果你想自己选择每个部分并亲自构建基础，就让你的 AI 从空项目开始。如果你想要一份代码作为基础，选择入门套件。如果你希望一切都在你自己的账户中，并从第一天起就在五个平台上功能齐全，选择 bit Fabric。</value>
+  </data>
+  <data name="CompareLovablePageTitle" xml:space="preserve">
+    <value>bit Fabric 与 Lovable 对比：你的应用、数据和用户存放在哪里</value>
+  </data>
+  <data name="CompareLovableDescription" xml:space="preserve">
+    <value>Lovable 与 bit Fabric 并排比较，每项事实都来自 Lovable 自己的页面并附有来源：你的应用及其数据存放在哪里、点数用完时什么会暂停，以及费用。</value>
+  </data>
+  <data name="CompareLovableTitle" xml:space="preserve">
+    <value>bit Fabric 与 Lovable 并排比较</value>
+  </data>
+  <data name="CompareLovableAnswer" xml:space="preserve">
+    <value>如果你想要一个在 Lovable 云上为你构建和运行的 Web 应用，并且即使在免费套餐上代码也能同步到 Git，Lovable 是更好的选择。如果你希望应用覆盖每种设备、放在你自己的账户中，并由你自己的 AI 构建，bit Fabric 是更好的选择。</value>
+  </data>
+  <data name="CompareLovableCard" xml:space="preserve">
+    <value>你的应用、数据和密钥存放在哪里，以及点数用完时什么会暂停</value>
+  </data>
+  <data name="CompareLovableDoesWell" xml:space="preserve">
+    <value>所有套餐（包括免费套餐）都支持双向 Git 同步；导出时包含你的用户及其密码哈希；应用数据可选择欧洲区域</value>
+  </data>
+  <data name="CompareLovableDayOne" xml:space="preserve">
+    <value>根据你的提示词构建的 Web 应用，数据库、用户账户、文件存储和服务器函数由 Lovable 运行</value>
+  </data>
+  <data name="CompareLovableWhere" xml:space="preserve">
+    <value>Lovable Cloud 运行你应用的数据库、用户账户和密钥，区域只能选择一次；或者你也可以连接自己的 Supabase</value>
+  </data>
+  <data name="CompareLovableStopPaying" xml:space="preserve">
+    <value>点数为零时，构建会停止，应用中的 AI 会失效，应用的数据库、文件和用户账户会暂停：在它们重新运行之前，数据无法访问或导出。已发布的页面会继续提供服务</value>
+  </data>
+  <data name="CompareLovablePlatforms" xml:space="preserve">
+    <value>Web。它自己的 iOS、Android 和桌面应用用于构建；在其文档中没有找到将你的应用发布到应用商店的方法</value>
+  </data>
+  <data name="CompareLovableCost" xml:space="preserve">
+    <value>免费套餐每天 5 个点数。Pro 每月 $25 起，含 100 个点数，最高 $2,250 含 10,000 个点数；构建、托管、应用数据库和应用中的 AI 都用同样的点数支付</value>
+  </data>
+  <data name="CompareLovableAi" xml:space="preserve">
+    <value>Lovable 自己的代理，按每条消息消耗点数，因此你的提示词会发送给 Lovable；应用中的 AI 通过 Lovable 的 AI 网关运行</value>
+  </data>
+  <data name="CompareLovableGoingLive" xml:space="preserve">
+    <value>内置发布功能。大多数小型或新应用的托管免费，较大的流量用点数支付，自定义域名从 Pro 开始提供</value>
+  </data>
+  <data name="CompareLovableLeaving" xml:space="preserve">
+    <value>代码通过 Git 同步带走，用户连同密码哈希一起带走。应用的数据库需要手动迁移，且只能迁移到 Supabase；存放在 Lovable 中的密钥、其 AI 网关调用以及与其他服务的连接都无法迁移</value>
+  </data>
+  <data name="CompareLovableSourceLine" xml:space="preserve">
+    <value>关于 Lovable 的每项事实都来自其自己的文档和价格页面，阅读于 {0}。每个编号都指向其来源。</value>
+  </data>
+  <data name="CompareLovableMoveQuestion" xml:space="preserve">
+    <value>我可以把 Lovable 应用迁移到 bit Fabric 吗？</value>
+  </data>
+  <data name="CompareLovableMoveAnswer" xml:space="preserve">
+    <value>可以，方法是重建而不是导入。你的 Lovable 应用代码在你的 Git 代码仓库中，因此你的 AI 可以读取它，用 port skill 在 bit Fabric 上重建其功能，然后帮你迁移数据。</value>
+  </data>
+  <data name="CompareBoltPageTitle" xml:space="preserve">
+    <value>bit Fabric 与 Bolt 对比：你的应用、数据和用户存放在哪里</value>
+  </data>
+  <data name="CompareBoltDescription" xml:space="preserve">
+    <value>Bolt 与 bit Fabric 并排比较，每项事实都来自 Bolt 自己的页面并附有来源：托管和 Bolt Database、token 和限制、移动应用，以及费用。</value>
+  </data>
+  <data name="CompareBoltTitle" xml:space="preserve">
+    <value>bit Fabric 与 Bolt 并排比较</value>
+  </data>
+  <data name="CompareBoltAnswer" xml:space="preserve">
+    <value>如果你希望别人替你运行托管和数据库，并通过 Expo 将移动应用发布到 App Store 和 Google Play，Bolt 是更好的选择。如果你希望应用放在你自己的账户中，同时还有 Windows 和 macOS 应用，并且无需购买 token，bit Fabric 是更好的选择。</value>
+  </data>
+  <data name="CompareBoltCard" xml:space="preserve">
+    <value>托管、Bolt Database 和 token，对比你自己的服务器和你自己的 AI 套餐</value>
+  </data>
+  <data name="CompareBoltDoesWell" xml:space="preserve">
+    <value>通过 Expo 构建移动应用并发布到 App Store 和 Google Play；双向 GitHub 同步；手动编辑代码不消耗 token</value>
+  </data>
+  <data name="CompareBoltDayOne" xml:space="preserve">
+    <value>根据你的提示词构建的项目，内置 Bolt Database：数据表、用户账户、文件存储、服务器函数和密钥</value>
+  </data>
+  <data name="CompareBoltWhere" xml:space="preserve">
+    <value>Bolt Cloud 托管你的应用，Bolt Database 保存其数据、用户账户和密钥。使用你自己的 Supabase 或将数据库迁移到其中，需要 Pro 或 Teams</value>
+  </data>
+  <data name="CompareBoltStopPaying" xml:space="preserve">
+    <value>取消付费套餐会失去你拥有的所有 token，包括结转的部分。免费网站达到每月流量上限后会停止服务；在 Pro 上，网站超过支出上限后会暂停</value>
+  </data>
+  <data name="CompareBoltPlatforms" xml:space="preserve">
+    <value>Web，以及通过 Expo 面向 App Store 和 Google Play 的移动应用。在其文档中没有找到面向用户的桌面应用</value>
+  </data>
+  <data name="CompareBoltCost" xml:space="preserve">
+    <value>免费套餐每月 100 万 token。Pro 每月 $25 起，从 1000 万 token 开始；项目越大，每条消息消耗的 token 越多，因为 Bolt 会读取并同步你的文件</value>
+  </data>
+  <data name="CompareBoltAi" xml:space="preserve">
+    <value>Bolt 自己的代理，它会读取你项目的文件来工作，因此你的提示词会发送给 Bolt</value>
+  </data>
+  <data name="CompareBoltGoingLive" xml:space="preserve">
+    <value>内置托管：每月免费 10 GB 流量和 333,333 次请求，Pro 上为 30 GB 和 100 万次，超出后按用量付费，直至上限。自定义域名从 Pro 开始提供</value>
+  </data>
+  <data name="CompareBoltLeaving" xml:space="preserve">
+    <value>你的提交会同步到 GitHub。托管和 Bolt Database 运行在 Bolt 上；数据库需要在 Pro 或 Teams 上迁移到你自己的 Supabase 才能带走</value>
+  </data>
+  <data name="CompareBoltSourceLine" xml:space="preserve">
+    <value>关于 Bolt 的每项事实都来自其自己的价格页面和帮助中心，阅读于 {0}。每个编号都指向其来源。</value>
+  </data>
+  <data name="CompareBoltMoveQuestion" xml:space="preserve">
+    <value>我可以把 Bolt 应用迁移到 bit Fabric 吗？</value>
+  </data>
+  <data name="CompareBoltMoveAnswer" xml:space="preserve">
+    <value>可以，方法是重建而不是导入。你的 Bolt 提交在 GitHub 中，因此你的 AI 可以读取它们，用 port skill 在 bit Fabric 上重建功能，然后帮你迁移数据。</value>
+  </data>
+  <data name="CompareBase44PageTitle" xml:space="preserve">
+    <value>bit Fabric 与 Base44 对比：你的应用、数据和用户存放在哪里</value>
+  </data>
+  <data name="CompareBase44Description" xml:space="preserve">
+    <value>Base44 与 bit Fabric 并排比较，每项事实都来自 Base44 自己的页面并附有来源：由什么运行你的应用、点数和套餐、移动应用，以及离开时的情况。</value>
+  </data>
+  <data name="CompareBase44Title" xml:space="preserve">
+    <value>bit Fabric 与 Base44 并排比较</value>
+  </data>
+  <data name="CompareBase44Answer" xml:space="preserve">
+    <value>如果你希望用一个套餐让别人替你运行应用的数据库、用户账户和文件存储（按年计费每月 $16 起），Base44 是更好的选择。如果你希望这一切都在你自己的服务器上，并拥有适用于每种设备的应用，bit Fabric 是更好的选择。</value>
+  </data>
+  <data name="CompareBase44Card" xml:space="preserve">
+    <value>一个套餐替你运行一切，对比一切都在你自己的服务器上</value>
+  </data>
+  <data name="CompareBase44DoesWell" xml:space="preserve">
+    <value>所有套餐都替你运行应用的数据库、用户账户和文件存储；从 Starter 起支持自定义域名，第一年免费；Builder 提供面向 App Store 和 Google Play 的文件</value>
+  </data>
+  <data name="CompareBase44DayOne" xml:space="preserve">
+    <value>根据你的提示词构建的应用，其数据库、用户账户和文件存储由 Base44 运行</value>
+  </data>
+  <data name="CompareBase44Where" xml:space="preserve">
+    <value>Base44 运行你的应用、数据和用户账户，这是一项处于测试阶段、用集成点数支付的服务。在其文档中没有找到在你自己的服务器上运行它们的方法</value>
+  </data>
+  <data name="CompareBase44StopPaying" xml:space="preserve">
+    <value>达到每月点数上限后，只能升级到更高的套餐；文档中没有提到充值</value>
+  </data>
+  <data name="CompareBase44Platforms" xml:space="preserve">
+    <value>Web，以及一个显示你已发布应用的移动应用，Builder 提供面向应用商店的文件。在其文档中没有找到面向用户的桌面应用</value>
+  </data>
+  <data name="CompareBase44Cost" xml:space="preserve">
+    <value>免费套餐含 25 个消息点数。Starter 按年计费每月 $16，含 100 个消息点数；GitHub 同步从 Builder 开始，按年计费每月 $40</value>
+  </data>
+  <data name="CompareBase44Ai" xml:space="preserve">
+    <value>Base44 自己的代理，因此你的提示词会发送给 Base44</value>
+  </data>
+  <data name="CompareBase44GoingLive" xml:space="preserve">
+    <value>内置发布功能，从 Starter 起支持自定义域名，第一年免费</value>
+  </data>
+  <data name="CompareBase44Leaving" xml:space="preserve">
+    <value>双向 GitHub 同步需要 Builder 或更高套餐。导出会创建一个复制了数据结构的新应用，数据库则是空的</value>
+  </data>
+  <data name="CompareBase44SourceLine" xml:space="preserve">
+    <value>关于 Base44 的每项事实都来自其自己的价格页面、文档和隐私政策，阅读于 {0}。每个编号都指向其来源。</value>
+  </data>
+  <data name="CompareBase44MoveQuestion" xml:space="preserve">
+    <value>我可以把 Base44 应用迁移到 bit Fabric 吗？</value>
+  </data>
+  <data name="CompareBase44MoveAnswer" xml:space="preserve">
+    <value>可以，方法是重建而不是导入。借助 Base44 的 GitHub 同步，你应用的代码在你的代码仓库中，因此你的 AI 可以读取它，用 port skill 在 bit Fabric 上重建功能，然后帮你迁移数据。</value>
+  </data>
+  <data name="CompareReplitPageTitle" xml:space="preserve">
+    <value>bit Fabric 与 Replit 对比：你的应用、数据和用户存放在哪里</value>
+  </data>
+  <data name="CompareReplitDescription" xml:space="preserve">
+    <value>Replit 与 bit Fabric 并排比较，每项事实都来自 Replit 自己的页面并附有来源：托管和数据库、点数和限制、移动应用，以及费用。</value>
+  </data>
+  <data name="CompareReplitTitle" xml:space="preserve">
+    <value>bit Fabric 与 Replit 并排比较</value>
+  </data>
+  <data name="CompareReplitAnswer" xml:space="preserve">
+    <value>如果你想在同一个地方构建和托管，并由平台为你设置好独立的开发和生产数据库，Replit 是更好的选择。如果你希望应用从第一天起就运行在你自己的服务器上，同时还有 Windows 和 macOS 应用，bit Fabric 是更好的选择。</value>
+  </data>
+  <data name="CompareReplitCard" xml:space="preserve">
+    <value>在 Replit 上托管和运行数据库，对比在你自己的服务器上做同样的事</value>
+  </data>
+  <data name="CompareReplitDoesWell" xml:space="preserve">
+    <value>独立的开发和生产数据库；通过 Expo 构建移动应用，并有 TestFlight 和 App Store 提交的文档；Power 和 Max 模式下的较大任务在开始前就会报价</value>
+  </data>
+  <data name="CompareReplitDayOne" xml:space="preserve">
+    <value>根据你的提示词构建的应用，由 Replit 托管，并有其自己的开发和生产数据库</value>
+  </data>
+  <data name="CompareReplitWhere" xml:space="preserve">
+    <value>Replit 托管你的应用及其数据库。在你自己的云中运行仅面向企业客户，处于私密预览或早期访问阶段</value>
+  </data>
+  <data name="CompareReplitStopPaying" xml:space="preserve">
+    <value>达到用量限制后，按用量计费的服务会停止，直到下一个计费周期；发票未付时数据库可能会被暂停。在免费套餐上，唯一一个已发布的应用会在 30 天后下线</value>
+  </data>
+  <data name="CompareReplitPlatforms" xml:space="preserve">
+    <value>Web，以及通过 Expo 构建的移动应用，并有 TestFlight 和 App Store 提交的文档。在其文档中没有找到面向用户的桌面应用</value>
+  </data>
+  <data name="CompareReplitCost" xml:space="preserve">
+    <value>免费套餐每天有一定的 AI 额度。Core 每月 $20，含 $20 不可结转的点数；Pro 每月 $100。应用中的 AI 按提供商的费率从你的点数中扣费</value>
+  </data>
+  <data name="CompareReplitAi" xml:space="preserve">
+    <value>Replit 自己的代理，因此你的提示词会发送给 Replit；应用中的 AI 也通过 Replit 计费</value>
+  </data>
+  <data name="CompareReplitGoingLive" xml:space="preserve">
+    <value>内置发布和托管功能，Replit 从 2026 年 8 月 1 日起降低了云服务价格</value>
+  </data>
+  <data name="CompareReplitLeaving" xml:space="preserve">
+    <value>代码可以连接 GitHub 或 GitLab。托管和数据库运行在 Replit 上；使用你自己的云仅面向企业客户</value>
+  </data>
+  <data name="CompareReplitSourceLine" xml:space="preserve">
+    <value>关于 Replit 的每项事实都来自其自己的价格页面、文档和博客，阅读于 {0}。每个编号都指向其来源。</value>
+  </data>
+  <data name="CompareReplitMoveQuestion" xml:space="preserve">
+    <value>我可以把 Replit 应用迁移到 bit Fabric 吗？</value>
+  </data>
+  <data name="CompareReplitMoveAnswer" xml:space="preserve">
+    <value>可以，方法是重建而不是导入。将你的 Replit 应用连接到 GitHub 或 GitLab，你的 AI 就能读取其代码，用 port skill 在 bit Fabric 上重建功能，然后帮你迁移数据。</value>
+  </data>
+  <data name="CompareV0PageTitle" xml:space="preserve">
+    <value>bit Fabric 与 v0 对比：你的应用、数据和用户存放在哪里</value>
+  </data>
+  <data name="CompareV0Description" xml:space="preserve">
+    <value>v0 与 bit Fabric 并排比较，每项事实都来自 v0 自己的页面并附有来源：GitHub 同步和 Vercel 托管、点数、平台，以及费用。</value>
+  </data>
+  <data name="CompareV0Title" xml:space="preserve">
+    <value>bit Fabric 与 v0 并排比较</value>
+  </data>
+  <data name="CompareV0Answer" xml:space="preserve">
+    <value>如果你构建的是 Web 应用，并且想要双向 GitHub 同步、Vercel 的托管以及将代码部署到别处的自由，v0 是更好的选择。如果你希望用同一份代码得到手机和电脑应用，并把数据放在你自己的服务器上，bit Fabric 是更好的选择。</value>
+  </data>
+  <data name="CompareV0Card" xml:space="preserve">
+    <value>Vercel 上的 Web 应用，对比你自己服务器上的五个平台</value>
+  </data>
+  <data name="CompareV0DoesWell" xml:space="preserve">
+    <value>代码与 GitHub 双向同步，你“仍然可以导出代码并部署到别处”；数据库来自 Neon、Supabase 或 Upstash</value>
+  </data>
+  <data name="CompareV0DayOne" xml:space="preserve">
+    <value>根据你的提示词构建的 Web 应用，部署到 Vercel，数据库来自 Vercel Marketplace</value>
+  </data>
+  <data name="CompareV0Where" xml:space="preserve">
+    <value>Vercel 托管你的应用，并保存其设置和密钥（环境变量）；数据库来自 Vercel Marketplace 的提供商</value>
+  </data>
+  <data name="CompareV0StopPaying" xml:space="preserve">
+    <value>点数用完后生成会暂停。每月点数在 65 天后过期，购买的点数需要有效的付费套餐</value>
+  </data>
+  <data name="CompareV0Platforms" xml:space="preserve">
+    <value>Web。它自己的 iOS 应用用于构建；在其文档中没有找到为你的用户构建应用的方法</value>
+  </data>
+  <data name="CompareV0Cost" xml:space="preserve">
+    <value>免费套餐每天 7 条消息。Plus 每位用户每月 $30，每人含 $30 点数，登录每天另得 $2 点数；token 按各模型的费率计费</value>
+  </data>
+  <data name="CompareV0Ai" xml:space="preserve">
+    <value>v0 自己的模型，因此你的提示词会发送给 Vercel</value>
+  </data>
+  <data name="CompareV0GoingLive" xml:space="preserve">
+    <value>部署到 Vercel，或导出代码部署到别处</value>
+  </data>
+  <data name="CompareV0Leaving" xml:space="preserve">
+    <value>代码在 GitHub 中，可以部署到别处；托管及其设置和密钥在 Vercel 上</value>
+  </data>
+  <data name="CompareV0SourceLine" xml:space="preserve">
+    <value>关于 v0 的每项事实都来自其自己的价格页面和文档，阅读于 {0}。每个编号都指向其来源。</value>
+  </data>
+  <data name="CompareV0MoveQuestion" xml:space="preserve">
+    <value>我可以把 v0 应用迁移到 bit Fabric 吗？</value>
+  </data>
+  <data name="CompareV0MoveAnswer" xml:space="preserve">
+    <value>可以，方法是重建而不是导入。你的 v0 应用代码在 GitHub 中，因此你的 AI 可以读取它，用 port skill 在 bit Fabric 上重建功能，然后帮你迁移数据。</value>
+  </data>
+  <data name="CompareEmptyPageTitle" xml:space="preserve">
+    <value>bit Fabric 与在空项目上使用你的 AI 对比</value>
+  </data>
+  <data name="CompareEmptyDescription" xml:space="preserve">
+    <value>你的 AI 代理在空项目上，与同一个代理在 bit Fabric 上并排比较：起点、安全、平台、费用，以及你能保留什么。</value>
+  </data>
+  <data name="CompareEmptyTitle" xml:space="preserve">
+    <value>bit Fabric 与空项目并排比较</value>
+  </data>
+  <data name="CompareEmptyAnswer" xml:space="preserve">
+    <value>如果你想自己挑选每个部分，并与你的 AI 一起构建基础，空项目是更好的选择。如果你希望同一个 AI 从一个已在五个平台上构建并测试好的应用开始，bit Fabric 是更好的选择。</value>
+  </data>
+  <data name="CompareEmptyCard" xml:space="preserve">
+    <value>同一个 AI，从零开始，或从一个已构建并测试好的应用开始</value>
+  </data>
+  <data name="CompareEmptyDoesWell" xml:space="preserve">
+    <value>从第一行起每个部分都归你所有，可使用你选择的任何技术栈，构建期间你的 AI 套餐是唯一的账单</value>
+  </data>
+  <data name="CompareEmptyDayOne" xml:space="preserve">
+    <value>一个空文件夹。身份认证、角色、一个应用服务多家公司、多语言和每个平台都要从零开始构建，一次一条提示词</value>
+  </data>
+  <data name="CompareEmptyWhere" xml:space="preserve">
+    <value>你和你的 AI 放在哪里就在哪里；全部归你所有</value>
+  </data>
+  <data name="CompareEmptyStopPaying" xml:space="preserve">
+    <value>应用的任何部分都不会暂停；只有构建要等你的 AI 套餐，或改用你自己电脑上的模型继续</value>
+  </data>
+  <data name="CompareEmptyStopPayingOurs" xml:space="preserve">
+    <value>你的应用会继续运行，就像从空项目开始时一样。监控会停止，新功能或修复会等到你续订后再提供；无论哪种情况，构建都要等你的 AI 套餐，或改用你自己电脑上的模型继续。</value>
+  </data>
+  <data name="CompareEmptyPlatforms" xml:space="preserve">
+    <value>每个平台都是你的 AI 需要构建和测试的又一个应用</value>
+  </data>
+  <data name="CompareEmptyCost" xml:space="preserve">
+    <value>你的 AI 套餐：Copilot Pro 每月 $10，Claude Pro 或 ChatGPT Plus 每月 $20；应用上线后还需要一台服务器</value>
+  </data>
+  <data name="CompareEmptyAi" xml:space="preserve">
+    <value>你选择的代理；其开发商会按其套餐条款看到你的提示词</value>
+  </data>
+  <data name="CompareEmptyAiOurs" xml:space="preserve">
+    <value>同样的代理，或你自己电脑上的模型：Copilot、Codex、Claude、Gemini、Antigravity 或 Cursor。bit Fabric 绝不会看到你的提示词</value>
+  </data>
+  <data name="CompareEmptySecurity" xml:space="preserve">
+    <value>安全性由你的 AI 按你的提示来编写。AI 构建的应用中的重大泄露，都来自浏览器中没有访问规则的数据库密钥：UpGuard 发现了 16,326 个暴露可读数据表的 Supabase 数据库</value>
+  </data>
+  <data name="CompareEmptyUpdates" xml:space="preserve">
+    <value>它所基于的东西要由你和你的 AI 自己保持更新</value>
+  </data>
+  <data name="CompareEmptyLeaving" xml:space="preserve">
+    <value>无所谓离开：你和你的项目之间没有任何公司</value>
+  </data>
+  <data name="CompareEmptySourceLine" xml:space="preserve">
+    <value>AI 套餐的价格来自其开发商自己的页面，泄露数据来自 UpGuard，均阅读于 {0}。每个编号都指向其来源。</value>
+  </data>
+  <data name="CompareKitsPageTitle" xml:space="preserve">
+    <value>bit Fabric 与 SaaS 入门套件对比</value>
+  </data>
+  <data name="CompareKitsDescription" xml:space="preserve">
+    <value>ShipFast、Makerkit 和 supastarter 等 SaaS 入门套件与 bit Fabric 并排比较：你能得到什么、费用、条款和更新，每项事实都来自这些套件自己的页面。</value>
+  </data>
+  <data name="CompareKitsTitle" xml:space="preserve">
+    <value>bit Fabric 与 SaaS 入门套件并排比较</value>
+  </data>
+  <data name="CompareKitsAnswer" xml:space="preserve">
+    <value>如果你想一次性购买代码，然后自己接着做，入门套件是更好的选择。如果你想要通往线上应用的完整路径：先设计页面、会测试和审查的 AI、部署、升级和监控，bit Fabric 是更好的选择。</value>
+  </data>
+  <data name="CompareKitsCard" xml:space="preserve">
+    <value>一次性购买的代码，对比从想法到线上应用的完整路径</value>
+  </data>
+  <data name="CompareKitsDoesWell" xml:space="preserve">
+    <value>一次付费，终身更新；ShipFast 和 Makerkit 允许无限项目，supastarter 的 Agency 套餐允许无限客户项目</value>
+  </data>
+  <data name="CompareKitsDayOne" xml:space="preserve">
+    <value>套件的代码，供你和你的 AI 在其上构建</value>
+  </data>
+  <data name="CompareKitsWhere" xml:space="preserve">
+    <value>你部署到哪里就在哪里，受套件条款约束</value>
+  </data>
+  <data name="CompareKitsStopPaying" xml:space="preserve">
+    <value>什么都不会停止：你只付了一次钱</value>
+  </data>
+  <data name="CompareKitsCost" xml:space="preserve">
+    <value>一次性：ShipFast $199 起，Makerkit 单用户 $349、五用户 $649，supastarter 从单席位 €349 到十席位 €1,499</value>
+  </data>
+  <data name="CompareKitsTerms" xml:space="preserve">
+    <value>Makerkit 和 supastarter 按用户或席位授权。ShipFast 和 supastarter 禁止转售代码；使用 Makerkit 时，收到代码的客户需要自己的许可证</value>
+  </data>
+  <data name="CompareKitsUpdates" xml:space="preserve">
+    <value>终身更新</value>
+  </data>
+  <data name="CompareKitsAi" xml:space="preserve">
+    <value>你选择的代理。Makerkit 的许可证允许在构建时使用 Copilot 或 Cursor，但禁止用其代码训练 AI</value>
+  </data>
+  <data name="CompareKitsSourceLine" xml:space="preserve">
+    <value>关于这些套件的每项事实都来自其自己的页面和许可证，阅读于 {0}。每个编号都指向其来源。</value>
+  </data>
+  <data name="CompareKitsMoreTitle" xml:space="preserve">
+    <value>不只是代码：通往线上应用的完整路径</value>
+  </data>
+  <data name="CompareKitsMoreIntro" xml:space="preserve">
+    <value>bit Fabric 不卖代码。每个项目都附带从想法到一个已上线并受到监控的应用的完整路径。</value>
+  </data>
+  <data name="CompareKitsMoreDesignTitle" xml:space="preserve">
+    <value>在 Workbench 中设计</value>
+  </data>
+  <data name="CompareKitsMoreDesignText" xml:space="preserve">
+    <value>你的页面在构建之前，就会用示例数据在每种设备、主题、语言和数据状态下设计好。</value>
+  </data>
+  <data name="CompareKitsMoreTeamTitle" xml:space="preserve">
+    <value>像团队一样工作的 AI</value>
+  </data>
+  <data name="CompareKitsMoreTeamText" xml:space="preserve">
+    <value>它会提问、规划、设计、构建、运行测试，并在说完成之前审查自己的工作。</value>
+  </data>
+  <data name="CompareKitsMoreDeployTitle" xml:space="preserve">
+    <value>部署到你自己的服务器</value>
+  </data>
+  <data name="CompareKitsMoreDeployText" xml:space="preserve">
+    <value>你的 AI 通过 GitHub 设置流水线，构建你的应用并将其部署到你租用的服务器上。</value>
+  </data>
+  <data name="CompareKitsMoreUpgradesTitle" xml:space="preserve">
+    <value>保留你更改的升级</value>
+  </data>
+  <data name="CompareKitsMoreUpgradesText" xml:space="preserve">
+    <value>你的 AI 会引入每个新版本（每月 500 多项改进），并保留你所做的更改。</value>
+  </data>
+  <data name="CompareKitsMoreWatchedTitle" xml:space="preserve">
+    <value>你的线上应用，持续受到监控</value>
+  </data>
+  <data name="CompareKitsMoreWatchedText" xml:space="preserve">
+    <value>健康检查和提醒按照设计绝不会触及应用的数据或用户，还有一个供用户查看的状态页面。</value>
+  </data>
+  <data name="CompareHubPageTitle" xml:space="preserve">
+    <value>bit Fabric 与托管式 AI 构建平台、代理和入门套件对比</value>
+  </data>
+  <data name="CompareHubDescription" xml:space="preserve">
+    <value>bit Fabric 与 Lovable、Bolt、Base44、Replit 和 v0，与在空项目上使用你自己的 AI，以及与入门套件的对比：并排比较，每项事实都附有来源。</value>
+  </data>
+  <data name="CompareHubTitle" xml:space="preserve">
+    <value>bit Fabric 的对比</value>
+  </data>
+  <data name="CompareHubAnswer" xml:space="preserve">
+    <value>如果你希望别人替你运行应用及其数据，适合选择托管式构建平台；如果你想自己挑选每个部分，适合让你的 AI 从空项目开始；如果你想一次性购买代码，适合选择入门套件。如果你希望你自己的 AI 从一个覆盖五个平台的完整应用开始，并且一切都在你自己的账户中，适合选择 bit Fabric。</value>
+  </data>
+  <data name="CompareHubTableTitle" xml:space="preserve">
+    <value>三种方式，以及 bit Fabric</value>
+  </data>
+  <data name="CompareHubSourceLine" xml:space="preserve">
+    <value>关于某个具名产品的每项事实都来自其开发商自己的页面，阅读于 {0}；下方每个页面都深入介绍其中一个。每个编号都指向其来源。</value>
+  </data>
+  <data name="CompareHubHostedDoesWell" xml:space="preserve">
+    <value>你的应用、数据库和用户账户在一个平台上由别人替你运行</value>
+  </data>
+  <data name="CompareHubEmptyDoesWell" xml:space="preserve">
+    <value>每个部分都归你所有，可使用你选择的任何技术栈</value>
+  </data>
+  <data name="CompareHubKitDoesWell" xml:space="preserve">
+    <value>一次付费，终身更新</value>
+  </data>
+  <data name="CompareHubHostedDayOne" xml:space="preserve">
+    <value>你提示出来的内容，运行在构建平台上</value>
+  </data>
+  <data name="CompareHubEmptyDayOne" xml:space="preserve">
+    <value>一个空文件夹</value>
+  </data>
+  <data name="CompareHubKitDayOne" xml:space="preserve">
+    <value>套件的代码，供你在其上构建</value>
+  </data>
+  <data name="CompareHubHostedWhere" xml:space="preserve">
+    <value>五个平台都能将代码同步到 Git，Base44 需要按年计费每月 $40 的套餐；你的应用运行在构建平台上</value>
+  </data>
+  <data name="CompareHubEmptyWhere" xml:space="preserve">
+    <value>你和你的 AI 放在哪里就在哪里</value>
+  </data>
+  <data name="CompareHubKitWhere" xml:space="preserve">
+    <value>你部署到哪里就在哪里</value>
+  </data>
+  <data name="CompareHubHostedStopPaying" xml:space="preserve">
+    <value>在 Lovable 上，点数为零时，应用的数据库、文件和用户账户会暂停，在它们重新运行之前数据无法导出</value>
+  </data>
+  <data name="CompareHubEmptyStopPaying" xml:space="preserve">
+    <value>应用的任何部分都不会暂停；只有构建需要等待</value>
+  </data>
+  <data name="CompareHubKitStopPaying" xml:space="preserve">
+    <value>什么都不会停止：你只付了一次钱</value>
+  </data>
+  <data name="CompareHubHostedPlatforms" xml:space="preserve">
+    <value>Web；Bolt 和 Replit 还能通过 Expo 构建移动应用，Base44 则提供一个显示你 Web 应用的移动应用。在这五个平台的文档中都没有找到面向用户的桌面应用</value>
+  </data>
+  <data name="CompareHubEmptyPlatforms" xml:space="preserve">
+    <value>每个平台都是需要构建和测试的又一个应用</value>
+  </data>
+  <data name="CompareHubKitPlatforms" xml:space="preserve">
+    <value>此处不做比较</value>
+  </data>
+  <data name="CompareHubHostedCost" xml:space="preserve">
+    <value>付费套餐起步价每月 $16 到 $30；在 Lovable 上，运行应用也用同样的点数支付</value>
+  </data>
+  <data name="CompareHubEmptyCost" xml:space="preserve">
+    <value>你的 AI 套餐，每月 $10 起</value>
+  </data>
+  <data name="CompareHubKitCost" xml:space="preserve">
+    <value>一次性 $199 到 €1,499</value>
+  </data>
+  <data name="CompareHubHostedLeaving" xml:space="preserve">
+    <value>应用的数据需要手动迁移：在 Lovable 上只能迁移到 Supabase，在 Bolt 的 Pro 上迁移到你自己的 Supabase，而 Base44 的导出不会复制任何数据</value>
+  </data>
+  <data name="CompareHubEmptyLeaving" xml:space="preserve">
+    <value>无所谓离开：你和你的项目之间没有任何公司</value>
+  </data>
+  <data name="CompareHubKitLeaving" xml:space="preserve">
+    <value>你购买的代码一直归你所有</value>
+  </data>
+</root>

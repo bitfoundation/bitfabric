@@ -2,6 +2,9 @@
 
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
+        <!-- A page's folder and the tour have a class of their own for their texts. Every other *Strings.resx is a part of LandingStrings. -->
+        <StringsClassName>LandingStrings</StringsClassName>
+        <StringsPartsExclude>Components/Pages/**;Components/Tour/**</StringsPartsExclude>
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
         <BlazorWebAssemblyPreserveCollationData>false</BlazorWebAssemblyPreserveCollationData>
         <BlazorWebAssemblyLoadAllGlobalizationData>false</BlazorWebAssemblyLoadAllGlobalizationData>
@@ -102,5 +105,7 @@
         <Content Remove="package*.json" />
         <None Include="package*.json" />
     </ItemGroup>
+
+    <Import Project="..\..\Strings.targets" />
 
 </Project>

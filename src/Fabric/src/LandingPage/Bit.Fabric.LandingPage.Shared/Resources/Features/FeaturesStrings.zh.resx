@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LearnMore" xml:space="preserve">
+    <value>了解更多</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+    <data name="ThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+    <data name="AssistantToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+    <data name="AssistantApprove" xml:space="preserve">
+    <value>允许</value>
+  </data>
+    <data name="AppDashboardTitle" xml:space="preserve">
+    <value>仪表板</value>
+  </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+    <value>员工</value>
+  </data>
+    <data name="RoleDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+    <data name="ReviewTab" xml:space="preserve">
+    <value>评审</value>
+  </data>
+    <data name="ThemeOverlayMenu" xml:space="preserve">
+    <value>菜单</value>
+  </data>
+    <data name="AppHomeMoreAbout" xml:space="preserve">
+    <value>更多关于 {0} 的信息</value>
+  </data>
+    <data name="AppHomeSeeHowWorks" xml:space="preserve">
+    <value>查看 {0} 的工作方式</value>
+  </data>
+    <data name="AppHomeChat" xml:space="preserve">
+    <value>聊天</value>
+  </data>
+    <data name="AppHomeReplay" xml:space="preserve">
+    <value>重播</value>
+  </data>
+    <data name="AppHomeScene" xml:space="preserve">
+    <value>场景 {0}</value>
+  </data>
+    <data name="AppHomeALandingPageThatScores100" xml:space="preserve">
+    <value>得分 100 分的落地页</value>
+  </data>
+    <data name="AppHomeAgenticBrowsing" xml:space="preserve">
+    <value>代理式浏览</value>
+  </data>
+    <data name="AppHomeAnswerAFewQuestionsPasteOneLineAnd" xml:space="preserve">
+    <value>回答几个问题，粘贴一行命令，你的项目就会在电脑上打开。</value>
+  </data>
+    <data name="AppHomeBuiltOnBitPlatform" xml:space="preserve">
+    <value>基于 bit platform 构建</value>
+  </data>
+    <data name="AppHomeEveryProjectGetsItsOwnLandingPageIn" xml:space="preserve">
+    <value>每个项目都有自己的落地页，支持它使用的每种语言，并配有自己的 AI 聊天功能。在手机上，它的得分是：</value>
+  </data>
+    <data name="AppHomeMeasuredWithPageSpeedOnAPhone" xml:space="preserve">
+    <value>使用手机上的 PageSpeed 测得。</value>
+  </data>
+    <data name="AppHomeOpenSourceAndTrusted" xml:space="preserve">
+    <value>开源，值得信赖</value>
+  </data>
+    <data name="AppHomeOpen" xml:space="preserve">
+    <value>打开 {0}</value>
+  </data>
+    <data name="AppHomeProjectsBuiltOnBitPlatform" xml:space="preserve">
+    <value>基于 bit platform 构建的项目</value>
+  </data>
+    <data name="AppHomeRealAppsBuiltTheWayYoursWillBeOpen" xml:space="preserve">
+    <value>真正的应用，按照你的应用将采用的方式构建。在自己的设备上打开它们。</value>
+  </data>
+    <data name="AppHomeSeeItForYourself" xml:space="preserve">
+    <value>亲自体验</value>
+  </data>
+    <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
+    <value>查看落地页</value>
+  </data>
+    <data name="AppHomeStartWithEverythingOwnAllOfIt" xml:space="preserve">
+    <value>从完整功能开始，全部归你所有。</value>
+  </data>
+    <data name="AppHomeVisit" xml:space="preserve">
+    <value>访问</value>
+  </data>
+    <data name="AppHomeYourAppStartsFullFeaturedNotFromAn" xml:space="preserve">
+    <value>你的应用一开始就功能齐全，而不是一个空项目：适用于每种设备的应用、完整的身份认证解决方案、AI 助手和管理面板，均在你的电脑上构建并运行在你自己的服务器上。</value>
+  </data>
+    <data name="AppHomeALocalModel" xml:space="preserve">
+    <value>本地模型</value>
+  </data>
+    <data name="AppHomeAddToCart" xml:space="preserve">
+    <value>加入购物车</value>
+  </data>
+    <data name="AppHomeAdmin" xml:space="preserve">
+    <value>管理员</value>
+  </data>
+    <data name="AppHomeBlueMug" xml:space="preserve">
+    <value>蓝色马克杯</value>
+  </data>
+    <data name="AppHomeBuildAndTests" xml:space="preserve">
+    <value>构建和测试</value>
+  </data>
+    <data name="AppHomeCall" xml:space="preserve">
+    <value>致电</value>
+  </data>
+    <data name="AppHomeCustomer" xml:space="preserve">
+    <value>客户</value>
+  </data>
+    <data name="AppHomeDatabase" xml:space="preserve">
+    <value>数据库</value>
+  </data>
+    <data name="AppHomeDoYouHaveTheBlueMugInStock" xml:space="preserve">
+    <value>你们有蓝色马克杯现货吗？</value>
+  </data>
+    <data name="AppHomeEmail" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+    <data name="AppHomeEmailIsnTAnswering" xml:space="preserve">
+    <value>电子邮件没有回复</value>
+  </data>
+    <data name="AppHomeEmma2Mugs" xml:space="preserve">
+    <value>Emma · 2 个马克杯</value>
+  </data>
+    <data name="AppHomeErrors" xml:space="preserve">
+    <value>错误</value>
+  </data>
+    <data name="AppHomeHandmadeMugsMadeToOrder" xml:space="preserve">
+    <value>手工制作、按订单生产的马克杯</value>
+  </data>
+    <data name="AppHomeHandmade350Ml" xml:space="preserve">
+    <value>手工制作，350 毫升 · {0}</value>
+  </data>
+    <data name="AppHomeJustPlaced" xml:space="preserve">
+    <value>刚刚下单</value>
+  </data>
+    <data name="AppHomeLaunch" xml:space="preserve">
+    <value>启动</value>
+  </data>
+    <data name="AppHomeLunch" xml:space="preserve">
+    <value>午餐</value>
+  </data>
+    <data name="AppHomeMessages" xml:space="preserve">
+    <value>消息</value>
+  </data>
+    <data name="AppHomeNew" xml:space="preserve">
+    <value>新建</value>
+  </data>
+    <data name="AppHomeNoahATeapot" xml:space="preserve">
+    <value>Noah · 一个茶壶</value>
+  </data>
+    <data name="AppHomeNovember" xml:space="preserve">
+    <value>十一月</value>
+  </data>
+    <data name="AppHomeOnItsWayItArrivesOnFridayMorning" xml:space="preserve">
+    <value>正在配送：周五上午送达。</value>
+  </data>
+    <data name="AppHomeOrder" xml:space="preserve">
+    <value>订单</value>
+  </data>
+    <data name="AppHomeOrder2" xml:space="preserve">
+    <value>订单 {0}</value>
+  </data>
+    <data name="AppHomePaid" xml:space="preserve">
+    <value>已付款</value>
+  </data>
+    <data name="AppHomeReady" xml:space="preserve">
+    <value>准备就绪</value>
+  </data>
+    <data name="AppHomeShipped" xml:space="preserve">
+    <value>已发货</value>
+  </data>
+    <data name="AppHomeShopNow" xml:space="preserve">
+    <value>立即购物</value>
+  </data>
+    <data name="AppHomeSignIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+    <data name="AppHomeStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+    <data name="AppHomeTotal" xml:space="preserve">
+    <value>总计</value>
+  </data>
+    <data name="AppHomeTrip" xml:space="preserve">
+    <value>行程</value>
+  </data>
+    <data name="AppHomeUpdatedToVersion" xml:space="preserve">
+    <value>已更新至版本 {0}</value>
+  </data>
+    <data name="AppHomeUsers" xml:space="preserve">
+    <value>用户</value>
+  </data>
+    <data name="AppHomeVersion" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+    <data name="AppHomeWhereSMyOrder" xml:space="preserve">
+    <value>我的订单在哪里？</value>
+  </data>
+    <data name="AppHomeYourServer" xml:space="preserve">
+    <value>你的服务器</value>
+  </data>
+    <data name="AppHomeOrdersThisWeek" xml:space="preserve">
+    <value>本周订单</value>
+  </data>
+    <data name="AppHomeOf" xml:space="preserve">
+    <value>{0}–{1} / {2}</value>
+  </data>
+    <data name="AppHomeSaved" xml:space="preserve">
+    <value>✓ 已保存</value>
+  </data>
+    <data name="AppHomeABackOfficeBuiltOnTheSameTemplateA" xml:space="preserve">
+    <value>基于同一模板构建的后台：实时仪表板、产品、用户及其角色。</value>
+  </data>
+    <data name="AppHomeAProTeamOfAIAgents" xml:space="preserve">
+    <value>一支专业的 AI 智能体团队</value>
+  </data>
+    <data name="AppHomeAShopBuiltOnTheSameTemplateProduct" xml:space="preserve">
+    <value>基于同一模板构建的商店：产品页面即时打开，并且便于 Google 读取。</value>
+  </data>
+    <data name="AppHomeAdminPanelDemo" xml:space="preserve">
+    <value>管理面板演示</value>
+  </data>
+    <data name="AppHomeAgentsThatWorkLikeASeasonedProduct" xml:space="preserve">
+    <value>像资深产品设计师和高级软件工程师一样工作的智能体，会帮助你构建设计出色、安全可靠的产品。</value>
+  </data>
+    <data name="AppHomeAnIoTAndMachineLearningPlatformFor" xml:space="preserve">
+    <value>面向采矿业的物联网和机器学习平台。</value>
+  </data>
+    <data name="AppHomeAppsForDrivers" xml:space="preserve">
+    <value>面向司机的应用。</value>
+  </data>
+    <data name="AppHomeAppsForMoreThan500000Students" xml:space="preserve">
+    <value>面向超过 500,000 名学生的应用。</value>
+  </data>
+    <data name="AppHomeBestPractices" xml:space="preserve">
+    <value>最佳实践</value>
+  </data>
+    <data name="AppHomeEveryAppItBuildsAgentStudioAmongThem" xml:space="preserve">
+    <value>它构建的每个应用，包括 Agent Studio。</value>
+  </data>
+    <data name="AppHomeFullFeaturedFromDayOne" xml:space="preserve">
+    <value>从第一天起功能齐全</value>
+  </data>
+    <data name="AppHomeSalesDemo" xml:space="preserve">
+    <value>销售演示</value>
+  </data>
+    <data name="AppHomeStandardOpenCodeThatRunsAnywhereKeep" xml:space="preserve">
+    <value>标准、开放的代码，可在任何地方运行。继续与我们一起、独立开发，或与任何其他人一起开发</value>
+  </data>
+    <data name="AppHomeTheCodeTheServerAndYourUsersDataAre" xml:space="preserve">
+    <value>代码、服务器和用户数据都归您所有，并存储在您自己的数据库中</value>
+  </data>
+    <data name="AppHomeWeb" xml:space="preserve">
+    <value>Web</value>
+  </data>
+    <data name="AppHomeYouNeverStartFromAnEmptyProjectWhat" xml:space="preserve">
+    <value>您永远不会从空项目开始：每个应用所需的功能都已构建并经过测试，因此 AI 可以直接构建您的想法</value>
+  </data>
+    <data name="AppHomeZeroLockIn" xml:space="preserve">
+    <value>零锁定</value>
+  </data>
+    <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
+    <value>bit Fabric 本身就是用 bit Fabric 构建的。您现在正在使用它的网站，它也同时支持 Android、iOS、Windows 和 macOS</value>
+  </data>
+    <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
+    <value>bit Fabric 永远看不到您的代码、数据或提示词</value>
+  </data>
+    <data name="AppHomeGoingLiveTitle" xml:space="preserve">
+    <value>新版本上线时，用户照常使用</value>
+    </data>
+    <data name="AppHomeGoingLiveIntro" xml:space="preserve">
+    <value>没有人会看到维护页面；即使出了问题，用户也不受任何影响。</value>
+    </data>
+    <data name="AppHomeGoingLivePicture" xml:space="preserve">
+    <value>新版本上线期间，你的访客始终能正常访问</value>
+    </data>
+    <data name="AppHomeGoingLiveServed" xml:space="preserve">
+      <value>你的访客全程都能正常访问</value>
+    </data>
+    <data name="AppHomeGoingLiveServedText" xml:space="preserve">
+      <value>没有维护页面，也无需等待。</value>
+    </data>
+    <data name="AppHomeGoingLiveOld" xml:space="preserve">
+      <value>旧版本继续运行</value>
+    </data>
+    <data name="AppHomeGoingLiveNew" xml:space="preserve">
+      <value>新版本在它旁边启动</value>
+    </data>
+    <data name="AppHomeGoingLiveBoth" xml:space="preserve">
+      <value>两个版本短暂并行，没有人会被中断</value>
+    </data>
+    <data name="AppHomeGoingLiveGone" xml:space="preserve">
+      <value>然后旧版本退场</value>
+    </data>
+    <data name="AppHomeGoingLiveData" xml:space="preserve">
+    <value>先准备好你的数据</value>
+    </data>
+    <data name="AppHomeProtectionTitle" xml:space="preserve">
+    <value>线上应用，安全地守在门后</value>
+    </data>
+    <data name="AppHomeProtectionIntro" xml:space="preserve">
+    <value>访客走一扇受保护的门，团队走另一扇，其他人则无路可入。</value>
+    </data>
+    <data name="AppHomeProtectionPicture" xml:space="preserve">
+    <value>通往你应用的两扇门</value>
+    </data>
+    <data name="AppHomeProtectionAnyone" xml:space="preserve">
+      <value>互联网上的其他任何人</value>
+    </data>
+    <data name="AppHomeProtectionAnyoneText" xml:space="preserve">
+      <value>找不到任何入口。</value>
+    </data>
+    <data name="AppHomeProtectionFront" xml:space="preserve">
+      <value>正门</value>
+    </data>
+    <data name="AppHomeProtectionFrontText" xml:space="preserve">
+      <value>Cloudflare 放行访客并拦截攻击。</value>
+    </data>
+    <data name="AppHomeProtectionDashboards" xml:space="preserve">
+      <value>仪表板和工具</value>
+    </data>
+    <data name="AppHomeProtectionStaff" xml:space="preserve">
+      <value>员工通道</value>
+    </data>
+    <data name="AppHomeProtectionStaffText" xml:space="preserve">
+      <value>团队需先登录，其他人到不了这里。</value>
+    </data>
+    <data name="AppHomeProtectionTeam" xml:space="preserve">
+      <value>你的团队</value>
+    </data>
+    <data name="AppHomeProtectionNoWayIn" xml:space="preserve">
+      <value>无路可入</value>
+    </data>
+    <data name="AppHomeProtectionVisitors" xml:space="preserve">
+    <value>你的访客</value>
+    </data>
+    <data name="AppHomeProtectionServer" xml:space="preserve">
+    <value>你的服务器</value>
+    </data>
+    <data name="AppHomeProtectionWebsite" xml:space="preserve">
+    <value>你的网站和应用</value>
+    </data>
+    <data name="AppHomeProtectionData" xml:space="preserve">
+    <value>你的数据</value>
+    </data>
+    <data name="AppHomeTestItYourself" xml:space="preserve">
+    <value>亲自测试</value>
+    </data>
+    <data name="AppHomeAiDlcTitle" xml:space="preserve">
+    <value>AI 就是你的开发者</value>
+  </data>
+    <data name="AppHomeAiDlcIntro" xml:space="preserve">
+    <value>让不懂技术的人也能得到高质量的成果。你的 AI 会像一支经验丰富的开发团队那样构建每个功能：动手前先提问，先听取你对设计的反馈，再测试并审查自己的工作。</value>
+  </data>
+    <data name="AppHomeAiDlcPicture" xml:space="preserve">
+    <value>你的 AI 如何一步步构建一项功能</value>
+  </data>
+    <data name="AppHomeAiDlcAsk" xml:space="preserve">
+    <value>你提出一项功能</value>
+  </data>
+    <data name="AppHomeAiDlcAskText" xml:space="preserve">
+    <value>用你自己的话说。</value>
+  </data>
+    <data name="AppHomeAiDlcQuestions" xml:space="preserve">
+    <value>它会询问需要了解的一切</value>
+  </data>
+    <data name="AppHomeAiDlcQuestionsText" xml:space="preserve">
+    <value>每种情况都问清楚，再写代码。</value>
+  </data>
+    <data name="AppHomeAiDlcPlan" xml:space="preserve">
+    <value>它规划工作</value>
+  </data>
+    <data name="AppHomeAiDlcPlanText" xml:space="preserve">
+    <value>按顺序拆成小步骤，并由你确认。</value>
+  </data>
+    <data name="AppHomeAiDlcDesign" xml:space="preserve">
+    <value>你在 Workbench 中对设计提出反馈</value>
+  </data>
+    <data name="AppHomeAiDlcDesignText" xml:space="preserve">
+    <value>涵盖每种状态、每种设备，以及浅色和深色模式。</value>
+  </data>
+    <data name="AppHomeAiDlcBuild" xml:space="preserve">
+    <value>它把功能构建到你的应用中</value>
+  </data>
+    <data name="AppHomeAiDlcBuildText" xml:space="preserve">
+    <value>在你批准设计之后，而不是之前。</value>
+  </data>
+    <data name="AppHomeAiDlcTests" xml:space="preserve">
+    <value>自动化测试</value>
+  </data>
+    <data name="AppHomeAiDlcTestsText" xml:space="preserve">
+    <value>像真实用户一样，在网页和手机上运行。</value>
+  </data>
+    <data name="AppHomeAiDlcReview" xml:space="preserve">
+    <value>它审查自己的工作</value>
+  </data>
+    <data name="AppHomeAiDlcReviewText" xml:space="preserve">
+    <value>对照你项目的规则。</value>
+  </data>
+    <data name="AppHomeAiDlcReady" xml:space="preserve">
+    <value>可以试用了</value>
+  </data>
+    <data name="AppHomeAiDlcReadyText" xml:space="preserve">
+    <value>在你的测试站点上。</value>
+  </data>
+    <data name="AppHomeAiDlcYouApprove" xml:space="preserve">
+    <value>你批准</value>
+  </data>
+    <data name="AppHomeCostOptimizedText" xml:space="preserve">
+    <value>我们不收取任何点数（credits），架构也让账单保持在低位：别处要收费的许多东西在这里都是免费的，下方本站自己的月度账单就是证明。</value>
+  </data>
+    <data name="ContentsPageTitle" xml:space="preserve">
+    <value>bit Fabric，一页看全</value>
+  </data>
+    <data name="ContentsPageDescription" xml:space="preserve">
+    <value>一页了解 bit Fabric 的全部：它增加了什么、与其他方案相比如何、项目起步自带的每项功能（每项都配有短片），以及 bitfabric.co 的运行成本。</value>
+  </data>
+    <data name="FeaturesPageTitle" xml:space="preserve">
+    <value>bit Fabric：每个项目都自带什么</value>
+  </data>
+    <data name="FeaturesPageDescription" xml:space="preserve">
+    <value>身份认证、多租户、管理后台、AI 助手，以及 Web、Android、iOS、Windows 和 macOS 应用，都在你的第一个提示词之前构建并测试好。每项都配有一段短片。</value>
+  </data>
+    <data name="FeaturesLead" xml:space="preserve">
+    <value>这一切都在你的第一个提示词之前构建并测试好，就在你自己的代码仓库里，你的 AI 可以阅读和修改每一行。点卡片上的 ⓘ，看一段短片。</value>
+  </data>
+</root>

@@ -1,0 +1,793 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+  <data name="ForCheckedOnDate" xml:space="preserve">
+    <value>21 November 2026</value>
+  </data>
+  <data name="ForHubName" xml:space="preserve">
+    <value>AI agents</value>
+  </data>
+  <data name="ForAllAgents" xml:space="preserve">
+    <value>All agents</value>
+  </data>
+  <data name="ForPageTitle" xml:space="preserve">
+    <value>bit Fabric for {0}: start on an app that's already built</value>
+  </data>
+  <data name="ForTitle" xml:space="preserve">
+    <value>{0}, on an app that's already built</value>
+  </data>
+  <data name="ForLeadStart" xml:space="preserve">
+    <value>{0} opens a project that already has a complete identity solution, an admin panel and apps for web, Android, iOS, Windows and macOS, built and tested.</value>
+  </data>
+  <data name="ForReadsTitle" xml:space="preserve">
+    <value>What {0} finds in your project</value>
+  </data>
+  <data name="ForReadsIntro" xml:space="preserve">
+    <value>Every project comes with these files, and {0} reads them on its own.</value>
+  </data>
+  <data name="ForLineAgentsMd" xml:space="preserve">
+    <value>What your project is built with, its rules and its commands.</value>
+  </data>
+  <data name="ForLineSkills" xml:space="preserve">
+    <value>The skills, each used when your request fits it.</value>
+  </data>
+  <data name="ForLineSkillsTrusted" xml:space="preserve">
+    <value>The skills, once you trust the project.</value>
+  </data>
+  <data name="ForLineTools" xml:space="preserve">
+    <value>Its tools: your libraries' docs, a browser to try your app, and your live app's state, read only.</value>
+  </data>
+  <data name="ForSkillsTitle" xml:space="preserve">
+    <value>What it can do from day one</value>
+  </data>
+  <data name="ForSkillAiDlcTitle" xml:space="preserve">
+    <value>Build a feature like a team</value>
+  </data>
+  <data name="ForSkillAiDlcText" xml:space="preserve">
+    <value>It asks what it needs to know, plans, shows you the design, then builds, tests and reviews before it says it's done.</value>
+  </data>
+  <data name="ForSkillWorkbenchTitle" xml:space="preserve">
+    <value>See each page before it's built</value>
+  </data>
+  <data name="ForSkillWorkbenchText" xml:space="preserve">
+    <value>It designs the page on sample data, on phones and computers, in light and dark, and you comment right on it.</value>
+  </data>
+  <data name="ForSkillDeployTitle" xml:space="preserve">
+    <value>Go live where you choose</value>
+  </data>
+  <data name="ForSkillDeployText" xml:space="preserve">
+    <value>Your project is built to publish straight to Azure and AWS, or to whichever of the world's best hosts you choose. Your AI sets up its secrets and your domain, then deploys from your own repository.</value>
+  </data>
+  <data name="ForSkillDeployHow" xml:space="preserve">
+    <value>Your project is built on Aspire, a mature project of Microsoft's, which turns it into a deployment for Kubernetes, Docker Compose, AWS or Azure with little effort. Any other host, such as Hetzner, Contabo or Google Cloud, runs one of the first two, Docker Compose or Kubernetes. So you can pick a cloud that runs your app for you, or a server of your own.</value>
+  </data>
+  <data name="ForSkillPortTitle" xml:space="preserve">
+    <value>Bring an existing app over</value>
+  </data>
+  <data name="ForSkillPortText" xml:space="preserve">
+    <value>It rebuilds an existing app's features on your project and checks that nothing was left behind.</value>
+  </data>
+  <data name="ForSkillTroubleshootTitle" xml:space="preserve">
+    <value>Find what went wrong in the live app</value>
+  </data>
+  <data name="ForSkillTroubleshootText" xml:space="preserve">
+    <value>It reads the live app's errors and logs without changing anything there, then fixes the cause with a test.</value>
+  </data>
+  <data name="ForSkillRebrandTitle" xml:space="preserve">
+    <value>Give it your brand's look</value>
+  </data>
+  <data name="ForSkillRebrandText" xml:space="preserve">
+    <value>It restyles the whole app from a site, a design file or a few words, in light and dark.</value>
+  </data>
+  <data name="ForSetupTitle" xml:space="preserve">
+    <value>How to start</value>
+  </data>
+  <data name="ForStepQuestionsTitle" xml:space="preserve">
+    <value>Answer a few questions</value>
+  </data>
+  <data name="ForStepQuestionsText" xml:space="preserve">
+    <value>On the Get started page: a name, the platforms you want and what the app must do. No account needed.</value>
+  </data>
+  <data name="ForStepLineTitle" xml:space="preserve">
+    <value>Paste one line</value>
+  </data>
+  <data name="ForStepLineText" xml:space="preserve">
+    <value>The page gives you one line for your computer, and your project lands in a folder of yours.</value>
+  </data>
+  <data name="ForStepAskTitle" xml:space="preserve">
+    <value>Ask for your first feature</value>
+  </data>
+  <data name="ForStepAskText" xml:space="preserve">
+    <value>Type {0} and say what you want, in your own words.</value>
+  </data>
+  <data name="ForStepAskPlainText" xml:space="preserve">
+    <value>Say what you want, in your own words, and that it should follow the {0} skill.</value>
+  </data>
+  <data name="ForCostTitle" xml:space="preserve">
+    <value>What it costs</value>
+  </data>
+  <data name="ForCostFabricText" xml:space="preserve">
+    <value>Your first project is free, €10 a month covers up to 3 projects and €80 every project, and bit Fabric sells no AI credits.</value>
+  </data>
+  <data name="ForCostServerTitle" xml:space="preserve">
+    <value>Your server</value>
+  </data>
+  <data name="ForCostServerValue" xml:space="preserve">
+    <value>About {0} a month</value>
+  </data>
+  <data name="ForCostServerText" xml:space="preserve">
+    <value>A Linux server of your own and a domain run your app.</value>
+  </data>
+  <data name="ForOthersTitle" xml:space="preserve">
+    <value>Ready for these too</value>
+  </data>
+  <data name="ForSourcesIntro" xml:space="preserve">
+    <value>Each page was read on {0}. The small numbers lead here.</value>
+  </data>
+  <data name="ForSeePage" xml:space="preserve">
+    <value>See how it works</value>
+  </data>
+  <data name="ForQuestionSwitch" xml:space="preserve">
+    <value>Can I move to another agent later?</value>
+  </data>
+  <data name="ForAnswerSwitch" xml:space="preserve">
+    <value>Yes. The files for each agent sit side by side in your project and lead to the same skills, so a team can even use two at once.</value>
+  </data>
+  <data name="ForQuestionSees" xml:space="preserve">
+    <value>Does bit Fabric see my prompts or my code?</value>
+  </data>
+  <data name="ForAnswerSees" xml:space="preserve">
+    <value>No. bit Fabric never sees your code, data or prompts. You choose which AI sees your code, and on what terms.</value>
+  </data>
+  <data name="ForModelsSkillLine" xml:space="preserve">
+    <value>Call a skill the way your agent does: a slash and its name in Copilot and Claude Code, $ and its name in Codex.</value>
+  </data>
+  <data name="ForHubPageTitle" xml:space="preserve">
+    <value>bit Fabric with your AI agent: Copilot, Claude Code, Codex, Cursor and more</value>
+  </data>
+  <data name="ForHubDescription" xml:space="preserve">
+    <value>Every bit Fabric project comes with the instructions, skills and tools that GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie and Devin Desktop read on their own. Or bring DeepSeek, Qwen, Kimi or a model on your computer.</value>
+  </data>
+  <data name="ForHubTitle" xml:space="preserve">
+    <value>Eight AI agents know your project before your first prompt</value>
+  </data>
+  <data name="ForHubLead" xml:space="preserve">
+    <value>Each one finds its instructions, the skills that make it work like a team, and its tools, in files your project already has. Open the project in the agent you pay for today, and in another one tomorrow.</value>
+  </data>
+  <data name="ForMatrixTitle" xml:space="preserve">
+    <value>What each one reads on its own</value>
+  </data>
+  <data name="ForMatrixIntro" xml:space="preserve">
+    <value>Nothing to install or paste: these files come with every project.</value>
+  </data>
+  <data name="ForColumnAgent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="ForColumnInstructions" xml:space="preserve">
+    <value>Instructions</value>
+  </data>
+  <data name="ForColumnSkills" xml:space="preserve">
+    <value>Skills</value>
+  </data>
+  <data name="ForColumnCall" xml:space="preserve">
+    <value>Calling a skill</value>
+  </data>
+  <data name="ForColumnTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="ForCallByDescription" xml:space="preserve">
+    <value>Picked by its description</value>
+  </data>
+  <data name="ForMatrixSourceLine" xml:space="preserve">
+    <value>Each cell is from the agent's own documentation, read on {0}.</value>
+  </data>
+  <data name="ForAgentsTitle" xml:space="preserve">
+    <value>A page for each</value>
+  </data>
+  <data name="ForAgentsIntro" xml:space="preserve">
+    <value>How to start, how to call a skill and what it costs, in the agent you use.</value>
+  </data>
+  <data name="ForModelsTitle" xml:space="preserve">
+    <value>Or a model of your choice</value>
+  </data>
+  <data name="ForModelsIntro" xml:space="preserve">
+    <value>Copilot, Claude Code and Codex also take a model you pick, with your own key or on your own computer.</value>
+  </data>
+  <data name="ForQuestionNotListed" xml:space="preserve">
+    <value>What if my agent isn't here?</value>
+  </data>
+  <data name="ForAnswerNotListed" xml:space="preserve">
+    <value>Most agents read AGENTS.md, the open format for an agent's instructions, and every project has one. Point yours to it, and to the skills in .agents/skills.</value>
+  </data>
+  <data name="ForQuestionWhich" xml:space="preserve">
+    <value>Which one should I pick?</value>
+  </data>
+  <data name="ForAnswerWhich" xml:space="preserve">
+    <value>The one you already pay for: a project works the same in each. Each page says what its plan costs.</value>
+  </data>
+  <data name="ForCopilotDescription" xml:space="preserve">
+    <value>GitHub Copilot on a bit Fabric project: it reads AGENTS.md and the project's skills on its own in VS Code, Visual Studio, JetBrains IDEs and the terminal, and takes a model of your choice with your own key.</value>
+  </data>
+  <data name="ForCopilotLead" xml:space="preserve">
+    <value>It reads the project's instructions and skills on its own, so your requests go to your idea.</value>
+  </data>
+  <data name="ForCopilotCard" xml:space="preserve">
+    <value>In VS Code, Visual Studio, JetBrains IDEs or the terminal.</value>
+  </data>
+  <data name="ForCopilotDoesWell" xml:space="preserve">
+    <value>Copilot works in the editors many teams already use: VS Code, Visual Studio, JetBrains IDEs, Xcode, Eclipse and more.</value>
+  </data>
+  <data name="ForLineCopilotInstructions" xml:space="preserve">
+    <value>A few lines for Copilot alone, on top of AGENTS.md.</value>
+  </data>
+  <data name="ForLineCopilotAgents" xml:space="preserve">
+    <value>The same skills as custom agents, to pick from Copilot's list of agents.</value>
+  </data>
+  <data name="ForCopilotSkillLine" xml:space="preserve">
+    <value>Type / in Copilot Chat and pick the skill, or just ask: Copilot loads one when your request fits it.</value>
+  </data>
+  <data name="ForCopilotStepTitle" xml:space="preserve">
+    <value>Open it in VS Code</value>
+  </data>
+  <data name="ForCopilotStepText" xml:space="preserve">
+    <value>Open the project's folder, then Copilot Chat. Visual Studio, JetBrains IDEs, the Copilot CLI and Copilot on GitHub.com use the same skills.</value>
+  </data>
+  <data name="ForCopilotCostValue" xml:space="preserve">
+    <value>From $0 a month</value>
+  </data>
+  <data name="ForCopilotCostText" xml:space="preserve">
+    <value>Copilot Free to start; Pro is $10 a month.</value>
+  </data>
+  <data name="ForCopilotQuestionPlan" xml:space="preserve">
+    <value>Do I need a paid Copilot plan?</value>
+  </data>
+  <data name="ForCopilotAnswerPlan" xml:space="preserve">
+    <value>No. Copilot Free works, and a model you add with your own key works even without a Copilot plan. Pro is $10 a month.</value>
+  </data>
+  <data name="ForCopilotQuestionModels" xml:space="preserve">
+    <value>Can Copilot use DeepSeek, Qwen or a model on my computer?</value>
+  </data>
+  <data name="ForCopilotAnswerModels" xml:space="preserve">
+    <value>Yes. Add it in VS Code with your own key: Manage Language Models, then Add Models. The provider bills you, and it doesn't count against Copilot's limits.</value>
+  </data>
+  <data name="ForClaudeDescription" xml:space="preserve">
+    <value>Claude Code on a bit Fabric project: CLAUDE.md, the project's skills as slash commands and its tools, read on their own, then how to start and what it costs.</value>
+  </data>
+  <data name="ForClaudeLead" xml:space="preserve">
+    <value>It reads CLAUDE.md and the project's skills on its own, and you call each skill with a slash.</value>
+  </data>
+  <data name="ForClaudeCard" xml:space="preserve">
+    <value>In the terminal, your editor, the desktop app or the browser.</value>
+  </data>
+  <data name="ForClaudeDoesWell" xml:space="preserve">
+    <value>Claude Code works in the terminal, in your editor, in the desktop app and in the browser.</value>
+  </data>
+  <data name="ForLineClaudeMd" xml:space="preserve">
+    <value>Brings in AGENTS.md, so Claude Code reads the same rules as every other agent.</value>
+  </data>
+  <data name="ForLineClaudeSkills" xml:space="preserve">
+    <value>The skills, each a slash command.</value>
+  </data>
+  <data name="ForLineClaudeSettings" xml:space="preserve">
+    <value>Turns the project's tools on, so Claude Code doesn't ask each time.</value>
+  </data>
+  <data name="ForClaudeSkillLine" xml:space="preserve">
+    <value>Type / and the skill's name, or just ask: Claude uses a skill when your request fits it.</value>
+  </data>
+  <data name="ForClaudeStepTitle" xml:space="preserve">
+    <value>Start Claude Code in it</value>
+  </data>
+  <data name="ForClaudeStepText" xml:space="preserve">
+    <value>Run claude in the project's folder, or open the folder in VS Code with the Claude Code extension.</value>
+  </data>
+  <data name="ForClaudeCostValue" xml:space="preserve">
+    <value>From $20 a month</value>
+  </data>
+  <data name="ForClaudeCostText" xml:space="preserve">
+    <value>Claude Pro, with Claude Code; $17 a month billed yearly.</value>
+  </data>
+  <data name="ForClaudeQuestionModels" xml:space="preserve">
+    <value>Can Claude Code use another model?</value>
+  </data>
+  <data name="ForClaudeAnswerModels" xml:space="preserve">
+    <value>Yes. DeepSeek, Kimi, Qwen, GLM and MiniMax each publish how to run it on theirs, and Ollama runs it on a model on your computer.</value>
+  </data>
+  <data name="ForCodexDescription" xml:space="preserve">
+    <value>OpenAI Codex on a bit Fabric project: AGENTS.md, the project's skills called with $ and its tools, read on their own, then how to start and what it costs.</value>
+  </data>
+  <data name="ForCodexLead" xml:space="preserve">
+    <value>It reads AGENTS.md and the project's skills on its own, and you call each skill with $.</value>
+  </data>
+  <data name="ForCodexCard" xml:space="preserve">
+    <value>In the Codex app, your editor or the terminal.</value>
+  </data>
+  <data name="ForCodexDoesWell" xml:space="preserve">
+    <value>Codex works on the web, in the terminal, in your editor and on iOS, with a ChatGPT plan.</value>
+  </data>
+  <data name="ForLineCodexConfig" xml:space="preserve">
+    <value>Its tools, once you trust the project.</value>
+  </data>
+  <data name="ForCodexSkillLine" xml:space="preserve">
+    <value>Type $ and the skill's name, or /skills to pick one.</value>
+  </data>
+  <data name="ForCodexStepTitle" xml:space="preserve">
+    <value>Open it in Codex</value>
+  </data>
+  <data name="ForCodexStepText" xml:space="preserve">
+    <value>In the Codex app, your editor or the terminal. Trust the project when Codex asks, so it loads the project's tools.</value>
+  </data>
+  <data name="ForCodexCostValue" xml:space="preserve">
+    <value>From $20 a month</value>
+  </data>
+  <data name="ForCodexCostText" xml:space="preserve">
+    <value>ChatGPT Plus, with Codex; Go, at $8 a month, is for lighter tasks.</value>
+  </data>
+  <data name="ForCodexQuestionLocal" xml:space="preserve">
+    <value>Can Codex use a model on my computer?</value>
+  </data>
+  <data name="ForCodexAnswerLocal" xml:space="preserve">
+    <value>Yes. Ollama starts Codex on a local model with one command: ollama launch codex.</value>
+  </data>
+  <data name="ForCursorDescription" xml:space="preserve">
+    <value>Cursor on a bit Fabric project: AGENTS.md, the project's skills as slash commands and its tools, read on their own, then how to start and which plan has which models.</value>
+  </data>
+  <data name="ForCursorLead" xml:space="preserve">
+    <value>It reads AGENTS.md and the project's skills on its own, and you call each skill with a slash in Agent chat.</value>
+  </data>
+  <data name="ForCursorCard" xml:space="preserve">
+    <value>In Cursor's editor, with its Agent chat.</value>
+  </data>
+  <data name="ForCursorDoesWell" xml:space="preserve">
+    <value>Cursor's paid plans come with its own models, in a pool of usage that refreshes every week.</value>
+  </data>
+  <data name="ForCursorSkillLine" xml:space="preserve">
+    <value>Type / in Agent chat and search for the skill.</value>
+  </data>
+  <data name="ForCursorStepTitle" xml:space="preserve">
+    <value>Open it in Cursor</value>
+  </data>
+  <data name="ForCursorStepText" xml:space="preserve">
+    <value>Open the project's folder, then the Agent chat.</value>
+  </data>
+  <data name="ForCursorCostValue" xml:space="preserve">
+    <value>From $8 a month</value>
+  </data>
+  <data name="ForCursorCostText" xml:space="preserve">
+    <value>Plus, with Cursor's own models; Premium, at $30 a month, adds models from other makers.</value>
+  </data>
+  <data name="ForCursorQuestionModels" xml:space="preserve">
+    <value>Which Cursor plan has Claude and GPT models?</value>
+  </data>
+  <data name="ForCursorAnswerModels" xml:space="preserve">
+    <value>Premium and above, at their makers' list prices from prepaid credit. Plus has Cursor's own models.</value>
+  </data>
+  <data name="ForAntigravityDescription" xml:space="preserve">
+    <value>Google Antigravity on a bit Fabric project: AGENTS.md and the project's skills, read on their own and followed by their description, then how to start and its free plan.</value>
+  </data>
+  <data name="ForAntigravityLead" xml:space="preserve">
+    <value>In its app, its CLI or its editor extensions, it reads AGENTS.md and the project's skills on its own.</value>
+  </data>
+  <data name="ForAntigravityCard" xml:space="preserve">
+    <value>In its app, its CLI or its editor extensions.</value>
+  </data>
+  <data name="ForAntigravityDoesWell" xml:space="preserve">
+    <value>Antigravity runs agents in parallel in the background, from its app, its CLI and its editor extensions.</value>
+  </data>
+  <data name="ForAntigravityTools" xml:space="preserve">
+    <value>Tools are added in Antigravity itself: type /mcp to open its MCP manager.</value>
+  </data>
+  <data name="ForAntigravitySkillLine" xml:space="preserve">
+    <value>Antigravity reads each skill's name and description on every turn, and follows the one your request fits.</value>
+  </data>
+  <data name="ForAntigravityStepTitle" xml:space="preserve">
+    <value>Open it in Antigravity</value>
+  </data>
+  <data name="ForAntigravityStepText" xml:space="preserve">
+    <value>In the app, or run agy in the project's folder.</value>
+  </data>
+  <data name="ForAntigravityCostValue" xml:space="preserve">
+    <value>From $0 a month</value>
+  </data>
+  <data name="ForAntigravityCostText" xml:space="preserve">
+    <value>A free plan to start; Google AI Pro and Ultra raise the limits.</value>
+  </data>
+  <data name="ForAntigravityQuestionGemini" xml:space="preserve">
+    <value>I used Gemini CLI. Does my project still work?</value>
+  </data>
+  <data name="ForAntigravityAnswerGemini" xml:space="preserve">
+    <value>Yes. Antigravity reads the same AGENTS.md and GEMINI.md, and Google moved Google AI Pro and Ultra from Gemini CLI to Antigravity CLI.</value>
+  </data>
+  <data name="ForGeminiDescription" xml:space="preserve">
+    <value>Gemini CLI on a bit Fabric project: GEMINI.md, a slash command for each skill and its tools, read on their own, and which accounts it serves today.</value>
+  </data>
+  <data name="ForGeminiLead" xml:space="preserve">
+    <value>It reads GEMINI.md, the project's skills and a slash command for each of them on its own.</value>
+  </data>
+  <data name="ForGeminiCard" xml:space="preserve">
+    <value>In your terminal, with a license or an API key.</value>
+  </data>
+  <data name="ForGeminiDoesWell" xml:space="preserve">
+    <value>Google keeps Gemini CLI up to date for teams with a Gemini Code Assist license, and for paid Gemini API keys.</value>
+  </data>
+  <data name="ForLineGeminiMd" xml:space="preserve">
+    <value>Brings in AGENTS.md, so Gemini reads the same rules as every other agent.</value>
+  </data>
+  <data name="ForLineGeminiCommands" xml:space="preserve">
+    <value>A slash command for each skill.</value>
+  </data>
+  <data name="ForGeminiSkillLine" xml:space="preserve">
+    <value>Type / and the skill's name: the project gives each skill a command.</value>
+  </data>
+  <data name="ForGeminiStepTitle" xml:space="preserve">
+    <value>Start Gemini CLI in it</value>
+  </data>
+  <data name="ForGeminiStepText" xml:space="preserve">
+    <value>Run gemini in the project's folder.</value>
+  </data>
+  <data name="ForGeminiCostValue" xml:space="preserve">
+    <value>A license or an API key</value>
+  </data>
+  <data name="ForGeminiCostText" xml:space="preserve">
+    <value>A Gemini Code Assist license, or a paid Gemini API key.</value>
+  </data>
+  <data name="ForGeminiQuestionAccount" xml:space="preserve">
+    <value>Does Gemini CLI work with my personal Google account?</value>
+  </data>
+  <data name="ForGeminiAnswerAccount" xml:space="preserve">
+    <value>Not since 18 June 2026, when it stopped serving Google AI Pro, Ultra and free personal use. Antigravity reads the same project.</value>
+  </data>
+  <data name="ForJunieDescription" xml:space="preserve">
+    <value>JetBrains Junie on a bit Fabric project: AGENTS.md, the project's skills and its tools, read on their own, then how to start and what it costs.</value>
+  </data>
+  <data name="ForJunieLead" xml:space="preserve">
+    <value>In your JetBrains IDE or the terminal, it reads AGENTS.md, the project's skills and its tools on its own.</value>
+  </data>
+  <data name="ForJunieCard" xml:space="preserve">
+    <value>In JetBrains IDEs or the terminal.</value>
+  </data>
+  <data name="ForJunieDoesWell" xml:space="preserve">
+    <value>Junie works inside JetBrains IDEs and in the terminal, with the same skills in both.</value>
+  </data>
+  <data name="ForJunieSkillLine" xml:space="preserve">
+    <value>Type / and the skill's name, or $ to pick one.</value>
+  </data>
+  <data name="ForJunieStepTitle" xml:space="preserve">
+    <value>Open it in your JetBrains IDE</value>
+  </data>
+  <data name="ForJunieStepText" xml:space="preserve">
+    <value>Open the project's folder, then Junie. Or run Junie in the terminal.</value>
+  </data>
+  <data name="ForJunieCostValue" xml:space="preserve">
+    <value>With JetBrains AI</value>
+  </data>
+  <data name="ForJunieCostText" xml:space="preserve">
+    <value>Junie comes with a JetBrains AI subscription.</value>
+  </data>
+  <data name="ForJunieQuestionModels" xml:space="preserve">
+    <value>Can Junie use another model?</value>
+  </data>
+  <data name="ForJunieAnswerModels" xml:space="preserve">
+    <value>Yes. Junie takes a model from any OpenAI-compatible address, such as OpenRouter's, with your own key.</value>
+  </data>
+  <data name="ForDevinPageTitle" xml:space="preserve">
+    <value>bit Fabric for Devin Desktop and Windsurf: start on an app that's already built</value>
+  </data>
+  <data name="ForDevinDescription" xml:space="preserve">
+    <value>Devin Desktop, where windsurf.com now leads, on a bit Fabric project: AGENTS.md and the project's skills, read on their own and called with a slash, then how to start and its plans.</value>
+  </data>
+  <data name="ForDevinLead" xml:space="preserve">
+    <value>windsurf.com now leads here. Its agent reads AGENTS.md and the project's skills on its own.</value>
+  </data>
+  <data name="ForDevinCard" xml:space="preserve">
+    <value>Where windsurf.com now leads.</value>
+  </data>
+  <data name="ForDevinDoesWell" xml:space="preserve">
+    <value>Devin Desktop shares its agent with Devin CLI, so what a project gives one works in the other.</value>
+  </data>
+  <data name="ForDevinTools" xml:space="preserve">
+    <value>Tools are added on Devin Desktop's Customize page.</value>
+  </data>
+  <data name="ForDevinSkillLine" xml:space="preserve">
+    <value>Type / and the skill's name, or just ask: it follows a skill when your request fits it.</value>
+  </data>
+  <data name="ForDevinStepTitle" xml:space="preserve">
+    <value>Open it in Devin Desktop</value>
+  </data>
+  <data name="ForDevinStepText" xml:space="preserve">
+    <value>Open the project's folder, then the agent.</value>
+  </data>
+  <data name="ForDevinCostValue" xml:space="preserve">
+    <value>Free to start</value>
+  </data>
+  <data name="ForDevinCostText" xml:space="preserve">
+    <value>A Free plan; Pro and Max for more.</value>
+  </data>
+  <data name="ForDevinQuestionWindsurf" xml:space="preserve">
+    <value>I used Windsurf. What changed?</value>
+  </data>
+  <data name="ForDevinAnswerWindsurf" xml:space="preserve">
+    <value>windsurf.com now leads to Devin Desktop, which still reads a project's old .windsurf/skills folder.</value>
+  </data>
+  <data name="ForLocalName" xml:space="preserve">
+    <value>A model on your computer</value>
+  </data>
+  <data name="ForLocalPageTitle" xml:space="preserve">
+    <value>A model on your own computer with Copilot, Claude Code or Codex: bit Fabric</value>
+  </data>
+  <data name="ForLocalDescription" xml:space="preserve">
+    <value>Run a model on your own computer through Ollama or LM Studio, in GitHub Copilot, Claude Code or Codex, on a bit Fabric project that's already built.</value>
+  </data>
+  <data name="ForLocalLead" xml:space="preserve">
+    <value>Your prompts go to a model on your own computer, and Copilot, Claude Code and Codex build with it on a project that already has a complete identity solution, an admin panel and apps for five platforms.</value>
+  </data>
+  <data name="ForLocalCard" xml:space="preserve">
+    <value>Through Ollama or LM Studio, in Copilot, Claude Code or Codex.</value>
+  </data>
+  <data name="ForLocalDoesWell" xml:space="preserve">
+    <value>Ollama starts Claude Code or Codex on a local model with one command, and has its own extension for VS Code.</value>
+  </data>
+  <data name="ForLocalLinesTitle" xml:space="preserve">
+    <value>Which agents take it</value>
+  </data>
+  <data name="ForLocalLinesIntro" xml:space="preserve">
+    <value>Each one builds with your local model the way it would with any other, with the project's instructions and skills.</value>
+  </data>
+  <data name="ForLocalLineCopilot" xml:space="preserve">
+    <value>In VS Code, install Ollama's own extension, or add LM Studio's address as a Custom Endpoint. It works without a Copilot plan.</value>
+  </data>
+  <data name="ForLocalLineCopilotCli" xml:space="preserve">
+    <value>Add the model's address to its providers.json; Ollama, vLLM and Foundry Local all fit.</value>
+  </data>
+  <data name="ForLocalLineClaude" xml:space="preserve">
+    <value>Ollama starts it on a local model.</value>
+  </data>
+  <data name="ForLocalLineCodex" xml:space="preserve">
+    <value>Ollama starts it on a local model.</value>
+  </data>
+  <data name="ForLocalStepInstallTitle" xml:space="preserve">
+    <value>Install Ollama and a model</value>
+  </data>
+  <data name="ForLocalStepInstallText" xml:space="preserve">
+    <value>Pick a model that can use tools: agents need them.</value>
+  </data>
+  <data name="ForLocalStepStartTitle" xml:space="preserve">
+    <value>Start your agent on it</value>
+  </data>
+  <data name="ForLocalStepStartText" xml:space="preserve">
+    <value>One command starts Claude Code on it, and ollama launch codex does the same for Codex.</value>
+  </data>
+  <data name="ForLocalCostValue" xml:space="preserve">
+    <value>Nothing per request</value>
+  </data>
+  <data name="ForLocalCostText" xml:space="preserve">
+    <value>The model runs on your computer; how large a model runs well depends on the computer you have.</value>
+  </data>
+  <data name="ForLocalQuestionPrivate" xml:space="preserve">
+    <value>Do my prompts stay on my computer?</value>
+  </data>
+  <data name="ForLocalAnswerPrivate" xml:space="preserve">
+    <value>They go to the model on your computer, not to a model maker's servers. bit Fabric never sees them either way.</value>
+  </data>
+  <data name="ForLocalQuestionPlan" xml:space="preserve">
+    <value>Do I need a Copilot plan for this?</value>
+  </data>
+  <data name="ForLocalAnswerPlan" xml:space="preserve">
+    <value>No. A model you add yourself works without a Copilot subscription.</value>
+  </data>
+  <data name="ForChineseName" xml:space="preserve">
+    <value>DeepSeek, Qwen, Kimi, GLM and MiniMax</value>
+  </data>
+  <data name="ForChinesePageTitle" xml:space="preserve">
+    <value>DeepSeek, Qwen, Kimi, GLM and MiniMax in Copilot and Claude Code: bit Fabric</value>
+  </data>
+  <data name="ForChineseDescription" xml:space="preserve">
+    <value>Use DeepSeek, Qwen, Kimi, GLM or MiniMax with your own key in GitHub Copilot or Claude Code, on a bit Fabric project: where the key goes, how each is sold, and who sees your code.</value>
+  </data>
+  <data name="ForChineseLead" xml:space="preserve">
+    <value>Your key, your maker's promotions and its terms: put the key into GitHub Copilot or Claude Code, and build on a project that already has a complete identity solution, an admin panel and apps for five platforms.</value>
+  </data>
+  <data name="ForChineseCard" xml:space="preserve">
+    <value>With your own key, in Copilot or Claude Code.</value>
+  </data>
+  <data name="ForChineseDoesWell" xml:space="preserve">
+    <value>Each of the five publishes its own guide for using it in Claude Code.</value>
+  </data>
+  <data name="ForChineseLinesTitle" xml:space="preserve">
+    <value>Where your key goes</value>
+  </data>
+  <data name="ForChineseLinesIntro" xml:space="preserve">
+    <value>The agent builds with the model you pick, with the project's instructions and skills, the same as with its own.</value>
+  </data>
+  <data name="ForChineseLineCopilot" xml:space="preserve">
+    <value>In VS Code: Manage Language Models, Add Models, then Custom Endpoint, with the maker's address and your key. It takes Chat Completions, Responses and Anthropic Messages, and works without a Copilot plan.</value>
+  </data>
+  <data name="ForChineseLineCopilotCli" xml:space="preserve">
+    <value>Add the maker's address and your key to its providers.json.</value>
+  </data>
+  <data name="ForChineseLineClaude" xml:space="preserve">
+    <value>Each maker's guide gives the address and the model names to set in Claude Code.</value>
+  </data>
+  <data name="ForChineseLineOpenRouter" xml:space="preserve">
+    <value>One key reaches all five, and VS Code lists OpenRouter as a ready provider.</value>
+  </data>
+  <data name="ForChineseStepKeyTitle" xml:space="preserve">
+    <value>Get a key</value>
+  </data>
+  <data name="ForChineseStepKeyText" xml:space="preserve">
+    <value>From the model's maker, or one from OpenRouter for all five.</value>
+  </data>
+  <data name="ForChineseStepAddTitle" xml:space="preserve">
+    <value>Add it to your agent</value>
+  </data>
+  <data name="ForChineseStepAddText" xml:space="preserve">
+    <value>In VS Code: Manage Language Models, Add Models, then Custom Endpoint. In Claude Code, follow the maker's guide.</value>
+  </data>
+  <data name="ForChineseCostValue" xml:space="preserve">
+    <value>Your own key</value>
+  </data>
+  <data name="ForChineseCostText" xml:space="preserve">
+    <value>Each maker bills you directly, at its own prices and with its own promotions.</value>
+  </data>
+  <data name="ForChineseModelsTitle" xml:space="preserve">
+    <value>The five, and how each is sold</value>
+  </data>
+  <data name="ForChineseModelsIntro" xml:space="preserve">
+    <value>As each maker listed it on 21 November 2026. Prices, promotions and terms are the maker's.</value>
+  </data>
+  <data name="ForChineseDeepSeekValue" xml:space="preserve">
+    <value>$0.30 and $1.20</value>
+  </data>
+  <data name="ForChineseDeepSeekText" xml:space="preserve">
+    <value>Per million tokens in and out for deepseek-flash at peak hours, and half that off-peak.</value>
+  </data>
+  <data name="ForChineseGlmValue" xml:space="preserve">
+    <value>From $18 a month</value>
+  </data>
+  <data name="ForChineseGlmText" xml:space="preserve">
+    <value>The GLM Coding Plan, for Claude Code and other coding tools.</value>
+  </data>
+  <data name="ForChineseQwenText" xml:space="preserve">
+    <value>A Token Plan, or by the token, through Alibaba Cloud Model Studio.</value>
+  </data>
+  <data name="ForChineseKimiText" xml:space="preserve">
+    <value>By the token, with a key from the Kimi platform.</value>
+  </data>
+  <data name="ForChineseMiniMaxText" xml:space="preserve">
+    <value>A Coding Plan, or by the token.</value>
+  </data>
+  <data name="ForChineseQuestionWho" xml:space="preserve">
+    <value>Who sees my code?</value>
+  </data>
+  <data name="ForChineseAnswerWho" xml:space="preserve">
+    <value>The maker whose model you pick, on its own terms: read them before you choose. bit Fabric never sees your code, data or prompts.</value>
+  </data>
+  <data name="ForChineseQuestionPlan" xml:space="preserve">
+    <value>Do I need a paid Copilot plan for this?</value>
+  </data>
+  <data name="ForChineseAnswerPlan" xml:space="preserve">
+    <value>No. A model you add with your own key works without a Copilot subscription, and its maker bills you, not GitHub.</value>
+  </data>
+  <data name="ForChineseQuestionMix" xml:space="preserve">
+    <value>Can I use one model for some tasks and another for the rest?</value>
+  </data>
+  <data name="ForChineseAnswerMix" xml:space="preserve">
+    <value>Yes. VS Code's model picker switches between them whenever you like, and the project's skills work the same with each.</value>
+  </data>
+</root>

@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="AppHomeCostPerMonth" xml:space="preserve">
+    <value>per månad</value>
+    </data>
+    <data name="AppHomeCostFreeTitle" xml:space="preserve">
+    <value>Gratis här, betalt på andra håll</value>
+    </data>
+    <data name="AppHomeCostFreeIntro" xml:space="preserve">
+      <value>De här är gratis antingen för att de är Built-in, eller för att en genomtänkt arkitektur och sparsam användning gör även en tredje parts gratisplan verkligt tillräcklig, inte en sådan gratisplan som bara är gratis till namnet.</value>
+    </data>
+    <data name="AppHomeCostServerText" xml:space="preserve">
+    <value>För databasen och API:et.</value>
+    </data>
+    <data name="AppHomeCostServerSpec" xml:space="preserve">
+      <value>2GB RAM och 1 Core CPU</value>
+    </data>
+    <data name="AppHomeCostOptional" xml:space="preserve">
+      <value>Valfritt</value>
+    </data>
+    <data name="AppHomeCostMessages" xml:space="preserve">
+    <value>Sms och e-post</value>
+    </data>
+    <data name="AppHomeCostMessagesText" xml:space="preserve">
+    <value>I genomsnitt (reklammejl debiteras separat*)</value>
+    </data>
+    <data name="AppHomeCostAiText" xml:space="preserve">
+    <value>Din AI-assistent och smart sökning.</value>
+    </data>
+    <data name="AppHomeCostStorage" xml:space="preserve">
+    <value>S3-lagring</value>
+    </data>
+    <data name="AppHomeCostStorageText" xml:space="preserve">
+    <value>Bilder, uppladdningar och säkerhetskopior av databasen.</value>
+    </data>
+    <data name="AppHomeCostDomain" xml:space="preserve">
+    <value>Din domän</value>
+    </data>
+    <data name="AppHomeCostDomainText" xml:space="preserve">
+    <value>Förnyas en gång om året.</value>
+    </data>
+    <data name="AppHomeCostStores" xml:space="preserve">
+    <value>Appbutiker</value>
+    </data>
+    <data name="AppHomeCostStoresText" xml:space="preserve">
+    <value>Bara om din app finns där: ungefär 99 € om året för Apple och en engångsbetalning för Google Play.</value>
+    </data>
+    <data name="AppHomeCostFootnote" xml:space="preserve">
+    <value>* En reklamkampanj kostar efter hur många den skickas till.</value>
+    </data>
+    <data name="AppHomeCostCloudflareText" xml:space="preserve">
+    <value>Storage, CDN, DDoS-skydd och mycket mer.</value>
+    </data>
+    <data name="AppHomeCostGitHubText" xml:space="preserve">
+    <value>Källkodsrepo och driftsättning.</value>
+    </data>
+    <data name="AppHomeCostSignIn" xml:space="preserve">
+    <value>Identitet och användarkonton</value>
+    </data>
+    <data name="AppHomeCostSignInText" xml:space="preserve">
+    <value>Built-in, utan någon leverantör att betala.</value>
+    </data>
+    <data name="AppHomeCostTelemetryText" xml:space="preserve">
+    <value>Felloggar, mätvärden och mer, lagrade på själva VM:en.</value>
+    </data>
+    <data name="AppHomeCostHttps" xml:space="preserve">
+    <value>HTTPS-certifikat</value>
+    </data>
+    <data name="AppHomeCostDashboardAccess" xml:space="preserve">
+    <value>Säker åtkomst till dina instrumentpaneler</value>
+    </data>
+  <data name="PricingPageTitle" xml:space="preserve">
+    <value>bit Fabrics planer: ditt första projekt gratis, och vad du betalar andra</value>
+  </data>
+  <data name="PricingPageDescription" xml:space="preserve">
+    <value>Ditt första projekt gratis, 10 € i månaden för upp till 3 projekt med övervakning och skanningar, 80 € i månaden för alla projekt. Varje nytt projekt börjar med en provperiod, och bit Fabric säljer inga AI-krediter. Vad du betalar andra, i klartext.</value>
+  </data>
+  <data name="PricingTitle" xml:space="preserve">
+    <value>Ditt första projekt är gratis. Låt det bevakas från 10 € i månaden.</value>
+  </data>
+  <data name="PricingLead" xml:space="preserve">
+    <value>Ditt första projekts licens är gratis, med en månads övervakning att prova när du är redo. 10 € i månaden täcker upp till 3 projekt med övervakning och skanningar, och 80 € i månaden alla projekt. Din AI, din server och din domän betalar du till de företag du väljer.</value>
+  </data>
+  <data name="PricingNoCreditsTitle" xml:space="preserve">
+    <value>Inga AI-krediter</value>
+  </data>
+  <data name="PricingNoCreditsText" xml:space="preserve">
+    <value>Du tar med det AI-abonnemang du redan har. bit Fabric säljer inga krediter, och dina prompter passerar aldrig genom det.</value>
+  </data>
+  <data name="PricingAlwaysTitle" xml:space="preserve">
+    <value>Det här gäller alltid, vad du än betalar</value>
+  </data>
+  <data name="PricingAlwaysYoursTitle" xml:space="preserve">
+    <value>Din kod, dina data och din server är dina</value>
+  </data>
+  <data name="PricingAlwaysYoursText" xml:space="preserve">
+    <value>Din kod finns i ditt kodförråd, dina användare och deras data finns i din egen databas på din egen server, och nycklarna stannar hos dig.</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesTitle" xml:space="preserve">
+    <value>bit Fabric ser aldrig din kod, dina data eller dina prompter</value>
+  </data>
+  <data name="PricingAlwaysNeverSeesText" xml:space="preserve">
+    <value>Din AI bygger på din dator. Du väljer vilken AI som ser din kod, och på vilka villkor.</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingTitle" xml:space="preserve">
+    <value>Din app fortsätter att fungera</value>
+  </data>
+  <data name="PricingAlwaysKeepsWorkingText" xml:space="preserve">
+    <value>Om du slutar använda bit Fabric, eller om det försvinner, fortsätter din app att köras på din server, oförändrad.</value>
+  </data>
+  <data name="PricingOthersTitle" xml:space="preserve">
+    <value>Vad du betalar andra</value>
+  </data>
+  <data name="PricingOthersIntro" xml:space="preserve">
+    <value>bit Fabric är en rad på din räkning. Här är de andra, i klartext.</value>
+  </data>
+  <data name="PricingAiPlanTitle" xml:space="preserve">
+    <value>Ditt AI-abonnemang</value>
+  </data>
+  <data name="PricingAiPlanValue" xml:space="preserve">
+    <value>Från 10 dollar i månaden</value>
+  </data>
+  <data name="PricingAiPlanText" xml:space="preserve">
+    <value>Abonnemanget du redan har hos den AI du valt: Copilot Pro 10 dollar i månaden och Claude Pro 20 dollar, enligt deras webbplatser den 19 november 2026.</value>
+  </data>
+  <data name="PricingAiFreedomTitle" xml:space="preserve">
+    <value>Ta det bästa AI-erbjudandet, när som helst</value>
+  </data>
+  <data name="PricingAiFreedomText" xml:space="preserve">
+    <value>Använd det AI-företag som har det bästa erbjudandet för tillfället. Hela ditt projekt, inklusive specifikationer och beslut, finns i ditt eget kostnadsfria GitHub-konto, så du förlorar ingenting på att byta. Och vilken AI du än använder ger bit Fabric dig det som Claude Design och Claude Artifacts erbjuder: sidor designade i ditt projekts Workbench och tavlor som visar dig en plan eller en rapport, på din egen dator och aldrig skickade till oss.</value>
+  </data>
+  <data name="PricingQuestionsTitle" xml:space="preserve">
+    <value>Frågor om priset</value>
+  </data>
+  <data name="PricingQuestionFree" xml:space="preserve">
+    <value>Är det verkligen gratis?</value>
+  </data>
+  <data name="PricingAnswerFree" xml:space="preserve">
+    <value>Ditt första projekts licens är gratis, och det är även en månad av dess övervakning och skanningar. Helheten är det inte: ditt AI-abonnemang, din server, din domän och appbutikerna, om du publicerar där, kostar pengar. Du betalar dem till de företag du väljer.</value>
+  </data>
+  <data name="PricingQuestionAccount" xml:space="preserve">
+    <value>Behöver jag ett konto?</value>
+  </data>
+  <data name="PricingAnswerAccount" xml:space="preserve">
+    <value>Inte för att börja. Besvara några frågor och klistra in en rad, så öppnas ditt projekt på din dator under sin provperiod, utan konto och utan kort. Ett konto behövs först när du tar dess licens, inklusive den kostnadsfria för ditt första projekt, eller vill att bit Fabric ska bevaka din liveapp.</value>
+  </data>
+  <data name="PricingQuestionEarn" xml:space="preserve">
+    <value>Vad tjänar bit Fabric pengar på?</value>
+  </data>
+  <data name="PricingAnswerEarn" xml:space="preserve">
+    <value>På licenser och på att bevaka din liveapp. Aldrig på dina data, dina prompter, AI-krediter eller hosting av din app.</value>
+  </data>
+  <data name="PricingNotInTotal" xml:space="preserve">
+    <value>ingår inte i summan</value>
+  </data>
+  <data name="PricingPlansTitle" xml:space="preserve">
+    <value>Planerna</value>
+  </data>
+  <data name="PricingPlansNote" xml:space="preserve">
+    <value>Varje nytt projekt börjar med en provperiod på {0} dagar för sin licens, utan konto och utan kort. Ett projekt är en app som skapats från vår projektmall, som har appar för Android, iOS, Windows, macOS och webben, en server, en landningssida, en Workbench och automatiserade tester, och som körs i alla miljöer, till exempel Test och Production. Priser i euro, exklusive moms.</value>
+  </data>
+  <data name="PricingPerMonth" xml:space="preserve">
+    <value>i månaden</value>
+  </data>
+  <data name="PricingAMonth" xml:space="preserve">
+    <value>{0} i månaden</value>
+  </data>
+  <data name="PricingOrAYear" xml:space="preserve">
+    <value>Eller {0} om året, 2 månader gratis</value>
+  </data>
+  <data name="PricingRecommended" xml:space="preserve">
+    <value>Rekommenderas</value>
+  </data>
+  <data name="PricingPlanCoreName" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="PricingPlanCoreAudience" xml:space="preserve">
+    <value>Ditt första projekt</value>
+  </data>
+  <data name="PricingPlanCoreOne" xml:space="preserve">
+    <value>Ett projekt, för dig eller ditt företag</value>
+  </data>
+  <data name="PricingPlanCoreTrial" xml:space="preserve">
+    <value>En månad av övervakning och skanningar att prova, från den dag du väljer</value>
+  </data>
+  <data name="PricingPlanProName" xml:space="preserve">
+    <value>Pro</value>
+  </data>
+  <data name="PricingPlanProAudience" xml:space="preserve">
+    <value>Upp till {0} projekt, så länge din bruttoomsättning plus anskaffat kapital de senaste 12 månaderna är under 1 miljon €</value>
+  </data>
+  <data name="PricingPlanProEverything" xml:space="preserve">
+    <value>Allt i Core, för varje projekt</value>
+  </data>
+  <data name="PricingPlanCoreUpgrades" xml:space="preserve">
+    <value>Varje uppgradering, tillämpad av din AI</value>
+  </data>
+  <data name="PricingPlanCoreSkills" xml:space="preserve">
+    <value>Skills och bibliotek för att fortsätta bygga</value>
+  </data>
+  <data name="PricingPlanProWatched" xml:space="preserve">
+    <value>Hälsokontroller, larm via push, e-post och sms, och en statussida</value>
+  </data>
+  <data name="PricingPlanProMetrics" xml:space="preserve">
+    <value>En liveinstrumentpanel med dina affärsnyckeltal</value>
+  </data>
+  <data name="PricingPlanProScans" xml:space="preserve">
+    <value>Skanningar av säkerhet, hastighet, SEO och tillgänglighet</value>
+  </data>
+  <data name="PricingPlanAllowance" xml:space="preserve">
+    <value>{0} sms-larm och {1} GB telemetri i månaden</value>
+  </data>
+  <data name="PricingPlanScaleName" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="PricingPlanScaleAudience" xml:space="preserve">
+    <value>Alla projekt, eller när din bruttoomsättning plus anskaffat kapital de senaste 12 månaderna når 1 miljon €</value>
+  </data>
+  <data name="PricingPlanScaleNoLimit" xml:space="preserve">
+    <value>Ingen gräns för antalet projekt</value>
+  </data>
+  <data name="PricingPlanScaleEverything" xml:space="preserve">
+    <value>Allt i Pro</value>
+  </data>
+  <data name="PricingPlansMore" xml:space="preserve">
+    <value>Behöver du mer? Telemetri utöver din plan kostar {0} per GB i månaden, och {2} extra sms-larm kostar {1}. Priset per GB är inte hela sanningen: telemetrin här är smart och sparar bara det som spelar roll så länge du väljer, medan många verktyg sparar allt, skräp inräknat, eller en slumpmässig andel av det.</value>
+  </data>
+  <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
+    <value>Varför är vår telemetri smart?</value>
+  </data>
+  <data name="PricingTelemetrySmartAnswer" xml:space="preserve">
+    <value>I stället för en slumpmässig andel sparar den det du behöver för att åtgärda ett problem. Varje fel som ingen väntade sig, och varje steg som tar längre än en sekund, sparas alltid. Av allt annat, de begäranden som gick bra och de fel som din app förväntar sig eller återhämtar sig från, till exempel ett felaktigt lösenord eller en bruten anslutning, sparas {0} %, var och en med alla steg i sin begäran. Från varje användares webbläsare eller app sparas samma fel en gång var {1}:e sekund och högst {2} fel i minuten, så att ett fel som upprepas i en loop inte kan förbruka din plan. Siffrorna på din instrumentpanel, som begäranden, svarstider, felfrekvenser och din AI:s tokens, samplas aldrig, så de förblir exakta. Telemetri sparas i {3} dagar om du inte väljer en annan period.</value>
+  </data>
+  <data name="PricingExamplesTitle" xml:space="preserve">
+    <value>Vem betalar vad</value>
+  </data>
+  <data name="PricingExamplesIntro" xml:space="preserve">
+    <value>Några exempel, där du kan hitta dig själv.</value>
+  </data>
+  <data name="PricingExampleStudentTitle" xml:space="preserve">
+    <value>En student som lär sig att bygga</value>
+  </data>
+  <data name="PricingExampleStudentText" xml:space="preserve">
+    <value>Deras första projekt, gratis.</value>
+  </data>
+  <data name="PricingExampleFoundersTitle" xml:space="preserve">
+    <value>Två medgrundare med sin första produkt</value>
+  </data>
+  <data name="PricingExampleFoundersText" xml:space="preserve">
+    <value>Deras första projekt är gratis. Pro när deras liveapp behöver bevakas, med plats för två till.</value>
+  </data>
+  <data name="PricingExampleCompanyTitle" xml:space="preserve">
+    <value>Ett finansierat företag med fem produkter</value>
+  </data>
+  <data name="PricingExampleCompanyText" xml:space="preserve">
+    <value>Scale, utan gräns för antalet projekt.</value>
+  </data>
+  <data name="PricingExampleOpenTitle" xml:space="preserve">
+    <value>Ett öppen källkod-projekt eller en välgörenhetsorganisation</value>
+  </data>
+  <data name="PricingExampleOpenText" xml:space="preserve">
+    <value>Gratis, utan gräns för antalet projekt.</value>
+  </data>
+  <data name="PricingSavingTitle" xml:space="preserve">
+    <value>Varför en seriös produkt kostar mindre här</value>
+  </data>
+  <data name="PricingSavingIntro" xml:space="preserve">
+    <value>För en seriös produkt blir din månadsräkning lägre än hos en hostad byggare, och det här är varför.</value>
+  </data>
+  <data name="PricingSavingWhyAi" xml:space="preserve">
+    <value>Ditt AI-abonnemang kommer direkt från dess tillverkare, och ett abonnemang räcker mycket längre än samma pengar spenderade på krediter.</value>
+  </data>
+  <data name="PricingSavingWhyServer" xml:space="preserve">
+    <value>Din server kommer direkt från en värd, cirka {0} i månaden, utan att någon annan tar sin del ovanpå.</value>
+  </data>
+  <data name="PricingSavingWhyTests" xml:space="preserve">
+    <value>Dina tester körs på datorn du redan har, så de kostar inget extra.</value>
+  </data>
+  <data name="PricingSavingWhyBills" xml:space="preserve">
+    <value>Varje räkning kommer från den som gör arbetet, så du ser vad varje del kostar.</value>
+  </data>
+  <data name="PricingSavingWhyContext" xml:space="preserve">
+    <value>Dina specifikationer, dokument och beslut är filer i ditt kostnadsfria GitHub-konto, så du kan byta till det AI-erbjudande som är bäst, Claude, Codex eller något annat, utan att förlora något sammanhang.</value>
+  </data>
+  <data name="PricingSavingHonest" xml:space="preserve">
+    <value>Gör du en landningssida eller en liten, enkel app? Då kostar en hostad byggare mindre, och den är det bättre valet.</value>
+  </data>
+  <data name="PricingLicenseTitle" xml:space="preserve">
+    <value>Vad du betalar för</value>
+  </data>
+  <data name="PricingLicenseIntro" xml:space="preserve">
+    <value>Din app körs på din egen server, så bit Fabric tar inget betalt för att hosta den. Du betalar för det som håller en seriös produkt säker och i rörelse.</value>
+  </data>
+  <data name="PricingLicenseUpgradesTitle" xml:space="preserve">
+    <value>Varje uppgradering</value>
+  </data>
+  <data name="PricingLicenseUpgradesText" xml:space="preserve">
+    <value>Varje release når ditt projekt via din AI, med alla rättningar i den.</value>
+  </data>
+  <data name="PricingLicenseSkillsTitle" xml:space="preserve">
+    <value>Skills och biblioteken</value>
+  </data>
+  <data name="PricingLicenseSkillsText" xml:space="preserve">
+    <value>Funktionerna som varje seriös app behöver, redan byggda med sina specialfall, från en komplett identitetslösning till driftsättning.</value>
+  </data>
+  <data name="PricingLicenseSkillsLink" xml:space="preserve">
+    <value>Se alla funktioner</value>
+  </data>
+  <data name="PricingLicenseWatchedTitle" xml:space="preserve">
+    <value>Din liveapp bevakad</value>
+  </data>
+  <data name="PricingLicenseWatchedText" xml:space="preserve">
+    <value>Hälsokontroller dygnet runt, och larm via push, e-post och sms i samma stund som en del slutar fungera.</value>
+  </data>
+  <data name="PricingLicenseMetricsTitle" xml:space="preserve">
+    <value>Din verksamhet med en blick</value>
+  </data>
+  <data name="PricingLicenseMetricsText" xml:space="preserve">
+    <value>Livekort som pågående chattar just nu, misslyckade inloggningar, din AI:s kostnad och foton som laddats upp i dag.</value>
+  </data>
+  <data name="PricingLicenseScansTitle" xml:space="preserve">
+    <value>Skannad, gång på gång</value>
+  </data>
+  <data name="PricingLicenseScansText" xml:space="preserve">
+    <value>Säkerhet, hastighet, SEO och tillgänglighet, kontrollerade på din liveapp.</value>
+  </data>
+  <data name="PricingLicenseNote" xml:space="preserve">
+    <value>En seriös produkt behöver få sin hälsa bevakad och sin säkerhet kontrollerad, vem som än gör det; här ingår det i planen. Sms och lagrad telemetri kostar pengar att skicka och spara, så varje plan innehåller sin andel och mer säljs separat.</value>
+  </data>
+  <data name="PricingQuestionProject" xml:space="preserve">
+    <value>Vad räknas som ett projekt?</value>
+  </data>
+  <data name="PricingAnswerProject" xml:space="preserve">
+    <value>Ett projekt är en app som skapats från vår projektmall, som har appar för Android, iOS, Windows, macOS och webben, en server, en landningssida, en Workbench och automatiserade tester, och som körs i alla miljöer, till exempel Test och Production. En ny app som skapas från den, genom att kopiera och byta namn på den, eller som skapas från projektmallen med vår CLI eller någon annan CLI, är ett nytt projekt och behöver en egen licens.</value>
+  </data>
+  <data name="PricingQuestionWhichPlan" xml:space="preserve">
+    <value>Pro eller Scale: vilken är min?</value>
+  </data>
+  <data name="PricingAnswerWhichPlan" xml:space="preserve">
+    <value>Pro, så länge du har upp till {0} projekt och din bruttoomsättning (omsättning, inte vinst) plus det kapital du har anskaffat de senaste 12 månaderna är under 1 miljon €, räknat för alla företag under samma kontroll; under ditt första år din uppskattning i god tro. Scale, när du vill ha fler projekt eller när den siffran når 1 miljon €. Du avgör: vi ser aldrig din kod eller din bokföring.</value>
+  </data>
+  <data name="PricingQuestionFirstProject" xml:space="preserve">
+    <value>Vad ingår i det kostnadsfria första projektet?</value>
+  </data>
+  <data name="PricingAnswerFirstProject" xml:space="preserve">
+    <value>Dess licens, så länge du bygger det: varje uppgradering, skills och biblioteken. Övervakning, larm, affärsnyckeltalen och skanningarna kan du prova i en månad, från den dag du slår på dem, eftersom en ny app inte har mycket att bevaka till en början. Du lägger till ett kort för den månaden, som debiteras {0}.</value>
+  </data>
+  <data name="PricingQuestionCheaper" xml:space="preserve">
+    <value>Är en hostad byggare någonsin billigare?</value>
+  </data>
+  <data name="PricingAnswerCheaper" xml:space="preserve">
+    <value>Ja, för en landningssida eller en liten, enkel app. För en seriös produkt, en vars framtid är viktig för dig, kostar bit Fabric betydligt mindre: ditt AI-abonnemang och din server kommer direkt från sina tillverkare, dina tester körs på datorn du redan har, och licensen kostar {0} eller {1} i månaden.</value>
+  </data>
+  <data name="PricingQuestionFreeLicense" xml:space="preserve">
+    <value>Behöver jag en licens om jag inte betalar något?</value>
+  </data>
+  <data name="PricingAnswerFreeLicense" xml:space="preserve">
+    <value>Ja, en kostnadsfri. Varje nytt projekt börjar med en provperiod på {0} dagar, utan konto och utan kort, och därefter tar ditt första projekts kostnadsfria licens bara några klick.</value>
+  </data>
+  <data name="PricingQuestionStop" xml:space="preserve">
+    <value>Vad händer med min app om jag slutar betala?</value>
+  </data>
+  <data name="PricingAnswerStop" xml:space="preserve">
+    <value>Koden som du och din AI skriver är din, och din app fortsätter att köras i produktion och i appbutikerna utan licens. Att lägga till en funktion, rätta en bugg eller släppa en ny version av din app kräver en. De pengarna går till biblioteken som din projektmall är byggd på och till nya versioner av mallen, vars förbättringar av säkerhet, prestanda och funktioner ditt projekt kan ta in automatiskt. Övervakning och skanningar ingår i en plan. Jämför med två hostade byggare, utifrån deras egen dokumentation, läst den 30 november 2026. Hos Lovable fortsätter dina sidor att serveras, men när den kostnadsfria planens månatliga backendkrediter tar slut pausas din apps databas, inloggning och lagring, och du kan inte nå eller exportera dess data förrän de körs igen. Hos Base44 förblir din app live, men din egen domän slutar fungera, du kan inte ändra dess kod själv, dess databas rymmer högst 200 MB, och dess backendfunktioner, e-post, uppladdningar och AI-anrop delar på 100 krediter i månaden och slutar fungera för dina användare när de tar slut. Så i praktiken slutar en app som människor verkligen använder att fungera hos båda när du slutar betala: få riktiga appar ryms i 200 MB data eller i en kostnadsfri plans månatliga krediter. Ett projekt som din AI startar från grunden behöver ingen licens, och börjar med inget av detta.</value>
+  </data>
+  <data name="PricingQuestionMore" xml:space="preserve">
+    <value>Vad händer om jag behöver fler sms eller mer telemetri?</value>
+  </data>
+  <data name="PricingAnswerMore" xml:space="preserve">
+    <value>Telemetri utöver din plan kostar {0} per GB i månaden, och {2} extra sms-larm kostar {1}, och används tills de tar slut. Telemetrin sparar bara det som spelar roll, så få projekt behöver mer.</value>
+  </data>
+  <data name="PricingQuestionOpenSource" xml:space="preserve">
+    <value>Är det gratis för öppen källkod-projekt och välgörenhetsorganisationer?</value>
+  </data>
+  <data name="PricingAnswerOpenSource" xml:space="preserve">
+    <value>Ja, utan gräns för antalet projekt: ett projekt vars kod är offentlig, eller en välgörenhetsorganisations egna appar.</value>
+  </data>
+  <data name="PricingQuestionClients" xml:space="preserve">
+    <value>Jag bygger appar åt kunder. Vem betalar?</value>
+  </data>
+  <data name="PricingAnswerClients" xml:space="preserve">
+    <value>Du arbetar på din egen licens medan du bygger. Vid överlämningen tar din kund en egen licens, på samma villkor: dess första projekt gratis, annars {0} eller {1} i månaden.</value>
+  </data>
+  <data name="PricingQuestionForLife" xml:space="preserve">
+    <value>Finns det en livstidslicens?</value>
+  </data>
+  <data name="PricingAnswerForLife" xml:space="preserve">
+    <value>Ja, för de första {0}: ungefär två år av din plan, betalt en gång, {1} eller {2}, och den går aldrig ut.</value>
+  </data>
+  <data name="PricingQuestionRefund" xml:space="preserve">
+    <value>Kan jag få pengarna tillbaka?</value>
+  </data>
+  <data name="PricingAnswerRefund" xml:space="preserve">
+    <value>Ja. Fråga inom {0} dagar efter en betalning så får du tillbaka hela beloppet.</value>
+  </data>
+  <data name="PricingQuestionInvoice" xml:space="preserve">
+    <value>Kan jag få en faktura med mitt momsregistreringsnummer?</value>
+  </data>
+  <data name="PricingAnswerInvoice" xml:space="preserve">
+    <value>Ja. Priserna här är exklusive moms, och varje faktura från vårt företag i Nederländerna innehåller ditt företags namn och momsregistreringsnummer.</value>
+  </data>
+</root>

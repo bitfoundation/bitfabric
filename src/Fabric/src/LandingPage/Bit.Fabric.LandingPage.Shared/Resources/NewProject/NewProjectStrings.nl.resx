@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NewProjectQuestions" xml:space="preserve">
+    <value>Vragen?</value>
+  </data>
+    <data name="NewProjectSetUpTitle" xml:space="preserve">
+    <value>Je product instellen</value>
+  </data>
+    <data name="NewProjectSteps" xml:space="preserve">
+    <value>Stappen</value>
+  </data>
+    <data name="NewProjectStepOf" xml:space="preserve">
+    <value>Stap {0} van {1}: {2}</value>
+  </data>
+    <data name="NewProjectLede" xml:space="preserve">
+    <value>Een paar vragen in gewone taal, daarna één regel om te plakken. Geen account nodig en je code wordt op je eigen computer gemaakt.</value>
+  </data>
+    <data name="NewProjectTechnicalChoices" xml:space="preserve">
+    <value>Technische keuzes</value>
+  </data>
+    <data name="NewProjectBack" xml:space="preserve">
+    <value>Terug</value>
+  </data>
+    <data name="NewProjectShowHowToGetIt" xml:space="preserve">
+    <value>Laat me zien hoe ik dit krijg</value>
+  </data>
+    <data name="NewProjectStartOver" xml:space="preserve">
+    <value>Opnieuw beginnen</value>
+  </data>
+    <data name="NewProjectReassure" xml:space="preserve">
+    <value>Weet je het niet zeker? Houd de aanbevolen antwoorden. Je kunt later alles wijzigen door het aan je AI te vragen.</value>
+  </data>
+    <data name="NewProjectStepProduct" xml:space="preserve">
+    <value>Je product</value>
+  </data>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Opties</value>
+  </data>
+    <data name="NewProjectStepDevices" xml:space="preserve">
+    <value>Je apparaten</value>
+  </data>
+    <data name="NewProjectStepGetIt" xml:space="preserve">
+    <value>Aan de slag</value>
+  </data>
+    <data name="NewProjectComputerPick" xml:space="preserve">
+    <value>Kies de computer waarop je je project maakt.</value>
+  </data>
+    <data name="NewProjectComputerGuessed" xml:space="preserve">
+    <value>We hebben dit afgeleid uit je browser. Wijzig het als het niet klopt.</value>
+  </data>
+    <data name="NewProjectMac" xml:space="preserve">
+    <value>Mac</value>
+  </data>
+    <data name="NewProjectLinux" xml:space="preserve">
+    <value>Linux</value>
+  </data>
+    <data name="NewProjectAndroid" xml:space="preserve">
+    <value>Android</value>
+  </data>
+    <data name="NewProjectIphoneAndIpad" xml:space="preserve">
+    <value>iPhone en iPad</value>
+  </data>
+    <data name="NewProjectWindowsApp" xml:space="preserve">
+    <value>Windows-app</value>
+  </data>
+    <data name="NewProjectMacApp" xml:space="preserve">
+    <value>Mac-app</value>
+  </data>
+    <data name="NewProjectCustomersTitle" xml:space="preserve">
+    <value>Wie gaat het gebruiken?</value>
+  </data>
+    <data name="NewProjectRecommendedForSaas" xml:space="preserve">
+    <value>Aanbevolen voor SaaS</value>
+  </data>
+    <data name="NewProjectCustomersManyText" xml:space="preserve">
+    <value>Elk bedrijf krijgt zijn eigen gebruikers en ziet alleen zijn eigen gegevens. Zo werkt de meeste software voor bedrijven.</value>
+  </data>
+    <data name="NewProjectCustomersOneText" xml:space="preserve">
+    <value>Eén groep gebruikers en één set gegevens, zoals een hulpmiddel voor je eigen bedrijf.</value>
+  </data>
+    <data name="NewProjectCustomersMany" xml:space="preserve">
+    <value>Meerdere klantbedrijven (multi-tenancy)</value>
+  </data>
+    <data name="NewProjectCustomersOne" xml:space="preserve">
+    <value>Eén organisatie</value>
+  </data>
+    <data name="NewProjectDevicesTitle" xml:space="preserve">
+    <value>Welke apps wil je op je eigen computer?</value>
+  </data>
+    <data name="NewProjectDevicesLead" xml:space="preserve">
+    <value>Je project heeft alle vijf de apps: web, Android, iPhone en iPad, Windows en Mac. De pipeline bouwt ze allemaal, ook in een privé GitHub-repository, met de gratis minuten van GitHub, die elke maand beperkt zijn. Als je wilt, zet je er ook een paar op je eigen computer, zodat uitproberen tijdens het bouwen geen van die minuten kost. De andere kun je altijd later toevoegen.</value>
+  </data>
+    <data name="NewProjectYourComputer" xml:space="preserve">
+    <value>Je computer</value>
+  </data>
+    <data name="NewProjectWebApp" xml:space="preserve">
+    <value>Webapp</value>
+  </data>
+    <data name="NewProjectWebAppText" xml:space="preserve">
+    <value>Altijd beschikbaar. Je kunt de app ook op je telefoon openen in de browser, via een link die je project je geeft.</value>
+  </data>
+    <data name="NewProjectDeviceAndroidNote" xml:space="preserve">
+    <value>Voegt ongeveer 8 GB en 20 minuten toe. De telefoonemulator heeft 16 GB geheugen nodig, of je sluit je eigen Android-telefoon aan.</value>
+  </data>
+    <data name="NewProjectDeviceIosNote" xml:space="preserve">
+    <value>Voegt ongeveer 2 GB en 10 minuten toe en vereist Xcode uit de App Store.</value>
+  </data>
+    <data name="NewProjectDeviceIosNeedsMac" xml:space="preserve">
+    <value>Vereist een Mac, waarop de tools van Apple draaien. De app staat in je project voor wanneer je er een hebt.</value>
+  </data>
+    <data name="NewProjectDeviceIosNoteOnWindows" xml:space="preserve">
+    <value>Voegt hier ongeveer 2 GB en 10 minuten toe en wordt gebouwd op een Mac met Xcode: een Mac in je netwerk is genoeg, of een Mac in de cloud.</value>
+  </data>
+    <data name="NewProjectDeviceOrSetItUpLater" xml:space="preserve">
+    <value>Of zet hem later op, op deze computer of een andere:</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNote" xml:space="preserve">
+    <value>Voegt ongeveer 1 GB en 5 minuten toe.</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNeedsPc" xml:space="preserve">
+    <value>Vereist een Windows-computer. De app staat in je project voor wanneer je er een hebt.</value>
+  </data>
+    <data name="NewProjectDeviceMacNote" xml:space="preserve">
+    <value>Voegt ongeveer 1 GB en 5 minuten toe en vereist Xcode uit de App Store.</value>
+  </data>
+    <data name="NewProjectDeviceMacNeedsMac" xml:space="preserve">
+    <value>Vereist een Mac. De app staat in je project voor wanneer je er een hebt.</value>
+  </data>
+    <data name="NewProjectErrorsTitle" xml:space="preserve">
+    <value>Waar moeten de fouten en logboeken van je app naartoe?</value>
+  </data>
+    <data name="NewProjectErrorsLead" xml:space="preserve">
+    <value>Wanneer er iets misgaat in je app, wordt de fout bewaard zodat jij en je AI de oorzaak kunnen vinden en oplossen.</value>
+  </data>
+    <data name="NewProjectRecommended" xml:space="preserve">
+    <value>Aanbevolen</value>
+  </data>
+    <data name="NewProjectErrorsOwnServerText" xml:space="preserve">
+    <value>Bewaard op de server waarop je app al draait, zonder extra kosten. Er is geen ander account nodig.</value>
+  </data>
+    <data name="NewProjectErrorsSentryText" xml:space="preserve">
+    <value>Een dienst die speciaal is gemaakt voor app-fouten en die ook crashes van je app op Android en iOS opvangt, met een melding en een duidelijke pagina voor elke crash. Gratis voor één persoon en tot 5.000 fouten per maand; voor een team vanaf ongeveer $26 per maand.</value>
+  </data>
+    <data name="NewProjectErrorsAppInsightsText" xml:space="preserve">
+    <value>De dienst van Microsoft, een goede keuze als je app op Azure draait. Je betaalt voor wat de dienst bewaart: de eerste 5 GB per maand zijn gratis, daarna ongeveer $2,30 per GB.</value>
+  </data>
+    <data name="NewProjectErrorsOwnServer" xml:space="preserve">
+    <value>Op je eigen server</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>Hoe moet je app eruitzien?</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>Het uiterlijk van Microsoft, zoals in Windows en Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>Het uiterlijk van Google, zoals in Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>Het uiterlijk van Apple, zoals op de iPhone en de Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>Een eenvoudig begin voor een eigen uiterlijk.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>Je kunt het altijd wijzigen: vraag je AI-agent om een ander te kiezen, of om je app te laten lijken op een site die je mooi vindt.</value>
+  </data>
+    <data name="NewProjectFeaturesTitle" xml:space="preserve">
+    <value>Wat moet het vanaf dag één hebben?</value>
+  </data>
+    <data name="NewProjectFeaturesLead" xml:space="preserve">
+    <value>Beide staan aan, tenzij je ze uitschakelt. Iets later verwijderen is eenvoudiger dan het toevoegen.</value>
+  </data>
+    <data name="NewProjectAssistant" xml:space="preserve">
+    <value>Een AI-assistent voor je gebruikers</value>
+  </data>
+    <data name="NewProjectAssistantText" xml:space="preserve">
+    <value>Beantwoordt hun vragen met gegevens uit je app en houdt geopende schermen live bijgewerkt. Hiervoor is een sleutel van een AI-provider nodig; je betaalt op basis van gebruik.</value>
+  </data>
+    <data name="NewProjectPushText" xml:space="preserve">
+    <value>Op telefoons, computers en in browsers, zonder kosten per bericht.</value>
+  </data>
+    <data name="NewProjectGetItTitle" xml:space="preserve">
+    <value>Maak {0} op je computer</value>
+  </data>
+    <data name="NewProjectGetItLead" xml:space="preserve">
+    <value>Eén regel, één keer geplakt. Hiermee wordt alles op je computer ingesteld en je app geopend.</value>
+  </data>
+    <data name="NewProjectOnPhone" xml:space="preserve">
+    <value>Op je telefoon?</value>
+  </data>
+    <data name="NewProjectOnPhoneText" xml:space="preserve">
+    <value>Je project wordt op een computer gemaakt: Windows, Mac of Linux. Stuur deze pagina naar jezelf en open hem daar. Je antwoorden worden meegenomen.</value>
+  </data>
+    <data name="NewProjectEmailIt" xml:space="preserve">
+    <value>Naar mij e-mailen</value>
+  </data>
+    <data name="NewProjectLinkCopied" xml:space="preserve">
+    <value>Link gekopieerd</value>
+  </data>
+    <data name="NewProjectCopyLink" xml:space="preserve">
+    <value>Link kopiëren</value>
+  </data>
+    <data name="NewProjectCopyThisLine" xml:space="preserve">
+    <value>Deze regel kopiëren</value>
+  </data>
+    <data name="NewProjectGettingInstaller" xml:space="preserve">
+    <value>Nieuwste installatieprogramma ophalen</value>
+  </data>
+    <data name="NewProjectInstallerFailed" xml:space="preserve">
+    <value>We konden bitfabric.co niet bereiken voor het nieuwste installatieprogramma. Controleer je internetverbinding en probeer het opnieuw.</value>
+  </data>
+    <data name="NewProjectTryAgain" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+    <data name="NewProjectInstallerNotSigned" xml:space="preserve">
+    <value>Het installatieprogramma met één regel voor {0} is nog niet ondertekend. Daarom zijn er voorlopig twee stappen: installeer de gratis ontwikkeltools van Microsoft via dot.net en plak daarna deze twee regels.</value>
+  </data>
+    <data name="NewProjectGetDeveloperTools" xml:space="preserve">
+    <value>De ontwikkeltools ophalen</value>
+  </data>
+    <data name="NewProjectLineSafety" xml:space="preserve">
+    <value>Kopieer deze regel alleen van bitfabric.co. Controleer eerst de adresbalk.</value>
+  </data>
+    <data name="NewProjectWhatLineDoes" xml:space="preserve">
+    <value>Wat doet deze regel?</value>
+  </data>
+    <data name="NewProjectReadInstaller" xml:space="preserve">
+    <value>Lees het installatieprogramma voordat je het uitvoert</value>
+  </data>
+    <data name="NewProjectIsItSafe" xml:space="preserve">
+    <value>Is het veilig?</value>
+  </data>
+    <data name="NewProjectPasteInto" xml:space="preserve">
+    <value>Plak dit in {0} en druk op Enter</value>
+  </data>
+    <data name="NewProjectLookAround" xml:space="preserve">
+    <value>Kijk rond terwijl het werkt</value>
+  </data>
+    <data name="NewProjectLookAroundText" xml:space="preserve">
+    <value>Over ongeveer {0} minuten wordt je app geopend in je browser. Daarna wordt VS Code geopend met je AI en een eerste prompt klaar: lees deze en druk op Enter.</value>
+  </data>
+    <data name="NewProjectNeedsTitle" xml:space="preserve">
+    <value>Wat je nodig hebt</value>
+  </data>
+    <data name="NewProjectNeedGitHub" xml:space="preserve">
+    <value>Een gratis GitHub-account. Je kunt er een maken wanneer de installatie je vraagt om in te loggen.</value>
+  </data>
+    <data name="NewProjectNeedSentry" xml:space="preserve">
+    <value>Een Sentry-account: gratis voor één persoon en tot 5.000 fouten per maand, vanaf ongeveer $26 per maand voor een team.</value>
+  </data>
+    <data name="NewProjectNeedAppInsights" xml:space="preserve">
+    <value>Een Azure-account voor Application Insights: de eerste 5 GB per maand zijn gratis, daarna ongeveer $2,30 per GB.</value>
+  </data>
+    <data name="NewProjectNeedXcode" xml:space="preserve">
+    <value>Xcode uit de App Store, voor de iPhone- en Mac-apps.</value>
+  </data>
+    <data name="NewProjectNeedMacForIos" xml:space="preserve">
+    <value>Een Mac met Xcode, in je netwerk of in de cloud, voor de iPhone-app.</value>
+  </data>
+    <data name="NewProjectNeedAgent" xml:space="preserve">
+    <value>Om later met AI te bouwen: een eigen AI-agent, zoals Claude Code of GitHub Copilot.</value>
+  </data>
+  <data name="NewProjectPrivacy" xml:space="preserve">
+    <value>Geen account nodig. Door het ontwerp bereiken de code, gegevens, gebruikers en prompts van je project bit Fabric nooit.</value>
+  </data>
+    <data name="NewProjectMailSubject" xml:space="preserve">
+    <value>Maak {0} met bit Fabric</value>
+  </data>
+    <data name="NewProjectMailBody" xml:space="preserve">
+    <value>Open dit op je computer om {0} te maken. Je antwoorden zijn al ingevuld: {1}</value>
+  </data>
+    <data name="NewProjectPowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+    <data name="NewProjectTerminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+    <data name="NewProjectATerminal" xml:space="preserve">
+    <value>een terminal</value>
+  </data>
+    <data name="NewProjectHowToWindows" xml:space="preserve">
+    <value>Druk op de Windows-toets, typ powershell en druk op Enter. Klik in het geopende venster met de rechtermuisknop om de regel te plakken en druk daarna op Enter.</value>
+  </data>
+    <data name="NewProjectHowToMac" xml:space="preserve">
+    <value>Druk tegelijk op Command en spatie, typ Terminal en druk op Return. Druk in het geopende venster op Command en V om de regel te plakken en druk daarna op Return.</value>
+  </data>
+    <data name="NewProjectHowToLinux" xml:space="preserve">
+    <value>Druk tegelijk op Ctrl, Alt en T om een terminal te openen. Druk op Ctrl, Shift en V om de regel te plakken en daarna op Enter.</value>
+  </data>
+    <data name="NewProjectNeedWindows" xml:space="preserve">
+    <value>Een Windows 10- of 11-computer met {0} GB geheugen en {1} GB vrije ruimte.</value>
+  </data>
+    <data name="NewProjectNeedMac" xml:space="preserve">
+    <value>Een Mac met {0} GB geheugen en {1} GB vrije ruimte.</value>
+  </data>
+    <data name="NewProjectNeedLinux" xml:space="preserve">
+    <value>Een Linux-computer met {0} GB geheugen en {1} GB vrije ruimte.</value>
+  </data>
+    <data name="NewProjectPlanPodman" xml:space="preserve">
+    <value>Installeert Podman, een gratis containerengine die je database uitvoert tijdens het bouwen. Windows kan één keer vragen om toestemming.</value>
+  </data>
+    <data name="NewProjectPlanColima" xml:space="preserve">
+    <value>Installeert Colima, een gratis containerengine die je database uitvoert tijdens het bouwen.</value>
+  </data>
+    <data name="NewProjectPlanDocker" xml:space="preserve">
+    <value>Installeert Docker Engine, waarmee je database wordt uitgevoerd tijdens het bouwen.</value>
+  </data>
+    <data name="NewProjectPlanCreate" xml:space="preserve">
+    <value>Maakt {0} met de geschiedenis ervan in Git, bouwt het en bereidt de database voor.</value>
+  </data>
+    <data name="NewProjectPlanGitHub" xml:space="preserve">
+    <value>Maakt een privé-GitHub-repository in je account. Je browser wordt één keer geopend zodat je kunt inloggen.</value>
+  </data>
+    <data name="NewProjectPlanVsCode" xml:space="preserve">
+    <value>Opent VS Code met Claude Code en een eerste prompt die je kunt lezen en versturen.</value>
+  </data>
+    <data name="NewProjectGoalTitle" xml:space="preserve">
+    <value>Is dit je echte product of een snelle proef?</value>
+  </data>
+    <data name="NewProjectGoalRealText" xml:space="preserve">
+    <value>Stel het in zoals het voor je klanten zal draaien, met een volledige database (PostgreSQL).</value>
+  </data>
+    <data name="NewProjectGoalTryText" xml:space="preserve">
+    <value>Sneller klaar en minder installatie: je gegevens blijven in één bestand en voorbeeldpagina's laten zien hoe alles samenhangt.</value>
+  </data>
+    <data name="NewProjectGoalReal" xml:space="preserve">
+    <value>Mijn echte product</value>
+  </data>
+    <data name="NewProjectGoalTry" xml:space="preserve">
+    <value>Gewoon uitproberen</value>
+  </data>
+    <data name="NewProjectDemoAdminPanel" xml:space="preserve">
+    <value>Bekijk het beheerpaneel live</value>
+  </data>
+    <data name="NewProjectDemoStore" xml:space="preserve">
+    <value>Bekijk de winkel live</value>
+  </data>
+    <data name="NewProjectStartStoreText" xml:space="preserve">
+    <value>Een winkelweergave met producten en hun pagina's, klaar om aan je eigen behoeften aan te passen.</value>
+  </data>
+    <data name="NewProjectMySqlLicense" xml:space="preserve">
+    <value>Je project gebruikt de bibliotheek van Oracle om MySQL te bereiken. Die valt onder de GPL: voor een app waarvan je de code gesloten houdt, heb je een commerciële licentie van Oracle nodig.</value>
+  </data>
+    <data name="NewProjectNameTitle" xml:space="preserve">
+    <value>Hoe heet jullie product?</value>
+  </data>
+    <data name="NewProjectNameLabel" xml:space="preserve">
+    <value>Productnaam</value>
+  </data>
+    <data name="NewProjectNamePlaceholder" xml:space="preserve">
+    <value>Bijvoorbeeld Bluebird</value>
+  </data>
+    <data name="NewProjectNameHint" xml:space="preserve">
+    <value>Deze naam wordt de naam van de map en de code van je project, dus hij bestaat uit Engelse letters en cijfers, zonder spaties, en begint met een letter. De naam die mensen in de app zien, kan in elke taal zijn en altijd veranderen.</value>
+  </data>
+    <data name="NewProjectNameNotValid" xml:space="preserve">
+    <value>Deze naam kan geen project benoemen: gebruik Engelse letters en cijfers, zonder spaties, en begin met een letter. De naam die mensen in de app zien, kan nog steeds in elke taal zijn: vraag je AI om hem te veranderen zodra je project open is.</value>
+  </data>
+    <data name="NewProjectNameUseSuggestion" xml:space="preserve">
+    <value>{0} gebruiken</value>
+  </data>
+    <data name="NewProjectSampleCompany" xml:space="preserve">
+    <value>Acme Inc</value>
+  </data>
+    <data name="NewProjectSampleRevenue" xml:space="preserve">
+    <value>Omzet</value>
+  </data>
+    <data name="NewProjectSampleWelcome" xml:space="preserve">
+    <value>Welkom terug, Sara</value>
+  </data>
+    <data name="NewProjectSamplePasskeys" xml:space="preserve">
+    <value>Passkeys en inloggen in twee stappen</value>
+  </data>
+    <data name="NewProjectSampleLanguages" xml:space="preserve">
+    <value>12 talen, licht en donker</value>
+  </data>
+    <data name="NewProjectSampleTodo" xml:space="preserve">
+    <value>Voorbeeldpagina's: een takenlijst</value>
+  </data>
+    <data name="NewProjectSampleAsk" xml:space="preserve">
+    <value>Vraag me alles</value>
+  </data>
+    <data name="NewProjectHelpMeChooseFor" xml:space="preserve">
+    <value>Help me kiezen: {0}</value>
+  </data>
+    <data name="NewProjectHelpMeChoose" xml:space="preserve">
+    <value>Help me kiezen</value>
+  </data>
+    <data name="NewProjectStartTitle" xml:space="preserve">
+    <value>Waar moet het mee beginnen?</value>
+  </data>
+    <data name="NewProjectStartLead" xml:space="preserve">
+    <value>Elk project heeft al een complete identiteitsoplossing, rollen en rechten, instellingen, 12 talen en lichte en donkere thema's.</value>
+  </data>
+    <data name="NewProjectStartBlank" xml:space="preserve">
+    <value>Alleen de essentie</value>
+  </data>
+    <data name="NewProjectStartAdmin" xml:space="preserve">
+    <value>Een beheerpaneel met een dashboard</value>
+  </data>
+    <data name="NewProjectStartStore" xml:space="preserve">
+    <value>Een onlinewinkel</value>
+  </data>
+    <data name="NewProjectStartAdminText" xml:space="preserve">
+    <value>Grafieken, producten en categorieën, klaar om er je eigen versie van te maken. Ideaal voor hulpmiddelen die bedrijven gebruiken.</value>
+  </data>
+    <data name="NewProjectStartBlankText" xml:space="preserve">
+    <value>Een complete identiteitsoplossing en de instellingen werken al. Jij bouwt de rest.</value>
+  </data>
+    <data name="NewProjectSummaryTry" xml:space="preserve">
+    <value>{0}, ingesteld om snel uit te proberen, met voorbeeldpagina's</value>
+  </data>
+    <data name="NewProjectSummaryReal" xml:space="preserve">
+    <value>{0}, ingesteld als een echt product met PostgreSQL</value>
+  </data>
+    <data name="NewProjectSummaryIdentity" xml:space="preserve">
+    <value>Registratie en inloggen met passkeys en verificatie in twee stappen, rollen en instellingen</value>
+  </data>
+    <data name="NewProjectSummaryTenants" xml:space="preserve">
+    <value>Meerdere klantbedrijven, elk met hun eigen gebruikers en gegevens</value>
+  </data>
+    <data name="NewProjectSummaryAssistant" xml:space="preserve">
+    <value>Een AI-assistent voor je gebruikers en live updates</value>
+  </data>
+    <data name="NewProjectSummaryOffline" xml:space="preserve">
+    <value>Werkt zonder internet, met een kopie van de gegevens op elk apparaat</value>
+  </data>
+    <data name="NewProjectSummarySentry" xml:space="preserve">
+    <value>Fouten, logboeken en crashes van de Android- en iOS-apps worden naar je eigen Sentry-account gestuurd</value>
+  </data>
+    <data name="NewProjectSummaryAppInsights" xml:space="preserve">
+    <value>Fouten en logboeken worden naar je eigen Application Insights gestuurd</value>
+  </data>
+    <data name="NewProjectSummaryOwnServer" xml:space="preserve">
+    <value>Fouten en logboeken worden op je eigen server bewaard</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>Het {0}-uiterlijk, in lichte en donkere modus</value>
+  </data>
+    <data name="NewProjectSummaryWebOnly" xml:space="preserve">
+    <value>De webapp ingesteld op deze computer en alle vijf apps in de code</value>
+  </data>
+    <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
+    <value>De webapp en de {0} ingesteld op deze computer en alle vijf apps in de code</value>
+  </data>
+    <data name="NewProjectSummaryLanding" xml:space="preserve">
+    <value>Je eigen landingspagina en de Workbench om pagina's te ontwerpen</value>
+  </data>
+    <data name="NewProjectSummaryGitHub" xml:space="preserve">
+    <value>Een privérepository op GitHub in je eigen account</value>
+  </data>
+    <data name="NewProjectEstimate" xml:space="preserve">
+    <value>Wat de installatie nodig heeft</value>
+  </data>
+    <data name="NewProjectEstimateDownload" xml:space="preserve">
+    <value>Ongeveer {0} GB om te downloaden</value>
+  </data>
+    <data name="NewProjectEstimateMinutes" xml:space="preserve">
+    <value>{0} tot {1} minuten</value>
+  </data>
+    <data name="NewProjectEstimateDisk" xml:space="preserve">
+    <value>{0} GB vrije ruimte</value>
+  </data>
+    <data name="NewProjectDatabaseTitle" xml:space="preserve">
+    <value>Waar moeten je gegevens worden opgeslagen?</value>
+  </data>
+    <data name="NewProjectDatabaseTryNote" xml:space="preserve">
+    <value>Bij snel uitproberen staan je gegevens in één bestand (SQLite), dus je hoeft geen database in te stellen. Kies ‘Mijn echte product’ om een database te kiezen.</value>
+  </data>
+    <data name="NewProjectSqlServerWarning" xml:space="preserve">
+    <value>Op een Linux-server is alleen SQL Server Express gratis: maximaal 50 GB per database en geen geplande back-ups.</value>
+  </data>
+    <data name="NewProjectOfflineTitle" xml:space="preserve">
+    <value>Moet het zonder internet blijven werken?</value>
+  </data>
+    <data name="NewProjectOfflineLabel" xml:space="preserve">
+    <value>Werkt offline</value>
+  </data>
+    <data name="NewProjectOfflineText" xml:space="preserve">
+    <value>Bewaart een kopie van ieders gegevens en bestanden, zoals foto's, op hun telefoon, op hun computer en in hun browser, zodat ze zonder internet kunnen blijven werken. De meeste apps hebben dit niet nodig.</value>
+  </data>
+    <data name="NewProjectOfflineWarning" xml:space="preserve">
+    <value>Offline werken zit in je project ingebouwd, voor gegevens en voor bestanden zoals foto's. Maar het maakt ook de zakelijke kant van je project ingewikkelder, en dat is niet te vermijden: als twee mensen offline hetzelfde wijzigen, moet iemand beslissen welke wijziging telt. Heb je het niet nodig, dan raden we je echt aan het weer uit te zetten.</value>
+  </data>
+    <data name="NewProjectGitHubTitle" xml:space="preserve">
+    <value>Waar moet je code worden bewaard?</value>
+  </data>
+    <data name="NewProjectGitHubLabel" xml:space="preserve">
+    <value>Een privérepository op GitHub maken</value>
+  </data>
+    <data name="NewProjectGitHubText" xml:space="preserve">
+    <value>Je code en de geschiedenis ervan worden veilig bewaard in je eigen GitHub-account, en later wordt je app naar je server gepubliceerd. Je meldt je één keer aan bij GitHub, in je browser; een gratis account is genoeg.</value>
+  </data>
+    <data name="NewProjectPostgreSqlText" xml:space="preserve">
+    <value>Gratis, populair en de veilige keuze voor een echt product.</value>
+  </data>
+    <data name="NewProjectSqliteText" xml:space="preserve">
+    <value>Alles in één bestand, niets om in te stellen. Stap vóór de lancering over op PostgreSQL.</value>
+  </data>
+    <data name="NewProjectSqlServerText" xml:space="preserve">
+    <value>De database van Microsoft, gangbaar in bedrijven.</value>
+  </data>
+    <data name="NewProjectMySqlText" xml:space="preserve">
+    <value>Aangeboden door de meeste hostingbedrijven.</value>
+  </data>
+    <data name="NewProjectFilmTitle" xml:space="preserve">
+    <value>Bekijk het één keer: de hele route op {0}, in minder dan een minuut</value>
+  </data>
+    <data name="NewProjectFilmRightClick" xml:space="preserve">
+    <value>Klik met de rechtermuisknop</value>
+  </data>
+    <data name="NewProjectFilmUac" xml:space="preserve">
+    <value>Gebruikersaccountbeheer</value>
+  </data>
+    <data name="NewProjectFilmUacQuestion" xml:space="preserve">
+    <value>Wil je toestaan dat deze app wijzigingen aanbrengt op je apparaat?</value>
+  </data>
+    <data name="NewProjectFilmYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+    <data name="NewProjectFilmNo" xml:space="preserve">
+    <value>Nee</value>
+  </data>
+    <data name="NewProjectFilmApp" xml:space="preserve">
+    <value>App</value>
+  </data>
+    <data name="NewProjectFilmPay" xml:space="preserve">
+    <value>Betalen</value>
+  </data>
+    <data name="NewProjectFilmBuiltHere" xml:space="preserve">
+    <value>Gebouwd op je computer</value>
+  </data>
+    <data name="NewProjectFilmBuiltHereText" xml:space="preserve">
+    <value>In de map van je project, door de AI die je hebt gekozen.</value>
+  </data>
+    <data name="NewProjectFilmPrivate" xml:space="preserve">
+    <value>Privé</value>
+  </data>
+    <data name="NewProjectFilmPrivateText" xml:space="preserve">
+    <value>bit Fabric ziet je code, gegevens of prompts nooit. Jij kiest welke AI dit doet.</value>
+  </data>
+    <data name="NewProjectFilmYours" xml:space="preserve">
+    <value>Van jou om te houden</value>
+  </data>
+    <data name="NewProjectFilmYoursText" xml:space="preserve">
+    <value>Geen vendor lock-in: host je app op elke server die je kiest, en de skills van je eigen project zetten hem daar veilig neer.</value>
+  </data>
+    <data name="NewProjectFilmPrompt" xml:space="preserve">
+    <value>Bouw de afrekenpagina voor me</value>
+  </data>
+    <data name="NewProjectFilmPrevious" xml:space="preserve">
+    <value>Vorige stap</value>
+  </data>
+    <data name="NewProjectFilmNext" xml:space="preserve">
+    <value>Volgende stap</value>
+  </data>
+    <data name="NewProjectFilmCopy" xml:space="preserve">
+    <value>Druk op bitfabric.co op Kopiëren.</value>
+  </data>
+    <data name="NewProjectFilmStart" xml:space="preserve">
+    <value>Open het menu Start.</value>
+  </data>
+    <data name="NewProjectFilmSearchMac" xml:space="preserve">
+    <value>Typ Terminal en druk op Return.</value>
+  </data>
+    <data name="NewProjectFilmSearchWindows" xml:space="preserve">
+    <value>Typ powershell en klik op Windows PowerShell.</value>
+  </data>
+    <data name="NewProjectFilmSpotlight" xml:space="preserve">
+    <value>Druk tegelijk op Command en spatie.</value>
+  </data>
+    <data name="NewProjectFilmOpenLinux" xml:space="preserve">
+    <value>Druk tegelijk op Ctrl, Alt en T. Er wordt een terminal geopend.</value>
+  </data>
+    <data name="NewProjectFilmPasteClick" xml:space="preserve">
+    <value>Klik met de rechtermuisknop in het venster. De regel wordt geplakt.</value>
+  </data>
+    <data name="NewProjectFilmPasteMac" xml:space="preserve">
+    <value>Druk op Command en V. De regel wordt geplakt.</value>
+  </data>
+    <data name="NewProjectFilmPasteKeys" xml:space="preserve">
+    <value>Druk op Ctrl, Shift en V. De regel wordt geplakt.</value>
+  </data>
+    <data name="NewProjectFilmEnterMac" xml:space="preserve">
+    <value>Druk op Return. De installatie start.</value>
+  </data>
+    <data name="NewProjectFilmEnter" xml:space="preserve">
+    <value>Druk op Enter. De installatie start.</value>
+  </data>
+    <data name="NewProjectFilmAllow" xml:space="preserve">
+    <value>Windows vraagt één keer om toestemming. Klik op Ja.</value>
+  </data>
+    <data name="NewProjectFilmAppOpens" xml:space="preserve">
+    <value>Je app wordt vanzelf geopend en draait op je computer.</value>
+  </data>
+    <data name="NewProjectFilmPromptCaption" xml:space="preserve">
+    <value>Tot slot wordt VS Code geopend met je AI. Vraag wat je wilt, in je eigen woorden.</value>
+  </data>
+    <data name="NewProjectFilmYoursCaption" xml:space="preserve">
+    <value>Het wordt op je computer gebouwd en is van jou. bit Fabric ziet je code, gegevens of prompts nooit.</value>
+  </data>
+    <data name="NewProjectFilmSettingUp" xml:space="preserve">
+    <value>{0} instellen…</value>
+  </data>
+    <data name="NewProjectWhicheverComputerYouHaveYouGetEvery" xml:space="preserve">
+    <value>Elke app die je op je computer zet, kost een grotere download en een installatie. Daar staat tegenover dat uitproberen daar je niets kost.</value>
+  </data>
+    <data name="NewProjectSuperTechnicalDefaults" xml:space="preserve">
+    <value>Supertechnisch: de standaardwaarden van het sjabloon</value>
+  </data>
+    <data name="NewProjectSuperTechnicalChanged" xml:space="preserve">
+    <value>Supertechnisch: {0} gewijzigd</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflare" xml:space="preserve">
+    <value>De app via Cloudflare aanbieden</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflareText" xml:space="preserve">
+    <value>Het netwerk brengt de app dichter bij de mensen, zodat hij sneller laadt en je server minder hoeft te doen.</value>
+  </data>
+    <data name="NewProjectOptionDefault" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+    <data name="NewProjectOptionBuiltIn" xml:space="preserve">
+    <value>Ingebouwd</value>
+  </data>
+    <data name="NewProjectOptionFramework" xml:space="preserve">
+    <value>.NET-versie</value>
+  </data>
+    <data name="NewProjectOptionApi" xml:space="preserve">
+    <value>API-hosting</value>
+  </data>
+    <data name="NewProjectOptionFilesStorage" xml:space="preserve">
+    <value>Bestandsopslag</value>
+  </data>
+    <data name="NewProjectOptionCaptcha" xml:space="preserve">
+    <value>Botbescherming</value>
+  </data>
+    <data name="NewProjectOptionIntroLead" xml:space="preserve">
+    <value>De andere opties van het projectsjabloon, elk op de standaardwaarde. De meeste projecten veranderen ze nooit, en je AI kan ze later allemaal aanpassen.</value>
+  </data>
+    <data name="NewProjectOptionBuiltInLead" xml:space="preserve">
+    <value>Wat het project naast je eigen functies meebrengt.</value>
+  </data>
+    <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
+    <value>De versie van .NET waarop het project is gebouwd.</value>
+  </data>
+    <data name="NewProjectOptionApiLead" xml:space="preserve">
+    <value>Of de API los van de webapp kan worden gepubliceerd wanneer dat nodig is.</value>
+  </data>
+    <data name="NewProjectOptionFilesStorageLead" xml:space="preserve">
+    <value>Waar de bestanden die mensen uploaden, zoals profielfoto's, worden bewaard.</value>
+  </data>
+    <data name="NewProjectOptionCaptchaLead" xml:space="preserve">
+    <value>Voorkomt dat bots accounts aanmaken op de registratiepagina.</value>
+  </data>
+    <data name="NewProjectOptionAspireLead" xml:space="preserve">
+    <value>Draait de database, Redis, bestandsopslag en een testmailserver voor je terwijl je bouwt.</value>
+  </data>
+    <data name="NewProjectOptionRedisLead" xml:space="preserve">
+    <value>Een gedeelde cache en achtergrondtaken, om de app op meer dan één server te draaien.</value>
+  </data>
+    <data name="NewProjectOptionCloudflareLead" xml:space="preserve">
+    <value>Levert de app via het netwerk van Cloudflare, zodat hij sneller laadt en je server minder hoeft te doen.</value>
+  </data>
+    <data name="NewProjectOptionBrouterLead" xml:space="preserve">
+    <value>Geneste pagina's, beveiligde pagina's en pagina's die hun toestand behouden. Uit houdt de eigen router van Blazor.</value>
+  </data>
+    <data name="NewProjectOptionAdsLead" xml:space="preserve">
+    <value>Advertenties met beloning: mensen bekijken er een in ruil voor iets wat jij ze geeft.</value>
+  </data>
+    <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
+    <value>Binnen de webapp</value>
+  </data>
+    <data name="NewProjectOptionApiStandalone" xml:space="preserve">
+    <value>Een eigen project</value>
+  </data>
+    <data name="NewProjectOptionStorageLocal" xml:space="preserve">
+    <value>De eigen schijf van de server</value>
+  </data>
+    <data name="NewProjectOptionStorageS3" xml:space="preserve">
+    <value>S3-compatibele opslag</value>
+  </data>
+    <data name="NewProjectOptionStorageOther" xml:space="preserve">
+    <value>Een andere opslag</value>
+  </data>
+    <data name="NewProjectOptionNone" xml:space="preserve">
+    <value>Geen</value>
+  </data>
+    <data name="NewProjectOptionNet10Text" xml:space="preserve">
+    <value>Langdurige ondersteuning: drie jaar updates.</value>
+  </data>
+    <data name="NewProjectOptionNet11Text" xml:space="preserve">
+    <value>De nieuwste versie, met een kortere ondersteuningsperiode.</value>
+  </data>
+    <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
+    <value>De API maakt deel uit van het project van de webapp, dus ze worden altijd samen gepubliceerd.</value>
+  </data>
+    <data name="NewProjectOptionApiStandaloneText" xml:space="preserve">
+    <value>De API kan indien nodig los van de webapp worden gepubliceerd en geschaald, of samen ermee.</value>
+  </data>
+    <data name="NewProjectOptionStorageLocalText" xml:space="preserve">
+    <value>Verder niets in te stellen.</value>
+  </data>
+    <data name="NewProjectOptionStorageS3Text" xml:space="preserve">
+    <value>Amazon S3, Cloudflare R2 of elke opslag die S3 spreekt.</value>
+  </data>
+    <data name="NewProjectOptionStorageAzureText" xml:space="preserve">
+    <value>De bestandsopslag van Microsoft Azure.</value>
+  </data>
+    <data name="NewProjectOptionStorageOtherText" xml:space="preserve">
+    <value>Elke opslag die FluentStorage ondersteunt, die je zelf instelt.</value>
+  </data>
+    <data name="NewProjectOptionCaptchaNoneText" xml:space="preserve">
+    <value>Iedereen kan zich zonder controle registreren.</value>
+  </data>
+    <data name="NewProjectPageTitle" xml:space="preserve">
+    <value>Start je app met bit Fabric</value>
+  </data>
+    <data name="NewProjectPageDescription" xml:space="preserve">
+    <value>Kies wat je app nodig heeft en kopieer één regel: een project met alle functies staat op je computer, klaar om met je AI op verder te bouwen. bit Fabric ziet nooit de code, de gegevens, de gebruikers of de prompts.</value>
+  </data>
+    <data name="NewProjectSetUpExistingLink" xml:space="preserve">
+    <value>een bestaand project opzetten</value>
+  </data>
+    <data name="NewProjectElsewhereTitle" xml:space="preserve">
+    <value>Een andere computer, of een teamgenoot?</value>
+  </data>
+    <data name="NewProjectElsewhereText" xml:space="preserve">
+    <value>Zodra je project op GitHub staat, zet één regel van deze pagina het op elke computer klaar:</value>
+  </data>
+    <data name="NewProjectElsewhereLink" xml:space="preserve">
+    <value>Een bestaand project opzetten</value>
+  </data>
+    <data name="NewProjectSafeTitle" xml:space="preserve">
+    <value>Waarom is deze regel veilig?</value>
+  </data>
+    <data name="NewProjectSafeForYourUser" xml:space="preserve">
+    <value>Het installatiescript zet .NET van Microsoft, rechtstreeks van Microsoft, en bit CLI, van nuget.org, in je gebruikersmap, zonder beheerdersrechten.</value>
+  </data>
+</root>

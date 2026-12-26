@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="NewProjectQuestions" xml:space="preserve">
+    <value>سؤالی دارید؟</value>
+  </data>
+    <data name="NewProjectSetUpTitle" xml:space="preserve">
+    <value>محصولتان را راه بیندازید</value>
+  </data>
+    <data name="NewProjectSteps" xml:space="preserve">
+    <value>مرحله‌ها</value>
+  </data>
+    <data name="NewProjectStepOf" xml:space="preserve">
+    <value>مرحلهٔ {0} از {1}: {2}</value>
+  </data>
+    <data name="NewProjectLede" xml:space="preserve">
+    <value>چند سؤال به زبان ساده، بعد یک خط برای چسباندن. حساب کاربری لازم نیست و کدتان روی کامپیوتر خودتان ساخته می‌شود.</value>
+  </data>
+    <data name="NewProjectTechnicalChoices" xml:space="preserve">
+    <value>انتخاب‌های فنی</value>
+  </data>
+    <data name="NewProjectBack" xml:space="preserve">
+    <value>قبلی</value>
+  </data>
+    <data name="NewProjectShowHowToGetIt" xml:space="preserve">
+    <value>نشانم بدهید چطور بسازمش</value>
+  </data>
+    <data name="NewProjectStartOver" xml:space="preserve">
+    <value>شروع دوباره</value>
+  </data>
+    <data name="NewProjectReassure" xml:space="preserve">
+    <value>مطمئن نیستید؟ جواب‌های پیشنهادی را نگه دارید. بعداً هر چیزی را می‌توانید با یک درخواست از هوش مصنوعی‌تان عوض کنید.</value>
+  </data>
+    <data name="NewProjectStepProduct" xml:space="preserve">
+    <value>محصول شما</value>
+  </data>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>گزینه‌ها</value>
+  </data>
+    <data name="NewProjectStepDevices" xml:space="preserve">
+    <value>دستگاه‌های شما</value>
+  </data>
+    <data name="NewProjectStepGetIt" xml:space="preserve">
+    <value>ساختن</value>
+  </data>
+    <data name="NewProjectComputerPick" xml:space="preserve">
+    <value>کامپیوتری را انتخاب کنید که پروژه‌تان را روی آن می‌سازید.</value>
+  </data>
+    <data name="NewProjectComputerGuessed" xml:space="preserve">
+    <value>از روی مرورگرتان حدس زدیم. اگر درست نیست، عوضش کنید.</value>
+  </data>
+    <data name="NewProjectMac" xml:space="preserve">
+    <value>Mac</value>
+  </data>
+    <data name="NewProjectLinux" xml:space="preserve">
+    <value>Linux</value>
+  </data>
+    <data name="NewProjectAndroid" xml:space="preserve">
+    <value>Android</value>
+  </data>
+    <data name="NewProjectIphoneAndIpad" xml:space="preserve">
+    <value>iPhone و iPad</value>
+  </data>
+    <data name="NewProjectWindowsApp" xml:space="preserve">
+    <value>اپ Windows</value>
+  </data>
+    <data name="NewProjectMacApp" xml:space="preserve">
+    <value>اپ Mac</value>
+  </data>
+    <data name="NewProjectCustomersTitle" xml:space="preserve">
+    <value>چه کسانی از آن استفاده می‌کنند؟</value>
+  </data>
+    <data name="NewProjectRecommendedForSaas" xml:space="preserve">
+    <value>پیشنهادی برای SaaS</value>
+  </data>
+    <data name="NewProjectCustomersManyText" xml:space="preserve">
+    <value>هر شرکت کاربران خودش را دارد و فقط داده‌های خودش را می‌بیند. بیشتر نرم‌افزارهای کسب‌وکارها همین‌طور کار می‌کنند.</value>
+  </data>
+    <data name="NewProjectCustomersOneText" xml:space="preserve">
+    <value>یک گروه کاربر و یک مجموعه داده، مثل ابزاری برای شرکت خودتان.</value>
+  </data>
+    <data name="NewProjectCustomersMany" xml:space="preserve">
+    <value>چند شرکت مشتری (Multi-tenancy)</value>
+  </data>
+    <data name="NewProjectCustomersOne" xml:space="preserve">
+    <value>یک سازمان</value>
+  </data>
+    <data name="NewProjectDevicesTitle" xml:space="preserve">
+    <value>کدام اپ‌ها را روی کامپیوتر خودتان می‌خواهید؟</value>
+  </data>
+    <data name="NewProjectDevicesLead" xml:space="preserve">
+    <value>پروژه‌تان هر پنج اپ را دارد: وب، Android، iPhone و iPad، Windows و Mac. همهٔ آن‌ها را pipeline پروژه می‌سازد، حتی در یک ریپازیتوری private در GitHub، با دقیقه‌های رایگان GitHub که هر ماه محدود است. اگر بخواهید، بعضی‌شان را روی کامپیوتر خودتان هم آماده کنید تا امتحان کردنشان موقع ساختن، هیچ‌کدام از آن دقیقه‌ها را مصرف نکند. بقیه را هر وقت خواستید می‌توانید اضافه کنید.</value>
+  </data>
+    <data name="NewProjectYourComputer" xml:space="preserve">
+    <value>کامپیوتر شما</value>
+  </data>
+    <data name="NewProjectWebApp" xml:space="preserve">
+    <value>اپ وب</value>
+  </data>
+    <data name="NewProjectWebAppText" xml:space="preserve">
+    <value>همیشه آماده است. با لینکی که پروژه‌تان به شما می‌دهد، می‌توانید آن را در مرورگر گوشی‌تان هم باز کنید.</value>
+  </data>
+    <data name="NewProjectDeviceAndroidNote" xml:space="preserve">
+    <value>حدود ۸ گیگابایت و ۲۰ دقیقه به نصب اضافه می‌کند. شبیه‌ساز گوشی ۱۶ گیگابایت حافظه لازم دارد؛ یا گوشی Android خودتان را وصل کنید.</value>
+  </data>
+    <data name="NewProjectDeviceIosNote" xml:space="preserve">
+    <value>حدود ۲ گیگابایت و ۱۰ دقیقه به نصب اضافه می‌کند و Xcode را از App Store لازم دارد.</value>
+  </data>
+    <data name="NewProjectDeviceIosNeedsMac" xml:space="preserve">
+    <value>به Mac نیاز دارد، چون ابزارهای Apple روی آن اجرا می‌شوند. اپ در پروژه‌تان هست تا هر وقت Mac داشتید.</value>
+  </data>
+    <data name="NewProjectDeviceIosNoteOnWindows" xml:space="preserve">
+    <value>این‌جا حدود ۲ گیگابایت و ۱۰ دقیقه اضافه می‌کند و روی یک Mac با Xcode ساخته می‌شود: یک Mac در شبکه‌تان کافی است، یا یک Mac در فضای ابری.</value>
+  </data>
+    <data name="NewProjectDeviceOrSetItUpLater" xml:space="preserve">
+    <value>یا به جای حالا، بعداً روی همین کامپیوتر یا کامپیوتری دیگر آماده‌اش کنید:</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNote" xml:space="preserve">
+    <value>حدود ۱ گیگابایت و ۵ دقیقه به نصب اضافه می‌کند.</value>
+  </data>
+    <data name="NewProjectDeviceWindowsNeedsPc" xml:space="preserve">
+    <value>به یک کامپیوتر Windows نیاز دارد. اپ در پروژه‌تان هست تا هر وقت یکی داشتید.</value>
+  </data>
+    <data name="NewProjectDeviceMacNote" xml:space="preserve">
+    <value>حدود ۱ گیگابایت و ۵ دقیقه به نصب اضافه می‌کند و Xcode را از App Store لازم دارد.</value>
+  </data>
+    <data name="NewProjectDeviceMacNeedsMac" xml:space="preserve">
+    <value>به Mac نیاز دارد. اپ در پروژه‌تان هست تا هر وقت Mac داشتید.</value>
+  </data>
+    <data name="NewProjectErrorsTitle" xml:space="preserve">
+    <value>خطاها و لاگ‌های اپ‌تان کجا بروند؟</value>
+  </data>
+    <data name="NewProjectErrorsLead" xml:space="preserve">
+    <value>وقتی چیزی در اپ‌تان خراب شود، خطایش نگه داشته می‌شود تا شما و هوش مصنوعی‌تان علتش را پیدا کنید و درستش کنید.</value>
+  </data>
+    <data name="NewProjectRecommended" xml:space="preserve">
+    <value>پیشنهادی</value>
+  </data>
+    <data name="NewProjectErrorsOwnServerText" xml:space="preserve">
+    <value>روی همان سروری نگه داشته می‌شوند که اپ‌تان رویش اجرا می‌شود، بدون هزینهٔ اضافه. حساب دیگری هم لازم نیست.</value>
+  </data>
+    <data name="NewProjectErrorsSentryText" xml:space="preserve">
+    <value>سرویسی مخصوص خطاهای اپ که Crashهای اپ‌تان روی Android و iOS را هم می‌گیرد، با هشدار و یک صفحهٔ روشن برای هر کدام. برای یک نفر و تا ۵٬۰۰۰ خطا در ماه رایگان است؛ برای تیم، از حدود ۲۶ دلار در ماه.</value>
+  </data>
+    <data name="NewProjectErrorsAppInsightsText" xml:space="preserve">
+    <value>سرویس Microsoft، مناسب وقتی اپ‌تان روی Azure اجرا می‌شود. به اندازهٔ چیزی که نگه می‌دارد پول می‌دهید: ۵ گیگابایت اول هر ماه رایگان است، بعد حدود ۲٫۳۰ دلار برای هر گیگابایت.</value>
+  </data>
+    <data name="NewProjectErrorsOwnServer" xml:space="preserve">
+    <value>روی سرور خودتان</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>اپ‌تان چه ظاهری داشته باشد؟</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>ظاهر Microsoft، مثل Windows و Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>ظاهر Google، مثل Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>ظاهر Apple، مثل iPhone و Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>یک شروع ساده برای ظاهری مخصوص خودتان.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>هر وقت بخواهید می‌توانید عوضش کنید: از AI خودتان بخواهید ظاهر دیگری بگذارد، یا اپ را شبیه سایتی کند که دوستش دارید.</value>
+  </data>
+    <data name="NewProjectFeaturesTitle" xml:space="preserve">
+    <value>از روز اول چه چیزهایی داشته باشد؟</value>
+  </data>
+    <data name="NewProjectFeaturesLead" xml:space="preserve">
+    <value>هر دو روشن‌اند، مگر خاموششان کنید. بعداً برداشتن چیزی آسان‌تر از اضافه کردنش است.</value>
+  </data>
+    <data name="NewProjectAssistant" xml:space="preserve">
+    <value>یک دستیار هوش مصنوعی برای کاربرانتان</value>
+  </data>
+    <data name="NewProjectAssistantText" xml:space="preserve">
+    <value>از روی داده‌های اپ‌تان به سؤال‌هایشان جواب می‌دهد و صفحه‌های باز را زنده به‌روز نگه می‌دارد. یک کلید از یک ارائه‌دهندهٔ هوش مصنوعی لازم دارد که به اندازهٔ مصرف پول می‌گیرد.</value>
+  </data>
+    <data name="NewProjectPushText" xml:space="preserve">
+    <value>روی گوشی، کامپیوتر و مرورگر، بدون هیچ هزینه‌ای برای هر پیام.</value>
+  </data>
+    <data name="NewProjectGetItTitle" xml:space="preserve">
+    <value>{0} را روی کامپیوترتان بسازید</value>
+  </data>
+    <data name="NewProjectGetItLead" xml:space="preserve">
+    <value>یک خط که یک بار می‌چسبانید. همه چیز را روی کامپیوترتان آماده می‌کند و اپ‌تان را باز می‌کند.</value>
+  </data>
+    <data name="NewProjectOnPhone" xml:space="preserve">
+    <value>با گوشی آمده‌اید؟</value>
+  </data>
+    <data name="NewProjectOnPhoneText" xml:space="preserve">
+    <value>پروژه‌تان روی کامپیوتر ساخته می‌شود: Windows، Mac یا Linux. این صفحه را برای خودتان بفرستید و آن‌جا بازش کنید. جواب‌هایتان هم همراهش می‌آید.</value>
+  </data>
+    <data name="NewProjectEmailIt" xml:space="preserve">
+    <value>فرستادن به ایمیلم</value>
+  </data>
+    <data name="NewProjectLinkCopied" xml:space="preserve">
+    <value>لینک کپی شد</value>
+  </data>
+    <data name="NewProjectCopyLink" xml:space="preserve">
+    <value>کپی لینک</value>
+  </data>
+    <data name="NewProjectCopyThisLine" xml:space="preserve">
+    <value>این خط را کپی کنید</value>
+  </data>
+    <data name="NewProjectGettingInstaller" xml:space="preserve">
+    <value>در حال گرفتن تازه‌ترین نصب‌کننده</value>
+  </data>
+    <data name="NewProjectInstallerFailed" xml:space="preserve">
+    <value>برای گرفتن تازه‌ترین نصب‌کننده نتوانستیم به bitfabric.co وصل شویم. اتصال اینترنتتان را بررسی کنید و دوباره امتحان کنید.</value>
+  </data>
+    <data name="NewProjectTryAgain" xml:space="preserve">
+    <value>دوباره امتحان کنید</value>
+  </data>
+    <data name="NewProjectInstallerNotSigned" xml:space="preserve">
+    <value>نصب‌کنندهٔ یک‌خطی برای {0} هنوز امضا نشده، پس فعلاً دو مرحله دارد: ابزارهای رایگان برنامه‌نویسی Microsoft را با دکمهٔ زیر نصب کنید، بعد این دو خط را بچسبانید.</value>
+  </data>
+    <data name="NewProjectGetDeveloperTools" xml:space="preserve">
+    <value>دریافت ابزارهای برنامه‌نویسی</value>
+  </data>
+    <data name="NewProjectLineSafety" xml:space="preserve">
+    <value>این خط را فقط از bitfabric.co کپی کنید. پیش از آن، نوار نشانی مرورگر را نگاه کنید.</value>
+  </data>
+    <data name="NewProjectWhatLineDoes" xml:space="preserve">
+    <value>این خط چه کار می‌کند؟</value>
+  </data>
+    <data name="NewProjectReadInstaller" xml:space="preserve">
+    <value>پیش از اجرا، نصب‌کننده را بخوانید</value>
+  </data>
+    <data name="NewProjectIsItSafe" xml:space="preserve">
+    <value>امن است؟</value>
+  </data>
+    <data name="NewProjectPasteInto" xml:space="preserve">
+    <value>آن را در {0} بچسبانید و Enter را بزنید</value>
+  </data>
+    <data name="NewProjectLookAround" xml:space="preserve">
+    <value>تا کارش تمام شود، گشتی بزنید</value>
+  </data>
+    <data name="NewProjectLookAroundText" xml:space="preserve">
+    <value>حدود {0} دقیقه بعد، اپ‌تان در مرورگرتان باز می‌شود. بعد VS Code با هوش مصنوعی‌تان و یک پرامپت اول آماده باز می‌شود: آن را بخوانید و Enter را بزنید.</value>
+  </data>
+    <data name="NewProjectNeedsTitle" xml:space="preserve">
+    <value>آنچه لازم دارید</value>
+  </data>
+    <data name="NewProjectNeedGitHub" xml:space="preserve">
+    <value>یک حساب رایگان GitHub. وقتی نصب از شما خواست وارد شوید، می‌توانید یکی بسازید.</value>
+  </data>
+    <data name="NewProjectNeedSentry" xml:space="preserve">
+    <value>یک حساب Sentry: برای یک نفر و تا ۵٬۰۰۰ خطا در ماه رایگان است، و برای تیم از حدود ۲۶ دلار در ماه.</value>
+  </data>
+    <data name="NewProjectNeedAppInsights" xml:space="preserve">
+    <value>یک حساب Azure برای Application Insights: ۵ گیگابایت اول هر ماه رایگان است، بعد حدود ۲٫۳۰ دلار برای هر گیگابایت.</value>
+  </data>
+    <data name="NewProjectNeedXcode" xml:space="preserve">
+    <value>Xcode از App Store، برای اپ‌های iPhone و Mac.</value>
+  </data>
+    <data name="NewProjectNeedMacForIos" xml:space="preserve">
+    <value>یک Mac با Xcode، در شبکه‌تان یا در فضای ابری، برای اپ iPhone.</value>
+  </data>
+    <data name="NewProjectNeedAgent" xml:space="preserve">
+    <value>برای ساختن با هوش مصنوعی در ادامه: یک Agent هوش مصنوعی برای خودتان، مثل Claude Code یا GitHub Copilot.</value>
+  </data>
+    <data name="NewProjectPrivacy" xml:space="preserve">
+    <value>حساب کاربری لازم نیست. بنا به طراحی، کد، داده، کاربران و promptهای پروژه‌تان هرگز به bit Fabric نمی‌رسند.</value>
+  </data>
+    <data name="NewProjectMailSubject" xml:space="preserve">
+    <value>ساختن {0} با bit Fabric</value>
+  </data>
+    <data name="NewProjectMailBody" xml:space="preserve">
+    <value>این را روی کامپیوترتان باز کنید تا {0} را بسازید. جواب‌هایتان از قبل پر شده‌اند: {1}</value>
+  </data>
+    <data name="NewProjectPowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+    <data name="NewProjectTerminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+    <data name="NewProjectATerminal" xml:space="preserve">
+    <value>یک ترمینال</value>
+  </data>
+    <data name="NewProjectHowToWindows" xml:space="preserve">
+    <value>کلید Windows را بزنید، powershell را تایپ کنید و Enter را بزنید. در پنجره‌ای که باز می‌شود، کلیک راست کنید تا خط چسبانده شود، بعد Enter را بزنید.</value>
+  </data>
+    <data name="NewProjectHowToMac" xml:space="preserve">
+    <value>Command و Space را با هم فشار دهید، Terminal را تایپ کنید و Return را بزنید. در پنجره‌ای که باز می‌شود، Command و V را فشار دهید تا خط چسبانده شود، بعد Return را بزنید.</value>
+  </data>
+    <data name="NewProjectHowToLinux" xml:space="preserve">
+    <value>Ctrl، Alt و T را با هم فشار دهید تا یک ترمینال باز شود. Ctrl، Shift و V را فشار دهید تا خط چسبانده شود، بعد Enter را بزنید.</value>
+  </data>
+    <data name="NewProjectNeedWindows" xml:space="preserve">
+    <value>یک کامپیوتر Windows 10 یا 11 با {0} گیگابایت حافظه و {1} گیگابایت فضای خالی.</value>
+  </data>
+    <data name="NewProjectNeedMac" xml:space="preserve">
+    <value>یک Mac با {0} گیگابایت حافظه و {1} گیگابایت فضای خالی.</value>
+  </data>
+    <data name="NewProjectNeedLinux" xml:space="preserve">
+    <value>یک کامپیوتر Linux با {0} گیگابایت حافظه و {1} گیگابایت فضای خالی.</value>
+  </data>
+    <data name="NewProjectPlanPodman" xml:space="preserve">
+    <value>Podman را نصب می‌کند، یک موتور کانتینر رایگان که تا وقتی می‌سازید دیتابیس‌تان را اجرا می‌کند. شاید Windows یک بار برای آن اجازه بخواهد.</value>
+  </data>
+    <data name="NewProjectPlanColima" xml:space="preserve">
+    <value>Colima را نصب می‌کند، یک موتور کانتینر رایگان که تا وقتی می‌سازید دیتابیس‌تان را اجرا می‌کند.</value>
+  </data>
+    <data name="NewProjectPlanDocker" xml:space="preserve">
+    <value>Docker Engine را نصب می‌کند که تا وقتی می‌سازید دیتابیس‌تان را اجرا می‌کند.</value>
+  </data>
+    <data name="NewProjectPlanCreate" xml:space="preserve">
+    <value>{0} را همراه تاریخچه‌اش در Git ایجاد می‌کند، آن را کامپایل می‌کند و دیتابیسش را آماده می‌کند.</value>
+  </data>
+    <data name="NewProjectPlanGitHub" xml:space="preserve">
+    <value>یک مخزن خصوصی GitHub در حساب شما می‌سازد. مرورگرتان یک بار باز می‌شود تا وارد شوید.</value>
+  </data>
+    <data name="NewProjectPlanVsCode" xml:space="preserve">
+    <value>VS Code را با Claude Code و یک پرامپت اول آماده باز می‌کند تا بخوانید و بفرستید.</value>
+  </data>
+    <data name="NewProjectGoalTitle" xml:space="preserve">
+    <value>این محصول واقعی شماست یا یک امتحان سریع؟</value>
+  </data>
+    <data name="NewProjectGoalRealText" xml:space="preserve">
+    <value>همان‌طور آماده می‌شود که برای مشتریانتان اجرا خواهد شد، با یک دیتابیس کامل (PostgreSQL).</value>
+  </data>
+    <data name="NewProjectGoalTryText" xml:space="preserve">
+    <value>زودتر آماده می‌شود و کمتر نصب می‌کند: داده‌هایتان در یک فایل می‌ماند و صفحه‌های نمونه نشان می‌دهند اجزا چطور کنار هم کار می‌کنند.</value>
+  </data>
+    <data name="NewProjectGoalReal" xml:space="preserve">
+    <value>محصول واقعی‌ام</value>
+  </data>
+    <data name="NewProjectGoalTry" xml:space="preserve">
+    <value>فقط می‌خواهم امتحانش کنم</value>
+  </data>
+    <data name="NewProjectDemoAdminPanel" xml:space="preserve">
+    <value>پنل ادمین را زنده ببینید</value>
+  </data>
+    <data name="NewProjectDemoStore" xml:space="preserve">
+    <value>فروشگاه را زنده ببینید</value>
+  </data>
+    <data name="NewProjectStartStoreText" xml:space="preserve">
+    <value>یک ویترین فروشگاه با محصولات و صفحهٔ هر کدام، آماده تا مال خودتان شود.</value>
+  </data>
+    <data name="NewProjectMySqlLicense" xml:space="preserve">
+    <value>پروژه‌تان از طریق کتابخانهٔ Oracle به MySQL وصل می‌شود که مجوزش GPL است: اپی که کدش را بسته نگه می‌دارید، یک مجوز تجاری از Oracle لازم دارد.</value>
+  </data>
+    <data name="NewProjectNameTitle" xml:space="preserve">
+    <value>نام محصولتان چیست؟</value>
+  </data>
+    <data name="NewProjectNameLabel" xml:space="preserve">
+    <value>نام محصول</value>
+  </data>
+    <data name="NewProjectNamePlaceholder" xml:space="preserve">
+    <value>مثلاً Bluebird</value>
+  </data>
+    <data name="NewProjectNameHint" xml:space="preserve">
+    <value>این اسم، اسم پوشه و کد پروژه‌تان می‌شود، پس فقط حروف انگلیسی و عدد می‌گیرد، بدون فاصله، و با یک حرف شروع می‌شود. اسمی که مردم در اپ می‌بینند می‌تواند به هر زبانی باشد و هر وقت خواستید عوض شود.</value>
+  </data>
+    <data name="NewProjectNameNotValid" xml:space="preserve">
+    <value>این اسم برای پروژه معتبر نیست: از حروف انگلیسی و عدد استفاده کنید، بدون فاصله، و با یک حرف شروع کنید. اسمی که مردم در اپ می‌بینند همچنان می‌تواند به هر زبانی باشد: وقتی پروژه‌تان باز شد، از AI بخواهید عوضش کند.</value>
+  </data>
+    <data name="NewProjectNameUseSuggestion" xml:space="preserve">
+    <value>از {0} استفاده کن</value>
+  </data>
+    <data name="NewProjectSampleCompany" xml:space="preserve">
+    <value>شرکت آریا</value>
+  </data>
+    <data name="NewProjectSampleRevenue" xml:space="preserve">
+    <value>درآمد</value>
+  </data>
+    <data name="NewProjectSampleWelcome" xml:space="preserve">
+    <value>خوش برگشتید، سارا</value>
+  </data>
+    <data name="NewProjectSamplePasskeys" xml:space="preserve">
+    <value>Passkey و ورود دومرحله‌ای</value>
+  </data>
+    <data name="NewProjectSampleLanguages" xml:space="preserve">
+    <value>۱۲ زبان، روشن و تیره</value>
+  </data>
+    <data name="NewProjectSampleTodo" xml:space="preserve">
+    <value>صفحه‌های نمونه: فهرست کارها</value>
+  </data>
+    <data name="NewProjectSampleAsk" xml:space="preserve">
+    <value>هر چه می‌خواهید بپرسید</value>
+  </data>
+    <data name="NewProjectHelpMeChooseFor" xml:space="preserve">
+    <value>راهنمای انتخاب: {0}</value>
+  </data>
+    <data name="NewProjectHelpMeChoose" xml:space="preserve">
+    <value>راهنمای انتخاب</value>
+  </data>
+    <data name="NewProjectStartTitle" xml:space="preserve">
+    <value>با چه چیزی شروع شود؟</value>
+  </data>
+    <data name="NewProjectStartLead" xml:space="preserve">
+    <value>هر پروژه از قبل یک Identity solution کامل، نقش‌ها و دسترسی‌ها، تنظیمات، ۱۲ زبان و تم روشن و تیره را دارد.</value>
+  </data>
+    <data name="NewProjectStartBlank" xml:space="preserve">
+    <value>فقط امکانات پایه</value>
+  </data>
+    <data name="NewProjectStartAdmin" xml:space="preserve">
+    <value>یک پنل ادمین با داشبورد</value>
+  </data>
+    <data name="NewProjectStartStore" xml:space="preserve">
+    <value>یک فروشگاه آنلاین</value>
+  </data>
+    <data name="NewProjectStartAdminText" xml:space="preserve">
+    <value>نمودارها، محصولات و دسته‌بندی‌ها، آماده تا مال خودتان شوند. عالی برای ابزارهایی که کسب‌وکارها به کار می‌برند.</value>
+  </data>
+    <data name="NewProjectStartBlankText" xml:space="preserve">
+    <value>یک Identity solution کامل و تنظیمات از قبل کار می‌کنند. بقیه را شما می‌سازید.</value>
+  </data>
+    <data name="NewProjectSummaryTry" xml:space="preserve">
+    <value>{0}، آماده برای یک امتحان سریع، با صفحه‌های نمونه</value>
+  </data>
+    <data name="NewProjectSummaryReal" xml:space="preserve">
+    <value>{0}، آماده به‌عنوان یک محصول واقعی با PostgreSQL</value>
+  </data>
+    <data name="NewProjectSummaryIdentity" xml:space="preserve">
+    <value>ثبت‌نام و ورود با Passkey و تأیید دومرحله‌ای، نقش‌ها و تنظیمات</value>
+  </data>
+    <data name="NewProjectSummaryTenants" xml:space="preserve">
+    <value>چند شرکت مشتری، هر کدام با کاربران و داده‌های خودش</value>
+  </data>
+    <data name="NewProjectSummaryAssistant" xml:space="preserve">
+    <value>یک دستیار هوش مصنوعی برای کاربرانتان، و به‌روزرسانی زنده</value>
+  </data>
+    <data name="NewProjectSummaryOffline" xml:space="preserve">
+    <value>بدون اینترنت هم کار می‌کند، با یک نسخه از داده‌هایش روی هر دستگاه</value>
+  </data>
+    <data name="NewProjectSummarySentry" xml:space="preserve">
+    <value>خطاها، لاگ‌ها و Crashهای اپ‌های Android و iOS به حساب Sentry خودتان فرستاده می‌شوند</value>
+  </data>
+    <data name="NewProjectSummaryAppInsights" xml:space="preserve">
+    <value>خطاها و لاگ‌ها به Application Insights خودتان فرستاده می‌شوند</value>
+  </data>
+    <data name="NewProjectSummaryOwnServer" xml:space="preserve">
+    <value>خطاها و لاگ‌ها روی سرور خودتان نگه داشته می‌شوند</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>ظاهر {0}، با حالت روشن و تیره</value>
+  </data>
+    <data name="NewProjectSummaryWebOnly" xml:space="preserve">
+    <value>اپ وب آماده روی این کامپیوتر، و هر پنج اپ در کد</value>
+  </data>
+    <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
+    <value>اپ وب و {0} آماده روی این کامپیوتر، و هر پنج اپ در کد</value>
+  </data>
+    <data name="NewProjectSummaryLanding" xml:space="preserve">
+    <value>صفحهٔ معرفی خودتان، و Workbench برای طراحی صفحه‌ها</value>
+  </data>
+    <data name="NewProjectSummaryGitHub" xml:space="preserve">
+    <value>یک مخزن خصوصی GitHub در حساب خودتان</value>
+  </data>
+    <data name="NewProjectEstimate" xml:space="preserve">
+    <value>آنچه نصب لازم دارد</value>
+  </data>
+    <data name="NewProjectEstimateDownload" xml:space="preserve">
+    <value>حدود {0} گیگابایت دانلود</value>
+  </data>
+    <data name="NewProjectEstimateMinutes" xml:space="preserve">
+    <value>{0} تا {1} دقیقه</value>
+  </data>
+    <data name="NewProjectEstimateDisk" xml:space="preserve">
+    <value>{0} گیگابایت فضای خالی</value>
+  </data>
+    <data name="NewProjectDatabaseTitle" xml:space="preserve">
+    <value>داده‌هایتان کجا بماند؟</value>
+  </data>
+    <data name="NewProjectDatabaseTryNote" xml:space="preserve">
+    <value>امتحان سریع داده‌هایتان را در یک فایل (SQLite) نگه می‌دارد، پس دیتابیسی برای راه‌اندازی نیست. برای انتخاب دیتابیس، «محصول واقعی‌ام» را انتخاب کنید.</value>
+  </data>
+    <data name="NewProjectSqlServerWarning" xml:space="preserve">
+    <value>روی سرور Linux فقط SQL Server Express رایگان است: حداکثر ۵۰ گیگابایت برای هر دیتابیس، و بدون پشتیبان‌گیری زمان‌بندی‌شده.</value>
+  </data>
+    <data name="NewProjectOfflineTitle" xml:space="preserve">
+    <value>باید بدون اینترنت هم کار کند؟</value>
+  </data>
+    <data name="NewProjectOfflineLabel" xml:space="preserve">
+    <value>آفلاین هم کار کند</value>
+  </data>
+    <data name="NewProjectOfflineText" xml:space="preserve">
+    <value>یک نسخه از داده‌ها و فایل‌های هر کاربر (مثل عکس‌ها) را روی گوشی، کامپیوتر و مرورگر خودش نگه می‌دارد تا بدون اینترنت هم بتواند کار کند. بیشتر اپ‌ها لازمش ندارند.</value>
+  </data>
+    <data name="NewProjectOfflineWarning" xml:space="preserve">
+    <value>کار بدون اینترنت، هم برای داده‌ها و هم برای فایل‌هایی مثل عکس، در پروژه‌تان آماده است. ولی پروژه را از نظر کسب‌وکار هم پیچیده‌تر می‌کند و چاره‌ای ندارد: مثلاً دو نفر در حالت آفلاین یک چیز را تغییر می‌دهند و یکی باید تصمیم بگیرد کدام تغییر بماند. اگر لازمش ندارید، واقعاً توصیه می‌کنیم دوباره خاموشش کنید.</value>
+  </data>
+    <data name="NewProjectGitHubTitle" xml:space="preserve">
+    <value>کدتان کجا نگه داشته شود؟</value>
+  </data>
+    <data name="NewProjectGitHubLabel" xml:space="preserve">
+    <value>ساختن یک مخزن خصوصی GitHub</value>
+  </data>
+    <data name="NewProjectGitHubText" xml:space="preserve">
+    <value>کدتان و تاریخچه‌اش را در حساب GitHub خودتان امن نگه می‌دارد و بعدها اپ‌تان را روی سرورتان منتشر می‌کند. یک بار در مرورگرتان وارد GitHub می‌شوید؛ یک حساب رایگان کافی است.</value>
+  </data>
+    <data name="NewProjectPostgreSqlText" xml:space="preserve">
+    <value>رایگان، محبوب و انتخاب مطمئن برای یک محصول واقعی.</value>
+  </data>
+    <data name="NewProjectSqliteText" xml:space="preserve">
+    <value>همه چیز در یک فایل، بدون هیچ راه‌اندازی. پیش از عرضه به PostgreSQL بروید.</value>
+  </data>
+    <data name="NewProjectSqlServerText" xml:space="preserve">
+    <value>دیتابیس Microsoft، رایج در شرکت‌ها.</value>
+  </data>
+    <data name="NewProjectMySqlText" xml:space="preserve">
+    <value>بیشتر شرکت‌های میزبانی ارائه‌اش می‌کنند.</value>
+  </data>
+    <data name="NewProjectFilmTitle" xml:space="preserve">
+    <value>یک بار ببینید: کل مسیر روی {0}، در کمتر از یک دقیقه</value>
+  </data>
+    <data name="NewProjectFilmRightClick" xml:space="preserve">
+    <value>کلیک راست</value>
+  </data>
+    <data name="NewProjectFilmUac" xml:space="preserve">
+    <value>کنترل حساب کاربری</value>
+  </data>
+    <data name="NewProjectFilmUacQuestion" xml:space="preserve">
+    <value>آیا می‌خواهید به این برنامه اجازه دهید در دستگاه شما تغییراتی ایجاد کند؟</value>
+  </data>
+    <data name="NewProjectFilmYes" xml:space="preserve">
+    <value>بله</value>
+  </data>
+    <data name="NewProjectFilmNo" xml:space="preserve">
+    <value>خیر</value>
+  </data>
+    <data name="NewProjectFilmApp" xml:space="preserve">
+    <value>اپ</value>
+  </data>
+    <data name="NewProjectFilmPay" xml:space="preserve">
+    <value>پرداخت</value>
+  </data>
+    <data name="NewProjectFilmBuiltHere" xml:space="preserve">
+    <value>ساخته‌شده روی کامپیوتر شما</value>
+  </data>
+    <data name="NewProjectFilmBuiltHereText" xml:space="preserve">
+    <value>در پوشهٔ پروژه‌تان، با هوش مصنوعی‌ای که خودتان انتخاب کرده‌اید.</value>
+  </data>
+    <data name="NewProjectFilmPrivate" xml:space="preserve">
+    <value>خصوصی</value>
+  </data>
+    <data name="NewProjectFilmPrivateText" xml:space="preserve">
+    <value>bit Fabric هرگز کد، داده یا پرامپت‌های شما را نمی‌بیند. خودتان انتخاب می‌کنید کدام هوش مصنوعی آن‌ها را ببیند.</value>
+  </data>
+    <data name="NewProjectFilmYours" xml:space="preserve">
+    <value>برای همیشه مال شما</value>
+  </data>
+    <data name="NewProjectFilmYoursText" xml:space="preserve">
+    <value>بدون vendor lock-in: اپ‌تان را روی هر سروری که خودتان انتخاب کنید میزبانی کنید، و skillهای خود پروژه‌تان آن را با امنیت همان‌جا deploy می‌کنند.</value>
+  </data>
+    <data name="NewProjectFilmPrompt" xml:space="preserve">
+    <value>صفحهٔ تکمیل خرید را برایم بساز</value>
+  </data>
+    <data name="NewProjectFilmPrevious" xml:space="preserve">
+    <value>مرحلهٔ قبل</value>
+  </data>
+    <data name="NewProjectFilmNext" xml:space="preserve">
+    <value>مرحلهٔ بعد</value>
+  </data>
+    <data name="NewProjectFilmCopy" xml:space="preserve">
+    <value>در bitfabric.co روی «کپی» بزنید.</value>
+  </data>
+    <data name="NewProjectFilmStart" xml:space="preserve">
+    <value>منوی Start را باز کنید.</value>
+  </data>
+    <data name="NewProjectFilmSearchMac" xml:space="preserve">
+    <value>Terminal را تایپ کنید، بعد Return را بزنید.</value>
+  </data>
+    <data name="NewProjectFilmSearchWindows" xml:space="preserve">
+    <value>powershell را تایپ کنید، بعد روی Windows PowerShell کلیک کنید.</value>
+  </data>
+    <data name="NewProjectFilmSpotlight" xml:space="preserve">
+    <value>Command و Space را با هم فشار دهید.</value>
+  </data>
+    <data name="NewProjectFilmOpenLinux" xml:space="preserve">
+    <value>Ctrl، Alt و T را با هم فشار دهید. یک ترمینال باز می‌شود.</value>
+  </data>
+    <data name="NewProjectFilmPasteClick" xml:space="preserve">
+    <value>داخل پنجره کلیک راست کنید. خط چسبانده می‌شود.</value>
+  </data>
+    <data name="NewProjectFilmPasteMac" xml:space="preserve">
+    <value>Command و V را فشار دهید. خط چسبانده می‌شود.</value>
+  </data>
+    <data name="NewProjectFilmPasteKeys" xml:space="preserve">
+    <value>Ctrl، Shift و V را فشار دهید. خط چسبانده می‌شود.</value>
+  </data>
+    <data name="NewProjectFilmEnterMac" xml:space="preserve">
+    <value>Return را بزنید. نصب شروع می‌شود.</value>
+  </data>
+    <data name="NewProjectFilmEnter" xml:space="preserve">
+    <value>Enter را بزنید. نصب شروع می‌شود.</value>
+  </data>
+    <data name="NewProjectFilmAllow" xml:space="preserve">
+    <value>Windows یک بار اجازه می‌خواهد. روی «بله» کلیک کنید.</value>
+  </data>
+    <data name="NewProjectFilmAppOpens" xml:space="preserve">
+    <value>اپ‌تان خودش باز می‌شود، در حال اجرا روی کامپیوترتان.</value>
+  </data>
+    <data name="NewProjectFilmPromptCaption" xml:space="preserve">
+    <value>در آخر، VS Code با هوش مصنوعی‌تان باز می‌شود. هر چه می‌خواهید، به زبان خودتان بخواهید.</value>
+  </data>
+    <data name="NewProjectFilmYoursCaption" xml:space="preserve">
+    <value>روی کامپیوتر خودتان ساخته می‌شود و مال خودتان است. bit Fabric هرگز کد، داده یا پرامپت‌های شما را نمی‌بیند.</value>
+  </data>
+    <data name="NewProjectFilmSettingUp" xml:space="preserve">
+    <value>در حال آماده‌سازی {0}…</value>
+  </data>
+    <data name="NewProjectWhicheverComputerYouHaveYouGetEvery" xml:space="preserve">
+    <value>هر اپی که روی کامپیوتر خودتان آماده کنید، یک دانلود بیشتر و یک نصب خرج دارد. در عوض، امتحان کردنش آن‌جا هیچ هزینه‌ای برایتان ندارد.</value>
+  </data>
+    <data name="NewProjectSuperTechnicalDefaults" xml:space="preserve">
+    <value>خیلی فنی: پیش‌فرض‌های template</value>
+  </data>
+    <data name="NewProjectSuperTechnicalChanged" xml:space="preserve">
+    <value>خیلی فنی: {0} مورد تغییر کرده</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflare" xml:space="preserve">
+    <value>ارائه‌ی اپ از طریق Cloudflare</value>
+  </data>
+    <data name="NewProjectServeThroughCloudflareText" xml:space="preserve">
+    <value>شبکه‌اش اپ را به مردم نزدیک‌تر می‌کند، پس سریع‌تر باز می‌شود و سرور شما کار کمتری انجام می‌دهد.</value>
+  </data>
+    <data name="NewProjectOptionDefault" xml:space="preserve">
+    <value>پیش‌فرض</value>
+  </data>
+    <data name="NewProjectOptionBuiltIn" xml:space="preserve">
+    <value>داخلی</value>
+  </data>
+    <data name="NewProjectOptionFramework" xml:space="preserve">
+    <value>نسخهٔ ⁦C# .NET⁩</value>
+  </data>
+    <data name="NewProjectOptionApi" xml:space="preserve">
+    <value>میزبانی API</value>
+  </data>
+    <data name="NewProjectOptionFilesStorage" xml:space="preserve">
+    <value>ذخیره‌سازی فایل</value>
+  </data>
+    <data name="NewProjectOptionCaptcha" xml:space="preserve">
+    <value>محافظت در برابر bot</value>
+  </data>
+    <data name="NewProjectOptionIntroLead" xml:space="preserve">
+    <value>بقیه‌ی گزینه‌های template پروژه، هر کدام روی پیش‌فرض خودش. بیشتر پروژه‌ها هیچ‌وقت عوضشان نمی‌کنند و AI شما بعداً می‌تواند هر کدام را تغییر دهد.</value>
+  </data>
+    <data name="NewProjectOptionBuiltInLead" xml:space="preserve">
+    <value>آنچه پروژه علاوه بر قابلیت‌های شما با خودش دارد.</value>
+  </data>
+    <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
+    <value>نسخه‌ای از ⁦C# .NET⁩ که پروژه روی آن ساخته می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و ⁦C# .NET⁩ هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
+  </data>
+    <data name="NewProjectOptionApiLead" xml:space="preserve">
+    <value>اینکه API در صورت نیاز جدا از وب‌اپ منتشر شود یا نه.</value>
+  </data>
+    <data name="NewProjectOptionFilesStorageLead" xml:space="preserve">
+    <value>جایی که فایل‌هایی که کاربران آپلود می‌کنند، مثل عکس پروفایل، نگه‌داری می‌شوند.</value>
+  </data>
+    <data name="NewProjectOptionCaptchaLead" xml:space="preserve">
+    <value>نمی‌گذارد botها در صفحه‌ی ثبت‌نام حساب بسازند.</value>
+  </data>
+    <data name="NewProjectOptionAspireLead" xml:space="preserve">
+    <value>هنگام ساختن، دیتابیس، Redis، ذخیره‌سازی فایل و یک mail server آزمایشی را برایتان اجرا می‌کند.</value>
+  </data>
+    <data name="NewProjectOptionRedisLead" xml:space="preserve">
+    <value>یک cache مشترک و کارهای پس‌زمینه، برای اجرای اپ روی بیش از یک سرور.</value>
+  </data>
+    <data name="NewProjectOptionCloudflareLead" xml:space="preserve">
+    <value>اپ را از طریق شبکه‌ی Cloudflare ارائه می‌کند، پس سریع‌تر باز می‌شود و سرور شما کار کمتری انجام می‌دهد.</value>
+  </data>
+    <data name="NewProjectOptionBrouterLead" xml:space="preserve">
+    <value>صفحه‌های تودرتو، صفحه‌های محافظت‌شده و صفحه‌هایی که state خود را نگه می‌دارند. خاموش، همان router خود Blazor را نگه می‌دارد.</value>
+  </data>
+    <data name="NewProjectOptionAdsLead" xml:space="preserve">
+    <value>تبلیغات جایزه‌دار: کاربران یک تبلیغ را می‌بینند و در عوض چیزی از شما می‌گیرند.</value>
+  </data>
+    <data name="NewProjectOptionApiIntegrated" xml:space="preserve">
+    <value>داخل وب‌اپ</value>
+  </data>
+    <data name="NewProjectOptionApiStandalone" xml:space="preserve">
+    <value>یک پروژه‌ی جدا</value>
+  </data>
+    <data name="NewProjectOptionStorageLocal" xml:space="preserve">
+    <value>دیسک خود سرور</value>
+  </data>
+    <data name="NewProjectOptionStorageS3" xml:space="preserve">
+    <value>ذخیره‌سازی سازگار با S3</value>
+  </data>
+    <data name="NewProjectOptionStorageOther" xml:space="preserve">
+    <value>ذخیره‌سازی دیگر</value>
+  </data>
+    <data name="NewProjectOptionNone" xml:space="preserve">
+    <value>هیچ‌کدام</value>
+  </data>
+    <data name="NewProjectOptionNet10Text" xml:space="preserve">
+    <value>پشتیبانی بلندمدت: سه سال به‌روزرسانی.</value>
+  </data>
+    <data name="NewProjectOptionNet11Text" xml:space="preserve">
+    <value>جدیدترین نسخه، با دوره‌ی پشتیبانی کوتاه‌تر.</value>
+  </data>
+    <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
+    <value>API بخشی از پروژه‌ی وب‌اپ است، پس این دو همیشه با هم منتشر می‌شوند.</value>
+  </data>
+    <data name="NewProjectOptionApiStandaloneText" xml:space="preserve">
+    <value>API را می‌شود در صورت نیاز جدا از وب‌اپ منتشر و scale کرد، یا همراه با آن.</value>
+  </data>
+    <data name="NewProjectOptionStorageLocalText" xml:space="preserve">
+    <value>چیز دیگری برای راه‌اندازی لازم نیست.</value>
+  </data>
+    <data name="NewProjectOptionStorageS3Text" xml:space="preserve">
+    <value>Amazon S3، Cloudflare R2 یا هر ذخیره‌سازی‌ای که S3 را پشتیبانی کند.</value>
+  </data>
+    <data name="NewProjectOptionStorageAzureText" xml:space="preserve">
+    <value>ذخیره‌سازی فایل Microsoft Azure.</value>
+  </data>
+    <data name="NewProjectOptionStorageOtherText" xml:space="preserve">
+    <value>هر ذخیره‌سازی‌ای که FluentStorage پشتیبانی می‌کند و خودتان راه‌اندازی‌اش می‌کنید.</value>
+  </data>
+    <data name="NewProjectOptionCaptchaNoneText" xml:space="preserve">
+    <value>هر کسی بدون این بررسی می‌تواند ثبت‌نام کند.</value>
+  </data>
+    <data name="NewProjectPageTitle" xml:space="preserve">
+    <value>اپتان را با bit Fabric شروع کنید</value>
+  </data>
+    <data name="NewProjectPageDescription" xml:space="preserve">
+    <value>انتخاب کنید اپتان چه چیزهایی لازم دارد و یک خط را کپی کنید: یک پروژهٔ کامل روی کامپیوترتان ساخته می‌شود، آماده که AI شما روی آن بسازد. bit Fabric هرگز کد، داده، کاربران یا پرامپت‌های آن را نمی‌بیند.</value>
+  </data>
+    <data name="NewProjectSetUpExistingLink" xml:space="preserve">
+    <value>راه‌اندازی پروژه‌ای که از قبل هست</value>
+  </data>
+    <data name="NewProjectElsewhereTitle" xml:space="preserve">
+    <value>کامپیوتری دیگر، یا یک هم‌تیمی؟</value>
+  </data>
+    <data name="NewProjectElsewhereText" xml:space="preserve">
+    <value>وقتی پروژه‌تان روی GitHub باشد، یک خط از این صفحه آن را روی هر کامپیوتری آماده می‌کند:</value>
+  </data>
+    <data name="NewProjectElsewhereLink" xml:space="preserve">
+    <value>راه‌اندازی پروژه‌ای که از قبل هست</value>
+  </data>
+    <data name="NewProjectSafeTitle" xml:space="preserve">
+    <value>چرا این خط امن است؟</value>
+  </data>
+    <data name="NewProjectSafeForYourUser" xml:space="preserve">
+    <value>نصب‌کننده ابزارهای رایگان برنامه‌نویسی Microsoft را از خود Microsoft و bit CLI را از nuget.org، در پوشهٔ کاربر شما و بدون دسترسی مدیر سیستم نصب می‌کند.</value>
+  </data>
+</root>

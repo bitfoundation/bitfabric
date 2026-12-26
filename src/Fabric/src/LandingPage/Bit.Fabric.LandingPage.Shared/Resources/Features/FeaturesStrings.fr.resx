@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LearnMore" xml:space="preserve">
+    <value>En savoir plus</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+    <data name="ThemeLight" xml:space="preserve">
+    <value>Clair</value>
+  </data>
+    <data name="AssistantToday" xml:space="preserve">
+    <value>Aujourd’hui</value>
+  </data>
+    <data name="AssistantApprove" xml:space="preserve">
+    <value>Autoriser</value>
+  </data>
+    <data name="AppDashboardTitle" xml:space="preserve">
+    <value>Tableau de bord</value>
+  </data>
+    <data name="CalendarResourceColumnHeader" xml:space="preserve">
+    <value>Équipe</value>
+  </data>
+    <data name="RoleDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+    <data name="ReviewTab" xml:space="preserve">
+    <value>Révision</value>
+  </data>
+    <data name="ThemeOverlayMenu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+    <data name="AppHomeMoreAbout" xml:space="preserve">
+    <value>En savoir plus sur {0}</value>
+  </data>
+    <data name="AppHomeSeeHowWorks" xml:space="preserve">
+    <value>Voir comment fonctionne {0}</value>
+  </data>
+    <data name="AppHomeChat" xml:space="preserve">
+    <value>Discussion</value>
+  </data>
+    <data name="AppHomeReplay" xml:space="preserve">
+    <value>Revoir</value>
+  </data>
+    <data name="AppHomeScene" xml:space="preserve">
+    <value>Scène {0}</value>
+  </data>
+    <data name="AppHomeALandingPageThatScores100" xml:space="preserve">
+    <value>Une page d'accueil qui obtient 100</value>
+  </data>
+    <data name="AppHomeAgenticBrowsing" xml:space="preserve">
+    <value>Navigation agentique</value>
+  </data>
+    <data name="AppHomeAnswerAFewQuestionsPasteOneLineAnd" xml:space="preserve">
+    <value>Répondez à quelques questions, collez une ligne de commande, et votre projet s'ouvre sur votre ordinateur.</value>
+  </data>
+    <data name="AppHomeBuiltOnBitPlatform" xml:space="preserve">
+    <value>Construit sur bit platform</value>
+  </data>
+    <data name="AppHomeEveryProjectGetsItsOwnLandingPageIn" xml:space="preserve">
+    <value>Chaque projet reçoit sa propre page d'accueil, dans toutes les langues qu'il prend en charge, avec son propre chat IA. Sur un téléphone, elle obtient :</value>
+  </data>
+    <data name="AppHomeMeasuredWithPageSpeedOnAPhone" xml:space="preserve">
+    <value>Mesuré avec PageSpeed sur un téléphone.</value>
+  </data>
+    <data name="AppHomeOpenSourceAndTrusted" xml:space="preserve">
+    <value>Open source et digne de confiance</value>
+  </data>
+    <data name="AppHomeOpen" xml:space="preserve">
+    <value>Ouvrir {0}</value>
+  </data>
+    <data name="AppHomeProjectsBuiltOnBitPlatform" xml:space="preserve">
+    <value>Projets construits sur bit platform</value>
+  </data>
+    <data name="AppHomeRealAppsBuiltTheWayYoursWillBeOpen" xml:space="preserve">
+    <value>De vraies applications, conçues comme la vôtre le sera. Ouvrez-les sur vos propres appareils.</value>
+  </data>
+    <data name="AppHomeSeeItForYourself" xml:space="preserve">
+    <value>Voyez par vous-même</value>
+  </data>
+    <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
+    <value>Voir les pages d'accueil</value>
+  </data>
+    <data name="AppHomeStartWithEverythingOwnAllOfIt" xml:space="preserve">
+    <value>Commencez avec tout, possédez tout.</value>
+  </data>
+    <data name="AppHomeVisit" xml:space="preserve">
+    <value>Visiter</value>
+  </data>
+    <data name="AppHomeYourAppStartsFullFeaturedNotFromAn" xml:space="preserve">
+    <value>Votre application commence avec toutes ses fonctionnalités, pas avec un projet vide : des applications pour chaque appareil, une solution d'identité complète, un assistant IA et un panneau d'administration, conçus sur votre ordinateur et exécutés sur votre propre serveur.</value>
+  </data>
+    <data name="AppHomeALocalModel" xml:space="preserve">
+    <value>Un modèle local</value>
+  </data>
+    <data name="AppHomeAddToCart" xml:space="preserve">
+    <value>Ajouter au panier</value>
+  </data>
+    <data name="AppHomeAdmin" xml:space="preserve">
+    <value>Administrateur</value>
+  </data>
+    <data name="AppHomeBlueMug" xml:space="preserve">
+    <value>Tasse bleue</value>
+  </data>
+    <data name="AppHomeBuildAndTests" xml:space="preserve">
+    <value>Compilation et tests</value>
+  </data>
+    <data name="AppHomeCall" xml:space="preserve">
+    <value>Appeler</value>
+  </data>
+    <data name="AppHomeCustomer" xml:space="preserve">
+    <value>Client</value>
+  </data>
+    <data name="AppHomeDatabase" xml:space="preserve">
+    <value>Base de données</value>
+  </data>
+    <data name="AppHomeDoYouHaveTheBlueMugInStock" xml:space="preserve">
+    <value>Avez-vous la tasse bleue en stock ?</value>
+  </data>
+    <data name="AppHomeEmail" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+    <data name="AppHomeEmailIsnTAnswering" xml:space="preserve">
+    <value>L’e-mail ne répond pas</value>
+  </data>
+    <data name="AppHomeEmma2Mugs" xml:space="preserve">
+    <value>Emma · 2 tasses</value>
+  </data>
+    <data name="AppHomeErrors" xml:space="preserve">
+    <value>Erreurs</value>
+  </data>
+    <data name="AppHomeHandmadeMugsMadeToOrder" xml:space="preserve">
+    <value>Tasses artisanales, fabriquées sur commande</value>
+  </data>
+    <data name="AppHomeHandmade350Ml" xml:space="preserve">
+    <value>Fait main, 350 ml · {0}</value>
+  </data>
+    <data name="AppHomeJustPlaced" xml:space="preserve">
+    <value>Vient d’être commandée</value>
+  </data>
+    <data name="AppHomeLaunch" xml:space="preserve">
+    <value>Lancer</value>
+  </data>
+    <data name="AppHomeLunch" xml:space="preserve">
+    <value>Déjeuner</value>
+  </data>
+    <data name="AppHomeMessages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+    <data name="AppHomeNew" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+    <data name="AppHomeNoahATeapot" xml:space="preserve">
+    <value>Noah · une théière</value>
+  </data>
+    <data name="AppHomeNovember" xml:space="preserve">
+    <value>Novembre</value>
+  </data>
+    <data name="AppHomeOnItsWayItArrivesOnFridayMorning" xml:space="preserve">
+    <value>C'est en route : livraison vendredi matin.</value>
+  </data>
+    <data name="AppHomeOrder" xml:space="preserve">
+    <value>Commande</value>
+  </data>
+    <data name="AppHomeOrder2" xml:space="preserve">
+    <value>Commande {0}</value>
+  </data>
+    <data name="AppHomePaid" xml:space="preserve">
+    <value>Payé</value>
+  </data>
+    <data name="AppHomeReady" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+    <data name="AppHomeShipped" xml:space="preserve">
+    <value>Déployé</value>
+  </data>
+    <data name="AppHomeShopNow" xml:space="preserve">
+    <value>Acheter maintenant</value>
+  </data>
+    <data name="AppHomeSignIn" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+    <data name="AppHomeStatus" xml:space="preserve">
+    <value>État</value>
+  </data>
+    <data name="AppHomeTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+    <data name="AppHomeTrip" xml:space="preserve">
+    <value>Trajet</value>
+  </data>
+    <data name="AppHomeUpdatedToVersion" xml:space="preserve">
+    <value>Mis à jour vers la version {0}</value>
+  </data>
+    <data name="AppHomeUsers" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+    <data name="AppHomeVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+    <data name="AppHomeWhereSMyOrder" xml:space="preserve">
+    <value>Où est ma commande ?</value>
+  </data>
+    <data name="AppHomeYourServer" xml:space="preserve">
+    <value>Votre serveur</value>
+  </data>
+    <data name="AppHomeOrdersThisWeek" xml:space="preserve">
+    <value>commandes cette semaine</value>
+  </data>
+    <data name="AppHomeOf" xml:space="preserve">
+    <value>{0}–{1} sur {2}</value>
+  </data>
+    <data name="AppHomeSaved" xml:space="preserve">
+    <value>✓ Enregistré</value>
+  </data>
+    <data name="AppHomeABackOfficeBuiltOnTheSameTemplateA" xml:space="preserve">
+    <value>Un back-office construit sur le même modèle : un tableau de bord en temps réel, les produits, les utilisateurs et leurs rôles.</value>
+  </data>
+    <data name="AppHomeAProTeamOfAIAgents" xml:space="preserve">
+    <value>Une équipe de pros composée d’agents IA</value>
+  </data>
+    <data name="AppHomeAShopBuiltOnTheSameTemplateProduct" xml:space="preserve">
+    <value>Une boutique construite sur le même modèle : des pages produit qui s’ouvrent instantanément et que Google peut lire.</value>
+  </data>
+    <data name="AppHomeAdminPanelDemo" xml:space="preserve">
+    <value>Démo du panneau d’administration</value>
+  </data>
+    <data name="AppHomeAgentsThatWorkLikeASeasonedProduct" xml:space="preserve">
+    <value>Des agents qui travaillent comme un concepteur produit chevronné et un ingénieur logiciel senior vous aident à créer un produit bien conçu, sécurisé et robuste.</value>
+  </data>
+    <data name="AppHomeAnIoTAndMachineLearningPlatformFor" xml:space="preserve">
+    <value>Une plateforme d’IoT et d’apprentissage automatique pour l’industrie minière.</value>
+  </data>
+    <data name="AppHomeAppsForDrivers" xml:space="preserve">
+    <value>Des apps pour les conducteurs.</value>
+  </data>
+    <data name="AppHomeAppsForMoreThan500000Students" xml:space="preserve">
+    <value>Des apps pour plus de 500 000 étudiants.</value>
+  </data>
+    <data name="AppHomeBestPractices" xml:space="preserve">
+    <value>Bonnes pratiques</value>
+  </data>
+    <data name="AppHomeEveryAppItBuildsAgentStudioAmongThem" xml:space="preserve">
+    <value>Chaque app qu’il crée, y compris Agent Studio.</value>
+  </data>
+    <data name="AppHomeFullFeaturedFromDayOne" xml:space="preserve">
+    <value>Toutes les fonctionnalités dès le premier jour</value>
+  </data>
+    <data name="AppHomeSalesDemo" xml:space="preserve">
+    <value>Démonstration commerciale</value>
+  </data>
+    <data name="AppHomeStandardOpenCodeThatRunsAnywhereKeep" xml:space="preserve">
+    <value>Du code standard et ouvert qui fonctionne partout. Continuez à créer avec nous, sans nous ou avec n’importe qui d’autre.</value>
+  </data>
+    <data name="AppHomeTheCodeTheServerAndYourUsersDataAre" xml:space="preserve">
+    <value>Le code, le serveur et les données de vos utilisateurs vous appartiennent, dans votre propre base de données.</value>
+  </data>
+    <data name="AppHomeWeb" xml:space="preserve">
+    <value>Web</value>
+  </data>
+    <data name="AppHomeYouNeverStartFromAnEmptyProjectWhat" xml:space="preserve">
+    <value>Vous ne partez jamais d’un projet vide : tout ce dont une app a besoin est déjà créé et testé, afin que l’IA puisse construire votre idée.</value>
+  </data>
+    <data name="AppHomeZeroLockIn" xml:space="preserve">
+    <value>Aucune dépendance</value>
+  </data>
+    <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
+    <value>bit Fabric est lui-même créé avec bit Fabric. Vous êtes sur son site, et il est également disponible sur Android, iOS, Windows et macOS.</value>
+  </data>
+    <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
+    <value>bit Fabric ne voit jamais votre code, vos données ni vos prompts.</value>
+  </data>
+    <data name="AppHomeGoingLiveTitle" xml:space="preserve">
+    <value>Les nouvelles versions sont mises en ligne pendant que vos utilisateurs continuent de travailler</value>
+    </data>
+    <data name="AppHomeGoingLiveIntro" xml:space="preserve">
+    <value>Personne ne voit de page de maintenance et, si quelque chose se passe mal, rien ne change pour eux.</value>
+    </data>
+    <data name="AppHomeGoingLivePicture" xml:space="preserve">
+    <value>Vos visiteurs restent servis pendant toute la mise en ligne d'une nouvelle version</value>
+    </data>
+    <data name="AppHomeGoingLiveServed" xml:space="preserve">
+      <value>Vos visiteurs restent servis tout du long</value>
+    </data>
+    <data name="AppHomeGoingLiveServedText" xml:space="preserve">
+      <value>Pas de page de maintenance, pas d'attente.</value>
+    </data>
+    <data name="AppHomeGoingLiveOld" xml:space="preserve">
+      <value>L'ancienne version continue de fonctionner</value>
+    </data>
+    <data name="AppHomeGoingLiveNew" xml:space="preserve">
+      <value>La nouvelle version démarre à côté</value>
+    </data>
+    <data name="AppHomeGoingLiveBoth" xml:space="preserve">
+      <value>Un instant, les deux tournent, et personne n'est coupé</value>
+    </data>
+    <data name="AppHomeGoingLiveGone" xml:space="preserve">
+      <value>Puis l'ancienne s'efface</value>
+    </data>
+    <data name="AppHomeGoingLiveData" xml:space="preserve">
+    <value>Vos données sont préparées d'abord</value>
+    </data>
+    <data name="AppHomeProtectionTitle" xml:space="preserve">
+    <value>Votre application en ligne, à l'abri derrière des portes closes</value>
+    </data>
+    <data name="AppHomeProtectionIntro" xml:space="preserve">
+    <value>Les visiteurs entrent par une porte protégée, votre équipe par une autre, et personne d'autre ne trouve d'entrée.</value>
+    </data>
+    <data name="AppHomeProtectionPicture" xml:space="preserve">
+    <value>Les deux portes de votre application</value>
+    </data>
+    <data name="AppHomeProtectionAnyone" xml:space="preserve">
+      <value>N'importe qui d'autre sur Internet</value>
+    </data>
+    <data name="AppHomeProtectionAnyoneText" xml:space="preserve">
+      <value>Ne trouve aucune porte.</value>
+    </data>
+    <data name="AppHomeProtectionFront" xml:space="preserve">
+      <value>La porte d'entrée</value>
+    </data>
+    <data name="AppHomeProtectionFrontText" xml:space="preserve">
+      <value>Cloudflare laisse entrer les visiteurs et bloque les attaques.</value>
+    </data>
+    <data name="AppHomeProtectionDashboards" xml:space="preserve">
+      <value>Tableaux de bord et outils</value>
+    </data>
+    <data name="AppHomeProtectionStaff" xml:space="preserve">
+      <value>La porte du personnel</value>
+    </data>
+    <data name="AppHomeProtectionStaffText" xml:space="preserve">
+      <value>Votre équipe se connecte d'abord. Personne d'autre n'arrive jusque-là.</value>
+    </data>
+    <data name="AppHomeProtectionTeam" xml:space="preserve">
+      <value>Votre équipe</value>
+    </data>
+    <data name="AppHomeProtectionNoWayIn" xml:space="preserve">
+      <value>Aucune entrée</value>
+    </data>
+    <data name="AppHomeProtectionVisitors" xml:space="preserve">
+    <value>Vos visiteurs</value>
+    </data>
+    <data name="AppHomeProtectionServer" xml:space="preserve">
+    <value>Votre serveur</value>
+    </data>
+    <data name="AppHomeProtectionWebsite" xml:space="preserve">
+    <value>Votre site et votre application</value>
+    </data>
+    <data name="AppHomeProtectionData" xml:space="preserve">
+    <value>Vos données</value>
+    </data>
+    <data name="AppHomeTestItYourself" xml:space="preserve">
+    <value>Testez par vous-même</value>
+    </data>
+    <data name="AppHomeAiDlcTitle" xml:space="preserve">
+    <value>L'IA, votre développeur</value>
+  </data>
+    <data name="AppHomeAiDlcIntro" xml:space="preserve">
+    <value>Conçu pour que quelqu'un qui n'est pas technique obtienne un travail de qualité. Votre IA construit chaque fonctionnalité comme le ferait une équipe de développeurs expérimentés : elle pose des questions avant de construire, recueille d'abord votre avis sur le design, puis teste et relit son propre travail.</value>
+  </data>
+    <data name="AppHomeAiDlcPicture" xml:space="preserve">
+    <value>Comment votre IA construit une fonctionnalité, étape par étape</value>
+  </data>
+    <data name="AppHomeAiDlcAsk" xml:space="preserve">
+    <value>Vous demandez une fonctionnalité</value>
+  </data>
+    <data name="AppHomeAiDlcAskText" xml:space="preserve">
+    <value>Avec vos propres mots.</value>
+  </data>
+    <data name="AppHomeAiDlcQuestions" xml:space="preserve">
+    <value>Elle demande ce qu’elle a besoin de savoir</value>
+  </data>
+    <data name="AppHomeAiDlcQuestionsText" xml:space="preserve">
+    <value>Chaque cas, avant la moindre ligne de code.</value>
+  </data>
+    <data name="AppHomeAiDlcPlan" xml:space="preserve">
+    <value>Elle planifie le travail</value>
+  </data>
+    <data name="AppHomeAiDlcPlanText" xml:space="preserve">
+    <value>De petites étapes, dans l’ordre, que vous validez.</value>
+  </data>
+    <data name="AppHomeAiDlcDesign" xml:space="preserve">
+    <value>Vous donnez votre avis sur le design dans le Workbench</value>
+  </data>
+    <data name="AppHomeAiDlcDesignText" xml:space="preserve">
+    <value>Dans chaque état, sur chaque appareil, en clair et en sombre.</value>
+  </data>
+    <data name="AppHomeAiDlcBuild" xml:space="preserve">
+    <value>Elle l’intègre à votre application</value>
+  </data>
+    <data name="AppHomeAiDlcBuildText" xml:space="preserve">
+    <value>Une fois le design approuvé, pas avant.</value>
+  </data>
+    <data name="AppHomeAiDlcTests" xml:space="preserve">
+    <value>Tests automatisés</value>
+  </data>
+    <data name="AppHomeAiDlcTestsText" xml:space="preserve">
+    <value>Comme un vrai utilisateur, sur le web et sur mobile.</value>
+  </data>
+    <data name="AppHomeAiDlcReview" xml:space="preserve">
+    <value>Elle relit son propre travail</value>
+  </data>
+    <data name="AppHomeAiDlcReviewText" xml:space="preserve">
+    <value>Selon les règles de votre projet.</value>
+  </data>
+    <data name="AppHomeAiDlcReady" xml:space="preserve">
+    <value>Prêt à essayer</value>
+  </data>
+    <data name="AppHomeAiDlcReadyText" xml:space="preserve">
+    <value>Sur votre site de test.</value>
+  </data>
+    <data name="AppHomeAiDlcYouApprove" xml:space="preserve">
+    <value>Vous approuvez</value>
+  </data>
+    <data name="AppHomeCostOptimizedText" xml:space="preserve">
+    <value>Aucun crédit de notre part, et une architecture qui garde les factures basses : une grande partie de ce que d'autres font payer est gratuite ici, comme le montre plus bas la facture mensuelle de ce site.</value>
+  </data>
+    <data name="ContentsPageTitle" xml:space="preserve">
+    <value>bit Fabric, tout sur une seule page</value>
+  </data>
+    <data name="ContentsPageDescription" xml:space="preserve">
+    <value>Tout bit Fabric sur une seule page : ce qu&apos;il apporte, comment il se compare, chaque fonctionnalité avec laquelle un projet démarre, chacune avec un court film, et ce que coûte le fonctionnement de bitfabric.co.</value>
+  </data>
+    <data name="FeaturesPageTitle" xml:space="preserve">
+    <value>bit Fabric : Tout ce qu&apos;inclut chaque projet</value>
+  </data>
+    <data name="FeaturesPageDescription" xml:space="preserve">
+    <value>Identité, multi-tenant, un panneau d&apos;administration, un assistant IA et des apps pour le web, Android, iOS, Windows et macOS, construits et testés avant votre premier prompt. Chacun avec un court film.</value>
+  </data>
+    <data name="FeaturesLead" xml:space="preserve">
+    <value>Tout est construit et testé avant votre premier prompt, dans votre propre dépôt, où votre IA peut lire et modifier chaque ligne. Appuyez sur ⓘ d&apos;une carte pour la voir dans un court film.</value>
+  </data>
+</root>

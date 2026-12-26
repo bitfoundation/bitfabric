@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="Accessibility" xml:space="preserve">
+    <value>إمكانية الوصول</value>
+  </data>
+    <data name="ThemeToggle" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+    <data name="AppHomeAndTellsYouWhatBrokeForYourUsersAnd" xml:space="preserve">
+    <value>...ويخبرك بما تعطل لدى مستخدميك وما لا يزال يعمل، قبل أن يخبرك المستخدمون.</value>
+  </data>
+    <data name="AppHomeAndTheNextScanShowsIt" xml:space="preserve">
+    <value>...ويظهر ذلك في الفحص التالي.</value>
+  </data>
+    <data name="AppHomeAndOnceItSBackHowReliableYouVeBeen" xml:space="preserve">
+    <value>...وعند عودته، يوضح مدى موثوقيتك.</value>
+  </data>
+    <data name="AppHomeEachFindingComesWithAFixYourAI" xml:space="preserve">
+    <value>...ويأتي كل اكتشاف مع إصلاح: يطبّقها الذكاء الاصطناعي كلها، ثم يبني التطبيق ويختبره...</value>
+  </data>
+    <data name="AppHomeSeesTheMomentOneOfThemStopsAnswering" xml:space="preserve">
+    <value>...ويرى لحظة توقف أحدها عن الاستجابة...</value>
+  </data>
+    <data name="AppHomeThatSaysWhatIsBrokenInTheirWordsThe" xml:space="preserve">
+    <value>...ويصف ما هو معطل بكلماتهم، في اللحظة التي يحدث فيها...</value>
+  </data>
+    <data name="AppHomeAButtonHasNoNameForScreenReaders" xml:space="preserve">
+    <value>لا يحمل الزر اسمًا لقارئات الشاشة</value>
+  </data>
+    <data name="AppHomeAScriptHoldsUpTheFirstPage" xml:space="preserve">
+    <value>يتسبب برنامج نصي في تأخير الصفحة الأولى</value>
+  </data>
+    <data name="AppHomeFixTheSEOFindings" xml:space="preserve">
+    <value>إصلاح مشكلات تحسين محركات البحث</value>
+  </data>
+    <data name="AppHomeFixTheAccessibilityFindings" xml:space="preserve">
+    <value>إصلاح مشكلات إمكانية الوصول</value>
+  </data>
+    <data name="AppHomeFixThePerformanceFindings" xml:space="preserve">
+    <value>إصلاح مشكلات الأداء</value>
+  </data>
+    <data name="AppHomeFixed" xml:space="preserve">
+    <value>تم الإصلاح</value>
+  </data>
+    <data name="AppHomeFixedAt1041After39Minutes" xml:space="preserve">
+    <value>تم الإصلاح عند الساعة 10:41، بعد 39 دقيقة</value>
+  </data>
+    <data name="AppHomeGoogleSees3PagesEmpty" xml:space="preserve">
+    <value>يرى Google 3 صفحات فارغة</value>
+  </data>
+    <data name="AppHomeGreyPricesAreHardToRead" xml:space="preserve">
+    <value>يصعب قراءة الأسعار الرمادية</value>
+  </data>
+    <data name="AppHomeImagesAreBiggerThanTheyNeedToBe" xml:space="preserve">
+    <value>الصور أكبر مما ينبغي</value>
+  </data>
+    <data name="AppHomeImportant" xml:space="preserve">
+    <value>مهم</value>
+  </data>
+    <data name="AppHomeNotAnsweringSince1002" xml:space="preserve">
+    <value>لا يستجيب منذ 10:02</value>
+  </data>
+  <data name="AppHomeNeverYourDataOrYourUsers" xml:space="preserve">
+    <value>لا يصل أبدًا إلى بياناتك أو مستخدميك</value>
+  </data>
+    <data name="AppHomePagesArenTCached" xml:space="preserve">
+    <value>الصفحات غير مخزنة مؤقتًا</value>
+  </data>
+    <data name="AppHomePartialOutage" xml:space="preserve">
+    <value>انقطاع جزئي</value>
+  </data>
+    <data name="AppHomePerformance" xml:space="preserve">
+    <value>الأداء</value>
+  </data>
+    <data name="AppHomeProductPagesHaveNoDescription" xml:space="preserve">
+    <value>صفحات المنتجات بلا وصف</value>
+  </data>
+    <data name="AppHomeSEO" xml:space="preserve">
+    <value>تحسين محركات البحث</value>
+  </data>
+    <data name="AppHomeSignInWithEmail" xml:space="preserve">
+    <value>تسجيل الدخول باستخدام البريد الإلكتروني</value>
+  </data>
+    <data name="AppHomeSignInWithEmailIsnTWorkingSMSAnd" xml:space="preserve">
+    <value>تسجيل الدخول باستخدام البريد الإلكتروني لا يعمل. يعمل كل من الرسائل النصية ومفاتيح المرور.</value>
+  </data>
+    <data name="AppHomeSince1002From3Regions" xml:space="preserve">
+    <value>منذ 10:02، من 3 مناطق</value>
+  </data>
+    <data name="AppHomeSince1003" xml:space="preserve">
+    <value>منذ 10:03</value>
+  </data>
+    <data name="AppHomeTwoImagesHaveNoDescription" xml:space="preserve">
+    <value>صورتان بلا وصف</value>
+  </data>
+    <data name="AppHomeTwoPagesShareOneTitle" xml:space="preserve">
+    <value>صفحتان تشتركان في العنوان نفسه</value>
+  </data>
+    <data name="AppHomeUrgent" xml:space="preserve">
+    <value>عاجل</value>
+  </data>
+    <data name="AppHomeWorking" xml:space="preserve">
+    <value>جارٍ العمل</value>
+  </data>
+    <data name="AppHomeYourAppSStatus" xml:space="preserve">
+    <value>حالة تطبيقك</value>
+  </data>
+    <data name="AppHomeYourCustomersGetAStatusPageOnYourOwn" xml:space="preserve">
+    <value>يحصل عملاؤك على صفحة حالة على نطاقك الخاص، مُنشأة من حالة تطبيقك الصحية...</value>
+  </data>
+    <data name="AppHomeBitFabricChecksEveryPartOfYourApp" xml:space="preserve">
+    <value>يتحقق bit Fabric من كل جزء من تطبيقك، من ثلاث مناطق، كل دقيقة...</value>
+  </data>
+    <data name="AppHomeBitFabricChecksThatEveryoneCanUse" xml:space="preserve">
+    <value>يتحقق bit Fabric من إمكانية استخدام الجميع لتطبيقك المباشر، بما في ذلك قارئات الشاشة وضعاف البصر...</value>
+  </data>
+    <data name="AppHomeBitFabricReadsYourLiveAppTheWay" xml:space="preserve">
+    <value>يقرأ bit Fabric تطبيقك المباشر بالطريقة التي يقرأه بها Google وBing، بعد كل عملية نشر وكل أسبوع...</value>
+  </data>
+    <data name="AppHomeBitFabricTimesYourLiveAppSPagesAfter" xml:space="preserve">
+    <value>يقيس bit Fabric زمن تحميل صفحات تطبيقك المباشر بعد كل عملية نشر وكل أسبوع...</value>
+  </data>
+    <data name="AppHomeWorkingTheLast90Days" xml:space="preserve">
+    <value>يعمل، خلال آخر 90 يومًا</value>
+  </data>
+    <data name="AppHomeYourappComSignInWithAnEmailedCodeIs" xml:space="preserve">
+    <value>yourapp.com: تسجيل الدخول باستخدام رمز مُرسل بالبريد الإلكتروني معطل منذ 10:02. يعمل تسجيل الدخول عبر SMS وبمفاتيح المرور.</value>
+  </data>
+    <data name="AppHomeMs" xml:space="preserve">
+    <value>{0} مللي ثانية</value>
+  </data>
+    <data name="AppHomeEverythingIsWorking" xml:space="preserve">
+    <value>✓ كل شيء يعمل</value>
+  </data>
+    <data name="AppHomeAStatusPage" xml:space="preserve">
+    <value>صفحة حالة</value>
+  </data>
+    <data name="AppHomeAccessibilityScanner" xml:space="preserve">
+    <value>أداة فحص إمكانية الوصول</value>
+  </data>
+    <data name="AppHomeHealthMonitoring" xml:space="preserve">
+    <value>مراقبة الحالة الصحية</value>
+  </data>
+    <data name="AppHomeHowFastYourPagesOpenWithAFixYourAI" xml:space="preserve">
+    <value>مدى سرعة فتح صفحاتك، مع إصلاح يطبقه الذكاء الاصطناعي على كل نتيجة.</value>
+  </data>
+    <data name="AppHomeOnYourOwnDomainSoYourCustomersSee" xml:space="preserve">
+    <value>على نطاقك الخاص، ليرى عملاؤك ما يعمل الآن ومدى موثوقيتك.</value>
+  </data>
+  <data name="AppHomeYourAppTellsItsUsersWhenItSDown" xml:space="preserve">
+    <value>يخبر تطبيقك مستخدميه عندما يتعطل</value>
+  </data>
+  <data name="AppHomeEvenWithYourServerCompletelyDown" xml:space="preserve">
+    <value>حتى مع تعطل خادمك تمامًا، يعرض التطبيق الموجود لدى مستخدميك ما الخطأ، وكل تحديث تنشره.</value>
+  </data>
+  <data name="AppHomeYourServerIsCompletelyDownYetYourApp" xml:space="preserve">
+    <value>خادمك متعطل تمامًا، ومع ذلك لا يزال تطبيقك يخبر مستخدميه بما الخطأ، مقروءًا من bit Fabric بدلًا من خادمك...</value>
+  </data>
+  <data name="AppHomePlacingOrdersIsnTWorkingRightNow" xml:space="preserve">
+    <value>تقديم الطلبات لا يعمل حاليًا. نحن نعمل على ذلك.</value>
+  </data>
+  <data name="AppHomeAndEachUpdateYouPostOnYourStatusPage" xml:space="preserve">
+    <value>...وكل تحديث تنشره على صفحة الحالة، على الويب وAndroid وiOS وWindows على حد سواء.</value>
+  </data>
+  <data name="AppHomeUpdateOrdersShouldGoThroughAgain" xml:space="preserve">
+    <value>تحديث: من المفترض أن تعود الطلبات إلى العمل خلال 30 دقيقة.</value>
+  </data>
+    <data name="AppHomePerformanceScanner" xml:space="preserve">
+    <value>أداة فحص الأداء</value>
+  </data>
+    <data name="AppHomeSEOScanner" xml:space="preserve">
+    <value>أداة فحص تحسين محركات البحث</value>
+  </data>
+    <data name="AppHomeTheDatabaseEmailSMSAndTheRestChecked" xml:space="preserve">
+    <value>تُفحص قاعدة البيانات والبريد الإلكتروني والرسائل النصية وبقية الخدمات من عدة مناطق، مع تنبيهات توضّح ما تعطل لدى مستخدميك.</value>
+  </data>
+    <data name="AppHomeWeWatchOverItOnceItSLive" xml:space="preserve">
+    <value>نراقبه بمجرد تشغيله</value>
+  </data>
+    <data name="AppHomeWhatKeepsYourPagesOutOfGoogleAndBing" xml:space="preserve">
+    <value>ما يمنع صفحاتك من الظهور في Google وBing، وكيفية إصلاح ذلك.</value>
+  </data>
+    <data name="AppHomeWhetherEveryoneCanUseYourAppScreen" xml:space="preserve">
+    <value>ما إذا كان بإمكان الجميع استخدام تطبيقك، بما في ذلك قارئات الشاشة وضعاف البصر.</value>
+  </data>
+  <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
+    <value>يراقب bit Fabric تطبيقك المباشر ويخبرك قبل أن يخبرك مستخدموك. وبحكم التصميم، لا يصل أبدًا إلى بياناتك أو مستخدميك.</value>
+  </data>
+  <data name="AppHomeAlertsInSlackTeamsAndDiscord" xml:space="preserve">
+    <value>تنبيهات في Slack وTeams وDiscord</value>
+  </data>
+  <data name="AppHomeYourTeamHearsItWhereItAlreadyTalks" xml:space="preserve">
+    <value>يعرف فريقك بالأمر حيث يتحدث أصلًا، وكذلك عبر الإشعارات والبريد الإلكتروني وSMS.</value>
+  </data>
+  <data name="AppHomeYourAppSEmailStopsAnswering" xml:space="preserve">
+    <value>يتوقف البريد الإلكتروني في تطبيقك عن الاستجابة...</value>
+  </data>
+  <data name="AppHomeYourTeamHearsItInSlack" xml:space="preserve">
+    <value>...ويعرف فريقك بالأمر في Slack، مع ما لا يزال يعمل...</value>
+  </data>
+  <data name="AppHomeAndInTeamsWhenItSOver" xml:space="preserve">
+    <value>...وفي Teams عندما ينتهي الأمر، مع موجّه جاهز للذكاء الاصطناعي لديك.</value>
+  </data>
+  <data name="AppHomeIMOnIt" xml:space="preserve">
+    <value>أنا أتولى الأمر</value>
+  </data>
+  <data name="AppHomeEmmaIsOnIt" xml:space="preserve">
+    <value>Emma تتولى الأمر</value>
+  </data>
+  <data name="AppHomeEmailWorksAgainFixedAt1041After39" xml:space="preserve">
+    <value>عاد البريد الإلكتروني للعمل: أُصلح في 10:41، بعد 39 دقيقة.</value>
+  </data>
+  <data name="AppHomeAPromptForYourAIIsReady" xml:space="preserve">
+    <value>موجّه للذكاء الاصطناعي لديك جاهز</value>
+  </data>
+  <data name="AppHomeWhyWasEmailDownFrom1002To1041" xml:space="preserve">
+    <value>لماذا توقف البريد الإلكتروني من 10:02 إلى 10:41؟ اعثر على السبب وأصلحه.</value>
+  </data>
+  <data name="AppHomeGermanyNorthAmericaOceania" xml:space="preserve">
+    <value>ألمانيا · أمريكا الشمالية · أوقيانوسيا</value>
+  </data>
+  <data name="AppHomeSecurityScanner" xml:space="preserve">
+    <value>الفاحص الأمني</value>
+  </data>
+  <data name="AppHomeAdminPagesLeftOpenDefaultPasswords" xml:space="preserve">
+    <value>صفحات إدارة متروكة مفتوحة، وكلمات مرور افتراضية، وحمايات مفقودة، مع إصلاح يطبقه الذكاء الاصطناعي لديك.</value>
+  </data>
+  <data name="AppHomeBitFabricLooksAtYourLiveAppTheWay" xml:space="preserve">
+    <value>ينظر bit Fabric إلى تطبيقك المباشر كما ينظر إليه المهاجم، بعد كل نشر، وكل أسبوع...</value>
+  </data>
+  <data name="AppHomeTheDemoAdminSPasswordStillWorks" xml:space="preserve">
+    <value>كلمة مرور مسؤول العرض التوضيحي لا تزال تعمل</value>
+  </data>
+  <data name="AppHomeYourAPISDocsAreOpenToEveryone" xml:space="preserve">
+    <value>وثائق واجهة API الخاصة بك مفتوحة للجميع</value>
+  </data>
+  <data name="AppHomeNoContentSecurityPolicy" xml:space="preserve">
+    <value>لم يتم تعيين Content-Security-Policy</value>
+  </data>
+  <data name="AppHomeFixTheSecurityFindings" xml:space="preserve">
+    <value>أصلح المشكلات الأمنية</value>
+  </data>
+  <data name="AppHomeBitFabricSeesEveryNewDeploymentOfYours" xml:space="preserve">
+    <value>يرى bit Fabric كل نشر جديد لديك في فحص السلامة الذي يقرؤه طوال الوقت، ويشغّل هذه الفاحصات على كل نشر، متى سمحت بذلك.</value>
+  </data>
+  <data name="AppHomeEverythingYouRunEvenAWordPressBlog" xml:space="preserve">
+    <value>كل ما تشغّله، حتى مدونة WordPress</value>
+  </data>
+  <data name="AppHomeListYourLandingPageBlogAndDocsIn" xml:space="preserve">
+    <value>أدرج صفحة الهبوط والمدونة والوثائق في تطبيقك، وسيراقبها bit Fabric معه، أيًّا كان ما بُنيت به.</value>
+  </data>
+  <data name="AppHomeYourLandingPageBlogAndDocsWatchedWith" xml:space="preserve">
+    <value>صفحة الهبوط والمدونة والوثائق، مراقَبة مع تطبيقك</value>
+  </data>
+  <data name="AppHomeYourBlogStopsAnswering" xml:space="preserve">
+    <value>مدونتك تتوقف عن الاستجابة</value>
+  </data>
+  <data name="AppHomeAndYouHearWhatWentWrong" xml:space="preserve">
+    <value>وتعرف ما الذي حدث</value>
+  </data>
+  <data name="AppHomeYourBlogIsnTAnswering" xml:space="preserve">
+    <value>مدونتك لا تستجيب</value>
+  </data>
+  <data name="AppHomeBlogYourappComAnswers503ServiceUnavailable" xml:space="preserve">
+    <value>يستجيب blog.yourapp.com بالرمز 503 Service Unavailable</value>
+  </data>
+  <data name="AppHomeLandingPage" xml:space="preserve">
+    <value>صفحة الهبوط</value>
+  </data>
+  <data name="AppHomeDocs" xml:space="preserve">
+    <value>الوثائق</value>
+  </data>
+  <data name="AppHomeEmailThatReachesTheInbox" xml:space="preserve">
+    <value>بريد إلكتروني يصل إلى صندوق الوارد: SPF وDMARC</value>
+  </data>
+  <data name="AppHomeYourDomainSSPFAndDMARCChecked" xml:space="preserve">
+    <value>يُفحص SPF وDMARC لنطاقك مع بقية تطبيقك، فلا تنتهي رموز تسجيل الدخول والإيصالات في البريد العشوائي.</value>
+  </data>
+  <data name="AppHomeBitFabricChecksYourEmailSSPFAndDMARC" xml:space="preserve">
+    <value>يفحص bit Fabric إعدادَي SPF وDMARC لبريدك الإلكتروني</value>
+  </data>
+  <data name="AppHomeWhoMaySendEmailAsYourappCom" xml:space="preserve">
+    <value>من يحق له إرسال البريد باسم yourapp.com</value>
+  </data>
+  <data name="AppHomeWhatInboxesDoWithAFake" xml:space="preserve">
+    <value>ما تفعله صناديق الوارد بالرسائل المزيفة</value>
+  </data>
+  <data name="AppHomeSeesTheMomentOneGoesMissing" xml:space="preserve">
+    <value>يلاحظ لحظة اختفاء أحدهما</value>
+  </data>
+  <data name="AppHomeMissingFromYourappComSDNS" xml:space="preserve">
+    <value>مفقود من DNS الخاص بـ yourapp.com</value>
+  </data>
+  <data name="AppHomeAndTellsYouBeforeYourCodesLandInSpam" xml:space="preserve">
+    <value>ويخبرك قبل أن تنتهي رموزك في البريد العشوائي</value>
+  </data>
+  <data name="AppHomeYourEmailsMayLandInSpam" xml:space="preserve">
+    <value>قد تنتهي رسائلك في البريد العشوائي</value>
+  </data>
+  <data name="AppHomeDMARCIsMissingOnYourappCom" xml:space="preserve">
+    <value>DMARC مفقود في yourapp.com</value>
+  </data>
+  <data name="AppHomeYourappComSignInCodesMayLandInSpam" xml:space="preserve">
+    <value>yourapp.com: قد تنتهي رموز تسجيل الدخول والإيصالات في البريد العشوائي. أضف سجل DMARC إلى DNS الخاص به.</value>
+  </data>
+</root>
