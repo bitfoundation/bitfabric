@@ -95,7 +95,7 @@ public static class CiCdTourFacts
                 "It is merged into `main`, which deploys nothing.",
                 "Then you push the tag of that version on `main`'s commit:"),
             new GuideCode(CiCdFacts.VersionTag),
-            new GuideText("`cd-production.yml` refuses any tag other than `v` and the version its commit holds, and a commit that isn't on `main`:"),
+            new GuideText("`cd-production.yml` refuses any tag other than `v` and the version its commit holds, a commit that isn't on `main`, and a version `bit api release` kept no document of:"),
             new GuideCode(CiCdFacts.VersionTagCheck),
             new GuideList(
             [

@@ -46,6 +46,11 @@ jobs:
             echo "::error::$REF_NAME points to $GITHUB_SHA, which isn't on main. Tag a commit of main."
             exit 1
           fi
+          # bit api check --release compares it with the api once the build is on; without it, no build starts at all.
+          if [ ! -f "openapi/$version.json" ]; then
+            echo "::error::openapi/$version.json isn't in the repository. Run bit api release, commit the file it writes, and tag that commit of main."
+            exit 1
+          fi
 
   build_and_deploy_prod:
     name: build and deploy to production

@@ -48,6 +48,11 @@ jobs:
             echo "::error::$TAG isn't on main."
             exit 1
           fi
+          # bit api check --release compares it with the api once the build is on; without it, no build starts at all.
+          if [ ! -f "src/Fabric/openapi/$version.json" ]; then
+            echo "::error::src/Fabric/openapi/$version.json isn't in the repository. Run bit api release in src/Fabric, commit the file it writes, and tag that commit of main."
+            exit 1
+          fi
           echo "Building $TAG, commit $GITHUB_SHA of main, for Production." >> "$GITHUB_STEP_SUMMARY"
 
   build_production:

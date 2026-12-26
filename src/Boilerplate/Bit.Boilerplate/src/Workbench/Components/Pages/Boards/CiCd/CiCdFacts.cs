@@ -228,7 +228,11 @@ public static class CiCdFacts
           echo "::error::$REF_NAME points to $GITHUB_SHA, which isn't on main. Tag a commit of main."
           exit 1
         fi
-        """, [2, 6]);
+        if [ ! -f "openapi/$version.json" ]; then
+          echo "::error::openapi/$version.json isn't in the repository. Run bit api release, commit the file it writes, and tag that commit of main."
+          exit 1
+        fi
+        """, [2, 6, 10]);
 
     public static readonly GuideExcerpt RollBack = new(Terminal, "gh workflow run cd-production.yml --ref v1.2.2", []);
 
