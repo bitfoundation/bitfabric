@@ -49,7 +49,7 @@ public static class DeployedApps
     /// <summary>Sales module, prerendered PWA served by Server.Web with an integrated API (Azure Web App + Cloudflare CDN).</summary>
     public const string Sales = "https://sales.bitfabric.co/";
 
-    /// <summary>The landing page project's gallery of samples, prerendered and served by its own server (IIS).</summary>
+    /// <summary>The landing page project's gallery of samples, prerendered and served by its own server.</summary>
     public const string LandingPage = "https://landingpage.bitfabric.co/";
 
     /// <summary>Standalone API of both admin panel apps (Azure Web App).</summary>
@@ -81,18 +81,6 @@ public static class DeployedApps
         App.Todo or App.TodoAot or App.TodoSmall or App.TodoOffline => TodoApi,
         App.Sales => Sales,
         _ => throw new ArgumentOutOfRangeException(nameof(app), app, "Unknown app"),
-    };
-
-    /// <summary>
-    /// Where an API is deployed on this machine - its IIS site folder and the application pool it runs in - taken from
-    /// the deploy inputs in .github/workflows/cd.*.yml. Sales has neither of its own: its API is part of the web app.
-    /// </summary>
-    public static (string SitePath, string AppPool) DeploymentOfApi(string apiAddress) => apiAddress switch
-    {
-        AdminPanelApi => (@"C:\inetpub\AdminPanelApi", "AdminPanelApi"),
-        TodoApi => (@"C:\inetpub\TodoApi", "TodoApi"),
-        Sales => (@"C:\inetpub\SalesModule", "SalesModule"),
-        _ => throw new ArgumentOutOfRangeException(nameof(apiAddress), apiAddress, "Unknown API"),
     };
 
     public const string TodoAndroidAppId = "com.bitplatform.Todo.Template";

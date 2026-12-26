@@ -77,19 +77,6 @@ jobs:
         $PSNativeCommandUseErrorActionPreference = $true
         dotnet publish src/Workbench/Boilerplate.Workbench.csproj -c Release -o ${{ github.workspace }}/server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:WasmBuildNative=false
 
-    - name: Point screenshots at the shared browser folder
-      shell: pwsh
-      run: |
-        $path = Resolve-Path 'server/web.config'
-        [xml]$config = Get-Content $path
-        $variables = $config.CreateElement('environmentVariables')
-        $variable = $config.CreateElement('environmentVariable')
-        $variable.SetAttribute('name', 'PLAYWRIGHT_BROWSERS_PATH')
-        $variable.SetAttribute('value', 'C:\ProgramData\ms-playwright')
-        $variables.AppendChild($variable) | Out-Null
-        $config.SelectSingleNode('//aspNetCore').AppendChild($variables) | Out-Null
-        $config.Save($path)
-
     - name: Strip server-owned files from bundle
       shell: pwsh
       run: |
