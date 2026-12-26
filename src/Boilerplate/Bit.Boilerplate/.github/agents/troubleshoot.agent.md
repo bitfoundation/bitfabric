@@ -23,9 +23,9 @@ its short track, or its full track when it turns out bigger.
   `v<Version>` tag, and for Test the commit of the `test-` tag deployed to it last, which may not be merged yet. That is the newest CD run
   whose `Replace the apps` step succeeded, whatever the run's own result, since a check after that step can fail with
   the new version already serving: list the runs (`gh run list --workflow cd-test.yml --limit 10 --json
-  databaseId,headBranch,headSha,status,conclusion,createdAt`, or `cd-production.yml`) and read their steps (`gh run view
-  <id> --json jobs`). A newer run that failed in `Replace the apps` itself leaves a doubt, since the step's last commands,
-  after its new containers took over, can fail too. The running containers' image tags, `<environment>-<commit>`
+  databaseId,displayTitle,headBranch,headSha,status,conclusion,createdAt`, or `cd-production.yml`, whose runs on `main`
+  deploy the version their title names) and read their steps (`gh run view <id> --json jobs`). A newer run that failed in
+  `Replace the apps` itself leaves a doubt, since the step's last commands, after its new containers took over, can fail too. The running containers' image tags, `<environment>-<commit>`
   (`docker compose ps` in the deploy folder on the VM), settle that and any other doubt, and dev-mcp's
   `GetDeploymentInfo` gives the version. Two commits among the apps' tags mean that run failed to stop the old
   containers, and both versions serve: say so to the user, and look into both until a deployment replaces them. Check

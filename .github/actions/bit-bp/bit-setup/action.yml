@@ -1,5 +1,5 @@
 name: bit setup
-description: Installs the bit CLI, puts it on the PATH and runs bit setup, which installs what a bit Boilerplate project needs and the runner lacks, such as Node.js, the .NET workloads, the Android SDK and Playwright's browsers.
+description: Installs the bit CLI, puts it on the PATH and runs bit setup, which installs what a bit Boilerplate project needs and the runner lacks, such as Node.js, the .NET workloads, the Android SDK and Playwright's Chromium.
 
 inputs:
   arguments:

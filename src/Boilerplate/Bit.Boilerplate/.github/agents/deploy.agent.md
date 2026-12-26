@@ -28,7 +28,12 @@ domain and the services of section 5. Then go through the steps with them.
 - **Production deploys a version.** `main` is where finished work comes together, and a merge into it deploys nothing.
   When the user asks for a release, you raise `<Version>` in `src/Directory.Build.props` in a pull request, merge it
   and push the tag `v<Version>` on `main`'s commit, and the Production CD deploys it: it refuses any other tag or a
-  commit that isn't on `main`. A rollback runs it by hand on an older tag.
+  commit that isn't on `main`. A rollback runs it by hand on an older tag. When only one part of a release failed, such
+  as the Android app, run that part alone on `main`, whose workflows build the tag's code, so a fix to a workflow needs
+  no new tag: `gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f parts=android`. A Production environment
+  whose deployment rules let only tags use it has to let `main` too.
+- **The same files are tested once.** A CD skips its tests when a run of the last 7 days passed them on exactly the same
+  files, on Test or in an earlier try of the release (`ci.yml`), so a second try costs only the part that failed.
 - **Test deploys a tag too.** To try a commit there, you push the tag `test-<its short id>` on it by hand (`git tag
   test-$(git rev-parse --short HEAD) && git push origin test-$(git rev-parse --short HEAD)`), and the Test CD deploys
   it, refusing a tag that doesn't name its commit. So each version on Test shows the commit it came from, in its tag,
@@ -396,8 +401,8 @@ there, and the setting or secret that carries it. Every environment gets its own
   App Signing's Change key: a key Play generates can't be swapped later, and the app from Play couldn't then update an
   APK the user offers on their own site or in another store, or be updated by one), the Apple apps' certificate
   and profile, which it makes from an App Store Connect API key, and Windows' Azure Artifact Signing (`CODE_SIGNING_*`).
-  Their CD jobs are off (`if: false`); turn on only those of the apps the user ships, since every run draws on the
-  Actions minutes of the user's GitHub plan, and macOS minutes cost the most.
+  Their CD jobs are off (the `false` in each one's `if`); turn on only those of the apps the user ships, since every run
+  draws on the Actions minutes of the user's GitHub plan, and macOS minutes cost the most.
 
 ### 5.1 Where the user gets each one
 

@@ -1083,27 +1083,66 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public async Task Playwright_Should_InstallEveryBrowserWithItsLibrariesInCi()
+    public async Task Playwright_Should_InstallChromiumWithItsLibrariesInCi()
     {
-        using var ci = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
-        ci.Runner.Executables["sudo"] = "/usr/bin/sudo";
-        ci.Runner.Executables["apt-get"] = "/usr/bin/apt-get";
-        var project = CreateFakeProject(ci, "Contoso");
-        var playwright = Directory.CreateDirectory(Path.Combine(project.Directory, "src", "Tests", "bin", "Debug", "net10.0", ".playwright")).FullName;
-        Directory.CreateDirectory(Path.Combine(playwright, "package"));
-        File.WriteAllText(Path.Combine(playwright, "package", "cli.js"), "");
-        var nodeDirectory = Directory.CreateDirectory(Path.Combine(playwright, "node", "linux-x64")).FullName;
-        File.WriteAllText(Path.Combine(nodeDirectory, "node"), "");
-        var cliScript = Path.Combine(playwright, "package", "cli.js");
+        using var ci = LinuxCi();
+        var (project, node, cliScript) = ProjectWithPlaywrightOnLinux(ci);
 
         var result = await new ProjectSteps(ci.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
-        CollectionAssert.AreEqual(new[] { cliScript, "install" }, ci.Runner.Calls.First().Arguments.ToArray());
-        CollectionAssert.AreEqual(new[] { "-n", Path.Combine(nodeDirectory, "node"), cliScript, "install-deps" }, ci.Runner.Calls.Last().Arguments.ToArray());
-        Assert.IsNotNull(ci.Runner.Calls.First().Timeout);
+        CollectionAssert.AreEqual(new[] { cliScript, "install", "chromium" }, ci.Runner.Calls.First().Arguments.ToArray());
         Assert.AreEqual("sudo", ci.Runner.Calls.Last().FileName);
-        Assert.IsNull(ci.Runner.Calls.Last().Timeout);
+        CollectionAssert.AreEqual(new[] { "-n", "timeout", "--kill-after=30", "300", node, cliScript, "install-deps", "chromium" }, ci.Runner.Calls.Last().Arguments.ToArray());
+    }
+
+    [TestMethod]
+    public async Task Playwright_Should_TryAHungDownloadOnceMoreInCi()
+    {
+        using var ci = LinuxCi();
+        var (project, node, cliScript) = ProjectWithPlaywrightOnLinux(ci);
+        var (downloads, libraries) = (0, 0);
+        ci.Runner.On("node", $"{cliScript} install ", _ => ++downloads is 1 ? new ProcessResult { ExitCode = -1, TimedOut = true } : new ProcessResult { ExitCode = 0 });
+        ci.Runner.On("sudo", "-n timeout", _ => new ProcessResult { ExitCode = ++libraries is 1 ? 124 : 0 });
+
+        var result = await new ProjectSteps(ci.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
+        Assert.AreEqual(2, downloads);
+        Assert.AreEqual(2, libraries);
+        Assert.IsTrue(ci.Runner.Calls.Where(c => c.FileName == node).All(c => c.Timeout == TimeSpan.FromMinutes(5)));
+    }
+
+    [TestMethod]
+    public async Task Playwright_Should_GiveADevelopersSlowConnectionItsTime()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var (project, node, cliScript) = ProjectWithPlaywrightOnLinux(host);
+        host.Runner.On("node", $"{cliScript} install ", new ProcessResult { ExitCode = -1, TimedOut = true });
+
+        var result = await new ProjectSteps(host.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Failed, result.Status);
+        Assert.AreEqual(TimeSpan.FromMinutes(30), host.Runner.Calls.Single(c => c.FileName == node).Timeout);
+    }
+
+    private static TestHost LinuxCi()
+    {
+        var ci = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
+        ci.Runner.Executables["sudo"] = "/usr/bin/sudo";
+        ci.Runner.Executables["apt-get"] = "/usr/bin/apt-get";
+        return ci;
+    }
+
+    private static (ProjectContext Project, string Node, string CliScript) ProjectWithPlaywrightOnLinux(TestHost host)
+    {
+        var project = CreateFakeProject(host, "Contoso");
+        var playwright = Path.Combine(project.Directory, "src", "Tests", "bin", "Debug", "net10.0", ".playwright");
+        var cliScript = Path.Combine(Directory.CreateDirectory(Path.Combine(playwright, "package")).FullName, "cli.js");
+        var node = Path.Combine(Directory.CreateDirectory(Path.Combine(playwright, "node", "linux-x64")).FullName, "node");
+        File.WriteAllText(cliScript, "");
+        File.WriteAllText(node, "");
+        return (project, node, cliScript);
     }
 
     [TestMethod]

@@ -103,7 +103,6 @@ public class WizardTests
 
         Assert.AreEqual(0, await ci.RunAsync("new", "Contoso", "--dry-run", "--yes"), ci.Output);
         Assert.IsFalse(ci.FlatOutput.Contains("open in", StringComparison.Ordinal), ci.Output);
-        Assert.IsFalse(ci.Output.Contains("Chromium", StringComparison.Ordinal), ci.Output);
     }
 
     [TestMethod]

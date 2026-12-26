@@ -3,11 +3,32 @@ name: Boilerplate Production CD
 # Production publishes a version, not a branch: merging into `main` deploys nothing. Once a pull request has raised
 # <Version> in src/Directory.Build.props, push the tag of that version on main's commit (`git tag v1.2.3 && git push
 # origin v1.2.3`) and this deploys it. Run it by hand on an older tag to roll back (`gh workflow run cd-production.yml
-# --ref v1.2.2`).
+# --ref v1.2.2`). When one part of a release failed, run that part alone, on `main`, whose workflows build the tag's code,
+# so a fix to a workflow needs no new tag (`gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f
+# parts=android`).
+run-name: ${{ inputs.version || github.ref_name }}, ${{ inputs.parts || 'everything' }}
+
 on:
   push:
     tags: [ "v*" ]
   workflow_dispatch:
+    inputs:
+      version:
+        description: On main, the tag of the version to build and deploy, such as v1.2.3
+        type: string
+      parts:
+        description: What to build and deploy
+        type: choice
+        default: everything
+        options:
+          - everything
+#if (aspire == true)
+          - server
+#endif
+          - windows
+          - linux
+          - android
+          - iOS
 
 # `environment:` gates approval but does NOT serialize runs, so without this two pushes in quick
 # succession can finish out of order and leave the OLDER commit deployed. Queue instead of cancelling:
@@ -23,27 +44,42 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+    outputs:
+      sha: ${{ steps.check.outputs.sha }}
     steps:
 
       - name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.version && format('refs/tags/{0}', inputs.version) || github.ref }}
           # The whole history, so main is there to check that this commit is on it.
           fetch-depth: 0
           persist-credentials: false
 
       - name: Refuse anything but the tag of this commit's version, on main
+        id: check
         env:
+          GIVEN_VERSION: ${{ inputs.version }}
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
         run: |
           version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Directory.Build.props | head -n 1)"
+          if [ -n "$GIVEN_VERSION" ] && [ "$REF_TYPE $REF_NAME" = "branch main" ]; then
+            REF_TYPE=tag REF_NAME="$GIVEN_VERSION"
+          fi
           if [ "$REF_TYPE" != tag ] || [ "$REF_NAME" != "v$version" ]; then
             echo "::error::Production deploys the tag v$version, the version in src/Directory.Build.props, and this run is on $REF_TYPE $REF_NAME."
             exit 1
           fi
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "::error::$REF_NAME points to $GITHUB_SHA, which isn't on main. Tag a commit of main."
+          sha="$(git rev-parse HEAD)"
+          if ! git merge-base --is-ancestor "$sha" origin/main; then
+            echo "::error::$REF_NAME points to $sha, which isn't on main. Tag a commit of main."
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          # bit api check --release compares it with the api once the build is on; without it, no build starts at all.
+          if [ ! -f "openapi/$version.json" ]; then
+            echo "::error::openapi/$version.json isn't in the repository. Run bit api release, commit the file it writes, and tag that commit of main."
             exit 1
           fi
 
@@ -52,6 +88,7 @@ jobs:
     needs: check_version_tag
     permissions:
       contents: read
+      actions: read
       id-token: write
       attestations: write
 #if (aspire == true)
@@ -61,4 +98,6 @@ jobs:
     uses: ./.github/workflows/cd-template.yml
     with:
       ENV_NAME: Production
+      CODE_SHA: ${{ needs.check_version_tag.outputs.sha }}
+      PARTS: ${{ inputs.parts || 'everything' }}
     secrets: inherit

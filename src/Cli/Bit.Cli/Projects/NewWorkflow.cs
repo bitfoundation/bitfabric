@@ -285,7 +285,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         if (noBuild is false && noBrowsers is false)
         {
-            await RunProjectStepAsync(steps, context, "playwright", cli.Environment.IsCI ? "Installing Playwright's browsers" : "Installing Chromium for UI tests", projectSteps.PlaywrightAsync, cancellationToken);
+            await RunProjectStepAsync(steps, context, "playwright", "Installing Chromium for UI tests", projectSteps.PlaywrightAsync, cancellationToken);
         }
 
         return true;
@@ -591,7 +591,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (selection.Aspire && cli.Environment.IsCI is false) stepsList.Add("container runtime for Aspire");
         if (request.NoWorkloads is false) stepsList.Add(Platforms.BuildSupport([Platform.Web]));
         if (request.NoRestore is false || request.NoBuild is false) stepsList.Add(RestoreAndBuild("the web app"));
-        if (request.NoBuild is false && request.NoBrowsers is false) stepsList.Add(cli.Environment.IsCI ? "Playwright's browsers" : "Chromium for UI tests");
+        if (request.NoBuild is false && request.NoBrowsers is false) stepsList.Add("Chromium for UI tests");
         if (request.NoMigration is false && request.NoRestore is false && selection.Database is not "Other") stepsList.Add("initial migration");
         if (request.NoFormat is false) stepsList.Add("dotnet format");
         if (request.GitHubRepo) stepsList.Add("private GitHub repository");

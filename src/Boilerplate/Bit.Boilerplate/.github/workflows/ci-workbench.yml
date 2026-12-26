@@ -33,7 +33,7 @@ jobs:
       with:
         global-json-file: global.json
 
-    # It builds the web app, the Workbench among it, and installs Playwright's browsers.
+    # It builds the web app, the Workbench among it, and installs Playwright's Chromium.
     - name: Set up and build with bit setup
       uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-12.0.0-pre-01
       timeout-minutes: 25
