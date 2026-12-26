@@ -5618,26 +5618,6 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>Kopieren Sie dies in den Chat Ihres Agenten und drücken Sie Enter:</value>
     </data>
-    <!--#if (IsInsideProjectTemplate == true)-->
-    <data name="AuditLogBoardTitle" xml:space="preserve">
-        <value>Aktivitätsprotokoll: wer was wann getan hat</value>
-    </data>
-    <data name="AuditLogBoardSummary" xml:space="preserve">
-        <value>Das Design des Aktivitätsprotokolls an drei Stellen, die Warnung bei neuer Anmeldung, seine Tabelle und wie Features benannt werden.</value>
-    </data>
-    <data name="AuditLogBoardVersion1" xml:space="preserve">
-        <value>Erster Entwurf: drei Stellen, Audit_View und die Regel Resource_Action_Scope.</value>
-    </data>
-    <data name="AuditLogBoardVersion2" xml:space="preserve">
-        <value>Nur Audit_View; fehlgeschlagene Anmeldungen und was andere an meinem Konto tun, werden erfasst; die Warnung bei neuer IP; DSGVO; die Tabelle; drei Namen korrigiert.</value>
-    </data>
-    <data name="AuditLogBoardVersion3" xml:space="preserve">
-        <value>Die Seite Benutzer bekommt ein eigenes Feature: Users_Manage_Global.</value>
-    </data>
-    <data name="AuditLogBoardVersion4" xml:space="preserve">
-        <value>In der App gebaut: Die Ansichten sind jetzt die eigenen Seiten der App.</value>
-    </data>
-    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Ihre Aktivität</value>
     </data>

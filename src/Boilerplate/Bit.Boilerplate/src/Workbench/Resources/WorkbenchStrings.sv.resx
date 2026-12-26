@@ -5618,26 +5618,6 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>Kopiera det här till din agents chatt och tryck på Enter:</value>
     </data>
-    <!--#if (IsInsideProjectTemplate == true)-->
-    <data name="AuditLogBoardTitle" xml:space="preserve">
-        <value>Aktivitetslogg: vem gjorde vad, och när</value>
-    </data>
-    <data name="AuditLogBoardSummary" xml:space="preserve">
-        <value>Aktivitetsloggens design på tre ställen, varningen vid ny inloggning, dess tabell och hur funktioner namnges.</value>
-    </data>
-    <data name="AuditLogBoardVersion1" xml:space="preserve">
-        <value>Första designen: tre ställen, Audit_View och regeln Resource_Action_Scope.</value>
-    </data>
-    <data name="AuditLogBoardVersion2" xml:space="preserve">
-        <value>Bara Audit_View; misslyckade inloggningar och vad andra gör med mitt konto registreras; varningen vid ny IP; GDPR; tabellen; tre namn rättade.</value>
-    </data>
-    <data name="AuditLogBoardVersion3" xml:space="preserve">
-        <value>Sidan Användare får en egen funktion: Users_Manage_Global.</value>
-    </data>
-    <data name="AuditLogBoardVersion4" xml:space="preserve">
-        <value>Byggt i appen: skärmarna är nu appens egna sidor.</value>
-    </data>
-    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Din aktivitet</value>
     </data>

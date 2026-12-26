@@ -5618,26 +5618,6 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>把这段复制到您的智能体的聊天中，然后按 Enter：</value>
     </data>
-    <!--#if (IsInsideProjectTemplate == true)-->
-    <data name="AuditLogBoardTitle" xml:space="preserve">
-        <value>活动日志：谁在何时做了什么</value>
-    </data>
-    <data name="AuditLogBoardSummary" xml:space="preserve">
-        <value>活动日志在三处的设计、新登录提醒、它的数据表，以及功能的命名方式。</value>
-    </data>
-    <data name="AuditLogBoardVersion1" xml:space="preserve">
-        <value>第一版设计：三处位置、Audit_View 和 Resource_Action_Scope 规则。</value>
-    </data>
-    <data name="AuditLogBoardVersion2" xml:space="preserve">
-        <value>只有 Audit_View；记录失败的登录和他人对我账户所做的操作；新 IP 提醒；GDPR；数据表；修正了三个名称。</value>
-    </data>
-    <data name="AuditLogBoardVersion3" xml:space="preserve">
-        <value>用户页面有了自己的功能：Users_Manage_Global。</value>
-    </data>
-    <data name="AuditLogBoardVersion4" xml:space="preserve">
-        <value>已在应用中构建：这些界面现在就是应用自己的页面。</value>
-    </data>
-    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>您的活动</value>
     </data>

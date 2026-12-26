@@ -817,8 +817,6 @@
                         // The tests that never ship: those against the deployed demo apps, which only exist for this
                         // repository, and those that only mean something inside the template's own tree.
                         "src/Internal/**",
-                        // The activity log's design board, kept for the template's own Workbench.
-                        "src/Workbench/Components/Pages/Boards/AuditLog/**",
                         // How complete the template's design systems are, which a project with one design system has no use for.
                         "src/Workbench/Components/Pages/Showcases/Theme/DesignSystems/**",
                         // The Workbench demo's samples, which it publishes from this tree.
