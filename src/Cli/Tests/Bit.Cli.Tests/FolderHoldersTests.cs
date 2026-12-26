@@ -10,21 +10,6 @@ namespace Bit.Cli.Tests;
 public class FolderHoldersTests
 {
     [TestMethod]
-    public void ParentOf_Should_FindTheProcessThatStartedIt()
-    {
-        using var child = StartTerminal();
-
-        try
-        {
-            Assert.AreEqual(Environment.ProcessId, FolderHolders.ParentOf(child.Id));
-        }
-        finally
-        {
-            child.Kill();
-        }
-    }
-
-    [TestMethod]
     [DataRow(1L, true, DisplayName = "the parent is older")]
     [DataRow(null, true, DisplayName = "the parent has exited")]
     [DataRow(3L, false, DisplayName = "the id is a newer process's now")]

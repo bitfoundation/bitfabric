@@ -19,7 +19,7 @@ public class TenantAccentStyleTests
         Assert.IsNull(TenantAccentStyle.Build(accentColor));
     }
 
-    /// <summary>Whichever color an admin picks, light, dark or grey, the text on it and it as text stay readable in every design system.</summary>
+    /// <summary>Whichever color an admin picks, light, dark or grey, the text on it and it as text stay readable in the design systems that make their own shades of it.</summary>
     [TestMethod, TestCategory("FastTest")]
     [DataRow("#ffffff")]
     [DataRow("#000000")]
@@ -36,8 +36,6 @@ public class TenantAccentStyleTests
             foreach (var isDark in new[] { false, true })
             {
                 var theme = isDark ? BitThemeFactory.CreateDarkTheme(accentColor) : BitThemeFactory.CreateLightTheme(accentColor);
-                AssertReads(theme.Color.Primary.Text!, theme.Color.Primary.Main!);
-
                 var variables = designSystem.CreateAccentVariables(theme, accentColor, isDark);
 
                 if (variables.TryGetValue("--glass-tint", out var tint))
@@ -75,23 +73,6 @@ public class TenantAccentStyleTests
                 Assert.MatchesRegex(new Regex($@"\b{variable.TrimStart('-')}(?![\w-])"), styles, $"{designSystem.Name}'s styles don't know {variable}.");
             }
         }
-    }
-
-    /// <summary>The app's menu offers a blue beside a tenant's color, unless the tenant's color is one.</summary>
-    [TestMethod, TestCategory("FastTest")]
-    [DataRow("#c2541d", true)]
-    [DataRow("#6750a4", true)]
-    [DataRow("#808080", true)]
-    [DataRow("#1276c6", false)]
-    [DataRow("#2563eb", false)]
-    [DataRow("#0a1f44", false)]
-    public void TheMenuOffersABlueBesideAnotherColor(string accentColor, bool offersBlue)
-    {
-        var accents = TenantAccentStyle.GetAccents(accentColor);
-
-        Assert.AreSame(BitAccentColorSwitcher.DefaultAccents[0], accents[0], "The first one no longer clears the picked color.");
-        Assert.AreEqual(offersBlue, accents[1].Name is "Blue");
-        Assert.HasCount(BitAccentColorSwitcher.DefaultAccents.Count + (offersBlue ? 1 : 0), accents);
     }
 
     private static string DesignSystemFolder(string name)

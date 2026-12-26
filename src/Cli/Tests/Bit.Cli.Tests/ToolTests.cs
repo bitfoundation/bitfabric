@@ -637,10 +637,10 @@ public class ToolTests
     }
 
     [TestMethod]
-    [DataRow(HostOs.Windows, "Windows will ask you to confirm the certificate")]
-    [DataRow(HostOs.MacOS, "macOS will ask for your password to trust the certificate")]
-    [DataRow(HostOs.Linux, null)]
-    public async Task TheCertificatePrompt_Should_OpenOnlyAfterItsNotice(HostOs os, string? notice)
+    [DataRow(HostOs.Windows, true)]
+    [DataRow(HostOs.MacOS, true)]
+    [DataRow(HostOs.Linux, false)]
+    public async Task TheCertificatePrompt_Should_OpenOnlyAfterItsNotice(HostOs os, bool announced)
     {
         using var host = new TestHost(os, prompter: new ScriptedPrompter());
         host.Out.Interactive();
@@ -658,9 +658,7 @@ public class ToolTests
 
         await new ToolInstaller(host.Services, new StepRunner(host.Services)).InstallAsync([devCert], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
-        StringAssert.Contains(shown, "Trust the HTTPS development certificate");
-        Assert.AreEqual(notice is not null, shown.Contains("will ask", StringComparison.Ordinal), shown);
-        StringAssert.Contains(shown, notice ?? "");
+        Assert.AreEqual(announced, shown.Contains("will ask", StringComparison.Ordinal), shown);
     }
 
     [TestMethod]

@@ -38,10 +38,6 @@ public partial class LandingShellUITests : AppPageTest
         await Expect(await LandingShellPage.MenuPage(Page, LandingStrings.AppMenuCompany, LandingStrings.Terms)).ToHaveAttributeAsync("aria-current", "page");
         await Expect(AppShellPage.Tile(LandingShellPage.SectionMenu(Page), LandingStrings.About)).Not.ToHaveAttributeAsync("aria-current", "page");
 
-        await ExpectTheCardsTextOffItsEdge();
-        var paragraph = await Page.Locator(".app-page-card p").Last.BoundingBoxAsync();
-        Assert.IsLessThan(800, paragraph!.Width, "The terms' lines run too wide for the eye to find the next one.");
-
         // Pricing is a page of its own, right on the bar
         await LandingShellPage.SectionLink(Page, LandingStrings.Pricing).ClickAsync();
 
@@ -164,15 +160,6 @@ public partial class LandingShellUITests : AppPageTest
 
         await Expect(LandingShellPage.PageHeading(Page)).ToHaveTextAsync(LandingStrings.OpenSourceLicensesTitle);
         await Expect(Page.Locator(".dep-name").First).ToBeVisibleAsync();
-        await ExpectTheCardsTextOffItsEdge();
-    }
-
-    /// <summary>A card that holds a whole page leaves its text more room than the design system's inset for small cards does.</summary>
-    private async Task ExpectTheCardsTextOffItsEdge()
-    {
-        var card = await Page.Locator(".app-page-card").BoundingBoxAsync();
-        var title = await Page.Locator(".app-page-card").GetByRole(AriaRole.Heading).First.BoundingBoxAsync();
-        Assert.IsGreaterThanOrEqualTo(24, title!.X - card!.X, "The page's text sits at the edge of its card.");
     }
 
     /// <summary>

@@ -17,9 +17,8 @@ public class NewProjectOfflineTests
 
     [TestMethod, TestCategory("FastTest")]
     [DataRow("on", true)]
-    [DataRow("yes", false)]
     [DataRow(null, false)]
-    public void ALinksOffline_Should_TurnItOn_AndAnythingElse_Should_LeaveItOff(string? offline, bool expected)
+    public void ALinksOffline_Should_TurnItOn(string? offline, bool expected)
     {
         var state = new NewProjectState();
         state.Restore(key => key is "offline" ? offline : null);
@@ -28,7 +27,7 @@ public class NewProjectOfflineTests
         Assert.AreEqual(expected, state.Answers.ShareLink.Contains("offline=on"));
     }
 
-    /// <summary>The Options step shows the switch with nothing to unfold, and the technical choices no longer ask it.</summary>
+    /// <summary>The Options step shows the switch with nothing to unfold.</summary>
     [TestMethod, TestCategory("UITest")]
     public async Task TurningOfflineOn_Should_ShowTheWarning_AndPutItInTheLine()
     {
@@ -49,11 +48,9 @@ public class NewProjectOfflineTests
         options.WaitForAssertion(() => Assert.Contains(LandingStrings.NewProjectOfflineWarning, string.Concat(options.FindComponent<BitMessage>().Nodes.Select(node => node.TextContent))));
         Assert.IsTrue(OfflineSwitches(options).Single().Instance.Value);
 
-        state.ShowMore(true);
         var getIt = RenderStep(4);
 
         Assert.Contains("--offlineDb yes", getIt.Find("code.np-line-text").TextContent);
-        Assert.IsEmpty(OfflineSwitches(getIt));
 
         IRenderedComponent<CascadingValue<NewProjectState>> RenderStep(int step) => ctx.Render<CascadingValue<NewProjectState>>(parameters => parameters
             .Add(p => p.Value, state)

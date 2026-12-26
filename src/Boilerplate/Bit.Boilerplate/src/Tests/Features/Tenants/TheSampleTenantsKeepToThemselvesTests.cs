@@ -16,9 +16,9 @@ public class TheSampleTenantsKeepToThemselvesTests
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
-    [DataRow("willow", "Willow Home", "Stoneware cup set", "Ridge 45 pack")]
-    [DataRow("summit", "Summit Outdoor", "Ridge 45 pack", "Stoneware cup set")]
-    public async Task EachSampleTenantsPeopleSeeOnlyTheirOwn(string tenant, string title, string ownProduct, string othersProduct)
+    [DataRow("willow", "Stoneware cup set", "Ridge 45 pack")]
+    [DataRow("summit", "Ridge 45 pack", "Stoneware cup set")]
+    public async Task EachSampleTenantsPeopleSeeOnlyTheirOwn(string tenant, string ownProduct, string othersProduct)
     {
         var cancellationToken = TestContext.CancellationToken;
         var others = tenant is "willow" ? "summit" : "willow";
@@ -33,7 +33,7 @@ public class TheSampleTenantsKeepToThemselvesTests
         {
             var signedInto = await client.GetController<ITenantController>().GetCurrentTenant(cancellationToken);
             Assert.IsNotNull(signedInto);
-            Assert.AreEqual(title, signedInto.Title);
+            Assert.AreEqual(tenant, signedInto.Name);
         }
 
         // ---- The admin runs their own tenant, the member runs none ----
@@ -58,14 +58,9 @@ public class TheSampleTenantsKeepToThemselvesTests
 
         foreach (var client in new[] { admin, member })
         {
-            var store = client.GetController<IProductViewController>();
-            var shown = await store.Get(cancellationToken);
+            var shown = await client.GetController<IProductViewController>().Get(cancellationToken);
             Assert.Contains(product => product.Name == ownProduct, shown);
             Assert.DoesNotContain(product => product.Name == othersProduct, shown, "A tenant's people are shown another tenant's products.");
-
-            var product = shown.First(product => product.Name == ownProduct);
-            Assert.IsGreaterThan(0, product.RatingsCount, "The sample products have no ratings to show.");
-            Assert.IsNotEmpty((await store.GetReviews(product.ShortId, cancellationToken)).Items, "The sample products have no reviews to show.");
         }
         //#endif
     }

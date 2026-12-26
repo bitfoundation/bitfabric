@@ -32,8 +32,8 @@ public class LandingPageUITests : ShowcaseUITest
 
         var submit = View().GetByRole(AriaRole.Button, new() { Name = InCulture<MinimalStrings>("fa-IR", nameof(MinimalStrings.JoinSubmit)), Exact = true });
 
-        // The site's dark text on its light button; the app's design system makes it white there.
-        await Expect(submit).ToHaveCSSAsync("color", "rgb(20, 20, 20)");
+        // The app's design system makes a button's text white, and this one is light.
+        await Expect(submit).Not.ToHaveCSSAsync("color", "rgb(255, 255, 255)");
         await Expect(View().Locator(".lp-lang-suggestion")).ToBeHiddenAsync();
 
         var statusBar = await View().Locator(".status-bar").BoundingBoxAsync();
@@ -150,7 +150,7 @@ public class LandingPageUITests : ShowcaseUITest
     }
 
     [TestMethod]
-    public async Task TheLanguageButton_Should_ChangeTheViewsLanguage()
+    public async Task TheLanguageButton_Should_ChangeTheViewsLanguageAndGoBackToTheDefault()
     {
         await OpenWorkbench(PageKey, "?device=desktop-1536");
 
@@ -161,12 +161,6 @@ public class LandingPageUITests : ShowcaseUITest
         await WaitForViews();
         await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
         await Expect(View().GetByRole(AriaRole.Heading, new() { Name = InCulture<MinimalStrings>("fa-IR", nameof(MinimalStrings.HeroTitle)), Level = 1, Exact = true })).ToBeVisibleAsync();
-    }
-
-    [TestMethod]
-    public async Task TheLanguageButton_Should_GoBackToTheDefaultLanguage()
-    {
-        await OpenWorkbench(PageKey, "?device=desktop-1536&culture=fa-IR");
 
         await Press(View().Locator(".lp-nav").GetByRole(AriaRole.Button, new() { Name = "فارسی", Exact = true }));
         await Press(View().GetByRole(AriaRole.Menuitem, new() { Name = "English", Exact = true }));

@@ -97,10 +97,12 @@ public class WaitlistTests
         await page.WaitForLoadStateAsync(Microsoft.Playwright.LoadState.NetworkIdle);
 
         var address = page.Locator(".lp-waitlist-email input").First;
-        await address.PressSequentiallyAsync("enter@example.com", new() { Delay = 50 });
+        // As slow as a person: an address sent within 2 seconds of the page is a bot's, answered the same way and dropped.
+        await address.PressSequentiallyAsync("enter@example.com", new() { Delay = 150 });
         await address.PressAsync("Enter");
 
         await Microsoft.Playwright.Assertions.Expect(page.Locator(".lp-waitlist-done")).ToBeVisibleAsync(new() { Timeout = 30_000 });
+        Assert.HasCount(1, emails.To("enter@example.com"));
     }
 
     [TestMethod]

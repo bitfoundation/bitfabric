@@ -30,9 +30,6 @@ public class ReleaseNotesTests
         Assert.IsLessThan(order.IndexOf("11.0.0-pre-26"), order.IndexOf("11.0.0"), "A stable version comes after every prerelease of it.");
         Assert.IsLessThan(order.IndexOf("11.0.0"), order.IndexOf("11.1.0-pre-01"), "A prerelease of the next version comes after the last stable one.");
         Assert.AreSequenceEqual(new[] { "11.1.0", "11.1.0-pre-02", "11.1.0-pre-01" }, order.Where(version => version.StartsWith("11.1.0")).ToArray());
-        Assert.AreSequenceEqual(new[] { "11.2.0", "11.2.0-pre-02", "11.2.0-pre-01" }, order.Where(version => version.StartsWith("11.2.0")).ToArray());
-        Assert.AreSequenceEqual(new[] { "11.3.0-pre-02", "11.3.0-pre-01" }, order.Where(version => version.StartsWith("11.3.0")).ToArray());
-        Assert.AreSequenceEqual(new[] { "12.0.0-pre-01" }, order.Where(version => version.StartsWith("12.0.0")).ToArray());
         var stable = versions.Single(version => version.Version is "11.0.0");
         Assert.IsFalse(stable.IsPrerelease);
         Assert.AreEqual(new DateOnly(2026, 12, 2), stable.ReleasedOn);

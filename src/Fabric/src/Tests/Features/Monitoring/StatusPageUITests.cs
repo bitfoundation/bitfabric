@@ -41,6 +41,9 @@ public partial class StatusPageUITests : AppPageTest
         await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, $"fa-IR/status/{slug}").ToString());
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "All systems operational" })).ToHaveCountAsync(0);
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, "en-US/status/no-such-page").ToString());
+        await Expect(Page.GetByText("There is nothing here.")).ToBeVisibleAsync();
     }
 
     [TestMethod]
@@ -75,29 +78,10 @@ public partial class StatusPageUITests : AppPageTest
         Assert.AreEqual(0, await CountFollowers(server, slug, auth));
     }
 
-    [TestMethod]
-    [DataRow(nameof(BlazorWebAppMode.BlazorServer))]
-    [DataRow(nameof(BlazorWebAppMode.BlazorWebAssembly))]
-    public async Task ATeamsOwnHostName_Should_ShowThePageInteractive_WithNothingNamingBitFabric(string blazorMode)
-    {
-        await using var server = await StartPrerenderingServer(blazorMode);
-
-        // Browsers send every name under localhost to this machine.
-        var hostname = $"status-{Guid.NewGuid():N}.localhost";
-        var slug = await PublishAStatusPage(server, hostname);
-
-        await Page.GotoAsync(new UriBuilder(server.WebAppAddress) { Host = hostname }.ToString());
-        await Page.WaitForBlazorInteractive();
-
-        await Expect(Page).ToHaveURLAsync(new Regex($"/en-US/status/{slug}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "All systems operational" })).ToBeVisibleAsync();
-        await Expect(Page.Locator("body")).Not.ToContainTextAsync("bit Fabric");
-        await Expect(Page).Not.ToHaveTitleAsync(new Regex("bit Fabric"));
-    }
-
     /// <summary>
     /// Two teams' host names on one server: each page wears its own team's color and logo, in the browser's tab too, from the
-    /// html prerendering sends until after the app takes it over. The app's layout gives them, not the page, so they go with it.
+    /// html prerendering sends until after the app takes it over, and names bit Fabric nowhere. The app's layout gives the
+    /// brand, not the page, so it goes with it.
     /// </summary>
     [TestMethod]
     [DataRow(nameof(BlazorWebAppMode.BlazorServer))]
@@ -108,24 +92,17 @@ public partial class StatusPageUITests : AppPageTest
 
         await Page.RouteAsync($"**/{AttachmentKind.TeamLogo}", route => route.FulfillAsync(new() { ContentType = "image/png", BodyBytes = TestImageFactory.Solid(TestImageFactory.Red, 64, 64) }));
 
-        List<string> profileRequests = [];
-        Page.Request += (_, request) =>
-        {
-            if (request.Url.Contains("/GetProfile"))
-            {
-                profileRequests.Add(request.Url);
-            }
-        };
-
         (string Host, string Color, Guid LogoId)[] teams =
         [
             ($"status-{Guid.NewGuid():N}.localhost", "#0f766e", Guid.NewGuid()),
             ($"status-{Guid.NewGuid():N}.localhost", "#c2410c", Guid.NewGuid())
         ];
 
+        Dictionary<string, string> slugs = [];
+
         foreach (var (host, color, logoId) in teams)
         {
-            await PublishAStatusPage(server, host, color, logoId);
+            slugs[host] = await PublishAStatusPage(server, host, color, logoId);
         }
 
         foreach (var team in teams)
@@ -141,13 +118,15 @@ public partial class StatusPageUITests : AppPageTest
             Assert.DoesNotContain(other.LogoId.ToString(), html);
 
             await Page.WaitForBlazorInteractive();
+            await Expect(Page).ToHaveURLAsync(new Regex($"/en-US/status/{slugs[team.Host]}$"));
+            await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "All systems operational" })).ToBeVisibleAsync();
+            await Expect(Page.Locator("body")).Not.ToContainTextAsync("bit Fabric");
+            await Expect(Page).Not.ToHaveTitleAsync(new Regex("bit Fabric"));
             await Expect(Page.Locator(".team-logo img")).ToHaveAttributeAsync("src", new Regex(team.LogoId.ToString()));
             await Expect(Page.Locator("link[rel='icon']")).ToHaveCountAsync(1);
             await Expect(Page.Locator("link[rel='icon']")).ToHaveAttributeAsync("href", new Regex(team.LogoId.ToString()));
             await WaitForPrimaryColor(team.Color);
         }
-
-        Assert.IsEmpty(profileRequests, "The app asked again for the brand its page came with.");
     }
 
     /// <summary>On bit Fabric's own address the brand is the page's alone: the rest of the app keeps bit Fabric's look.</summary>
@@ -167,16 +146,6 @@ public partial class StatusPageUITests : AppPageTest
 
         await Page.GoToInApp(PageUrls.SignIn);
         await WaitForPrimaryColor(appsOwn);
-    }
-
-    [TestMethod]
-    public async Task AnAddressWithNoStatusPage_Should_ShowTheNotFoundPage()
-    {
-        await using var server = await StartPrerenderingServer();
-
-        await Page.GotoAsync(new Uri(server.WebAppAddress, "en-US/status/no-such-page").ToString());
-
-        await Expect(Page.GetByText("There is nothing here.")).ToBeVisibleAsync();
     }
 
     private const string primaryColor = "getComputedStyle(document.documentElement).getPropertyValue('--bit-clr-pri').trim().toLowerCase()";

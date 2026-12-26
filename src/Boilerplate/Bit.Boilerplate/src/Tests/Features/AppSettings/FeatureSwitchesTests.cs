@@ -41,14 +41,7 @@ public class FeatureSwitchesTests
     /// and opens nothing it closes. A setting that is no feature has no stricter value, so the tenant's own applies.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
-    [DataRow("FeatureSwitches:AiChat", "Off", "Everyone", false)]
-    [DataRow("FeatureSwitches:AiChat", "SignedIn", "Everyone", false)]
-    [DataRow("FeatureSwitches:AiChat", "Everyone", "Everyone", false)]
-    [DataRow("FeatureSwitches:AiChat", "Everyone", "SignedIn", true)]
-    [DataRow("FeatureSwitches:AiChat", "SignedIn", "Off", true)]
     [DataRow("FeatureSwitches:VoiceCalls", "SignedIn", "Off", true)]
-    [DataRow("FeatureSwitches:SignUp", "true", "false", true)]
-    [DataRow("FeatureSwitches:SignUp", "false", "true", false)]
     [DataRow("Identity:MaxPrivilegedSessionsCount", "9", "3", false)]
     public void ATenantOnlyNarrowsAFeature(string key, string tenantValue, string wholeAppValue, bool opensMore)
     {

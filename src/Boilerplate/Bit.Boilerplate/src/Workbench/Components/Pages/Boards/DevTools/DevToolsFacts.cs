@@ -197,6 +197,9 @@ public static class DevToolsFacts
         new("Telemetry context", "the device",
         [
             "UserId, UserSessionId, ClientAppSessionId",
+            //#if (multitenant == true)
+            "TenantId, the tenant the app shows",
+            //#endif
             "Platform, AppVersion, WebView (in a hybrid app)",
             "TimeZone, ClientDateTime, Culture",
             "Environment, IsOnline"

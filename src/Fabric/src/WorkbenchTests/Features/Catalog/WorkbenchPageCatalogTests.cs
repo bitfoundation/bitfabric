@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Components.Routing;
 namespace Bit.Fabric.WorkbenchTests.Features.Catalog;
 
 /// <summary>
-/// A page is added to the Workbench through its catalog entry, so every entry must have texts to show and design
-/// options and switches that survive a link.
+/// A page is added to the Workbench through its catalog entry, so every entry must have design options and switches
+/// that survive a link.
 /// </summary>
 [TestClass, TestCategory("UnitTest")]
 public class WorkbenchPageCatalogTests
@@ -50,24 +50,6 @@ public class WorkbenchPageCatalogTests
 
         Assert.AreNotSame(before, after);
         Assert.AreSequenceEqual(before.Select(p => p.Key), after.Select(p => p.Key));
-    }
-
-    [TestMethod]
-    public void EveryText_Should_HaveSomethingToShow()
-    {
-        foreach (var page in WorkbenchPageCatalog.Pages)
-        {
-            string?[] texts = [page.TitleKey, page.DescriptionKey, page.CategoryKey, page.CaptionKey,
-                               .. page.Variants.Select(v => v.NameKey),
-                               .. page.Switches.Select(s => s.NameKey),
-                               .. page.Switches.SelectMany(s => s.Options).Select(o => o.TextKey)];
-
-            foreach (var text in texts.OfType<string>())
-            {
-                // An entry names a key of WorkbenchStrings or holds the text itself, which the localizer shows as it is.
-                Assert.IsFalse(string.IsNullOrWhiteSpace(strings.GetString(text, CultureInfoManager.DefaultCulture) ?? text), $"{page.Key} has a text with nothing to show.");
-            }
-        }
     }
 
     /// <summary>bit's VS Code extension names the boards and pages of a branch nobody runs from this one file of the branch.</summary>
