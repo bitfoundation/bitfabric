@@ -5618,26 +5618,6 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>Copy this into your agent's chat and press Enter:</value>
     </data>
-    <!--#if (IsInsideProjectTemplate == true)-->
-    <data name="AuditLogBoardTitle" xml:space="preserve">
-        <value>Activity log: who did what, and when</value>
-    </data>
-    <data name="AuditLogBoardSummary" xml:space="preserve">
-        <value>The activity log's design in three places, the new sign-in alert, its table and how features are named.</value>
-    </data>
-    <data name="AuditLogBoardVersion1" xml:space="preserve">
-        <value>First design: three places, Audit_View and the Resource_Action_Scope rule.</value>
-    </data>
-    <data name="AuditLogBoardVersion2" xml:space="preserve">
-        <value>Audit_View alone; failed sign-ins and what others do to my account are recorded; the new IP alert; GDPR; the table; three names fixed.</value>
-    </data>
-    <data name="AuditLogBoardVersion3" xml:space="preserve">
-        <value>The Users page gets a feature of its own: Users_Manage_Global.</value>
-    </data>
-    <data name="AuditLogBoardVersion4" xml:space="preserve">
-        <value>Built in the app: the screens are now the app's own pages.</value>
-    </data>
-    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Your activity</value>
     </data>

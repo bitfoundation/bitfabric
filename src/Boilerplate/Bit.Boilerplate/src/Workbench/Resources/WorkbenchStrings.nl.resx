@@ -5618,26 +5618,6 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>Kopieer dit naar de chat van je agent en druk op Enter:</value>
     </data>
-    <!--#if (IsInsideProjectTemplate == true)-->
-    <data name="AuditLogBoardTitle" xml:space="preserve">
-        <value>Activiteitenlogboek: wie deed wat, en wanneer</value>
-    </data>
-    <data name="AuditLogBoardSummary" xml:space="preserve">
-        <value>Het ontwerp van het activiteitenlogboek op drie plekken, de melding bij een nieuwe aanmelding, de tabel en hoe features heten.</value>
-    </data>
-    <data name="AuditLogBoardVersion1" xml:space="preserve">
-        <value>Eerste ontwerp: drie plekken, Audit_View en de regel Resource_Action_Scope.</value>
-    </data>
-    <data name="AuditLogBoardVersion2" xml:space="preserve">
-        <value>Alleen Audit_View; mislukte aanmeldingen en wat anderen met mijn account doen, worden vastgelegd; de melding bij een nieuw IP; AVG; de tabel; drie namen verbeterd.</value>
-    </data>
-    <data name="AuditLogBoardVersion3" xml:space="preserve">
-        <value>De pagina Gebruikers krijgt een eigen feature: Users_Manage_Global.</value>
-    </data>
-    <data name="AuditLogBoardVersion4" xml:space="preserve">
-        <value>Gebouwd in de app: de schermen zijn nu de eigen pagina's van de app.</value>
-    </data>
-    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Je activiteit</value>
     </data>

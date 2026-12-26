@@ -5618,26 +5618,6 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>इसे कॉपी करके अपने एजेंट की चैट में डालें और Enter दबाएँ:</value>
     </data>
-    <!--#if (IsInsideProjectTemplate == true)-->
-    <data name="AuditLogBoardTitle" xml:space="preserve">
-        <value>गतिविधि लॉग: किसने क्या किया, और कब</value>
-    </data>
-    <data name="AuditLogBoardSummary" xml:space="preserve">
-        <value>तीन जगहों पर गतिविधि लॉग का डिज़ाइन, नए साइन-इन की चेतावनी, उसकी तालिका और फ़ीचर्स के नाम कैसे रखे जाते हैं।</value>
-    </data>
-    <data name="AuditLogBoardVersion1" xml:space="preserve">
-        <value>पहला डिज़ाइन: तीन जगहें, Audit_View और Resource_Action_Scope नियम।</value>
-    </data>
-    <data name="AuditLogBoardVersion2" xml:space="preserve">
-        <value>केवल Audit_View; असफल साइन-इन और दूसरे मेरे खाते पर जो करते हैं वह दर्ज होता है; नए IP की चेतावनी; GDPR; तालिका; तीन नाम ठीक किए गए।</value>
-    </data>
-    <data name="AuditLogBoardVersion3" xml:space="preserve">
-        <value>उपयोगकर्ता पेज को अपना फ़ीचर मिला: Users_Manage_Global।</value>
-    </data>
-    <data name="AuditLogBoardVersion4" xml:space="preserve">
-        <value>ऐप में बन गया: स्क्रीन अब ऐप के अपने पेज हैं।</value>
-    </data>
-    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>आपकी गतिविधि</value>
     </data>
