@@ -182,6 +182,11 @@ public static partial class MauiProgram
 
     private static void SetupBlazorWebView()
     {
+        if (AppPlatform.IsAot)
+        {
+            Infrastructure.BlazorWebViewJsonContext.Include();
+        }
+
 #if Linux
         GtkBlazorWebViewHandler.BlazorWebViewMapper.AppendToMapping("CustomBlazorWebViewMapper", static (handler, view) =>
         {
@@ -202,11 +207,6 @@ public static partial class MauiProgram
             webView.SetBackgroundColor(new Gdk.RGBA { Red = background.Red, Green = background.Green, Blue = background.Blue, Alpha = 1 });
         });
 #else
-        if (AppPlatform.IsAot)
-        {
-            Infrastructure.BlazorWebViewJsonContext.Include();
-        }
-
         BlazorWebViewHandler.BlazorWebViewMapper.AppendToMapping("CustomBlazorWebViewMapper", static (handler, view) =>
         {
             var webView = handler.PlatformView;

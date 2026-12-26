@@ -952,11 +952,9 @@ jobs:
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
           # vpk runs on .NET 10, and the runner may have only the .NET the project builds with.
           DOTNET_ROLL_FORWARD: Major
-        # Trimming leaves .NET's own assemblies without their precompiled code, so without ReadyToRun every method is
-        # compiled as the app starts, and its first page takes almost twice as long.
         run: |
           cd src/Client/Boilerplate.Client.Linux
-          dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:PublishReadyToRun=true -p:ApplicationId=${{ vars.APP_ID }} -p:Environment=${{ inputs.ENV_NAME }}
+          dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:ApplicationId=${{ vars.APP_ID }} -p:Environment=${{ inputs.ENV_NAME }}
           version=$(dotnet msbuild Boilerplate.Client.Linux.csproj -getProperty:Version)
           if [ -n "$BUILD_NUMBER" ]; then version="$version-build.$BUILD_NUMBER"; fi
           # Every environment's executable but Production's is named after it, such as Boilerplate.Client.Linux.Test.
