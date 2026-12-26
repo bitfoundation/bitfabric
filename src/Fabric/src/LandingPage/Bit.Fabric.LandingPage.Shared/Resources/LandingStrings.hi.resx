@@ -738,7 +738,7 @@
     <value>मैं इसे डेमो में कैसे आज़माऊँ?</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>store-user@bitplatform.dev से एडमिन पैनल डेमो में साइन इन करें, पासवर्ड 12345678 इस्तेमाल करें और उन कंपनियों के बीच बदलें जिनका वह उपयोगकर्ता सदस्य है।</value>
+    <value>एडमिन पैनल डेमो में पहले willow-user@bitfabric.co से, फिर summit-user@bitfabric.co से साइन इन करें; दोनों का पासवर्ड 12345678 है। हर एक को सिर्फ़ अपनी कंपनी के प्रोडक्ट दिखते हैं।</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>हर कंपनी का डेटा अलग कैसे रखा जाता है?</value>

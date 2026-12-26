@@ -738,7 +738,7 @@
     <value>Hur provar jag i demon?</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>Logga in i adminpanelens demo som store-user@bitplatform.dev med lösenordet 12345678 och växla mellan företagen som användaren tillhör.</value>
+    <value>Logga in i adminpanelens demo som willow-user@bitfabric.co och sedan som summit-user@bitfabric.co, båda med lösenordet 12345678. Var och en ser bara sitt eget företags produkter.</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>Hur hålls varje företags data åtskilda?</value>

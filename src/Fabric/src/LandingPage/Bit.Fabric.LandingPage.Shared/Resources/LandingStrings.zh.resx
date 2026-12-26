@@ -738,7 +738,7 @@
     <value>如何在演示中试用？</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>使用 store-user@bitplatform.dev 和密码 12345678 登录管理面板演示，然后在该用户所属的公司之间切换。</value>
+    <value>先用 willow-user@bitfabric.co，再用 summit-user@bitfabric.co 登录管理面板演示，两者的密码都是 12345678。每个用户只能看到自己公司的产品。</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>如何隔离每家公司的数据？</value>

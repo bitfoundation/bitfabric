@@ -738,7 +738,7 @@
     <value>Hoe probeer ik dit uit in de demo?</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>Meld je aan bij de demo van het beheerpaneel als store-user@bitplatform.dev met het wachtwoord 12345678 en wissel tussen de bedrijven waartoe die gebruiker behoort.</value>
+    <value>Meld je aan bij de demo van het beheerpaneel als willow-user@bitfabric.co en daarna als summit-user@bitfabric.co, allebei met het wachtwoord 12345678. Ieder ziet alleen de producten van het eigen bedrijf.</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>Hoe worden de gegevens van elk bedrijf gescheiden gehouden?</value>

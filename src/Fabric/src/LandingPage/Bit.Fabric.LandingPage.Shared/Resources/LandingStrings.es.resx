@@ -738,7 +738,7 @@
     <value>¿Cómo lo pruebo en la demostración?</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>Inicia sesión en la demostración del panel de administración como store-user@bitplatform.dev con la contraseña 12345678 y cambia entre las empresas a las que pertenece ese usuario.</value>
+    <value>Inicia sesión en la demostración del panel de administración como willow-user@bitfabric.co y después como summit-user@bitfabric.co, ambos con la contraseña 12345678. Cada uno ve solo los productos de su propia empresa.</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>¿Cómo se mantienen separados los datos de cada empresa?</value>

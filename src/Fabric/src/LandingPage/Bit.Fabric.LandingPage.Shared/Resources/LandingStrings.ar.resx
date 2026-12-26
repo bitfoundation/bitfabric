@@ -738,7 +738,7 @@
     <value>كيف أجربه في العرض التوضيحي؟</value>
   </data>
     <data name="NewProjectFaqTryDemoAnswer" xml:space="preserve">
-    <value>سجّل الدخول إلى العرض التوضيحي للوحة التحكم الإدارية باسم store-user@bitplatform.dev وكلمة المرور 12345678، وانتقل بين الشركات التي ينتمي إليها ذلك المستخدم.</value>
+    <value>سجّل الدخول إلى العرض التوضيحي للوحة التحكم الإدارية باسم willow-user@bitfabric.co، ثم باسم summit-user@bitfabric.co، وكلاهما بكلمة المرور 12345678. يرى كل منهما منتجات شركته فقط.</value>
   </data>
     <data name="NewProjectFaqDataApart" xml:space="preserve">
     <value>كيف تُحفظ بيانات كل شركة منفصلة؟</value>
