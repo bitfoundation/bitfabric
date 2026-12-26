@@ -17,7 +17,7 @@ namespace Boilerplate.Tests.Features.Identity;
 /// A management page stays open when the confirmation that opened it ends, and what the user reads there next asks for a new
 /// one, once however many ask together. What the page reads by itself asks for nothing and sends nothing until then.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class AnOpenPageOutlivesItsVerificationTests
 {
     private static readonly TimeSpan timeout = TimeSpan.FromSeconds(30);

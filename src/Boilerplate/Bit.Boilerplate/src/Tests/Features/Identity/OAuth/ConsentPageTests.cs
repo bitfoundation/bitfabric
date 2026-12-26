@@ -12,7 +12,7 @@ namespace Boilerplate.Tests.Features.Identity.OAuth;
 /// The consent page rendered in memory, with the session and the OAuth api stood in for, so a test decides when each of
 /// them answers: timings a browser can't hold still.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class ConsentPageTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;

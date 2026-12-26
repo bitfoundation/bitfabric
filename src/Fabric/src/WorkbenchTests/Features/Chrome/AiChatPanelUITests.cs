@@ -21,12 +21,15 @@ public class AiChatPanelUITests : AppViewPageTest
 
     /// <summary>During a voice call the button widens towards the page, so on the side it was dragged to it would leave the screen.</summary>
     [TestMethod]
-    public async Task DraggedToTheOtherSide_TheButtonOfAVoiceCall_Should_WidenTowardsThePage()
+    public async Task DraggedToTheOtherSide_TheButtonOfAVoiceCall_Should_WidenTowardsThePageAndStayThereAsTheCallEnds()
     {
         await OpenPreview("ai-chat-button");
 
-        var button = Page.Locator(".open-panel-button.in-call");
+        var inCall = Page.Locator(".open-panel-button.in-call");
+        var button = Page.Locator(".open-panel-button").Nth(2);
         var display = button.Locator(".display");
+
+        await Expect(inCall).ToHaveCountAsync(1);
 
         var (atTheEnd, widenedAtTheEnd) = ((await button.BoundingBoxAsync())!, (await display.BoundingBoxAsync())!);
 
@@ -35,18 +38,6 @@ public class AiChatPanelUITests : AppViewPageTest
         var atTheStart = await DragToTheStart(button);
 
         await WorkbenchTestReviewer.WaitFor(async () => (await display.BoundingBoxAsync())!, widened => widened.X >= atTheStart.X - 1 && widened.X + widened.Width > atTheStart.X + atTheStart.Width + 8);
-    }
-
-    [TestMethod]
-    public async Task Dragged_TheButton_Should_StayThereAsACallEndsAndStarts()
-    {
-        await OpenPreview("ai-chat-button");
-
-        var inCall = Page.Locator(".open-panel-button.in-call");
-        var button = Page.Locator(".open-panel-button").Nth(2);
-
-        await Expect(inCall).ToHaveCountAsync(1);
-        var atTheStart = await DragToTheStart(button);
 
         // The button takes a click right after a drag for the drag's end
         await Page.WaitForTimeoutAsync(500);

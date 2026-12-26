@@ -1,4 +1,3 @@
-using Bit.BevTools;
 using Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
 using Bit.Fabric.Client.Core.Infrastructure.Services.DiagnosticLog;
 using Bunit;
@@ -30,15 +29,5 @@ public class AppBevToolsTests
         ctx.Services.GetRequiredService<PubSubService>().Publish(ClientAppMessages.SHOW_DEV_TOOLS, "timeline severity:error");
 
         await devTools.WaitForAssertionAsync(() => Assert.Contains(error, devTools.Markup), TimeSpan.FromSeconds(10));
-    }
-
-    [TestMethod, TestCategory("FastTest")]
-    public void BevTools_Should_HaveBelemetrysSupportPanel()
-    {
-        var options = new BevToolsOptions();
-
-        AppBevTools.Configure(options);
-
-        Assert.ContainsSingle(options.Extensions.OfType<BevToolsBelemetryExtension>(), "BevTools has no Support panel.");
     }
 }

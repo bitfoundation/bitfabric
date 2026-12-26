@@ -18,7 +18,8 @@ namespace Boilerplate.Tests.Features.Products;
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class TheStoreHomeShowsTheCatalogTests : AppPageTest
 {
-    [TestMethod]
+    // DoNotParallelize: other tests add products and categories to this store meanwhile, in the same database.
+    [TestMethod, DoNotParallelize]
     public async Task TheStoreHome_Should_ShowTheServersProductsAndCategories()
     {
         var cancellationToken = TestContext.CancellationToken;

@@ -1,6 +1,9 @@
 //+:cnd:noEmit
 using System.Text;
 using Boilerplate.Shared.Features.Diagnostic;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Layout.Diagnostic;
 
@@ -21,6 +24,13 @@ public partial class DiagnosticReport
     /// report then leaves that page's title, description and head alone.
     /// </summary>
     [Parameter] public bool Embedded { get; set; }
+
+    //#if (multitenant == true)
+    /// <summary>Whose brand and settings the app shows now. The server's part of the report names the tenant it answers with.</summary>
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+
+    private const string TenantIdKey = "TenantId";
+    //#endif
 
     //#if (notification == true)
     /// <summary>Long enough for a subscription that is going to arrive, short enough not to hold up the report.</summary>
@@ -56,10 +66,34 @@ public partial class DiagnosticReport
         }
     }
 
+    //#if (multitenant == true)
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        // The profile can come after the page, and changes as the user signs in or switches tenants.
+        context[TenantIdKey] = TenantProfile?.Id;
+    }
+    //#endif
+
     private void BuildContext()
     {
-        // A new dictionary rather than Remove, which would hand PageUrl's place to the first key added after it.
-        context = new(telemetryContext.ToDictionary().Where(pair => pair.Key is not nameof(ITelemetryContext.PageUrl)));
+        context = [];
+
+        foreach (var (key, value) in telemetryContext.ToDictionary())
+        {
+            if (key is nameof(ITelemetryContext.PageUrl))
+                continue;
+
+            context[key] = value;
+            //#if (multitenant == true)
+
+            if (key is "ClientAppSessionId")
+            {
+                context[TenantIdKey] = TenantProfile?.Id;
+            }
+            //#endif
+        }
 
         if (InPrerenderSession)
         {

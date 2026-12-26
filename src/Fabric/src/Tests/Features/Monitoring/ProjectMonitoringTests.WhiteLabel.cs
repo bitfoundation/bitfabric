@@ -81,7 +81,7 @@ public partial class ProjectMonitoringTests
 
         using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress };
 
-        async Task<string> Html(string path, string host)
+        async Task<string> Html(string path, string? host)
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, path);
             request.Headers.Host = host;
@@ -99,15 +99,17 @@ public partial class ProjectMonitoringTests
         Assert.DoesNotContain("manifest.json", onTheirHost);
         Assert.DoesNotContain("content=\"bit Fabric\"", onTheirHost);
 
-        // Any other page of bit Fabric's, another team's status page and the not-found page included, goes to theirs.
-        foreach (var path in new[] { "/en-US/", "/en-US/projects", "/en-US/sign-in", "/en-US/not-found", $"/en-US/status/{squattersPage.Slug}" })
+        Assert.DoesNotContain("status-site", await Html("/en-US/", host: null), "bit Fabric's own home page stays its own.");
+
+        // Any other page of bit Fabric's, another team's status page and the not-found page included, goes to theirs, in its language.
+        foreach (var path in new[] { "/en-US/", "/fa-IR/", "/en-US/projects", "/en-US/sign-in", "/en-US/not-found", $"/en-US/status/{squattersPage.Slug}" })
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, path);
             request.Headers.Host = hostname;
             using var response = await http.SendAsync(request, TestContext.CancellationToken);
             Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode, path);
             Assert.IsNotNull(response.Headers.Location, path);
-            Assert.AreEqual(home, response.Headers.Location.OriginalString, path);
+            Assert.AreEqual($"{path[..6]}/status/{page.Slug}", response.Headers.Location.OriginalString, path);
         }
     }
 

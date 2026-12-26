@@ -12,6 +12,9 @@ Whoever supports the app looks inside it while it runs: bit BevTools in the app 
   - Acceptance: a visit that never opens BevTools requests no file of it; the seventh tap downloads it and shows the App tab.
   - What the app logged from its start shows on BevTools' Timeline panel, which the error page's button opens on the errors, since a support session opens BevTools after the problem.
 - **The App tab shows how the app runs, before anything else**, without asking the server: whether code is compiled at run time and whether it may be, whether the app was compiled ahead of time, whether it runs as a privileged process, and its garbage collector's mode where the runtime says. The renderer isn't repeated there: BevTools' Runtime tab shows it. Show more adds the server's report.
+<!--#if (multitenant == true)-->
+  - It names the tenant the app shows, and the server's report the tenant the server answers with, over http and over SignalR, so a member who gets another tenant's look or data can tell which of them has it wrong.
+<!--#endif-->
 
 ## Decisions
 

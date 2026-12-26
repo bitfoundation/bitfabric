@@ -49,6 +49,15 @@ public static class DeployedApps
     /// <summary>Sales module, prerendered PWA served by Server.Web with an integrated API (Azure Web App + Cloudflare CDN).</summary>
     public const string Sales = "https://sales.bitfabric.co/";
 
+    /// <summary>The same deployment as <see cref="Sales"/>, at the address of its fallback tenant.</summary>
+    public const string Willow = "https://willow.bitfabric.co/";
+
+    /// <summary>The same deployment as <see cref="Sales"/>, at the address of its second tenant.</summary>
+    public const string Summit = "https://summit.bitfabric.co/";
+
+    /// <summary>The same deployment as <see cref="Sales"/>, at its second tenant's own verified domain.</summary>
+    public const string SummitCustomDomain = "https://summit-outdoor.bitfabric.website/";
+
     /// <summary>The landing page project's gallery of samples, prerendered and served by its own server.</summary>
     public const string LandingPage = "https://landingpage.bitfabric.co/";
 

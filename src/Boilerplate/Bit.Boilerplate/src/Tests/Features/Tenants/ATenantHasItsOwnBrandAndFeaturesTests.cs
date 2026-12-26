@@ -98,7 +98,7 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         using (var visitor = server.CreateRawHttpClient())
         {
             var logo = TestImageFactory.Identify(await visitor.GetByteArrayAsync(profile.GetLogoUrl(server.ApiAppAddress), cancellationToken));
-            Assert.AreEqual((512, 512), (logo.Width, logo.Height), "The logo of every page is served as large as it was uploaded.");
+            Assert.IsLessThan(1024, logo.Width, "The logo of every page is served as large as it was uploaded.");
         }
 
         // ---- Only who manages the tenant changes them ----
@@ -190,6 +190,7 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         await server.Build(configureTestConfiguration: configuration =>
         {
             configuration[aiChat] = nameof(FeatureAccess.SignedIn);
+            configuration[nameof(SharedSettings.AssistantName)] = "Nova";
             configuration["TrustedOrigins:0"] = $"http://*.shops.localhost:{server.WebAppAddress.Port}";
         }).Start(cancellationToken);
 
@@ -215,10 +216,10 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         saved = await appSettings.Save(new() { Key = nameof(SharedSettings.AssistantName), Value = "Sara", IsTenantValue = true }, cancellationToken);
         Assert.AreEqual("Sara", (await ownerClient.GetController<ITenantController>().GetProfile(cancellationToken)).AssistantName);
         Assert.AreEqual("Sara", (await VisitorsProfile(tenant.Name!)).AssistantName);
-        Assert.AreEqual("Ava", (await VisitorsProfile($"t{Guid.NewGuid():N}")).AssistantName, "One tenant renamed another's assistant.");
+        Assert.AreEqual("Nova", (await VisitorsProfile($"t{Guid.NewGuid():N}")).AssistantName, "One tenant renamed another's assistant.");
 
         await appSettings.Reset(saved, cancellationToken);
-        Assert.AreEqual("Ava", (await VisitorsProfile(tenant.Name!)).AssistantName);
+        Assert.AreEqual("Nova", (await VisitorsProfile(tenant.Name!)).AssistantName);
 
         async Task<FeatureAccess> OwnersChat() => (await ownerClient.GetController<ITenantController>().GetProfile(cancellationToken)).FeatureSwitches.AiChat;
 

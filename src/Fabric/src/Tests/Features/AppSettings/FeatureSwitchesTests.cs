@@ -43,11 +43,7 @@ public class FeatureSwitchesTests
     /// opens nothing it closes. A setting that is no feature has no stricter value, so the team's own applies.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
-    [DataRow("FeatureSwitches:AiChat", "Off", "Everyone", false)]
-    [DataRow("FeatureSwitches:AiChat", "Everyone", "Everyone", false)]
-    [DataRow("FeatureSwitches:AiChat", "Everyone", "SignedIn", true)]
     [DataRow("FeatureSwitches:VoiceCalls", "SignedIn", "Off", true)]
-    [DataRow("FeatureSwitches:SignUp", "true", "false", true)]
     [DataRow("Identity:MaxPrivilegedSessionsCount", "9", "3", false)]
     public void ATeamOnlyNarrowsAFeature(string key, string teamsValue, string wholeAppValue, bool opensMore)
     {

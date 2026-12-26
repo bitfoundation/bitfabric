@@ -126,8 +126,12 @@ public partial class WebProductCacheTests : AppTestBase
         // A url no app uses, so its answer on the edge is the one this test put there.
         var url = new Uri(new Uri(DeployedApps.Sales), $"api/v1/ProductView/Get/{product.ShortId}?e2e={visitorId:N}");
         using var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
+        string? edgeStatus = null;
 
+        await RatingsCount();
         var before = await RatingsCount();
+        Assert.AreEqual("HIT", edgeStatus, "The edge doesn't keep the answer, so this proves nothing about purging it.");
+
         var rated = await productView.Rate(product.ShortId, new() { Stars = 5, VisitorId = visitorId }, TestContext.CancellationToken);
 
         Assert.AreEqual(before + 1, rated.RatingsCount, "The shopper who rated the product isn't answered with their rating.");
@@ -145,7 +149,8 @@ public partial class WebProductCacheTests : AppTestBase
         async Task<int> RatingsCount()
         {
             using var response = await httpClient.GetAsync(url, TestContext.CancellationToken);
-            TestContext.WriteLine($"{url}: {(int)response.StatusCode} cf-cache-status={(response.Headers.TryGetValues("cf-cache-status", out var status) ? status.Single() : null)}");
+            edgeStatus = response.Headers.TryGetValues("cf-cache-status", out var status) ? status.Single() : null;
+            TestContext.WriteLine($"{url}: {(int)response.StatusCode} cf-cache-status={edgeStatus}");
 
             return (await response.Content.ReadFromJsonAsync<ProductDto>(TestContext.CancellationToken))!.RatingsCount;
         }

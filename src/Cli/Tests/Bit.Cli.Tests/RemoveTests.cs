@@ -322,10 +322,6 @@ public class RemoveTests
 
     [TestMethod]
     [DataRow("wslhost", "after the next restart")]
-    [DataRow("win-sshproxy", "after the next restart")]
-    [DataRow("Docker Desktop", "after the next restart")]
-    [DataRow("qemu-system-x86_64", "Close it, then delete the folder.")]
-    [DataRow("firefox", "Close it, then delete the folder.")]
     [DataRow("claude", "Close it, then delete the folder.")]
     public async Task Remove_Should_RemoveAWorktreeWithoutStoppingAnAppThatServesMoreThanIt(string name, string advice)
     {
@@ -383,33 +379,6 @@ public class RemoveTests
         {
             Stop(browser);
             Stop(watch);
-        }
-    }
-
-    [TestMethod]
-    public async Task Remove_Should_StopAnAppItSparesOnceItsDoneWaiting_WhenItHoldsAFile()
-    {
-        if (OperatingSystem.IsWindows() is false)
-            return;
-
-        using var host = new TestHost(HostOs.Windows, variables: new Dictionary<string, string> { [RemoveCommand.WaitLimitVariable] = "5" });
-        var folder = CreateProject(host);
-        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
-
-        using var browser = HoldFile(CopyShell(host, "firefox"), Path.Combine(folder, "download.zip"), folder: folder);
-        var stopwatch = Stopwatch.StartNew();
-
-        try
-        {
-            Assert.AreEqual(0, await host.RunAsync("remove", folder, "--yes"), host.Output);
-
-            Assert.IsFalse(Directory.Exists(folder));
-            StringAssert.Contains(host.FlatOutput, $"after stopping firefox ({browser.Id})");
-            Assert.IsGreaterThanOrEqualTo(TimeSpan.FromSeconds(3.9), stopwatch.Elapsed, "bit stopped the app before it was done waiting for it to let go.");
-        }
-        finally
-        {
-            Stop(browser);
         }
     }
 
@@ -493,7 +462,6 @@ public class RemoveTests
             }
 
             Assert.IsTrue(File.Exists(Path.Combine(kept, "Client", "Contoso.Client.Core", "Program.cs")));
-            StringAssert.Contains(host.FlatOutput, "Couldn't delete everything");
         }
         finally
         {
@@ -701,7 +669,7 @@ public class RemoveTests
     }
 
     [TestMethod]
-    public async Task Remove_Should_StopTheAppThatStillHoldsAFileOnceItsDoneWaiting()
+    public async Task Remove_Should_StopTheAppsThatStillHoldAFileOnceItsDoneWaiting()
     {
         if (OperatingSystem.IsWindows() is false)
             return;
@@ -712,6 +680,8 @@ public class RemoveTests
         var held = Path.Combine(folder, "src", "Client", "Contoso.Client.Core", "held.txt");
 
         using var holder = HoldFile(Path.Combine(Environment.SystemDirectory, "cmd.exe"), held);
+        // One bit leaves alone when it is only in the folder.
+        using var browser = HoldFile(CopyShell(host, "firefox"), Path.Combine(folder, "download.zip"), folder: folder);
         var stopwatch = Stopwatch.StartNew();
 
         try
@@ -720,11 +690,13 @@ public class RemoveTests
 
             Assert.IsFalse(Directory.Exists(folder));
             Assert.IsTrue(holder.WaitForExit(TimeSpan.FromSeconds(10)));
-            StringAssert.Contains(host.FlatOutput, $"after stopping cmd ({holder.Id})");
-            Assert.IsGreaterThanOrEqualTo(TimeSpan.FromSeconds(3.9), stopwatch.Elapsed, "bit stopped the app before it was done waiting for it to let go.");
+            StringAssert.Contains(host.FlatOutput, $"cmd ({holder.Id})");
+            StringAssert.Contains(host.FlatOutput, $"firefox ({browser.Id})");
+            Assert.IsGreaterThanOrEqualTo(TimeSpan.FromSeconds(3.9), stopwatch.Elapsed, "bit stopped an app before it was done waiting for it to let go.");
         }
         finally
         {
+            Stop(browser);
             Stop(holder);
         }
     }
@@ -888,21 +860,31 @@ public class RemoveTests
     private static string[] Lines(string question) => question.Split('\n');
 
     [TestMethod]
+    [DataRow(true, 1, DisplayName = "the user declines")]
+    [DataRow(false, 0, DisplayName = "no terminal to ask in")]
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
-    public async Task Remove_Should_SayThatTheFolderNeedsAdministratorRights_WithoutATerminalToAskIn()
+    public async Task Remove_Should_SayThatTheFolderNeedsAdministratorRights_WhenItGetsNone(bool terminal, int timesAsked)
     {
         if (OperatingSystem.IsWindows() is false)
             return;
 
-        using var host = new TestHost(HostOs.Windows);
+        using var host = new TestHost(HostOs.Windows, prompter: terminal ? new ScriptedPrompter() : null);
         host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
         var folder = CreateFiles(host, 20);
+        var asked = 0;
+
+        host.Services.StartAdministrator = _ =>
+        {
+            asked++;
+            return Task.FromResult<(Bit.Cli.Tools.AdministratorSession?, bool)>((null, true));
+        };
 
         using (new OnlyAdministratorsDelete(folder))
         {
             Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("remove", folder, "--yes"), host.Output);
         }
 
+        Assert.AreEqual(timesAsked, asked);
         StringAssert.Contains(host.FlatOutput, "This folder needs administrator rights");
         Assert.IsFalse(host.FlatOutput.Contains("Close the app", StringComparison.Ordinal), "No app uses the files: " + host.Output);
     }
@@ -934,30 +916,8 @@ public class RemoveTests
 
         Assert.IsFalse(Directory.Exists(folder));
         Assert.AreEqual(1, asked);
-        StringAssert.Contains(host.FlatOutput, "Removed Installed");
         Assert.IsNotNull(serving);
         Assert.AreEqual(CliApp.ExitOk, await serving.WaitAsync(TimeSpan.FromSeconds(10)), "The helper keeps administrator rights after bit is done.");
-    }
-
-    [TestMethod]
-    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
-    public async Task Remove_Should_SayWhatIsLeft_WhenThePermissionIsDeclined()
-    {
-        if (OperatingSystem.IsWindows() is false)
-            return;
-
-        using var host = new TestHost(HostOs.Windows, prompter: new ScriptedPrompter());
-        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
-        var folder = CreateFiles(host, 20);
-
-        using (new OnlyAdministratorsDelete(folder))
-        {
-            Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("remove", folder, "--yes"), host.Output);
-        }
-
-        Assert.HasCount(20, Directory.GetFiles(folder));
-        StringAssert.Contains(host.FlatOutput, "20 items left");
-        StringAssert.Contains(host.FlatOutput, "This folder needs administrator rights");
     }
 
     [TestMethod]

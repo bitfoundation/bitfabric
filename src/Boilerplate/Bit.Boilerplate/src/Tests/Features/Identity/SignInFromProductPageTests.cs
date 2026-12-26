@@ -1,3 +1,8 @@
+//+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
+
 namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
@@ -15,11 +20,17 @@ public class SignInFromProductPageTests : AppPageTest
         await using var server = new AppTestServer(Context);
         await server.Build().Start(cancellationToken);
 
-        // The product page's address names a product by its short id. Without a request there is no tenant to filter by.
+        // The product page's address names a product by its short id, one the store of this address sells. Without a request
+        // there is no tenant to filter by.
         int productShortId;
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             productShortId = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Products.IgnoreQueryFilters()
+                //#if (multitenant == true)
+                .Where(product => product.TenantId == TenantConfiguration.FallbackTenantId)
+                //#endif
+                .Where(product => product.IsPublished)
+                .OrderBy(product => product.ShortId)
                 .Select(product => product.ShortId)
                 .FirstOrDefaultAsync(cancellationToken);
         }

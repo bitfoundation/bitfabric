@@ -1,4 +1,5 @@
 using System.Runtime.ExceptionServices;
+using Boilerplate.Client.Core.Components;
 using Boilerplate.Tests.Infrastructure.Components;
 using Boilerplate.Tests.Internal.Infrastructure.Services;
 using Boilerplate.Client.Core.Infrastructure.Services.Contracts;
@@ -66,12 +67,33 @@ public abstract class AppTestBase : AppPageTest
         if (html.Contains("\"type\":\"auto\"", StringComparison.Ordinal) is false)
             return;
 
-        // Blazor keeps the hash of the WebAssembly app it downloaded under keys starting with blazor-resource-hash, which tell the next visit to start WebAssembly.
-        await page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))", null,
+        await LoadOn(page, "WebAssembly", page.Url);
+        await WaitUntilInteractive(page);
+    }
+
+    /// <summary>
+    /// Loads <paramref name="url"/> in full on <paramref name="renderer"/>, Server or WebAssembly, in a browser that already
+    /// has a page of the same Blazor Auto app open, and returns what the server answered.
+    /// </summary>
+    protected static async Task<IResponse> LoadOn(IPage page, string renderer, string url)
+    {
+        // Blazor Auto starts a load on WebAssembly once the browser holds the WebAssembly app, which it marks with keys
+        // starting with blazor-resource-hash, and on the server otherwise. Waited for first in both cases, so a download
+        // still under way can't write them back once they are gone.
+        await page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false)", null,
                                         new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
 
-        await page.ReloadAsync();
-        await WaitUntilInteractive(page);
+        if (renderer is "Server")
+        {
+            await page.EvaluateAsync("() => Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash')).forEach(k => localStorage.removeItem(k))");
+        }
+        else
+        {
+            // The app keeps a device that starts slowly on Blazor Server, which this machine is while several tests run on it.
+            await page.EvaluateAsync($"() => localStorage.removeItem('{AppClientCoordinator.StayOnBlazorServerKey}')");
+        }
+
+        return (await page.GotoAsync(url))!;
     }
 
     /// <summary>

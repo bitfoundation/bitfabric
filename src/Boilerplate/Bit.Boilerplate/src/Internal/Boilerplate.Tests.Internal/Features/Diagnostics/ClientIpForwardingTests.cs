@@ -58,18 +58,7 @@ public partial class ClientIpForwardingTests : AppTestBase
         var publicIps = await PublicIpProvider.ResolveFromBrowser(page.Context);
         var serverIps = await PublicIpProvider.ResolveThisMachine(TestContext.CancellationToken);
 
-        // Blazor Auto starts a load on WebAssembly once the browser holds the WebAssembly app, which it marks with keys
-        // starting with blazor-resource-hash, and on the server otherwise. Waited for first in both cases, so a download
-        // still under way can't write them back once they are gone.
-        await page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))", null,
-                                        new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
-        if (renderer is "Server")
-        {
-            await page.EvaluateAsync("() => Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash')).forEach(k => localStorage.removeItem(k))");
-        }
-
-        // A full load, so the page starts on the renderer chosen above.
-        await page.GotoAsync(new Uri(new Uri(DeployedApps.AdminPanel), "diagnostic").ToString());
+        await LoadOn(page, renderer, new Uri(new Uri(DeployedApps.AdminPanel), "diagnostic").ToString());
 
         var report = page.Locator(".report");
         var patience = new LocatorAssertionsToContainTextOptions { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds };

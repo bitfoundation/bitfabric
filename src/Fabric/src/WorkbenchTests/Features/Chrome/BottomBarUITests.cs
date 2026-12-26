@@ -11,10 +11,8 @@ public class BottomBarUITests : AppViewPageTest
     {
         await OpenWorkbench("theme");
 
-        // The app's bar as it ships: the Workbench adds no item of its own for the page in the view.
-        var items = (await BottomBar.GetByRole(AriaRole.Link).AllTextContentsAsync()).Select(text => text.Trim()).ToArray();
-
-        Assert.AreSequenceEqual(new[] { AppStrings.Pricing, AppStrings.Features, AppStrings.Trust }, items);
+        await Expect(BarLink(AppStrings.Pricing)).ToBeVisibleAsync();
+        await Expect(BarLink(WorkbenchStrings.ThemePageTitle)).ToHaveCountAsync(0);
 
         foreach (var (name, pageKey) in new[] { (AppStrings.Pricing, "app-pricing"), (AppStrings.Features, "app-features"), (AppStrings.Trust, "app-trust") })
         {

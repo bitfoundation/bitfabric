@@ -36,6 +36,12 @@ public static partial class HttpRequestExtensions
                 if (settings.IsTrustedOrigin(serverUrl))
                     return serverUrl;
 
+                //#if (multitenant == true)
+                // Such as an AI agent's, which connects there with the domain alone.
+                if (request.HttpContext.RequestServices.GetRequiredService<TenantProvider>().IsVerifiedDomain(serverUrl))
+                    return serverUrl;
+                //#endif
+
                 throw new BadRequestException($"Untrusted host {serverUrl}");
             }
 

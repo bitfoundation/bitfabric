@@ -143,9 +143,10 @@ public class AppSettingsTests
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => appSettings.Save(new() { Key = PrivilegedDevices, Value = "3" }, cancellationToken), "She changed the whole app's value.");
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => appSettings.Save(new() { Key = PasswordLength, Value = "12", IsTenantValue = true }, cancellationToken), "A tenant got a value of a setting the whole app has one of.");
 
-        var saved = await appSettings.Save(new() { Key = PrivilegedDevices, Value = "3", IsTenantValue = true }, cancellationToken);
+        var tenantsValue = wholeAppValue + 1;
+        var saved = await appSettings.Save(new() { Key = PrivilegedDevices, Value = tenantsValue.ToString(CultureInfo.InvariantCulture), IsTenantValue = true }, cancellationToken);
         Assert.IsTrue(saved.IsTenantValue);
-        Assert.AreEqual(3, store.GetSettings(tenant.Id).Identity.MaxPrivilegedSessionsCount);
+        Assert.AreEqual(tenantsValue, store.GetSettings(tenant.Id).Identity.MaxPrivilegedSessionsCount);
         Assert.AreEqual(wholeAppValue, store.GetSettings(TenantConfiguration.FallbackTenantId).Identity.MaxPrivilegedSessionsCount, "Another tenant got her value.");
 
         await appSettings.Reset(saved, cancellationToken);
