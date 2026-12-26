@@ -652,7 +652,7 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>शृंखला {1} में से {0}</value>
   </data>
-  <!--#if (offlineDb == true)-->
+  <!--#if (offlineDb == true || module == "Sales")-->
   <data name="ImageViewerRoleDescription" xml:space="preserve">
     <value>छवि दर्शक</value>
   </data>
