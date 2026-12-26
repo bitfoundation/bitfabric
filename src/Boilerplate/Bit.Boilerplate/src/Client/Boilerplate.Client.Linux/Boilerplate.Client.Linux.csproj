@@ -30,8 +30,17 @@
         <PublishTrimmed>true</PublishTrimmed>
         <TrimMode>partial</TrimMode>
         <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+        <!--#if (framework == 'net10.0')-->
+        <!-- Trimming leaves .NET's own assemblies without their precompiled code, so without ReadyToRun every method is compiled as the
+             app starts, and its first page takes almost twice as long. Native AOT needs .NET 11 here: on .NET 10, the GTK 4 backend
+             makes MAUI's alerts from code generated as the app runs. -->
+        <!--#endif-->
+<!--/+:msbuild-conditional:noEmit -->
+        <PublishReadyToRun Condition=" '$(framework)' == 'net10.0' ">true</PublishReadyToRun>
+<!--/-:msbuild-conditional:noEmit -->
     </PropertyGroup>
 
+    <!--#if (framework != 'net10.0')-->
     <!-- A self-contained publish is Native AOT. -p:PublishAot=false runs the app on CoreCLR again, such as when a page fails with
          "missing native code or metadata" (the troubleshoot skill). -->
     <PropertyGroup Condition="'$(Environment)' != 'Development' And '$(SelfContained)' == 'true' And '$(PublishAot)' != 'false'">
@@ -39,6 +48,7 @@
         <!-- They are three times the app's size, and vpk would pack them into the AppImage. -->
         <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
     </PropertyGroup>
+    <!--#endif-->
 
     <ItemGroup>
         <Compile Include="..\Boilerplate.Client.Maui\**\*.cs"
@@ -110,6 +120,7 @@
         <Exec Command="../Boilerplate.Client.Core/node_modules/.bin/sass ../Boilerplate.Client.Maui/Components:../Boilerplate.Client.Maui/Components --style compressed --silence-deprecation=import --update --color" StandardOutputImportance="high" StandardErrorImportance="high" LogStandardErrorAsError="true" />
     </Target>
 
+    <!--#if (framework != 'net10.0')-->
     <!-- Native AOT compiles in only this project's own satellite assemblies, so it adds the referenced projects' ones,
          which hold AppStrings in every language but English. -->
     <Target Name="AddReferencedSatelliteAssembliesToNativeAot" AfterTargets="_ComputeIlcCompileInputs">
@@ -117,5 +128,6 @@
             <IlcSatelliteAssembly Include="@(ResolvedFileToPublish)" Exclude="@(IlcSatelliteAssembly)" Condition="$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').EndsWith('.resources.dll'))" />
         </ItemGroup>
     </Target>
+    <!--#endif-->
 
 </Project>
