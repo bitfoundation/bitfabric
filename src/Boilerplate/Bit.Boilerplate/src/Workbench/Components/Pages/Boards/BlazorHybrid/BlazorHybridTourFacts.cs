@@ -237,7 +237,7 @@ public static class BlazorHybridTourFacts
             new GuideCode(BlazorHybridFacts.LinuxProgram),
             new GuideText("`ConfigureServices` ends with the Linux app's own registrations, in place of a `Platforms/` extension:"),
             new GuideCode(BlazorHybridFacts.LinuxServices),
-            new GuideText("`LinuxAppUpdateService` is a `[mirror]` of Client.Windows' `WindowsAppUpdateService`: it asks Velopack for a newer release at `LinuxUpdate:FilesUrl`, in Client.Linux's own `appsettings.json`, and downloads it. With `AutoReload`, which a force update sets, it applies it and restarts at once; otherwise the update is applied the next time the app starts. Without `FilesUrl`, nothing is checked, and the check at each start logs a warning. Velopack packs the app as an AppImage, a single file that runs without an install."),
+            new GuideText("`LinuxAppUpdateService` is a `[mirror]` of Client.Windows' `WindowsAppUpdateService`: it asks Velopack for a newer release at `LinuxUpdate:FilesUrl`, in Client.Linux's own `appsettings.json`, and downloads it. With `AutoReload`, which a force update sets, it applies it and restarts at once; otherwise the update is applied the next time the app starts. Without `FilesUrl`, nothing is checked, and the check at each start logs a warning. The CD publishes the app with Native AOT, and Velopack packs it as an AppImage, a single file that runs without an install."),
             new GuideCode(BlazorHybridFacts.LinuxSettings),
             new GuideList(
                 "No push notifications yet, as on Windows.",
