@@ -244,7 +244,7 @@ In CI, bit installs what a build and its tests need and leaves alone what only a
 - Docker or Podman, WSL, the Aspire CLI and Windows features aren't installed, and the project isn't started.
 - The HTTPS development certificate is trusted on Linux only. There it's trusted for some clients, and the step notes that .NET's own HTTPS calls also need `~/.aspnet/dev-certs/trust` in `SSL_CERT_DIR`; any other failure is a warning.
 - MAUI's `InstallAndroidDependencies` completes the runner's Android SDK, so a pipeline needs no `sdkmanager` step.
-- Playwright gets every browser with its system libraries, since CI may test more than Chromium.
+- Playwright's Chromium comes with its system libraries. Its download and theirs each have 5 minutes and a second try, so one that hangs doesn't hold the job. A pipeline that tests on Firefox or WebKit too installs it after `bit setup`, with the script the tests' build writes: `pwsh src/Tests/bin/Debug/<framework>/playwright.ps1 install --with-deps firefox`.
 
 ## bit doctor
 

@@ -135,6 +135,11 @@ jobs:
         path: ./TestPostgreSQL/src/Tests/TestResults
         retention-days: 14
 
+    # bit new installs only Chromium.
+    - name: Install Firefox
+      run: pwsh TestPostgreSQL/src/Tests/bin/Debug/net10.0/playwright.ps1 install --with-deps firefox
+      timeout-minutes: 10
+
     - name: Run UI tests (Blazor WebAssembly, prerender, Firefox)
       id: test-postgresql-blazorwasm-prerender
       working-directory: TestPostgreSQL/src/Tests
@@ -220,6 +225,11 @@ jobs:
         name: mysql-tests-blazorwasm
         path: ./TestMySql/src/Tests/TestResults
         retention-days: 14
+
+    # bit new installs only Chromium.
+    - name: Install Firefox
+      run: pwsh TestMySql/src/Tests/bin/Debug/net10.0/playwright.ps1 install --with-deps firefox
+      timeout-minutes: 10
 
     - name: Run UI tests (Blazor WebAssembly, prerender, Firefox)
       id: test-mysql-blazorwasm-prerender
@@ -314,6 +324,11 @@ jobs:
         path: ./TestSqlServer/src/Tests/TestResults
         retention-days: 14
 
+    # bit new installs only Chromium.
+    - name: Install Firefox
+      run: pwsh TestSqlServer/src/Tests/bin/Debug/net11.0/playwright.ps1 install --with-deps firefox
+      timeout-minutes: 10
+
     - name: Run UI tests (Blazor WebAssembly, prerender, Firefox)
       id: test-mssql-blazorwasm-prerender
       working-directory: TestSqlServer/src/Tests
@@ -361,7 +376,7 @@ jobs:
       uses: ./.github/actions/setup-bit-cli
 
     # About 5 minutes, as in ci-boilerplate, with a time limit of its own well past that. It also installs Playwright's
-    # browsers, which the Workbench's tests use.
+    # Chromium, which the Workbench's tests use.
     - name: Set up and build Boilerplate with bit setup
       run: bit setup src/Boilerplate/Bit.Boilerplate --yes
       timeout-minutes: 20

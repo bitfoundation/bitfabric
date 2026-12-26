@@ -1071,19 +1071,19 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     public async Task<StepResult> PlaywrightAsync(Action<string> progress, CancellationToken cancellationToken)
     {
-        var everyBrowser = cli.Environment.IsCI;
-        var title = everyBrowser ? "Installed Playwright's browsers" : "Installed Chromium for UI tests";
-        string[] browsers = everyBrowser ? [] : ["chromium"];
+        const string title = "Installed Chromium for UI tests";
 
         if (FindPlaywrightDriver(project.Directory, cli.Environment.Os) is not { } driver)
-            return StepResult.Skipped(everyBrowser ? "Skipped Playwright's browsers" : "Skipped Playwright's browser", "the UI tests weren't built");
+            return StepResult.Skipped("Skipped Playwright's browser", "the UI tests weren't built");
 
-        var install = new ProcessSpec { FileName = driver.Node, Arguments = [driver.Cli, "install", .. browsers], WorkingDirectory = project.Directory, OnOutputLine = progress, Timeout = TimeSpan.FromMinutes(30) };
-        var result = await Runner.RunAsync(install, cancellationToken);
+        // Short in CI, where a hung download has to end and run again before the workflow's own time limit; a developer's connection can be slow.
+        var limit = cli.Environment.IsCI ? TimeSpan.FromMinutes(5) : TimeSpan.FromMinutes(30);
+        var install = new ProcessSpec { FileName = driver.Node, Arguments = [driver.Cli, "install", "chromium"], WorkingDirectory = project.Directory, OnOutputLine = progress, Timeout = limit };
+        var result = await RunTwiceInCIAsync(install, cancellationToken);
         var detail = driver.Version is null ? null : $"Playwright {driver.Version}";
 
         if (result.Succeeded is false)
-            return StepResult.FromProcess(result, "", everyBrowser ? "Couldn't install Playwright's browsers" : "Couldn't install Playwright's Chromium", install.CommandLine);
+            return StepResult.FromProcess(result, "", "Couldn't install Playwright's Chromium", install.CommandLine);
 
         if (cli.Environment.IsLinux is false)
             return StepResult.Succeeded(title, detail);
@@ -1091,8 +1091,14 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (Runner.FindExecutable("apt-get") is null)
             return StepResult.Succeeded(title, detail, "Playwright installs the browsers' system libraries only with apt-get; if the UI tests can't start a browser, install them with your package manager.");
 
-        var dependencies = install with { Arguments = [driver.Cli, "install-deps", .. browsers], OnOutputLine = progress };
+        var dependencies = install with { Arguments = [driver.Cli, "install-deps", "chromium"] };
         var followUp = "sudo " + dependencies.CommandLine;
+
+        // bit can't end what sudo started, so the system's timeout runs beside it, as root too.
+        if (cli.Environment.IsCI)
+        {
+            dependencies = dependencies with { FileName = "timeout", Arguments = ["--kill-after=30", $"{limit.TotalSeconds:0}", driver.Node, .. dependencies.Arguments], Timeout = limit + TimeSpan.FromMinutes(1) };
+        }
 
         if (cli.Environment.IsElevated is false)
         {
@@ -1102,8 +1108,14 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             dependencies = dependencies.WithSudo(Runner);
         }
 
-        var installed = await Runner.RunAsync(dependencies, cancellationToken);
+        var installed = await RunTwiceInCIAsync(dependencies, cancellationToken);
         return installed.Succeeded ? StepResult.Succeeded(title, detail) : StepResult.Warning(title, "its system libraries weren't installed", followUp);
+    }
+
+    private async Task<ProcessResult> RunTwiceInCIAsync(ProcessSpec spec, CancellationToken cancellationToken)
+    {
+        var result = await Runner.RunAsync(spec, cancellationToken);
+        return result.Succeeded || cli.Environment.IsCI is false ? result : await Runner.RunAsync(spec, cancellationToken);
     }
 
     public static PlaywrightDriver? FindPlaywrightDriver(string projectDirectory, HostOs os)
