@@ -62,8 +62,8 @@
                     }
                     else if (hasFailed)
                     {
-                        <BitStack Alignment="BitAlignment.Center" Class="load-failed">
-                            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(LandingStrings.AiChatPanelVoiceCallAssistantFailed)]</BitText>
+                        <BitStack Alignment="BitAlignment.Center" Class="load-failed" role="alert">
+                            <BitText Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">@Localizer[nameof(LandingStrings.AiChatPanelNotOpened)]</BitText>
                             <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(EnsureLoaded)">@Localizer[nameof(LandingStrings.AiChatRetry)]</BitButton>
                         </BitStack>
                     }
@@ -71,4 +71,8 @@
             </Body>
         </BitPanel>
     }
+
+    @* The app's snack bar lives in its layout; the site has none, so this shows what the chat reports, over the panel or
+       with it closed, as when a call ends. *@
+    <BitSnackBar @ref="snackBar" AutoDismiss Multiline Position="BitPosition.TopCenter" />
 </section>

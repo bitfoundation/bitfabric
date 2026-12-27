@@ -272,19 +272,19 @@
     <value>Ryd</value>
   </data>
     <data name="AiChatPanelTitle" xml:space="preserve">
-    <value>AI-chatpanel</value>
+    <value>bit Fabrics AI-assistent</value>
   </data>
     <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hej{0}! Jeg er her for at gøre din oplevelse med appen fantastisk! Har du et spørgsmål eller brug for en hånd?</value>
+    <value>Spørg mig om alt om bit Fabric: hvad det gør, hvad det koster, eller hvordan du kommer i gang.</value>
   </data>
     <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Hvilke funktioner følger med en app lavet med bit Fabric?</value>
   </data>
     <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>Hvordan installerer jeg PWA-versionen af appen?</value>
+    <value>Hvad koster bit Fabric?</value>
   </data>
     <data name="AiChatPanelPrompt3" xml:space="preserve">
-    <value>Jeg har noget feedback, jeg gerne vil dele!</value>
+    <value>Hvordan kommer jeg i gang?</value>
   </data>
       <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>Maksimer</value>
@@ -296,8 +296,11 @@
     <value>Taleopkald</value>
   </data>
     <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Adgang til mikrofonen er blokeret. Tillad den i dine indstillinger for at diktere.</value>
+    <value>Adgang til mikrofonen er blokeret. Tillad den i din browsers indstillinger.</value>
   </data>
+    <data name="AiChatPanelNotOpened" xml:space="preserve">
+    <value>Assistenten kunne ikke åbnes. Tjek din forbindelse, og prøv igen.</value>
+    </data>
     <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
     <value>Taleopkaldet er afsluttet.</value>
   </data>

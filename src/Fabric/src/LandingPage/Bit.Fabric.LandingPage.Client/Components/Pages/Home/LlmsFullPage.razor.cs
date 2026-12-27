@@ -21,10 +21,14 @@ public partial class LlmsFullPage
         {
             parts = Parts(text);
         }
+        else
+        {
+            PageCompleteness.MarkIncomplete();
+        }
     }
 
     /// <summary>This page's own address, which an in-page link needs under the host page's base address of "/".</summary>
-    private string Here => NavigationManager.Uri.Split('#')[0];
+    private string Here => new Uri(NavigationManager.Uri).AbsolutePath;
 
     /// <summary>
     /// Each page the file holds: its front matter's title, description and address, then its Markdown up to the rule that

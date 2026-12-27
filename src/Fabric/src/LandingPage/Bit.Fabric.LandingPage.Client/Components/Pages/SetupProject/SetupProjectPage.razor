@@ -1,6 +1,6 @@
 @attribute [Route(LandingRoutes.SetupProject)]
 @attribute [Route("{culture:nonfile?}" + LandingRoutes.SetupProject)]
-@attribute [LandingResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+@attribute [LandingResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5, VaryByQuery = true)]
 @inherits LandingPageBase
 
 @{

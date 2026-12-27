@@ -8,8 +8,6 @@ namespace Bit.Fabric.LandingPage.Client.Components.Layout.Assistant;
 /// </summary>
 internal interface ILandingAssistantChat
 {
-    Task SendPrompt(string prompt);
-
     /// <summary>Starts an evaluation of bit Fabric for the visitor's business with <paramref name="prompt"/>.</summary>
     Task Evaluate(string prompt);
 

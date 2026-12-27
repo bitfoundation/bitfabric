@@ -12,6 +12,8 @@ public partial class LandingComponentBase : ComponentBase, IAsyncDisposable
 
     [AutoInject] protected IStringLocalizer<LandingStrings> Localizer = default!;
 
+    [AutoInject] protected IPageCompleteness PageCompleteness = default!;
+
     [AutoInject] private ILogger<LandingComponentBase> logger = default!;
 
     protected static CultureInfo CurrentCulture => CultureInfo.CurrentUICulture;
@@ -254,6 +256,12 @@ public partial class LandingComponentBase : ComponentBase, IAsyncDisposable
         // A page left before its work ended is no failure
         if (exp is OperationCanceledException or TaskCanceledException && disposed)
             return;
+
+        // Whatever failed is missing from the page being made
+        if (InPrerenderSession)
+        {
+            PageCompleteness.MarkIncomplete();
+        }
 
         logger.LogError(exp, "{Component} failed in {Expression} (prerendering: {InPrerenderSession}).", GetType().Name, argExpression, InPrerenderSession);
     }

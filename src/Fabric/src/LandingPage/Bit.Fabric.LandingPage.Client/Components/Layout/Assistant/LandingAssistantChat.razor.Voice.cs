@@ -64,14 +64,6 @@ public partial class LandingAssistantChat
             return;
         }
 
-        // Talking and being read to at once would put the reading into the call
-        if (chat?.ReadAloud is { } readAloud)
-        {
-            await readAloud.StopAsync();
-        }
-
-        session?.Stop();
-
         isVoiceCallConnecting = true;
         StateHasChanged();
 
@@ -98,6 +90,14 @@ public partial class LandingAssistantChat
                 await ShowError(Localizer[nameof(LandingStrings.AiChatPanelMicrophoneBlocked)]);
                 await EndVoiceCall();
                 return;
+            }
+
+            // Only now, so a refused microphone costs neither. Talking and being read to at once would put the reading into the call
+            session?.Stop();
+
+            if (chat?.ReadAloud is { } readAloud)
+            {
+                await readAloud.StopAsync();
             }
 
             PeerConnectionHandle? connection = null;
@@ -138,8 +138,8 @@ public partial class LandingAssistantChat
                     {
                         Sdp = offer.Sdp,
                         CultureId = CurrentCulture.LCID,
-                        TimeZoneId = TimeZoneInfo.Local.Id,
-                        DeviceInfo = System.Runtime.InteropServices.RuntimeInformation.OSDescription,
+                        TimeZoneId = visitor.TimeZone,
+                        DeviceInfo = visitor.Device,
                         ChatMessagesHistory = VoiceCallHistory(),
                         SignalRConnectionId = hubConnection?.ConnectionId
                     }, LandingApiJsonContext.Default.StartVoiceCallRequestDto)
@@ -167,8 +167,14 @@ public partial class LandingAssistantChat
 
             _ = CountDownVoiceCall(answer.MaxDuration, connection, callCts.Token);
         }
+        catch when (callCts.IsCancellationRequested)
+        {
+            // Hung up while dialing
+            await EndVoiceCall();
+        }
         catch
         {
+            await ShowError(Localizer[nameof(LandingStrings.AiChatPanelVoiceCallAssistantFailed)]);
             await EndVoiceCall();
             throw;
         }
@@ -251,9 +257,9 @@ public partial class LandingAssistantChat
 
         await EndVoiceCall();
 
-        if (snackBar is not null)
+        if (SnackBar is not null)
         {
-            await snackBar.Info(Localizer[nameof(LandingStrings.AiChatPanelVoiceCallEnded)]);
+            await SnackBar.Info(Localizer[nameof(LandingStrings.AiChatPanelVoiceCallEnded)]);
         }
 
         StateHasChanged();
@@ -479,9 +485,9 @@ public partial class LandingAssistantChat
         {
             var seconds = double.Parse(match.Groups["value"].Value, CultureInfo.InvariantCulture) / (match.Groups["unit"].Value is "ms" ? 1000 : 1);
 
-            if (snackBar is not null)
+            if (SnackBar is not null)
             {
-                await snackBar.Warning(Localizer[nameof(LandingStrings.AiChatPanelVoiceCall)], Localizer[nameof(LandingStrings.AiChatPanelVoiceCallAssistantBusy), Math.Ceiling(seconds)]);
+                await SnackBar.Warning(Localizer[nameof(LandingStrings.AiChatPanelVoiceCall)], Localizer[nameof(LandingStrings.AiChatPanelVoiceCallAssistantBusy), Math.Ceiling(seconds)]);
             }
         }
         else
@@ -492,9 +498,9 @@ public partial class LandingAssistantChat
 
     private async Task ShowError(string message)
     {
-        if (snackBar is not null)
+        if (SnackBar is not null)
         {
-            await snackBar.Error(Localizer[nameof(LandingStrings.AiChatPanelVoiceCall)], message);
+            await SnackBar.Error(Localizer[nameof(LandingStrings.AiChatPanelVoiceCall)], message);
         }
     }
 

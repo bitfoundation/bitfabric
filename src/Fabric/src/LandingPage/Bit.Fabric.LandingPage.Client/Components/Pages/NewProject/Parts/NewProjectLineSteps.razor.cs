@@ -45,9 +45,6 @@ public partial class NewProjectLineSteps
     {
         await base.OnInitAsync();
 
-        if (InPrerenderSession)
-            return;
-
         await LoadRelease();
     }
 
@@ -59,8 +56,13 @@ public partial class NewProjectLineSteps
     private async Task LoadRelease()
     {
         release = NewProjectRelease.Current;
-        installVersion = await bitCliInstallVersion.Get(CurrentCancellationToken);
         status = NewProjectLoadStatus.Ready;
+
+        // Only the manual lines, which the browser alone may show, name a version
+        if (InPrerenderSession)
+            return;
+
+        installVersion = await bitCliInstallVersion.Get(CurrentCancellationToken);
     }
 
     private async Task Copy(string text)

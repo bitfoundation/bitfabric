@@ -383,7 +383,10 @@
     <value>Ingen inlåsning</value>
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
-    <value>bit Fabric är byggt med bit Fabric. Du är på dess webbplats nu, och det finns även för Android, iOS, Windows och macOS.</value>
+    <value>bit Fabric är byggt med bit Fabric. Du är på dess webbplats nu, och appen finns på webben och för Windows.</value>
+  </data>
+    <data name="AppHomeComingSoon" xml:space="preserve">
+    <value>Kommer snart</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric ser aldrig din kod, dina data eller dina instruktioner.</value>

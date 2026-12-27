@@ -62,6 +62,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Api.IReleaseNotesClient, Components.Pages.Site.WorkbenchReleaseNotesController>();
             services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.IBitCliInstallVersion, Bit.Fabric.LandingPage.Client.Infrastructure.Services.ClientBitCliInstallVersion>();
             services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.ISiteText, Bit.Fabric.LandingPage.Client.Infrastructure.Services.NoSiteText>();
+            services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.IPageCompleteness, Bit.Fabric.LandingPage.Client.Infrastructure.Services.NoPageCompleteness>();
             services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.LandingAssistant>();
             services.AddSingleton(sp => new Bit.Fabric.LandingPage.Client.Infrastructure.LandingAddresses(sp.GetRequiredService<IConfiguration>()));
 

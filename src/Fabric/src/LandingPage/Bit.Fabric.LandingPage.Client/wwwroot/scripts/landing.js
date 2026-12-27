@@ -73,6 +73,9 @@ window.landing = {
         }
     },
 
+    // The visitor's own, which on a first visit, run by the server, only the browser knows. Read by LandingAssistantChat
+    timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+
     async press(selector, count, pause) {
         for (let pressed = 0; pressed < count; pressed++) {
             await new Promise(resolve => setTimeout(resolve, pause));

@@ -20,9 +20,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     public const string HttpClientName = nameof(PageMarkdown);
 
     /// <summary>
-    /// Who asks a page for its copy. A page read under it is rendered whole, as a crawler gets it, without streaming: what a page
-    /// loads from the api, such as the release notes, would otherwise come after the html, where only the scripts apply it
-    /// (See HttpRequestExtensions.IsStreamPrerenderingSuppressed). On the deployed site the CDN's caching already does that.
+    /// Who asks a page for its copy. A page made without something it should show, such as the release notes while the api
+    /// doesn't answer, answers it 503 (See LandingResponseCachePolicy), so no copy is made of it. Pages must not stream: what
+    /// comes after the html is applied only by the scripts.
     /// </summary>
     public const string UserAgent = "bitFabric-PageMarkdown/1.0";
 
@@ -122,16 +122,13 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// </summary>
     public static readonly string[] ApartPages = [LandingRoutes.FeatureAudit];
 
-    /// <summary>
-    /// The notes of each prerelease older than the newest stable release, which that release's notes cover. Their own copies
-    /// keep them, and llms.txt lists them.
-    /// </summary>
-    public static readonly string[] CoveredReleasePages = [.. LandingReleases.All
-        .Where(release => release.IsPrerelease && LandingReleases.VersionComparer.Instance.Compare(release.Version, LandingReleases.Latest.Version) < 0)
+    /// <summary>The notes of each version older than the newest stable release. Their own copies keep them, and llms.txt lists them.</summary>
+    public static readonly string[] OlderReleasePages = [.. LandingReleases.All
+        .Where(release => LandingReleases.VersionComparer.Instance.Compare(release.Version, LandingReleases.Latest.Version) < 0)
         .Select(release => LandingRoutes.Release(release.Version))];
 
-    /// <summary>The pages <c>/llms-full.txt</c> leaves out: <see cref="RepeatedPages"/>, <see cref="ApartPages"/> and <see cref="CoveredReleasePages"/>.</summary>
-    public static readonly string[] LeftOutPages = [.. RepeatedPages, .. ApartPages, .. CoveredReleasePages];
+    /// <summary>The pages <c>/llms-full.txt</c> leaves out: <see cref="RepeatedPages"/>, <see cref="ApartPages"/> and <see cref="OlderReleasePages"/>.</summary>
+    public static readonly string[] LeftOutPages = [.. RepeatedPages, .. ApartPages, .. OlderReleasePages];
 
     /// <summary>
     /// Every public page's copy, one after another, for <c>/llms-full.txt</c> and the assistant: <see cref="FirstPages"/>
@@ -149,7 +146,7 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
         {
             var text = new StringBuilder();
             text.Append("# bit Fabric: every page of bitfabric.co\n\n");
-            text.Append("> Each public page of the site as Markdown, in English, one after another under its address, apart from Feature Audit, a free skill for any project, which has its own copy at feature-audit.txt. A part several pages share is given once, where it first appears. The site's index is llms.txt.\n");
+            text.Append("> Each public page of the site as Markdown, in English, one after another under its address, apart from Feature Audit, a free skill for any project, which has its own copy at feature-audit.txt, and the notes of the versions before the newest stable one, which llms.txt lists. A part several pages share is given once, where it first appears. The site's index is llms.txt.\n");
             text.Append(">\n> ").Append(EvaluationBrief.PublicMcpLine(publicMcp)).Append('\n');
             text.Append(">\n> ").Append(EvaluationBrief.MadeOnLine(timeProvider.GetUtcNow())).Append('\n');
 
@@ -233,6 +230,16 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             var between = kept[i - 1] is false && end < units.Count && kept[end] is false;
             for (; i < end; i++) kept[i] = between is false;
             i--;
+        }
+
+        // A list keeps its heading, such as an agent page's Sources, when only the words between them repeat
+        for (var i = 1; i < units.Count - 1; i++)
+        {
+            if (kept[i] is false && kept[i + 1] is true && IsHeading(units[i]) && IsListLine(units[i + 1]))
+            {
+                units[i] = units[i].Split("\n\n")[0];
+                kept[i] = true;
+            }
         }
 
         return string.Join("\n\n", units.Where((_, i) => kept[i] is true));
@@ -358,6 +365,12 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             }
 
             list.Replace(items);
+        }
+
+        // A browser draws a quotation's marks, which the page's text doesn't have
+        foreach (var quote in content.QuerySelectorAll("q").ToArray())
+        {
+            quote.Replace(document.CreateTextNode($" “{quote.TextContent.Trim()}”"));
         }
 
         // Words in spans side by side, like a choice's label, its badge and its line, read as one run: a space keeps them apart.

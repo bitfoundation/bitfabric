@@ -31,8 +31,8 @@ public static class AppHomeNumbers
         new("summit", "Summit Outdoor", "https://summit.bitfabric.co", "#c2541d", "Scout")
     ];
 
-    /// <summary>The Admin demo's public status page, on bitfabric.co, in the visitor's language: the demos are watched by Production only.</summary>
-    public static string DemoStatusPageUrl => $"https://bitfabric.co/{CultureInfo.CurrentUICulture.Name}/status/bit-adminpanel";
+    /// <summary>The Admin demo's public status page, on Production's app, in the visitor's language: the demos are watched by Production only.</summary>
+    public static string DemoStatusPageUrl => $"https://app.bitfabric.co/{CultureInfo.CurrentUICulture.Name}/status/bit-adminpanel";
 
     // Written in the page and updated by hand, here only: the texts that name them take them as arguments: 1,382 stars and
     // 127 contributors on 2026-11-07. The 500+ improvements a month, checked with GitHub's API on 2026-12-01 for the 30 days

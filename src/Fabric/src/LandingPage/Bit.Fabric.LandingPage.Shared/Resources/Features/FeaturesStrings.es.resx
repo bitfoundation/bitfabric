@@ -383,7 +383,10 @@
     <value>Sin dependencia</value>
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
-    <value>bit Fabric está construido con bit Fabric. Ahora estás en su sitio web, y también está disponible en Android, iOS, Windows y macOS.</value>
+    <value>bit Fabric está construido con bit Fabric. Ahora estás en su sitio web, y su app está disponible en la web y en Windows.</value>
+  </data>
+    <data name="AppHomeComingSoon" xml:space="preserve">
+    <value>Próximamente</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric nunca ve tu código, tus datos ni tus indicaciones.</value>

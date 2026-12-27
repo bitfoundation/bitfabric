@@ -383,7 +383,10 @@
     <value>Zero Lock-in</value>
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
-    <value>bit Fabric itself is built with bit Fabric. You're on its website now, and it's on Android, iOS, Windows and macOS too.</value>
+    <value>bit Fabric itself is built with bit Fabric. You're on its website now, and its app is on the web and Windows.</value>
+  </data>
+    <data name="AppHomeComingSoon" xml:space="preserve">
+    <value>Coming soon</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric never sees your code, data or prompts.</value>

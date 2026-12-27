@@ -272,19 +272,19 @@
     <value>साफ़ करें</value>
   </data>
   <data name="AiChatPanelTitle" xml:space="preserve">
-    <value>एआई चैट पैनल</value>
+    <value>bit Fabric का AI सहायक</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>नमस्ते{0}! मैं यहां आपके ऐप अनुभव को शानदार बनाने के लिए हूं! कोई प्रश्न है या मदद चाहिए?</value>
+    <value>bit Fabric के बारे में मुझसे कुछ भी पूछें: यह क्या करता है, इसकी कीमत क्या है या शुरुआत कैसे करें।</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>bit Fabric से बने ऐप में कौन-कौन सी सुविधाएँ मिलती हैं?</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>मैं ऐप का PWA संस्करण कैसे स्थापित कर सकता हूं?</value>
+    <value>bit Fabric की कीमत क्या है?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
-  <value>मेरे पास कुछ प्रतिक्रिया साझा करने के लिए है!</value>
+  <value>मैं शुरुआत कैसे करूँ?</value>
   </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>बड़ा करें</value>
@@ -296,7 +296,10 @@
     <value>वॉइस कॉल</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>माइक्रोफ़ोन का उपयोग अवरुद्ध है। बोलकर लिखने के लिए सेटिंग में अनुमति दें।</value>
+    <value>माइक्रोफ़ोन का उपयोग अवरुद्ध है। अपने ब्राउज़र की सेटिंग में अनुमति दें।</value>
+  </data>
+  <data name="AiChatPanelNotOpened" xml:space="preserve">
+    <value>सहायक नहीं खुल सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।</value>
   </data>
   <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
     <value>वॉइस कॉल समाप्त हो गई।</value>

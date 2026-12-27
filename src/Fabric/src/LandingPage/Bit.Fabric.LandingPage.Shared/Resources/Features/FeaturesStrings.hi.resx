@@ -383,7 +383,10 @@
     <value>शून्य लॉक-इन</value>
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
-    <value>bit Fabric खुद bit Fabric से बना है। आप अभी इसकी वेबसाइट पर हैं, और यह Android, iOS, Windows और macOS पर भी उपलब्ध है।</value>
+    <value>bit Fabric खुद bit Fabric से बना है। आप अभी इसकी वेबसाइट पर हैं, और इसका ऐप वेब और Windows पर उपलब्ध है।</value>
+  </data>
+    <data name="AppHomeComingSoon" xml:space="preserve">
+    <value>जल्द आ रहा है</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric आपके कोड, डेटा या प्रॉम्प्ट को कभी नहीं देखता।</value>

@@ -38,10 +38,13 @@ public partial class LanguageSwitch : IDisposable
         var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
         var (_, path) = LandingCultures.Split(uri.AbsolutePath);
 
+        // A kept page is everyone's, so what a visitor's own address asks for joins the links only in the browser
+        var query = InPrerenderSession ? null : uri.Query;
+
         currentName = LandingCultures.Supported.FirstOrDefault(s => s.Culture.Name == CurrentCulture.Name).DisplayName ?? LandingCultures.Supported[0].DisplayName;
         items = [.. LandingCultures.Supported
             .Where(s => s.Culture.Name != CurrentCulture.Name)
-            .Select(s => new BitMenuButtonItem { Key = s.Culture.Name, Text = s.DisplayName, Href = $"{LandingCultures.Localize(path, s.Culture)}{uri.Query}" })];
+            .Select(s => new BitMenuButtonItem { Key = s.Culture.Name, Text = s.DisplayName, Href = $"{LandingCultures.Localize(path, s.Culture)}{query}" })];
     }
 
     public void Dispose()

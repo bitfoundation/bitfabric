@@ -25,13 +25,16 @@ public partial class CliPage
         await base.OnInitAsync();
 
         InstallVersion ??= await bitCliInstallVersion.Get(CurrentCancellationToken);
+
+        if (InstallVersion is null)
+        {
+            PageCompleteness.MarkIncomplete();
+        }
     }
 
     private static string GetStartedUrl => LandingCultures.GetCurrentCultureUrl(LandingRoutes.NewProject);
 
     private static string ForUrl => LandingCultures.GetCurrentCultureUrl(LandingRoutes.For);
-
-    private string MarkdownUrl => $"{AppHomeJsonLd.SiteUrlOf(NavigationManager)}{AppCliGuide.MarkdownUrl}";
 
     private string Lead => Localizer[nameof(LandingStrings.CliLead)];
 

@@ -66,7 +66,7 @@ public static class WebApplicationExtensions
                 $"connect-src 'self' {apiOrigin} {apiSocketOrigin} {telemetryOrigins}{(otlpOrigin is null ? null : $" {otlpOrigin}")};",
                 // An answer read aloud plays from a blob, after the silent data: clip its click plays to let a phone play it
                 "media-src 'self' blob: data:;",
-                "frame-src https://www.openstreetmap.org;",
+                "frame-src 'none';",
                 "object-src 'none';",
                 "frame-ancestors 'self';",
                 "form-action 'self';",
@@ -82,7 +82,7 @@ public static class WebApplicationExtensions
 
                     if (context.Request.IsHttps && IPAddress.TryParse(context.Request.Host.Host, out var ip) is false && context.Request.Host.Host is not "localhost")
                     {
-                        headers.StrictTransportSecurity = "max-age=2592000";
+                        headers.StrictTransportSecurity = "max-age=31536000";
                     }
 
                     headers.XContentTypeOptions = "nosniff";
@@ -128,8 +128,7 @@ public static class WebApplicationExtensions
                 var request = context.Request;
 
                 if ((HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method)) is false
-                    || context.IsBlazorPageContext() is false
-                    || request.Query.ContainsKey("no-prerender"))
+                    || context.IsBlazorPageContext() is false)
                 {
                     await next(context);
                     return;
@@ -245,6 +244,8 @@ public static class WebApplicationExtensions
                         && httpContext.Request.Path.StartsWithSegments("/_framework") is false
                         && httpContext.Request.Path.StartsWithSegments("/_content") is false)
                     {
+                        // The next deployment may bring the file
+                        httpContext.Response.GetTypedHeaders().CacheControl = new() { NoStore = true, Private = true };
                         httpContext.Response.Redirect($"{LandingRoutes.NotFound}{QueryString.Create("url", httpContext.Request.GetEncodedPathAndQuery())}");
                     }
 

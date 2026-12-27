@@ -67,6 +67,11 @@
     margin: auto 0 0;
     padding: .5rem 0 0;
     list-style: none;
+
+    small {
+        font-weight: 400;
+        margin-inline-start: .375rem;
+    }
 }
 
 // The components behind an accordion, framed like the cards around it

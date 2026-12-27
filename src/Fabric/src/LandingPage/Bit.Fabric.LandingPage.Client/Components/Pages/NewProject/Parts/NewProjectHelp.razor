@@ -100,7 +100,7 @@
                 }
                 @if (help.Later.Count > 0)
                 {
-                    <p><b>@Localizer[nameof(LandingStrings.NewProjectHelpLater)]</b> @Localizer[nameof(LandingStrings.NewProjectHelpLaterText)] @foreach (var prompt in help.Later) { <q>@prompt</q> } @help.LaterNote</p>
+                    <p><b>@Localizer[nameof(LandingStrings.NewProjectHelpLater)]</b> @Localizer[nameof(LandingStrings.NewProjectHelpLaterText)] @foreach (var prompt in help.Later) { <q>@prompt</q> } @($" {help.LaterNote}")</p>
                 }
                 @foreach (var (question, answer) in help.Faq)
                 {

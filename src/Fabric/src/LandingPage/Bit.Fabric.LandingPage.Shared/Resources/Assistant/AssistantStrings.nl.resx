@@ -272,19 +272,19 @@
     <value>Wissen</value>
   </data>
   <data name="AiChatPanelTitle" xml:space="preserve">
-    <value>AI-chatpaneel</value>
+    <value>AI-assistent van bit Fabric</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hallo{0}! Ik ben hier om je app-ervaring geweldig te maken! Heb je een vraag of heb je hulp nodig?</value>
+    <value>Vraag me alles over bit Fabric: wat het doet, wat het kost of hoe je begint.</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Welke functies heeft een app die met bit Fabric is gemaakt?</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>Hoe kan ik de PWA-versie van de app installeren?</value>
+    <value>Wat kost bit Fabric?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
-  <value>Ik heb wat feedback die ik wil delen!</value>
+  <value>Hoe begin ik?</value>
   </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>Maximaliseren</value>
@@ -296,7 +296,10 @@
     <value>Spraakgesprek</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Toegang tot de microfoon is geblokkeerd. Sta deze toe in je instellingen om te kunnen dicteren.</value>
+    <value>Toegang tot de microfoon is geblokkeerd. Sta deze toe in de instellingen van je browser.</value>
+  </data>
+  <data name="AiChatPanelNotOpened" xml:space="preserve">
+    <value>De assistent kon niet worden geopend. Controleer je verbinding en probeer het opnieuw.</value>
   </data>
   <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
     <value>Het spraakgesprek is beëindigd.</value>

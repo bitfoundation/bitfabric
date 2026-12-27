@@ -51,7 +51,7 @@ public partial class LandingAssistantPanel
     private Task<bool>? loading;
     private DynamicComponent? chatComponent;
     private string? initialPrompt;
-    private bool initialEvaluation;
+    private BitSnackBar? snackBar;
     private LandingAssistantStatus status = new();
 
     /// <summary>
@@ -79,10 +79,8 @@ public partial class LandingAssistantPanel
         await EnsureLoaded();
     }
 
-    private Task Evaluate(string prompt) => OpenAndSend(prompt, evaluation: true);
-
-    /// <summary>Opens the chat on a question of the site's own, as the visitor's next message, and as an evaluation when <paramref name="evaluation"/> says so.</summary>
-    private async Task OpenAndSend(string prompt, bool evaluation = false)
+    /// <summary>Opens the chat on an evaluation of bit Fabric, with <paramref name="prompt"/> as the visitor's next message.</summary>
+    private async Task Evaluate(string prompt)
     {
         var sendNow = false;
 
@@ -91,7 +89,6 @@ public partial class LandingAssistantPanel
             // A chat already there sends it now; one about to be created sends it as it starts
             sendNow = Chat is not null;
             initialPrompt = sendNow ? null : prompt;
-            initialEvaluation = evaluation;
 
             await Open();
 
@@ -100,7 +97,7 @@ public partial class LandingAssistantPanel
 
         if (sendNow)
         {
-            await (evaluation ? Chat!.Evaluate(prompt) : Chat!.SendPrompt(prompt));
+            await Chat!.Evaluate(prompt);
         }
     }
 
@@ -154,7 +151,7 @@ public partial class LandingAssistantPanel
 
             return true;
         }
-        catch (Exception exp) when (exp is JSException or TaskCanceledException or HttpRequestException or InvalidOperationException)
+        catch (Exception exp)
         {
             // Offline, or a deployment the page outlived: the panel says it couldn't open, and the retry tries again
             logger.LogWarning(exp, "The assistant's assemblies could not be loaded.");
@@ -174,7 +171,8 @@ public partial class LandingAssistantPanel
     private Dictionary<string, object?> ChatParameters() => new()
     {
         [nameof(LandingAssistantChat.InitialPrompt)] = initialPrompt,
-        [nameof(LandingAssistantChat.InitialEvaluation)] = initialEvaluation,
+        [nameof(LandingAssistantChat.AutoFocus)] = isSmallScreen is false,
+        [nameof(LandingAssistantChat.SnackBar)] = snackBar,
         [nameof(LandingAssistantChat.OnStatusChanged)] = EventCallback.Factory.Create<LandingAssistantStatus>(this, HandleOnStatusChanged)
     };
 

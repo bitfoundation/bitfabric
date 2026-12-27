@@ -383,7 +383,10 @@
     <value>Kein Vendor-Lock-in</value>
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
-    <value>bit Fabric selbst wurde mit bit Fabric entwickelt. Du bist gerade auf der Website, und bit Fabric ist auch für Android, iOS, Windows und macOS verfügbar.</value>
+    <value>bit Fabric selbst wurde mit bit Fabric entwickelt. Du bist gerade auf der Website, und die App gibt es im Web und für Windows.</value>
+  </data>
+    <data name="AppHomeComingSoon" xml:space="preserve">
+    <value>Demnächst</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric sieht niemals deinen Code, deine Daten oder deine Prompts.</value>

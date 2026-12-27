@@ -60,6 +60,28 @@ public class PageMarkdownTests
         Assert.Contains("Never sent to us.\n\nIts co-founders\n\n1. [GitHub](https://github.com/yasmoradi)", pricing, "A list's label stays with the list.");
     }
 
+    /// <summary>An agent page's Sources keeps its heading, though the words between it and its own list repeat on every such page.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public void AList_Should_KeepItsHeading_WhenOnlyTheWordsBetweenThemRepeat()
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        const string words = "Each fact above, from the agent's own documentation.";
+
+        PageMarkdown.WithoutRepeats(Page("/for/codex", $"## Sources\n\n{words}\n\n1. Codex pricing, read on 21 November 2026"), seen);
+
+        var cursor = PageMarkdown.WithoutRepeats(Page("/for/cursor", $"## Sources\n\n{words}\n\n1. Cursor pricing, read on 21 November 2026"), seen);
+
+        Assert.EndsWith("## Sources\n\n1. Cursor pricing, read on 21 November 2026", cursor);
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public void AQuotation_Should_HaveItsMarks_ApartFromTheWordsAroundIt()
+    {
+        var copy = PageMarkdown.ToMarkdown("<main><p>Ask your AI, for example:<q>Rename the app</q><q>Add a page</q></p></main>", new("https://bitfabric.co/en-US/new"));
+
+        Assert.Contains("for example: “Rename the app” “Add a page”", copy);
+    }
+
     /// <summary>
     /// A source's name, its address and the day it was read are side by side in the page, and ran together in its copy as
     /// "Bolt pricinghttps://bolt.new/pricingRead on", an address no one can open. An address the page shows without its

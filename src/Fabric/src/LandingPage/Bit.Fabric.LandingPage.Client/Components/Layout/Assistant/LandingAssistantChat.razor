@@ -3,14 +3,14 @@
 @inherits LandingComponentBase
 
 @* A plain root element, so the scoped ::deep styles apply. *@
-<div class="landing-assistant-chat">
+<div class="landing-assistant-chat" data-in-use="@(isInVoiceCall || isVoiceCallConnecting || session?.Conversation.Messages.Count > 0)">
     @if (session is not null)
     {
         <BitParams Parameters="parameters">
             <BitAiChat @ref="chat"
                        Session="session"
                        UiOptions="uiOptions"
-                       EmptyTitle="@Localizer[nameof(LandingStrings.AiChatPanelInitialResponse), string.Empty]"
+                       EmptyTitle="@Localizer[nameof(LandingStrings.AiChatPanelInitialResponse)]"
                        EmptyDescription=""
                        Suggestions="suggestions"
                        Placeholder="@Localizer[nameof(LandingStrings.AiChatPanelPlaceholder)]"
@@ -62,8 +62,8 @@
     }
     else if (hasFailed)
     {
-        <BitStack Alignment="BitAlignment.Center" Class="start-failed">
-            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(LandingStrings.AiChatPanelVoiceCallAssistantFailed)]</BitText>
+        <BitStack Alignment="BitAlignment.Center" Class="start-failed" role="alert">
+            <BitText Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">@Localizer[nameof(LandingStrings.AiChatPanelNotOpened)]</BitText>
             <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(Start)">@Localizer[nameof(LandingStrings.AiChatRetry)]</BitButton>
         </BitStack>
     }
@@ -81,7 +81,4 @@
     }
 
     <audio @ref="voiceCallAudioRef" class="voice-call-audio" autoplay></audio>
-
-    @* The app's snack bar lives in its layout; the site has none, so the chat brings its own for what a call reports. *@
-    <BitSnackBar @ref="snackBar" AutoDismiss Multiline Position="BitPosition.BottomCenter" />
 </div>

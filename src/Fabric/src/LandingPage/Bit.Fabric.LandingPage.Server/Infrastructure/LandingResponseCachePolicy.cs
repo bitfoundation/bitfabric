@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components.Endpoints;
 using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.Extensions.Primitives;
 using Microsoft.Net.Http.Headers;
 
 namespace Bit.Fabric.LandingPage.Server.Infrastructure;
@@ -27,13 +28,26 @@ public sealed class LandingResponseCachePolicy : IOutputCachePolicy
         context.AllowCacheStorage = sharedCache;
         context.AllowLocking = true;
         context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(Math.Max(attribute.SharedMaxAge, 1));
-        context.CacheVaryByRules.QueryKeys = "*";
+        context.CacheVaryByRules.QueryKeys = attribute.VaryByQuery ? "*" : StringValues.Empty;
         context.CacheVaryByRules.VaryByHost = true;
 
         var response = context.HttpContext.Response;
         var keptPage = sharedCache && context.HttpContext.IsBlazorPageContext();
         response.OnStarting(() =>
         {
+            if (context.HttpContext.IsIncomplete())
+            {
+                response.GetTypedHeaders().CacheControl = new() { NoStore = true, Private = true };
+
+                // A text copy isn't made from a page with something missing
+                if (request.Headers.UserAgent == PageMarkdown.UserAgent)
+                {
+                    response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+                }
+
+                return Task.CompletedTask;
+            }
+
             // Blazor writes no-cache, no-store on a page with a Server or Auto component, for a circuit ticket that would
             // expire 5 minutes after the page is rendered; this site's don't (See NonExpiringCircuitTickets).
             if (response.StatusCode is StatusCodes.Status200OK && (keptPage || response.GetTypedHeaders().CacheControl is null))
@@ -55,8 +69,8 @@ public sealed class LandingResponseCachePolicy : IOutputCachePolicy
     {
         var response = context.HttpContext.Response;
 
-        // Only a page whole and the same for everyone: no redirect, no error and no cookie
-        if (response.StatusCode is not StatusCodes.Status200OK || response.Headers.ContainsKey(HeaderNames.SetCookie))
+        // Only a page whole and the same for everyone: nothing missing, no redirect, no error and no cookie
+        if (context.HttpContext.IsIncomplete() || response.StatusCode is not StatusCodes.Status200OK || response.Headers.ContainsKey(HeaderNames.SetCookie))
         {
             context.AllowCacheStorage = false;
         }

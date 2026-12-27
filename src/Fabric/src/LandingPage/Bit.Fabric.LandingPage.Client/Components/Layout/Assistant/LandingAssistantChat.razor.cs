@@ -1,7 +1,6 @@
 // [mirror] the AI chat - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Core/Components/Layout/AiChat/AppAiChat.razor.cs
 using System.Net;
-using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR.Client;
@@ -40,11 +39,14 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     /// <summary>One try at opening the hub connection, well short of the 20 seconds Firefox can wait on a socket that never opens.</summary>
     private static readonly TimeSpan StartTimeout = TimeSpan.FromSeconds(8);
 
-    /// <summary>A question of the site's own the chat sends as it opens (See LandingAssistantPanel).</summary>
+    /// <summary>The evaluation the chat starts with as it opens (See <see cref="Evaluate"/>).</summary>
     [Parameter] public string? InitialPrompt { get; set; }
 
-    /// <summary>Whether <see cref="InitialPrompt"/> starts an evaluation (See <see cref="Evaluate"/>).</summary>
-    [Parameter] public bool InitialEvaluation { get; set; }
+    /// <summary>Puts the caret in the message box once the chat has started; not on a phone, whose keyboard would cover the chat.</summary>
+    [Parameter] public bool AutoFocus { get; set; }
+
+    /// <summary>The panel's, which shows with the panel closed too.</summary>
+    [Parameter] public BitSnackBar? SnackBar { get; set; }
 
     /// <summary>For the floating button to show while the panel is closed.</summary>
     [Parameter] public EventCallback<LandingAssistantStatus> OnStatusChanged { get; set; }
@@ -55,13 +57,13 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     /// </summary>
     private bool isEvaluation;
 
+    [AutoInject] private UserAgent userAgent = default!;
     [AutoInject] private LandingAddresses addresses = default!;
     [Inject(Key = LandingApi.HttpClientKey)] private HttpClient Api { get; set; } = default!;
     [AutoInject] private ILogger<LandingAssistantChat> logger = default!;
 
     private BitAiChat? chat;
     private BitAiReadAloud? tunedReadAloud;
-    private BitSnackBar? snackBar;
     private HubConnection? hubConnection;
     private BitAiChatSession? session;
     private LandingAiStrings strings = default!;
@@ -70,11 +72,20 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     private string[] suggestions = [];
     private LandingChatFeatures features = LandingChatFeatures.Defaults;
     private bool hasFailed;
+    private bool hasFocused;
+
+    /// <summary>The evaluation asked for before the chat's session is there to send it.</summary>
+    private string? waitingPrompt;
+
+    /// <summary>The visitor's time zone and browser: on a first visit this runs on the server, whose own they would otherwise be.</summary>
+    private (string? TimeZone, string? Device) visitor;
+
     private LandingAssistantStatus status = new();
 
     protected override async Task OnInitAsync()
     {
         strings = new LandingAiStrings(Localizer);
+        waitingPrompt = InitialPrompt;
 
         // What the server does for an answer - reading the site's pages, keeping an evaluation's concerns - is its own business
         uiOptions = BitAiUiOptions.Default with { Strings = strings, ToolCallDisplay = _ => BitAiToolCallDisplay.Hidden };
@@ -141,6 +152,9 @@ public partial class LandingAssistantChat : ILandingAssistantChat
 
         features = await reading;
 
+        var browser = await userAgent.Extract();
+        visitor = (await JSRuntime.InvokeAsync<string?>("landing.timeZone"), string.Join(' ', [browser.Manufacturer, browser.OsName, browser.Name, "browser"]));
+
         session = new BitAiChatSession(new LandingAiHistoryWindow(new BitAiSignalRTransport(hubConnection)), null, new()
         {
             Strings = strings,
@@ -156,12 +170,11 @@ public partial class LandingAssistantChat : ILandingAssistantChat
 
         await InitializeVoiceCall();
 
-        if (string.IsNullOrWhiteSpace(InitialPrompt) is false)
+        if (string.IsNullOrWhiteSpace(waitingPrompt) is false)
         {
-            isEvaluation = InitialEvaluation;
-
             // Not awaited, so the chat renders while the answer streams; what goes wrong is still handled, as an awaited one's would be
-            _ = WrapHandled<string>(SendPrompt)(InitialPrompt);
+            _ = WrapHandled<string>(Evaluate)(waitingPrompt);
+            waitingPrompt = null;
         }
     }
 
@@ -196,28 +209,39 @@ public partial class LandingAssistantChat : ILandingAssistantChat
             tunedReadAloud = readAloud;
         }
 
+        if (AutoFocus && hasFocused is false && chat is not null)
+        {
+            hasFocused = true;
+            await chat.FocusComposerAsync();
+        }
+
         await base.OnAfterRenderAsync(firstRender);
     }
 
     /// <summary>Sends <paramref name="prompt"/> as the visitor's next message. Into the call, during one.</summary>
-    public async Task SendPrompt(string prompt)
+    private async Task SendPrompt(string prompt)
     {
-        if (session is null) return;
-
         if (isInVoiceCall)
         {
             await SendVoiceCallMessage(prompt);
             return;
         }
 
-        session.Options = session.Options with { RequestOptions = new() { Extra = RequestContext() } };
+        session!.Options = session.Options with { RequestOptions = new() { Extra = RequestContext() } };
 
-        await session.SubmitAsync(prompt);
+        await session!.SubmitAsync(prompt);
     }
 
     /// <summary>Asks <paramref name="prompt"/> as an evaluation of bit Fabric for the visitor's business.</summary>
     public async Task Evaluate(string prompt)
     {
+        if (session is null)
+        {
+            // Sent once the connection is open (See Start)
+            waitingPrompt = prompt;
+            return;
+        }
+
         isEvaluation = true;
 
         await SendPrompt(prompt);
@@ -285,8 +309,8 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     private Dictionary<string, object?> RequestContext() => new()
     {
         [CultureIdKey] = CurrentCulture.LCID.ToString(CultureInfo.InvariantCulture),
-        ["timeZoneId"] = TimeZoneInfo.Local.Id,
-        ["deviceInfo"] = RuntimeInformation.OSDescription,
+        ["timeZoneId"] = visitor.TimeZone,
+        ["deviceInfo"] = visitor.Device,
         ["evaluation"] = isEvaluation ? "true" : null
     };
 
@@ -371,13 +395,16 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     /// </summary>
     private async Task<LandingChatFeatures> ReadFeatures()
     {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(CurrentCancellationToken);
+        timeout.CancelAfter(StartTimeout);
+
         try
         {
-            var saved = await Api.GetFromJsonAsync("api/v1/AppSettings/GetClientValues", LandingApiJsonContext.Default.DictionaryStringString, CurrentCancellationToken);
+            var saved = await Api.GetFromJsonAsync("api/v1/AppSettings/GetClientValues", LandingApiJsonContext.Default.DictionaryStringString, timeout.Token);
 
             return LandingChatFeatures.From(saved ?? []);
         }
-        catch (Exception exp) when (exp is not OperationCanceledException)
+        catch (Exception exp) when (CurrentCancellationToken.IsCancellationRequested is false)
         {
             logger.LogWarning(exp, "The assistant's feature switches could not be read.");
 
@@ -394,6 +421,8 @@ public partial class LandingAssistantChat : ILandingAssistantChat
         using (request)
         {
             request.Headers.Add("X-Origin", AppOrigin);
+            // The page's language, which the api hears, speaks and answers in, rather than the browser's
+            request.Headers.AcceptLanguage.ParseAdd(CurrentCulture.Name);
 
             var response = await Api.SendAsync(request, cancellationToken);
 

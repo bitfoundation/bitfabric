@@ -4,6 +4,7 @@ using System.Xml.Linq;
 using Bit.Fabric.LandingPage.Client.Components;
 using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 using Bit.Fabric.LandingPage.Client.Infrastructure;
+using Bit.Fabric.LandingPage.Server.Features.Seo;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -19,8 +20,8 @@ public partial class HomePageSeoTests
         [LandingRoutes.Home, LandingRoutes.Features, LandingRoutes.Pricing, LandingRoutes.Trust, LandingRoutes.Cost, LandingRoutes.Cli, LandingRoutes.FeatureAudit, LandingRoutes.Contents, LandingRoutes.NewProject, LandingRoutes.SetupProject, LandingRoutes.Terms, LandingRoutes.PrivacyPolicy, LandingRoutes.About, .. ComparePages, .. ForPages, .. ReleasePages];
 
     /// <summary>
-    /// Every public page of the site, those bit Fabric adds for each comparison, agent and version included, is in the sitemap,
-    /// so a search engine finds it.
+    /// The sitemap lists every public page of the site, those bit Fabric adds for each comparison, agent and version included, so
+    /// a search engine finds it, and no other page.
     /// </summary>
     [TestMethod]
     public async Task TheSitemap_Should_ListEveryPublicPage()
@@ -31,10 +32,7 @@ public partial class HomePageSeoTests
         var sitemap = XDocument.Parse(await client.GetStringAsync("/sitemap.xml", TestContext.CancellationToken));
         var pages = sitemap.Descendants(XName.Get("loc", "http://www.sitemaps.org/schemas/sitemap/0.9")).Select(loc => BarePath(new Uri(loc.Value).AbsolutePath)).Distinct().ToArray();
 
-        foreach (var page in PublicPages)
-        {
-            Assert.Contains(page, pages, $"The sitemap lists {page}.");
-        }
+        Assert.AreSequenceEqual(PublicPages.Order(StringComparer.Ordinal).ToArray(), pages.Order(StringComparer.Ordinal).ToArray());
     }
 
     [TestMethod]
@@ -83,6 +81,41 @@ public partial class HomePageSeoTests
         }
     }
 
+    /// <summary>The notice's links to the visitor's own settings, where consent is withdrawn and an account deleted, lead into the app.</summary>
+    [TestMethod]
+    public async Task TheLegalPages_Should_LinkTheVisitorsSettings_InTheApp()
+    {
+        await using var server = await StartPrerenderingServer();
+
+        foreach (var culture in new[] { "en-US", "fa-IR" })
+        {
+            foreach (var page in new[] { LandingRoutes.Terms, LandingRoutes.PrivacyPolicy })
+            {
+                var links = Regex.Matches(await GetPage(server, Googlebot, $"/{culture}{page}"), "href=\"(?<href>[^\"]*/settings/(?<section>[a-z]+))\"");
+
+                Assert.AreSequenceEqual(new[] { "account", "privacy", "profile", "sessions" }, links.Select(link => link.Groups["section"].Value).Distinct().Order(StringComparer.Ordinal).ToArray());
+                foreach (var link in links.Select(link => link.Groups["href"].Value))
+                {
+                    Assert.StartsWith(new Uri(server.AppServer.WebAppAddress, $"{culture}/settings/").ToString(), link);
+                }
+            }
+        }
+    }
+
+    /// <summary>Every public page names its text copy in its head, for an AI that reads the page first.</summary>
+    [TestMethod]
+    public async Task EveryPublicPage_Should_NameItsTextCopy()
+    {
+        await using var server = await StartPrerenderingServer();
+
+        foreach (var page in PublicPages)
+        {
+            var head = Head(await GetPage(server, Googlebot, page is "/" ? "/en-US/" : $"/en-US{page}"));
+
+            Assert.AreEqual(new Uri(server.Address, PageMarkdown.MarkdownUrl(page)).ToString(), Match(head, "<link rel=\"alternate\" type=\"text/plain\" href=\"([^\"]*)\""), page);
+        }
+    }
+
     [TestMethod]
     public async Task SecurityTxt_Should_NameTheSitesContact_AndExpireWithinAYear()
     {
@@ -123,13 +156,14 @@ public partial class HomePageSeoTests
 
         foreach (var culture in new[] { "en-US", "fa-IR" })
         {
-            foreach (var page in new[] { LandingRoutes.Home, LandingRoutes.Features, LandingRoutes.Pricing, LandingRoutes.Trust, LandingRoutes.Cli, LandingRoutes.About, LandingRoutes.Contents, LandingRoutes.NewProject, LandingRoutes.SetupProject, LandingRoutes.Terms }.Concat(ComparePages).Concat(ReleasePages))
+            foreach (var page in PublicPages)
             {
                 var path = page is "/" ? $"/{culture}/" : $"/{culture}{page}";
                 var html = await GetPage(server, Googlebot, path);
 
                 var links = Regex.Matches(html, "<a\\b[^>]*?\\bhref=\"(?<href>/[^\"]*)\"").Select(match => WebUtility.HtmlDecode(match.Groups["href"].Value))
-                    .Where(href => href.StartsWith("//", StringComparison.Ordinal) is false && Path.HasExtension(href.Split('?', '#')[0]) is false)
+                    // A file has one address in every language
+                    .Where(href => href.StartsWith("//", StringComparison.Ordinal) is false && Path.GetExtension(href.Split('?', '#')[0]) is not (".txt" or ".xml" or ".pdf" or ".png" or ".svg"))
                     .Distinct()
                     .ToArray();
                 Assert.IsGreaterThan(0, links.Length, $"{path} has links of the site's own.");
@@ -146,7 +180,7 @@ public partial class HomePageSeoTests
                         Assert.AreEqual(page, LandingCultures.Split(target).Path, $"{path} links to {link}, another language's page.");
                         continue;
                     }
-                    if (PublicPages.Contains(BarePath(target)) && checkedPages.Add(target))
+                    if (checkedPages.Add(target))
                     {
                         using var response = await client.GetAsync(target, TestContext.CancellationToken);
                         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{target}, linked from {path}, answers.");
