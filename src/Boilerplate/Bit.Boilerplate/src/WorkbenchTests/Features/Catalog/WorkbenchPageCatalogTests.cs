@@ -160,19 +160,10 @@ public class WorkbenchPageCatalogTests
     [TestMethod]
     public void EveryPageOfTheApp_Should_BeInTheCatalog()
     {
-        Type[] notShown =
-        [
-            //#if (offlineDb == true)
-            // Its rows live in the device's own database, which a Workbench running on the server doesn't have.
-            typeof(Boilerplate.Client.Core.Components.Pages.OfflineTodoPage),
-            //#endif
-        ];
-
         var shown = WorkbenchPageCatalog.Pages.Select(page => page.AppPageType).OfType<Type>().ToHashSet();
 
         var missing = typeof(Boilerplate.Client.Core.Components.AppComponentBase).Assembly.GetTypes()
             .Where(type => type.IsDefined(typeof(RouteAttribute), inherit: false))
-            .Except(notShown)
             .Where(type => shown.Contains(type) is false)
             .Select(type => type.Name)
             .ToArray();

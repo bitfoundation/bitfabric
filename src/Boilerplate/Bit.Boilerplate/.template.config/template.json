@@ -954,7 +954,9 @@
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/OfflineSync/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/OfflineTodo*",
                         "src/Client/Boilerplate.Client.Maui/Infrastructure/Services/OfflineBackgroundSync.cs",
-                        "src/Workbench/Components/Pages/Boards/OfflineData/**"
+                        "src/Workbench/Components/Pages/AppPages/OfflineTodo/**",
+                        "src/Workbench/Components/Pages/Boards/OfflineData/**",
+                        "src/WorkbenchTests/Features/AppPages/OfflineTodoUITests.cs"
                     ]
                 },
                 {

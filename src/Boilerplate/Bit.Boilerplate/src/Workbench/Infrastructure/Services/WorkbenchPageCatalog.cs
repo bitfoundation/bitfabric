@@ -22,6 +22,9 @@ using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.OAuth.Data;
+//#if (offlineDb == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo;
+//#endif
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Boilerplate.Workbench.Infrastructure.Services.WorkbenchPageCatalog))]
@@ -507,6 +510,27 @@ public static class WorkbenchPageCatalog
             typeof(ClientPages.TodoPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitTextField", "BitPivot", "BitDropdown", "BitButton"]),
+        //#endif
+        //#if (offlineDb == true)
+        new(OfflineTodoHost.PageKey,
+            nameof(WorkbenchStrings.AppOfflineTodoTitle),
+            nameof(WorkbenchStrings.AppOfflineTodoDescription),
+            BitIconName.ToDoLogoOutline,
+            typeof(OfflineTodoHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitPivot", "BitDropdown", "BitPullToRefresh"])
+        {
+            AppPageType = typeof(ClientPages.OfflineTodoPage),
+            Switches =
+            [
+                new(OfflineTodoHost.SyncSwitch, nameof(WorkbenchStrings.OfflineTodoSwitchSync),
+                [
+                    new(OfflineTodoHost.Synced, nameof(WorkbenchStrings.OfflineTodoCaseSynced)),
+                    new(OfflineTodoHost.Offline, nameof(WorkbenchStrings.OfflineTodoCaseOffline)),
+                    new(OfflineTodoHost.NeedsDecision, nameof(WorkbenchStrings.OfflineTodoCaseDecision))
+                ])
+            ]
+        },
         //#endif
         new("terms",
             nameof(WorkbenchStrings.AppTermsTitle),
