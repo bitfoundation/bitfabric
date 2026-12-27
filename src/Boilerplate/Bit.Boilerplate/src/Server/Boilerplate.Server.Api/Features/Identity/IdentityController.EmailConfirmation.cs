@@ -18,11 +18,13 @@ public partial class IdentityController
         await SendConfirmEmailToken(user, request.ReturnUrl, cancellationToken);
     }
 
-    [HttpPost, Produces<TokenResponseDto>()]
+    [HttpPost, Produces<TokenResponseDto>(), EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     public async Task ConfirmEmail(ConfirmEmailRequestDto request, CancellationToken cancellationToken)
     {
         var user = await userManager.FindByEmailAsync(request.Email!)
             ?? throw new BadRequestException(nameof(AppStrings.ExpiredToken)).WithData("Email", request.Email);
+
+        await using var turn = await WaitForTurn(user, cancellationToken);
 
         var expired = user.EmailTokenRequestedOn is null ||
                       (TimeProvider.GetUtcNow() - user.EmailTokenRequestedOn.Value) > AppSettings.Identity.EmailTokenLifetime;
