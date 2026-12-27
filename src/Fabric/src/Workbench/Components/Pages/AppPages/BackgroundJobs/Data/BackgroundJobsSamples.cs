@@ -426,6 +426,7 @@ public sealed class BackgroundJobsSamples
         ("OAuthRetentionJobRunner", new("OAuthRetentionJobRunner", "EnforceRetention", _ => ["<CancellationToken>"], 120), "0 0 * * *"),
         ("PushSubscriptionsRetentionJobRunner", new("PushSubscriptionsRetentionJobRunner", "EnforceRetention", _ => ["<CancellationToken>"], 90), "0 0 * * *"),
         ("ProjectTrialsRetentionJobRunner", new("ProjectTrialsRetentionJobRunner", "EnforceRetention", _ => ["<CancellationToken>"], 140), "0 0 * * *"),
+        ("EvaluationConcernsRetentionJobRunner", new("EvaluationConcernsRetentionJobRunner", "EnforceRetention", _ => ["<CancellationToken>"], 60), "0 0 * * *"),
         ("AiChatImagesRetentionJobRunner", ImagesRetention, "0 * * * *"),
         ("ProjectProbeJobRunner", Probe, "* * * * *"),
         ("ProjectEscalationJobRunner", Escalate, "* * * * *"),

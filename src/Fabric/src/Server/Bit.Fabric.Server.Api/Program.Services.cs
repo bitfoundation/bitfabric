@@ -106,6 +106,7 @@ public static partial class Program
         services.AddScoped<UserErasureService>();
         services.AddScoped<UserSessionsRetentionJobRunner>();
         services.AddScoped<Features.Audit.AuditEntriesRetentionJobRunner>();
+        services.AddScoped<Features.Evaluation.EvaluationConcernsRetentionJobRunner>();
         services.AddScoped<UnconfirmedUsersRetentionJobRunner>();
         services.AddScoped<ServerDiagnosticService>();
 

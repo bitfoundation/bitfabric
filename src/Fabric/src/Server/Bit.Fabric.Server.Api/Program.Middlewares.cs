@@ -152,6 +152,11 @@ public static partial class Program
                                                                         Cron.Daily);
         scheduled.Add(ProjectTrialsRetentionJobRunner.RecurringJobId);
 
+        recurringJobManager.AddOrUpdate<Features.Evaluation.EvaluationConcernsRetentionJobRunner>(Features.Evaluation.EvaluationConcernsRetentionJobRunner.RecurringJobId,
+                                                                                                 runner => runner.EnforceRetention(CancellationToken.None),
+                                                                                                 Cron.Daily);
+        scheduled.Add(Features.Evaluation.EvaluationConcernsRetentionJobRunner.RecurringJobId);
+
         recurringJobManager.AddOrUpdate<AiChatImagesRetentionJobRunner>(AiChatImagesRetentionJobRunner.RecurringJobId,
                                                                        runner => runner.EnforceRetention(CancellationToken.None),
                                                                        Cron.Hourly);

@@ -10,6 +10,7 @@
                     <RouteView RouteData="routeData" DefaultLayout="typeof(SiteLayout)" />
                 </CascadingValue>
                 <FocusOnNavigate RouteData="routeData" Selector="h1" />
+                <LandingClientCoordinator RouteData="routeData" />
             </Found>
         </Router>
     </ChildContent>
@@ -20,4 +21,3 @@
 </BitParams>
 
 <BelemetryInitializer />
-<LandingClientCoordinator />

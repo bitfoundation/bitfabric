@@ -54,9 +54,6 @@ public static class HttpContextExtensions
     {
         public bool IsBlazorPageContext() => context.GetEndpoint()?.Metadata.GetMetadata<Microsoft.AspNetCore.Components.Endpoints.ComponentTypeMetadata>() is not null;
 
-        // The rate limits key on this, so behind a proxy it relies on UseLandingForwardedHeaders running first
-        public string GetClientIp() => context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-
         public Uri GetSiteUrl()
         {
             var siteUrl = new Uri($"{context.Request.Scheme}://{context.Request.Host}{context.Request.PathBase}/");
