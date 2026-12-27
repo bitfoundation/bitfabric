@@ -23,6 +23,7 @@ public partial class SettingsHost
     [AutoInject] private WorkbenchAppLinks appLinks = default!;
 
     private UserDto? currentUser;
+    private Func<Task>? retryCurrentUser;
     private Action? unsubscribe;
     private IDisposable? linkHandler;
 
@@ -48,15 +49,24 @@ public partial class SettingsHost
             await InvokeAsync(StateHasChanged);
         });
 
+        await LoadCurrentUser();
+    }
+
+    private async Task LoadCurrentUser()
+    {
         try
         {
             currentUser = await userController.GetCurrentUser(CurrentCancellationToken);
+            retryCurrentUser = null;
         }
         catch (KnownException exception)
         {
             // As MainLayout's: the error is shown, and the page goes on without the user.
+            retryCurrentUser = LoadCurrentUser;
             exceptionHandler.Handle(exception);
         }
+
+        StateHasChanged();
     }
 
     /// <summary>A link to the settings page or one of its sections opens that section here, as the app's router would.</summary>

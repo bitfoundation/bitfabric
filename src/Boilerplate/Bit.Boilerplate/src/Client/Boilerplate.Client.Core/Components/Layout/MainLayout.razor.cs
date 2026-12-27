@@ -51,6 +51,8 @@ public partial class MainLayout : IAsyncDisposable
     private BitDir? currentDir;
     private bool? isIdentityPage;
     private UserDto? currentUser;
+    private bool isCurrentUserLoadFailed;
+    private Func<Task>? RetryCurrentUser => isCurrentUserLoadFailed ? ReloadCurrentUser : null;
     //#if (multitenant == true)
     private TenantDto? currentTenant;
     private TenantProfileDto? TenantProfile
@@ -98,7 +100,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, partsDeferred
+        object state = (Body, currentDir, currentUser, currentUserVersion, isCurrentUserLoadFailed, currentTheme, currentRouteData, IsOnline, isIdentityPage, partsDeferred
             //#if (multitenant == true)
             , currentTenant, TenantProfile
             //#endif
@@ -296,6 +298,7 @@ public partial class MainLayout : IAsyncDisposable
         if (authUser.IsAuthenticated() is false)
         {
             currentUser = null;
+            isCurrentUserLoadFailed = false;
             //#if (multitenant == true)
             currentTenant = null;
             await LoadTenantProfile(tenantId: null, getCurrentUserCts.Token);
@@ -318,11 +321,27 @@ public partial class MainLayout : IAsyncDisposable
         lastAuthUser = authUser;
     }
 
+    private async Task ReloadCurrentUser()
+    {
+        await LoadCurrentUser((await authManager.GetAuthenticationStateAsync()).User, getCurrentUserCts.Token);
+        StateHasChanged();
+    }
+
     private async Task LoadCurrentUser(ClaimsPrincipal authUser, CancellationToken cancellationToken)
     {
         if (currentUser is null || authUser.IsTheSame(lastAuthUser) is false)
         {
-            currentUser = await userController.GetCurrentUser(cancellationToken);
+            try
+            {
+                currentUser = await userController.GetCurrentUser(cancellationToken);
+                isCurrentUserLoadFailed = false;
+            }
+            catch (Exception) when (cancellationToken.IsCancellationRequested is false)
+            {
+                isCurrentUserLoadFailed = true;
+                throw;
+            }
+
             authManager.SetActiveAccountProfile(currentUser);
         }
     }

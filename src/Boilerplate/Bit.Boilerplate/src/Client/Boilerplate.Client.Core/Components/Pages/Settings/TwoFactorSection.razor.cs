@@ -5,6 +5,7 @@ public partial class TwoFactorSection
     private string? qrCode;
     private bool isWaiting;
     private bool isLoading = true;
+    private bool isLoadFailed;
     private string? sharedKey;
     private int recoveryCodesLeft;
     private bool isKeyCopiedShown;
@@ -165,6 +166,7 @@ public partial class TwoFactorSection
         finally
         {
             isWaiting = false;
+            isLoadFailed = isLoading;
         }
     }
 

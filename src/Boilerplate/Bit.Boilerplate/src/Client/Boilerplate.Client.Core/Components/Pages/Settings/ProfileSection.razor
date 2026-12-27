@@ -3,7 +3,11 @@
 
 <section>
     <BitStack HorizontalAlign="BitAlignment.Center">
-        @if (CurrentUser is null)
+        @if (CurrentUser is null && RetryCurrentUser is not null)
+        {
+            <LoadFailedMessage OnRetry="WrapHandled(RetryCurrentUser)" />
+        }
+        else if (CurrentUser is null)
         {
             <BitShimmer Height="4.5rem" Circle Background="BitColor.PrimaryBackground" />
             <BitShimmer Height="1.5rem" Width="12.5rem" Background="BitColor.PrimaryBackground" />

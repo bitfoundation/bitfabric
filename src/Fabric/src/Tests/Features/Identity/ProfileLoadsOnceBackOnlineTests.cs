@@ -1,13 +1,16 @@
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
-/// An app opened while the server can't be reached shows the user's profile as soon as it can again, without a reload.
+/// An app opened while the server can't be reached says so where the user's profile would be, and shows it as soon as the
+/// server can be reached again or the user tries again, without a reload.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class ProfileLoadsOnceBackOnlineTests : AppPageTest
 {
     [TestMethod]
-    public async Task ProfileLoadsOnceBackOnline()
+    [DataRow(false, DisplayName = "The next call that gets through loads it")]
+    [DataRow(true, DisplayName = "Try again loads it")]
+    public async Task ProfileLoadsOnceBackOnline(bool tryAgain)
     {
         const string getCurrentUser = "**/api/v1/User/GetCurrentUser**";
 
@@ -43,14 +46,23 @@ public class ProfileLoadsOnceBackOnlineTests : AppPageTest
         await profileCallFailed.Task.WaitAsync(TimeSpan.FromSeconds(60), cancellationToken);
         await Page.WaitForBlazorInteractive();
 
-        // Only the placeholder shows, as the profile is missing.
         var fullNameField = Page.GetByLabel(AppStrings.FullName, new() { Exact = true });
+        await Expect(Page.GetByText(AppStrings.LoadFailed, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(fullNameField).ToHaveCountAsync(0);
 
-        // The server can be reached again, and the next call the app makes, the Sessions section's, tells it so.
+        // The server can be reached again.
         await Page.UnrouteAsync(getCurrentUser);
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SessionsTitle }).ClickAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ProfileTitle }).ClickAsync();
+
+        if (tryAgain)
+        {
+            await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TryAgain, Exact = true }).ClickAsync();
+        }
+        else
+        {
+            // The next call the app makes, the Sessions section's, tells it so.
+            await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SessionsTitle }).ClickAsync();
+            await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ProfileTitle }).ClickAsync();
+        }
 
         await Expect(fullNameField).ToHaveValueAsync(fullName);
     }

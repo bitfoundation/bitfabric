@@ -10,4 +10,10 @@ public class Parameters
     /// When the app is built with SignalR, the hub connection state drives it as well (see AppClientCoordinator).
     /// </summary>
     public const string IsOnline = nameof(IsOnline);
+
+    /// <summary>
+    /// Loads the signed-in user again (a <see cref="Func{Task}"/>), handed down only once loading them failed, so a component that
+    /// shows a placeholder until the user is there can tell a failed load from one still on its way.
+    /// </summary>
+    public const string RetryCurrentUser = nameof(RetryCurrentUser);
 }
