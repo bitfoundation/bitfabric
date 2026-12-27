@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>بدون هیچ مستأجری</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>غیرفعال در تنها مستأجرش</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>یک دستگاه اضافه</value>
     </data>
@@ -1206,6 +1209,9 @@
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>صفحه‌ای از خود اپ با مستأجرهایی که کاربر عضوشان است یا به آن‌ها دعوت شده.</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>از هر نوع</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>عیب‌یابی</value>

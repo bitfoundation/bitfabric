@@ -35,6 +35,13 @@ public static class WorkbenchPageCatalog
     /// <summary>Called by hot reload after it applies an edit (<see cref="System.Reflection.Metadata.MetadataUpdateHandlerAttribute"/>).</summary>
     public static void ClearCache(Type[]? updatedTypes) => pages = null;
 
+    /// <summary>What removing a session, deleting the account and the like first ask for (AuthManager.TryEnterElevatedAccessMode).</summary>
+    private static WorkbenchPageSwitch ConfirmSwitch() => new(WorkbenchElevation.Switch, nameof(WorkbenchStrings.SettingsSwitchConfirm),
+    [
+        new("recent", nameof(WorkbenchStrings.SettingsConfirmRecent)),
+        new(WorkbenchElevation.AskCase, nameof(WorkbenchStrings.SettingsConfirmAsk))
+    ]);
+
     /// <summary>What VS Code and the sample project have, for the two pages of bit's VS Code extension.</summary>
     private static WorkbenchPageSwitch[] ExtensionSwitches =>
     [
@@ -170,12 +177,7 @@ public static class WorkbenchPageCatalog
                     new(SettingsSampleAccount.On, nameof(WorkbenchStrings.SettingsPasskeyOn)),
                     new(SettingsSampleAccount.Unavailable, nameof(WorkbenchStrings.SettingsPasskeyUnavailable))
                 ]),
-                // What removing a session, changing the email or deleting the account first ask for (AuthManager.TryEnterElevatedAccessMode).
-                new(WorkbenchElevation.Switch, nameof(WorkbenchStrings.SettingsSwitchConfirm),
-                [
-                    new("recent", nameof(WorkbenchStrings.SettingsConfirmRecent)),
-                    new(WorkbenchElevation.AskCase, nameof(WorkbenchStrings.SettingsConfirmAsk))
-                ])
+                ConfirmSwitch()
             ]
         },
         new(ActivityLogHost.PageKey,
@@ -248,6 +250,7 @@ public static class WorkbenchPageCatalog
                     new(NotAuthorizedHost.InvitedCase, nameof(WorkbenchStrings.NotAuthorizedCaseInvited)),
                     new(NotAuthorizedHost.ManyTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseManyTenants)),
                     new(NotAuthorizedHost.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
+                    new(NotAuthorizedHost.DisabledCase, nameof(WorkbenchStrings.NotAuthorizedCaseDisabled)),
                     new(NotAuthorizedHost.OtherTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseOtherTenant)),
                     new(NotAuthorizedHost.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
                     new(NotAuthorizedHost.PrivilegeTwoCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilegeTwo)),
@@ -457,7 +460,10 @@ public static class WorkbenchPageCatalog
             typeof(ManageAllTenantsPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitDataGrid", "BitButton"],
-            "Every team"),
+            "Every team")
+        {
+            Switches = [ConfirmSwitch()]
+        },
         new("my-tenants",
             "My tenants",
             "The app's own page of the teams the user belongs to or was invited to",
@@ -465,7 +471,10 @@ public static class WorkbenchPageCatalog
             typeof(ManageMyTenantsPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitCard", "BitButton", "BitTag"],
-            "Your teams"),
+            "Your teams")
+        {
+            Switches = [ConfirmSwitch()]
+        },
         new("diagnostic",
             "Diagnostic",
             "The app's own Diagnostic page, with what the server says about a request",

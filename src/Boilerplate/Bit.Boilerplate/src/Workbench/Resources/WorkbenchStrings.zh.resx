@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>没有任何租户</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>在唯一的租户中被禁用</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>多了一台设备</value>
     </data>
@@ -1206,6 +1209,9 @@
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>应用中列出用户所属或受邀加入的租户的页面。</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>各种都有</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>诊断</value>

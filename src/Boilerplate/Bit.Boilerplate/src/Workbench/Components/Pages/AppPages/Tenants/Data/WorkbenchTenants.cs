@@ -17,6 +17,9 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
 {
     private List<TenantDto>? all;
 
+    /// <summary>The switch's value <see cref="all"/> was made for: a view reads its sign-in, and so its tenant, before its scenario is set.</summary>
+    private string? tenantsCase;
+
     /// <summary>The tenant a page entered, one the view created included, which <see cref="ChromeStore.TenantKey"/> can't name.</summary>
     private Guid? entered;
 
@@ -35,7 +38,11 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
     {
         get
         {
-            all ??= TenantSamples.All(key => localizer[key]);
+            if (all is null || tenantsCase != scenarioState.Scenario.GetSwitch(TenantSamples.Switch))
+            {
+                tenantsCase = scenarioState.Scenario.GetSwitch(TenantSamples.Switch);
+                all = TenantSamples.Of(tenantsCase, key => localizer[key]);
+            }
 
             foreach (var tenant in all)
             {
@@ -47,15 +54,15 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
         }
     }
 
-    /// <summary>The tenants the view's user belongs to or was invited to.</summary>
-    public IEnumerable<TenantDto> Mine => All.Where(tenant => left.Contains(tenant.Id) is false);
+    /// <summary>The active tenants the view's user belongs to, was invited to or is disabled in.</summary>
+    public IEnumerable<TenantDto> Mine => All.Where(tenant => tenant.IsActive && left.Contains(tenant.Id) is false);
 
-    /// <summary>As the server lists them for the view's user: a global admin gets every tenant, with no membership in one they never joined.</summary>
-    public List<TenantDto> Listed => [.. Mine.Select(tenant =>
+    /// <summary>As the server lists them for the view's user, by name: a global admin gets every tenant, with no membership in one they never joined.</summary>
+    public List<TenantDto> Listed => [.. Mine.OrderBy(tenant => tenant.Name, StringComparer.Ordinal).Select(tenant =>
     {
         var listed = WorkbenchStandIn.Copy(tenant);
 
-        if (listed.CurrentUserMembershipStatus is TenantMembershipStatus.Invited && WorkbenchDemoUsers.Find(scenarioState.Scenario.User).Role is AppRoles.GlobalAdmin)
+        if (listed.CurrentUserMembershipStatus is not TenantMembershipStatus.Member && WorkbenchDemoUsers.Find(scenarioState.Scenario.User).Role is AppRoles.GlobalAdmin)
         {
             listed.CurrentUserMembershipStatus = TenantMembershipStatus.None;
         }
@@ -70,12 +77,17 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
 
     public IEnumerable<TenantDto> Members => Mine.Where(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Member);
 
-    /// <summary>What the app shows of the current tenant (See TenantController.GetProfile); the app's own brand when there is none.</summary>
+    /// <summary>
+    /// What the app shows of the current tenant, or a visitor of the one the view was last in, as if they opened its address
+    /// (See TenantController.GetProfile); the app's own brand when there is none.
+    /// </summary>
     public TenantProfileDto Profile
     {
         get
         {
-            var current = Current;
+            var current = scenarioState.Scenario.Auth is WorkbenchAuthState.SignedOut
+                ? All.Find(tenant => tenant.Id == SampleOf(chromeStore.TenantKey))
+                : Current;
 
             return new()
             {
@@ -138,6 +150,8 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
 
     public TenantDto Add(TenantDto tenant)
     {
+        EnsureNameIsFree(tenant);
+
         All.Add(tenant);
 
         return tenant;
@@ -145,6 +159,8 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
 
     public TenantDto Replace(TenantDto tenant)
     {
+        EnsureNameIsFree(tenant);
+
         var index = All.FindIndex(t => t.Id == tenant.Id);
 
         if (string.Equals(tenant.Domain, all![index].Domain, StringComparison.OrdinalIgnoreCase) is false)
@@ -180,6 +196,13 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
 
     private FeatureAccess? SavedAccess(string name) => Enum.TryParse<FeatureAccess>(SavedSetting($"{nameof(SharedSettings.FeatureSwitches)}:{name}"), out var access) ? access : null;
     //#endif
+
+    /// <summary>The server also refuses the names it reserves.</summary>
+    private void EnsureNameIsFree(TenantDto tenant)
+    {
+        if (All.Any(other => other.Id != tenant.Id && other.Name == tenant.Name))
+            throw new ResourceValidationException((nameof(TenantDto.Name), [appLocalizer[nameof(AppStrings.DuplicateTenantName), tenant.Name!]]));
+    }
 
     private static Guid SampleOf(string tenantKey) => tenantKey == WorkbenchDemoUsers.TenantKeys[1] ? WorkbenchTenantLogos.BrandedTenantId : WorkbenchClaims.TenantId;
 }

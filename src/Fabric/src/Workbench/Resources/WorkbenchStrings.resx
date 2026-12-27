@@ -609,6 +609,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>No team at all</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>Disabled in the only team</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>One device too many</value>
     </data>

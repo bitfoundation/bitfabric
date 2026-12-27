@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>Gar kein Mandant</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>Im einzigen Mandanten deaktiviert</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Ein Gerät zu viel</value>
     </data>
@@ -1206,6 +1209,9 @@
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>Die Seite der App mit den Mandanten, zu denen der Benutzer gehört oder eingeladen wurde.</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>Von jeder Art</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>Diagnose</value>

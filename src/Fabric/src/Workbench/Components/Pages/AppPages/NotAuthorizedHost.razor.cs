@@ -16,6 +16,7 @@ public partial class NotAuthorizedHost
     public const string InvitedCase = "invited";
     public const string ManyTenantsCase = "many-tenants";
     public const string NoTenantsCase = "no-tenants";
+    public const string DisabledCase = "disabled";
     public const string OtherTenantCase = "other-tenant";
     public const string PrivilegeCase = "privilege";
     public const string PrivilegeTwoCase = "privilege-two";
@@ -133,6 +134,7 @@ public partial class NotAuthorizedHost
         InvitedCase => new() { TenantId = null, Tenants = [HeadOffice(TenantMembershipStatus.Invited)] },
         ManyTenantsCase => new() { TenantId = null, IsGlobalAdmin = true, Tenants = [.. ManyTenants()] },
         NoTenantsCase => new() { TenantId = null },
+        DisabledCase => new() { TenantId = null, Tenants = [Tenant(3, "Leiden shop", TenantMembershipStatus.Disabled)] },
         OtherTenantCase => new() { LacksFeature = true, Tenants = [Store(TenantMembershipStatus.Member), HeadOffice(TenantMembershipStatus.Member), Tenant(3, "Leiden shop", TenantMembershipStatus.Disabled)] },
         EverythingCase => new() { TenantId = null, LacksElevation = true, Devices = Devices(3), Tenants = [Store(TenantMembershipStatus.Member), HeadOffice(TenantMembershipStatus.Member)] },
         /*

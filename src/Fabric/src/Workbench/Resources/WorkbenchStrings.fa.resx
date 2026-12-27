@@ -609,6 +609,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>بدون هیچ تیمی</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>غیرفعال در تنها تیمش</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>یک دستگاه اضافه</value>
     </data>

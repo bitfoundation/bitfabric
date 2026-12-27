@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>بلا أي مستأجر</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>معطّل لدى مستأجره الوحيد</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>جهاز واحد زائد</value>
     </data>
@@ -1206,6 +1209,9 @@
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>صفحة التطبيق للمستأجرين الذين ينتمي إليهم المستخدم أو دُعي إليهم.</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>من كل نوع</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>التشخيص</value>

@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>No tenant at all</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>Disabled in the only tenant</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>One device too many</value>
     </data>
@@ -1206,6 +1209,9 @@
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>The app's own page of the tenants the user belongs to or was invited to.</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>Of every kind</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>Diagnostic</value>

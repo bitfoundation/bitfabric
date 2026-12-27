@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>Slet ingen tenant</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>Deaktiveret i den eneste tenant</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Én enhed for meget</value>
     </data>
@@ -1206,6 +1209,9 @@
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>Appens egen side med de lejere, brugeren hører til eller er inviteret til.</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>Af hver slags</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>Diagnostik</value>

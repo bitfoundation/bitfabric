@@ -57,6 +57,11 @@ public class WorkbenchPageCatalogTests
     [DataRow("two-factor", "settings")]
     [DataRow("google", "sign-in")]
     [DataRow("maintenance", "theme")]
+    //#if (multitenant == true)
+    [DataRow("only an invitation", "my-tenants")]
+    [DataRow("confirm", "my-tenants")]
+    [DataRow("confirm", "all-tenants")]
+    //#endif
     public async Task ASearchForWhatASwitchShows_Should_FindItsPage(string search, string expectedPage)
     {
         await using var view = WorkbenchBunit.Create();

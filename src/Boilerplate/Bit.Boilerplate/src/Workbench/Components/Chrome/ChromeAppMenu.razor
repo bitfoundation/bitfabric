@@ -68,19 +68,31 @@
                         <BitActionButton FullWidth OnClick="() => showTenants = false" IconName="@BackIconName">
                             @AppLocalizer[nameof(AppStrings.SwitchTenant)]
                         </BitActionButton>
-                        <BitSeparator />
-                        <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel Class="app-menu-choices"
-                                        AriaLabel="@AppLocalizer[nameof(AppStrings.SwitchTenant)]"
-                                        DefaultValue="@Shell.CurrentTenant?.Id.ToString()"
-                                        OnChange="(string? tenant) => { showTenants = false; Shell.SwitchTenant(Guid.Parse(tenant!)); }">
-                            <ItemTemplate Context="item">
-                                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
-                                    <BitIcon IconName="@BitIconName.Org" Color="BitColor.Info" />
-                                    <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">@item.Text</BitText>
-                                </BitStack>
-                            </ItemTemplate>
-                        </BitChoiceGroup>
-                        <BitSeparator />
+                        @if (tenants.Length is > 0)
+                        {
+                            <BitSeparator />
+                            <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel Class="app-menu-choices"
+                                            AriaLabel="@AppLocalizer[nameof(AppStrings.SwitchTenant)]"
+                                            DefaultValue="@Shell.CurrentTenant?.Id.ToString()"
+                                            OnChange="(string? tenant) => { showTenants = false; Shell.SwitchTenant(Guid.Parse(tenant!)); }">
+                                <ItemTemplate Context="item">
+                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                        <BitIcon IconName="@(item.IsDisabled ? BitIconName.Blocked : IsPendingInvitation(item.Value) ? BitIconName.Mail : BitIconName.Org)"
+                                                 Color="@(item.IsDisabled ? BitColor.Error : IsPendingInvitation(item.Value) ? BitColor.Warning : BitColor.Info)" />
+                                        <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">@item.Text</BitText>
+                                        @if (item.IsDisabled)
+                                        {
+                                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@AppLocalizer[nameof(AppStrings.TenantAccessDisabled)]</BitText>
+                                        }
+                                        else if (IsPendingInvitation(item.Value))
+                                        {
+                                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@AppLocalizer[nameof(AppStrings.PendingInvitation)]</BitText>
+                                        }
+                                    </BitStack>
+                                </ItemTemplate>
+                            </BitChoiceGroup>
+                            <BitSeparator />
+                        }
                         <BitActionButton IconName="@BitIconName.Settings" FullWidth
                                          OnClick="@(() => { showTenants = false; Shell.GoTo(Shell.PageUrl("my-tenants", "#manage-my-tenants")); })">
                             @AppLocalizer[nameof(AppStrings.ManageMyTenants)]

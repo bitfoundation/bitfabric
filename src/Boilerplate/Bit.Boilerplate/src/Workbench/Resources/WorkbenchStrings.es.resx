@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>Ningún inquilino</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>Deshabilitado en su único inquilino</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Un dispositivo de más</value>
     </data>
@@ -1206,6 +1209,9 @@
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>La página de la app con los inquilinos a los que el usuario pertenece o fue invitado.</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>De cada tipo</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>Diagnóstico</value>

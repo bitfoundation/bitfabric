@@ -26,6 +26,9 @@ using Boilerplate.Workbench.Components.Pages.AppPages.OAuth.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo;
 //#endif
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
+//#if (multitenant == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
+//#endif
 
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Boilerplate.Workbench.Infrastructure.Services.WorkbenchPageCatalog))]
 
@@ -44,6 +47,13 @@ public static class WorkbenchPageCatalog
 
     /// <summary>Called by hot reload after it applies an edit (<see cref="System.Reflection.Metadata.MetadataUpdateHandlerAttribute"/>).</summary>
     public static void ClearCache(Type[]? updatedTypes) => pages = null;
+
+    /// <summary>What removing a session, deleting the account and the like first ask for (AuthManager.TryEnterElevatedAccessMode).</summary>
+    private static WorkbenchPageSwitch ConfirmSwitch() => new(WorkbenchElevation.Switch, nameof(WorkbenchStrings.SettingsSwitchConfirm),
+    [
+        new("recent", nameof(WorkbenchStrings.SettingsConfirmRecent)),
+        new(WorkbenchElevation.AskCase, nameof(WorkbenchStrings.SettingsConfirmAsk))
+    ]);
 
     private static IReadOnlyList<WorkbenchPageInfo> Build() =>
     [
@@ -297,12 +307,7 @@ public static class WorkbenchPageCatalog
                     new(SettingsSampleAccount.On, nameof(WorkbenchStrings.SettingsPasskeyOn)),
                     new(SettingsSampleAccount.Unavailable, nameof(WorkbenchStrings.SettingsPasskeyUnavailable))
                 ]),
-                // What removing a session, changing the email or deleting the account first ask for (AuthManager.TryEnterElevatedAccessMode).
-                new(WorkbenchElevation.Switch, nameof(WorkbenchStrings.SettingsSwitchConfirm),
-                [
-                    new("recent", nameof(WorkbenchStrings.SettingsConfirmRecent)),
-                    new(WorkbenchElevation.AskCase, nameof(WorkbenchStrings.SettingsConfirmAsk))
-                ])
+                ConfirmSwitch()
             ]
         },
         new(NotAuthorizedHost.PageKey,
@@ -325,6 +330,7 @@ public static class WorkbenchPageCatalog
                     new(NotAuthorizedHost.InvitedCase, nameof(WorkbenchStrings.NotAuthorizedCaseInvited)),
                     new(NotAuthorizedHost.ManyTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseManyTenants)),
                     new(NotAuthorizedHost.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
+                    new(NotAuthorizedHost.DisabledCase, nameof(WorkbenchStrings.NotAuthorizedCaseDisabled)),
                     new(NotAuthorizedHost.OtherTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseOtherTenant)),
                     //#endif
                     new(NotAuthorizedHost.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
@@ -609,14 +615,30 @@ public static class WorkbenchPageCatalog
             BitIconName.Org,
             typeof(ManageAllTenantsPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitDataGrid", "BitToggle", "BitButton"]),
+            ["BitDataGrid", "BitToggle", "BitButton"])
+        {
+            Switches = [ConfirmSwitch()]
+        },
         new("my-tenants",
             nameof(WorkbenchStrings.AppMyTenantsTitle),
             nameof(WorkbenchStrings.AppMyTenantsDescription),
             BitIconName.Org,
             typeof(ManageMyTenantsPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitAccordionList", "BitTextField", "BitButton"]),
+            ["BitAccordionList", "BitTextField", "BitButton"])
+        {
+            Switches =
+            [
+                new(TenantSamples.Switch, nameof(WorkbenchStrings.AppMyTenantsTitle),
+                [
+                    new(TenantSamples.EveryKindCase, nameof(WorkbenchStrings.MyTenantsEveryKind)),
+                    new(TenantSamples.InvitedCase, nameof(WorkbenchStrings.NotAuthorizedCaseInvited)),
+                    new(TenantSamples.NoneCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
+                    new(TenantSamples.ManyCase, nameof(WorkbenchStrings.NotAuthorizedCaseManyTenants))
+                ]),
+                ConfirmSwitch()
+            ]
+        },
         //#endif
         new("diagnostic",
             nameof(WorkbenchStrings.AppDiagnosticTitle),

@@ -12,8 +12,12 @@ using Boilerplate.Workbench.Infrastructure.Services.StandIns;
 using Boilerplate.LandingPage.Client.Infrastructure.Models;
 using Boilerplate.LandingPage.Client.Infrastructure.Services;
 //#if (multitenant == true)
+using System.Reflection;
+using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
+using Boilerplate.Workbench.Components.Chrome;
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
 //#if (module == "Admin")
 using Boilerplate.Shared.Features.Categories;
@@ -181,6 +185,120 @@ public class ServerAnswersTests
         await user.LeaveTenant(before.Id, TestContext.CancellationToken);
 
         Assert.DoesNotContain(before.Id, (await user.GetTenants(TestContext.CancellationToken)).Select(tenant => tenant.Id));
+    }
+
+    [TestMethod]
+    [DataRow(null, 4, true)]
+    [DataRow(TenantSamples.InvitedCase, 1, false)]
+    [DataRow(TenantSamples.NoneCase, 0, false)]
+    [DataRow(TenantSamples.ManyCase, 8, true)]
+    public async Task ThePickedTenants_Should_BeTheUsersAndDecideWhetherTheSessionIsInOne(string? tenantsCase, int expectedCount, bool isInATenant)
+    {
+        await using var view = View((plain with { User = 2 }).WithSwitch(TenantSamples.Switch, tenantsCase));
+        var tenants = await view.Services.GetRequiredService<IUserController>().GetTenants(TestContext.CancellationToken);
+        var current = await view.Services.GetRequiredService<ITenantController>().GetCurrentTenant(TestContext.CancellationToken);
+
+        Assert.HasCount(expectedCount, tenants);
+        Assert.AreAllDistinct(tenants.Select(tenant => tenant.Name).ToArray());
+        Assert.AreEqual(isInATenant, current is not null);
+    }
+
+    [TestMethod]
+    public async Task ManyTenants_Should_HoldTheLongestNameAndTheLongestTitle()
+    {
+        await using var view = View((plain with { User = 2 }).WithSwitch(TenantSamples.Switch, TenantSamples.ManyCase));
+        var tenants = await view.Services.GetRequiredService<IUserController>().GetTenants(TestContext.CancellationToken);
+
+        Assert.AreEqual(LongestOf(nameof(TenantDto.Name)), tenants.Max(tenant => tenant.Name!.Length));
+        Assert.AreEqual(LongestOf(nameof(TenantDto.Title)), tenants.Max(tenant => tenant.Title?.Length));
+
+        static int LongestOf(string property) => typeof(TenantDto).GetProperty(property)!.GetCustomAttribute<MaxLengthAttribute>()!.Length;
+    }
+
+    [TestMethod]
+    [DataRow(0, true)]
+    [DataRow(1, false)]
+    [DataRow(2, false)]
+    [DataRow(3, false)]
+    public async Task AUserWithoutATenant_Should_HoldAGroupAndItsFeaturesOnlyAsAGlobalAdmin(int user, bool expected)
+    {
+        await using var view = View((plain with { User = user }).WithSwitch(TenantSamples.Switch, TenantSamples.NoneCase));
+        var claims = (await view.Services.GetRequiredService<AuthenticationStateProvider>().GetAuthenticationStateAsync()).User.Claims.Select(claim => claim.Type).ToArray();
+
+        Assert.Contains(AppClaimTypes.SESSION_ID, claims);
+        Assert.DoesNotContain(AppClaimTypes.TENANT_ID, claims);
+        Assert.AreEqual(expected, claims.Contains(ClaimTypes.Role));
+        Assert.AreEqual(expected, claims.Contains(AppClaimTypes.FEATURES));
+    }
+
+    [TestMethod]
+    public async Task TheUsersTenants_Should_ComeByNameWithoutTheOnesTurnedOff()
+    {
+        await using var view = View(plain with { User = 2 });
+        var user = view.Services.GetRequiredService<IUserController>();
+        var before = await user.GetTenants(TestContext.CancellationToken);
+        var turnedOff = before.Single(tenant => tenant.Name == "hoorn-shop");
+
+        turnedOff.IsActive = false;
+        await view.Services.GetRequiredService<ITenantManagementController>().Update(turnedOff, TestContext.CancellationToken);
+
+        var after = await user.GetTenants(TestContext.CancellationToken);
+
+        Assert.AreSequenceEqual(before.Select(tenant => tenant.Name).Order(StringComparer.Ordinal), before.Select(tenant => tenant.Name));
+        Assert.AreSequenceEqual(before.Where(tenant => tenant.Id != turnedOff.Id).Select(tenant => tenant.Name), after.Select(tenant => tenant.Name));
+    }
+
+    [TestMethod]
+    [DataRow(0, TenantMembershipStatus.None, TenantMembershipStatus.None)]
+    [DataRow(2, TenantMembershipStatus.Invited, TenantMembershipStatus.Disabled)]
+    public async Task ATenantTheUserIsNoMemberOf_Should_BeListedAsTheServerDoes(int user, TenantMembershipStatus inviting, TenantMembershipStatus disabling)
+    {
+        await using var view = View(plain with { User = user });
+        var tenants = await view.Services.GetRequiredService<IUserController>().GetTenants(TestContext.CancellationToken);
+
+        Assert.AreEqual(inviting, tenants.Single(tenant => tenant.Id == TenantSamples.InvitingTenantId).CurrentUserMembershipStatus);
+        Assert.AreEqual(disabling, tenants.Single(tenant => tenant.Name == "hoorn-shop").CurrentUserMembershipStatus);
+    }
+
+    [TestMethod]
+    public async Task ATakenTenantName_Should_BeRefused()
+    {
+        await using var view = View(plain);
+        var controller = view.Services.GetRequiredService<ITenantController>();
+        var current = await controller.GetCurrentTenant(TestContext.CancellationToken);
+
+        Assert.IsNotNull(current);
+
+        // Saved under its own name.
+        current = await controller.Update(current, TestContext.CancellationToken);
+        current.Name = "hoorn-shop";
+
+        foreach (var save in new[] { controller.Create(new() { Name = "hoorn-shop" }, TestContext.CancellationToken), controller.Update(current, TestContext.CancellationToken) })
+        {
+            var refusal = await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => save);
+            var detail = refusal.Payload.Details.Single();
+
+            Assert.AreEqual(nameof(TenantDto.Name), detail.Name);
+            Assert.AreEqual(nameof(AppStrings.DuplicateTenantName), detail.Errors.Single().Key);
+        }
+    }
+
+    [TestMethod]
+    public async Task AVisitor_Should_SeeTheBrandOfTheTenantTheViewWasIn()
+    {
+        await using var view = View(plain);
+        view.Services.GetRequiredService<ChromeStore>().SwitchTenant(nameof(WorkbenchStrings.DemoTenantSummit));
+
+        var controller = view.Services.GetRequiredService<ITenantController>();
+        var signedIn = await controller.GetProfile(TestContext.CancellationToken);
+
+        view.Services.GetRequiredService<WorkbenchScenarioState>().Set(plain with { Auth = WorkbenchAuthState.SignedOut });
+        var visitor = await controller.GetProfile(TestContext.CancellationToken);
+
+        Assert.IsNotNull(signedIn.AccentColor);
+        Assert.AreEqual(signedIn.Id, visitor.Id);
+        Assert.AreEqual(signedIn.LogoId, visitor.LogoId);
+        Assert.AreEqual(signedIn.AccentColor, visitor.AccentColor);
     }
     //#endif
     //#if (module == "Admin")
