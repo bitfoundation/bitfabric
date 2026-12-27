@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>Ingen tenant alls</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>Inaktiverad i den enda tenanten</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>En enhet för mycket</value>
     </data>
@@ -1247,6 +1250,9 @@ Mer i [dina inställningar](/settings).</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>Appens sida med de tenants som användaren tillhör eller har bjudits in till.</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>Av varje sort</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>Diagnostik</value>

@@ -1,4 +1,8 @@
 //+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
+
+//#endif
 namespace Boilerplate.WorkbenchTests.Features.Chrome;
 
 /// <summary>The app's account menu in a view: the accounts, signing in and out, the tenant, time zone, notifications and accent, which change the view instead of calling a server.</summary>
@@ -236,7 +240,7 @@ public class AccountUITests : AppViewPageTest
         var tenants = AccountMenu.GetByRole(AriaRole.Radiogroup, new() { Name = AppStrings.SwitchTenant, Exact = true });
         var headOffice = tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantSummit, Exact = true });
 
-        await Expect(tenants.GetByRole(AriaRole.Radio)).ToHaveCountAsync(WorkbenchDemoUsers.TenantKeys.Count);
+        await Expect(tenants.GetByRole(AriaRole.Radio)).ToHaveCountAsync(TenantSamples.All(key => key).Count);
         await Expect(tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantWillow, Exact = true })).ToBeCheckedAsync();
         await Expect(MenuItem(AppStrings.ManageMyTenants)).ToBeVisibleAsync();
         await Expect(MenuItem(AppStrings.SignOut)).ToHaveCountAsync(0);
@@ -276,6 +280,27 @@ public class AccountUITests : AppViewPageTest
         await Press(MenuItem(AppStrings.ManageMyTenants));
 
         await ExpectTheViewOn("my-tenants");
+    }
+
+    [TestMethod]
+    public async Task TheListOfTenants_Should_MarkAnInvitationAndATenantThatDisabledTheUser()
+    {
+        await OpenWorkbench("theme", "?user=2");
+
+        await OpenAccountMenu();
+        await Press(MenuItem(AppStrings.Tenant));
+
+        var tenants = AccountMenu.GetByRole(AriaRole.Radiogroup, new() { Name = AppStrings.SwitchTenant, Exact = true });
+
+        await Expect(tenants.GetByRole(AriaRole.Radio, new() { NameRegex = new Regex($"^Hoorn shop.*{Regex.Escape(AppStrings.TenantAccessDisabled)}") })).ToBeDisabledAsync();
+        await Expect(tenants.GetByRole(AriaRole.Radio, new() { NameRegex = new Regex($"^Leiden shop.*{Regex.Escape(AppStrings.PendingInvitation)}") })).ToBeEnabledAsync();
+
+        // Entering it accepts the invitation.
+        await Press(tenants.GetByText("Leiden shop", new() { Exact = true }));
+        await Press(MenuItem(AppStrings.Tenant));
+
+        await Expect(tenants.GetByRole(AriaRole.Radio, new() { Name = "Leiden shop", Exact = true })).ToBeCheckedAsync();
+        await Expect(tenants.GetByText(AppStrings.PendingInvitation)).ToHaveCountAsync(0);
     }
     //#endif
 

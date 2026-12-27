@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>Geen enkele tenant</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>Uitgeschakeld in de enige tenant</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Eén apparaat te veel</value>
     </data>
@@ -1247,6 +1250,9 @@ Meer in [je instellingen](/settings).</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>De pagina van de app met de tenants waar de gebruiker bij hoort of voor is uitgenodigd.</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>Van elke soort</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>Diagnose</value>

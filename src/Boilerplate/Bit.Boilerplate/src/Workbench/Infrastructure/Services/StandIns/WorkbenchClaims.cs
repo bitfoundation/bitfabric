@@ -41,10 +41,20 @@ public static class WorkbenchClaims
 
         var user = WorkbenchDemoUsers.Find(scenario.User);
         string[] features = user.Features ?? [.. (user.Role is AppRoles.Members ? AppFeatures.GetMembersFeatures() : AppFeatures.GetRoleImpliedFeatures(role => role == user.Role)).Select(feature => feature.Value)];
+        string[] groups = [user.Role];
+        //#if (multitenant == true)
+
+        // As on the server: without a tenant a tenant's groups give nothing, and a global admin's group is no tenant's.
+        if (tenantId is null && user.Role is not AppRoles.GlobalAdmin)
+        {
+            groups = [];
+            features = [];
+        }
+        //#endif
 
         // The admin groups have unlimited privileged sessions (AppQuotas.GetRoleImpliedQuotas); anyone else gets the server's MaxPrivilegedSessionsCount.
         //#if (multitenant == true)
-        var maxPrivilegedSessions = user.Role is AppRoles.GlobalAdmin or AppRoles.TenantAdmin ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;
+        var maxPrivilegedSessions = groups is [AppRoles.GlobalAdmin or AppRoles.TenantAdmin] ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;
         //#else
         //#if (IsInsideProjectTemplate == true)
         /*
@@ -60,7 +70,7 @@ public static class WorkbenchClaims
             new(ClaimTypes.NameIdentifier, UserIdOf(scenario.User).ToString()),
             new(ClaimTypes.Name, user.Email),
             new(ClaimTypes.Email, user.Email),
-            new(ClaimTypes.Role, user.Role),
+            .. groups.Select(group => new Claim(ClaimTypes.Role, group)),
             new(AppClaimTypes.SESSION_ID, CurrentSessionId.ToString()),
             new(AppClaimTypes.METHOD, "Password"),
             // A session of an account with two-factor on signed in with it.

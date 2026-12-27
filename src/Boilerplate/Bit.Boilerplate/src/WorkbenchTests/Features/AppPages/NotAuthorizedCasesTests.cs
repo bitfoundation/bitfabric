@@ -78,6 +78,17 @@ public class NotAuthorizedCasesTests
     }
 
     [TestMethod]
+    public async Task Disabled_Should_NameTheTenantAndLeadToManageMyTenants()
+    {
+        await using var page = await CasePage.Open(NotAuthorizedHost.DisabledCase);
+
+        page.Shows(string.Format(CultureInfo.CurrentCulture, AppStrings.UserDisabledInTenant, "Leiden shop"));
+        page.DoesNotShow(AppStrings.PendingInvitations, AppStrings.YourTenants);
+
+        Assert.HasCount(1, page.Links(AppStrings.ManageMyTenants));
+    }
+
+    [TestMethod]
     public async Task OtherTenant_Should_NameTheTenantWithoutAccessAndOpenThePageInAnother()
     {
         await using var page = await CasePage.Open(NotAuthorizedHost.OtherTenantCase);

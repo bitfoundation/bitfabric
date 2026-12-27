@@ -20,6 +20,7 @@ public partial class NotAuthorizedHost
     public const string InvitedCase = "invited";
     public const string ManyTenantsCase = "many-tenants";
     public const string NoTenantsCase = "no-tenants";
+    public const string DisabledCase = "disabled";
     public const string OtherTenantCase = "other-tenant";
     //#endif
     public const string PrivilegeCase = "privilege";
@@ -105,17 +106,10 @@ public partial class NotAuthorizedHost
             .. viewUser.Where(claim => identity.Contains(claim.Type)),
             .. ClaimsOf(Scenario with { Auth = WorkbenchAuthState.SignedIn, User = admin }).Where(claim => identity.Contains(claim.Type) is false
                 && session.Contains(claim.Type) is false
-                && (claim.Type is not (AppClaimTypes.FEATURES or ClaimTypes.Role) || GivesFeatures(lacks))),
+                && (claim.Type is not (AppClaimTypes.FEATURES or ClaimTypes.Role) || lacks.LacksFeature is false)),
             new(AppClaimTypes.PRIVILEGED_SESSION, access.LacksPrivilege ? "false" : "true"),
             new(AppClaimTypes.MAX_PRIVILEGED_SESSIONS, lacks.MaxDevices.ToString(CultureInfo.InvariantCulture))
         ];
-
-        //#if (multitenant == true)
-        if (lacks.TenantId is { } tenantId)
-        {
-            claims.Add(new(AppClaimTypes.TENANT_ID, tenantId.ToString()));
-        }
-        //#endif
 
         if (lacks.LacksElevation is false)
         {
@@ -128,21 +122,12 @@ public partial class NotAuthorizedHost
         }
 
         return new(new ClaimsIdentity(claims, authenticationType: "Workbench", nameType: ClaimTypes.Name, roleType: ClaimTypes.Role));
-    }
 
-    private static IReadOnlyList<Claim> ClaimsOf(WorkbenchScenario scenario) => WorkbenchClaims.Of(scenario
-        //#if (multitenant == true)
-        , tenantId: null
-        //#endif
-        );
-
-    private static bool GivesFeatures(WorkbenchAccessCase lacks)
-    {
-        //#if (multitenant == true)
-        // As the server's: without a tenant a tenant's groups give nothing, and a global admin's group is no tenant's.
-        if (lacks.TenantId is null && lacks.IsGlobalAdmin is false) return false;
-        //#endif
-        return lacks.LacksFeature is false;
+        IReadOnlyList<Claim> ClaimsOf(WorkbenchScenario scenario) => WorkbenchClaims.Of(scenario
+            //#if (multitenant == true)
+            , lacks.TenantId
+            //#endif
+            );
     }
 
     private WorkbenchAccessCase CaseOf(string chosenCase) => chosenCase switch
@@ -152,6 +137,7 @@ public partial class NotAuthorizedHost
         InvitedCase => new() { TenantId = null, Tenants = [Summit(TenantMembershipStatus.Invited)] },
         ManyTenantsCase => new() { TenantId = null, IsGlobalAdmin = true, Tenants = [.. ManyTenants()] },
         NoTenantsCase => new() { TenantId = null },
+        DisabledCase => new() { TenantId = null, Tenants = [Tenant(3, "Leiden shop", TenantMembershipStatus.Disabled)] },
         OtherTenantCase => new() { LacksFeature = true, Tenants = [Willow(TenantMembershipStatus.Member), Summit(TenantMembershipStatus.Member), Tenant(3, "Leiden shop", TenantMembershipStatus.Disabled)] },
         EverythingCase => new() { TenantId = null, LacksElevation = true, Devices = Devices(3), Tenants = [Willow(TenantMembershipStatus.Member), Summit(TenantMembershipStatus.Member)] },
         //#else

@@ -402,6 +402,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>कोई टेनेंट नहीं</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>एकमात्र टेनेंट में अक्षम</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>एक डिवाइस ज़्यादा</value>
     </data>
@@ -1247,6 +1250,9 @@
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
         <value>ऐप का वह पेज जिसमें वे टेनेंट्स हैं जिनका उपयोगकर्ता सदस्य है या जिनमें उसे आमंत्रित किया गया है।</value>
+    </data>
+    <data name="MyTenantsEveryKind" xml:space="preserve">
+        <value>हर तरह के</value>
     </data>
     <data name="AppDiagnosticTitle" xml:space="preserve">
         <value>निदान</value>

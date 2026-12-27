@@ -609,6 +609,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>Ningún equipo</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>Deshabilitado en su único equipo</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Un dispositivo de más</value>
     </data>

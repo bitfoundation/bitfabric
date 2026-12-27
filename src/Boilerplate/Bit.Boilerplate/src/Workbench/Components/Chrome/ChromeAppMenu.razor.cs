@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 //#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
 using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
 
@@ -18,6 +19,7 @@ public partial class ChromeAppMenu
     private BitChoiceGroupItem<string>[] cultures = [];
     //#if (multitenant == true)
     private BitChoiceGroupItem<string>[] tenants = [];
+    private HashSet<string> pendingInvitationTenantIds = [];
     //#endif
 
     [AutoInject] private ChromeStore chromeStore = default!;
@@ -68,9 +70,21 @@ public partial class ChromeAppMenu
     //#if (multitenant == true)
     private void ShowTenants()
     {
-        tenants = [.. workbenchTenants.Members.Select(tenant => new BitChoiceGroupItem<string> { Value = tenant.Id.ToString(), Text = tenant.DisplayName })];
+        var listed = workbenchTenants.Listed;
+
+        pendingInvitationTenantIds = [.. listed.Where(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited).Select(tenant => tenant.Id.ToString())];
+
+        tenants = [.. listed.Select(tenant => new BitChoiceGroupItem<string>
+        {
+            Value = tenant.Id.ToString(),
+            Text = tenant.DisplayName,
+            IsDisabled = tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled
+        })];
+
         showTenants = true;
     }
+
+    private bool IsPendingInvitation(string? tenantId) => tenantId is not null && pendingInvitationTenantIds.Contains(tenantId);
 
     //#endif
     /// <summary>Opens the Settings page on its Profile section, as the app's link to its profile does.</summary>

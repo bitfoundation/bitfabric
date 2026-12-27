@@ -609,6 +609,9 @@
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
         <value>没有任何团队</value>
     </data>
+    <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
+        <value>在唯一的团队中被禁用</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>多了一台设备</value>
     </data>
