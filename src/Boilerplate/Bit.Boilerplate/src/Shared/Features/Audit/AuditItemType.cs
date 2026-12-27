@@ -12,6 +12,8 @@ public enum AuditItemType
     Setting,
     /// <summary>A Hangfire job: the row's item id is the job's.</summary>
     BackgroundJob,
+    /// <summary>A table of the app's database, which the row names in its title: it has no item id.</summary>
+    Table,
     //#if (multitenant == true)
     Tenant,
     //#endif

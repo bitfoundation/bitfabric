@@ -16,6 +16,7 @@ public static class TestSiteAccounts
     private static readonly Lazy<Task<TestSiteAccount>> member = new(SignUpMember, LazyThreadSafetyMode.ExecutionAndPublication);
     private static readonly Lazy<Task<TestSiteAccount>> globalAdminPassword = new(CheckGlobalAdminPassword, LazyThreadSafetyMode.ExecutionAndPublication);
     private static readonly Lazy<Task<GlobalAdminSession>> globalAdmin = new(ConnectGlobalAdmin, LazyThreadSafetyMode.ExecutionAndPublication);
+    private static readonly SemaphoreSlim globalAdminGate = new(1, 1);
 
     private static int reported;
 
@@ -39,7 +40,8 @@ public static class TestSiteAccounts
 
     /// <summary>
     /// The run-long session of the global admin, signed in with its authenticator's code, and its <c>/dev-mcp</c>,
-    /// through which a journey reads the codes the deployment mails. Disposed at the end of the run.
+    /// through which a journey reads the codes the deployment mails. A run can outlast the 30 minutes <c>/dev-mcp</c> takes
+    /// a session after its last confirmation, so it is confirmed again on the way. Disposed at the end of the run.
     /// </summary>
     public static async Task<GlobalAdminSession> GlobalAdmin()
     {
@@ -47,7 +49,11 @@ public static class TestSiteAccounts
 
         try
         {
-            return await globalAdmin.Value;
+            var session = await globalAdmin.Value;
+
+            await KeepConfirmed(session);
+
+            return session;
         }
         catch (AssertInconclusiveException)
         {
@@ -256,6 +262,28 @@ public static class TestSiteAccounts
             await client.DisposeAsync();
             throw;
         }
+    }
+
+    private static async Task KeepConfirmed(GlobalAdminSession session)
+    {
+        if (IsConfirmed())
+            return;
+
+        await globalAdminGate.WaitAsync();
+        try
+        {
+            if (IsConfirmed() is false)
+            {
+                await session.Client.EnterElevatedAccess(TwoFactorCode(Secret("TestSite:GlobalAdminAuthenticatorKey")), CancellationToken.None);
+            }
+        }
+        finally
+        {
+            globalAdminGate.Release();
+        }
+
+        // Long enough for whatever one test does with /dev-mcp.
+        bool IsConfirmed() => IAuthTokenProvider.ParseAccessToken(session.Client.AccessToken, validateExpiry: false).GetElevatedSessionExpiresOn() > DateTimeOffset.UtcNow.AddMinutes(15);
     }
 
     /// <summary>

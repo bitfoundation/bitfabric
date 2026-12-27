@@ -22,5 +22,7 @@ public enum AuditAction
     Disabled,
     Enabled,
     /// <summary>Opened what only some may read, such as a background job's arguments.</summary>
-    Viewed
+    Viewed,
+    /// <summary>Read rows of a database table through <c>/dev-mcp</c>.</summary>
+    DataRead
 }

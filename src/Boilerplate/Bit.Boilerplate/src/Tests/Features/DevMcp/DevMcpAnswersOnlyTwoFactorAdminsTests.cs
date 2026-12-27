@@ -104,7 +104,7 @@ public class DevMcpAnswersOnlyTwoFactorAdminsTests
             Assert.AreEqual(healthJson["status"]!.GetValue<string>(), publicStatus, "The agent and the load balancer must be told the same.");
         }
 
-        // ---- Its tools work on the admin's ordinary session, with no step-up ----
+        // ---- Its tools work on the admin's own session, which the second factor she just signed in with confirmed ----
         Assert.Contains("issuer", await DevMcpTestUtils.CallText(mcp, "GetDeploymentInfo", [], cancellationToken), StringComparison.OrdinalIgnoreCase);
         Assert.Contains("rows", await DevMcpTestUtils.CallText(mcp, "QueryEntity", new() { ["entity"] = "User", ["select"] = new[] { "Id", "Email" }, ["take"] = 1 }, cancellationToken),
             StringComparison.OrdinalIgnoreCase);

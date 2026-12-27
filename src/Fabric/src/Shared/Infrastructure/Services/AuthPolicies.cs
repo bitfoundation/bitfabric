@@ -23,6 +23,13 @@ public class AuthPolicies
     public const string ELEVATED_ACCESS = nameof(ELEVATED_ACCESS);
 
     /// <summary>
+    /// <see cref="ELEVATED_ACCESS"/> for a session of the app itself, and nothing more of a connected application's token
+    /// (<see cref="AppClaimTypes.OAUTH_CLIENT_ID"/>): the user confirmed it's them when they approved the application, and
+    /// nobody is there to ask while it works.
+    /// </summary>
+    public const string ELEVATED_OR_OAUTH_TOKEN = nameof(ELEVATED_OR_OAUTH_TOKEN);
+
+    /// <summary>
     /// This session completed a two-factor sign-in, which the <c>amr=mfa</c> claim of RFC 8176 says. Unlike
     /// <see cref="ELEVATED_ACCESS"/> it does not expire, so it suits a capability a caller holds open for a long time.
     /// Combine it with a feature policy to keep that capability away from power users who have not turned 2FA on -

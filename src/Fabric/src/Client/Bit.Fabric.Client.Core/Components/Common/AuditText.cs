@@ -34,6 +34,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.Disabled => localizer[nameof(AppStrings.AuditActionDisabled)],
         AuditAction.Enabled => localizer[nameof(AppStrings.AuditActionEnabled)],
         AuditAction.Viewed => localizer[nameof(AppStrings.AuditActionViewed)],
+        AuditAction.DataRead => localizer[nameof(AppStrings.AuditActionDataRead)],
         _ => action.ToString()
     };
 
@@ -94,6 +95,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditItemType.UserGroup => localizer[nameof(AppStrings.AuditItemUserGroup)],
         AuditItemType.Setting => localizer[nameof(AppStrings.AuditItemSetting)],
         AuditItemType.BackgroundJob => localizer[nameof(AppStrings.AuditItemBackgroundJob)],
+        AuditItemType.Table => localizer[nameof(AppStrings.AuditItemTable)],
         AuditItemType.Tenant => localizer[nameof(AppStrings.Tenant)],
         AuditItemType.Project => localizer[nameof(AppStrings.MonitoringProject)],
         AuditItemType.Monitoring => localizer[nameof(AppStrings.MonitoringEnvironment)],
@@ -133,6 +135,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.Disabled => BitIconName.BlockContact,
         AuditAction.Enabled => BitIconName.Accept,
         AuditAction.Viewed => BitIconName.View,
+        AuditAction.DataRead => BitIconName.ReadingMode,
         _ => BitIconName.History
     };
 
@@ -143,6 +146,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditItemType.User => BitIconName.Contact,
         AuditItemType.Setting => BitIconName.Settings,
         AuditItemType.BackgroundJob => BitIconName.TaskManager,
+        AuditItemType.Table => BitIconName.Table,
         AuditItemType.Tenant => BitIconName.Org,
         AuditItemType.Project => BitIconName.ProjectCollection,
         AuditItemType.Monitoring => BitIconName.Health,
@@ -162,7 +166,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     {
         AuditAction.Created or AuditAction.MemberAdded or AuditAction.FeatureGranted or AuditAction.Enabled => BitColor.Success,
         AuditAction.Deleted or AuditAction.SessionRevoked or AuditAction.MemberRemoved or AuditAction.FeatureRevoked or AuditAction.Disabled => BitColor.Error,
-        AuditAction.Updated or AuditAction.QuotaChanged or AuditAction.PersonalDataExported or AuditAction.Viewed => BitColor.Info,
+        AuditAction.Updated or AuditAction.QuotaChanged or AuditAction.PersonalDataExported or AuditAction.Viewed or AuditAction.DataRead => BitColor.Info,
         AuditAction.SignInFailed or AuditAction.TwoFactorDisabled => BitColor.Warning,
         _ => BitColor.Tertiary
     };
@@ -231,7 +235,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     }
 
     /// <summary>Whether a field holds a name, an address, an id or a color Persian shows in Latin digits, like the app's other technical text.</summary>
-    public static bool HasLatinDigits(string field) => field is "Session" or "Email" or "PhoneNumber" or "AccentColor" or "Address" or "WebsiteUrl"
+    public static bool HasLatinDigits(string field) => field is "Session" or "Columns" or "Jobs" or "Email" or "PhoneNumber" or "AccentColor" or "Address" or "WebsiteUrl"
         or "Slug" or "CustomHostname" or "SupportAddress" or "TimeZoneId" or "FirstCommit" or "LogoId" or "Name";
 
     /// <summary>A field by the name the app shows it under: the label of the page that edits it, the AppStrings key of the same name, such as Email, or a quota's name key.</summary>
@@ -240,6 +244,9 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         "IsActive" => localizer[nameof(AppStrings.Active)],
         "Value" => localizer[nameof(AppStrings.AuditFieldValue)],
         "JobState" => localizer[nameof(AppStrings.AuditFieldJobState)],
+        "Jobs" => localizer[nameof(AppStrings.BackgroundJobsTitle)],
+        "Columns" => localizer[nameof(AppStrings.AuditFieldColumns)],
+        "Rows" => localizer[nameof(AppStrings.AuditFieldRows)],
         "Feature" => localizer[nameof(AppStrings.AuditFieldFeature)],
         "Member" or "User" => localizer[nameof(AppStrings.AuditFieldMember)],
         "Session" => localizer[nameof(AppStrings.AuditFieldSession)],
@@ -367,7 +374,10 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     }
 
     /// <summary>A value too long for a line or of more than one line, such as a description, which a page shows behind "Show changes".</summary>
-    public static bool IsLongText(AuditChangeDto change) => IsLong(change.Before) || IsLong(change.After);
+    public static bool IsLongText(AuditChangeDto change) => IsList(change.Field) is false && (IsLong(change.Before) || IsLong(change.After));
+
+    /// <summary>The columns or the jobs a read names, shown as they are however many they are: nothing was changed or added.</summary>
+    private static bool IsList(string field) => field is "Columns" or "Jobs";
 
     private static bool IsLong(string? value) => value is { Length: > 80 } || value?.Contains('\n') is true;
 

@@ -1870,6 +1870,18 @@
   <data name="AuditFieldJobState" xml:space="preserve">
     <value>État</value>
   </data>
+  <data name="AuditActionDataRead" xml:space="preserve">
+    <value>Lu</value>
+  </data>
+  <data name="AuditItemTable" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="AuditFieldColumns" xml:space="preserve">
+    <value>Colonnes</value>
+  </data>
+  <data name="AuditFieldRows" xml:space="preserve">
+    <value>Lignes</value>
+  </data>
   <data name="Date" xml:space="preserve">
     <value>Date</value>
   </data>

@@ -12,7 +12,8 @@ internal static class DevMcpTestUtils
     /// <summary>
     /// /dev-mcp needs the System.DevTools_Use feature AND <see cref="AuthPolicies.TFA_ENABLED"/>, so the account has to hold
     /// both. TFA_ENABLED is the amr=mfa claim, which only a real two-factor sign-in produces - so this enrols an
-    /// authenticator and signs in through it rather than flipping a column.
+    /// authenticator and signs in through it rather than flipping a column. Such a sign-in also confirms the session for the
+    /// 30 minutes <see cref="AuthPolicies.ELEVATED_OR_OAUTH_TOKEN"/> asks for.
     /// </summary>
     public static async Task<(string Email, TestAccountUtils.GlobalAdminGrant Grant)> SignInAsGlobalAdmin(
         AppClient client, CancellationToken cancellationToken)

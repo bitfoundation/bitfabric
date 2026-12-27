@@ -6,13 +6,18 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
 
 ## Requirements
 
-- **A row says who did what, to which item, what changed, when and from where.** Who: the user, or System for the app's own work, such as the AI's picture check. What: added, changed, deleted, signed in, failed to sign in, changed password, turned on two-factor, ended a session, disabled or enabled a user, granted a feature, added a member, exported personal data, viewed what only some may read (a background job's arguments, `background-jobs.md`). The item: its kind (product, category, user group, user, account, background job) and its name at the time. What changed: each field, with its value before and after. From where: the browser and operating system, and the IP address. A row about someone's account, such as an admin ending their session, also names whose account it is.
+- **A row says who did what, to which item, what changed, when and from where.** Who: the user, or System for the app's own work, such as the AI's picture check. What: added, changed, deleted, signed in, failed to sign in, changed password, turned on two-factor, ended a session, disabled or enabled a user, granted a feature, added a member, exported personal data, viewed what only some may read (a background job's arguments, `background-jobs.md`), read rows of a database table through `/dev-mcp`. The item: its kind (product, category, user group, user, account, background job, database table) and its name at the time. What changed: each field, with its value before and after. From where: the browser and operating system, and the IP address. A row about someone's account, such as an admin ending their session, also names whose account it is.
   - Acceptance: changing a product's price from $42,990 to $39,990 writes one row with `Price: $42,990 → $39,990`, the user, the time, the device and the IP.
 - **What is recorded:** adding, changing and deleting products, their pictures included, categories, user groups and users; approving and rejecting a product's review; disabling and enabling a user; granting and revoking features and quotas; adding and removing a group's members; saving and resetting a setting on the App settings page (`app-settings.md`), the whole app's value or a tenant's; sign-ins, failed sign-ins, password changes, two-factor turned on or off, ended sessions; and exporting personal data, by the user or by an admin.
 <!--#if (multitenant == true)-->
   Also creating, editing and deleting a tenant, inviting someone into it and taking a member out.
 <!--#endif-->
   - Acceptance: opening a page or a product writes no row, and neither does adding a to-do item.
+- **What is read through `/dev-mcp`** (`connected-apps.md`) is in the log before the answer goes out. A query or an aggregate: the table, the columns it returned or filtered by, and how many rows it read. A job's arguments: the job, or, for a list, one row with the ids of the jobs in it. A value that was read, or that a filter names, is never in the row.
+  - Acceptance: a query for one user by email writes one row without that email. A refused query writes none.
+<!--#if (multitenant == true)-->
+  - The rows belong to no tenant, whichever the reader is signed into: a tenant's admin doesn't see them.
+<!--#endif-->
 - **A long text, such as a product's description, is recorded whole and shown behind Show changes.** The row says the description was added, changed or deleted, and Show changes opens its text before and after, paragraph by paragraph.
 
 - **A secret never reaches a row.** A password, a token, a key or a one-time code is recorded as changed, never with its value.
@@ -52,7 +57,7 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
 - **One tenant at a time, so no `Audit_View_Global`.** The log shows the tenant the user is signed into, the way the Products page shows a global admin one tenant's products. A page that shows several tenants' rows together would be the place for `Audit_View_Global`.
 <!--#endif-->
 - **To-do items aren't recorded:** they are a user's own, and the to-do page already shows them.
-- **Reading isn't recorded**, except a personal data export. That one is a record of who answered which access request and when (GDPR Article 15), the accountability Article 5(2) asks for, and the user sees it in their own activity.
+- **Reading isn't recorded**, except a personal data export, a background job's arguments and what is read through `/dev-mcp`. The last two reach what no other page shows, a one-time code in an email's job and every table, so the log says who looked at what; it leaves the values out, or it would hold the data a second time. The export is a record of who answered which access request and when (GDPR Article 15), the accountability Article 5(2) asks for, and the user sees it in their own activity.
 - **A failed sign-in counts only on an account that exists.** Locking the account after a few failures already caps how many rows one account gets; attempts on unknown emails would let a bot fill the table.
 - **Another person's row about your account shows who and when, not their device or IP.** The user needs to know who acted on their account; the admin's device and address are the admin's own data. Their email shows only when they have no name.
 - **A row belongs to the tenant the change happened in**: an ended session to the tenant it was signed into, whichever tenant's list the admin ended it from, and a member disabled in a tenant to that tenant, which the row names. Disabling the account itself happens in none, so only a global admin's log shows it.

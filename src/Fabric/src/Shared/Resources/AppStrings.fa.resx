@@ -1734,6 +1734,18 @@
   <data name="AuditFieldJobState" xml:space="preserve">
     <value>وضعیت</value>
   </data>
+  <data name="AuditActionDataRead" xml:space="preserve">
+    <value>خوانده شد</value>
+  </data>
+  <data name="AuditItemTable" xml:space="preserve">
+    <value>جدول</value>
+  </data>
+  <data name="AuditFieldColumns" xml:space="preserve">
+    <value>ستون‌ها</value>
+  </data>
+  <data name="AuditFieldRows" xml:space="preserve">
+    <value>ردیف‌ها</value>
+  </data>
   <data name="AboutThisAppTitle" xml:space="preserve">
     <value>اپی که از آن استفاده می‌کنید</value>
   </data>

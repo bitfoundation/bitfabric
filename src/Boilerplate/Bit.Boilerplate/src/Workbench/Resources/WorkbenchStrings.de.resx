@@ -1248,6 +1248,9 @@ Mehr in [Ihren Einstellungen](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Zuerst Zwei-Faktor nötig</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Ein KI-Tool für dev-mcp</value>
+    </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>System-Prompts</value>
     </data>

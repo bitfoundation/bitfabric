@@ -803,6 +803,9 @@
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>需先开启双重验证</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>用于 dev-mcp 的 AI 工具</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>一键登录按钮</value>
     </data>

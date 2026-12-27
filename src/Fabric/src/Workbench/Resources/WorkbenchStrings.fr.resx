@@ -803,6 +803,9 @@ Plus dans [vos paramètres](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Double authentification requise d’abord</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Un outil d’IA pour dev-mcp</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Bouton en un geste</value>
     </data>
