@@ -234,7 +234,7 @@ public static partial class LandingChatEndpoints
 #pragma warning restore OPENAI001
 
             // Runs the gallery chat's ShowSamples (See LandingChatService); a sample's chat has no tools
-            chatClient.UseFunctionInvocation()
+            chatClient.UseFunctionInvocation(configure: loop => loop.MaximumIterationsPerRequest = 8)
                 .UseLogging()
                 .UseOpenTelemetry();
         }

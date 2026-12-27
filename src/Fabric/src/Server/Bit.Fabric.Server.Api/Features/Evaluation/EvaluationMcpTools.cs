@@ -50,7 +50,7 @@ public class EvaluationMcpTools(IConfiguration configuration)
 
     private readonly PartitionedRateLimiter<HttpContext> everyone = Limiter(_ => "everyone", configuration.GetValue("EvaluationMcp:CallsPerDay", CallsPerDay), TimeSpan.FromDays(1));
 
-    private readonly PartitionedRateLimiter<HttpContext> perCaller = Limiter(Caller, configuration.GetValue("EvaluationMcp:CallsPerHour", CallsPerHour), TimeSpan.FromHours(1));
+    private readonly PartitionedRateLimiter<HttpContext> perCaller = Limiter(RateLimitOptionsExtensions.GetPartitionKey, configuration.GetValue("EvaluationMcp:CallsPerHour", CallsPerHour), TimeSpan.FromHours(1));
 
     private static PartitionedRateLimiter<HttpContext> Limiter(Func<HttpContext, string> partition, int permits, TimeSpan window)
         => PartitionedRateLimiter.Create<HttpContext, string>(context =>
@@ -244,18 +244,6 @@ public class EvaluationMcpTools(IConfiguration configuration)
             : response.Text;
     }
 
-    /// <summary>
-    /// One caller for a rate limit: an IPv4 address, or an IPv6 address's /64, which one home or server holds whole and could
-    /// otherwise spread its calls across.
-    /// </summary>
-    private static string Caller(HttpContext context)
-    {
-        if (context.Connection.RemoteIpAddress is { AddressFamily: System.Net.Sockets.AddressFamily.InterNetworkV6 } ip && ip.IsIPv4MappedToIPv6 is false)
-            return $"ip6:{Convert.ToHexString(ip.GetAddressBytes(), 0, 8)}";
-
-        return RateLimitOptionsExtensions.GetPartitionKey(context);
-    }
-
     /// <summary>The tools, sharing <paramref name="calls"/> calls between them; past that, each says to answer with what it has.</summary>
     private static IEnumerable<AIFunction> Limited(AIFunction[] tools, int calls)
     {
@@ -266,7 +254,7 @@ public class EvaluationMcpTools(IConfiguration configuration)
 
     /// <summary>
     /// Runs while calls are left. The first call past them tells the model to answer; one more ends the agent's loop, so the
-    /// model can't keep asking for rounds the server pays for (the loop's own limit is the shared chat client's, and far higher).
+    /// model can't keep asking for rounds the server pays for (the loop's own limit is the shared chat client's).
     /// </summary>
     private sealed class LimitedFunction(AIFunction inner, Func<int> take) : DelegatingAIFunction(inner)
     {

@@ -249,7 +249,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 
         var callerId = User.IsAuthenticated()
             ? User.GetUserId()
-            : new Guid(SHA256.HashData(Encoding.UTF8.GetBytes($"visitor:{HttpContext.Connection.RemoteIpAddress}")).AsSpan(0, 16));
+            : new Guid(SHA256.HashData(Encoding.UTF8.GetBytes($"visitor:{RateLimitOptionsExtensions.GetAddressKey(HttpContext)}")).AsSpan(0, 16));
 
         var answerSdp = await voiceCallRunner.Start(new(CallerId: callerId,
                                                         User: User.Clone(),

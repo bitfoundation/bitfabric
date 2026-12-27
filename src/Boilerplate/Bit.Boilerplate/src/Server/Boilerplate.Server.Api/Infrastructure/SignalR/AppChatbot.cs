@@ -347,8 +347,11 @@ public partial class AppChatbot
     /// <summary>What a voice call is told of the conversation so far: the text chat's rules, applied to the history it's sent (See VoiceCallRunner).</summary>
     public AiChatMessage[] BelievableHistory(IEnumerable<AiChatMessage> history)
     {
+        var characters = 0;
+
         return [.. history.Where(m => string.IsNullOrWhiteSpace(m.Content) is false && m.Content.Length <= AiChatMessage.MaxContentLength)
                           .TakeLast(MaxMessagesInHistory)
+                          .Reverse().TakeWhile(m => (characters += m.Content!.Length) <= MaxCharactersInHistory).Reverse()
                           .Select(m => m.Role is AiChatMessageRole.Assistant && answerSigner.Verify(m.Content, m.Signature) is false
                               ? new AiChatMessage { Role = AiChatMessageRole.User, Content = m.Content }
                               : m)];
@@ -453,6 +456,9 @@ public partial class AppChatbot
     /// <inheritdoc cref="AiChatProtocol.MaxHistory"/>
     private const int MaxMessagesInHistory = AiChatProtocol.MaxHistory;
 
+    /// <summary>How much of the conversation the model is sent, newest first: the caller writes it, and it's paid for with every question.</summary>
+    private const int MaxCharactersInHistory = 60_000;
+
     /// <summary>
     /// The conversation is sent in full with every question, so an unbounded history grows the prompt (and its cost)
     /// without limit until the provider rejects it for exceeding the context window.
@@ -463,6 +469,9 @@ public partial class AppChatbot
         {
             chatMessages.RemoveRange(0, chatMessages.Count - MaxMessagesInHistory);
         }
+
+        var characters = 0;
+        chatMessages.RemoveRange(0, chatMessages.FindLastIndex(message => (characters += message.Text.Length) > MaxCharactersInHistory) + 1);
 
         var pictures = 0;
 
