@@ -1,0 +1,12 @@
+@attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AppFeatures.Todo.Todo_Manage_Self)]
+@inherits WorkbenchComponentBase
+
+@if (isReady)
+{
+    <Boilerplate.Client.Core.Components.Pages.OfflineTodoPage />
+}
+else
+{
+    <Boilerplate.Client.Core.Components.Common.LoadingComponent />
+}

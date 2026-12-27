@@ -1111,6 +1111,24 @@
     <data name="AppTodoDescription" xml:space="preserve">
         <value>The app's own to-do list, on a short demo list.</value>
     </data>
+    <data name="AppOfflineTodoTitle" xml:space="preserve">
+        <value>Todo (Offline)</value>
+    </data>
+    <data name="AppOfflineTodoDescription" xml:space="preserve">
+        <value>The app's own to-do list that works without internet, on a short demo list.</value>
+    </data>
+    <data name="OfflineTodoSwitchSync" xml:space="preserve">
+        <value>Sync</value>
+    </data>
+    <data name="OfflineTodoCaseSynced" xml:space="preserve">
+        <value>Synced</value>
+    </data>
+    <data name="OfflineTodoCaseOffline" xml:space="preserve">
+        <value>Offline</value>
+    </data>
+    <data name="OfflineTodoCaseDecision" xml:space="preserve">
+        <value>Needs a decision</value>
+    </data>
     <data name="AppTermsTitle" xml:space="preserve">
         <value>Terms</value>
     </data>

@@ -1111,6 +1111,24 @@
     <data name="AppTodoDescription" xml:space="preserve">
         <value>قائمة مهام التطبيق نفسه، على قائمة تجريبية قصيرة.</value>
     </data>
+    <data name="AppOfflineTodoTitle" xml:space="preserve">
+        <value>قائمة أعمال (غير متصل)</value>
+    </data>
+    <data name="AppOfflineTodoDescription" xml:space="preserve">
+        <value>قائمة مهام التطبيق نفسه التي تعمل دون إنترنت، على قائمة تجريبية قصيرة.</value>
+    </data>
+    <data name="OfflineTodoSwitchSync" xml:space="preserve">
+        <value>المزامنة</value>
+    </data>
+    <data name="OfflineTodoCaseSynced" xml:space="preserve">
+        <value>تمت المزامنة</value>
+    </data>
+    <data name="OfflineTodoCaseOffline" xml:space="preserve">
+        <value>غير متصل</value>
+    </data>
+    <data name="OfflineTodoCaseDecision" xml:space="preserve">
+        <value>تحتاج إلى قرار</value>
+    </data>
     <data name="AppTermsTitle" xml:space="preserve">
         <value>الشروط</value>
     </data>
