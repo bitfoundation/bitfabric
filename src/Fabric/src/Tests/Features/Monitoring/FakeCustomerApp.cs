@@ -1,3 +1,4 @@
+using System.IO.Pipelines;
 using System.Net;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
@@ -22,7 +23,19 @@ public sealed class FakeCustomerApp
     /// <summary>One per handler pipeline the http client factory builds, all answering from the same fake app.</summary>
     public sealed class Handler(FakeCustomerApp app) : DelegatingHandler
     {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => app.Answer(request, cancellationToken);
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var response = await app.Answer(request, cancellationToken);
+
+            if (app.BeforeSending is { } beforeSending)
+            {
+                await beforeSending(request.RequestUri!.AbsolutePath);
+                // As the socket would, for a caller that gave up meanwhile.
+                cancellationToken.ThrowIfCancellationRequested();
+            }
+
+            return response;
+        }
     }
 
     /// <summary>The app's own address.</summary>
@@ -83,6 +96,9 @@ public sealed class FakeCustomerApp
         Security = new() { RateLimitPolicies = ["identity"], PasskeysEnabled = true, SignUpOpen = true }
     };
 
+    /// <summary>What <c>/bitfabric/v1/settings</c> answers instead, with a page that isn't JSON.</summary>
+    public HttpStatusCode? SettingsFailWith { get; set; }
+
     /// <summary>What the public <c>/health</c> answers instead, as a proxy in front of a server that is down does.</summary>
     public HttpStatusCode? HealthFailsWith { get; set; }
 
@@ -93,6 +109,18 @@ public sealed class FakeCustomerApp
     public string? Challenge { get; set; }
 
     public string? AccessToken { get; private set; }
+
+    /// <summary>The refresh tokens it has replaced: one that comes back ends the approval, as the template's OAuthTokenService does.</summary>
+    private readonly HashSet<string> replacedRefreshTokens = [];
+
+    /// <summary>What happens while bit Fabric waits for an answer: called with the path of each one made and not sent yet.</summary>
+    public Func<string, Task>? BeforeSending { get; set; }
+
+    /// <summary>The paths it answers with the headers of a document whose body doesn't end.</summary>
+    public HashSet<string> EndlessPaths { get; } = [];
+
+    /// <summary>What its OAuth metadata names instead of its own addresses, by field, such as <c>token_endpoint</c>.</summary>
+    public Dictionary<string, object?> NamesInstead { get; } = [];
 
     public int RefreshCount { get; private set; }
 
@@ -294,6 +322,9 @@ public sealed class FakeCustomerApp
         if (Answers is false || (origin != Address && origin != Server))
             throw new HttpRequestException(HttpRequestError.ConnectionError, $"{origin} didn't answer.");
 
+        if (EndlessPaths.Contains(url.AbsolutePath))
+            return new(HttpStatusCode.OK) { Content = new StreamContent(new Pipe().Reader.AsStream()) { Headers = { ContentType = new("application/json") } } };
+
         if (request.Method == HttpMethod.Get && origin == Server && OpenPaths.Contains(url.AbsolutePath))
             return OpenEndpoint(url.AbsolutePath);
 
@@ -310,7 +341,7 @@ public sealed class FakeCustomerApp
             {
                 Content = new ByteArrayContent(file.Bytes) { Headers = { ContentType = new(file.ContentType) } }
             },
-            ("GET", "/.well-known/oauth-protected-resource/bitfabric") when origin == Server && ServesMetadata => Json(new Dictionary<string, object?>
+            ("GET", "/.well-known/oauth-protected-resource/bitfabric") when origin == Server && ServesMetadata => Metadata(new()
             {
                 ["resource"] = $"{Server}/bitfabric",
                 ["authorization_servers"] = new[] { Server },
@@ -318,7 +349,7 @@ public sealed class FakeCustomerApp
                 ["bit_template_version"] = TemplateVersion,
                 ["bit_environment"] = Environment
             }),
-            ("GET", "/.well-known/oauth-authorization-server") when origin == Server => Json(new Dictionary<string, object?>
+            ("GET", "/.well-known/oauth-authorization-server") when origin == Server => Metadata(new()
             {
                 ["issuer"] = Server,
                 ["authorization_endpoint"] = $"{Server}/oauth/authorize",
@@ -332,6 +363,7 @@ public sealed class FakeCustomerApp
             ("GET", BitFabricPaths.HealthV1) when origin == Server => request.Headers.Authorization?.Parameter is { } token && token == AccessToken
                 ? HealthReport()
                 : new HttpResponseMessage(HttpStatusCode.Unauthorized),
+            ("GET", BitFabricPaths.SettingsV1) when origin == Server && SettingsFailWith is { } settingsStatus => ErrorPage(settingsStatus),
             ("GET", BitFabricPaths.SettingsV1) when origin == Server => request.Headers.Authorization?.Parameter is { } settingsToken && settingsToken == AccessToken
                 ? SettingsDocument()
                 : new HttpResponseMessage(HttpStatusCode.Unauthorized),
@@ -371,6 +403,11 @@ public sealed class FakeCustomerApp
         else if (RefusesRefresh)
         {
             return TokenError("invalid_grant", "The user's security changed since the approval, such as a new password.");
+        }
+        else if (replacedRefreshTokens.Add(form["refresh_token"].ToString()) is false)
+        {
+            Revoke();
+            return TokenError("invalid_grant", "The refresh token was used twice, so the approval was revoked.");
         }
         else
         {
@@ -455,6 +492,16 @@ public sealed class FakeCustomerApp
     /// <summary>A server error's page, as a server or the proxy in front of it gives: HTML, not JSON.</summary>
     private static HttpResponseMessage ErrorPage(HttpStatusCode status)
         => new(status) { Content = new StringContent("<html><body>Something went wrong</body></html>", Encoding.UTF8, "text/html") };
+
+    private HttpResponseMessage Metadata(Dictionary<string, object?> document)
+    {
+        foreach (var (field, value) in NamesInstead.Where(named => document.ContainsKey(named.Key)))
+        {
+            document[field] = value;
+        }
+
+        return Json(document);
+    }
 
     private static HttpResponseMessage Json(Dictionary<string, object?> body, HttpStatusCode status = HttpStatusCode.OK)
         => new(status) { Content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json") };

@@ -122,7 +122,8 @@ public static class MonitoringHttp
     /// <summary>
     /// A GET that follows redirects within the same origin, as a visitor's browser would: an app made from the template
     /// sends <c>/</c> to <c>/en-US/</c>. One to another origin isn't followed, since the guard approved only this one,
-    /// and the response that asks for it is returned instead.
+    /// and the response that asks for it is returned instead. Each answer is read whole, so the client's limits on time
+    /// and size hold for its body too.
     /// </summary>
     public static async Task<HttpResponseMessage> GetFollowingSameOriginRedirects(this HttpClient http, string url, CancellationToken cancellationToken, int maxRedirects = MaxRedirects)
     {
@@ -130,7 +131,7 @@ public static class MonitoringHttp
 
         for (var redirects = 0; ; redirects++)
         {
-            var response = await http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            var response = await http.GetAsync(uri, HttpCompletionOption.ResponseContentRead, cancellationToken);
 
             if (redirects == maxRedirects || SameOriginRedirect(uri, response) is not { } next)
                 return response;

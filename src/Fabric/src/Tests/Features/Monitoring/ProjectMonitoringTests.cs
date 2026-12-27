@@ -187,6 +187,40 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(card.ProjectName, found.WatchedProjectName);
     }
 
+    /// <summary>
+    /// The addresses an app names for its sign-in follow the rule its own address does: https, and http only where local
+    /// addresses are allowed.
+    /// </summary>
+    [TestMethod]
+    public async Task TheAddressesOfAnAppsSignIn_Should_BeHttps()
+    {
+        var customerApp = new FakeCustomerApp();
+        // As deployed: Development lets http through, for the app on localhost.
+        await using var server = await StartServer(customerApp, configure: configuration => configuration["Monitoring:AllowLocalAddresses"] = "false");
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+
+        foreach (var (field, address) in new (string, object)[]
+        {
+            ("authorization_endpoint", "customerapp:authorize"),
+            ("authorization_endpoint", "http://customer.example/oauth/authorize"),
+            ("token_endpoint", "ftp://customer.example/oauth/token"),
+            ("token_endpoint", "http://customer.example/oauth/token"),
+            ("authorization_servers", new[] { "ftp://customer.example" }),
+            ("resource", "http://customer.example/bitfabric")
+        })
+        {
+            customerApp.NamesInstead[field] = address;
+
+            var refused = await Assert.ThrowsExactlyAsync<BadRequestException>(() => projects.StartConnect(new() { Address = "customer.example" }, TestContext.CancellationToken), $"{field}: {address}");
+            Assert.AreEqual(AppStrings.MonitoringAppDoesNotAcceptApprovals, refused.Message, $"{field}: {address}");
+
+            customerApp.NamesInstead.Clear();
+        }
+
+        Assert.StartsWith("https://customer.example/oauth/authorize?", (await projects.StartConnect(new() { Address = "customer.example" }, TestContext.CancellationToken)).AuthorizeUrl);
+    }
+
     [TestMethod]
     public async Task AnApiOnAnotherAddress_Should_BeFoundFromWhatTheAppSays()
     {
@@ -436,7 +470,8 @@ public partial class ProjectMonitoringTests
     /// <param name="networkSecret">The bitplatform Network's secret (See MonitoringNetworkController); null leaves its endpoints off, as by default.</param>
     /// <param name="purges">Records the api's cache purges, with the CDN edge cache on, as deployed.</param>
     /// <param name="cloudflare">Cloudflare for SaaS and the DNS for status pages on teams' own host names; null leaves them off, as by default.</param>
-    private async Task<AppTestServer> StartServer(FakeCustomerApp customerApp, string? networkSecret = null, FakeLighthouse? lighthouse = null, PurgedTags? purges = null, FakeCloudflare? cloudflare = null)
+    /// <param name="configure">The settings one test needs, after those they share.</param>
+    private async Task<AppTestServer> StartServer(FakeCustomerApp customerApp, string? networkSecret = null, FakeLighthouse? lighthouse = null, PurgedTags? purges = null, FakeCloudflare? cloudflare = null, Action<ConfigurationManager>? configure = null)
     {
         lighthouse ??= new FakeLighthouse();
 
@@ -503,6 +538,8 @@ public partial class ProjectMonitoringTests
                 // The Cache-Tag a purge is compared with is only written for an answer the edge may keep.
                 configuration["ResponseCaching:EnableCdnEdgeCaching"] = "true";
             }
+
+            configure?.Invoke(configuration);
         }).Start(TestContext.CancellationToken);
 
         return server;
@@ -578,10 +615,10 @@ public partial class ProjectMonitoringTests
         return await projects.CompleteConnect(new() { State = authorize["state"], Code = "approved", Iss = customerApp.Server }, TestContext.CancellationToken);
     }
 
-    private async Task Probe(AppTestServer server, Guid monitoringId)
+    private async Task Probe(AppTestServer server, Guid monitoringId, CancellationToken? cancellationToken = null)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        await scope.ServiceProvider.GetRequiredService<ProjectProber>().Probe(monitoringId, TestContext.CancellationToken);
+        await scope.ServiceProvider.GetRequiredService<ProjectProber>().Probe(monitoringId, cancellationToken ?? TestContext.CancellationToken);
     }
 
     private async Task<int> RoundsOf(AppTestServer server, Guid monitoringId)
