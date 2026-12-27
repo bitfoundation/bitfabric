@@ -41,6 +41,9 @@ public sealed record WorkbenchPageInfo(string Key,
     /// <summary>True when the page has an [Authorize] rule, so a signed-out visitor gets the not-authorized page instead.</summary>
     public bool NeedsSignIn => ComponentType.IsDefined(typeof(AuthorizeAttribute), inherit: true);
 
+    /// <summary>The option each of the page's switches has in the scenario.</summary>
+    public IEnumerable<WorkbenchPageSwitchOption> ResolveOptions(WorkbenchScenario scenario) => Switches.Select(pageSwitch => pageSwitch.Resolve(scenario));
+
     /// <summary>The design option the scenario names, or the first one.</summary>
     public WorkbenchPageVariant? ResolveVariant(WorkbenchScenario scenario) => Variants.FirstOrDefault(v => v.Key == scenario.Variant) ?? Variants.FirstOrDefault();
 }

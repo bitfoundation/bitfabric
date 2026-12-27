@@ -206,6 +206,9 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         {
             if (string.IsNullOrWhiteSpace(request.TwoFactorCode) is false)
             {
+                if (wasLockedOut)
+                    throw UserLockedOutException(user); // The second step is typed, whatever passed the first.
+
                 failure = "WrongTwoFactorCode";
                 (signInResult, secondFactor) = await TwoFactorSignIn(user, request.TwoFactorCode);
 
@@ -638,12 +641,16 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsNotConfirmed)]).WithData("UserId", user.Id);
         }
 
+        // Only the email has a link beside its code, and a code waits until the lock is over.
+        if (await userManager.IsEmailConfirmedAsync(user) is false && await userManager.IsLockedOutAsync(user))
+            throw UserLockedOutException(user);
+
         var tryAgainIn = AppSettings.Identity.OtpTokenLifetime - (TimeProvider.GetUtcNow() - user.OtpRequestedOn);
 
         if (tryAgainIn > TimeSpan.Zero)
             throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForOtpRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
-        var (magicLinkToken, url) = await GenerateAutomaticSignInLink(user, request.ReturnUrl ?? returnUrl, originalAuthenticationMethod: "Email");
+        var (_, url) = await GenerateAutomaticSignInLink(user, request.ReturnUrl ?? returnUrl, originalAuthenticationMethod: "Email");
 
         var link = new Uri(HttpContext.Request.GetWebAppUrl(), url);
 
@@ -651,19 +658,19 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         if (await userManager.IsEmailConfirmedAsync(user))
         {
-            sendMessagesTasks.Add(emailService.SendOtp(user, magicLinkToken, link, cancellationToken));
+            sendMessagesTasks.Add(emailService.SendOtp(user, await signInManager.GenerateOtp(user, "Email", isTyped: true), link, cancellationToken));
         }
 
         if (await userManager.IsPhoneNumberConfirmedAsync(user))
         {
-            var token = await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultPhoneProvider, FormattableString.Invariant($"Otp_Sms,{user.OtpRequestedOn?.ToUniversalTime()}"));
+            var token = await signInManager.GenerateOtp(user, "Sms", isTyped: true);
             var message = Localizer[nameof(AppStrings.OtpShortText), token].ToString();
             var smsMessage = $"{message}{Environment.NewLine}@{HttpContext.Request.GetWebAppUrl().Host} #{token}" /* Web OTP */;
             sendMessagesTasks.Add(phoneService.SendCode(token, smsMessage, user.PhoneNumber!, PhoneCodePurpose.SignIn, user.Id));
         }
 
         //#if (signalR == true || notification == true)
-        var pushMessage = Localizer[nameof(AppStrings.OtpShortText), await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultPhoneProvider, FormattableString.Invariant($"Otp_Push,{user.OtpRequestedOn?.ToUniversalTime()}"))].ToString();
+        var pushMessage = Localizer[nameof(AppStrings.OtpShortText), await signInManager.GenerateOtp(user, "Push", isTyped: true)].ToString();
         //#endif
 
         //#if (signalR == true)
@@ -698,6 +705,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
     private async Task SendTwoFactorToken(SignInRequestDto request, User user, CancellationToken cancellationToken)
     {
+        // First, so the answer is the same with two-factor on or off.
+        if (await userManager.IsLockedOutAsync(user))
+            throw UserLockedOutException(user);
+
         if (user.TwoFactorEnabled is false)
             throw new BadRequestException().WithData("UserId", user.Id);
 
@@ -711,7 +722,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         {
             if (signInResult.Succeeded is false && signInResult.IsNotAllowed is false)
                 await RecordFailedSignIn(user, isOtpSignIn ? "WrongCode" : "WrongPassword", cancellationToken);
-            throw new BadRequestException().WithData("UserId", user.Id);
+            throw signInResult.IsLockedOut ? UserLockedOutException(user) : new BadRequestException().WithData("UserId", user.Id);
         }
 
         var tryAgainIn = AppSettings.Identity.TwoFactorTokenLifetime - (TimeProvider.GetUtcNow() - user.TwoFactorTokenRequestedOn);
@@ -771,7 +782,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         if (result.Succeeded is false)
             throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray()).WithData("UserId", user.Id);
 
-        var token = await userManager.GenerateUserTokenAsync(user, TokenOptions.DefaultPhoneProvider, FormattableString.Invariant($"Otp_{originalAuthenticationMethod},{user.OtpRequestedOn?.ToUniversalTime()}"));
+        var token = await signInManager.GenerateOtp(user, originalAuthenticationMethod, isTyped: false);
 
         var identifier = string.IsNullOrWhiteSpace(user.Email) is false
                             ? $"email={Uri.EscapeDataString(user.Email)}"

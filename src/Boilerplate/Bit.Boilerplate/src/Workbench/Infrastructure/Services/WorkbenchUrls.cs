@@ -47,6 +47,11 @@ public static class WorkbenchUrls
     {
         var url = $"/preview/{pageKey}{scenario.ToQueryString()}";
 
+        foreach (var option in WorkbenchPageCatalog.Find(pageKey)?.ResolveOptions(scenario) ?? [])
+        {
+            url = QueryHelpers.AddQueryString(url, option.Query);
+        }
+
         if (paneId is not null)
         {
             url = QueryHelpers.AddQueryString(url, PaneQueryKey, paneId);
