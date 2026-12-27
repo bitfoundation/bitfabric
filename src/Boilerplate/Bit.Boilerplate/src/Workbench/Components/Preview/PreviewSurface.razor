@@ -3,11 +3,13 @@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor *@
 @inherits WorkbenchComponentBase
 
+@{ FollowTheUser(); }
 @*#if (multitenant == true)*@
 @{ FollowTheTenant(); }
 @tenantAccentStyle
 <CascadingValue Value="currentTenant"><CascadingValue Value="tenantProfile">
 @*#endif*@
+<CascadingValue Value="currentUser">
 @if (ShowStatusBar && Scenario.BrowserBars == (0, 0) && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
 {
     <DeviceStatusBar Device="Scenario.DevicePreset" />
@@ -61,6 +63,7 @@ else
 @* The app's snack bars, which the page's messages show in, and the anchor its downloads go through (See FileSaveService). *@
 <ChromeSnackBar />
 <Boilerplate.Client.Core.Components.Layout.AppFileSaveAnchor />
+</CascadingValue>
 @*#if (multitenant == true)*@
 </CascadingValue></CascadingValue>
 @*#endif*@
