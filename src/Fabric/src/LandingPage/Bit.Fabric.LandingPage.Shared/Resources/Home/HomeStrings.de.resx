@@ -446,7 +446,7 @@
     <value>Oder sehen Sie selbst</value>
   </data>
   <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
-    <value>Lesen Sie die Website selbst oder fragen Sie unseren Assistenten: Chatten Sie mit ihm oder rufen Sie ihn sogar an. Er liest jede Seite und den Quellcode, und dieser Chat bleibt auf Ihrem Gerät: Unsere Server speichern ihn nicht.</value>
+    <value>Lesen Sie die Website selbst oder fragen Sie unseren Assistenten, ganz ohne Konto: Chatten Sie mit ihm oder rufen Sie ihn sogar an. Er liest jede Seite und unseren öffentlichen Quellcode. Das Gespräch speichern wir nicht. Wir notieren nur, was Ihnen Sorgen macht, in wenigen Worten und ohne Ihren Namen, und löschen ein angehängtes Bild nach einigen Stunden.</value>
   </data>
   <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
     <value>Unseren Assistenten fragen</value>

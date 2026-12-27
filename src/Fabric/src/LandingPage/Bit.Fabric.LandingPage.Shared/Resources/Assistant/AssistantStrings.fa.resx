@@ -272,19 +272,19 @@
     <value>پاک کردن</value>
   </data>
     <data name="AiChatPanelTitle" xml:space="preserve">
-    <value>پنل هوش مصنوعی</value>
+    <value>دستیار AI برای bit Fabric</value>
   </data>
     <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>سلام{0}! من اینجا هستم تا تجربه اپلیکیشن شما رو فوق‌العاده کنم! سؤالی دارید یا به کمک نیاز دارید؟</value>
+    <value>هر چیزی دربارهٔ bit Fabric از من بپرسید: چه کار می‌کند، چقدر هزینه دارد یا چطور شروع کنید.</value>
   </data>
     <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>اپی که با bit Fabric ساخته می‌شه چه امکاناتی داره؟</value>
   </data>
     <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>چگونه میتوانم نسخه PWA برنامه رو نصب کنم؟</value>
+    <value>هزینهٔ bit Fabric چقدر است؟</value>
   </data>
     <data name="AiChatPanelPrompt3" xml:space="preserve">
-    <value>یه سری فیدبک دارم که بگم!</value>
+    <value>چطور شروع کنم؟</value>
   </data>
       <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>بیشینه کردن</value>
@@ -296,8 +296,17 @@
     <value>تماس صوتی</value>
   </data>
     <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>دسترسی به میکروفن مسدود است. در تنظیمات اجازه دهید تا بتوانید گفتار خود را وارد کنید.</value>
+    <value>دسترسی به میکروفن مسدود است. در تنظیمات مرورگرتان اجازه دهید.</value>
   </data>
+    <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
+    <value>اطلاعیهٔ حریم خصوصی</value>
+    </data>
+    <data name="AiChatPanelPrivacy" xml:space="preserve">
+    <value>آنچه می‌فرستید را سرویس‌دهنده‌های AI ما پردازش می‌کنند.</value>
+    </data>
+    <data name="AiChatPanelNotOpened" xml:space="preserve">
+    <value>دستیار باز نشد. اتصالتان را بررسی کنید و دوباره تلاش کنید.</value>
+    </data>
     <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
     <value>تماس صوتی پایان یافت.</value>
   </data>

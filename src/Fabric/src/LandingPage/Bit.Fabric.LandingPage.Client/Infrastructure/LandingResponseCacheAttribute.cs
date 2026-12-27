@@ -11,4 +11,7 @@ public sealed class LandingResponseCacheAttribute : Attribute
     public int MaxAge { get; set; }
 
     public int SharedMaxAge { get; set; }
+
+    /// <summary>Whether the page reads its address's query, so each query's page is kept apart. Any other page is kept once.</summary>
+    public bool VaryByQuery { get; set; }
 }

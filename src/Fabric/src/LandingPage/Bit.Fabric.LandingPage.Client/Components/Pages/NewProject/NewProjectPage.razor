@@ -1,6 +1,6 @@
 @attribute [Route(LandingRoutes.NewProject)]
 @attribute [Route("{culture:nonfile?}" + LandingRoutes.NewProject)]
-@attribute [LandingResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+@attribute [LandingResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5, VaryByQuery = true)]
 @inherits LandingPageBase
 @using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts
 
@@ -11,7 +11,7 @@
    news of the release and the help *@
 <CascadingValue Value="state" IsFixed="true">
 <div class="np-page">
-    <header class="np-bar">
+    <header class="np-bar" data-md="skip">
         <AppReleaseNews />
         <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Unknown" Class="np-bar-help"
                    OnClick="() => OpenHelp(NewProjectHelpTopics.General)">@Localizer[nameof(LandingStrings.NewProjectQuestions)]</BitButton>

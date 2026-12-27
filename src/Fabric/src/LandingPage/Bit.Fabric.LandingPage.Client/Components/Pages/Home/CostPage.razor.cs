@@ -16,8 +16,6 @@ public partial class CostPage
 
     private static string CompareUrl => LandingCultures.GetCurrentCultureUrl(LandingRoutes.Compare);
 
-    private string MarkdownUrl => $"{AppHomeJsonLd.SiteUrlOf(NavigationManager)}{AppCostCase.MarkdownUrl}";
-
     /// <summary>The day every source was read, in the page's language.</summary>
     private string ReadOn => Localizer[nameof(LandingStrings.CostReadDate)];
 

@@ -23,6 +23,7 @@ public static class IServiceCollectionExtensions
         services.TryAddScoped<IReleaseNotesClient, ReleaseNotesClient>();
         services.TryAddScoped<IBitCliInstallVersion, ClientBitCliInstallVersion>();
         services.TryAddScoped<ISiteText, NoSiteText>();
+        services.TryAddScoped<IPageCompleteness, NoPageCompleteness>();
         services.TryAddScoped<LandingAssistant>();
 
         LandingThemePresets.RegisterSurfaces();

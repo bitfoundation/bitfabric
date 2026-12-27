@@ -34,7 +34,8 @@ fi
 rclone copyto "$work/db.dump.age" "backup:$BACKUP_BUCKET/db/$stamp.dump.age"
 
 # One folder a day: a file replaced during the day lands in the next day's folder, as the locked ones can't be overwritten.
-rclone copy --ignore-existing "backup:$BACKUP_FILES_BUCKET" "backup:$BACKUP_BUCKET/files/$day"
+# The pictures of the AI chats (AiChatImagesDir) are deleted after a few hours, so no backup keeps them for weeks.
+rclone copy --ignore-existing --exclude "/attachments/ai-chat/**" "backup:$BACKUP_FILES_BUCKET" "backup:$BACKUP_BUCKET/files/$day"
 
 # Last, so that it means the whole run worked. The health report reads this (BackupHealthCheck).
 echo "$stamp" > "$work/finished"

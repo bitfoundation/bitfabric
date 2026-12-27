@@ -26,8 +26,11 @@ public partial class AppHomeBandTitle
     /// <summary>The heading level of the title.</summary>
     [Parameter] public string Element { get; set; } = "h3";
 
-    /// <summary>A path rather than the whole address, which behind a proxy the server doesn't know while it prerenders.</summary>
-    private string Address => $"{new Uri(navigationManager.Uri).PathAndQuery}#{Anchor}";
+    /// <summary>
+    /// A path rather than the whole address, which behind a proxy the server doesn't know while it prerenders, and without
+    /// the query: the page is kept for every visitor, so its first one's would be in it.
+    /// </summary>
+    private string Address => $"{new Uri(navigationManager.Uri).AbsolutePath}#{Anchor}";
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -44,7 +47,7 @@ public partial class AppHomeBandTitle
     {
         try
         {
-            await clipboard.WriteText($"{navigationManager.Uri.Split('#')[0]}#{Anchor}");
+            await clipboard.WriteText($"{new Uri(navigationManager.Uri).GetLeftPart(UriPartial.Path)}#{Anchor}");
         }
         catch (JSException)
         {

@@ -59,6 +59,7 @@ public static partial class Program
             services.AddHttpClient(PageMarkdown.HttpClientName, client => client.DefaultRequestHeaders.UserAgent.ParseAdd(PageMarkdown.UserAgent));
             services.AddSingleton<PageMarkdown>();
             services.AddScoped<ISiteText, ServerSiteText>();
+            services.AddScoped<IPageCompleteness, ServerPageCompleteness>();
 
             services.AddHttpClient(ServerBitCliInstallVersion.HttpClientName);
             services.AddSingleton<ServerBitCliInstallVersion>();

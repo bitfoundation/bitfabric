@@ -400,14 +400,14 @@ public partial class FeaturesPage
 
     /// <summary>
     /// bit Fabric itself first, then the bit platform team's demos built on the same template.
-    /// bit Fabric's store links aren't known yet, so those buttons lead nowhere in the design. Its web app and Windows app are
+    /// bit Fabric's store links aren't known yet, and a platform without a link has no button. Its web app and Windows app are
     /// this environment's (2026-11-10): Production's on app.bitfabric.co, Test's on Test. The admin panel's iOS app is
     /// its macOS one too.
     /// </summary>
     private AppHomeTry[] Tries => field ??=
     [
         new("bit Fabric", Localizer[nameof(LandingStrings.AppHomeBitFabricItselfIsBuiltWithBitFabric)],
-            [(Localizer[nameof(LandingStrings.AppHomeWeb)], addresses.App.ToString()), ("Android", null), ("iOS", null), ("Windows", configuration["WindowsDownloadUrl"]), ("macOS", null)]),
+            [(Localizer[nameof(LandingStrings.AppHomeWeb)], addresses.InApp(LandingCultures.GetCurrentCultureUrl("/"))), ("Android", null), ("iOS", null), ("Windows", configuration["WindowsDownloadUrl"]), ("macOS", null)]),
         new(Localizer[nameof(LandingStrings.AppHomeAdminPanelDemo)], Localizer[nameof(LandingStrings.AppHomeABackOfficeBuiltOnTheSameTemplateA)],
             [(Localizer[nameof(LandingStrings.AppHomeWeb)], AppHomeNumbers.AdminPanelDemoUrl),
              ("Android", "https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template"),

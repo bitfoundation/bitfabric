@@ -13,8 +13,6 @@ public partial class PricingPage
     /// <summary>Why a real app costs less, in the page's language.</summary>
     private static string CostUrl => LandingCultures.GetCurrentCultureUrl(LandingRoutes.Cost);
 
-    private string MarkdownUrl => $"{AppHomeJsonLd.SiteUrlOf(NavigationManager)}{AppPricing.MarkdownUrl}";
-
     /// <summary>
     /// The page as JSON-LD: a WebPage about bit Fabric (the home page's SoftwareApplication, by its @id) and the way back to
     /// the home page. No offer: a price of 0 would read as the whole thing being free, when the AI plan, the server and the domain

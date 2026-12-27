@@ -446,7 +446,7 @@
     <value>O compruébalo tú mismo</value>
   </data>
   <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
-    <value>Lee el sitio tú mismo, o pregunta a nuestro asistente: chatea con él, o incluso llámalo. Lee todas las páginas y el código fuente, y este chat se queda en tu dispositivo: nuestros servidores no lo guardan.</value>
+    <value>Lee el sitio tú mismo, o pregunta a nuestro asistente, sin necesidad de cuenta: chatea con él, o incluso llámalo. Lee todas las páginas y nuestro código fuente público. No guardamos la conversación. Solo anotamos lo que te preocupa, en pocas palabras y sin tu nombre, y borramos la imagen que adjuntes al cabo de unas horas.</value>
   </data>
   <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
     <value>Preguntar a nuestro asistente</value>

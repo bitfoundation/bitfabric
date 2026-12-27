@@ -272,19 +272,19 @@
     <value>Löschen</value>
   </data>
   <data name="AiChatPanelTitle" xml:space="preserve">
-    <value>AI-Chat-Panel</value>
+    <value>KI-Assistent von bit Fabric</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hallo{0}! Ich bin hier, um Ihr App-Erlebnis fantastisch zu machen! Haben Sie eine Frage oder brauchen Sie Hilfe?</value>
+    <value>Fragen Sie mich alles über bit Fabric: was es kann, was es kostet oder wie Sie anfangen.</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Welche Funktionen bringt eine mit bit Fabric erstellte App mit?</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>Wie kann ich die PWA-Version der App installieren?</value>
+    <value>Was kostet bit Fabric?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
-  <value>Ich habe Feedback, das ich teilen möchte!</value>
+  <value>Wie fange ich an?</value>
   </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>Maximieren</value>
@@ -296,7 +296,16 @@
     <value>Sprachanruf</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Der Zugriff auf das Mikrofon ist blockiert. Erlauben Sie ihn in Ihren Einstellungen, um zu diktieren.</value>
+    <value>Der Zugriff auf das Mikrofon ist blockiert. Erlauben Sie ihn in den Einstellungen Ihres Browsers.</value>
+  </data>
+  <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
+    <value>Datenschutzhinweis</value>
+  </data>
+  <data name="AiChatPanelPrivacy" xml:space="preserve">
+    <value>Unsere KI-Anbieter verarbeiten, was Sie senden.</value>
+  </data>
+  <data name="AiChatPanelNotOpened" xml:space="preserve">
+    <value>Der Assistent konnte nicht geöffnet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.</value>
   </data>
   <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
     <value>Der Sprachanruf wurde beendet.</value>

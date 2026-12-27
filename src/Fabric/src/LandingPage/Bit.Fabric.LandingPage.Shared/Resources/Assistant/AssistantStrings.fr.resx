@@ -272,19 +272,19 @@
     <value>Effacer</value>
   </data>
   <data name="AiChatPanelTitle" xml:space="preserve">
-    <value>Panneau de chat IA</value>
+    <value>Assistant IA de bit Fabric</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Salutations{0}! Je suis là pour rendre votre expérience d'application géniale ! Une question ou besoin d'aide ?</value>
+    <value>Posez-moi toutes vos questions sur bit Fabric : ce qu'il fait, ce qu'il coûte ou comment commencer.</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Quelles fonctionnalités offre une application créée avec bit Fabric ?</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>Comment installer la version PWA de l'application ?</value>
+    <value>Combien coûte bit Fabric ?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
-  <value>J'ai des commentaires à partager !</value>
+  <value>Comment commencer ?</value>
   </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>Agrandir</value>
@@ -296,7 +296,16 @@
     <value>Appel vocal</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>L'accès au microphone est bloqué. Autorisez-le dans vos paramètres afin de pouvoir dicter.</value>
+    <value>L'accès au microphone est bloqué. Autorisez-le dans les paramètres de votre navigateur.</value>
+  </data>
+  <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
+    <value>Avis de confidentialité</value>
+  </data>
+  <data name="AiChatPanelPrivacy" xml:space="preserve">
+    <value>Nos fournisseurs d'IA traitent ce que vous envoyez.</value>
+  </data>
+  <data name="AiChatPanelNotOpened" xml:space="preserve">
+    <value>L'assistant n'a pas pu s'ouvrir. Vérifiez votre connexion et réessayez.</value>
   </data>
   <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
     <value>L'appel vocal est terminé.</value>

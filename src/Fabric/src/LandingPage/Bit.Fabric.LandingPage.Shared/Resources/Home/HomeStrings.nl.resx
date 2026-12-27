@@ -446,7 +446,7 @@
     <value>Of zie het zelf</value>
   </data>
   <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
-    <value>Lees de site zelf, of vraag het onze assistent: chat ermee, of bel hem zelfs. Hij leest elke pagina en de broncode, en deze chat blijft op je apparaat: onze servers bewaren hem niet.</value>
+    <value>Lees de site zelf, of vraag het onze assistent, zonder account: chat ermee, of bel hem zelfs. Hij leest elke pagina en onze openbare broncode. We bewaren het gesprek niet. We noteren alleen waar je je zorgen over maakt, in een paar woorden en zonder je naam, en een afbeelding die je bijvoegt verwijderen we na een paar uur.</value>
   </data>
   <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
     <value>Vraag het onze assistent</value>

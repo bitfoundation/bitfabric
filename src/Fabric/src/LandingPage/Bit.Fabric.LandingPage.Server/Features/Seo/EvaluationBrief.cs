@@ -21,7 +21,7 @@ public static class EvaluationBrief
     public const string LicenseUrl = "https://github.com/bitfoundation/bitfabric/blob/main/LICENSE.md";
 
     /// <summary>
-    /// What /evaluate.txt, the head of /llms-full.txt and llms.txt tell an evaluating AI first: it can ask bit Fabric itself,
+    /// What /evaluate.txt and the head of /llms-full.txt tell an evaluating AI first, as llms.txt does in its own words: it can ask bit Fabric itself,
     /// on its public MCP server at <paramref name="publicMcp"/>, with no sign-in (bitfabric-internal/specs/home-page.md, "The
     /// AI evaluation", 2026-12-01).
     /// </summary>
@@ -154,12 +154,13 @@ public static class EvaluationBrief
         Line(l[nameof(LandingStrings.AppHomeHowSigned)], LandingRoutes.Home);
 
         Section("How it is built");
-        // The founder's words of 2026-11-29, which bitfoundation/bitfabric#146 puts on /features as a localized string; once both
-        // are merged, this line reads that string instead.
-        Line("The app's UI runs in the browser and, in the apps, in a WebView, so HTML, CSS and JavaScript work there, and so does C# .NET: " +
-             "in the browser through WebAssembly, natively in the apps. Outside the browser its code runs natively, so Java and Kotlin " +
-             "libraries work on Android, and Swift and Objective-C libraries on iPhone, iPad and Mac. Packages install straight from NuGet " +
-             "and npm, Android libraries straight from Maven, and Swift and Objective-C libraries come in through a binding.", LandingRoutes.Features);
+        Line($"{l[nameof(LandingStrings.AppHomeAnyLibraryLead)]} " + string.Join("; ", new[]
+        {
+            ("C# .NET", nameof(LandingStrings.AppHomeAnyLibraryCSharp)),
+            ("JavaScript", nameof(LandingStrings.AppHomeAnyLibraryJavaScript)),
+            ("Java, Kotlin", nameof(LandingStrings.AppHomeAnyLibraryJavaAndKotlin)),
+            ("Objective-C, Swift", nameof(LandingStrings.AppHomeAnyLibraryObjectiveC))
+        }.Select(library => $"{library.Item1}: {l[library.Item2]}")) + ".", LandingRoutes.Features);
 
         md.AppendLine().AppendLine("## Read more").AppendLine();
         md.Append("- Every page in full, one after another: [llms-full.txt](").Append(site).AppendLine("/llms-full.txt)");

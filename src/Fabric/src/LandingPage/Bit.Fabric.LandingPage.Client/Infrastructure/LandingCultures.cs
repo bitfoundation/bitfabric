@@ -28,7 +28,7 @@ public static class LandingCultures
             ("中文", Create("zh-CN")),
             ("español", Create("es-ES")),
             ("français", Create("fr-FR")),
-            ("العربية", Create("ar-SA")),
+            ("العربية", CreateArabic()),
             ("Deutsch", Create("de-DE")),
             ("dansk", Create("da-DK"))
         ];
@@ -74,6 +74,16 @@ public static class LandingCultures
     public static CultureInfo? GetCultureInfo(string? cultureName) => Find(cultureName);
 
     private static CultureInfo Create(string name) => OperatingSystem.IsBrowser() ? CultureInfo.CreateSpecificCulture(name) : new CultureInfo(name);
+
+    /// <summary>ar-SA is the site's one Arabic, and most of its readers expect the Gregorian calendar rather than .NET's default for it.</summary>
+    private static CultureInfo CreateArabic()
+    {
+        var culture = Create("ar-SA");
+
+        culture.DateTimeFormat.Calendar = new GregorianCalendar();
+
+        return culture;
+    }
 
     // [mirror] the fa-IR culture customization - keep in sync with:
     // - src/Shared/Infrastructure/Services/CultureInfoManager.cs (CustomizeCultureInfoForFaCulture)

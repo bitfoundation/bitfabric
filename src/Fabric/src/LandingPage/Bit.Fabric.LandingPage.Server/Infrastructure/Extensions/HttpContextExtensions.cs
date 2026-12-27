@@ -52,6 +52,11 @@ public static class HttpContextExtensions
 
     extension(HttpContext context)
     {
+        /// <summary>Marks an answer made without something it should have (See <see cref="IPageCompleteness"/>).</summary>
+        public void MarkIncomplete() => context.Items[nameof(IPageCompleteness)] = true;
+
+        public bool IsIncomplete() => context.Items.ContainsKey(nameof(IPageCompleteness));
+
         public bool IsBlazorPageContext() => context.GetEndpoint()?.Metadata.GetMetadata<Microsoft.AspNetCore.Components.Endpoints.ComponentTypeMetadata>() is not null;
 
         // The rate limits key on this, so behind a proxy it relies on UseLandingForwardedHeaders running first

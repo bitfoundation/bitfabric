@@ -23,8 +23,6 @@
 <LandingPageData PageTitle="@Localizer[nameof(LandingStrings.PricingPageTitle)]"
              Description="@Localizer[nameof(LandingStrings.PricingPageDescription)]">
     <Head>
-        @* The same page as Markdown, for AI agents (llmstxt.org) *@
-        <link rel="alternate" type="text/plain" href="@MarkdownUrl" />
         <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
     </Head>
 </LandingPageData>

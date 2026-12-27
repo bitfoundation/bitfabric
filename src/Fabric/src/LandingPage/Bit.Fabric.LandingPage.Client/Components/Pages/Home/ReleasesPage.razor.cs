@@ -40,7 +40,15 @@ public partial class ReleasesPage
 
         Notes = await releaseNotes.GetNotes(Version, CultureInfo.CurrentUICulture.Name, CurrentCancellationToken);
 
-        if (Notes is null && InPrerenderSession is false)
+        if (Notes is not null)
+            return;
+
+        if (InPrerenderSession)
+        {
+            // LandingReleases has the version and the api doesn't know it yet
+            PageCompleteness.MarkIncomplete();
+        }
+        else
         {
             NavigationManager.NavigateTo($"{LandingRoutes.NotFound}?url={Uri.EscapeDataString(NavigationManager.ToBaseRelativePath(NavigationManager.Uri))}", replace: true);
         }

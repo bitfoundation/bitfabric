@@ -272,19 +272,19 @@
     <value>清除</value>
   </data>
   <data name="AiChatPanelTitle" xml:space="preserve">
-    <value>AI 聊天面板</value>
+    <value>bit Fabric 的 AI 助手</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>您好{0}！我是来让您的应用体验更棒的！有问题或需要帮助吗？</value>
+    <value>关于 bit Fabric 的任何问题都可以问我：它能做什么、费用是多少，以及如何开始。</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>用 bit Fabric 制作的应用有哪些功能？</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>如何安装应用的 PWA 版本？</value>
+    <value>bit Fabric 的费用是多少？</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
-  <value>我有一些反馈想分享！</value>
+  <value>我该如何开始？</value>
   </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>最大化</value>
@@ -296,7 +296,16 @@
     <value>语音通话</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>麦克风访问已被阻止。请在设置中允许访问后再使用语音输入。</value>
+    <value>麦克风访问已被阻止。请在浏览器设置中允许访问。</value>
+  </data>
+  <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
+    <value>隐私声明</value>
+  </data>
+  <data name="AiChatPanelPrivacy" xml:space="preserve">
+    <value>您发送的内容由我们的 AI 提供商处理。</value>
+  </data>
+  <data name="AiChatPanelNotOpened" xml:space="preserve">
+    <value>助手无法打开。请检查网络连接后重试。</value>
   </data>
   <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
     <value>语音通话已结束。</value>

@@ -272,19 +272,19 @@
     <value>مسح</value>
   </data>
   <data name="AiChatPanelTitle" xml:space="preserve">
-    <value>لوحة الدردشة بالذكاء الاصطناعي</value>
+    <value>مساعد bit Fabric بالذكاء الاصطناعي</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>مرحبًا{0}! أنا هنا لجعل تجربة التطبيق رائعة! هل لديك سؤال أو تحتاج مساعدة؟</value>
+    <value>اسألني أي شيء عن bit Fabric: ماذا يفعل، وكم يكلّف، وكيف تبدأ.</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>ما الميزات التي يأتي بها التطبيق المصنوع باستخدام bit Fabric؟</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>كيف يمكنني تثبيت إصدار PWA من التطبيق؟</value>
+    <value>كم يكلّف bit Fabric؟</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
-  <value>لدي بعض التعليقات أود مشاركتها!</value>
+  <value>كيف أبدأ؟</value>
   </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>تكبير</value>
@@ -296,7 +296,16 @@
     <value>مكالمة صوتية</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>تم حظر الوصول إلى الميكروفون. اسمح به من الإعدادات لكي تتمكن من الإملاء.</value>
+    <value>تم حظر الوصول إلى الميكروفون. اسمح به من إعدادات متصفحك.</value>
+  </data>
+  <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
+    <value>إشعار الخصوصية</value>
+  </data>
+  <data name="AiChatPanelPrivacy" xml:space="preserve">
+    <value>يعالج مزوّدو الذكاء الاصطناعي لدينا ما ترسله.</value>
+  </data>
+  <data name="AiChatPanelNotOpened" xml:space="preserve">
+    <value>تعذّر فتح المساعد. تحقق من اتصالك وحاول مرة أخرى.</value>
   </data>
   <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
     <value>انتهت المكالمة الصوتية.</value>

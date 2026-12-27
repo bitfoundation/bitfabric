@@ -446,7 +446,7 @@
     <value>或者亲自看看</value>
   </data>
   <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
-    <value>自己阅读这个网站，或者问问我们的助手：与它聊天，甚至给它打电话。它阅读过每个页面和源代码，而这次聊天只保存在你的设备上：我们的服务器不会保留。</value>
+    <value>自己阅读这个网站，或者问问我们的助手，无需账号：与它聊天，甚至给它打电话。它会阅读每个页面和我们公开的源代码。我们不保留对话内容，只记下您的顾虑（寥寥数语，不含您的姓名），您附加的图片也会在几小时后删除。</value>
   </data>
   <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
     <value>问问我们的助手</value>

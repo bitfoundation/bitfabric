@@ -1,4 +1,6 @@
 using Bit.Fabric.LandingPage.Client.Infrastructure;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Api;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.Caching;
 
@@ -114,10 +116,87 @@ public class PublicPagesReachTheEdgeCacheTests
         }
     }
 
-    private async Task<HttpResponseMessage> GetAsBrowser(HttpClient httpClient, string path)
+    /// <summary>
+    /// A page kept for everyone carries nothing of the visitor it was made for: not their theme, not what their address asks
+    /// for, not their language. The pages that read their query are kept for each.
+    /// </summary>
+    [TestMethod]
+    public async Task AKeptPageOfTheSite_Should_CarryNothingOfItsFirstVisitor()
+    {
+        await using var server = new LandingTestServer(environmentName: Environments.Production);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        using var visitor = new HttpClient(new HttpClientHandler { UseCookies = false, AllowAutoRedirect = false }) { BaseAddress = server.Address };
+
+        using var first = await GetAsBrowser(visitor, $"/en-US{LandingRoutes.Pricing}?utm_source=first", "bit-theme-preference=fluent2-dark; bit-theme-pair=dark");
+        var html = await first.Content.ReadAsStringAsync(TestContext.CancellationToken);
+        Assert.DoesNotContain("utm_source", html, "The page's links carry on what its first visitor's address asked for.");
+
+        using var second = await GetAsBrowser(visitor, $"/en-US{LandingRoutes.Pricing}");
+        Assert.IsNotNull(second.Headers.Age, "The query, which the page doesn't read, makes a second copy of it.");
+        Assert.AreEqual(html, await second.Content.ReadAsStringAsync(TestContext.CancellationToken));
+
+        using var plain = await GetAsBrowser(visitor, $"/en-US{LandingRoutes.Trust}");
+        using var dark = await GetAsBrowser(visitor, $"/en-US{LandingRoutes.Cost}", "bit-theme-preference=fluent2-dark; bit-theme-pair=dark");
+        Assert.AreEqual(RootTag(await plain.Content.ReadAsStringAsync(TestContext.CancellationToken)), RootTag(await dark.Content.ReadAsStringAsync(TestContext.CancellationToken)), "The page carries its first visitor's theme.");
+
+        using var redirect = await visitor.GetAsync($"{LandingRoutes.Trust}?no-prerender", TestContext.CancellationToken);
+        Assert.AreEqual(HttpStatusCode.Redirect, redirect.StatusCode, "An address without a language is one page for every language.");
+
+        using var answers = await GetAsBrowser(visitor, $"/en-US{LandingRoutes.NewProject}?name=Bluebird");
+        using var otherAnswers = await GetAsBrowser(visitor, $"/en-US{LandingRoutes.NewProject}?name=Redstart");
+        Assert.IsNull(otherAnswers.Headers.Age, "The new project page is given with another visitor's answers.");
+    }
+
+    /// <summary>
+    /// While nuget.org or the api doesn't answer, a page made without what they give isn't kept by anyone, so it is whole
+    /// again as soon as they are, and neither is its text copy.
+    /// </summary>
+    [TestMethod]
+    public async Task APageOfTheSiteWithSomethingMissing_Should_BeKeptByNoOne()
+    {
+        var installVersion = A.Fake<IBitCliInstallVersion>();
+        var releaseNotes = A.Fake<IReleaseNotesClient>();
+        A.CallTo(() => installVersion.Get(A<CancellationToken>._)).Returns((string?)null);
+        A.CallTo(releaseNotes).WithReturnType<Task<ReleaseVersionDto[]>>().Throws(new HttpRequestException("The api doesn't answer."));
+
+        await using var server = new LandingTestServer(environmentName: Environments.Production);
+        await server.Build(services =>
+        {
+            services.Replace(ServiceDescriptor.Scoped(_ => installVersion));
+            services.Replace(ServiceDescriptor.Scoped(_ => releaseNotes));
+        }).Start(TestContext.CancellationToken);
+
+        using var visitor = new HttpClient { BaseAddress = server.Address };
+
+        foreach (var path in new[] { $"/en-US{LandingRoutes.Cli}", "/cli.txt", $"/en-US{LandingRoutes.Releases}", $"/en-US{LandingRoutes.LlmsFull}" })
+        {
+            for (var visit = 1; visit <= 2; visit++)
+            {
+                using var response = await GetAsBrowser(visitor, path);
+
+                Assert.IsTrue(response.Headers.CacheControl is { NoStore: true }, $"{path} is offered to the CDN: {response.Headers.CacheControl}");
+                Assert.IsNull(response.Headers.Age, $"{path} is kept by the server.");
+            }
+        }
+
+        foreach (var path in new[] { "/releases.txt", "/llms-full.txt" })
+        {
+            using var response = await visitor.GetAsync(path, TestContext.CancellationToken);
+            Assert.AreEqual(HttpStatusCode.ServiceUnavailable, response.StatusCode, $"{path} is made of a page with something missing.");
+        }
+    }
+
+    private static string RootTag(string html) => Regex.Match(html, "<html[^>]*>").Value;
+
+    private async Task<HttpResponseMessage> GetAsBrowser(HttpClient httpClient, string path, string? cookies = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, path);
         request.Headers.TryAddWithoutValidation("User-Agent", BrowserUserAgent);
+        if (cookies is not null)
+        {
+            request.Headers.Add("Cookie", cookies);
+        }
 
         var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, TestContext.CancellationToken);
         response.EnsureSuccessStatusCode();

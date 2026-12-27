@@ -1,4 +1,5 @@
 using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.LandingPage.Server.Features.Seo;
@@ -18,17 +19,9 @@ public static partial class SeoEndpoints
 
             app.MapGet("/sitemap_index.xml", [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
-                // The conditional may not live inside the xml literal below. A template directive is a line based text
-                // directive, so the engine strips it from generated projects wherever it sits - but in this repo's own
-                // tree, where no engine runs, those two lines are ordinary string content and get served as character
-                // data inside <sitemapindex>, which is not valid against the sitemaps.org schema.
-                List<string> sitemaps = ["sitemap.xml"];
-
-                var baseUrl = context.Request.GetBaseUrl();
-
                 var sitemapIndex = @$"<?xml version=""1.0"" encoding=""UTF-8""?>
 <sitemapindex xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9"">
-    {string.Join(Environment.NewLine, sitemaps.Select(sitemap => $"<sitemap><loc>{new Uri(baseUrl, sitemap)}</loc></sitemap>"))}
+    <sitemap><loc>{new Uri(context.Request.GetBaseUrl(), "sitemap.xml")}</loc></sitemap>
 </sitemapindex>";
 
                 context.Response.Headers.ContentType = "application/xml";
@@ -40,7 +33,7 @@ public static partial class SeoEndpoints
             {
                 var urls = SitemapPages.All();
 
-                // Culture-prefixed urls only: the bare url always 302s (See UseCultureUrlRedirection), and a sitemap
+                // Culture-prefixed urls only: the bare url always 302s (See UseLandingCultureUrls), and a sitemap
                 // entry that always redirects is one crawlers flag rather than index.
                 urls = LandingCultures.InvariantGlobalization is false
                         ? [.. LandingCultures.Supported.SelectMany(sc => urls.Select(url => $"{sc.Culture.Name}{url}"))]
@@ -73,17 +66,23 @@ public static partial class SeoEndpoints
 
             // https://llmstxt.org - a markdown file that tells AI agents what the site is and which of its pages to read.
             // Written by hand for bit Fabric (Seo/llms.txt). Its links carry this host's own address, so the Test
-            // site's lead to the Test site. Its {{Releases}} is a link to each version's release notes, newest first.
+            // site's lead to the Test site. Its {{Releases}} is a link to each version's release notes, newest first, and its prices are AppPricing's.
             var llmsTxt = ReadSeoFile("llms.txt").Replace("{{Releases}}",
                 string.Join(", ", LandingReleases.All.Select(release => $"[{release.Version}]({{{{Origin}}}}/en-US{LandingRoutes.Release(release.Version)})")),
-                StringComparison.Ordinal);
+                StringComparison.Ordinal)
+                .Replace("{{Pro}}", $"€{AppPricing.ProMonthly:0}", StringComparison.Ordinal)
+                .Replace("{{ProProjects}}", $"{AppPricing.ProProjects}", StringComparison.Ordinal)
+                .Replace("{{Scale}}", $"€{AppPricing.ScaleMonthly:0}", StringComparison.Ordinal)
+                .Replace("{{TrialDays}}", $"{AppPricing.TrialDays}", StringComparison.Ordinal)
+                .Replace("{{Server}}", $"€{AppPricing.ServerMonthly}", StringComparison.Ordinal);
 
-            app.MapGet("/llms.txt", [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (HttpContext context, TimeProvider timeProvider, LandingAddresses addresses) =>
+            app.MapGet("/llms.txt", [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer, TimeProvider timeProvider, LandingAddresses addresses) =>
             {
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
                 // bit Fabric's public MCP server is on the api's address, which an evaluating AI asks first (See PublicMcp).
                 var text = WithOrigin(llmsTxt, context).Replace("{{PublicMcp}}", PublicMcp.Address(addresses.Api), StringComparison.Ordinal)
+                    .Replace("{{OwnBill}}", $"€{AppHomeCostCalculator.PaidOf(localizer).Where(item => item.StartsOn).Sum(item => item.Euros)}", StringComparison.Ordinal)
                     .Replace("{{MadeOn}}", EvaluationBrief.MadeOnLine(timeProvider.GetUtcNow()), StringComparison.Ordinal);
 
                 await context.Response.WriteAsync(text, context.RequestAborted);
@@ -131,11 +130,17 @@ public static partial class SeoEndpoints
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = LandingCultures.Default;
 
+                var version = await installVersion.Get(context.RequestAborted);
+                if (version is null)
+                {
+                    context.MarkIncomplete();
+                }
+
                 var origin = context.Request.GetBaseUrl().ToString().TrimEnd('/');
                 var markdown = AppCliGuide.Markdown(localizer,
                     pageUrl: $"{origin}{LandingCultures.GetCurrentCultureUrl(LandingRoutes.Cli)}",
                     getStartedUrl: $"{origin}{LandingCultures.GetCurrentCultureUrl(LandingRoutes.NewProject)}",
-                    installVersion: await installVersion.Get(context.RequestAborted));
+                    installVersion: version);
 
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
@@ -152,10 +157,10 @@ public static partial class SeoEndpoints
                 await context.Response.WriteAsync(EvaluationBrief.Markdown(localizer, context.Request.GetBaseUrl(), PublicMcp.Address(addresses.Api), timeProvider.GetUtcNow()), context.RequestAborted);
             }).CacheOutput(LandingOutputCaches.ResponseCache).ExcludeFromDescription();
 
-            // Every other public page as Markdown, made from what the page pre-renders (See PageMarkdown), and all of them in one
-            // file for an AI that reads the whole site at once (https://llmstxt.org); in English, with this host's own address.
+            // Every other public page as Markdown, made from what the page pre-renders (See PageMarkdown), and one file
+            // for an AI that reads the whole site at once (https://llmstxt.org); in English, with this host's own address.
             // Each is plain text, which every browser shows and every AI's web fetch reads, where text/markdown may be downloaded.
-            // The pages whose copy is written by hand above keep it; llms-full.txt still has every page, each made the same way.
+            // The pages whose copy is written by hand above keep it; llms-full.txt still takes them from their pages, like the others.
             string[] handWritten = [AppPricing.MarkdownUrl, AppCostCase.MarkdownUrl, AppCliGuide.MarkdownUrl];
             var markdownPages = SitemapPages.All();
 
