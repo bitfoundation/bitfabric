@@ -8,6 +8,11 @@ public class SettingsStatesUITests : SettingsPageTest
 {
     private ILocator Shimmers(string title) => Section(title).Locator(".bit-smr");
 
+    /// <summary>The message that stands in a section whose data couldn't be loaded, and offers to try again.</summary>
+    private ILocator LoadFailed(string title) => Section(title).GetByText(AppStrings.LoadFailed, new() { Exact = true });
+
+    private ILocator TryAgain(string title) => Section(title).GetByRole(AriaRole.Button, new() { Name = AppStrings.TryAgain, Exact = true });
+
     /// <summary>What the app says when its server can't be reached, as a failed load in the Error state is.</summary>
     private ILocator Unreachable => View().GetByText(AppStrings.TransientException, new() { Exact = true }).First;
 
@@ -67,17 +72,19 @@ public class SettingsStatesUITests : SettingsPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=error$"));
         await Expect(Unreachable).ToBeVisibleAsync();
-        await Expect(Shimmers(AppStrings.ProfileTitle).First).ToBeVisibleAsync();
+        await Expect(LoadFailed(AppStrings.ProfileTitle)).ToBeVisibleAsync();
+        await Expect(Shimmers(AppStrings.ProfileTitle)).ToHaveCountAsync(0);
         await Expect(FullName).ToHaveCountAsync(0);
 
         await Press(SectionHeader(AppStrings.TfaTitle));
 
-        await Expect(Shimmers(AppStrings.TfaTitle).First).ToBeVisibleAsync();
+        await Expect(LoadFailed(AppStrings.TfaTitle)).ToBeVisibleAsync();
+        await Expect(Shimmers(AppStrings.TfaTitle)).ToHaveCountAsync(0);
         await Expect(Section(AppStrings.TfaTitle).GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaConfigureAutAppVerifyButtonText, Exact = true })).ToHaveCountAsync(0);
 
         await Press(SectionHeader(AppStrings.SessionsTitle));
 
-        await Expect(Section(AppStrings.SessionsTitle).GetByText(AppStrings.LoadFailed, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(LoadFailed(AppStrings.SessionsTitle)).ToBeVisibleAsync();
         await Expect(Section(AppStrings.SessionsTitle).GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToHaveCountAsync(0);
         await Expect(Section(AppStrings.SessionsTitle).GetByRole(AriaRole.Listitem)).ToHaveCountAsync(0);
 
@@ -85,6 +92,23 @@ public class SettingsStatesUITests : SettingsPageTest
 
         await Expect(Page).Not.ToHaveURLAsync(new Regex("data="));
         await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
+    }
+
+    [TestMethod]
+    public async Task TryAgain_Should_ShowTheDataOfTheSectionThatFailed()
+    {
+        await OpenSection(AppStrings.ProfileTitle, "?data=error");
+
+        await Press(TryAgain(AppStrings.ProfileTitle));
+
+        await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
+        await Expect(LoadFailed(AppStrings.ProfileTitle)).ToHaveCountAsync(0);
+
+        await Press(SectionHeader(AppStrings.TfaTitle));
+        await Press(TryAgain(AppStrings.TfaTitle));
+
+        await Expect(Section(AppStrings.TfaTitle).GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaConfigureAutAppVerifyButtonText, Exact = true })).ToBeVisibleAsync();
+        await Expect(LoadFailed(AppStrings.TfaTitle)).ToHaveCountAsync(0);
     }
 
     [TestMethod]

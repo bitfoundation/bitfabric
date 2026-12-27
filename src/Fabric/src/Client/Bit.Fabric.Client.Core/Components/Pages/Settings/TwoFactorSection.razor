@@ -2,7 +2,11 @@
 
 <section>
     <BitStack>
-        @if (isLoading)
+        @if (isLoadFailed)
+        {
+            <LoadFailedMessage OnRetry="WrapHandled(() => SendTwoFactorAuthRequest(new()))" />
+        }
+        else if (isLoading)
         {
             <BitShimmer Height="1.5rem" Width="18rem" Background="BitColor.PrimaryBackground" />
             <BitShimmer Height="1.5rem" Width="25rem" Background="BitColor.PrimaryBackground" />

@@ -45,6 +45,8 @@ public partial class MainLayout : IAsyncDisposable
     /// <summary>A customer's public status page, which has nothing of bit Fabric's own around it.</summary>
     private bool isStatusPage;
     private UserDto? currentUser;
+    private bool isCurrentUserLoadFailed;
+    private Func<Task>? RetryCurrentUser => isCurrentUserLoadFailed ? ReloadCurrentUser : null;
     private TenantDto? currentTenant;
     /// <summary>
     /// The team on screen: a status page's own, whoever visits it, with the logo and color the layout wears there, else the
@@ -97,7 +99,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentTenant, TenantProfile, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
+        object state = (Body, currentTenant, TenantProfile, currentDir, currentUser, currentUserVersion, isCurrentUserLoadFailed, currentTheme, currentRouteData, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
 
         if (Equals(state, renderedState))
             return false;
@@ -340,6 +342,7 @@ public partial class MainLayout : IAsyncDisposable
         if (authUser.IsAuthenticated() is false)
         {
             currentUser = null;
+            isCurrentUserLoadFailed = false;
             currentTenant = null;
             await LoadTenantProfile(tenantId: null, getCurrentUserCts.Token);
         }
@@ -362,7 +365,17 @@ public partial class MainLayout : IAsyncDisposable
     {
         if (currentUser is null || authUser.IsTheSame(lastAuthUser) is false)
         {
-            currentUser = await userController.GetCurrentUser(cancellationToken);
+            try
+            {
+                currentUser = await userController.GetCurrentUser(cancellationToken);
+                isCurrentUserLoadFailed = false;
+            }
+            catch (Exception) when (cancellationToken.IsCancellationRequested is false)
+            {
+                isCurrentUserLoadFailed = true;
+                throw;
+            }
+
             authManager.SetActiveAccountProfile(currentUser);
         }
     }

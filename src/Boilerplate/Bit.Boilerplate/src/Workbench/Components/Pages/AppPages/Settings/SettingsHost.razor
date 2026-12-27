@@ -2,7 +2,7 @@
 @attribute [Authorize]
 @inherits WorkbenchComponentBase
 
-@* What the app's MainLayout cascades to its pages: the signed-in user, null while it loads. *@
-<CascadingValue Value="currentUser">
+@* What the app's MainLayout cascades to its pages: the signed-in user, null while it loads, and how to load it again once that failed. *@
+<CascadingValue Value="currentUser"><CascadingValue Name="@Boilerplate.Client.Core.Components.Parameters.RetryCurrentUser" Value="retryCurrentUser">
     <Boilerplate.Client.Core.Components.Pages.Settings.SettingsPage Section="@Section" />
-</CascadingValue>
+</CascadingValue></CascadingValue>

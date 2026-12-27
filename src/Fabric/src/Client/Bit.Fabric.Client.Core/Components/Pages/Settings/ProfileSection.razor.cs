@@ -7,6 +7,11 @@ public partial class ProfileSection
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
     /// <summary>
+    /// <inheritdoc cref="Parameters.RetryCurrentUser"/>
+    /// </summary>
+    [CascadingParameter(Name = Parameters.RetryCurrentUser)] public Func<Task>? RetryCurrentUser { get; set; }
+
+    /// <summary>
     /// <inheritdoc cref="Parameters.IsOnline"/>
     /// </summary>
     [CascadingParameter(Name = Parameters.IsOnline)] public bool? IsOnline { get; set; }
