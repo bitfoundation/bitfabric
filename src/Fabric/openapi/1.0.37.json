@@ -6912,7 +6912,8 @@
           "PersonalDataExported",
           "Disabled",
           "Enabled",
-          "Viewed"
+          "Viewed",
+          "DataRead"
         ],
         "description": "What a row of the activity log says was done. Stored by name, so a member can be added anywhere in the list."
       },
@@ -7034,6 +7035,7 @@
           "UserGroup",
           "Setting",
           "BackgroundJob",
+          "Table",
           "Tenant",
           "Project",
           "Monitoring",
@@ -9813,6 +9815,10 @@
               "type": "string"
             },
             "description": "Scopes the user does not hold. The grant proceeds with what is left, unless nothing is."
+          },
+          "elevatedAccessRequired": {
+            "type": "boolean",
+            "description": "Whether approving takes a recent confirmation that it's the user (See `AuthPolicies.ELEVATED_ACCESS`). The\r\nconsent page collects it when they approve, and Approve refuses a session without one."
           },
           "userId": {
             "type": "string",
