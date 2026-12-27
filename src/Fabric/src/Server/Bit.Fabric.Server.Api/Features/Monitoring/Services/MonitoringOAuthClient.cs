@@ -13,7 +13,8 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 /// accepts without registration, and it asks for the <c>bitfabric</c> scope on the <c>/bitfabric</c> resource with PKCE,
 /// nothing else. A token never reads the failures' error texts: they stay in the app.
 /// </summary>
-public partial class MonitoringOAuthClient(IHttpClientFactory httpClientFactory,
+public partial class MonitoringOAuthClient(AppDbContext dbContext,
+    IHttpClientFactory httpClientFactory,
     IDataProtectionProvider dataProtectionProvider,
     ServerApiSettings settings,
     TimeProvider timeProvider)
@@ -51,9 +52,19 @@ public partial class MonitoringOAuthClient(IHttpClientFactory httpClientFactory,
         return (verifier, challenge);
     }
 
+    /// <summary>
+    /// An https address, or http where <see cref="MonitoringOptions.AllowLocalAddresses"/> lets it be, as the app's own address
+    /// is (See ProjectAddressProbe.Normalize). Every address an app's sign-in names has to be one.
+    /// </summary>
+    public bool IsWebAddress(string? address) => Uri.TryCreate(address, UriKind.Absolute, out var uri)
+        && (uri.Scheme is "https" || (uri.Scheme is "http" && settings.Monitoring.AllowLocalAddresses));
+
     /// <summary>The customer app's authorization server metadata (RFC 8414), read from the issuer its resource names.</summary>
     public async Task<AuthorizationServerMetadata?> ReadAuthorizationServer(string issuer, CancellationToken cancellationToken)
     {
+        if (IsWebAddress(issuer) is false)
+            return null;
+
         var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
         using var response = await http.GetAsync($"{issuer.TrimEnd('/')}/.well-known/oauth-authorization-server", cancellationToken);
 
@@ -64,8 +75,8 @@ public partial class MonitoringOAuthClient(IHttpClientFactory httpClientFactory,
 
         // RFC 8414 §3.3: the document must name the issuer it was read from, or it may be another server's.
         return metadata is not null && string.Equals(metadata.Issuer?.TrimEnd('/'), issuer.TrimEnd('/'), StringComparison.OrdinalIgnoreCase)
-            && Uri.TryCreate(metadata.AuthorizationEndpoint, UriKind.Absolute, out _)
-            && Uri.TryCreate(metadata.TokenEndpoint, UriKind.Absolute, out _)
+            && IsWebAddress(metadata.AuthorizationEndpoint)
+            && IsWebAddress(metadata.TokenEndpoint)
             ? metadata
             : null;
     }
@@ -136,8 +147,12 @@ public partial class MonitoringOAuthClient(IHttpClientFactory httpClientFactory,
     /// refresh token. Without one, why: a problem that needs someone to reconnect, or a temporary one the next round tries
     /// again, which keeps the refresh token (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching when the
     /// approval breaks).
+    /// <para>
+    /// The app replaces the refresh token as it answers, so a renewal, once asked for, is finished and saved by itself,
+    /// whatever becomes of the round, its cancellation included.
+    /// </para>
     /// </summary>
-    public async Task<AccessTokenResult> GetAccessToken(ProjectConnection connection, string clientId, bool forceRefresh, CancellationToken cancellationToken)
+    public async Task<AccessTokenResult> GetAccessToken(ProjectConnection connection, string clientId, bool forceRefresh)
     {
         if (forceRefresh is false && connection.AccessTokenExpiresAt > timeProvider.GetUtcNow().AddMinutes(1))
             return new(Unprotect(connection.ProtectedAccessToken!), null, false);
@@ -151,12 +166,13 @@ public partial class MonitoringOAuthClient(IHttpClientFactory httpClientFactory,
             ["refresh_token"] = Unprotect(connection.ProtectedRefreshToken),
             ["client_id"] = clientId,
             ["resource"] = connection.Resource!
-        }, cancellationToken);
+        }, CancellationToken.None);
 
         if (result.Answer is null)
             return new(null, ProblemOf(result), result.IsTemporary);
 
         Store(connection, result.Answer);
+        await dbContext.SaveChangesAsync(CancellationToken.None);
         return new(result.Answer.AccessToken, null, false);
     }
 

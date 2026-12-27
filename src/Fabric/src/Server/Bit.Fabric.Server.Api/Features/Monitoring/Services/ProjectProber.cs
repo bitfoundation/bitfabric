@@ -214,13 +214,9 @@ public partial class ProjectProber
 
         try
         {
-            var token = await oauthClient.GetAccessToken(connection, connection.ClientId!, forceRefresh: false, cancellationToken);
-            if (token.AccessToken is not { } accessToken)
-                return;
-
             var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
             using var request = new HttpRequestMessage(HttpMethod.Get, $"{connection.Resource!.TrimEnd('/')}{SettingsPath}");
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oauthClient.Unprotect(connection.ProtectedAccessToken!));
             (request.Version, request.VersionPolicy) = (http.DefaultRequestVersion, http.DefaultVersionPolicy);
 
             using var response = await http.SendAsync(request, cancellationToken);
@@ -577,7 +573,7 @@ public partial class ProjectProber
         if (project.ConnectionStatus is ProjectConnectionStatus.ReconnectNeeded && connection.NextTokenAttemptAt > probe.At)
             return new(project.ConnectionProblem, IsTemporary: false, IsWaiting: true);
 
-        var token = await oauthClient.GetAccessToken(connection, connection.ClientId!, forceRefresh: false, cancellationToken);
+        var token = await oauthClient.GetAccessToken(connection, connection.ClientId!, forceRefresh: false);
 
         for (var attempt = 0; attempt < 2; attempt++)
         {
@@ -601,7 +597,7 @@ public partial class ProjectProber
                 if (response.StatusCode is HttpStatusCode.Unauthorized && attempt is 0)
                 {
                     // Revoked early, or its clock and ours disagree: one refresh before giving up on it.
-                    token = await oauthClient.GetAccessToken(connection, connection.ClientId!, forceRefresh: true, cancellationToken);
+                    token = await oauthClient.GetAccessToken(connection, connection.ClientId!, forceRefresh: true);
                     continue;
                 }
 

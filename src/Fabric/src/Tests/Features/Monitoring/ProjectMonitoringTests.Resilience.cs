@@ -5,6 +5,7 @@ using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bunit;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.Extensions.Time.Testing;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
@@ -57,6 +58,143 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(ProjectConnectionStatus.Connected, card.ConnectionStatus, "A report read with the token connects it again, with no click.");
         Assert.IsNull(card.ConnectionProblem);
         Assert.AreEqual(ProjectProbeOutcome.Read, await LastOutcome(server, project.Id));
+    }
+
+    /// <summary>
+    /// The app replaces the refresh token as it answers a renewal, so the renewed one is saved by itself and doesn't wait for
+    /// the round's own save, which is refused here: someone on the team saves the locations while the round reads the report.
+    /// </summary>
+    [TestMethod]
+    public async Task ARenewedToken_Should_BeKept_WhenTheRoundIsNotSaved()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+        var project = await Connect(projects, customerApp, "customer.example");
+
+        customerApp.ExpireAccessToken();
+        customerApp.BeforeSending = async path =>
+        {
+            if (path is BitFabricPaths.HealthV1 && customerApp.RefreshCount is 1)
+            {
+                customerApp.BeforeSending = null;
+                await projects.SetLocations(new() { MonitoringId = project.Id, Locations = ["enam"] }, TestContext.CancellationToken);
+            }
+        };
+        await Assert.ThrowsExactlyAsync<ConflictException>(() => Probe(server, project.Id));
+
+        await TheNextRenewalWorks(server, projects, customerApp, project.Id);
+    }
+
+    /// <summary>As above, when a deployment of bit Fabric itself stops its server while the app answers a renewal.</summary>
+    [TestMethod]
+    public async Task ARenewedToken_Should_BeKept_WhenTheServerStopsMeanwhile()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+        var project = await Connect(projects, customerApp, "customer.example");
+
+        using var stopping = new CancellationTokenSource();
+        customerApp.ExpireAccessToken();
+        customerApp.BeforeSending = async path =>
+        {
+            if (path is "/oauth/token")
+            {
+                customerApp.BeforeSending = null;
+                await stopping.CancelAsync();
+            }
+        };
+        await Assert.ThrowsAsync<OperationCanceledException>(() => Probe(server, project.Id, stopping.Token));
+
+        await TheNextRenewalWorks(server, projects, customerApp, project.Id);
+    }
+
+    /// <summary>
+    /// The settings are read with the token the round read the report with, also when that enters its last minute in between.
+    /// Settings that can't be read are asked for in the next round again.
+    /// </summary>
+    [TestMethod]
+    public async Task SettingsThatCannotBeRead_Should_LeaveTheApprovalAsItIs()
+    {
+        var customerApp = new FakeCustomerApp { SettingsFailWith = HttpStatusCode.InternalServerError };
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+        var project = await Connect(projects, customerApp, "customer.example");
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var expiresAt = await scope.ServiceProvider.GetRequiredService<AppDbContext>().ProjectConnections.IgnoreQueryFilters()
+            .Where(connection => connection.MonitoringId == project.Id).Select(connection => connection.AccessTokenExpiresAt).SingleAsync(TestContext.CancellationToken);
+
+        var clock = new FakeTimeProvider(expiresAt.AddSeconds(-61));
+        customerApp.BeforeSending = path =>
+        {
+            if (path is BitFabricPaths.HealthV1)
+            {
+                clock.Advance(TimeSpan.FromSeconds(2));
+            }
+
+            return Task.CompletedTask;
+        };
+        await ProbeBy(server, project.Id, clock);
+
+        clock.Advance(TimeSpan.FromMinutes(1));
+        await ProbeBy(server, project.Id, clock);
+
+        var card = await CardOf(projects);
+        Assert.AreEqual(ProjectConnectionStatus.Connected, card.ConnectionStatus, card.ConnectionProblem);
+        Assert.AreEqual(1, customerApp.RefreshCount);
+    }
+
+    private async Task TheNextRenewalWorks(AppTestServer server, IMonitoringsController projects, FakeCustomerApp customerApp, Guid monitoringId)
+    {
+        Assert.AreEqual(1, customerApp.RefreshCount, "The round renewed the token.");
+
+        customerApp.ExpireAccessToken();
+        await Probe(server, monitoringId);
+
+        var card = await CardOf(projects);
+        Assert.AreEqual(ProjectConnectionStatus.Connected, card.ConnectionStatus, card.ConnectionProblem);
+        Assert.AreEqual(2, customerApp.RefreshCount);
+    }
+
+    /// <summary>A round whose token ages by <paramref name="clock"/> too (See ProbeAt, whose token keeps the real time).</summary>
+    private async Task ProbeBy(AppTestServer server, Guid monitoringId, TimeProvider clock)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var oauthClient = ActivatorUtilities.CreateInstance<MonitoringOAuthClient>(scope.ServiceProvider, clock);
+        await ActivatorUtilities.CreateInstance<ProjectProber>(scope.ServiceProvider, clock, oauthClient).Probe(monitoringId, TestContext.CancellationToken);
+    }
+
+    /// <summary>
+    /// The time limit of a request holds for the body too, not only for the headers. A round reads these documents once a day.
+    /// </summary>
+    [TestMethod]
+    [DataRow("/.well-known/bit-app/v1.json")]
+    [DataRow("/manifest.json")]
+    [DataRow("/icon.png")]
+    public async Task ABodyThatDoesNotEnd_Should_EndWithTheRequestsTimeLimit(string path)
+    {
+        var customerApp = new FakeCustomerApp();
+        customerApp.ManifestIcons.Add(new() { ["src"] = "/icon.png", ["sizes"] = "192x192", ["type"] = "image/png" });
+        await using var server = await StartServer(customerApp, configure: configuration => configuration["Monitoring:RequestTimeout"] = "00:00:02");
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
+
+        customerApp.EndlessPaths.Add(path);
+        customerApp.Requested.Clear();
+
+        using var givingUp = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
+        var round = ProbeAt(server, project.Id, DateTimeOffset.UtcNow.AddDays(1).AddMinutes(1), givingUp.Token);
+        var cameBack = await Task.WhenAny(round, Task.Delay(TimeSpan.FromSeconds(20), TestContext.CancellationToken)) == round;
+        await givingUp.CancelAsync();
+
+        Assert.IsTrue(cameBack, "The round ends soon after the 2 seconds a request may take.");
+        await round;
+        Assert.Contains($"https://customer.example{path}", customerApp.Requested);
     }
 
     [TestMethod]

@@ -218,7 +218,7 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         var authorizationServer = await oauthClient.ReadAuthorizationServer(issuer, cancellationToken)
             ?? throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringAppDoesNotAcceptApprovals)]);
 
-        if (authorizationServer.CodeChallengeMethodsSupported?.Contains("S256") is false)
+        if (authorizationServer.CodeChallengeMethodsSupported?.Contains("S256") is false || oauthClient.IsWebAddress(resource.Resource) is false)
             throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringAppDoesNotAcceptApprovals)]);
 
         var (verifier, challenge) = MonitoringOAuthClient.CreatePkce();

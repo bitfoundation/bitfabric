@@ -77,10 +77,10 @@ public partial class ProjectMonitoringTests
     }
 
     /// <summary>A round on a day the test chooses: the prober takes its time from the clock it is given, and so do the periods and rollups it writes.</summary>
-    private async Task ProbeAt(AppTestServer server, Guid monitoringId, DateTimeOffset at)
+    private async Task ProbeAt(AppTestServer server, Guid monitoringId, DateTimeOffset at, CancellationToken? cancellationToken = null)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        await ActivatorUtilities.CreateInstance<ProjectProber>(scope.ServiceProvider, new ClockAt(at)).Probe(monitoringId, TestContext.CancellationToken);
+        await ActivatorUtilities.CreateInstance<ProjectProber>(scope.ServiceProvider, new ClockAt(at)).Probe(monitoringId, cancellationToken ?? TestContext.CancellationToken);
     }
 
     private sealed class ClockAt(DateTimeOffset now) : TimeProvider
