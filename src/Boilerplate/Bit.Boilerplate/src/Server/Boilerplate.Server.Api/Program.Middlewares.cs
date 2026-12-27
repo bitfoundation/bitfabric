@@ -153,6 +153,13 @@ public static partial class Program
                                                                 Cron.Daily);
         scheduled.Add(OAuthRetentionJobRunner.RecurringJobId);
 
+        //#if (multitenant == true)
+        recurringJobManager.AddOrUpdate<Features.Tenants.TenantDomainsCheckJobRunner>(Features.Tenants.TenantDomainsCheckJobRunner.RecurringJobId,
+                                                                                     runner => runner.CheckDomains(CancellationToken.None),
+                                                                                     Cron.Daily);
+        scheduled.Add(Features.Tenants.TenantDomainsCheckJobRunner.RecurringJobId);
+        //#endif
+
         //#if (notification == true)
         recurringJobManager.AddOrUpdate<PushSubscriptionsRetentionJobRunner>(PushSubscriptionsRetentionJobRunner.RecurringJobId,
                                                                             runner => runner.EnforceRetention(CancellationToken.None),

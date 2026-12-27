@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>You got this because {0} entered your email address. If you don't know them, you can ignore this email.</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>{0} will stop opening {1}</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>The TXT record of {0} is gone</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>Add it again by {0}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>The TXT record that proves {0} is yours is no longer in its DNS. Add it again by {2}, or {0} stops opening {1}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>Choose Edit on {0} to see the record's name and value, and verify it there once it is back.</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>See the record</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>You got this because you are an admin of {0}.</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>New sign-in to your account</value>

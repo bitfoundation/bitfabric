@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>您收到此邮件，是因为 {0} 输入了您的邮箱地址。如果您不认识对方，可以忽略此邮件。</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>{0} 即将不再打开 {1}</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>{0} 的 TXT 记录已不存在</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>请在 {0} 前重新添加。</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>用于证明 {0} 属于您的 TXT 记录已不在其 DNS 中。请在 {2} 前重新添加，否则 {0} 将不再打开 {1}。</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>在 {0} 上选择“编辑”，即可查看记录的名称和值；记录恢复后，请在那里进行验证。</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>查看记录</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>您收到此邮件是因为您是 {0} 的管理员。</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>您的账户有新的登录</value>

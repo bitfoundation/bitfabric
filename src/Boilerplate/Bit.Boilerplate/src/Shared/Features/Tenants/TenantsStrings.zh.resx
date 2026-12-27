@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0}（未验证）</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>{0} 的 TXT 记录已不存在。请重新添加并验证，否则 {0} 将从 {1} 起不再打开此租户。</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>应用上线前，请限制谁可以使用自己的域名</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>租户的名称会生成您自己域名下的子域名，由您掌控。自定义域名则由您的客户掌控，而您的应用信任它：应用的邮件（包括登录链接）都会指向它。因此请在您的项目中加以限制，例如仅限付费方案的客户使用。此项目将这一决定留给您，因为它取决于您的业务。</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} 邀请您加入 {1}。打开 {2} 并登录即可进入该租户。</value>
   </data>

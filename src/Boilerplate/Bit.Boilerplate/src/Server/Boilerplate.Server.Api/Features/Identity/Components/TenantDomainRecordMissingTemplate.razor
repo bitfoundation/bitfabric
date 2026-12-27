@@ -1,0 +1,10 @@
+<EmailLayout Title="@EmailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingSubject), Model.Domain, Model.TenantTitle]"
+             Preheader="@EmailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingPreheader), Model.ServesUntil]"
+             Heading="@EmailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingHeading), Model.Domain]"
+             WebAppUrl="@Model.WebAppUrl"
+             Why="@EmailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingWhy), Model.TenantTitle]">
+    <EmailGreeting Name="@Model.DisplayName" />
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingBody), Model.Domain, Model.TenantTitle, Model.ServesUntil]</EmailParagraph>
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingHow), Model.TenantTitle]</EmailParagraph>
+    <EmailButton Href="@Model.Link" Text="@EmailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingButton)]" />
+</EmailLayout>

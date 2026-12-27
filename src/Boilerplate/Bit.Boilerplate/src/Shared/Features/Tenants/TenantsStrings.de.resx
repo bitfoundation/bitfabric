@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (nicht bestätigt)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>Der TXT-Eintrag von {0} fehlt. Fügen Sie ihn wieder hinzu und bestätigen Sie ihn, sonst öffnet {0} diesen Mandanten ab {1} nicht mehr.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>Begrenzen Sie vor dem Start Ihrer App, wer eine eigene Domain haben kann</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>Der Name eines Mandanten ergibt eine Subdomain Ihrer eigenen Domain, die in Ihrer Hand bleibt. Eine eigene Domain liegt in der Hand Ihres Kunden, und Ihre App vertraut ihr: Ihre E-Mails, auch Anmeldelinks, führen dorthin. Begrenzen Sie das deshalb in Ihrem Projekt, zum Beispiel auf Kunden mit Ihrem kostenpflichtigen Tarif. Dieses Projekt überlässt Ihnen die Entscheidung, weil sie von Ihrem Geschäft abhängt.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, um in diesem Mandanten zu sein.</value>
   </data>

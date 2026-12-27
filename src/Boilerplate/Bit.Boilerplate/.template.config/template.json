@@ -1207,6 +1207,7 @@
                         "src/Server/Boilerplate.Server.Api/Features/Tenants/**",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Services/TenantProvider.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Components/TenantInvitationTemplate.*",
+                        "src/Server/Boilerplate.Server.Api/Features/Identity/Components/TenantDomainRecordMissingTemplate.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Tenants/**",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/TenantAccentStyle.cs",
                         "src/Workbench/Components/Pages/AppPages/Tenants/**",

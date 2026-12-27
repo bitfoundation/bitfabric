@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (sin verificar)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>El registro TXT de {0} ya no está. Añádelo de nuevo y verifícalo, o {0} dejará de abrir este inquilino el {1}.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>Antes de publicar tu app, limita quién puede tener un dominio propio</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>El nombre de un inquilino crea un subdominio de tu propio dominio, que sigue en tus manos. Un dominio personalizado está en manos de tu cliente, y tu app confía en él: sus correos, incluidos los enlaces de inicio de sesión, llevan a ese dominio. Por eso, limítalo en tu proyecto, por ejemplo a los clientes de tu plan de pago. Este proyecto te deja esa decisión, porque depende de tu negocio.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} te ha invitado a unirte a {1}. Abre {2} e inicia sesión para estar en ese inquilino.</value>
   </data>

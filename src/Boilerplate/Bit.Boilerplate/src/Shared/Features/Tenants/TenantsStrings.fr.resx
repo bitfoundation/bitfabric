@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (non vérifié)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>L'enregistrement TXT de {0} a disparu. Ajoutez-le de nouveau et vérifiez-le, sinon {0} n'ouvrira plus ce locataire à partir du {1}.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>Avant de publier votre application, limitez qui peut avoir son propre domaine</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>Le nom d'un locataire crée un sous-domaine de votre propre domaine, qui reste entre vos mains. Un domaine personnalisé est entre les mains de votre client, et votre application lui fait confiance : ses e-mails, liens de connexion compris, y mènent. Limitez-le donc dans votre projet, par exemple aux clients de votre offre payante. Ce projet vous laisse cette décision, car elle dépend de votre activité.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous pour être dans ce locataire.</value>
   </data>

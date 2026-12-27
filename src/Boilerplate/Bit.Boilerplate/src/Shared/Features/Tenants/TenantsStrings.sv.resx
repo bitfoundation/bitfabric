@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (inte verifierad)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>TXT-posten för {0} är borta. Lägg till den igen och verifiera den, annars slutar {0} att öppna den här tenanten {1}.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>Begränsa vem som kan ha en egen domän innan din app går live</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>En tenants namn ger en underdomän till din egen domän, som du själv styr. En egen domän styrs av din kund, och din app litar på den: dess mejl, även inloggningslänkar, leder dit. Begränsa det därför i ditt projekt, till exempel till kunder med din betalda plan. Det här projektet lämnar beslutet till dig, eftersom det beror på din verksamhet.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} har bjudit in dig att gå med i {1}. Öppna {2} och logga in för att vara i den tenanten.</value>
   </data>

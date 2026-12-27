@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Recibes este correo porque {0} ingresó tu dirección de correo. Si no conoces a esta persona, puedes ignorar este correo.</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>{0} dejará de abrir {1}</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>El registro TXT de {0} ya no está</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>Añádelo de nuevo antes del {0}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>El registro TXT que demuestra que {0} es tuyo ya no está en su DNS. Añádelo de nuevo antes del {2}, o {0} dejará de abrir {1}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>Elige Editar en {0} para ver el nombre y el valor del registro, y verifícalo allí cuando vuelva a estar.</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>Ver el registro</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>Recibes este correo porque eres administrador de {0}.</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Nuevo inicio de sesión en tu cuenta</value>

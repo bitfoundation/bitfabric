@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (niet geverifieerd)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>Het TXT-record van {0} is weg. Voeg het opnieuw toe en verifieer het, anders opent {0} deze tenant vanaf {1} niet meer.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>Bepaal voordat je app live gaat wie een eigen domein mag hebben</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>De naam van een tenant geeft een subdomein van je eigen domein, dat in jouw handen blijft. Een eigen domein is in handen van je klant, en je app vertrouwt het: de e-mails, ook aanmeldlinks, leiden ernaartoe. Beperk het daarom in je project, bijvoorbeeld tot klanten met je betaalde abonnement. Dit project laat die beslissing aan jou over, omdat ze van je bedrijf afhangt.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan om in die tenant te zijn.</value>
   </data>

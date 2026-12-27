@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Sie erhalten diese E-Mail, weil {0} Ihre E-Mail-Adresse eingegeben hat. Falls Sie diese Person nicht kennen, können Sie diese E-Mail ignorieren.</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>{0} öffnet {1} bald nicht mehr</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>Der TXT-Eintrag von {0} fehlt</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>Fügen Sie ihn bis {0} wieder hinzu.</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>Der TXT-Eintrag, der zeigt, dass {0} Ihnen gehört, steht nicht mehr im DNS der Domain. Fügen Sie ihn bis {2} wieder hinzu, sonst öffnet {0} {1} nicht mehr.</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>Wählen Sie bei {0} „Bearbeiten“, um Name und Wert des Eintrags zu sehen, und bestätigen Sie ihn dort, sobald er wieder da ist.</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>Eintrag ansehen</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>Sie erhalten diese E-Mail, weil Sie Administrator von {0} sind.</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Neue Anmeldung bei Ihrem Konto</value>
