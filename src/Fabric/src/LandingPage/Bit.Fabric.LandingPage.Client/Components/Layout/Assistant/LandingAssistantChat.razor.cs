@@ -57,6 +57,7 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     /// </summary>
     private bool isEvaluation;
 
+    [AutoInject] private UserAgent userAgent = default!;
     [AutoInject] private LandingAddresses addresses = default!;
     [Inject(Key = LandingApi.HttpClientKey)] private HttpClient Api { get; set; } = default!;
     [AutoInject] private ILogger<LandingAssistantChat> logger = default!;
@@ -77,7 +78,7 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     private string? waitingPrompt;
 
     /// <summary>The visitor's time zone and browser: on a first visit this runs on the server, whose own they would otherwise be.</summary>
-    private (string? TimeZone, string? UserAgent) visitor;
+    private (string? TimeZone, string? Device) visitor;
 
     private LandingAssistantStatus status = new();
 
@@ -151,10 +152,8 @@ public partial class LandingAssistantChat : ILandingAssistantChat
 
         features = await reading;
 
-        if (await JSRuntime.InvokeAsync<string?[]?>("landing.visitor") is [var timeZone, var userAgent])
-        {
-            visitor = (timeZone, userAgent);
-        }
+        var browser = await userAgent.Extract();
+        visitor = (await JSRuntime.InvokeAsync<string?>("landing.timeZone"), string.Join(' ', [browser.Manufacturer, browser.OsName, browser.Name, "browser"]));
 
         session = new BitAiChatSession(new LandingAiHistoryWindow(new BitAiSignalRTransport(hubConnection)), null, new()
         {
@@ -311,7 +310,7 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     {
         [CultureIdKey] = CurrentCulture.LCID.ToString(CultureInfo.InvariantCulture),
         ["timeZoneId"] = visitor.TimeZone,
-        ["deviceInfo"] = visitor.UserAgent,
+        ["deviceInfo"] = visitor.Device,
         ["evaluation"] = isEvaluation ? "true" : null
     };
 

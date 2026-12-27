@@ -139,7 +139,7 @@ public partial class LandingAssistantChat
                         Sdp = offer.Sdp,
                         CultureId = CurrentCulture.LCID,
                         TimeZoneId = visitor.TimeZone,
-                        DeviceInfo = visitor.UserAgent,
+                        DeviceInfo = visitor.Device,
                         ChatMessagesHistory = VoiceCallHistory(),
                         SignalRConnectionId = hubConnection?.ConnectionId
                     }, LandingApiJsonContext.Default.StartVoiceCallRequestDto)
