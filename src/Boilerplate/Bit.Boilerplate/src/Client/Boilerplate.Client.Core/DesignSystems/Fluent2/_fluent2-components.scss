@@ -295,6 +295,8 @@
     --bit-Tag-fill-selected-background: var(--bit-clr-pri);
     --bit-Tag-fill-selected-border-color: transparent;
     --bit-Tag-fill-selected-color: #{fluent2(colorNeutralForegroundOnBrand)};
+    --bit-Tag-fill-selected-hover-background: var(--bit-clr-pri-hover);
+    --bit-Tag-fill-selected-active-background: var(--bit-clr-pri-active);
 
     --bit-Tooltip-background: var(--bit-clr-bg-pri);
     --bit-Tooltip-color: var(--bit-clr-fg-pri);
@@ -447,11 +449,10 @@
     --bit-Carousel-button-size: 1.25rem;
 
     // Fluent's tab list: neutral items, the selected one in semibold over a 3px brand line. Its text stays in the brand
-    // with its icon, as a filled navbar reads the same selected color for the text on its fill.
+    // with its icon, which share one color.
     --bit-NavBar-item-color: var(--bit-clr-fg-sec);
     --bit-NavBar-item-hover-color: var(--bit-clr-fg-sec-hover);
-    // A filled bar's hovered item stays unfilled, as Fluent's tabs do, since it takes the neutral hover text above.
-    --bit-NavBar-item-hover-background: transparent;
+    --bit-NavBar-fill-item-hover-color: var(--bit-clr-pri-text);
     --bit-NavBar-icon-size: 1.25rem;
     --bit-NavBar-indicator-color: var(--bit-clr-pri);
     --bit-NavBar-indicator-thickness: 3px;
@@ -541,6 +542,8 @@
         --bit-Button-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Button-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Tag-fill-selected-background: var(--bit-clr-pri-dark);
+        --bit-Tag-fill-selected-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-Tag-fill-selected-active-background: var(--bit-clr-pri-dark-active);
         --bit-SearchBox-search-button-background: var(--bit-clr-pri-dark);
         --bit-SearchBox-search-button-hover-background: var(--bit-clr-pri-dark-hover);
         --bit-SearchBox-search-button-active-background: var(--bit-clr-pri-dark-active);
@@ -677,13 +680,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
 
     .fluent2-slider:has(input:disabled) {
         --bit-Slider-rail-color: #{fluent2(colorNeutralBackgroundDisabled)};
-    }
-
-    // A month's name is wider than a day.
-    .fluent2-month {
-        flex: 1;
-        max-width: none;
-        font-size: 0.75rem;
     }
 
     .fluent2-field-message {
@@ -836,12 +832,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         background-color: var(--bit-clr-bg-pri-active);
     }
 
-    // A selected tag hovers and presses a step deeper in the brand, as bit draws it, not in an unselected tag's neutral.
-    .fluent2-tag-selected {
-        --bit-Tag-fill-hover-background: initial;
-        --bit-Tag-fill-active-background: initial;
-    }
-
     // Like .fluent2-tab: a neutral line under an unselected item while it is hovered or pressed.
     .fluent2-navbar-item:not(.fluent2-navbar-selected) {
         &:hover::after {
@@ -884,12 +874,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         }
     }
 
-    // As tall over every kind of field.
-    .fluent2-field-label {
-        min-height: 0;
-        line-height: 1.25rem;
-    }
-
     .fluent2-list-title {
         align-items: center;
         padding-inline-start: 0.5625rem;
@@ -898,8 +882,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     .fluent2-list-item {
         border-radius: $bit-shape-radius-sm;
         padding: 0.375rem 0.5rem;
-        // A menu item takes the preset's semibold: https://github.com/bitfoundation/bitplatform/issues/15819
-        font-weight: 400;
     }
 
     // Fluent's selected nav item: a 4x20px brand pill at its start, and semibold text.
@@ -985,7 +967,7 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         --bit-Loading-label-font-weight: initial;
     }
 
-    // Buttons a component colors for what they mean, like a chat's suggestions or a risky Allow, keep their own colors.
+    // Buttons a component colors for what they mean, like a risky Allow, keep their own colors.
     .fluent2-own-colors {
         --bit-Button-fill-background: initial;
         --bit-Button-fill-hover-background: initial;

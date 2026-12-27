@@ -41,21 +41,18 @@ public static class Fluent2DesignSystem
             new BitButtonGroupParams { Classes = new() { Root = "fluent2-group", Text = "fluent2-control-text", ToggledButton = "fluent2-group-selected" } },
             new BitTextFieldParams { Classes = new() { FieldGroup = "fluent2-field" } },
             new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "fluent2-field", ErrorMessageContainer = Message, DescriptionContainer = Message } },
-            new BitNumberFieldParams { Classes = new() { LabelContainer = "fluent2-field-label", InputContainer = "fluent2-field" } },
-            new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear", MonthButton = "fluent2-month" } },
-            new BitDateRangePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear", ErrorMessageContainer = Message, MonthButton = "fluent2-month" } },
-            new BitCalendarParams { Classes = new() { MonthButton = "fluent2-month" } },
+            new BitNumberFieldParams { Classes = new() { InputContainer = "fluent2-field" } },
+            new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear" } },
+            new BitDateRangePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear", ErrorMessageContainer = Message } },
             new BitTimePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", InputClearButton = "fluent2-date-clear" } },
             new BitCircularTimePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon" } },
             new BitTagsInputParams { Classes = new() { InputContainer = "fluent2-field" } },
-            DropdownParameters<BitDropdownItem<string>, string>(),
-            DropdownParameters<BitDropdownOption<string>, string>(),
+            new BitDropdownParams { Classes = new() { Container = "fluent2-field", Callout = "fluent2-list", ResponsiveLabelContainer = "fluent2-list-title", ItemButton = "fluent2-list-item" } },
             new BitMenuButtonParams { Classes = new() { Text = "fluent2-control-text", OperatorButtonText = "fluent2-control-text", Callout = "fluent2-menu-popup", ItemButton = "fluent2-list-item" } },
             new BitCheckboxParams { Classes = new() { Box = "fluent2-checkbox-box" } },
             new BitToggleParams { Classes = new() { Button = "fluent2-toggle-track" } },
             new BitSliderParams { Classes = new() { Root = "fluent2-slider" } },
-            new BitTagParams { Classes = new() { Selected = "fluent2-tag-selected" } },
-            new BitDataGridParams { Classes = new() { Root = "fluent2-grid", Row = "app-grid-row", Pager = "app-grid-pager", Empty = "app-grid-message", Loading = "app-grid-message", ReadError = "app-grid-message" } },
+            new BitDataGridParams { Classes = new() { Root = "fluent2-grid", Row = "app-grid-row", Empty = "app-grid-message", Loading = "app-grid-message", ReadError = "app-grid-message" } },
             new BitMessageParams
             {
                 Variant = BitVariant.Outline,
@@ -124,10 +121,6 @@ public static class Fluent2DesignSystem
     public static IEnumerable<IBitComponentParams> CreateAiChatParameters() =>
     [
         new BitAiPromptInputParams { Classes = new() { Root = "fluent2-field" } },
-        new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestions = "fluent2-own-colors" }, ScrollToLatest = new() { Root = "fluent2-own-colors" } } },
-        new BitAiEmptyStateParams { Classes = new() { Suggestions = "fluent2-own-colors" } },
-        new BitAiChatMessageParams { Classes = new() { FollowUps = "fluent2-own-colors" } },
-        new BitAiScrollToLatestParams { Classes = new() { Root = "fluent2-own-colors" } },
         new BitAiToolApprovalParams { Classes = new() { Actions = "fluent2-own-colors" } },
         new BitAiThinkingIndicatorParams { Classes = new() { Root = "fluent2-inline-loading" } },
         new BitAiAgentStepViewParams { Classes = new() { Root = "fluent2-inline-loading" } },
@@ -135,8 +128,4 @@ public static class Fluent2DesignSystem
         new BitAiReasoningPartViewParams { Classes = new() { Root = "fluent2-inline-loading" } }
     ];
     //#endif
-
-    // A dropdown takes the params of its own item and value types, so only the string ones the template's dropdowns use get these.
-    private static BitDropdownParams<TItem, TValue> DropdownParameters<TItem, TValue>() where TItem : class, new()
-        => new() { Classes = new() { Label = "fluent2-field-label", Container = "fluent2-field", Callout = "fluent2-list", ResponsiveLabelContainer = "fluent2-list-title", ItemButton = "fluent2-list-item" } };
 }

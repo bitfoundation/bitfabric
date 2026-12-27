@@ -1,8 +1,6 @@
 using System.Data.Common;
 using Bit.Bsync;
 using FluentStorage.Storage;
-using Microsoft.EntityFrameworkCore.Storage;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Boilerplate.Shared.Features.Todo;
 using Boilerplate.Shared.Features.OfflineSync;
 using Boilerplate.Server.Api.Features.Todo;
@@ -92,19 +90,8 @@ public static class OfflineSyncExtensions
         return item.Deleted || Validator.TryValidateObject(item, new ValidationContext(item), validationResults: null, validateAllProperties: true);
     }
 
-    /// <summary>
-    /// The sync's contexts share one connection and transaction, so they aren't pooled ones, which would keep it. They don't
-    /// retry either: a device sends again what failed (See specs/workarounds.md).
-    /// </summary>
-    private static Func<AppDbContext> GetDbContextFactory(DbContextOptions<AppDbContext> options)
-    {
-        var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>(options);
-
-        ((IDbContextOptionsBuilderInfrastructure)optionsBuilder).AddOrUpdateExtension(RelationalOptionsExtension.Extract(options)
-            .WithExecutionStrategyFactory(dependencies => new NonRetryingExecutionStrategy(dependencies)));
-
-        return () => new AppDbContext(optionsBuilder.Options);
-    }
+    /// <summary>The sync's contexts share one connection and transaction, so they aren't pooled ones, which would keep it.</summary>
+    private static Func<AppDbContext> GetDbContextFactory(DbContextOptions<AppDbContext> options) => () => new AppDbContext(options);
 
     public static IEndpointRouteBuilder MapOfflineSync(this IEndpointRouteBuilder app)
     {

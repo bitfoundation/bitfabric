@@ -126,31 +126,8 @@
     background-color: color-mix(in srgb, #{$bit-color-success} 12%, transparent);
 }
 
-// A banner's buttons stay beside its text, centered on it, even when the text wraps; on a phone they go under it.
-::deep .banner {
-    @include gt-sm {
-        flex-direction: row;
-        align-items: center;
-    }
-}
-
-::deep .banner-row {
-    flex: 1;
-    min-width: 0;
-    align-items: center;
-}
-
-// A message measures how long its title may be against its text's own width, so without this a short text cuts a long title.
-::deep .banner-content {
-    flex: 1;
-    min-width: 0;
-}
-
+// Two buttons stand apart, and one sits in the middle of a text of one line (See bitfabric-internal/specs/workarounds.md).
 ::deep .banner-actions {
     gap: 0.5rem;
-    margin-inline-end: 0.5rem;
-
-    @include gt-sm {
-        margin-block: 0;
-    }
+    align-self: center;
 }

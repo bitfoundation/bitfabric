@@ -251,7 +251,7 @@ public partial class GrowthPage
             Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Display = false } },
             Scales =
             {
-                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = new BitChartTickOptions { MaxRotation = 0, AutoSkip = false } },
+                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = new BitChartTickOptions { AutoSkip = false } },
                 ["y"] = new BitChartScaleOptions { Id = "y", Type = BitChartScaleType.Linear, BeginAtZero = true, SuggestedMax = 4, Ticks = new BitChartTickOptions { MaxTicksLimit = 5, Precision = 0 } }
             }
         };

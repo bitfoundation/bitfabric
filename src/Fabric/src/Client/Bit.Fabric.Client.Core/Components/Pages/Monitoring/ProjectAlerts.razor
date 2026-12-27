@@ -67,7 +67,7 @@
         <section class="panel" aria-labelledby="add-title">
             <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="add-title">@Localizer[nameof(AppStrings.MonitoringAddSomeone)]</BitText>
             <div class="add-form">
-                <BitDropdown TItem="BitDropdownItem<ProjectAlertChannel>" TValue="ProjectAlertChannel" @bind-Value="newChannel" Label="@Localizer[nameof(AppStrings.MonitoringHow)]" FitWidth Styles="ProjectStyles.FitDropdown"
+                <BitDropdown TItem="BitDropdownItem<ProjectAlertChannel>" TValue="ProjectAlertChannel" @bind-Value="newChannel" Label="@Localizer[nameof(AppStrings.MonitoringHow)]" FitWidth
                              Items="@([new() { Text = ChannelText(ProjectAlertChannel.Push), Value = ProjectAlertChannel.Push },
                                        new() { Text = ChannelText(ProjectAlertChannel.Email), Value = ProjectAlertChannel.Email },
                                        new() { Text = ChannelText(ProjectAlertChannel.Sms), Value = ProjectAlertChannel.Sms },
@@ -75,17 +75,17 @@
 
                 @if (newChannel is ProjectAlertChannel.Webhook)
                 {
-                    <BitDropdown TItem="BitDropdownItem<ProjectWebhookFormat>" TValue="ProjectWebhookFormat" @bind-Value="newFormat" Label="@Localizer[nameof(AppStrings.MonitoringTo)]" FitWidth Styles="ProjectStyles.FitDropdown"
+                    <BitDropdown TItem="BitDropdownItem<ProjectWebhookFormat>" TValue="ProjectWebhookFormat" @bind-Value="newFormat" Label="@Localizer[nameof(AppStrings.MonitoringTo)]" FitWidth
                                  Items="@([.. Enum.GetValues<ProjectWebhookFormat>().Select(format => new BitDropdownItem<ProjectWebhookFormat> { Text = FormatText(format), Value = format })])" />
                     <BitTextField @bind-Value="newAddress" Immediate Label="@Localizer[nameof(AppStrings.MonitoringWebhookAddress)]" Placeholder="https://hooks.slack.com/services/…" Styles="ProjectStyles.LeftToRight" Class="address" />
                 }
                 else
                 {
-                    <BitDropdown TItem="BitDropdownItem<Guid?>" TValue="Guid?" @bind-Value="newUserId" Label="@Localizer[nameof(AppStrings.MonitoringWho)]" FitWidth Styles="ProjectStyles.FitDropdown"
+                    <BitDropdown TItem="BitDropdownItem<Guid?>" TValue="Guid?" @bind-Value="newUserId" Label="@Localizer[nameof(AppStrings.MonitoringWho)]" FitWidth
                                  Items="@([.. alertSettings.Members.Select(member => new BitDropdownItem<Guid?> { Text = member.Name ?? "", Value = member.UserId })])" />
                 }
 
-                <BitDropdown TItem="BitDropdownItem<int>" TValue="int" @bind-Value="newStep" Label="@Localizer[nameof(AppStrings.MonitoringWhen)]" FitWidth Styles="ProjectStyles.FitDropdown"
+                <BitDropdown TItem="BitDropdownItem<int>" TValue="int" @bind-Value="newStep" Label="@Localizer[nameof(AppStrings.MonitoringWhen)]" FitWidth
                              Items="@([.. Enumerable.Range(0, NextStep + 1).Select(step => new BitDropdownItem<int> { Text = step is 0 ? Localizer[nameof(AppStrings.MonitoringAtOnce)] : step == NextStep ? Localizer[nameof(AppStrings.MonitoringANewLaterStep)] : Localizer[nameof(AppStrings.MonitoringWithStep), step + 1], Value = step })])" />
 
                 @if (newStep > 0 && newStep == NextStep)

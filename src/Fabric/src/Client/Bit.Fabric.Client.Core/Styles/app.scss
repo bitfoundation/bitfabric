@@ -131,11 +131,6 @@ main:has(.app-fill-page) {
     }
 }
 
-// bit BlazorUI layers a panel over the dialogs, and so over one its own content opens.
-:root {
-    --bit-Panel-z-index: calc(var(--bit-zin-modal) - 10);
-}
-
 h1, h2, h3, h4, h5 {
     margin: 0;
 }
@@ -199,14 +194,6 @@ p {
     border-bottom: none;
 }
 
-// A phone's width fits the range and the next and previous pages in one row, without the first and the last one and the choice of
-// how many rows a page has.
-.app-grid-pager :is(select, button:first-of-type, button:last-of-type) {
-    @include lt-sm {
-        display: none;
-    }
-}
-
 // Tabs that scroll fade at their end until they are scrolled, or the last ones could be out of sight without a sign.
 .app-tabs {
     --app-tabs-fade: to left;
@@ -235,14 +222,6 @@ p {
 .app-bare-tag {
     // The room keeps the last letter whole where a tight letter spacing pulls it over the tag's cut edge
     --app-tag-padding: 0 0.125rem;
-}
-
-// The button of a dialog that deletes or revokes. The dialog's Color would paint its Cancel red too.
-.app-danger-button {
-    --bit-Dialog-ok-button-color: #{$bit-color-error-text};
-    --bit-Dialog-ok-button-background: #{$bit-color-error};
-    --bit-Dialog-ok-button-hover-background: #{$bit-color-error-hover};
-    --bit-Dialog-ok-button-active-background: #{$bit-color-error-active};
 }
 
 // What an account is reached through - sign-in, on its page and in its dialog, sign-up, confirm, forgot and reset password:

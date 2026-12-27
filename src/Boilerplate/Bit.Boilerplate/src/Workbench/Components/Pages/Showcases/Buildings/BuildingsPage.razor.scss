@@ -225,10 +225,9 @@
     filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
 }
 
-// Leaflet's own white background is stronger than the map's, and a design system's round corner would cut the credit's end.
+// A design system's round corner would cut the credit's end.
 .map-pane ::deep .leaflet-control-attribution {
     margin-right: calc(#{$bit-shape-radius-surface} / 2);
-    background-color: $bit-color-background-primary;
 }
 
 .map-hint {

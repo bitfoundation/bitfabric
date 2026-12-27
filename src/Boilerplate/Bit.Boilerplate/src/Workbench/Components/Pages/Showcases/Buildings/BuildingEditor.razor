@@ -23,10 +23,10 @@
                     <ValidationMessage For="() => model.City" />
                 </div>
                 <div class="field">
-                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.BuildingProvince)]" Items="provinceItems" Value="@model.Province.ToString()" ValueChanged="(string? value) => model.Province = Enum.Parse<DutchProvince>(value!)" Responsive />
+                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.BuildingProvince)]" Items="provinceItems" @bind-Value="model.Province" Responsive />
                 </div>
                 <div class="field">
-                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.BuildingType)]" Items="typeItems" Value="@model.Type.ToString()" ValueChanged="(string? value) => model.Type = Enum.Parse<BuildingType>(value!)" Responsive />
+                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.BuildingType)]" Items="typeItems" @bind-Value="model.Type" Responsive />
                 </div>
                 <div class="field">
                     <BitNumberField Label="@Localizer[nameof(WorkbenchStrings.BuildingYear)]" @bind-Value="model.Year" />

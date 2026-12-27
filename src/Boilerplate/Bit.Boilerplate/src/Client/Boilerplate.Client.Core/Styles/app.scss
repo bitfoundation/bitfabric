@@ -345,11 +345,6 @@ main:has(.body > .app-fill-page, .body > :not([hidden]) > .app-fill-page) {
     }
 }
 
-// bit BlazorUI layers a panel over the dialogs, and so over one its own content opens.
-:root {
-    --bit-Panel-z-index: calc(var(--bit-zin-modal) - 10);
-}
-
 // The header layers under the bottom bar and the chat's button, and so would a dialog opened from its account menu.
 :is(.app-header, .top-bar):has([aria-modal="true"]) {
     z-index: $bit-zindex-modal;
@@ -392,16 +387,9 @@ p {
     margin-top: -0.75rem;
 }
 
-// A data grid's last row: the pager's line, or the grid's own edge, closes it. A Latin name in it, such as EQS 450+, reads and is
-// cut the Latin way on a right-to-left page too.
-.app-grid-row {
-    &:last-child {
-        border-bottom: none;
-    }
-
-    > .app-latin-digits > * {
-        unicode-bidi: plaintext;
-    }
+// A data grid's last row: the pager's line, or the grid's own edge, closes it.
+.app-grid-row:last-child {
+    border-bottom: none;
 }
 
 // What stands in for a data grid's rows: in the middle of the screen, not of the wider grid under it, and closed as they are.
@@ -420,14 +408,6 @@ p {
 .app-grid-end.app-grid-end.app-grid-end > * {
     flex-direction: row-reverse;
     justify-content: flex-start;
-}
-
-// A phone's width fits the range and the next and previous pages in one row, without the first and the last one and the choice of
-// how many rows a page has.
-.app-grid-pager :is(select, button:first-of-type, button:last-of-type) {
-    @include lt-sm {
-        display: none;
-    }
 }
 
 // The system a session signed in from, on its persona: the drawing in the coin's own text color, which reads on every coin.
@@ -469,8 +449,8 @@ p {
     padding-inline: 0 0.125rem;
 }
 
-// The button of a dialog that deletes or revokes, and the footer of such a message box. The dialog's Color would paint its
-// Cancel red too.
+// The button of a dialog that deletes or revokes, and the footer of such a message box. The dialog's Color would fill the
+// text buttons a design system may draw a dialog's actions as.
 .app-danger-button {
     @each $button in 'Dialog-ok-button', 'Button-fill' {
         --bit-#{$button}-color: #{$bit-color-error-text};

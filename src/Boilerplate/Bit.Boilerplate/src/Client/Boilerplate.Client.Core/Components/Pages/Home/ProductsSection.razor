@@ -60,6 +60,7 @@
     <BitInfiniteScrolling @ref="productsList"
                           TItem="ProductDto"
                           Preload
+                          ResetKey="(CategoryId, SearchText, Sort)"
                           RootMargin="600px"
                           PageSize="PageSize"
                           ItemsProvider="LoadProducts"

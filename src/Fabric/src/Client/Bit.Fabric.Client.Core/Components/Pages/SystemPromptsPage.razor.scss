@@ -4,9 +4,3 @@
     --bit-MarkdownEditor-padding: 1rem;
     --bit-MarkdownEditor-preview-padding: 1rem;
 }
-
-// A prompt reads in its own language's direction, not the page's.
-::deep .prompt-text,
-::deep .prompt-text :is(p, li, h1, h2, h3, h4, h5, h6, td, th) {
-    unicode-bidi: plaintext;
-}

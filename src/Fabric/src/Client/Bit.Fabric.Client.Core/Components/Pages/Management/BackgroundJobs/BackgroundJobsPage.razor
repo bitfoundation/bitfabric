@@ -340,6 +340,6 @@
            @bind-IsOpen="isDeleteDialogOpen"
            OkText="@Localizer[nameof(AppStrings.Delete)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
-           Classes="@(new() { OkButton = "app-danger-button" })"
+           Color="BitColor.Error"
            Title="@Localizer[nameof(AppStrings.BackgroundJobsDeleteTitle)]"
            Message="@(pendingDelete.Length == 1 ? Localizer[nameof(AppStrings.BackgroundJobsDeleteOne), pendingDelete[0]] : Localizer[nameof(AppStrings.BackgroundJobsDeleteMany), pendingDelete.Length])" />

@@ -1249,20 +1249,6 @@ $material-button-corner: 1.75rem;
         box-shadow: inset 0 0 0 1px #{md(primary)};
     }
 
-    // Today's look comes after the selected day's in bit, so the selected one is drawn here for both.
-    .m3-day-selected {
-        color: #{md(on-primary)};
-        background-color: #{md(primary)};
-    }
-
-    // A month's name is wider than a day's circle.
-    .m3-month {
-        flex: 1;
-        max-width: none;
-        border-radius: #{$bit-shape-radius-full};
-        font-size: 0.75rem;
-    }
-
     // The checkbox's and the radio button's 40dp state layer: on-surface while unselected, primary once selected.
     .m3-checkbox-layer {
         --m3-layer-color: #{md(on-surface)};
