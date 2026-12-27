@@ -108,12 +108,14 @@ public static class ErrorHandlingFacts
         var user = await userManager.FindByEmailAsync(request.Email!)
             ?? throw new BadRequestException(nameof(AppStrings.ExpiredToken)).WithData("Email", request.Email);
 
+        // ...
+
         var expired = user.EmailTokenRequestedOn is null ||
                       (TimeProvider.GetUtcNow() - user.EmailTokenRequestedOn.Value) > AppSettings.Identity.EmailTokenLifetime;
 
         if (expired)
             throw new BadRequestException(nameof(AppStrings.ExpiredToken)).WithData("UserId", user.Id);
-        """, [2, 8]);
+        """, [2, 10]);
 
     public static readonly GuideExcerpt StatusAndMessage = new(ApiHandlerFile, """
         statusCode = (int)(exception is RestException restExp ? restExp.StatusCode :

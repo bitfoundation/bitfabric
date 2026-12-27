@@ -22,12 +22,14 @@ public partial class IdentityController
         await SendConfirmPhoneToken(user, cancellationToken);
     }
 
-    [HttpPost, Produces<TokenResponseDto>()]
+    [HttpPost, Produces<TokenResponseDto>(), EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     public async Task ConfirmPhone(ConfirmPhoneRequestDto request, CancellationToken cancellationToken)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
         var user = await userManager.FindByPhoneNumber(request.PhoneNumber!)
             ?? throw new BadRequestException(nameof(AppStrings.ExpiredToken)).WithData("PhoneNumber", request.PhoneNumber);
+
+        await using var turn = await WaitForTurn(user, cancellationToken);
 
         var expired = user.PhoneNumberTokenRequestedOn is null ||
                       (TimeProvider.GetUtcNow() - user.PhoneNumberTokenRequestedOn.Value) > AppSettings.Identity.PhoneNumberTokenLifetime;
