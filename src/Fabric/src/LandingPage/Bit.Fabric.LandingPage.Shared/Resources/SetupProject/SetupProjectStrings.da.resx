@@ -125,7 +125,7 @@
     <value>Sæt dit projekt op med bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>En holdkammerats projekt eller dit eget på en anden computer: indsæt adressen på dets repository, og kopiér én linje, der kloner det og gør det klar. bit Fabric ser aldrig den adresse, du skriver.</value>
+    <value>En holdkammerats projekt eller dit eget på en anden computer: indsæt adressen på dets repository, og kopiér én linje, der kloner det og gør det klar. bit Fabric gemmer ikke den adresse, du skriver.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Til en holdkammerat, til din anden computer eller til en app, du har lagt til side: én linje gør dit projekt, dets værktøjer og dets apps klar her, sådan som de var på den computer, der oprettede det.</value>
@@ -164,7 +164,7 @@
     <value>Indsæt adressen på dit repository ovenfor, så vises linjen til denne computer her.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Ingen konto nødvendig. Adressen på dit repository kommer kun med i den linje, du kopierer, og bit Fabric ser aldrig dit projekts kode, dets data, dets brugere eller dets prompts.</value>
+    <value>Ingen konto nødvendig. Adressen på dit repository bruges kun til at lave den linje, du kopierer: bit Fabric gemmer den ikke og ser aldrig dit projekts kode, dets data, dets brugere eller dets prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installerer Git, hvis det mangler, og kopierer {0} til denne computer, i sin egen mappe. For et privat repository på GitHub åbner din browser én gang, så du kan logge ind.</value>

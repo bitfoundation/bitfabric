@@ -125,7 +125,7 @@
     <value>Sätt upp ditt projekt med bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>En kollegas projekt, eller ditt eget på en annan dator: klistra in adressen till dess arkiv och kopiera en rad som klonar det och gör det klart. bit Fabric ser aldrig adressen du skriver.</value>
+    <value>En kollegas projekt, eller ditt eget på en annan dator: klistra in adressen till dess arkiv och kopiera en rad som klonar det och gör det klart. bit Fabric sparar inte adressen du skriver.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>För en kollega, för din andra dator eller för en app du sparade till senare: en rad gör ditt projekt, dess verktyg och dess appar klara här, precis som på datorn där det skapades.</value>
@@ -164,7 +164,7 @@
     <value>Klistra in adressen till ditt arkiv ovan, så visas raden för den här datorn här.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Inget konto behövs. Ditt kodförråds adress hamnar bara i raden du kopierar, och bit Fabric ser aldrig ditt projekts kod, data, användare eller prompter.</value>
+    <value>Inget konto behövs. Ditt kodförråds adress används bara för att skapa raden du kopierar: bit Fabric sparar den inte och ser aldrig ditt projekts kod, data, användare eller prompter.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installerar Git om det saknas och kopierar {0} till en egen mapp på den här datorn. För ett privat arkiv på GitHub öppnas webbläsaren en gång så att du kan logga in.</value>
