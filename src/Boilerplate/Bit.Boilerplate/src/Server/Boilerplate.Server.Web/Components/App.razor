@@ -20,7 +20,9 @@
     }
     // Nothing of the page is produced on the server, so the scripts are the only thing that can ever fill it in.
     var noPrerenderedContent = renderMode is not null && (serverWebSettings.WebAppRender.PrerenderEnabled is false || noPrerender);
-    var themePreference = HttpContext.Request.Cookies[BitThemeCookie.PreferenceCookieName];
+    // A page kept for every visitor carries nobody's look: the script in the head sets each visitor's own.
+    string? LookCookie(string name) => HttpContext.IsSharedResponseCacheEnabled() ? null : HttpContext.Request.Cookies[name];
+    var themePreference = LookCookie(BitThemeCookie.PreferenceCookieName);
     var themeOptions = new BitThemeSsrOptions
     {
         Persist = true,
@@ -29,7 +31,7 @@
         ThemeColorMeta = true,
         LightTheme = AppThemePresets.Light,
         DarkTheme = AppThemePresets.Dark,
-        PersistedThemePair = HttpContext.Request.Cookies[BitThemeCookie.PairCookieName]
+        PersistedThemePair = LookCookie(BitThemeCookie.PairCookieName)
     };
 }
 
@@ -51,7 +53,7 @@
     @* [mirror] The PWA status bar / browser chrome color: BitThemeHead writes it for the theme painted first, and bit-theme-color-meta keeps it on the live --bit-clr-bg-pri. *@
     @* Keep in sync with: src/Client/Boilerplate.Client.Web/wwwroot/index.html, src/Client/Boilerplate.Client.Maui/wwwroot/index.html, src/Client/Boilerplate.Client.Web/wwwroot/manifest.json *@
     <BitThemeHead PersistedPreference="@themePreference" Options="@themeOptions" ThemeColors="@BitExtraThemeSurfaces.BackgroundPrimary" />
-    <BitAccentColorHead PersistedAccent="@HttpContext.Request.Cookies[BitAccentColorNames.CookieName]" />
+    <BitAccentColorHead PersistedAccent="@LookCookie(BitAccentColorNames.CookieName)" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     @if (noPrerenderedContent)

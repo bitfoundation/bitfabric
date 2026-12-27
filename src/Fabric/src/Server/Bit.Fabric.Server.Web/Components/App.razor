@@ -21,7 +21,9 @@
     }
     // Nothing of the page is produced on the server, so the scripts are the only thing that can ever fill it in.
     var noPrerenderedContent = renderMode is not null && (serverWebSettings.WebAppRender.PrerenderEnabled is false || noPrerender);
-    var themePreference = HttpContext.Request.Cookies[BitThemeCookie.PreferenceCookieName];
+    // A page kept for every visitor carries nobody's look: the script in the head sets each visitor's own.
+    string? LookCookie(string name) => HttpContext.IsSharedResponseCacheEnabled() ? null : HttpContext.Request.Cookies[name];
+    var themePreference = LookCookie(BitThemeCookie.PreferenceCookieName);
     var themeOptions = new BitThemeSsrOptions
     {
         Persist = true,
@@ -30,7 +32,7 @@
         ThemeColorMeta = true,
         LightTheme = AppThemePresets.Light,
         DarkTheme = AppThemePresets.Dark,
-        PersistedThemePair = HttpContext.Request.Cookies[BitThemeCookie.PairCookieName]
+        PersistedThemePair = LookCookie(BitThemeCookie.PairCookieName)
     };
 }
 
