@@ -83,7 +83,7 @@ public static class RateLimitOptionsExtensions
                 IsSpeechEndpoint(context) is false
                     ? RateLimitPartition.GetNoLimiter(string.Empty)
                     : RateLimitPartition.GetFixedWindowLimiter(
-                        partitionKey: $"ip:{context.Connection.RemoteIpAddress}",
+                        partitionKey: GetAddressKey(context),
                         factory: _ => new FixedWindowRateLimiterOptions
                         {
                             PermitLimit = 100,
@@ -103,5 +103,11 @@ public static class RateLimitOptionsExtensions
     public static string GetPartitionKey(HttpContext context)
         => context.User.IsAuthenticated()
             ? $"user:{context.User.GetUserId()}"
+            : GetAddressKey(context);
+
+    /// <summary>An IPv4 address, or an IPv6 address's /64, which one home or server holds whole and could otherwise spread its calls across.</summary>
+    public static string GetAddressKey(HttpContext context)
+        => context.Connection.RemoteIpAddress is { AddressFamily: System.Net.Sockets.AddressFamily.InterNetworkV6, IsIPv4MappedToIPv6: false } ip
+            ? $"ip6:{Convert.ToHexString(ip.GetAddressBytes(), 0, 8)}"
             : $"ip:{context.Connection.RemoteIpAddress}";
 }

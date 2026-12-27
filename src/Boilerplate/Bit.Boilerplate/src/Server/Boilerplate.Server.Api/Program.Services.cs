@@ -717,7 +717,8 @@ public static partial class Program
 #pragma warning restore OPENAI001
 
             chatClient.UseLogging()
-                .UseFunctionInvocation()
+                // Each round reads the whole prompt again; past them the model answers with what it has
+                .UseFunctionInvocation(configure: loop => loop.MaximumIterationsPerRequest = 8)
                 .UseOpenTelemetry(configure: c => c.EnableSensitiveData = env.IsDevelopment());
             // .UseDistributedCache()
 

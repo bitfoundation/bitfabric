@@ -1,6 +1,8 @@
 using Bit.BlazorUI;
 using Bit.Fabric.Server.Api.Features.Chatbot;
+using Bit.Fabric.Server.Api.Infrastructure.SignalR;
 using Bit.Fabric.Shared.Features.Chatbot;
+using Microsoft.Extensions.AI;
 using static Bit.Fabric.Tests.Features.Chatbot.TestAiChatPanel;
 using static Bit.Fabric.Tests.Features.Chatbot.TestVoiceCall;
 
@@ -15,7 +17,7 @@ public class ChatbotBillIsBoundedTests
     /// Every question is paid for at the model's provider, so the server bounds the customer's bill whatever the panel
     /// sends: an over-long message is refused, an over-long conversation is trimmed to its newest messages - in a voice
     /// call too - and an over-long message in it dropped, answers are asked for no longer than the configured cap, and a
-    /// burst of questions is refused past the per-minute limit with the time to wait.
+    /// burst of questions is refused past the per-minute limit with the time to wait, even from several addresses of one network.
     /// </summary>
     [TestMethod]
     public async Task ChatbotBillIsBounded()
@@ -98,6 +100,32 @@ public class ChatbotBillIsBoundedTests
         Assert.Contains(message => message.Text == "what is bit platform?", dropped, "The rest of the conversation still reaches the model.");
         Assert.DoesNotContain(message => message.Text == overLongAnswer || message.Text == overLongQuestion, dropped);
 
+        // ---- A conversation of long messages is cut to the newest that fit, in a voice call too ----
+        var longest = new string('a', AiChatMessage.MaxContentLength);
+        var heavyConversation = new BitAiConversation();
+
+        for (var index = 0; index < 10; index++)
+        {
+            UserMessage(heavyConversation, longest);
+            SignedAnswer(heavyConversation, scope.ServiceProvider, longest);
+        }
+
+        await using (var panel = new TestAiChatPanel(scope.ServiceProvider, httpContext.User, heavyConversation))
+        {
+            await panel.Ask("the newest question", cancellationToken: cancellationToken);
+        }
+
+        var cut = chatClient.ReceivedConversations[^1].Where(message => message.Role != ChatRole.System).ToArray();
+
+        Assert.HasCount(6, cut, "The caller decides how much of the conversation is paid for.");
+        Assert.AreEqual("the newest question", cut[^1].Text, "Cutting drops the oldest turns, never the newest.");
+
+        var toldToTheCall = scope.ServiceProvider.GetRequiredService<AppChatbot>()
+            .BelievableHistory([.. Enumerable.Repeat(new AiChatMessage { Role = AiChatMessageRole.User, Content = longest }, 20), new() { Role = AiChatMessageRole.User, Content = "the newest message" }]);
+
+        Assert.HasCount(6, toldToTheCall);
+        Assert.AreEqual("the newest message", toldToTheCall[^1].Content);
+
         // ---- A voice call's history is bounded like the text chat's ----
         await using (var client = server.CreateAppClient())
         {
@@ -116,11 +144,13 @@ public class ChatbotBillIsBoundedTests
         }
 
         // ---- Past the per-minute limit questions are refused, and the panel is told when to ask again ----
-        // Last, as it spends the minute: the questions above count towards it.
+        // Each question comes from another address of one IPv6 network, which is one caller.
         await using (var panel = new TestAiChatPanel(scope.ServiceProvider, httpContext.User))
         {
             for (var question = 1; question <= ChatbotRateLimiter.MessagesPerMinute + 1; question++)
             {
+                httpContext.Connection.RemoteIpAddress = IPAddress.Parse($"2001:db8::{question:x}");
+
                 var conversationsBefore = chatClient.ReceivedConversations.Count;
                 var answer = await panel.Ask($"question {question}", cancellationToken: cancellationToken);
 
@@ -141,5 +171,19 @@ public class ChatbotBillIsBoundedTests
 
             Assert.Fail($"{ChatbotRateLimiter.MessagesPerMinute + 1} questions in a row were all answered.");
         }
+    }
+
+    /// <summary>
+    /// A model that keeps asking for tools reads the whole prompt again in every round, so one question has a few rounds, not
+    /// the library's forty.
+    /// </summary>
+    [TestMethod]
+    public async Task AQuestionHasAFewRoundsOfTools()
+    {
+        await using var server = new AppTestServer().Build(configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests");
+
+        var rounds = server.ApiApp.Services.GetRequiredService<IChatClient>().GetService<FunctionInvokingChatClient>()?.MaximumIterationsPerRequest;
+
+        Assert.AreEqual(8, rounds);
     }
 }
