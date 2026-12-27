@@ -243,30 +243,34 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
             };
 
             // ShrinkOnly makes the size a ceiling instead of a floor: the picture is only scaled down to it, and one
-            // that is already smaller keeps its size rather than being rejected or blown up.
-            (uint Width, uint Height, bool ShrinkOnly) imageResizeContext = kind switch
+            // that is already smaller is stored exactly as it arrived rather than rejected or blown up.
+            (bool NeedsResize, uint Width, uint Height, bool ShrinkOnly) imageResizeContext = kind switch
             {
-                AttachmentKind.UserProfileImageSmall => (256, 256, false),
+                AttachmentKind.UserProfileImageSmall => (true, 256, 256, false),
                 // Whatever the user had on screen when they attached it - a crop, a screenshot, a phone photo - so
                 // there is no size below which it is not worth showing the model.
-                AttachmentKind.AiChatImage => (512, 512, true),
-                AttachmentKind.TeamLogo => (512, 512, true),
-                // The originals: the largest a page shows them, as pages serve these files.
-                _ => (2048, 2048, true)
+                AttachmentKind.AiChatImage => (true, 512, 512, true),
+                AttachmentKind.TeamLogo => (true, 512, 512, true),
+                _ => (false, 0, 0, false)
             };
 
             Stopwatch stopwatch = Stopwatch.StartNew();
 
-            if (imageResizeContext.ShrinkOnly is false &&
+            if (imageResizeContext.NeedsResize &&
+                imageResizeContext.ShrinkOnly is false &&
                 (sourceImage.Width < imageResizeContext.Width || sourceImage.Height < imageResizeContext.Height))
                 return BadRequest(Localizer[nameof(AppStrings.ImageTooSmall), imageResizeContext.Width, imageResizeContext.Height, sourceImage.Width, sourceImage.Height].ToString());
 
-            using var storedImage = await imageProcessor.ProcessAsync(sourceImage, BmageImagePipeline.Create().MaxSize((int)imageResizeContext.Width, (int)imageResizeContext.Height), cancellationToken: cancellationToken);
+            using var resizedImage = imageResizeContext.NeedsResize
+                ? await imageProcessor.ProcessAsync(sourceImage, BmageImagePipeline.Create().MaxSize((int)imageResizeContext.Width, (int)imageResizeContext.Height), cancellationToken: cancellationToken)
+                : null;
+            var storedImage = resizedImage ?? sourceImage;
             storedImage.Metadata = storedMetadata;
 
             var storedBytes = (await imageProcessor.EncodeAsync(storedImage, new BmageImageExportOptions
             {
                 Format = BmageImageFormat.WebP,
+                Lossless = imageResizeContext.NeedsResize is false,
                 Metadata = BmageMetadataPolicy.Preserve,
             }, cancellationToken)).Data;
 

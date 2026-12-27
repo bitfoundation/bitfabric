@@ -49,7 +49,7 @@ public partial class AttachmentsRetentionJobRunner
             // The pictures of every tenant's products are in use.
             .IgnoreQueryFilters()
             //#endif
-            .Where(att => (att.Kind == AttachmentKind.ProductImageMedium || att.Kind == AttachmentKind.ProductImageOriginal)
+            .Where(att => (att.Kind == AttachmentKind.ProductImageMedium || att.Kind == AttachmentKind.ProductImageLarge || att.Kind == AttachmentKind.ProductImageOriginal)
                 && att.CreatedOn < unusedBefore
                 && dbContext.ProductImages.Any(image => image.Id == att.Id) == false), cancellationToken);
         //#endif

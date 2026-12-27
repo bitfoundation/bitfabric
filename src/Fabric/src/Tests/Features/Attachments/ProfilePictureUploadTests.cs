@@ -61,18 +61,11 @@ public class ProfilePictureUploadTests
                 await Upload(httpClient, image);
 
                 var original = TestImageFactory.Identify(await Download(httpClient, userId, AttachmentKind.UserProfileImageOriginal));
-                Assert.AreEqual((512, 512), (original.Width, original.Height), $"A {format} picture isn't kept at its own size.");
+                Assert.AreEqual((512, 512), (original.Width, original.Height), $"A {format} picture isn't kept at its full size.");
 
                 var small = TestImageFactory.Identify(await Download(httpClient, userId, AttachmentKind.UserProfileImageSmall));
                 Assert.IsLessThan(original.Width, small.Width, $"The {format} picture served beside a name is the full-size one.");
             }
-
-            // Pages serve the original too, so a large photo is made smaller and compressed the way photos are.
-            await Upload(httpClient, TestImageFactory.Solid(TestImageFactory.Green, 3000, 1500, BmageImageFormat.Jpeg));
-            var largePhoto = await Download(httpClient, userId, AttachmentKind.UserProfileImageOriginal);
-            var largeInfo = TestImageFactory.Identify(largePhoto);
-            Assert.AreEqual((2048, 1024), (largeInfo.Width, largeInfo.Height), "A large photo is kept larger than a page shows it.");
-            Assert.IsTrue(largePhoto.AsSpan(12, 4).SequenceEqual("VP8 "u8), "The photo is kept without loss, at several times its size.");
 
             // A new picture replaces the old one in place, rather than a second one being added or the old one still served.
             await Upload(httpClient, TestImageFactory.Solid(TestImageFactory.Red, 512, 512));
