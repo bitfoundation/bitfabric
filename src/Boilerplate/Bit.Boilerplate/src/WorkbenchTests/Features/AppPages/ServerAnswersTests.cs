@@ -15,7 +15,7 @@ using Boilerplate.LandingPage.Client.Infrastructure.Services;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 //#endif
-//#if (module == "Admin" || module == "Sales")
+//#if (module == "Admin")
 using Boilerplate.Shared.Features.Categories;
 //#endif
 //#if (signalR == true)
@@ -183,7 +183,7 @@ public class ServerAnswersTests
         Assert.DoesNotContain(before.Id, (await user.GetTenants(TestContext.CancellationToken)).Select(tenant => tenant.Id));
     }
     //#endif
-    //#if (module == "Admin" || module == "Sales")
+    //#if (module == "Admin")
 
     [TestMethod]
     public async Task ACategoryWithProducts_Should_NotBeDeleted()
