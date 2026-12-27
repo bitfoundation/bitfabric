@@ -103,7 +103,7 @@ public partial class ActivitySection
         // Changes are what the user did to the app's items; sign-ins and security are their account's rows and what others did to it.
         if (filter is ChangesFilter)
         {
-            query.AndFilter = $"{nameof(AuditEntryDto.UserId)} eq {userId} and {nameof(AuditEntryDto.ItemType)} ne '{AuditItemType.Account}'";
+            query.AndFilter = $"{nameof(AuditEntryDto.UserId)} eq {userId} and {nameof(AuditEntryDto.Action)} ne '{AuditAction.DataRead}' and {nameof(AuditEntryDto.ItemType)} ne '{AuditItemType.Account}'";
         }
         else if (filter is SecurityFilter)
         {

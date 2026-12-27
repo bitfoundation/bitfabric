@@ -117,6 +117,10 @@ public static class AuditSampleRows
 
         // Yesterday
         yield return Account(1, "21:05", yas, AuditAction.SignedIn, yas, PasswordAndAuthenticator(), YasPhone, YasPhoneIp);
+        yield return Row(1, "18:26", yas, AuditAction.DataRead, AuditItemType.Table, null, "Users",
+                         [new("Columns", null, "Id, CreatedOn, EmailConfirmed"), new("Rows", null, "24")], YasPc, YasPcIp);
+        yield return Row(1, "18:24", yas, AuditAction.Viewed, AuditItemType.BackgroundJob, null, "EmailServiceJobsRunner.SendEmailJob",
+                         [new("Jobs", null, "1042, 1038")], YasPc, YasPcIp);
         yield return Row(1, "17:20", yas, AuditAction.Updated, AuditItemType.Project, MonitoringNoise.IdOf("project:ledgerline"), "Ledgerline",
                          [new("Name", "Ledger Line", "Ledgerline")], YasPc, YasPcIp);
         yield return Account(1, "13:10", zahra, AuditAction.SignedIn, zahra, [new("Method", null, "Sms")], ZahraPhone, ZahraIp);

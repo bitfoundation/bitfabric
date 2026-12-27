@@ -1299,6 +1299,9 @@ Más en [tus ajustes](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Primero hace falta el doble factor</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Una herramienta de IA para dev-mcp</value>
+    </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>Prompts del sistema</value>
     </data>

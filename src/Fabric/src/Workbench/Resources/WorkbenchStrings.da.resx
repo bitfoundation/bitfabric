@@ -803,6 +803,9 @@ Mere i [dine indstillinger](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Kræver totrinsbekræftelse først</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Et AI-værktøj til dev-mcp</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Knap med ét tryk</value>
     </data>

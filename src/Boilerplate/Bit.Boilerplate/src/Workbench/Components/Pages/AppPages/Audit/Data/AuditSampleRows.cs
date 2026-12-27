@@ -97,6 +97,8 @@ public static class AuditSampleRows
         // Yesterday
         yield return Account(1, "21:05", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Password")], "Chrome on Android", "5.120.9.44", alerted: true);
         yield return Row(1, "18:40", Yas, AuditAction.QuotaChanged, AuditItemType.UserGroup, GroupId(1), "premium", [C(AppQuotas.MaxPrivilegedSessions.Name, "3", "5")], YasPc, YasPcIp);
+        yield return Row(1, "17:26", Yas, AuditAction.DataRead, AuditItemType.Table, null, "Users", [C("Columns", null, "Id, CreatedOn, EmailConfirmed"), C("Rows", null, "24")], YasPc, YasPcIp);
+        yield return Row(1, "17:24", Yas, AuditAction.Viewed, AuditItemType.BackgroundJob, null, "EmailServiceJobsRunner.SendEmailJob", [C("Jobs", null, "1042, 1038")], YasPc, YasPcIp);
         yield return Row(1, "17:02", Yas, AuditAction.FeatureGranted, AuditItemType.UserGroup, GroupId(2), "early-adopters", [C("Feature", null, nameof(AppFeatures.Management.Users_View))], YasPc, YasPcIp);
         yield return Account(1, "12:00", Yas, AuditAction.PasswordChanged, Yas, [], YasPhone, YasPhoneIp);
         yield return Row(1, "10:15", Yas, AuditAction.Deleted, AuditItemType.Setting, "FeatureSwitches:BirthDateAndGender", "FeatureSwitches:BirthDateAndGender", [C("Value", "true", null)], YasPc, YasPcIp);

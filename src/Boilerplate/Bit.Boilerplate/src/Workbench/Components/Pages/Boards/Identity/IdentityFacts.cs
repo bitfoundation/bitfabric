@@ -400,7 +400,7 @@ public static class IdentityFacts
 
         private static readonly OAuthResource[] resources = [
             // ...
-            new(DevMcpPath, [OAuthScopes.DevMcp], [AppFeatures.System.DevTools_Use, AuthPolicies.TFA_ENABLED], []),
+            new(DevMcpPath, [OAuthScopes.DevMcp], [AppFeatures.System.DevTools_Use, AuthPolicies.TFA_ENABLED, AuthPolicies.ELEVATED_OR_OAUTH_TOKEN], []),
             new(BitFabricPath, [OAuthScopes.BitFabric], [AppFeatures.System.Operations_View], [AuthPolicies.TFA_ENABLED])
         ];
         """, [1, 5, 6]);

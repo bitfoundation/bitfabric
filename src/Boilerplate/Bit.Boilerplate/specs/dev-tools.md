@@ -6,7 +6,7 @@ Whoever supports the app looks inside it while it runs: bit BevTools in the app 
 
 ## Requirements
 
-- **One feature, `DevTools_Use`, opens both.** `/dev-mcp` needs it on a two-factor session (`connected-apps.md`). On Blazor Server outside Development, BevTools opens only for a user who holds it: the server process serves every user, and BevTools shows the circuit's server-side objects. In Development, in Blazor WebAssembly and in the native apps anyone may open it, since there it only ever shows the user's own process.
+- **One feature, `DevTools_Use`, opens both.** `/dev-mcp` needs it on a two-factor session, and elevated access of the app's own session (`connected-apps.md`). On Blazor Server outside Development, BevTools opens only for a user who holds it: the server process serves every user, and BevTools shows the circuit's server-side objects. In Development, in Blazor WebAssembly and in the native apps anyone may open it, since there it only ever shows the user's own process.
   - Acceptance: on Blazor Server outside Development, a global admin opens BevTools; a member without `DevTools_Use` gets a message that it isn't opened, and nothing of BevTools renders.
 - **Nothing of BevTools is downloaded or runs until someone opens it**, in every environment and on every platform: the app starts without its assemblies, script, styles, services and keyboard shortcut. Seven taps on the header's empty space, the error page's Diagnostic button and `App.showDevTools()` open it, and the first of them loads it.
   - Acceptance: a visit that never opens BevTools requests no file of it; the seventh tap downloads it and shows the App tab.

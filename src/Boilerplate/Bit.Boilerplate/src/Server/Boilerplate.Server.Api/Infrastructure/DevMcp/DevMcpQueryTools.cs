@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.ComponentModel;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -11,11 +12,6 @@ namespace Boilerplate.Server.Api.Infrastructure.DevMcp;
 public partial class DevMcpQueryTools
 {
     [AutoInject] private AppDbContext db = default!;
-    [AutoInject] private IHttpContextAccessor httpContextAccessor = default!;
-    [AutoInject] private ILogger<DevMcpQueryTools> logger = default!;
-
-    /// <summary>Unguarded on purpose: nothing reaches a tool here without the endpoint's global-admin + 2FA authorization.</summary>
-    private Guid CallerId => httpContextAccessor.HttpContext!.User.GetUserId();
 
     private static readonly ParsingConfig ParsingConfig = new()
     {
@@ -63,11 +59,11 @@ public partial class DevMcpQueryTools
 
         try
         {
-            return await DevMcpReadOnly.ReadAsync(db, async token =>
+            var (answer, readRows) = await DevMcpReadOnly.ReadAsync<(string, int?)>(db, async token =>
             {
                 var (query, computedValueError) = ApplyFilter(SetOf(entityType), entityType, filter);
                 if (computedValueError is not null)
-                    return DevMcpJson.Serialize(new { Error = computedValueError });
+                    return (DevMcpJson.Serialize(new { Error = computedValueError }), null);
 
                 query = query.OrderBy(ParsingConfig, orderBy);
 
@@ -75,9 +71,6 @@ public partial class DevMcpQueryTools
                 query = query.Select(ProjectionConfig, projection);
 
                 var rows = await query.Skip(skip).Take(take).ToDynamicListAsync(token);
-
-                logger.LogInformation("Dev MCP read {RowCount} {Entity} rows for {UserId}. Select: {Select}. Filter: {Filter}. OrderBy: {OrderBy}. Skip: {Skip}. Take: {Take}.",
-                    rows.Count, entityType.ClrType.Name, CallerId, select, filter, orderBy, skip, take);
 
                 var payload = DevMcpJson.Serialize(new
                 {
@@ -91,10 +84,17 @@ public partial class DevMcpQueryTools
                 });
 
                 if (Encoding.UTF8.GetByteCount(payload) > DevMcpLimits.MaxPayloadBytes)
-                    return DevMcpJson.Serialize(new { Error = $"Result exceeded {DevMcpLimits.MaxPayloadBytes} bytes. Narrow the projection or take." });
+                    return (DevMcpJson.Serialize(new { Error = $"Result exceeded {DevMcpLimits.MaxPayloadBytes} bytes. Narrow the projection or take." }), null);
 
-                return payload;
+                return (payload, rows.Count);
             }, cancellationToken);
+
+            if (readRows is not null)
+            {
+                await AuditRead(entityType, select!, filter, readRows.Value, cancellationToken);
+            }
+
+            return answer;
         }
         catch (Exception exception)
         {
@@ -138,11 +138,11 @@ public partial class DevMcpQueryTools
 
         try
         {
-            return await DevMcpReadOnly.ReadAsync(db, async token =>
+            var (answer, readRows) = await DevMcpReadOnly.ReadAsync<(string, int?)>(db, async token =>
             {
                 var (query, computedValueError) = ApplyFilter(SetOf(entityType), entityType, filter);
                 if (computedValueError is not null)
-                    return DevMcpJson.Serialize(new { Error = computedValueError });
+                    return (DevMcpJson.Serialize(new { Error = computedValueError }), null);
 
                 var matchingRows = await query.Select(ParsingConfig, "1").Cast<int>().CountAsync(token);
 
@@ -164,9 +164,6 @@ public partial class DevMcpQueryTools
                 if (truncated)
                     rows.RemoveAt(DevMcpLimits.MaxTake);
 
-                logger.LogInformation("Dev MCP aggregated {MatchingRows} {Entity} rows into {GroupCount} groups for {UserId}. GroupBy: {GroupBy}. Aggregates: {Aggregates}. Filter: {Filter}.",
-                    matchingRows, entityType.ClrType.Name, rows.Count, CallerId, keys, aggregates, filter);
-
                 var payload = DevMcpJson.Serialize(new
                 {
                     Entity = entityType.ClrType.Name,
@@ -178,15 +175,46 @@ public partial class DevMcpQueryTools
                 });
 
                 if (Encoding.UTF8.GetByteCount(payload) > DevMcpLimits.MaxPayloadBytes)
-                    return DevMcpJson.Serialize(new { Error = $"Result exceeded {DevMcpLimits.MaxPayloadBytes} bytes. Narrow the filter or the groups." });
+                    return (DevMcpJson.Serialize(new { Error = $"Result exceeded {DevMcpLimits.MaxPayloadBytes} bytes. Narrow the filter or the groups." }), null);
 
-                return payload;
+                return (payload, matchingRows);
             }, cancellationToken);
+
+            if (readRows is not null)
+            {
+                await AuditRead(entityType, columns, filter, readRows.Value, cancellationToken);
+            }
+
+            return answer;
         }
         catch (Exception exception)
         {
             return DevMcpJson.Serialize(new { Error = exception.Message });
         }
+    }
+
+    /// <summary>
+    /// The activity log's row about a read, saved before its answer goes out: the table, the columns it returned or
+    /// filtered by, and how many rows it read. Never a value, a filter's included. It spans every tenant, so it belongs to none.
+    /// </summary>
+    private async Task AuditRead(IEntityType entityType, IEnumerable<string> columns, string? filter, int rowCount, CancellationToken cancellationToken)
+    {
+        // The guards let a filter through only once every path in it is a column, so these are names.
+        var names = columns.Select(column => column.Trim()).Concat(DevMcpQueryGuards.ExtractPaths(filter ?? "")).Distinct().ToArray();
+
+        List<AuditChangeDto> changes = [new("Rows", null, rowCount.ToString(CultureInfo.InvariantCulture))];
+
+        if (names.Length > 0)
+        {
+            changes.Insert(0, new("Columns", null, string.Join(", ", names)));
+        }
+
+        var row = db.Audit(AuditAction.DataRead, AuditItemType.Table, itemId: null, entityType.GetTableName() ?? entityType.ClrType.Name, changes: changes);
+        //#if (multitenant == true)
+        row.TenantId = null;
+        //#endif
+
+        await db.SaveChangesAsync(cancellationToken);
     }
 
     private static (IQueryable Query, string? Error) ApplyFilter(IQueryable query, IEntityType entityType, string? filter)

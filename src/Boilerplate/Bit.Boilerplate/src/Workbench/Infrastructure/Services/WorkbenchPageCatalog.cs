@@ -655,8 +655,10 @@ public static class WorkbenchPageCatalog
                     new("known", nameof(WorkbenchStrings.OAuthCaseKnown)),
                     new(WorkbenchOAuthController.DeniedScopeCase, nameof(WorkbenchStrings.OAuthCaseDeniedScope)),
                     new(WorkbenchOAuthController.SelfDescribedCase, nameof(WorkbenchStrings.OAuthCaseSelfDescribed)),
-                    new(WorkbenchOAuthController.TwoFactorCase, nameof(WorkbenchStrings.OAuthCaseTwoFactor))
-                ])
+                    new(WorkbenchOAuthController.TwoFactorCase, nameof(WorkbenchStrings.OAuthCaseTwoFactor)),
+                    new(WorkbenchOAuthController.DevMcpCase, nameof(WorkbenchStrings.OAuthCaseDevMcp))
+                ]),
+                ConfirmSwitch()
             ]
         },
         //#if (signalR == true)

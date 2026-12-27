@@ -23,7 +23,7 @@ public sealed class DeployedApiClient(
     /// <summary>The deployment's own database. Null unless this is the global client.</summary>
     public IDbContextFactory<AppDbContext>? DbContextFactory { get; } = dbContextFactory;
 
-    /// <summary>Null unless this is the global client: /dev-mcp needs a global admin on a two-factor session.</summary>
+    /// <summary>Null unless this is the global client: /dev-mcp needs a global admin on a two-factor session confirmed recently.</summary>
     public McpClient? McpClient { get; } = mcpClient;
 
     /// <summary>MCP first: its transport does not own the HttpClient, which the scope disposes.</summary>

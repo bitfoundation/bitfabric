@@ -1299,6 +1299,9 @@ More in [your settings](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Two-factor needed first</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>An AI tool for dev-mcp</value>
+    </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>System prompts</value>
     </data>

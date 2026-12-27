@@ -1299,6 +1299,9 @@
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>المصادقة الثنائية مطلوبة أولاً</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>أداة ذكاء اصطناعي لـ dev-mcp</value>
+    </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>تلقينات النظام</value>
     </data>

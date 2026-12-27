@@ -1299,6 +1299,9 @@
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>需先开启双重验证</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>用于 dev-mcp 的 AI 工具</value>
+    </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>系统提示</value>
     </data>

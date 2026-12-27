@@ -35,21 +35,27 @@ public sealed class WorkbenchOAuthController(WorkbenchScenarioState scenarioStat
     /// <summary>The server asks for two-factor before anyone lets an app in.</summary>
     public const string TwoFactorCase = "two-factor";
 
+    /// <summary>An AI tool asks for <c>/dev-mcp</c>, which Authorize asks the user to confirm it's them for (See WorkbenchElevation).</summary>
+    public const string DevMcpCase = "dev-mcp";
+
     public Task<OAuthConsentDto> Review(OAuthAuthorizeRequestDto request, CancellationToken cancellationToken)
     {
         var user = ScenarioState.Scenario.User;
         var appCase = ScenarioState.Scenario.GetSwitch(CaseSwitch);
-        var isSelfDescribed = appCase is SelfDescribedCase;
+        var isDevMcp = appCase is DevMcpCase;
+        var isSelfDescribed = isDevMcp || appCase is SelfDescribedCase;
+        var selfDescribedHost = isDevMcp ? "ai.example.com" : "notes.example.com";
 
         OAuthConsentDto Consent() => appCase is TwoFactorCase ? throw new BadRequestException(appLocalizer[nameof(AppStrings.OAuthErrorTwoFactorRequired)]) : new()
         {
-            ClientName = isSelfDescribed ? "notes.example.com" : "bit Fabric",
-            ClientOrigin = isSelfDescribed ? "https://notes.example.com" : "https://bitfabric.co",
+            ClientName = isSelfDescribed ? selfDescribedHost : "bit Fabric",
+            ClientOrigin = isSelfDescribed ? $"https://{selfDescribedHost}" : "https://bitfabric.co",
             RedirectUri = isSelfDescribed ? "http://127.0.0.1:43210/callback" : "https://bitfabric.co/oauth/callback",
             IsPreRegistered = isSelfDescribed is false,
-            Resource = $"https://app.example.com{BitFabricPaths.Prefix}",
-            Scopes = [OAuthScopes.BitFabric],
+            Resource = $"https://app.example.com{(isDevMcp ? "/dev-mcp" : BitFabricPaths.Prefix)}",
+            Scopes = [isDevMcp ? OAuthScopes.DevMcp : OAuthScopes.BitFabric],
             DeniedScopes = appCase is DeniedScopeCase ? [OAuthScopes.DevMcp] : [],
+            ElevatedAccessRequired = isDevMcp,
             UserId = WorkbenchClaims.UserIdOf(user),
             UserName = WorkbenchDemoUsers.Find(user).Email,
             //#if (multitenant == true)

@@ -803,6 +803,9 @@ Mer i [dina inställningar](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Kräver tvåfaktor först</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Ett AI-verktyg för dev-mcp</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Knapp med ett tryck</value>
     </data>

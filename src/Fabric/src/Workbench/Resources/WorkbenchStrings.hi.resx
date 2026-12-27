@@ -803,6 +803,9 @@
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>पहले टू-फ़ैक्टर ज़रूरी</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>dev-mcp के लिए एक AI टूल</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>वन-टैप बटन</value>
     </data>

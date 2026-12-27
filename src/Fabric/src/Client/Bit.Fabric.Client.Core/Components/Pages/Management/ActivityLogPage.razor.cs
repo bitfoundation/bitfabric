@@ -140,7 +140,7 @@ public partial class ActivityLogPage
             {
                 "added" => $"{nameof(AuditEntryDto.Action)} eq '{AuditAction.Created}'",
                 "deleted" => $"{nameof(AuditEntryDto.Action)} eq '{AuditAction.Deleted}'",
-                "changed" => $"{nameof(AuditEntryDto.Action)} ne '{AuditAction.Created}' and {nameof(AuditEntryDto.Action)} ne '{AuditAction.Deleted}' and {nameof(AuditEntryDto.ItemType)} ne '{AuditItemType.Account}'",
+                "changed" => $"{nameof(AuditEntryDto.Action)} ne '{AuditAction.Created}' and {nameof(AuditEntryDto.Action)} ne '{AuditAction.Deleted}' and {nameof(AuditEntryDto.Action)} ne '{AuditAction.DataRead}' and {nameof(AuditEntryDto.ItemType)} ne '{AuditItemType.Account}'",
                 "account" => $"{nameof(AuditEntryDto.ItemType)} eq '{AuditItemType.Account}'",
                 _ => string.Empty
             };

@@ -23,21 +23,28 @@ public static class DeployedApiClientProvider
 
     /// <summary>
     /// The run-long global-admin session. The first caller signs it in; later callers share it, so it is not theirs
-    /// to dispose.
+    /// to dispose. A run outlasts the 30 minutes <c>/dev-mcp</c> takes a session after its last confirmation, so it is
+    /// confirmed again on the way.
     /// </summary>
     public static async Task<DeployedApiClient> GetGlobalApiClient(CancellationToken cancellationToken)
     {
-        if (globalApiClient is not null)
-            return globalApiClient;
+        if (globalApiClient is { } connected && await IsConfirmed(connected))
+            return connected;
 
         await globalApiClientGate.WaitAsync(cancellationToken);
         try
         {
-            if (globalApiClient is not null)
-                return globalApiClient;
+            var apiClient = globalApiClient ??= await ConnectGlobalApiClient();
 
-            globalApiClient = await ConnectGlobalApiClient();
-            return globalApiClient;
+            if (await IsConfirmed(apiClient) is false)
+            {
+                var authenticatorKey = apiClient.Services.GetRequiredService<IConfiguration>()["GlobalAdminAuthenticatorKey"]!;
+
+                _ = await apiClient.Services.GetRequiredService<AuthManager>().RefreshToken(requestedBy: nameof(GetGlobalApiClient), elevatedAccessToken: GlobalAdmin.TwoFactorCode(authenticatorKey))
+                    ?? throw new InvalidOperationException("The global admin's session could not be confirmed again.");
+            }
+
+            return apiClient;
         }
         finally
         {
@@ -258,6 +265,14 @@ public static class DeployedApiClientProvider
                 Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI"))
             }).AsIChatClient())
         .UseLogging();
+    }
+
+    /// <summary>Long enough for whatever one test does with <c>/dev-mcp</c>.</summary>
+    private static async Task<bool> IsConfirmed(DeployedApiClient apiClient)
+    {
+        var accessToken = await apiClient.Services.GetRequiredService<IAuthTokenProvider>().GetAccessToken();
+
+        return IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false).GetElevatedSessionExpiresOn() > DateTimeOffset.UtcNow.AddMinutes(15);
     }
 
     private static async Task<DeployedApiClient> ConnectGlobalApiClient()

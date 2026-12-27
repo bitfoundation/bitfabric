@@ -1733,6 +1733,18 @@
   <data name="AuditFieldJobState" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="AuditActionDataRead" xml:space="preserve">
+    <value>Gelesen</value>
+  </data>
+  <data name="AuditItemTable" xml:space="preserve">
+    <value>Tabelle</value>
+  </data>
+  <data name="AuditFieldColumns" xml:space="preserve">
+    <value>Spalten</value>
+  </data>
+  <data name="AuditFieldRows" xml:space="preserve">
+    <value>Zeilen</value>
+  </data>
   <data name="AboutThisAppTitle" xml:space="preserve">
     <value>Die App, die Sie verwenden</value>
   </data>

@@ -21,10 +21,11 @@
 
                     @* Ships as-is to the app stores for the template's own demo, so it names bit platform. Before you
                        ship your own: replace the entity, address, phone and e-mail, state the log retention left open
-                       below, and keep "Who else receives your data" in step with what you switch on. *@
+                       below, and keep "Who else receives your data" in step with what you switch on and with the AI tools
+                       your team connects to /dev-mcp or gives your logs. *@
 
                     <BitText Typography="BitTypography.H3" Element="h2">Privacy Notice and Terms of Use</BitText>
-                    <BitText Typography="BitTypography.Body2">Last updated: 2 December 2026</BitText>
+                    <BitText Typography="BitTypography.Body2">Last updated: 27 December 2026</BitText>
 
                     <BitText Typography="BitTypography.H5" Element="h3">Who is responsible for your data</BitText>
                     <BitText Typography="BitTypography.Body1">
@@ -178,6 +179,7 @@
                         <li><BitText Typography="BitTypography.Body1"><b>The AI provider configured for this deployment</b> - receives the content of your conversations with the assistant, and any audio or images you send it. During a voice call your device connects to it directly.</BitText></li>
                         <li><BitText Typography="BitTypography.Body1"><b>Our support tool</b> - receives the follow-up requests you send from the assistant.</BitText></li>
                         @*#endif*@
+                        <li><BitText Typography="BitTypography.Body1"><b>The AI tools our team uses to look into problems</b> - can read account and activity data and technical logs while doing so.</BitText></li>
                         @*#if (sentry == true)*@
                         <li><BitText Typography="BitTypography.Body1"><b>Sentry</b> - receives error and crash reports.</BitText></li>
                         @*#endif*@

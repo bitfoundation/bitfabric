@@ -1299,6 +1299,9 @@ Mere i [dine indstillinger](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Kræver totrinsbekræftelse først</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Et AI-værktøj til dev-mcp</value>
+    </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>Systemprompter</value>
     </data>

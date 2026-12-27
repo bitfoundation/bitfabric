@@ -31,7 +31,7 @@ public sealed class WorkbenchAuditController(WorkbenchScenarioState scenarioStat
 
     private IEnumerable<AuditEntryDto> Rows => AuditSampleRows.All
         // The whole app's rows, such as its settings', are a global admin's alone (AuditController.TenantRows).
-        .Where(row => row.ItemType is not AuditItemType.Setting || WorkbenchDemoUsers.Find(ScenarioState.Scenario.User).Role is AppRoles.GlobalAdmin)
+        .Where(row => row.ItemType is not (AuditItemType.Setting or AuditItemType.Table or AuditItemType.BackgroundJob) || WorkbenchDemoUsers.Find(ScenarioState.Scenario.User).Role is AppRoles.GlobalAdmin)
         ;
 
     public Task<List<AuditPersonDto>> GetPeople(CancellationToken cancellationToken)

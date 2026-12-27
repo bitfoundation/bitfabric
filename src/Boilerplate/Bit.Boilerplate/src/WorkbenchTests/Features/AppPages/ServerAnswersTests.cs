@@ -141,6 +141,9 @@ public class ServerAnswersTests
         Assert.IsNotEmpty((await Review(WorkbenchOAuthController.DeniedScopeCase)).DeniedScopes);
         Assert.IsFalse((await Review(WorkbenchOAuthController.SelfDescribedCase)).IsPreRegistered);
 
+        Assert.IsFalse(known.ElevatedAccessRequired);
+        Assert.IsTrue((await Review(WorkbenchOAuthController.DevMcpCase)).ElevatedAccessRequired);
+
         var refusal = await Assert.ThrowsExactlyAsync<BadRequestException>(() => Review(WorkbenchOAuthController.TwoFactorCase));
         Assert.AreEqual(nameof(AppStrings.OAuthErrorTwoFactorRequired), refusal.Key);
 

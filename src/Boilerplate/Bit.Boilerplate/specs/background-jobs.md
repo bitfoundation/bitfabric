@@ -17,7 +17,7 @@ Whoever runs the app sees and manages its background jobs - the emails and texts
 - **Recurring jobs**: each one's id, schedule, time zone and queue, its last run with that run's state, its next run, and the error that stops it, if any. Run now starts it at once, without changing its schedule.
 - **Servers and queues**: each Hangfire server with its workers, queues, when it started and its last heartbeat; each queue with how many jobs wait in it.
 - **It keeps itself current** while it is open, every few seconds, until the user turns that off or their elevated access ends (`sessions.md`); Refresh reads it again at once.
-- **The activity log records every read of a job's arguments** (`audit-log.md`), with the user and the job, since a mail or text job carries a one-time code or a sign-in link; and every retry, deletion and recurring job run now. Jobs belong to no tenant, so the rows are in the whole app's log.
+- **The activity log records every read of a job's arguments** (`audit-log.md`), on this page or through `/dev-mcp`, with the user and the job, since a mail or text job carries a one-time code or a sign-in link; and every retry, deletion and recurring job run now. Jobs belong to no tenant, so the rows are in the whole app's log.
   - Acceptance: opening a job's details adds a Viewed row about that background job; retrying a failed one adds a Changed row with its state, failed before and enqueued after.
 - **There is no `/hangfire`**: the address answers 404.
 - **Every state the page has** shows in the Workbench (`/pages/background-jobs`): loading, empty, a failed load, and the page's own cases.

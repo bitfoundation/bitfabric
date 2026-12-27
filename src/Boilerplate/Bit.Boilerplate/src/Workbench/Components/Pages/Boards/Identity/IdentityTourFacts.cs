@@ -447,7 +447,7 @@ public static class IdentityTourFacts
                 //#if (signalR == true)
                 "`/mcp` serves the chatbot's server-side tools to any signed-in user's app.",
                 //#endif
-                "`/dev-mcp` needs the `DevMcp` feature and a 2FA session; reading the operations health report needs `Operations_View`, and granting a token for it a 2FA session.",
+                "`/dev-mcp` needs the `DevMcp` feature and a 2FA session, and `ELEVATED_ACCESS` of the app's own session and of whoever approves an app for it; reading the operations health report needs `Operations_View`, and granting a token for it a 2FA session.",
                 "It delegates access to other apps. There's no OpenID Connect and no `id_token`: it doesn't sign people in to third-party apps."),
             new GuideText("A client app needs no registration: its `client_id` is the https address of a metadata document it hosts itself. The clients listed under `OAuth:Clients` in the server's `appsettings.json` show on the consent page as vouched for, and the OAuth clients page lists the apps users authorized, and cuts one off."),
             //#if (signalR == true)

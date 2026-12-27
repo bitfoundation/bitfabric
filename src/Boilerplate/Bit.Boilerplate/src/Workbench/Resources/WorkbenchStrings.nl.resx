@@ -1299,6 +1299,9 @@ Meer in [je instellingen](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Eerst tweestapsverificatie nodig</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Een AI-tool voor dev-mcp</value>
+    </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>Systeem prompts</value>
     </data>
