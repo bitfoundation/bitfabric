@@ -10,6 +10,7 @@ using Bit.Fabric.Client.Core.Components.Pages.OAuth;
 using Bit.Fabric.Client.Core.Components.Pages.Settings;
 using Bit.Fabric.Client.Core.Components.Pages.Status;
 using Bit.Fabric.Client.Core.Components.Pages.Tenants;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.AiChat;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
@@ -121,6 +122,30 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAi),
             ["BitAiChat", "BitAiConversationList", "BitAiToolCallView", "BitAiGenerativeUiView", "BitAiArtifactView"],
             nameof(WorkbenchStrings.AssistantCaption)),
+        // The app's own chat, on an answer of each kind from the sample hub (See WorkbenchAiChatHub).
+        new(AiChatHost.PageKey,
+            nameof(WorkbenchStrings.AiChatTitle),
+            nameof(WorkbenchStrings.AiChatDescription),
+            BitIconName.ChatBot,
+            typeof(AiChatHost),
+            nameof(WorkbenchStrings.CategoryAi),
+            ["BitAiChat", "BitAiAgentRunView", "BitAiToolApproval"])
+        {
+            Switches =
+            [
+                new(AiChatHost.AnswerSwitch, nameof(WorkbenchStrings.AiChatSwitchAnswer),
+                [
+                    new(AiChatHost.NothingAsked, nameof(WorkbenchStrings.AiChatNothingAsked)),
+                    new("long", nameof(WorkbenchStrings.AiChatAskLong)),
+                    new("steps", nameof(WorkbenchStrings.AiChatAskSteps)),
+                    new("arriving", nameof(WorkbenchStrings.AiChatAskArriving)),
+                    new("person", nameof(WorkbenchStrings.AiChatAskPerson)),
+                    new("approval", nameof(WorkbenchStrings.AiChatAskApproval)),
+                    new("failure", nameof(WorkbenchStrings.AiChatAskFailure)),
+                    new("too-fast", nameof(WorkbenchStrings.AiChatAskTooFast))
+                ])
+            ]
+        },
         // The app's own button, on a status of its own for each of its states.
         new("ai-chat-button",
             nameof(WorkbenchStrings.AiChatButtonTitle),

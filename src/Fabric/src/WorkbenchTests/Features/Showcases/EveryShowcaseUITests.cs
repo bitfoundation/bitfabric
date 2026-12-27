@@ -9,6 +9,7 @@ public class EveryShowcaseUITests : ShowcaseUITest
     [
         ("theme", nameof(WorkbenchStrings.ThemeHeading)),
         ("assistant", nameof(WorkbenchStrings.AssistantWelcomeTitle)),
+        ("ai-chat", nameof(WorkbenchStrings.AiChatTitle)),
         ("ai-chat-button", nameof(WorkbenchStrings.AiChatButtonNeedsAnswer))
     ];
 

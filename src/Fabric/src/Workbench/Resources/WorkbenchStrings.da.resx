@@ -723,6 +723,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>Vis, hvad for mange spørgsmål giver</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>Vis et langt svar</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>Vis et svar i trin</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>Vis et svar, der stadig er på vej</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>Billeder ser bedst ud i disse størrelser:
+
+| Billede | Bredde | Højde |
+| --- | --- | --- |
+| Logo | 512 | 512 |
+| Forside | 1600 | 900 |
+
+1. Åbn **Indstillinger**.
+2. Vælg *Profil* og derefter billedet.
+3. Tryk på **Gem**.
+
+På en af dine egne sider:
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+Mere i [dine indstillinger](/settings).</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>AI-chat</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>Appens egen AI-chat, spurgt om et svar af hver slags: langt og formateret, i trin, stadig på vej, en formular, en godkendelse, der venter, en fejl og for mange spørgsmål.</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>Svar</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>Intet spurgt endnu</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>Et taleopkald kræver din servers AI-model, så det virker kun i appen.</value>
     </data>

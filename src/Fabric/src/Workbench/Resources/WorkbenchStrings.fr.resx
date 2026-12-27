@@ -723,6 +723,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>Montre ce qui arrive en demandant trop souvent</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>Montre une longue réponse</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>Montre une réponse par étapes</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>Montre une réponse en cours d'arrivée</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>Les images rendent le mieux dans ces tailles :
+
+| Image | Largeur | Hauteur |
+| --- | --- | --- |
+| Logo | 512 | 512 |
+| Couverture | 1600 | 900 |
+
+1. Ouvrez les **Paramètres**.
+2. Choisissez *Profil*, puis l'image.
+3. Appuyez sur **Enregistrer**.
+
+Dans une de vos pages :
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+Plus dans [vos paramètres](/settings).</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>Chat IA</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>Le chat IA de l'app elle-même, avec une question pour chaque type de réponse : longue et mise en forme, par étapes, en cours d'arrivée, un formulaire, une approbation en attente, un échec et trop de questions.</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>Réponse</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>Aucune question pour le moment</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>Un appel vocal a besoin du modèle d’IA de votre serveur : il ne fonctionne donc que dans l’app.</value>
     </data>

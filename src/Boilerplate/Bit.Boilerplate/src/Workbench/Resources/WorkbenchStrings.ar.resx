@@ -979,6 +979,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>اعرض ما يحدث عند كثرة الأسئلة</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>اعرض إجابة طويلة</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>اعرض إجابة على خطوات</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>اعرض إجابة ما زالت تصل</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>تبدو الصور أفضل بهذه المقاسات:
+
+| الصورة | العرض | الارتفاع |
+| --- | --- | --- |
+| الشعار | 512 | 512 |
+| الغلاف | 1600 | 900 |
+
+1. افتح **الإعدادات**.
+2. اختر *الملف الشخصي* ثم الصورة.
+3. اضغط **حفظ**.
+
+في صفحة من صفحاتك:
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+المزيد في [إعداداتك](/settings).</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>محادثة الذكاء الاصطناعي</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>محادثة الذكاء الاصطناعي الخاصة بالتطبيق، مع سؤال لكل نوع من الإجابات: طويلة ومنسقة، وعلى خطوات، وما زالت تصل، ونموذج، وموافقة منتظرة، وفشل، وأسئلة كثيرة جدًا.</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>الإجابة</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>لم يُطرح سؤال بعد</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>تحتاج المكالمة الصوتية إلى نموذج الذكاء الاصطناعي على خادمك، لذا تعمل في التطبيق فقط.</value>
     </data>

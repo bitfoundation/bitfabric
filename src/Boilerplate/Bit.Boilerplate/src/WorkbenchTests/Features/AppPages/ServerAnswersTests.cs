@@ -300,6 +300,27 @@ public class ServerAnswersTests
         }
     }
 
+    /// <summary>The view's language holds until the answer's end, which its reader's own language would otherwise take over.</summary>
+    [TestMethod]
+    public async Task InPersian_TheChatsSuggestions_Should_BringTheirAnswersInPersian()
+    {
+        await using var view = View(plain);
+        var persian = CultureInfoManager.GetCultureInfo("fa-IR")!;
+        var hub = ActivatorUtilities.CreateInstance<Hub>(view.Services);
+
+        List<BitAiEvent> answer = [];
+        await foreach (var evt in hub.Ask(Text(nameof(WorkbenchStrings.AiChatAskSteps)), TestContext.CancellationToken, persian.LCID))
+        {
+            answer.Add(evt);
+        }
+
+        Assert.AreSequenceEqual([AppText(nameof(AppStrings.AiChatToolThemeChange)), AppText(nameof(AppStrings.AiChatToolNavigation))], answer.OfType<BitAiAgentStepStartedEvent>().Select(step => step.Title));
+        Assert.AreEqual(Text(nameof(WorkbenchStrings.AiChatSampleAnswer)), string.Concat(answer.OfType<BitAiTextDeltaEvent>().Select(text => text.Delta)));
+
+        string Text(string key) => WorkbenchStrings.ResourceManager.GetString(key, persian)!;
+        string AppText(string key) => AppStrings.ResourceManager.GetString(key, persian)!;
+    }
+
     [TestMethod]
     public async Task AVoiceCall_Should_SayThatItNeedsTheApp()
     {
@@ -312,12 +333,12 @@ public class ServerAnswersTests
 
     private sealed class Hub(IStringLocalizer<WorkbenchStrings> localizer, IStringLocalizer<AppStrings> appLocalizer, BitAiApprovalBroker approvalBroker) : WorkbenchAiChatHub(localizer, appLocalizer, approvalBroker)
     {
-        public IAsyncEnumerable<BitAiEvent> Ask(string question, CancellationToken cancellationToken)
+        public IAsyncEnumerable<BitAiEvent> Ask(string question, CancellationToken cancellationToken, int? cultureId = null)
         {
             BitAiMessage message = new(BitAiRole.User);
             message.AddPart(new BitAiTextPart(question));
 
-            return StreamAsync(new BitAiRequest([message]), cancellationToken);
+            return StreamAsync(new BitAiRequest([message]) { Options = new() { Extra = new Dictionary<string, object?> { [AiChatProtocol.CultureId] = cultureId?.ToString(CultureInfo.InvariantCulture) } } }, cancellationToken);
         }
     }
     //#endif

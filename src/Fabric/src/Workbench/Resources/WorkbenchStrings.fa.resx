@@ -723,6 +723,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>نشان بده پرسیدن بیش از حد چه می‌شود</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>یک پاسخ بلند نشان بده</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>یک پاسخ مرحله‌به‌مرحله نشان بده</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>پاسخی را نشان بده که هنوز در حال رسیدن است</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>تصویرها در این اندازه‌ها بهتر دیده می‌شوند:
+
+| تصویر | عرض | ارتفاع |
+| --- | --- | --- |
+| لوگو | 512 | 512 |
+| کاور | 1600 | 900 |
+
+1. **تنظیمات** را باز کنید.
+2. *پروفایل* و بعد تصویر را انتخاب کنید.
+3. **ذخیره** را بزنید.
+
+در یکی از صفحه‌های خودتان:
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+بیشتر در [تنظیمات شما](/settings).</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>چت AI</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>چت AI خود اپ، با پرسشی برای هر نوع پاسخ: بلند و قالب‌بندی‌شده، مرحله‌به‌مرحله، در حال رسیدن، یک فرم، تأییدی که منتظر است، یک شکست و پرسش‌های بیش از حد.</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>پاسخ</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>هنوز چیزی پرسیده نشده</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>تماس صوتی به مدل AI سرور شما نیاز دارد، پس فقط در اپ کار می‌کند.</value>
     </data>

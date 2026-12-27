@@ -1,0 +1,9 @@
+@using Bit.Fabric.Client.Core.Components.Layout.AiChat
+@inherits WorkbenchComponentBase
+
+<div class="chat">
+    @if (isReady)
+    {
+        <AppAiChat InitialPrompt="@question" EnsureSignedIn="(_, _) => Task.FromResult(true)" />
+    }
+</div>

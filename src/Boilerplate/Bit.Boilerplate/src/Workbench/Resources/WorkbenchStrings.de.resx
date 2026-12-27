@@ -979,6 +979,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>Zeig, was bei zu vielen Fragen passiert</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>Zeig eine lange Antwort</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>Zeig eine Antwort in Schritten</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>Zeig eine Antwort, die noch eintrifft</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>Bilder wirken am besten in diesen Größen:
+
+| Bild | Breite | Höhe |
+| --- | --- | --- |
+| Logo | 512 | 512 |
+| Titelbild | 1600 | 900 |
+
+1. Öffnen Sie die **Einstellungen**.
+2. Wählen Sie *Profil* und dann das Bild.
+3. Klicken Sie auf **Speichern**.
+
+Auf einer eigenen Seite:
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+Mehr in [Ihren Einstellungen](/settings).</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>KI-Chat</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>Der eigene KI-Chat der App mit einer Frage für jede Art von Antwort: lang und formatiert, in Schritten, noch unterwegs, ein Formular, eine wartende Freigabe, ein Fehler und zu viele Fragen.</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>Antwort</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>Noch nichts gefragt</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>Ein Sprachanruf braucht das KI-Modell Ihres Servers und funktioniert daher nur in der App.</value>
     </data>
