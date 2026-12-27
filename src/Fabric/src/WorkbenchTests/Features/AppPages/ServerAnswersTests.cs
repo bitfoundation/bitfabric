@@ -1,15 +1,15 @@
-using BunitContext = Bunit.BunitContext;
+using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
 using Bit.Fabric.Workbench.Components.Pages.AppPages;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.OAuth.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 using Bit.Fabric.Workbench.Components.Pages.Showcases.Theme;
 using Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
-using Bit.Fabric.Shared.Features.Tenants.Dtos;
-using Bit.Fabric.Shared.Features.Chatbot;
+using BunitContext = Bunit.BunitContext;
 
 namespace Bit.Fabric.WorkbenchTests.Features.AppPages;
 

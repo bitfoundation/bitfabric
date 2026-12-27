@@ -20,6 +20,11 @@
         <ProjectReference Include="..\Workbench\Boilerplate.Workbench.csproj" />
     </ItemGroup>
 
+    <!-- The tests that read or copy the code take it from here, wherever the output is (WorkbenchCodeCopyPageTest.ProjectSource). -->
+    <ItemGroup>
+        <AssemblyMetadata Include="ProjectSource" Value="$([System.IO.Path]::GetDirectoryName('$(MSBuildProjectDirectory)'))" />
+    </ItemGroup>
+
     <ItemGroup>
         <Using Include="System.Net" />
         <Using Include="System.Collections.Concurrent" />

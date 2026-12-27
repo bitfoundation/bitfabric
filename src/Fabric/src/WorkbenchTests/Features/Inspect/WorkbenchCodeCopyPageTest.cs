@@ -1,6 +1,6 @@
-using System.Text;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Text;
 
 namespace Bit.Fabric.WorkbenchTests.Features.Inspect;
 
@@ -18,8 +18,8 @@ public abstract class WorkbenchCodeCopyPageTest : WorkbenchPageTest
     protected override Task<WorkbenchTestServer> ServerToTest => HasAgent ? WorkbenchTestsInitializer.CodeCopyServer : base.ServerToTest;
 
     /// <summary>The project's own src folder, which the build recorded, as its output can be anywhere (<c>--artifacts-path</c>).</summary>
-    internal static string ProjectSource => Path.GetDirectoryName(typeof(WorkbenchFolders).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-                                                                                                    .Single(attribute => attribute.Key == "WorkbenchProject").Value)!;
+    internal static string ProjectSource => typeof(WorkbenchCodeCopyPageTest).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+                                                                                      .Single(attribute => attribute.Key == nameof(ProjectSource)).Value!;
 
     /// <summary>A file of the copy, by its path under the src folder.</summary>
     protected static string InTheCopy(string relativePath) => Path.Combine(copyFolder, relativePath.Replace('/', Path.DirectorySeparatorChar));

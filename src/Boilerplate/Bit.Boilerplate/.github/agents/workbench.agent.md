@@ -139,9 +139,9 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
   here by itself. The `assistant` page is the example of a page the app doesn't have yet.
   - **Its data:** stand-ins of the controllers the page calls, on `WorkbenchStandIn` and registered after Client.Core's,
     answer from sample data the way the server answers. Every read and save goes through the scenario state, so the data
-    states reach the page as the app shows them, and a write changes the view's own copy of the data. Keep that copy in a Blex
-    store, so a reload and a screenshot keep what was done on the page; what the page keeps on the device itself, such
-    as the dashboard's layout, is the view's own through `WorkbenchViewStorage`.
+    states reach the page as the app shows them, and a write changes the view's own copy of the data. Keep that copy in
+    a Blex store, so a reload and a screenshot keep what was done on the page; what the page keeps on the device itself,
+    such as the dashboard's layout, is the view's own through `WorkbenchViewStorage`.
   - **What the app's layout gives the page**, the host gives it: the signed-in user MainLayout cascades. The view
     brings the download anchor, and the access token, confirming it's the user and the device's passkeys are already
     stood in for (`Infrastructure/Services/StandIns`). What the page fetches or posts by address, such as a picture or
@@ -182,11 +182,11 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
 - A theme color mixed with white, black or the background counts as the theme's. A color that stands for data, like a
   category's, goes in a `--data-color` custom property (`style="--data-color:..."`, painted with `var(--data-color)`),
   which the check leaves alone.
-- The **Theme and components** page (`theme`) shows the theme's tokens and every bit component the app uses, each in
-  its states, with hover, focus and pressed drawn without touching the control, so they show on a phone too and no
-  keyboard opens. Its Open overlay switch opens a dropdown, a date picker, a menu, a dialog, a side panel, snack bars,
-  the update message, an outage or a maintenance, for links and screenshots. When a page starts using a bit component the Theme page doesn't show, add it there in its
-  states.
+- The **Theme and components** page (`theme`) shows the theme's tokens and every bit component the app uses, each in its
+  states, with hover, focus and pressed drawn without touching the control, so they show on a phone too and no keyboard
+  opens. Its Open overlay switch opens a dropdown, a date picker, a menu, a dialog, a side panel, snack bars, the update
+  message, an outage or a maintenance, for links and screenshots. When a page starts using a bit component the Theme
+  page doesn't show, add it there in its states.
 - The user can try another primary color, larger text, reduced motion and color blindness on
   a view. When they like a theme change, put the value into the app's theme: the Workbench changes only the view.
 - Read the browser console and the Workbench's console output while you look, as the run-app skill describes.
