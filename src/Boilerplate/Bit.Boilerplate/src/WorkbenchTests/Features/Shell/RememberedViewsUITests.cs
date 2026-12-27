@@ -52,16 +52,16 @@ public class RememberedViewsUITests : ShellPageTest
 
         var ids = await PaneIds();
 
-        await AssistantPrompt(ids[0]).FillAsync("Rotterdam");
+        await AssistantPrompt(ids[0]).FillAsync("Kinderdijk");
         await AssistantPrompt(ids[1]).FillAsync("Euromast");
 
-        await WaitUntilSaved("Rotterdam");
+        await WaitUntilSaved("Kinderdijk");
         await WaitUntilSaved("Euromast");
 
         await Page.ReloadAsync();
         await WaitForViews();
 
-        await Expect(AssistantPrompt(ids[0])).ToHaveValueAsync("Rotterdam");
+        await Expect(AssistantPrompt(ids[0])).ToHaveValueAsync("Kinderdijk");
         await Expect(AssistantPrompt(ids[1])).ToHaveValueAsync("Euromast");
 
         // Reset clears only the selected view's page.

@@ -81,8 +81,8 @@ public class PageThatThrowsUITests : ShellPageTest
 
         await OpenWorkbench("assistant", broken);
 
-        await AssistantPrompt().FillAsync("Rotterdam");
-        await WaitUntilSaved("Rotterdam");
+        await AssistantPrompt().FillAsync("Kinderdijk");
+        await WaitUntilSaved("Kinderdijk");
 
         // A page that fails on what the browser saved fails again on every reload.
         Break(broken, nameof(WorkbenchStrings.AssistantDisclaimer), "/preview/");
@@ -99,7 +99,7 @@ public class PageThatThrowsUITests : ShellPageTest
         await Expect(ViewError).ToHaveCountAsync(0);
         await Expect(AssistantPrompt()).ToHaveValueAsync(string.Empty);
 
-        await WorkbenchTestReviewer.WaitFor(SavedState, saved => saved.Contains("Rotterdam", StringComparison.Ordinal) is false);
+        await WorkbenchTestReviewer.WaitFor(SavedState, saved => saved.Contains("Kinderdijk", StringComparison.Ordinal) is false);
 
         await Page.ReloadAsync();
         await WaitForViews();

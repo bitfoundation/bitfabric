@@ -290,9 +290,9 @@ public class ShellUITests : ShellPageTest
         await Expect(HistoryFailed()).ToBeVisibleAsync();
 
         await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantRetry, Exact = true }));
-        await AssistantPrompt().FillAsync("Rotterdam");
+        await AssistantPrompt().FillAsync("Kinderdijk");
 
-        await WaitUntilSaved("Rotterdam");
+        await WaitUntilSaved("Kinderdijk");
 
         await ToolsButton(WorkbenchStrings.Reset).ClickAsync();
 
@@ -304,7 +304,7 @@ public class ShellUITests : ShellPageTest
         await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPad mini", Exact = true })).ToBeVisibleAsync();
 
         // It stays cleared, as the browser no longer holds it.
-        await WorkbenchTestReviewer.WaitFor(SavedState, saved => saved.Contains("Rotterdam", StringComparison.Ordinal) is false);
+        await WorkbenchTestReviewer.WaitFor(SavedState, saved => saved.Contains("Kinderdijk", StringComparison.Ordinal) is false);
 
         await Page.ReloadAsync();
         await WaitForViews();
@@ -313,8 +313,8 @@ public class ShellUITests : ShellPageTest
         await Expect(AssistantPrompt()).ToHaveValueAsync(string.Empty);
 
         // With no setting left to put back, it still clears what was done on the page.
-        await AssistantPrompt().FillAsync("Rotterdam");
-        await WaitUntilSaved("Rotterdam");
+        await AssistantPrompt().FillAsync("Kinderdijk");
+        await WaitUntilSaved("Kinderdijk");
 
         await ToolsButton(WorkbenchStrings.Reset).ClickAsync();
 
