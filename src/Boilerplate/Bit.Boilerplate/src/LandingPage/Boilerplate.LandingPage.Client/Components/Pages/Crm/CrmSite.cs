@@ -4,7 +4,7 @@ public static class CrmSite
 {
     public const string Path = "/crm";
 
-    public const string TrialUrl = "https://adminpanel.bitfabric.co/sign-up";
+    public const string TrialUrl = "https://example.com/sign-up";
 
     public const string SalesEmail = "sales@brightlane.example";
 
@@ -18,17 +18,15 @@ public static class CrmSite
         NotFound = typeof(CrmNotFound),
         Logo = typeof(CrmLogo),
         Strings = typeof(CrmStrings),
-        AppleAppId = "6450611349",
-        WebAppUrl = "https://adminpanel.bitfabric.co/dashboard",
-        StatusUrl = "https://status.example.com/",
+        WebAppUrl = "https://example.com/dashboard",
         Platforms =
         [
-            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://adminpanel.bitfabric.co/dashboard"),
-            new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup"),
-            new(LandingPlatform.Linux, LandingPlatformStatus.Live, "https://linux-adminpanel.bitfabric.co/AdminPanel.Client.Linux.AppImage"),
-            new(LandingPlatform.macOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/bit-adminpanel/id6450611349"),
-            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/bit-adminpanel/id6450611349"),
-            new(LandingPlatform.Android, LandingPlatformStatus.Live, "https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template")
+            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://example.com/dashboard"),
+            new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://example.com/windows"),
+            new(LandingPlatform.Linux, LandingPlatformStatus.Live, "https://example.com/linux"),
+            new(LandingPlatform.macOS, LandingPlatformStatus.Live, "https://example.com/macos"),
+            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://example.com/ios"),
+            new(LandingPlatform.Android, LandingPlatformStatus.Live, "https://example.com/android")
         ],
         Company = new()
         {

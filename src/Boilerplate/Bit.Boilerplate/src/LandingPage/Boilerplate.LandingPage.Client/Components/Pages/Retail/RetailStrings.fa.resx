@@ -468,6 +468,9 @@
     <data name="ReviewsLink" xml:space="preserve">
         <value>خواندن همه‌ی نظرها در Google</value>
     </data>
+    <data name="ReviewsSample" xml:space="preserve">
+        <value>امتیاز نمونه. با امتیاز خودتان جایگزینش کنید.</value>
+    </data>
     <data name="Review1Name" xml:space="preserve">
         <value>دارا ا.</value>
     </data>

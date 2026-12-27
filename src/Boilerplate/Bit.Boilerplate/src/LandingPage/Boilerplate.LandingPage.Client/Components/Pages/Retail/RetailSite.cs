@@ -20,13 +20,12 @@ public static class RetailSite
         NotFound = typeof(RetailNotFound),
         Logo = typeof(RetailLogo),
         Strings = typeof(RetailStrings),
-        AppleAppId = "6450611349",
-        WebAppUrl = "https://adminpanel.bitfabric.co/dashboard",
+        WebAppUrl = "https://example.com/dashboard",
         Platforms =
         [
-            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/bit-adminpanel/id6450611349"),
-            new(LandingPlatform.Android, LandingPlatformStatus.Live, "https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template"),
-            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://adminpanel.bitfabric.co/dashboard")
+            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://example.com/ios"),
+            new(LandingPlatform.Android, LandingPlatformStatus.Live, "https://example.com/android"),
+            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://example.com/dashboard")
         ],
         Company = new()
         {

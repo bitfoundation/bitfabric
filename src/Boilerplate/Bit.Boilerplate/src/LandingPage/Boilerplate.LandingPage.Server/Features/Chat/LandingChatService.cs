@@ -55,7 +55,7 @@ public sealed partial class LandingChatService(IServiceProvider serviceProvider,
             yield break;
         }
 
-        // Without an AI key a sample answer streams word by word, so the chat works on a fresh project too
+        // Without an AI key the chat says it can't answer yet, word by word, so it works on a fresh project too
         if (serviceProvider.GetService<IChatClient>() is not { } chatClient)
         {
             yield return new BitAiMessageStartedEvent();

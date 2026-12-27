@@ -151,7 +151,7 @@
         <value>Dat zijn veel vragen in korte tijd. Wacht een paar minuten, of neem direct contact op met het team.</value>
     </data>
     <data name="ChatNoModelAnswer" xml:space="preserve">
-        <value>Bedankt voor je vraag. Er is nog geen AI-model aan deze chat gekoppeld, dus dit is een voorbeeldantwoord. Zodra de server er een heeft (AI:OpenAI:ChatApiKey in de instellingen), beantwoord ik vragen over {0} op basis van de feiten die het team heeft geschreven. Tot die tijd behandelt de pagina de belangrijkste vragen.</value>
+        <value>Bedankt voor je vraag. Deze assistent kan nog geen vragen beantwoorden. De pagina behandelt de belangrijkste vragen over {0}, en met de rest kan het team je helpen.</value>
     </data>
     <data name="ChatStop" xml:space="preserve">
         <value>Stoppen</value>

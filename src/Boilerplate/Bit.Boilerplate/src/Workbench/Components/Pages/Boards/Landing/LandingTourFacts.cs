@@ -38,13 +38,13 @@ public static class LandingTourFacts
             new GuideText("The Aspire app host lists it too, as `landingpage`, and starts it only when you press its start in the dashboard; it then sends its emails to Mailpit and its telemetry to the dashboard. The `landing-page` skill runs it with `dotnet watch` on its own."),
             new GuideCode(LandingFacts.AppHost),
             //#endif
-            new GuideCallout(false, "No database, no keys", "Without an AI key, the chat streams a sample answer word by word. Without an SMTP server (`ConnectionStrings:smtp`), the waitlist's emails, their links included, are written to the log, and `/health` answers `Degraded`.")
+            new GuideCallout(false, "No database, no keys", "Without an AI key, the chat says it can't answer questions yet. Without an SMTP server (`ConnectionStrings:smtp`), the waitlist's emails, their links included, are written to the log, and `/health` answers `Degraded`.")
         ],
         new("email", "On a fresh project you join a sample's waitlist, and no email arrives. What's wrong?",
         [
             new("log", "Nothing: without an SMTP server the email and its links are in the log", true, "With no ConnectionStrings:smtp the server logs each email instead of sending it, so you can still follow its links."),
             new("database", "The waitlist needs a database first", false, "It keeps its entries in memory and needs no database."),
-            new("key", "The AI key is missing", false, "The key is the chat's alone; without it the chat streams a sample answer.")
+            new("key", "The AI key is missing", false, "The key is the chat's alone; without it the chat says it can't answer questions yet.")
         ]));
 
     public static readonly GuideStop Samples = new("samples", "Samples", BitIconName.ViewAll, "Nine samples, one per kind of business",
@@ -79,14 +79,14 @@ public static class LandingTourFacts
             new GuideText("Before launch, the waitlist: the visitor leaves an email address, confirms it from an email, and can leave with the unsubscribe link every email carries. Joining again resends the confirmation, at most every ten minutes, so the form can't flood an inbox."),
             new GuideText("A hidden field and a minimum fill time keep bots out, and a bot gets a believable success rather than a reason to try again. On top of that, the server lets one visitor try five times in ten minutes."),
             new GuideCode(LandingFacts.BotCheck),
-            new GuideCallout(true, "The waitlist lives in memory", "Every restart empties it, until you implement `IWaitlistStore` over your API, your database or your mailing list service, and register yours in place of `InMemoryWaitlistStore` (in `AddLandingWaitlist`, `WaitlistService.cs`)."),
+            new GuideCallout(true, "The waitlist lives in memory", "Every restart empties it, until you implement `IWaitlistStore` over your API, your database or your mailing list service, and register yours in place of `InMemoryWaitlistStore` (in `AddLandingWaitlist`, `WaitlistService.cs`). Until then `/health` answers `Degraded` outside Development."),
             new GuideCode(LandingFacts.WaitlistStore),
             new GuideText("After launch, the stores:"),
             new GuideList(
                 "the official App Store, Google Play and Microsoft Store badges, the visitor's own device first (macOS and iOS share the App Store badge, so a macOS link gets one only when there's no iOS link);",
                 "a QR code, `/<sample>/download.svg`, that opens the right store on the phone that scans it;",
                 "one link, `/<sample>/download`, that sends each phone to its own store with the campaign it came from, or back to the sample's download section when its platform is `ComingSoon` or has no link;",
-                "the App Store rating, read from Apple for the sample's `AppleAppId` and shown once the app has a rating."),
+                "the App Store rating, read from Apple for the sample's `AppleAppId` and shown once the app has a rating. The samples have no app, so they show none."),
             new GuideCode(LandingFacts.Download),
             new GuideText("At launch, send the confirmed entries the launch announcement, `WaitlistService.SendLaunchAnnouncementAsync`, once, from wherever the list is kept: nothing in the project calls it for you.")
         ],
@@ -136,7 +136,7 @@ public static class LandingTourFacts
             new GuideCode(LandingFacts.SitemapPages),
             new GuideText("A page that search engines shouldn't list, like the waitlist's confirm and unsubscribe pages, passes `NoIndex` to its `LandingHead` and carries `@attribute [NoIndex]`, which leaves it out of `Pages`."),
             new GuideList(
-                "`Site:AllowIndexing` is on only in `appsettings.Production.json`. Everywhere else every response carries `X-Robots-Tag: noindex, nofollow`, so Development and Test stay out of search results.",
+                "Only a Production site whose home page is one of the samples (`Path = \"\"`) may be indexed. Everywhere else every response carries `X-Robots-Tag: noindex, nofollow`, so Development, Test and a site that still shows the gallery stay out of search results. `Site:AllowIndexing` overrides it, `true` or `false`.",
                 "`Site:GoogleSiteVerification` and `Site:BingSiteVerification` add the search consoles' verification tags.",
                 "The picture a shared link shows is `images/og/<sample>.png` under the client's `wwwroot`, 1200 by 630."),
             new GuideText("The app's languages, both directions: English at `/...` and each other one under its culture, such as Persian at `/fa-IR/...`, each with its own fonts, a menu to switch, and a suggestion to switch when the browser prefers another one. Only the page's language's data is downloaded, so a link into another language reloads the page."),
@@ -240,9 +240,9 @@ public static class LandingTourFacts
             new GuideTable(["Setting", "What it does"],
             [
                 ["`TrustedOrigins`", "The addresses the site is served from, such as `https://landing.example.com`, as in the app. The waitlist emails, the sitemap and the download QR code link to the address a request came in on only when it's listed here, since any client can write the `Host` header: from any other address those answer 400, while the pages still load. Localhost needs no entry."],
-                ["`Site:AllowIndexing`", "Whether search engines may index the site. On only in `appsettings.Production.json`."],
+                ["`Site:AllowIndexing`", "Whether search engines may index the site. Empty, they may in Production once a sample is its home page."],
                 ["`Site:GoogleSiteVerification`, `Site:BingSiteVerification`", "The search consoles' verification codes."],
-                ["`Email:DefaultFromEmail`, `Email:DefaultFromName`", "The sender of the waitlist emails."],
+                ["`Email:DefaultFromEmail`, `Email:DefaultFromName`", "The sender of the waitlist emails. The address is required: without one the server doesn't start."],
                 ["`ConnectionStrings:smtp`", "The SMTP server, in the same format as the app's server. Without it, emails are logged and `/health` answers `Degraded`."],
                 ["`AI:ChatOptions`, `AI:OpenAI:ChatModel`, `AI:OpenAI:ChatUseResponsesApi`, `AI:OpenAI:ChatApiKey`, `AI:OpenAI:ChatEndpoint`", "The chat's model and what it is sent: the same settings and user secrets as the app's server, so one key serves both."],
                 ["`WebAppRender:BlazorMode`", "`BlazorAuto`, always prerendered, since being found is what the site is for; Development runs on `BlazorServer`."],

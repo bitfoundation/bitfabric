@@ -23,7 +23,9 @@ public static class SeoEndpoints
     {
         var settings = app.Services.GetRequiredService<LandingServerSettings>();
 
-        if (settings.Site.AllowIndexing is false)
+        var hasHomePage = LandingSites.All.Any(site => site.Path.Length is 0);
+
+        if ((settings.Site.AllowIndexing ?? (app.Environment.IsProduction() && hasHomePage)) is false)
         {
             app.Use(async (context, next) =>
             {
@@ -74,8 +76,6 @@ public static class SeoEndpoints
 
             var llms = new StringBuilder()
                 .AppendLine("# Boilerplate")
-                .AppendLine()
-                .AppendLine("> Sample landing pages, one per kind of product, built with the bit-bp project template.")
                 .AppendLine();
 
             foreach (var site in LandingSites.All)

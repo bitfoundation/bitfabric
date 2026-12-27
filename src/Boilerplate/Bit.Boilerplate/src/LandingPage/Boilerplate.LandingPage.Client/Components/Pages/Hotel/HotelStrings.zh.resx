@@ -535,7 +535,7 @@
         <value>Slow Stay List</value>
     </data>
     <data name="AwardsNote" xml:space="preserve">
-        <value>示例奖项。请替换为你自己的奖项。</value>
+        <value>示例评分和奖项。请替换为你自己的评分和奖项。</value>
     </data>
     <data name="FaqKicker" xml:space="preserve">
         <value>常见问题</value>

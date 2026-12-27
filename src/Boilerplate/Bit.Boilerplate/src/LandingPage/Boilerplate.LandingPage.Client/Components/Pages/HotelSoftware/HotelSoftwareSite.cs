@@ -4,7 +4,7 @@ public static class HotelSoftwareSite
 {
     public const string Path = "/hotel-software";
 
-    public const string TrialUrl = "https://adminpanel.bitfabric.co/sign-up";
+    public const string TrialUrl = "https://example.com/sign-up";
 
     public const string SalesEmail = "sales@lodgeboard.example";
 
@@ -22,15 +22,13 @@ public static class HotelSoftwareSite
         NotFound = typeof(HotelSoftwareNotFound),
         Logo = typeof(HotelSoftwareLogo),
         Strings = typeof(HotelSoftwareStrings),
-        AppleAppId = "6450611349",
-        WebAppUrl = "https://adminpanel.bitfabric.co/dashboard",
-        StatusUrl = "https://status.example.com/",
+        WebAppUrl = "https://example.com/dashboard",
         Platforms =
         [
-            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://adminpanel.bitfabric.co/dashboard"),
-            new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup"),
-            new(LandingPlatform.Linux, LandingPlatformStatus.Live, "https://linux-adminpanel.bitfabric.co/AdminPanel.Client.Linux.AppImage"),
-            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/bit-adminpanel/id6450611349")
+            new(LandingPlatform.Web, LandingPlatformStatus.Live, "https://example.com/dashboard"),
+            new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://example.com/windows"),
+            new(LandingPlatform.Linux, LandingPlatformStatus.Live, "https://example.com/linux"),
+            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://example.com/ios")
         ],
         Company = new()
         {

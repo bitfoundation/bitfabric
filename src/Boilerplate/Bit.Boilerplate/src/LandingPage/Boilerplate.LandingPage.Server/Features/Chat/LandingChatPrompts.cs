@@ -157,7 +157,7 @@ public static partial class LandingChatPrompts
             - Version 2.4, released on 21 October 2026: rest days (plan up to two a week, or let Pulsepath use one on a missed day), a five-minute version of every session, a soft tick in the last three seconds of each move, and a fix so a phone call no longer stops the timer for good. Version 2.3, released on 30 September 2026: habit stacking (tying a habit to the session, like a glass of water right after it), a weekly review on the last evening of the week, text that stays readable at the largest accessibility sizes, and a fix for streaks losing a day across time zones. Updates ship every three to four weeks.
             - Data: sessions and habits are stored in the EU, in Frankfurt, and are never sold or shared with advertisers. There are no ads, now or later; Plus pays for everything. Steps from Apple Health stay on the iPhone and only the daily total shows on the Today screen. Everything can be exported or deleted from Settings.
             - Pulsepath isn't medical advice. Anyone recovering from an injury should check with a doctor or physiotherapist first.
-            - The people quoted on the page are Mateus Carvalho, father of two in Braga, Adaeze Nwosu, an ICU nurse in Manchester, and Hana Kobayashi, a translator in Osaka. The rating shown on the page comes straight from the App Store listing.
+            - The people quoted on the page are Mateus Carvalho, father of two in Braga, Adaeze Nwosu, an ICU nurse in Manchester, and Hana Kobayashi, a translator in Osaka.
             - The company: Pulsepath ApS, Vesterbrogade 41, 1620 Copenhagen V, Denmark. Started in 2023 by Freja Holm (co-founder and CEO), a physiotherapist for nine years in Nørrebro, and Kofi Mensah (co-founder and CTO), who built banking apps in Accra and Copenhagen. Inés Navarro, a behaviour scientist, joined a year later as head of coaching and designed rest days after studying 3,000 broken streaks. 14 people, plus 3 physiotherapists who review every session before it ships.
             - History: the iPhone app launched in March 2025 with 40 sessions, the web app in June 2026, and Android closed testing started in October 2026. iPhone came first because the small team would rather ship one app done well than two done halfway. 2.4 million sessions have been finished since March 2025, and 61% of people who start are still training eight weeks later.
             - Contact: hello@pulsepath.example or +45 32 55 01 87 for questions and feedback, press@pulsepath.example for press. A person answers every email within two working days, usually sooner.
@@ -179,7 +179,7 @@ public static partial class LandingChatPrompts
             - Opening hours change on bank holidays and over Christmas; the app and the shops page show each shop's new hours two weeks ahead.
             - The bakery in Phibsborough bakes bread for all six shops before seven every morning. Vegetables come from growers in Rush and Lusk, half an hour up the coast.
             - The app arrived in 2024, and about a third of customers now order ahead.
-            - Northside Market is rated 4.7 on Google, from 1,284 reviews.
+            - The rating on the page (4.7 on Google, from 1,284 reviews) is a sample figure, not a real one: if asked, say it is a placeholder on a sample page.
             - Contact: hello@northside.example or +353 1 555 0198, the office above the Phibsborough shop, Monday to Friday from 9:00 to 17:00. A person answers.
             """,
         "hotel" => """
@@ -197,7 +197,7 @@ public static partial class LandingChatPrompts
             - Dogs are welcome in the Dune Rooms and the Lantern Lofts for 15 euros a night, and on the dune paths and the beach north of the lighthouse, on a lead.
             - Breakfast is served in the Salt Kitchen from 7:30 to 10:30. The sauna in the dunes is open from 16:00 to 22:00. Kniepsand beach is at the end of the hotel's boardwalk.
             - Getting there: about 3 hours by train from Hamburg to Dagebüll Mole at the ferry pier, about 90 minutes by ferry from Dagebüll to Wittdün, then 15 minutes in the hotel's car, which meets every ferry, to Norddorf. Guests can leave the car on the mainland.
-            - Alder & Salt is rated 4.8 out of 5, Excellent, on Tripadvisor from 612 reviews: location 4.9, rooms 4.8, service 4.9, value 4.6, cleanliness 4.9, sleep quality 4.8.
+            - The rating on the page (4.8 out of 5, Excellent, on Tripadvisor from 612 reviews: location 4.9, rooms 4.8, service 4.9, value 4.6, cleanliness 4.9, sleep quality 4.8) is a sample figure, not a real one: if asked, say it is a placeholder on a sample page.
             - The awards on the page are sample awards: Coast & Quiet Guide small hotel of the year on the North Sea coast (2025), Nordic Table Awards breakfast of the year (2024), and Slow Stay List one of twelve island hotels to know (2025).
             - Gift vouchers are sold in the web app.
             - Contact: stay@alderandsalt.example or +49 4682 555 0177. The front desk is open from 7:00 to 23:00 and answers the phone, email and messages in the app.

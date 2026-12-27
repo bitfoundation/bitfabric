@@ -151,7 +151,7 @@
         <value>短时间内的问题太多了。请等几分钟，或直接联系团队。</value>
     </data>
     <data name="ChatNoModelAnswer" xml:space="preserve">
-        <value>感谢提问。这个聊天还没有连接 AI 模型，所以这是一个示例回答。服务器配置好模型后（在其设置中填写 AI:OpenAI:ChatApiKey），我会根据团队撰写的资料回答有关 {0} 的问题。在此之前，页面上已经涵盖了主要问题。</value>
+        <value>感谢提问。这个助手暂时还不能回答问题。页面上已经涵盖了有关 {0} 的主要问题，其他问题可以联系团队。</value>
     </data>
     <data name="ChatStop" xml:space="preserve">
         <value>停止</value>

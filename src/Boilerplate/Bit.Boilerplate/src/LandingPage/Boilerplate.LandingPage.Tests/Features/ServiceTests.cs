@@ -3,9 +3,14 @@ using Microsoft.Extensions.Logging;
 
 namespace Boilerplate.LandingPage.Tests.Features;
 
-[TestClass]
+// The samples have no app, so these tests give one an App Store id, which every other class would see
+[TestClass, DoNotParallelize]
 public class ServiceTests
 {
+    private const string AppleAppId = "6470912385";
+
+    private static readonly LandingSite app = LandingSites.Find("ecommerce") ?? LandingSites.All[0];
+    private static readonly string? ownAppleAppId = app.AppleAppId;
     private static readonly FakeAppStore appStore = new();
     private static LandingTestServer server = default!;
     private static HttpClient client = default!;
@@ -13,6 +18,8 @@ public class ServiceTests
     [ClassInitialize]
     public static async Task Start(TestContext testContext)
     {
+        SetAppleAppId(AppleAppId);
+
         server = await new LandingTestServer().Start(after: services => services.AddHttpClient<AppStoreListingService>().ConfigurePrimaryHttpMessageHandler(() => appStore));
         client = server.CreateClient();
     }
@@ -20,6 +27,8 @@ public class ServiceTests
     [ClassCleanup]
     public static async Task Stop()
     {
+        SetAppleAppId(ownAppleAppId);
+
         client.Dispose();
         await server.DisposeAsync();
     }
@@ -32,18 +41,12 @@ public class ServiceTests
         Assert.AreEqual(HttpStatusCode.NotFound, unknown.StatusCode);
         Assert.DoesNotContain(uri => uri.Query.Contains("9876543210", StringComparison.Ordinal), appStore.Requests, "An id no sample has never reaches Apple.");
 
-        if (LandingSites.All.Select(site => site.AppleAppId).FirstOrDefault(id => id is not null) is not { } appleAppId)
-        {
-            Assert.Inconclusive("No sample has an App Store id.");
-            return;
-        }
-
-        var first = await client.GetFromJsonAsync($"api/store-listing/{appleAppId}", LandingJsonContext.Default.StoreListing);
-        var second = await client.GetFromJsonAsync($"api/store-listing/{appleAppId}", LandingJsonContext.Default.StoreListing);
+        var first = await client.GetFromJsonAsync($"api/store-listing/{AppleAppId}", LandingJsonContext.Default.StoreListing);
+        var second = await client.GetFromJsonAsync($"api/store-listing/{AppleAppId}", LandingJsonContext.Default.StoreListing);
 
         Assert.AreEqual(1280, first!.RatingCount);
         Assert.IsNotNull(second);
-        Assert.ContainsSingle(uri => uri.Query.Contains(appleAppId, StringComparison.Ordinal), appStore.Requests, "The lookup is cached.");
+        Assert.ContainsSingle(uri => uri.Query.Contains(AppleAppId, StringComparison.Ordinal), appStore.Requests, "The lookup is cached.");
     }
 
     /// <summary>The page shows the rating in more than one place, and each keeps its listing for the browser.</summary>
@@ -52,7 +55,7 @@ public class ServiceTests
     {
         var log = new RecordingErrorLog();
 
-        var html = await SampleWithRatings(2, builder => builder.Logging.AddProvider(log));
+        var html = await SampleWithRatings(new() { RatingCount = 2 }, builder => builder.Logging.AddProvider(log));
 
         Assert.Contains("lp-rating", html);
         Assert.IsEmpty(log.Errors, string.Join(Environment.NewLine, log.Errors));
@@ -61,10 +64,30 @@ public class ServiceTests
     [TestMethod]
     public async Task AnAppWithoutRatings_Should_ShowNoRating()
     {
-        var html = await SampleWithRatings(0);
+        var html = await SampleWithRatings(new() { RatingCount = 0 });
 
         Assert.DoesNotContain("lp-rating", html);
         Assert.DoesNotContain("3.2.0", html);
+    }
+
+    [TestMethod]
+    public async Task ASampleWithoutAnAppStoreId_Should_ShowNoRating_AndAskAppleNothing()
+    {
+        SetAppleAppId(null);
+        try
+        {
+            var store = new FakeAppStore { RatingCount = 1280 };
+
+            var html = await SampleWithRatings(store);
+
+            Assert.DoesNotContain("lp-rating", html);
+            Assert.DoesNotContain("apple-itunes-app", html);
+            Assert.IsEmpty(store.Requests);
+        }
+        finally
+        {
+            SetAppleAppId(AppleAppId);
+        }
     }
 
     [TestMethod]
@@ -118,7 +141,7 @@ public class ServiceTests
         Assert.IsEmpty(log.Errors, string.Join(Environment.NewLine, log.Errors));
     }
 
-    private static async Task<string> SampleWithRatings(int ratingCount, Action<WebApplicationBuilder>? before = null)
+    private static async Task<string> SampleWithRatings(FakeAppStore ratings, Action<WebApplicationBuilder>? before = null)
     {
         if (LandingSites.Find("ecommerce") is not { } sample)
         {
@@ -126,11 +149,14 @@ public class ServiceTests
             return string.Empty;
         }
 
-        await using var store = await new LandingTestServer().Start(before, services => services.AddHttpClient<AppStoreListingService>().ConfigurePrimaryHttpMessageHandler(() => new FakeAppStore { RatingCount = ratingCount }));
+        await using var store = await new LandingTestServer().Start(before, services => services.AddHttpClient<AppStoreListingService>().ConfigurePrimaryHttpMessageHandler(() => ratings));
         using var storeClient = store.CreateClient();
 
         return await storeClient.GetStringAsync(sample.Path.Length is 0 ? LandingRoutes.Home : sample.Path);
     }
+
+    // Set only once, as the sample is made
+    private static void SetAppleAppId(string? id) => typeof(LandingSite).GetProperty(nameof(LandingSite.AppleAppId))!.SetValue(app, id);
 
     private static BitAiRequest Question(string site, string question)
     {

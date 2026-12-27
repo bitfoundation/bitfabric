@@ -184,7 +184,7 @@
         <header class="fit-voices-head">
             <p class="fit-kicker">@F[nameof(FitnessStrings.VoicesKicker)]</p>
             <h2 id="fit-voices-title">@F[nameof(FitnessStrings.VoicesTitle)]</h2>
-            <StoreRating AppleAppId="@(FitnessSite.Info.AppleAppId!)" Class="fit-rating" />
+            <StoreRating AppleAppId="@FitnessSite.Info.AppleAppId" Class="fit-rating" />
             <p class="fit-voices-note">@F[nameof(FitnessStrings.VoicesNote)]</p>
         </header>
         @foreach (var (quote, name, who, streak) in voices)

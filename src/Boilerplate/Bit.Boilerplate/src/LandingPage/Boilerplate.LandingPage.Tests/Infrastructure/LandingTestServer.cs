@@ -30,6 +30,9 @@ public sealed class LandingTestServer : IAsyncDisposable
         // The user secrets can hold the key of a paid model.
         builder.Configuration["AI:OpenAI:ChatApiKey"] = null;
 
+        // Only Development ships with a sender.
+        builder.Configuration["Email:DefaultFromEmail"] = "DoNotReply@example.com";
+
         before?.Invoke(builder);
 
         builder.AddLandingPageServices();

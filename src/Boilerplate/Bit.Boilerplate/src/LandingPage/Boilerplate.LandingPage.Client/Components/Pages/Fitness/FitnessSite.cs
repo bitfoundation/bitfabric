@@ -4,9 +4,9 @@ public static class FitnessSite
 {
     public const string Path = "/fitness";
 
-    public const string AppStoreUrl = "https://apps.apple.com/app/bit-adminpanel/id6450611349";
+    public const string AppStoreUrl = "https://example.com/ios";
 
-    public const string WebAppUrl = "https://adminpanel.bitfabric.co/dashboard";
+    public const string WebAppUrl = "https://example.com/dashboard";
 
     public const string PressEmail = "press@pulsepath.example";
 
@@ -20,9 +20,7 @@ public static class FitnessSite
         NotFound = typeof(FitnessNotFound),
         Logo = typeof(FitnessLogo),
         Strings = typeof(FitnessStrings),
-        AppleAppId = "6450611349",
         WebAppUrl = WebAppUrl,
-        StatusUrl = "https://status.example.com/",
         Platforms =
         [
             new(LandingPlatform.iOS, LandingPlatformStatus.Live, AppStoreUrl),

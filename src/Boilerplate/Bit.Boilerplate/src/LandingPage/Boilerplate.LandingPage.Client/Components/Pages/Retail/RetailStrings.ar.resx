@@ -468,6 +468,9 @@
     <data name="ReviewsLink" xml:space="preserve">
         <value>اقرأها كلها على Google</value>
     </data>
+    <data name="ReviewsSample" xml:space="preserve">
+        <value>تقييم نموذجي. استبدله بتقييمك.</value>
+    </data>
     <data name="Review1Name" xml:space="preserve">
         <value>Darragh O.</value>
     </data>

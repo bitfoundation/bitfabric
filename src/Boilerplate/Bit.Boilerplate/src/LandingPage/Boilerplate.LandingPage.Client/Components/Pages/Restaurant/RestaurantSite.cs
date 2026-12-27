@@ -4,7 +4,7 @@ public static class RestaurantSite
 {
     public const string Path = "/restaurant";
 
-    public const string PreOrderUrl = "https://apps.apple.com/app/bit-adminpanel/id6450611349";
+    public const string PreOrderUrl = "https://example.com/ios";
 
     public static DateTimeOffset LaunchDate { get; } = new(2027, 1, 15, 8, 0, 0, TimeSpan.FromHours(1));
 

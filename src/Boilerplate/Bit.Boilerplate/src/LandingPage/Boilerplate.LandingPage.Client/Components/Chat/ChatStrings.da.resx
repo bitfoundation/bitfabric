@@ -151,7 +151,7 @@
         <value>Det var mange spørgsmål på kort tid. Vent et par minutter, eller kontakt teamet direkte.</value>
     </data>
     <data name="ChatNoModelAnswer" xml:space="preserve">
-        <value>Tak for dit spørgsmål. Der er endnu ikke koblet nogen AI-model til denne chat, så dette er et eksempelsvar. Når serveren har en (AI:OpenAI:ChatApiKey i dens indstillinger), svarer jeg på spørgsmål om {0} ud fra de fakta, teamet har skrevet. Indtil da dækker siden de vigtigste spørgsmål.</value>
+        <value>Tak for dit spørgsmål. Assistenten kan ikke svare på spørgsmål endnu. Siden dækker de vigtigste spørgsmål om {0}, og teamet kan hjælpe dig med resten.</value>
     </data>
     <data name="ChatStop" xml:space="preserve">
         <value>Stop</value>

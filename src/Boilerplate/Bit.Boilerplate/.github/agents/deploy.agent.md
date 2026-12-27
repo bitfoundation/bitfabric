@@ -467,7 +467,8 @@ row with its own link.
   holding `true` hides every "true" there.
 <!--#endif-->
 - The landing page's settings are `LANDINGPAGE__` secrets and variables, such as the chat's AI key. Its waitlist
-  emails go through the app's own `SMTP_CONNECTION_STRING`. Set the `LANDING_PAGE_ADDRESS`
+  emails go through the app's own `SMTP_CONNECTION_STRING`, from the address in
+  `LANDINGPAGE__EMAIL__DEFAULTFROMEMAIL`, which it doesn't start without. Set the `LANDING_PAGE_ADDRESS`
   variable to its public address, and the deployment checks that it answers.
 - The deployment adds `SERVER_ADDRESS` and `LANDING_PAGE_ADDRESS` to the apps' `TrustedOrigins`. Their emails link only
   to a trusted address, and any other address gets a 400, so both have to be the real public addresses.
