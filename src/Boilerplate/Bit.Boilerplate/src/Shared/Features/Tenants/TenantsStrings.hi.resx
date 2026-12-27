@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (सत्यापित नहीं)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>{0} का TXT रिकॉर्ड अब नहीं है। इसे फिर से जोड़ें और सत्यापित करें, नहीं तो {0} {1} से इस टेनेंट को खोलना बंद कर देगा।</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>ऐप लाइव होने से पहले तय करें कि अपना डोमेन कौन रख सकता है</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>टेनेंट का नाम आपके अपने डोमेन का सब-डोमेन बनाता है, जो आपके नियंत्रण में रहता है। कस्टम डोमेन आपके ग्राहक के नियंत्रण में होता है, और साइन इन तथा पासवर्ड रीसेट के जो लिंक आपका ऐप लोगों को ईमेल करता है, वे वहीं खुलते हैं। इसलिए अपने प्रोजेक्ट में इसे सीमित करें, जैसे केवल आपके सशुल्क प्लान के ग्राहकों के लिए। यह प्रोजेक्ट यह निर्णय आप पर छोड़ता है, क्योंकि यह आपके व्यवसाय पर निर्भर है।</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और उस टेनेंट में रहने के लिए साइन इन करें।</value>
   </data>

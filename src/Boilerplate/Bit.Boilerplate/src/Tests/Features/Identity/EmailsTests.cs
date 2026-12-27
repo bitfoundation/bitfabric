@@ -43,6 +43,7 @@ public class EmailsTests
                 ("account-exists", await Render<AccountAlreadyExistsTemplate>(renderer, new AccountAlreadyExistsTemplateModel { DisplayName = "Sara", SignInLink = link, ForgotPasswordLink = link }, httpContext), false, link),
                 //#if (multitenant == true)
                 ("tenant-invitation", await Render<TenantInvitationTemplate>(renderer, new TenantInvitationTemplateModel { DisplayName = "Sara", InviterDisplayName = "Daan", TenantTitle = "Bluebird", Link = link }, httpContext), false, link),
+                ("tenant-domain-record-missing", await Render<TenantDomainRecordMissingTemplate>(renderer, new TenantDomainRecordMissingTemplateModel { DisplayName = "Sara", TenantTitle = "Bluebird", Domain = "bluebird.example.com", ServesUntil = new DateTime(2027, 1, 3).ToString("D", CultureInfo.CurrentUICulture), WebAppUrl = server.WebAppAddress, Link = link }, httpContext: null), false, link),
                 //#endif
             ];
 
@@ -71,10 +72,15 @@ public class EmailsTests
         }
     }
 
-    private static Task<string> Render<TTemplate>(HtmlRenderer renderer, object model, HttpContext httpContext)
+    private static Task<string> Render<TTemplate>(HtmlRenderer renderer, object model, HttpContext? httpContext)
         where TTemplate : IComponent
     {
-        var parameters = new Dictionary<string, object?> { ["Model"] = model, ["HttpContext"] = httpContext };
+        var parameters = new Dictionary<string, object?> { ["Model"] = model };
+
+        if (httpContext is not null)
+        {
+            parameters["HttpContext"] = httpContext;
+        }
 
         return renderer.Dispatcher.InvokeAsync(async () =>
             (await renderer.RenderComponentAsync<TTemplate>(ParameterView.FromDictionary(parameters))).ToHtmlString());

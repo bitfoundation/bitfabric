@@ -150,6 +150,7 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
         if (string.Equals(tenant.Domain, all![index].Domain, StringComparison.OrdinalIgnoreCase) is false)
         {
             tenant.DomainVerifiedOn = null;
+            tenant.DomainRecordMissingSince = null;
             tenant.DomainVerificationToken = string.IsNullOrWhiteSpace(tenant.Domain) ? null : TenantSamples.VerificationToken;
         }
 
@@ -167,6 +168,7 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
             throw new BadRequestException(appLocalizer[nameof(AppStrings.TenantDomainRecordNotFound), TenantDto.DomainVerificationRecordNameOf(tenant.Domain!)]);
 
         tenant.DomainVerifiedOn = DateTimeOffset.UtcNow;
+        tenant.DomainRecordMissingSince = null;
 
         return tenant;
     }

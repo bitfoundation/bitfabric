@@ -9378,6 +9378,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(253)
                     .HasColumnType("TEXT");
 
+                b.Property<long?>("DomainRecordMissingSince")
+                    .HasColumnType("INTEGER");
+
                 b.Property<string>("DomainVerificationToken")
                     .HasMaxLength(64)
                     .HasColumnType("TEXT");
