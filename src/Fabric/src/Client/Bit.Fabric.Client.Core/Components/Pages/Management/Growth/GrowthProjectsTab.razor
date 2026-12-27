@@ -4,6 +4,7 @@
 
 @* The cards' grid and their status rows are the scroller's own elements, styled through this wrapper. *@
 <div class="growth-projects">
+    @* No ItemKey: the next page can repeat a project, once others are made meanwhile, and a key may be there only once. *@
     <BitInfiniteScrolling TItem="GrowthProjectDto"
                           ItemsProvider="LoadProjects"
                           ResetKey="@Period"
@@ -11,7 +12,6 @@
                           ScrollerSelector="@ScrollerSelector"
                           RootMargin="600px"
                           PageSize="@GrowthProjectsDto.PageSize"
-                          ItemKey="project => project.Id"
                           AriaLabel="@Localizer[nameof(AppStrings.GrowthProjects)]"
                           LoadingMessage="@Localizer[nameof(AppStrings.GrowthProjectsLoading)]"
                           LoadedMessage="@Localizer[nameof(AppStrings.GrowthProjectsLoaded)]"

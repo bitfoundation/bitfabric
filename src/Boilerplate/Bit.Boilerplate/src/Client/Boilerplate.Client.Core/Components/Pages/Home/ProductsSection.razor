@@ -57,13 +57,13 @@
                      ValueChanged="WrapHandled((ProductsSort sort) => SortChanged.InvokeAsync(sort))" />
     </div>
 
+    @* No ItemKey: the next page can repeat a product, once others are added or rated meanwhile, and a key may be there only once. *@
     <BitInfiniteScrolling @ref="productsList"
                           TItem="ProductDto"
                           Preload
                           RootMargin="600px"
                           PageSize="PageSize"
                           ItemsProvider="LoadProducts"
-                          ItemKey="product => product.Id"
                           ScrollerSelector="@($"#{BitAppShell.ContainerId}")"
                           OnError="HandleLoadError"
                           EmptyText="@EmptyText"

@@ -118,6 +118,38 @@ public class GrowthPageTests
         cut.WaitForAssertion(() => A.CallTo(() => growth.GetProjects(GrowthPeriod.Week, A<string?>._, 0, A<CancellationToken>._)).MustHaveHappenedOnceExactly());
     }
 
+    /// <summary>
+    /// A project made while the list is open pushes the others along, so the next page starts with one that is on the screen
+    /// already. The list shows it again and goes on.
+    /// </summary>
+    [TestMethod]
+    public async Task TheProjectsTab_Should_GoOn_WhenTheNextPageRepeatsAProject()
+    {
+        var firstPage = Projects();
+        firstPage.HasMore = true;
+        var nextPage = Projects();
+        nextPage.Projects[0] = firstPage.Projects[^1];
+
+        var growth = A.Fake<IGrowthController>();
+        A.CallTo(() => growth.GetData(A<string?>._, A<CancellationToken>._)).Returns(Sample());
+        A.CallTo(() => growth.GetProjects(A<GrowthPeriod>._, A<string?>._, 0, A<CancellationToken>._)).Returns(firstPage);
+        A.CallTo(() => growth.GetProjects(A<GrowthPeriod>._, A<string?>._, firstPage.Projects.Length, A<CancellationToken>._)).Returns(nextPage);
+
+        await using var server = await StartServer(growth);
+        await using var ctx = server.CreateBunitContext();
+
+        var cut = await Render(ctx);
+
+        cut.WaitForAssertion(() => Assert.AreEqual("17", cut.Find(".hero-value").TextContent.Trim()));
+        cut.FindAll("[role=tab]").Single(tab => tab.TextContent.Contains(AppStrings.GrowthProjects)).Click();
+        cut.WaitForAssertion(() => Assert.HasCount(2, cut.FindAll(".project")));
+
+        var list = cut.FindComponent<BitInfiniteScrolling<GrowthProjectDto>>();
+        await cut.InvokeAsync(list.Instance.LoadMoreAsync);
+
+        cut.WaitForAssertion(() => Assert.HasCount(4, cut.FindAll(".project")));
+    }
+
     /// <summary>A licensed project that shared its options, and one in Trial that didn't.</summary>
     private static GrowthProjectsDto Projects() => new()
     {
