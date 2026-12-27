@@ -1,8 +1,10 @@
 //+:cnd:noEmit
+using Boilerplate.Shared.Features.Identity.Dtos;
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
 using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
+using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 
 namespace Boilerplate.Workbench.Components.Preview;
 
@@ -21,6 +23,12 @@ public partial class PreviewSurface
 
     /// <summary>Draws the device's status bar over the top safe area, for previews of handheld devices.</summary>
     [Parameter] public bool ShowStatusBar { get; set; }
+
+    [AutoInject] private SettingsSampleAccount account = default!;
+
+    private bool isStateRestored;
+    private UserDto? currentUser;
+    private (WorkbenchAuthState, int)? followedUser;
     //#if (multitenant == true)
 
     [AutoInject] private ChromeStore chromeStore = default!;
@@ -49,6 +57,24 @@ public partial class PreviewSurface
         Subscribe(chromeStore);
         unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.TENANT_UPDATED, _ => InvokeAsync(StateHasChanged)));
         //#endif
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        await WhenStateRestored();
+
+        isStateRestored = IsPrerendering is false;
+    }
+
+    /// <summary>The view's own user, whom the app's layout hands down too; read again once somebody else is signed in, or nobody.</summary>
+    private void FollowTheUser()
+    {
+        // The account is saved with the view, so it's restored before it's read.
+        if (isStateRestored is false || followedUser == (Scenario.Auth, Scenario.User)) return;
+
+        followedUser = (Scenario.Auth, Scenario.User);
+        currentUser = Scenario.Auth is WorkbenchAuthState.SignedOut ? null : account.User;
     }
     //#if (multitenant == true)
 

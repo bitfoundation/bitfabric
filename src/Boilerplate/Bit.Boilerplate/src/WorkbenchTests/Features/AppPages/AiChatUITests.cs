@@ -41,6 +41,16 @@ public class AiChatUITests : AppViewPageTest
         await Expect(View().GetByText(WorkbenchStrings.AiChatSampleAnswer)).ToBeVisibleAsync();
     }
 
+    [TestMethod]
+    [DataRow("signedin", "Hi Yas!")]
+    [DataRow("signedout", "Hi!")]
+    public async Task TheGreeting_Should_NameTheViewsUser(string auth, string greeting)
+    {
+        await OpenWorkbench(AiChatHost.PageKey, $"?auth={auth}");
+
+        await Expect(View().GetByText(new Regex($"^{Regex.Escape(greeting)} "))).ToBeVisibleAsync();
+    }
+
     /// <summary>It stays at its half, with its stop button, for as long as somebody looks at it.</summary>
     [TestMethod]
     public async Task AnAnswerStillArriving_Should_WaitUntilItIsStopped()

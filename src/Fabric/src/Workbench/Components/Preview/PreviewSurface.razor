@@ -2,7 +2,8 @@
 @* - src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor *@
 @inherits WorkbenchComponentBase
 
-<CascadingValue Value="CurrentTenant" IsFixed><CascadingValue Value="TenantProfile" IsFixed>
+@{ FollowTheUser(); }
+<CascadingValue Value="CurrentTenant" IsFixed><CascadingValue Value="TenantProfile" IsFixed><CascadingValue Value="currentUser">
 @if (ShowStatusBar && Page.HasDeviceStatusBar && Scenario.BrowserBars == (0, 0) && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
 {
     <DeviceStatusBar Device="Scenario.DevicePreset" />
@@ -52,4 +53,4 @@ else
 @* The app's snack bars, which the page's messages show in, and the anchor its downloads go through (See FileSaveService). *@
 <ChromeSnackBar />
 <Bit.Fabric.Client.Core.Components.Layout.AppFileSaveAnchor />
-</CascadingValue></CascadingValue>
+</CascadingValue></CascadingValue></CascadingValue>
