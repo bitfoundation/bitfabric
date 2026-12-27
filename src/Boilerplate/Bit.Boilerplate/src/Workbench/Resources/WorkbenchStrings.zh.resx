@@ -1158,6 +1158,57 @@
     <data name="AppProductDescription" xml:space="preserve">
         <value>应用自己的产品页，展示演示目录中的第一个产品。</value>
     </data>
+    <data name="StoreSwitchSearch" xml:space="preserve">
+        <value>搜索</value>
+    </data>
+    <data name="StoreSearchNone" xml:space="preserve">
+        <value>无</value>
+    </data>
+    <data name="StoreSearchFound" xml:space="preserve">
+        <value>能找到商品</value>
+    </data>
+    <data name="StoreSearchNothing" xml:space="preserve">
+        <value>找不到商品</value>
+    </data>
+    <data name="StoreAmountAll" xml:space="preserve">
+        <value>全部</value>
+    </data>
+    <data name="StoreAmountOne" xml:space="preserve">
+        <value>一件</value>
+    </data>
+    <data name="StoreAmountTwo" xml:space="preserve">
+        <value>两件</value>
+    </data>
+    <data name="StoreAmountThree" xml:space="preserve">
+        <value>三件</value>
+    </data>
+    <data name="StoreAmountFour" xml:space="preserve">
+        <value>四件</value>
+    </data>
+    <data name="StoreUsual" xml:space="preserve">
+        <value>常规</value>
+    </data>
+    <data name="StoreProductFewLeft" xml:space="preserve">
+        <value>所剩不多</value>
+    </data>
+    <data name="StoreProductSoldOut" xml:space="preserve">
+        <value>缺货</value>
+    </data>
+    <data name="StoreProductPlain" xml:space="preserve">
+        <value>一张图片，无亮点</value>
+    </data>
+    <data name="StoreSwitchTexts" xml:space="preserve">
+        <value>名称和文字</value>
+    </data>
+    <data name="StoreTextsLong" xml:space="preserve">
+        <value>允许的最大长度</value>
+    </data>
+    <data name="StoreAssistantOn" xml:space="preserve">
+        <value>开</value>
+    </data>
+    <data name="StoreAssistantOff" xml:space="preserve">
+        <value>关</value>
+    </data>
     <data name="AppComingSoonTitle" xml:space="preserve">
         <value>即将推出</value>
     </data>

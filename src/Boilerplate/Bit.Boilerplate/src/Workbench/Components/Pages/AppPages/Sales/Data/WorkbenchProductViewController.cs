@@ -6,19 +6,24 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Sales.Data;
 
 /// <summary>
 /// The stand-in for the app's <see cref="IProductViewController"/>, which the Sales module's home and product pages read: the
-/// sample store (See SampleCatalog), and a product's siblings and similar products from it. A rating a view gives counts in
-/// that view; a review it sends waits for an admin, so it doesn't show.
+/// sample store (See SampleCatalog) as the view's switches make it (See StoreSwitches), and a product's siblings and similar
+/// products from it. A rating a view gives counts in that view; a review it sends waits for an admin, so it doesn't show.
 /// </summary>
 public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenarioState)
     : WorkbenchQueryStandIn(scenarioState, "product-view"), IProductViewController
 {
-    private readonly List<ProductDto> products = SampleCatalog.Products();
+    private readonly List<ProductDto> products = Store(scenarioState.Scenario);
 
+    private bool IsMixed => ScenarioState.Scenario.Data is WorkbenchDataState.Mixed;
+
+    /// <summary>The home page's featured products, its list and the list's next pages each have a name, so in Error each fails once.</summary>
     public Task<List<ProductDto>> Get(CancellationToken cancellationToken)
-        => Load("list", () => Paged(products).Items.ToList(), () => [], cancellationToken);
+        => Load(QueryOption("$orderby")?.StartsWith(nameof(ProductDto.IsFeatured), StringComparison.Ordinal) is true ? "featured" : QueryOption("$skip") is null or "0" ? "list" : "more",
+                () => Paged(products).Items.ToList(), () => [], cancellationToken);
 
+    /// <summary>In Mixed the product itself always comes, as without it the page has no parts to mix.</summary>
     public Task<ProductDto> Get(int id, CancellationToken cancellationToken)
-        => Load("one", () => Find(id), () => Unrated(Find(id)), cancellationToken);
+        => IsMixed ? Save(() => Find(id), cancellationToken) : Load("one", () => Find(id), () => Unrated(Find(id)), cancellationToken);
 
     public Task<List<ProductDto>> GetSimilar(int id, CancellationToken cancellationToken)
         => Load("similar", () => Paged(products.Where(product => product.ShortId != id && product.CategoryName != Find(id).CategoryName)).Items.ToList(), () => [], cancellationToken);
@@ -30,15 +35,22 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
         => Load("categories", () => SampleCatalog.Categories.Select(category => new CategoryDto
         {
             Id = SampleCatalog.CategoryId(category.Number),
-            Name = category.Name,
+            Name = Text(ScenarioState.Scenario, category.Name, 64),
             Color = category.Color,
             CoverImageId = category.Cover is null ? null : SampleProductImages.IdOf(category.Cover),
-            ProductsCount = products.Count(product => product.CategoryName == category.Name),
+            ProductsCount = products.Count(product => product.CategoryId == SampleCatalog.CategoryId(category.Number)),
             Version = 1
-        }).ToList(), () => [], cancellationToken);
+        }).Where(category => category.ProductsCount > 0).ToList(),
+        // In Mixed they fail instead, as the server counts no products only in a store without any.
+        () => IsMixed ? throw new WorkbenchSimulatedException("categories") : [], cancellationToken);
 
     public Task<PagedResponse<ProductReviewDto>> GetReviews(int id, CancellationToken cancellationToken)
-        => Load("reviews", () => Paged(SampleCatalog.ReviewsOf(Find(id).ShortId).Where(review => review.Status is ProductReviewStatus.Approved)), NoRows<ProductReviewDto>, cancellationToken);
+        => Load("reviews", () =>
+        {
+            var reviews = SampleCatalog.ReviewsOf(Find(id).ShortId).Where(review => review.Status is ProductReviewStatus.Approved).ToList();
+            reviews.FirstOrDefault()?.Text = Text(ScenarioState.Scenario, reviews[0].Text!, 1000);
+            return Paged(reviews);
+        }, NoRows<ProductReviewDto>, cancellationToken);
 
     public Task<ProductDto> Rate(int id, ProductRatingDto dto, CancellationToken cancellationToken)
         => Save(() =>
@@ -51,6 +63,29 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
         }, cancellationToken);
 
     public Task AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
+
+    private static List<ProductDto> Store(WorkbenchScenario scenario)
+    {
+        var products = SampleCatalog.Products();
+
+        if (int.TryParse(scenario.GetSwitch(StoreSwitches.Amount), CultureInfo.InvariantCulture, out var amount))
+        {
+            products = [.. products.Take(amount)];
+        }
+
+        foreach (var product in products)
+        {
+            product.Name = Text(scenario, product.Name!, 64);
+            product.Summary = Text(scenario, product.Summary!, 160);
+            product.CategoryName = Text(scenario, product.CategoryName!, 64);
+        }
+
+        return products;
+    }
+
+    /// <summary>The text, or said again until it's as long as its DTO lets it be, in a view that asks for long texts.</summary>
+    private static string Text(WorkbenchScenario scenario, string text, int maxLength)
+        => scenario.GetSwitch(StoreSwitches.Texts) is StoreSwitches.LongTexts ? string.Join(' ', Enumerable.Repeat(text, (maxLength / text.Length) + 1))[..maxLength].TrimEnd() : text;
 
     /// <summary>A product nobody has rated or reviewed yet, as its reviews are when empty.</summary>
     private static ProductDto Unrated(ProductDto product)

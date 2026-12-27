@@ -29,6 +29,9 @@ using Boilerplate.Workbench.Components.Pages.AppPages.OAuth.Data;
 //#if (offlineDb == true)
 using Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo;
 //#endif
+//#if (module == "Sales")
+using Boilerplate.Workbench.Components.Pages.AppPages.Sales.Data;
+//#endif
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 //#if (multitenant == true)
 using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
@@ -483,7 +486,12 @@ public static class WorkbenchPageCatalog
             BitIconName.Home,
             typeof(HomePage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitCard", "BitButton", "BitIcon"]),
+            ["BitCard", "BitButton", "BitIcon"])
+        {
+            //#if (module == "Sales")
+            Switches = StoreSwitches.Home
+            //#endif
+        },
         //#if (IsInsideProjectTemplate == true)
         // The Sales module's home page on its own: a project has one module, while the template's own home page shows them all.
         new("store-home",
@@ -492,7 +500,10 @@ public static class WorkbenchPageCatalog
             BitIconName.Shop,
             typeof(StoreHome),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitCard", "BitSearchBox", "BitRating", "BitInfiniteScrolling"]),
+            ["BitCard", "BitSearchBox", "BitRating", "BitInfiniteScrolling"])
+        {
+            Switches = StoreSwitches.Home
+        },
         //#endif
         //#if (module == "Admin")
         new("categories",
@@ -537,12 +548,13 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.AppProductTitle),
             nameof(WorkbenchStrings.AppProductDescription),
             BitIconName.Product,
-            // The app's own page, on the first product of the sample catalog.
+            // The app's own page, on the first product of the sample catalog unless its switch picks another.
             typeof(ClientPages.ProductPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitCard", "BitRating", "BitShimmer"])
         {
-            RouteValues = new Dictionary<string, object?> { ["Id"] = 1 }
+            RouteValues = new Dictionary<string, object?> { ["Id"] = 1 },
+            Switches = StoreSwitches.Product
         },
         new("coming-soon",
             nameof(WorkbenchStrings.AppComingSoonTitle),

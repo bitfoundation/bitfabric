@@ -12,7 +12,7 @@ public partial class SignInRequestDto : IdentityRequestDto
     /// Read SignInManagerExtensions.OtpSignIn comments.
     /// </summary>
     /// <example>null</example>
-    [StringLength(6)]
+    [StringLength(2048)] // Six digits, or the long token of a mailed link or an outside provider's sign-in.
     [Display(Name = nameof(AppStrings.Otp))]
     public string? Otp { get; set; }
 

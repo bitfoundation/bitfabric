@@ -83,10 +83,10 @@ public class NativeAppPasskeysTests
         Assert.Contains("https://app.example.com", WebAuthnOrigins.For(new("https://app.example.com/"), isDevelopment: false));
     }
 
-    private static byte[] UserHandle(JsonElement options) => Base64Url.DecodeFromChars(options.GetProperty("user").GetProperty("id").GetString());
+    internal static byte[] UserHandle(JsonElement options) => Base64Url.DecodeFromChars(options.GetProperty("user").GetProperty("id").GetString());
 
     /// <summary>What a platform answers once it made the passkey: a "none" attestation of <paramref name="key"/>.</summary>
-    private static JsonElement Attestation(JsonElement options, string rpId, byte[] credentialId, ECDsa key, string origin)
+    internal static JsonElement Attestation(JsonElement options, string rpId, byte[] credentialId, ECDsa key, string origin)
     {
         var clientDataJson = ClientDataJson("webauthn.create", options, origin);
 
@@ -120,7 +120,7 @@ public class NativeAppPasskeysTests
     }
 
     /// <summary>What a platform answers once the user approved signing in with the passkey.</summary>
-    private static JsonElement Assertion(JsonElement options, string rpId, byte[] credentialId, ECDsa key, string origin, byte[] userHandle)
+    internal static JsonElement Assertion(JsonElement options, string rpId, byte[] credentialId, ECDsa key, string origin, byte[] userHandle)
     {
         var clientDataJson = ClientDataJson("webauthn.get", options, origin);
         var authenticatorData = AuthenticatorData(rpId, flags: 0x05);

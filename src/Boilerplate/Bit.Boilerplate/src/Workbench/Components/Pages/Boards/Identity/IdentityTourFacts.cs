@@ -12,7 +12,7 @@ public static class IdentityTourFacts
         [
             new GuideText("A user signs in with an identifier, an email, a phone number or a username, and then either their password or a 6-digit one-time code (an OTP). The code is sent:"),
             new GuideList(
-                "By email, with a link that signs in on a click: what users call a magic link.",
+                "By email, with a link that signs in on a click: what users call a magic link. It carries a long token instead of the six digits.",
                 "By SMS. Its last line is `@<host> #<code>`: browsers read it through the WebOTP API (`BitOtpInput` asks for it) and the Android app through Google's SMS User Consent API (`AndroidAppWebOtpService`), so the code fills itself in once the user allows it.",
                 //#if (signalR == true)
                 "As a SignalR message, to the user's other signed-in devices that allow notifications.",
@@ -22,7 +22,7 @@ public static class IdentityTourFacts
                 //#endif
                 "Only to an email or a phone number already confirmed."),
             new GuideVisual(IdentityVisuals.Doors),
-            new GuideText("Google, GitHub and the other providers, and a passkey, all finish the same way: the server makes a code and signs in with it behind the scenes. That's on purpose. Everything meets at one last step, so 2FA is asked for whichever way the user came in, sessions, lockout and claims behave the same everywhere, and there's one pipeline to reason about instead of one per provider."),
+            new GuideText("Google, GitHub and the other providers, and a passkey, all finish the same way: the server makes a code and signs in with it behind the scenes. That's on purpose. Everything meets at one last step, so 2FA is asked for whichever way the user came in, sessions and claims behave the same everywhere, and there's one pipeline to reason about instead of one per provider."),
             new GuideCode(IdentityFacts.PasskeyEnd),
             new GuideList(
                 "After that first step, two-factor authentication follows when the user turned it on in Settings.",
@@ -142,7 +142,7 @@ public static class IdentityTourFacts
                 "Passwords hashed with PBKDF2 and HMAC-SHA512.",
                 "Security stamps: changing a password or the 2FA settings invalidates every token issued before.",
                 "Concurrency stamps on the user, which reach the client as `UserDto.Version`.",
-                "Lockout with Identity's defaults, as nothing sets them: 5 failed attempts lock the account for 5 minutes. `Identity:Lockout` changes them."
+                "Lockout with Identity's defaults, as nothing sets them: 5 failed attempts lock the password and the typed codes for 5 minutes, while a passkey, the outside providers and the mailed link go on working. `Identity:Lockout` changes the numbers."
                 //#if (captcha == "reCaptcha")
                 , "reCAPTCHA guards sign-up."
                 //#endif

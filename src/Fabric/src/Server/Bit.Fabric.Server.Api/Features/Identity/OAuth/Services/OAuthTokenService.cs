@@ -169,9 +169,6 @@ public partial class OAuthTokenService(AppDbContext dbContext,
         if (user.DisabledOn is not null)
             throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The user is disabled.");
 
-        if (await userManager.IsLockedOutAsync(user))
-            throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The user is locked out.");
-
         await EnsureActiveTenantMembership(user.Id, userSession.TenantId, cancellationToken);
 
         var refreshTokenId = Guid.CreateVersion7();

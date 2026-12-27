@@ -13224,7 +13224,7 @@
             "examples": [
               null
             ],
-            "maxLength": 6,
+            "maxLength": 2048,
             "minLength": 0,
             "type": [
               "null",
