@@ -38,8 +38,8 @@ to set up, and `AddBuilding`, how someone adds a building, told on the demo's bu
 - Ground it in the subject: read the code, the configuration, `.github/workflows`, `specs/`. Read an outside
   fact, like a price, a fee or a rule, on its owner's own page, and date it. Real names and numbers only, never a figure
   you didn't read somewhere; an estimate says that it is one.
-- Find the visual that carries each idea before any sentence: a path with stops for a flow, cards with the same rows for
-  options, big numbers for what matters most, bars to one scale for amounts, a fork for a decision, a slider for a
+- Find the visual that carries each idea before any sentence: a path with stops for a flow, options side by side on the
+  same rows, big numbers for what matters most, bars to one scale for amounts, a fork for a decision, a slider for a
   what-if. Start with `SearchBitBlazorUI` (`AGENTS.md` section 3) for each part; a diagram is drawn in the page as markup
   or inline SVG, in the theme's tokens.
 - Budget the words. A title of a few words and one line under it; each block a short heading and at most one line; labels
