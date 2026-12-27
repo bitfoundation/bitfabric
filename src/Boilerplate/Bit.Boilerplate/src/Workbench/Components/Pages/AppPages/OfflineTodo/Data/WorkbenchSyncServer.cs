@@ -7,7 +7,7 @@ using Boilerplate.Shared.Features.OfflineSync;
 namespace Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo.Data;
 
 /// <summary>
-/// The stand-in for the server the app's <c>OfflineDb</c> syncs with: a short sample list in the view's memory, one item with
+/// The stand-in for the server the app's <c>OfflineDb</c> syncs with: a sample list in the view's memory, one item with
 /// a photo. The first sync waits, comes back empty or finds no server as the view's data state says. Anything else the app's
 /// code sends goes on to the Workbench.
 /// </summary>
@@ -77,11 +77,9 @@ public sealed class WorkbenchSyncServer(WorkbenchScenarioState scenarioState, IW
     {
         if (isFilled) return;
 
-        bool hasItems;
-
         try
         {
-            hasItems = await scenarioState.Load("offline-todo", () => true, () => false, cancellationToken);
+            await scenarioState.Load("offline-todo", () => true, () => true, cancellationToken);
         }
         catch (WorkbenchSimulatedException exception)
         {
@@ -90,19 +88,22 @@ public sealed class WorkbenchSyncServer(WorkbenchScenarioState scenarioState, IW
 
         isFilled = true;
 
-        if (hasItems is false) return;
-
         var photo = await ReadPhoto(cancellationToken);
 
-        OfflineTodoItemDto[] items =
-        [
-            Item(1, "Order the new brochures", isDone: false, hoursAgo: 2),
-            Item(2, RenamedItem, isDone: false, hoursAgo: 5),
-            Item(3, "Send the March invoices", isDone: true, hoursAgo: 26),
-            Item(4, "Print Emma's badge", isDone: false, hoursAgo: 49,
-                new(Id: "badge", Sha256: Convert.ToHexStringLower(SHA256.HashData(photo)), Size: photo.Length, ContentType: "image/svg+xml", FileName: "emma.svg")),
-            Item(5, "Renew the domain", isDone: true, hoursAgo: 120)
-        ];
+        var items = WorkbenchSampleRows.Of(scenarioState.Scenario,
+            few:
+            [
+                Item(1, "Order the new brochures", isDone: false, hoursAgo: 2),
+                Item(2, RenamedItem, isDone: false, hoursAgo: 5),
+                Item(3, "Send the March invoices", isDone: true, hoursAgo: 26),
+                Item(4, "Print Emma's badge", isDone: false, hoursAgo: 49,
+                    new(Id: "badge", Sha256: Convert.ToHexStringLower(SHA256.HashData(photo)), Size: photo.Length, ContentType: "image/svg+xml", FileName: "emma.svg")),
+                Item(5, "Renew the domain", isDone: true, hoursAgo: 120)
+            ],
+            more: number => Item(number,
+                $"Call customer {number:0000}" + (number % 10 is 0 ? " about the delivery date, the color, the winter tires and the papers that are still missing for the registration" : null),
+                isDone: number % 3 is 0,
+                hoursAgo: number));
 
         foreach (var item in items)
         {

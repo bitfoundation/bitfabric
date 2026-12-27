@@ -918,6 +918,13 @@
                     ]
                 },  
                 {
+                    // How many rows the lists of these pages start with.
+                    "condition": "(module != Admin && sample != true && offlineDb != true)",
+                    "exclude": [
+                        "src/Workbench/Infrastructure/Services/StandIns/WorkbenchSampleRows.cs"
+                    ]
+                },
+                {
                     "condition": "(sample != true && offlineDb != true)",
                     "exclude": [
                         "src/Shared/Features/Todo/**",

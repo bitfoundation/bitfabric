@@ -1081,6 +1081,21 @@
     <data name="AppCategoriesDescription" xml:space="preserve">
         <value>The app's own categories page, on the brands of the demo product catalog.</value>
     </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>How many items</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>A few</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>A thousand</value>
+    </data>
+    <data name="AppCategoriesAnswerSaved" xml:space="preserve">
+        <value>Saved</value>
+    </data>
+    <data name="AppCategoriesAnswerChanged" xml:space="preserve">
+        <value>Someone else changed it first</value>
+    </data>
     <data name="AppAddProductTitle" xml:space="preserve">
         <value>Product form</value>
     </data>

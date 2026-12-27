@@ -1081,6 +1081,21 @@
     <data name="AppCategoriesDescription" xml:space="preserve">
         <value>صفحه دسته‌های خود اپ، روی برندهای کاتالوگ نمونه محصولات.</value>
     </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>تعداد موارد</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>چند مورد</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>هزار مورد</value>
+    </data>
+    <data name="AppCategoriesAnswerSaved" xml:space="preserve">
+        <value>ذخیره شد</value>
+    </data>
+    <data name="AppCategoriesAnswerChanged" xml:space="preserve">
+        <value>کس دیگری زودتر تغییرش داده</value>
+    </data>
     <data name="AppAddProductTitle" xml:space="preserve">
         <value>فرم محصول</value>
     </data>

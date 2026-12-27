@@ -3,23 +3,28 @@ using Boilerplate.Shared.Features.Todo;
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Todo.Data;
 
 /// <summary>
-/// The stand-in for the app's <see cref="ITodoItemController"/>: a short sample list, some of it done. What a view adds,
+/// The stand-in for the app's <see cref="ITodoItemController"/>: a sample list, some of it done. What a view adds,
 /// checks, renames or deletes stays there.
 /// </summary>
 public sealed class WorkbenchTodoItemController(WorkbenchScenarioState scenarioState)
     : WorkbenchQueryStandIn(scenarioState, "todo"), ITodoItemController
 {
-    private readonly List<TodoItemDto> items =
-    [
-        Item(1, "Order the new brochures", isDone: false, hoursAgo: 2),
-        Item(2, "Call the Model Y buyer back", isDone: false, hoursAgo: 5),
-        Item(3, "Send the March invoices", isDone: true, hoursAgo: 26),
-        Item(4, "Book the showroom photos", isDone: false, hoursAgo: 49),
-        Item(5, "Renew the domain", isDone: true, hoursAgo: 120)
-    ];
+    private readonly List<TodoItemDto> items = WorkbenchSampleRows.Of(scenarioState.Scenario,
+        few:
+        [
+            Item(1, "Order the new brochures", isDone: false, hoursAgo: 2),
+            Item(2, "Call the Model Y buyer back", isDone: false, hoursAgo: 5),
+            Item(3, "Send the March invoices", isDone: true, hoursAgo: 26),
+            Item(4, "Book the showroom photos", isDone: false, hoursAgo: 49),
+            Item(5, "Renew the domain", isDone: true, hoursAgo: 120)
+        ],
+        more: number => Item(number,
+            $"Call customer {number:0000}" + (number % 10 is 0 ? " about the delivery date, the color, the winter tires and the papers that are still missing for the registration" : null),
+            isDone: number % 3 is 0,
+            hoursAgo: number));
 
     public Task<List<TodoItemDto>> Get(CancellationToken cancellationToken)
-        => Load("list", () => Paged(items).Items.ToList(), () => [], cancellationToken);
+        => Load("list", () => Paged(items).Items.ToList(), () => Paged(items).Items.ToList(), cancellationToken);
 
     public Task<TodoItemDto> Get(string id, CancellationToken cancellationToken)
         => Load("one", () => items.Single(item => item.Id == id), () => items.Single(item => item.Id == id), cancellationToken);
@@ -28,7 +33,6 @@ public sealed class WorkbenchTodoItemController(WorkbenchScenarioState scenarioS
         => Save(() =>
         {
             var created = Copy(dto);
-            created.Id = Guid.NewGuid().ToString();
             created.UpdatedAt = DateTimeOffset.Now;
             items.Insert(0, created);
             return created;

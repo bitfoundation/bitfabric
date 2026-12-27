@@ -1081,6 +1081,21 @@
     <data name="AppCategoriesDescription" xml:space="preserve">
         <value>Appens egen kategorisida, med märkena i demokatalogen.</value>
     </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>Antal poster</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>Några få</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>Tusen</value>
+    </data>
+    <data name="AppCategoriesAnswerSaved" xml:space="preserve">
+        <value>Sparat</value>
+    </data>
+    <data name="AppCategoriesAnswerChanged" xml:space="preserve">
+        <value>Någon annan ändrade den först</value>
+    </data>
     <data name="AppAddProductTitle" xml:space="preserve">
         <value>Produktformulär</value>
     </data>

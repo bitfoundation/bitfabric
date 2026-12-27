@@ -1081,6 +1081,21 @@
     <data name="AppCategoriesDescription" xml:space="preserve">
         <value>La página de categorías de la propia app, con las marcas del catálogo de demostración.</value>
     </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>Cuántos elementos</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>Unos pocos</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>Mil</value>
+    </data>
+    <data name="AppCategoriesAnswerSaved" xml:space="preserve">
+        <value>Guardado</value>
+    </data>
+    <data name="AppCategoriesAnswerChanged" xml:space="preserve">
+        <value>Otra persona la cambió antes</value>
+    </data>
     <data name="AppAddProductTitle" xml:space="preserve">
         <value>Formulario de producto</value>
     </data>

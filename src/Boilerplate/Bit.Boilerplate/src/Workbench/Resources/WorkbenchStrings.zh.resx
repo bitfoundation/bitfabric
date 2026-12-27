@@ -1081,6 +1081,21 @@
     <data name="AppCategoriesDescription" xml:space="preserve">
         <value>应用自己的类别页，使用演示产品目录中的品牌。</value>
     </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>条目数量</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>几条</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>一千条</value>
+    </data>
+    <data name="AppCategoriesAnswerSaved" xml:space="preserve">
+        <value>已保存</value>
+    </data>
+    <data name="AppCategoriesAnswerChanged" xml:space="preserve">
+        <value>其他人先修改了它</value>
+    </data>
     <data name="AppAddProductTitle" xml:space="preserve">
         <value>产品表单</value>
     </data>

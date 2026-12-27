@@ -1081,6 +1081,21 @@
     <data name="AppCategoriesDescription" xml:space="preserve">
         <value>صفحة الفئات في التطبيق نفسه، على علامات كتالوج المنتجات التجريبي.</value>
     </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>عدد العناصر</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>بضعة عناصر</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>ألف عنصر</value>
+    </data>
+    <data name="AppCategoriesAnswerSaved" xml:space="preserve">
+        <value>تم الحفظ</value>
+    </data>
+    <data name="AppCategoriesAnswerChanged" xml:space="preserve">
+        <value>غيّرها شخص آخر أولًا</value>
+    </data>
     <data name="AppAddProductTitle" xml:space="preserve">
         <value>نموذج المنتج</value>
     </data>
