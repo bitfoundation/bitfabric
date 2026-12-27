@@ -166,18 +166,29 @@ public partial class IdentityEmailService
     }
 
     //#if (multitenant == true)
-    public virtual async Task SendTenantInvitation(User user, string inviterDisplayName, string tenantTitle, Uri link, CancellationToken cancellationToken)
+    public virtual Task SendTenantInvitation(User user, string inviterDisplayName, string tenantTitle, Uri link, CancellationToken cancellationToken)
     {
-        // The invitation's recipient is NOT the caller: CurrentUICulture belongs to the INVITER's request, so prefer
-        // the culture the recipient's most recent session reported (See UserController.UpdateSession; sessions that
-        // never reported one are skipped). No session culture -> the inviter's language stays the best guess.
+        return InRecipientCulture(user, () => SendTenantInvitationCore(user, inviterDisplayName, tenantTitle, link), cancellationToken);
+    }
+
+    /// <summary>The tenant's domain has lost its TXT record, and stops serving the tenant at <paramref name="servesUntil"/>.</summary>
+    public virtual Task SendTenantDomainRecordMissing(User user, string tenantTitle, string domain, DateTimeOffset servesUntil, Uri webAppUrl, CancellationToken cancellationToken)
+    {
+        return InRecipientCulture(user, () => SendTenantDomainRecordMissingCore(user, tenantTitle, domain, servesUntil, webAppUrl), cancellationToken);
+    }
+
+    private async Task InRecipientCulture(User user, Func<Task> send, CancellationToken cancellationToken)
+    {
+        // The recipient is NOT the caller: CurrentUICulture belongs to the INVITER's request, or to the server in a
+        // background job, so prefer the culture the recipient's most recent session reported (See UserController.UpdateSession;
+        // sessions that never reported one are skipped). No session culture -> the current one stays the best guess.
         var recipientCulture = CultureInfoManager.GetCultureInfo(await dbContext.UserSessions
             .Where(session => session.UserId == user.Id && session.CultureName != null)
             .OrderByDescending(session => session.RenewedOn ?? session.StartedOn)
             .Select(session => session.CultureName)
             .FirstOrDefaultAsync(cancellationToken));
 
-        // Flow-scoped and restored below, so the rest of the inviter's request stays in their own culture.
+        // Flow-scoped and restored below, so the rest of the caller's request stays in their own culture.
         var (originalCulture, originalUICulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
 
         if (recipientCulture is not null)
@@ -188,7 +199,7 @@ public partial class IdentityEmailService
 
         try
         {
-            await SendTenantInvitationCore(user, inviterDisplayName, tenantTitle, link);
+            await send();
         }
         finally
         {
@@ -216,6 +227,32 @@ public partial class IdentityEmailService
                 Link = link
             },
             [nameof(TenantInvitationTemplate.HttpContext)] = httpContextAccessor.HttpContext
+        });
+
+        await SendEmail(body, user.Email!, user.DisplayName!, subject);
+    }
+
+    private async Task SendTenantDomainRecordMissingCore(User user, string tenantTitle, string domain, DateTimeOffset servesUntil, Uri webAppUrl)
+    {
+        var subject = emailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingSubject), domain, tenantTitle];
+        var link = new Uri(webAppUrl, PageUrls.ManageMyTenants);
+
+        if (hostEnvironment.IsDevelopment())
+        {
+            LogSendEmail(logger, subject, user.Email!, "TenantDomainRecordMissing", link.ToString());
+        }
+
+        var body = await BuildBody<TenantDomainRecordMissingTemplate>(new Dictionary<string, object?>()
+        {
+            [nameof(TenantDomainRecordMissingTemplate.Model)] = new TenantDomainRecordMissingTemplateModel
+            {
+                DisplayName = user.DisplayName!,
+                TenantTitle = tenantTitle,
+                Domain = domain,
+                ServesUntil = servesUntil.UtcDateTime.ToString("D", CultureInfo.CurrentUICulture),
+                WebAppUrl = webAppUrl,
+                Link = link
+            }
         });
 
         await SendEmail(body, user.Email!, user.DisplayName!, subject);

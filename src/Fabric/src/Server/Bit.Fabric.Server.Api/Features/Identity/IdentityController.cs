@@ -21,6 +21,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     [AutoInject] private IUserConfirmation<User> userConfirmation = default!;
     [AutoInject] private IUserPhoneNumberStore<User> userPhoneNumberStore = default!;
     [AutoInject] private IOptionsMonitor<BearerTokenOptions> bearerTokenOptions = default!;
+    [AutoInject] private DistributedLockFactory distributedLockFactory = default!;
     [AutoInject] private AppUserClaimsPrincipalFactory userClaimsPrincipalFactory = default!;
     [AutoInject] private AppSettingsStore appSettingsStore = default!;
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
@@ -92,6 +93,23 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         var user = await userManager.FindUser(request) ?? await CreateAtSignIn(request, request.Password);
 
         await SignIn(request, user, cancellationToken);
+    }
+
+    /// <summary>Codes of one account are checked one after the other, each on the account as the one before left it.</summary>
+    private async Task<IAsyncDisposable> WaitForTurn(User user, CancellationToken cancellationToken)
+    {
+        var turn = await distributedLockFactory($"bit-fabric:sign-in:{user.Id}").AcquireAsync(TimeSpan.FromSeconds(10), cancellationToken);
+
+        try
+        {
+            await DbContext.Entry(user).ReloadAsync(cancellationToken);
+            return turn;
+        }
+        catch
+        {
+            await turn.DisposeAsync();
+            throw;
+        }
     }
 
     private async Task SignIn(SignInRequestDto request, User user, CancellationToken cancellationToken)

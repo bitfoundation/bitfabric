@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
+using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Server.Api.Features.Identity.Services;
 using Boilerplate.Server.Api.Infrastructure.Services;
 
@@ -89,6 +90,74 @@ public class TenantDomainsServeOnlyOnceVerifiedTests
         Assert.IsFalse(await AllowsCrossOriginRequests(server, origin, cancellationToken));
     }
 
+    /// <summary>
+    /// A domain that expired or was sold is somebody else's by then, so its record is looked up again every day. A record can
+    /// also go by mistake, or a DNS server be down for an hour, and neither may take a live site offline: the admin is told once,
+    /// and the domain stops serving the tenant only after a week without the record.
+    /// </summary>
+    [TestMethod, DoNotParallelize] // The job checks every tenant's domain, the other test's included.
+    public async Task ADomainWithoutItsRecordStopsServingAfterAWeek()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var dns = new FakeDomainVerification();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: services => services.Replace(ServiceDescriptor.Singleton<DomainVerification>(dns))).Start(cancellationToken);
+
+        var origin = new Uri($"https://shop-{Guid.NewGuid():N}.com");
+        var tenantProvider = server.ApiApp.Services.GetRequiredService<TenantProvider>();
+        var emails = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>();
+
+        await using var client = server.CreateAppClient();
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await TestAccountUtils.Elevate(client, email, cancellationToken);
+        var tenants = client.GetController<ITenantController>();
+        var tenant = await tenants.Create(new() { Name = $"t{Guid.NewGuid():N}", Domain = origin.Host }, cancellationToken);
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(tenant.Id, cancellationToken));
+
+        var recordName = tenant.GetDomainVerificationRecordName()!;
+        dns.Publish(recordName, tenant.DomainVerificationToken!);
+        await tenants.VerifyDomain(cancellationToken);
+
+        await CheckDomains();
+        Assert.IsNull((await CurrentTenant()).DomainRecordMissingSince);
+
+        dns.IsDown = true;
+        await CheckDomains();
+        dns.IsDown = false;
+        Assert.IsNull((await CurrentTenant()).DomainRecordMissingSince, "A DNS error was taken for a missing record.");
+
+        // Gone, and back before the week is over.
+        dns.Remove(recordName);
+        await CheckDomains();
+        await CheckDomains();
+        Assert.IsNotNull((await CurrentTenant()).DomainRecordMissingSince);
+        Assert.IsTrue(tenantProvider.IsVerifiedDomain(origin), "The domain stopped serving the day its record went.");
+        Assert.HasCount(1, emails.Captured.Where(e => e.Kind is CapturedEmailKind.TenantDomainRecordMissing && e.IsTo(email)), "The admin wasn't told once.");
+
+        await Assert.ThrowsExactlyAsync<BadRequestException>(() => tenants.VerifyDomain(cancellationToken));
+        dns.Publish(recordName, tenant.DomainVerificationToken!);
+        Assert.IsNull((await tenants.VerifyDomain(cancellationToken)).DomainRecordMissingSince);
+
+        // Gone for good.
+        dns.Remove(recordName);
+        await CheckDomains();
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var aWeekAgo = DateTimeOffset.UtcNow - TenantDto.DomainRecordGracePeriod;
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Tenants.Where(t => t.Id == tenant.Id)
+                .ExecuteUpdateAsync(set => set.SetProperty(t => t.DomainRecordMissingSince, aWeekAgo), cancellationToken);
+        }
+        await CheckDomains();
+
+        Assert.IsNull((await CurrentTenant()).DomainVerifiedOn);
+        Assert.IsFalse(tenantProvider.IsVerifiedDomain(origin), "The domain is still trusted a week after its record went.");
+        Assert.IsFalse(await AllowsCrossOriginRequests(server, origin, cancellationToken));
+
+        async Task<TenantDto> CurrentTenant() => (await tenants.GetCurrentTenant(cancellationToken))!;
+        Task CheckDomains() => server.RunRecurringJobNow(TenantDomainsCheckJobRunner.RecurringJobId, cancellationToken);
+    }
+
     private static async Task<bool> AllowsCrossOriginRequests(AppTestServer server, Uri origin, CancellationToken cancellationToken)
     {
         using var httpClient = server.CreateRawHttpClient();
@@ -133,10 +202,17 @@ public class TenantDomainsServeOnlyOnceVerifiedTests
     {
         private readonly ConcurrentDictionary<string, string> records = new(StringComparer.OrdinalIgnoreCase);
 
+        public bool IsDown { get; set; }
+
         public void Publish(string recordName, string value) => records[recordName] = value;
+
+        public void Remove(string recordName) => records.TryRemove(recordName, out _);
 
         public override Task<bool> IsVerified(string recordName, string token, CancellationToken cancellationToken)
         {
+            if (IsDown)
+                throw new InvalidOperationException("The DNS server doesn't answer.");
+
             return Task.FromResult(records.TryGetValue(recordName, out var value) && value == token);
         }
     }

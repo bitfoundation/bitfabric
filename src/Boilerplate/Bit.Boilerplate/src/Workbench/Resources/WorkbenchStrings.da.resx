@@ -1111,6 +1111,24 @@
     <data name="AppTodoDescription" xml:space="preserve">
         <value>Appens egen opgaveliste, med en kort demoliste.</value>
     </data>
+    <data name="AppOfflineTodoTitle" xml:space="preserve">
+        <value>Opgaver (offline)</value>
+    </data>
+    <data name="AppOfflineTodoDescription" xml:space="preserve">
+        <value>Appens egen opgaveliste, der virker uden internet, med en kort demoliste.</value>
+    </data>
+    <data name="OfflineTodoSwitchSync" xml:space="preserve">
+        <value>Synkronisering</value>
+    </data>
+    <data name="OfflineTodoCaseSynced" xml:space="preserve">
+        <value>Synkroniseret</value>
+    </data>
+    <data name="OfflineTodoCaseOffline" xml:space="preserve">
+        <value>Offline</value>
+    </data>
+    <data name="OfflineTodoCaseDecision" xml:space="preserve">
+        <value>Kræver en beslutning</value>
+    </data>
     <data name="AppTermsTitle" xml:space="preserve">
         <value>Vilkår</value>
     </data>

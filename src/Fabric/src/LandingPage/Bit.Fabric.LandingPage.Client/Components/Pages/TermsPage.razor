@@ -18,11 +18,12 @@
             <BitStack>
                 <BitCard FullSize Class="app-page-card">
 
-                    @* The company is FabricSite's. State the log retention left open below, keep "Who else receives
-                       your data" in step with what is switched on, and the date above with every change. *@
+                    @* The company is FabricSite's. Keep "Who else receives your data" in step with what is switched on, the
+                       date below with every change, and each period with what enforces it: a retention job of the api, and
+                       for the technical logs' 90 days the retention set in Application Insights. *@
 
                     <BitText Typography="BitTypography.H3" Element="h2">Privacy Notice and Terms of Use</BitText>
-                    <BitText Typography="BitTypography.Body2">Last updated: 12 December 2026</BitText>
+                    <BitText Typography="BitTypography.Body2">Last updated: 27 December 2026</BitText>
 
                     <BitText Typography="BitTypography.H5" Element="h3">Who is responsible for your data</BitText>
                     <BitText Typography="BitTypography.Body1">
@@ -94,8 +95,16 @@
                                 <b>Technical logs</b> - records of errors and requests, which carry your account identifier,
                                 your session identifier, the IP address, the page you were on, and your device, time zone,
                                 language and app version. We hold these to keep the service working and secure (legitimate
-                                interests). We keep them only as long as they are useful for diagnosing problems and
-                                keeping the service secure, and they are not used to build a profile of you.
+                                interests). They are deleted after 90 days, and they are not used to build a profile of you.
+                            </BitText>
+                        </li>
+                        <li>
+                            <BitText Typography="BitTypography.Body1">
+                                <b>Your activity in the app</b> - who changed what, and when: the changes you make, your
+                                sign-ins and other security events, and what others do to your account, each with the IP
+                                address and the device it came from. We hold this so that you, and the admins of an
+                                organisation you belong to, can see what happened, and to investigate abuse (legitimate
+                                interests). Each entry is deleted after 365 days.
                             </BitText>
                         </li>
                         <li>
@@ -103,12 +112,15 @@
                                 <b>Your conversations with the AI assistant</b>, including anything you type, attach or say
                                 to it, which are sent to the AI providers named below to produce a reply (legitimate
                                 interests in offering the feature). A message you dictate and an answer you have read aloud
-                                pass through our servers to the provider that handles them and are not stored by us. In a voice call your
-                                device connects to OpenAI directly, so it also sees your device's IP address, and we give it
-                                a pseudonymous identifier derived from your account so it can detect abuse. Your voice is
-                                used only to understand what you say, never to identify you. Do not put anything in a chat
-                                that you would not want leaving our systems. What each provider keeps, and for how long, is
-                                governed by its own terms.
+                                pass through our servers to the provider that handles them and are not stored by us. An
+                                image you attach is stored by us so that the provider can fetch it, and deleted within
+                                four hours; until then, anyone who has its address can open it. In a voice call your
+                                device connects to OpenAI directly, so it also sees your device's IP address, and we
+                                give it a pseudonymous identifier so it can detect abuse, derived from your account or,
+                                if you aren't signed in, from your IP address. Your voice is used only to understand
+                                what you say, never to identify you. Do not put anything in a chat that you would not
+                                want leaving our systems. What each provider keeps, and for how long, is governed by its
+                                own terms.
                             </BitText>
                         </li>
                         <li>
@@ -127,9 +139,9 @@
                                 question about it - only the concerns it was about, in a few words written without your name,
                                 your company's or anything else that identifies you, with where it was asked, when, and in
                                 which language. We keep this to learn what businesses weigh when they choose how to build
-                                their app (legitimate interests). Our servers don't keep the conversation, the question or
-                                the answer, and concerns that name an e-mail address, a phone number or a site are not kept
-                                at all.
+                                their app (legitimate interests), and delete it after three months. Our servers don't
+                                keep the conversation, the question or the answer, and concerns that name an e-mail
+                                address, a phone number or a site are not kept at all.
                             </BitText>
                         </li>
                         <li>
@@ -142,10 +154,10 @@
                                 license (legitimate interests). While bit CLI's telemetry is on, one in twenty of the runs that
                                 go well are reported too, how long each command and step took is counted for every run,
                                 without the identifiers, and the reports carry the template options, tools and IDE you pick.
-                                <code>DO_NOT_TRACK=1</code> turns it off whatever else is set, VS Code's own telemetry
-                                setting at off does for every bit on that computer once bit's extension sees it, and
-                                <code>bit telemetry off</code> does too, unless a project's own setting or
-                                <code>BIT_CLI_TELEMETRY</code> says otherwise.
+                                <code>DO_NOT_TRACK=1</code> turns the telemetry off whatever else is set, VS Code's own
+                                telemetry setting at off does for every bit on that computer once bit's extension sees it,
+                                and <code>bit telemetry off</code> does too, unless a project's own setting or
+                                <code>BIT_CLI_TELEMETRY</code> says otherwise. A run that fails is still reported then.
                             </BitText>
                         </li>
                         <li>
@@ -167,8 +179,8 @@
                                 stored with this service every day, so that we can recover from a failure or an attack
                                 (legitimate interests). They hold the data described in this notice. So that nobody can
                                 tamper with them, a backup cannot be changed or deleted for 30 days, and it is deleted
-                                automatically after 35. Something you delete therefore stays in the backups taken before you
-                                deleted it until they expire.
+                                automatically after 35. Something that is deleted, by you or by us, therefore stays in the
+                                backups taken before that until they expire.
                             </BitText>
                         </li>
                     </ul>
@@ -191,19 +203,20 @@
                         <li><BitText Typography="BitTypography.Body1"><b>Firebase Cloud Messaging (Google) and Apple Push Notification service</b> - carry push notifications to your device.</BitText></li>
                         <li><BitText Typography="BitTypography.Body1"><b>Our AI providers</b> - Anthropic, whose Claude writes the assistant's replies; OpenAI, which turns what you say into text and runs voice calls; and OpenRouter, which reads answers aloud in xAI's voices. Each receives the part of your conversation it works on, with any audio or images you send. During a voice call your device connects to OpenAI directly.</BitText></li>
                         <li><BitText Typography="BitTypography.Body1"><b>DeepWiki (Cognition) and Microsoft Learn (Microsoft)</b> - receive the questions an AI asks our public MCP server about a GitHub repository or about Microsoft's documentation, so they can answer them.</BitText></li>
-                        <li><BitText Typography="BitTypography.Body1"><b>Azure Application Insights (Microsoft)</b> - stores the technical logs described above, with the IP address of a request that failed, and how long pages and requests take, and bit CLI's error reports. Only if you agree to usage analytics, it also receives telemetry about how the app is used.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Azure Application Insights (Microsoft)</b> - stores the technical logs described above, with the IP address of a request that failed, how long pages and requests take, bit CLI's error reports, and counts with nothing about you in them, such as how often a page is read. Only if you agree to usage analytics, it also receives telemetry about how you use the app.</BitText></li>
                     </ul>
 
                     <BitText Typography="BitTypography.H5" Element="h3">Cookies and what we store on your device</BitText>
                     <BitText Typography="BitTypography.Body1">
-                        Some of what we store on your device is required for the app to work at all, and needs no
-                        permission. Everything else waits until you agree to it.
+                        What the app and bitfabric.co need to work, or to remember what you chose, is stored on your device
+                        without asking. Usage analytics waits until you agree to it.
                     </BitText>
                     <ul>
-                        <li><BitText Typography="BitTypography.Body1"><b>Sign-in</b> - keeps you signed in. Strictly necessary; cleared when you sign out.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Sign-in</b> - keeps you signed in, along with any other account you use on this device and what is needed to check the PIN you set for it. Strictly necessary; an account's is cleared when you sign it out.</BitText></li>
                         <li><BitText Typography="BitTypography.Body1"><b>Language and appearance</b> - remembers the language and theme you chose, so the app looks the same next time. Strictly necessary for the preference you asked us to remember.</BitText></li>
-                        <li><BitText Typography="BitTypography.Body1"><b>Your conversation with the AI assistant</b>, including the transcript of your voice calls - kept on your device so it is still there next time you open the app, and never sent anywhere it was not already going. Only the most recent messages are kept, only for whoever was signed in when they were written, and they are erased when you sign out or clear the chat. Strictly necessary for the conversation you asked us to keep going.</BitText></li>
-                        <li><BitText Typography="BitTypography.Body1"><b>Usage analytics</b> - lets us recognise your device between visits so we can see which pages are used. Only after you agree, and you can withdraw at any time. Error reporting does not depend on it and does not identify your device.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Your conversation with the AI assistant</b>, including the transcript of your voice calls - kept on your device so it is still there next time you open the app, and never sent anywhere it was not already going. Only the most recent messages are kept, only for whoever was signed in when they were written, and they are erased when you sign out or clear the chat. Strictly necessary for the conversation you asked us to keep going. The assistant on bitfabric.co keeps nothing on your device: that conversation is gone once you reload or close the page.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Small settings</b> - which accounts have a passkey on this device, your time zone, your answers on usage analytics and notifications, a notice you closed, the status pages you follow, the app's own settings, and whether your device is too slow for the way the app and the site usually start. Strictly necessary for the app to work as you left it; they stay until you change them or clear your browser's data for the site.</BitText></li>
+                        <li><BitText Typography="BitTypography.Body1"><b>Usage analytics</b>, in the app only - lets us recognise your device between visits so we can see which pages are used. Only after you agree, and you can withdraw at any time. bitfabric.co has none, so it asks nothing: we only count how often its pages are read and its buttons are pressed, with nothing about you. Error reporting does not depend on it and does not identify your device.</BitText></li>
                     </ul>
                     <BitText Typography="BitTypography.Body1">
                         You can change these choices whenever you like under
@@ -232,9 +245,10 @@
                             <BitText Typography="BitTypography.Body1">
                                 Delete it. Deleting your account from
                                 <BitLink Href="@SettingsUrl(LandingRoutes.SettingsSections.Account)">Account settings</BitLink>
-                                removes your account and everything held under it. Three things survive it for a while:
-                                messages already queued for delivery, technical logs and backups, all of which age out on
-                                the schedules above.
+                                removes your account and everything held under it. Four things survive it for a while and
+                                age out on the schedules above: messages already queued for delivery, technical logs,
+                                backups, and the entries of your activity, which stay without your name and the values that
+                                were yours, and those of your own changes without your IP address and device too.
                             </BitText>
                         </li>
                         <li><BitText Typography="BitTypography.Body1">Object, or ask us to restrict what we do with data we hold on the basis of legitimate interests. Write to us and we will answer.</BitText></li>
@@ -256,7 +270,7 @@
                     <BitText Typography="BitTypography.Body1">
                         This agreement is between you (the "user") and @FabricSite.LegalName, @FabricSite.Address,
                         phone <BitLink Href="tel:+31684207362">+31684207362</BitLink>, for the use of bit Fabric's
-                        own apps: the web app at bitfabric.co and bit Fabric's apps in the app stores (the "Software").
+                        own apps: the web app at app.bitfabric.co and bit Fabric's apps in the app stores (the "Software").
                         By using the Software you agree to it.
                     </BitText>
 

@@ -125,7 +125,7 @@
     <value>Richte dein Projekt mit bit Fabric ein</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>Das Projekt deines Teams oder dein eigenes auf einem anderen Computer: Füge die Adresse seines Repositorys ein und kopiere eine Zeile, die es klont und startklar macht. bit Fabric sieht niemals die Adresse, die du eingibst.</value>
+    <value>Das Projekt deines Teams oder dein eigenes auf einem anderen Computer: Füge die Adresse seines Repositorys ein und kopiere eine Zeile, die es klont und startklar macht. bit Fabric speichert die Adresse nicht, die du eingibst.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Für dein Team, für deinen anderen Computer oder für eine App, die du auf später verschoben hast: Eine Zeile macht dein Projekt, seine Tools und seine Apps hier startklar, so wie auf dem Computer, auf dem es erstellt wurde.</value>
@@ -164,7 +164,7 @@
     <value>Füge oben die Adresse deines Repositorys ein, dann erscheint hier die Zeile für diesen Computer.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Kein Konto erforderlich. Die Adresse deines Repositorys landet nur in der Zeile, die du kopierst, und bit Fabric sieht niemals den Code deines Projekts, seine Daten, seine Nutzer oder seine Prompts.</value>
+    <value>Kein Konto erforderlich. Die Adresse deines Repositorys dient nur dazu, die Zeile zu erstellen, die du kopierst: bit Fabric speichert sie nicht und sieht niemals den Code deines Projekts, seine Daten, seine Nutzer oder seine Prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installiert Git, falls es fehlt, und kopiert {0} in einen eigenen Ordner auf diesem Computer. Bei einem privaten Repository auf GitHub öffnet sich dein Browser einmal, damit du dich anmelden kannst.</value>

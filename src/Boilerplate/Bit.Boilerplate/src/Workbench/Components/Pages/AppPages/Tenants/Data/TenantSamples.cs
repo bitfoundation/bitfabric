@@ -4,7 +4,7 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 
 /// <summary>
 /// The sample tenants (See WorkbenchDemoUsers.TenantKeys): two shops the view's user belongs to, the first still in the
-/// app's own brand and the second with a brand of its own, and one that invited them.
+/// app's own brand and the second with a brand of its own, and one that invited them, whose domain has lost its TXT record.
 /// </summary>
 public static class TenantSamples
 {
@@ -39,6 +39,10 @@ public static class TenantSamples
             Id = InvitingTenantId,
             Name = "leiden-shop",
             Title = "Leiden shop",
+            Domain = "leiden.example.com",
+            DomainVerificationToken = VerificationToken,
+            DomainVerifiedOn = DateTimeOffset.UtcNow.AddDays(-200),
+            DomainRecordMissingSince = DateTimeOffset.UtcNow.AddDays(-2),
             CurrentUserMembershipStatus = TenantMembershipStatus.Invited,
             Version = 1
         }

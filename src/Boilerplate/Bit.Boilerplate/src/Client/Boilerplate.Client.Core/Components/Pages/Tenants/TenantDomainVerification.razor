@@ -4,7 +4,7 @@
 @* A custom domain serves its tenant only once a TXT record proves it is the tenant's (See TenantDomains on the server). *@
 @if (string.IsNullOrWhiteSpace(Tenant.Domain) is false && Tenant.DomainVerificationToken is not null)
 {
-    @if (Tenant.DomainVerifiedOn is not null)
+    @if (Tenant.DomainVerifiedOn is not null && Tenant.DomainRecordMissingSince is null)
     {
         <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem" FitHeight>
             <BitTag Variant="BitVariant.Outline" Color="BitColor.Success" IconName="@BitIconName.SkypeCircleCheck"
@@ -16,7 +16,7 @@
     {
         <BitMessage Color="BitColor.Warning" Multiline>
             <BitStack Gap="0.5rem">
-                <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.TenantDomainAddTxtRecord), Tenant.Domain]</BitText>
+                <BitText Typography="BitTypography.Body2">@Message</BitText>
                 @foreach (var (label, value) in Record)
                 {
                     <BitCard FullWidth>

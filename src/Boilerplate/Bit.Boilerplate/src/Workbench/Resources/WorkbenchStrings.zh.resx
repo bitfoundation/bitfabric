@@ -1111,6 +1111,24 @@
     <data name="AppTodoDescription" xml:space="preserve">
         <value>应用自己的待办列表，使用一份简短的演示列表。</value>
     </data>
+    <data name="AppOfflineTodoTitle" xml:space="preserve">
+        <value>待办 (离线)</value>
+    </data>
+    <data name="AppOfflineTodoDescription" xml:space="preserve">
+        <value>应用自己的待办列表，没有网络也能使用，使用一份简短的演示列表。</value>
+    </data>
+    <data name="OfflineTodoSwitchSync" xml:space="preserve">
+        <value>同步</value>
+    </data>
+    <data name="OfflineTodoCaseSynced" xml:space="preserve">
+        <value>已同步</value>
+    </data>
+    <data name="OfflineTodoCaseOffline" xml:space="preserve">
+        <value>离线</value>
+    </data>
+    <data name="OfflineTodoCaseDecision" xml:space="preserve">
+        <value>需要决定</value>
+    </data>
     <data name="AppTermsTitle" xml:space="preserve">
         <value>条款</value>
     </data>

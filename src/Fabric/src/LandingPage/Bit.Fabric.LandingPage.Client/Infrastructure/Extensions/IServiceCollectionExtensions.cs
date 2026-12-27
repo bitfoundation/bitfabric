@@ -32,7 +32,8 @@ public static class IServiceCollectionExtensions
         {
             options.ServiceName = "Bit.Fabric.LandingPage";
             options.Metrics.Meters.Add(LandingMetrics.MeterName);
-            options.Consent.Default = LandingConsentPrompt.Always;
+            // The errors and how fast the site runs. What follows one visitor across pages and visits stays off, so the site asks for no consent.
+            options.Consent.Default = BelemetryFeatures.Errors | BelemetryFeatures.Logs | BelemetryFeatures.Traces | BelemetryFeatures.Dependencies | BelemetryFeatures.Monitoring;
 
             // The server's and the browser's records, sampled the way the app's are.
             options.AddProcessor(new LandingTelemetrySampler());

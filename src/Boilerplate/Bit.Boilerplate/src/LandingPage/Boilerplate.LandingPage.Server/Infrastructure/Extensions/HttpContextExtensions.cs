@@ -37,8 +37,11 @@ public static class HttpContextExtensions
 
     extension(HttpContext context)
     {
-        // The rate limits key on this, so behind a proxy it relies on UseLandingForwardedHeaders running first
-        public string GetClientIp() => context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        // The rate limits key on this, so behind a proxy it relies on UseLandingForwardedHeaders running first. An IPv6 address
+        // counts by its /64, which one home or server holds whole.
+        public string GetClientIp() => context.Connection.RemoteIpAddress is { AddressFamily: System.Net.Sockets.AddressFamily.InterNetworkV6, IsIPv4MappedToIPv6: false } ip
+            ? Convert.ToHexString(ip.GetAddressBytes(), 0, 8)
+            : context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
         public Uri GetSiteUrl()
         {

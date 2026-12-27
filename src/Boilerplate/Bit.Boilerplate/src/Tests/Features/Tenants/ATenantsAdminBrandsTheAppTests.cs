@@ -32,7 +32,13 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         await Page.GoToInApp(PageUrls.ManageMyTenants);
         await Page.WaitForBlazorInteractive();
 
-        // In no tenant yet, so the section that creates one is open.
+        // In no tenant yet, so the section that creates one is open. A domain says what it takes as it is typed, before anything is saved.
+        var domainWarning = Page.GetByText(AppStrings.TenantDomainLimitTitle);
+        await Page.GetByLabel(AppStrings.Domain, new() { Exact = true }).FillEnsuringStable("shop.example");
+        await Expect(domainWarning).ToBeVisibleAsync();
+        await Page.GetByLabel(AppStrings.Domain, new() { Exact = true }).FillEnsuringStable("");
+        await Expect(domainWarning).ToBeHiddenAsync();
+
         var tenantName = $"t{Guid.NewGuid():N}";
         await CreateTenant(tenantName);
         await Page.GetByText(AppStrings.CreateNewTenant, new() { Exact = true }).ClickAsync();

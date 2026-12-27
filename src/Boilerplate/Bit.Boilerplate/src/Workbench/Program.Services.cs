@@ -2,6 +2,9 @@
 using Bit.Belemetry;
 using Boilerplate.Client.Core;
 using Boilerplate.Shared.Features.Identity;
+//#if (offlineDb == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo.Data;
+//#endif
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 
@@ -66,6 +69,9 @@ public static partial class Program
                 return authManager;
             });
             services.AddCascadingAuthenticationState();
+            //#if (offlineDb == true)
+            services.AddScoped<WorkbenchSyncServer>();
+            //#endif
             services.AddScoped<ClientExceptionHandlerBase, WorkbenchExceptionHandler>();
             services.AddScoped<CultureService, WorkbenchCultureService>();
             services.AddScoped<SharedExceptionHandler>(sp => sp.GetRequiredService<ClientExceptionHandlerBase>());
@@ -78,6 +84,12 @@ public static partial class Program
                 var request = sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.Request;
                 var export = ActivatorUtilities.CreateInstance<WorkbenchExportHandler>(sp);
                 export.InnerHandler = new SocketsHttpHandler();
+                //#if (offlineDb == true)
+                // So is what the app's OfflineDb syncs.
+                var syncServer = sp.GetRequiredService<WorkbenchSyncServer>();
+                syncServer.InnerHandler = export.InnerHandler;
+                export.InnerHandler = syncServer;
+                //#endif
                 var origin = request is null ? "http://localhost" : $"{request.Scheme}://{request.Host}";
                 var httpClient = new HttpClient(new WorkbenchBearerHandler(sp.GetRequiredService<IAuthTokenProvider>()) { InnerHandler = export })
                 {

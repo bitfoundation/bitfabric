@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (ikke bekræftet)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>TXT-posten for {0} er væk. Tilføj den igen, og bekræft den, ellers holder {0} op med at åbne denne tenant {1}.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>Begræns, hvem der kan få sit eget domæne, før din app går live</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>En tenants navn giver et underdomæne til dit eget domæne, som du selv styrer. Et eget domæne styres af din kunde, og de links til login og nulstilling af adgangskode, som din app sender til folk på e-mail, åbner dér. Begræns det derfor i dit projekt, for eksempel til kunder på dit betalte abonnement. Dette projekt overlader beslutningen til dig, fordi den afhænger af din forretning.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} har inviteret dig til at blive medlem af {1}. Åbn {2}, og log ind for at blive en del af tenanten.</value>
   </data>

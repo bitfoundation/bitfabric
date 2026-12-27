@@ -78,7 +78,7 @@ public partial class IdentityController
         await Task.WhenAll(sendMessagesTasks);
     }
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     public async Task ResetPassword(ResetPasswordRequestDto request, CancellationToken cancellationToken)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
@@ -90,6 +90,8 @@ public partial class IdentityController
 
             throw new BadRequestException(unknownAccountTokenIsPending ? nameof(AppStrings.InvalidToken) : nameof(AppStrings.ExpiredToken)).WithData("Identifier", request.ToString());
         }
+
+        await using var turn = await WaitForTurn(user, cancellationToken);
 
         var expired = user.ResetPasswordTokenRequestedOn is null ||
                       (TimeProvider.GetUtcNow() - user.ResetPasswordTokenRequestedOn.Value) > AppSettings.Identity.ResetPasswordTokenLifetime;

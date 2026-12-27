@@ -64,6 +64,9 @@ public sealed partial record SetupProjectAnswers
 
     public string InstallLine => NewProjectAnswers.LineFor(Computer, BitSetupArguments);
 
+    /// <summary>What the repository's address follows in the page's own: a browser never sends what comes after the #, so no request carries it.</summary>
+    public const string RepositoryFragment = "#repo=";
+
     /// <summary>A link that opens this page as it is, so the line can be sent to the computer it is for.</summary>
     public string ShareLink
     {
@@ -75,15 +78,13 @@ public sealed partial record SetupProjectAnswers
             {
                 query.Add("here=1");
             }
-            else if (RepositoryAddress is { } address)
-            {
-                query.Add($"repo={Uri.EscapeDataString(address)}");
-            }
 
             if (Devices.Count > 0)
                 query.Add($"devices={string.Join(',', Devices.Select(d => d.ToString().ToLowerInvariant()))}");
 
-            return $"{NewProjectAnswers.InstallerHost}{LandingRoutes.SetupProject}{(query.Count == 0 ? string.Empty : "?" + string.Join('&', query))}";
+            var fragment = IsOnThisComputer is false && RepositoryAddress is { } address ? RepositoryFragment + Uri.EscapeDataString(address) : null;
+
+            return $"{NewProjectAnswers.InstallerHost}{LandingRoutes.SetupProject}{(query.Count == 0 ? string.Empty : "?" + string.Join('&', query))}{fragment}";
         }
     }
 

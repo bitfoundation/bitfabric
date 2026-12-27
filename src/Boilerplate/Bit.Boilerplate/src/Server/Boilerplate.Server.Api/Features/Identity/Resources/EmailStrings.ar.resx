@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>وصلتك هذه الرسالة لأن {0} أدخل عنوان بريدك الإلكتروني. إذا كنت لا تعرف هذا الشخص، يمكنك تجاهل هذه الرسالة.</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>سيتوقف {0} عن فتح {1}</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>لم يعد سجل TXT الخاص بـ {0} موجودًا</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>أضفه مرة أخرى قبل {0}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>سجل TXT الذي يثبت أن {0} ملكك لم يعد موجودًا في DNS الخاص به. أضفه مرة أخرى قبل {2}، وإلا فسيتوقف {0} عن فتح {1}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>اختر تحرير بجانب {0} لرؤية اسم السجل وقيمته، وتحقق منه هناك بعد عودته.</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>عرض السجل</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>وصلتك هذه الرسالة لأنك مسؤول في {0}.</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>تسجيل دخول جديد إلى حسابك</value>

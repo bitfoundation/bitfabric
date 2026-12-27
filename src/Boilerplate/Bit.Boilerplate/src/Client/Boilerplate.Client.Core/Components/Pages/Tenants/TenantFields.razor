@@ -13,9 +13,20 @@
                   Placeholder="@Localizer[nameof(AppStrings.EnterTenantTitle)]" />
     <ValidationMessage For="() => Tenant.Title" />
     <BitTextField @bind-Value="Tenant.Domain" FullWidth
+                  Immediate DebounceTime="500"
                   InputMode="BitInputMode.Url"
                   AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
                   Label="@Localizer[nameof(AppStrings.Domain)]"
                   Placeholder="@Localizer[nameof(AppStrings.EnterTenantDomain)]" />
     <ValidationMessage For="() => Tenant.Domain" />
+    @* For whoever builds on this project: remove it once your project decides who may have a custom domain. *@
+    @if (string.IsNullOrWhiteSpace(Tenant.Domain) is false && Tenant.Domain != SavedDomain)
+    {
+        <BitMessage Color="BitColor.Warning" Multiline>
+            <BitStack Gap="0.5rem">
+                <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TenantDomainLimitTitle)]</BitText>
+                <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.TenantDomainLimitMessage)]</BitText>
+            </BitStack>
+        </BitMessage>
+    }
 </BitStack>

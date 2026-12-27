@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (not verified)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>The TXT record of {0} is gone. Add it again and verify it, or {0} stops opening this tenant on {1}.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>Before your app goes live, limit who can have a domain of their own</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>A tenant's name makes a sub-domain of your own domain, which stays in your hands. Your customer controls a custom domain, and the sign-in and password reset links your app emails to people open there. So limit it in your project, for example to customers on your paid plan. This project leaves that decision to you, because it depends on your business.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} has invited you to join {1}. Open {2} and sign in to be in that tenant.</value>
   </data>

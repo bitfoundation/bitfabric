@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Du får det här mejlet eftersom {0} angav din e-postadress. Om du inte känner personen kan du ignorera det här mejlet.</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>{0} slutar snart att öppna {1}</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>TXT-posten för {0} är borta</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>Lägg till den igen senast {0}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>TXT-posten som visar att {0} är ditt finns inte längre i dess DNS. Lägg till den igen senast {2}, annars slutar {0} att öppna {1}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>Välj Redigera vid {0} för att se postens namn och värde, och verifiera den där när den är tillbaka.</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>Visa posten</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>Du får det här mejlet eftersom du är administratör för {0}.</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Ny inloggning på ditt konto</value>

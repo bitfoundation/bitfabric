@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Vous recevez cet e-mail parce que {0} a saisi votre adresse e-mail. Si vous ne connaissez pas cette personne, vous pouvez ignorer cet e-mail.</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>{0} n'ouvrira bientôt plus {1}</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>L'enregistrement TXT de {0} a disparu</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>Ajoutez-le de nouveau avant le {0}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>L'enregistrement TXT qui prouve que {0} vous appartient n'est plus dans son DNS. Ajoutez-le de nouveau avant le {2}, sinon {0} n'ouvrira plus {1}.</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>Choisissez Modifier sur {0} pour voir le nom et la valeur de l'enregistrement, et vérifiez-le à cet endroit une fois qu'il est revenu.</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>Voir l'enregistrement</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>Vous recevez cet e-mail parce que vous êtes administrateur de {0}.</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Nouvelle connexion à votre compte</value>

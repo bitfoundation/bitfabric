@@ -41,7 +41,8 @@ public partial class SetupProjectPage
 
     protected override async Task OnInitAsync()
     {
-        var query = new Uri(NavigationManager.Uri).Query.TrimStart('?')
+        var address = new Uri(NavigationManager.Uri);
+        var query = address.Query.TrimStart('?')
             .Split('&', StringSplitOptions.RemoveEmptyEntries)
             .Select(pair => pair.Split('=', 2))
             .GroupBy(pair => Uri.UnescapeDataString(pair[0]), StringComparer.OrdinalIgnoreCase)
@@ -49,7 +50,9 @@ public partial class SetupProjectPage
 
         // The apps the link names; the state reads nothing else from this page's address
         state.Restore(key => key is "devices" ? query.GetValueOrDefault(key) : null);
-        repository = query.GetValueOrDefault("repo");
+        repository = address.Fragment.StartsWith(SetupProjectAnswers.RepositoryFragment, StringComparison.Ordinal)
+            ? Uri.UnescapeDataString(address.Fragment[SetupProjectAnswers.RepositoryFragment.Length..])
+            : null;
         isOnThisComputer = query.GetValueOrDefault("here") is "1";
         state.Changed += Render;
 
@@ -91,8 +94,9 @@ public partial class SetupProjectPage
     private void WriteAddress() => _ = InvokeAsync(async () =>
     {
         var path = new Uri(NavigationManager.Uri).AbsolutePath;
+        var share = new Uri(Answers.ShareLink);
 
-        await history.ReplaceState(null, $"{path}{new Uri(Answers.ShareLink).Query}");
+        await history.ReplaceState(null, $"{path}{share.Query}{share.Fragment}");
     });
 
     private void Render() => _ = InvokeAsync(StateHasChanged);

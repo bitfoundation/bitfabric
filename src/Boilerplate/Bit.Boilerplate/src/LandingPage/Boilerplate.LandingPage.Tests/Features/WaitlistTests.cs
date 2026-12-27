@@ -184,6 +184,19 @@ public class WaitlistTests
         Assert.AreEqual(HttpStatusCode.TooManyRequests, refused.StatusCode);
     }
 
+    [TestMethod]
+    public async Task OneIPv6Network_Should_GetFiveTriesInTenMinutes()
+    {
+        for (var i = 0; i < 5; i++)
+        {
+            using var allowed = await Join($"network{i}@example.com", $"2001:db8::{i + 1}");
+            Assert.AreEqual(HttpStatusCode.OK, allowed.StatusCode, $"try {i + 1}");
+        }
+
+        using var refused = await Join("network5@example.com", "2001:db8::6");
+        Assert.AreEqual(HttpStatusCode.TooManyRequests, refused.StatusCode);
+    }
+
     /// <summary>
     /// On Blazor Server, which runs a first visit under Blazor Auto, the form calls the service itself rather than the
     /// endpoints, and both take from one allowance: an address that uses both still gets five tries.
