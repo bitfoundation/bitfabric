@@ -34,6 +34,7 @@
 <!DOCTYPE html>
 <html lang="@CultureInfo.CurrentUICulture.Name"
       dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : null)"
+      bit-icons="@AppThemePresets.IconSet"
       style="@insetStyle"
       data-wb-motion="@(scenario?.ReducedMotion is true ? "reduce" : null)"
       data-wb-vision="@scenario?.Vision?.ToString().ToLowerInvariant()"
@@ -49,6 +50,7 @@
     <HeadOutlet @rendermode="RenderMode" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI/styles/bit.blazorui.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css" />
+    <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.fluent.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Assets/styles/bit.blazorui.assets.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Extras/styles/bit.blazorui.extras.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Extras/styles/bit.blazorui.fluent2.css" />

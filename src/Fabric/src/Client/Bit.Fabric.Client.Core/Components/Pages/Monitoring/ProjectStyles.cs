@@ -20,7 +20,7 @@ public static class ProjectStyles
     {
         Root = "--bit-TimeZonePicker-padding:0 0.5rem",
         Label = "line-height:1.25rem",
-        Caret = "width:0.8125rem;height:0.8125rem;margin:0 0.15625rem 0.375rem;border-width:0 1px 1px 0;border-color:currentColor;transform:rotate(45deg)"
+        Caret = "width:0.46875rem;height:0.46875rem;margin:0 0.328125rem 0.21875rem;border-width:0 1px 1px 0;border-color:currentColor;transform:rotate(45deg)"
     };
 
     /// <summary>A field whose value, such as an address, runs left to right in every language, under a label that doesn't.</summary>

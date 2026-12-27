@@ -26,6 +26,12 @@ public static class LandingThemePresets
 
     public const string Dark = BitExtraThemePresets.Fluent2Dark;
 
+    /// <summary>
+    /// The <c>bit-icons</c> of the host pages' root: Fluent 2's own icon set, which they link as <c>bit.blazorui.icons.fluent.css</c>.
+    /// Its presets size icons for this set, whose glyphs leave room around them, unlike Fabric MDL2's.
+    /// </summary>
+    public const string IconSet = "fluent";
+
     /// <summary><c>--bit-clr-bg-pri</c> of <see cref="Light"/>, as <c>Styles/_brand.scss</c> defines it.</summary>
     public const string LightBackground = "#FFFFFF";
 

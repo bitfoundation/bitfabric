@@ -120,6 +120,24 @@ public static class AppShellPage
     }
 
     /// <summary>
+    /// The bar's icons, bit BlazorUI's own chevrons among them, come from the icon set the theme sizes them for, and its font
+    /// has loaded. The site's bar has the same parts (See <see cref="LandingShellPage"/>).
+    /// </summary>
+    public static async Task ExpectTheThemesIcons(IPage page)
+    {
+        var font = await MainMenu(page).Locator("i").First.EvaluateAsync<string>("""
+            async icon => {
+                await document.fonts.ready;
+                const family = getComputedStyle(icon, '::before').fontFamily.replaceAll('"', '');
+                const isLoaded = [...document.fonts].some(font => font.family.replaceAll('"', '') === family && font.status === 'loaded');
+                return `${family}, ${isLoaded ? 'loaded' : 'not loaded'}`;
+            }
+            """);
+
+        Assert.AreEqual("bit Fluent System Icons, loaded", font, "The font that draws the top bar's icons.");
+    }
+
+    /// <summary>
     /// What a visitor - nobody signed in - sees around any page: the site's sections, one sign in, Get started, and an
     /// account menu that belongs to nobody.
     /// </summary>

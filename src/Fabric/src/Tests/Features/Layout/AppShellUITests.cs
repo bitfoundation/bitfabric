@@ -47,6 +47,7 @@ public partial class AppShellUITests : AppPageTest
         // The page's own heading is its one h1
         await Expect(AppShellPage.PageHeading(Page)).ToHaveCountAsync(0);
         await AppShellPage.ExpectAVisitorsShell(Page);
+        await AppShellPage.ExpectTheThemesIcons(Page);
         await Expect(AppShellPage.AiChatLauncher(Page)).ToBeVisibleAsync();
         await Expect(AppShellPage.SectionLink(Page, AppStrings.Pricing)).ToHaveAttributeAsync("href", new Regex($"^{Regex.Escape(landingPageUrl)}.*{PageUrls.Pricing}$"));
         await Expect(await AppShellPage.MenuPage(Page, AppStrings.AppMenuCompany, AppStrings.Terms)).ToHaveAttributeAsync("href", new Regex($"^{Regex.Escape(landingPageUrl)}.*{PageUrls.Terms}$"));

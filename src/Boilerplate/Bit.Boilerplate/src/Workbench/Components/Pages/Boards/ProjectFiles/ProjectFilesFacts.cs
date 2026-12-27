@@ -150,7 +150,7 @@ public static class ProjectFilesFacts
         <!-- https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management -->
         <PackageVersion Include="Bit.Butil" Version="12.0.0-pre-02" />
         {CentralPackageVersion}
-        <PackageVersion Include="Bit.BlazorUI.Icons" Version="12.0.0-pre-02" />
+        <PackageVersion Include="Bit.BlazorUI.Icons" Version="12.0.0-pre-03" />
         <!-- ... -->
         """, [3]);
 

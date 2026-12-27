@@ -39,6 +39,7 @@
 <!DOCTYPE html>
 <html lang="@(string.IsNullOrWhiteSpace(CultureInfo.CurrentUICulture.Name) ? null : CultureInfo.CurrentUICulture.Name)"
       dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : null)"
+      bit-icons="@AppThemePresets.IconSet"
       @attributes="BitThemeSsr.BuildRootThemeAttributeMap(themePreference, themeOptions)">
 
 <head>
@@ -101,6 +102,7 @@
     }
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI/styles/bit.blazorui.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css" />
+    <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.fluent.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Assets/styles/bit.blazorui.assets.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Extras/styles/bit.blazorui.extras.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.AI/styles/bit.blazorui.ai.css" />

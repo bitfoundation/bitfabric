@@ -75,7 +75,6 @@
     display: flex;
     // One line of text, although Persian and Latin names stand at different heights in their fonts.
     align-items: baseline;
-    --bit-DropMenu-icon-size: 0.75rem;
 
     @include lt-md {
         display: none;
