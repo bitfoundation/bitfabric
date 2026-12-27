@@ -1125,6 +1125,21 @@
     <data name="AppCategoriesDescription" xml:space="preserve">
         <value>ऐप का अपना श्रेणियों वाला पेज, डेमो उत्पाद सूची के ब्रांडों पर।</value>
     </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>कितने आइटम</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>कुछ ही</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>एक हज़ार</value>
+    </data>
+    <data name="AppCategoriesAnswerSaved" xml:space="preserve">
+        <value>सहेज लिया</value>
+    </data>
+    <data name="AppCategoriesAnswerChanged" xml:space="preserve">
+        <value>किसी और ने इसे पहले बदल दिया</value>
+    </data>
     <data name="AppAddProductTitle" xml:space="preserve">
         <value>उत्पाद फ़ॉर्म</value>
     </data>

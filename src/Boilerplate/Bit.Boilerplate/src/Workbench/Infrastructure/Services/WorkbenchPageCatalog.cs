@@ -13,6 +13,7 @@ using Boilerplate.Client.Core.Components.Pages.Settings;
 using Boilerplate.Client.Core.Components.Pages.Categories;
 using Boilerplate.Client.Core.Components.Pages.Dashboard;
 using Boilerplate.Client.Core.Components.Pages.Products;
+using Boilerplate.Workbench.Components.Pages.AppPages.Categories.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.Products;
 //#endif
 //#if (multitenant == true)
@@ -500,7 +501,18 @@ public static class WorkbenchPageCatalog
             BitIconName.BuildQueue,
             typeof(CategoriesPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitDataGrid", "BitDialog", "BitButton"]),
+            ["BitDataGrid", "BitDialog", "BitButton"])
+        {
+            Switches =
+            [
+                WorkbenchSampleRows.PageSwitch,
+                new(WorkbenchCategoryController.AnswerSwitch, nameof(WorkbenchStrings.SignInSwitchAnswer),
+                [
+                    new("saved", nameof(WorkbenchStrings.AppCategoriesAnswerSaved)),
+                    new(WorkbenchCategoryController.ChangedMeanwhile, nameof(WorkbenchStrings.AppCategoriesAnswerChanged))
+                ])
+            ]
+        },
         new("add-product",
             nameof(WorkbenchStrings.AppAddProductTitle),
             nameof(WorkbenchStrings.AppAddProductDescription),
@@ -547,7 +559,10 @@ public static class WorkbenchPageCatalog
             BitIconName.ToDoLogoOutline,
             typeof(ClientPages.TodoPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitTextField", "BitPivot", "BitDropdown", "BitButton"]),
+            ["BitTextField", "BitPivot", "BitDropdown", "BitButton"])
+        {
+            Switches = [WorkbenchSampleRows.PageSwitch]
+        },
         //#endif
         //#if (offlineDb == true)
         new(OfflineTodoHost.PageKey,
@@ -566,7 +581,8 @@ public static class WorkbenchPageCatalog
                     new(OfflineTodoHost.Synced, nameof(WorkbenchStrings.OfflineTodoCaseSynced)),
                     new(OfflineTodoHost.Offline, nameof(WorkbenchStrings.OfflineTodoCaseOffline)),
                     new(OfflineTodoHost.NeedsDecision, nameof(WorkbenchStrings.OfflineTodoCaseDecision))
-                ])
+                ]),
+                WorkbenchSampleRows.PageSwitch
             ]
         },
         //#endif

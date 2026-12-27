@@ -1,4 +1,5 @@
 using Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo;
+using Boilerplate.Workbench.Infrastructure.Services.StandIns;
 using Boilerplate.WorkbenchTests.Features.Chrome;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
@@ -57,6 +58,18 @@ public class OfflineTodoUITests : AppViewPageTest
         await Expect(Item("Call the Model Y buyer on Monday")).ToBeVisibleAsync();
         await Expect(Items).ToHaveCountAsync(5);
         await Expect(SyncText(AppStrings.OfflineTodoSynced)).ToBeVisibleAsync();
+    }
+
+    [TestMethod]
+    public async Task Many_Should_ScrollToTheLastItem()
+    {
+        await Open(OfflineTodoHost.Synced, $"&{WorkbenchScenario.SwitchQueryPrefix}{WorkbenchSampleRows.AmountSwitch}={WorkbenchSampleRows.Many}");
+
+        await Expect(Item("Call customer 0006")).ToBeVisibleAsync();
+
+        await View().Locator(".todo-list").EvaluateAsync("list => list.scrollTo(0, list.scrollHeight)");
+
+        await Expect(Item("Send the March invoices")).ToBeVisibleAsync();
     }
 
     [TestMethod]

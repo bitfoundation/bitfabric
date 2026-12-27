@@ -1125,6 +1125,21 @@ Meer in [je instellingen](/settings).</value>
     <data name="AppCategoriesDescription" xml:space="preserve">
         <value>De categoriepagina van de app zelf, met de merken uit de demoproductcatalogus.</value>
     </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>Hoeveel items</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>Een paar</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>Duizend</value>
+    </data>
+    <data name="AppCategoriesAnswerSaved" xml:space="preserve">
+        <value>Opgeslagen</value>
+    </data>
+    <data name="AppCategoriesAnswerChanged" xml:space="preserve">
+        <value>Iemand anders heeft hem eerst gewijzigd</value>
+    </data>
     <data name="AppAddProductTitle" xml:space="preserve">
         <value>Productformulier</value>
     </data>

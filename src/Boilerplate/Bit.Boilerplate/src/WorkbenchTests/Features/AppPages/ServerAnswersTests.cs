@@ -21,6 +21,10 @@ using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
 //#if (module == "Admin")
 using Boilerplate.Shared.Features.Categories;
+using Boilerplate.Workbench.Components.Pages.AppPages.Categories.Data;
+//#endif
+//#if (sample == true && offlineDb != true)
+using Boilerplate.Shared.Features.Todo;
 //#endif
 //#if (signalR == true)
 using Boilerplate.Shared.Features.Chatbot;
@@ -314,6 +318,96 @@ public class ServerAnswersTests
 
         Assert.AreEqual(nameof(AppStrings.CategoryNotEmpty), refusal.Key);
         Assert.Contains(category.Id, (await categories.Get(TestContext.CancellationToken)).Select(c => c.Id));
+    }
+
+    [TestMethod]
+    public async Task ACategoryNameThatIsTaken_Should_BeRefusedOnItsField()
+    {
+        await using var view = View(plain);
+        var categories = view.Services.GetRequiredService<ICategoryController>();
+        var saved = await categories.Get(TestContext.CancellationToken);
+        var taken = saved[0].Name;
+
+        saved[1].Name = taken;
+
+        foreach (var save in new[] { () => categories.Update(saved[1], TestContext.CancellationToken), () => categories.Create(new() { Name = taken }, TestContext.CancellationToken) })
+        {
+            var refusal = await Assert.ThrowsExactlyAsync<ResourceValidationException>(save);
+            var field = refusal.Payload.Details.Single();
+
+            Assert.AreEqual(nameof(CategoryDto.Name), field.Name);
+            Assert.AreEqual(nameof(AppStrings.DuplicateCategoryName), field.Errors.Single().Key);
+        }
+
+        await categories.Update(saved[0], TestContext.CancellationToken);
+    }
+
+    [TestMethod]
+    public async Task ACategorySomeoneElseChanged_Should_BeRefusedUntilItIsReadAgain()
+    {
+        await using var view = View(plain.WithSwitch(WorkbenchCategoryController.AnswerSwitch, WorkbenchCategoryController.ChangedMeanwhile));
+        var categories = view.Services.GetRequiredService<ICategoryController>();
+        var created = await categories.Create(new() { Name = "Garden" }, TestContext.CancellationToken);
+
+        foreach (var change in new Func<Task>[] { () => categories.Update(created, TestContext.CancellationToken), () => categories.Delete(created.Id, created.Version, TestContext.CancellationToken) })
+        {
+            Assert.AreEqual(nameof(AppStrings.UpdateConcurrencyException), (await Assert.ThrowsExactlyAsync<ConflictException>(change)).Key);
+        }
+
+        var updated = await categories.Update(await categories.Get(created.Id, TestContext.CancellationToken), TestContext.CancellationToken);
+        await categories.Delete(updated.Id, updated.Version, TestContext.CancellationToken);
+    }
+
+    [TestMethod]
+    public async Task ManyCategories_Should_FillPagesOfTheTable()
+    {
+        await using var view = View(plain.WithSwitch(WorkbenchSampleRows.AmountSwitch, WorkbenchSampleRows.Many));
+        var categories = view.Services.GetRequiredService<ICategoryController>();
+
+        var page = await categories.WithQuery(new ODataQuery { Top = 10, Skip = 990 }.ToString()).GetCategories(TestContext.CancellationToken);
+
+        Assert.AreEqual(1000, page.TotalCount);
+        Assert.HasCount(10, page.Items);
+    }
+
+    [TestMethod]
+    public async Task TheFirstCategory_Should_BeInTheListThatWasEmpty()
+    {
+        await using var view = View(plain with { Data = WorkbenchDataState.Empty });
+        var categories = view.Services.GetRequiredService<ICategoryController>();
+
+        Assert.IsEmpty((await categories.GetCategories(TestContext.CancellationToken)).Items);
+
+        var created = await categories.Create(new() { Name = "Garden" }, TestContext.CancellationToken);
+
+        Assert.AreEqual(created.Id, (await categories.GetCategories(TestContext.CancellationToken)).Items.Single().Id);
+    }
+    //#endif
+    //#if (sample == true && offlineDb != true)
+
+    [TestMethod]
+    public async Task ManyTodos_Should_HaveLongTitlesAmongThem()
+    {
+        await using var view = View(plain.WithSwitch(WorkbenchSampleRows.AmountSwitch, WorkbenchSampleRows.Many));
+
+        var items = await view.Services.GetRequiredService<ITodoItemController>().Get(TestContext.CancellationToken);
+
+        Assert.HasCount(1000, items);
+        Assert.HasCount(100, items.Where(item => item.Title!.Length > 100));
+    }
+
+    [TestMethod]
+    public async Task TheFirstTodo_Should_BeInTheListThatWasEmptyUnderTheIdThePageGaveIt()
+    {
+        await using var view = View(plain with { Data = WorkbenchDataState.Empty });
+        var todos = view.Services.GetRequiredService<ITodoItemController>();
+        var id = Guid.CreateVersion7().ToString();
+
+        Assert.IsEmpty(await todos.Get(TestContext.CancellationToken));
+
+        await todos.Create(new() { Id = id, Title = "Water the plants" }, TestContext.CancellationToken);
+
+        Assert.AreEqual(id, (await todos.Get(TestContext.CancellationToken)).Single().Id);
     }
     //#endif
 
