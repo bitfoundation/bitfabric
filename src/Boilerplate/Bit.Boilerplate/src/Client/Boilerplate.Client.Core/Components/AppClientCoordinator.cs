@@ -184,7 +184,8 @@ public partial class AppClientCoordinator : AppComponentBase
             query.Remove(DeviceUserSessionDto.QueryParameter);
             var remainingQuery = query.ToString();
 
-            NavigationManager.NavigateTo($"{uri.AbsolutePath}{(string.IsNullOrWhiteSpace(remainingQuery) ? "" : $"?{remainingQuery}")}{uri.Fragment}", replace: true);
+            // The whole address: a path that starts with two slashes is read as a host.
+            NavigationManager.NavigateTo($"{uri.GetLeftPart(UriPartial.Path)}{(string.IsNullOrWhiteSpace(remainingQuery) ? "" : $"?{remainingQuery}")}{uri.Fragment}", replace: true);
 
             var user = (await AuthManager.GetAuthenticationStateAsync()).User;
 

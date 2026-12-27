@@ -729,7 +729,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var url = $"{PageUrls.SignIn}?otp={Uri.EscapeDataString(token)}&{identifier}&culture={CultureInfo.CurrentUICulture.Name}";
 
-        if (string.IsNullOrWhiteSpace(returnUrl) is false)
+        if (Uri.IsAppRelativeUrl(returnUrl, requireLeadingSlash: false))
         {
             url += $"&return-url={Uri.EscapeDataString(returnUrl)}";
         }

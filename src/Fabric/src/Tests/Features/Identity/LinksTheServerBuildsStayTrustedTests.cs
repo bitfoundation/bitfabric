@@ -120,6 +120,37 @@ public class LinksTheServerBuildsStayTrustedTests
         Assert.IsFalse(WasMailed(server, forgedOriginAddress));
     }
 
+    /// <summary>The mailed sign-in link brings the user back to the page of the app the sign-in started from.</summary>
+    [TestMethod]
+    public async Task TheMailedSignInLink_Should_CarryOnlyAReturnUrlOfTheApp()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+        var user = await TestUser.Create(server, cancellationToken);
+
+        (string ReturnUrl, string? InTheLink)[] requests =
+        [
+            ("/settings/sessions", "/settings/sessions"),
+            ("settings/sessions", "settings/sessions"),
+            ("https://example.com/settings", null),
+            ("//example.com/settings", null)
+        ];
+
+        foreach (var (returnUrl, inTheLink) in requests)
+        {
+            await TestAccountUtils.ResetOtpAndLockoutState(server, user.Email, cancellationToken);
+            await identityController.SendOtp(new() { Email = user.Email, ReturnUrl = returnUrl }, null, cancellationToken);
+
+            var signIn = await server.WaitForCapturedEmail(user.Email, e => e.Kind is CapturedEmailKind.Otp, cancellationToken);
+            Assert.AreEqual(inTheLink, ReturnUrlOf(signIn.Link!), $"The return-url in the link when '{returnUrl}' was asked for.");
+        }
+    }
+
     private static void AssertLeadsOnlyToTheApp(AppTestServer server, Uri link)
     {
         Assert.AreEqual(server.WebAppAddress.GetLeftPart(UriPartial.Authority), link.GetLeftPart(UriPartial.Authority), $"The e-mailed link {link} leaves the app.");
