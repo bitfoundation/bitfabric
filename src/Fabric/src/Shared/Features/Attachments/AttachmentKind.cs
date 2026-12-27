@@ -6,6 +6,9 @@ public enum AttachmentKind
     /// Resized to fit within 256*256px, preserving the aspect ratio.
     /// </summary>
     UserProfileImageSmall = 0,
+    /// <summary>
+    /// Shrunk to fit within 2048*2048px, preserving the aspect ratio.
+    /// </summary>
     UserProfileImageOriginal = 1,
     /// <summary>
     /// An image the user attached to a message in the AI chat panel.

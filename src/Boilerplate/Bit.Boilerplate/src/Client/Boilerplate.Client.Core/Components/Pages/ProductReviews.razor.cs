@@ -23,6 +23,8 @@ public partial class ProductReviews
     [Parameter] public EventCallback<ProductDto> OnRated { get; set; }
 
     private int givenRating;
+    private int savedRating;
+    private bool isRating;
     private bool loadFailed;
     private int totalCount;
     private List<ProductReviewDto>? reviews;
@@ -72,18 +74,29 @@ public partial class ProductReviews
 
     private async Task Rate(int stars)
     {
-        if (givenRating > 0 || stars is 0) return;
-
         givenRating = stars;
+
+        if (isRating) return; // An arrow key passes each star on its way: the last one is sent once the one before it is saved.
+
+        isRating = true;
 
         try
         {
-            await OnRated.InvokeAsync(await productViewController.Rate(Product.ShortId, new() { Stars = stars, VisitorId = await GetVisitorId() }, CurrentCancellationToken));
+            while (savedRating != givenRating)
+            {
+                stars = givenRating;
+                await OnRated.InvokeAsync(await productViewController.Rate(Product.ShortId, new() { Stars = stars, VisitorId = await GetVisitorId() }, CurrentCancellationToken));
+                savedRating = stars;
+            }
         }
         catch
         {
-            givenRating = 0;
+            givenRating = savedRating;
             throw;
+        }
+        finally
+        {
+            isRating = false;
         }
     }
 
@@ -107,7 +120,7 @@ public partial class ProductReviews
 
             isWriting = false;
             reviewSent = true;
-            givenRating = newReview.Rating;
+            givenRating = savedRating = newReview.Rating;
         }
         catch (ResourceValidationException exp)
         {

@@ -16,6 +16,7 @@ public partial class ProductPage
 
 
     private int loadedId;
+    private bool loadFailed;
     private ProductDto? product;
     private List<ProductDto>? similarProducts;
     private List<ProductDto>? siblingProducts;
@@ -32,7 +33,13 @@ public partial class ProductPage
         if (Id == loadedId) return;
         loadedId = Id;
 
+        await Load();
+    }
+
+    private async Task Load()
+    {
         product = null;
+        loadFailed = false;
         similarProducts = siblingProducts = null;
         isLoadingProduct = isLoadingSimilarProducts = isLoadingSiblingProducts = true;
 
@@ -48,6 +55,11 @@ public partial class ProductPage
         catch (ResourceNotFoundException)
         {
             NavigationManager.NotFound();
+        }
+        catch (Exception exp)
+        {
+            loadFailed = true;
+            ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
         }
         finally
         {

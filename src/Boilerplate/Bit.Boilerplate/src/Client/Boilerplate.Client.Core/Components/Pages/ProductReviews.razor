@@ -38,12 +38,11 @@
             @if (isWriting is false)
             {
                 <BitCard FullWidth Class="rate">
-                    <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="rate-title">
+                    <BitText Typography="BitTypography.Subtitle1" Element="h3" Id="rate-title" aria-live="polite">
                         @(givenRating is 0 ? Localizer[nameof(AppStrings.ProductRateIt)] : Localizer[nameof(AppStrings.ProductThanksForRating)])
                     </BitText>
                     <BitRating Value="givenRating"
-                               AllowZeroStars
-                               ReadOnly="givenRating > 0"
+                               AllowZeroStars="givenRating is 0"
                                Size="BitSize.Large"
                                Color="BitColor.Warning"
                                AriaLabelledBy="rate-title"

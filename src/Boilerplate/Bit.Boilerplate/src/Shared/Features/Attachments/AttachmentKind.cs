@@ -13,12 +13,18 @@ public enum AttachmentKind
     /// Resized to fit within 256*256px, preserving the aspect ratio.
     /// </summary>
     UserProfileImageSmall = 0,
+    /// <summary>
+    /// Shrunk to fit within 2048*2048px, preserving the aspect ratio.
+    /// </summary>
     UserProfileImageOriginal = 1,
     //#if (module == "Sales" || module == "Admin")
     /// <summary>
     /// Resized to fit within 512*512px, preserving the aspect ratio.
     /// </summary>
     ProductImageMedium = 2,
+    /// <summary>
+    /// Shrunk to fit within 2048*2048px, preserving the aspect ratio.
+    /// </summary>
     ProductImageOriginal = 3,
     //#endif
     //#if (signalR == true)

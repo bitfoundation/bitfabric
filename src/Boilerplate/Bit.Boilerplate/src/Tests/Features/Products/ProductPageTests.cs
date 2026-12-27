@@ -83,8 +83,11 @@ public class ProductPageTests : AppPageTest
         await Expect(reviews.GetByText(ApprovedReview)).ToBeVisibleAsync();
         await Expect(reviews.GetByText(PendingReview)).ToHaveCountAsync(0);
 
-        await reviews.Locator(".rate-stars").GetByRole(AriaRole.Radio).Nth(4).ClickAsync();
+        // A wrong star is changed by pressing the right one, and the shopper still counts once.
+        await reviews.Locator(".rate-stars").GetByRole(AriaRole.Radio).Nth(1).ClickAsync();
         await Expect(reviews.GetByText(AppStrings.ProductThanksForRating)).ToBeVisibleAsync();
+        await reviews.Locator(".rate-stars").GetByRole(AriaRole.Radio).Nth(4).ClickAsync();
+        await Expect(reviews.Locator(".average").GetByText(5.ToString("0.0", CultureInfo.CurrentCulture), new() { Exact = true })).ToBeVisibleAsync();
         await Expect(reviews.GetByText(AppStrings.ProductOneRating)).ToBeVisibleAsync();
 
         var similarProduct = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.SimilarProducts }).GetByRole(AriaRole.Link).First;
