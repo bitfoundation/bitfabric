@@ -383,7 +383,10 @@
     <value>零锁定</value>
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
-    <value>bit Fabric 本身就是用 bit Fabric 构建的。您现在正在使用它的网站，它也同时支持 Android、iOS、Windows 和 macOS</value>
+    <value>bit Fabric 本身就是用 bit Fabric 构建的。您现在正在使用它的网站，它的应用可在 Web 和 Windows 上使用。</value>
+  </data>
+    <data name="AppHomeComingSoon" xml:space="preserve">
+    <value>即将推出</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric 永远看不到您的代码、数据或提示词</value>

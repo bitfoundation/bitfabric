@@ -298,12 +298,6 @@
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
     <value>El acceso al micrófono está bloqueado. Permítelo en la configuración de tu navegador.</value>
   </data>
-  <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
-    <value>Aviso de privacidad</value>
-  </data>
-  <data name="AiChatPanelPrivacy" xml:space="preserve">
-    <value>Nuestros proveedores de IA procesan lo que envías.</value>
-  </data>
   <data name="AiChatPanelNotOpened" xml:space="preserve">
     <value>No se pudo abrir el asistente. Revisa tu conexión e inténtalo de nuevo.</value>
   </data>

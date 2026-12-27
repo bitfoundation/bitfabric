@@ -298,12 +298,6 @@
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
     <value>麦克风访问已被阻止。请在浏览器设置中允许访问。</value>
   </data>
-  <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
-    <value>隐私声明</value>
-  </data>
-  <data name="AiChatPanelPrivacy" xml:space="preserve">
-    <value>您发送的内容由我们的 AI 提供商处理。</value>
-  </data>
   <data name="AiChatPanelNotOpened" xml:space="preserve">
     <value>助手无法打开。请检查网络连接后重试。</value>
   </data>

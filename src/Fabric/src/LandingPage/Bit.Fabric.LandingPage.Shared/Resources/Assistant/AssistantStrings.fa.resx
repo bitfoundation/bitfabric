@@ -298,12 +298,6 @@
     <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
     <value>دسترسی به میکروفن مسدود است. در تنظیمات مرورگرتان اجازه دهید.</value>
   </data>
-    <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
-    <value>اطلاعیهٔ حریم خصوصی</value>
-    </data>
-    <data name="AiChatPanelPrivacy" xml:space="preserve">
-    <value>آنچه می‌فرستید را سرویس‌دهنده‌های AI ما پردازش می‌کنند.</value>
-    </data>
     <data name="AiChatPanelNotOpened" xml:space="preserve">
     <value>دستیار باز نشد. اتصالتان را بررسی کنید و دوباره تلاش کنید.</value>
     </data>

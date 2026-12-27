@@ -25,11 +25,6 @@
         --bit-AiChatMessage-user-background: #{$bit-color-background-tertiary};
     }
 
-    .privacy {
-        text-align: center;
-        padding-top: calc(#{$bit-spacing-scaling-factor} * 1);
-    }
-
     .chat-starting,
     .start-failed {
         flex: 1;

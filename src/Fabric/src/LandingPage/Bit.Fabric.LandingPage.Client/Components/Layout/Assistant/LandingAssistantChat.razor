@@ -57,12 +57,6 @@
                                    AriaLabel="@(isInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelStartVoiceCall)])" />
                     }
                 </ComposerSuffixTemplate>
-                <ComposerHintTemplate>
-                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="privacy">
-                        @Localizer[nameof(LandingStrings.AiChatPanelPrivacy)]
-                        <BitLink Href="@LocalUrl(LandingRoutes.PrivacyPolicy)" Underlined>@Localizer[nameof(LandingStrings.AiChatPanelPrivacyNotice)]</BitLink>
-                    </BitText>
-                </ComposerHintTemplate>
             </BitAiChat>
         </BitParams>
     }

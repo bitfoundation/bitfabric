@@ -298,12 +298,6 @@
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
     <value>تم حظر الوصول إلى الميكروفون. اسمح به من إعدادات متصفحك.</value>
   </data>
-  <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
-    <value>إشعار الخصوصية</value>
-  </data>
-  <data name="AiChatPanelPrivacy" xml:space="preserve">
-    <value>يعالج مزوّدو الذكاء الاصطناعي لدينا ما ترسله.</value>
-  </data>
   <data name="AiChatPanelNotOpened" xml:space="preserve">
     <value>تعذّر فتح المساعد. تحقق من اتصالك وحاول مرة أخرى.</value>
   </data>

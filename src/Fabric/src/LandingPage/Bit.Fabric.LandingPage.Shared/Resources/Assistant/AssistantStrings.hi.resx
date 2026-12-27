@@ -298,12 +298,6 @@
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
     <value>माइक्रोफ़ोन का उपयोग अवरुद्ध है। अपने ब्राउज़र की सेटिंग में अनुमति दें।</value>
   </data>
-  <data name="AiChatPanelPrivacyNotice" xml:space="preserve">
-    <value>गोपनीयता सूचना</value>
-  </data>
-  <data name="AiChatPanelPrivacy" xml:space="preserve">
-    <value>आप जो भेजते हैं, उसे हमारे AI प्रदाता संसाधित करते हैं।</value>
-  </data>
   <data name="AiChatPanelNotOpened" xml:space="preserve">
     <value>सहायक नहीं खुल सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।</value>
   </data>

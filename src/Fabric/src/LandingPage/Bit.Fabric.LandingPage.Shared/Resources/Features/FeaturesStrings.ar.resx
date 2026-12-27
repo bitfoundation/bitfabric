@@ -383,7 +383,10 @@
     <value>دون قيود على المورّد</value>
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
-    <value>تم بناء bit Fabric نفسه باستخدام bit Fabric. أنت الآن على موقعه الإلكتروني، وهو متاح أيضًا على Android وiOS وWindows وmacOS.</value>
+    <value>تم بناء bit Fabric نفسه باستخدام bit Fabric. أنت الآن على موقعه الإلكتروني، وتطبيقه متاح على الويب وWindows.</value>
+  </data>
+    <data name="AppHomeComingSoon" xml:space="preserve">
+    <value>قريبًا</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>لا يرى bit Fabric شفرتك أو بياناتك أو مطالباتك.</value>

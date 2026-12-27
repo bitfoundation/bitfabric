@@ -383,7 +383,10 @@
     <value>Geen lock-in</value>
   </data>
     <data name="AppHomeBitFabricItselfIsBuiltWithBitFabric" xml:space="preserve">
-    <value>bit Fabric zelf is gebouwd met bit Fabric. Je bevindt je nu op de website ervan, en het werkt ook op Android, iOS, Windows en macOS.</value>
+    <value>bit Fabric zelf is gebouwd met bit Fabric. Je bevindt je nu op de website ervan, en de app werkt op het web en op Windows.</value>
+  </data>
+    <data name="AppHomeComingSoon" xml:space="preserve">
+    <value>Binnenkort</value>
   </data>
     <data name="AppHomeBitFabricNeverSeesYourCodeDataOr" xml:space="preserve">
     <value>bit Fabric ziet nooit je code, gegevens of prompts.</value>

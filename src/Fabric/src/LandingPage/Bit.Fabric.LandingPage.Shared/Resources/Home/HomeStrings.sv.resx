@@ -446,7 +446,7 @@
     <value>Eller se själv</value>
   </data>
   <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
-    <value>Läs webbplatsen själv, eller fråga vår assistent, utan konto: chatta med den, eller ring den till och med. Den läser varje sida och vår offentliga källkod. Vi sparar inte samtalet. Vi antecknar bara vad som oroar dig, med några få ord och utan ditt namn, och tar bort en bild du bifogar efter några timmar.</value>
+    <value>Läs webbplatsen själv, eller fråga vår assistent: chatta med den, eller ring den till och med. Den läser varje sida och källkoden, och den här chatten stannar på din enhet: våra servrar sparar den inte.</value>
   </data>
   <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
     <value>Fråga vår assistent</value>

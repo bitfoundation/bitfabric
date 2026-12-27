@@ -164,9 +164,18 @@ else
                             <BitText Typography="BitTypography.H6" Element="@cardHeading">@app.Name</BitText>
                             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@app.Text</BitText>
                             <ul class="ah-try-links" aria-label="@Localizer[nameof(LandingStrings.AppHomeOpen), app.Name]">
-                                @foreach (var link in app.Links.Where(link => string.IsNullOrEmpty(link.Url) is false))
+                                @foreach (var link in app.Links)
                                 {
-                                    <li><BitButton Variant="BitVariant.Outline" Size="BitSize.Small" Href="@link.Url" Target="_blank">@link.Platform</BitButton></li>
+                                    <li>
+                                        @if (string.IsNullOrEmpty(link.Url))
+                                        {
+                                            <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" Disabled>@link.Platform <small>@Localizer[nameof(LandingStrings.AppHomeComingSoon)]</small></BitButton>
+                                        }
+                                        else
+                                        {
+                                            <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" Href="@link.Url" Target="_blank">@link.Platform</BitButton>
+                                        }
+                                    </li>
                                 }
                             </ul>
                         </article>

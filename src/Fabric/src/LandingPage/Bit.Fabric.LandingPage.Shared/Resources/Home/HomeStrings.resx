@@ -446,7 +446,7 @@
         <value>Or see for yourself</value>
     </data>
     <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
-        <value>Read the site yourself, or ask our assistant, no account needed: chat with it, or even call it. It reads every page and our public source code. We don't keep the conversation. We only note what worries you, in a few words without your name, and we delete a picture you attach after a few hours.</value>
+        <value>Read the site yourself, or ask our assistant: chat with it, or even call it. It reads every page and the source code, and this chat stays on your device: our servers don't keep it.</value>
     </data>
     <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
         <value>Ask our assistant</value>
