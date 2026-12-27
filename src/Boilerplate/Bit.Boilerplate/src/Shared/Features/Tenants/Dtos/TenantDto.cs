@@ -24,6 +24,9 @@ public partial class TenantDto
     /// </summary>
     public const string DOMAIN_REGEX_PATTERN = "^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,}$";
 
+    /// <summary>How long a verified domain keeps serving its tenant after its TXT record is found gone.</summary>
+    public static readonly TimeSpan DomainRecordGracePeriod = TimeSpan.FromDays(7);
+
     public const string ACCENT_COLOR_REGEX_PATTERN = "^#[0-9a-fA-F]{6}$";
 
     public Guid Id { get; set; }
@@ -52,6 +55,11 @@ public partial class TenantDto
     /// When the server found the TXT record. Until then the domain serves nothing.
     /// </summary>
     public DateTimeOffset? DomainVerifiedOn { get; set; }
+
+    /// <summary>
+    /// Since when a verified domain's TXT record is gone; the domain stops serving this tenant <see cref="DomainRecordGracePeriod"/> later.
+    /// </summary>
+    public DateTimeOffset? DomainRecordMissingSince { get; set; }
 
     /// <summary>The tenant's logo (See <see cref="GetLogoUrl(Uri)"/>). Read only: set through <c>UploadTenantLogo</c>.</summary>
     public Guid? LogoId { get; set; }

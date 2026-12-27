@@ -103,6 +103,9 @@ public sealed class BackgroundJobsSamples
         ("AuditEntriesRetentionJobRunner", new("AuditEntriesRetentionJobRunner", "Features/Audit", "EnforceRetention", 520, (_, _, _) => RecurringArgs), "0 0 * * *"),
         ("UnconfirmedUsersRetentionJobRunner", new("UnconfirmedUsersRetentionJobRunner", "Features/Identity", "EnforceRetention", 180, (_, _, _) => RecurringArgs), "0 0 * * *"),
         ("OAuthRetentionJobRunner", new("OAuthRetentionJobRunner", "Features/Identity/OAuth", "EnforceRetention", 120, (_, _, _) => RecurringArgs), "0 0 * * *"),
+        //#if (multitenant == true)
+        ("TenantDomainsCheckJobRunner", new("TenantDomainsCheckJobRunner", "Features/Tenants", "CheckDomains", 640, (_, _, _) => RecurringArgs), "0 0 * * *"),
+        //#endif
         //#if (notification == true)
         ("PushSubscriptionsRetentionJobRunner", new("PushSubscriptionsRetentionJobRunner", "Features/PushNotification", "EnforceRetention", 90, (_, _, _) => RecurringArgs), "0 0 * * *"),
         //#endif

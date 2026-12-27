@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (تأیید نشده)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>رکورد TXT دامنهٔ {0} دیگر نیست. دوباره اضافه و تأییدش کنید، وگرنه {0} از {1} دیگر این مستأجر را باز نمی‌کند.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>قبل از انتشار اپ، مشخص کنید چه کسی می‌تواند دامنهٔ اختصاصی داشته باشد</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>نام مستأجر زیردامنه‌ای از دامنهٔ خودتان می‌سازد که کنترلش دست شماست. ولی کنترل دامنهٔ اختصاصی دست مشتری شماست، و لینک‌های ورود و بازنشانی رمز عبور که اپ شما برای کاربران ایمیل می‌کند، روی همان دامنه باز می‌شوند. پس در پروژهٔ خودتان محدودش کنید، مثلاً فقط برای مشتریان پلن پولی. این پروژه تصمیمش را به شما سپرده است، چون به کسب‌وکار شما بستگی دارد.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} شما را برای پیوستن به {1} دعوت کرده است. {2} را باز کنید و وارد شوید تا در آن مستأجر باشید.</value>
   </data>

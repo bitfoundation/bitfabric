@@ -205,6 +205,15 @@
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (لم يتم التحقق)</value>
   </data>
+  <data name="TenantDomainRecordMissing" xml:space="preserve">
+    <value>لم يعد سجل TXT الخاص بـ {0} موجودًا. أضفه مرة أخرى وتحقق منه، وإلا فسيتوقف {0} عن فتح هذا المستأجر في {1}.</value>
+  </data>
+  <data name="TenantDomainLimitTitle" xml:space="preserve">
+    <value>قبل إطلاق تطبيقك، حدّد من يمكنه امتلاك نطاق خاص به</value>
+  </data>
+  <data name="TenantDomainLimitMessage" xml:space="preserve">
+    <value>اسم المستأجر ينشئ نطاقًا فرعيًا من نطاقك أنت، ويبقى تحت سيطرتك. أما النطاق المخصص فيتحكم فيه عميلك، وروابط تسجيل الدخول وإعادة تعيين كلمة المرور التي يرسلها تطبيقك إلى المستخدمين بالبريد الإلكتروني تُفتح عليه. لذا قيّده في مشروعك، مثلًا لعملاء خطتك المدفوعة فقط. يترك هذا المشروع القرار لك، لأنه يعتمد على نشاطك التجاري.</value>
+  </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>قام {0} بدعوتك للانضمام إلى {1}. افتح {2} وسجل الدخول لتكون في هذا المستأجر.</value>
   </data>

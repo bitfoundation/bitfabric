@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Je krijgt deze e-mail omdat {0} je e-mailadres heeft ingevoerd. Als je deze persoon niet kent, kun je deze e-mail negeren.</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>{0} opent {1} binnenkort niet meer</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>Het TXT-record van {0} is weg</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>Voeg het uiterlijk {0} opnieuw toe.</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>Het TXT-record dat bewijst dat {0} van jou is, staat niet meer in de DNS ervan. Voeg het uiterlijk {2} opnieuw toe, anders opent {0} {1} niet meer.</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>Kies Bewerken bij {0} om de naam en waarde van het record te zien, en verifieer het daar zodra het terug is.</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>Record bekijken</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>Je krijgt deze e-mail omdat je beheerder van {0} bent.</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Nieuwe aanmelding bij je account</value>

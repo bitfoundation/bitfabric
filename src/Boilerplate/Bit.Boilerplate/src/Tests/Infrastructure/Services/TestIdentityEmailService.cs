@@ -86,5 +86,11 @@ public partial class TestIdentityEmailService : IdentityEmailService
         captureStore.Add(new() { Kind = CapturedEmailKind.TenantInvitation, ToEmailAddress = user.Email!, Link = link });
         return Task.CompletedTask;
     }
+
+    public override Task SendTenantDomainRecordMissing(User user, string tenantTitle, string domain, DateTimeOffset servesUntil, Uri webAppUrl, CancellationToken cancellationToken)
+    {
+        captureStore.Add(new() { Kind = CapturedEmailKind.TenantDomainRecordMissing, ToEmailAddress = user.Email! });
+        return Task.CompletedTask;
+    }
     //#endif
 }

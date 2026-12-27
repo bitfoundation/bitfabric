@@ -278,6 +278,27 @@
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>आपको यह ईमेल इसलिए मिला है क्योंकि {0} ने आपका ईमेल पता दर्ज किया है। अगर आप उन्हें नहीं जानते, तो आप इस ईमेल को अनदेखा कर सकते हैं।</value>
   </data>
+  <data name="TenantDomainRecordMissingSubject" xml:space="preserve">
+    <value>{0} {1} को खोलना बंद कर देगा</value>
+  </data>
+  <data name="TenantDomainRecordMissingHeading" xml:space="preserve">
+    <value>{0} का TXT रिकॉर्ड अब नहीं है</value>
+  </data>
+  <data name="TenantDomainRecordMissingPreheader" xml:space="preserve">
+    <value>{0} तक इसे फिर से जोड़ें।</value>
+  </data>
+  <data name="TenantDomainRecordMissingBody" xml:space="preserve">
+    <value>{0} आपका है, यह साबित करने वाला TXT रिकॉर्ड अब इसके DNS में नहीं है। इसे {2} तक फिर से जोड़ें, नहीं तो {0} {1} को खोलना बंद कर देगा।</value>
+  </data>
+  <data name="TenantDomainRecordMissingHow" xml:space="preserve">
+    <value>रिकॉर्ड का नाम और मान देखने के लिए {0} पर संपादित करें चुनें, और रिकॉर्ड वापस आने पर उसे वहीं सत्यापित करें।</value>
+  </data>
+  <data name="TenantDomainRecordMissingButton" xml:space="preserve">
+    <value>रिकॉर्ड देखें</value>
+  </data>
+  <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
+    <value>आपको यह ईमेल इसलिए मिला क्योंकि आप {0} के एडमिन हैं।</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>आपके खाते में नया साइन-इन</value>

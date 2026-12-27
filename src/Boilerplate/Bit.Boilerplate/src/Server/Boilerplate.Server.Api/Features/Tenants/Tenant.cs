@@ -43,6 +43,12 @@ public partial class Tenant
     public DateTimeOffset? DomainVerifiedOn { get; set; }
 
     /// <summary>
+    /// When the daily check first found the verified domain's TXT record gone (See <see cref="TenantDomainsCheckJobRunner"/>); null while it is there.
+    /// </summary>
+    [NotAudited]
+    public DateTimeOffset? DomainRecordMissingSince { get; set; }
+
+    /// <summary>
     /// The tenant's logo, shown in place of the app's own. An attachment under an id of its own, new with each upload, so
     /// no cache holds an old one under the address of the new (See AttachmentController.UploadTenantLogo).
     /// </summary>
