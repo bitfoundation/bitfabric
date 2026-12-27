@@ -212,7 +212,7 @@
     <value>Begrenzen Sie vor dem Start Ihrer App, wer eine eigene Domain haben kann</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>Der Name eines Mandanten ergibt eine Subdomain Ihrer eigenen Domain, die in Ihrer Hand bleibt. Eine eigene Domain liegt in der Hand Ihres Kunden, und Ihre App vertraut ihr: Ihre E-Mails, auch Anmeldelinks, führen dorthin. Begrenzen Sie das deshalb in Ihrem Projekt, zum Beispiel auf Kunden mit Ihrem kostenpflichtigen Tarif. Dieses Projekt überlässt Ihnen die Entscheidung, weil sie von Ihrem Geschäft abhängt.</value>
+    <value>Der Name eines Mandanten ergibt eine Subdomain Ihrer eigenen Domain, die in Ihrer Hand bleibt. Eine eigene Domain liegt in der Hand Ihres Kunden, und die Links zum Anmelden und zum Zurücksetzen des Passworts, die Ihre App per E-Mail verschickt, öffnen sich dort. Begrenzen Sie das deshalb in Ihrem Projekt, zum Beispiel auf Kunden mit Ihrem kostenpflichtigen Tarif. Dieses Projekt überlässt Ihnen die Entscheidung, weil sie von Ihrem Geschäft abhängt.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, um in diesem Mandanten zu sein.</value>

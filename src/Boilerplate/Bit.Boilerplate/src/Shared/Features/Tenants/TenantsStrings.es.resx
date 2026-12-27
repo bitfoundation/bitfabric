@@ -212,7 +212,7 @@
     <value>Antes de publicar tu app, limita quién puede tener un dominio propio</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>El nombre de un inquilino crea un subdominio de tu propio dominio, que sigue en tus manos. Un dominio personalizado está en manos de tu cliente, y tu app confía en él: sus correos, incluidos los enlaces de inicio de sesión, llevan a ese dominio. Por eso, limítalo en tu proyecto, por ejemplo a los clientes de tu plan de pago. Este proyecto te deja esa decisión, porque depende de tu negocio.</value>
+    <value>El nombre de un inquilino crea un subdominio de tu propio dominio, que sigue en tus manos. Un dominio personalizado lo controla tu cliente, y los enlaces para iniciar sesión y restablecer la contraseña que tu app envía por correo se abren en él. Por eso, limítalo en tu proyecto, por ejemplo a los clientes de tu plan de pago. Este proyecto te deja esa decisión, porque depende de tu negocio.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
     <value>{0} te ha invitado a unirte a {1}. Abre {2} e inicia sesión para estar en ese inquilino.</value>
