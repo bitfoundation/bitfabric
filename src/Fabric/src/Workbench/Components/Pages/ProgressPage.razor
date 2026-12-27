@@ -90,11 +90,11 @@
                                     <span dir="auto">@task.Agent</span>
                                     @if (task.IsFinished is false)
                                     {
-                                        <span class="agent-state" dir="@WorkbenchTextDirection.OfWorkbench">@(task.IsAgentActive ? Localizer[nameof(WorkbenchStrings.ProgressAgentActive)].Value : Localizer[nameof(WorkbenchStrings.ProgressAgentLastSeen), WorkbenchTimes.Ago(task.SeenAt ?? task.UpdatedAt, Localizer)].Value)</span>
+                                        <span class="agent-state" dir="@WorkbenchTextDirection.OfWorkbench">@(task.IsAgentActive ? Localizer[nameof(WorkbenchStrings.ProgressAgentActive)].Value : Localizer[nameof(WorkbenchStrings.ProgressAgentLastSeen), WorkbenchTimes.Ago(task.SeenAt ?? task.UpdatedAt, reviewSession.ViewerTimeZone, Localizer)].Value)</span>
                                     }
                                 </span>
-                                <span class="meta-item" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressStarted), WorkbenchTimes.Ago(task.CreatedAt, Localizer)]</span>
-                                <span class="meta-item" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressUpdated), WorkbenchTimes.Ago(task.UpdatedAt, Localizer)]</span>
+                                <span class="meta-item" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressStarted), WorkbenchTimes.Ago(task.CreatedAt, reviewSession.ViewerTimeZone, Localizer)]</span>
+                                <span class="meta-item" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressUpdated), WorkbenchTimes.Ago(task.UpdatedAt, reviewSession.ViewerTimeZone, Localizer)]</span>
                             </div>
                             <div class="overall">
                                 <BitProgress Percent="task.Percent" Thickness="8" Rounded
@@ -122,10 +122,10 @@
                                         @foreach (var step in task.StepsForYou)
                                         {
                                             @* Steps and questions sit side by side here and may share an id, so their keys say which is which. *@
-                                            <div class="todo" @key="@($"step:{step.Id}")" data-step-id="@step.Id">
+                                            <div class="todo" @key="@($"step:{step.Id}")" data-step-id="@step.Id" role="group" aria-labelledby="@($"todo-{step.Id}")">
                                                 <div class="todo-head">
                                                     <span class="todo-icon" aria-hidden="true"><BitIcon IconName="@BitIconName.Contact" Size="BitSize.Small" /></span>
-                                                    <strong class="todo-text as-written" dir="@Dir(step.Text, textDir)">@step.Text</strong>
+                                                    <h3 id="@($"todo-{step.Id}")" class="todo-text as-written" dir="@Dir(step.Text, textDir)">@step.Text</h3>
                                                 </div>
                                                 @if (string.IsNullOrWhiteSpace(step.Detail) is false)
                                                 {
@@ -143,16 +143,16 @@
 
                                         @foreach (var ask in task.OpenAsks)
                                         {
-                                            <ProgressAskCard @key="@($"ask:{ask.Id}")" Ask="ask" Agent="@task.Agent" TaskDirection="@textDir" CanAnswer="canAnswer" CanStoreSecret="reviewSession.CanStoreSecrets(task)"
+                                            <ProgressAskCard @key="@($"ask:{ask.Id}")" Ask="ask" TaskId="@task.Id" Agent="@task.Agent" TaskDirection="@textDir" CanAnswer="canAnswer" CanStoreSecret="reviewSession.CanStoreSecrets(task)"
                                                              OnAnswer="(a, choices, text) => Answer(task, a, choices, text)" OnSecret="(a, secret) => StoreSecret(task, a, secret)" />
                                         }
                                     </section>
                                 }
-                                else if (task.IsFinished is false)
+                                else if (task.IsFinished is false && task.IsAgentActive)
                                 {
-                                    <div class="nothing-for-you" role="status">
+                                    <div class="nothing-for-you" role="status" dir="@WorkbenchTextDirection.OfWorkbench">
                                         <BitIcon IconName="@BitIconName.CompletedSolid" Color="BitColor.Success" />
-                                        <span dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressNothingForYou), task.Agent]</span>
+                                        <span>@Localizer[nameof(WorkbenchStrings.ProgressNothingForYou), task.Agent]</span>
                                     </div>
                                 }
 
@@ -184,7 +184,10 @@
                                         <ol class="step-list">
                                             @foreach (var step in task.Steps)
                                             {
-                                                <li @key="step.Id" class="step status-@step.Status.ToString().ToLowerInvariant() @(step.Owner is WorkbenchProgressOwner.You ? "yours" : null)" data-step-id="@step.Id">
+                                                // The task ended while this step was running, so nothing is in progress any more.
+                                                var wasCutOff = task.IsFinished && step.Status is WorkbenchProgressStepStatus.Doing;
+
+                                                <li @key="step.Id" class="step @(wasCutOff ? null : $"status-{step.Status.ToString().ToLowerInvariant()}") @(step.Owner is WorkbenchProgressOwner.You ? "yours" : null)" data-step-id="@step.Id">
                                                     <span class="step-marker" aria-hidden="true">
                                                         @if (step.Status is WorkbenchProgressStepStatus.Doing && step.Owner is WorkbenchProgressOwner.Agent && task.IsFinished is false)
                                                         {
@@ -202,7 +205,10 @@
                                                             {
                                                                 <span class="owner">@Localizer[nameof(WorkbenchStrings.ProgressYou)]</span>
                                                             }
-                                                            <span class="step-state">@Localizer[$"ProgressStep{step.Status}"]</span>
+                                                            @if (wasCutOff is false)
+                                                            {
+                                                                <span class="step-state">@Localizer[$"ProgressStep{step.Status}"]</span>
+                                                            }
                                                         </div>
                                                         @if (string.IsNullOrWhiteSpace(step.Detail) is false && (step.Owner is WorkbenchProgressOwner.Agent || step.Status is not WorkbenchProgressStepStatus.Doing))
                                                         {
@@ -270,6 +276,11 @@
                                                 <DictationButton Value="@Draft(task)" ValueChanged="(string? heard) => SetDraft(task, heard)" Class="composer-dictation" />
                                             </div>
                                         </div>
+                                        <NotifyToggle />
+                                    }
+                                    else if (task.IsFinished)
+                                    {
+                                        <p class="empty" dir="@WorkbenchTextDirection.OfWorkbench">@Localizer[nameof(WorkbenchStrings.ProgressTaskOver), task.Agent]</p>
                                     }
                                     <ol class="feed" aria-label="@Localizer[nameof(WorkbenchStrings.ProgressActivity)]">
                                         @foreach (var entry in Enumerable.Reverse(task.Feed))
@@ -281,11 +292,11 @@
                                                         {
                                                             <span class="tone-dot" role="img" aria-label="@Localizer[$"ProgressNote{toned}"]" title="@Localizer[$"ProgressNote{toned}"]"></span>
                                                         }
-                                                        <span class="as-written" dir="auto">@(entry.FromYou ? entry.Author : task.Agent)</span>
+                                                        <span class="as-written" dir="auto">@(string.IsNullOrEmpty(entry.Author) ? task.Agent : entry.Author)</span>
                                                     </span>
                                                     <span class="entry-end">
-                                                        <time dir="@WorkbenchTextDirection.OfWorkbench" datetime="@entry.At.ToString("O", CultureInfo.InvariantCulture)">@WorkbenchTimes.Ago(entry.At, Localizer)</time>
-                                                        @if (canRemove)
+                                                        <time dir="@WorkbenchTextDirection.OfWorkbench" datetime="@entry.At.ToString("O", CultureInfo.InvariantCulture)">@WorkbenchTimes.Ago(entry.At, reviewSession.ViewerTimeZone, Localizer)</time>
+                                                        @if (canRemove && entry.CanBeRemoved)
                                                         {
                                                             <BitButton IconOnly Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.TertiaryForeground" IconName="@BitIconName.Cancel" Class="entry-remove"
                                                                        Title="@Localizer[nameof(WorkbenchStrings.ProgressRemoveEntry)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.ProgressRemoveEntry)]"
@@ -314,9 +325,20 @@
                                 @if (reviewSession.CanDelete(task))
                                 {
                                     <div class="danger">
-                                        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.Error" IconName="@BitIconName.Delete" OnClick="() => DeleteTask(task)">
-                                            @Localizer[confirmingDeleteId == task.Id ? nameof(WorkbenchStrings.ProgressDeleteConfirm) : nameof(WorkbenchStrings.ProgressDelete)]
-                                        </BitButton>
+                                        @if (confirmingDeleteId == task.Id)
+                                        {
+                                            @* Cancel stands where Delete stood, so a double press deletes nothing. *@
+                                            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.Error" IconName="@BitIconName.Delete" OnClick="() => DeleteTask(task)">@Localizer[nameof(WorkbenchStrings.ProgressDeleteConfirm)]</BitButton>
+                                            <BitButton Variant="BitVariant.Outline" Size="BitSize.Small" Class="danger-cancel" OnClick="() => confirmingDeleteId = null">@Localizer[nameof(WorkbenchStrings.Cancel)]</BitButton>
+                                        }
+                                        else
+                                        {
+                                            @if (task.IsFinished is false)
+                                            {
+                                                <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.CircleStop" OnClick="() => reviewSession.StopTask(task)">@Localizer[nameof(WorkbenchStrings.ProgressStop)]</BitButton>
+                                            }
+                                            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.Error" IconName="@BitIconName.Delete" OnClick="() => confirmingDeleteId = task.Id">@Localizer[nameof(WorkbenchStrings.ProgressDelete)]</BitButton>
+                                        }
                                     </div>
                                 }
                             </div>

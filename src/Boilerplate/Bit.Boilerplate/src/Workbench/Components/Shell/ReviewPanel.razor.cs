@@ -3,29 +3,27 @@ using Microsoft.AspNetCore.Components.Web;
 namespace Boilerplate.Workbench.Components.Shell;
 
 /// <summary>
-/// The Review tab: the page's status, whether an agent is listening, the composer for a pinned comment and the page's
+/// The Review tab: the page's status, whether an agent hears this page, the composer for a pinned comment and the page's
 /// threads. Comments can always be written; the page's status and the notifications need dev mode on this machine.
 /// </summary>
 public partial class ReviewPanel
 {
     private bool showDone;
-    private bool notificationsBlocked;
     private bool isSending;
-    // The thread whose delete button was pressed once and now asks to be pressed again.
+    private NotifyToggle? notifyToggle;
+    // The thread whose Delete was pressed and now asks for sure.
     private string? confirmingDeleteId;
     // The selected thread the list last followed, and whether it was done then.
     private (string Id, bool IsDone)? followedThread;
 
     [AutoInject] private WorkbenchReviewSession session = default!;
-    [AutoInject] private WorkbenchStore store = default!;
-    [AutoInject] private Bit.Butil.Notification notification = default!;
-    [AutoInject] private Bit.Butil.ServiceWorker serviceWorker = default!;
+    [AutoInject] private WorkbenchDraftStore draftStore = default!;
     [AutoInject] private Bit.Butil.WebAudio webAudio = default!;
 
     [Parameter] public WorkbenchPageInfo Page { get; set; } = default!;
 
-    /// <summary>What's typed for a comment or a reply, which the page keeps as this panel comes and goes.</summary>
-    [Parameter] public WorkbenchReviewDrafts Drafts { get; set; } = new();
+    /// <summary>Whether the review document couldn't be opened, which the panel says instead of listing no comments.</summary>
+    [Parameter] public bool IsOpenFailed { get; set; }
 
     /// <summary>The spot a new comment is being written for; while it is set, the composer shows.</summary>
     [Parameter] public WorkbenchReviewAnchor? PendingAnchor { get; set; }
@@ -37,7 +35,8 @@ public partial class ReviewPanel
     /// <summary>Opens the view a comment was left on, with the page state it had.</summary>
     [Parameter] public EventCallback<WorkbenchReviewThread> OnShow { get; set; }
 
-    [Parameter] public EventCallback<string> OnSend { get; set; }
+    /// <summary>Saves the comment written; false when it couldn't be saved, and then its text stays in the field.</summary>
+    [Parameter] public Func<string, Task<bool>>? OnSend { get; set; }
 
     [Parameter] public EventCallback OnCancel { get; set; }
 
@@ -58,31 +57,39 @@ public partial class ReviewPanel
 
     private int DoneCount => PageThreads.Count(t => t.Status is WorkbenchReviewStatus.Done);
 
+    /// <summary>The agent that hears this page's comments, or null when none does, or when they never leave this tab.</summary>
+    private WorkbenchReviewAgentInfo? Agent => session.ReachesAgents ? session.AgentOf(Page.Key) : null;
+
     private string AgentLine
     {
         get
         {
-            if (session.CanWrite is false)
-                return Localizer[nameof(WorkbenchStrings.AgentOffline)];
+            if (Agent is not { } agent)
+                return Localizer[session.CanWrite ? nameof(WorkbenchStrings.NoAgentListening) : nameof(WorkbenchStrings.AgentOffline)];
 
-            if (session.Agent is not { IsActive: true } agent)
-                return Localizer[nameof(WorkbenchStrings.NoAgentListening)];
-
-            if (agent.ThreadId is not null && session.Threads.FirstOrDefault(t => t.Id == agent.ThreadId) is { } thread)
+            if (session.Threads.FirstOrDefault(t => t.Id == agent.ThreadId && t.Status is WorkbenchReviewStatus.Working) is { } thread)
                 return Localizer[nameof(WorkbenchStrings.AgentWorkingOn), agent.Name, thread.Number];
 
             return Localizer[nameof(WorkbenchStrings.AgentListening), agent.Name];
         }
     }
 
-    /// <summary>Whether a comment waits for an answer that no connected agent is there to give.</summary>
+    /// <summary>Whether a comment waits for an answer that no agent is there to give.</summary>
     private bool IsWaitingForAgent(WorkbenchReviewThread thread)
     {
         return thread.Status is not WorkbenchReviewStatus.Done
             && thread.Messages.LastOrDefault() is { FromAgent: false }
             && session.CanChange(thread.Id)
-            && (session.CanWrite is false || session.Agent is not { IsActive: true });
+            && Agent is null;
     }
+
+    private string? CommentDraft => draftStore.TextOf(WorkbenchDraft.Comment(Page.Key));
+
+    private void WriteComment(string? text) => draftStore.Write(WorkbenchDraft.Comment(Page.Key), text);
+
+    private string? ReplyDraft(WorkbenchReviewThread thread) => draftStore.TextOf(WorkbenchDraft.Reply(thread.Id));
+
+    private void WriteReply(WorkbenchReviewThread thread, string? text) => draftStore.Write(WorkbenchDraft.Reply(thread.Id), text);
 
     protected override void OnInitialized()
     {
@@ -102,15 +109,11 @@ public partial class ReviewPanel
         followedThread = thread;
     }
 
-    /// <summary>Names a comment's element by its component and text, or "this spot" when neither is known.</summary>
-    private string DescribeAnchor(WorkbenchReviewAnchor anchor)
-    {
-        var text = string.IsNullOrWhiteSpace(anchor.Text) ? null : $"“{anchor.Text}”";
+    /// <summary>Names a comment's spot by its text; one without text by its component, or as "this spot" when neither is known.</summary>
+    private string DescribeAnchor(WorkbenchReviewAnchor anchor) => anchor.Title ?? Localizer[nameof(WorkbenchStrings.ThisSpot)];
 
-        return string.Join(" · ", new[] { anchor.Component, text }.Where(part => part is not null)) is { Length: > 0 } description
-            ? description
-            : Localizer[nameof(WorkbenchStrings.ThisSpot)];
-    }
+    /// <summary>The way a text of a comment reads: a Persian one from the right, also when it starts with a name in Latin letters.</summary>
+    private static string DirectionOf(string text) => WorkbenchTextDirection.Of(text, WorkbenchTextDirection.LeftToRight);
 
     /// <summary>A short line naming the view a comment was left on: its device, theme, language and data state.</summary>
     private string DescribeView(WorkbenchScenario scenario)
@@ -127,37 +130,40 @@ public partial class ReviewPanel
 
     private Task Select(WorkbenchReviewThread thread)
     {
-        Drafts.Reply = null;
         confirmingDeleteId = null;
 
         return OnSelect.InvokeAsync(thread);
     }
 
     /// <summary>
-    /// Sends the draft, which is cleared only once it is sent; the click also unlocks audio for the reply tone, and may
-    /// turn reply notifications on.
+    /// Sends the comment written, which stays in the field with a message when it couldn't be saved; the click also unlocks
+    /// audio for the reply tone, and may turn notifications on.
     /// </summary>
     private async Task Send()
     {
-        if (string.IsNullOrWhiteSpace(Drafts.Comment) || isSending)
+        if (CommentDraft is not { } text || string.IsNullOrWhiteSpace(text) || isSending)
             return;
 
-        var text = Drafts.Comment;
         isSending = true;
-        showDone = false;
 
         try
         {
             await UnlockAudio();
-            await OnSend.InvokeAsync(text);
-            Drafts.Comment = null;
+
+            if (OnSend is null || await OnSend(text) is false)
+            {
+                SnackBarService.Error(Localizer[nameof(WorkbenchStrings.CommentNotSaved)]);
+                return;
+            }
+
+            showDone = false;
         }
         finally
         {
             isSending = false;
         }
 
-        await AskToNotify();
+        await OfferToNotify();
     }
 
     /// <summary>Unlocks audio for the reply tone, which browsers allow only after a click; a failure doesn't stop the click's work.</summary>
@@ -172,51 +178,11 @@ public partial class ReviewPanel
         }
     }
 
-    /// <summary>Offers reply notifications once, after the reviewer's first comment or reply, unless the browser denied them.</summary>
-    private async Task AskToNotify()
-    {
-        if (session.CanWrite is false || store.WasAskedToNotify || store.ReplyNotifications)
-            return;
+    private Task OfferToNotify() => notifyToggle?.Offer() ?? Task.CompletedTask;
 
-        store.MarkAskedToNotify();
+    private Task CancelPending() => OnCancel.InvokeAsync();
 
-        if (await notification.GetPermission() is Bit.Butil.NotificationPermission.Denied)
-            return;
-
-        await SetReplyNotifications(true);
-    }
-
-    /// <summary>
-    /// Turning on asks the browser's permission and registers the service worker that opens a notification's page;
-    /// a refusal leaves notifications off and says so.
-    /// </summary>
-    private async Task SetReplyNotifications(bool on)
-    {
-        notificationsBlocked = false;
-
-        if (on)
-        {
-            await webAudio.Resume();
-
-            if (await notification.RequestPermission() is not Bit.Butil.NotificationPermission.Granted)
-            {
-                notificationsBlocked = true;
-                store.SetReplyNotifications(false);
-                return;
-            }
-
-            await serviceWorker.Register("/workbench-sw.js");
-        }
-
-        store.SetReplyNotifications(on);
-    }
-
-    private Task CancelPending()
-    {
-        Drafts.Comment = null;
-
-        return OnCancel.InvokeAsync();
-    }
+    private void Reload() => NavigationManager.Refresh(forceReload: true);
 
     /// <summary>Ctrl+Enter, or Cmd+Enter on a Mac, sends the comment.</summary>
     private Task SendOnCtrlEnter(KeyboardEventArgs e) => IsSendKey(e) ? Send() : Task.CompletedTask;
@@ -228,24 +194,24 @@ public partial class ReviewPanel
 
     private async Task Reply(WorkbenchReviewThread thread)
     {
-        if (string.IsNullOrWhiteSpace(Drafts.Reply))
+        if (ReplyDraft(thread) is not { } text || string.IsNullOrWhiteSpace(text))
             return;
 
-        await UnlockAudio();
-        session.Reply(thread.Id, ReviewerName, Drafts.Reply);
-        Drafts.Reply = null;
-        await AskToNotify();
-    }
-
-    /// <summary>Deletes a thread on the second press; the first turns the button into a question.</summary>
-    private void Delete(WorkbenchReviewThread thread)
-    {
-        if (confirmingDeleteId != thread.Id)
+        if (session.Reply(thread.Id, ReviewerName, text) is false)
         {
-            confirmingDeleteId = thread.Id;
+            SnackBarService.Error(Localizer[nameof(WorkbenchStrings.CommentNotSaved)]);
             return;
         }
 
+        // Out of the field before anything is awaited, so a second press sends nothing more.
+        draftStore.Forget(WorkbenchDraft.Reply(thread.Id));
+
+        await UnlockAudio();
+        await OfferToNotify();
+    }
+
+    private void Delete(WorkbenchReviewThread thread)
+    {
         confirmingDeleteId = null;
         session.Delete(thread.Id);
     }

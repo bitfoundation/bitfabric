@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Bunit;
 using Microsoft.AspNetCore.Components.Web;
 
@@ -23,6 +24,22 @@ public class ReviewPanelTests
         return session;
     }
 
+    /// <summary>Waits for a message over the page. One nobody listened for yet is kept for the first who does, and a listener is held weakly, so it is kept here until then.</summary>
+    private static async Task ExpectMessage(BunitContext ctx, string message)
+    {
+        var shown = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        Func<object?, Task> listener = payload =>
+        {
+            shown.TrySetResult((((string Title, string Body, BitColor Color))payload!).Title);
+            return Task.CompletedTask;
+        };
+
+        ctx.Services.GetRequiredService<PubSubService>().Subscribe(ClientAppMessages.SHOW_SNACK, listener);
+
+        Assert.AreEqual(message, await shown.Task.WaitAsync(TimeSpan.FromSeconds(15)));
+        GC.KeepAlive(listener);
+    }
+
     private IRenderedComponent<ReviewPanel> Render(BunitContext ctx, Action<ComponentParameterCollectionBuilder<ReviewPanel>>? parameters = null)
     {
         return ctx.Render<ReviewPanel>(p =>
@@ -39,7 +56,16 @@ public class ReviewPanelTests
         await OpenSession(ctx);
 
         List<string> sent = [];
-        var cut = Render(ctx, p => p.Add(x => x.PendingAnchor, anchor).Add(x => x.OnSend, (string text) => sent.Add(text)));
+        var cut = Render(ctx, p => p.Add(x => x.PendingAnchor, anchor).Add(x => x.OnSend, Save));
+
+        // As the page does: the draft goes once the comment is saved.
+        Task<bool> Save(string text)
+        {
+            sent.Add(text);
+            ctx.Services.GetRequiredService<WorkbenchDraftStore>().Forget(WorkbenchDraft.Comment(page.Key));
+
+            return Task.FromResult(true);
+        }
 
         var composer = cut.Find($"textarea[aria-label='{WorkbenchStrings.NewComment}']");
 
@@ -64,13 +90,30 @@ public class ReviewPanelTests
     }
 
     [TestMethod]
+    public async Task ACommentsTime_Should_BeTheViewersOwn()
+    {
+        await using var ctx = WorkbenchBunit.Create();
+
+        // A zone no machine that runs the tests is in: a quarter of an hour off everyone else's.
+        ctx.JSInterop.SetupModule(i => i.Identifier is "Intl.DateTimeFormat").Setup<JsonElement>("resolvedOptions").SetResult(JsonSerializer.SerializeToElement(new { timeZone = "Pacific/Chatham" }));
+
+        var session = await OpenSession(ctx);
+        var id = (await session.AddThread(page.Key, "", anchor, "Sarah", "Align the icons", null))!;
+        var at = session.Threads.Single(t => t.Id == id).Messages.Single().At;
+
+        var time = Render(ctx, p => p.Add(x => x.SelectedThreadId, id)).Find(".message-time").TextContent;
+
+        Assert.AreEqual(TimeZoneInfo.ConvertTimeBySystemTimeZoneId(at, "Pacific/Chatham").ToString("g", CultureInfo.CurrentUICulture), time);
+    }
+
+    [TestMethod]
     public async Task TheSendButton_Should_WaitForText()
     {
         await using var ctx = WorkbenchBunit.Create();
         await OpenSession(ctx);
 
         string? sent = null;
-        var cut = Render(ctx, p => p.Add(x => x.PendingAnchor, anchor).Add(x => x.OnSend, (string text) => sent = text));
+        var cut = Render(ctx, p => p.Add(x => x.PendingAnchor, anchor).Add(x => x.OnSend, text => Task.FromResult((sent = text) is not null)));
 
         var send = () => cut.FindAll("button").Single(b => b.TextContent.Trim() == WorkbenchStrings.Send);
 
@@ -83,6 +126,71 @@ public class ReviewPanelTests
         send().Click();
 
         cut.WaitForAssertion(() => Assert.AreEqual("Fine", sent));
+    }
+
+    [TestMethod]
+    public async Task ACommentThatCouldNotBeSaved_Should_StayInTheFieldAndSaySo()
+    {
+        await using var ctx = WorkbenchBunit.Create();
+        await OpenSession(ctx);
+
+        var cut = Render(ctx, p => p.Add(x => x.PendingAnchor, anchor).Add(x => x.OnSend, _ => Task.FromResult(false)));
+
+        cut.Find($"textarea[aria-label='{WorkbenchStrings.NewComment}']").Input("Make it blue");
+        cut.FindAll("button").Single(b => b.TextContent.Trim() == WorkbenchStrings.Send).Click();
+
+        await ExpectMessage(ctx, WorkbenchStrings.CommentNotSaved);
+        Assert.AreEqual("Make it blue", cut.Find($"textarea[aria-label='{WorkbenchStrings.NewComment}']").GetAttribute("value"));
+    }
+
+    [TestMethod]
+    public async Task AReplyWrittenWhileTheInviteWasTakenBack_Should_BeKeptAndSaySo()
+    {
+        await using var ctx = WorkbenchBunit.Create(isLocal: false, isInvited: true);
+        var session = await OpenSession(ctx);
+        var id = (await session.AddThread(page.Key, "", anchor, "Sarah", "Align the icons", null))!;
+
+        var cut = Render(ctx, p => p.Add(x => x.SelectedThreadId, id));
+
+        cut.Find($"textarea[aria-label='{WorkbenchStrings.Reply}']").Input("And make them bigger");
+        File.Delete(Path.Combine(WorkbenchFolders.Reviews, "reviewer-key.txt"));
+        cut.FindAll("button").Single(b => b.TextContent.Trim() == WorkbenchStrings.Reply).Click();
+
+        await ExpectMessage(ctx, WorkbenchStrings.CommentNotSaved);
+        Assert.HasCount(1, session.Threads.Single(t => t.Id == id).Messages);
+        Assert.AreEqual("And make them bigger", ctx.Services.GetRequiredService<WorkbenchDraftStore>().TextOf(WorkbenchDraft.Reply(id)));
+    }
+
+    [TestMethod]
+    public async Task AReplyBeingWritten_Should_StayWithItsComment()
+    {
+        await using var ctx = WorkbenchBunit.Create();
+        var session = await OpenSession(ctx);
+        var first = await session.AddThread(page.Key, "", anchor, "Sarah", "First", null);
+        var second = await session.AddThread(page.Key, "", anchor, "Sarah", "Second", null);
+
+        var cut = Render(ctx, p => p.Add(x => x.SelectedThreadId, first));
+        var reply = () => cut.Find($"textarea[aria-label='{WorkbenchStrings.Reply}']");
+
+        reply().Input("For the first");
+        cut.Render(p => p.Add(x => x.SelectedThreadId, second));
+
+        Assert.IsTrue(string.IsNullOrEmpty(reply().GetAttribute("value")), "The other comment's field is empty.");
+
+        cut.Render(p => p.Add(x => x.SelectedThreadId, first));
+
+        Assert.AreEqual("For the first", reply().GetAttribute("value"));
+    }
+
+    [TestMethod]
+    public async Task AReviewThatCouldNotBeOpened_Should_SaySoInsteadOfListingNoComments()
+    {
+        await using var ctx = WorkbenchBunit.Create();
+
+        var cut = Render(ctx, p => p.Add(x => x.IsOpenFailed, true));
+
+        Assert.Contains(WorkbenchStrings.LoadFailed, cut.Find("[role=alert]").TextContent);
+        Assert.IsEmpty(cut.FindAll(".empty"));
     }
 
     [TestMethod]
@@ -115,11 +223,15 @@ public class ReviewPanelTests
         cut.Find($"button[aria-label='{WorkbenchStrings.DeleteComment}']").Click();
 
         Assert.HasCount(1, session.ThreadsOf(page.Key));
-        Assert.Contains(WorkbenchStrings.DeleteCommentConfirm, cut.Markup);
+        Assert.IsEmpty(cut.FindAll($"button[aria-label='{WorkbenchStrings.DeleteComment}']"), "Its place is Cancel's now, so a double press deletes nothing.");
 
+        ButtonWith(WorkbenchStrings.Cancel).Click();
         cut.Find($"button[aria-label='{WorkbenchStrings.DeleteComment}']").Click();
+        ButtonWith(WorkbenchStrings.DeleteCommentConfirm).Click();
 
         cut.WaitForAssertion(() => Assert.IsEmpty(session.ThreadsOf(page.Key)));
+
+        AngleSharp.Dom.IElement ButtonWith(string text) => cut.FindAll("button").Single(b => b.TextContent.Trim() == text);
     }
 
     [TestMethod]

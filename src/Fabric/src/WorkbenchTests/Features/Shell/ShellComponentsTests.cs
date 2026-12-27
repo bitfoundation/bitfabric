@@ -102,6 +102,20 @@ public class ShellComponentsTests
         Assert.Contains(WorkbenchStrings.StoreRuleMicrosoftStore, cut.Markup);
     }
 
+    [TestMethod]
+    public async Task TheNotificationSwitch_Should_FollowTheSavedStateOnceItIsBack()
+    {
+        await using var ctx = WorkbenchBunit.Create();
+
+        var cut = ctx.Render<NotifyToggle>();
+
+        Assert.AreEqual("false", cut.Find("[role='switch']").GetAttribute("aria-checked"));
+
+        ctx.Services.GetRequiredService<WorkbenchStore>().SetReplyNotifications(true);
+
+        cut.WaitForAssertion(() => Assert.AreEqual("true", cut.Find("[role='switch']").GetAttribute("aria-checked")));
+    }
+
     private static AngleSharp.Dom.IElement ButtonNamed<T>(IRenderedComponent<T> cut, string text) where T : IComponent
     {
         return cut.FindAll("button").Single(b => b.TextContent.Trim() == text);

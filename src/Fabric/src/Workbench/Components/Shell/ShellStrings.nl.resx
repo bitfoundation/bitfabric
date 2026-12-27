@@ -313,7 +313,10 @@
         <value>Begrepen. Zodra een AI-agent verbinding maakt, regelt hij dit voor je. Vraag daarvoor gewoon de AI die je gebruikt om het project Workbench te starten.</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
-        <value>Deze kopie is gedeeld, dus je opmerking blijft in dit tabblad. Vraag in je eigen project gewoon de AI die je gebruikt om het project Workbench te starten, dan regelt die opmerkingen zoals deze.</value>
+        <value>Deze link is alleen om te bekijken, dus je opmerking blijft in dit tabblad en is weg na opnieuw laden. Wie hem deelde, kan je een link sturen om te reageren.</value>
+    </data>
+    <data name="CommentNotSaved" xml:space="preserve">
+        <value>Je opmerking kon niet worden opgeslagen. Hij staat er nog; probeer het zo opnieuw.</value>
     </data>
     <data name="AgentListening" xml:space="preserve">
         <value>{0} luistert naar opmerkingen</value>
@@ -451,7 +454,7 @@
         <value>Opmerking vastpinnen</value>
     </data>
     <data name="ReplyNotifications" xml:space="preserve">
-        <value>Laat het me weten als de agent antwoordt</value>
+        <value>Laat het me weten als een agent antwoordt of me nodig heeft</value>
     </data>
     <data name="NotificationsBlocked" xml:space="preserve">
         <value>De browser blokkeert meldingen van deze site. Sta ze toe in de site-instellingen.</value>
@@ -484,7 +487,7 @@
         <value>Laat de plaatsaanduidingen tussen accolades staan zoals in de oorspronkelijke tekst, anders kan de pagina deze tekst niet tonen.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Geluid bij antwoorden van de agent dempen</value>
+        <value>Geluiden van de werkbank dempen</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Alleen voor snelle/eenvoudige wijzigingen. Schrijf al het andere in het tabblad Beoordeling, dan regelt de agent het.</value>
@@ -628,7 +631,7 @@
         <value>Dicteren</value>
     </data>
     <data name="DictateIn" xml:space="preserve">
-        <value>Spreek in plaats van typen ({0})</value>
+        <value>Spreek in plaats van typen ({0}). Je browser stuurt wat hij hoort mogelijk naar de maker ervan.</value>
     </data>
     <data name="StopDictation" xml:space="preserve">
         <value>Stoppen met luisteren</value>
@@ -660,9 +663,6 @@
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Gedeeld met {0}</value>
     </data>
-    <data name="ShareNeedsAgent" xml:space="preserve">
-        <value>Delen kan alleen met een AI-agent die met de werkbank verbonden is</value>
-    </data>
     <data name="ShareAsking" xml:space="preserve">
         <value>Je agent wordt om een link gevraagd…</value>
     </data>
@@ -674,6 +674,9 @@
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
         <value>Nog geen agent heeft het opgepakt. Doet de jouwe dat niet, vraag hem dan in de chat om de werkbank te delen met bit share.</value>
+    </data>
+    <data name="ShareNotMade" xml:space="preserve">
+        <value>Je agent heeft dit opgepakt, maar de link nog niet gestuurd. Vraag het hem in de chat, of annuleer en vraag het opnieuw.</value>
     </data>
     <data name="ShareQrCode" xml:space="preserve">
         <value>QR-code van de link</value>
@@ -694,7 +697,7 @@
         <value>Alleen {0} kan hem openen, ieder na een code die Cloudflare mailt. Hij werkt zolang deze computer, de werkbank en de bit share van de agent blijven draaien.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
-        <value>Wat ze kunnen doen</value>
+        <value>Met deze link kunnen ze</value>
     </data>
     <data name="ShareViewOnly" xml:space="preserve">
         <value>Alleen bekijken</value>
@@ -703,7 +706,7 @@
         <value>Bekijken en reageren</value>
     </data>
     <data name="ShareProgressNote" xml:space="preserve">
-        <value>Een link naar Voortgang toont hun de taken van de agents en laat hen de agents antwoorden en schrijven.</value>
+        <value>Deze link toont hun ook de taken van de agents en laat hen de agents antwoorden en schrijven.</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Stoppen met delen</value>
@@ -737,6 +740,9 @@
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
         <value>Er is geen AI-agent met de werkbank verbonden. Vraag de jouwe om hem te starten.</value>
+    </data>
+    <data name="ShareMayHaveStopped" xml:space="preserve">
+        <value>Er is geen AI-agent verbonden, dus deze link werkt misschien niet meer. Open hem om dat te controleren voordat je hem stuurt.</value>
     </data>
     <data name="ShareTryAgain" xml:space="preserve">
         <value>Opnieuw proberen</value>

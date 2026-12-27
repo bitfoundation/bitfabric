@@ -1,0 +1,10 @@
+@inherits WorkbenchComponentBase
+
+@if (session.CanWrite)
+{
+    <BitToggle Size="BitSize.Small" Text="@Localizer[nameof(WorkbenchStrings.ReplyNotifications)]" Value="isAsking || WorkbenchStore.ReplyNotifications" ValueChanged="(bool on) => Set(on)" />
+    @if (isBlocked)
+    {
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.NotificationsBlocked)]</BitText>
+    }
+}

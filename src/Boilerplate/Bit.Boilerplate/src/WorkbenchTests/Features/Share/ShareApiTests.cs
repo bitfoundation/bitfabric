@@ -1,3 +1,4 @@
+using Bit.Bcrdt;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Boilerplate.WorkbenchTests.Features.Share;
@@ -69,12 +70,32 @@ public class ShareApiTests
         Assert.AreEqual("start", (string?)share["request"]);
         Assert.AreEqual(Address, (string?)share["address"]);
         Assert.AreSequenceEqual(new[] { "alice@example.com", "*@contoso.com" }, share["allowedMail"]!.AsArray().Select(m => (string?)m).ToArray());
-        Assert.IsGreaterThanOrEqualTo(link.Sequence, (long)review["cursor"]!, "The cursor moves past the request, so the next wait doesn't bring it again.");
+        Assert.IsGreaterThanOrEqualTo(link.Sequence, CursorOf(review["cursor"]!), "The cursor moves past the request, so the next wait doesn't bring it again.");
 
         var listed = JsonNode.Parse(await client.GetStringAsync("api/review?pages=no-such-page", TestContext.CancellationToken))!["share"];
 
         Assert.IsNotNull(listed);
         Assert.AreEqual(link.Id, (string?)listed["id"]);
+    }
+
+    [TestMethod]
+    public async Task ARequestMadeAsSoonAsTheButtonAllowsIt_Should_ReachTheAgent()
+    {
+        // The highest client id wins over whatever is written without knowing what it wrote, as a circuit's copy would before it has caught up.
+        using var earlier = new BcrdtDocument(new BcrdtDocumentOptions { ClientId = ulong.MaxValue });
+        earlier.Transact(_ =>
+        {
+            Assert.IsTrue(WorkbenchShareDocument.Request(earlier.GetMap(WorkbenchShareDocument.MapName), "earlier", Address, ["*@example.com"], "Sarah"));
+            Assert.IsTrue(WorkbenchShareDocument.Remove(earlier.GetMap(WorkbenchShareDocument.MapName), "earlier"));
+        });
+        await server.ReviewHost.EditAsync(WorkbenchReviewDocument.Id, document => document.ApplyUpdate(earlier.EncodeStateAsUpdate()));
+        await server.Agent.Wait("Codex", long.MaxValue, TimeSpan.Zero, TestContext.CancellationToken);
+
+        await using var reopened = await WorkbenchTestReviewer.Open(server, name: "Sarah");
+        await WorkbenchTestReviewer.WaitFor(() => Task.FromResult(reopened.Session.IsAgentConnected), connected => connected);
+
+        Assert.IsTrue(await reopened.Change(session => Task.FromResult(session.RequestShare(Address, ["*@example.com"], "Sarah"))));
+        await WorkbenchTestReviewer.WaitFor(() => server.Agent.GetShare(TestContext.CancellationToken), share => share is { Status: WorkbenchShareStatus.Requested });
     }
 
     [TestMethod]
@@ -90,7 +111,7 @@ public class ShareApiTests
 
             Assert.IsNotNull(wait["share"]);
             Assert.AreEqual(link.Id, (string?)wait["share"]!["id"]);
-            Assert.IsGreaterThanOrEqualTo(link.Sequence, (long)wait["cursor"]!);
+            Assert.IsGreaterThanOrEqualTo(link.Sequence, CursorOf(wait["cursor"]!));
         }
         finally
         {
@@ -108,7 +129,7 @@ public class ShareApiTests
         Assert.AreEqual("Claude Code", (await Seen(s => s is { Status: WorkbenchShareStatus.Preparing }))!.Agent);
 
         var review = JsonNode.Parse(await client.GetStringAsync("api/review", TestContext.CancellationToken))!;
-        var since = (long)review["cursor"]!;
+        var since = CursorOf(review["cursor"]!);
 
         Assert.IsNull(review["share"], "A request an agent took waits for nobody.");
 
@@ -160,7 +181,7 @@ public class ShareApiTests
         await Send(link.Id, new { agent = "Claude Code", url = "https://calm-river.trycloudflare.com" });
         await Seen(s => s is { Status: WorkbenchShareStatus.Ready });
 
-        var since = (long)JsonNode.Parse(await client.GetStringAsync("api/review", TestContext.CancellationToken))!["cursor"]!;
+        var since = CursorOf(JsonNode.Parse(await client.GetStringAsync("api/review", TestContext.CancellationToken))!["cursor"]!);
         var waiting = client.GetStringAsync($"api/review/wait?cursor={since}&agent=Claude%20Code", TestContext.CancellationToken);
 
         await user.Change(session => session.StopShare());
@@ -235,4 +256,7 @@ public class ShareApiTests
     {
         Assert.IsNull(WorkbenchShareDocument.ParseAllowedMail(text));
     }
+
+    // Text on the wire, as a number this long loses its last digits in JavaScript.
+    private static long CursorOf(JsonNode cursor) => long.Parse((string)cursor!, CultureInfo.InvariantCulture);
 }

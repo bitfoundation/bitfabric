@@ -37,7 +37,7 @@ Chromium when it is installed, otherwise Microsoft Edge or Google Chrome. To ins
 - **`/progress`**: every long task your agents run, one per chat, side by side: its steps with the ones only you can
   take, what the agent does now, its notes and links, its activity and the report it ends with. A question it asks you
   is answered there with a click, a few words or your voice, a step of yours is marked done with a button, you can write
-  to it, and remove a note or a line of its activity you don't need; it gets each one at once. A task written in Persian
+  to it, remove a note or a line of its activity you don't need, or stop the task; it gets each one at once. A task written in Persian
   or Arabic reads right to left, English terms and all. A new question plays a sound, unless the Workbench is muted, and
   the tab's title counts what waits for you. With no task yet, it says what will show there, and anyone neither at this
   computer nor invited to review sees no task.
@@ -78,7 +78,7 @@ The Workbench remembers the views you had open, and each view remembers what was
 panel, an accent color), so a reload or a restart comes back to the same place. A screenshot carries that
 too: it shows the view as it was when the button was pressed.
 
-On a phone the view fills the screen, with a floating button for the tools, and every setting reaches it as it does on a wider screen; its tour still shows everything, one part at a time.
+On a phone the view fills the screen, with the comment and tools buttons in the header, and every setting reaches it as it does on a wider screen; its tour still shows everything, one part at a time.
 
 ## Add a page
 
@@ -103,23 +103,24 @@ first when it plans one. It can also bring one of the app's existing pages in, f
 The comments, page statuses and the agents' tasks live in a bit Bcrdt document the Workbench keeps in your own
 folder, outside the repository: `bit-workbench` in your local application data, under a folder named after the project
 and shared by every worktree of the same clone. So the review outlives rebuilds, restarts and a move to another worktree
-or branch, and stays on your machine; the review sheet is the way to send it around. A copy outside git, like a published
-one, keeps it in `App_Data/Reviews` next to it instead. One Workbench runs at a time, and every chat working on the project
+or branch, and stays on your machine; the review sheet is the way to send it around. A copy outside git keeps it
+in `App_Data/Reviews` next to it instead, and a published one only in memory, so its comments go when it stops. One Workbench runs at a time, and every chat working on the project
 uses that one, whichever worktree or window it works in: `GET /api/workbench` tells an agent which working tree and branch
 it shows. While it runs, it lists itself in `~/.bitplatform/workbenches/<port>.json`, where bit CLI finds every Workbench
 running from the project for bit's VS Code extension, which reads their boards, pages and tasks from `/api/boards`,
 `/api/pages` and `/api/progress`. Every browser that has the page open holds a copy and sees changes as they happen, whether
 they come from you or from your agent. The agent reaches the same document through the Workbench's HTTP endpoints under
-`/api/review`. Once you ask it to go through the review, it keeps listening: a new comment reaches it as you send it, it
+`/api/review`. While it works on the Workbench it listens without being asked: a new comment reaches it as you send it, it
 changes the page, hot reload shows the change in your view, and it replies and ticks the comment. Each reply plays a short sound, and with "Notify me"
-turned on in the Review tab it also shows a notification, on a phone too.
+turned on, in the Review tab or under a task's message field, it also shows a notification, on a phone too. What you have
+typed but not sent stays in its browser tab, per page, reply, task and question, until you send it; a secret never does.
 
 The agents' tasks live in the same document. An agent starts one and keeps it current under `/api/progress`, and waits
 there for your answers. Only this machine, or a browser an invite link was opened in, sees the tasks and answers them;
 anyone else sees none.
 
-Only this machine can talk to the agent, and only in dev mode. The review endpoints answer only those requests, so
-nobody reaches your agent without being at your computer.
+The endpoints your agent uses answer only this machine, and only in dev mode. Your agent hears you, and whoever opened
+an invite link you sent: their comments and answers are marked as a guest's.
 
 Comments can be written in every copy, and while no agent is connected each one says what happens next. On this machine
 they go into the review, even outside dev mode, and wait there for the agent. Anywhere else, through a shared link or a

@@ -88,14 +88,12 @@ public static class WorkbenchReviewSheet
 
         foreach (var thread in threads)
         {
-            var element = string.Join(" · ", new[] { thread.Anchor.Component, thread.Anchor.Text is null ? null : $"“{thread.Anchor.Text}”" }.Where(part => part is not null));
-
             builder.Append($"<div class=\"comment\"><div class=\"comment-head\"><span class=\"number {thread.Status.ToString().ToLowerInvariant()}\">{thread.Number}</span>");
-            builder.Append($"<span><span class=\"element\">{html.Encode(element.Length > 0 ? element : localizer[nameof(WorkbenchStrings.ThisSpot)])}</span> · {html.Encode(localizer[$"ReviewStatus{thread.Status}"])}<br /><span class=\"view\">{html.Encode(Describe(thread.Scenario, localizer))}</span></span></div>");
+            builder.Append($"<span><bdi class=\"element\">{html.Encode(thread.Anchor.Title ?? localizer[nameof(WorkbenchStrings.ThisSpot)])}</bdi> · {html.Encode(localizer[$"ReviewStatus{thread.Status}"])}<br /><span class=\"view\">{html.Encode(Describe(thread.Scenario, localizer))}</span></span></div>");
 
             foreach (var message in thread.Messages)
             {
-                builder.Append($"<div class=\"message{(message.FromAgent ? " agent" : null)}\"><span class=\"author\">{html.Encode(message.Author)} · {html.Encode(message.At.ToLocalTime().ToString("g", CultureInfo.CurrentUICulture))}</span>{html.Encode(message.Text)}</div>");
+                builder.Append($"<div class=\"message{(message.FromAgent ? " agent" : null)}\"><span class=\"author\">{html.Encode(message.Author)} · {html.Encode(message.At.ToLocalTime().ToString("g", CultureInfo.CurrentUICulture))}</span><div dir=\"{WorkbenchTextDirection.Of(message.Text, WorkbenchTextDirection.LeftToRight)}\">{html.Encode(message.Text)}</div></div>");
             }
 
             if (thread.Tasks.Length > 0)
@@ -104,7 +102,7 @@ public static class WorkbenchReviewSheet
 
                 foreach (var task in thread.Tasks)
                 {
-                    builder.Append($"<li class=\"{(task.Done ? "done" : null)}\">{html.Encode(task.Text)}</li>");
+                    builder.Append($"<li class=\"{(task.Done ? "done" : null)}\" dir=\"{WorkbenchTextDirection.Of(task.Text, WorkbenchTextDirection.LeftToRight)}\">{html.Encode(task.Text)}</li>");
                 }
 
                 builder.Append("</ul>");

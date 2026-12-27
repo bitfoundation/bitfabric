@@ -95,8 +95,8 @@ public static partial class Program
             services.AddBitBelemetryServices(options =>
             {
                 options.ServiceName = "Bit.Fabric.Workbench";
-                // With no consent banner, a visitor's browser sends what the apps send before a yes, while a developer's sends everything.
-                options.Consent.Default = builder.Environment.IsDevelopment() ? BelemetryFeatures.All : ConsentService.TelemetryWithoutAnalytics;
+                // With no consent banner, every browser sends what the apps send before a yes: a guest of a shared link opens it in dev mode too.
+                options.Consent.Default = ConsentService.TelemetryWithoutAnalytics;
                 options.Server.CollectDotnetTelemetry = true;
                 // Docker's health check, and two WebSockets that are one request as long as a tab stays open, /_blazor and the review relay's /ws/review;
                 // what fails within them is still logged.

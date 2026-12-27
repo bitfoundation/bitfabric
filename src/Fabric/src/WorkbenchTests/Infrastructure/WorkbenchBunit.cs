@@ -8,12 +8,12 @@ namespace Bit.Fabric.WorkbenchTests.Infrastructure;
 
 /// <summary>
 /// bUnit contexts with the Workbench's own services, as a circuit opened on this machine gets them, or with
-/// <c>isLocal</c> false, one opened through a tunnel. The stores save nowhere, and the review document stays in memory
+/// <c>isLocal</c> false, one opened through a tunnel, with <c>isInvited</c> by a guest. The stores save nowhere, and the review document stays in memory
 /// unless a <c>server</c> is given, whose review it then joins through the relay.
 /// </summary>
 public static class WorkbenchBunit
 {
-    public static BunitContext Create(bool isLocal = true, WorkbenchTestServer? server = null)
+    public static BunitContext Create(bool isLocal = true, WorkbenchTestServer? server = null, bool isInvited = false, Action<IServiceCollection>? configureServices = null)
     {
         var ctx = new BunitContext();
 
@@ -49,16 +49,33 @@ public static class WorkbenchBunit
             // The relay connects to the address the running server listens on.
             ctx.Services.RemoveAll<IServer>();
             ctx.Services.AddSingleton(server.Services.GetRequiredService<IServer>());
+            // The agents online are known where their calls arrive.
+            ctx.Services.AddSingleton(server.Services.GetRequiredService<WorkbenchReviewPresence>());
         }
 
         ctx.Services.RemoveAll<IHttpContextAccessor>();
-        ctx.Services.AddSingleton<IHttpContextAccessor>(new FixedHttpContextAccessor(WorkbenchTestReviewer.CreateHttpContext(server?.Address ?? new("http://localhost/"), isLocal)));
+        ctx.Services.AddSingleton<IHttpContextAccessor>(new FixedHttpContextAccessor(WorkbenchTestReviewer.CreateHttpContext(server?.Address ?? new("http://localhost/"), isLocal, isInvited)));
         ctx.Services.RemoveAll<IBlexStorage>();
         ctx.Services.AddScoped<IBlexStorage, InMemoryBlexStorage>();
+
+        configureServices?.Invoke(ctx.Services);
 
         ctx.SetRendererInfo(new RendererInfo("Server", isInteractive: true));
 
         return ctx;
+    }
+
+    /// <summary>
+    /// Opens the review on the renderer's own thread, as a circuit does. What a running server sends then arrives on that thread
+    /// too, never while the review is being read on another.
+    /// </summary>
+    public static async Task<WorkbenchReviewSession> OpenReview(this BunitContext ctx, string reviewerName)
+    {
+        var session = ctx.Services.GetRequiredService<WorkbenchReviewSession>();
+
+        await ctx.Renderer.Dispatcher.InvokeAsync(() => session.Open(reviewerName));
+
+        return session;
     }
 
     private sealed class InMemoryBlexStorage : IBlexStorage

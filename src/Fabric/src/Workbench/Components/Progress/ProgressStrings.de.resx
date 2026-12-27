@@ -169,7 +169,7 @@
         <value>Erledigt</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Gehen Sie in Ruhe Ihrem Tag nach. {0} arbeitet weiter, und ein Signalton ruft Sie zurück, sobald Sie etwas entscheiden oder erledigen müssen.</value>
+        <value>Gehen Sie in Ruhe Ihrem Tag nach. {0} arbeitet weiter, und der Titel dieses Tabs zählt, was Sie entscheiden oder erledigen müssen.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Schritte</value>
@@ -213,6 +213,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>Diese Aufgabe löschen</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>Diese Aufgabe stoppen</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>Diese Aufgabe ist beendet. Schreiben Sie {0} im Chat, um weiterzumachen.</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>Endgültig löschen?</value>
     </data>
@@ -224,9 +230,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>Diese Aufgabe gibt es nicht mehr. Ihr Agent hat sie vielleicht abgeschlossen und entfernt.</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>Notiz hinzufügen</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>Ihre Antwort</value>
@@ -313,7 +316,7 @@
         <value>Er ruft Sie, wenn er Sie braucht</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Ein Ton erklingt, wenn ein Agent Sie etwas fragt, außer die Werkbank ist stummgeschaltet, und der Titel des Tabs zählt, was auf Sie wartet. Schalten Sie im Review-Tab einer Seite Benachrichtigungen ein, um auch in einer anderen App eine zu bekommen.</value>
+        <value>Ein Ton erklingt, wenn ein Agent Sie etwas fragt, außer die Werkbank ist stummgeschaltet, und der Titel des Tabs zählt, was auf Sie wartet. Schalten Sie bei der Aktivität einer Aufgabe oder im Review-Tab einer Seite Benachrichtigungen ein, um auch in einer anderen App eine zu bekommen.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>Diese Werkbank zeigt den Code von {0}</value>

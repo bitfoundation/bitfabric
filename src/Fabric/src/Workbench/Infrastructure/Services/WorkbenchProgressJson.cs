@@ -19,7 +19,10 @@ public static class WorkbenchProgressJson
         }).ToArray();
     }
 
-    /// <summary>A task as the agent left it, with the user's answers and the cursor to wait from.</summary>
+    /// <summary>
+    /// A task as the agent left it, with the user's answers. The newest event is the last thing the user did, which tells an
+    /// agent about to end the task whether its own cursor has read everything; what they wrote comes only with a wait.
+    /// </summary>
     public static object Describe(WorkbenchProgressTask task)
     {
         return new
@@ -31,7 +34,7 @@ public static class WorkbenchProgressJson
             Status = Name(task.Status),
             task.Agent,
             task.WorkingTree,
-            task.Cursor,
+            NewestEvent = WorkbenchReviewJson.Cursor(task.NewestEvent),
             task.Language,
             task.Report,
             task.Plan,
@@ -45,7 +48,7 @@ public static class WorkbenchProgressJson
                 Kind = Name(ask.Kind),
                 ask.Options,
                 Status = ask.Answer is not null ? "answered" : ask.IsWithdrawn ? "withdrawn" : "open",
-                Answer = ask.Answer is { } answer ? new { answer.Choices, answer.Text, answer.By, answer.At } : null,
+                Answer = ask.Answer is { } answer ? new { answer.Choices, answer.Text, answer.By, Guest = answer.IsGuest, answer.At } : null,
                 Secret = DescribeSecret(task, ask)
             }).ToArray()
         };
@@ -67,7 +70,7 @@ public static class WorkbenchProgressJson
     {
         return new
         {
-            Cursor = cursor,
+            Cursor = WorkbenchReviewJson.Cursor(cursor),
             Status = Name(task.Status),
             Events = events.Select(entry =>
             {
@@ -94,6 +97,7 @@ public static class WorkbenchProgressJson
                     File = entry.Kind is WorkbenchProgressEntryKind.Board && WorkbenchBoardFiles.IsFileName(entry.RefId) ? WorkbenchBoardFiles.FilePath(entry.RefId) : null,
                     Text = string.IsNullOrEmpty(entry.Text) ? null : entry.Text,
                     By = entry.Author,
+                    Guest = entry.IsGuest,
                     entry.At
                 };
             }).ToArray(),

@@ -5,7 +5,6 @@
     <span class="share-button @(IsLive ? "live" : null)" title="@ButtonHint">
         <BitButton IconOnly Variant="BitVariant.Text" Size="Size"
                    IconName="@BitIconName.Share"
-                   Disabled="CanOpen is false"
                    AriaLabel="@ButtonHint"
                    OnClick="() => session.ShowShareDialog(true)" />
     </span>

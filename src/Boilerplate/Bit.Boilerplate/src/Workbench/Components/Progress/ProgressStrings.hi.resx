@@ -178,7 +178,7 @@
         <value>मैंने कर दिया</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>अपना दिन आराम से जारी रखें। {0} काम करता रहेगा, और जब कोई फ़ैसला या काम आपके ज़िम्मे होगा, तो एक छोटी-सी आवाज़ आपको वापस बुलाएगी।</value>
+        <value>अपना दिन आराम से जारी रखें। {0} काम करता रहेगा, और इस टैब का शीर्षक गिनता रहेगा कि कितने फ़ैसले या काम आपके ज़िम्मे हैं।</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>कदम</value>
@@ -222,6 +222,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>यह काम हटाएँ</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>यह काम रोकें</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>यह काम खत्म हो चुका है। आगे बढ़ने के लिए {0} को उसकी चैट में लिखें।</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>हमेशा के लिए हटाएँ?</value>
     </data>
@@ -233,9 +239,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>यह काम अब नहीं है। शायद इसके एजेंट ने इसे पूरा करके हटा दिया।</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>नोट जोड़ें</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>आपका जवाब</value>
@@ -331,7 +334,7 @@
         <value>ज़रूरत पड़ने पर वह आपको बुलाता है</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>जब कोई एजेंट आपसे कुछ पूछता है तो आवाज़ बजती है, जब तक वर्कबेंच म्यूट न हो, और टैब का शीर्षक गिनता है कि कितनी चीज़ें आपका इंतज़ार कर रही हैं। किसी दूसरे ऐप में रहते हुए भी सूचना पाने के लिए किसी पेज के रिव्यू टैब में सूचनाएँ चालू करें।</value>
+        <value>जब कोई एजेंट आपसे कुछ पूछता है तो आवाज़ बजती है, जब तक वर्कबेंच म्यूट न हो, और टैब का शीर्षक गिनता है कि कितनी चीज़ें आपका इंतज़ार कर रही हैं। किसी दूसरे ऐप में रहते हुए भी सूचना पाने के लिए किसी काम की गतिविधि में या किसी पेज के रिव्यू टैब में सूचनाएँ चालू करें।</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>यह वर्कबेंच {0} का कोड दिखा रहा है</value>

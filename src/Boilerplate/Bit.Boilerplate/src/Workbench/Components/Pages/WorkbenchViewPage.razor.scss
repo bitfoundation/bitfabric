@@ -166,6 +166,13 @@
     width: 100%;
 }
 
+// The smallest phones have no room for it in the header; the tools' Review tab starts a comment there.
+.phone-layout ::deep .comment-button {
+    @media (max-width: 359.98px) {
+        display: none;
+    }
+}
+
 // Under the guide that points at the user picker inside it, whose dropdown still opens over both.
 .phone-layout ::deep .tools-panel {
     --bit-Panel-z-index: 1100;

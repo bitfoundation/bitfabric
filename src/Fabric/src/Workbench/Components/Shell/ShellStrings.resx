@@ -313,7 +313,10 @@
         <value>Got it. As soon as an AI agent connects, it takes care of this for you. To connect one, just ask the AI you use to run the Workbench project.</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
-        <value>This copy is shared, so your comment stays in this tab. In your own project, just ask the AI you use to run the Workbench project, and it takes care of comments like this one.</value>
+        <value>This link is for viewing only, so your comment stays in this tab and is gone after a reload. Whoever shared it can send you a link for commenting.</value>
+    </data>
+    <data name="CommentNotSaved" xml:space="preserve">
+        <value>Your comment couldn't be saved. It is still here; try again in a moment.</value>
     </data>
     <data name="AgentListening" xml:space="preserve">
         <value>{0} is listening for comments</value>
@@ -451,7 +454,7 @@
         <value>Pin a comment</value>
     </data>
     <data name="ReplyNotifications" xml:space="preserve">
-        <value>Notify me when the agent replies</value>
+        <value>Notify me when an agent replies or needs me</value>
     </data>
     <data name="NotificationsBlocked" xml:space="preserve">
         <value>The browser blocks notifications from this site. Allow them in its site settings.</value>
@@ -484,7 +487,7 @@
         <value>Keep the placeholders in curly braces as the original text has them, or the page can't show this text.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Mute the sound of agent replies</value>
+        <value>Mute the Workbench's sounds</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>For quick/simple changes only. Write anything else in the Review tab and the agent takes care of it.</value>
@@ -628,7 +631,7 @@
         <value>Dictation</value>
     </data>
     <data name="DictateIn" xml:space="preserve">
-        <value>Speak instead of typing ({0})</value>
+        <value>Speak instead of typing ({0}). Your browser may send what it hears to its maker.</value>
     </data>
     <data name="StopDictation" xml:space="preserve">
         <value>Stop listening</value>
@@ -660,9 +663,6 @@
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Shared with {0}</value>
     </data>
-    <data name="ShareNeedsAgent" xml:space="preserve">
-        <value>Sharing needs an AI agent connected to the Workbench</value>
-    </data>
     <data name="ShareAsking" xml:space="preserve">
         <value>Asking your agent for a link…</value>
     </data>
@@ -674,6 +674,9 @@
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
         <value>No agent has taken it yet. If yours doesn't, ask it in the chat to share the Workbench with bit share.</value>
+    </data>
+    <data name="ShareNotMade" xml:space="preserve">
+        <value>Your agent took this but hasn't sent the link yet. Ask it in the chat, or cancel and ask again.</value>
     </data>
     <data name="ShareQrCode" xml:space="preserve">
         <value>QR code of the link</value>
@@ -694,7 +697,7 @@
         <value>Only {0} can open it, each after a code Cloudflare emails them. It works while this computer, the Workbench and the agent's bit share keep running.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
-        <value>What they can do</value>
+        <value>With this link they can</value>
     </data>
     <data name="ShareViewOnly" xml:space="preserve">
         <value>View only</value>
@@ -703,7 +706,7 @@
         <value>View and comment</value>
     </data>
     <data name="ShareProgressNote" xml:space="preserve">
-        <value>A link to Progress shows them the agents' tasks and lets them answer and write to the agents.</value>
+        <value>This link also shows them the agents' tasks and lets them answer and write to the agents.</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Stop sharing</value>
@@ -737,6 +740,9 @@
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
         <value>No AI agent is connected to the Workbench. Ask yours to run it.</value>
+    </data>
+    <data name="ShareMayHaveStopped" xml:space="preserve">
+        <value>No AI agent is connected, so this link may have stopped. Open it to check before you send it.</value>
     </data>
     <data name="ShareTryAgain" xml:space="preserve">
         <value>Try again</value>

@@ -15,16 +15,15 @@ public partial class ProgressPage
 
     private bool isOpenFailed;
     private bool isSendingMessage;
-    // The task whose Delete was pressed once; the next press deletes only that one.
+    // The task whose Delete was pressed and now asks for sure.
     private string? confirmingDeleteId;
     private Timer? clock;
     // What the page's start did about guides, which a test waits on: stepped the Workbench tour back, or none.
     private string? guideState;
-    // What the user is writing to each task's agent, kept with its task as the page moves between them.
-    private readonly Dictionary<string, string?> drafts = [];
 
     [AutoInject] private WorkbenchReviewSession reviewSession = default!;
     [AutoInject] private WorkbenchStore store = default!;
+    [AutoInject] private WorkbenchDraftStore draftStore = default!;
     [AutoInject] private IBonboardingService bonboardingService = default!;
     [AutoInject] private Bit.Butil.WebAudio webAudio = default!;
     [AutoInject] private ILogger<ProgressPage> logger = default!;
@@ -182,6 +181,8 @@ public partial class ProgressPage
                 new BonboardingStepDefinition
                 {
                     Id = "sound",
+                    // It names the notification switch, which only the user on this machine has.
+                    When = _ => ValueTask.FromResult(reviewSession.CanWrite),
                     Title = nameof(WorkbenchStrings.ProgressGuideSoundTitle),
                     Description = nameof(WorkbenchStrings.ProgressGuideSoundText)
                 }
@@ -204,18 +205,20 @@ public partial class ProgressPage
         return true;
     }
 
-    private async Task StoreSecret(WorkbenchProgressTask task, WorkbenchProgressAsk ask, string secret)
+    private async Task<bool> StoreSecret(WorkbenchProgressTask task, WorkbenchProgressAsk ask, string secret)
     {
         await UnlockAudio();
 
-        if (await reviewSession.StoreSecret(task, ask, secret, Author, CurrentCancellationToken) is { } problem)
+        // Goes on when the page is left, as the tool that stores it has a time limit of its own.
+        if (await reviewSession.StoreSecret(task, ask, secret, Author, CancellationToken.None) is { } problem)
         {
             SnackBarService.Error(problem);
+            return false;
         }
-        else
-        {
-            SnackBarService.Success(Localizer[nameof(WorkbenchStrings.ProgressSecretStored), task.Agent]);
-        }
+
+        SnackBarService.Success(Localizer[nameof(WorkbenchStrings.ProgressSecretStored), task.Agent]);
+
+        return true;
     }
 
     private async Task CompleteStep(WorkbenchProgressTask task, WorkbenchProgressStep step)
@@ -228,9 +231,10 @@ public partial class ProgressPage
         }
     }
 
-    private string? Draft(WorkbenchProgressTask task) => drafts.GetValueOrDefault(task.Id);
+    /// <summary>What the user is writing to a task's agent.</summary>
+    private string? Draft(WorkbenchProgressTask task) => draftStore.TextOf(WorkbenchDraft.Message(task.Id));
 
-    private void SetDraft(WorkbenchProgressTask task, string? text) => drafts[task.Id] = text;
+    private void SetDraft(WorkbenchProgressTask task, string? text) => draftStore.Write(WorkbenchDraft.Message(task.Id), text);
 
     /// <summary>
     /// Sends the task's draft. It is read before the await, so a second press meanwhile sends nothing more, and what the user
@@ -251,7 +255,7 @@ public partial class ProgressPage
             {
                 if (Draft(task)?.Trim() == text)
                 {
-                    drafts.Remove(task.Id);
+                    draftStore.Forget(WorkbenchDraft.Message(task.Id));
                 }
 
                 Sent(task);
@@ -274,15 +278,8 @@ public partial class ProgressPage
         SnackBarService.Success(Localizer[nameof(WorkbenchStrings.ProgressSent), task.Agent]);
     }
 
-    /// <summary>Deletes the task on the second press for that same task; the first turns its button into a question.</summary>
     private void DeleteTask(WorkbenchProgressTask task)
     {
-        if (confirmingDeleteId != task.Id)
-        {
-            confirmingDeleteId = task.Id;
-            return;
-        }
-
         confirmingDeleteId = null;
         reviewSession.DeleteTask(task);
         NavigationManager.NavigateTo(WorkbenchUrls.Progress);

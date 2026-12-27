@@ -50,6 +50,11 @@
             display: none;
         }
     }
+
+    // Nor the logo where the buttons need its room: the section menu leads to Home too.
+    @media (max-width: 389.98px) {
+        display: none;
+    }
 }
 
 .crumb-separator {
