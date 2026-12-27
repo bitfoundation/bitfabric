@@ -723,6 +723,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>Visa vad som händer vid för många frågor</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>Visa ett långt svar</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>Visa ett svar i steg</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>Visa ett svar som fortfarande är på väg</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>Bilder ser bäst ut i de här storlekarna:
+
+| Bild | Bredd | Höjd |
+| --- | --- | --- |
+| Logotyp | 512 | 512 |
+| Omslag | 1600 | 900 |
+
+1. Öppna **Inställningar**.
+2. Välj *Profil* och sedan bilden.
+3. Tryck på **Spara**.
+
+På en egen sida:
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+Mer i [dina inställningar](/settings).</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>AI-chatt</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>Appens egen AI-chatt, med en fråga för varje sorts svar: långt och formaterat, i steg, fortfarande på väg, ett formulär, ett godkännande som väntar, ett fel och för många frågor.</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>Svar</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>Inget frågat än</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>Ett röstsamtal behöver din servers AI-modell och fungerar därför bara i appen.</value>
     </data>

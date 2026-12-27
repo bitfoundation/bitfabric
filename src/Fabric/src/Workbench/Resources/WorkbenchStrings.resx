@@ -723,6 +723,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>Show what asking too often gives</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>Show a long answer</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>Show an answer in steps</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>Show an answer that is still arriving</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>Pictures look best in these sizes:
+
+| Picture | Width | Height |
+| --- | --- | --- |
+| Logo | 512 | 512 |
+| Cover | 1600 | 900 |
+
+1. Open **Settings**.
+2. Choose *Profile*, then the picture.
+3. Press **Save**.
+
+In a page of your own:
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+More in [your settings](/settings).</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>AI chat</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>The app's own AI chat, asked for an answer of each kind: long and formatted, in steps, still arriving, a form, an approval that waits, a failure and too many questions.</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>Answer</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>Nothing asked yet</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>A voice call needs your server’s AI model, so it only works in the app.</value>
     </data>

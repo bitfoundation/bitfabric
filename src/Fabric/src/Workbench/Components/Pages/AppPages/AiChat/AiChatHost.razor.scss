@@ -1,0 +1,9 @@
+// As wide as the app's panel, and low enough that the app's floating button leaves its message box free on a phone.
+.chat {
+    height: 65dvh;
+    display: flex;
+    max-width: 100%;
+    width: 37.5rem;
+    margin-inline: auto;
+    flex-direction: column;
+}

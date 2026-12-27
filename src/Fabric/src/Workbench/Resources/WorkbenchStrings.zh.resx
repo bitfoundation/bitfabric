@@ -723,6 +723,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>展示提问过于频繁时的结果</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>展示一个长回答</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>展示一个分步的回答</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>展示一个仍在生成的回答</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>图片在以下尺寸下效果最好：
+
+| 图片 | 宽度 | 高度 |
+| --- | --- | --- |
+| 标志 | 512 | 512 |
+| 封面 | 1600 | 900 |
+
+1. 打开**设置**。
+2. 选择*个人资料*，然后选择图片。
+3. 点击**保存**。
+
+在你自己的页面中：
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+更多内容见[你的设置](/settings)。</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>AI 聊天</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>应用自己的 AI 聊天，为每种回答准备了一个问题：带格式的长回答、分步回答、仍在生成的回答、表单、等待批准、失败以及提问过多。</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>回答</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>尚未提问</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>语音通话需要你服务器上的 AI 模型，因此只能在应用中使用。</value>
     </data>

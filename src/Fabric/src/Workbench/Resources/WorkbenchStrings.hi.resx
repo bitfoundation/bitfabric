@@ -723,6 +723,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>दिखाओ बहुत बार पूछने पर क्या होता है</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>एक लंबा उत्तर दिखाओ</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>चरणों में एक उत्तर दिखाओ</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>ऐसा उत्तर दिखाओ जो अभी आ रहा हो</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>तस्वीरें इन आकारों में सबसे अच्छी दिखती हैं:
+
+| तस्वीर | चौड़ाई | ऊँचाई |
+| --- | --- | --- |
+| लोगो | 512 | 512 |
+| कवर | 1600 | 900 |
+
+1. **सेटिंग्स** खोलें।
+2. *प्रोफ़ाइल* और फिर तस्वीर चुनें।
+3. **सहेजें** दबाएँ।
+
+आपके अपने पेज में:
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+और जानकारी [आपकी सेटिंग्स](/settings) में।</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>AI चैट</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>ऐप की अपनी AI चैट, हर तरह के उत्तर के लिए एक प्रश्न के साथ: लंबा और फ़ॉर्मैट किया हुआ, चरणों में, अभी आता हुआ, एक फ़ॉर्म, मंज़ूरी का इंतज़ार, विफलता और बहुत ज़्यादा प्रश्न।</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>उत्तर</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>अभी कुछ नहीं पूछा गया</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>वॉइस कॉल के लिए आपके सर्वर का AI मॉडल चाहिए, इसलिए यह केवल ऐप में चलता है।</value>
     </data>

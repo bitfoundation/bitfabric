@@ -13,12 +13,22 @@ public class WorkbenchAiChatHub(IStringLocalizer<WorkbenchStrings> localizer, IS
 {
     protected override async IAsyncEnumerable<BitAiEvent> StreamAsync(BitAiRequest request, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        // Read before the first yield, which gives the culture back to the hub's caller.
-        if (CultureOf(request) is { } culture)
-        {
-            CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = culture;
-        }
+        var culture = CultureOf(request) ?? CultureInfo.CurrentUICulture;
+        await using var answer = Answer(request, cancellationToken).GetAsyncEnumerator(cancellationToken);
 
+        while (true)
+        {
+            // Each yield gives the culture back to the hub's caller, so every step of the answer takes it again.
+            CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = culture;
+
+            if (await answer.MoveNextAsync() is false) yield break;
+
+            yield return answer.Current;
+        }
+    }
+
+    private async IAsyncEnumerable<BitAiEvent> Answer(BitAiRequest request, [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
         var question = request.Messages is [.., { Role.IsUser: true } last] ? last.GetText().Trim() : null;
 
         bool Asks(string key) => question == localizer[key].Value;
@@ -29,8 +39,13 @@ public class WorkbenchAiChatHub(IStringLocalizer<WorkbenchStrings> localizer, IS
             yield break;
         }
 
-        var answer = localizer[nameof(WorkbenchStrings.AiChatSampleAnswer)].Value;
-        var followUps = AllQuestions.Where(key => Asks(key) is false).Select(key => localizer[key].Value).ToArray();
+        var isLeftArriving = Asks(nameof(WorkbenchStrings.AiChatAskArriving));
+        var answer = localizer[isLeftArriving || Asks(nameof(WorkbenchStrings.AiChatAskLong)) ? nameof(WorkbenchStrings.AiChatLongAnswer) : nameof(WorkbenchStrings.AiChatSampleAnswer)].Value;
+        if (isLeftArriving) answer = answer[..(answer.Length / 2)];
+
+        // Three, as many as the app's server shows (See AppChatbot.ShowFollowUpSuggestions): the ones after the question, so each kind of answer is a few taps away.
+        var asked = Array.FindIndex(AllQuestions, Asks);
+        var followUps = Enumerable.Range(asked + 1, 3).Select(index => localizer[AllQuestions[index % AllQuestions.Length]].Value).ToArray();
 
         yield return new BitAiMessageStartedEvent();
 
@@ -57,6 +72,23 @@ public class WorkbenchAiChatHub(IStringLocalizer<WorkbenchStrings> localizer, IS
                 ? "The user declined, so nothing was cleared. Carry on another way, and don't offer it again unless they bring it up."
                 : "The user approved, and the app files are being cleared: the app signs out, deletes this conversation and restarts."));
         }
+        else if (Asks(nameof(WorkbenchStrings.AiChatAskSteps)))
+        {
+            // As the server's (See AppChatbot.AnswerSteps): a step's id is its call's.
+            yield return new BitAiAgentRunStartedEvent(callId);
+
+            foreach (var tool in new[] { AiChatProtocol.Tools.SetApplicationTheme, AiChatProtocol.Tools.NavigateToPage })
+            {
+                var stepId = BitAiId.New("call");
+                yield return new BitAiAgentStepStartedEvent(callId, stepId, appLocalizer[AiChatProtocol.Tools.TitleKey(tool)!]);
+                yield return new BitAiToolCallStartedEvent(stepId, tool);
+                await Task.Delay(700, cancellationToken);
+                yield return new BitAiToolResultEvent(stepId, BitAiToolOutcome.FromText("Done"));
+                yield return new BitAiAgentStepCompletedEvent(callId, stepId, BitAiAgentStepStatus.Completed);
+            }
+
+            yield return new BitAiAgentRunCompletedEvent(callId);
+        }
 
         await Task.Delay(700, cancellationToken);
 
@@ -68,6 +100,9 @@ public class WorkbenchAiChatHub(IStringLocalizer<WorkbenchStrings> localizer, IS
             await Task.Delay(Random.Shared.Next(10, 28), cancellationToken);
         }
 
+        // Half of the answer stays on its way, until the chat's stop button or the view's end cancels it.
+        if (isLeftArriving) await Task.Delay(Timeout.Infinite, cancellationToken);
+
         yield return new BitAiFollowUpsEvent(followUps);
         yield return new BitAiMessageCompletedEvent(BitAiFinishReason.Stop);
     }
@@ -78,7 +113,10 @@ public class WorkbenchAiChatHub(IStringLocalizer<WorkbenchStrings> localizer, IS
         nameof(WorkbenchStrings.AiChatAskPerson),
         nameof(WorkbenchStrings.AiChatAskApproval),
         nameof(WorkbenchStrings.AiChatAskFailure),
-        nameof(WorkbenchStrings.AiChatAskTooFast)
+        nameof(WorkbenchStrings.AiChatAskTooFast),
+        nameof(WorkbenchStrings.AiChatAskLong),
+        nameof(WorkbenchStrings.AiChatAskSteps),
+        nameof(WorkbenchStrings.AiChatAskArriving)
     ];
 
     private static CultureInfo? CultureOf(BitAiRequest request)

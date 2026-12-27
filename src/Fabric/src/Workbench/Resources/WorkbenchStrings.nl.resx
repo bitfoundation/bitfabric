@@ -723,6 +723,47 @@
     <data name="AiChatAskTooFast" xml:space="preserve">
         <value>Toon wat te vaak vragen oplevert</value>
     </data>
+    <data name="AiChatAskLong" xml:space="preserve">
+        <value>Toon een lang antwoord</value>
+    </data>
+    <data name="AiChatAskSteps" xml:space="preserve">
+        <value>Toon een antwoord in stappen</value>
+    </data>
+    <data name="AiChatAskArriving" xml:space="preserve">
+        <value>Toon een antwoord dat nog binnenkomt</value>
+    </data>
+    <data name="AiChatLongAnswer" xml:space="preserve">
+        <value>Afbeeldingen zien er in deze maten het best uit:
+
+| Afbeelding | Breedte | Hoogte |
+| --- | --- | --- |
+| Logo | 512 | 512 |
+| Omslag | 1600 | 900 |
+
+1. Open **Instellingen**.
+2. Kies *Profiel* en dan de afbeelding.
+3. Druk op **Opslaan**.
+
+Op een pagina van jezelf:
+
+```html
+&lt;img src="logo.webp" width="512" height="512" alt="Logo"&gt;
+```
+
+Meer in [je instellingen](/settings).</value>
+    </data>
+    <data name="AiChatTitle" xml:space="preserve">
+        <value>AI-chat</value>
+    </data>
+    <data name="AiChatDescription" xml:space="preserve">
+        <value>De eigen AI-chat van de app, met een vraag voor elk soort antwoord: lang en opgemaakt, in stappen, nog onderweg, een formulier, een goedkeuring die wacht, een fout en te veel vragen.</value>
+    </data>
+    <data name="AiChatSwitchAnswer" xml:space="preserve">
+        <value>Antwoord</value>
+    </data>
+    <data name="AiChatNothingAsked" xml:space="preserve">
+        <value>Nog niets gevraagd</value>
+    </data>
     <data name="AiChatVoiceCallNote" xml:space="preserve">
         <value>Een spraakoproep heeft het AI-model op je server nodig en werkt dus alleen in de app.</value>
     </data>
