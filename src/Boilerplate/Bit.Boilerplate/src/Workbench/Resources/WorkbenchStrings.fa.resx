@@ -1158,6 +1158,57 @@
     <data name="AppProductDescription" xml:space="preserve">
         <value>صفحه محصول خود اپ، روی اولین محصول کاتالوگ نمونه.</value>
     </data>
+    <data name="StoreSwitchSearch" xml:space="preserve">
+        <value>جستجو</value>
+    </data>
+    <data name="StoreSearchNone" xml:space="preserve">
+        <value>بدون جستجو</value>
+    </data>
+    <data name="StoreSearchFound" xml:space="preserve">
+        <value>محصول پیدا می‌کند</value>
+    </data>
+    <data name="StoreSearchNothing" xml:space="preserve">
+        <value>چیزی پیدا نمی‌کند</value>
+    </data>
+    <data name="StoreAmountAll" xml:space="preserve">
+        <value>همه</value>
+    </data>
+    <data name="StoreAmountOne" xml:space="preserve">
+        <value>یکی</value>
+    </data>
+    <data name="StoreAmountTwo" xml:space="preserve">
+        <value>دو</value>
+    </data>
+    <data name="StoreAmountThree" xml:space="preserve">
+        <value>سه</value>
+    </data>
+    <data name="StoreAmountFour" xml:space="preserve">
+        <value>چهار</value>
+    </data>
+    <data name="StoreUsual" xml:space="preserve">
+        <value>معمولی</value>
+    </data>
+    <data name="StoreProductFewLeft" xml:space="preserve">
+        <value>چندتایی مانده</value>
+    </data>
+    <data name="StoreProductSoldOut" xml:space="preserve">
+        <value>ناموجود</value>
+    </data>
+    <data name="StoreProductPlain" xml:space="preserve">
+        <value>یک تصویر، بدون ویژگی برجسته</value>
+    </data>
+    <data name="StoreSwitchTexts" xml:space="preserve">
+        <value>نام‌ها و متن‌ها</value>
+    </data>
+    <data name="StoreTextsLong" xml:space="preserve">
+        <value>به بلندترین حد مجاز</value>
+    </data>
+    <data name="StoreAssistantOn" xml:space="preserve">
+        <value>روشن</value>
+    </data>
+    <data name="StoreAssistantOff" xml:space="preserve">
+        <value>خاموش</value>
+    </data>
     <data name="AppComingSoonTitle" xml:space="preserve">
         <value>به‌زودی</value>
     </data>
