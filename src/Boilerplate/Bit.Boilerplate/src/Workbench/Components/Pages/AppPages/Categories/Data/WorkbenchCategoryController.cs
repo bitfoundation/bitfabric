@@ -1,14 +1,16 @@
 using Boilerplate.Shared.Features.Categories;
+using Boilerplate.Shared.Infrastructure.Exceptions;
 using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
+using Microsoft.Extensions.Localization;
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Categories.Data;
 
 /// <summary>
 /// The stand-in for the app's <see cref="ICategoryController"/>: the sample store's categories (See SampleCatalog),
 /// with the number of its products each has, for the Categories page and the product form's category list. What a view adds,
-/// changes or deletes stays there.
+/// changes or deletes stays there; one that still has products isn't deleted, as on the server.
 /// </summary>
-public sealed class WorkbenchCategoryController(WorkbenchScenarioState scenarioState)
+public sealed class WorkbenchCategoryController(WorkbenchScenarioState scenarioState, IStringLocalizer<AppStrings> localizer)
     : WorkbenchQueryStandIn(scenarioState, "categories"), ICategoryController
 {
     private readonly List<CategoryDto> categories = [.. SampleCatalog.Categories.Select(category => Category(category.Number, category.Name, category.Color))];
@@ -42,7 +44,13 @@ public sealed class WorkbenchCategoryController(WorkbenchScenarioState scenarioS
         }, cancellationToken);
 
     public Task Delete(Guid id, long version, CancellationToken cancellationToken)
-        => Save(() => categories.RemoveAll(category => category.Id == id), cancellationToken);
+        => Save(() =>
+        {
+            if (categories.Single(category => category.Id == id).ProductsCount > 0)
+                throw new BadRequestException(localizer[nameof(AppStrings.CategoryNotEmpty)]);
+
+            categories.RemoveAll(category => category.Id == id);
+        }, cancellationToken);
 
     public static CategoryDto Category(int number, string name, string color) => new()
     {

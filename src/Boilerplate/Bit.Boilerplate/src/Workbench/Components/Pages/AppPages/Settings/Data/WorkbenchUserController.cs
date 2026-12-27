@@ -29,6 +29,14 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
                                             )
     : WorkbenchStandIn(scenarioState, "settings"), IUserController
 {
+    /// <summary>The current password the change password form refuses.</summary>
+    public const string WrongPassword = "wrong";
+
+    // How long the server refuses to send another code after one (Identity:BearerTokenExpiration in its settings).
+    private static readonly TimeSpan codeLifetime = TimeSpan.FromMinutes(5);
+
+    private DateTimeOffset? codeSentOn;
+
     public Task<UserDto> GetCurrentUser(CancellationToken cancellationToken)
         => Load("user", () => account.User, () => account.NewUser, cancellationToken);
 
@@ -42,7 +50,12 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
         user.BirthDate = userDto.BirthDate;
     }), cancellationToken);
 
-    public Task ChangePassword(ChangePasswordRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
+    /// <summary>Any current password is the right one but <see cref="WrongPassword"/>, so the form's refusal can be seen.</summary>
+    public Task ChangePassword(ChangePasswordRequestDto request, CancellationToken cancellationToken) => Save(() =>
+    {
+        if (request.OldPassword is WrongPassword)
+            throw new ResourceValidationException(localizer[nameof(AppStrings.PasswordMismatch)]);
+    }, cancellationToken);
 
     public Task SendChangeEmailToken(SendEmailTokenRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
@@ -126,8 +139,16 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
         }, cancellationToken);
     }
 
+    /// <summary>One code at a time, as on the server: asked again within its lifetime, it says how long to wait.</summary>
     public Task<ElevatedAccessTokenSentDto> SendElevatedAccessToken(CancellationToken cancellationToken)
-        => Save(() => new ElevatedAccessTokenSentDto { SentToEmail = account.User.Email is not null, SentToPhoneNumber = account.User.PhoneNumber is not null }, cancellationToken);
+        => Save(() =>
+        {
+            if (codeSentOn + codeLifetime - DateTimeOffset.UtcNow is { } tryAgainIn && tryAgainIn > TimeSpan.Zero)
+                throw new TooManyRequestsException(localizer[nameof(AppStrings.ElevatedAccessCodeAlreadySent)]) { Data = { ["TryAgainIn"] = tryAgainIn } };
+
+            codeSentOn = DateTimeOffset.UtcNow;
+            return new ElevatedAccessTokenSentDto { SentToEmail = account.User.Email is not null, SentToPhoneNumber = account.User.PhoneNumber is not null };
+        }, cancellationToken);
 
     /// <summary>Options the Workbench's passkey stand-in reads none of (See WorkbenchWebAuthnService).</summary>
     public Task<JsonElement> GetWebAuthnCredentialOptions(CancellationToken cancellationToken)
@@ -153,7 +174,7 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
     public Task<List<TenantDto>> GetTenants(CancellationToken cancellationToken)
         => Load("tenants", () => access.Case is { } accessCase
             ? [.. accessCase.Tenants]
-            : tenants.Mine.ToList(), () => [], cancellationToken);
+            : tenants.Listed, () => [], cancellationToken);
 
     public Task LeaveTenant(Guid tenantId, CancellationToken cancellationToken) => Save(() => tenants.Leave(tenantId), cancellationToken);
     //#endif
@@ -184,7 +205,7 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
         return new Base64QRCode(data).GetGraphic(20);
     }
 
-    private static string NewKey() => new([.. Enumerable.Range(0, 16).Select(_ => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[Random.Shared.Next(32)])]);
+    private static string NewKey() => new([.. Enumerable.Range(0, 32).Select(_ => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[Random.Shared.Next(32)])]);
 
     private static bool IsCode(string? code) => code is { Length: 6 } && code.All(char.IsAsciiDigit);
 

@@ -5,7 +5,7 @@
 <BitSnackBar @ref="snackBarRef"
              ServiceHost
              Multiline
-             AutoDismiss
+             AutoDismiss="@(Scenario.GetSwitch(ThemePage.OverlaySwitch) is not ThemePage.SnackBarOverlay)"
              MaxItems="3"
              OverflowBehavior="BitSnackBarOverflowBehavior.Queue"
              Class="snackbar"

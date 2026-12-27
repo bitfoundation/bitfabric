@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>Mina</value>
+    </data>
     <data name="DemoTenantStore" xml:space="preserve">
         <value>Butik Amsterdam</value>
     </data>
@@ -145,7 +148,7 @@
         <value>Auto</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>Data</value>
+        <value>Normalt</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>Laddar</value>
@@ -321,6 +324,9 @@
     <data name="RoleMember" xml:space="preserve">
         <value>Medlem</value>
     </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>Support, kan bara titta</value>
+    </data>
     <data name="PageStatusDraft" xml:space="preserve">
         <value>Utkast</value>
     </data>
@@ -419,6 +425,27 @@
     </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Snackbars</value>
+    </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>Uppdatering krävs</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>Avbrottsmeddelande</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>Underhållsmeddelande</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>Bilder laddas långsamt</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>Vi har hittat orsaken och åtgärdar den.</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>Uppgradering av databasen</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>Appen kan vara otillgänglig i några minuter.</value>
     </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>Avsnitt</value>
@@ -540,6 +567,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>På</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>På, en återställningskod kvar</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>Nyckel</value>
     </data>
@@ -549,6 +579,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>På den här enheten</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>Inte möjligt på den här enheten</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Bekräfta att det är du</value>
     </data>
@@ -556,7 +589,7 @@
         <value>Bekräftat för en minut sedan</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>Ber först om en kod</value>
+        <value>Ber först om en kod, till exempel när en enhet loggas ut</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>Inte auktoriserad</value>
@@ -678,8 +711,77 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Det här är ett exempelsvar. I appen kommer svaret från serverns AI-modell, som också kan öppna sidor och byta tema eller språk.</value>
     </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>Jag vill prata med en människa</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>Rensa appens filer</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>Visa ett svar som misslyckas</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>Visa vad som händer vid för många frågor</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>Ett röstsamtal behöver din servers AI-modell och fungerar därför bara i appen.</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>Kontolås</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>Dialogrutorna som låser ett konto på den här enheten med en PIN-kod och öppnar det igen.</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>Dialogruta</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>Lås ett konto</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>Öppna ett låst konto</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>I appen går webbläsaren nu tillbaka till appen som frågade, med det här svaret.</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>Appen som frågar</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>Känd av servern</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>Vill mer än användaren får</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>Beskriver sig själv</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>Kräver tvåfaktor först</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Knapp med ett tryck</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>Servern svarar</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>Ber om tvåstegskoden</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>Fel lösenord</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>För många försök, låst</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>E-post eller telefon ej bekräftad</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>Lösenordet är ändrat</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>Koden har gått ut</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>Googles knapp (webb)</value>

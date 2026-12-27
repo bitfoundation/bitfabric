@@ -129,9 +129,6 @@
     <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
         <value>{0} de {1} completos</value>
     </data>
-    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
-        <value>Aún no está en este proyecto</value>
-    </data>
     <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
         <value>Guías</value>
     </data>

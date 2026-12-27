@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>زهراء</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>مينا</value>
+    </data>
     <data name="DemoTenantStore" xml:space="preserve">
         <value>فرع Amsterdam</value>
     </data>
@@ -145,7 +148,7 @@
         <value>تلقائي</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>بيانات</value>
+        <value>عادي</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>قيد التحميل</value>
@@ -321,6 +324,9 @@
     <data name="RoleMember" xml:space="preserve">
         <value>عضو</value>
     </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>الدعم، للاطلاع فقط</value>
+    </data>
     <data name="PageStatusDraft" xml:space="preserve">
         <value>مسودة</value>
     </data>
@@ -419,6 +425,27 @@
     </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>إشعارات منبثقة</value>
+    </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>التحديث مطلوب</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>إشعار انقطاع الخدمة</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>إشعار صيانة</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>الصور تُحمَّل ببطء</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>وجدنا السبب ونعمل على إصلاحه.</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>ترقية قاعدة البيانات</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>قد لا يكون التطبيق متاحًا لبضع دقائق.</value>
     </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>القسم</value>
@@ -540,6 +567,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>مفعّلة</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>مفعّل، بقي رمز استرداد واحد</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>مفتاح المرور</value>
     </data>
@@ -549,6 +579,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>على هذا الجهاز</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>غير ممكن على هذا الجهاز</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>تأكيد هويتك</value>
     </data>
@@ -556,7 +589,7 @@
         <value>تم التأكيد قبل دقيقة</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>يطلب رمزًا أولًا</value>
+        <value>يطلب رمزاً أولاً، كما عند تسجيل الخروج من جهاز</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>غير مصرح له</value>
@@ -678,8 +711,77 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>هذه إجابة نموذجية. في التطبيق تأتي الإجابة من نموذج الذكاء الاصطناعي على الخادم، والذي يمكنه أيضًا فتح الصفحات وتبديل السمة أو اللغة.</value>
     </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>أريد التحدث إلى شخص</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>امسح ملفات التطبيق</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>اعرض إجابة تفشل</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>اعرض ما يحدث عند كثرة الأسئلة</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>تحتاج المكالمة الصوتية إلى نموذج الذكاء الاصطناعي على خادمك، لذا تعمل في التطبيق فقط.</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>قفل الحساب</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>النوافذ التي تقفل حسابًا على هذا الجهاز برمز PIN وتفتحه من جديد.</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>النافذة</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>قفل حساب</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>فتح حساب مقفل</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>في التطبيق، يعود المتصفح الآن إلى التطبيق الطالب بهذه الإجابة.</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>التطبيق الطالب</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>معروف لدى الخادم</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>يريد أكثر مما يحق للمستخدم</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>يصف نفسه بنفسه</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>المصادقة الثنائية مطلوبة أولاً</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>زر الدخول بلمسة واحدة</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>رد الخادم</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>يطلب رمز الخطوة الثانية</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>كلمة المرور خاطئة</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>محاولات كثيرة، الحساب مقفل</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>البريد أو الهاتف غير مؤكد</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>تم تغيير كلمة المرور</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>انتهت صلاحية الرمز</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>زر Google (الويب)</value>

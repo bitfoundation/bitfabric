@@ -1,6 +1,6 @@
 @*+:cnd:noEmit*@
 @* The app's own Products page (src/Client/Boilerplate.Client.Core/Components/Pages/Products/ProductsPage.razor) on the sample store, *@
-@* authorized as the app's page is. The Access switch takes Audit_View away, which hides each row's History button. *@
+@* authorized as the app's page is. *@
 @using Boilerplate.Shared.Features.Audit
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
 @*#if (multitenant == true)*@
@@ -9,20 +9,10 @@
 @attribute [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_View)]
 @inherits WorkbenchComponentBase
 
-@if (isReady is false)
-{
-    <AppPagePlaceholder />
-}
-else
-{
-    <CascadingValue Value="UserAuthenticationState" TValue="Task<AuthenticationState>">
-        <Boilerplate.Client.Core.Components.Pages.Products.ProductsPage @key="Scenario.GetSwitch(AccessSwitch)" />
+<Boilerplate.Client.Core.Components.Pages.Products.ProductsPage />
 
-        @* The panel a row's History button opens, on the first product, for the History switch. *@
-        @if (CanSeeHistory)
-        {
-            <Boilerplate.Client.Core.Components.Common.ItemHistoryPanel IsOpen="IsHistoryOpen" IsOpenChanged="CloseHistory"
-                                                                    ItemType="AuditItemType.Product" ItemId="@HistoryProduct.Id.ToString()" ItemTitle="@HistoryProduct.Name" />
-        }
-    </CascadingValue>
-}
+@* The panel a row's History button opens, on the first product, for the History switch. *@
+<AuthorizeView Policy="@AppFeatures.Management.Audit_View">
+    <Boilerplate.Client.Core.Components.Common.ItemHistoryPanel IsOpen="IsHistoryOpen" IsOpenChanged="CloseHistory"
+                                                            ItemType="AuditItemType.Product" ItemId="@HistoryProduct.Id.ToString()" ItemTitle="@HistoryProduct.Name" />
+</AuthorizeView>

@@ -104,8 +104,39 @@ public partial class WorkbenchScenarioState
         }
     }
 
-    /// <summary>Waits as a save to a server would.</summary>
+    /// <summary>Keeps the view from counting as ready for this long, for what the app shows on its own only after a while.</summary>
+    public async Task Hold(TimeSpan time, CancellationToken cancellationToken)
+    {
+        Interlocked.Increment(ref pendingLoads);
+        Touch();
+
+        try
+        {
+            await Task.Delay(time, cancellationToken);
+        }
+        catch (OperationCanceledException) { } // The view went away first.
+        finally
+        {
+            Interlocked.Decrement(ref pendingLoads);
+            Touch();
+        }
+    }
+
+    /// <summary>Waits as a call to a server would, whatever the data state is.</summary>
     public Task Save(CancellationToken cancellationToken = default) => SimulateLatency(cancellationToken);
+
+    /// <summary>
+    /// Waits as a save to a server would: slowly in Slow, and failing on the first try in Error, so trying again works. The
+    /// other states are about what a page reads.
+    /// </summary>
+    public async Task<bool> Save(string source, CancellationToken cancellationToken)
+    {
+        if (Scenario.Data is WorkbenchDataState.Slow or WorkbenchDataState.Error)
+            return await Load(source, () => true, () => true, cancellationToken);
+
+        await SimulateLatency(cancellationToken);
+        return true;
+    }
 
     private static Task SimulateLatency(CancellationToken cancellationToken) => Task.Delay(Random.Shared.Next(50, 151), cancellationToken);
 }

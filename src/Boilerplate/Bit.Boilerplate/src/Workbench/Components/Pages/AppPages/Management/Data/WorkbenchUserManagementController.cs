@@ -11,7 +11,7 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Management.Data;
 /// each is signed in on, and the features and quotas each has, of their own and through their groups. What a view deletes,
 /// disables, signs out, gives or takes away stays there.
 /// </summary>
-public sealed class WorkbenchUserManagementController(WorkbenchScenarioState scenarioState, IStringLocalizer<WorkbenchStrings> localizer)
+public sealed class WorkbenchUserManagementController(WorkbenchScenarioState scenarioState, Boilerplate.Client.Core.ClientCoreSettings settings, IStringLocalizer<WorkbenchStrings> localizer)
     : WorkbenchQueryStandIn(scenarioState, "users"), IUserManagementController
 {
     private readonly HashSet<Guid> deleted = [];
@@ -88,7 +88,9 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
     public Task RevokeAllUserSessions(Guid userId, CancellationToken cancellationToken)
         => Save(() =>
         {
-            foreach (var session in SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions)
+            // As the server's: a connected app keeps its access, and the session that asks stays signed in.
+            foreach (var session in SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions
+                .Where(session => session.OAuthClientName is null && (session.Id != WorkbenchClaims.CurrentSessionId || userId != WorkbenchClaims.UserIdOf(ScenarioState.Scenario.User))))
             {
                 revokedSessions.Add(SessionId(userId, session.Id));
             }
@@ -99,7 +101,8 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
         {
             Claims = [.. ClaimsOf(userId)],
             GroupClaims = [.. ManagementSamples.Roles().Where(role => role.Members.Any(index => WorkbenchClaims.UserIdOf(index) == userId))
-                                                    .SelectMany(role => role.Claims.Select(claim => new UserGroupClaimDto { RoleName = role.Role.Name, ClaimType = claim.ClaimType, ClaimValue = claim.ClaimValue }))]
+                                                    .SelectMany(role => ManagementSamples.ImpliedBy(role.Role.Name!, settings).Concat(role.Claims)
+                                                                                         .Select(claim => new UserGroupClaimDto { RoleName = role.Role.Name, ClaimType = claim.ClaimType, ClaimValue = claim.ClaimValue }))]
         }, () => new UserClaimsDto(), cancellationToken);
 
     public Task AddClaims(Guid userId, List<ClaimDto> added, CancellationToken cancellationToken)

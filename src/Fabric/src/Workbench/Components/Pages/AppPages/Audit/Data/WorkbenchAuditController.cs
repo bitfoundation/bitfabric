@@ -27,11 +27,16 @@ public sealed class WorkbenchAuditController(WorkbenchScenarioState scenarioStat
     }
 
     public Task<PagedResponse<AuditEntryDto>> GetLog(CancellationToken cancellationToken)
-        => Load("log", () => Paged(AuditSampleRows.All), NoRows<AuditEntryDto>, cancellationToken);
+        => Load("log", () => Paged(Rows), NoRows<AuditEntryDto>, cancellationToken);
+
+    private IEnumerable<AuditEntryDto> Rows => AuditSampleRows.All
+        // The whole app's rows, such as its settings', are a global admin's alone (AuditController.TenantRows).
+        .Where(row => row.ItemType is not AuditItemType.Setting || WorkbenchDemoUsers.Find(ScenarioState.Scenario.User).Role is AppRoles.GlobalAdmin)
+        ;
 
     public Task<List<AuditPersonDto>> GetPeople(CancellationToken cancellationToken)
         => Load("people", () => AuditSampleRows.People.ToList(), () => [], cancellationToken);
 
     public Task<PagedResponse<AuditEntryDto>> GetItemHistory(AuditItemType itemType, string itemId, CancellationToken cancellationToken)
-        => Load("history", () => Paged(AuditSampleRows.All.Where(row => row.ItemType == itemType && row.ItemId == itemId)), NoRows<AuditEntryDto>, cancellationToken);
+        => Load("history", () => Paged(Rows.Where(row => row.ItemType == itemType && row.ItemId == itemId)), NoRows<AuditEntryDto>, cancellationToken);
 }

@@ -18,10 +18,10 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
         => Load("list", () => Paged(products).Items.ToList(), () => [], cancellationToken);
 
     public Task<ProductDto> Get(int id, CancellationToken cancellationToken)
-        => Load("one", () => Find(id), () => Find(id), cancellationToken);
+        => Load("one", () => Find(id), () => Unrated(Find(id)), cancellationToken);
 
     public Task<List<ProductDto>> GetSimilar(int id, CancellationToken cancellationToken)
-        => Load("similar", () => products.Where(product => product.ShortId != id && product.CategoryName != Find(id).CategoryName).Take(4).ToList(), () => [], cancellationToken);
+        => Load("similar", () => Paged(products.Where(product => product.ShortId != id && product.CategoryName != Find(id).CategoryName)).Items.ToList(), () => [], cancellationToken);
 
     public Task<List<ProductDto>> GetSiblings(int id, CancellationToken cancellationToken)
         => Load("siblings", () => products.Where(product => product.ShortId != id && product.CategoryName == Find(id).CategoryName).ToList(), () => [], cancellationToken);
@@ -32,7 +32,7 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
             Id = SampleCatalog.CategoryId(category.Number),
             Name = category.Name,
             Color = category.Color,
-            CoverImageId = SampleProductImages.IdOf(category.Cover),
+            CoverImageId = category.Cover is null ? null : SampleProductImages.IdOf(category.Cover),
             ProductsCount = products.Count(product => product.CategoryName == category.Name),
             Version = 1
         }).ToList(), () => [], cancellationToken);
@@ -51,6 +51,16 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
         }, cancellationToken);
 
     public Task AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
+
+    /// <summary>A product nobody has rated or reviewed yet, as its reviews are when empty.</summary>
+    private static ProductDto Unrated(ProductDto product)
+    {
+        var unrated = Copy(product);
+        unrated.RatingCounts = [0, 0, 0, 0, 0];
+        unrated.RatingsCount = unrated.ReviewsCount = 0;
+        unrated.AverageRating = null;
+        return unrated;
+    }
 
     private ProductDto Find(int id) => products.FirstOrDefault(product => product.ShortId == id) ?? products[0];
 }

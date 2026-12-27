@@ -1,4 +1,5 @@
 @inherits WorkbenchComponentBase
+@using Bit.Fabric.Client.Core.Components.Layout
 
 @* The Density switch puts the library's density overlay around the page; with no overlay the provider adds nothing. *@
 <BitThemeProvider Theme="densityTheme">
@@ -71,6 +72,16 @@
             </div>
         </Footer>
     </BitModal>
+
+    @* What the app's layout shows on its own: the update everyone on an old version needs, and the status page's incident or maintenance. *@
+    @if (Overlay is UpdateOverlay)
+    {
+        <ForceUpdateSnackBar />
+    }
+    else if (Overlay is WorkbenchStatusPageService.Outage or WorkbenchStatusPageService.Maintenance)
+    {
+        <StatusPageNotice />
+    }
 
     <BitPanel @bind-IsOpen="isPanelOpen" ModeFull HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeOverlayPanel)]" ShowCloseButton>
         <div class="overlay-body">

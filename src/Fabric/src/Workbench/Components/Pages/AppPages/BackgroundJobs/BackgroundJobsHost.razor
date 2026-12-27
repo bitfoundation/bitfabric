@@ -6,14 +6,7 @@
 @using Bit.Fabric.Client.Core.Components.Pages.Management.BackgroundJobs
 @inherits WorkbenchComponentBase
 
-@if (isReady is false)
-{
-    <AppPagePlaceholder />
-}
-else
-{
-    <BackgroundJobsPage />
+<BackgroundJobsPage />
 
-    @* The panel a click on a row opens, on the newest failed job, for the Job switch. *@
-    <BackgroundJobPanel JobId="@OpenJobId" JobIdChanged="CloseJob" Text="Text" OnRequeue="Requeue" OnDelete="Delete" />
-}
+@* The panel a click on a row opens, on the newest failed job, for the Job switch. *@
+<BackgroundJobPanel JobId="@OpenJobId" JobIdChanged="CloseJob" Text="Text" OnRequeue="Requeue" OnDelete="Delete" />

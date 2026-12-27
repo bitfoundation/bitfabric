@@ -11,6 +11,9 @@ namespace Boilerplate.Workbench.Components.Pages.LandingPages;
 /// </summary>
 public partial class LandingPageHost
 {
+    /// <summary>The switch that picks the site's page, for an entry that shows more than its home page.</summary>
+    public const string PageSwitch = "page";
+
     [AutoInject] private WorkbenchAppLinks appLinks = default!;
     [AutoInject] private BitThemeNotifications themeNotifications = default!;
 
@@ -18,6 +21,9 @@ public partial class LandingPageHost
     private IDisposable? languageHandler;
 
     [Parameter, EditorRequired] public LandingSite Site { get; set; } = default!;
+
+    /// <summary>The last part of the address of each page the entry shows besides the home page, which is its value of <see cref="PageSwitch"/> too.</summary>
+    [Parameter] public string[] Pages { get; set; } = [];
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
@@ -41,6 +47,12 @@ public partial class LandingPageHost
         // The language switch links to the address the visitor is on, in the other language.
         if (path.StartsWith("/preview/", StringComparison.OrdinalIgnoreCase))
             return () => ChangeCulture(culture.Name);
+
+        if (Pages.FirstOrDefault(page => path.Equals($"{Site.Path}/{page}", StringComparison.OrdinalIgnoreCase)) is { } picked)
+            return () => ShowPage(picked);
+
+        if (path.Equals(Site.Path, StringComparison.OrdinalIgnoreCase) && Scenario.GetSwitch(PageSwitch) is not null)
+            return () => ShowPage(null);
 
         // A plain hash, such as the skip link's, is relative to the host page's base address.
         if (path == "/" || path.Equals(Site.Path, StringComparison.OrdinalIgnoreCase))
@@ -70,6 +82,12 @@ public partial class LandingPageHost
         }
 
         return ValueTask.CompletedTask;
+    }
+
+    private async Task ShowPage(string? page)
+    {
+        await ReportScenario(Scenario.WithSwitch(PageSwitch, page));
+        StateHasChanged();
     }
 
     private Task ChangeCulture(string culture) => ReportScenario(Scenario with { Culture = culture == CultureInfoManager.DefaultCulture.Name ? null : culture }, isApplied: false);

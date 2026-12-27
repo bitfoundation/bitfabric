@@ -36,7 +36,7 @@ public static class AuditSampleRows
     private static AuditEntryDto[]? rows;
     private static DateOnly rowsDay;
 
-    /// <summary>Every row, newest first.</summary>
+    /// <summary>Every row until now, newest first.</summary>
     public static AuditEntryDto[] All
     {
         get
@@ -49,7 +49,7 @@ public static class AuditSampleRows
                 rowsDay = today;
             }
 
-            return rows;
+            return [.. rows.SkipWhile(row => row.At > DateTimeOffset.Now)];
         }
     }
 
@@ -105,13 +105,13 @@ public static class AuditSampleRows
         yield return Account(2, "19:10", Yas, AuditAction.TwoFactorEnabled, Yas, [], YasPhone, YasPhoneIp);
         yield return Row(2, "14:02", Yas, AuditAction.Deleted, AuditItemType.User, WorkbenchClaims.UserIdOf(9), "test.user@example.com", [C("Email", "test.user@example.com", null), C("FullName", "Test user", null)], YasPc, YasPcIp);
         yield return Account(2, "13:20", Yas, AuditAction.SessionRevoked, Saleh, [C("Session", $"Firefox on Android · {SalehIp}", null)], YasPc, YasPcIp);
-        yield return Account(2, "11:30", Zahra, AuditAction.PersonalDataExported, Yas, [], ZahraPc, ZahraIp);
+        yield return Account(2, "11:30", Yas, AuditAction.PersonalDataExported, Zahra, [], YasPc, YasPcIp);
 
         // Three days ago and before
         yield return Account(3, "20:31", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Email")], YasPhone, YasPhoneIp);
         yield return Row(3, "11:00", Mina, AuditAction.MemberAdded, AuditItemType.UserGroup, GroupId(2), "early-adopters", [C("Member", null, "Zahra")], MinaMac, MinaIp, about: Zahra);
         yield return Row(3, "10:40", Saleh, AuditAction.MemberAdded, AuditItemType.UserGroup, GroupId(1), "premium", [C("Member", null, "Yas")], YasPc, SalehIp, about: Yas);
-        yield return Account(4, "08:20", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Sms")], YasPhone, YasPhoneIp);
+        yield return Account(4, "08:20", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Sms")], YasPhone, YasPhoneIp, alerted: true);
         yield return Account(5, "12:30", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Password"), C("SecondFactor", null, "Authenticator")], YasPc, YasPcIp);
         yield return Account(9, "08:05", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "WebAuthn")], YasPc, YasPcIp);
 

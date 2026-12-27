@@ -2,15 +2,20 @@
 namespace Boilerplate.Workbench.Infrastructure.Services;
 
 /// <summary>
-/// The sample accounts a view can be signed in as (a global admin, a tenant admin and a demo user) and the sample tenants.
+/// The sample accounts a view can be signed in as (a global admin, a tenant admin, a demo user and someone of a user group that only looks) and the sample tenants.
 /// </summary>
 public static class WorkbenchDemoUsers
 {
+    /// <summary>A user group the store made itself: its people see the products, the users and the user groups, and change none.</summary>
+    public const string SupportRole = "support";
+
     public static IReadOnlyList<WorkbenchDemoUser> All { get; } =
     [
         new(nameof(WorkbenchStrings.DemoUserYas), "yas@bitfabric.co", AppRoles.GlobalAdmin),
         new(nameof(WorkbenchStrings.DemoUserSaleh), "saleh@bitfabric.co", StoreManagerRole),
         new(nameof(WorkbenchStrings.DemoUserZahra), "zahra@bitfabric.co", AppRoles.Members),
+        new(nameof(WorkbenchStrings.DemoUserMina), "mina@bitfabric.co", SupportRole,
+            [AppFeatures.Management.Users_View, AppFeatures.UserGroupsPage, AppFeatures.AdminPanel.Dashboard_View, AppFeatures.AdminPanel.ProductCatalog_View]),
     ];
 
     public static IReadOnlyList<string> TenantKeys { get; } =

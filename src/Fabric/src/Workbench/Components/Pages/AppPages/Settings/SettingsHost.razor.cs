@@ -1,7 +1,7 @@
-using System.Text.RegularExpressions;
 using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 
 namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Settings;
 
@@ -22,23 +22,20 @@ public partial class SettingsHost
     [AutoInject] private WorkbenchScenarioSignOut signOut = default!;
     [AutoInject] private WorkbenchAppLinks appLinks = default!;
 
-    private bool isReady;
     private UserDto? currentUser;
     private Action? unsubscribe;
     private IDisposable? linkHandler;
 
-    /// <summary>The section the page opens on, as the app's address names it (PageUrls.SettingsSections); Profile by default.</summary>
-    private string Section => Scenario.GetSwitch(SectionSwitch) ?? PageUrls.SettingsSections.Profile;
+    /// <summary>The section the page opens on, as the app's address names it (PageUrls.SettingsSections): the one picked, or the one another switch shows in; Profile by default.</summary>
+    private string Section => Scenario.GetSwitch(SectionSwitch)
+        ?? (Scenario.GetSwitch(SettingsSampleAccount.TwoFactorSwitch) is not null ? PageUrls.SettingsSections.Tfa
+          : Scenario.GetSwitch(SettingsSampleAccount.PasskeySwitch) is not null ? PageUrls.SettingsSections.Account
+          : Scenario.GetSwitch(WorkbenchElevation.Switch) is not null ? PageUrls.SettingsSections.Sessions
+          : PageUrls.SettingsSections.Profile);
 
     protected override async Task OnInitializedAsync()
     {
         await base.OnInitializedAsync();
-
-        if (IsPrerendering)
-            return;
-
-        // The account the stand-ins answer from is saved with the view, so it's restored before the page reads it.
-        await WhenStateRestored();
 
         signOut.SignedOut += OnSignedOut;
         linkHandler = appLinks.Add(FollowSettingsLink);
@@ -50,12 +47,6 @@ public partial class SettingsHost
             currentUser = updated;
             await InvokeAsync(StateHasChanged);
         });
-
-        isReady = true;
-
-        // The page shows now, on its own placeholders while the user loads, as Blazor renders on its own only at the first
-        // await that doesn't finish at once, and a load in the Loading state never finishes.
-        StateHasChanged();
 
         try
         {
@@ -71,7 +62,7 @@ public partial class SettingsHost
     /// <summary>A link to the settings page or one of its sections opens that section here, as the app's router would.</summary>
     private Func<Task>? FollowSettingsLink(Uri target)
     {
-        var path = CultureSegmentRegex().Replace(target.AbsolutePath, string.Empty).TrimEnd('/');
+        var path = target.GetPath().TrimEnd('/');
 
         if (path.StartsWith(PageUrls.Settings, StringComparison.OrdinalIgnoreCase) is false)
             return null;
@@ -98,8 +89,4 @@ public partial class SettingsHost
 
         await base.DisposeAsync();
     }
-
-    /// <summary>The culture segment the app's routes may start with, such as /fa-IR/settings.</summary>
-    [GeneratedRegex("^/[a-z]{2}-[A-Z]{2}(?=/|$)")]
-    private static partial Regex CultureSegmentRegex();
 }

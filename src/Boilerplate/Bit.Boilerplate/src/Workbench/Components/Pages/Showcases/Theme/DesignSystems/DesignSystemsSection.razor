@@ -17,10 +17,6 @@
                              AriaLabel="@column.Name" />
                 <BitText Typography="BitTypography.Body2">@completeText</BitText>
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@StatusCounts(column)</BitText>
-                @if (column.DesignSystem is null)
-                {
-                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsNotInProject)]</BitText>
-                }
                 <BitLink Href="@column.Reference" Target="_blank" IconName="@BitIconName.OpenInNewWindow" IconPlacement="BitPlacement.End">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsGuidelines)]</BitLink>
             </div>
         }
@@ -51,24 +47,13 @@
                             var cell = row[column.Key];
                             <div class="cell" role="cell">
                                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="cell-label app-latin-digits" aria-hidden="true">@column.Name</BitText>
-                                @if (column.DesignSystem is { } designSystem)
-                                {
-                                    <BitTag Text="@StatusText(cell.Status)"
-                                            IconName="@StatusIconName(cell.Status)"
-                                            Color="StatusColor(cell.Status)"
-                                            Variant="BitVariant.Outline"
-                                            Size="BitSize.Small"
-                                            AriaDescription="@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsOpen), row.Name, column.Name]"
-                                            OnClick="() => Open(row, designSystem)" />
-                                }
-                                else
-                                {
-                                    <BitTag Text="@StatusText(cell.Status)"
-                                            IconName="@StatusIconName(cell.Status)"
-                                            Color="StatusColor(cell.Status)"
-                                            Variant="BitVariant.Outline"
-                                            Size="BitSize.Small" />
-                                }
+                                <BitTag Text="@StatusText(cell.Status)"
+                                        IconName="@StatusIconName(cell.Status)"
+                                        Color="StatusColor(cell.Status)"
+                                        Variant="BitVariant.Outline"
+                                        Size="BitSize.Small"
+                                        AriaDescription="@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsOpen), row.Name, column.Name]"
+                                        OnClick="() => Open(row, column.DesignSystem)" />
                                 <span class="links">
                                     <BitLink Href="@cell.Reference" Target="_blank" Size="BitSize.Small">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsGuidelines)]</BitLink>
                                     @if (cell.Code is not null)

@@ -13,10 +13,13 @@ namespace Boilerplate.Workbench.Infrastructure.Services.StandIns;
 /// </summary>
 public sealed class WorkbenchAccess
 {
-    /// <summary>The code the page's cases refuse, so the wrong code's message can be seen.</summary>
+    /// <summary>The code that is refused, so the wrong code's message can be seen.</summary>
     public const string WrongCode = "000000";
 
     public WorkbenchAccessCase? Case { get; private set; }
+
+    /// <summary>Whether the device holds a passkey, as the sign-in page's switch says, while that page is on the screen; null leaves it to the view's account.</summary>
+    public bool? DevicePasskey { get; set; }
 
     public bool LacksPrivilege => Case is not null && Case.Devices.Count(device => device.Privileged && device.Id != WorkbenchClaims.CurrentSessionId) >= Case.MaxDevices;
 

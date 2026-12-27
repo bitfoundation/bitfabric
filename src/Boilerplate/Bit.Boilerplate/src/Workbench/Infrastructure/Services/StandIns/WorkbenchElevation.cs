@@ -24,6 +24,9 @@ public sealed class WorkbenchElevation : IDisposable
 
     private DateTimeOffset? confirmedUntil;
 
+    /// <summary>The deadline of a view that wasn't asked, the same on every read until it passes, as the app compares the sessions it reads.</summary>
+    private DateTimeOffset unaskedUntil;
+
     /// <summary>The sign-in <see cref="confirmedUntil"/> belongs to.</summary>
     private (WorkbenchAuthState Auth, int User) signIn;
 
@@ -47,14 +50,16 @@ public sealed class WorkbenchElevation : IDisposable
             var now = DateTimeOffset.UtcNow;
 
             if (access.Case is { } accessCase)
-                return accessCase.LacksElevation ? null : now.Add(lifetime);
+                return accessCase.LacksElevation ? null : UnaskedUntil(now);
 
             if (confirmedUntil > now)
                 return confirmedUntil;
 
-            return scenarioState.Scenario.GetSwitch(Switch) is AskCase ? null : now.Add(lifetime);
+            return scenarioState.Scenario.GetSwitch(Switch) is AskCase ? null : UnaskedUntil(now);
         }
     }
+
+    private DateTimeOffset UnaskedUntil(DateTimeOffset now) => unaskedUntil > now ? unaskedUntil : unaskedUntil = now.Add(lifetime);
 
     /// <summary>What the server does with a code or a passkey it accepts.</summary>
     public void Confirm()

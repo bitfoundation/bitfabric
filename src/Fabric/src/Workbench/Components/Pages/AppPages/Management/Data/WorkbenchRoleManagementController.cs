@@ -17,7 +17,10 @@ public sealed class WorkbenchRoleManagementController(WorkbenchScenarioState sce
     private UserDto[] Users => ManagementSamples.Users(key => localizer[key]);
 
     public Task<PagedResponse<RoleDto>> GetRoles(CancellationToken cancellationToken)
-        => Load("list", () => Paged(roles.Select(role => role.Role)), NoRows<RoleDto>, cancellationToken);
+        => Load("list", () => Paged(roles.Select(role => role.Role)
+            // Only a global admin sees the whole app's own group.
+            .Where(role => role.Name is not AppRoles.GlobalAdmin || WorkbenchDemoUsers.Find(ScenarioState.Scenario.User).Role is AppRoles.GlobalAdmin)
+            ), NoRows<RoleDto>, cancellationToken);
 
     public Task<PagedResponse<UserDto>> GetMembers(Guid roleId, CancellationToken cancellationToken)
         => Load("members", () => Paged(Users.Where(user => Find(roleId).Members.Contains(user.Id))), NoRows<UserDto>, cancellationToken);

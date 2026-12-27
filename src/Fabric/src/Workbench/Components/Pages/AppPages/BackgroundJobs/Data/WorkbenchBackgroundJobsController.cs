@@ -31,7 +31,7 @@ public sealed class WorkbenchBackgroundJobsController(WorkbenchScenarioState sce
     }
 
     public Task<BackgroundJobsOverviewDto> GetOverview(CancellationToken cancellationToken)
-        => Load("overview", () => Samples.Overview(), BackgroundJobsSamples.EmptyOverview, cancellationToken);
+        => Load("overview", () => Samples.Overview(), () => Samples.EmptyOverview(), cancellationToken);
 
     public Task<BackgroundJobsHistoryDto> GetHistory(BackgroundJobsPeriod period, CancellationToken cancellationToken)
         => Load("history", () => Samples.History(period), () => BackgroundJobsSamples.EmptyHistory(period), cancellationToken);
@@ -43,7 +43,7 @@ public sealed class WorkbenchBackgroundJobsController(WorkbenchScenarioState sce
         => Load("job", () => Samples.Find(id), () => null, cancellationToken);
 
     public Task<List<RecurringJobDto>> GetRecurringJobs(CancellationToken cancellationToken)
-        => Load("recurring", () => Samples.Recurring(), () => [], cancellationToken);
+        => Load("recurring", () => Samples.Recurring(), () => Samples.NewRecurring(), cancellationToken);
 
     public Task Retry(string[] ids, CancellationToken cancellationToken) => Save(() => Samples.Requeue(ids), cancellationToken);
 

@@ -8,8 +8,8 @@ using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Management.Data;
 
 /// <summary>
-/// The stand-in for the app's <see cref="IAppSettingsController"/>: the settings every part of the app shares (See
-/// SharedSettings), with the first on-or-off one already changed, so the page shows a saved value and its reset too. What a
+/// The stand-in for the app's <see cref="IAppSettingsController"/>: the settings every part of the app shares and the
+/// server's own (See ServerSettingsSample), with the first on-or-off one already changed, so the page shows a saved value and its reset too. What a
 /// view saves or resets stays there.
 /// </summary>
 public sealed class WorkbenchAppSettingsController(WorkbenchScenarioState scenarioState, IConfiguration configuration
@@ -23,22 +23,25 @@ public sealed class WorkbenchAppSettingsController(WorkbenchScenarioState scenar
     private List<(Guid? TenantId, AppSettingRowDto Row)>? rows;
 
     public Task<AppSettingsDto> GetSettings(CancellationToken cancellationToken)
-        => Load("all", () =>
+        => Load("all", () => Settings(isEmpty: false), () => Settings(isEmpty: true), cancellationToken);
+
+    /// <summary>The settings with what was saved of them, which is nothing yet when <paramref name="isEmpty"/>.</summary>
+    private AppSettingsDto Settings(bool isEmpty)
+    {
+        var settings = AppSettingsCatalog.ToDtos(typeof(ServerSettingsSample), configuration);
+
+        rows ??= isEmpty ? [] : [.. settings.Where(setting => setting.Kind is AppSettingKind.Boolean).Take(1)
+                                            .Select(setting => ((Guid?)null, new AppSettingRowDto { Key = setting.Key, Value = setting.DefaultValue is "true" ? "false" : "true", Version = 1 }))];
+
+        //#if (multitenant == true)
+        foreach (var setting in settings)
         {
-            var settings = AppSettingsCatalog.ToDtos(typeof(SharedSettings), configuration);
+            setting.WholeAppValue = rows.FirstOrDefault(row => row.TenantId is null && row.Row.Key == setting.Key).Row?.Value ?? setting.DefaultValue;
+        }
 
-            rows ??= [.. settings.Where(setting => setting.Kind is AppSettingKind.Boolean).Take(1)
-                                 .Select(setting => ((Guid?)null, new AppSettingRowDto { Key = setting.Key, Value = setting.DefaultValue is "true" ? "false" : "true", Version = 1 }))];
-
-            //#if (multitenant == true)
-            foreach (var setting in settings)
-            {
-                setting.WholeAppValue = rows.FirstOrDefault(row => row.TenantId is null && row.Row.Key == setting.Key).Row?.Value ?? setting.DefaultValue;
-            }
-
-            //#endif
-            return new AppSettingsDto { Settings = settings, Rows = [.. rows.Where(row => row.TenantId is null || row.TenantId == CurrentTenantId).Select(row => row.Row)] };
-        }, () => new AppSettingsDto(), cancellationToken);
+        //#endif
+        return new() { Settings = settings, Rows = [.. rows.Where(row => row.TenantId is null || row.TenantId == CurrentTenantId).Select(row => row.Row)] };
+    }
 
     public Task<AppSettingRowDto> Save(AppSettingRowDto request, CancellationToken cancellationToken)
         => Save(() =>
@@ -89,14 +92,11 @@ public sealed class WorkbenchAppSettingsController(WorkbenchScenarioState scenar
         //#endif
         null;
 
-    /// <summary>The assistant's name shows in the view at once, as the tenant's profile brings it to the app's pages.</summary>
+    /// <summary>The assistant's name and the AI's switches show in the view at once, as the tenant's profile brings them to the app's pages.</summary>
     private void Follow(AppSettingRowDto request, string? value)
     {
         //#if (multitenant == true && signalR == true)
-        if (request.Key == nameof(SharedSettings.AssistantName))
-        {
-            tenants.NameAssistant(TenantOf(request), value);
-        }
+        tenants.SaveSetting(TenantOf(request), request.Key, value);
         //#endif
     }
 }

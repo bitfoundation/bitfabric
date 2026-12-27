@@ -8,11 +8,4 @@
 @attribute [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
 @inherits WorkbenchComponentBase
 
-@if (isReady is false)
-{
-    <AppPagePlaceholder />
-}
-else
-{
-    <Boilerplate.Client.Core.Components.Pages.Products.AddOrEditProductPage @key="ProductId" Id="ProductId" />
-}
+<Boilerplate.Client.Core.Components.Pages.Products.AddOrEditProductPage @key="ProductId" Id="ProductId" />

@@ -145,7 +145,7 @@
         <value>Data</value>
     </data>
     <data name="DataStateHint" xml:space="preserve">
-        <value>Sidorna läser in data från minnet efter en kort fördröjning, så att alla lägen kan visas här, även de som är svåra att fånga i en riktig app.</value>
+        <value>Sidorna läser in data från minnet, så att alla lägen kan visas här, även de som är svåra att fånga i en riktig app. Blandat låter en del av sidan misslyckas, nästa vara tom och den tredje vara fylld. En sida som inte laddar något ser likadan ut i alla.</value>
     </data>
     <data name="AppSection" xml:space="preserve">
         <value>App</value>

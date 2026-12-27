@@ -10,7 +10,8 @@ public sealed class WorkbenchAdsService(WorkbenchScenarioState scenarioState, Co
 {
     public async Task<AdInitResult> Init(string adUnitPath)
     {
-        if (await consentService.IsGranted(ConsentCategory.Advertising) is false)
+        // The other data states are about the ad, so they don't wait behind the question.
+        if (scenarioState.Scenario.Data is WorkbenchDataState.Live && await consentService.IsGranted(ConsentCategory.Advertising) is false)
             return AdInitResult.ConsentRequired;
 
         try

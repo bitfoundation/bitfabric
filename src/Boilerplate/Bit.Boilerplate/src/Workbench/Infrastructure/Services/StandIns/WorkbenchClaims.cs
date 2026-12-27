@@ -4,6 +4,7 @@
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
+using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 
 namespace Boilerplate.Workbench.Infrastructure.Services.StandIns;
 
@@ -39,7 +40,7 @@ public static class WorkbenchClaims
             return [];
 
         var user = WorkbenchDemoUsers.Find(scenario.User);
-        var features = user.Role is AppRoles.Members ? AppFeatures.GetMembersFeatures() : AppFeatures.GetRoleImpliedFeatures(role => role == user.Role);
+        string[] features = user.Features ?? [.. (user.Role is AppRoles.Members ? AppFeatures.GetMembersFeatures() : AppFeatures.GetRoleImpliedFeatures(role => role == user.Role)).Select(feature => feature.Value)];
 
         // The admin groups have unlimited privileged sessions (AppQuotas.GetRoleImpliedQuotas); anyone else gets the server's MaxPrivilegedSessionsCount.
         //#if (multitenant == true)
@@ -62,12 +63,14 @@ public static class WorkbenchClaims
             new(ClaimTypes.Role, user.Role),
             new(AppClaimTypes.SESSION_ID, CurrentSessionId.ToString()),
             new(AppClaimTypes.METHOD, "Password"),
+            // A session of an account with two-factor on signed in with it.
+            .. scenario.GetSwitch(SettingsSampleAccount.TwoFactorSwitch) is SettingsSampleAccount.On or SettingsSampleAccount.OneCodeLeft ? [new(AppClaimTypes.AMR, "mfa")] : Array.Empty<Claim>(),
             new(AppClaimTypes.PRIVILEGED_SESSION, "true"),
             new(AppClaimTypes.MAX_PRIVILEGED_SESSIONS, maxPrivilegedSessions.ToString(CultureInfo.InvariantCulture)),
             //#if (multitenant == true)
             .. tenantId is null ? Array.Empty<Claim>() : [new(AppClaimTypes.TENANT_ID, tenantId.Value.ToString())],
             //#endif
-            .. features.Select(feature => new Claim(AppClaimTypes.FEATURES, feature.Value))
+            .. features.Select(feature => new Claim(AppClaimTypes.FEATURES, feature))
         ];
     }
 

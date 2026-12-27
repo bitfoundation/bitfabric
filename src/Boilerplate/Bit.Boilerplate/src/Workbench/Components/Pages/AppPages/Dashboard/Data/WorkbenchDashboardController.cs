@@ -11,22 +11,12 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Dashboard.Data;
 public sealed class WorkbenchDashboardController(WorkbenchScenarioState scenarioState)
     : WorkbenchStandIn(scenarioState, "dashboard"), IDashboardController
 {
-    /// <summary>The catalog's categories, with their chart colors and how many products each has.</summary>
-    private static readonly (string Name, string Color, int ProductCount)[] categories =
-    [
-        ("Kitchen", "#2A9D8F", 19),
-        ("Lighting", "#E9A23B", 8),
-        ("Bags", "#B5545C", 7),
-        ("Decor", "#6D8B74", 8),
-        ("Desk", "#5B7DB1", 8)
-    ];
-
     public Task<List<ProductsCountPerCategoryResponseDto>> GetProductsCountPerCategoryStats(CancellationToken cancellationToken)
-        => Load("count-per-category", () => categories.Select(category => new ProductsCountPerCategoryResponseDto
+        => Load("count-per-category", () => SampleCatalog.Categories.Select(category => new ProductsCountPerCategoryResponseDto
         {
             CategoryName = category.Name,
             CategoryColor = category.Color,
-            ProductCount = category.ProductCount
+            ProductCount = SampleCatalog.Products().Count(product => product.CategoryName == category.Name)
         }).ToList(), () => [], cancellationToken);
 
     public Task<List<ProductDto>> GetMostLovedProducts(CancellationToken cancellationToken)

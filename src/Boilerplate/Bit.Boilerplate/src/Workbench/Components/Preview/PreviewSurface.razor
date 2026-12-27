@@ -28,7 +28,9 @@ else if (Scenario.Chrome && Page.IsIdentityPage)
 
     @* The AI chat's floating button, which the app shows over its sign-in pages too. *@
     @*#if (signalR == true)*@
-    <Boilerplate.Client.Core.Components.Layout.AppAiChatPanel />
+    <Boilerplate.Client.Core.Components.Common.FeatureView Access="switches => switches.AiChat">
+        <Boilerplate.Client.Core.Components.Layout.AppAiChatPanel />
+    </Boilerplate.Client.Core.Components.Common.FeatureView>
     @*#endif*@
 }
 else if (Scenario.Chrome)
@@ -39,7 +41,9 @@ else if (Scenario.Chrome)
 
     @* The AI chat's floating button, as the app shows it over every page; it opens on the app's own chat. *@
     @*#if (signalR == true)*@
-    <Boilerplate.Client.Core.Components.Layout.AppAiChatPanel />
+    <Boilerplate.Client.Core.Components.Common.FeatureView Access="switches => switches.AiChat">
+        <Boilerplate.Client.Core.Components.Layout.AppAiChatPanel />
+    </Boilerplate.Client.Core.Components.Common.FeatureView>
     @*#endif*@
 }
 else
@@ -54,8 +58,9 @@ else
     <PreviewConsentBanner />
 }
 
-@* The app's snack bars, which the page's messages show in. *@
+@* The app's snack bars, which the page's messages show in, and the anchor its downloads go through (See FileSaveService). *@
 <ChromeSnackBar />
+<Boilerplate.Client.Core.Components.Layout.AppFileSaveAnchor />
 @*#if (multitenant == true)*@
 </CascadingValue></CascadingValue>
 @*#endif*@

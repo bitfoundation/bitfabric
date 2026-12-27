@@ -1,12 +1,14 @@
 using Bit.Fabric.Shared.Features.Chatbot;
+using Bit.Fabric.Shared.Infrastructure.Exceptions;
+using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Chatbot.Data;
 
 /// <summary>
-/// The stand-in for the app's <see cref="IChatbotController"/>, for the System prompts page: one prompt of each kind, as a
-/// new app is seeded with. What a view saves stays there.
+/// The stand-in for the app's <see cref="IChatbotController"/>, for the System prompts page: one prompt of each kind, a
+/// shorter one in the shape a new app is seeded with (SystemPromptConfiguration). What a view saves stays there.
 /// </summary>
-public sealed class WorkbenchChatbotController(WorkbenchScenarioState scenarioState)
+public sealed class WorkbenchChatbotController(WorkbenchScenarioState scenarioState, IStringLocalizer<WorkbenchStrings> localizer)
     : WorkbenchQueryStandIn(scenarioState, "chatbot"), IChatbotController
 {
     private readonly List<SystemPromptDto> prompts =
@@ -15,13 +17,28 @@ public sealed class WorkbenchChatbotController(WorkbenchScenarioState scenarioSt
         {
             PromptKind = PromptKind.Support,
             Markdown = """
-                # Role
-                You are the support assistant of this app. Answer in the user's language, in short, plain sentences.
+                You are {{AssistantName}}, the assistant of {{AppName}}.
 
-                # Rules
-                - Answer only about the app and the user's own account.
-                - When you don't know, say so and offer to pass the question to the team.
-                - Never ask for a password or a code.
+                ## The app
+                - It runs on phones, on computers and on the web: [website]({{WebAppUrl}}).
+                - Only the `GetAppPages` tool knows the app's pages: call it before you name, link or open one.
+                - A page that requires sign-in needs {{IsAuthenticated}} to be true. If it isn't, the `ShowSignInModal` tool lets the user sign in.
+
+                ## Language
+                - Respond in the language of the user's query. If it can't be told, use {{UserCulture}}.
+
+                ## Scope
+                - Help only with this app: its features, how to use it and support for it.
+                - For anything else, say in one short sentence that it's outside what you help with.
+
+                ## Answering
+                - Write in markdown.
+                - The user is on {{DeviceInfo}} in the {{UserTimeZoneId}} time zone, so tailor device-specific answers to that.
+                - Never ask for passwords, PINs or codes, and if the user shares one, tell them not to.
+
+                ## Problems
+                - When the user reports an error, call the `CheckLastError` tool first, then give simple steps to fix it.
+                - If it stays unresolved, offer the `RequestHumanFollowUp` form.
                 """,
             Version = 1
         },
@@ -29,15 +46,29 @@ public sealed class WorkbenchChatbotController(WorkbenchScenarioState scenarioSt
         {
             PromptKind = PromptKind.AnalyzeProductImage,
             Markdown = """
-                Describe the product in the image in one sentence, then list its color, brand and condition.
-                Write nothing you can't see in the image.
+                You check the pictures an online shop adds to its products.
+
+                ACCEPT a clear photo whose main subject is something a shop can sell, of any kind.
+
+                REFUSE:
+                - a screenshot, a document or a picture that is mostly text
+                - a portrait, where the person is the subject
+                - a picture too blurred or too dark to see the thing
+
+                RESPONSE FORMAT:
+                Return ONLY a JSON object with:
+                - 'isProduct': boolean (true to accept the picture)
+                - 'confidence': number between 0-1, how sure you are
+                - 'alt': string, what the picture shows in one short sentence, for people who can't see it
+                - 'reasoning': string, why, in one short sentence
                 """,
             Version = 1
         }
     ];
 
     public Task<List<SystemPromptDto>> GetSystemPrompts(CancellationToken cancellationToken)
-        => Load("prompts", () => Paged(prompts).Items.ToList(), () => [], cancellationToken);
+        // Every app is seeded with its prompts, so Empty has nothing of its own.
+        => Load("prompts", () => Paged(prompts).Items.ToList(), () => Paged(prompts).Items.ToList(), cancellationToken);
 
     public Task<SystemPromptDto> UpdateSystemPrompt(SystemPromptDto dto, CancellationToken cancellationToken)
         => Save(() =>
@@ -48,7 +79,8 @@ public sealed class WorkbenchChatbotController(WorkbenchScenarioState scenarioSt
             return saved;
         }, cancellationToken);
 
-    public Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken)
+        => Save<StartVoiceCallResponseDto>(() => throw new BadRequestException(localizer[nameof(WorkbenchStrings.AiChatVoiceCallNote)]), cancellationToken);
 
-    public Task RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 }

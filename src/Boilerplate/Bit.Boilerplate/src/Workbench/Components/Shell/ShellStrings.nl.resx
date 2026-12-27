@@ -145,7 +145,7 @@
         <value>Gegevens</value>
     </data>
     <data name="DataStateHint" xml:space="preserve">
-        <value>Pagina's lezen hun gegevens na een korte vertraging uit het geheugen, dus elke toestand is hier te zien, ook die in een echte app lastig te vangen zijn.</value>
+        <value>Pagina's lezen hun gegevens uit het geheugen, dus elke toestand is hier te zien, ook die in een echte app lastig te vangen zijn. Gemengd laat één deel van de pagina mislukken, het volgende leeg en vult het derde. Een pagina die niets laadt, ziet er in allemaal hetzelfde uit.</value>
     </data>
     <data name="AppSection" xml:space="preserve">
         <value>App</value>

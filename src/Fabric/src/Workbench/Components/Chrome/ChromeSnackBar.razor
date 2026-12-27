@@ -6,7 +6,7 @@
              ServiceHost
              ShowIcon
              Multiline
-             AutoDismiss
+             AutoDismiss="@(Scenario.GetSwitch(ThemePage.OverlaySwitch) is not ThemePage.SnackBarOverlay)"
              MaxItems="3"
              MaxWidth="40rem"
              OverflowBehavior="BitSnackBarOverflowBehavior.Queue"

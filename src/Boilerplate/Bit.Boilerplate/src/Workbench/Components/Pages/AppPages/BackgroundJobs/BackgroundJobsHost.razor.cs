@@ -15,23 +15,9 @@ public partial class BackgroundJobsHost
     [AutoInject] private TimeProvider timeProvider = default!;
     [AutoInject] private IBackgroundJobsController backgroundJobsController = default!;
 
-    private bool isReady;
-
     private BackgroundJobsText Text => field ??= new(AppLocalizer, timeZoneService, timeProvider);
 
     private string? OpenJobId => Scenario.GetSwitch(JobSwitch) is Open ? BackgroundJobsSamples.NewestFailedId : null;
-
-    protected override async Task OnInitializedAsync()
-    {
-        await base.OnInitializedAsync();
-
-        if (IsPrerendering)
-            return;
-
-        await WhenStateRestored();
-
-        isReady = true;
-    }
 
     private async Task Requeue(string id)
     {

@@ -59,7 +59,7 @@ public partial class PreviewSurface
         var profile = tenants.Profile;
         object state = (current?.Id, current?.Version, profile.LogoId
             //#if (signalR == true)
-            , profile.AssistantName
+            , profile.AssistantName, profile.FeatureSwitches.AiChat, profile.FeatureSwitches.VoiceCalls
             //#endif
             );
 

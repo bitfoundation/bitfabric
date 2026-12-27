@@ -145,7 +145,7 @@
         <value>Datos</value>
     </data>
     <data name="DataStateHint" xml:space="preserve">
-        <value>Las páginas leen sus datos de la memoria tras una breve espera, así que aquí se puede mostrar cada estado, incluso los que cuesta captar en una app real.</value>
+        <value>Las páginas leen sus datos de la memoria, así que aquí se puede mostrar cada estado, incluso los que cuesta captar en una app real. Mixto hace fallar una parte de la página, deja vacía la siguiente y llena la tercera. Una página que no carga nada se ve igual en todos.</value>
     </data>
     <data name="AppSection" xml:space="preserve">
         <value>App</value>

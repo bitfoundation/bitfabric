@@ -5,19 +5,20 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
 
 /// <summary>
 /// The sample store every page of the Workbench that shows products reads: things for the home at everyday prices, with
-/// their pictures (See SampleProductImages) and their reviews. The same on every run of a day, as the times count back from
+/// their pictures (See SampleProductImages) and their reviews, but for the newest one, which nobody rated yet, and the tote,
+/// which has no picture. The same on every run of a day, as the times count back from
 /// today.
 /// </summary>
 public static class SampleCatalog
 {
     /// <summary>The categories, by the number of their id (See <see cref="CategoryId"/>).</summary>
-    public static readonly (int Number, string Name, string Color, string Cover)[] Categories =
+    public static readonly (int Number, string Name, string Color, string? Cover)[] Categories =
     [
         (1, "Kitchen", "#2A9D8F", "bowls"),
         (2, "Lighting", "#E9A23B", "pendant"),
         (3, "Bags", "#B5545C", "backpack-rose"),
         (4, "Decor", "#6D8B74", "vase"),
-        (5, "Desk", "#5B7DB1", "clock-wood")
+        (5, "Desk", "#5B7DB1", null)
     ];
 
     private static readonly Item[] items =
@@ -55,7 +56,7 @@ public static class SampleCatalog
         },
         new("Potted aloe", "Decor", 28, "A living aloe that asks for light, a little water and nothing else.")
         {
-            Stock = 40, DaysAgo = 0, Featured = true, Ratings = [0, 2, 5, 14, 37], Reviews = 4,
+            Stock = 40, DaysAgo = 0, Featured = true,
             Images = [("aloe", "An aloe in a pale stone pot"), ("aloe-2", "A small aloe in a mint green pot")],
             Highlights = ["Water it every two weeks", "Arrives potted, 25 cm tall"],
             Specifications = [("Height", "25 cm"), ("Pot", "Ceramic, 12 cm"), ("Light", "Bright, not direct")]
@@ -149,7 +150,6 @@ public static class SampleCatalog
         new("Market tote", "Bags", 22, "Folds flat, carries fifteen kilos and stands up while you fill it.")
         {
             Stock = 80, DaysAgo = 65, Ratings = [1, 2, 6, 15, 28], Reviews = 2,
-            Images = [("tote", "A brown tote bag hanging on a wall")],
             Specifications = [("Material", "Jute"), ("Carries", "15 kg")]
         },
         new("Cactus in terracotta", "Decor", 19, "Small, blue and hard to kill.")
@@ -256,7 +256,7 @@ public static class SampleCatalog
         public int Stock { get; init; }
         public int DaysAgo { get; init; }
         public bool Featured { get; init; }
-        public int[] Ratings { get; init; } = [];
+        public int[] Ratings { get; init; } = [0, 0, 0, 0, 0];
         public int Reviews { get; init; }
         public (string File, string AltText)[] Images { get; init; } = [];
         public string[] Highlights { get; init; } = [];
