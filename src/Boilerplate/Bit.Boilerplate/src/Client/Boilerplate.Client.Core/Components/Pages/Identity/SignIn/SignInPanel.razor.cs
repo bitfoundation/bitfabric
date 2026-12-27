@@ -75,6 +75,7 @@ public partial class SignInPanel
 
         if (string.IsNullOrWhiteSpace(OtpQueryString) is false)
         {
+            CloseTfaAndOtpPanels(); // An open code box would cut the long token to six digits.
             model.Otp = OtpQueryString;
 
             if (InPrerenderSession is false &&
@@ -125,6 +126,13 @@ public partial class SignInPanel
 
         args.PreventNavigation();
 
+        CloseTfaAndOtpPanels();
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void CloseTfaAndOtpPanels()
+    {
         webAuthnAssertion = null;
 
         isNewUser = false;
@@ -135,8 +143,6 @@ public partial class SignInPanel
         requiresTwoFactor = false;
         model.TwoFactorCode = null;
         tfaCodeSentToPhoneNumber = null;
-
-        await InvokeAsync(StateHasChanged);
     }
 
     private async Task DoSignIn()

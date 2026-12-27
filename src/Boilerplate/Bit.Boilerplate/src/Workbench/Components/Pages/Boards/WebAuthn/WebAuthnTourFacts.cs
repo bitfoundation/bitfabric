@@ -185,7 +185,7 @@ public static class WebAuthnTourFacts
                 "`MakeAssertionAsync`: the signature against the stored public key, the origin and relying party, user verification, and the counter, which must have gone up since the last sign-in, or the answer is a replay or a cloned key.",
                 "The user handle in the answer must be the one the passkey was made for."),
             new GuideCode(WebAuthnFacts.SignIn),
-            new GuideText("A verified passkey doesn't sign in by itself: the server makes a one-time code (6 digits) and signs in with it behind the scenes, the same last step as a magic link or Google (the Identity board, `/boards/identity`). So lockout, sessions and 2FA behave the same, and the session is marked trusted, like one through 2FA or an external provider."),
+            new GuideText("A verified passkey doesn't sign in by itself: the server makes a one-time token and signs in with it behind the scenes, the same last step as a magic link or Google (the Identity board, `/boards/identity`). So sessions and 2FA behave the same, and the session is marked trusted, like one through 2FA or an external provider."),
             new GuideText("With 2FA on, the first call answers `RequiresTwoFactor`. The user types the code from their authenticator app, or asks for one, which calls `VerifyWebAuthAndSendTwoFactorToken` with the same answer; then `VerifyWebAuthAndSignIn` runs again with the same answer and `TfaCode`. That's why the counter is saved and the options dropped only on that final step: the repeat checks the very same signature.")
         ],
         new("final", "2FA is on. Why doesn't the first VerifyWebAuthAndSignIn save the new counter or drop the options?",

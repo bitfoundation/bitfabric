@@ -101,6 +101,39 @@ public class IdTokenSignInTests
         Assert.IsFalse(await HasLogin(server, userId, "Google", stranger));
     }
 
+    /// <summary>
+    /// A provider's answer can come back while the page waits for a mailed code: its token takes the code's place whole, and
+    /// signs in.
+    /// </summary>
+    [TestMethod]
+    public async Task AProvidersAnswer_Should_SignInWhileTheCodeBoxIsOpen()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        using var providers = new IdTokenStandIn();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: providers.Serve, configureTestConfiguration: providers.Configure).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+
+        await using var ctx = server.CreateBunitContext();
+        ctx.SetRendererInfo(new RendererInfo("WebAssembly", isInteractive: true));
+        var navigationManager = ctx.Services.GetRequiredService<NavigationManager>();
+        navigationManager.NavigateTo($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(PageUrls.Settings)}&email={Uri.EscapeDataString(email)}");
+
+        var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>());
+        var oneTapButton = cut.FindComponent<OneTapSignInButton>().Instance;
+
+        await cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.SendMagicLinkButtonText).ClickAsync(new());
+        cut.WaitForAssertion(() => cut.FindComponent<OtpPanel>(), TimeSpan.FromSeconds(30));
+
+        var signInPage = await client.GetController<IIdentityController>().SignInWithIdToken(new() { Provider = "Google", IdToken = providers.Google(Guid.NewGuid().ToString("N"), email), ReturnUrl = PageUrls.Settings }, cancellationToken);
+        await cut.InvokeAsync(() => oneTapButton.OnSignInPage.InvokeAsync(signInPage));
+
+        cut.WaitForAssertion(() => Assert.AreEqual(PageUrls.Settings, new Uri(navigationManager.Uri).AbsolutePath), TimeSpan.FromSeconds(10));
+    }
+
     private static NameValueCollection QueryOf(string signInPage) => HttpUtility.ParseQueryString(signInPage[signInPage.IndexOf('?')..]);
 
     private static async Task<User> ReadUser(AppTestServer server, string email)
