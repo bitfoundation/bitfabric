@@ -3,13 +3,19 @@
 namespace Bit.Fabric.LandingPage.Client.Components;
 
 /// <summary>
-/// Measures, once a visit, how long the page's scripts kept the browser busy while it started, and marks a device too slow
-/// to boot Blazor WebAssembly quickly, which landing.js then keeps on Blazor Server under Blazor Auto. Routes renders it.
+/// Counts the pages a visitor reads, and measures, once a visit, how long the page's scripts kept the browser busy while it
+/// started: it marks a device too slow to boot Blazor WebAssembly quickly, which landing.js then keeps on Blazor Server under
+/// Blazor Auto. Routes renders it beside every page it finds.
 /// </summary>
 public partial class LandingClientCoordinator : LandingComponentBase
 {
     [AutoInject] private Performance performance = default!;
     [AutoInject] private LocalStorage localStorage = default!;
+
+    private string? countedPath;
+
+    /// <summary>The page the router found, which every navigation hands over anew.</summary>
+    [Parameter, EditorRequired] public RouteData RouteData { get; set; } = default!;
 
     /// <summary>
     /// Set on a device too slow to boot Blazor WebAssembly quickly. landing.js reads it before Blazor Auto picks where a visit runs.
@@ -25,6 +31,26 @@ public partial class LandingClientCoordinator : LandingComponentBase
         await Task.Delay(1);
 
         await KeepSlowDevicesOnBlazorServer();
+    }
+
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        if (InPrerenderSession)
+            return;
+
+        // The router also renders for a new query or hash of the page being read, such as an opened sheet's or a chapter's
+        var path = new Uri(NavigationManager.Uri).AbsolutePath;
+
+        // A link into another language reloads the page, which counts it then (See Routes.OnNavigateAsync)
+        var (culture, page) = LandingCultures.Split(path);
+
+        if (path == countedPath || culture.Name != CultureInfo.CurrentUICulture.Name)
+            return;
+
+        countedPath = path;
+        LandingMetrics.PageViewed(RouteData.PageType, page);
     }
 
     private async Task KeepSlowDevicesOnBlazorServer()

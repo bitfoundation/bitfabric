@@ -1,6 +1,8 @@
 using Bit.Fabric.Server.Api;
 using Bit.Fabric.Server.Api.Features.Attachments;
 using Bit.Fabric.Server.Api.Features.Audit;
+using Bit.Fabric.Server.Api.Features.Evaluation;
+using Bit.Fabric.Server.Api.Features.Evaluation.Models;
 using Bit.Fabric.Server.Api.Features.Identity;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
@@ -25,8 +27,8 @@ public class RetentionJobsTests
 
     /// <summary>
     /// The retention jobs are all that remove what the privacy notice promises not to keep - accounts nobody confirmed,
-    /// spent OAuth codes, old sessions with their ip and city, the activity log's rows past their year, expired push
-    /// subscriptions, the pictures sent to the chatbot - and a job that never runs, or deletes too much, shows nowhere.
+    /// spent OAuth codes, old sessions with their ip and city, the activity log's rows past their year, the concerns of an
+    /// evaluation past their three months, expired push subscriptions, the pictures sent to the chatbot - and a job that never runs, or deletes too much, shows nowhere.
     /// Every one is scheduled on the started host, and one run of each removes what expired and leaves what is still in use.
     /// </summary>
     [TestMethod]
@@ -41,6 +43,7 @@ public class RetentionJobsTests
             UnconfirmedUsersRetentionJobRunner.RecurringJobId,
             OAuthRetentionJobRunner.RecurringJobId,
             AuditEntriesRetentionJobRunner.RecurringJobId,
+            EvaluationConcernsRetentionJobRunner.RecurringJobId,
             PushSubscriptionsRetentionJobRunner.RecurringJobId,
             AiChatImagesRetentionJobRunner.RecurringJobId,
         ];
@@ -108,6 +111,17 @@ public class RetentionJobsTests
             await dbContext.SaveChangesAsync(TestContext.CancellationToken);
         }
 
+        // The concerns of an evaluation go after the three months the privacy notice gives them; younger ones stay.
+        var expiredConcern = NewConcern(createdOn: now.AddMonths(-3).AddDays(-1));
+        var keptConcern = NewConcern(createdOn: now.AddMonths(-3).AddDays(1));
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await dbContext.EvaluationConcerns.AddRangeAsync([expiredConcern, keptConcern], TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+
         // A subscription nothing can send to any more doesn't keep the device's identifier and push keys; a live one stays,
         // or the device stops getting notifications.
         var expiredDeviceId = $"push-retention-expired-{Guid.NewGuid():N}";
@@ -163,6 +177,9 @@ public class RetentionJobsTests
             Assert.IsFalse(await dbContext.AuditEntries.AnyAsync(entry => entry.Id == expiredAuditRow.Id, TestContext.CancellationToken), "An activity log row past its retention is kept.");
             Assert.IsTrue(await dbContext.AuditEntries.AnyAsync(entry => entry.Id == keptAuditRow.Id, TestContext.CancellationToken), "An activity log row inside its retention is deleted.");
 
+            Assert.IsFalse(await dbContext.EvaluationConcerns.AnyAsync(concern => concern.Id == expiredConcern.Id, TestContext.CancellationToken), "The concerns of an evaluation past their retention are kept.");
+            Assert.IsTrue(await dbContext.EvaluationConcerns.AnyAsync(concern => concern.Id == keptConcern.Id, TestContext.CancellationToken), "The concerns of an evaluation inside their retention are deleted.");
+
             Assert.IsFalse(await dbContext.PushNotificationSubscriptions.AnyAsync(sub => sub.DeviceId == expiredDeviceId, TestContext.CancellationToken), "An expired push subscription is kept.");
             Assert.IsTrue(await dbContext.PushNotificationSubscriptions.AnyAsync(sub => sub.DeviceId == liveDeviceId, TestContext.CancellationToken), "A live push subscription is deleted.");
 
@@ -185,6 +202,7 @@ public class RetentionJobsTests
             // By client id: MySQL's provider can map neither a collection parameter nor an inlined constant list.
             await dbContext.OAuthAuthorizationCodes.Where(code => code.ClientId == RetentionTestClientId).ExecuteDeleteAsync(CancellationToken.None);
             await dbContext.AuditEntries.Where(entry => entry.Id == expiredAuditRow.Id || entry.Id == keptAuditRow.Id).ExecuteDeleteAsync(CancellationToken.None);
+            await dbContext.EvaluationConcerns.Where(concern => concern.Id == expiredConcern.Id || concern.Id == keptConcern.Id).ExecuteDeleteAsync(CancellationToken.None);
 
             foreach (var userId in new[] { recentUnconfirmed, oldConfirmed, externalLoginUser })
             {
@@ -259,6 +277,14 @@ public class RetentionJobsTests
         ItemType = AuditItemType.Setting,
         ItemId = "audit-retention-test",
         ItemTitle = "Audit retention test"
+    };
+
+    private static EvaluationConcern NewConcern(DateTimeOffset createdOn) => new()
+    {
+        Id = Guid.CreateVersion7(),
+        CreatedOn = createdOn,
+        Source = EvaluationSource.Ask,
+        Concerns = "evaluation retention test"
     };
 
     /// <summary>The row and the blob the way <c>UploadAiChatImage</c> writes them, aged as the test needs.</summary>

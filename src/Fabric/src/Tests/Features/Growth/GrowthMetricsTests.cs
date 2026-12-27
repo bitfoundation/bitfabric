@@ -1,3 +1,6 @@
+using Bit.Fabric.LandingPage.Client.Components.Pages;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Compare;
 using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject;
 using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Data;
 using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Parts;
@@ -99,6 +102,18 @@ public class GrowthMetricsTests
     public void ALinesCommand_Should_BeKept_WithoutItsProject(string arguments, string expected)
     {
         Assert.AreEqual(expected, LandingMetrics.CommandOf(arguments));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow(typeof(HomePage), "/", "/")]
+    [DataRow(typeof(PricingPage), "/Pricing/", "/pricing")]
+    [DataRow(typeof(ComparePage), "/compare/lovable", "/compare/lovable")]
+    [DataRow(typeof(ReleasesPage), "/releases", "/releases")]
+    [DataRow(typeof(ReleasesPage), "/releases/11.0.0", "/releases/{Version}")]
+    [DataRow(typeof(MissingPage), "/someone@example.com", "/{*path:nonfile}")]
+    public void APage_Should_BeCountedByItsRoute_WithNothingTypedIntoItsAddress(Type page, string path, string expected)
+    {
+        Assert.AreEqual(expected, LandingMetrics.RouteOf(page, path));
     }
 
     [TestMethod, TestCategory("FastTest")]

@@ -1,4 +1,5 @@
 using Bit.Fabric.LandingPage.Client.Infrastructure;
+using Bit.Fabric.Tests.Features.Growth;
 
 namespace Bit.Fabric.Tests.Features.Layout;
 
@@ -116,6 +117,30 @@ public partial class LandingShellUITests : AppPageTest
         await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.About}$"));
         await Page.GoBackAsync();
         await Expect(Page).ToHaveURLAsync(home);
+    }
+
+    /// <summary>
+    /// The site counts the pages read, each by its route and once: not the page the server draws first, nor an opened sheet,
+    /// which leaves entries of the same page in the history (bitfabric-internal/specs/growth.md, Business metrics).
+    /// </summary>
+    [TestMethod, DoNotParallelize]
+    public async Task EachPageAVisitReads_Should_BeCountedOnce_ByItsRoute()
+    {
+        using var recorder = new MetricRecorder("site.page_views");
+
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.SetViewportSizeAsync(412, 915);
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await LandingShellPage.OpenSheet(Page);
+        await LandingShellPage.SheetCard(Page, LandingStrings.AppMenuCompany).ClickAsync();
+        await AppShellPage.Tile(LandingShellPage.Sheet(Page), LandingStrings.About).ClickAsync();
+        await ExpectTheAboutPagesHeading();
+
+        Assert.AreSequenceEqual(["site.page_views site.route=/", $"site.page_views site.route={LandingRoutes.About}"], recorder.AllTags);
     }
 
     /// <summary>
