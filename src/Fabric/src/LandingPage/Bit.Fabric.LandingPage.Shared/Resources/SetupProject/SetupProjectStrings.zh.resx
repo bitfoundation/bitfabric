@@ -125,7 +125,7 @@
     <value>用 bit Fabric 设置您的项目</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>同事的项目，或您在另一台电脑上的项目：粘贴其仓库地址，复制一行命令，即可克隆并准备好它。bit Fabric 绝不会看到您输入的地址。</value>
+    <value>同事的项目，或您在另一台电脑上的项目：粘贴其仓库地址，复制一行命令，即可克隆并准备好它。bit Fabric 不会保存您输入的地址。</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>无论是为同事、为您的另一台电脑，还是为您之前留待以后的应用：一行命令就能在这里准备好您的项目及其工具和应用，就像在创建它的那台电脑上一样。</value>
@@ -164,7 +164,7 @@
     <value>在上方粘贴您的仓库地址，这台电脑对应的那一行就会显示在这里。</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>无需账号。你的代码仓库地址只会出现在你复制的那一行命令里，bit Fabric 绝不会看到你项目的代码、数据、用户或提示词。</value>
+    <value>无需账号。你的代码仓库地址只用于生成你复制的那一行命令：bit Fabric 不会保存它，也绝不会看到你项目的代码、数据、用户或提示词。</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>如果缺少 Git，会先安装它，然后把 {0} 复制到这台电脑上的单独文件夹中。对于 GitHub 上的私有仓库，浏览器会打开一次，以便您登录。</value>

@@ -125,7 +125,7 @@
     <value>Installez votre projet avec bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>Le projet d’un membre de votre équipe, ou le vôtre sur un autre ordinateur : collez l’adresse de son dépôt et copiez une ligne qui le clone et le prépare. bit Fabric ne voit jamais l’adresse que vous saisissez.</value>
+    <value>Le projet d’un membre de votre équipe, ou le vôtre sur un autre ordinateur : collez l’adresse de son dépôt et copiez une ligne qui le clone et le prépare. bit Fabric ne conserve pas l’adresse que vous saisissez.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Pour un membre de votre équipe, pour votre autre ordinateur ou pour une application laissée pour plus tard : une ligne prépare ici votre projet, ses outils et ses applications, comme sur l’ordinateur qui l’a créé.</value>
@@ -164,7 +164,7 @@
     <value>Collez l’adresse de votre dépôt ci-dessus, et la ligne pour cet ordinateur s’affiche ici.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Aucun compte nécessaire. L'adresse de votre dépôt ne va que dans la ligne que vous copiez, et bit Fabric ne voit jamais le code de votre projet, ses données, ses utilisateurs ni ses prompts.</value>
+    <value>Aucun compte nécessaire. L'adresse de votre dépôt sert uniquement à créer la ligne que vous copiez : bit Fabric ne la conserve pas, et ne voit jamais le code de votre projet, ses données, ses utilisateurs ni ses prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installe Git s’il manque, puis copie {0} sur cet ordinateur, dans un dossier à part. Pour un dépôt privé sur GitHub, votre navigateur s’ouvre une fois pour vous permettre de vous connecter.</value>

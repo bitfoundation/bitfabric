@@ -125,7 +125,7 @@
     <value>Zet je project op met bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>Het project van een teamgenoot, of je eigen project op een andere computer: plak het adres van de repository en kopieer één regel die het kloont en klaarzet. bit Fabric ziet nooit het adres dat je typt.</value>
+    <value>Het project van een teamgenoot, of je eigen project op een andere computer: plak het adres van de repository en kopieer één regel die het kloont en klaarzet. bit Fabric bewaart het adres dat je typt niet.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Voor een teamgenoot, voor je andere computer of voor een app die je voor later had bewaard: één regel zet je project, de tools en de apps hier klaar, zoals ze waren op de computer waarop het is gemaakt.</value>
@@ -164,7 +164,7 @@
     <value>Plak hierboven het adres van je repository, dan verschijnt hier de regel voor deze computer.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>Geen account nodig. Het adres van je repository komt alleen in de regel die je kopieert, en bit Fabric ziet nooit de code van je project, de gegevens, de gebruikers of de prompts.</value>
+    <value>Geen account nodig. Het adres van je repository dient alleen om de regel te maken die je kopieert: bit Fabric bewaart het niet en ziet nooit de code van je project, de gegevens, de gebruikers of de prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installeert Git als het ontbreekt en kopieert {0} naar een eigen map op deze computer. Voor een privérepository op GitHub wordt je browser één keer geopend zodat je kunt inloggen.</value>

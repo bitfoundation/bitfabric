@@ -125,7 +125,7 @@
     <value>Set up your project with bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>A teammate's project, or yours on another computer: paste its repository's address and copy one line that clones it and gets it ready. bit Fabric never sees the address you type.</value>
+    <value>A teammate's project, or yours on another computer: paste its repository's address and copy one line that clones it and gets it ready. bit Fabric doesn't keep the address you type.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>For a teammate, for your other computer, or for an app you left for later: one line gets your project, its tools and its apps ready here, the way they were on the computer that created it.</value>
@@ -164,7 +164,7 @@
     <value>Paste your repository's address above, and the line for this computer shows up here.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>No account needed. Your repository's address goes only into the line you copy, and bit Fabric never sees your project's code, its data, its users or its prompts.</value>
+    <value>No account needed. Your repository's address is only used to build the line you copy: bit Fabric doesn't keep it, and never sees your project's code, its data, its users or its prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Installs Git when it's missing, and copies {0} to this computer, into a folder of its own. For a private repository on GitHub, your browser opens once so you can sign in.</value>

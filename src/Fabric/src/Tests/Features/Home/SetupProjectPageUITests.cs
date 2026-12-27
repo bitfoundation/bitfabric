@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using Bit.Fabric.LandingPage.Client.Infrastructure;
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -15,6 +16,9 @@ public partial class SetupProjectPageUITests : AppPageTest
     {
         await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
+
+        ConcurrentQueue<string> requested = [];
+        Page.Request += (_, request) => requested.Enqueue(request.Url);
 
         await Page.GotoAsync(new Uri(server.Address, LandingRoutes.SetupProject).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
@@ -40,16 +44,17 @@ public partial class SetupProjectPageUITests : AppPageTest
         await safe.ClickAsync();
         await Expect(Page.GetByText(LandingStrings.NewProjectSafeSigned)).ToBeVisibleAsync();
         await Expect(Page.Locator(".np-safe-command")).ToHaveTextAsync("gh attestation verify <bit.dll> --repo bitfoundation/bitfabric");
-        await Expect(Page).ToHaveURLAsync(new Regex(@"[?&]repo=https%3A%2F%2Fgithub\.com%2Facme%2FBluebird"));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"#repo=https%3A%2F%2Fgithub\.com%2Facme%2FBluebird$"));
 
         // An app to set up as well goes into the same line
         await Page.GetByRole(AriaRole.Switch, new() { Name = LandingStrings.NewProjectAndroid }).ClickAsync();
         await Expect(LineToCopy).ToContainTextAsync("setup https://github.com/acme/Bluebird --platforms android --yes");
 
-        // The address alone brings it back
+        // The address alone brings it back, and no request carried it
         await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
         await Expect(LineToCopy).ToContainTextAsync("setup https://github.com/acme/Bluebird --platforms android --yes");
+        Assert.DoesNotContain(url => url.Contains("Bluebird"), requested);
 
         // A shell would run what follows the semicolon, so the page says why and gives no line
         await address.FillAsync("https://github.com/acme/Bluebird; rm -rf ~");

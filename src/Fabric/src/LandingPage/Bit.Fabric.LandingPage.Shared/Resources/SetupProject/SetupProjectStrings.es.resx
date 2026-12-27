@@ -125,7 +125,7 @@
     <value>Prepara tu proyecto con bit Fabric</value>
   </data>
     <data name="SetupProjectPageDescription" xml:space="preserve">
-    <value>El proyecto de alguien de tu equipo, o el tuyo en otro ordenador: pega la dirección de su repositorio y copia una línea que lo clona y lo deja listo. bit Fabric nunca ve la dirección que escribes.</value>
+    <value>El proyecto de alguien de tu equipo, o el tuyo en otro ordenador: pega la dirección de su repositorio y copia una línea que lo clona y lo deja listo. bit Fabric no guarda la dirección que escribes.</value>
   </data>
     <data name="SetupProjectLede" xml:space="preserve">
     <value>Para alguien de tu equipo, para tu otro ordenador o para una aplicación que dejaste para más tarde: una línea deja aquí listos tu proyecto, sus herramientas y sus aplicaciones, tal como estaban en el ordenador que lo creó.</value>
@@ -164,7 +164,7 @@
     <value>Pega arriba la dirección de tu repositorio y aquí aparecerá la línea para este ordenador.</value>
   </data>
     <data name="SetupProjectPrivacy" xml:space="preserve">
-    <value>No necesitas cuenta. La dirección de tu repositorio va solo en la línea que copias, y bit Fabric nunca ve el código de tu proyecto, sus datos, sus usuarios ni sus prompts.</value>
+    <value>No necesitas cuenta. La dirección de tu repositorio solo se usa para crear la línea que copias: bit Fabric no la guarda, y nunca ve el código de tu proyecto, sus datos, sus usuarios ni sus prompts.</value>
   </data>
     <data name="SetupProjectPlanClone" xml:space="preserve">
     <value>Instala Git si falta y copia {0} a este ordenador, en una carpeta propia. Para un repositorio privado en GitHub, el navegador se abre una vez para que puedas iniciar sesión.</value>
