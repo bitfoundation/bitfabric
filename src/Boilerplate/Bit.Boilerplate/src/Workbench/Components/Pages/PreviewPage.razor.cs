@@ -1,8 +1,12 @@
+//+:cnd:noEmit
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Reflection;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.AspNetCore.WebUtilities;
+//#if (module == "Sales" && signalR == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.Sales.Data;
+//#endif
 
 namespace Boilerplate.Workbench.Components.Pages;
 
@@ -33,12 +37,23 @@ public partial class PreviewPage
     [AutoInject] private WorkbenchTextRecorder textRecorder = default!;
     [AutoInject] private WorkbenchReviewAttachments attachments = default!;
     [AutoInject] private WorkbenchComponentInstances componentInstances = default!;
+    //#if (module == "Sales" && signalR == true)
+    [AutoInject] private Boilerplate.Client.Core.ClientCoreSettings settings = default!;
+    //#endif
 
     [Parameter] public string? PageKey { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         ScenarioState.Set(WorkbenchScenario.Parse(new Uri(NavigationManager.Uri).Query));
+        //#if (module == "Sales" && signalR == true)
+
+        // The settings are this view's own, so its chat button, its header and the store all follow.
+        if (Scenario.GetSwitch(StoreSwitches.Assistant) is StoreSwitches.NoAssistant)
+        {
+            settings.FeatureSwitches.AiChat = Boilerplate.Shared.FeatureAccess.Off;
+        }
+        //#endif
 
         var snapshotId = WorkbenchUrls.ReadQuery(NavigationManager.Uri, WorkbenchUrls.SnapshotQueryKey);
 

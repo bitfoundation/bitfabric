@@ -1158,6 +1158,57 @@
     <data name="AppProductDescription" xml:space="preserve">
         <value>صفحة المنتج في التطبيق نفسه، على أول منتج في الكتالوج التجريبي.</value>
     </data>
+    <data name="StoreSwitchSearch" xml:space="preserve">
+        <value>البحث</value>
+    </data>
+    <data name="StoreSearchNone" xml:space="preserve">
+        <value>بدون بحث</value>
+    </data>
+    <data name="StoreSearchFound" xml:space="preserve">
+        <value>يجد منتجات</value>
+    </data>
+    <data name="StoreSearchNothing" xml:space="preserve">
+        <value>لا يجد شيئًا</value>
+    </data>
+    <data name="StoreAmountAll" xml:space="preserve">
+        <value>الكل</value>
+    </data>
+    <data name="StoreAmountOne" xml:space="preserve">
+        <value>واحد</value>
+    </data>
+    <data name="StoreAmountTwo" xml:space="preserve">
+        <value>اثنان</value>
+    </data>
+    <data name="StoreAmountThree" xml:space="preserve">
+        <value>ثلاثة</value>
+    </data>
+    <data name="StoreAmountFour" xml:space="preserve">
+        <value>أربعة</value>
+    </data>
+    <data name="StoreUsual" xml:space="preserve">
+        <value>المعتاد</value>
+    </data>
+    <data name="StoreProductFewLeft" xml:space="preserve">
+        <value>بقي القليل</value>
+    </data>
+    <data name="StoreProductSoldOut" xml:space="preserve">
+        <value>غير متوفر</value>
+    </data>
+    <data name="StoreProductPlain" xml:space="preserve">
+        <value>صورة واحدة، بلا نقاط بارزة</value>
+    </data>
+    <data name="StoreSwitchTexts" xml:space="preserve">
+        <value>الأسماء والنصوص</value>
+    </data>
+    <data name="StoreTextsLong" xml:space="preserve">
+        <value>بأقصى طول مسموح</value>
+    </data>
+    <data name="StoreAssistantOn" xml:space="preserve">
+        <value>مفعّل</value>
+    </data>
+    <data name="StoreAssistantOff" xml:space="preserve">
+        <value>معطّل</value>
+    </data>
     <data name="AppComingSoonTitle" xml:space="preserve">
         <value>قريبًا</value>
     </data>

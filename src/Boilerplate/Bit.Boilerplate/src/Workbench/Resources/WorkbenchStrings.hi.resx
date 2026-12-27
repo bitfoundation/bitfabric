@@ -1158,6 +1158,57 @@
     <data name="AppProductDescription" xml:space="preserve">
         <value>ऐप का अपना उत्पाद पेज, डेमो सूची के पहले उत्पाद पर।</value>
     </data>
+    <data name="StoreSwitchSearch" xml:space="preserve">
+        <value>खोज</value>
+    </data>
+    <data name="StoreSearchNone" xml:space="preserve">
+        <value>कोई नहीं</value>
+    </data>
+    <data name="StoreSearchFound" xml:space="preserve">
+        <value>उत्पाद मिलते हैं</value>
+    </data>
+    <data name="StoreSearchNothing" xml:space="preserve">
+        <value>कुछ नहीं मिलता</value>
+    </data>
+    <data name="StoreAmountAll" xml:space="preserve">
+        <value>सभी</value>
+    </data>
+    <data name="StoreAmountOne" xml:space="preserve">
+        <value>एक</value>
+    </data>
+    <data name="StoreAmountTwo" xml:space="preserve">
+        <value>दो</value>
+    </data>
+    <data name="StoreAmountThree" xml:space="preserve">
+        <value>तीन</value>
+    </data>
+    <data name="StoreAmountFour" xml:space="preserve">
+        <value>चार</value>
+    </data>
+    <data name="StoreUsual" xml:space="preserve">
+        <value>सामान्य</value>
+    </data>
+    <data name="StoreProductFewLeft" xml:space="preserve">
+        <value>कुछ ही बचे हैं</value>
+    </data>
+    <data name="StoreProductSoldOut" xml:space="preserve">
+        <value>स्टॉक में नहीं</value>
+    </data>
+    <data name="StoreProductPlain" xml:space="preserve">
+        <value>एक चित्र, कोई खास बात नहीं</value>
+    </data>
+    <data name="StoreSwitchTexts" xml:space="preserve">
+        <value>नाम और टेक्स्ट</value>
+    </data>
+    <data name="StoreTextsLong" xml:space="preserve">
+        <value>जितने लंबे हो सकते हैं</value>
+    </data>
+    <data name="StoreAssistantOn" xml:space="preserve">
+        <value>चालू</value>
+    </data>
+    <data name="StoreAssistantOff" xml:space="preserve">
+        <value>बंद</value>
+    </data>
     <data name="AppComingSoonTitle" xml:space="preserve">
         <value>जल्द आ रहा है</value>
     </data>
