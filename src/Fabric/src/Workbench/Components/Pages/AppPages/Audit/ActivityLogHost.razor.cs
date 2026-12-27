@@ -10,21 +10,7 @@ public partial class ActivityLogHost
     public const string RowSwitch = "row";
     public const string Open = "open";
 
-    private bool isReady;
-
     private AuditEntryDto? OpenRow => Scenario.GetSwitch(RowSwitch) is Open ? AuditSampleRows.All[0] : null;
-
-    protected override async Task OnInitializedAsync()
-    {
-        await base.OnInitializedAsync();
-
-        if (IsPrerendering)
-            return;
-
-        await WhenStateRestored();
-
-        isReady = true;
-    }
 
     private async Task CloseRow(AuditEntryDto? entry)
     {

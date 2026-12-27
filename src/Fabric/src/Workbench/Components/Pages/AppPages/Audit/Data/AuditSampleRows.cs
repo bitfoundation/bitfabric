@@ -41,7 +41,7 @@ public static class AuditSampleRows
     private static AuditEntryDto[]? rows;
     private static DateOnly rowsDay;
 
-    /// <summary>Every row, newest first.</summary>
+    /// <summary>Every row until now, newest first.</summary>
     public static AuditEntryDto[] All
     {
         get
@@ -54,7 +54,7 @@ public static class AuditSampleRows
                 rowsDay = today;
             }
 
-            return rows;
+            return [.. rows.SkipWhile(row => row.At > DateTimeOffset.Now)];
         }
     }
 

@@ -145,7 +145,7 @@
         <value>Daten</value>
     </data>
     <data name="DataStateHint" xml:space="preserve">
-        <value>Seiten lesen ihre Daten nach einer kurzen Verzögerung aus dem Speicher, daher lässt sich hier jeder Zustand zeigen, auch solche, die in einer echten App schwer abzupassen sind.</value>
+        <value>Seiten lesen ihre Daten aus dem Speicher, daher lässt sich hier jeder Zustand zeigen, auch solche, die in einer echten App schwer abzupassen sind. Gemischt lässt einen Teil der Seite fehlschlagen, den nächsten leer und füllt den dritten. Eine Seite, die nichts lädt, sieht in allen gleich aus.</value>
     </data>
     <data name="AppSection" xml:space="preserve">
         <value>App</value>

@@ -129,9 +129,6 @@
     <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
         <value>已完成 {0} 个，共 {1} 个</value>
     </data>
-    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
-        <value>尚未加入此项目</value>
-    </data>
     <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
         <value>设计指南</value>
     </data>

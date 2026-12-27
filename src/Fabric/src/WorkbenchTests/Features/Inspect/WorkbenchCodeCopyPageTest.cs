@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -16,20 +17,9 @@ public abstract class WorkbenchCodeCopyPageTest : WorkbenchPageTest
 
     protected override Task<WorkbenchTestServer> ServerToTest => HasAgent ? WorkbenchTestsInitializer.CodeCopyServer : base.ServerToTest;
 
-    /// <summary>The project's own src folder, above the tests' output.</summary>
-    internal static string ProjectSource
-    {
-        get
-        {
-            for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
-            {
-                if (File.Exists(Path.Combine(folder.FullName, "Workbench", "Bit.Fabric.Workbench.csproj")))
-                    return folder.FullName;
-            }
-
-            throw new InvalidOperationException("The Workbench's project isn't above the tests' output.");
-        }
-    }
+    /// <summary>The project's own src folder, which the build recorded, as its output can be anywhere (<c>--artifacts-path</c>).</summary>
+    internal static string ProjectSource => typeof(WorkbenchCodeCopyPageTest).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+                                                                                      .Single(attribute => attribute.Key == nameof(ProjectSource)).Value!;
 
     /// <summary>A file of the copy, by its path under the src folder.</summary>
     protected static string InTheCopy(string relativePath) => Path.Combine(copyFolder, relativePath.Replace('/', Path.DirectorySeparatorChar));

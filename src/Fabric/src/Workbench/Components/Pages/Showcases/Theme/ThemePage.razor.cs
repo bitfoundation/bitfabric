@@ -1,3 +1,5 @@
+using Bit.Fabric.Client.Core.Components.Layout;
+
 namespace Bit.Fabric.Workbench.Components.Pages.Showcases.Theme;
 
 /// <summary>
@@ -14,6 +16,14 @@ public partial class ThemePage
     /// <summary>The tab the page opens on when the Section switch names none.</summary>
     private const string DefaultSection = "colors";
 
+    public const string OverlaySwitch = "overlay";
+
+    /// <summary>The app's snack bars, which stay on the screen in this view.</summary>
+    public const string SnackBarOverlay = "snackbar";
+
+    /// <summary>The app's message to someone on a version it no longer supports.</summary>
+    public const string UpdateOverlay = "update";
+
     // Each token's value in the view, read in the browser after the first render and when the view's theme or accent changes.
     private Dictionary<string, string> values = [];
     private BitTheme? densityTheme;
@@ -25,6 +35,7 @@ public partial class ThemePage
     private bool isModalOpen;
     private bool isPanelOpen;
 
+    [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private BitAccentColorService accentColorService = default!;
 
     private string SampleText => Localizer[nameof(WorkbenchStrings.ThemeSampleText)];
@@ -33,8 +44,11 @@ public partial class ThemePage
 
     private string NamePlaceholder => Localizer[nameof(WorkbenchStrings.ThemeNamePlaceholder)];
 
+    /// <summary>Whether the overlay opens in place, on the Overlays tab, rather than over any tab.</summary>
+    private bool IsOverlayInPlace => Overlay is "dropdown" or "date" or "menu" or "callout";
+
     /// <summary>The overlay the overlay switch opens, or null.</summary>
-    private string? Overlay => Scenario.GetSwitch("overlay") is { } overlay and not "none" ? overlay : null;
+    private string? Overlay => Scenario.GetSwitch(OverlaySwitch) is { } overlay and not "none" ? overlay : null;
 
     protected override void OnInitialized()
     {
@@ -46,7 +60,7 @@ public partial class ThemePage
         };
 
         // The overlays that open in place need their tab; the dialog, the modal, the panel and the snack bars open over any tab.
-        selectedSection = Overlay is "dropdown" or "date" or "menu" or "callout" ? "overlays" : Scenario.GetSwitch("section") ?? DefaultSection;
+        selectedSection = IsOverlayInPlace ? "overlays" : Scenario.GetSwitch("section") ?? DefaultSection;
 
         readLook = (Scenario.Theme, Scenario.Accent);
 
@@ -78,8 +92,15 @@ public partial class ThemePage
                 case "panel":
                     isPanelOpen = true;
                     break;
-                case "snackbar":
+                case SnackBarOverlay:
                     ShowSnackBars();
+                    break;
+                case UpdateOverlay:
+                    pubSubService.Publish(ClientAppMessages.FORCE_UPDATE, persistent: true);
+                    break;
+                case WorkbenchStatusPageService.Outage or WorkbenchStatusPageService.Maintenance:
+                    // The app asks its status page a few seconds after it opens, which the view isn't ready before.
+                    _ = ScenarioState.Hold(StatusPageNotice.FirstCheckDelay + TimeSpan.FromSeconds(1), CurrentCancellationToken);
                     break;
             }
 
@@ -95,8 +116,16 @@ public partial class ThemePage
     private ValueTask<Dictionary<string, string>> ReadTokens() =>
         JSRuntime.InvokeAsync<Dictionary<string, string>>("workbench.readTokenValues", ThemeTokens.Requests, ScopeId);
 
-    /// <summary>Writes the tab picked into the view's address, so a reload, a link or a comment opens on it.</summary>
-    private Task ReportSection() => ReportScenario(Scenario.WithSwitch("section", selectedSection is DefaultSection ? null : selectedSection));
+    /// <summary>
+    /// Writes the tab picked into the view's address, so a reload, a link or a comment opens on it; an overlay of the
+    /// Overlays tab, which would open that tab instead, goes out of it.
+    /// </summary>
+    private Task ReportSection()
+    {
+        var scenario = Scenario.WithSwitch("section", selectedSection is DefaultSection ? null : selectedSection);
+
+        return ReportScenario(IsOverlayInPlace ? scenario.WithSwitch(OverlaySwitch, null) : scenario);
+    }
 
     /// <summary>Reads the token values again when the view's theme or accent changed, not when only the tab did.</summary>
     private void OnScenarioChanged()

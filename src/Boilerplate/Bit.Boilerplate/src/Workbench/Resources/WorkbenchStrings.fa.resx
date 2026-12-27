@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>زهرا</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>مینا</value>
+    </data>
     <data name="DemoTenantWillow" xml:space="preserve">
         <value>Willow Home</value>
     </data>
@@ -148,7 +151,7 @@
         <value>خودکار</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>داده</value>
+        <value>عادی</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>در حال بارگذاری</value>
@@ -357,6 +360,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>فعال</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>روشن، یک کد بازیابی مانده</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>Passkey</value>
     </data>
@@ -366,6 +372,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>روی این دستگاه</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>روی این دستگاه ممکن نیست</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>تأیید هویت</value>
     </data>
@@ -373,7 +382,7 @@
         <value>یک دقیقه پیش تأیید شده</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>اول کد می‌خواهد</value>
+        <value>اول کد می‌خواهد، مثلاً برای خارج کردن یک دستگاه</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>عدم دسترسی</value>
@@ -454,6 +463,9 @@
     </data>
     <data name="RoleMember" xml:space="preserve">
         <value>عضو</value>
+    </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>پشتیبانی، فقط می‌بیند</value>
     </data>
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>جدول</value>
@@ -600,6 +612,27 @@
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>پیام‌های پایین صفحه</value>
     </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>به‌روزرسانی لازم است</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>اعلان اختلال</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>اعلان تعمیرات</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>تصویرها کند بارگذاری می‌شوند</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>علت را پیدا کرده‌ایم و داریم درستش می‌کنیم.</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>ارتقای پایگاه داده</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>شاید اپ چند دقیقه در دسترس نباشد.</value>
+    </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>بخش</value>
     </data>
@@ -735,6 +768,21 @@
     <data name="LandingConsentFirstVisit" xml:space="preserve">
         <value>بازدید اول</value>
     </data>
+    <data name="LandingSwitchPage" xml:space="preserve">
+        <value>صفحه</value>
+    </data>
+    <data name="LandingPageHome" xml:space="preserve">
+        <value>صفحه اصلی</value>
+    </data>
+    <data name="LandingPagePrivacy" xml:space="preserve">
+        <value>حریم خصوصی</value>
+    </data>
+    <data name="LandingPageImprint" xml:space="preserve">
+        <value>اطلاعات حقوقی</value>
+    </data>
+    <data name="LandingPageNotFound" xml:space="preserve">
+        <value>صفحه ناموجود</value>
+    </data>
     <data name="Progress" xml:space="preserve">
         <value>پیشرفت کارها</value>
     </data>
@@ -868,15 +916,6 @@
         <value>کسی چطور یک ساختمان شاخص اضافه می‌کند، روی خود صفحه.</value>
     </data>
     <!--#endif-->
-    <data name="ActivityMineTitle" xml:space="preserve">
-        <value>فعالیت‌های شما</value>
-    </data>
-    <data name="ActivityMineDescription" xml:space="preserve">
-        <value>تنظیمات &gt; فعالیت: کارهای کاربر واردشده، از همه‌ی دستگاه‌ها، روز به روز.</value>
-    </data>
-    <data name="ActivityMineCaption" xml:space="preserve">
-        <value>ببینید چه کرده‌اید، در همه‌ی دستگاه‌ها</value>
-    </data>
     <data name="ActivityLogTitle" xml:space="preserve">
         <value>گزارش فعالیت</value>
     </data>
@@ -894,15 +933,6 @@
     </data>
     <data name="ProductHistoryCaption" xml:space="preserve">
         <value>همه‌ی تغییرات یک محصول</value>
-    </data>
-    <data name="ProductHistoryAccess" xml:space="preserve">
-        <value>دسترسی</value>
-    </data>
-    <data name="ProductHistoryWithAudit" xml:space="preserve">
-        <value>با Audit_View</value>
-    </data>
-    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
-        <value>بدون Audit_View</value>
     </data>
     <data name="ActivityLogItem" xml:space="preserve">
         <value>ردیف‌ها</value>
@@ -933,6 +963,24 @@
     </data>
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>این یک پاسخ نمونه است. در اپ، پاسخ از مدل AI سرور شما می‌آید، که می‌تواند صفحه‌ها را هم باز کند، تم یا زبان را عوض کند و محصولات را نشان دهد.</value>
+    </data>
+    <data name="AiChatAskProducts" xml:space="preserve">
+        <value>چند محصول نشانم بده</value>
+    </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>می‌خواهم با یک آدم حرف بزنم</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>فایل‌های اپ را پاک کن</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>پاسخی را نشان بده که شکست می‌خورد</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>نشان بده پرسیدن بیش از حد چه می‌شود</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>تماس صوتی به مدل AI سرور شما نیاز دارد، پس فقط در اپ کار می‌کند.</value>
     </data>
     <data name="BackgroundJobsTitle" xml:space="preserve">
         <value>کارهای پس‌زمینه</value>
@@ -981,6 +1029,21 @@
     </data>
     <data name="AppSignUpDescription" xml:space="preserve">
         <value>صفحه ثبت‌نام خود اپ، با ایمیل یا تلفن، همراه با دکمه‌های ورود با حساب‌های دیگر.</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>قفل حساب</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>پنجره‌هایی که حساب را روی این دستگاه با PIN قفل و دوباره باز می‌کنند.</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>پنجره</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>قفل کردن حساب</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>باز کردن حساب قفل‌شده</value>
     </data>
     <data name="AppConfirmTitle" xml:space="preserve">
         <value>تأیید</value>
@@ -1085,10 +1148,28 @@
         <value>صفحه‌ای از خود اپ با برنامه‌هایی که کاربران اجازه داده‌اند به جایشان کار کنند، و تعداد مجوزهای هر کدام.</value>
     </data>
     <data name="AppOAuthConsentTitle" xml:space="preserve">
-        <value>اجازه</value>
+        <value>اجازه به برنامه‌ها</value>
     </data>
     <data name="AppOAuthConsentDescription" xml:space="preserve">
         <value>صفحه‌ای از خود اپ که از کاربر می‌پرسد آیا برنامه‌ای می‌تواند به جای او کار کند.</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>در برنامه، مرورگر حالا با این پاسخ به برنامه‌ی درخواست‌کننده برمی‌گردد.</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>برنامه‌ی درخواست‌کننده</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>سرور آن را می‌شناسد</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>بیش از اجازه‌ی کاربر می‌خواهد</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>خودش را معرفی کرده</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>اول باید تأیید دومرحله‌ای روشن شود</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>پرامپت‌های سیستمی</value>
@@ -1116,6 +1197,27 @@
     </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>دکمه One Tap</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>پاسخ سرور</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>کد مرحله‌ی دوم را می‌خواهد</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>رمز عبور اشتباه است</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>تلاش زیاد، قفل شده</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>ایمیل یا تلفن تأیید نشده</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>رمز عبور عوض شد</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>کد منقضی شده</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>دکمه Google (وب)</value>

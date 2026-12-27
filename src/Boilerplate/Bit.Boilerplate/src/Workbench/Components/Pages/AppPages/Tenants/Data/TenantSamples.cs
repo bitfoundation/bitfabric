@@ -18,6 +18,7 @@ public static class TenantSamples
             Name = "willow",
             Title = titleOf(WorkbenchDemoUsers.TenantKeys[0]),
             Domain = "willow.example.com",
+            DomainVerificationToken = VerificationToken,
             DomainVerifiedOn = DateTimeOffset.UtcNow.AddDays(-40),
             CurrentUserMembershipStatus = TenantMembershipStatus.Member,
             Version = 1
@@ -43,6 +44,6 @@ public static class TenantSamples
         }
     ];
 
-    /// <summary>What the TXT record of a domain that isn't verified yet has to hold.</summary>
+    /// <summary>What the TXT record of a domain has to hold.</summary>
     public const string VerificationToken = "app-verification=6f1c2a9e";
 }

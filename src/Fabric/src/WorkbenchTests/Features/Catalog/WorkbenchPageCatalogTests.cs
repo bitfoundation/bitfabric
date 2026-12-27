@@ -52,6 +52,21 @@ public class WorkbenchPageCatalogTests
         Assert.AreSequenceEqual(before.Select(p => p.Key), after.Select(p => p.Key));
     }
 
+    [TestMethod]
+    [DataRow("two-factor", "settings")]
+    [DataRow("google", "sign-in")]
+    [DataRow("maintenance", "theme")]
+    public async Task ASearchForWhatASwitchShows_Should_FindItsPage(string search, string expectedPage)
+    {
+        await using var view = WorkbenchBunit.Create();
+
+        var found = SectionLists.Pages(view.Services.GetRequiredService<IStringLocalizer<WorkbenchStrings>>(), _ => null)
+            .SelectMany(group => group.Items)
+            .Where(item => item.SearchText?.Contains(search, StringComparison.OrdinalIgnoreCase) is true);
+
+        Assert.Contains(expectedPage, found.Select(item => item.Key));
+    }
+
     /// <summary>bit's VS Code extension names the boards and pages of a branch nobody runs from this one file of the branch.</summary>
     [TestMethod]
     public void EveryTextTheCatalogsName_Should_BeInTheFileTheExtensionReads()

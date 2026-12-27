@@ -134,8 +134,10 @@ visitor's comments stay in their tab until it reloads.
 - It references `Client.Core`, so the theme, the styles and the components are the app's own.
 - The app's navigation, header, account menu and bottom bar are drawn by `Components/Chrome`, a copy that can show the
   signed-out, signed-in and multi-account states without a server. It and the app's originals start with `[mirror]`
-  comments naming each other, as do the host page in `Components/App.razor`, the storage service and the copies of the
-  app's pages in `Components/Pages/AppPages`.
+  comments naming each other, as do the host page in `Components/App.razor` and the storage service.
+- The app's pages in the list are the app's own components, not copies: `Infrastructure/Services/WorkbenchPageCatalog.cs`
+  names them, and the stand-ins in `Components/Pages/AppPages` and `Infrastructure/Services/StandIns` answer in place of
+  the server. A page is copied here only to redesign it.
 - Packages the Workbench needs are referenced here only, so the app's own size does not change.
 
 ## Sharing it

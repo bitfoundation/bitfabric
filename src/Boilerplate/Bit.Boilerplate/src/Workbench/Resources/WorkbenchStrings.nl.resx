@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>Mina</value>
+    </data>
     <data name="DemoTenantWillow" xml:space="preserve">
         <value>Willow Home</value>
     </data>
@@ -148,7 +151,7 @@
         <value>Auto</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>Gegevens</value>
+        <value>Normaal</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>Laden</value>
@@ -357,6 +360,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>Aan</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>Aan, nog één herstelcode</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>Toegangssleutel</value>
     </data>
@@ -366,6 +372,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>Op dit apparaat</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>Niet mogelijk op dit apparaat</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Bevestigen dat u het bent</value>
     </data>
@@ -373,7 +382,7 @@
         <value>Een minuut geleden bevestigd</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>Vraagt eerst om een code</value>
+        <value>Vraagt eerst om een code, zoals bij het afmelden van een apparaat</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>Niet geautoriseerd</value>
@@ -454,6 +463,9 @@
     </data>
     <data name="RoleMember" xml:space="preserve">
         <value>Lid</value>
+    </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>Support, kijkt alleen</value>
     </data>
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabel</value>
@@ -600,6 +612,27 @@
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Snackbars</value>
     </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>Update nodig</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>Storingsmelding</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>Onderhoudsmelding</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>Afbeeldingen laden traag</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>We hebben de oorzaak gevonden en lossen het op.</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>Database-upgrade</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>De app kan een paar minuten niet beschikbaar zijn.</value>
+    </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>Onderdeel</value>
     </data>
@@ -735,6 +768,21 @@
     <data name="LandingConsentFirstVisit" xml:space="preserve">
         <value>Eerste bezoek</value>
     </data>
+    <data name="LandingSwitchPage" xml:space="preserve">
+        <value>Pagina</value>
+    </data>
+    <data name="LandingPageHome" xml:space="preserve">
+        <value>Startpagina</value>
+    </data>
+    <data name="LandingPagePrivacy" xml:space="preserve">
+        <value>Privacy</value>
+    </data>
+    <data name="LandingPageImprint" xml:space="preserve">
+        <value>Colofon</value>
+    </data>
+    <data name="LandingPageNotFound" xml:space="preserve">
+        <value>Ontbrekende pagina</value>
+    </data>
     <data name="Progress" xml:space="preserve">
         <value>Voortgang</value>
     </data>
@@ -868,15 +916,6 @@
         <value>Hoe iemand een bijzonder gebouw toevoegt, verteld op de pagina zelf.</value>
     </data>
     <!--#endif-->
-    <data name="ActivityMineTitle" xml:space="preserve">
-        <value>Je activiteit</value>
-    </data>
-    <data name="ActivityMineDescription" xml:space="preserve">
-        <value>Instellingen &gt; Activiteit: wat de aangemelde gebruiker deed, vanaf elk apparaat, per dag.</value>
-    </data>
-    <data name="ActivityMineCaption" xml:space="preserve">
-        <value>Zie wat je deed, op elk apparaat</value>
-    </data>
     <data name="ActivityLogTitle" xml:space="preserve">
         <value>Activiteitenlogboek</value>
     </data>
@@ -894,15 +933,6 @@
     </data>
     <data name="ProductHistoryCaption" xml:space="preserve">
         <value>Elke wijziging aan een product</value>
-    </data>
-    <data name="ProductHistoryAccess" xml:space="preserve">
-        <value>Toegang</value>
-    </data>
-    <data name="ProductHistoryWithAudit" xml:space="preserve">
-        <value>Met Audit_View</value>
-    </data>
-    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
-        <value>Zonder Audit_View</value>
     </data>
     <data name="ActivityLogItem" xml:space="preserve">
         <value>Rijen</value>
@@ -933,6 +963,24 @@
     </data>
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Dit is een voorbeeldantwoord. In de app komt het antwoord van het AI-model op je server, dat ook pagina's kan openen, het thema of de taal kan wisselen en producten kan tonen.</value>
+    </data>
+    <data name="AiChatAskProducts" xml:space="preserve">
+        <value>Laat me een paar producten zien</value>
+    </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>Ik wil met een mens praten</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>Wis de bestanden van de app</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>Toon een antwoord dat mislukt</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>Toon wat te vaak vragen oplevert</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>Een spraakoproep heeft het AI-model op je server nodig en werkt dus alleen in de app.</value>
     </data>
     <data name="BackgroundJobsTitle" xml:space="preserve">
         <value>Achtergrondtaken</value>
@@ -981,6 +1029,21 @@
     </data>
     <data name="AppSignUpDescription" xml:space="preserve">
         <value>De registratiepagina van de app zelf, met e-mail of telefoon, met de knoppen voor extern inloggen.</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>Accountvergrendeling</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>De dialoogvensters die een account op dit apparaat met een pincode vergrendelen en weer openen.</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>Dialoogvenster</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>Een account vergrendelen</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>Een vergrendeld account openen</value>
     </data>
     <data name="AppConfirmTitle" xml:space="preserve">
         <value>Bevestigen</value>
@@ -1085,10 +1148,28 @@
         <value>De pagina van de app met de apps die gebruikers namens hen laten handelen, en hoeveel toestemmingen elke app heeft.</value>
     </data>
     <data name="AppOAuthConsentTitle" xml:space="preserve">
-        <value>Toestemming</value>
+        <value>App toestemming geven</value>
     </data>
     <data name="AppOAuthConsentDescription" xml:space="preserve">
         <value>De pagina van de app die de gebruiker vraagt of een app namens hen mag handelen.</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>In de app gaat de browser nu met dit antwoord terug naar de vragende app.</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>De vragende app</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>Bekend bij de server</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>Wil meer dan de gebruiker mag</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>Beschrijft zichzelf</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>Eerst tweestapsverificatie nodig</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>Systeem prompts</value>
@@ -1116,6 +1197,27 @@
     </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Knop met één tik</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>De server zegt</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>Vraagt om de tweestapscode</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>Verkeerd wachtwoord</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>Te veel pogingen, vergrendeld</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>E-mail of telefoon niet bevestigd</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>Wachtwoord gewijzigd</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>De code is verlopen</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>Knop van Google (web)</value>

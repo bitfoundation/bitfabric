@@ -145,7 +145,7 @@
         <value>数据</value>
     </data>
     <data name="DataStateHint" xml:space="preserve">
-        <value>页面会在短暂延迟后从内存读取数据，因此这里可以展示每种状态，包括在真实应用中难以捕捉的状态。</value>
+        <value>页面从内存读取数据，因此这里可以展示每种状态，包括在真实应用中难以捕捉的状态。“混合”让页面的一部分出错、下一部分为空、第三部分有数据。不加载任何数据的页面在各种状态下都一样。</value>
     </data>
     <data name="AppSection" xml:space="preserve">
         <value>应用</value>

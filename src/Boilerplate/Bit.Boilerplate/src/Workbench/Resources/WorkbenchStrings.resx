@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>Mina</value>
+    </data>
     <data name="DemoTenantWillow" xml:space="preserve">
         <value>Willow Home</value>
     </data>
@@ -148,7 +151,7 @@
         <value>Auto</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>Data</value>
+        <value>Normal</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>Loading</value>
@@ -357,6 +360,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>On</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>On, one recovery code left</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>Passkey</value>
     </data>
@@ -366,6 +372,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>On this device</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>Not possible on this device</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Confirming it's you</value>
     </data>
@@ -373,7 +382,7 @@
         <value>Confirmed a minute ago</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>Asks for a code first</value>
+        <value>Asks for a code first, as for signing out a device</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>Not authorized</value>
@@ -454,6 +463,9 @@
     </data>
     <data name="RoleMember" xml:space="preserve">
         <value>Member</value>
+    </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>Support, only looks</value>
     </data>
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Table</value>
@@ -600,6 +612,27 @@
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Snack bars</value>
     </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>Update needed</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>Outage notice</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>Maintenance notice</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>Pictures load slowly</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>We found the cause and are fixing it.</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>Database upgrade</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>The app may be unavailable for a few minutes.</value>
+    </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>Section</value>
     </data>
@@ -735,6 +768,21 @@
     <data name="LandingConsentFirstVisit" xml:space="preserve">
         <value>First visit</value>
     </data>
+    <data name="LandingSwitchPage" xml:space="preserve">
+        <value>Page</value>
+    </data>
+    <data name="LandingPageHome" xml:space="preserve">
+        <value>Home</value>
+    </data>
+    <data name="LandingPagePrivacy" xml:space="preserve">
+        <value>Privacy</value>
+    </data>
+    <data name="LandingPageImprint" xml:space="preserve">
+        <value>Imprint</value>
+    </data>
+    <data name="LandingPageNotFound" xml:space="preserve">
+        <value>Missing page</value>
+    </data>
     <data name="Progress" xml:space="preserve">
         <value>Progress</value>
     </data>
@@ -868,15 +916,6 @@
         <value>How someone adds a landmark building, told on the page itself.</value>
     </data>
     <!--#endif-->
-    <data name="ActivityMineTitle" xml:space="preserve">
-        <value>Your activity</value>
-    </data>
-    <data name="ActivityMineDescription" xml:space="preserve">
-        <value>Settings &gt; Activity: what the signed-in user did, from every device, by day.</value>
-    </data>
-    <data name="ActivityMineCaption" xml:space="preserve">
-        <value>See what you did, on every device</value>
-    </data>
     <data name="ActivityLogTitle" xml:space="preserve">
         <value>Activity log</value>
     </data>
@@ -894,15 +933,6 @@
     </data>
     <data name="ProductHistoryCaption" xml:space="preserve">
         <value>Every change to a product</value>
-    </data>
-    <data name="ProductHistoryAccess" xml:space="preserve">
-        <value>Access</value>
-    </data>
-    <data name="ProductHistoryWithAudit" xml:space="preserve">
-        <value>With Audit_View</value>
-    </data>
-    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
-        <value>Without Audit_View</value>
     </data>
     <data name="ActivityLogItem" xml:space="preserve">
         <value>Rows</value>
@@ -933,6 +963,24 @@
     </data>
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>This is a sample answer. In the app, the answer comes from your server's AI model, which can also open pages, switch the theme or language, and show products.</value>
+    </data>
+    <data name="AiChatAskProducts" xml:space="preserve">
+        <value>Show me a few products</value>
+    </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>I want to talk to a person</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>Clear the app’s files</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>Show an answer that fails</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>Show what asking too often gives</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>A voice call needs your server’s AI model, so it only works in the app.</value>
     </data>
     <data name="BackgroundJobsTitle" xml:space="preserve">
         <value>Background jobs</value>
@@ -981,6 +1029,21 @@
     </data>
     <data name="AppSignUpDescription" xml:space="preserve">
         <value>The app's own sign-up page, by email or phone, with its external sign-in buttons.</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>Account lock</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>The dialogs that lock an account on this device with a PIN and open it again.</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>Dialog</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>Lock an account</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>Open a locked account</value>
     </data>
     <data name="AppConfirmTitle" xml:space="preserve">
         <value>Confirm</value>
@@ -1085,10 +1148,28 @@
         <value>The app's own page of the apps users let act for them, with how many grants each holds.</value>
     </data>
     <data name="AppOAuthConsentTitle" xml:space="preserve">
-        <value>Consent</value>
+        <value>App authorization</value>
     </data>
     <data name="AppOAuthConsentDescription" xml:space="preserve">
         <value>The app's own page that asks the user whether an app may act for them.</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>In the app, the browser now goes back to the asking app with this answer.</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>The asking app</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>Known to the server</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>Wants more than the user may do</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>Describes itself</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>Two-factor needed first</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>System prompts</value>
@@ -1116,6 +1197,27 @@
     </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>One-tap button</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>The server says</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>Asks for the two-step code</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>Wrong password</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>Too many tries, locked</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>Email or phone not confirmed</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>Password changed</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>The code has expired</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>Google's button (web)</value>

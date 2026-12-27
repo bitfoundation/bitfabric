@@ -22,7 +22,9 @@ else if (Scenario.Chrome && Page.IsIdentityPage)
     </Bit.Fabric.Client.Core.Components.Layout.AppShell>
 
     @* The AI chat's floating button, which the app shows over its sign-in pages too. *@
-    <Bit.Fabric.Client.Core.Components.Layout.AppAiChatPanel />
+    <Bit.Fabric.Client.Core.Components.Common.FeatureView Access="switches => switches.AiChat">
+        <Bit.Fabric.Client.Core.Components.Layout.AppAiChatPanel />
+    </Bit.Fabric.Client.Core.Components.Common.FeatureView>
 }
 else if (Scenario.Chrome)
 {
@@ -31,7 +33,9 @@ else if (Scenario.Chrome)
     </ChromeShell>
 
     @* The AI chat's floating button, as the app shows it over every page; it opens on the app's own chat. *@
-    <Bit.Fabric.Client.Core.Components.Layout.AppAiChatPanel />
+    <Bit.Fabric.Client.Core.Components.Common.FeatureView Access="switches => switches.AiChat">
+        <Bit.Fabric.Client.Core.Components.Layout.AppAiChatPanel />
+    </Bit.Fabric.Client.Core.Components.Common.FeatureView>
 }
 else
 {
@@ -45,6 +49,7 @@ else
     <PreviewConsentBanner />
 }
 
-@* The app's snack bars, which the page's messages show in. *@
+@* The app's snack bars, which the page's messages show in, and the anchor its downloads go through (See FileSaveService). *@
 <ChromeSnackBar />
+<Bit.Fabric.Client.Core.Components.Layout.AppFileSaveAnchor />
 </CascadingValue></CascadingValue>

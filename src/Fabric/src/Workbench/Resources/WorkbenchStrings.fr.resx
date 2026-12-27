@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>Mina</value>
+    </data>
     <data name="DemoTenantStore" xml:space="preserve">
         <value>Magasin d’Amsterdam</value>
     </data>
@@ -145,7 +148,7 @@
         <value>Auto</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>Données</value>
+        <value>Normal</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>Chargement</value>
@@ -321,6 +324,9 @@
     <data name="RoleMember" xml:space="preserve">
         <value>Membre</value>
     </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>Support, lecture seule</value>
+    </data>
     <data name="PageStatusDraft" xml:space="preserve">
         <value>Brouillon</value>
     </data>
@@ -419,6 +425,27 @@
     </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Messages flottants</value>
+    </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>Mise à jour requise</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>Avis de panne</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>Avis de maintenance</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>Les images se chargent lentement</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>Nous avons trouvé la cause et la corrigeons.</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>Mise à niveau de la base de données</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>L’app peut être indisponible quelques minutes.</value>
     </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>Section</value>
@@ -540,6 +567,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>Activée</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>Activée, un code de récupération restant</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>Clé d'accès</value>
     </data>
@@ -549,6 +579,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>Sur cet appareil</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>Impossible sur cet appareil</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Confirmer votre identité</value>
     </data>
@@ -556,7 +589,7 @@
         <value>Confirmé il y a une minute</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>Demande d'abord un code</value>
+        <value>Demande d’abord un code, par exemple pour déconnecter un appareil</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>Non autorisé</value>
@@ -678,8 +711,77 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Ceci est une réponse d'exemple. Dans l'app, la réponse vient du modèle d'IA du serveur, qui peut aussi ouvrir des pages et changer le thème ou la langue.</value>
     </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>Je veux parler à une personne</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>Efface les fichiers de l’app</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>Montre une réponse qui échoue</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>Montre ce qui arrive en demandant trop souvent</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>Un appel vocal a besoin du modèle d’IA de votre serveur : il ne fonctionne donc que dans l’app.</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>Verrouillage du compte</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>Les boîtes de dialogue qui verrouillent un compte sur cet appareil avec un code PIN et le rouvrent.</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>Boîte de dialogue</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>Verrouiller un compte</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>Ouvrir un compte verrouillé</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>Dans l’application, le navigateur retourne maintenant à l’application demandeuse avec cette réponse.</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>L’application demandeuse</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>Connue du serveur</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>Veut plus que ce que l’utilisateur peut faire</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>Se décrit elle-même</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>Double authentification requise d’abord</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Bouton en un geste</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>Le serveur répond</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>Demande le code à deux facteurs</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>Mot de passe incorrect</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>Trop d’essais, verrouillé</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>E-mail ou téléphone non confirmé</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>Mot de passe modifié</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>Le code a expiré</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>Bouton de Google (web)</value>

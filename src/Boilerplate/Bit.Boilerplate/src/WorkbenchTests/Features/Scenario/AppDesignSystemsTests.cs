@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Bunit;
 using Boilerplate.Client.Core.Components;
+using Boilerplate.WorkbenchTests.Features.Inspect;
 
 namespace Boilerplate.WorkbenchTests.Features.Scenario;
 
@@ -61,7 +62,7 @@ public class AppDesignSystemsTests
     [TestMethod]
     public void TheAppsStyles_Should_TakeTheDesignSystemsMonospaceFont()
     {
-        var src = ProjectSource();
+        var src = WorkbenchCodeCopyPageTest.ProjectSource;
         var ownFont = new Regex(@"font-family:[^;]*\bmonospace\b");
 
         var failures = (from file in Directory.EnumerateFiles(Path.Combine(src, "Client"), "*.scss", SearchOption.AllDirectories)
@@ -79,7 +80,7 @@ public class AppDesignSystemsTests
     [TestMethod]
     public void TheAppsStyles_Should_RecolorAButtonThroughItsVariantsOwnVariables()
     {
-        var src = ProjectSource();
+        var src = WorkbenchCodeCopyPageTest.ProjectSource;
         var sharedColor = new Regex(@"--bit-Button-(?:(?:hover|active|disabled)-)?(?:color|background|border-color)\s*:");
 
         var failures = (from file in Directory.EnumerateFiles(Path.Combine(src, "Client"), "*.scss", SearchOption.AllDirectories)
@@ -88,16 +89,5 @@ public class AppDesignSystemsTests
                         select $"{Path.GetRelativePath(src, file)}: {match.Value}").ToArray();
 
         Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
-    }
-
-    private static string ProjectSource()
-    {
-        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
-        {
-            if (File.Exists(Path.Combine(folder.FullName, "Workbench", "Boilerplate.Workbench.csproj")))
-                return folder.FullName;
-        }
-
-        throw new DirectoryNotFoundException("The src folder holding Workbench/Boilerplate.Workbench.csproj wasn't found above the test binaries.");
     }
 }

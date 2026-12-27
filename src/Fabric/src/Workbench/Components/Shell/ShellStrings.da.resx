@@ -145,7 +145,7 @@
         <value>Data</value>
     </data>
     <data name="DataStateHint" xml:space="preserve">
-        <value>Siderne læser deres data fra hukommelsen efter en kort forsinkelse, så alle tilstande kan vises her, også dem, der er svære at fange i en rigtig app.</value>
+        <value>Siderne læser deres data fra hukommelsen, så alle tilstande kan vises her, også dem, der er svære at fange i en rigtig app. Blandet lader én del af siden fejle, den næste være tom og den tredje være fyldt. En side, der ikke indlæser noget, ser ens ud i dem alle.</value>
     </data>
     <data name="AppSection" xml:space="preserve">
         <value>App</value>

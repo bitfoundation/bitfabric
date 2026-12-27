@@ -4,8 +4,8 @@ using Bit.Fabric.Shared.Features.AppSettings.Dtos;
 namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Management.Data;
 
 /// <summary>
-/// The stand-in for the app's <see cref="IAppSettingsController"/>: the settings every part of the app shares (See
-/// SharedSettings), with the first on-or-off one already changed, so the page shows a saved value and its reset too. What a
+/// The stand-in for the app's <see cref="IAppSettingsController"/>: the settings every part of the app shares and the
+/// server's own (See ServerSettingsSample), with the first on-or-off one already changed, so the page shows a saved value and its reset too. What a
 /// view saves or resets stays there.
 /// </summary>
 public sealed class WorkbenchAppSettingsController(WorkbenchScenarioState scenarioState, IConfiguration configuration)
@@ -14,20 +14,23 @@ public sealed class WorkbenchAppSettingsController(WorkbenchScenarioState scenar
     private List<AppSettingRowDto>? rows;
 
     public Task<AppSettingsDto> GetSettings(CancellationToken cancellationToken)
-        => Load("all", () =>
+        => Load("all", () => Settings(isEmpty: false), () => Settings(isEmpty: true), cancellationToken);
+
+    /// <summary>The settings with what was saved of them, which is nothing yet when <paramref name="isEmpty"/>.</summary>
+    private AppSettingsDto Settings(bool isEmpty)
+    {
+        var settings = AppSettingsCatalog.ToDtos(typeof(ServerSettingsSample), configuration);
+
+        rows ??= isEmpty ? [] : [.. settings.Where(setting => setting.Kind is AppSettingKind.Boolean).Take(1)
+                                            .Select(setting => new AppSettingRowDto { Key = setting.Key, Value = setting.DefaultValue is "true" ? "false" : "true", Version = 1 })];
+
+        foreach (var setting in settings)
         {
-            var settings = AppSettingsCatalog.ToDtos(typeof(SharedSettings), configuration);
+            setting.WholeAppValue = rows.FirstOrDefault(row => row.Key == setting.Key && row.IsTenantValue is false)?.Value ?? setting.DefaultValue;
+        }
 
-            rows ??= [.. settings.Where(setting => setting.Kind is AppSettingKind.Boolean).Take(1)
-                                 .Select(setting => new AppSettingRowDto { Key = setting.Key, Value = setting.DefaultValue is "true" ? "false" : "true", Version = 1 })];
-
-            foreach (var setting in settings)
-            {
-                setting.WholeAppValue = rows.FirstOrDefault(row => row.Key == setting.Key && row.IsTenantValue is false)?.Value ?? setting.DefaultValue;
-            }
-
-            return new AppSettingsDto { Settings = settings, Rows = rows };
-        }, () => new AppSettingsDto(), cancellationToken);
+        return new() { Settings = settings, Rows = rows };
+    }
 
     public Task<AppSettingRowDto> Save(AppSettingRowDto request, CancellationToken cancellationToken)
         => Save(() =>

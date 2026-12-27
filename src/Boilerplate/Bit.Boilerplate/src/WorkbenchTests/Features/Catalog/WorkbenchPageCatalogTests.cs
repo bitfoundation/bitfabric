@@ -54,6 +54,21 @@ public class WorkbenchPageCatalogTests
     }
 
     [TestMethod]
+    [DataRow("two-factor", "settings")]
+    [DataRow("google", "sign-in")]
+    [DataRow("maintenance", "theme")]
+    public async Task ASearchForWhatASwitchShows_Should_FindItsPage(string search, string expectedPage)
+    {
+        await using var view = WorkbenchBunit.Create();
+
+        var found = SectionLists.Pages(view.Services.GetRequiredService<IStringLocalizer<WorkbenchStrings>>(), _ => null)
+            .SelectMany(group => group.Items)
+            .Where(item => item.SearchText?.Contains(search, StringComparison.OrdinalIgnoreCase) is true);
+
+        Assert.Contains(expectedPage, found.Select(item => item.Key));
+    }
+
+    [TestMethod]
     public void EveryText_Should_ExistInTheWorkbenchStrings()
     {
         foreach (var page in WorkbenchPageCatalog.Pages)

@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>ज़हरा</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>मीना</value>
+    </data>
     <data name="DemoTenantWillow" xml:space="preserve">
         <value>Willow Home</value>
     </data>
@@ -148,7 +151,7 @@
         <value>ऑटो</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>डेटा</value>
+        <value>सामान्य</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>लोड हो रहा है</value>
@@ -357,6 +360,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>चालू</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>चालू, एक रिकवरी कोड बचा है</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>पासकी</value>
     </data>
@@ -366,6 +372,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>इस डिवाइस पर</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>इस डिवाइस पर संभव नहीं</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>पुष्टि कि यह आप हैं</value>
     </data>
@@ -373,7 +382,7 @@
         <value>एक मिनट पहले पुष्टि की गई</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>पहले कोड मांगता है</value>
+        <value>पहले कोड माँगता है, जैसे किसी डिवाइस को साइन आउट करने पर</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>अधिकृत नहीं</value>
@@ -454,6 +463,9 @@
     </data>
     <data name="RoleMember" xml:space="preserve">
         <value>सदस्य</value>
+    </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>सहायता, केवल देखते हैं</value>
     </data>
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>टेबल</value>
@@ -600,6 +612,27 @@
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>स्नैकबार</value>
     </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>अपडेट ज़रूरी</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>सेवा बाधित होने की सूचना</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>रखरखाव की सूचना</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>तस्वीरें धीरे लोड हो रही हैं</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>हमें कारण मिल गया है और हम उसे ठीक कर रहे हैं।</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>डेटाबेस अपग्रेड</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>ऐप कुछ मिनटों के लिए अनुपलब्ध हो सकता है।</value>
+    </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>भाग</value>
     </data>
@@ -735,6 +768,21 @@
     <data name="LandingConsentFirstVisit" xml:space="preserve">
         <value>पहली विज़िट</value>
     </data>
+    <data name="LandingSwitchPage" xml:space="preserve">
+        <value>पेज</value>
+    </data>
+    <data name="LandingPageHome" xml:space="preserve">
+        <value>होम</value>
+    </data>
+    <data name="LandingPagePrivacy" xml:space="preserve">
+        <value>गोपनीयता</value>
+    </data>
+    <data name="LandingPageImprint" xml:space="preserve">
+        <value>इम्प्रिंट</value>
+    </data>
+    <data name="LandingPageNotFound" xml:space="preserve">
+        <value>अनुपलब्ध पेज</value>
+    </data>
     <data name="Progress" xml:space="preserve">
         <value>प्रगति</value>
     </data>
@@ -868,15 +916,6 @@
         <value>कोई प्रसिद्ध इमारत कैसे जोड़ता है, सीधे पेज पर ही समझाया गया।</value>
     </data>
     <!--#endif-->
-    <data name="ActivityMineTitle" xml:space="preserve">
-        <value>आपकी गतिविधि</value>
-    </data>
-    <data name="ActivityMineDescription" xml:space="preserve">
-        <value>सेटिंग्स &gt; गतिविधि: साइन-इन उपयोगकर्ता ने हर डिवाइस से क्या किया, दिन-ब-दिन।</value>
-    </data>
-    <data name="ActivityMineCaption" xml:space="preserve">
-        <value>देखें आपने क्या किया, हर डिवाइस पर</value>
-    </data>
     <data name="ActivityLogTitle" xml:space="preserve">
         <value>गतिविधि लॉग</value>
     </data>
@@ -894,15 +933,6 @@
     </data>
     <data name="ProductHistoryCaption" xml:space="preserve">
         <value>किसी उत्पाद का हर बदलाव</value>
-    </data>
-    <data name="ProductHistoryAccess" xml:space="preserve">
-        <value>एक्सेस</value>
-    </data>
-    <data name="ProductHistoryWithAudit" xml:space="preserve">
-        <value>Audit_View के साथ</value>
-    </data>
-    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
-        <value>Audit_View के बिना</value>
     </data>
     <data name="ActivityLogItem" xml:space="preserve">
         <value>पंक्तियाँ</value>
@@ -933,6 +963,24 @@
     </data>
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>यह एक नमूना उत्तर है। ऐप में उत्तर आपके सर्वर के AI मॉडल से आता है, जो पेज खोल सकता है, थीम या भाषा बदल सकता है और उत्पाद दिखा सकता है।</value>
+    </data>
+    <data name="AiChatAskProducts" xml:space="preserve">
+        <value>मुझे कुछ उत्पाद दिखाओ</value>
+    </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>मुझे किसी व्यक्ति से बात करनी है</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>ऐप की फ़ाइलें साफ़ करो</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>ऐसा उत्तर दिखाओ जो विफल हो</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>दिखाओ बहुत बार पूछने पर क्या होता है</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>वॉइस कॉल के लिए आपके सर्वर का AI मॉडल चाहिए, इसलिए यह केवल ऐप में चलता है।</value>
     </data>
     <data name="BackgroundJobsTitle" xml:space="preserve">
         <value>बैकग्राउंड जॉब</value>
@@ -981,6 +1029,21 @@
     </data>
     <data name="AppSignUpDescription" xml:space="preserve">
         <value>ऐप का अपना साइन-अप पेज, ईमेल या फ़ोन से, बाहरी साइन-इन बटनों के साथ।</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>खाता लॉक</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>वे डायलॉग जो इस डिवाइस पर खाते को PIN से लॉक करते और फिर खोलते हैं।</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>डायलॉग</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>खाता लॉक करें</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>लॉक किया हुआ खाता खोलें</value>
     </data>
     <data name="AppConfirmTitle" xml:space="preserve">
         <value>पुष्टि करें</value>
@@ -1085,10 +1148,28 @@
         <value>ऐप का वह पेज जिसमें वे ऐप हैं जिन्हें उपयोगकर्ता अपनी ओर से काम करने देते हैं, और हर एक के पास कितनी अनुमतियाँ हैं।</value>
     </data>
     <data name="AppOAuthConsentTitle" xml:space="preserve">
-        <value>सहमति</value>
+        <value>ऐप को अनुमति</value>
     </data>
     <data name="AppOAuthConsentDescription" xml:space="preserve">
         <value>ऐप का वह पेज जो उपयोगकर्ता से पूछता है कि क्या कोई ऐप उसकी ओर से काम कर सकता है।</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>ऐप में, ब्राउज़र अब इस उत्तर के साथ अनुरोध करने वाले ऐप पर लौटता है।</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>अनुरोध करने वाला ऐप</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>सर्वर इसे जानता है</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>उपयोगकर्ता के अधिकार से अधिक चाहता है</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>अपना विवरण स्वयं देता है</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>पहले टू-फ़ैक्टर ज़रूरी</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>सिस्टम प्रॉम्प्ट्स</value>
@@ -1116,6 +1197,27 @@
     </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>वन-टैप बटन</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>सर्वर का उत्तर</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>टू-स्टेप कोड माँगता है</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>गलत पासवर्ड</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>बहुत अधिक प्रयास, लॉक</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>ईमेल या फ़ोन की पुष्टि नहीं हुई</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>पासवर्ड बदल गया</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>कोड की समय-सीमा समाप्त</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>Google का बटन (वेब)</value>

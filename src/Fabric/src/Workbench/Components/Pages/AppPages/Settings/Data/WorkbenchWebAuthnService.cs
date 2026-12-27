@@ -8,11 +8,11 @@ namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 /// <see cref="SettingsSampleAccount.HasPasskey"/>), so turning passwordless sign-in on and off, and confirming it's you with a
 /// passkey, work in a view and a screenshot.
 /// </summary>
-public sealed class WorkbenchWebAuthnService(SettingsSampleAccount account, WorkbenchAccess access) : IWebAuthnService
+public sealed class WorkbenchWebAuthnService(SettingsSampleAccount account, WorkbenchAccess access, WorkbenchScenarioState scenarioState) : IWebAuthnService
 {
-    private bool HasPasskey => access.Case?.HasPasskey ?? account.HasPasskey;
+    private bool HasPasskey => access.Case?.HasPasskey ?? access.DevicePasskey ?? account.HasPasskey;
 
-    public ValueTask<bool> IsWebAuthnAvailable() => ValueTask.FromResult(true);
+    public ValueTask<bool> IsWebAuthnAvailable() => ValueTask.FromResult(scenarioState.Scenario.GetSwitch(SettingsSampleAccount.PasskeySwitch) is not SettingsSampleAccount.Unavailable);
 
     public ValueTask<JsonElement> CreateWebAuthnCredential(JsonElement options) => ValueTask.FromResult(JsonSerializer.SerializeToElement(new { id = "workbench", type = "public-key" }));
 

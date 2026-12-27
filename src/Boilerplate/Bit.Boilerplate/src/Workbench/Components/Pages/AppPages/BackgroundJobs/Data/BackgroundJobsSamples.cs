@@ -154,6 +154,15 @@ public sealed class BackgroundJobsSamples
 
     private static bool IsRecurring(Kind kind) => RecurringKinds.Any(entry => entry.Kind == kind);
 
+    /// <summary>The servers' queue and the servers themselves, which run whether or not a job ever did.</summary>
+    private List<BackgroundJobQueueDto> Queues(long length) => [new() { Name = Queue, Length = length, Fetched = 0 }];
+
+    private List<BackgroundJobServerDto> RunningServers => serversStopped ? [] :
+    [
+        new() { Name = Servers[0], Workers = 10, Queues = [Queue], StartedAt = now.AddDays(-3).AddHours(-4), Heartbeat = DateTimeOffset.UtcNow.AddSeconds(-6) },
+        new() { Name = Servers[1], Workers = 10, Queues = [Queue], StartedAt = now.AddDays(-3).AddHours(-4).AddMinutes(1), Heartbeat = DateTimeOffset.UtcNow.AddSeconds(-11) }
+    ];
+
     public BackgroundJobsOverviewDto Overview() => new()
     {
         Enqueued = jobs[BackgroundJobState.Enqueued].Count,
@@ -164,15 +173,12 @@ public sealed class BackgroundJobsSamples
         Deleted = jobs[BackgroundJobState.Deleted].Count,
         Recurring = recurring.Count,
         Retries = jobs[BackgroundJobState.Scheduled].Count(job => job.Reason?.StartsWith("Retry", StringComparison.Ordinal) is true),
-        Queues = [new() { Name = Queue, Length = jobs[BackgroundJobState.Enqueued].Count, Fetched = 0 }],
-        Servers = serversStopped ? [] :
-        [
-            new() { Name = Servers[0], Workers = 10, Queues = [Queue], StartedAt = now.AddDays(-3).AddHours(-4), Heartbeat = DateTimeOffset.UtcNow.AddSeconds(-6) },
-            new() { Name = Servers[1], Workers = 10, Queues = [Queue], StartedAt = now.AddDays(-3).AddHours(-4).AddMinutes(1), Heartbeat = DateTimeOffset.UtcNow.AddSeconds(-11) }
-        ]
+        Queues = Queues(jobs[BackgroundJobState.Enqueued].Count),
+        Servers = RunningServers
     };
 
-    public static BackgroundJobsOverviewDto EmptyOverview() => new() { Queues = [new() { Name = Queue }] };
+    /// <summary>An app no job ran in yet: its servers run and its recurring jobs are scheduled, as both start with the app.</summary>
+    public BackgroundJobsOverviewDto EmptyOverview() => new() { Recurring = recurring.Count, Queues = Queues(0), Servers = RunningServers };
 
     public BackgroundJobsHistoryDto History(BackgroundJobsPeriod period)
     {
@@ -245,6 +251,9 @@ public sealed class BackgroundJobsSamples
     }
 
     public List<RecurringJobDto> Recurring() => recurring;
+
+    /// <summary>The recurring jobs of an app that just started: scheduled, and none has run.</summary>
+    public List<RecurringJobDto> NewRecurring() => [.. recurring.Select(job => new RecurringJobDto { Id = job.Id, Name = job.Name, Cron = job.Cron, TimeZone = job.TimeZone, Queue = job.Queue, NextExecution = job.NextExecution })];
 
     /// <summary>Back to its queue, as Retry, Run now and Run again do.</summary>
     public void Requeue(string[] ids)
@@ -350,7 +359,7 @@ public sealed class BackgroundJobsSamples
         {
             var (_, kind, cron) = RecurringKinds[i];
 
-            if (minuteStart.Minute is 0 && (cron is "0 * * * *" || minuteStart.Hour is 0))
+            if (LastRunOf(cron, minuteStart) == minuteStart)
             {
                 yield return (minuteStart.AddMilliseconds(i * 150 + LatencyMs + kind.TookMs), kind, Topic.SignInCode, (int)(minute % 997) + i);
             }
@@ -517,13 +526,21 @@ public sealed class BackgroundJobsSamples
         }
     }
 
+    /// <summary>How often each cron of <see cref="RecurringKinds"/> runs; each starts from midnight.</summary>
+    private static TimeSpan IntervalOf(string cron) => cron switch
+    {
+        "*/5 * * * *" => TimeSpan.FromMinutes(5),
+        "0 * * * *" => TimeSpan.FromHours(1),
+        _ => TimeSpan.FromDays(1)
+    };
+
+    private static DateTimeOffset LastRunOf(string cron, DateTimeOffset at) => at.AddTicks(-(at.UtcTicks % IntervalOf(cron).Ticks));
+
     private List<RecurringJobDto> BuildRecurring()
     {
-        var midnight = hour.AddHours(-hour.Hour);
-
         return [.. RecurringKinds.Select(entry =>
         {
-            var (last, next) = entry.Cron is "0 * * * *" ? (hour, hour.AddHours(1)) : (midnight, midnight.AddDays(1));
+            var last = LastRunOf(entry.Cron, now);
 
             return new RecurringJobDto
             {
@@ -535,7 +552,7 @@ public sealed class BackgroundJobsSamples
                 LastExecution = last,
                 LastJobId = jobs[BackgroundJobState.Succeeded].FirstOrDefault(job => job.Kind == entry.Kind)?.Id,
                 LastJobState = "Succeeded",
-                NextExecution = next
+                NextExecution = last + IntervalOf(entry.Cron)
             };
         })];
     }

@@ -4,6 +4,9 @@ using System.IO.Compression;
 using Bit.Bcrdt;
 using Microsoft.Extensions.Localization;
 using Boilerplate.Shared.Features.Attachments;
+//#if (signalR == true)
+using Boilerplate.Shared.Features.Chatbot;
+//#endif
 //#if (multitenant == true)
 using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
@@ -53,6 +56,35 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
                 return Results.Ok();
             });
         }
+        //#if (signalR == true)
+
+        /// <summary>What the AI chat sends besides its questions: the pictures attached to them, kept until the Workbench restarts, and a dictated question.</summary>
+        public void MapChatSampleEndpoints()
+        {
+            // Whatever was said, one of the chat's own suggestions was heard.
+            endpoints.MapPost("api/v1/Chatbot/TranscribeSpeech", (IStringLocalizer<WorkbenchStrings> localizer) =>
+                Results.Json(new TranscribeSpeechResponseDto { Text = localizer[nameof(WorkbenchStrings.AiChatAskPerson)] }));
+
+            ConcurrentDictionary<Guid, (byte[] Content, string ContentType)> images = [];
+
+            endpoints.MapGet($"api/v1/Attachment/GetAttachment/{{id:guid}}/{AttachmentKind.AiChatImage}", (Guid id) =>
+                images.TryGetValue(id, out var image) ? Results.File(image.Content, image.ContentType) : Results.NotFound());
+
+            endpoints.MapPost("api/v1/Attachment/UploadAiChatImage", async (HttpRequest request, IStringLocalizer<AppStrings> appLocalizer, CancellationToken cancellationToken) =>
+            {
+                if (WorkbenchClaims.UserOf(request.Headers.Authorization.ToString(), elevated: false) is null)
+                    return Results.Unauthorized();
+
+                var (content, imageType, problem) = await ReadImage(request, appLocalizer, cancellationToken);
+                if (problem is not null)
+                    return problem;
+
+                var id = Guid.NewGuid();
+                images[id] = (content, imageType);
+                return Results.Ok(id.ToString());
+            });
+        }
+        //#endif
         //#if (module == "Admin" || module == "Sales")
 
         /// <summary>The sample products' pictures (See SampleProductImages), and the upload of one on the product form.</summary>
@@ -108,6 +140,9 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
         public void MapWorkbenchEndpoints()
         {
             endpoints.MapSettingsSampleEndpoints();
+            //#if (signalR == true)
+            endpoints.MapChatSampleEndpoints();
+            //#endif
             //#if (multitenant == true)
             endpoints.MapTenantSampleEndpoints();
             //#endif

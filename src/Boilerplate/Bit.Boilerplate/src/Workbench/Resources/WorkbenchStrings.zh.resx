@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>扎赫拉</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>米娜</value>
+    </data>
     <data name="DemoTenantWillow" xml:space="preserve">
         <value>Willow Home</value>
     </data>
@@ -148,7 +151,7 @@
         <value>自动</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>有数据</value>
+        <value>正常</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>加载中</value>
@@ -357,6 +360,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>已开启</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>已开启，剩一个恢复代码</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>通行密钥</value>
     </data>
@@ -366,6 +372,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>在此设备上</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>此设备不支持</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>确认是您本人</value>
     </data>
@@ -373,7 +382,7 @@
         <value>一分钟前已确认</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>先要求输入验证码</value>
+        <value>先要求验证码，例如退出某台设备时</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>未授权</value>
@@ -454,6 +463,9 @@
     </data>
     <data name="RoleMember" xml:space="preserve">
         <value>成员</value>
+    </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>客服，只能查看</value>
     </data>
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>表格</value>
@@ -600,6 +612,27 @@
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>底部提示条</value>
     </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>需要更新</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>故障通知</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>维护通知</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>图片加载缓慢</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>我们已找到原因，正在修复。</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>数据库升级</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>应用可能会有几分钟无法使用。</value>
+    </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>部分</value>
     </data>
@@ -735,6 +768,21 @@
     <data name="LandingConsentFirstVisit" xml:space="preserve">
         <value>首次访问</value>
     </data>
+    <data name="LandingSwitchPage" xml:space="preserve">
+        <value>页面</value>
+    </data>
+    <data name="LandingPageHome" xml:space="preserve">
+        <value>首页</value>
+    </data>
+    <data name="LandingPagePrivacy" xml:space="preserve">
+        <value>隐私</value>
+    </data>
+    <data name="LandingPageImprint" xml:space="preserve">
+        <value>运营者信息</value>
+    </data>
+    <data name="LandingPageNotFound" xml:space="preserve">
+        <value>页面不存在</value>
+    </data>
     <data name="Progress" xml:space="preserve">
         <value>进度</value>
     </data>
@@ -868,15 +916,6 @@
         <value>演示如何添加一座地标建筑，直接在页面上讲解。</value>
     </data>
     <!--#endif-->
-    <data name="ActivityMineTitle" xml:space="preserve">
-        <value>您的活动</value>
-    </data>
-    <data name="ActivityMineDescription" xml:space="preserve">
-        <value>设置 &gt; 活动：已登录用户在每台设备上按天做了什么。</value>
-    </data>
-    <data name="ActivityMineCaption" xml:space="preserve">
-        <value>查看您在每台设备上做了什么</value>
-    </data>
     <data name="ActivityLogTitle" xml:space="preserve">
         <value>活动日志</value>
     </data>
@@ -894,15 +933,6 @@
     </data>
     <data name="ProductHistoryCaption" xml:space="preserve">
         <value>一个产品的所有更改</value>
-    </data>
-    <data name="ProductHistoryAccess" xml:space="preserve">
-        <value>访问权限</value>
-    </data>
-    <data name="ProductHistoryWithAudit" xml:space="preserve">
-        <value>有 Audit_View</value>
-    </data>
-    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
-        <value>没有 Audit_View</value>
     </data>
     <data name="ActivityLogItem" xml:space="preserve">
         <value>记录</value>
@@ -933,6 +963,24 @@
     </data>
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>这是一个示例回答。在应用中，回答来自你服务器上的 AI 模型，它还可以打开页面、切换主题或语言，以及展示商品。</value>
+    </data>
+    <data name="AiChatAskProducts" xml:space="preserve">
+        <value>给我看几款商品</value>
+    </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>我想和真人沟通</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>清除应用的文件</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>展示一个失败的回答</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>展示提问过于频繁时的结果</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>语音通话需要你服务器上的 AI 模型，因此只能在应用中使用。</value>
     </data>
     <data name="BackgroundJobsTitle" xml:space="preserve">
         <value>后台作业</value>
@@ -981,6 +1029,21 @@
     </data>
     <data name="AppSignUpDescription" xml:space="preserve">
         <value>应用自己的注册页，可用邮箱或手机，附带外部登录按钮。</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>账户锁定</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>用 PIN 码锁定此设备上的账户并重新打开它的对话框。</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>对话框</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>锁定账户</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>打开已锁定的账户</value>
     </data>
     <data name="AppConfirmTitle" xml:space="preserve">
         <value>确认</value>
@@ -1085,10 +1148,28 @@
         <value>应用中列出用户允许代为操作的应用的页面，以及每个应用持有的授权数。</value>
     </data>
     <data name="AppOAuthConsentTitle" xml:space="preserve">
-        <value>授权同意</value>
+        <value>应用授权</value>
     </data>
     <data name="AppOAuthConsentDescription" xml:space="preserve">
         <value>应用中询问用户是否允许某个应用代为操作的页面。</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>在应用中，浏览器现在会带着此答复返回发出请求的应用。</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>发出请求的应用</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>服务器已知</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>请求的权限超出用户所有</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>自行描述</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>需先开启双重验证</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>系统提示</value>
@@ -1116,6 +1197,27 @@
     </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>一键登录按钮</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>服务器答复</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>要求输入两步验证码</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>密码错误</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>尝试次数过多，已锁定</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>邮箱或电话未确认</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>密码已更改</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>验证码已过期</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>Google 按钮（网页）</value>

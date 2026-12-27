@@ -21,8 +21,14 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
     /// <summary>The value of <see cref="TwoFactorSwitch"/> and <see cref="PasskeySwitch"/> that has it set up already.</summary>
     public const string On = "on";
 
-    /// <summary>The key before the first reset, as the server keeps one: 16 base32 characters.</summary>
-    public const string FirstKey = "JBSWY3DPEHPK3PXP";
+    /// <summary>The value of <see cref="TwoFactorSwitch"/> that has one recovery code left.</summary>
+    public const string OneCodeLeft = "one-code";
+
+    /// <summary>The value of <see cref="PasskeySwitch"/> for a device or browser without passkeys.</summary>
+    public const string Unavailable = "unavailable";
+
+    /// <summary>The key before the first reset, as long as the server's: 32 base32 characters.</summary>
+    public const string FirstKey = "JBSWY3DPEHPK3PXPKRUGS4ZANFZSAYJA";
 
     private static readonly JsonSerializerOptions jsonOptions = new(JsonSerializerDefaults.Web);
 
@@ -156,16 +162,17 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
     private void Shape()
     {
         var scenario = scenarioState.Scenario;
-        var twoFactor = scenario.GetSwitch(TwoFactorSwitch) is On;
+        var twoFactorCase = scenario.GetSwitch(TwoFactorSwitch);
+        var twoFactor = twoFactorCase is On or OneCodeLeft;
         var passkey = scenario.GetSwitch(PasskeySwitch) is On;
-        var shapedFor = $"{scenario.User}/{CultureInfo.CurrentUICulture.Name}/{twoFactor}/{passkey}";
+        var shapedFor = $"{scenario.User}/{CultureInfo.CurrentUICulture.Name}/{twoFactorCase}/{passkey}";
 
         if (store.ShapedFor == shapedFor && store.User is not null)
             return;
 
         var (user, sessions) = Sample(scenario.User, localizer[WorkbenchDemoUsers.Find(scenario.User).NameKey], DateTimeOffset.UtcNow);
 
-        store.StartOver(shapedFor, user, [.. sessions], twoFactor, FirstKey, twoFactor ? 8 : 0, passkey, WorkbenchProfileImages.LastUpload(user.Id));
+        store.StartOver(shapedFor, user, [.. sessions], twoFactor, FirstKey, twoFactorCase switch { On => 8, OneCodeLeft => 1, _ => 0 }, passkey, WorkbenchProfileImages.LastUpload(user.Id));
     }
 
     /// <summary>The demo user's profile and the devices and apps they are signed in on, before anything was changed.</summary>
@@ -182,7 +189,7 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
             FullName = fullName,
             BirthDate = new DateTimeOffset(1991, 4, 18, 0, 0, 0, TimeSpan.Zero),
             Gender = Gender.Female,
-            HasProfileImage = true,
+            HasProfileImage = WorkbenchPhotos.Find(demoUser.NameKey) is not null,
             Version = "0"
         };
 

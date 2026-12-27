@@ -129,6 +129,9 @@
     <data name="DemoUserZahra" xml:space="preserve">
         <value>Zahra</value>
     </data>
+    <data name="DemoUserMina" xml:space="preserve">
+        <value>Mina</value>
+    </data>
     <data name="DemoTenantStore" xml:space="preserve">
         <value>Butik i Amsterdam</value>
     </data>
@@ -145,7 +148,7 @@
         <value>Auto</value>
     </data>
     <data name="DataLive" xml:space="preserve">
-        <value>Data</value>
+        <value>Normal</value>
     </data>
     <data name="DataLoading" xml:space="preserve">
         <value>Indlæser</value>
@@ -321,6 +324,9 @@
     <data name="RoleMember" xml:space="preserve">
         <value>Medlem</value>
     </data>
+    <data name="RoleSupport" xml:space="preserve">
+        <value>Support, kan kun se</value>
+    </data>
     <data name="PageStatusDraft" xml:space="preserve">
         <value>Kladde</value>
     </data>
@@ -419,6 +425,27 @@
     </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Snackbars</value>
+    </data>
+    <data name="ThemeOverlayUpdate" xml:space="preserve">
+        <value>Opdatering påkrævet</value>
+    </data>
+    <data name="ThemeOverlayOutage" xml:space="preserve">
+        <value>Besked om nedbrud</value>
+    </data>
+    <data name="ThemeOverlayMaintenance" xml:space="preserve">
+        <value>Besked om vedligeholdelse</value>
+    </data>
+    <data name="StatusSampleOutage" xml:space="preserve">
+        <value>Billeder indlæses langsomt</value>
+    </data>
+    <data name="StatusSampleOutageUpdate" xml:space="preserve">
+        <value>Vi har fundet årsagen og er ved at rette den.</value>
+    </data>
+    <data name="StatusSampleMaintenance" xml:space="preserve">
+        <value>Opgradering af databasen</value>
+    </data>
+    <data name="StatusSampleMaintenanceUpdate" xml:space="preserve">
+        <value>Appen kan være utilgængelig i nogle minutter.</value>
     </data>
     <data name="ThemeSwitchSection" xml:space="preserve">
         <value>Sektion</value>
@@ -540,6 +567,9 @@
     <data name="SettingsTwoFactorOn" xml:space="preserve">
         <value>Til</value>
     </data>
+    <data name="SettingsTwoFactorOneCodeLeft" xml:space="preserve">
+        <value>Til, én gendannelseskode tilbage</value>
+    </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
         <value>Adgangsnøgle</value>
     </data>
@@ -549,6 +579,9 @@
     <data name="SettingsPasskeyOn" xml:space="preserve">
         <value>På denne enhed</value>
     </data>
+    <data name="SettingsPasskeyUnavailable" xml:space="preserve">
+        <value>Ikke muligt på denne enhed</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Bekræftelse af, at det er dig</value>
     </data>
@@ -556,7 +589,7 @@
         <value>Bekræftet for et minut siden</value>
     </data>
     <data name="SettingsConfirmAsk" xml:space="preserve">
-        <value>Beder først om en kode</value>
+        <value>Beder først om en kode, fx når en enhed logges ud</value>
     </data>
     <data name="NotAuthorizedTitle" xml:space="preserve">
         <value>Ingen adgang</value>
@@ -678,8 +711,77 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Dette er et eksempel på et svar. I appen kommer svaret fra serverens AI-model, som også kan åbne sider og skifte tema eller sprog.</value>
     </data>
+    <data name="AiChatAskPerson" xml:space="preserve">
+        <value>Jeg vil tale med et menneske</value>
+    </data>
+    <data name="AiChatAskApproval" xml:space="preserve">
+        <value>Ryd appens filer</value>
+    </data>
+    <data name="AiChatAskFailure" xml:space="preserve">
+        <value>Vis et svar, der slår fejl</value>
+    </data>
+    <data name="AiChatAskTooFast" xml:space="preserve">
+        <value>Vis, hvad for mange spørgsmål giver</value>
+    </data>
+    <data name="AiChatVoiceCallNote" xml:space="preserve">
+        <value>Et taleopkald kræver din servers AI-model, så det virker kun i appen.</value>
+    </data>
+    <data name="AccountLockTitle" xml:space="preserve">
+        <value>Kontolås</value>
+    </data>
+    <data name="AccountLockDescription" xml:space="preserve">
+        <value>Dialogerne, der låser en konto på denne enhed med en PIN-kode og åbner den igen.</value>
+    </data>
+    <data name="AccountLockSwitchDialog" xml:space="preserve">
+        <value>Dialog</value>
+    </data>
+    <data name="AccountLockDialogLock" xml:space="preserve">
+        <value>Lås en konto</value>
+    </data>
+    <data name="AccountLockDialogUnlock" xml:space="preserve">
+        <value>Åbn en låst konto</value>
+    </data>
+    <data name="OAuthLeavesNote" xml:space="preserve">
+        <value>I appen går browseren nu tilbage til den app, der spurgte, med dette svar.</value>
+    </data>
+    <data name="OAuthSwitchCase" xml:space="preserve">
+        <value>Appen, der spørger</value>
+    </data>
+    <data name="OAuthCaseKnown" xml:space="preserve">
+        <value>Kendt af serveren</value>
+    </data>
+    <data name="OAuthCaseDeniedScope" xml:space="preserve">
+        <value>Vil have mere, end brugeren må</value>
+    </data>
+    <data name="OAuthCaseSelfDescribed" xml:space="preserve">
+        <value>Beskriver sig selv</value>
+    </data>
+    <data name="OAuthCaseTwoFactor" xml:space="preserve">
+        <value>Kræver totrinsbekræftelse først</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Knap med ét tryk</value>
+    </data>
+    <data name="SignInSwitchAnswer" xml:space="preserve">
+        <value>Serveren svarer</value>
+    </data>
+    <data name="SignInAnswerTwoStep" xml:space="preserve">
+        <value>Beder om totrinskoden</value>
+    </data>
+    <data name="SignInAnswerWrongPassword" xml:space="preserve">
+        <value>Forkert adgangskode</value>
+    </data>
+    <data name="SignInAnswerLockedOut" xml:space="preserve">
+        <value>For mange forsøg, låst</value>
+    </data>
+    <data name="SignInAnswerNotConfirmed" xml:space="preserve">
+        <value>E-mail eller telefon ikke bekræftet</value>
+    </data>
+    <data name="ResetPasswordChanged" xml:space="preserve">
+        <value>Adgangskoden er ændret</value>
+    </data>
+    <data name="ResetPasswordExpiredCode" xml:space="preserve">
+        <value>Koden er udløbet</value>
     </data>
     <data name="SignInOneTapGoogleWeb" xml:space="preserve">
         <value>Googles knap (web)</value>

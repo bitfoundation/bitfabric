@@ -16,7 +16,7 @@ public class AiChatPanelUITests : AppViewPageTest
         await prompt.PressAsync("Enter");
 
         await Expect(View().GetByText(WorkbenchStrings.AiChatSampleAnswer)).ToBeVisibleAsync();
-        await Expect(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatPanelPrompt2, Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AiChatAskPerson, Exact = true })).ToBeVisibleAsync();
     }
 
     /// <summary>During a voice call the button widens towards the page, so on the side it was dragged to it would leave the screen.</summary>

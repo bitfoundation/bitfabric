@@ -2,6 +2,7 @@ using System.IO.Compression;
 using System.Text;
 using Bit.Bcrdt;
 using Bit.Fabric.Shared.Features.Attachments;
+using Bit.Fabric.Shared.Features.Chatbot;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Workbench.Infrastructure.Extensions;
@@ -66,39 +67,39 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
                 if (WorkbenchClaims.UserOf(request.Headers.Authorization.ToString(), elevated: false) is not { } userId)
                     return Results.Unauthorized();
 
-                if (request.ContentLength > WorkbenchProfileImages.MaxBytes)
-                    return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
-
-                byte[] content;
-
-                if (request.HasFormContentType)
-                {
-                    var file = (await request.ReadFormAsync(cancellationToken)).Files.FirstOrDefault();
-                    if (file is null)
-                        return Results.BadRequest();
-
-                    using var stream = new MemoryStream();
-                    await file.CopyToAsync(stream, cancellationToken);
-                    content = stream.ToArray();
-                }
-                else
-                {
-                    using var stream = new MemoryStream();
-                    await request.Body.CopyToAsync(stream, cancellationToken);
-                    content = stream.ToArray();
-                }
-
-                if (content.Length is 0 || content.Length > WorkbenchProfileImages.MaxBytes)
-                    return Results.BadRequest();
-
-                // Only the images the app's page accepts, told by their bytes as the server tells them, and served as that type:
-                // the picture's address answers anyone, so a page or a script sent as one would run on the Workbench's origin.
-                // What the upload says it is counts for nothing, as BitFileUpload sends a slice of the file, which has no type.
-                if (WorkbenchProfileImages.ImageTypeOf(content) is not { } imageType)
-                    return Results.BadRequest(appLocalizer[nameof(AppStrings.UnsupportedImageFormat)].ToString());
+                var (content, imageType, problem) = await ReadImage(request, appLocalizer, cancellationToken);
+                if (problem is not null)
+                    return problem;
 
                 WorkbenchProfileImages.Keep(userId, content, imageType);
                 return Results.Ok();
+            });
+        }
+
+        /// <summary>What the AI chat sends besides its questions: the pictures attached to them, kept until the Workbench restarts, and a dictated question.</summary>
+        public void MapChatSampleEndpoints()
+        {
+            // Whatever was said, one of the chat's own suggestions was heard.
+            endpoints.MapPost("api/v1/Chatbot/TranscribeSpeech", (IStringLocalizer<WorkbenchStrings> localizer) =>
+                Results.Json(new TranscribeSpeechResponseDto { Text = localizer[nameof(WorkbenchStrings.AiChatAskPerson)] }));
+
+            ConcurrentDictionary<Guid, (byte[] Content, string ContentType)> images = [];
+
+            endpoints.MapGet($"api/v1/Attachment/GetAttachment/{{id:guid}}/{AttachmentKind.AiChatImage}", (Guid id) =>
+                images.TryGetValue(id, out var image) ? Results.File(image.Content, image.ContentType) : Results.NotFound());
+
+            endpoints.MapPost("api/v1/Attachment/UploadAiChatImage", async (HttpRequest request, IStringLocalizer<AppStrings> appLocalizer, CancellationToken cancellationToken) =>
+            {
+                if (WorkbenchClaims.UserOf(request.Headers.Authorization.ToString(), elevated: false) is null)
+                    return Results.Unauthorized();
+
+                var (content, imageType, problem) = await ReadImage(request, appLocalizer, cancellationToken);
+                if (problem is not null)
+                    return problem;
+
+                var id = Guid.NewGuid();
+                images[id] = (content, imageType);
+                return Results.Ok(id.ToString());
             });
         }
 
@@ -106,6 +107,7 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
         {
             endpoints.MapMonitoringSampleEndpoints();
             endpoints.MapSettingsSampleEndpoints();
+            endpoints.MapChatSampleEndpoints();
 
             // The views listed in shots, as one zip of PNGs.
             endpoints.MapGet("api/screenshots/zip", async (string? shots, HttpContext context, WorkbenchScreenshotService screenshotService, WorkbenchScreenshotLimiter limiter, CancellationToken cancellationToken) =>
@@ -429,6 +431,43 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
     }
 
     private static readonly DateTimeOffset startedAt = DateTimeOffset.UtcNow;
+
+    /// <summary>
+    /// The picture an app's page posts, as the image editor's result in a form or as BitFileUpload's file in the body, with its
+    /// type; or what the server would answer when it isn't one it takes.
+    /// </summary>
+    private static async Task<(byte[] Content, string ImageType, IResult? Problem)> ReadImage(HttpRequest request, IStringLocalizer<AppStrings> appLocalizer, CancellationToken cancellationToken)
+    {
+        if (request.ContentLength > WorkbenchProfileImages.MaxBytes)
+            return ([], string.Empty, Results.StatusCode(StatusCodes.Status413PayloadTooLarge));
+
+        using var stream = new MemoryStream();
+
+        if (request.HasFormContentType)
+        {
+            var file = (await request.ReadFormAsync(cancellationToken)).Files.FirstOrDefault();
+            if (file is null)
+                return ([], string.Empty, Results.BadRequest());
+
+            await file.CopyToAsync(stream, cancellationToken);
+        }
+        else
+        {
+            await request.Body.CopyToAsync(stream, cancellationToken);
+        }
+
+        var content = stream.ToArray();
+
+        if (content.Length is 0 || content.Length > WorkbenchProfileImages.MaxBytes)
+            return ([], string.Empty, Results.BadRequest());
+
+        // Only the images the app's page accepts, told by their bytes as the server tells them, and served as that type:
+        // the picture's address answers anyone, so a page or a script sent as one would run on the Workbench's origin.
+        // What the upload says it is counts for nothing, as BitFileUpload sends a slice of the file, which has no type.
+        return WorkbenchProfileImages.ImageTypeOf(content) is { } imageType
+            ? (content, imageType, null)
+            : ([], string.Empty, Results.BadRequest(appLocalizer[nameof(AppStrings.UnsupportedImageFormat)].ToString()));
+    }
 
     /// <summary>The page keys of a comma-separated list, or null for every page.</summary>
     private static HashSet<string>? PageKeys(string? pages)

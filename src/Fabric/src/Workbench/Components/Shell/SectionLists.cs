@@ -6,7 +6,7 @@ namespace Bit.Fabric.Workbench.Components.Shell;
 /// </summary>
 public static class SectionLists
 {
-    /// <summary>The pages by category, found by their descriptions and the components they show off too.</summary>
+    /// <summary>The pages by category, found by their descriptions, addresses, switches and the components they show off too.</summary>
     public static List<SectionListGroup> Pages(IStringLocalizer<WorkbenchStrings> localizer, Func<WorkbenchPageInfo, string?> queryOf)
         => [.. WorkbenchPageCatalog.Pages.GroupBy(page => page.CategoryKey).Select(group => new SectionListGroup(
             localizer[group.Key],
@@ -15,8 +15,13 @@ public static class SectionLists
                                                          localizer[page.DescriptionKey],
                                                          page.IconName,
                                                          $"{WorkbenchUrls.Page(page.Key)}{queryOf(page)}",
-                                                         SearchText: string.Join(' ', page.Showcases),
+                                                         SearchText: SearchTextOf(page),
                                                          DeletePrompt: localizer[nameof(WorkbenchStrings.DeletePagePrompt), localizer[page.TitleKey]]))]))];
+
+    // Not through the localizer: it records what it reads as shown, and Edit text would trace a picked text to these.
+    // A text that is no key stands in the catalog as it is.
+    private static string SearchTextOf(WorkbenchPageInfo page)
+        => string.Join(' ', [page.Key, .. page.Showcases, .. page.Switches.SelectMany(s => s.Options.Select(option => option.TextKey).Prepend(s.NameKey)).Select(key => WorkbenchStrings.ResourceManager.GetString(key) ?? key)]);
 
     /// <summary>The boards by kind.</summary>
     public static List<SectionListGroup> Boards(IStringLocalizer<WorkbenchStrings> localizer)

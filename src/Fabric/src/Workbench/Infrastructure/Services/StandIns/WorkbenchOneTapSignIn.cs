@@ -14,7 +14,7 @@ public sealed class WorkbenchOneTapSignIn(WorkbenchCircuitServices circuit) : IO
 
     private string OneTapCase => circuit.Services?.GetService<WorkbenchScenarioState>() is { } state
         ? SignInHost.Pick(state.Scenario, SignInHost.OneTapSwitch)
-        : SignInHost.GoogleWeb;
+        : SignInHost.NoOneTap;
 
     public string Provider => OneTapCase is SignInHost.AppleIos ? "Apple" : "Google";
 

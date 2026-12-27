@@ -1,5 +1,4 @@
 //+:cnd:noEmit
-using System.Text.RegularExpressions;
 using Boilerplate.Shared.Features.Audit.Dtos;
 using Boilerplate.Client.Core.Components.Common;
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
@@ -32,7 +31,6 @@ public partial class ActivityLogHost
 
     [AutoInject] private WorkbenchAppLinks appLinks = default!;
 
-    private bool isReady;
     private IDisposable? linkHandler;
 
     /// <summary>The newest row about the item the Item switch opens the log on, which gives its kind and title.</summary>
@@ -43,24 +41,17 @@ public partial class ActivityLogHost
 
     private AuditEntryDto? OpenRow => Scenario.GetSwitch(RowSwitch) is Open ? AuditSampleRows.All[0] : null;
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await base.OnInitializedAsync();
-
-        if (IsPrerendering)
-            return;
-
-        await WhenStateRestored();
+        base.OnInitialized();
 
         linkHandler = appLinks.Add(FollowActivityLogLink);
-
-        isReady = true;
     }
 
     /// <summary>The activity log's address, with or without an item, sets the Item switch, as the app's router would open the log on it.</summary>
     private Func<Task>? FollowActivityLogLink(Uri target)
     {
-        if (CultureSegmentRegex().Replace(target.AbsolutePath, string.Empty).TrimEnd('/').Equals(PageUrls.ActivityLog, StringComparison.OrdinalIgnoreCase) is false)
+        if (target.GetPath().TrimEnd('/').Equals(PageUrls.ActivityLog, StringComparison.OrdinalIgnoreCase) is false)
             return null;
 
         var itemId = AppQueryStringCollection.Parse(target.Query).GetValueOrDefault(AuditText.ItemIdQueryKey)?.ToString();
@@ -86,8 +77,4 @@ public partial class ActivityLogHost
 
         await base.DisposeAsync();
     }
-
-    /// <summary>The culture segment the app's routes may start with, such as /fa-IR/activity-log.</summary>
-    [GeneratedRegex("^/[a-z]{2}-[A-Z]{2}(?=/|$)")]
-    private static partial Regex CultureSegmentRegex();
 }

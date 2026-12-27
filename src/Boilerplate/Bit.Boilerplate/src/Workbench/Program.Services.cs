@@ -24,12 +24,12 @@ public static partial class Program
             // no stylesheet of bit's reads it here.
             services.AddSingleton(new BitAccentColorConfig { Persistence = BitAccentColorPersistence.None, FirstPaintStrategy = BitAccentColorFirstPaintStrategy.StaticCss });
             services.AddClientCoreProjectServices(configuration);
-            // Each view's own, as the sign-in page's switch picks whether Google's button draws (See SignInHost).
+            // Each view's own, as a page's switch changes one: whether Google's button draws (See SignInHost).
             services.AddScoped(sp =>
             {
                 ClientCoreSettings settings = new();
                 configuration.Bind(settings);
-                settings.GoogleClientId = WorkbenchOneTapSignIn.PlaceholderGoogleClientId;
+                settings.StatusPageSummaryUrl = WorkbenchStatusPageService.SampleUrl;
                 return settings;
             });
 
@@ -38,8 +38,13 @@ public static partial class Program
             services.AddScoped<IBitDeviceCoordinator, WorkbenchDeviceCoordinator>();
             services.AddScoped<IPermissionService, WorkbenchPermissionService>();
             services.AddScoped<IAppUpdateService, WorkbenchAppUpdateService>();
+            services.AddScoped<StatusPageService, WorkbenchStatusPageService>();
             //#if (notification == true)
             services.AddScoped<IPushNotificationService, WorkbenchPushNotificationService>();
+            //#endif
+            //#if (signalR == true)
+            // As the server's: holds a tool call of the chat for the user's decision (See WorkbenchAiChatHub).
+            services.AddSingleton<BitAiApprovalBroker>();
             //#endif
             services.AddScoped<WorkbenchStorageService>();
             services.AddScoped<IStorageService, WorkbenchViewStorage>();

@@ -145,7 +145,7 @@
         <value>Données</value>
     </data>
     <data name="DataStateHint" xml:space="preserve">
-        <value>Les pages lisent leurs données en mémoire après un court délai, ce qui permet d’afficher ici chaque état, même ceux qu’il est difficile d’observer dans une vraie application.</value>
+        <value>Les pages lisent leurs données en mémoire, ce qui permet d’afficher ici chaque état, même ceux qu’il est difficile d’observer dans une vraie application. Mixte fait échouer une partie de la page, vide la suivante et remplit la troisième. Une page qui ne charge rien est la même dans tous.</value>
     </data>
     <data name="AppSection" xml:space="preserve">
         <value>Application</value>

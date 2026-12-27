@@ -21,8 +21,8 @@ public partial class PreviewPageView
         await base.OnInitializedAsync();
 
         // The app's pages load their data once interactive, and may read what the device keeps, which is the view's own
-        // (See WorkbenchViewStorage), so they wait for it to be restored.
-        if (Page.IsAppPage is false)
+        // (See WorkbenchViewStorage), so they and the hosts that show them wait for it to be restored.
+        if (Page.AppPageType is null)
         {
             isReady = true;
             return;

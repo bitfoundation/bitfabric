@@ -21,6 +21,7 @@ using Boilerplate.Client.Core.Components.Pages.Tenants;
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.OAuth.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Boilerplate.Workbench.Infrastructure.Services.WorkbenchPageCatalog))]
@@ -88,7 +89,7 @@ public static class WorkbenchPageCatalog
                     new("compact", nameof(WorkbenchStrings.ThemeDensityCompact)),
                     new("spacious", nameof(WorkbenchStrings.ThemeDensitySpacious))
                 ]),
-                new("overlay", nameof(WorkbenchStrings.ThemeSwitchOverlay),
+                new(ThemePage.OverlaySwitch, nameof(WorkbenchStrings.ThemeSwitchOverlay),
                 [
                     new("none", nameof(WorkbenchStrings.ThemeOverlayNone)),
                     new("dropdown", nameof(WorkbenchStrings.ThemeOverlayDropdown)),
@@ -98,7 +99,10 @@ public static class WorkbenchPageCatalog
                     new("dialog", nameof(WorkbenchStrings.ThemeOverlayDialog)),
                     new("modal", nameof(WorkbenchStrings.ThemeOverlayModal)),
                     new("panel", nameof(WorkbenchStrings.ThemeOverlayPanel)),
-                    new("snackbar", nameof(WorkbenchStrings.ThemeOverlaySnackBar))
+                    new(ThemePage.SnackBarOverlay, nameof(WorkbenchStrings.ThemeOverlaySnackBar)),
+                    new(ThemePage.UpdateOverlay, nameof(WorkbenchStrings.ThemeOverlayUpdate)),
+                    new(WorkbenchStatusPageService.Outage, nameof(WorkbenchStrings.ThemeOverlayOutage)),
+                    new(WorkbenchStatusPageService.Maintenance, nameof(WorkbenchStrings.ThemeOverlayMaintenance))
                 ])
             ]
         },
@@ -173,15 +177,6 @@ public static class WorkbenchPageCatalog
             ["BitChart", "BitCard", "BitPersona", "BitProgress", "BitShimmer", "BitSortable"],
             nameof(WorkbenchStrings.AppDashboardCaption)),
         //#endif
-        new("activity-mine",
-            nameof(WorkbenchStrings.ActivityMineTitle),
-            nameof(WorkbenchStrings.ActivityMineDescription),
-            BitIconName.History,
-            // The app's own section of its settings page, on the activity log's sample rows (See ActivityHost).
-            typeof(ActivityHost),
-            nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitButton", "BitShimmer", "BitEmptyState"],
-            nameof(WorkbenchStrings.ActivityMineCaption)),
         new(ActivityLogHost.PageKey,
             nameof(WorkbenchStrings.ActivityLogTitle),
             nameof(WorkbenchStrings.ActivityLogDescription),
@@ -254,11 +249,6 @@ public static class WorkbenchPageCatalog
             AppPageType = typeof(ProductsPage),
             Switches =
             [
-                new(ProductsHost.AccessSwitch, nameof(WorkbenchStrings.ProductHistoryAccess),
-                [
-                    new("audit", nameof(WorkbenchStrings.ProductHistoryWithAudit)),
-                    new(ProductsHost.NoAuditAccess, nameof(WorkbenchStrings.ProductHistoryWithoutAudit))
-                ]),
                 new(ProductsHost.HistorySwitch, nameof(WorkbenchStrings.ProductHistoryPanel),
                 [
                     new("closed", nameof(WorkbenchStrings.AuditPanelClosed)),
@@ -295,12 +285,14 @@ public static class WorkbenchPageCatalog
                 new(SettingsSampleAccount.TwoFactorSwitch, nameof(WorkbenchStrings.SettingsSwitchTwoFactor),
                 [
                     new("off", nameof(WorkbenchStrings.SettingsTwoFactorOff)),
-                    new(SettingsSampleAccount.On, nameof(WorkbenchStrings.SettingsTwoFactorOn))
+                    new(SettingsSampleAccount.On, nameof(WorkbenchStrings.SettingsTwoFactorOn)),
+                    new(SettingsSampleAccount.OneCodeLeft, nameof(WorkbenchStrings.SettingsTwoFactorOneCodeLeft))
                 ]),
                 new(SettingsSampleAccount.PasskeySwitch, nameof(WorkbenchStrings.SettingsSwitchPasskey),
                 [
                     new("off", nameof(WorkbenchStrings.SettingsPasskeyOff)),
-                    new(SettingsSampleAccount.On, nameof(WorkbenchStrings.SettingsPasskeyOn))
+                    new(SettingsSampleAccount.On, nameof(WorkbenchStrings.SettingsPasskeyOn)),
+                    new(SettingsSampleAccount.Unavailable, nameof(WorkbenchStrings.SettingsPasskeyUnavailable))
                 ]),
                 // What removing a session, changing the email or deleting the account first ask for (AuthManager.TryEnterElevatedAccessMode).
                 new(WorkbenchElevation.Switch, nameof(WorkbenchStrings.SettingsSwitchConfirm),
@@ -353,12 +345,19 @@ public static class WorkbenchPageCatalog
             AppPageType = typeof(SignInPage),
             Switches =
             [
+                new(SignInHost.AnswerSwitch, nameof(WorkbenchStrings.SignInSwitchAnswer),
+                [
+                    new("two-step", nameof(WorkbenchStrings.SignInAnswerTwoStep)),
+                    new(SignInHost.WrongPassword, nameof(WorkbenchStrings.SignInAnswerWrongPassword)),
+                    new(SignInHost.LockedOut, nameof(WorkbenchStrings.SignInAnswerLockedOut)),
+                    new(SignInHost.NotConfirmed, nameof(WorkbenchStrings.SignInAnswerNotConfirmed))
+                ]),
                 new(SignInHost.OneTapSwitch, nameof(WorkbenchStrings.SignInSwitchOneTap),
                 [
+                    new(SignInHost.NoOneTap, nameof(WorkbenchStrings.SignInOneTapNone)),
                     new(SignInHost.GoogleWeb, nameof(WorkbenchStrings.SignInOneTapGoogleWeb)),
                     new(SignInHost.GoogleAndroid, nameof(WorkbenchStrings.SignInOneTapGoogleAndroid)),
-                    new(SignInHost.AppleIos, nameof(WorkbenchStrings.SignInOneTapAppleIos)),
-                    new(SignInHost.NoOneTap, nameof(WorkbenchStrings.SignInOneTapNone))
+                    new(SignInHost.AppleIos, nameof(WorkbenchStrings.SignInOneTapAppleIos))
                 ]),
                 new(SignInHost.ProvidersSwitch, nameof(WorkbenchStrings.SignInSwitchProviders),
                 [
@@ -376,6 +375,24 @@ public static class WorkbenchPageCatalog
                 [
                     new(SignInHost.PageSurface, nameof(WorkbenchStrings.SignInSurfacePage)),
                     new(SignInHost.DialogSurface, nameof(WorkbenchStrings.SignInSurfaceDialog))
+                ])
+            ]
+        },
+        new("account-lock",
+            nameof(WorkbenchStrings.AccountLockTitle),
+            nameof(WorkbenchStrings.AccountLockDescription),
+            BitIconName.Lock,
+            // The app's own dialogs, which its account menu opens (See AccountSwitchService).
+            typeof(AccountLockHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitModal", "BitOtpInput", "BitPersona"])
+        {
+            Switches =
+            [
+                new(AccountLockHost.DialogSwitch, nameof(WorkbenchStrings.AccountLockSwitchDialog),
+                [
+                    new("lock", nameof(WorkbenchStrings.AccountLockDialogLock)),
+                    new(AccountLockHost.Unlock, nameof(WorkbenchStrings.AccountLockDialogUnlock))
                 ])
             ]
         },
@@ -406,7 +423,18 @@ public static class WorkbenchPageCatalog
             BitIconName.PasswordField,
             typeof(ResetPasswordPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitOtpInput", "BitTextField", "BitPhoneInput", "BitButton"]),
+            ["BitOtpInput", "BitTextField", "BitPhoneInput", "BitButton"])
+        {
+            Switches =
+            [
+                new(WorkbenchIdentityController.ResetSwitch, nameof(WorkbenchStrings.SignInSwitchAnswer),
+                [
+                    new("changed", nameof(WorkbenchStrings.ResetPasswordChanged)),
+                    new(WorkbenchIdentityController.ExpiredCode, nameof(WorkbenchStrings.ResetPasswordExpiredCode)),
+                    new(WorkbenchIdentityController.TwoStepOn, nameof(WorkbenchStrings.SignInAnswerTwoStep))
+                ])
+            ]
+        },
         new("home",
             nameof(WorkbenchStrings.AppHomeTitle),
             nameof(WorkbenchStrings.AppHomeDescription),
@@ -436,17 +464,17 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.AppAddProductTitle),
             nameof(WorkbenchStrings.AppAddProductDescription),
             BitIconName.Add,
-            typeof(Components.Pages.AppPages.Products.ProductFormHost),
+            typeof(ProductFormHost),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitTextField", "BitRichTextEditor", "BitFileUpload", "BitSortable"])
         {
             AppPageType = typeof(AddOrEditProductPage),
             Switches =
             [
-                new(Components.Pages.AppPages.Products.ProductFormHost.ProductSwitch, nameof(WorkbenchStrings.AppProductTitle),
+                new(ProductFormHost.ProductSwitch, nameof(WorkbenchStrings.AppProductTitle),
                 [
                     new("edit", nameof(WorkbenchStrings.AppAddProductEdit)),
-                    new(Components.Pages.AppPages.Products.ProductFormHost.NewProduct, nameof(WorkbenchStrings.AppAddProductNew))
+                    new(ProductFormHost.NewProduct, nameof(WorkbenchStrings.AppAddProductNew))
                 ])
             ]
         },
@@ -528,7 +556,19 @@ public static class WorkbenchPageCatalog
             BitIconName.Shield,
             typeof(ConsentPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitMessage", "BitProgress", "BitButton"]),
+            ["BitMessage", "BitProgress", "BitButton"])
+        {
+            Switches =
+            [
+                new(WorkbenchOAuthController.CaseSwitch, nameof(WorkbenchStrings.OAuthSwitchCase),
+                [
+                    new("known", nameof(WorkbenchStrings.OAuthCaseKnown)),
+                    new(WorkbenchOAuthController.DeniedScopeCase, nameof(WorkbenchStrings.OAuthCaseDeniedScope)),
+                    new(WorkbenchOAuthController.SelfDescribedCase, nameof(WorkbenchStrings.OAuthCaseSelfDescribed)),
+                    new(WorkbenchOAuthController.TwoFactorCase, nameof(WorkbenchStrings.OAuthCaseTwoFactor))
+                ])
+            ]
+        },
         //#if (signalR == true)
         new("system-prompts",
             nameof(WorkbenchStrings.AppSystemPromptsTitle),
@@ -573,6 +613,13 @@ public static class WorkbenchPageCatalog
             HasAppShell = false,
             Switches =
             [
+                new(LandingPageHost.PageSwitch, nameof(WorkbenchStrings.LandingSwitchPage),
+                [
+                    new("home", nameof(WorkbenchStrings.LandingPageHome)),
+                    new(MinimalHost.PrivacyPage, nameof(WorkbenchStrings.LandingPagePrivacy)),
+                    new(MinimalHost.ImprintPage, nameof(WorkbenchStrings.LandingPageImprint)),
+                    new(MinimalHost.NotFoundPage, nameof(WorkbenchStrings.LandingPageNotFound))
+                ]),
                 new(WorkbenchLandingConsent.Switch, nameof(WorkbenchStrings.LandingSwitchConsent),
                 [
                     new("decided", nameof(WorkbenchStrings.LandingConsentDecided)),

@@ -6,14 +6,7 @@
 @attribute [Authorize(Policy = AppFeatures.Management.Audit_View)]
 @inherits WorkbenchComponentBase
 
-@if (isReady is false)
-{
-    <AppPagePlaceholder />
-}
-else
-{
-    <Bit.Fabric.Client.Core.Components.Pages.Management.ActivityLogPage />
+<Bit.Fabric.Client.Core.Components.Pages.Management.ActivityLogPage />
 
-    @* The panel a click on a row opens, on the newest row, for the Row switch. *@
-    <Bit.Fabric.Client.Core.Components.Common.AuditEntryPanel Entry="OpenRow" EntryChanged="CloseRow" />
-}
+@* The panel a click on a row opens, on the newest row, for the Row switch. *@
+<Bit.Fabric.Client.Core.Components.Common.AuditEntryPanel Entry="OpenRow" EntryChanged="CloseRow" />

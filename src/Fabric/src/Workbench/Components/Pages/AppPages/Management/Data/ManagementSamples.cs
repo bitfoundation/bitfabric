@@ -1,4 +1,5 @@
 using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 
 namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Management.Data;
 
@@ -15,12 +16,13 @@ public static class ManagementSamples
     [
         (Role(1, AppRoles.GlobalAdmin), [0], []),
         (Role(2, AppRoles.TenantAdmin), [1], []),
-        (Role(3, AppRoles.Members), [0, 1, 2, 3, 4, 5], [Feature(AppFeatures.Todo.Todo_Manage_Self)]),
+        (Role(3, AppRoles.Members), [0, 1, 2, 4, 5], [Feature(AppFeatures.Todo.Todo_Manage_Self)]),
         (Role(4, "premium"), [2, 4], [Quota(AppQuotas.MaxPrivilegedSessions, 5)]),
-        (Role(5, "early-adopters"), [3], [Feature(AppFeatures.System.Growth_View)])
+        (Role(5, "early-adopters"), [3], [Feature(AppFeatures.System.Growth_View)]),
+        (Role(6, WorkbenchDemoUsers.SupportRole), [3], [.. WorkbenchDemoUsers.Find(3).Features!.Select(Feature)])
     ];
 
-    /// <summary>The demo users, then three more members, each with the time they were last seen, in minutes ago.</summary>
+    /// <summary>The demo users, then two more members, each with the time they were last seen, in minutes ago.</summary>
     public static UserDto[] Users(Func<string, string> nameOf)
     {
         var now = DateTimeOffset.UtcNow;
@@ -32,7 +34,8 @@ public static class ManagementSamples
             Email = email,
             PhoneNumber = phone,
             FullName = fullName,
-            HasProfileImage = false,
+            // Someone without a photo shows their initials.
+            HasProfileImage = WorkbenchProfileImages.SampleOf(WorkbenchClaims.UserIdOf(index)) is not null,
             LastSeenOn = now.AddMinutes(-minutesAgo).ToUnixTimeSeconds(),
             Version = "0"
         };
@@ -40,11 +43,17 @@ public static class ManagementSamples
         return
         [
             .. WorkbenchDemoUsers.All.Select((user, index) => User(index, nameOf(user.NameKey), user.Email, index is 0 ? "+31648217735" : null, index * 7)),
-            User(3, "Mina Rahimi", "mina@example.com", "+31612345678", 95),
             User(4, "Daan de Vries", "daan@example.com", null, 60 * 26),
             User(5, "Sofia Jansen", "sofia@example.com", "+31687654321", 60 * 24 * 9)
         ];
     }
+
+    /// <summary>What a group gives its members by its name alone, as the server's ClaimGrantRules.ImpliedBy adds it.</summary>
+    public static IEnumerable<ClaimDto> ImpliedBy(string roleName, SharedSettings settings) =>
+    [
+        .. AppFeatures.GetRoleImpliedFeatures(name => name == roleName).Select(feature => Feature(feature.Value)),
+        .. AppQuotas.GetRoleImpliedQuotas(name => name == roleName, settings).Select(implied => Quota(implied.Quota, implied.Value))
+    ];
 
     /// <summary>The quotas a group or a user gets when nothing gives them more.</summary>
     public static List<ClaimDto> QuotaDefaults() => [.. AppQuotas.All.Select(quota => Quota(quota, quota == AppQuotas.MaxPrivilegedSessions ? 3 : Math.Max(quota.Min, 10)))];

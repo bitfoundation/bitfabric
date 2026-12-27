@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using Boilerplate.Shared.Features.Tenants.Dtos;
+using Boilerplate.Shared.Infrastructure.Exceptions;
 using Microsoft.Extensions.Localization;
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
@@ -11,6 +12,7 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
                                      ChromeStore chromeStore,
                                      Boilerplate.Client.Core.ClientCoreSettings settings,
+                                     IStringLocalizer<AppStrings> appLocalizer,
                                      IStringLocalizer<WorkbenchStrings> localizer)
 {
     private List<TenantDto>? all;
@@ -19,10 +21,11 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
     private Guid? entered;
 
     private readonly HashSet<Guid> left = [];
+    private readonly HashSet<Guid> lookedUp = [];
     //#if (signalR == true)
 
-    /// <summary>The assistant's name each tenant saved, and the whole app's under an empty id.</summary>
-    private readonly Dictionary<Guid, string?> assistantNames = [];
+    /// <summary>What the App settings page saved, by its tenant, or an empty id for the whole app, and its key.</summary>
+    private readonly Dictionary<(Guid TenantId, string Key), string?> savedSettings = [];
     //#endif
 
     public event Action? Changed;
@@ -37,7 +40,7 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
             foreach (var tenant in all)
             {
                 tenant.LogoId = WorkbenchTenantLogos.IdOf(tenant.Id);
-                tenant.CanCurrentUserEdit = WorkbenchDemoUsers.Find(scenarioState.Scenario.User).Role is not AppRoles.Members;
+                tenant.CanCurrentUserEdit = WorkbenchDemoUsers.Find(scenarioState.Scenario.User).Role is AppRoles.GlobalAdmin or AppRoles.TenantAdmin;
             }
 
             return all;
@@ -47,10 +50,23 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
     /// <summary>The tenants the view's user belongs to or was invited to.</summary>
     public IEnumerable<TenantDto> Mine => All.Where(tenant => left.Contains(tenant.Id) is false);
 
+    /// <summary>As the server lists them for the view's user: a global admin gets every tenant, with no membership in one they never joined.</summary>
+    public List<TenantDto> Listed => [.. Mine.Select(tenant =>
+    {
+        var listed = WorkbenchStandIn.Copy(tenant);
+
+        if (listed.CurrentUserMembershipStatus is TenantMembershipStatus.Invited && WorkbenchDemoUsers.Find(scenarioState.Scenario.User).Role is AppRoles.GlobalAdmin)
+        {
+            listed.CurrentUserMembershipStatus = TenantMembershipStatus.None;
+        }
+
+        return listed;
+    })];
+
     /// <summary>The tenant the session is in; null when signed out, or once the user left every tenant.</summary>
     public TenantDto? Current => scenarioState.Scenario.Auth is WorkbenchAuthState.SignedOut
         ? null
-        : Mine.FirstOrDefault(tenant => tenant.Id == (entered ?? SampleOf(chromeStore.TenantKey))) ?? Members.FirstOrDefault();
+        : Members.FirstOrDefault(tenant => tenant.Id == (entered ?? SampleOf(chromeStore.TenantKey))) ?? Members.FirstOrDefault();
 
     public IEnumerable<TenantDto> Members => Mine.Where(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Member);
 
@@ -67,9 +83,17 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
                 LogoId = current?.LogoId,
                 AccentColor = current?.AccentColor,
                 //#if (signalR == true)
-                AssistantName = (current is null ? null : assistantNames.GetValueOrDefault(current.Id)) ?? assistantNames.GetValueOrDefault(Guid.Empty) ?? settings.AssistantName,
+                AssistantName = SavedSetting(nameof(SharedSettings.AssistantName)) ?? settings.AssistantName,
                 //#endif
-                FeatureSwitches = settings.FeatureSwitches
+                FeatureSwitches = new()
+                {
+                    //#if (signalR == true)
+                    AiChat = SavedAccess(nameof(FeatureSwitches.AiChat)) ?? settings.FeatureSwitches.AiChat,
+                    VoiceCalls = SavedAccess(nameof(FeatureSwitches.VoiceCalls)) ?? settings.FeatureSwitches.VoiceCalls,
+                    //#endif
+                    SignUp = settings.FeatureSwitches.SignUp,
+                    BirthDateAndGender = settings.FeatureSwitches.BirthDateAndGender
+                }
             };
         }
     }
@@ -90,9 +114,19 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
         Changed?.Invoke();
     }
 
+    /// <summary>A tenant that is left stays as an invitation, and an invitation that is declined goes, as on the server.</summary>
     public void Leave(Guid tenantId)
     {
-        left.Add(tenantId);
+        var tenant = All.Single(tenant => tenant.Id == tenantId);
+
+        if (tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Member)
+        {
+            tenant.CurrentUserMembershipStatus = TenantMembershipStatus.Invited;
+        }
+        else
+        {
+            left.Add(tenantId);
+        }
 
         if (entered == tenantId)
         {
@@ -124,9 +158,13 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
         return all[index] = tenant;
     }
 
+    /// <summary>The first look finds no record, as it mostly does before a new one has spread, and the next one finds it.</summary>
     public TenantDto VerifyDomain(Guid tenantId)
     {
         var tenant = All.Single(tenant => tenant.Id == tenantId);
+
+        if (lookedUp.Add(tenantId))
+            throw new BadRequestException(appLocalizer[nameof(AppStrings.TenantDomainRecordNotFound), TenantDto.DomainVerificationRecordNameOf(tenant.Domain!)]);
 
         tenant.DomainVerifiedOn = DateTimeOffset.UtcNow;
 
@@ -134,7 +172,11 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
     }
     //#if (signalR == true)
 
-    public void NameAssistant(Guid? tenantId, string? name) => assistantNames[tenantId ?? Guid.Empty] = name;
+    public void SaveSetting(Guid? tenantId, string key, string? value) => savedSettings[(tenantId ?? Guid.Empty, key)] = value;
+
+    private string? SavedSetting(string key) => (Current is { } current ? savedSettings.GetValueOrDefault((current.Id, key)) : null) ?? savedSettings.GetValueOrDefault((Guid.Empty, key));
+
+    private FeatureAccess? SavedAccess(string name) => Enum.TryParse<FeatureAccess>(SavedSetting($"{nameof(SharedSettings.FeatureSwitches)}:{name}"), out var access) ? access : null;
     //#endif
 
     private static Guid SampleOf(string tenantKey) => tenantKey == WorkbenchDemoUsers.TenantKeys[1] ? WorkbenchTenantLogos.BrandedTenantId : WorkbenchClaims.TenantId;

@@ -1,0 +1,20 @@
+@* The app's own dialogs that lock an account on this device with a PIN and open it again (src/Client/Boilerplate.Client.Core/Components/Common), *@
+@* as its account menu opens them. Closed, the button opens the dialog again. *@
+@using Boilerplate.Client.Core.Components.Common
+@attribute [Authorize]
+@inherits WorkbenchComponentBase
+
+<BitButton IconName="@BitIconName.Lock" OnClick="() => isOpen = true">
+    @AppLocalizer[IsUnlock ? nameof(AppStrings.EnterPinTitle) : nameof(AppStrings.LockAccountTitle)]
+</BitButton>
+
+<BitModal @bind-IsOpen="isOpen" TitleAriaId="@(IsUnlock ? "unlock-account-title" : "lock-account-title")">
+    @if (IsUnlock)
+    {
+        <UnlockAccountModal UserSession="otherAccount" OnResult="_ => Close()" OnSignInAgain="Close" />
+    }
+    else
+    {
+        <LockAccountModal OnResult="_ => Close()" />
+    }
+</BitModal>

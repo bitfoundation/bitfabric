@@ -145,7 +145,7 @@
         <value>Data</value>
     </data>
     <data name="DataStateHint" xml:space="preserve">
-        <value>Pages read their data from memory after a short delay, so every state can be shown here, even the ones that are hard to catch in a real app.</value>
+        <value>Pages read their data from memory, so every state can be shown here, even the ones that are hard to catch in a real app. Mixed fails one part of the page, empties the next and fills the third. A page that loads nothing looks the same in all of them.</value>
     </data>
     <data name="AppSection" xml:space="preserve">
         <value>App</value>

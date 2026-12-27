@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.Chrome;
 
 /// <summary>The app's AI chat panel over a view, which answers from the Workbench's sample hub as it would from the app's server.</summary>
@@ -16,8 +17,24 @@ public class AiChatPanelUITests : AppViewPageTest
         await prompt.PressAsync("Enter");
 
         await Expect(View().GetByText(WorkbenchStrings.AiChatSampleAnswer)).ToBeVisibleAsync();
-        await Expect(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatPanelPrompt2, Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AiChatAskPerson, Exact = true })).ToBeVisibleAsync();
     }
+
+    //#if (multitenant == true)
+    [TestMethod]
+    public async Task TurnedOffInTheAppSettings_TheChatButton_Should_BeGone()
+    {
+        await OpenWorkbench("app-settings");
+
+        await Expect(View().Locator(".open-panel-button")).ToBeVisibleAsync();
+
+        await Press(View().GetByRole(AriaRole.Combobox, new() { Name = AppStrings.AppSettingAiChat, Exact = true }));
+        await Press(View().GetByRole(AriaRole.Option, new() { Name = AppStrings.FeatureAccessOff, Exact = true }));
+        await Press(View().Locator(".setting", new() { HasText = AppStrings.AppSettingAiChatDescription }).GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }));
+
+        await Expect(View().Locator(".open-panel-button")).ToHaveCountAsync(0);
+    }
+    //#endif
 
     /// <summary>During a voice call the button widens towards the page, so on the side it was dragged to it would leave the screen.</summary>
     [TestMethod]

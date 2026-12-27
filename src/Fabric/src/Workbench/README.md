@@ -131,12 +131,13 @@ visitor's comments stay in their tab until it reloads.
 - It references `Client.Core`, so the theme, the styles and the components are the app's own.
 - The app's navigation, header, account menu and bottom bar are drawn by `Components/Chrome`, a copy that can show the
   signed-out, signed-in and multi-account states without a server. It and the app's originals start with `[mirror]`
-  comments naming each other, as do the host page in `Components/App.razor`, the storage service and the copies of the
-  app's pages in `Components/Pages/AppPages`.
-- The monitoring pages (Projects, Add a project, A project, Status page) are not copies: `Components/Pages/Monitoring`
-  hosts the app's own components from Client.Core and feeds them a sample world through stand-ins of bit Fabric's
-  controllers, so every state QA looks at is exactly what ships. Their switches pick the project, the tab and the case,
-  and the app's links between them open the matching view here.
+  comments naming each other, as do the host page in `Components/App.razor` and the storage service.
+- The app's pages in the list are the app's own components, not copies: `Infrastructure/Services/WorkbenchPageCatalog.cs`
+  names them, and the stand-ins in `Components/Pages/AppPages` and `Infrastructure/Services/StandIns` answer in place of
+  the server. A page is copied here only to redesign it.
+- The monitoring pages (Projects, Add a project, A project, Status page) are hosted by `Components/Pages/Monitoring` on a
+  sample world of their own, so every state QA looks at is exactly what ships. Their switches pick the project, the tab and
+  the case, and the app's links between them open the matching view here.
 - Packages the Workbench needs are referenced here only, so the app's own size does not change.
 
 ## Sharing it

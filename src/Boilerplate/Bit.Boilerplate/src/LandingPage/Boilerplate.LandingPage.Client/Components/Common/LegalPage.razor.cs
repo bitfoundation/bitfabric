@@ -8,6 +8,9 @@ public partial class LegalPage
 
     [Parameter] public DateOnly UpdatedOn { get; set; } = new(2026, 11, 13);
 
+    /// <summary>The page to show; null reads it from the last part of the address.</summary>
+    [Parameter] public LandingLegalKind? Kind { get; set; }
+
     private LandingLegalKind kind;
     private string slug = default!;
 
@@ -23,7 +26,7 @@ public partial class LegalPage
 
     protected override void OnParametersSet()
     {
-        slug = NavigationManager.ToAbsoluteUri(NavigationManager.Uri).Segments[^1].Trim('/');
+        slug = Kind?.ToString().ToLowerInvariant() ?? NavigationManager.ToAbsoluteUri(NavigationManager.Uri).Segments[^1].Trim('/');
         kind = Enum.TryParse<LandingLegalKind>(slug, ignoreCase: true, out var parsed) ? parsed : LandingLegalKind.Privacy;
 
         base.OnParametersSet();
