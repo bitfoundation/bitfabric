@@ -158,7 +158,7 @@
     <value>تم تسجيل الدخول باسم</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>تم إرسال طلبك بنجاح. سيتواصل معك أحد موظفي الدعم قريبًا.</value>
+    <value>تم إرسال طلبك بنجاح. سيتواصل معك أحد موظفي الدعم خلال يومي عمل.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>ما الذي سيحدث</value>

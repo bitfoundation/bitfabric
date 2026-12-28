@@ -158,7 +158,7 @@
     <value>इस रूप में साइन इन किया गया</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>आपका अनुरोध सफलतापूर्वक भेज दिया गया। एक सहायता प्रतिनिधि जल्द ही आपसे संपर्क करेगा।</value>
+    <value>आपका अनुरोध सफलतापूर्वक भेज दिया गया। एक सहायता प्रतिनिधि दो कार्य दिवसों के भीतर आपसे संपर्क करेगा।</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>क्या होगा</value>

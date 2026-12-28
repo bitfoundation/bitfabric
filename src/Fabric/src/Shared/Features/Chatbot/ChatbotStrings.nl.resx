@@ -158,7 +158,7 @@
     <value>Aangemeld als</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Uw verzoek is verzonden. Een medewerker neemt binnenkort contact met u op.</value>
+    <value>Uw verzoek is verzonden. Een medewerker neemt binnen twee werkdagen contact met u op.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Wat er gebeurt</value>

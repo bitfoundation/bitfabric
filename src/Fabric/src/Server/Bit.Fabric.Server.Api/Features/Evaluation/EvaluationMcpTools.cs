@@ -228,8 +228,8 @@ public class EvaluationMcpTools(IConfiguration configuration)
             description: description,
             tools: [.. Limited([.. DocsMcpChatbotTools.AIFunctions(services), record], MaxToolCalls)]);
 
-        // The site and the license first, as the chat sends them, so both read them from the provider's prompt cache; the agent
-        // thinks as the chat does (AI:ChatOptions).
+        // The site and the license first, so the provider's prompt cache serves them to the next evaluation; the agent thinks as
+        // the chat does (AI:ChatOptions).
         ChatMessage[] messages = [new(ChatRole.System, EvaluationPrompt.Sources(site, license)), new(ChatRole.User, message)];
 
         var options = new ChatOptions();

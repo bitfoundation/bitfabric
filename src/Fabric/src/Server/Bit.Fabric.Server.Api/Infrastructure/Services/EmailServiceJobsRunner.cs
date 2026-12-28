@@ -19,18 +19,7 @@ public partial class EmailServiceJobsRunner
     {
         try
         {
-            var defaultFromName = emailLocalizer[nameof(ApiStrings.DefaultFromName)];
-            var defaultFromEmail = appSettings.Email!.DefaultFromEmail;
-
-            var emailResult = await fluentEmail
-                                           .To(toEmailAddress, toName)
-                                           .Subject(subject)
-                                           .SetFrom(defaultFromEmail, defaultFromName)
-                                           .Body(body, isHtml: true)
-                                           .SendAsync(cancellationToken);
-
-            if (emailResult.Successful is false)
-                throw new ResourceValidationException(emailResult.ErrorMessages.Select(err => localizer[err]).ToArray());
+            await Send(toEmailAddress, toName, subject, body, replyTo: null, cancellationToken);
         }
         catch (Exception exp)
         {
@@ -43,5 +32,36 @@ public partial class EmailServiceJobsRunner
             if (cancellationToken.IsCancellationRequested || exp is not KnownException)
                 throw; // To retry the job
         }
+    }
+
+    /// <summary>
+    /// Sends the team a person's request for a human (See <c>ChatbotController.RequestHumanFollowUp</c>), which nothing but
+    /// this job keeps: it is retried for hours, Hangfire's default, and then stays among the failed jobs.
+    /// </summary>
+    public async Task SendHumanFollowUpJob(string subject, string body, string? replyTo, CancellationToken cancellationToken = default)
+    {
+        var to = appSettings.Email!.HumanFollowUpTo;
+
+        await Send(to, to, subject, body, replyTo, cancellationToken);
+    }
+
+    private async Task Send(string toEmailAddress, string toName, string subject, string body, string? replyTo, CancellationToken cancellationToken)
+    {
+        var email = fluentEmail
+            .To(toEmailAddress, toName)
+            .Subject(subject)
+            .SetFrom(appSettings.Email!.DefaultFromEmail, emailLocalizer[nameof(ApiStrings.DefaultFromName)])
+            .Body(body, isHtml: true);
+
+        // An address with a typing mistake can't be answered, but the email still has to go.
+        if (System.Net.Mail.MailAddress.TryCreate(replyTo, out var address) && address.Address == replyTo)
+        {
+            email.ReplyTo(replyTo);
+        }
+
+        var emailResult = await email.SendAsync(cancellationToken);
+
+        if (emailResult.Successful is false)
+            throw new ResourceValidationException(emailResult.ErrorMessages.Select(err => localizer[err]).ToArray());
     }
 }

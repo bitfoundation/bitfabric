@@ -158,7 +158,7 @@
     <value>وارد شده با حساب</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>درخواست شما با موفقیت ارسال شد. به‌زودی یک اپراتور با شما تماس می‌گیرد.</value>
+    <value>درخواست شما با موفقیت ارسال شد. یک اپراتور حداکثر تا دو روز کاری دیگر با شما تماس می‌گیرد.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>چه اتفاقی می‌افتد</value>
