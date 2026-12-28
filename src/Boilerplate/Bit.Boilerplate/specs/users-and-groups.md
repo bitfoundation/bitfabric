@@ -25,7 +25,8 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - Voice call minutes (`mx-v-c`), the longest voice call with the AI chatbot before it hangs up, default `AI:OpenAI:RealtimeMaxCallDuration`, 2 minutes. No `-1`, and at most `MaxVoiceCallMinutes` in the shared `appsettings.json`, 60, where the AI provider's realtime session ends. A call never outlasts that ceiling, even when a number stored before it was lowered, or the default, is higher.
 <!--#endif-->
 <!--#if (multitenant == true)-->
-  - Tenants a user can create (`mx-t`, `tenants.md`): creating a tenant is refused once the user is the admin of this many. Default `Identity:MaxTenantsCount`, 5. Only global admins set it.
+  - Tenants a user can create (`mx-t`, `tenants.md`): creating a tenant is refused once the user is the admin of this many. Default `Identity:MaxTenantsCount`, 5.
+  - Only global admins set these, for a user, for a tenant's user group or, as the default, for everyone: each is what the app gives or pays for, not a tenant. A number of a user's own holds in every tenant, and one of a tenant's group while they are signed into that tenant. A higher number for a whole tenant goes on its `members` group, which everyone invited joins; the admin who created the tenant isn't in it and gets a number of their own.
 <!--#endif-->
   - Acceptance: a user in two groups with 2 and 5 has up to 5 privileged sessions, with `-1` in either one every session is privileged, and once both values are cleared they get the default again.
 - **A user's own features and quotas.** The Users page has Features and Quota tabs, the same as a group's, for whoever holds both `Users_View` and `Roles_Manage`. They show what the user's groups already give, and a feature that only a group gives can't be revoked there.
@@ -38,11 +39,11 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - `members` holds the features that are neither `System` nor `Management` ones, and everyone who signs up joins it.
   - The admin groups also hold every quota at its highest, implied by their name like their features: `-1` where the quota allows it, else the most it takes. A quota only a feature's holders set goes only to an admin group that holds that feature.
 <!--#if (multitenant == true)-->
-    So a tenant's admin holds every quota but `mx-t`, and gives the tenant's users more than the default.
+    So a tenant's admin gets the app's default of each quota above, like anyone else.
 <!--#endif-->
   - Acceptance: renaming or deleting a built-in group, or changing an admin group's features or quota, is refused with a message saying why. Removing the last global admin is refused, whether one member at a time or by emptying the group. A global admin's own quotas are the highest.
 <!--#if (multitenant == true)-->
-    The admin of a tenant just created gives one of its users `-1` privileged sessions, but is refused any `mx-t`.
+    The admin of a tenant just created is refused any number of a quota above, for a user, for a group or for themselves.
 <!--#endif-->
 - **Sample groups**, which an admin renames, changes or deletes like any other, show that a group is more than a level of access:
   - `premium` gets more of each quota, such as 5 privileged sessions.
@@ -61,7 +62,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 - **The User groups page** (`AppFeatures.UserGroupsPage`: `Notifications_Send`, which `Roles_Manage` includes, or `Roles_Manage` in an app without notifications) lists the groups. With `Roles_Manage` it creates, renames and deletes them, and shows its other tabs:
   - **Members** adds and removes users, in lists searched and loaded as they scroll.
   - **Features** searches the features by name and description, shows how many are granted, and grants or revokes one, or every feature of one of their groups at once.
-  - **Quota** sets each quota the caller may set, with the app-wide default shown when the group sets none.
+  - **Quota** sets each quota the caller may set, with the app-wide default shown when the group sets none. Whoever may set none doesn't see the tab, here or on the Users page.
 <!--#if (notification == true || signalR == true)-->
   - **Notify** sends a message to every member, with an optional page of the app to open (`push-notifications.md`). The page must be one of the app's own addresses, never an outside one.
 <!--#endif-->
@@ -70,7 +71,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 - **The Users page lists the tenant the admin is signed into**: its members who accepted their invitation, their sessions in it, and how many of them are online there. `Users_Manage_Global` lists every tenant's users together, with all their sessions, and includes `Users_Manage`: deleting or disabling a user there reaches the account, where `Users_Manage` alone removes them from the tenant or disables them in it, and exporting a user's data, which spans every tenant of the account, needs it beside `PersonalData_Export`. Global admins hold it, and tenant admins don't.
   - Acceptance: a tenant admin's Users page doesn't list a user outside their tenant until they are given `Users_Manage_Global`, without `Tenant_Manage_Global`, and then it does.
 - **Each tenant has its own groups** (`tenants.md`). A tenant admin sees and manages only their tenant's groups, and adds only the tenant's members who accepted their invitation. A global admin sees the selected tenant's groups and `g-admin`. A message from a tenant's group reaches its members only on the sessions signed into that tenant.
-- **A user's own features and quotas belong to the tenant they were given in**, and hold only while the user is signed into it. A quota that only a feature's holders set (`mx-t`) limits something beyond one tenant, so it is stored without one and holds in every tenant.
+- **A user's own features and quotas belong to the tenant they were given in**, and hold only while the user is signed into it. A quota that only a feature's holders set, as every quota above is, limits something beyond one tenant, so it is stored without one and holds in every tenant.
 <!--#endif-->
 
 ## Decisions
@@ -80,6 +81,9 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 - **Admins' features aren't stored.** They are added when the token is read, so what an admin can do changes with the code and needs no data migration.
 - **Admins' quotas aren't stored either.** They are added to the stored ones where those are read, when a token is issued (`UserClaimsService`), so a new quota reaches the admin groups at its highest with no seed row or data migration. Unlike the features, they aren't added when the token is read: a quota's ceiling can come from the settings, which the client's token reader doesn't have.
 - **A limit for some people is a quota, not the app-wide setting.** Raising the setting, or setting it to `-1`, lifts the limit for every user, not only the ones meant to get more. A group or a user carries the number, the highest wins, and the setting stays the default for everyone else.
+<!--#if (multitenant == true)-->
+- **A tenant's admin sets none of the app's limits** (2026-12-28, the founder's call, bitfoundation/bitfabric#1262). How many devices have admin access, how long a voice call lasts and how many tenants someone creates are what a plan of the app may sell or what its owner pays for, so an admin who could raise them for their own tenant would undo them. A quota about a tenant's own things, such as how many projects its members open, leaves out `RequiredFeature` in `AppQuotas`: the tenant's admin then sets it.
+<!--#endif-->
 - **Booleans are features, numbers are quotas.** A switch that some people get is a feature, so the Quota tab only ever holds numbers. A feature on or off for everyone is a later change.
 - **A quota's default is a setting on the App settings page** (`app-settings.md`), and a user group's or a user's quota wins over it.
 - **Early access, not A/B testing.** Giving a feature to a group first lets chosen people try it; nothing splits users at random or measures the result, so the texts never call it A/B testing.

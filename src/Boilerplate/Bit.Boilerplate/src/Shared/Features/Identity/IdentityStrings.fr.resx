@@ -227,8 +227,8 @@
     <value>Session actuelle</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>Sur {0} appareils autorisés pour les fonctionnalités complètes, vous avez utilisé {1}.
-Après avoir atteint {0}, les connexions supplémentaires auront des fonctions réduites.</value>
+    <value>Appareils avec accès complet : {1} sur {0}, pour l'ensemble de votre compte.
+Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>Autres sessions</value>

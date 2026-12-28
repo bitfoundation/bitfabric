@@ -22,6 +22,7 @@ public partial class RolesPage
     private bool isRenameDialogOpen;
     private bool isAddMembersDialogOpen;
     private bool canManageRoles;
+    private bool canSetQuotas;
     private List<ClaimDto> quotaDefaults = [];
     private List<ClaimDto> selectedRoleClaims = [];
     private readonly SortedList<int, UserDto> addedUsers = new();
@@ -65,9 +66,12 @@ public partial class RolesPage
     {
         await base.OnInitAsync();
 
-        canManageRoles = (await AuthenticationStateTask).User.HasFeature(AppFeatures.Management.Roles_Manage);
+        var user = (await AuthenticationStateTask).User;
 
-        if (canManageRoles)
+        canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
+        canSetQuotas = canManageRoles && AppQuotas.SettableBy(user).Length > 0;
+
+        if (canSetQuotas)
         {
             quotaDefaults = await roleManagementController.GetQuotaDefaults(CurrentCancellationToken);
         }

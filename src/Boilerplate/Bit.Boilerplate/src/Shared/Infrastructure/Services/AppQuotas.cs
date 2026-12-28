@@ -19,6 +19,12 @@ public record AppQuota(string ClaimType, string Name, string Description, int Mi
 /// <summary>
 /// How much of something a user gets. A user gets the highest number among their own and their user groups', or the app-wide
 /// default in the server's settings when none sets one. Code that enforces a quota reads it with <c>ClaimsPrincipal.GetQuota</c>.
+//#if (multitenant == true)
+/// <para>
+/// The ones here are what the app itself gives or pays for, whatever tenant the user is in, so only a global admin sets them
+/// (<see cref="AppQuota.RequiredFeature"/>): a tenant's admin could raise their own otherwise.
+/// </para>
+//#endif
 /// </summary>
 public static class AppQuotas
 {
@@ -28,6 +34,9 @@ public static class AppQuotas
                                                                 nameof(AppStrings.MaxPrevilegedSessions),
                                                                 nameof(AppStrings.MaxPrivilegedSessionsDescription),
                                                                 Min: 1,
+                                                                //#if (multitenant == true)
+                                                                RequiredFeature: AppFeatures.Management.Tenant_Manage_Global,
+                                                                //#endif
                                                                 AllowsUnlimited: true);
 
     //#if (signalR == true)
@@ -35,15 +44,14 @@ public static class AppQuotas
                                                               nameof(AppStrings.MaxVoiceCallMinutes),
                                                               nameof(AppStrings.MaxVoiceCallMinutesDescription),
                                                               Min: 1,
+                                                              //#if (multitenant == true)
+                                                              RequiredFeature: AppFeatures.Management.Tenant_Manage_Global,
+                                                              //#endif
                                                               AllowsUnlimited: false,
                                                               Max: settings => settings.MaxVoiceCallMinutes);
     //#endif
 
     //#if (multitenant == true)
-    /// <summary>
-    /// Read from the token, which carries the current tenant's claims too: only a global admin sets it, so a tenant
-    /// admin can't raise their own.
-    /// </summary>
     public static readonly AppQuota MaxTenants = new(AppClaimTypes.MAX_TENANTS,
                                                      nameof(AppStrings.MaxTenants),
                                                      nameof(AppStrings.MaxTenantsDescription),
@@ -64,6 +72,9 @@ public static class AppQuotas
     ];
 
     public static AppQuota? Find(string? claimType) => All.FirstOrDefault(q => q.ClaimType == claimType);
+
+    /// <summary>The quotas this user may set for others.</summary>
+    public static AppQuota[] SettableBy(ClaimsPrincipal user) => [.. All.Where(quota => quota.RequiredFeature is null || user.HasFeature(quota.RequiredFeature))];
 
     /// <summary>
     /// The quotas a role holds without a claim of its own: a role that implies features (See <see cref="AppFeatures.GetRoleImpliedFeatures"/>)

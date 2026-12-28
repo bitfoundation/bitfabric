@@ -390,16 +390,19 @@
                                             OnGrant="AddClaims"
                                             OnRevoke="DeleteClaims" />
                         </BitPivotItem>
-                        <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
-                            <QuotasEditor Claims="userClaims.Claims"
-                                          GroupClaims="userClaims.GroupClaims"
-                                          Defaults="quotaDefaults"
-                                          Disabled="IsSelectedUserClaimsLoaded is false"
-                                          Hint="@InCurrentTenant(Localizer[nameof(AppStrings.UserQuotaHint)])"
-                                          OnAdd="AddClaims"
-                                          OnUpdate="UpdateClaims"
-                                          OnDelete="DeleteClaims" />
-                        </BitPivotItem>
+                        @if (canSetQuotas)
+                        {
+                            <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
+                                <QuotasEditor Claims="userClaims.Claims"
+                                              GroupClaims="userClaims.GroupClaims"
+                                              Defaults="quotaDefaults"
+                                              Disabled="IsSelectedUserClaimsLoaded is false"
+                                              Hint="@Localizer[nameof(AppStrings.UserQuotaHint)]"
+                                              OnAdd="AddClaims"
+                                              OnUpdate="UpdateClaims"
+                                              OnDelete="DeleteClaims" />
+                            </BitPivotItem>
+                        }
                     }
                 </BitPivot>
             </div>

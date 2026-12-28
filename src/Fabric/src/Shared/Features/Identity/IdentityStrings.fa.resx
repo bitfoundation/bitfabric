@@ -227,8 +227,8 @@
     <value>نشست جاری</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>از مجموع {0} دستگاه با دسترسی کامل، شما {1} دستگاه را استفاده کرده‌اید.
-پس از رسیدن به {0} دستگاه، دستگاه‌های اضافی با امکانات محدود خواهد بود.</value>
+    <value>دستگاه‌های با دسترسی کامل: {1} از {0}، در کل حساب شما.
+هر دستگاه بیشتر از این، با امکانات کمتر وارد می‌شود.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>سایر نشست‌ها</value>

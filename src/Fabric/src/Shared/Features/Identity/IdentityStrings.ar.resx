@@ -227,8 +227,8 @@
     <value>الجلسة الحالية</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>من {0} أجهزة مسموح بها للميزات الكاملة، لقد استخدمت {1}.
-بعد الوصول إلى {0}، ستكون تسجيلات الدخول الإضافية بميزات مخفضة</value>
+    <value>الأجهزة ذات الوصول الكامل: {1} من {0}، على مستوى حسابك بأكمله.
+أي جهاز إضافي يسجّل الدخول بميزات أقل.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>جلسات أخرى</value>

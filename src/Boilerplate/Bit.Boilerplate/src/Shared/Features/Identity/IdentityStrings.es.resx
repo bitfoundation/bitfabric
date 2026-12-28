@@ -227,8 +227,8 @@
     <value>Sesión actual</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>De {0} dispositivos permitidos para funciones completas, has usado {1}.
-Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones reducidas.</value>
+    <value>Dispositivos con acceso completo: {1} de {0}, contando toda tu cuenta.
+Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>Otras sesiones</value>

@@ -14,7 +14,7 @@ namespace Bit.Fabric.Tests.Features.Tenants;
 [TestClass]
 public class NoDefaultTeamTests
 {
-    private const string PrivilegedDevices = "Identity:MaxPrivilegedSessionsCount";
+    private const string AiChat = "FeatureSwitches:AiChat";
 
     public TestContext TestContext { get; set; } = default!;
 
@@ -33,7 +33,7 @@ public class NoDefaultTeamTests
         await server.Build().Start(cancellationToken);
 
         var storesProject = new Project { Id = Guid.NewGuid(), TenantId = TenantConfiguration.SeededTenantId, Name = "Store's", CreatedOn = DateTimeOffset.UtcNow };
-        var storesValue = new AppSetting { Key = PrivilegedDevices, Value = "7", TenantId = TenantConfiguration.SeededTenantId };
+        var storesValue = new AppSetting { Key = AiChat, Value = nameof(FeatureAccess.Off), TenantId = TenantConfiguration.SeededTenantId };
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
@@ -46,8 +46,8 @@ public class NoDefaultTeamTests
 
         try
         {
-            var wholeAppValue = server.ApiApp.Services.GetRequiredService<IOptionsMonitor<ServerApiSettings>>().CurrentValue.Identity.MaxPrivilegedSessionsCount;
-            Assert.AreNotEqual(7, wholeAppValue);
+            var wholeAppValue = server.ApiApp.Services.GetRequiredService<IOptionsMonitor<ServerApiSettings>>().CurrentValue.FeatureSwitches.AiChat;
+            Assert.AreNotEqual(FeatureAccess.Off, wholeAppValue);
 
             await using (var visitorsRequest = Request(server, user: new ClaimsPrincipal(new ClaimsIdentity())))
             {
@@ -57,13 +57,13 @@ public class NoDefaultTeamTests
                 await Assert.ThrowsAsync<InvalidOperationException>(async () => await dbContext.Projects.AddAsync(new() { Name = "Nobody's", CreatedOn = DateTimeOffset.UtcNow }, cancellationToken),
                     "A visitor's project landed in a team.");
 
-                Assert.AreEqual(wholeAppValue, visitorsRequest.ServiceProvider.GetRequiredService<ServerApiSettings>().Identity.MaxPrivilegedSessionsCount,
+                Assert.AreEqual(wholeAppValue, visitorsRequest.ServiceProvider.GetRequiredService<ServerApiSettings>().FeatureSwitches.AiChat,
                     "A visitor got the Store team's settings.");
             }
 
             await using (var storeMembersRequest = Request(server, user: new ClaimsPrincipal(new ClaimsIdentity([new Claim(AppClaimTypes.TENANT_ID, TenantConfiguration.SeededTenantId.ToString())], "Test"))))
             {
-                Assert.AreEqual(7, storeMembersRequest.ServiceProvider.GetRequiredService<ServerApiSettings>().Identity.MaxPrivilegedSessionsCount,
+                Assert.AreEqual(FeatureAccess.Off, storeMembersRequest.ServiceProvider.GetRequiredService<ServerApiSettings>().FeatureSwitches.AiChat,
                     "The Store team's member didn't get the Store team's settings.");
                 Assert.IsTrue(await storeMembersRequest.ServiceProvider.GetRequiredService<AppDbContext>().Projects.AnyAsync(project => project.Id == storesProject.Id, cancellationToken),
                     "The Store team's member didn't read the Store team's project.");

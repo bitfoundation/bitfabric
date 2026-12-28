@@ -227,8 +227,8 @@
     <value>当前会话</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>允许 {0} 个设备使用完整功能，您已使用 {1} 个。
-达到 {0} 个后，额外的登录将具有减少的功能。</value>
+    <value>拥有完整权限的设备：{1}/{0}，按您的整个账户计算。
+超出的设备登录后可用功能较少。</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>其他会话</value>
