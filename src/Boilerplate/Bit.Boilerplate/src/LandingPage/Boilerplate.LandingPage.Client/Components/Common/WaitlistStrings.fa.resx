@@ -120,14 +120,11 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>ایمیل</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>نام (اختیاری)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
-        <value>وقتی منتشر شد خبرم کن برای</value>
+        <value>برای کدام دستگاه خبرتان کنیم؟</value>
     </data>
     <data name="WaitlistUpdatesLabel" xml:space="preserve">
-        <value>گاهی خبرهای محصول را هم برایم بفرست</value>
+        <value>گاهی خبرهای محصول را هم برایم بفرستید</value>
     </data>
     <data name="WaitlistSubmit" xml:space="preserve">
         <value>عضویت در فهرست انتظار</value>
@@ -143,6 +140,9 @@
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
         <value>یک پیوند تأیید به {0} فرستادیم. بازش کنید تا جایتان حفظ شود: نفر {1}.</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>ایمیل دیگری وارد کنید</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
         <value>شما از قبل در فهرست هستید، نفر {0}.</value>

@@ -60,6 +60,8 @@ public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
         };
 
         await Page.GotoAsync(url.ToString());
+        // The landing page's stand idle in a template until its buttons work
+        await Page.WaitForFunctionAsync("() => document.querySelector('link[rel=prefetch]') !== null");
         var prefetched = await Page.EvaluateAsync<string[]>("() => [...document.querySelectorAll('link[rel=prefetch]')].map(l => l.getAttribute('href'))");
         Assert.IsNotEmpty(prefetched, "The page prefetches the files only starting WebAssembly fetches.");
         // Blazor keeps the hash of the WebAssembly app it downloaded under keys starting with blazor-resource-hash, which tell the next visit to start WebAssembly.

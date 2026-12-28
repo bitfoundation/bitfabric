@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 
 <div class="lp-site lp-retail">
-    <a class="lp-skip" href="#main">@L[nameof(LandingStrings.SkipToContent)]</a>
+    <SkipLink />
 
     <LandingNav Site="RetailSite.Info" Links="links" ShowSignIn Class="retail-nav">
         <Brand><RetailLogo /><span class="retail-wordmark">Northside Market</span></Brand>
@@ -38,5 +38,4 @@
                  Class="retail-chat" />
 
     <ConsentBanner SitePath="@RetailSite.Path" />
-    <LanguageSuggestion />
 </div>

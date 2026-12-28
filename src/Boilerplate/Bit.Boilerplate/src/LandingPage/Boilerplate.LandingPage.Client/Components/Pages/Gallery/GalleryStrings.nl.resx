@@ -130,7 +130,7 @@
         <value>Landingspagina's, klaar om van jou te worden</value>
     </data>
     <data name="GalleryDescription" xml:space="preserve">
-        <value>Voorbeelden van landingspagina's voor negen soorten producten: wachtlijsten en links naar de stores, AI-chat, twee talen, donkere modus en pagina's die een zoekmachine kan lezen.</value>
+        <value>Voorbeelden van landingspagina's voor negen soorten producten: wachtlijsten en links naar de stores, AI-chat, veel talen, donkere modus en pagina's die een zoekmachine kan lezen.</value>
     </data>
     <data name="GalleryLede" xml:space="preserve">
         <value>Elk voorbeeld is een complete site voor een ander soort product, vóór of na de lancering. Open de voorbeelden die het dichtst bij het jouwe liggen en neem uit elk wat je nodig hebt.</value>
@@ -184,7 +184,7 @@
         <value>Jouw landingspagina</value>
     </data>
     <data name="GalleryHowResultBody" xml:space="preserve">
-        <value>Je agent zet hem in elkaar met de agent skills van het project, in beide talen, en hij wordt samen met de rest van het project gedeployed.</value>
+        <value>Je agent zet hem in elkaar met de agent skills van het project, in alle talen, en hij wordt samen met de rest van het project gedeployed.</value>
     </data>
     <data name="GalleryScoresTitle" xml:space="preserve">
         <value>Een perfecte score, op een telefoon</value>

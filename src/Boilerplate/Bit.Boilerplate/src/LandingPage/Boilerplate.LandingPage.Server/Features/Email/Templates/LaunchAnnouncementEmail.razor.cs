@@ -8,6 +8,8 @@ public partial class LaunchAnnouncementEmail
 
     [Parameter] public string AccentColor { get; set; } = "#17171A";
 
+    [Parameter] public LandingCompany Company { get; set; } = default!;
+
     [Parameter] public Uri UnsubscribeUrl { get; set; } = default!;
 
     [Parameter] public (string Label, string Url)[] Links { get; set; } = [];

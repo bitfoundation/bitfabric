@@ -1,10 +1,12 @@
+using Boilerplate.Workbench.Components.Pages.LandingPages;
+
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
 /// <summary>A landing page in a view: no app shell around it, its consent banner, its waitlist and its phone demo.</summary>
 [TestClass, TestCategory("UITest")]
 public class LandingPageUITests : ShowcaseUITest
 {
-    private const string PageKey = "landing-minimal";
+    private const string PageKey = "landing";
     private const string Email = "ada@example.com";
 
     private ILocator Heading => View().GetByRole(AriaRole.Heading, new() { Name = MinimalStrings.HeroTitle, Level = 1, Exact = true });
@@ -23,6 +25,49 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(Heading).ToBeVisibleAsync();
         await Expect(View().Locator(".main-container, .nav-bar")).ToHaveCountAsync(0);
         await Expect(Consent).ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
+    public async Task EverySample_Should_OpenAsItself()
+    {
+        foreach (var site in LandingSampleHost.Samples)
+        {
+            await OpenWorkbench(PageKey, $"?sw-sample={site.Key}");
+
+            await Expect(View().Locator($".lp-site.lp-{site.Key}")).ToBeVisibleAsync();
+            await Expect(View().Locator("h1")).ToBeVisibleAsync();
+        }
+    }
+
+    [TestMethod]
+    public async Task TheEmailsPages_Should_ConfirmAndLeaveOnTheNextTryAfterAFailure()
+    {
+        foreach (var (page, button, done) in new[]
+        {
+            (LandingSampleHost.ConfirmPage, LandingStrings.WaitlistConfirmButton, LandingStrings.WaitlistConfirmedTitle),
+            (LandingSampleHost.UnsubscribePage, LandingStrings.WaitlistUnsubscribeButton, LandingStrings.WaitlistUnsubscribedTitle)
+        })
+        {
+            await OpenWorkbench(PageKey, $"?sw-page={page}&data=error");
+
+            await Press(ViewButton(button));
+            await Expect(View().GetByRole(AriaRole.Alert).GetByText(LandingStrings.WaitlistFailed)).ToBeVisibleAsync();
+
+            await Press(ViewButton(button));
+            await Expect(View().GetByRole(AriaRole.Heading, new() { Name = done, Exact = true })).ToBeVisibleAsync();
+        }
+    }
+
+    [TestMethod]
+    public async Task TheWaitlistsEmails_Should_ShowInTheViewsLanguage()
+    {
+        await OpenWorkbench(PageKey, $"?sw-page={LandingSampleHost.ConfirmationEmail}&culture=fa-IR");
+        var email = View().FrameLocator("iframe");
+        await Expect(email.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        await Expect(email.GetByRole(AriaRole.Heading, new() { Name = InCulture<LandingStrings>("fa-IR", nameof(LandingStrings.WaitlistEmailTitle)) })).ToBeVisibleAsync();
+
+        await OpenWorkbench(PageKey, $"?sw-page={LandingSampleHost.LaunchEmail}");
+        await Expect(email.GetByRole(AriaRole.Link, new() { Name = LandingStrings.EmailUnsubscribe })).ToBeVisibleAsync();
     }
 
     [TestMethod]

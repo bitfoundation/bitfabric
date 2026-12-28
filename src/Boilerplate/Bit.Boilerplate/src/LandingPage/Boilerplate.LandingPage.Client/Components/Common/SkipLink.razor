@@ -1,0 +1,4 @@
+@inherits LandingComponentBase
+
+@* <base href="/"> makes a bare #main lead to the start page, so the address of the page itself goes before it. landing.js moves the focus. *@
+<a class="lp-skip" href="@($"{NavigationManager.ToAbsoluteUri(NavigationManager.Uri).PathAndQuery}#main")">@Localizer[nameof(LandingStrings.SkipToContent)]</a>

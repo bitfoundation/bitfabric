@@ -130,7 +130,7 @@
         <value>落地页，随时可以变成你的</value>
     </data>
     <data name="GalleryDescription" xml:space="preserve">
-        <value>适用于九类产品的示例落地页：候补名单和商店链接、AI 聊天、双语、深色模式，以及搜索引擎能读懂的页面。</value>
+        <value>适用于九类产品的示例落地页：候补名单和商店链接、AI 聊天、多种语言、深色模式，以及搜索引擎能读懂的页面。</value>
     </data>
     <data name="GalleryLede" xml:space="preserve">
         <value>每个示例都是为一类不同产品打造的完整网站，有上线前的，也有上线后的。打开与你的产品最接近的几个，从每个中取你所需。</value>
@@ -184,7 +184,7 @@
         <value>你的落地页</value>
     </data>
     <data name="GalleryHowResultBody" xml:space="preserve">
-        <value>你的智能体借助项目的智能体技能把它组合起来，提供两种语言，并随项目的其余部分一起部署。</value>
+        <value>你的智能体借助项目的智能体技能把它组合起来，提供所有语言，并随项目的其余部分一起部署。</value>
     </data>
     <data name="GalleryScoresTitle" xml:space="preserve">
         <value>手机上的满分成绩</value>

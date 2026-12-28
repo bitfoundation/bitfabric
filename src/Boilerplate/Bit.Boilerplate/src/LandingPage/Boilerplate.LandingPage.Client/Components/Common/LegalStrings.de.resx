@@ -139,7 +139,7 @@
         <value>Was wir erfassen</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Wenn Sie sich auf die Warteliste eintragen: Ihre E-Mail-Adresse, Ihren Vornamen, falls Sie ihn angeben, die gewählten Plattformen, Ihre Sprache und die Seite, über die Sie hierher gekommen sind. Wenn Sie den Chat nutzen: Ihre Fragen, die zur Beantwortung an einen KI-Anbieter gesendet und bei uns nicht gespeichert werden. Ihr Browser behält das Gespräch, bis Sie den Tab schließen. Nur mit Ihrer Einwilligung: welche Seiten gelesen und welche Schaltflächen gedrückt werden, ohne Cookies und ohne dass erkennbar ist, wer Sie sind. Immer: wie schnell Seiten laden und die Fehler, auf die die Website in Ihrem Browser stößt, ohne dass erkennbar ist, wer Sie sind, sowie die Anfrageprotokolle des Servers einschließlich IP-Adressen, die aus Sicherheitsgründen kurz aufbewahrt werden.</value>
+        <value>Wenn Sie sich auf die Warteliste eintragen: Ihre E-Mail-Adresse, die gewählten Plattformen, ob Sie Neuigkeiten zum Produkt möchten, Ihre Sprache, die Seite und die Kampagne, über die Sie hierher gekommen sind, und wann Sie sich eingetragen und bestätigt haben. Wenn Sie den Chat nutzen: Ihre Fragen, die zur Beantwortung an einen KI-Anbieter gesendet und bei uns nicht gespeichert werden. Ihr Browser behält das Gespräch, bis Sie den Tab schließen. Nur mit Ihrer Einwilligung: welche Seiten gelesen und welche Schaltflächen gedrückt werden, ohne Cookies und ohne dass erkennbar ist, wer Sie sind. Immer: wie schnell Seiten laden und die Fehler, auf die die Website in Ihrem Browser stößt, ohne dass erkennbar ist, wer Sie sind, sowie die Anfrageprotokolle des Servers einschließlich IP-Adressen, die aus Sicherheitsgründen kurz aufbewahrt werden.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Warum wir sie verwenden dürfen</value>
@@ -163,7 +163,7 @@
         <value>Ihre Rechte</value>
     </data>
     <data name="LegalPrivacy6Body" xml:space="preserve">
-        <value>Sie können eine Kopie Ihrer Daten anfordern, sie berichtigen oder löschen lassen, ihrer Verwendung widersprechen und Ihre Einwilligung jederzeit über die Datenschutzeinstellungen in der Fußzeile widerrufen. Sie können sich auch bei Ihrer Datenschutzbehörde beschweren.</value>
+        <value>Sie können eine Kopie Ihrer Daten anfordern, sie berichtigen oder löschen lassen, ihrer Verwendung widersprechen und Ihre Einwilligung jederzeit widerrufen: für die Nutzungsstatistiken in den Datenschutzeinstellungen in der Fußzeile, für die Warteliste mit dem Abmeldelink in ihren E-Mails oder per Nachricht an {1}. Sie können sich auch bei Ihrer Datenschutzbehörde beschweren.</value>
     </data>
     <data name="LegalTermsTitle" xml:space="preserve">
         <value>Nutzungsbedingungen</value>
@@ -211,7 +211,7 @@
         <value>Ihre Auswahl</value>
     </data>
     <data name="LegalCookies1Body" xml:space="preserve">
-        <value>Hell- oder Dunkelmodus, Ihre Antwort auf die Datenschutzfrage und die Hinweise, die Sie geschlossen haben, damit sie nicht erneut gefragt oder angezeigt werden. Sie bleiben auf Ihrem Gerät und werden nie an uns gesendet.</value>
+        <value>Hell- oder Dunkelmodus, Ihre Antwort auf die Datenschutzfrage und die Hinweise, die Sie geschlossen haben, damit sie nicht erneut gefragt oder angezeigt werden. Außerdem, ob Ihr Gerät langsam ist, damit die Website auf leichtere Art startet. All das bleibt auf Ihrem Gerät und wird nie an uns gesendet.</value>
     </data>
     <data name="LegalCookies2Title" xml:space="preserve">
         <value>Nutzungsstatistiken</value>
@@ -226,10 +226,10 @@
         <value>Die Dateien, mit denen die Seite läuft, werden für Ihren nächsten Besuch aufbewahrt, damit sie schneller öffnet. Sie können sie jederzeit in den Website-Einstellungen Ihres Browsers löschen.</value>
     </data>
     <data name="LegalCookies4Title" xml:space="preserve">
-        <value>Ihr Chat</value>
+        <value>Was Sie eingeben</value>
     </data>
     <data name="LegalCookies4Body" xml:space="preserve">
-        <value>Ihr Gespräch mit dem Chat, damit es nach einem Neuladen oder auf einer anderen Seite desselben Beispiels weitergeht. Es wird nur in diesem Tab gespeichert, verschwindet, wenn Sie ihn schließen, und erreicht uns nur als Teil Ihrer nächsten Frage.</value>
+        <value>Ihr Gespräch mit dem Chat, damit es nach einem Neuladen oder auf einer anderen Seite dieser Website weitergeht. Es wird nur in diesem Tab gespeichert, verschwindet, wenn Sie ihn schließen, und erreicht uns nur als Teil Ihrer nächsten Frage. Eine für die Warteliste eingegebene E-Mail-Adresse wird genauso gespeichert, bis Sie sich eintragen.</value>
     </data>
     <data name="LegalImprintTitle" xml:space="preserve">
         <value>Impressum</value>

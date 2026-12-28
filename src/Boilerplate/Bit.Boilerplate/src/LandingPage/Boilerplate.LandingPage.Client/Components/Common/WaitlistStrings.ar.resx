@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>البريد الإلكتروني</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>الاسم الأول (اختياري)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>أخبرني عند صدوره على</value>
     </data>
@@ -143,6 +140,9 @@
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
         <value>أرسلنا رابط تأكيد إلى {0}. افتحه لتحتفظ بمكانك: رقم {1}.</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>استخدم عنوانًا آخر</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
         <value>أنت في القائمة بالفعل، برقم {0}.</value>

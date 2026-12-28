@@ -76,7 +76,7 @@ public static class LandingTourFacts
             new GuideText("A platform is `ComingSoon`, `PreOrder` or `Live`, with its store link once it has one. The sample's launch state follows from them:"),
             new GuideCode(LandingFacts.LaunchMode),
             new GuideVisual(LandingVisuals.Launch),
-            new GuideText("Before launch, the waitlist: the visitor leaves an email address, confirms it from an email, and can leave with the unsubscribe link every email carries. Joining again resends the confirmation, at most every ten minutes, so the form can't flood an inbox."),
+            new GuideText("Before launch, the waitlist: the visitor leaves an email address, confirms it from an email, and can leave with the unsubscribe link every email carries. Joining again resends the confirmation, at most every ten minutes and three times in all, so the form can't flood an inbox."),
             new GuideText("A hidden field and a minimum fill time keep bots out, and a bot gets a believable success rather than a reason to try again. On top of that, the server lets one visitor try five times in ten minutes."),
             new GuideCode(LandingFacts.BotCheck),
             new GuideCallout(true, "The waitlist lives in memory", "Every restart empties it, until you implement `IWaitlistStore` over your API, your database or your mailing list service, and register yours in place of `InMemoryWaitlistStore` (in `AddLandingWaitlist`, `WaitlistService.cs`). Until then `/health` answers `Degraded` outside Development."),
@@ -217,7 +217,7 @@ public static class LandingTourFacts
             new GuideText("Your AI agent knows the landing page through its `landing-page` skill (`.github/agents/landing-page.agent.md`): ask it to make a sample your home page, to change its texts, look or pages, or to launch it. Here are the steps, worked once:"),
             new GuideList(
                 "Keep the sample whose layout comes closest to your product, and bring the pages or sections you want from others into it.",
-                "Delete the gallery, with its chat and its tour, and the other samples, with their styles, images and chat facts. The Workbench shows Notch among its pages (`src/Workbench/Components/Pages/LandingPages/MinimalHost.razor`): show the sample you keep there instead.",
+                "Delete the gallery, with its chat and its tour, and the other samples, with their styles, images and chat facts. The Workbench shows the samples that are left.",
                 "Make it home: give it an empty `Path` in its `<Sample>Site.cs`, and give its home page the routes the gallery had, `/` and `/{culture:nonfile}` (a first segment that isn't a file name, such as `fa-IR`). Its other pages then answer at `/about`, `/fa-IR/about` and so on.",
                 "Brand it: the sample's palette, fonts and shapes are in `Styles/sites/_<sample>.scss`, and the `rebrand` skill re-skins it together with the app.",
                 "Replace the fictional parts: the samples' companies, people, ratings and quotes are made up. Before you launch, the sample you keep needs your real company details, legal texts, reviews and links.",
@@ -239,7 +239,7 @@ public static class LandingTourFacts
         [
             new GuideTable(["Setting", "What it does"],
             [
-                ["`TrustedOrigins`", "The addresses the site is served from, such as `https://landing.example.com`, as in the app. The waitlist emails, the sitemap and the download QR code link to the address a request came in on only when it's listed here, since any client can write the `Host` header: from any other address those answer 400, while the pages still load. Localhost needs no entry."],
+                ["`TrustedOrigins`", "The addresses the site is served from, such as `https://landing.example.com`, as in the app. The waitlist emails, the sitemap and the download QR code link to the address a request came in on only when it's listed here, since any client can write the `Host` header: from any other address those answer 421, while the pages still load. Localhost needs no entry."],
                 ["`Site:AllowIndexing`", "Whether search engines may index the site. Empty, they may in Production once a sample is its home page."],
                 ["`Site:GoogleSiteVerification`, `Site:BingSiteVerification`", "The search consoles' verification codes."],
                 ["`Email:DefaultFromEmail`, `Email:DefaultFromName`", "The sender of the waitlist emails. The address is required: without one the server doesn't start."],
@@ -257,10 +257,10 @@ public static class LandingTourFacts
             new GuideText("The server checks its settings as it starts, so a missing sender, model or endpoint stops it with the reason rather than failing on the first email or question."),
             new GuideText("The client's settings are built into its assembly, and the server reads them first, so its own files and environment override them. What the browser reads, such as `ApplicationInsights:ConnectionString`, is set in the client's own `appsettings.json`.")
         ],
-        new("host", "Behind your domain the waitlist answers 400, while it works on localhost. What's missing?",
+        new("host", "Behind your domain the waitlist answers 421, while it works on localhost. What's missing?",
         [
-            new("trusted", "The site's address in TrustedOrigins", true, "The server links its emails only to an address it trusts, and answers any other with a 400; localhost is trusted without an entry."),
-            new("cors", "A CORS rule for the domain", false, "The form posts to its own site; the 400 is the server refusing a host it doesn't trust."),
+            new("trusted", "The site's address in TrustedOrigins", true, "The server links its emails only to an address it trusts, and answers any other with a 421; localhost is trusted without an entry."),
+            new("cors", "A CORS rule for the domain", false, "The form posts to its own site; the 421 is the server refusing a host it doesn't trust."),
             new("indexing", "Site:AllowIndexing", false, "That only tells search engines whether to index the site.")
         ]));
 
@@ -330,7 +330,7 @@ public static class LandingTourFacts
         new(BitIconName.SpeedHigh, "Prerendered on every visit, cacheable with no cookies, no scripts for crawlers and benchmarks, analytics only after consent."),
         new(BitIconName.MapPin, "The gallery's tour skips the steps of a deleted sample."),
         new(BitIconName.Edit, "The landing-page skill makes a sample yours: home, brand, real facts, chat and launch."),
-        new(BitIconName.Settings, "TrustedOrigins must list the site's address, or the waitlist, the sitemap and the QR code answer 400."),
+        new(BitIconName.Settings, "TrustedOrigins must list the site's address, or the waitlist, the sitemap and the QR code answer 421."),
         //#if (aspire == true)
         new(BitIconName.CloudUpload, "It deploys as landingpage with the app; set LANDING_PAGE_ADDRESS.")
         //#else

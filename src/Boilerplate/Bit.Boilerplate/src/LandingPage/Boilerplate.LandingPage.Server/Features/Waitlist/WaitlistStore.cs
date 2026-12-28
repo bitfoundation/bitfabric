@@ -8,8 +8,6 @@ public sealed record WaitlistEntry
 
     public required string Email { get; init; }
 
-    public string? Name { get; init; }
-
     public string[] Platforms { get; init; } = [];
 
     public bool WantsUpdates { get; init; }
@@ -32,9 +30,11 @@ public sealed record WaitlistEntry
 
     public DateTimeOffset? ConfirmationSentOn { get; init; }
 
+    public int ConfirmationsSent { get; init; }
+
     public DateTimeOffset? ConfirmedOn { get; init; }
 
-    public DateTimeOffset? UnsubscribedOn { get; init; }
+    public DateTimeOffset? AnnouncedOn { get; init; }
 }
 
 public interface IWaitlistStore
@@ -44,6 +44,8 @@ public interface IWaitlistStore
     Task<WaitlistEntry?> FindByTokenAsync(string token, CancellationToken cancellationToken);
 
     Task UpdateAsync(WaitlistEntry entry, CancellationToken cancellationToken);
+
+    Task RemoveAsync(WaitlistEntry entry, CancellationToken cancellationToken);
 }
 
 // The waitlist is kept in memory, so it is gone on every restart. Keep it wherever suits you instead: a table in
@@ -74,6 +76,12 @@ public sealed class InMemoryWaitlistStore : IWaitlistStore
     public Task UpdateAsync(WaitlistEntry entry, CancellationToken cancellationToken)
     {
         entries[$"{entry.Site}:{entry.Email}"] = entry;
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveAsync(WaitlistEntry entry, CancellationToken cancellationToken)
+    {
+        entries.TryRemove($"{entry.Site}:{entry.Email}", out _);
         return Task.CompletedTask;
     }
 }

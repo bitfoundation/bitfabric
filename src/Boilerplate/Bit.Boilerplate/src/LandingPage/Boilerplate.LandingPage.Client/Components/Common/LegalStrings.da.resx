@@ -139,7 +139,7 @@
         <value>Hvad vi indsamler</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Når du skriver dig op på ventelisten: din e-mailadresse, dit fornavn, hvis du oplyser det, de platforme, du valgte, dit sprog og den side, der bragte dig hertil. Når du bruger chatten: dine spørgsmål, som sendes til en AI-udbyder for at blive besvaret og ikke gemmes hos os. Din browser gemmer samtalen, indtil du lukker fanen. Kun med dit samtykke: hvilke sider der læses, og hvilke knapper der trykkes på, uden cookies og uden at det fremgår, hvem du er. Altid: hvor hurtigt siderne indlæses, og de fejl, sitet støder på i din browser, uden at det fremgår, hvem du er, og serverens logfiler over forespørgsler, herunder IP-adresser, som gemmes kortvarigt af hensyn til sikkerheden.</value>
+        <value>Når du skriver dig op på ventelisten: din e-mailadresse, de platforme, du valgte, om du vil have produktnyheder, dit sprog, den side og den kampagne, der bragte dig hertil, og hvornår du skrev dig op og bekræftede. Når du bruger chatten: dine spørgsmål, som sendes til en AI-udbyder for at blive besvaret og ikke gemmes hos os. Din browser gemmer samtalen, indtil du lukker fanen. Kun med dit samtykke: hvilke sider der læses, og hvilke knapper der trykkes på, uden cookies og uden at det fremgår, hvem du er. Altid: hvor hurtigt siderne indlæses, og de fejl, sitet støder på i din browser, uden at det fremgår, hvem du er, og serverens logfiler over forespørgsler, herunder IP-adresser, som gemmes kortvarigt af hensyn til sikkerheden.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Hvorfor vi må bruge dem</value>
@@ -163,7 +163,7 @@
         <value>Dine rettigheder</value>
     </data>
     <data name="LegalPrivacy6Body" xml:space="preserve">
-        <value>Du kan bede om en kopi af dine data, få dem rettet eller slettet, gøre indsigelse mod brugen af dem og til enhver tid trække dit samtykke tilbage under indstillingerne for privatliv nederst på siden. Du kan også klage til databeskyttelsesmyndigheden i dit land.</value>
+        <value>Du kan bede om en kopi af dine data, få dem rettet eller slettet, gøre indsigelse mod brugen af dem og til enhver tid trække dit samtykke tilbage: for brugsstatistikken under indstillingerne for privatliv nederst på siden, for ventelisten med afmeldingslinket i dens e-mails eller ved at skrive til {1}. Du kan også klage til databeskyttelsesmyndigheden i dit land.</value>
     </data>
     <data name="LegalTermsTitle" xml:space="preserve">
         <value>Brugsvilkår</value>
@@ -211,7 +211,7 @@
         <value>Dine valg</value>
     </data>
     <data name="LegalCookies1Body" xml:space="preserve">
-        <value>Lys eller mørk tilstand, dit svar på spørgsmålet om privatliv og de meddelelser, du har lukket, så du ikke bliver spurgt igen, og de ikke vises igen. De bliver på din enhed og sendes aldrig til os.</value>
+        <value>Lys eller mørk tilstand, dit svar på spørgsmålet om privatliv og de meddelelser, du har lukket, så du ikke bliver spurgt igen, og de ikke vises igen. Også om din enhed er langsom, så sitet starter på en lettere måde. De bliver på din enhed og sendes aldrig til os.</value>
     </data>
     <data name="LegalCookies2Title" xml:space="preserve">
         <value>Brugsstatistik</value>
@@ -226,10 +226,10 @@
         <value>De filer, siden kører på, gemmes til dit næste besøg, så den åbner hurtigere. Ryd dem i browserens indstillinger for sitet, når du vil.</value>
     </data>
     <data name="LegalCookies4Title" xml:space="preserve">
-        <value>Din chat</value>
+        <value>Det, du skriver</value>
     </data>
     <data name="LegalCookies4Body" xml:space="preserve">
-        <value>Din samtale med chatten, så den fortsætter efter en genindlæsning eller på en anden side i samme eksempel. Den gemmes kun i denne fane, forsvinder, når du lukker den, og når kun frem til os som en del af dit næste spørgsmål.</value>
+        <value>Din samtale med chatten, så den fortsætter efter en genindlæsning eller på en anden side på dette site. Den gemmes kun i denne fane, forsvinder, når du lukker den, og når kun frem til os som en del af dit næste spørgsmål. En e-mailadresse, du skriver til ventelisten, gemmes på samme måde, indtil du skriver dig op.</value>
     </data>
     <data name="LegalImprintTitle" xml:space="preserve">
         <value>Virksomhedsoplysninger</value>

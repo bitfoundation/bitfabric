@@ -6,6 +6,12 @@ public partial class WaitlistTokenPage
 
     [Parameter, EditorRequired] public LandingSite Site { get; set; } = default!;
 
+    /// <summary>Whether the page confirms or unsubscribes; null reads it from the address.</summary>
+    [Parameter] public bool? IsConfirm { get; set; }
+
+    /// <summary>The person's token; null reads it from the address.</summary>
+    [Parameter] public string? Token { get; set; }
+
     [SupplyParameterFromQuery(Name = "token")] public string? QueryToken { get; set; }
 
     private bool isConfirm;
@@ -14,15 +20,28 @@ public partial class WaitlistTokenPage
     private int position;
     private string? token;
     private string? error;
+    private bool shouldFocus;
+    private ElementReference doneTitle;
 
     private string Title => isConfirm ? Localizer[nameof(LandingStrings.WaitlistConfirmTitle)] : Localizer[nameof(LandingStrings.WaitlistUnsubscribeTitle)];
 
     protected override void OnParametersSet()
     {
-        isConfirm = NavigationManager.ToAbsoluteUri(NavigationManager.Uri).AbsolutePath.EndsWith("/confirm", StringComparison.OrdinalIgnoreCase);
-        token = QueryToken;
+        isConfirm = IsConfirm ?? NavigationManager.ToAbsoluteUri(NavigationManager.Uri).AbsolutePath.EndsWith("/confirm", StringComparison.OrdinalIgnoreCase);
+        token = Token ?? QueryToken;
 
         base.OnParametersSet();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (shouldFocus)
+        {
+            shouldFocus = false;
+            await doneTitle.FocusAsync();
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
     }
 
     private async Task Submit()
@@ -45,10 +64,11 @@ public partial class WaitlistTokenPage
             }
 
             isDone = true;
+            shouldFocus = true;
         }
-        catch (WaitlistException)
+        catch (WaitlistException exp)
         {
-            error = Localizer[nameof(LandingStrings.WaitlistLinkExpired)];
+            error = exp.Message;
         }
         finally
         {

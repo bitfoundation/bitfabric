@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>E-mail</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>Voornaam (optioneel)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>Laat het me weten als het uit is voor</value>
     </data>
@@ -143,6 +140,9 @@
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
         <value>We hebben een bevestigingslink gestuurd naar {0}. Open hem om je plek te houden: nummer {1}.</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>Een ander adres gebruiken</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
         <value>Je staat al op de lijst, als nummer {0}.</value>

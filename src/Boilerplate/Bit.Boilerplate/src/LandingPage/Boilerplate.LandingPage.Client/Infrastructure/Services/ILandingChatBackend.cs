@@ -10,6 +10,7 @@ namespace Boilerplate.LandingPage.Client.Infrastructure.Services;
 public interface ILandingChatBackend
 {
     /// <param name="request">The question and the conversation before it, as BitAiWireSerializer.SerializeRequest writes them.</param>
+    /// <param name="cancellationToken">Stops the answer, and the model with it.</param>
     /// <returns>The events of the answer, each as BitAiWireSerializer.Serialize writes it.</returns>
     IAsyncEnumerable<string> StreamAsync(string request, CancellationToken cancellationToken);
 }
@@ -34,4 +35,13 @@ public static class LandingChatContext
     /// long as the visitor likes, while what one question sends stays bounded.
     /// </summary>
     public const int MaxTurns = 12;
+
+    /// <summary>The longest question the server answers, which the page's own field stops at.</summary>
+    public const int MaxQuestionLength = 1_000;
+
+    /// <summary>
+    /// Where the tab keeps a sample's conversation: a reload, a switch of language or a visit to the sample's other pages
+    /// carries it on.
+    /// </summary>
+    public static string StorageKey(LandingSite? site) => $"landing-chat-{site?.Key ?? Gallery}";
 }

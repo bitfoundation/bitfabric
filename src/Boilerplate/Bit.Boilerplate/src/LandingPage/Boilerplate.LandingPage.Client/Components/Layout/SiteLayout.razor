@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 
 <div class="lp-site lp-gallery">
-    <a class="lp-skip" href="#main">@Localizer[nameof(LandingStrings.SkipToContent)]</a>
+    <SkipLink />
 
     <header class="lp-container site-bar">
         <a class="site-brand" href="@LandingCultures.Localize(LandingRoutes.Home, CultureInfo.CurrentUICulture)">
@@ -25,8 +25,5 @@
 
     <footer class="lp-container site-footer">
         <p>@Localizer[nameof(LandingStrings.GalleryFooter)]</p>
-        <button type="button" @onclick="consentPrompt.Open">@Localizer[nameof(LandingStrings.PrivacySettings)]</button>
     </footer>
-
-    <ConsentBanner />
 </div>

@@ -139,7 +139,7 @@
         <value>Qué recogemos</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Cuando te unes a la lista de espera: tu dirección de correo, tu nombre si nos lo das, las plataformas que elegiste, tu idioma y la página que te trajo aquí. Cuando usas el chat: tus preguntas, que se envían a un proveedor de IA para que las responda y no se guardan por nuestra parte. Tu navegador conserva la conversación hasta que cierras la pestaña. Solo con tu consentimiento: qué páginas se leen y qué botones se pulsan, sin cookies y sin revelar quién eres. Siempre: lo rápido que cargan las páginas y los errores que el sitio encuentra en tu navegador, sin revelar quién eres, y los registros de solicitudes del servidor, incluidas las direcciones IP, que se conservan poco tiempo por seguridad.</value>
+        <value>Cuando te unes a la lista de espera: tu dirección de correo, las plataformas que elegiste, si quieres novedades del producto, tu idioma, la página y la campaña que te trajeron aquí, y cuándo te uniste y confirmaste. Cuando usas el chat: tus preguntas, que se envían a un proveedor de IA para que las responda y no se guardan por nuestra parte. Tu navegador conserva la conversación hasta que cierras la pestaña. Solo con tu consentimiento: qué páginas se leen y qué botones se pulsan, sin cookies y sin revelar quién eres. Siempre: lo rápido que cargan las páginas y los errores que el sitio encuentra en tu navegador, sin revelar quién eres, y los registros de solicitudes del servidor, incluidas las direcciones IP, que se conservan poco tiempo por seguridad.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Por qué podemos usarlos</value>
@@ -163,7 +163,7 @@
         <value>Tus derechos</value>
     </data>
     <data name="LegalPrivacy6Body" xml:space="preserve">
-        <value>Puedes pedir una copia de tus datos, que se corrijan o se eliminen, oponerte a su uso y retirar tu consentimiento en cualquier momento desde la configuración de privacidad del pie de página. También puedes presentar una reclamación ante tu autoridad de protección de datos.</value>
+        <value>Puedes pedir una copia de tus datos, que se corrijan o se eliminen, oponerte a su uso y retirar tu consentimiento en cualquier momento: el de las estadísticas de uso, en la configuración de privacidad del pie de página; el de la lista de espera, con el enlace para darte de baja de sus correos o escribiendo a {1}. También puedes presentar una reclamación ante tu autoridad de protección de datos.</value>
     </data>
     <data name="LegalTermsTitle" xml:space="preserve">
         <value>Términos de uso</value>
@@ -211,7 +211,7 @@
         <value>Tus preferencias</value>
     </data>
     <data name="LegalCookies1Body" xml:space="preserve">
-        <value>El modo claro u oscuro, tu respuesta a la pregunta de privacidad y los avisos que cerraste, para no volver a preguntarlos ni mostrarlos. Se quedan en tu dispositivo y nunca se nos envían.</value>
+        <value>El modo claro u oscuro, tu respuesta a la pregunta de privacidad y los avisos que cerraste, para no volver a preguntarlos ni mostrarlos. También si tu dispositivo es lento, para que el sitio arranque de forma más ligera. Se quedan en tu dispositivo y nunca se nos envían.</value>
     </data>
     <data name="LegalCookies2Title" xml:space="preserve">
         <value>Estadísticas de uso</value>
@@ -226,10 +226,10 @@
         <value>Los archivos con los que funciona la página se guardan para tu próxima visita, para que se abra más rápido. Bórralos cuando quieras desde la configuración del sitio de tu navegador.</value>
     </data>
     <data name="LegalCookies4Title" xml:space="preserve">
-        <value>Tu chat</value>
+        <value>Lo que escribes</value>
     </data>
     <data name="LegalCookies4Body" xml:space="preserve">
-        <value>Tu conversación con el chat, para que continúe si recargas o pasas a otra página del mismo ejemplo. Se guarda solo en esta pestaña, desaparece al cerrarla y solo nos llega como parte de tu siguiente pregunta.</value>
+        <value>Tu conversación con el chat, para que continúe si recargas o pasas a otra página de este sitio. Se guarda solo en esta pestaña, desaparece al cerrarla y solo nos llega como parte de tu siguiente pregunta. El correo que escribes para la lista de espera se guarda igual hasta que te unes.</value>
     </data>
     <data name="LegalImprintTitle" xml:space="preserve">
         <value>Aviso legal</value>

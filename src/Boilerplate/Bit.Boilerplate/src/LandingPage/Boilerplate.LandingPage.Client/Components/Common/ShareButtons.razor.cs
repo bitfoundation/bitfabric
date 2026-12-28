@@ -34,12 +34,29 @@ public partial class ShareButtons
         await base.OnAfterRenderAsync(firstRender);
     }
 
-    private async Task Share() => await navigator.Share(new ShareData { Title = Title, Url = Url });
+    private async Task Share()
+    {
+        try
+        {
+            await navigator.Share(new ShareData { Title = Title, Url = Url });
+        }
+        catch (JSException)
+        {
+            // The visitor closed the share sheet
+        }
+    }
 
     private async Task Copy()
     {
-        await clipboard.WriteText(Url);
-        copied = true;
+        try
+        {
+            await clipboard.WriteText(Url);
+            copied = true;
+        }
+        catch (JSException)
+        {
+            // A browser may refuse the clipboard once the answer took a round trip to the server
+        }
     }
 
     private static string Encoded(string value) => Uri.EscapeDataString(value);

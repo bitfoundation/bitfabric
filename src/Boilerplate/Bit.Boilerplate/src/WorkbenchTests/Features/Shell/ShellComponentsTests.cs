@@ -104,7 +104,7 @@ public class ShellComponentsTests
         Assert.AreEqual(AppDesignSystems.All.Count > 1, designSystemButtons.Any());
 
         // A landing page wears its site's own theme.
-        cut.Render(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("landing-minimal")));
+        cut.Render(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("landing")));
 
         Assert.DoesNotContain(AppDesignSystems.Current.Name, cut.FindAll("button[aria-pressed]").Select(button => button.TextContent.Trim()));
     }

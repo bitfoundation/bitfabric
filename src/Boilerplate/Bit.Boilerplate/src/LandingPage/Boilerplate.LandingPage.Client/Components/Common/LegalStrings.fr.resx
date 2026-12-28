@@ -139,7 +139,7 @@
         <value>Ce que nous collectons</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Lorsque vous rejoignez la liste d’attente : votre adresse e-mail, votre prénom si vous l’indiquez, les plateformes choisies, votre langue et la page qui vous a amené ici. Lorsque vous utilisez le chat : vos questions, envoyées à un fournisseur d’IA pour obtenir une réponse et non conservées de notre côté. Votre navigateur garde la conversation jusqu’à ce que vous fermiez l’onglet. Uniquement avec votre consentement : les pages qui sont lues et les boutons sur lesquels on clique, sans cookies et sans révéler qui vous êtes. Toujours : la vitesse de chargement des pages et les erreurs que le site rencontre dans votre navigateur, sans révéler qui vous êtes, et les journaux des requêtes du serveur, adresses IP comprises, conservés peu de temps pour des raisons de sécurité.</value>
+        <value>Lorsque vous rejoignez la liste d’attente : votre adresse e-mail, les plateformes choisies, si vous souhaitez des nouvelles du produit, votre langue, la page et la campagne qui vous ont amené ici, et les dates de votre inscription et de votre confirmation. Lorsque vous utilisez le chat : vos questions, envoyées à un fournisseur d’IA pour obtenir une réponse et non conservées de notre côté. Votre navigateur garde la conversation jusqu’à ce que vous fermiez l’onglet. Uniquement avec votre consentement : les pages qui sont lues et les boutons sur lesquels on clique, sans cookies et sans révéler qui vous êtes. Toujours : la vitesse de chargement des pages et les erreurs que le site rencontre dans votre navigateur, sans révéler qui vous êtes, et les journaux des requêtes du serveur, adresses IP comprises, conservés peu de temps pour des raisons de sécurité.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Pourquoi nous pouvons les utiliser</value>
@@ -163,7 +163,7 @@
         <value>Vos droits</value>
     </data>
     <data name="LegalPrivacy6Body" xml:space="preserve">
-        <value>Vous pouvez demander une copie de vos données, les faire corriger ou supprimer, vous opposer à leur utilisation et retirer votre consentement à tout moment depuis les paramètres de confidentialité en bas de page. Vous pouvez aussi déposer une réclamation auprès de votre autorité de protection des données.</value>
+        <value>Vous pouvez demander une copie de vos données, les faire corriger ou supprimer, vous opposer à leur utilisation et retirer votre consentement à tout moment : pour les statistiques d’utilisation, dans les paramètres de confidentialité en bas de page ; pour la liste d’attente, avec le lien de désinscription de ses e-mails ou en écrivant à {1}. Vous pouvez aussi déposer une réclamation auprès de votre autorité de protection des données.</value>
     </data>
     <data name="LegalTermsTitle" xml:space="preserve">
         <value>Conditions d’utilisation</value>
@@ -211,7 +211,7 @@
         <value>Vos choix</value>
     </data>
     <data name="LegalCookies1Body" xml:space="preserve">
-        <value>Le mode clair ou sombre, votre réponse à la question sur la confidentialité et les messages que vous avez fermés, pour ne pas vous les reposer ni les réafficher. Ils restent sur votre appareil et ne nous sont jamais envoyés.</value>
+        <value>Le mode clair ou sombre, votre réponse à la question sur la confidentialité et les messages que vous avez fermés, pour ne pas vous les reposer ni les réafficher. Et aussi si votre appareil est lent, pour que le site démarre plus légèrement. Tout cela reste sur votre appareil et ne nous est jamais envoyé.</value>
     </data>
     <data name="LegalCookies2Title" xml:space="preserve">
         <value>Statistiques d’utilisation</value>
@@ -226,10 +226,10 @@
         <value>Les fichiers dont la page a besoin sont conservés pour votre prochaine visite, afin qu’elle s’ouvre plus vite. Effacez-les quand vous voulez depuis les paramètres du site dans votre navigateur.</value>
     </data>
     <data name="LegalCookies4Title" xml:space="preserve">
-        <value>Votre chat</value>
+        <value>Ce que vous saisissez</value>
     </data>
     <data name="LegalCookies4Body" xml:space="preserve">
-        <value>Votre conversation avec le chat, pour qu’elle se poursuive après un rechargement ou sur une autre page du même exemple. Elle n’est conservée que dans cet onglet, disparaît à sa fermeture et ne nous parvient qu’avec votre question suivante.</value>
+        <value>Votre conversation avec le chat, pour qu’elle se poursuive après un rechargement ou sur une autre page de ce site. Elle n’est conservée que dans cet onglet, disparaît à sa fermeture et ne nous parvient qu’avec votre question suivante. Une adresse e-mail saisie pour la liste d’attente est conservée de la même façon jusqu’à votre inscription.</value>
     </data>
     <data name="LegalImprintTitle" xml:space="preserve">
         <value>Mentions légales</value>

@@ -157,11 +157,12 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
   designs too far apart to share one page, side by side: the same markup, styles, strings and validation, with sample
   data and a store, and the same template conditions as the original. Each copy then starts with a `[mirror]` comment
   that names the other, until the design the user picks is built into the app (section 8).
-- A page of the landing page (`src/LandingPage`) is shown as its own component too, never copied: a host in
-  `src/Workbench/Components/Pages/LandingPages`, as `MinimalHost` is, puts it in `LandingPageHost`, which brings its
-  layout and the landing page's styles. What it asks the landing page's server for gets a stand-in in the `Data` folder
-  there, and its `<Sample>Strings` go into `WorkbenchTextEdits`, so Edit text saves them. It isn't a page of the app, so
-  its catalog entry sets `HasAppShell` to false and no app shell is drawn around it.
+- A page of the landing page (`src/LandingPage`) is shown as its own component too, never copied: `LandingSampleHost` in
+  `src/Workbench/Components/Pages/LandingPages` shows the home page of every sample in `LandingSites`, some of the pages
+  they share and the waitlist's emails, and another page gets an option of its Page switch. It puts them in
+  `LandingPageHost`, which brings the sample's layout and the landing page's styles. What a page asks the landing page's
+  server for gets a stand-in in the `Data` folder there. It isn't a page of the app, so its catalog entry sets
+  `HasAppShell` to false and no app shell is drawn around it.
 - Each app of the product can have its pages here with a theme of its own: such a page sets the theme's tokens for itself
   while it is on the screen, as that landing page does, and the other pages keep theirs.
 

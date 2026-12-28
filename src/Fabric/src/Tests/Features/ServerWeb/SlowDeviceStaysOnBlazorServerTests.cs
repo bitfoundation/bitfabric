@@ -42,10 +42,13 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
             configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorAuto);
         }).Start(TestContext.CancellationToken);
 
-        await VisitThreeTimesOnASlowDevice(new Uri(server.Address, LandingRoutes.About), LandingClientCoordinator.StayOnBlazorServerKey);
+        await VisitThreeTimesOnASlowDevice(new Uri(server.Address, LandingRoutes.About), LandingClientCoordinator.StayOnBlazorServerKey, fastVisits: [4, 5]);
     }
 
-    private async Task VisitThreeTimesOnASlowDevice(Uri page, string stayOnBlazorServerKey)
+    /// <param name="fastVisits">
+    /// Further visits, with the CPU at its own speed: on Blazor Server every device measures fast, which alone doesn't send it back to WebAssembly.
+    /// </param>
+    private async Task VisitThreeTimesOnASlowDevice(Uri page, string stayOnBlazorServerKey, int[]? fastVisits = null)
     {
         var url = page.ToString();
         var downloadTimeout = new PageWaitForFunctionOptions { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds };
@@ -65,9 +68,13 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
         await Page.WaitForFunctionAsync($"() => localStorage.getItem('{stayOnBlazorServerKey}') !== null");
         await Page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null, downloadTimeout);
 
-        foreach (var nextVisit in new[] { 2, 3 })
+        foreach (var nextVisit in (int[])[2, 3, .. fastVisits ?? []])
         {
             visit = nextVisit;
+            if (visit == fastVisits?[0])
+            {
+                await devTools.SendAsync("Emulation.setCPUThrottlingRate", new Dictionary<string, object> { ["rate"] = 1 });
+            }
             await Page.GotoAsync(url);
             await Page.WaitForBlazorInteractive();
             Assert.Contains(visit, circuits, $"Visit {visit} of a slow device runs on a circuit.");

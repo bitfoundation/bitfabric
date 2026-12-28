@@ -7,7 +7,7 @@ namespace Boilerplate.LandingPage.Server.Features.Email;
 
 public sealed partial class LandingEmailService(IServiceProvider serviceProvider, HtmlRenderer htmlRenderer, LandingServerSettings settings, ILogger<LandingEmailService> logger)
 {
-    public async Task SendAsync<TTemplate>(string toEmail, string subject, CultureInfo culture, Dictionary<string, object?> parameters, CancellationToken cancellationToken)
+    public async Task SendAsync<TTemplate>(string toEmail, string subject, CultureInfo culture, Dictionary<string, object?> parameters, Uri oneClickUnsubscribeUrl, CancellationToken cancellationToken)
         where TTemplate : IComponent
     {
         var body = await htmlRenderer.Dispatcher.InvokeAsync(async () =>
@@ -30,6 +30,9 @@ public sealed partial class LandingEmailService(IServiceProvider serviceProvider
             .Subject(subject)
             .SetFrom(settings.Email.DefaultFromEmail, settings.Email.DefaultFromName)
             .Body(body, isHtml: true)
+            // The Unsubscribe button mail apps show beside the sender, which posts here without opening a page (RFC 8058)
+            .Header("List-Unsubscribe", $"<{oneClickUnsubscribeUrl}>")
+            .Header("List-Unsubscribe-Post", "List-Unsubscribe=One-Click")
             .SendAsync(cancellationToken);
 
         if (result.Successful is false)
@@ -69,9 +72,13 @@ public static class LandingEmailServiceCollectionExtensions
         var port = endpoint.Port is -1 ? 25 : endpoint.Port;
         var userName = values.GetValueOrDefault("UserName");
         var password = values.GetValueOrDefault("Password");
-        var enableSsl = values.GetValueOrDefault("EnableSsl", port is 465 or 587 ? "true" : "false").Equals("false", StringComparison.OrdinalIgnoreCase) is false;
 
-        healthChecks.AddCheck("smtp", new SmtpHealthCheck(new(endpoint.Host, port, userName ?? string.Empty, password ?? string.Empty, enableSsl)), tags: smtpTags);
+        if (port is 465)
+            throw new InvalidOperationException("ConnectionStrings:smtp names port 465, whose encryption .NET's SmtpClient doesn't speak. Use the provider's port 587.");
+
+        var enableSsl = values.GetValueOrDefault("EnableSsl", port is 587 ? "true" : "false").Equals("false", StringComparison.OrdinalIgnoreCase) is false;
+
+        healthChecks.AddCheck("smtp", new KeptHealthCheck(new SmtpHealthCheck(new(endpoint.Host, port, userName ?? string.Empty, password ?? string.Empty, enableSsl))), tags: smtpTags);
 
         services.AddFluentEmail(settings.Email.DefaultFromEmail)
             .AddSmtpSender(() =>

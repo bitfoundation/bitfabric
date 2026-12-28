@@ -76,7 +76,7 @@ public class TourUITests : WorkbenchPageTest
         await ExpectTheBoardsFlow();
 
         await Advance(WorkbenchStrings.HomeWhyManyAppsTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing-minimal"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing"));
         await Expect(View().GetByRole(AriaRole.Heading, new() { Name = MinimalStrings.HeroTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
 
         await Advance(WorkbenchStrings.HomeWhySafeTitle);
@@ -107,7 +107,7 @@ public class TourUITests : WorkbenchPageTest
             await Advance(title);
         }
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing-minimal"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing"));
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
 
@@ -129,7 +129,7 @@ public class TourUITests : WorkbenchPageTest
             await Advance(title);
         }
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing-minimal"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing"));
         await Expect(View().Locator(".lp-minimal")).ToBeVisibleAsync();
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourBack, Exact = true }));
@@ -221,7 +221,7 @@ public class TourUITests : WorkbenchPageTest
         //#endif
 
         await Advance(WorkbenchStrings.HomeWhyManyAppsTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing-minimal"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing"));
         await ExpectAboveTheCard(Views.First);
 
         await Advance(WorkbenchStrings.HomeWhySafeTitle);

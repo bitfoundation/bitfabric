@@ -747,13 +747,13 @@
     <data name="CategoryLandingPages" xml:space="preserve">
         <value>Landingssider</value>
     </data>
-    <data name="LandingMinimalTitle" xml:space="preserve">
-        <value>Landingsside: Notch</value>
+    <data name="LandingTitle" xml:space="preserve">
+        <value>Landingsside</value>
     </data>
-    <data name="LandingMinimalDescription" xml:space="preserve">
-        <value>Et af landingssidens eksempler med sit eget tema og uden appens skal omkring sig: en venteliste, en telefondemo, der virker, lys og mørk tilstand og højre mod venstre.</value>
+    <data name="LandingDescription" xml:space="preserve">
+        <value>Landingssidens eksempler, hvert med sit eget tema og uden appens skal omkring sig: forsiden, de juridiske sider og ventelisten med dens e-mails, lys og mørk tilstand og højre mod venstre.</value>
     </data>
-    <data name="LandingMinimalCaption" xml:space="preserve">
+    <data name="LandingCaption" xml:space="preserve">
         <value>Én linje om dagen</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
@@ -785,6 +785,33 @@
     </data>
     <data name="LandingPageNotFound" xml:space="preserve">
         <value>Manglende side</value>
+    </data>
+    <data name="LandingSwitchSample" xml:space="preserve">
+        <value>Eksempel</value>
+    </data>
+    <data name="LandingPageConfirm" xml:space="preserve">
+        <value>Bekræft e-mailadressen</value>
+    </data>
+    <data name="LandingPageUnsubscribe" xml:space="preserve">
+        <value>Forlad ventelisten</value>
+    </data>
+    <data name="LandingPageError" xml:space="preserve">
+        <value>Fejlside</value>
+    </data>
+    <data name="LandingPageConfirmationEmail" xml:space="preserve">
+        <value>Bekræftelsesmail</value>
+    </data>
+    <data name="LandingPageLaunchEmail" xml:space="preserve">
+        <value>Lanceringsmail</value>
+    </data>
+    <data name="LandingSwitchSuggestion" xml:space="preserve">
+        <value>Sprogforslag</value>
+    </data>
+    <data name="LandingSuggestionHidden" xml:space="preserve">
+        <value>Skjult</value>
+    </data>
+    <data name="LandingSuggestionShown" xml:space="preserve">
+        <value>Når browserens sprog er et andet</value>
     </data>
     <data name="Progress" xml:space="preserve">
         <value>Fremskridt</value>

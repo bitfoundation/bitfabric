@@ -8,6 +8,8 @@ public partial class WaitlistConfirmationEmail
 
     [Parameter] public string AccentColor { get; set; } = "#17171A";
 
+    [Parameter] public LandingCompany Company { get; set; } = default!;
+
     [Parameter] public Uri ConfirmUrl { get; set; } = default!;
 
     [Parameter] public Uri UnsubscribeUrl { get; set; } = default!;

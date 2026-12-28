@@ -1,6 +1,5 @@
 using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Localization;
-using Boilerplate.LandingPage.Client.Resources;
 using Boilerplate.LandingPage.Client.Infrastructure.Services;
 
 namespace Boilerplate.Workbench.Components.Pages.LandingPages.Data;

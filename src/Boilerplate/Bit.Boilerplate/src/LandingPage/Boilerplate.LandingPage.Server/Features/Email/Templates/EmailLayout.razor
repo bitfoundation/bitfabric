@@ -1,3 +1,5 @@
+@* Named here, as the Workbench builds the emails too *@
+@namespace Boilerplate.LandingPage.Server.Features.Email.Templates
 <!DOCTYPE html>
 <html lang="@CultureInfo.CurrentUICulture.Name" dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
 <head>
@@ -24,6 +26,8 @@
                         <td style="padding:16px 4px 0;font-size:12px;line-height:1.6;color:#71717A">
                             @L[nameof(LandingStrings.EmailFooter), SiteName]
                             <a href="@UnsubscribeUrl" style="color:#71717A">@L[nameof(LandingStrings.EmailUnsubscribe)]</a>
+                            <br /><bdi>@Company.LegalName, @Company.Address</bdi>
+                            <br /><a href="mailto:@Company.Email" style="color:#71717A">@Company.Email</a>
                         </td>
                     </tr>
                 </table>

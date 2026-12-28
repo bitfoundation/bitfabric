@@ -220,10 +220,10 @@
         <value>Derselbe Assistent, diesmal als Tab am Rand der Seite: Ein Klick öffnet ihn in einem Seitenbereich.</value>
     </data>
     <data name="LanguagesTitle" xml:space="preserve">
-        <value>Zwei Sprachen, beide Richtungen</value>
+        <value>Viele Sprachen, beide Richtungen</value>
     </data>
     <data name="LanguagesBody" xml:space="preserve">
-        <value>Jede Seite gibt es auf Englisch und Persisch, einschließlich rechts-nach-links, jeweils unter eigener Adresse, und einem Besucher, dessen Browser die andere Sprache bevorzugt, wird sie einmal angeboten. Schalten Sie die Lokalisierung aus, und die Website ist nur auf Englisch.</value>
+        <value>Jede Seite gibt es in allen Sprachen dieses Menüs, einschließlich rechts-nach-links, jeweils unter eigener Adresse, und einem Besucher, dessen Browser eine andere Sprache bevorzugt, wird sie angeboten. Schalten Sie die Lokalisierung aus, und die Website ist nur auf Englisch.</value>
     </data>
     <data name="ThemeTitle" xml:space="preserve">
         <value>Hell und dunkel</value>
@@ -271,7 +271,7 @@
         <value>Datenschutzeinstellungen</value>
     </data>
     <data name="PrivacyBody" xml:space="preserve">
-        <value>Fehler werden vom ersten Moment an gemeldet; Geschwindigkeit und Nutzungsstatistiken nur mit Einwilligung und ohne Cookies. Besucher ändern ihre Auswahl hier jederzeit.</value>
+        <value>Fehler und die Ladegeschwindigkeit werden vom ersten Moment an gemeldet; Nutzungsstatistiken nur mit Einwilligung und ohne Cookies. Besucher ändern ihre Auswahl hier jederzeit.</value>
     </data>
     <data name="LegalTitle" xml:space="preserve">
         <value>Rechtliche Seiten, ausgefüllt</value>

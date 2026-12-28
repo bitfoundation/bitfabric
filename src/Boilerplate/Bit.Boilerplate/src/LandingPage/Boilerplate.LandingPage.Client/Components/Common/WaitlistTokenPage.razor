@@ -6,7 +6,7 @@
     <div class="lp-token-card">
         @if (isDone)
         {
-            <h1>@(isConfirm ? Localizer[nameof(LandingStrings.WaitlistConfirmedTitle)] : Localizer[nameof(LandingStrings.WaitlistUnsubscribedTitle)])</h1>
+            <h1 tabindex="-1" @ref="doneTitle">@(isConfirm ? Localizer[nameof(LandingStrings.WaitlistConfirmedTitle)] : Localizer[nameof(LandingStrings.WaitlistUnsubscribedTitle)])</h1>
             @if (isConfirm)
             {
                 <p>@Localizer[nameof(LandingStrings.WaitlistConfirmedBody), position.ToString("N0", CurrentCulture)]</p>

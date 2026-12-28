@@ -139,7 +139,7 @@
         <value>Vad vi samlar in</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>När du går med i väntelistan: din e-postadress, ditt förnamn om du anger det, plattformarna du valde, ditt språk och sidan som ledde dig hit. När du använder chatten: dina frågor, som skickas till en AI-leverantör för att besvaras och inte sparas hos oss. Din webbläsare behåller konversationen tills du stänger fliken. Endast med ditt samtycke: vilka sidor som läses och vilka knappar som trycks, utan cookies och utan att avslöja vem du är. Alltid: hur snabbt sidorna laddas och felen som webbplatsen stöter på i din webbläsare, utan att avslöja vem du är, och serverns loggar över förfrågningar, inklusive IP-adresser, som sparas en kort tid av säkerhetsskäl.</value>
+        <value>När du går med i väntelistan: din e-postadress, plattformarna du valde, om du vill ha produktnyheter, ditt språk, sidan och kampanjen som ledde dig hit, och när du gick med och bekräftade. När du använder chatten: dina frågor, som skickas till en AI-leverantör för att besvaras och inte sparas hos oss. Din webbläsare behåller konversationen tills du stänger fliken. Endast med ditt samtycke: vilka sidor som läses och vilka knappar som trycks, utan cookies och utan att avslöja vem du är. Alltid: hur snabbt sidorna laddas och felen som webbplatsen stöter på i din webbläsare, utan att avslöja vem du är, och serverns loggar över förfrågningar, inklusive IP-adresser, som sparas en kort tid av säkerhetsskäl.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Varför vi får använda dem</value>
@@ -163,7 +163,7 @@
         <value>Dina rättigheter</value>
     </data>
     <data name="LegalPrivacy6Body" xml:space="preserve">
-        <value>Du kan begära en kopia av dina uppgifter, få dem rättade eller raderade, invända mot hur de används och när som helst återkalla ditt samtycke via integritetsinställningarna i sidfoten. Du kan också klaga hos din dataskyddsmyndighet.</value>
+        <value>Du kan begära en kopia av dina uppgifter, få dem rättade eller raderade, invända mot hur de används och när som helst återkalla ditt samtycke: för användningsstatistiken i integritetsinställningarna i sidfoten, för väntelistan med avregistreringslänken i dess mejl eller genom att skriva till {1}. Du kan också klaga hos din dataskyddsmyndighet.</value>
     </data>
     <data name="LegalTermsTitle" xml:space="preserve">
         <value>Användarvillkor</value>
@@ -211,7 +211,7 @@
         <value>Dina val</value>
     </data>
     <data name="LegalCookies1Body" xml:space="preserve">
-        <value>Ljust eller mörkt läge, ditt svar på integritetsfrågan och meddelandena du har stängt, så att de inte frågas eller visas igen. De stannar på din enhet och skickas aldrig till oss.</value>
+        <value>Ljust eller mörkt läge, ditt svar på integritetsfrågan och meddelandena du har stängt, så att de inte frågas eller visas igen. Även om din enhet är långsam, så att webbplatsen startar på ett lättare sätt. De stannar på din enhet och skickas aldrig till oss.</value>
     </data>
     <data name="LegalCookies2Title" xml:space="preserve">
         <value>Användningsstatistik</value>
@@ -226,10 +226,10 @@
         <value>Filerna som sidan körs på sparas till ditt nästa besök, så att den öppnas snabbare. Rensa dem i webbläsarens webbplatsinställningar när du vill.</value>
     </data>
     <data name="LegalCookies4Title" xml:space="preserve">
-        <value>Din chatt</value>
+        <value>Det du skriver</value>
     </data>
     <data name="LegalCookies4Body" xml:space="preserve">
-        <value>Din konversation med chatten, så att den fortsätter efter en omladdning eller på en annan sida i samma exempel. Den sparas bara i den här fliken, försvinner när du stänger den och når oss bara som en del av din nästa fråga.</value>
+        <value>Din konversation med chatten, så att den fortsätter efter en omladdning eller på en annan sida på den här webbplatsen. Den sparas bara i den här fliken, försvinner när du stänger den och når oss bara som en del av din nästa fråga. En e-postadress som du skriver för väntelistan sparas på samma sätt tills du går med.</value>
     </data>
     <data name="LegalImprintTitle" xml:space="preserve">
         <value>Företagsuppgifter</value>

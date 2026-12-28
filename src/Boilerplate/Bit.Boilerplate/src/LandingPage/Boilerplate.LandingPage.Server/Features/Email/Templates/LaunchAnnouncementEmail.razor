@@ -1,4 +1,5 @@
-<EmailLayout SiteName="@SiteName" AccentColor="@AccentColor" UnsubscribeUrl="@UnsubscribeUrl" Preview="@L[nameof(LandingStrings.LaunchEmailPreview), SiteName]">
+@namespace Boilerplate.LandingPage.Server.Features.Email.Templates
+<EmailLayout SiteName="@SiteName" AccentColor="@AccentColor" Company="@Company" UnsubscribeUrl="@UnsubscribeUrl" Preview="@L[nameof(LandingStrings.LaunchEmailPreview), SiteName]">
     <h1 style="margin:0 0 12px;font-size:24px;line-height:1.3;font-weight:700;color:#17171A">@L[nameof(LandingStrings.LaunchEmailTitle), SiteName]</h1>
     <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#3F3F46">@L[nameof(LandingStrings.LaunchEmailBody)]</p>
     <table role="presentation" cellpadding="0" cellspacing="0">

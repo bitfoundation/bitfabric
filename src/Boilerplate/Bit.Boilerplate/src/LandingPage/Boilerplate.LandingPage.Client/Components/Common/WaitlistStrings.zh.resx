@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>电子邮件</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>名字（可选）</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>以下平台推出时通知我</value>
     </data>
@@ -143,6 +140,9 @@
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
         <value>我们已向 {0} 发送了确认链接。打开它即可保留你的位置：第 {1} 位。</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>换一个邮箱地址</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
         <value>你已在名单上，排在第 {0} 位。</value>

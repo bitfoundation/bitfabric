@@ -108,7 +108,7 @@ public static class LandingFacts
 
     public static readonly GuideExcerpt Endpoints = new(MiddlewaresFile, """
         app.MapGet("/alive", () => Results.Ok()).ExcludeFromDescription();
-        app.MapHealthChecks("/health").CacheOutput(LandingOutputCaches.Health);
+        app.MapHealthChecks("/health");
 
         app.MapLandingSeo();
         app.MapLandingWebManifests();
@@ -156,12 +156,14 @@ public static class LandingFacts
             Task<WaitlistEntry?> FindByTokenAsync(string token, CancellationToken cancellationToken);
 
             Task UpdateAsync(WaitlistEntry entry, CancellationToken cancellationToken);
+
+            Task RemoveAsync(WaitlistEntry entry, CancellationToken cancellationToken);
         }
 
         // The waitlist is kept in memory, so it is gone on every restart. Keep it wherever suits you instead: a table in
         // your database, an endpoint of your API server, or your mailing list service. Implement IWaitlistStore and register it.
         public sealed class InMemoryWaitlistStore : IWaitlistStore
-        """, [1, 10, 11, 12]);
+        """, [1, 12, 13, 14]);
 
     public static readonly GuideExcerpt BotCheck = new(WaitlistServiceFile, """
         private static readonly TimeSpan minimumFillTime = TimeSpan.FromSeconds(2);
@@ -169,9 +171,9 @@ public static class LandingFacts
         public async Task<WaitlistJoinResult> JoinAsync(WaitlistJoinRequest request, Uri siteUrl, CancellationToken cancellationToken)
         {
             // A bot that filled in the honeypot or sent the form too fast gets a believable success, not a reason to retry
-            if (string.IsNullOrEmpty(request.Website) is false || TimeSpan.FromMilliseconds(request.ElapsedMilliseconds) < minimumFillTime)
+            if (string.IsNullOrEmpty(request.Website) is false || request.ElapsedMilliseconds < minimumFillTime.TotalMilliseconds)
             {
-                LogBotRejected(logger, request.Site);
+                LogBotRejected(logger, LandingSites.Find(request.Site)?.Key ?? "unknown");
                 return new(Position: Random.Shared.Next(200, 900), AlreadyJoined: false, ConfirmationSent: true);
             }
             // ...

@@ -14,7 +14,7 @@ public partial class WorkbenchViewPage
     private const string TourStoreDevice = "store-apple-iphone-69";
     private const string TourDataStatesAnchor = "data-states";
     private const string TourComponentsPage = "shifts";
-    private const string TourLandingPage = "landing-minimal";
+    private const string TourLandingPage = "landing";
     private const string TourBoard = "add-building";
 
     // A comment about the page as a whole: one written on the tour's live review step without pressing a spot first, or a

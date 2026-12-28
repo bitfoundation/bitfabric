@@ -1,6 +1,4 @@
 using Microsoft.Extensions.Localization;
-using Boilerplate.LandingPage.Client.Resources;
-using Boilerplate.LandingPage.Client.Infrastructure.Models;
 using Boilerplate.LandingPage.Client.Infrastructure.Services;
 
 namespace Boilerplate.Workbench.Components.Pages.LandingPages.Data;
@@ -8,7 +6,7 @@ namespace Boilerplate.Workbench.Components.Pages.LandingPages.Data;
 /// <summary>The landing page's waitlist without its server: every email gets the same place, a second time as one already on the list, and the data state makes joining wait or fail.</summary>
 public partial class WorkbenchWaitlistClient : IWaitlistClient
 {
-    private const int SamplePosition = 1204;
+    public const int SamplePosition = 1204;
 
     private readonly HashSet<string> joined = new(StringComparer.OrdinalIgnoreCase);
 

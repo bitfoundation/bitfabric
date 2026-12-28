@@ -1,3 +1,20 @@
+// A browser can refuse storage, which Blazor Auto, and the page's own code, read without asking first: there they get one
+// that lasts as long as the page
+for (const name of ['localStorage', 'sessionStorage']) {
+    try {
+        if (window[name]) continue;
+    } catch { /* Refused */ }
+
+    const items = new Map();
+    Object.defineProperty(window, name, {
+        value: {
+            getItem: key => items.get(key) ?? null,
+            setItem: (key, value) => { items.set(key, `${value}`); },
+            removeItem: key => { items.delete(key); }
+        }
+    });
+}
+
 window.landing = {
     // Each asset's download, so a caller asking while it's under way waits for the same one
     assets: new Map(),
@@ -84,6 +101,12 @@ window.landing = {
             if (!button) return;
             button.click();
         }
+    },
+
+    // What only the next visit needs, which App.razor leaves idle in a template so it doesn't hold up this one
+    prefetchNextVisit() {
+        const links = document.getElementById('next-visit');
+        if (links) document.head.append(links.content.cloneNode(true));
     }
 };
 

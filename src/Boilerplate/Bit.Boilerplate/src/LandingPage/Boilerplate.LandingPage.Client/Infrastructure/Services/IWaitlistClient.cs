@@ -27,16 +27,16 @@ internal sealed partial class HttpWaitlistClient : IWaitlistClient
 
     public async Task<WaitlistConfirmResult> ConfirmAsync(string token, CancellationToken cancellationToken)
     {
-        using var response = await PostAsync("api/waitlist/confirm", JsonContent.Create(new WaitlistTokenRequest(token), LandingJsonContext.Default.WaitlistTokenRequest), cancellationToken);
+        using var response = await PostAsync($"api/waitlist/confirm?token={Uri.EscapeDataString(token)}", null, cancellationToken);
         return (await response.Content.ReadFromJsonAsync(LandingJsonContext.Default.WaitlistConfirmResult, cancellationToken))!;
     }
 
     public async Task UnsubscribeAsync(string token, CancellationToken cancellationToken)
     {
-        using var response = await PostAsync("api/waitlist/unsubscribe", JsonContent.Create(new WaitlistTokenRequest(token), LandingJsonContext.Default.WaitlistTokenRequest), cancellationToken);
+        using var response = await PostAsync($"api/waitlist/unsubscribe?token={Uri.EscapeDataString(token)}", null, cancellationToken);
     }
 
-    private async Task<HttpResponseMessage> PostAsync(string url, HttpContent content, CancellationToken cancellationToken)
+    private async Task<HttpResponseMessage> PostAsync(string url, HttpContent? content, CancellationToken cancellationToken)
     {
         HttpResponseMessage response;
 

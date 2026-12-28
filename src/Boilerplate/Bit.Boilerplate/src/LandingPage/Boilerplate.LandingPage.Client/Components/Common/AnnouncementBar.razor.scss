@@ -1,4 +1,5 @@
 .lp-announcement {
+    padding-top: var(--lp-inset-top);
     background: var(--lp-announcement-bg, var(--lp-fg));
     color: var(--lp-announcement-fg, var(--lp-bg));
     font-size: .875rem;
