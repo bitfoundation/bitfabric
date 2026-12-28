@@ -1,6 +1,9 @@
 using Bit.Fabric.Server.Api;
 using Bit.Fabric.Server.Api.Features.Chatbot.VoiceCall;
 using Bit.Fabric.Shared.Features.Chatbot;
+using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Shared.Infrastructure.Services;
+using Microsoft.AspNetCore.SignalR.Client;
 using static Bit.Fabric.Tests.Features.Chatbot.TestVoiceCall;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
@@ -109,6 +112,60 @@ public class VoiceCallTests
 
         await server.ApiApp.StopAsync(cancellationToken);
         await openCall.HungUp.Task.WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
+    }
+
+    /// <summary>
+    /// A call reads the activity log once the caller confirmed it's them in the app's window, as the chat does (See
+    /// <see cref="AiChatConfirmsTheUserTests"/>), and isn't asked again in the same call.
+    /// </summary>
+    [TestMethod]
+    public async Task ACallConfirmsTheCaller()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var realtime = new TestRealtimeCallClient();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime)).Start(cancellationToken);
+
+        // With her password, which confirms nothing: a mailed code would.
+        var user = await TestUser.Create(server, cancellationToken);
+        await using var client = server.CreateAppClient();
+        await client.AuthManager.SignIn(new() { Email = user.Email, Password = user.Password }, cancellationToken);
+        var team = await client.GetController<ITenantController>().Create(new() { Name = $"t{Guid.NewGuid():N}"[..20], Title = "Test team" }, cancellationToken);
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(team.Id, cancellationToken));
+
+        await using var tab = await ConnectTab(client, cancellationToken);
+        var timesAsked = 0;
+        string? confirmedToken = null;
+        tab.On(SharedAppMessages.SHOW_ELEVATED_ACCESS_MODAL, () =>
+        {
+            timesAsked++;
+            return Task.FromResult(confirmedToken);
+        });
+
+        await Start(client, cancellationToken);
+        var sideband = realtime.Calls.Single().Sideband;
+
+        // ---- Turned down ----
+        Assert.DoesNotContain("\"rows\"", await ReadActivity("call-1"), "The activity log was read without a confirmation.");
+
+        // ---- Confirmed ----
+        await TestAccountUtils.Elevate(client, user.Email, cancellationToken);
+        confirmedToken = await client.Services.GetRequiredService<IAuthTokenProvider>().GetAccessToken();
+
+        Assert.Contains("\"rows\"", await ReadActivity("call-2"));
+        Assert.Contains("\"rows\"", await ReadActivity("call-3"));
+        Assert.AreEqual(2, timesAsked, "The caller was asked again after confirming.");
+
+        async Task<string> ReadActivity(string callId)
+        {
+            await sideband.Receive(ResponseDone(FunctionCall(callId, "GetActivity", "{}")));
+
+            var result = await sideband.NextToolResult(cancellationToken);
+            Assert.AreEqual(callId, (string?)result["item"]!["call_id"]);
+
+            return (string?)result["item"]!["output"] ?? "";
+        }
     }
 
     /// <summary>

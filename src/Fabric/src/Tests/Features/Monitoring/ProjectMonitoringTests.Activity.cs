@@ -64,6 +64,15 @@ public partial class ProjectMonitoringTests
         var environment = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
         await owner.GetController<IProjectsController>().Rename(new() { Id = environment.ProjectId, Name = "Contoso" }, TestContext.CancellationToken);
 
+        // The owner signed in with a password, which isn't the confirmation the Activity log page asks for.
+        await using (var unconfirmedMcp = await ConnectToMcp(server, await AccessTokenOf(owner)))
+        {
+            var unconfirmed = await Call(unconfirmedMcp, "GetActivity");
+            Assert.IsTrue(unconfirmed.TryGetProperty("message", out _), "The app's own session read the activity log without a recent confirmation.");
+            Assert.IsFalse(unconfirmed.TryGetProperty("rows", out _));
+        }
+
+        await EnterElevatedAccess(server, owner, IAuthTokenProvider.ParseAccessToken(await AccessTokenOf(owner), validateExpiry: false).GetEmail()!);
         await using var mcp = await ConnectToMcp(server, await AccessTokenOf(owner));
 
         var everything = await Call(mcp, "GetActivity");
