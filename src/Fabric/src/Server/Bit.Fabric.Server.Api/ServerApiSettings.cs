@@ -23,6 +23,12 @@ public partial class ServerApiSettings : ServerSharedSettings
     public string? WebAppUrl { get; set; }
 
     /// <summary>
+    /// This api's own public address, for work no request asks for, such as a health check. A request says its own
+    /// (<c>GetBaseUrl()</c>). A deployment sets it; empty elsewhere.
+    /// </summary>
+    public string? ServerApiUrl { get; set; }
+
+    /// <summary>
     /// The public site, bitfabric.co, which the landing page serves apart from the web app: the pages the AI evaluation
     /// reads. Null when the web app serves them, as it does in a test.
     /// </summary>

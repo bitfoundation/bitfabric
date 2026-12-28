@@ -148,6 +148,7 @@ jobs:
       env:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
+        ServerApiUrl: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
         GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         AdsPushVapid.PublicKey: ${{ secrets.ADMINPANEL_PUBLIC_VAPIDKEY }}

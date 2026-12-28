@@ -368,6 +368,7 @@ public static class LoggingFacts
         ["`sms`", "Fetches the Twilio account and requires it to be active.", "Messaging"],
         //#if (signalR == true)
         ["`azureSignalR`", "Calls the service's health API, and with an `AccessKey` also a signed user lookup. Only 200 or 404 passes; a wrong key answers 401.", "Messaging"],
+        ["`appHub`", "Connects to the app's own hub at `ServerApiUrl`, its public address, over a WebSocket. A CDN or a reverse proxy with WebSockets turned off fails it, while every other request still gets through.", "Messaging"],
         //#endif
         //#if (notification == true)
         ["`webPush`", "Sends a web push signed with the VAPID keys to a subscription FCM, Chrome's push service, never issued. FCM checks the signature first, so \"subscription expired\" (410) is a pass; a public key of another private key, a server clock that is off or an unreachable FCM fails it. Mozilla's and Apple's push services aren't asked: they don't check the signature first.", "Messaging"],
@@ -396,6 +397,9 @@ public static class LoggingFacts
     public static readonly string[][] CacheRows =
     [
         ["5 minutes", "The rest: `smtp`, the sign-in checks"
+            //#if (signalR == true)
+            + ", `appHub`"
+            //#endif
             //#if (captcha == "reCaptcha")
             + ", `reCaptcha`"
             //#endif
