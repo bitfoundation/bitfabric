@@ -121,14 +121,14 @@
   <data name="LicensePageTitle" xml:space="preserve">
     <value>La licencia de tu proyecto</value>
   </data>
-  <data name="LicenseCheckingSignIn" xml:space="preserve">
-    <value>Comprobando tu inicio de sesión</value>
+  <data name="LicensePageLoading" xml:space="preserve">
+    <value>Cargando</value>
   </data>
   <data name="LicenseFreeFor" xml:space="preserve">
     <value>Una licencia gratuita para {0}</value>
   </data>
   <data name="LicenseWhatAProjectIs" xml:space="preserve">
-    <value>Un proyecto es un sistema con sus propios datos: una caja registradora y su back office en un mismo servidor son un solo proyecto.</value>
+    <value>Un proyecto es una aplicación creada a partir de nuestra plantilla de proyecto, en todos los entornos donde se ejecuta. La licencia gratuita es para el primer proyecto de tu cuenta: obtenla solo para un proyecto tuyo.</value>
   </data>
   <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
     <value>El equipo que la tiene</value>
@@ -141,6 +141,9 @@
   </data>
   <data name="LicenseNameYourTeam" xml:space="preserve">
     <value>Una licencia pertenece a un equipo. Ponle nombre al tuyo; puedes invitar a los demás más tarde.</value>
+  </data>
+  <data name="LicenseInvitedToATeam" xml:space="preserve">
+    <value>¿Te han invitado a un equipo? Acepta primero la invitación.</value>
   </data>
   <data name="LicenseTeamNameExample" xml:space="preserve">
     <value>Por ejemplo, Contoso</value>
@@ -161,7 +164,7 @@
     <value>{0} tiene su licencia</value>
   </data>
   <data name="LicenseFreeForUntil" xml:space="preserve">
-    <value>Gratuita, para {0}, hasta el {1}.</value>
+    <value>Gratuita, para {0}, hasta el {1}. Renovarla es gratis.</value>
   </data>
   <data name="LicenseBitPicksItUp" xml:space="preserve">
     <value>Si bit está esperando en tu terminal, recoge la licencia por sí solo y continúa.</value>
@@ -245,13 +248,16 @@
     <value>bit Fabric la conoce cuando la aplicación está en la versión más reciente de bit Boilerplate, o cuando tu equipo obtiene su licencia.</value>
   </data>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
-    <value>Este proyecto ya tiene su licencia.</value>
+    <value>Este proyecto ya tiene su licencia, y el equipo que la tiene puede obtenerla de nuevo en app.bitfabric.co/licenses.</value>
+  </data>
+  <data name="LicenseRepositoryHadItsTrial" xml:space="preserve">
+    <value>Un repositorio de git recibe una sola prueba, y este ya tiene una prueba o una licencia. Dale a esta aplicación un repositorio propio: su despliegue seguro y más cosas dependen de ello, y los repositorios no cuestan nada ni tienen límite de cantidad.</value>
   </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
-    <value>La licencia gratuita de su cuenta ya la usa otro proyecto. La licencia de este proyecto viene con el plan Pro.</value>
+    <value>Tu cuenta ya ha usado su licencia gratuita para otro proyecto. La licencia de este proyecto viene con el plan Pro.</value>
   </data>
   <data name="LicenseFreeLicensesUsed" xml:space="preserve">
-    <value>Las {0} licencias gratuitas de su cuenta ya las usan otros proyectos. La licencia de este proyecto viene con el plan Pro.</value>
+    <value>Tu cuenta ya ha usado sus {0} licencias gratuitas para otros proyectos. La licencia de este proyecto viene con el plan Pro.</value>
   </data>
   <data name="LicenseSeeThePlans" xml:space="preserve">
     <value>Ver los planes</value>
@@ -266,7 +272,7 @@
     <value>Falta el id del proyecto. Vuelve a ejecutar el comando bit en la carpeta del proyecto para obtener un enlace nuevo.</value>
   </data>
   <data name="LicenseProjectNameInvalid" xml:space="preserve">
-    <value>El nombre del proyecto de este enlace no es uno que bit dé a un proyecto: solo letras, dígitos, guiones bajos y puntos. Ejecuta bit license en la carpeta del proyecto para obtener un enlace nuevo.</value>
+    <value>El nombre del proyecto de este enlace no es uno que bit dé a un proyecto: solo letras, dígitos, guiones bajos y puntos. Corrige el nombre en el bit.json del proyecto y luego ejecuta bit license en su carpeta para obtener un enlace nuevo.</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>Falta el primer commit del proyecto. Haz commit del proyecto en git y luego vuelve a ejecutar el comando bit en su carpeta.</value>

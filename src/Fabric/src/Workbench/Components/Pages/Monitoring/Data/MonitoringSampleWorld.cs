@@ -16,13 +16,19 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
     public const string SampleApprovalState = "workbench-sample-approval";
 
     private List<SampleProject>? projects;
-    private readonly Dictionary<string, (AddressProbeResultDto Found, string? Name)> approvals = [];
+    private readonly Dictionary<string, (AddressProbeResultDto Found, StartConnectRequestDto Request)> approvals = [];
 
     /// <summary>The projects, in the order the server lists them; created on first use.</summary>
     public List<SampleProject> Projects => projects ??= create(MonitoringSamples.Now());
 
     /// <summary>A team created on the projects page: it has no project yet.</summary>
     public bool IsNewTeam { get; set; }
+
+    /// <summary>The environment's name a colleague gives to another app of the project while the add page is open.</summary>
+    public string NameTakenMeanwhile { get; set; } = "";
+
+    /// <summary>What the created team is called, which a license issued to it names.</summary>
+    public string? NewTeamTitle { get; private set; }
 
     /// <summary>Raised when the projects page creates a team, so its host shows the new team.</summary>
     public event Action? TeamCreated;
@@ -33,6 +39,9 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
         => Projects.FirstOrDefault(project => project.Id == id) ?? throw new ResourceNotFoundException(AppStrings.ResourceNotFoundException);
 
     public SampleProject? Find(string key) => Projects.FirstOrDefault(project => project.Key == key);
+
+    /// <summary>The environments of a project, as the projects stand-in groups them.</summary>
+    public IEnumerable<SampleProject> EnvironmentsOf(Guid projectId) => Projects.Where(project => (project.ProjectId ?? project.Id) == projectId);
 
     public SampleProject? FindBySlug(string? slug) => Projects.FirstOrDefault(project => string.Equals(project.StatusPage.Slug, slug, StringComparison.OrdinalIgnoreCase));
 
@@ -50,17 +59,21 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
         throw new ResourceNotFoundException(AppStrings.ResourceNotFoundException);
     }
 
-    public void CreateTeam()
+    /// <returns>Whether a host shows the new team, in place of the page that created it.</returns>
+    public bool CreateTeam(string? title)
     {
         IsNewTeam = true;
+        NewTeamTitle = title;
         TeamCreated?.Invoke();
+
+        return TeamCreated is not null;
     }
 
     /// <summary>Starts an approval in the customer's app: the address of its sample approval page, with the state it comes back with.</summary>
-    public string BeginApproval(AddressProbeResultDto found, string? name)
+    public string BeginApproval(AddressProbeResultDto found, StartConnectRequestDto request)
     {
         var state = Guid.NewGuid().ToString("N");
-        approvals[state] = (found, name);
+        approvals[state] = (found, request);
 
         return $"{found.ServerAddress ?? found.Address}/api/v1/OAuth/Authorize?response_type=code&client_id=bit-fabric&scope=monitoring&state={state}";
     }
@@ -74,10 +87,10 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
     }
 
     /// <summary>
-    /// The approval came back with a code: the app it was asked of is added, or reconnected when it is watched already. The
-    /// sample state of the add page's cases stands for Taskbloom.
+    /// The approval came back with a code: the app it was asked of is added, as a project of its own or in the one it was
+    /// asked for, or reconnected when it is watched already. The sample state of the add page's cases stands for Taskbloom.
     /// </summary>
-    public SampleProject CompleteApproval(string? state, string? name)
+    public SampleProject CompleteApproval(string? state)
     {
         if (state is null || (approvals.Remove(state, out var approval) is false && state != SampleApprovalState))
             throw new BadRequestException(AppStrings.MonitoringApprovalExpired);
@@ -95,7 +108,10 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
             return existing;
         }
 
-        var added = MonitoringSamples.NewlyConnected(now, found, name ?? approval.Name);
+        var joined = approval.Request?.ProjectId is { } projectId ? EnvironmentsOf(projectId).FirstOrDefault() : null;
+        var added = MonitoringSamples.NewlyConnected(now, found, joined?.Name ?? approval.Request?.Name);
+        added.ProjectId = approval.Request?.ProjectId;
+        added.Environment = approval.Request?.Environment ?? found.Environment ?? added.Environment;
         Projects.Insert(0, added);
         IsNewTeam = false;
 

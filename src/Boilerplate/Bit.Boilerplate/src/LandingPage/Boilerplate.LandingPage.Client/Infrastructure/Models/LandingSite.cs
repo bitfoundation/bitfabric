@@ -10,6 +10,22 @@ public enum LandingPlatform
     Web
 }
 
+public static class LandingPlatforms
+{
+    /// <summary>The platform a browser runs on, or null for one no store link is for, such as ChromeOS.</summary>
+    public static LandingPlatform? FromUserAgent(string userAgent)
+    {
+        return Has("iPhone") || Has("iPad") || Has("iPod") ? LandingPlatform.iOS
+            : Has("Android") ? LandingPlatform.Android
+            : Has("Windows") ? LandingPlatform.Windows
+            : Has("Macintosh") ? LandingPlatform.macOS
+            : Has("Linux") && Has("CrOS") is false ? LandingPlatform.Linux
+            : null;
+
+        bool Has(string name) => userAgent.Contains(name, StringComparison.OrdinalIgnoreCase);
+    }
+}
+
 public enum LandingPlatformStatus
 {
     Live,
@@ -41,6 +57,9 @@ public sealed record LandingCompany
     public string? VatId { get; init; }
 
     public string? Representative { get; init; }
+
+    /// <summary>When the legal texts last changed, which each legal page shows.</summary>
+    public required DateOnly LegalUpdatedOn { get; init; }
 }
 
 public sealed record LandingSite

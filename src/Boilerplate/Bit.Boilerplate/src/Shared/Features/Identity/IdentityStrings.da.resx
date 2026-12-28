@@ -227,8 +227,8 @@
     <value>Aktuel session</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>Du har brugt {1} af de {0} enheder, der giver adgang til alle funktioner.
-Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</value>
+    <value>Enheder med fuld adgang: {1} af {0} på tværs af hele din konto.
+Enheder ud over det logger ind med færre funktioner.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>Andre sessioner</value>

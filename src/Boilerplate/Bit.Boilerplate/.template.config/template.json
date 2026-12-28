@@ -972,6 +972,7 @@
                     "condition": "(module != Sales)",
                     "exclude": [
                         "src/Tests/Features/Identity/SignInFromProductPageTests.cs",
+                        "src/Tests/Features/Products/ProductPageTakesASecondTryTests.cs",
                         "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs",
                         "src/Tests/Features/Products/ShoppersRateAndReviewProductsTests.cs",
                         "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs",

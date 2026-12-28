@@ -121,14 +121,14 @@
   <data name="LicensePageTitle" xml:space="preserve">
     <value>Your project's license</value>
   </data>
-  <data name="LicenseCheckingSignIn" xml:space="preserve">
-    <value>Checking your sign-in</value>
+  <data name="LicensePageLoading" xml:space="preserve">
+    <value>Loading</value>
   </data>
   <data name="LicenseFreeFor" xml:space="preserve">
     <value>A free license for {0}</value>
   </data>
   <data name="LicenseWhatAProjectIs" xml:space="preserve">
-    <value>A project is one system with its own data: a till and its back office on one server are one project.</value>
+    <value>A project is one app made from our project template, in every environment it runs in. A free license is for your account's first project: get it only for a project of your own.</value>
   </data>
   <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
     <value>The team that holds it</value>
@@ -141,6 +141,9 @@
   </data>
   <data name="LicenseNameYourTeam" xml:space="preserve">
     <value>A license belongs to a team. Name yours; you can invite the others later.</value>
+  </data>
+  <data name="LicenseInvitedToATeam" xml:space="preserve">
+    <value>Invited to a team? Accept it first.</value>
   </data>
   <data name="LicenseTeamNameExample" xml:space="preserve">
     <value>Such as Contoso</value>
@@ -161,7 +164,7 @@
     <value>{0} has its license</value>
   </data>
   <data name="LicenseFreeForUntil" xml:space="preserve">
-    <value>Free, for {0}, until {1}.</value>
+    <value>Free, for {0}, until {1}. Renewing it is free.</value>
   </data>
   <data name="LicenseBitPicksItUp" xml:space="preserve">
     <value>If bit is waiting in your terminal, it picks the license up by itself and carries on.</value>
@@ -245,13 +248,16 @@
     <value>bit Fabric learns it once the app is on the newest bit Boilerplate, or once your team gets its license.</value>
   </data>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
-    <value>This project already has its license.</value>
+    <value>This project already has its license, which app.bitfabric.co/licenses gives again to the team that holds it.</value>
+  </data>
+  <data name="LicenseRepositoryHadItsTrial" xml:space="preserve">
+    <value>A git repository gets one trial, and this one already has a trial or a license. Give this app a repository of its own: its safe deployment and more depend on it, and repositories cost nothing and have no limit in number.</value>
   </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
-    <value>Your account's free license is already in use by another project. A license for this project comes with the Pro plan.</value>
+    <value>Your account has already used its free license for another project. A license for this project comes with the Pro plan.</value>
   </data>
   <data name="LicenseFreeLicensesUsed" xml:space="preserve">
-    <value>Your account's {0} free licenses are already in use by other projects. A license for this project comes with the Pro plan.</value>
+    <value>Your account has already used its {0} free licenses for other projects. A license for this project comes with the Pro plan.</value>
   </data>
   <data name="LicenseSeeThePlans" xml:space="preserve">
     <value>See the plans</value>
@@ -266,7 +272,7 @@
     <value>The project's id is missing. Run the bit command in the project's folder again for a new link.</value>
   </data>
   <data name="LicenseProjectNameInvalid" xml:space="preserve">
-    <value>The project name in this link isn't one bit gives a project: only letters, digits, underscores and dots. Run bit license in the project's folder for a new link.</value>
+    <value>The project name in this link isn't one bit gives a project: only letters, digits, underscores and dots. Correct the name in the project's bit.json, then run bit license in its folder for a new link.</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>The project's first commit is missing. Commit the project to git, then run the bit command in its folder again.</value>

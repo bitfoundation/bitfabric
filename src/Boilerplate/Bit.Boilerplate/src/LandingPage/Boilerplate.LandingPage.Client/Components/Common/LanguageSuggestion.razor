@@ -4,7 +4,7 @@
 {
     <aside class="lp-lang-suggestion" lang="@suggested.Name" dir="@(suggested.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
         <p>@LandingCultures.Suggestions[suggested.Name].Suggestion</p>
-        <a href="@target" hreflang="@suggested.Name">@LandingCultures.Suggestions[suggested.Name].Switch</a>
-        <BitButton Variant="BitVariant.Text" Color="BitColor.PrimaryForeground" IconName="@BitIconName.Cancel" Title="@Localizer[nameof(LandingStrings.Dismiss)]" OnClick="Dismiss" />
+        <a href="@Target(suggested)" hreflang="@suggested.Name">@LandingCultures.Suggestions[suggested.Name].Switch</a>
+        <BitButton lang="@CurrentCulture.Name" Variant="BitVariant.Text" Color="BitColor.PrimaryForeground" IconName="@BitIconName.Cancel" Title="@Localizer[nameof(LandingStrings.Dismiss)]" OnClick="Dismiss" />
     </aside>
 }

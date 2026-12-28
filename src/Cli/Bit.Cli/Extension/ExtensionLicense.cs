@@ -21,8 +21,9 @@ public enum LicenseWait
 
 /// <param name="Ends">When the trial or the license ends.</param>
 /// <param name="WorksUntil">When bit stops, for a license that has ended but still works.</param>
-/// <param name="Link">The page on bitfabric.co that makes the project its license once the user signs in.</param>
-public sealed record LicenseNotice(LicenseNoticeKind Kind, DateTimeOffset? Ends, DateTimeOffset? WorksUntil, string Link);
+/// <param name="Link">The page on bitfabric.co that makes the project its license once the user signs in; null when another license wouldn't help.</param>
+/// <param name="Reason">What to do then, as bit's commands say it, in English.</param>
+public sealed record LicenseNotice(LicenseNoticeKind Kind, DateTimeOffset? Ends, DateTimeOffset? WorksUntil, string? Link, string? Reason);
 
 /// <summary>
 /// The project's license, as bit's own commands check it (<see cref="LicenseCheck"/>): nothing for the first two weeks of
@@ -74,8 +75,10 @@ public sealed class ExtensionLicense(CliServices cli, ExtensionProject project) 
 
         var status = await check.EvaluateAsync(bitJson, bitJson.License, cancellationToken);
 
-        if (status.Lines.Any(line => line.Link) is false)
+        if (status.Lines.LastOrDefault() is not { } line || (line.Link is null && status.Stops is false))
             return null;
+
+        var (text, link) = await check.CompleteAsync(bitJson, status, line, waits: true, cancellationToken);
 
         var now = cli.License.Clock.GetUtcNow();
         var kind = status.License switch
@@ -87,7 +90,7 @@ public sealed class ExtensionLicense(CliServices cli, ExtensionProject project) 
             null => LicenseNoticeKind.NoLicense
         };
 
-        return new(kind, status.License?.Expires, status.License?.Expires + LicenseCheck.Grace, await check.LinkAsync(bitJson, status, cancellationToken));
+        return new(kind, status.License?.Expires, status.License?.Expires + LicenseCheck.Grace, link, link is null ? text : null);
     }
 
     private async Task WaitAsync(CancellationToken cancellationToken)
@@ -107,6 +110,8 @@ public sealed class ExtensionLicense(CliServices cli, ExtensionProject project) 
                     got = await check.ClaimAsync(bitJson, cancellationToken);
                 }
             }
+
+            Notice = await FindAsync(cancellationToken);
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {
@@ -122,7 +127,8 @@ public sealed class ExtensionLicense(CliServices cli, ExtensionProject project) 
             outcome = got.Stops ? LicenseWait.Refused : LicenseWait.Got;
         }
 
-        Notice = await FindAsync(cancellationToken);
+        // The pages draw again on Changed, while this task is still running.
+        waiting = null;
         Changed?.Invoke(outcome);
     }
 

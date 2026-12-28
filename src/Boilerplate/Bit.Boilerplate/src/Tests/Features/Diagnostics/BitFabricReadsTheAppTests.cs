@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Reflection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Boilerplate.Shared.Features.Diagnostic;
@@ -40,6 +41,9 @@ public class BitFabricReadsTheAppTests
                 configuration["WebAppRender:PrerenderEnabled"] = "true";
                 configuration["ResponseCaching:EnableOutputCaching"] = "true";
                 configuration["ResponseCaching:EnableCdnEdgeCaching"] = "false";
+                //#if (signalR == true)
+                configuration["ServerApiUrl"] = server.ApiAppAddress.ToString();
+                //#endif
                 configuration["Cloudflare:ApiToken"] = cloudflareToken;
                 configuration["Cloudflare:ZoneIds:0"] = cloudflareZone;
                 configuration["AppStores:AppStoreId"] = "6450611349";
@@ -159,6 +163,10 @@ public class BitFabricReadsTheAppTests
             Assert.AreNotEqual(name, entry.Title, $"The '{name}' check has no title. Describe it in HealthCheckDescriptions.");
             Assert.IsFalse(string.IsNullOrEmpty(entry.IconName), $"The '{name}' check has no icon.");
         }
+
+        //#if (signalR == true)
+        Assert.AreEqual(HealthCheckStatus.Healthy, report.Entries["appHub"].Status, $"The app's own hub is reported as down: {report.Entries["appHub"].Description}");
+        //#endif
 
         var paymentGateway = report.Entries["paymentGateway"];
         Assert.AreEqual("Payment gateway", paymentGateway.Title, "A check of the app's own isn't described as it was registered.");

@@ -1,11 +1,18 @@
 @inherits WorkbenchComponentBase
 
-@* A reviewer with an invite link reaches the agent, so the notice isn't for them *@
-@if (reviewSession.CanWrite is false && reviewSession.IsInvitedReviewer is false)
+@* On this computer without dev mode no agent can connect; from elsewhere it is the link that only shows, unless it invites. *@
+@if (reviewSession.ReachesAgents is false)
 {
-    <div class="chip" role="status" title="@Localizer[nameof(WorkbenchStrings.AgentNotConnectedHint)]">
+    <div class="chip" role="status" title="@Localizer[reviewSession.SavesComments ? nameof(WorkbenchStrings.AgentNotConnectedHint) : nameof(WorkbenchStrings.CommentStaysInTab)]">
         <span class="dot"></span>
-        <span>@Localizer[nameof(WorkbenchStrings.AgentNotConnected)]</span>
-        <span class="limited">@Localizer[nameof(WorkbenchStrings.LimitedExperience)]</span>
+        @if (reviewSession.SavesComments)
+        {
+            <span>@Localizer[nameof(WorkbenchStrings.AgentNotConnected)]</span>
+            <span class="limited">@Localizer[nameof(WorkbenchStrings.LimitedExperience)]</span>
+        }
+        else
+        {
+            <span>@Localizer[nameof(WorkbenchStrings.ShareViewOnly)]</span>
+        }
     </div>
 }

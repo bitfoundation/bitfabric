@@ -22,4 +22,14 @@ public class LandingCulturesTests
             Assert.AreEqual($"/{culture.Name}/compare", LandingCultures.Localize("/compare", culture));
         }
     }
+
+    /// <summary>A visitor whose browser asks for the language gets its suggestion on every page.</summary>
+    [TestMethod]
+    public void EveryLanguage_Should_HaveItsSuggestion()
+    {
+        foreach (var (_, culture) in LandingCultures.Supported)
+        {
+            Assert.IsTrue(LandingCultures.Suggestions.ContainsKey(culture.Name), $"{culture.Name} has no entry in LandingCultures.Suggestions.");
+        }
+    }
 }

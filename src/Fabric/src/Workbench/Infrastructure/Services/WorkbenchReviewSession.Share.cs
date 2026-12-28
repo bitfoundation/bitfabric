@@ -15,10 +15,13 @@ public sealed partial class WorkbenchReviewSession
     /// Whether an agent can take a request: in dev mode, with an agent that waited on the review, or on a task that isn't
     /// over, within the last two minutes.
     /// </summary>
-    public bool IsAgentConnected => CanWrite && (Agent is { IsActive: true } || Tasks.Any(task => task.IsFinished is false && task.IsAgentActive));
+    public bool IsAgentConnected => CanWrite && HasCaughtUp && (presence.Agents.Length > 0 || Tasks.Any(task => task.IsFinished is false && task.IsAgentActive));
 
     /// <summary>Whether this circuit's share dialog is open. It opens by itself once the link asked for here is ready, on whatever section the user is.</summary>
     public bool IsShareDialogOpen { get; private set; }
+
+    // A request written before the server's copy arrived can lose to the links that copy still remembers, and be gone without a word.
+    private bool HasCaughtUp => document is { Sync: null or { LastSyncedAt: not null } };
 
     // The link this circuit asked for, until it is ready.
     private string? shareAskedHere;

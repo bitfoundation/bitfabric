@@ -27,6 +27,11 @@ else if (isSmallScreen && IsTouring is false)
     <div class="phone-layout @(store.IsSidePanelOpen ? "wb-side-open" : null)">
         <ShellHeader Section="WorkbenchSection.Pages" Title="@Localizer[pageInfo.TitleKey]" HasSidePanel>
             <End>
+                <BitButton IconOnly Variant="BitVariant.Text" Class="comment-button"
+                           IconName="@BitIconName.Comment"
+                           Title="@Localizer[nameof(WorkbenchStrings.PinComment)]"
+                           AriaLabel="@Localizer[nameof(WorkbenchStrings.PinComment)]"
+                           OnClick="PinOnPage" />
                 <BitButton IconOnly Variant="BitVariant.Text" Class="tools-button"
                            IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.OpenPaneMirrored : BitIconName.OpenPane)"
                            Title="@Localizer[nameof(WorkbenchStrings.Tools)]"
@@ -70,12 +75,12 @@ else if (isSmallScreen && IsTouring is false)
                 </BitStack>
             </Header>
             <Body>
-                @if (pendingComment is null)
+                @if (PendingPin is null)
                 {
                     <ScenarioInspector Page="pageInfo" Value="store.SelectedPane.Scenario" ValueChanged="store.ChangeScenario" OnReset="Reset" ShowDevice="false" ShowZoom="false" />
                 }
                 <ReviewPanel Page="pageInfo"
-                             Drafts="drafts"
+                             IsOpenFailed="isReviewOpenFailed"
                              PendingAnchor="ComposerAnchor"
                              SelectedThreadId="@selectedThreadId"
                              ReviewerName="@ReviewerName"
@@ -231,7 +236,7 @@ else
                 else if (store.Column == WorkbenchModes.ReviewColumn)
                 {
                     <ReviewPanel Page="pageInfo"
-                                 Drafts="drafts"
+                                 IsOpenFailed="isReviewOpenFailed"
                                  PendingAnchor="ComposerAnchor"
                                  SelectedThreadId="@selectedThreadId"
                                  ReviewerName="@ReviewerName"

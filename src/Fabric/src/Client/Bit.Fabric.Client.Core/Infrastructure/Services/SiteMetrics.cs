@@ -12,7 +12,7 @@ namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 /// </summary>
 public static class SiteMetrics
 {
-    private static readonly Counter<long> statusPageViews = Meter.Current.CreateCounter<long>("status_page.views", "{view}", "Public status pages shown.");
+    private static readonly Counter<long> statusPageViews = Meter.Current.CreateCounter<long>("status_page.views", "{view}", "Public status pages shown in a browser.");
 
     private static readonly Counter<long> appSessions = Meter.Current.CreateCounter<long>("app.sessions", "{session}", "Sessions of the app, by where it runs: a Blazor Server circuit, Blazor WebAssembly in the browser, or a native app.");
 

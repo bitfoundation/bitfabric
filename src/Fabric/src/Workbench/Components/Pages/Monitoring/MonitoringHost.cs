@@ -71,6 +71,9 @@ public abstract partial class MonitoringHost : WorkbenchComponentBase
             return;
         }
 
+        // What a host reads from the address itself follows too.
+        _ = InvokeAsync(StateHasChanged);
+
         // The app's page changed its own query, such as the tab it opened: the view's switches follow, so a reload and a screenshot keep it.
         var query = QueryHelpers.ParseQuery(new Uri(args.Location).Query).ToDictionary(pair => pair.Key, pair => pair.Value.ToString());
         var scenario = SwitchesOfQuery(Scenario, query);
@@ -93,14 +96,24 @@ public abstract partial class MonitoringHost : WorkbenchComponentBase
         if (path is PageUrls.AddProject or PageUrls.AddProjectCallback)
         {
             if (query.TryGetValue("connected", out var connected))
-                return Go("project-connect", [(ProjectConnectHost.CaseSwitch, ProjectConnectHost.ConnectedCase)], [("connected", connected)]);
+                return Go("project-connect", [(ProjectConnectHost.CaseSwitch, ProjectConnectHost.ConnectedCase)], [("connected", connected), ("project", query.GetValueOrDefault("project"))]);
 
             if (query.TryGetValue("address", out var address) && MonitoringSamples.HostOf(address) is { } host
                 && World.Projects.FirstOrDefault(project => new Uri(project.Address).Authority == host) is { } watched)
                 return Go("project-connect", [(ProjectConnectHost.CaseSwitch, ProjectConnectHost.ReconnectCase), (ProjectOpsHost.ProjectSwitch, watched.Key)], [("address", host)]);
 
-            return Go("project-connect", [], []);
+            // "Add an environment" names its project, and "Try again" what the form had.
+            var joined = query.TryGetValue("project", out var projectId) ? World.Projects.FirstOrDefault(project => (project.ProjectId ?? project.Id).ToString() == projectId) : null;
+
+            return Go("project-connect",
+            [
+                .. address is null ? [] : new[] { (ProjectConnectHost.CaseSwitch, joined is null ? ProjectConnectHost.FoundCase : ProjectConnectHost.JoiningCase) },
+                .. joined is null ? [] : new[] { (ProjectOpsHost.ProjectSwitch, joined.Key) }
+            ], [("address", address), ("project", joined is null ? null : projectId)]);
         }
+
+        if (path == $"{PageUrls.Projects}/{SampleProjectsController.UnwatchedProjectId}")
+            return Go("project-ops", [(ProjectOpsHost.ProjectSwitch, ProjectOpsHost.UnwatchedProject)], []);
 
         // A project's page, /projects/{project}, or one of its environments', /projects/{project}/{environment}.
         if (path.StartsWith($"{PageUrls.Projects}/", StringComparison.OrdinalIgnoreCase)

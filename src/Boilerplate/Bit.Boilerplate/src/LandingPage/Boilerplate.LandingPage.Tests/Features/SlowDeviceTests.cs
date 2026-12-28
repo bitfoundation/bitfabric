@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Boilerplate.LandingPage.Client.Components;
+using Boilerplate.LandingPage.Client.Resources;
 
 namespace Boilerplate.LandingPage.Tests.Features;
 
@@ -40,8 +41,14 @@ public class SlowDeviceTests
         await page.WaitForFunctionAsync($"() => localStorage.getItem('{LandingClientCoordinator.StayOnBlazorServerKey}') !== null");
         await page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
 
-        foreach (var visit in new[] { 2, 3 })
+        foreach (var visit in new[] { 2, 3, 4, 5 })
         {
+            // On Blazor Server every device measures fast, which alone doesn't send it back to WebAssembly
+            if (visit is 4)
+            {
+                await devTools.SendAsync("Emulation.setCPUThrottlingRate", new Dictionary<string, object> { ["rate"] = 1 });
+            }
+
             await page.GotoAsync(url);
             Assert.IsTrue(await circuits.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken), $"Visit {visit} of a slow device runs on a circuit.");
             await page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
@@ -78,6 +85,33 @@ public class SlowDeviceTests
         }
     }
     //#endif
+
+    /// <summary>
+    /// A browser that blocks the site's data throws whenever its storage is read, which Blazor Auto does to choose where a visit
+    /// runs (See landing.js).
+    /// </summary>
+    [TestMethod]
+    public async Task ABrowserThatRefusesStorage_Should_RunThePage()
+    {
+        await using var landing = await new LandingTestServer().Start(before: builder => builder.Configuration["WebAppRender:BlazorMode"] = "BlazorAuto");
+
+        using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
+        await using var chromium = await playwright.Chromium.LaunchAsync();
+        var page = await chromium.NewPageAsync();
+        await page.AddInitScriptAsync("""
+            for (const name of ['localStorage', 'sessionStorage']) {
+                Object.defineProperty(window, name, { configurable: true, get() { throw new DOMException('Access is denied for this document.', 'SecurityError'); } });
+            }
+            """);
+
+        await page.GotoAsync(new Uri(landing.Address, LandingSites.All[0].Path).ToString());
+
+        // Its question about statistics shows once the page runs, and answering it takes it away
+        await page.GetByRole(Microsoft.Playwright.AriaRole.Button, new() { Name = LandingStrings.ConsentReject }).ClickAsync(new() { Timeout = 60_000 });
+        await Microsoft.Playwright.Assertions.Expect(page.Locator(".lp-consent")).ToHaveCountAsync(0);
+
+        Assert.IsFalse(await page.Locator("#blazor-error-ui").IsVisibleAsync(), "The page runs without an error.");
+    }
 
     /// <summary>
     /// A device kept on Blazor Server whose circuit can't start, as when the server is out of reach, gets the error card. Its

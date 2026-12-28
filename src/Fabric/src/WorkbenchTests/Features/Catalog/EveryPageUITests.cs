@@ -1,3 +1,4 @@
+using Bit.Fabric.Workbench.Components.Pages.AppPages;
 using Bit.Fabric.WorkbenchTests.Features.Chrome;
 
 namespace Bit.Fabric.WorkbenchTests.Features.Catalog;
@@ -6,7 +7,8 @@ namespace Bit.Fabric.WorkbenchTests.Features.Catalog;
 [TestClass, TestCategory("UITest")]
 public class EveryPageUITests : AppViewPageTest
 {
-    private static IEnumerable<string> PageKeys => WorkbenchPageCatalog.Pages.Select(page => page.Key);
+    // The error card's page shows an error on purpose (See ErrorCardUITests).
+    private static IEnumerable<string> PageKeys => WorkbenchPageCatalog.Pages.Select(page => page.Key).Where(key => key is not ErrorCardHost.PageKey);
 
     private ILocator Errors => View().GetByRole(AriaRole.Alert).Filter(new() { HasTextRegex = new Regex($"{Regex.Escape(AppStrings.SomethingWentWrong)}|{Regex.Escape(WorkbenchStrings.PageFailed)}") });
 

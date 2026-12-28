@@ -152,7 +152,7 @@
     <value>اسم الفريق '{0}' مستخدم بالفعل.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>يجب أن يكون {0} اسم نطاق فرعي صالحًا يتكون من أحرف صغيرة وأرقام وشرطات (مثل my-team).</value>
+    <value>يجب أن يتكون {0} من أحرف صغيرة وأرقام وشرطات (مثل my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>أدخل اسم الفريق</value>

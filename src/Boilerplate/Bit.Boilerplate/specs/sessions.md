@@ -19,7 +19,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - A revoked device that is online signs out at once, and its realtime connection is dropped.
 <!--#endif-->
   - Acceptance: `/pages/settings?sw-section=sessions` shows the list, and `&sw-confirm=ask` the prompt that revoking opens first.
-- **A new password, a reset, turning two-factor on or off, a new authenticator key or a new email or phone number signs out every device**, this one too, at its next refresh.
+- **A new password, a reset, turning two-factor on or off, a new authenticator key or a new email or phone number signs out every device.** Every other session ends at once, as if it were revoked; this one ends at its next refresh, and so do the connected apps' (`connected-apps.md`).
 - **Disabling a user ends every session of theirs** (`users-and-groups.md`), their connected apps' included. Where a revoked device is signed out without a word, a disabled user's says why as it asks for its next token.
 <!--#if (multitenant == true)-->
   - Disabled in one tenant, the user loses only the sessions signed into it (`tenants.md`).
@@ -38,10 +38,11 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 <!--#if (multitenant == true)-->
   - Managing every tenant.
 <!--#endif-->
-  - The cap is the highest Max privileged sessions among the user's groups (`users-and-groups.md`), else `Identity:MaxPrivilegedSessionsCount` (3); `-1` is no limit, which the admin groups have. A session that got privileged keeps it until it ends. One past the cap earns it at its next refresh once a privileged one has ended, and a page that refuses it refreshes first. The Sessions section says how many of the allowed devices are in use. Settings is never behind it.
+  - The cap is the highest Max privileged sessions among the user's groups (`users-and-groups.md`), else `Identity:MaxPrivilegedSessionsCount` (3); `-1` is no limit, which global admins have. It counts the devices of the whole account. A session that got privileged keeps it until it ends. One past the cap earns it at its next refresh once a privileged one has ended, and a page that refuses it refreshes first. The Sessions section says how many of the allowed devices are in use. Settings is never behind it.
   - Acceptance: at a cap of 3, three devices are privileged and a fourth isn't, and its privileged page shows `/pages/not-authorized?sw-case=privilege`; once one of the three signs out, on its own or from that page, the fourth gets it and the page opens.
 <!--#if (multitenant == true)-->
-  - Switching tenant clears it, and it is earned again under that tenant's groups (`tenants.md`). Acceptance: a user at their cap in one tenant who creates their own tenant, where as its admin they have no cap, is still capped back in the first.
+  - The cap is the app's, not a tenant's: the devices count together whatever tenant each is in, a tenant's admin has the same cap as anyone else, and only a global admin sets another number, for a user, for a tenant's user group or for everyone (`users-and-groups.md`). Acceptance: a user at their cap who creates their own tenant is capped there too.
+  - Switching tenant clears it, and it is earned again under that tenant's groups (`tenants.md`). Acceptance: a user whose group in one tenant has no cap is still capped in another.
 <!--#endif-->
 - **Elevated access**, the step-up: before an action that decides who can get back into the account, and before a Management page opens, the app asks the user to prove it's them, unless they did in the last 30 minutes (`Identity:ElevatedAccessExpiration`). It guards revoking a session, changing the user name, email or phone, adding a passkey, any change to two-factor, deleting the account, exporting personal data, setting a device PIN, admins' actions like those in `users-and-groups.md`, and `/dev-mcp`: reading it with the app's own session, and approving another app for it (`connected-apps.md`). The prompt offers a passkey this device has, a code from the authenticator app when two-factor is on, or a 6-digit code sent to every confirmed email and phone, and says where it went; a code lasts 5 minutes, and a new one is sent once it is used or expired. A sign-in with a one-time code, a provider, a passkey or two-factor starts elevated; a password sign-in doesn't.
 <!--#if (signalR == true || notification == true)-->

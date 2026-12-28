@@ -19,7 +19,7 @@
                     {
                         <BitCarouselItem @key="image.Id">
                             <button type="button" class="picture" aria-label="@Localizer[nameof(AppStrings.ProductPictureSeeLarger), NameOf(image)]" @onclick="() => isZoomed = true">
-                                <img src="@image.GetOriginalUrl(AbsoluteServerAddress)"
+                                <img src="@image.GetLargeUrl(AbsoluteServerAddress)"
                                      alt="@image.AltText"
                                      draggable="false"
                                      loading="@(image == Images[0] ? "eager" : "lazy")"
@@ -69,7 +69,7 @@
                     <BitImageViewer @bind-Zoom="zoom"
                                     WheelZoom
                                     Class="viewer-picture"
-                                    Src="@selected.GetOriginalUrl(AbsoluteServerAddress)"
+                                    Src="@selected.GetLargeUrl(AbsoluteServerAddress)"
                                     Alt="@NameOf(selected)" />
                 </BitSwipeTrap>
 

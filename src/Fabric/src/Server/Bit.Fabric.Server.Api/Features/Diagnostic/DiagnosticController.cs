@@ -76,7 +76,7 @@ public partial class DiagnosticController : AppControllerBase, IDiagnosticContro
 
             if (string.IsNullOrWhiteSpace(signalRConnectionId) is false)
             {
-                var withAction = await appHubContext.Clients.Client(signalRConnectionId).InvokeAsync<bool>(SharedAppMessages.SHOW_MESSAGE, $"Open terms page. {TimeProvider.GetUtcNow():HH:mm:ss} UTC", new Dictionary<string, string?> { { "pageUrl", PageUrls.Terms }, { "action", "testAction" } }, cancellationToken);
+                var withAction = await appHubContext.Clients.Client(signalRConnectionId).InvokeAsync<bool>(SharedAppMessages.SHOW_MESSAGE, $"Open about page. {TimeProvider.GetUtcNow():HH:mm:ss} UTC", new Dictionary<string, string?> { { "pageUrl", PageUrls.About }, { "action", "testAction" } }, cancellationToken);
 
                 // Which of the two got through, not just whether anything did: a client that shows a plain message but
                 // no custom action is a different diagnosis from one the message never reached.
@@ -137,9 +137,9 @@ public partial class DiagnosticController : AppControllerBase, IDiagnosticContro
         await pushNotificationService.RequestPush(new()
         {
             Title = "Test Push",
-            Message = $"Open terms page. {TimeProvider.GetUtcNow():HH:mm:ss} UTC",
+            Message = $"Open about page. {TimeProvider.GetUtcNow():HH:mm:ss} UTC",
             Action = "testAction",
-            PageUrl = PageUrls.Terms,
+            PageUrl = PageUrls.About,
             UserRelatedPush = false
         }, s => s.DeviceId == deviceId, cancellationToken);
     }

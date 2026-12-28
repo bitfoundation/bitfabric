@@ -58,16 +58,5 @@ public static class HttpContextExtensions
         public bool IsIncomplete() => context.Items.ContainsKey(nameof(IPageCompleteness));
 
         public bool IsBlazorPageContext() => context.GetEndpoint()?.Metadata.GetMetadata<Microsoft.AspNetCore.Components.Endpoints.ComponentTypeMetadata>() is not null;
-
-        public Uri GetSiteUrl()
-        {
-            var siteUrl = new Uri($"{context.Request.Scheme}://{context.Request.Host}{context.Request.PathBase}/");
-
-            // Any client can write the Host header, so it only becomes a link when TrustedOrigins vouches for it
-            if (context.RequestServices.GetRequiredService<LandingServerSettings>().IsTrustedOrigin(siteUrl) is false)
-                throw new BadHttpRequestException($"Untrusted host {siteUrl.Authority}");
-
-            return siteUrl;
-        }
     }
 }

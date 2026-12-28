@@ -1,3 +1,5 @@
+using Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
+
 namespace Bit.Fabric.Workbench.Components.Pages.Monitoring;
 
 /// <summary>
@@ -14,6 +16,9 @@ public partial class ProjectOpsHost
     public const string CheckSwitch = "check";
 
     public const string DefaultProject = "yourapp";
+
+    /// <summary>The project the team licensed on the license page, whose app isn't watched yet, so it has no environment.</summary>
+    public const string UnwatchedProject = "taskbloom";
 
     public const string PressSwitch = "press";
 
@@ -38,11 +43,13 @@ public partial class ProjectOpsHost
     /// <summary>The picked project, or Your app; a project the view added on the add page counts too, while the view lasts.</summary>
     private SampleProject? Opened => World.Find(Scenario.GetSwitch(ProjectSwitch) ?? DefaultProject) ?? World.Find(DefaultProject);
 
+    private bool IsUnwatched => Scenario.GetSwitch(ProjectSwitch) is UnwatchedProject;
+
     /// <summary>The environment the page shows: a sample project is one environment.</summary>
-    private Guid MonitoringId => Opened?.Id ?? Guid.Empty;
+    private Guid? MonitoringId => IsUnwatched ? null : Opened?.Id ?? Guid.Empty;
 
     /// <summary>The project that environment belongs to, as the Workbench's projects stand-in groups them.</summary>
-    private Guid ProjectId => Opened is { } opened ? opened.ProjectId ?? opened.Id : Guid.Empty;
+    private Guid ProjectId => IsUnwatched ? SampleProjectsController.UnwatchedProjectId : Opened is { } opened ? opened.ProjectId ?? opened.Id : Guid.Empty;
 
     private (string Tab, string Selector)? PressedButton => Scenario.GetSwitch(PressSwitch) is { } press && Presses.TryGetValue(press, out var pressed) ? pressed : null;
 

@@ -177,8 +177,9 @@
 ::deep .flow-arrow {
     margin-top: 2px;
     color: $bit-color-foreground-tertiary;
+}
 
-    &:dir(rtl) {
-        transform: scaleX(-1);
-    }
+// The page's dir attribute, not :dir(), which Safari has only from 16.4 and the apps run on iOS 15.
+[dir="rtl"] * ::deep .flow-arrow {
+    transform: scaleX(-1);
 }

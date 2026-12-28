@@ -10,8 +10,10 @@ namespace Boilerplate.Tests.Features.Identity;
 /// <summary>
 /// A user holds privileged access - the pages and actions behind it - on a limited number of devices at once, read from
 /// settings. The device past the limit is signed in without it and earns it back at its next refresh once another device
-/// signs out. A page behind it lists the other devices, and signing one out right there opens the page. A tenant of her own
-/// can't lift the limit where another tenant sets it.
+/// signs out. A page behind it lists the other devices, and signing one out right there opens the page.
+//#if (multitenant == true)
+/// A tenant of her own doesn't lift the limit, and a higher number a global admin gives a tenant's user group holds only there.
+//#endif
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class PrivilegedSessionLimitTests : AppPageTest
@@ -94,16 +96,16 @@ public class PrivilegedSessionLimitTests : AppPageTest
         }
 
         //#if (multitenant == true)
-        await HerOwnTenantLiftsTheLimitOnlyThere(otherDevicesServer, limit, cancellationToken);
+        await OnlyAGlobalAdminLiftsTheLimitInATenant(otherDevicesServer, limit, cancellationToken);
         //#endif
     }
 
     //#if (multitenant == true)
     /// <summary>
-    /// A user at her limit in one tenant creates a tenant of her own, where as its admin she has no limit. That doesn't follow
-    /// her back into the tenant that sets it.
+    /// A user at her limit creates a tenant of her own, where as its admin she has the same limit, until a user group of it
+    /// that she is in gets a higher number, which only a global admin gives. That doesn't follow her back into the other tenant.
     /// </summary>
-    private static async Task HerOwnTenantLiftsTheLimitOnlyThere(AppTestServer server, int limit, CancellationToken cancellationToken)
+    private static async Task OnlyAGlobalAdminLiftsTheLimitInATenant(AppTestServer server, int limit, CancellationToken cancellationToken)
     {
         List<AppClient> devices = [];
 
@@ -137,12 +139,16 @@ public class PrivilegedSessionLimitTests : AppPageTest
             await TestAccountUtils.Elevate(cappedDevice, email, cancellationToken);
             var ownTenant = await cappedDevice.GetController<ITenantController>().Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
 
-            // As the tenant's admin she has no limit there...
-            Assert.AreEqual("true", PrivilegedClaim(await SwitchTenant(cappedDevice, ownTenant.Id, cancellationToken)), "Her own tenant's admin group didn't lift the limit there.");
+            // As the tenant's admin she has the same limit...
+            Assert.AreEqual("false", PrivilegedClaim(await SwitchTenant(cappedDevice, ownTenant.Id, cancellationToken)), "Creating a tenant lifted the app's limit.");
 
-            // ...but back in the tenant that sets the limit, where it's already reached, she isn't privileged.
+            // ...until a user group of the tenant has a higher number...
+            await JoinAnUnlimitedUserGroup(server, userId, ownTenant.Id, cancellationToken);
+            Assert.AreEqual("true", PrivilegedClaim(await SwitchTenant(cappedDevice, ownTenant.Id, cancellationToken)), "The number the tenant's user group has didn't lift the limit there.");
+
+            // ...but back in the other tenant, where the limit is already reached, she isn't privileged.
             Assert.AreEqual("false", PrivilegedClaim(await SwitchTenant(cappedDevice, TenantConfiguration.FallbackTenantId, cancellationToken)),
-                "The privilege earned in her own tenant followed her back into one that limits it.");
+                "The privilege earned in one tenant followed her into another.");
 
             // A device that holds one of the places keeps it when it goes there and back.
             await SwitchTenant(firstDevice, ownTenant.Id, cancellationToken);
@@ -156,6 +162,21 @@ public class PrivilegedSessionLimitTests : AppPageTest
                 await device.DisposeAsync();
             }
         }
+    }
+
+    private static async Task JoinAnUnlimitedUserGroup(AppTestServer server, Guid userId, Guid tenantId, CancellationToken cancellationToken)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        var roleName = $"unlimited-{Guid.NewGuid():N}";
+        var role = new Role { Id = Guid.NewGuid(), Name = roleName, NormalizedName = roleName.ToUpperInvariant(), ConcurrencyStamp = Guid.NewGuid().ToString(), TenantId = tenantId };
+
+        await dbContext.Roles.AddAsync(role, cancellationToken);
+        await dbContext.RoleClaims.AddAsync(new RoleClaim { RoleId = role.Id, ClaimType = AppClaimTypes.MAX_PRIVILEGED_SESSIONS, ClaimValue = AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture) }, cancellationToken);
+        await dbContext.UserRoles.AddAsync(new UserRole { UserId = userId, RoleId = role.Id, TenantId = tenantId }, cancellationToken);
+
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 
     private static async Task<string> SwitchTenant(AppClient client, Guid tenantId, CancellationToken cancellationToken)

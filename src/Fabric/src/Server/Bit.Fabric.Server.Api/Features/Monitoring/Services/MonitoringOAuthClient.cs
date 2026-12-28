@@ -17,9 +17,9 @@ public partial class MonitoringOAuthClient(AppDbContext dbContext,
     IHttpClientFactory httpClientFactory,
     IDataProtectionProvider dataProtectionProvider,
     ServerApiSettings settings,
-    TimeProvider timeProvider)
+    TimeProvider timeProvider,
+    ILogger<MonitoringOAuthClient> logger)
 {
-    /// <summary>Where the web app's add flow takes the customer app's answer.</summary>
     /// <summary>
     /// Where a customer's app sends the browser back after its approval page: bit Fabric's api, which hands the answer to
     /// the add page that opened that page beside it (See MonitoringClientController.Callback).
@@ -65,13 +65,23 @@ public partial class MonitoringOAuthClient(AppDbContext dbContext,
         if (IsWebAddress(issuer) is false)
             return null;
 
-        var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
-        using var response = await http.GetAsync($"{issuer.TrimEnd('/')}/.well-known/oauth-authorization-server", cancellationToken);
+        AuthorizationServerMetadata? metadata;
 
-        if (response.IsSuccessStatusCode is false)
+        try
+        {
+            var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
+            using var response = await http.GetAsync($"{issuer.TrimEnd('/')}/.well-known/oauth-authorization-server", cancellationToken);
+
+            if (response.IsSuccessStatusCode is false)
+                return null;
+
+            metadata = await response.Content.ReadFromJsonAsync(MonitoringJsonContext.Default.AuthorizationServerMetadata, cancellationToken);
+        }
+        catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException or JsonException or NotSupportedException)
+        {
+            logger.LogInformation("No sign-in to read at {Issuer}: {Reason}", issuer, exp.Message);
             return null;
-
-        var metadata = await response.Content.ReadFromJsonAsync(MonitoringJsonContext.Default.AuthorizationServerMetadata, cancellationToken);
+        }
 
         // RFC 8414 §3.3: the document must name the issuer it was read from, or it may be another server's.
         return metadata is not null && string.Equals(metadata.Issuer?.TrimEnd('/'), issuer.TrimEnd('/'), StringComparison.OrdinalIgnoreCase)
@@ -109,7 +119,7 @@ public partial class MonitoringOAuthClient(AppDbContext dbContext,
         }
         catch (Exception exp) when (exp is HttpRequestException or JsonException || (exp is TaskCanceledException && cancellationToken.IsCancellationRequested is false))
         {
-            return new(null, exp is TaskCanceledException ? "timeout" : "no answer", null, null, IsTemporary: true);
+            return new(null, exp is TaskCanceledException ? "timeout" : "no answer", null, null, IsTemporary: true, exp);
         }
 
         if ((int)status is >= 200 and < 300 && answer?.AccessToken is not null)
@@ -152,24 +162,42 @@ public partial class MonitoringOAuthClient(AppDbContext dbContext,
     /// whatever becomes of the round, its cancellation included.
     /// </para>
     /// </summary>
-    public async Task<AccessTokenResult> GetAccessToken(ProjectConnection connection, string clientId, bool forceRefresh)
+    public async Task<AccessTokenResult> GetAccessToken(ProjectConnection connection, bool forceRefresh)
     {
-        if (forceRefresh is false && connection.AccessTokenExpiresAt > timeProvider.GetUtcNow().AddMinutes(1))
-            return new(Unprotect(connection.ProtectedAccessToken!), null, false);
+        string? refreshToken;
 
-        if (connection.ProtectedRefreshToken is null)
+        try
+        {
+            if (forceRefresh is false && connection.AccessTokenExpiresAt > timeProvider.GetUtcNow().AddMinutes(1))
+                return new(Unprotect(connection.ProtectedAccessToken!), null, false);
+
+            refreshToken = connection.ProtectedRefreshToken is null ? null : Unprotect(connection.ProtectedRefreshToken);
+        }
+        catch (CryptographicException exp)
+        {
+            // This server's Data Protection keys were reset, so the tokens are lost and only a new approval helps.
+            logger.LogWarning(exp, "The stored tokens of project {MonitoringId} can't be read.", connection.MonitoringId);
+            refreshToken = null;
+        }
+
+        if (refreshToken is null)
             return new(null, ProjectConnectionProblems.Of(ProjectConnectionProblems.ApprovalExpired), false);
 
         var result = await RequestToken(connection.TokenEndpoint!, new()
         {
             ["grant_type"] = "refresh_token",
-            ["refresh_token"] = Unprotect(connection.ProtectedRefreshToken),
-            ["client_id"] = clientId,
+            ["refresh_token"] = refreshToken,
+            ["client_id"] = connection.ClientId!,
             ["resource"] = connection.Resource!
         }, CancellationToken.None);
 
         if (result.Answer is null)
+        {
+            // The stored reason goes once the connection heals.
+            logger.LogWarning(result.Exception, "Renewing the approval of project {MonitoringId} at {TokenEndpoint} failed: {Error} {Description}",
+                connection.MonitoringId, connection.TokenEndpoint, result.Error, result.ErrorDescription);
             return new(null, ProblemOf(result), result.IsTemporary);
+        }
 
         Store(connection, result.Answer);
         await dbContext.SaveChangesAsync(CancellationToken.None);
@@ -184,7 +212,7 @@ public partial class MonitoringOAuthClient(AppDbContext dbContext,
     private static string ProblemOf(TokenResult result)
     {
         if (result.IsTemporary)
-            return result.Status is HttpStatusCode.NotFound
+            return MonitoringHttp.IsGone(result.Status)
                 ? ProjectConnectionProblems.Of(ProjectConnectionProblems.ReportGone)
                 : ProjectConnectionProblems.Of(ProjectConnectionProblems.ServerError, result.Error);
 
@@ -194,14 +222,15 @@ public partial class MonitoringOAuthClient(AppDbContext dbContext,
 
         // The app's own reason as it said it, when it gave one, such as the template's "The approval was revoked.".
         return result.ErrorDescription?.Trim() is { Length: > 0 } reason
-            ? ProjectConnectionProblems.Of(ProjectConnectionProblems.NoLongerAccepted, reason.Length > 300 ? reason[..300] : reason)
+            ? ProjectConnectionProblems.Of(ProjectConnectionProblems.NoLongerAccepted, reason)
             : ProjectConnectionProblems.Of(ProjectConnectionProblems.ApprovalWithdrawn);
     }
 }
 
 /// <param name="Status">The token endpoint's status code; null when it gave no answer.</param>
 /// <param name="IsTemporary">Not a refusal of the app's own, so the next round tries again (See RequestToken).</param>
-public sealed record TokenResult(TokenResponse? Answer, string? Error, string? ErrorDescription, HttpStatusCode? Status, bool IsTemporary);
+/// <param name="Exception">What kept the answer from coming, for the log.</param>
+public sealed record TokenResult(TokenResponse? Answer, string? Error, string? ErrorDescription, HttpStatusCode? Status, bool IsTemporary, Exception? Exception = null);
 
 /// <param name="Problem">Why there is no token, as a ProjectConnectionProblems code.</param>
 /// <param name="IsTemporary">The problem may pass, so the approval is kept and tried again.</param>
@@ -227,12 +256,13 @@ public sealed class ProtectedResourceMetadata
     [JsonPropertyName("scopes_supported")] public string[]? ScopesSupported { get; set; }
 
     /// <summary>The template says it made the app, and which version ("unknown" without it).</summary>
-    [JsonPropertyName("bit_template_version")] public string? BitTemplateVersion { get; set; }
+    [JsonPropertyName("bit_template_version")] public string? BitTemplateVersion { get; set => field = ProjectProber.Truncate(value, 32); }
 
     /// <summary>The environment the app's server says it runs as, such as Test; null from a template made before it said.</summary>
     [JsonPropertyName("bit_environment")] public string? BitEnvironment { get; set; }
 }
 
+/// <summary>The app's own texts are cut to what their columns hold as they're read, since a longer one would keep every round from being saved.</summary>
 public sealed class TokenResponse
 {
     [JsonPropertyName("access_token")] public string? AccessToken { get; set; }
@@ -241,11 +271,11 @@ public sealed class TokenResponse
 
     [JsonPropertyName("expires_in")] public int? ExpiresIn { get; set; }
 
-    [JsonPropertyName("scope")] public string? Scope { get; set; }
+    [JsonPropertyName("scope")] public string? Scope { get; set => field = ProjectProber.Truncate(value, 200); }
 
-    [JsonPropertyName("error")] public string? Error { get; set; }
+    [JsonPropertyName("error")] public string? Error { get; set => field = ProjectProber.Truncate(value, 300); }
 
-    [JsonPropertyName("error_description")] public string? ErrorDescription { get; set; }
+    [JsonPropertyName("error_description")] public string? ErrorDescription { get; set => field = ProjectProber.Truncate(value, 300); }
 }
 
 /// <summary>A client metadata document (CIMD) as bit Fabric serves its own.</summary>

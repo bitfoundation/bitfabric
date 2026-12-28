@@ -34,17 +34,8 @@ public partial class AppAiChat : IAppAiChat
 
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
-    /// <summary>A prompt of the app's own the chat sends as it opens, once it has read its conversation back (See AppAiChatPanel.OpenAndSend).</summary>
+    /// <summary>A prompt the chat sends as it opens, once it has read its conversation back: the Workbench's sample question.</summary>
     [Parameter] public string? InitialPrompt { get; set; }
-
-    /// <summary>Whether <see cref="InitialPrompt"/> starts an evaluation (See <see cref="Evaluate"/>).</summary>
-    [Parameter] public bool InitialEvaluation { get; set; }
-
-    /// <summary>
-    /// Whether this conversation evaluates bit Fabric for the visitor's business, opened from the home page's fact-check band
-    /// (bitfabric-internal/specs/home-page.md, "The AI evaluation"): every question then says so, until the chat starts over.
-    /// </summary>
-    private bool isEvaluation;
 
     /// <summary>What the floating button shows of the chat while the panel is closed: an answer on its way, a call going on, a question waiting.</summary>
     [Parameter] public EventCallback<AppAiChatStatus> OnStatusChanged { get; set; }
@@ -157,12 +148,6 @@ public partial class AppAiChat : IAppAiChat
 
         if (string.IsNullOrWhiteSpace(InitialPrompt) is false)
         {
-            if (InitialEvaluation)
-            {
-                isEvaluation = true;
-                await SaveEvaluation();
-            }
-
             // Not awaited, so the chat renders while the answer streams; what goes wrong is still handled, as an awaited one's would be
             _ = WrapHandled<string>(SendPrompt)(InitialPrompt);
         }
@@ -198,11 +183,8 @@ public partial class AppAiChat : IAppAiChat
         await base.OnAfterFirstRenderAsync();
     }
 
-    /// <summary>
-    /// Sends <paramref name="prompt"/> as the user's next message: a suggestion of the app's own (See AppAiChatPanel's
-    /// SEARCH_PRODUCTS), or a card's (a product to ask about). Into the call, during one.
-    /// </summary>
-    public async Task SendPrompt(string prompt)
+    /// <summary>Sends <paramref name="prompt"/> as the user's next message. Into the call, during one.</summary>
+    private async Task SendPrompt(string prompt)
     {
         if (session is null) return;
 
@@ -217,21 +199,10 @@ public partial class AppAiChat : IAppAiChat
         await session.SubmitAsync(prompt);
     }
 
-    /// <inheritdoc cref="IAppAiChat.Evaluate"/>
-    public async Task Evaluate(string prompt)
-    {
-        isEvaluation = true;
-        await SaveEvaluation();
-
-        await SendPrompt(prompt);
-    }
-
     /// <summary>Starts over: stops the answer, the reading and the call, and forgets the conversation on this device too.</summary>
     public async Task Clear()
     {
         if (session is null) return;
-
-        isEvaluation = false;
 
         session.Stop();
 
@@ -311,8 +282,7 @@ public partial class AppAiChat : IAppAiChat
     {
         [AiChatProtocol.CultureId] = CultureInfo.CurrentCulture.LCID.ToString(CultureInfo.InvariantCulture),
         [AiChatProtocol.TimeZoneId] = (await TimeZoneService.GetCurrentTimeZone()).Id,
-        [AiChatProtocol.DeviceInfo] = TelemetryContext.Platform,
-        [AiChatProtocol.Evaluation] = isEvaluation ? "true" : null
+        [AiChatProtocol.DeviceInfo] = TelemetryContext.Platform
     };
 
     /// <summary>

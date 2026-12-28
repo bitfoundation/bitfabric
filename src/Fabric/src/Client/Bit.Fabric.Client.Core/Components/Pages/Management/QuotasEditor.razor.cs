@@ -37,9 +37,7 @@ public partial class QuotasEditor
     {
         await base.OnInitAsync();
 
-        var user = (await AuthenticationStateTask).User;
-
-        quotas = [.. AppQuotas.All.Where(q => q.RequiredFeature is null || user.HasFeature(q.RequiredFeature))];
+        quotas = AppQuotas.SettableBy((await AuthenticationStateTask).User);
     }
 
     protected override async Task OnParamsSetAsync()

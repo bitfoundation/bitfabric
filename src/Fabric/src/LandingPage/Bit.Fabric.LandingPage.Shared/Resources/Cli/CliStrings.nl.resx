@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>Hernoemt het project overal waar de naam voorkomt: bestanden, mappen, code, de database en de id van de app.</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>Begint een nieuw project vanuit een kopie van dit project, met een nieuwe naam en een eigen id, licentie en sleutels.</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>Verwijdert een map definitief in hoogstens 10 seconden, en stopt de apps die de bestanden ervan in gebruik houden.</value>
   </data>

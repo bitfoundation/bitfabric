@@ -16,9 +16,9 @@ public partial class LicenseBanner
         await License.RefreshAsync();
     }
 
-    private async Task GetAsync(LicenseNotice notice)
+    private async Task GetAsync(string link)
     {
-        await Actions.OpenAsync(notice.Link);
+        await Actions.OpenAsync(link);
         License.WaitForLicense();
     }
 
@@ -27,10 +27,10 @@ public partial class LicenseBanner
         switch (wait)
         {
             case LicenseWait.Got:
-                Actions.Notify(new(L["The project has its license"], L["bit saved it in the project's bit.json."], BitColor.Success));
+                Actions.Notify(new(L["The project has its license"], L["bit saved it in the project's bit.json. Commit that file, so your team and CI have it too."], BitColor.Success));
                 break;
             case LicenseWait.Refused:
-                Actions.Notify(new(L["That license doesn't check out"], L["Get a new one on the same page."], BitColor.Warning));
+                Actions.Notify(new(L["That license doesn't check out"], L["Run the bit license command from the same page: it says why."], BitColor.Warning));
                 break;
             case LicenseWait.NoneCame:
                 Actions.Notify(new(L["No license came in 10 minutes"], L["Press the button again once app.bitfabric.co has made it."], BitColor.Warning));
@@ -51,7 +51,7 @@ public partial class LicenseBanner
         LicenseNoticeKind.LicenseEnding => L["Your project's license ends on {0}.", Day(notice.Ends)],
         LicenseNoticeKind.LicenseInGrace => L["Your project's license ended on {0}.", Day(notice.Ends)],
         LicenseNoticeKind.LicenseEnded => L["Your project's license has ended."],
-        _ => L["This project has no license yet."]
+        _ => L["This project has no license that checks out."]
     };
 
     private string BodyOf(LicenseNotice notice) => notice.Kind switch

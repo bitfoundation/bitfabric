@@ -29,15 +29,15 @@ public partial class Countdown : IDisposable
         while (await timer.WaitForNextTickAsync())
         {
             await InvokeAsync(StateHasChanged);
+
+            if (Target <= DateTimeOffset.UtcNow)
+                return;
         }
     }
 
     private IEnumerable<(int Value, string Unit)> Parts()
     {
         var left = Target - DateTimeOffset.UtcNow;
-
-        if (left < TimeSpan.Zero)
-            left = TimeSpan.Zero;
 
         yield return ((int)left.TotalDays, Units[0]);
         yield return (left.Hours, Units[1]);

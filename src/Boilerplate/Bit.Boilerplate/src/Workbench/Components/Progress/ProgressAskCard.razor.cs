@@ -7,17 +7,21 @@ namespace Boilerplate.Workbench.Components.Progress;
 /// no. Every kind takes a few words too, typed or dictated, which the agent gets with the answer, and a choice can be answered
 /// in them alone. The option the agent recommends is marked as such. The answer the agent suggests shows faded in the empty
 /// field, and Tab or its button takes it. A secret is
-/// pasted in a hidden field and goes only where the question says, which the card tells; the agent learns only that it is there.
+/// pasted in a masked field, of several lines as a key can have, and goes only where the question says, which the card tells; the agent learns only that it is there.
 /// </summary>
 public partial class ProgressAskCard
 {
-    private string? text;
+    // Never in the draft store: what is pasted here stays in this field and in nothing the browser saves.
     private string? secret;
     private bool isSending;
-    private List<string> picked = [];
     private BitChoiceGroupItem<string>[] choiceItems = [];
 
+    [AutoInject] private WorkbenchDraftStore draftStore = default!;
+
     [Parameter, EditorRequired] public WorkbenchProgressAsk Ask { get; set; } = default!;
+
+    /// <summary>The task that asks, which an answer being written is kept under with the question's id.</summary>
+    [Parameter, EditorRequired] public string TaskId { get; set; } = default!;
 
     [Parameter] public bool CanAnswer { get; set; }
 
@@ -33,8 +37,15 @@ public partial class ProgressAskCard
     /// <summary>Sends the answer: the options picked and the text; true once it reached the task.</summary>
     [Parameter] public Func<WorkbenchProgressAsk, IReadOnlyList<string>, string?, Task<bool>>? OnAnswer { get; set; }
 
-    /// <summary>Stores the secret pasted where the question says.</summary>
-    [Parameter] public Func<WorkbenchProgressAsk, string, Task>? OnSecret { get; set; }
+    /// <summary>Stores the secret pasted where the question says; true once it is there.</summary>
+    [Parameter] public Func<WorkbenchProgressAsk, string, Task<bool>>? OnSecret { get; set; }
+
+    private string DraftKey => WorkbenchDraft.Answer(TaskId, Ask.Id);
+
+    private string? Text => draftStore.TextOf(DraftKey);
+
+    /// <summary>The options picked so far, in the options' order, which is how the agent reads them back.</summary>
+    private string[] Picked => draftStore.Find(DraftKey) is { } draft ? [.. Ask.Options.Where(draft.Picked.Contains)] : [];
 
     private string HeadingId => $"ask-{Ask.Id}";
 
@@ -67,40 +78,32 @@ public partial class ProgressAskCard
     private bool HasSuggestion => string.IsNullOrWhiteSpace(Ask.Suggestion) is false;
 
     /// <summary>The answer the agent suggests, while the field is empty; workbench.js puts it in the field on Tab.</summary>
-    private string? ShownSuggestion => string.IsNullOrEmpty(text) && HasSuggestion ? Ask.Suggestion : null;
+    private string? ShownSuggestion => string.IsNullOrEmpty(Text) && HasSuggestion ? Ask.Suggestion : null;
 
     private string Placeholder => ShownSuggestion ?? (Ask.Kind is WorkbenchProgressAskKind.Text
         ? Ask.Placeholder ?? Localizer[nameof(WorkbenchStrings.ProgressAnswerPlaceholder)]
         : Localizer[nameof(WorkbenchStrings.ProgressNotePlaceholder)]);
 
-    private bool CanSend => isSending is false && (string.IsNullOrWhiteSpace(text) is false || Ask.Kind is not WorkbenchProgressAskKind.Text && picked.Count > 0);
+    private bool CanSend => isSending is false && (string.IsNullOrWhiteSpace(Text) is false || Ask.Kind is not WorkbenchProgressAskKind.Text && Picked.Length > 0);
 
     protected override void OnParametersSet()
     {
         choiceItems = [.. Ask.Options.Select(option => new BitChoiceGroupItem<string> { Text = option, Value = option })];
-        picked.RemoveAll(option => Ask.Options.Contains(option) is false);
     }
 
-    private void Pick(string? option) => picked = option is null ? [] : [option];
+    private void Write(string? text) => draftStore.Write(DraftKey, text);
 
-    private void Toggle(string option, bool on)
-    {
-        picked.Remove(option);
+    private void Pick(string? option) => draftStore.Pick(DraftKey, option is null ? [] : [option]);
 
-        if (on)
-        {
-            // Kept in the options' order, which is how the agent reads them back.
-            picked = [.. Ask.Options.Where(o => o == option || picked.Contains(o))];
-        }
-    }
+    private void Toggle(string option, bool on) => draftStore.Pick(DraftKey, on ? [.. Picked, option] : [.. Picked.Where(other => other != option)]);
 
-    private void TakeSuggestion() => text = Ask.Suggestion;
+    private void TakeSuggestion() => Write(Ask.Suggestion);
 
     private async Task SendOnCtrlEnter(KeyboardEventArgs e)
     {
         if (e.Key is "Enter" && (e.CtrlKey || e.MetaKey) && Ask.Kind is not WorkbenchProgressAskKind.Confirm && CanSend)
         {
-            await Send(picked);
+            await Send(Picked);
         }
     }
 
@@ -113,10 +116,9 @@ public partial class ProgressAskCard
 
         try
         {
-            if (await OnAnswer(Ask, Ask.Kind is WorkbenchProgressAskKind.Text ? [] : choices, string.IsNullOrWhiteSpace(text) ? null : text.Trim()))
+            if (await OnAnswer(Ask, Ask.Kind is WorkbenchProgressAskKind.Text ? [] : choices, string.IsNullOrWhiteSpace(Text) ? null : Text.Trim()))
             {
-                text = null;
-                picked = [];
+                draftStore.Forget(DraftKey);
             }
         }
         finally
@@ -125,20 +127,25 @@ public partial class ProgressAskCard
         }
     }
 
-    /// <summary>Hands the secret on and forgets it, stored or not, so it stays in the field only while it is typed.</summary>
+    private Task StoreOnCtrlEnter(KeyboardEventArgs e) => e.Key is "Enter" && (e.CtrlKey || e.MetaKey) ? Store() : Task.CompletedTask;
+
+    /// <summary>
+    /// Hands the secret on and forgets it once it is stored; one that couldn't be stored stays in the masked field for another
+    /// try, until the question or the page goes away.
+    /// </summary>
     private async Task Store()
     {
         if (OnSecret is null || CanStore is false)
             return;
 
-        var pasted = secret!;
-
         isSending = true;
-        secret = null;
 
         try
         {
-            await OnSecret(Ask, pasted);
+            if (await OnSecret(Ask, secret!))
+            {
+                secret = null;
+            }
         }
         finally
         {

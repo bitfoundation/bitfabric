@@ -227,8 +227,8 @@
     <value>वर्तमान सत्र</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>पूर्ण सुविधाओं के लिए {0} उपकरणों की अनुमति है, आपने {1} का उपयोग किया है।
-{0} तक पहुँचने के बाद, अतिरिक्त साइन-इन में कम कार्य होंगे।</value>
+    <value>पूर्ण पहुँच वाले उपकरण: {0} में से {1}, आपके पूरे खाते में।
+इससे ज़्यादा उपकरण कम सुविधाओं के साथ साइन इन होते हैं।</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>अन्य सत्र</value>
@@ -627,7 +627,7 @@
     <value>2FA टोकन उत्पन्न हो गया है और आपको भेज दिया गया है।</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} आपका Bit.Fabric में कोड है।</value>
+    <value>{0} आपका bit Fabric में कोड है।</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>आपने पहले ही पुष्टि ईमेल अनुरोध किया है। {0} में पुनः प्रयास करें</value>
@@ -678,19 +678,19 @@
     <value>आपने पहले ही 2FA टोकन ईमेल का अनुरोध किया है। {0} में पुनः प्रयास करें।</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
+    <value>bit Fabric में आपका कोड {0} है।</value>
   </data>
   <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
+    <value>bit Fabric में आपका कोड {0} है।</value>
   </data>
   <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
+    <value>bit Fabric में आपका कोड {0} है।</value>
   </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
+    <value>bit Fabric में आपका कोड {0} है।</value>
   </data>
   <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
+    <value>bit Fabric में आपका कोड {0} है।</value>
   </data>
   <data name="Passwordless" xml:space="preserve">
     <value>पासवर्डरहित</value>
@@ -1029,7 +1029,7 @@
     <value>इस खाते के लिए दो-चरणीय प्रमाणीकरण चालू है। अपने ऑथेंटिकेटर ऐप से कोई कोड या अपने रिकवरी कोड में से कोई एक दर्ज करें।</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>इस फ़ोन नंबर से आपका पहले से एक Bit.Fabric खाता है। अगर आपने अभी साइन अप करने की कोशिश की थी, तो इसके बजाय साइन इन करें।</value>
+    <value>इस फ़ोन नंबर से आपका पहले से एक bit Fabric खाता है। अगर आपने अभी साइन अप करने की कोशिश की थी, तो इसके बजाय साइन इन करें।</value>
   </data>
   <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>अधिकृत एप्लिकेशन</value>

@@ -35,7 +35,7 @@ public static partial class LandingChatPrompts
 
             Facts about the landing page:
             - It is a site of its own next to the app, deployed as a service of its own. It ships these samples, one per kind of business, each under its own path with its own pages, look, texts and chat.
-            - Every sample is in English and Persian, right to left included, in light and dark, prerendered for search engines, with a title, description and link preview on every page.
+            - Every sample is in {string.Join(", ", LandingCultures.Supported.Select(supported => supported.Culture.Parent.EnglishName))}, right to left included, in light and dark, prerendered for search engines, with a title, description and link preview on every page.
             - Before launch a sample collects a waitlist, which the visitor confirms by email; after launch it shows the store badges, a QR code and a link that sends each phone to its own store.
             - Each sample has an AI chat like this one, which answers from facts its team writes, in one of three looks: a bubble, a panel at the side, or a box in the page.
             - A team keeps the sample closest to its product, makes it the home page and deletes the rest. The project's landing-page agent skill does it: it moves the sample to the site's root, replaces its name, texts, images, company details, store links and chat facts with the product's, and gives it the product's brand.
@@ -208,7 +208,7 @@ public static partial class LandingChatPrompts
             - In the app at launch: order ahead and skip the queue (choose the drink and the café on the way, and the cup waits on the copper counter with the customer's name on it), a stamp card (every coffee earns a stamp, at the counter or in the app, and the tenth coffee is free), and saving a usual order to send with two taps. Table booking for weekend brunch in Vesterbro, served on Saturdays and Sundays from 9:00 to 14:00, comes in spring 2027.
             - Paper stamp cards: from 15 January 2027 customers can bring them to any café and the stamps are moved into the app. Paper cards keep working until 30 June 2027.
             - Group orders: up to eight drinks in one order. For bigger orders, like an office breakfast, customers should email a day ahead.
-            - Waitlist: customers leave their email, optionally their first name, and the platforms they want (iPhone and iPad, Android, web). They get one email on launch day, and product news only if they ticked the box; every email has a link to leave the list. Everyone on the waitlist gets their first coffee in the app free: any drink, any size, any milk, in any of the three cafés. It appears in the app on 15 January 2027 and is valid until 28 February 2027.
+            - Waitlist: customers leave their email and the platforms they want (iPhone and iPad, Android, web). They get one email on launch day, and product news only if they ticked the box; every email has a link to leave the list. Everyone on the waitlist gets their first coffee in the app free: any drink, any size, any milk, in any of the three cafés. It appears in the app on 15 January 2027 and is valid until 28 February 2027.
             - Drinks in the app preview: flat white 42 kroner, cortado 38 kroner, latte 45 kroner, filter coffee 35 kroner, chai latte 46 kroner. A regular size costs 6 kroner more than small (flat white and cortado come in one size), oat milk 5 kroner more, and an extra shot 8 kroner.
             - Nørrebro, Elmegade 14, 2200 København N: Monday to Friday 7:00 to 18:00, Saturday and Sunday 8:00 to 17:00. The first café, with the copper machine.
             - Vesterbro, Værnedamsvej 9, 1819 Frederiksberg C: Monday to Friday 7:30 to 18:00, Saturday and Sunday 8:30 to 17:00. The biggest, with brunch at weekends.
@@ -217,6 +217,6 @@ public static partial class LandingChatPrompts
             - The team: Ida Mørch, co-founder, roasts the coffee twice a week in Valby; Omar Haddad, co-founder, runs the cafés; Nanami Sato is the head barista; Lukas Berg builds the app.
             - Contact: hej@littlecopper.example or +45 31 55 01 23, Monday to Friday from 9:00 to 16:00.
             """,
-        _ => "No facts have been written for this site yet."
+        _ => throw new InvalidOperationException($"LandingChatPrompts has no facts for the site '{siteKey}'.")
     };
 }

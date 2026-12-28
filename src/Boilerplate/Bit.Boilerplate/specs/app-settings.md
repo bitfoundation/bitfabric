@@ -21,11 +21,10 @@ Technical settings, such as connection strings, keys and the email and SMS servi
   - At its bottom it says that technical settings are changed in the GitHub repository's secrets and variables, by an AI agent or a developer, with a deployment without downtime.
   - Acceptance: an admin sets the minimum password length to 12, and the next password of 11 characters is refused; after a reset, `appsettings.json`'s value is back.
 <!--#if (multitenant == true)-->
-- **A tenant has values of its own** for the settings marked `Scope = AppSettingScope.Tenant`; every other setting is the whole app's (`Global`, the default). The `AppSettings` table's `TenantId` is null on the whole app's rows and a foreign key to its tenant on the others, unique indexes keep one row of a key for the whole app and one for each tenant, and a tenant's row overrides the whole app's for that tenant's members and for the anonymous visitors of its domain. Today's tenant settings:
-  - How many of a user's devices have admin access at once (`Identity:MaxPrivilegedSessionsCount`). It is the value of the tenant a session signs into, whatever domain the sign-in comes from.
+- **A tenant has values of its own** for the settings marked `Scope = AppSettingScope.Tenant`; every other setting is the whole app's (`Global`, the default). The `AppSettings` table's `TenantId` is null on the whole app's rows and a foreign key to its tenant on the others, unique indexes keep one row of a key for the whole app and one for each tenant, and a tenant's row overrides the whole app's for that tenant's members and for the anonymous visitors of its domain. What the app itself gives or pays for, such as how many of a user's devices have admin access at once or how long a voice call with the AI lasts, is the whole app's, so a tenant's admin can't raise it.
 <!--#if (signalR == true)-->
+  Today's tenant settings:
   - The assistant's name (`AssistantName`), part of the tenant's brand.
-  - How long a voice call with the AI lasts (`AI:OpenAI:RealtimeMaxCallDuration`).
   - The AI chat's and the voice calls' switches, which a tenant only narrows (Feature switches, below).
 <!--#endif-->
   - A tenant admin sees and changes only their tenant's values of tenant settings. Only a global admin (`Tenant_Manage_Global`) sees the whole app's settings and changes the whole app's values, and with a tenant selected, they switch on the page between the whole app's values and the tenant's.

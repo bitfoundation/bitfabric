@@ -120,6 +120,7 @@ public class ProjectsPageTests
         Assert.Contains("Trial until", rows[1]);
         Assert.Contains("Licensed until", rows[2]);
         Assert.Contains("License not known yet", rows[3]);
+        Assert.AreEqual("Production", cut.Find(".licenses-tab .row-meta").TextContent.Trim(), "Without a project id, the line starts with the environments, not with a separator.");
         Assert.AreEqual(PageUrls.Licenses, cut.FindAll(".licenses-tab .toolbar a").Single().GetAttribute("href"));
     }
 

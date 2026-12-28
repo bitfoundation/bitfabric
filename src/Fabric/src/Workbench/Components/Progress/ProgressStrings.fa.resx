@@ -169,7 +169,7 @@
         <value>انجامش دادم</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>با خیال راحت سراغ کارهای دیگرتان بروید؛ {0} کار را پیش می‌برد و هر جا تصمیم یا کاری به عهده‌ی خودتان باشد، با یک زنگ صدایتان می‌زند.</value>
+        <value>با خیال راحت سراغ کارهای دیگرتان بروید؛ {0} کار را پیش می‌برد و عنوان همین تب تعداد تصمیم‌ها و کارهایی را که به عهده‌ی خودتان است نشان می‌دهد.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>مراحل</value>
@@ -213,6 +213,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>حذف این کار</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>متوقف کردن این کار</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>این کار تمام شده است. برای ادامه، در چت به {0} پیام بدهید.</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>برای همیشه حذف شود؟</value>
     </data>
@@ -224,9 +230,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>این کار دیگر نیست. شاید عاملش تمامش کرده و برداشته.</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>افزودن توضیح</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>جواب شما</value>
@@ -262,7 +265,7 @@
         <value>در فایلی بیرون از پروژه ذخیره می‌شود که {0} در دستورهایش از آن استفاده می‌کند، بی‌آنکه هیچ‌وقت آن را ببیند.</value>
     </data>
     <data name="ProgressSecretToUserSecrets" xml:space="preserve">
-        <value>روی همین رایانه می‌ماند، در user secrets پروژهٔ {1} با نام {0}. {2} هیچ‌وقت آن را نمی‌بیند.</value>
+        <value>روی همین کامپیوتر می‌ماند، در user secrets پروژهٔ {1} با نام {0}. {2} هیچ‌وقت آن را نمی‌بیند.</value>
     </data>
     <data name="ProgressSecretPlaceholder" xml:space="preserve">
         <value>اینجا بچسبانید</value>
@@ -274,7 +277,7 @@
         <value>ذخیره شد. {0} بی‌آنکه آن را ببیند ادامه می‌دهد.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>فقط رایانه‌ای که این میز کار روی آن اجرا می‌شود می‌تواند کلید و رمز بگیرد.</value>
+        <value>فقط کامپیوتری که این میز کار روی آن اجرا می‌شود می‌تواند کلید و رمز بگیرد.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>ذخیره شد، هیچ‌وقت نشان داده نمی‌شود</value>
@@ -313,7 +316,7 @@
         <value>هر وقت لازم باشد صدایتان می‌زند</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>وقتی عاملی از شما چیزی بپرسد صدایی پخش می‌شود، مگر اینکه میز کار بی‌صدا باشد، و عنوان زبانه تعداد چیزهای منتظر شما را نشان می‌دهد. اعلان‌ها را در زبانه بازبینی یک صفحه روشن کنید تا وقتی در برنامه دیگری هستید هم خبردار شوید.</value>
+        <value>وقتی عاملی از شما چیزی بپرسد صدایی پخش می‌شود، مگر اینکه میز کار بی‌صدا باشد، و عنوان زبانه تعداد چیزهای منتظر شما را نشان می‌دهد. اعلان‌ها را در بخش فعالیت یک کار یا در زبانه بازبینی یک صفحه روشن کنید تا وقتی در برنامه دیگری هستید هم خبردار شوید.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>این میز کار کدِ {0} را نشان می‌دهد</value>

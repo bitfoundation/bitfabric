@@ -54,16 +54,45 @@ public partial class ProjectMonitoringTests
         Assert.DoesNotContain(row => row.ItemType is AuditItemType.Monitoring && row.Action is AuditAction.Updated, mine, "A round of checks wrote a row.");
     }
 
+    /// <summary>Whoever reconnects an app becomes the one whose approval bit Fabric uses, though the app stayed connected all along.</summary>
+    [TestMethod]
+    public async Task Disconnecting_AndEachReconnecting_Should_WriteARow()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var monitorings = client.GetController<IMonitoringsController>();
+        var environment = await Connect(monitorings, customerApp, "customer.example");
+
+        await monitorings.Disconnect(environment.Id, TestContext.CancellationToken);
+        await Connect(monitorings, customerApp, "customer.example");
+        await Connect(monitorings, customerApp, "customer.example");
+
+        var mine = (await client.GetController<IAuditController>().WithQuery(new ODataQuery { OrderBy = "At asc" }.ToString()!).GetMine(TestContext.CancellationToken)).Items!;
+        var rows = mine.Where(row => row.ItemType is AuditItemType.Monitoring && row.Action is AuditAction.Updated && row.ItemId == environment.Id.ToString()).ToArray();
+        Assert.AreSequenceEqual(new[] { "ConnectionStatus: Disconnected", "ConnectionStatus: Connected", "ConnectionStatus: Connected" },
+            rows.Select(row => $"{row.Changes.Single().Field}: {row.Changes.Single().After}").ToArray());
+    }
+
     [TestMethod]
     public async Task GetActivity_Should_GiveATeamAdminTheTeamsRows_AndRefuseAMemberWithoutAuditView()
     {
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
         await using var owner = await SignInWithATeamOfTheirOwn(server);
-        var team = (await owner.GetController<ILicenseController>().GetTeams(TestContext.CancellationToken)).Single().Id;
+        var team = (await owner.GetController<ILicenseController>().GetTeams(null, TestContext.CancellationToken)).Single().Id;
         var environment = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
         await owner.GetController<IProjectsController>().Rename(new() { Id = environment.ProjectId, Name = "Contoso" }, TestContext.CancellationToken);
 
+        // The owner signed in with a password, which isn't the confirmation the Activity log page asks for.
+        await using (var unconfirmedMcp = await ConnectToMcp(server, await AccessTokenOf(owner)))
+        {
+            var unconfirmed = await Call(unconfirmedMcp, "GetActivity");
+            Assert.IsTrue(unconfirmed.TryGetProperty("message", out _), "The app's own session read the activity log without a recent confirmation.");
+            Assert.IsFalse(unconfirmed.TryGetProperty("rows", out _));
+        }
+
+        await TestAccountUtils.Elevate(owner, IAuthTokenProvider.ParseAccessToken(await AccessTokenOf(owner), validateExpiry: false).GetEmail()!, TestContext.CancellationToken);
         await using var mcp = await ConnectToMcp(server, await AccessTokenOf(owner));
 
         var everything = await Call(mcp, "GetActivity");

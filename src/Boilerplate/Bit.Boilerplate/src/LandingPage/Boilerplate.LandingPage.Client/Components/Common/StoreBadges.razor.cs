@@ -28,17 +28,7 @@ public partial class StoreBadges
     {
         if (firstRender)
         {
-            var userAgent = await navigator.GetUserAgent();
-
-            visitorPlatform = userAgent switch
-            {
-                _ when userAgent.Contains("iPhone", StringComparison.OrdinalIgnoreCase) || userAgent.Contains("iPad", StringComparison.OrdinalIgnoreCase) => LandingPlatform.iOS,
-                _ when userAgent.Contains("Android", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Android,
-                _ when userAgent.Contains("Windows", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Windows,
-                _ when userAgent.Contains("Macintosh", StringComparison.OrdinalIgnoreCase) => LandingPlatform.macOS,
-                _ when userAgent.Contains("Linux", StringComparison.OrdinalIgnoreCase) && userAgent.Contains("CrOS", StringComparison.OrdinalIgnoreCase) is false => LandingPlatform.Linux,
-                _ => null
-            };
+            visitorPlatform = LandingPlatforms.FromUserAgent(await navigator.GetUserAgent());
 
             if (visitorPlatform is not null)
             {
@@ -64,9 +54,12 @@ public partial class StoreBadges
         var separator = link.Url!.Contains('?') ? '&' : '?';
 
         // Google Play hands referrer on to the installed app, and ct is the App Store's campaign token
-        return link.Platform is LandingPlatform.Android
-            ? $"{link.Url}{separator}referrer={Uri.EscapeDataString($"utm_source=landing&utm_campaign={Campaign}")}"
-            : $"{link.Url}{separator}ct={Uri.EscapeDataString(Campaign)}";
+        return link.Platform switch
+        {
+            LandingPlatform.Android => $"{link.Url}{separator}referrer={Uri.EscapeDataString($"utm_source=landing&utm_campaign={Campaign}")}",
+            LandingPlatform.iOS or LandingPlatform.macOS => $"{link.Url}{separator}ct={Uri.EscapeDataString(Campaign)}",
+            _ => link.Url
+        };
     }
 
     private string PlatformName(LandingPlatform platform) => Localizer[$"Platform{platform}"];

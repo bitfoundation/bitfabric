@@ -311,7 +311,8 @@ public partial class LandingAssistantChat : ILandingAssistantChat
         [CultureIdKey] = CurrentCulture.LCID.ToString(CultureInfo.InvariantCulture),
         ["timeZoneId"] = visitor.TimeZone,
         ["deviceInfo"] = visitor.Device,
-        ["evaluation"] = isEvaluation ? "true" : null
+        ["evaluation"] = isEvaluation ? "true" : null,
+        ["onSite"] = "true"
     };
 
     /// <summary>

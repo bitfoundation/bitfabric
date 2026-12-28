@@ -6,8 +6,10 @@ using AdsPush;
 using AdsPush.Abstraction;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Bit.Fabric.Server.Api.Infrastructure.HealthChecks;
+using Bit.Fabric.Server.Api.Infrastructure.SignalR;
 using Bit.Fabric.Server.Shared.Infrastructure.HealthChecks;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Bit.Fabric.Tests.Features.Diagnostics;
@@ -92,13 +94,29 @@ public class EachHealthCheckJudgesItsServiceTests
 
         Assert.HasCount(4, websites, $"A site listed twice is checked twice, or two pages are taken for one: {string.Join(", ", websites)}");
 
-        await using var sites = WebApplication.CreateSlimBuilder().Build();
+        var sitesBuilder = WebApplication.CreateSlimBuilder();
+        sitesBuilder.Services.AddSignalR();
+        await using var sites = sitesBuilder.Build();
         sites.Urls.Add("http://127.0.0.1:0");
         HashSet<string?> cacheBusters = [];
         // Behind a CDN only a request it hasn't seen reaches the site, so a site that went down would look up.
         sites.MapGet("/up", (string v) => cacheBusters.Add(v) ? Results.Ok("up") : Results.StatusCode(StatusCodes.Status503ServiceUnavailable));
         sites.MapGet("/down", () => Results.StatusCode(StatusCodes.Status503ServiceUnavailable));
         sites.MapGet("/moved", () => Results.Redirect("/gone"));
+        // A CDN or a proxy that refuses WebSockets, and a hub that doesn't answer one, are reported with the reason.
+        sites.UseWebSockets();
+        sites.MapHub<PlainHub>("/app-hub");
+        sites.MapGet("/refuses/app-hub", () => Results.StatusCode(StatusCodes.Status403Forbidden));
+        sites.MapGet("/challenges/app-hub", (HttpContext context) =>
+        {
+            context.Response.Headers["cf-mitigated"] = "challenge";
+            return Results.StatusCode(StatusCodes.Status403Forbidden);
+        });
+        sites.MapGet("/closes/app-hub", async (HttpContext context) =>
+        {
+            using var webSocket = await context.WebSockets.AcceptWebSocketAsync();
+            await webSocket.CloseAsync(System.Net.WebSockets.WebSocketCloseStatus.NormalClosure, null, context.RequestAborted);
+        });
         await sites.StartAsync(TestContext.CancellationToken);
         var origin = sites.Urls.Single().TrimEnd('/');
 
@@ -113,6 +131,20 @@ public class EachHealthCheckJudgesItsServiceTests
 
             Assert.AreEqual(HealthStatus.Degraded, result.Status, $"{site} isn't up, yet it reports {result.Status}.");
             Assert.IsFalse(string.IsNullOrWhiteSpace(result.Description), $"{site} is down and the report doesn't say why.");
+        }
+
+        Assert.AreEqual(HealthStatus.Healthy, (await Check(new AppHubHealthCheck(origin))).Status, "The hub answers, yet its check fails.");
+
+        foreach (var (address, reason) in new[]
+        {
+            ($"{origin}/refuses", "403"), ($"{origin}/challenges", "Cloudflare"), ($"{origin}/closes", "didn't accept"),
+            ($"http://127.0.0.1:{ClosedPort()}", "connection failed"), ("https://api.invalid", "resolve"), ("ftp://api.example.com", "not an http")
+        })
+        {
+            var result = await Check(new AppHubHealthCheck(address));
+
+            Assert.AreEqual(HealthStatus.Degraded, result.Status, $"{address} has no hub to connect to, yet it reports {result.Status}.");
+            Assert.Contains(reason, result.Description!, $"{address} doesn't say why.");
         }
 
         // A monitor's probes, and probes arriving together, cost the paid or rate-limited service one call; a failing result is
@@ -233,6 +265,8 @@ public class EachHealthCheckJudgesItsServiceTests
             }
         }
     }
+
+    private sealed class PlainHub : Hub;
 
     private sealed class PlainHttpClientFactory : IHttpClientFactory
     {

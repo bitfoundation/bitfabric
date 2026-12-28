@@ -30,6 +30,7 @@ public class WorkbenchScenarioTests
             Accent = "#12ab9f",
             TextScale = 130,
             ReducedMotion = true,
+            MoreContrast = true,
             Vision = WorkbenchVision.Deuteranopia
         };
 

@@ -1152,7 +1152,7 @@ public static partial class Program
         if (WebsiteHealthCheck.Read(configuration.GetSection("HealthChecks:Websites")) is { Length: > 0 } websites)
         {
 #pragma warning disable EXTEXP0001 // RemoveAllResilienceHandlers is still marked experimental.
-            builder.Services.AddHttpClient(WebsiteHealthCheck.HttpClientName, httpClient => httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; Boilerplate-HealthCheck)"))
+            builder.Services.AddHttpClient(WebsiteHealthCheck.HttpClientName, httpClient => httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(WebsiteHealthCheck.UserAgent))
                 .RemoveAllResilienceHandlers();
 #pragma warning restore EXTEXP0001
 
@@ -1296,6 +1296,12 @@ public static partial class Program
                 cacheDuration: TimeSpan.FromMinutes(1), timeout: TimeSpan.FromSeconds(10))
                 // The connection string's endpoint only: its access key stays out.
                 .TalksTo("azureSignalR", "Azure SignalR Service", HealthCheckDependency.HostOf(GetConnectionStringValue(configuration["Azure:SignalR:ConnectionString"]!, "Endpoint", "")));
+        }
+        else if (appSettings.ServerApiUrl is { Length: > 0 } serverApiUrl)
+        {
+            // The check bounds itself; the registration's timeout only backs that up, as the report would lose what went wrong.
+            healthChecksBuilder.AddCachedCheck("appHub", HealthCheckCategories.Messaging, _ => new Infrastructure.SignalR.AppHubHealthCheck(serverApiUrl),
+                cacheDuration: TimeSpan.FromMinutes(5), timeout: Infrastructure.SignalR.AppHubHealthCheck.CheckTimeout + TimeSpan.FromSeconds(2));
         }
         //#endif
 

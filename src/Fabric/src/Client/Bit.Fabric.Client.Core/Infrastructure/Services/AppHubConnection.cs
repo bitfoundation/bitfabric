@@ -41,6 +41,10 @@ public partial class AppHubConnection : IAsyncDisposable
 
     public string? ConnectionId => connection?.ConnectionId;
 
+    /// <summary>The server's answer, as <see cref="ConnectionId"/> is null for a client that skips the negotiation. Null while not connected.</summary>
+    public async Task<string?> GetConnectionId(CancellationToken cancellationToken = default)
+        => IsConnected ? await InvokeAsync<string>(SharedAppMessages.GetConnectionId, cancellationToken) : null;
+
     public bool IsHubException(Exception exception) => connection?.IsHubException(exception) is true;
 
     // Never connects sooner than 5 seconds after the app started, so SignalR stays out of the app's startup.

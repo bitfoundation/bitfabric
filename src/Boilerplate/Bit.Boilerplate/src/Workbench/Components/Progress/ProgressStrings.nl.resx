@@ -178,7 +178,7 @@
         <value>Gedaan</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Ga gerust verder met je dag. {0} werkt door, en een geluidje roept je terug zodra er iets is wat jij moet beslissen of doen.</value>
+        <value>Ga gerust verder met je dag. {0} werkt door, en de titel van dit tabblad telt wat jij moet beslissen of doen.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Stappen</value>
@@ -222,6 +222,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>Deze taak verwijderen</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>Deze taak stoppen</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>Deze taak is afgelopen. Schrijf {0} in de chat om verder te gaan.</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>Definitief verwijderen?</value>
     </data>
@@ -233,9 +239,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>Deze taak bestaat niet meer. De agent heeft hem misschien afgerond en verwijderd.</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>Notitie toevoegen</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>Je antwoord</value>
@@ -331,7 +334,7 @@
         <value>Hij roept je als hij je nodig heeft</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Er klinkt een geluid als een agent je iets vraagt, tenzij de werkbank gedempt is, en de titel van het tabblad telt wat op je wacht. Zet meldingen aan op het beoordelingstabblad van een pagina om er ook in een andere app een te krijgen.</value>
+        <value>Er klinkt een geluid als een agent je iets vraagt, tenzij de werkbank gedempt is, en de titel van het tabblad telt wat op je wacht. Zet meldingen aan bij de activiteit van een taak of op het beoordelingstabblad van een pagina om er ook in een andere app een te krijgen.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>Deze werkbank toont de code van {0}</value>

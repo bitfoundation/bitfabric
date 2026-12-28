@@ -29,8 +29,8 @@ public static class RateLimitOptionsExtensions
     public const string AI_CHAT_IMAGE = "aiChatImage";
 
     /// <summary>
-    /// Applied to <c>LicenseController.Trial</c>, which <c>bit new</c> calls once per new project without an account. Far
-    /// more than anyone creates by hand in an hour; it stops a script from filling the projects table.
+    /// Applied to <c>LicenseController.Trial</c>, which <c>bit new</c> calls once per new project without an account. Enough
+    /// for a classroom or an office behind one address; it stops a script from filling the trials table.
     /// </summary>
     public const string LICENSE_TRIAL = "licenseTrial";
 
@@ -44,6 +44,12 @@ public static class RateLimitOptionsExtensions
     /// person asks for a human a few times at most, a script would fill the team's inbox.
     /// </summary>
     public const string HUMAN_FOLLOW_UP = "humanFollowUp";
+
+    /// <summary>
+    /// Applied to <c>MonitoringsController.ProbeAddress</c> and <c>StartConnect</c>, which call whatever address a person
+    /// types: more than anyone adds by hand in a minute.
+    /// </summary>
+    public const string APP_ADDRESS = "appAddress";
 
     extension(RateLimiterOptions options)
     {
@@ -96,7 +102,7 @@ public static class RateLimitOptionsExtensions
                     partitionKey: GetPartitionKey(context),
                     factory: _ => new FixedWindowRateLimiterOptions
                     {
-                        PermitLimit = 10,
+                        PermitLimit = 60,
                         Window = TimeSpan.FromHours(1)
                     }));
 
@@ -107,6 +113,15 @@ public static class RateLimitOptionsExtensions
                     {
                         PermitLimit = 5,
                         Window = TimeSpan.FromHours(1)
+                    }));
+
+            options.AddPolicy(APP_ADDRESS, context =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey: GetPartitionKey(context),
+                    factory: _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = 30,
+                        Window = TimeSpan.FromMinutes(1)
                     }));
 
             options.AddPolicy(LICENSE_CLAIM, context =>

@@ -56,6 +56,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
         {
             var chatbot = scope.ServiceProvider.GetRequiredService<AppChatbot>();
 
+            chatbot.OnSite = start.OnSite;
             var functions = chatbot.GetAIFunctions();
 
             var call = await realtimeCallClient.CreateCall(start.OfferSdp, CreateSession(start.Instructions, start.Language, functions), start.SafetyIdentifier, cancellationToken);
@@ -299,7 +300,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
             {
                 ["model"] = Options.RealtimeTranscriptionModel,
                 // Spelling hints for names the transcriber wouldn't know; add product names and acronyms here.
-                ["keywords"] = new JsonArray("Bit.Fabric", "PWA") // These 2 have been added as example.
+                ["keywords"] = new JsonArray("bit Fabric", "PWA")
             };
 
             // Left to detect it, the transcriber can turn a short or accented sentence into another language entirely.
@@ -380,6 +381,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
 /// <param name="History">The conversation as the client sent it; filtered before it reaches the call.</param>
 /// <param name="MaxDuration">The user's <see cref="AppQuotas.MaxVoiceCallMinutes"/>, after which the call is hung up.</param>
 /// <param name="SignalRConnectionId">The connection the caller named, which a visitor's tools show what they show on.</param>
+/// <param name="OnSite">Whether the call is made on the site rather than in the app.</param>
 public record VoiceCallStart(Guid CallerId,
     ClaimsPrincipal User,
     string OfferSdp,
@@ -390,4 +392,5 @@ public record VoiceCallStart(Guid CallerId,
     string? Language,
     IReadOnlyList<AiChatMessage> History,
     TimeSpan MaxDuration,
-    string? SignalRConnectionId);
+    string? SignalRConnectionId,
+    bool OnSite);

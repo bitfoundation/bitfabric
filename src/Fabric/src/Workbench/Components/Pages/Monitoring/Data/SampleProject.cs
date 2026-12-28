@@ -38,7 +38,7 @@ public sealed class SampleProject
     /// <summary>When bit Fabric started watching it.</summary>
     public required DateTimeOffset CreatedOn { get; init; }
 
-    /// <summary>When its report was last read; null before the first round, or once the approval stopped working.</summary>
+    /// <summary>When its report was last read; null until it was once.</summary>
     public DateTimeOffset? CheckedAt { get; set; }
 
     /// <summary>How long its home page usually takes, in milliseconds.</summary>

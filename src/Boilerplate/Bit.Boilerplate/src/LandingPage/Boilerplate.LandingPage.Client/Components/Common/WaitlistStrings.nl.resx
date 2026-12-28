@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>E-mail</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>Voornaam (optioneel)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>Laat het me weten als het uit is voor</value>
     </data>
@@ -142,10 +139,13 @@
         <value>Kijk in je inbox</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>We hebben een bevestigingslink gestuurd naar {0}. Open hem om je plek te houden: nummer {1}.</value>
+        <value>We hebben een e-mail gestuurd naar {0}. Open hem om je aanmelding af te ronden.</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>Een ander adres gebruiken</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>Je staat al op de lijst, als nummer {0}.</value>
+        <value>Je staat al op de lijst, dus je hoeft niets meer te doen. Je hoort van ons op de dag van de lancering.</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>Ken je iemand die dit ook wil?</value>
@@ -163,7 +163,7 @@
         <value>Je staat op de lijst</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>Bedankt voor het bevestigen. Je bent nummer {0}, en je hoort van ons op de dag van de lancering.</value>
+        <value>Bedankt voor het bevestigen. Je hoort van ons op de dag van de lancering.</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>Van de wachtlijst af?</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>Mijn e-mailadres bevestigen</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>Je bent nummer {0} op de lijst.</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>Heb je je niet aangemeld? Negeer deze e-mail, dan gebeurt er niets.</value>

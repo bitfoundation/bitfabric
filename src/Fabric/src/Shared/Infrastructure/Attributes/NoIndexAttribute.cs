@@ -6,10 +6,9 @@ namespace Bit.Fabric.Shared.Infrastructure.Attributes;
 /// troubleshooting, an error page. Such a page in the search results takes a visitor nowhere useful, and every one a
 /// crawler spends its time on is time it does not spend on the pages that should rank.
 /// <para>
-/// <c>AppPageData</c> renders <c>&lt;meta name="robots" content="noindex"&gt;</c> on it, Server.Web also sends it as
-/// an <c>X-Robots-Tag</c> header, which holds with pre-rendering off too, and <c>sitemap.xml</c> leaves it out. Pages
-/// people do search for, such as sign-in and sign-up, stay indexable, and only leave the sitemap
-/// (See <see cref="NotInSitemapAttribute"/>).
+/// On the landing page it adds <c>&lt;meta name="robots" content="noindex"&gt;</c> and leaves the page out of
+/// <c>sitemap.xml</c>. In the app it adds the same meta tag through <c>AppPageData</c>, where Server.Web already sends
+/// <c>X-Robots-Tag: noindex</c> on every page.
 /// </para>
 /// </summary>
 /// <example>
@@ -19,9 +18,7 @@ namespace Bit.Fabric.Shared.Infrastructure.Attributes;
 /// [NoIndex]
 /// public const string ResetPassword = "/reset-password";
 /// </code>
-/// <c>/en-US/reset-password</c> then carries <c>&lt;meta name="robots" content="noindex"&gt;</c> and an
-/// <c>X-Robots-Tag: noindex</c> header, and <c>sitemap.xml</c> doesn't list it. A page people do search for, such as
-/// <c>/sign-in</c>, takes <see cref="NotInSitemapAttribute"/> instead.
+/// <c>/en-US/reset-password</c> then carries <c>&lt;meta name="robots" content="noindex"&gt;</c>.
 /// </example>
 [AttributeUsage(AttributeTargets.Field)]
 public sealed class NoIndexAttribute : Attribute

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components.Routing;
 using Boilerplate.LandingPage.Client.Infrastructure;
-using Boilerplate.LandingPage.Client.Infrastructure.Models;
+using Boilerplate.LandingPage.Client.Infrastructure.Services;
+using Boilerplate.LandingPage.Client.Components.Common;
 
 namespace Boilerplate.Workbench.Components.Pages.LandingPages;
 
@@ -14,8 +15,15 @@ public partial class LandingPageHost
     /// <summary>The switch that picks the site's page, for an entry that shows more than its home page.</summary>
     public const string PageSwitch = "page";
 
+    /// <summary>The switch that lets the site offer the browser's language, which the Workbench hides, as it picks the view's language itself.</summary>
+    public const string SuggestionSwitch = "suggestion";
+
+    public const string SuggestionShown = "shown";
+
     [AutoInject] private WorkbenchAppLinks appLinks = default!;
     [AutoInject] private BitThemeNotifications themeNotifications = default!;
+    [AutoInject] private LocalStorage localStorage = default!;
+    [AutoInject] private SessionStorage sessionStorage = default!;
 
     private IDisposable? linkHandler;
     private IDisposable? languageHandler;
@@ -37,6 +45,10 @@ public partial class LandingPageHost
         linkHandler = appLinks.Add(FollowLandingLink);
         languageHandler = NavigationManager.RegisterLocationChangingHandler(FollowDefaultLanguageLink);
         themeNotifications.ThemeChanged += OnThemeChanged;
+
+        // Every view shares the tab's storage, so each one starts without the conversation or the closed suggestion of the last
+        await sessionStorage.RemoveItem(LandingChatContext.StorageKey(Site));
+        await localStorage.RemoveItem(LanguageSuggestion.DismissedKey);
     }
 
     /// <summary>What a link of the page means here; one to a page of the site that isn't here says so.</summary>

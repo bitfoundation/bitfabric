@@ -7,7 +7,7 @@ namespace Bit.Fabric.Client.Core.Components.Layout;
 
 public partial class MainLayout : IAsyncDisposable
 {
-    private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal" } };
+    private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal", Overlay = "modal-overlay" } };
 
     [CascadingParameter] public Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
 
@@ -95,7 +95,7 @@ public partial class MainLayout : IAsyncDisposable
 
     /// <summary>
     /// Compares everything this layout renders or cascades with what it last rendered. Each render of the layout offers new
-    /// parameters to AppShell, AppMenu and AppAiChatPanel, so a render that would only repeat what is on screen is skipped.
+    /// parameters to AppShell, so a render that would only repeat what is on screen is skipped.
     /// </summary>
     protected override bool ShouldRender()
     {
@@ -202,6 +202,7 @@ public partial class MainLayout : IAsyncDisposable
 
             unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.TENANT_UPDATED, _ => InvokeAsync(async () =>
             {
+                currentTenant = await tenantController.GetCurrentTenant(getCurrentUserCts.Token);
                 TenantProfile = await tenantController.GetProfile(getCurrentUserCts.Token);
                 StateHasChanged();
             })));
@@ -381,7 +382,7 @@ public partial class MainLayout : IAsyncDisposable
     }
 
     /// <summary>
-    /// Resolves the tenant the user is currently signed into (shown next to the app version in AppShell).
+    /// Resolves the tenant the user is currently signed into (shown in AppMenu).
     /// Switching, signing in/out and leaving a tenant all change the tenant claim, so re-resolving here keeps the display in sync.
     /// </summary>
     private async Task SetCurrentTenantIfNeeded(Guid? tenantId, CancellationToken cancellationToken)

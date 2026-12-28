@@ -17,4 +17,6 @@ public partial class LandingFooter
     [Parameter] public bool ShowAbout { get; set; } = true;
 
     [Parameter] public string? Class { get; set; }
+
+    private ElementReference settingsButton;
 }

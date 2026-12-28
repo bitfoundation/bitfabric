@@ -90,10 +90,15 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return true;
     }
 
-    public async Task<StepResult> GitAsync(Action<string> progress, CancellationToken cancellationToken)
+    public Task<StepResult> GitAsync(Action<string> progress, CancellationToken cancellationToken) => GitAsync("bit new", [], cancellationToken);
+
+    /// <param name="command">The command that made the project, for the first commit's message.</param>
+    /// <param name="tracked">The files git tracked in the project this one was copied from, which it adds even when .gitignore ignores them.</param>
+    public async Task<StepResult> GitAsync(string command, IReadOnlyCollection<ProjectFile> tracked, CancellationToken cancellationToken)
     {
         const string title = "Couldn't set up git";
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && git init -b main && git add -A && git commit -m \"Create {project.Name} with bit new\"";
+        var message = $"Create {project.Name} with {command}";
+        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && git init -b main && git add -A && git commit -m \"{message}\"";
 
         if (Runner.FindExecutable("git") is null)
             return StepResult.Failed(title, "git isn't installed", followUp, resultCode: "tool.git.missing");
@@ -139,7 +144,11 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         {
             await Git(["add", "--chmod=+x", "--", .. shims], cancellationToken);
         }
-        var commit = await Git(["commit", "-q", "-m", $"Create {project.Name} with bit new"], cancellationToken);
+
+        await AddAsync(["-f"], tracked);
+        await AddAsync(["-f", "--chmod=+x"], tracked.Where(file => file.IsExecutable));
+
+        var commit = await Git(["commit", "-q", "-m", message], cancellationToken);
         string? identity = null;
         var fromGitHub = false;
 
@@ -152,7 +161,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             var email = github?.Email ?? $"{(GitEmailRegex().Replace(name, ".").Trim('.') is { Length: > 0 } local ? local : "user")}@git.com";
             await Git(["config", "user.name", name], cancellationToken);
             await Git(["config", "user.email", email], cancellationToken);
-            commit = await Git(["commit", "-q", "-m", $"Create {project.Name} with bit new"], cancellationToken);
+            commit = await Git(["commit", "-q", "-m", message], cancellationToken);
             identity = $"{name} <{email}>";
         }
 
@@ -167,6 +176,15 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             _ when fromGitHub => StepResult.Succeeded("Initialized git", $"main, committed as {identity}", "git didn't know your name, so this repository uses your GitHub account's, with GitHub's private no-reply address"),
             _ => StepResult.Succeeded("Initialized git", $"main, committed as {identity}", "git didn't know your name, so this repository uses your user name; change it with git config user.name and user.email")
         };
+
+        async Task AddAsync(string[] options, IEnumerable<ProjectFile> files)
+        {
+            // A command line has no room for thousands of paths
+            if (string.Join('\0', files.Select(file => file.Path)) is { Length: > 0 } paths)
+            {
+                await Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["--literal-pathspecs", "add", .. options, "--pathspec-from-file=-", "--pathspec-file-nul"], StandardInput = paths, WorkingDirectory = project.Directory, Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
+            }
+        }
     }
 
     /// <summary>

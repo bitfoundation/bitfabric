@@ -8,7 +8,7 @@ public sealed partial class ProjectSteps
 {
     /// <summary>
     /// Asks bit Fabric for the new project's trial, which names the project's id and its first commit, and commits it in
-    /// bit.json. Without an answer the project goes on unlicensed, and the next bit command in it gives the link.
+    /// bit.json. Without one the project goes on unlicensed, and <c>bit license</c> asks again.
     /// </summary>
     public async Task<StepResult> TrialLicenseAsync(Action<string> progress, CancellationToken cancellationToken)
     {
@@ -20,27 +20,28 @@ public sealed partial class ProjectSteps
         var roots = await Git(["rev-list", "--max-parents=0", "HEAD"], cancellationToken);
 
         if ((roots.Succeeded ? roots.OutputLines.Select(line => line.Trim()).LastOrDefault(ProjectLicense.IsCommit) : null) is not { } commit)
-            return StepResult.Skipped(title, "the project has no git commit yet");
+            return StepResult.Skipped(title, "commit it, then run bit license");
 
         var telemetry = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, project.Directory);
         var sharing = telemetry.Level is TelemetryLevel.All;
         var options = sharing ? project.Template?.Choices() ?? bitJson.Options : null;
 
-        var document = await new LicenseServer(cli.License, cli.Log).TrialAsync(id, bitJson.Name, commit, cli.Environment.CiName, bitJson.TemplateVersion, options, cancellationToken);
+        var (document, refusal) = await new LicenseServer(cli.License, cli.Log).TrialAsync(id, bitJson.Name, commit, cli.Environment.CiName, bitJson.TemplateVersion, options, cancellationToken);
+
+        if (refusal is not null)
+            return StepResult.Skipped("No trial license", "run bit license to get its license") with { Hint = refusal };
 
         if (document is null)
-            return StepResult.Skipped(title, "bit Fabric didn't answer; run bit license later");
+            return StepResult.Skipped(title, "run bit license to get it");
 
         if (ProjectLicense.Verify(document, cli.License.PublicKeys) is not { } license || license.Project != id || license.Commit != commit)
             return StepResult.Skipped(title, "bit Fabric's answer didn't check out");
 
         bitJson.SetLicense(document);
 
-        var until = license.Expires.UtcDateTime.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
-
         // Committed only in the project's own repository, never in one it was created inside.
         var committed = await CommitPathAsync(bitJson.FilePath, "Add the project's trial license", cancellationToken);
 
-        return StepResult.Succeeded("Got a trial license", $"until {until}, in bit.json{(committed is null ? "" : ", committed")}");
+        return StepResult.Succeeded("Got a trial license", $"until {new LicenseCheck(cli).Day(license.Expires)}, in bit.json{(committed is null ? "" : ", committed")}");
     }
 }

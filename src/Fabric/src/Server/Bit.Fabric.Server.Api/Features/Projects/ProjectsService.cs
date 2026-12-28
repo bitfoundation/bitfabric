@@ -30,7 +30,7 @@ public partial class ProjectsService(AppDbContext dbContext,
     public async Task<ProjectDto> GetProject(Guid id, TimeZoneInfo zone, CancellationToken cancellationToken)
     {
         var project = await FindProject(id, cancellationToken);
-        var cards = (await monitoringsService.GetMonitorings(zone, cancellationToken)).Where(card => card.ProjectId == id).ToLookup(card => card.ProjectId);
+        var cards = (await monitoringsService.GetMonitorings(zone, cancellationToken, projectId: id)).ToLookup(card => card.ProjectId);
 
         return (await ToDtos([project], cards, cancellationToken)).Single();
     }

@@ -40,6 +40,24 @@ public partial class LicenseTests
         await teammates.Issue(new() { Project = second, Name = "Fabrikam", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
     }
 
+    /// <summary>The same project in another of the account's teams is no second project, and still leaves none for another one.</summary>
+    [TestMethod]
+    public async Task TheAccountsProject_Should_GetItsLicenseInAnotherTeamToo_AndStillCountOnce()
+    {
+        await using var server = await StartServer();
+        await using var client = await SignIn(server, await TestUsers.SignUp(server, TestContext.CancellationToken));
+        var licenses = client.GetController<ILicenseController>();
+        var project = Guid.NewGuid();
+        var commit = NewCommit();
+
+        await licenses.Issue(new() { Project = project, Name = "Contoso", Commit = commit, TeamId = await CreateTeam(client, "Contoso") }, TestContext.CancellationToken);
+        var team = await CreateTeam(client, "Contoso Labs");
+        var moved = await licenses.Issue(new() { Project = project, Name = "Contoso", Commit = commit, TeamId = team }, TestContext.CancellationToken);
+
+        Assert.AreEqual("Contoso Labs", moved.Holder);
+        await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Issue(new() { Project = Guid.NewGuid(), Name = "Fabrikam", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken));
+    }
+
     /// <summary>
     /// A global admin gives a User group of their own team three free licenses and adds a customer, who is in another team,
     /// to it: the projects the customer licenses next take them up to the third. Unlimited, the fourth gets one too; taken

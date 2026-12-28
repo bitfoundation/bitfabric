@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>E-post</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>Förnamn (valfritt)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>Meddela mig när den finns för</value>
     </data>
@@ -142,10 +139,13 @@
         <value>Kolla din inkorg</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>Vi har skickat en bekräftelselänk till {0}. Öppna den för att behålla din plats: nummer {1}.</value>
+        <value>Vi har skickat ett mejl till {0}. Öppna det för att slutföra din anmälan.</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>Använd en annan adress</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>Du står redan på listan, som nummer {0}.</value>
+        <value>Du står redan på listan, så du behöver inte göra något mer. Du hör från oss på lanseringsdagen.</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>Känner du någon som också skulle vilja ha den här?</value>
@@ -163,7 +163,7 @@
         <value>Du står på listan</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>Tack för att du bekräftade. Du är nummer {0}, och du hör från oss på lanseringsdagen.</value>
+        <value>Tack för att du bekräftade. Du hör från oss på lanseringsdagen.</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>Lämna väntelistan?</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>Bekräfta min e-post</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>Du är nummer {0} på listan.</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>Har du inte anmält dig? Ignorera det här mejlet, så händer ingenting.</value>

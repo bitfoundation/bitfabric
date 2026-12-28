@@ -6,8 +6,10 @@ namespace Bit.Fabric.Workbench.Infrastructure.Models;
 /// report is the task's write-up in Markdown, sent whole each time, and an empty one takes it away; the plan is the plan the
 /// task follows, like a change plan's Markdown file, sent whole the same way. The language, like
 /// <c>fa</c>, is the one the task is written in, and sets the way its texts read. The working tree is the full path of the
-/// copy of the project the agent works in, which tells its tasks from those of chats in other worktrees.
+/// copy of the project the agent works in, which tells its tasks from those of chats in other worktrees. A name that isn't one
+/// of these, here or below, is refused, so that an agent hears of a mistyped one.
 /// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record WorkbenchProgressUpdate(string? Agent,
                                              string? Title,
                                              string? Summary,
@@ -24,12 +26,15 @@ public sealed record WorkbenchProgressUpdate(string? Agent,
                                              string? WorkingTree = null);
 
 /// <summary>A step to add or change; <c>owner</c> is <c>agent</c> or <c>you</c>, <c>remove</c> takes it away.</summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record WorkbenchProgressStepUpdate(string Id, string? Text, string? Owner, string? Status, string? Detail, string? Link, bool Remove = false);
 
 /// <summary>A note to add or change; one without an id is added, <c>remove</c> takes it away.</summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record WorkbenchProgressNoteUpdate(string? Id, string? Kind, string? Text, bool Remove = false);
 
 /// <summary>A link, matched by its label; <c>remove</c> takes it away.</summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record WorkbenchProgressLinkUpdate(string Label, string? Url, bool Remove = false);
 
 /// <summary>
@@ -37,6 +42,7 @@ public sealed record WorkbenchProgressLinkUpdate(string Label, string? Url, bool
 /// <c>suggestion</c> is the answer the agent expects, which the user takes with Tab, and <c>recommended</c> the option of a
 /// choice the agent recommends.
 /// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record WorkbenchProgressAskUpdate(string Id, string? Question, string? Detail, string? Kind, string[]? Options, string? Placeholder, bool Withdraw = false, WorkbenchProgressSecretUpdate? Secret = null, string? Suggestion = null, string? Recommended = null);
 
 /// <summary>
@@ -44,4 +50,5 @@ public sealed record WorkbenchProgressAskUpdate(string Id, string? Question, str
 /// unless it is the repository's, <c>user-secrets</c>, with the configuration key as its <c>name</c> and the <c>project</c>
 /// whose user secrets take it, or <c>file</c>.
 /// </summary>
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record WorkbenchProgressSecretUpdate(string? To, string? Name, string? Environment, string? Project = null);

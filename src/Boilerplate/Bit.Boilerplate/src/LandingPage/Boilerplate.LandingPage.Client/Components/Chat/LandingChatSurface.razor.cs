@@ -31,9 +31,6 @@ public partial class LandingChatSurface : IAsyncDisposable
 
     private string SiteKey => Site?.Key ?? LandingChatContext.Gallery;
 
-    // Per tab and per sample: a reload, a switch of language or a visit to the sample's other pages carries on the same conversation
-    private string StorageKey => $"landing-chat-{SiteKey}";
-
     private string EmptyBody => Site is null
         ? Localizer[nameof(LandingStrings.ChatGalleryEmptyBody)]
         : Localizer[nameof(LandingStrings.ChatEmptyBody), Site.Name];
@@ -48,7 +45,8 @@ public partial class LandingChatSurface : IAsyncDisposable
         [
             new BitAiPromptInputParams
             {
-                DictationLanguage = CultureInfo.CurrentUICulture.Name
+                DictationLanguage = CultureInfo.CurrentUICulture.Name,
+                MaxLength = LandingChatContext.MaxQuestionLength
             },
             new BitAiMessageActionsParams { ShowFeedback = false },
             // What the model reasoned, as a line rather than a box: an answer that reasons between its calls shows several
@@ -124,7 +122,7 @@ public partial class LandingChatSurface : IAsyncDisposable
     {
         try
         {
-            return await sessionStorage.GetItem(StorageKey) is { Length: > 0 } json ? BitAiConversationSerializer.FromJson(json) : null;
+            return await sessionStorage.GetItem(LandingChatContext.StorageKey(Site)) is { Length: > 0 } json ? BitAiConversationSerializer.FromJson(json) : null;
         }
         catch (Exception exp)
         {
@@ -141,7 +139,7 @@ public partial class LandingChatSurface : IAsyncDisposable
 
         try
         {
-            await sessionStorage.SetItem(StorageKey, BitAiConversationSerializer.ToJson(session.Conversation));
+            await sessionStorage.SetItem(LandingChatContext.StorageKey(Site), BitAiConversationSerializer.ToJson(session.Conversation));
         }
         catch (Exception exp)
         {
@@ -155,6 +153,13 @@ public partial class LandingChatSurface : IAsyncDisposable
         if (session is not null)
         {
             session.TurnCompleted -= OnTurnCompleted;
+
+            // A visitor who moves on while an answer is coming in finds the question, and what came of the answer, on the next page
+            if (session.IsGenerating)
+            {
+                await Save();
+            }
+
             await session.DisposeAsync();
         }
     }

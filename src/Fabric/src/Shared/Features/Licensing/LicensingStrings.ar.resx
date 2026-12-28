@@ -121,14 +121,14 @@
   <data name="LicensePageTitle" xml:space="preserve">
     <value>ترخيص مشروعك</value>
   </data>
-  <data name="LicenseCheckingSignIn" xml:space="preserve">
-    <value>جارٍ التحقق من تسجيل دخولك</value>
+  <data name="LicensePageLoading" xml:space="preserve">
+    <value>جارٍ التحميل</value>
   </data>
   <data name="LicenseFreeFor" xml:space="preserve">
     <value>ترخيص مجاني لـ {0}</value>
   </data>
   <data name="LicenseWhatAProjectIs" xml:space="preserve">
-    <value>المشروع نظام واحد ببياناته الخاصة: نقطة البيع ومكتبها الخلفي على خادم واحد هما مشروع واحد.</value>
+    <value>المشروع تطبيق واحد مصنوع من قالب مشروعنا، في كل بيئة يعمل فيها. الترخيص المجاني مخصص لأول مشروع لحسابك: لا تحصل عليه إلا لمشروع يخصك.</value>
   </data>
   <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
     <value>الفريق الذي يملكه</value>
@@ -141,6 +141,9 @@
   </data>
   <data name="LicenseNameYourTeam" xml:space="preserve">
     <value>الترخيص يخص فريقًا. سمِّ فريقك؛ ويمكنك دعوة الآخرين لاحقًا.</value>
+  </data>
+  <data name="LicenseInvitedToATeam" xml:space="preserve">
+    <value>هل دُعيت إلى فريق؟ اقبل الدعوة أولًا.</value>
   </data>
   <data name="LicenseTeamNameExample" xml:space="preserve">
     <value>مثل Contoso</value>
@@ -161,7 +164,7 @@
     <value>حصل {0} على ترخيصه</value>
   </data>
   <data name="LicenseFreeForUntil" xml:space="preserve">
-    <value>مجاني، لـ {0}، حتى {1}.</value>
+    <value>مجاني، لـ {0}، حتى {1}. تجديده مجاني.</value>
   </data>
   <data name="LicenseBitPicksItUp" xml:space="preserve">
     <value>إذا كان bit ينتظر في الطرفية، فسيلتقط الترخيص بنفسه ويواصل.</value>
@@ -245,13 +248,16 @@
     <value>يعرفه bit Fabric بمجرد أن يكون التطبيق على أحدث إصدار من bit Boilerplate، أو بمجرد حصول فريقك على ترخيصه.</value>
   </data>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
-    <value>هذا المشروع لديه ترخيصه بالفعل.</value>
+    <value>هذا المشروع لديه ترخيصه بالفعل، ويمكن للفريق الذي يملكه الحصول عليه مجددًا من app.bitfabric.co/licenses.</value>
+  </data>
+  <data name="LicenseRepositoryHadItsTrial" xml:space="preserve">
+    <value>يحصل كل مستودع git على فترة تجريبية واحدة، وهذا المستودع لديه بالفعل فترة تجريبية أو ترخيص. امنح هذا التطبيق مستودعًا خاصًا به: فنشره الآمن وأمور أخرى تعتمد على ذلك، والمستودعات لا تكلف شيئًا ولا حد لعددها.</value>
   </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
-    <value>الترخيص المجاني لحسابك مستخدم بالفعل لمشروع آخر. يأتي ترخيص هذا المشروع مع خطة Pro.</value>
+    <value>استخدم حسابك ترخيصه المجاني بالفعل لمشروع آخر. يأتي ترخيص هذا المشروع مع خطة Pro.</value>
   </data>
   <data name="LicenseFreeLicensesUsed" xml:space="preserve">
-    <value>التراخيص المجانية لحسابك وعددها {0} مستخدمة بالفعل لمشاريع أخرى. يأتي ترخيص هذا المشروع مع خطة Pro.</value>
+    <value>استخدم حسابك تراخيصه المجانية، وعددها {0}، بالفعل لمشاريع أخرى. يأتي ترخيص هذا المشروع مع خطة Pro.</value>
   </data>
   <data name="LicenseSeeThePlans" xml:space="preserve">
     <value>عرض الخطط</value>
@@ -266,7 +272,7 @@
     <value>معرّف المشروع مفقود. شغّل أمر bit في مجلد المشروع مجددًا للحصول على رابط جديد.</value>
   </data>
   <data name="LicenseProjectNameInvalid" xml:space="preserve">
-    <value>اسم المشروع في هذا الرابط ليس اسمًا يمنحه bit لمشروع: أحرف وأرقام وشرطات سفلية ونقاط فقط. شغّل bit license في مجلد المشروع للحصول على رابط جديد.</value>
+    <value>اسم المشروع في هذا الرابط ليس اسمًا يمنحه bit لمشروع: أحرف وأرقام وشرطات سفلية ونقاط فقط. صحّح الاسم في ملف bit.json الخاص بالمشروع، ثم شغّل bit license في مجلده للحصول على رابط جديد.</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>أول commit للمشروع مفقود. احفظ المشروع في git، ثم شغّل أمر bit في مجلده مجددًا.</value>

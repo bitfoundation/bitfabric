@@ -169,7 +169,7 @@
         <value>我已完成</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>您尽管忙别的。{0} 会继续工作，遇到需要您决定或亲自处理的事时，会响起提示音叫您回来。</value>
+        <value>您尽管忙别的。{0} 会继续工作，此标签页的标题会显示有多少事需要您决定或亲自处理。</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>步骤</value>
@@ -213,6 +213,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>删除此任务</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>停止此任务</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>此任务已结束。要继续，请在聊天中给 {0} 留言。</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>确定永久删除？</value>
     </data>
@@ -224,9 +230,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>此任务已不存在。它的智能体可能已完成并将其移除。</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>添加备注</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>您的回答</value>
@@ -313,7 +316,7 @@
         <value>需要时它会叫您</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>智能体向您提问时会播放提示音（除非工作台已静音），标签页标题会显示等您处理的数量。在任一页面的评审标签中打开通知，即使在其他应用中也能收到提醒。</value>
+        <value>智能体向您提问时会播放提示音（除非工作台已静音），标签页标题会显示等您处理的数量。在任务的活动中或任一页面的评审标签中打开通知，即使在其他应用中也能收到提醒。</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>此工作台显示的是 {0} 的代码</value>

@@ -87,7 +87,7 @@ public static partial class Program
         services.AddSingleton<Features.Evaluation.EvaluationMcpTools>();
         services.AddHttpClient(Features.Evaluation.SiteContent.HttpClientName, client =>
         {
-            client.Timeout = TimeSpan.FromSeconds(60);
+            client.Timeout = TimeSpan.FromSeconds(10);
             client.DefaultRequestHeaders.UserAgent.ParseAdd("bitFabric-SiteContent/1.0 (+https://bitfabric.co)");
         });
 
@@ -514,7 +514,7 @@ public static partial class Program
             {
                 RPID = webAppUrl.Host,
                 TimestampDriftTolerance = 1000,
-                RPName = "Bit.Fabric WebAuthn",
+                RPName = "bit Fabric WebAuthn",
                 Origins = sp.GetRequiredService<WebAuthnOrigins>().For(webAppUrl, env.IsDevelopment()),
                 ServerIcon = new Uri(webAppUrl, "images/icons/bit-logo.png").ToString()
             };
@@ -815,13 +815,6 @@ public static partial class Program
     }
 
     /// <summary>
-    /// Reads a single `key=value` entry out of a `;`-separated connection string.
-    /// Trimming and the case-insensitive comparison are required, not cosmetic: connection strings are commonly
-    /// written with a space after the separator, and a plain ordinal StartsWith on an untrimmed segment makes
-    /// every key after the first invisible - which silently drops SMTP credentials rather than failing loudly.
-    /// Only the FIRST '=' is consumed, so values containing '=' (e.g. base64 padding) survive intact.
-    /// </summary>
-    /// <summary>
     /// Cloudflare R2 implements neither AWS chunked ("streaming") payload signing nor the FULL_OBJECT
     /// checksum the SDK starts a multipart upload with. An unsigned payload requires https, which R2 is.
     /// </summary>
@@ -848,6 +841,13 @@ public static partial class Program
         return clientConfig;
     }
 
+    /// <summary>
+    /// Reads a single `key=value` entry out of a `;`-separated connection string.
+    /// Trimming and the case-insensitive comparison are required, not cosmetic: connection strings are commonly
+    /// written with a space after the separator, and a plain ordinal StartsWith on an untrimmed segment makes
+    /// every key after the first invisible - which silently drops SMTP credentials rather than failing loudly.
+    /// Only the FIRST '=' is consumed, so values containing '=' (e.g. base64 padding) survive intact.
+    /// </summary>
     private static string GetConnectionStringValue(string connectionString, string key, string? defaultValue = null)
     {
         var prefix = $"{key}=";
@@ -951,7 +951,7 @@ public static partial class Program
         if (WebsiteHealthCheck.Read(configuration.GetSection("HealthChecks:Websites")) is { Length: > 0 } websites)
         {
 #pragma warning disable EXTEXP0001 // RemoveAllResilienceHandlers is still marked experimental.
-            builder.Services.AddHttpClient(WebsiteHealthCheck.HttpClientName, httpClient => httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; Bit.Fabric-HealthCheck)"))
+            builder.Services.AddHttpClient(WebsiteHealthCheck.HttpClientName, httpClient => httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(WebsiteHealthCheck.UserAgent))
                 .RemoveAllResilienceHandlers();
 #pragma warning restore EXTEXP0001
 
@@ -1085,6 +1085,12 @@ public static partial class Program
                 cacheDuration: TimeSpan.FromMinutes(1), timeout: TimeSpan.FromSeconds(10))
                 // The connection string's endpoint only: its access key stays out.
                 .TalksTo("azureSignalR", "Azure SignalR Service", HealthCheckDependency.HostOf(GetConnectionStringValue(configuration["Azure:SignalR:ConnectionString"]!, "Endpoint", "")));
+        }
+        else if (appSettings.ServerApiUrl is { Length: > 0 } serverApiUrl)
+        {
+            // The check bounds itself; the registration's timeout only backs that up, as the report would lose what went wrong.
+            healthChecksBuilder.AddCachedCheck("appHub", HealthCheckCategories.Messaging, _ => new Infrastructure.SignalR.AppHubHealthCheck(serverApiUrl),
+                cacheDuration: TimeSpan.FromMinutes(5), timeout: Infrastructure.SignalR.AppHubHealthCheck.CheckTimeout + TimeSpan.FromSeconds(2));
         }
 
         // Of the web push services, only FCM, which Chrome uses, checks the VAPID signature for a subscription it never issued.

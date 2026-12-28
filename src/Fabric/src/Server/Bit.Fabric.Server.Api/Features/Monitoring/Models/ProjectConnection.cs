@@ -5,7 +5,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Models;
 
 /// <summary>
 /// The OAuth tokens a project's owner granted bit Fabric in their app, kept apart from the project so listing projects
-/// never loads them. Both tokens are stored protected with Data Protection (See MonitoringTokenProtector).
+/// never loads them. Both tokens are stored protected with Data Protection (See MonitoringOAuthClient.Protect).
 /// </summary>
 public partial class ProjectConnection : ITenantAware
 {
@@ -17,7 +17,7 @@ public partial class ProjectConnection : ITenantAware
 
     public Tenant? Tenant { get; set; }
 
-    /// <summary>The customer app's issuer, which every token answer must name (RFC 9207).</summary>
+    /// <summary>The customer app's issuer; an answer from its approval page that names one must name this one (RFC 9207).</summary>
     [Required, MaxLength(300)]
     public string? Issuer { get; set; }
 
@@ -44,8 +44,9 @@ public partial class ProjectConnection : ITenantAware
 
     /// <summary>
     /// Since when the report couldn't be read for a reason that may pass: a server error, no answer or a 404 from the token
-    /// endpoint or <c>/bitfabric/v1/health</c>. After an hour of it the environment needs reconnecting; a report read clears it
-    /// (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching when the approval breaks).
+    /// endpoint or <c>/bitfabric/v1/health</c>. After an hour of it the environment needs reconnecting; a report read, an
+    /// outage and a new approval clear it (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching when the
+    /// approval breaks).
     /// </summary>
     public DateTimeOffset? ReportFailingSince { get; set; }
 

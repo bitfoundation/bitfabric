@@ -519,7 +519,7 @@
     <value>اعلان‌ها فعال شد</value>
   </data>
     <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>این اعلان را فرستادیم تا مطمئن شوید اعلان‌ها به این دستگاه می‌رسند. برای مطالعه سیاست حریم خصوصی، روی آن بزنید.</value>
+    <value>این اعلان را فرستادیم تا مطمئن شوید اعلان‌ها به این دستگاه می‌رسند. برای باز کردن برنامه، روی آن بزنید.</value>
   </data>
     <data name="AppVersion" xml:space="preserve">
     <value>ورژن اپ</value>
@@ -1119,12 +1119,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>سیستم</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>پنل ادمین</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>فهرست کارها</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>ویرایش دستورالعمل‌های چت‌بات AI</value>
   </data>
@@ -1208,24 +1202,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>مشاهده وضعیت و جزئیات خطای هر Health Check از طریق /bitfabric/v1/health، و اجازه به bit Fabric برای خواندن آن‌ها و تنظیمات برنامه.</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>مشاهده داشبورد</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>مشاهده اعداد و نمودارهای داشبورد درباره محصولات و دسته‌ها.</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>مدیریت محصولات و دسته‌ها</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>افزودن، ویرایش و حذف محصولات و دسته‌ها. مشاهده آن‌ها را هم در بر دارد.</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>نگه‌داری فهرست کارها</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>افزودن، ویرایش و حذف کارهای خود.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>چند دستگاه از یک کاربر می‌توانند هم‌زمان صفحه‌هایی را باز کنند که به نشست امتیازدار نیاز دارند، مثل همین صفحه‌های مدیریت.</value>

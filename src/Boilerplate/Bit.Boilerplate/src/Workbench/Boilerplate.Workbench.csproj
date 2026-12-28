@@ -58,6 +58,8 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.AppPages" />
         <Using Include="Boilerplate.Workbench.Components.Pages.AppPages.Settings" />
         <Using Include="Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data" />
+        <Using Include="Boilerplate.LandingPage.Client.Resources" />
+        <Using Include="Boilerplate.LandingPage.Client.Infrastructure.Models" />
         <Using Include="Boilerplate.Workbench.Components.Pages.LandingPages" />
         <Using Include="Boilerplate.Workbench.Components.Pages.LandingPages.Data" />
         <!--#if (IsInsideProjectTemplate == true)-->
@@ -121,6 +123,12 @@
         <ProjectReference Include="..\Client\Boilerplate.Client.Core\Boilerplate.Client.Core.csproj" />
         <!-- The landing page's pages, which the Workbench shows beside the app's -->
         <ProjectReference Include="..\LandingPage\Boilerplate.LandingPage.Client\Boilerplate.LandingPage.Client.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- The emails of the landing page's waitlist, which only its server has -->
+        <Content Include="..\LandingPage\Boilerplate.LandingPage.Server\Features\Email\Templates\*.razor" Link="Components\Pages\LandingPages\Emails\%(Filename)%(Extension)" />
+        <Compile Include="..\LandingPage\Boilerplate.LandingPage.Server\Features\Email\Templates\*.razor.cs" Link="Components\Pages\LandingPages\Emails\%(Filename)%(Extension)" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(Environment)' == 'Development'">

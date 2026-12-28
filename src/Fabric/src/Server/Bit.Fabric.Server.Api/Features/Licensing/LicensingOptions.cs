@@ -4,7 +4,7 @@ namespace Bit.Fabric.Server.Api;
 public partial class LicensingOptions
 {
     /// <summary>
-    /// The ECDSA P-256 private key licenses are signed with: base64 of its PKCS#8 DER. Required outside Development, where
+    /// The ECDSA P-256 private key licenses are signed with: base64 of its DER, PKCS#8 or SEC1. Required outside Development, where
     /// a deployment sets it from the GitHub environment's <c>SERVERAPI__LICENSING__PRIVATEKEY</c> secret. Empty in
     /// Development makes a new key at startup and logs its public half, so licenses issued locally check only against it.
     /// </summary>

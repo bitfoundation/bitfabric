@@ -42,7 +42,7 @@ public class FeatureSwitchesTests
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
     [DataRow("FeatureSwitches:VoiceCalls", "SignedIn", "Off", true)]
-    [DataRow("Identity:MaxPrivilegedSessionsCount", "9", "3", false)]
+    [DataRow("AssistantName", "Ada", "Bit", false)]
     public void ATenantOnlyNarrowsAFeature(string key, string tenantValue, string wholeAppValue, bool opensMore)
     {
         var setting = AppSettingsCatalog.Find(typeof(Server.Web.ServerWebSettings), key) ?? AppSettingsCatalog.Find(typeof(Server.Api.ServerApiSettings), key);

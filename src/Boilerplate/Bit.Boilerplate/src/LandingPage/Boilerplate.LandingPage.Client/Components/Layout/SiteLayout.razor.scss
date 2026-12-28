@@ -54,14 +54,4 @@
     border-top: 1px solid var(--lp-line);
     color: var(--lp-fg-muted);
     font-size: .875rem;
-
-    button {
-        padding: 4px 0;
-        border: 0;
-        background: none;
-        color: var(--lp-fg);
-        cursor: pointer;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-    }
 }

@@ -12,7 +12,7 @@
                 <BitText Typography="BitTypography.Body2">@SampleText</BitText>
             </BitAccordion>
         </StateSample>
-        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Skip(1).Take(2))
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Skip(1))
         {
             <StateSample NameKey="@nameKey" Force="@force">
                 <BitAccordion Title="@ProfileTitle">
@@ -48,7 +48,7 @@
         </StateSample>
     </ComponentStates>
 
-    <ComponentStates Name="BitCard" CellWidth="18rem">
+    <ComponentStates Name="BitCard" CellWidth="22rem">
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesTitleBodyAndActions)]">
             <BitCard Title="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesAutumnMenu)]" Subtitle="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesStartsOnMonday)]" IconName="@BitIconName.Cake">
                 <ChildContent>
@@ -65,16 +65,14 @@
                 <BitText Typography="BitTypography.Body2">@Localizer[nameof(WorkbenchStrings.ThemeSurfacesSalesGrew12OnLast)]</BitText>
             </BitCard>
         </StateSample>
-        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateHover)" Force="hover">
-            <BitCard Title="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesAutumnMenu)]" Subtitle="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesStartsOnMonday)]" Hoverable Href="#">
-                <BitText Typography="BitTypography.Body2">@SampleText</BitText>
-            </BitCard>
-        </StateSample>
-        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateFocused)" Force="focus">
-            <BitCard Title="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesAutumnMenu)]" Subtitle="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesStartsOnMonday)]" Hoverable Href="#">
-                <BitText Typography="BitTypography.Body2">@SampleText</BitText>
-            </BitCard>
-        </StateSample>
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Skip(1))
+        {
+            <StateSample NameKey="@nameKey" Force="@force">
+                <BitCard Title="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesAutumnMenu)]" Subtitle="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesStartsOnMonday)]" Hoverable Href="#">
+                    <BitText Typography="BitTypography.Body2">@SampleText</BitText>
+                </BitCard>
+            </StateSample>
+        }
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateSelected)">
             <BitCard Title="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesAutumnMenu)]" Subtitle="@Localizer[nameof(WorkbenchStrings.ThemeSurfacesStartsOnMonday)]" Selected>
                 <BitText Typography="BitTypography.Body2">@SampleText</BitText>

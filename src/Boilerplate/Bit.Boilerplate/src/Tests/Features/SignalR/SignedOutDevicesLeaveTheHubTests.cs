@@ -125,7 +125,7 @@ public class SignedOutDevicesLeaveTheHubTests
         return accessToken!;
     }
 
-    private static HubConnection CreateHubConnection(AppTestServer server, string? accessToken) =>
+    internal static HubConnection CreateHubConnection(AppTestServer server, string? accessToken) =>
         new HubConnectionBuilder()
             .WithUrl(new Uri(server.ApiAppAddress, "app-hub"), options =>
             {

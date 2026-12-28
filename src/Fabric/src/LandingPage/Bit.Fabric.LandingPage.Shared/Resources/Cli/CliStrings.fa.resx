@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>نام پروژه را هر جا که آمده عوض می‌کند: فایل‌ها، پوشه‌ها، کد، پایگاه‌داده و id اپ.</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>از روی کپی همین پروژه، پروژه‌ای تازه می‌سازد، با نام تازه و id و license و کلیدهای خودش.</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>پوشه‌ای را حداکثر در ۱۰ ثانیه برای همیشه پاک می‌کند و اپ‌هایی را که فایل‌هایش را در دست دارند می‌بندد.</value>
   </data>

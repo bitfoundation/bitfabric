@@ -21,7 +21,7 @@ public enum ProjectConnectionStatus
     /// <summary>Connected, the first rounds not in yet.</summary>
     FirstChecks,
     Connected,
-    /// <summary>Its token was refused or couldn't be refreshed, so nothing is read until someone reconnects.</summary>
+    /// <summary>Its token was refused or couldn't be refreshed, so only its public health is read; the token is tried again every 15 minutes.</summary>
     ReconnectNeeded,
     /// <summary>Someone of the team disconnected it on its Settings tab: bit Fabric forgot its approval and reads nothing, and keeps its history.</summary>
     Disconnected
@@ -59,7 +59,7 @@ public partial class AddressProbeResultDto
     /// <summary>The app's address, normalized to <c>https://host</c>.</summary>
     public string? Address { get; set; }
 
-    /// <summary>Where the health report is read, <c>https://host</c>, as the app's <c>/.well-known/bit-app/v1.json</c> names it.</summary>
+    /// <summary>The app's server, <c>https://host</c>, as its <c>/.well-known/bit-app/v1.json</c> names it; its metadata says where the health report is read.</summary>
     public string? ServerAddress { get; set; }
 
     /// <summary>The app's pages are hosted statically, so its server's <c>/health</c> is what a visitor's wait is timed on.</summary>
@@ -96,7 +96,7 @@ public partial class StartConnectRequestDto
     public string? Name { get; set; }
 
     /// <summary>
-    /// The project the environment joins, from its page's "Add your server"; null for a new project named
+    /// The project the environment joins, from its page's "Add an environment"; null for a new project named
     /// <see cref="Name"/>. Either way, a project of the team with the id the app reports takes it instead.
     /// </summary>
     public Guid? ProjectId { get; set; }
@@ -129,7 +129,7 @@ public partial class CompleteConnectRequestDto
 
     public string? Error { get; set; }
 
-    /// <summary>RFC 9207's issuer, which must name the app the approval was asked of.</summary>
+    /// <summary>RFC 9207's issuer; when the app's answer names one, it is the app the approval was asked of.</summary>
     public string? Iss { get; set; }
 
     /// <summary>The IANA time zone of whoever adds the project, which its SLA months first follow.</summary>

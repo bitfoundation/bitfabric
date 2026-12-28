@@ -121,10 +121,11 @@ public static class WebApplicationExtensions
                     var segments = path.Split('/', 3);
 
                     // One URL per page: a culture in another casing, or the default culture's prefix, redirects to the canonical path
-                    if (segments.Length > 1 && LandingCultures.Find(segments[1]) is { } culture && culture.Name != segments[1] || segments.Length > 1 && segments[1] == LandingCultures.Default.Name)
+                    if (segments.Length > 1 && LandingCultures.Find(segments[1]) is { } culture && LandingCultures.IsPrefix(segments[1]) is false)
                     {
-                        var rest = segments.Length > 2 ? $"/{segments[2]}" : "/";
-                        var target = LandingCultures.Localize(rest, LandingCultures.Find(segments[1])!);
+                        // Without further slashes in front, as a target of "//host" would be another site
+                        var rest = segments.Length > 2 ? $"/{segments[2].TrimStart('/')}" : "/";
+                        var target = LandingCultures.Localize(rest, culture);
 
                         context.Response.Redirect(UriHelper.BuildRelative(request.PathBase, target, request.QueryString), permanent: true);
                         return;

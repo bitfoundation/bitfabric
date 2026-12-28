@@ -52,8 +52,8 @@ public sealed record WorkbenchProgressTask(string Id,
     /// <summary>Whether the agent called within the time an agent counts as online for.</summary>
     public bool IsAgentActive => SeenAt is { } seen && DateTimeOffset.UtcNow - seen < WorkbenchReviewAgentInfo.OnlineFor;
 
-    /// <summary>The newest of what the user did: their answers, messages, finished steps and what they removed, which the agent waits from.</summary>
-    public long Cursor => Feed.Concat(Removed).Where(e => e.FromYou).Select(e => e.Sequence).DefaultIfEmpty(0).Max();
+    /// <summary>The newest of what the user did: their answers, messages, finished steps and what they removed.</summary>
+    public long NewestEvent => Feed.Concat(Removed).Where(e => e.FromYou).Select(e => e.Sequence).DefaultIfEmpty(0).Max();
 }
 
 /// <summary>One step of a task, taken by the agent or by the user.</summary>
@@ -94,7 +94,11 @@ public sealed record WorkbenchProgressAsk(string Id,
 public sealed record WorkbenchProgressSecret(WorkbenchProgressSecretTo To, string? Name, string? Environment, string? Project = null);
 
 /// <summary>The user's answer: the options picked, yes or no for a confirmation, and what they wrote.</summary>
-public sealed record WorkbenchProgressAnswer(string[] Choices, string? Text, string By, DateTimeOffset At);
+public sealed record WorkbenchProgressAnswer(string[] Choices, string? Text, string By, DateTimeOffset At)
+{
+    /// <summary>Whether a guest gave it, in a browser elsewhere an invite link was opened in.</summary>
+    public bool IsGuest { get; init; }
+}
 
 /// <summary>
 /// A line of a task's activity: an update from the agent, or a message, an answer or a finished step from the user. A note or
@@ -106,6 +110,12 @@ public sealed record WorkbenchProgressEntry(WorkbenchProgressEntryKind Kind, str
     public string Id { get; init; } = string.Empty;
 
     public bool FromYou => Kind is not WorkbenchProgressEntryKind.Update;
+
+    /// <summary>Whether the user may take the line off the activity: not that they answered, finished a step or submitted a board, which the agent may not have read yet.</summary>
+    public bool CanBeRemoved => Kind is not (WorkbenchProgressEntryKind.Answer or WorkbenchProgressEntryKind.Step or WorkbenchProgressEntryKind.Board);
+
+    /// <summary>Whether a guest did it, in a browser elsewhere an invite link was opened in.</summary>
+    public bool IsGuest { get; init; }
 
     /// <summary>What kind of news an agent's update is, like a success or a problem found; null for a plain one.</summary>
     public WorkbenchProgressNoteKind? Tone { get; init; }

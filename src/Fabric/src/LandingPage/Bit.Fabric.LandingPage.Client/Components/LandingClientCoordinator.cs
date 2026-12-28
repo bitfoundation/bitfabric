@@ -22,6 +22,9 @@ public partial class LandingClientCoordinator : LandingComponentBase
     /// </summary>
     public const string StayOnBlazorServerKey = "stay-on-blazor-server";
 
+    /// <summary>How many visits a marked device stays on Blazor Server before it tries WebAssembly again.</summary>
+    private const int VisitsBeforeRetry = 10;
+
     protected override async Task OnInitAsync()
     {
         if (InPrerenderSession)
@@ -29,6 +32,8 @@ public partial class LandingClientCoordinator : LandingComponentBase
 
         // Waits for the page's first paint: these JavaScript calls resolve at once, so awaited here they'd run in the first render's browser task
         await Task.Delay(1);
+
+        await JSRuntime.InvokeVoidAsync("landing.prefetchNextVisit");
 
         await KeepSlowDevicesOnBlazorServer();
     }
@@ -58,10 +63,15 @@ public partial class LandingClientCoordinator : LandingComponentBase
         var scriptMs = (await performance.GetLongAnimationFrames()).SelectMany(f => f.Scripts).Sum(s => s.Duration);
 
         // Blazor WebAssembly takes load off the server, but this device lacks the processing power to boot it quickly,
-        // so it is better off staying on Blazor Server. A later visit that measures it fast enough lets it go back.
+        // so it is better off staying on Blazor Server. On the server every device measures fast, so it takes a number of
+        // visits there before it goes back, in case it was only busy that once.
         if (scriptMs >= 50)
         {
-            await localStorage.SetItem(StayOnBlazorServerKey, "true");
+            await localStorage.SetItem(StayOnBlazorServerKey, VisitsBeforeRetry.ToString(CultureInfo.InvariantCulture));
+        }
+        else if (int.TryParse(await localStorage.GetItem(StayOnBlazorServerKey), CultureInfo.InvariantCulture, out var visitsLeft) && visitsLeft > 1)
+        {
+            await localStorage.SetItem(StayOnBlazorServerKey, (visitsLeft - 1).ToString(CultureInfo.InvariantCulture));
         }
         else
         {

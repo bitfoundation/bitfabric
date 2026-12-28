@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>E-mail</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>Prénom (facultatif)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>Prévenez-moi de sa sortie sur</value>
     </data>
@@ -142,10 +139,13 @@
         <value>Consultez votre boîte de réception</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>Nous avons envoyé un lien de confirmation à {0}. Ouvrez-le pour garder votre place : numéro {1}.</value>
+        <value>Nous avons envoyé un e-mail à {0}. Ouvrez-le pour terminer votre inscription.</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>Utiliser une autre adresse</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>Vous êtes déjà sur la liste, au numéro {0}.</value>
+        <value>Vous êtes déjà sur la liste, vous n’avez rien d’autre à faire. Vous aurez de nos nouvelles le jour du lancement.</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>Vous connaissez quelqu’un que ça intéresserait aussi ?</value>
@@ -163,7 +163,7 @@
         <value>Vous êtes sur la liste</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>Merci pour votre confirmation. Vous êtes le numéro {0}, et vous aurez de nos nouvelles le jour du lancement.</value>
+        <value>Merci pour votre confirmation. Vous aurez de nos nouvelles le jour du lancement.</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>Quitter la liste d’attente ?</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>Confirmer mon e-mail</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>Vous êtes le numéro {0} sur la liste.</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>Vous ne vous êtes pas inscrit ? Ignorez cet e-mail, et rien ne se passera.</value>

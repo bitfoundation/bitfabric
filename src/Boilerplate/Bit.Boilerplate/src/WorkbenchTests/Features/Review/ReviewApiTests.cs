@@ -68,7 +68,7 @@ public class ReviewApiTests
         Assert.AreEqual(("reviewer", "Sarah", "Make the header sticky"), ((string?)message["from"], (string?)message["author"], (string?)message["text"]));
         var sequence = (await server.Agent.GetThreads(TestContext.CancellationToken)).Single(t => t.Id == id).Sequence;
 
-        Assert.IsGreaterThanOrEqualTo(sequence, (long)review["cursor"]!);
+        Assert.IsGreaterThanOrEqualTo(sequence, CursorOf(review["cursor"]!));
     }
 
     [TestMethod]
@@ -91,7 +91,7 @@ public class ReviewApiTests
     [TestMethod]
     public async Task Wait_Should_AnswerAsSoonAsAReviewerComments()
     {
-        var cursor = (long)(await GetReview())["cursor"]!;
+        var cursor = CursorOf((await GetReview())["cursor"]!);
         var stopwatch = Stopwatch.StartNew();
 
         var wait = client.GetStringAsync($"api/review/wait?cursor={cursor}&agent=Codex", TestContext.CancellationToken);
@@ -103,11 +103,11 @@ public class ReviewApiTests
         // A comment made just before this one can answer the wait first; waiting again from its cursor brings this one.
         for (var attempt = 0; attempt < 3 && CommentsIn(answer).Contains(id) is false; attempt++)
         {
-            answer = JsonNode.Parse(await client.GetStringAsync($"api/review/wait?cursor={(long)answer["cursor"]!}&agent=Codex", TestContext.CancellationToken))!;
+            answer = JsonNode.Parse(await client.GetStringAsync($"api/review/wait?cursor={answer["cursor"]}&agent=Codex", TestContext.CancellationToken))!;
         }
 
         Assert.Contains(id, CommentsIn(answer));
-        Assert.IsGreaterThan(cursor, (long)answer["cursor"]!);
+        Assert.IsGreaterThan(cursor, CursorOf(answer["cursor"]!));
         Assert.IsLessThan(TimeSpan.FromSeconds(20), stopwatch.Elapsed, "The wait answers when the comment arrives, not when it times out.");
     }
 
@@ -129,6 +129,51 @@ public class ReviewApiTests
         var (_, woken, _) = await server.Agent.Wait("Agent", sequence, TimeSpan.FromSeconds(10), TestContext.CancellationToken);
 
         Assert.Contains(t => t.Id == id, woken, "A reviewer's reply wakes the agent.");
+    }
+
+    [TestMethod]
+    public async Task AWaitingAgent_Should_HearOfACommentTheReviewerCloses()
+    {
+        var id = await reviewer.Comment(server, "theme", "Bigger corners");
+        var sequence = (await server.Agent.GetThreads(TestContext.CancellationToken)).Single(t => t.Id == id).Sequence;
+
+        await reviewer.Change(session => session.SetStatus(id, WorkbenchReviewStatus.Done));
+
+        var (_, threads, _) = await server.Agent.Wait("Agent", sequence, TimeSpan.FromSeconds(10), TestContext.CancellationToken);
+
+        Assert.AreEqual(WorkbenchReviewStatus.Done, threads.Single(t => t.Id == id).Status, "It needs no more work, which the agent on it has to hear.");
+
+        var (_, first, _) = await server.Agent.Wait("Agent", 0, TimeSpan.FromMilliseconds(300), TestContext.CancellationToken);
+
+        Assert.DoesNotContain(t => t.Id == id, first, "An agent that only starts has nothing to do about it.");
+    }
+
+    [TestMethod]
+    public async Task ANameTheWorkbenchDoesNotKnow_Should_BeRefusedWithItsName()
+    {
+        var id = await reviewer.Comment(server, "theme", "Bigger corners");
+
+        Assert.IsTrue((await client.PutAsJsonAsync($"api/review/{id}/tasks", new { tasks = new[] { new { text = "Find the token" } } }, TestContext.CancellationToken)).IsSuccessStatusCode);
+
+        var answer = await client.PutAsJsonAsync($"api/review/{id}/tasks", new { items = new[] { new { text = "Find it" } } }, TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, answer.StatusCode);
+        Assert.Contains("items", await answer.Content.ReadAsStringAsync(TestContext.CancellationToken));
+        Assert.HasCount(1, (await server.Agent.GetThreads(TestContext.CancellationToken)).Single(t => t.Id == id).Tasks, "The checklist stays.");
+    }
+
+    [TestMethod]
+    public async Task AStatusTheWorkbenchDoesNotKnow_Should_BeRefusedWithTheOnesItKnows()
+    {
+        var id = await reviewer.Comment(server, "theme", "Smaller corners");
+
+        foreach (var (address, known) in new[] { ($"api/review/{id}/status", "working"), ("api/review/pages/theme/status", "approved") })
+        {
+            var answer = await client.PostAsJsonAsync(address, new { status = "closed" }, TestContext.CancellationToken);
+
+            Assert.AreEqual(HttpStatusCode.BadRequest, answer.StatusCode);
+            Assert.Contains(known, await answer.Content.ReadAsStringAsync(TestContext.CancellationToken));
+        }
     }
 
     [TestMethod]
@@ -191,7 +236,7 @@ public class ReviewApiTests
     [TestMethod]
     public async Task AChat_Should_HearOnlyAboutThePagesItListensFor()
     {
-        var cursor = (long)(await GetReview())["cursor"]!;
+        var cursor = CursorOf((await GetReview())["cursor"]!);
         var others = await reviewer.Comment(server, "theme", "For the chat that designs the theme");
         var mine = await reviewer.Comment(server, "assistant", "For the chat that designs the assistant");
 
@@ -208,4 +253,7 @@ public class ReviewApiTests
     }
 
     private static string[] CommentsIn(JsonNode answer) => [.. answer["comments"]!.AsArray().Select(c => (string)c!["id"]!)];
+
+    // Text on the wire, as a number this long loses its last digits in JavaScript.
+    private static long CursorOf(JsonNode cursor) => long.Parse((string)cursor!, CultureInfo.InvariantCulture);
 }

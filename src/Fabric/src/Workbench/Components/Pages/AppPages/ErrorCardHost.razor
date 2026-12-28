@@ -1,0 +1,11 @@
+@* The card the app shows in place of everything once a page fails while it is drawn, on the error the switch picks. *@
+@inherits WorkbenchComponentBase
+
+@* Isolated, as the app draws the card outside its AppBitParams. *@
+<BitParams Isolated Parameters="cardParams">
+    <div class="screen">
+        <Bit.Fabric.Client.Core.Components.AppErrorBoundary>
+            <DynamicComponent Type="typeof(FailingPage)" Parameters="failingPageParameters" />
+        </Bit.Fabric.Client.Core.Components.AppErrorBoundary>
+    </div>
+</BitParams>

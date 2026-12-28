@@ -112,6 +112,7 @@ public static class AppCliGuide
         new("bit trust", l[nameof(LandingStrings.CliRefTrust)]),
         new("bit clean", l[nameof(LandingStrings.CliRefClean)]),
         new("bit rename", l[nameof(LandingStrings.CliRefRename)]),
+        new("bit copy", l[nameof(LandingStrings.CliRefCopy)]),
         new("bit remove", l[nameof(LandingStrings.CliRefRemove)]),
         new("bit worktree", l[nameof(LandingStrings.CliRefWorktree)]),
         new("bit migration", l[nameof(LandingStrings.CliRefMigration)]),

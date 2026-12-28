@@ -46,6 +46,7 @@ public class LicensesPageTests
         var shopCard = cut.FindAll(".license").Single(card => card.TextContent.Contains("Corner shop"));
         Assert.Contains("License ends", shopCard.TextContent, "One that ends within a month says so.");
         Assert.Contains("Jane", shopCard.TextContent, "Who got it.");
+        Assert.Contains(shop.BitProjectId.ToString(), shopCard.TextContent, "The id bit license prints, which tells two projects of one name apart.");
         Assert.Contains("0123456789ab", shopCard.QuerySelector(".mono")!.TextContent, "The first commit, shortened.");
         Assert.Contains("Licensed until", cut.FindAll(".license").Single(card => card.TextContent.Contains("Orbit")).TextContent);
 
@@ -56,6 +57,29 @@ public class LicensesPageTests
         Assert.DoesNotContain("Copied", cut.FindAll(".license").Single(card => card.TextContent.Contains("Corner shop")).TextContent, "Only the one copied.");
         Assert.Contains(invocation => invocation.Arguments.OfType<string>().Any(text => text.Contains("run `bit license bfl1.orbit`") && text.Contains("`Orbit` project")),
                         ctx.JSInterop.Invocations, "The prompt for the customer's own AI, not the bare license.");
+    }
+
+    /// <summary>The prompt names the project when its name is one bit gives a project, and says "this project" for any other.</summary>
+    [TestMethod]
+    public async Task ARenamedProjectsPrompt_Should_LeaveItsNameOut()
+    {
+        const string name = "Orbit `shop`: new, 2027";
+        var license = License(Guid.NewGuid(), "Agency", name, "bfl1.orbit", LicenseState.InForce, expiresInDays: 300);
+        var licenses = A.Fake<ILicenseController>();
+        A.CallTo(() => licenses.GetLicenses(A<CancellationToken>._)).Returns([license]);
+
+        await using var server = await StartServer(licenses);
+        await using var ctx = server.CreateBunitContext();
+
+        var cut = Render(ctx);
+
+        cut.WaitForAssertion(() => Assert.HasCount(1, cut.FindAll(".license")));
+        cut.Find(".license button").Click();
+
+        cut.WaitForAssertion(() => Assert.Contains("Copied", cut.Find(".license").TextContent));
+        var prompt = ctx.JSInterop.Invocations.SelectMany(invocation => invocation.Arguments.OfType<string>()).Single(text => text.Contains("run `bit license bfl1.orbit`"));
+        Assert.DoesNotContain(name, prompt);
+        Assert.Contains("in this project", prompt);
     }
 
     [TestMethod]

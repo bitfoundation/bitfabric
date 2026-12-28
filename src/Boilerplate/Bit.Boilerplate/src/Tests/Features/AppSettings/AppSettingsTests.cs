@@ -17,7 +17,9 @@ public class AppSettingsTests
     private const string PasswordLength = "Identity:Password:RequiredLength";
     private const string LlmsTxtSummary = "LlmsTxt:Summary";
     private const string BlazorMode = "WebAppRender:BlazorMode";
-    private const string PrivilegedDevices = "Identity:MaxPrivilegedSessionsCount";
+    //#if (multitenant == true && signalR == true)
+    private const string AssistantName = "AssistantName";
+    //#endif
 
     public TestContext TestContext { get; set; } = default!;
 
@@ -113,10 +115,12 @@ public class AppSettingsTests
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => appSettings.Save(new() { Key = PasswordLength, Value = "12" }, cancellationToken));
     }
     //#if (multitenant == true)
+    //#if (signalR == true)
 
     /// <summary>
     /// A tenant's admin sees and changes the settings a tenant may have its own value of, for her tenant alone, and none of
-    /// the whole app's: the other tenants keep theirs, and a reset goes back to the whole app's value.
+    /// the whole app's: the other tenants keep theirs, and a reset goes back to the whole app's value. How many devices have
+    /// full access and how long a voice call lasts are the whole app's.
     /// </summary>
     [TestMethod]
     public async Task ATenantAdminChangesHerTenantAlone()
@@ -134,24 +138,28 @@ public class AppSettingsTests
 
         var appSettings = adminClient.GetController<IAppSettingsController>();
         var store = server.ApiApp.Services.GetRequiredService<AppSettingsStore>();
-        var wholeAppValue = store.GetSettings(TenantConfiguration.FallbackTenantId).Identity.MaxPrivilegedSessionsCount;
+        var wholeAppValue = store.GetSettings(TenantConfiguration.FallbackTenantId).AssistantName;
 
         var settings = (await appSettings.GetSettings(cancellationToken)).Settings;
-        Assert.Contains(s => s.Key == PrivilegedDevices, settings);
+        Assert.Contains(s => s.Key == AssistantName, settings);
         Assert.IsTrue(settings.All(s => s.Scope is AppSettingScope.Tenant), "A tenant's admin sees a setting of the whole app's alone.");
 
-        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => appSettings.Save(new() { Key = PrivilegedDevices, Value = "3" }, cancellationToken), "She changed the whole app's value.");
-        await Assert.ThrowsExactlyAsync<BadRequestException>(() => appSettings.Save(new() { Key = PasswordLength, Value = "12", IsTenantValue = true }, cancellationToken), "A tenant got a value of a setting the whole app has one of.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => appSettings.Save(new() { Key = AssistantName, Value = "Ada" }, cancellationToken), "She changed the whole app's value.");
 
-        var tenantsValue = wholeAppValue + 1;
-        var saved = await appSettings.Save(new() { Key = PrivilegedDevices, Value = tenantsValue.ToString(CultureInfo.InvariantCulture), IsTenantValue = true }, cancellationToken);
+        foreach (var (key, value) in new[] { (PasswordLength, "12"), ("Identity:MaxPrivilegedSessionsCount", "9"), ("AI:OpenAI:RealtimeMaxCallDuration", "00:30:00") })
+        {
+            await Assert.ThrowsExactlyAsync<BadRequestException>(() => appSettings.Save(new() { Key = key, Value = value, IsTenantValue = true }, cancellationToken), $"A tenant got a value of {key}, which the whole app has one of.");
+        }
+
+        var saved = await appSettings.Save(new() { Key = AssistantName, Value = "Ada", IsTenantValue = true }, cancellationToken);
         Assert.IsTrue(saved.IsTenantValue);
-        Assert.AreEqual(tenantsValue, store.GetSettings(tenant.Id).Identity.MaxPrivilegedSessionsCount);
-        Assert.AreEqual(wholeAppValue, store.GetSettings(TenantConfiguration.FallbackTenantId).Identity.MaxPrivilegedSessionsCount, "Another tenant got her value.");
+        Assert.AreEqual("Ada", store.GetSettings(tenant.Id).AssistantName);
+        Assert.AreEqual(wholeAppValue, store.GetSettings(TenantConfiguration.FallbackTenantId).AssistantName, "Another tenant got her value.");
 
         await appSettings.Reset(saved, cancellationToken);
-        Assert.AreEqual(wholeAppValue, store.GetSettings(tenant.Id).Identity.MaxPrivilegedSessionsCount);
+        Assert.AreEqual(wholeAppValue, store.GetSettings(tenant.Id).AssistantName);
     }
+    //#endif
 
     /// <summary>
     /// Server.Web and the clients read the whole app's values, and a tenant's only from its profile: any other setting they

@@ -239,7 +239,7 @@
     <value>用 bit Fabric 制作的应用有哪些功能？</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>如何安装应用的 PWA 版本？</value>
+    <value>如何让 bit Fabric 监控我的项目？</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
     <value>我有一些反馈想分享！</value>
@@ -348,5 +348,8 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0}已取消</value>
+  </data>
+  <data name="AiChatToolReadingDocs" xml:space="preserve">
+    <value>阅读文档</value>
   </data>
 </root>

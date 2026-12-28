@@ -44,7 +44,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        await cache.RemoveAsync(SystemPromptProvider.CacheKey(dto.PromptKind), token: cancellationToken);
+        await cache.RemoveAsync(SystemPromptProvider.CacheKey(dto.PromptKind));
 
         return entityToUpdate.Map();
     }
@@ -168,6 +168,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [HttpPost]
     [AllowAnonymous]
     [EnableRateLimiting(RateLimitOptionsExtensions.HUMAN_FOLLOW_UP)]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
     public async Task RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken)
     {
         string? name = null, email = request.Email?.Trim(), phoneNumber = request.PhoneNumber?.Trim();
@@ -242,6 +243,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             {{UserTimeZoneId}}: "{{{SystemPromptProvider.KnownTimeZoneId(request.TimeZoneId) ?? "Unknown"}}}"
             {{IsAuthenticated}}: "{{{User.IsAuthenticated()}}}"
             {{WebAppUrl}}: "{{{SystemPromptProvider.EscapeVariable(webAppUrl.ToString())}}}"
+            {{{(request.OnSite ? AppChatbot.SiteInstructions(AppSettings) : null)}}}
             """;
 
         var maxDuration = VoiceCallRunner.GetMaxCallDuration(AppSettings, User.GetQuota(AppQuotas.MaxVoiceCallMinutes));
@@ -260,7 +262,8 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
                                                         Language: culture?.TwoLetterISOLanguageName,
                                                         History: request.ChatMessagesHistory,
                                                         SignalRConnectionId: request.SignalRConnectionId,
-                                                        MaxDuration: maxDuration),
+                                                        MaxDuration: maxDuration,
+                                                        OnSite: request.OnSite),
                                                     cancellationToken);
 
         return new() { Sdp = answerSdp, MaxDuration = maxDuration };

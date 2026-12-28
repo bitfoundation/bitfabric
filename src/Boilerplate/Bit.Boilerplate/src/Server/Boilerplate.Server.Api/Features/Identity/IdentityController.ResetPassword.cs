@@ -141,9 +141,15 @@ public partial class IdentityController
         await ((IUserLockoutStore<User>)userStore).ResetAccessFailedCountAsync(user, cancellationToken);
         user.ResetPasswordTokenRequestedOn = null; // invalidates reset password token
         DbContext.AuditAccount(AuditAction.PasswordChanged, user);
+        // As UserController.RevokeOtherSessions does.
+        var userSessions = await DbContext.RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == user.Id && us.OAuthGrant == null), cancellationToken);
         var updateResult = await userManager.UpdateAsync(user);
         if (updateResult.Succeeded is false)
             throw new ResourceValidationException(updateResult.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray()).WithData("UserId", user.Id);
+
+        //#if (signalR == true)
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Where(us => us.SignalRConnectionId is not null).Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
+        //#endif
     }
 
     private async Task RequestUnknownAccountResetPasswordToken(IdentityRequestDto request, CancellationToken cancellationToken)

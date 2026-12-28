@@ -1,3 +1,4 @@
+using System.Net;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services.Scanners;
 
@@ -87,7 +88,7 @@ public static class MonitoringHttp
         {
             var settings = serviceProvider.GetRequiredService<IOptions<ServerApiSettings>>().Value;
             httpClient.Timeout = settings.Monitoring.RequestTimeout;
-            // A report is a few KB; anything far bigger isn't one.
+            // A report is a few KB and an app's icon far less than this; anything bigger is neither.
             httpClient.MaxResponseContentBufferSize = 1024 * 1024;
             httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("bitFabric-Monitoring/1.0 (+https://bitfabric.co)");
         })
@@ -141,14 +142,20 @@ public static class MonitoringHttp
         }
     }
 
+    /// <summary>Nothing is there: a 404, or the redirect to its not-found page an app of one deployment answers instead.</summary>
+    public static bool IsGone(HttpStatusCode? status) => status is HttpStatusCode.NotFound || (int?)status is >= 300 and < 400;
+
     /// <summary>Where <paramref name="response"/> to <paramref name="asked"/> sends the client within the same origin, if it does.</summary>
     public static Uri? SameOriginRedirect(Uri asked, HttpResponseMessage response)
-    {
-        if ((int)response.StatusCode is < 300 or >= 400 || response.Headers.Location is null)
-            return null;
+        => Redirect(asked, response) is { } next && IsSameOrigin(asked, next) ? next : null;
 
-        var next = new Uri(asked, response.Headers.Location);
+    /// <summary>Where <paramref name="response"/> to <paramref name="asked"/> sends the client on another origin, if it does.</summary>
+    public static Uri? OtherOriginRedirect(Uri asked, HttpResponseMessage response)
+        => Redirect(asked, response) is { } next && IsSameOrigin(asked, next) is false ? next : null;
 
-        return string.Equals(next.GetLeftPart(UriPartial.Authority), asked.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase) ? next : null;
-    }
+    private static Uri? Redirect(Uri asked, HttpResponseMessage response)
+        => (int)response.StatusCode is >= 300 and < 400 && response.Headers.Location is { } location ? new Uri(asked, location) : null;
+
+    private static bool IsSameOrigin(Uri one, Uri other)
+        => string.Equals(one.GetLeftPart(UriPartial.Authority), other.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase);
 }

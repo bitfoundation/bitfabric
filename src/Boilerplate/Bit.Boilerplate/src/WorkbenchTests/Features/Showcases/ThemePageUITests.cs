@@ -41,7 +41,9 @@ public class ThemePageUITests : ShowcaseUITest
 
     private ILocator TheOverlaysCalendar => OpenPopups.GetByRole(AriaRole.Dialog);
 
-    private ILocator TheOverlaysMenu => OpenPopups.GetByRole(AriaRole.Menu);
+    private ILocator TheOverlaysMenu => OpenPopups.GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit, Exact = true });
+
+    private ILocator TheMessageBox => View().GetByRole(AriaRole.Dialog, new() { Name = AppStrings.Error, Exact = true });
 
     private Task<string> ValueOf(string token) => Swatch(token).Locator(".value").InnerTextAsync();
 
@@ -296,7 +298,7 @@ public class ThemePageUITests : ShowcaseUITest
         await OpenWorkbench(PageKey, "?sw-section=buttons&sw-overlay=menu");
 
         await Expect(Tab(WorkbenchStrings.ThemeOverlays)).ToHaveAttributeAsync("aria-selected", "true");
-        await Expect(TheOverlaysMenu.GetByRole(AriaRole.Menuitem, new() { Name = AppStrings.Edit, Exact = true })).ToBeInViewportAsync();
+        await Expect(TheOverlaysMenu).ToBeInViewportAsync();
         await Expect(Overlays.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeActions, Exact = true })).ToBeInViewportAsync();
 
         await OpenWorkbench(PageKey, "?sw-overlay=callout");
@@ -317,6 +319,10 @@ public class ThemePageUITests : ShowcaseUITest
         await OpenWorkbench(PageKey, "?sw-overlay=panel");
 
         await Expect(ThePanel).ToBeInViewportAsync();
+
+        await OpenWorkbench(PageKey, "?sw-overlay=message-box");
+
+        await Expect(TheMessageBox).ToBeInViewportAsync();
 
         await OpenWorkbench(PageKey, "?sw-overlay=snackbar");
 

@@ -227,8 +227,8 @@
     <value>نشست جاری</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>از مجموع {0} دستگاه با دسترسی کامل، شما {1} دستگاه را استفاده کرده‌اید.
-پس از رسیدن به {0} دستگاه، دستگاه‌های اضافی با امکانات محدود خواهد بود.</value>
+    <value>دستگاه‌های با دسترسی کامل: {1} از {0}، در کل حساب شما.
+هر دستگاه بیشتر از این، با امکانات کمتر وارد می‌شود.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>سایر نشست‌ها</value>
@@ -627,7 +627,7 @@
     <value>توکن 2FA تولید و برای شما ارسال شده است.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} کد شماست در Bit.Fabric</value>
+    <value>{0} کد شماست در bit Fabric</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>شما قبلا ایمیل تایید را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
@@ -678,19 +678,19 @@
     <value>شما قبلا درخواست ایمیل توکن 2FA را دارید. دوباره امتحان کنید در {0}</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} کد شماست در Bit.Fabric</value>
+    <value>{0} کد شماست در bit Fabric</value>
   </data>
   <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} کد شماست در Bit.Fabric</value>
+    <value>{0} کد شماست در bit Fabric</value>
   </data>
   <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} کد شماست در Bit.Fabric</value>
+    <value>{0} کد شماست در bit Fabric</value>
   </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} کد شماست در Bit.Fabric</value>
+    <value>{0} کد شماست در bit Fabric</value>
   </data>
   <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} کد شماست در Bit.Fabric</value>
+    <value>{0} کد شماست در bit Fabric</value>
   </data>
   <data name="Passwordless" xml:space="preserve">
     <value>بی‌رمز</value>
@@ -1029,7 +1029,7 @@
     <value>احراز هویت دو مرحله‌ای برای این حساب فعال است. کدی از برنامه احراز هویت خود یا یکی از کدهای بازیابی خود را وارد کنید.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>شما قبلاً با این شماره تلفن یک حساب Bit.Fabric دارید. اگر همین حالا قصد ثبت‌نام داشتید، به‌جای آن وارد شوید.</value>
+    <value>شما قبلاً با این شماره تلفن یک حساب bit Fabric دارید. اگر همین حالا قصد ثبت‌نام داشتید، به‌جای آن وارد شوید.</value>
   </data>
   <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>برنامه‌های مجاز شده</value>

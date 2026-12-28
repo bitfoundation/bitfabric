@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>Godkendt. bit Fabric læser din apps tilstand for første gang…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>Projektet blev ikke tilføjet</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>Tilføj det igen</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>Forbindelsen blev ikke gennemført</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>Din apps adresse</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>Den adresse, dine kunder åbner. bit Fabric finder, hvor dens tilstandsrapport er, og beder dig derefter godkende det på din apps egen login-side.</value>
+    <value>Adressen, hvor folk logger ind i din app. bit Fabric finder dens tilstandsrapport og beder dig derefter godkende det der.</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>Find min app</value>
@@ -254,7 +251,7 @@
     <value>Dens tilstandsrapport ligger på dens server,</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>Dit team overvåger den allerede; godkender du igen, forbindes den igen.</value>
+    <value>Den er allerede i {0}; godkender du igen, forbindes den igen.</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Hvis appen allerede er et af dit teams projekter, kommer den med i det projekt, når du godkender.</value>
@@ -272,19 +269,19 @@
     <value>Godkend i din app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Din app beder dig logge ind med totrinsbekræftelse og godkende, at dens tilstand læses. Det er designet, så dens data og dens brugere aldrig når bit Fabric.</value>
+    <value>Din app beder dig logge ind med totrinsbekræftelse og godkende det, bit Fabric læser, som står nedenfor.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Ingen bit Fabric-app svarede der</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>Hvis den er lavet med bit Fabric, men er ældre, kan en opdatering få den til at dele sin tilstand:</value>
+    <value>Hvis det er din app, lavet med en ældre bit Fabric, så giv dette til din AI-assistent eller til den, der byggede den:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} svarede ikke</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>Tjek adressen for slåfejl, og at appen er udgivet og åbner i din browser. Prøv så igen.</value>
+    <value>Tjek adressen for slåfejl, og at appen er udgivet og åbner i din browser. Gør den det, kan en firewall eller en anden beskyttelse foran den blokere bit Fabric. Prøv så igen.</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>Indlæser projektet</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>Forbind igen</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>Forbind {0} igen</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>En cache svarer for din forside</value>
@@ -446,10 +446,10 @@
     <value>Din apps login accepterer endnu ikke godkendelser fra andre apps.</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>Denne godkendelse er udløbet. Tilføj projektet igen.</value>
+    <value>Denne godkendelse er udløbet.</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>Denne godkendelse blev startet af en anden. Tilføj projektet igen.</value>
+    <value>Denne godkendelse blev startet af en anden eller til et andet team.</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>Godkendelsen blev afvist i din app.</value>
@@ -542,7 +542,7 @@
     <value>Åbn det igen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} siger ikke, at det er en app lavet med bit platforms skabelon: sådan en app fortæller, hvor dens server er, på /.well-known/bit-app/v1.json.</value>
+    <value>Er {0} din hjemmeside? Prøv adressen, hvor folk logger ind i din app, fx app.yourcompany.com.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} dele</value>
@@ -2153,7 +2153,7 @@
     <value>Afbrudt</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric har glemt sin godkendelse og læser intet. Historikken gemmes, indtil du forbinder den igen.</value>
+    <value>bit Fabric har glemt sin godkendelse og læser intet. Historikken bliver og fortsætter, når du forbinder den igen.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Forbind igen som en anden</value>
@@ -2162,7 +2162,10 @@
     <value>Ja, afbryd {0}</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric glemmer sin godkendelse og holder op med at tjekke, sende alarmer og scanne, men beholder historikken. Dens login i din app slutter, når det udløber; vil du afslutte det nu, så fjern det fra din apps Indstillinger under Sessioner.</value>
+    <value>bit Fabric glemmer sin godkendelse og holder op med at tjekke, sende alarmer og scanne, men beholder historikken.</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>bit Fabrics login i din app slutter, når det udløber; den, der godkendte det, kan afslutte det med det samme i din apps Indstillinger under Sessioner.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Tjek</value>
@@ -2195,7 +2198,10 @@
     <value>De første tjek kører fra alle de placeringer, den overvåges fra.</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>Alle placeringer har svaret. bit Fabric tjekker din app hvert minut fra nu af.</value>
+    <value>De første tjek fra alle placeringer er kommet ind. bit Fabric tjekker din app hvert minut fra nu af.</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>Ikke alle placeringer har svaret endnu. Resten vises på projektets fane Placeringer.</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>Første tjek</value>
@@ -2605,6 +2611,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>Hvor lang tid hver del tager om at svare</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>Hvilke af din apps funktioner og indstillinger der er slået til og fra, aldrig en hemmelighed</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>Aldrig dine data, dine brugere eller din kode</value>
   </data>
@@ -2660,7 +2669,7 @@
     <value>I en time har din app ikke kunnet give bit Fabric sin tilstandsrapport ({0}), selvom den siger, at den kører.</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>Den tjekker stadig hvert minut, at appen kører.</value>
+    <value>bit Fabric tjekker stadig hvert minut, at appen kører, og prøver at læse dens rapport igen hvert 15. minut.</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>Fejlfinding</value>
@@ -2729,7 +2738,7 @@
     <value>Vis alle dele</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>Tilføj en server til {0}</value>
+    <value>Tilføj et miljø til {0}</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>Hvert projekts licens. bit udskriver linket, der fornyer den, gratis, en måned før den udløber.</value>
@@ -2744,7 +2753,7 @@
     <value>Miljøer</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>Tilføj din server</value>
+    <value>Tilføj et miljø</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>Overvåg dets app</value>

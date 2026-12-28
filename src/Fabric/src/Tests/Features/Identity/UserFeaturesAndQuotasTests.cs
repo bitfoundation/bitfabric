@@ -73,15 +73,15 @@ public class UserFeaturesAndQuotasTests
         Assert.AreSequenceEqual(new[] { "2" }, (await users.GetClaims(memberId, cancellationToken)).Claims.Where(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS).Select(c => c.ClaimValue));
 
         var groupId = (await roles.Create(new() { Id = Guid.CreateVersion7(), Name = $"ops-{Guid.NewGuid():N}" }, cancellationToken)).Id;
-        await roles.AddClaims(groupId, [Quota(AppQuotas.MaxPrivilegedSessions, "6"), Feature(AppFeatures.AdminPanel.Dashboard_View)], cancellationToken);
+        await roles.AddClaims(groupId, [Quota(AppQuotas.MaxPrivilegedSessions, "6"), Feature(AppFeatures.Management.Audit_View)], cancellationToken);
         await roles.ToggleUserRole(new() { RoleId = groupId, UserId = memberId }, cancellationToken);
 
         claims = await users.GetClaims(memberId, cancellationToken);
-        Assert.Contains(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == AppFeatures.AdminPanel.Dashboard_View, claims.GroupClaims, "The user page shows what her groups give her.");
+        Assert.Contains(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == AppFeatures.Management.Audit_View, claims.GroupClaims, "The user page shows what her groups give her.");
 
         member = await RefreshedPrincipal(memberClient);
         Assert.AreEqual(6, member.GetQuota(AppQuotas.MaxPrivilegedSessions));
-        Assert.IsTrue(member.HasFeature(AppFeatures.AdminPanel.Dashboard_View));
+        Assert.IsTrue(member.HasFeature(AppFeatures.Management.Audit_View));
 
         await users.DeleteClaims(memberId, [Feature(AppFeatures.Management.Users_View)], cancellationToken);
         Assert.IsFalse((await RefreshedPrincipal(memberClient)).HasFeature(AppFeatures.Management.Users_View));
@@ -99,11 +99,11 @@ public class UserFeaturesAndQuotasTests
         {
             var claim = new ClaimDto { ClaimType = forbidden[0], ClaimValue = forbidden[1] };
 
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => users.AddClaims(memberId, [Feature(AppFeatures.Todo.Todo_Manage_Self), claim], cancellationToken), $"{forbidden[0]} was given.");
+            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => users.AddClaims(memberId, [Feature(AppFeatures.Management.Audit_View), claim], cancellationToken), $"{forbidden[0]} was given.");
             await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => users.UpdateClaims(memberId, [claim], cancellationToken), $"{forbidden[0]} was given.");
         }
 
-        Assert.DoesNotContain(c => c.ClaimValue == AppFeatures.Todo.Todo_Manage_Self, (await users.GetClaims(memberId, cancellationToken)).Claims, "A refused request wrote claims.");
+        Assert.DoesNotContain(c => c.ClaimValue == AppFeatures.Management.Audit_View, (await users.GetClaims(memberId, cancellationToken)).Claims, "A refused request wrote claims.");
 
         // ---- A user group manager, who sees the users, gives them no more than she holds ----
         var managersGroupId = (await roles.Create(new() { Id = Guid.CreateVersion7(), Name = $"ops-{Guid.NewGuid():N}" }, cancellationToken)).Id;
@@ -120,7 +120,7 @@ public class UserFeaturesAndQuotasTests
         var defaultPrivilegedSessions = int.Parse((await roles.GetQuotaDefaults(cancellationToken)).Single(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS).ClaimValue!, CultureInfo.InvariantCulture);
 
         await managersUsers.AddClaims(memberId, [Feature(AppFeatures.Management.Roles_Manage)], cancellationToken);
-        await managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, defaultPrivilegedSessions.ToString(CultureInfo.InvariantCulture))], cancellationToken);
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, defaultPrivilegedSessions.ToString(CultureInfo.InvariantCulture))], cancellationToken), "Only global admins set it, even to a number she has herself.");
 
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.AddClaims(memberId, [Feature(AppFeatures.Management.Users_Manage)], cancellationToken), "She gave a feature she doesn't have.");
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, (defaultPrivilegedSessions + 1).ToString(CultureInfo.InvariantCulture))], cancellationToken), "She gave a higher number than her own.");
@@ -135,7 +135,7 @@ public class UserFeaturesAndQuotasTests
         await TestAccountUtils.Elevate(managerClient, managerEmail, cancellationToken);
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.DeleteClaims(managerId, [Quota(AppQuotas.MaxPrivilegedSessions, "1")], cancellationToken), "She lifted her own limit back to the default.");
 
-        // ---- Given in a team, a feature holds only there; the number of teams she can create holds in all of them ----
+        // ---- Given in a team, a feature holds only there; a number only global admins set holds in all of them ----
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxTenants, "9")], cancellationToken), "Only global admins set it.");
 
         await users.UpdateClaims(memberId, [Quota(AppQuotas.MaxTenants, "1")], cancellationToken);
@@ -148,6 +148,7 @@ public class UserFeaturesAndQuotasTests
 
             Assert.AreEqual(TenantConfiguration.SeededTenantId, tenantIds[$"{AppClaimTypes.FEATURES}={AppFeatures.Management.Notifications_Send}"]);
             Assert.IsNull(tenantIds[$"{AppClaimTypes.MAX_TENANTS}=1"]);
+            Assert.IsNull(tenantIds[$"{AppClaimTypes.MAX_PRIVILEGED_SESSIONS}=2"]);
         }
 
         // ---- Free licenses are given only by those who give them, and count wherever they were given ----
@@ -169,12 +170,13 @@ public class UserFeaturesAndQuotasTests
 
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => membersTenants.Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken),
             "The limit set while she was in another tenant didn't hold in her own.");
+        Assert.AreEqual(2, (await RefreshedPrincipal(memberClient)).GetQuota(AppQuotas.MaxPrivilegedSessions), "Her own number of devices didn't follow her into her own tenant.");
     }
 
     /// <summary>
     /// The admin groups hold every quota at its highest by their name, with no number stored for them: a global admin's own
-    /// quotas are the highest, her free licenses included. The admin of a team she has just created gives its users more
-    /// than the default, though not a quota only global admins set.
+    /// quotas are the highest, her free licenses included. The admin of a team she has just created holds the app's default
+    /// of each like anyone else, and gives nobody another number.
     /// </summary>
     [TestMethod]
     public async Task AdminGroupsHoldEveryQuotaAtItsHighest()
@@ -210,27 +212,31 @@ public class UserFeaturesAndQuotasTests
         Assert.IsTrue(await tenantAdminClient.AuthManager.SwitchTenant(ownTenant.Id, cancellationToken));
 
         var tenantAdmin = await RefreshedPrincipal(tenantAdminClient);
-        Assert.AreEqual(AppQuotas.UNLIMITED, tenantAdmin.GetQuota(AppQuotas.MaxPrivilegedSessions));
-        Assert.IsNull(tenantAdmin.GetQuota(AppQuotas.MaxTenants), "A team admin holds a quota only global admins set.");
-        Assert.IsNull(tenantAdmin.GetQuota(AppQuotas.MaxFreeLicenses), "A team admin holds a quota only global admins set.");
+        var defaultPrivilegedSessions = int.Parse((await tenantAdminClient.GetController<IRoleManagementController>().GetQuotaDefaults(cancellationToken)).Single(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS).ClaimValue!, CultureInfo.InvariantCulture);
+        Assert.AreEqual(defaultPrivilegedSessions, tenantAdmin.GetQuota(AppQuotas.MaxPrivilegedSessions));
+        Assert.IsNull(tenantAdmin.GetQuota(AppQuotas.MaxVoiceCallMinutes));
+        Assert.IsNull(tenantAdmin.GetQuota(AppQuotas.MaxTenants));
+        Assert.IsNull(tenantAdmin.GetQuota(AppQuotas.MaxFreeLicenses));
 
         await using var memberClient = server.CreateAppClient();
         var (_, memberId) = await TestAccountUtils.CreateAndSignIn(memberClient, cancellationToken);
         await JoinTenant(server, memberClient, memberId, ownTenant.Id);
 
         var tenantAdminsUsers = tenantAdminClient.GetController<IUserManagementController>();
-        var defaultPrivilegedSessions = int.Parse((await tenantAdminClient.GetController<IRoleManagementController>().GetQuotaDefaults(cancellationToken)).Single(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS).ClaimValue!, CultureInfo.InvariantCulture);
+        var tenantAdminsRoles = tenantAdminClient.GetController<IRoleManagementController>();
+        var groupId = (await tenantAdminsRoles.Create(new() { Id = Guid.CreateVersion7(), Name = $"ops-{Guid.NewGuid():N}" }, cancellationToken)).Id;
 
-        await tenantAdminsUsers.AddClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, (defaultPrivilegedSessions + 1).ToString(CultureInfo.InvariantCulture))], cancellationToken);
-        await tenantAdminsUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture))], cancellationToken);
-        await tenantAdminsUsers.AddClaims(memberId, [Quota(AppQuotas.MaxVoiceCallMinutes, maxVoiceCallMinutes.ToString(CultureInfo.InvariantCulture))], cancellationToken);
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => tenantAdminsUsers.AddClaims(memberId, [Quota(AppQuotas.MaxTenants, "9")], cancellationToken));
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => tenantAdminsUsers.AddClaims(memberId, [Quota(AppQuotas.MaxFreeLicenses, "9")], cancellationToken));
+        foreach (var quota in AppQuotas.All)
+        {
+            foreach (var userId in new[] { memberId, tenantAdminId })
+            {
+                await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => tenantAdminsUsers.AddClaims(userId, [Quota(quota, "1")], cancellationToken), $"A team admin set {quota.Name}.");
+            }
 
-        Assert.AreEqual(AppQuotas.UNLIMITED, (await RefreshedPrincipal(memberClient)).GetQuota(AppQuotas.MaxPrivilegedSessions));
+            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => tenantAdminsRoles.AddClaims(groupId, [Quota(quota, "1")], cancellationToken), $"A team admin set {quota.Name} for a user group.");
+        }
 
-        Assert.Contains(c => c.RoleName == AppRoles.TenantAdmin && c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS && c.ClaimValue == AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture),
-            (await tenantAdminsUsers.GetClaims(tenantAdminId, cancellationToken)).GroupClaims, "The Users page doesn't show what her admin group holds.");
+        Assert.DoesNotContain(c => AppQuotas.Find(c.ClaimType) is not null, (await tenantAdminsUsers.GetClaims(tenantAdminId, cancellationToken)).GroupClaims, "The Users page shows a quota her admin group doesn't hold.");
     }
 
     private static ClaimDto Feature(string feature) => new() { ClaimType = AppClaimTypes.FEATURES, ClaimValue = feature };

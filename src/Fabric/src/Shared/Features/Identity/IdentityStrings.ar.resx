@@ -227,8 +227,8 @@
     <value>الجلسة الحالية</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>من {0} أجهزة مسموح بها للميزات الكاملة، لقد استخدمت {1}.
-بعد الوصول إلى {0}، ستكون تسجيلات الدخول الإضافية بميزات مخفضة</value>
+    <value>الأجهزة ذات الوصول الكامل: {1} من {0}، على مستوى حسابك بأكمله.
+أي جهاز إضافي يسجّل الدخول بميزات أقل.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>جلسات أخرى</value>
@@ -627,7 +627,7 @@
     <value>تم إنشاء رمز 2FA وإرساله إليك</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} هو كودك في Bit.Fabric</value>
+    <value>{0} هو كودك في bit Fabric</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>لقد طلبت بريد التأكيد بالفعل. جرب مرة أخرى بعد {0}</value>
@@ -678,19 +678,19 @@
     <value>لقد طلبتَ بريد رمز التحقق بخطوتين بالفعل. حاولَ مرةً أخرى بعد {0}.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Bit.Fabric.</value>
+    <value>{0} هو رمزك في bit Fabric.</value>
   </data>
   <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Bit.Fabric.</value>
+    <value>{0} هو رمزك في bit Fabric.</value>
   </data>
   <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Bit.Fabric.</value>
+    <value>{0} هو رمزك في bit Fabric.</value>
   </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Bit.Fabric.</value>
+    <value>{0} هو رمزك في bit Fabric.</value>
   </data>
   <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Bit.Fabric.</value>
+    <value>{0} هو رمزك في bit Fabric.</value>
   </data>
   <data name="Passwordless" xml:space="preserve">
     <value>بدون كلمة مرور</value>
@@ -1029,7 +1029,7 @@
     <value>المصادقة الثنائية مفعّلة لهذا الحساب. أدخل رمزًا من تطبيق المصادقة أو أحد رموز الاسترداد الخاصة بك.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>لديك بالفعل حساب في Bit.Fabric بهذا الرقم. إذا كنت قد حاولت التسجيل للتو، فسجّل الدخول بدلًا من ذلك.</value>
+    <value>لديك بالفعل حساب في bit Fabric بهذا الرقم. إذا كنت قد حاولت التسجيل للتو، فسجّل الدخول بدلًا من ذلك.</value>
   </data>
   <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>التطبيقات المصرّح لها</value>

@@ -1,0 +1,35 @@
+@* A sample of the landing page (src/LandingPage/Boilerplate.LandingPage.Client/Components/Pages), the one the Sample switch picks, on the page the Page switch picks. *@
+@inherits WorkbenchComponentBase
+@using Boilerplate.LandingPage.Client.Components
+@using Boilerplate.LandingPage.Client.Components.Common
+
+@if (Page is ConfirmationEmail or AlreadyJoinedEmail or LaunchEmail)
+{
+    <LandingEmailView Site="Site" IsLaunch="Page is LaunchEmail" IsAlreadyJoined="Page is AlreadyJoinedEmail" />
+}
+else
+{
+    <LandingPageHost Site="Site" Pages="[PrivacyPage, ImprintPage]">
+        @switch (Page)
+        {
+            case PrivacyPage:
+                <LegalPage Site="Site" Kind="LandingLegalKind.Privacy" />
+                break;
+            case ImprintPage:
+                <LegalPage Site="Site" Kind="LandingLegalKind.Imprint" />
+                break;
+            case ConfirmPage or UnsubscribePage:
+                <WaitlistTokenPage @key="Page" Site="Site" IsConfirm="Page is ConfirmPage" Token="sample" />
+                break;
+            case NotFoundPage:
+                <DynamicComponent Type="Site.NotFound" />
+                break;
+            case ErrorPage:
+                <LandingErrorPanel />
+                break;
+            default:
+                <DynamicComponent Type="HomePage" />
+                break;
+        }
+    </LandingPageHost>
+}

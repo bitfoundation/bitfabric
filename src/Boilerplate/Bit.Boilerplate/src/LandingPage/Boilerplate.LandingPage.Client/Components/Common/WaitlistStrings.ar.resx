@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>البريد الإلكتروني</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>الاسم الأول (اختياري)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>أخبرني عند صدوره على</value>
     </data>
@@ -142,10 +139,13 @@
         <value>تفقّد بريدك الوارد</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>أرسلنا رابط تأكيد إلى {0}. افتحه لتحتفظ بمكانك: رقم {1}.</value>
+        <value>أرسلنا رسالة إلى {0}. افتحها لإكمال انضمامك.</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>استخدم عنوانًا آخر</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>أنت في القائمة بالفعل، برقم {0}.</value>
+        <value>أنت في القائمة بالفعل، ولا يلزمك فعل أي شيء. سنراسلك يوم الإطلاق.</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>أتعرف أحدًا قد يرغب فيه أيضًا؟</value>
@@ -163,7 +163,7 @@
         <value>أنت في القائمة</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>شكرًا على التأكيد. رقمك {0}، وسنراسلك يوم الإطلاق.</value>
+        <value>شكرًا على التأكيد. سنراسلك يوم الإطلاق.</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>مغادرة قائمة الانتظار؟</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>تأكيد بريدي الإلكتروني</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>رقمك في القائمة {0}.</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>لم تسجّل؟ تجاهل هذه الرسالة ولن يحدث شيء.</value>

@@ -17,8 +17,11 @@ public partial class ProjectProbeJobRunner
     [AutoInject] private TimeProvider timeProvider = default!;
     [AutoInject] private ILogger<ProjectProbeJobRunner> logger = default!;
 
-    /// <summary>A run that takes longer than a minute must not overlap the next, which would check each project twice.</summary>
-    [DisableConcurrentExecution(timeoutInSeconds: 50), AutomaticRetry(Attempts = 0)]
+    /// <summary>
+    /// A run that takes longer than a minute overlaps the next, which leaves out the projects whose round is still on its way
+    /// (See ProjectProber.ProbeUnlessUnderway), so an app that answers slowly delays only itself.
+    /// </summary>
+    [AutomaticRetry(Attempts = 0)]
     public async Task ProbeAll(CancellationToken cancellationToken)
     {
         var monitoringIds = await dbContext.Monitorings.IgnoreQueryFilters()

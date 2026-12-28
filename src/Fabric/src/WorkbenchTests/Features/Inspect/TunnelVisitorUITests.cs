@@ -84,7 +84,7 @@ public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
 
         await Expect(ComponentPanel.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ComponentReset })).ToHaveCountAsync(0);
         await Expect(ComponentPanel.GetByText(WorkbenchStrings.ComponentPanelNote)).ToHaveCountAsync(0);
-        await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Status).Filter(new() { HasText = WorkbenchStrings.ShareViewOnly })).ToBeVisibleAsync();
 
         var before = ReadTheCopy(ButtonsSection);
         var href = Parameter(nameof(BitButton.Href)).GetByRole(AriaRole.Textbox);

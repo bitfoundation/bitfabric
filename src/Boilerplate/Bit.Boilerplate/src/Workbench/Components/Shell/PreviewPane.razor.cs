@@ -153,7 +153,7 @@ public partial class PreviewPane
         if (scenario.Theme is not WorkbenchThemeMode.System)
             yield return (Localizer[$"Theme{scenario.Theme}"], false);
 
-        if (scenario.DesignSystem != AppDesignSystems.Current && Page.HasAppShell)
+        if (scenario.DesignSystem != AppDesignSystems.Current && Page.HasAppTheme)
             yield return (scenario.DesignSystem.Name, true);
 
         if (scenario.Culture is not null)
@@ -194,6 +194,12 @@ public partial class PreviewPane
 
         if (scenario.ReducedMotion)
             yield return (Localizer[nameof(WorkbenchStrings.ReduceMotion)], false);
+
+        if (scenario.MoreContrast)
+            yield return (Localizer[nameof(WorkbenchStrings.IncreaseContrast)], false);
+
+        if (scenario.ReducedTransparency)
+            yield return (Localizer[nameof(WorkbenchStrings.ReduceTransparency)], false);
 
         if (scenario.Vision is { } vision)
             yield return (Localizer[$"Vision{vision}"], false);

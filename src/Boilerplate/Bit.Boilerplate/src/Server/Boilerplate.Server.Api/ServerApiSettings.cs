@@ -25,6 +25,12 @@ public partial class ServerApiSettings : ServerSharedSettings
     /// </summary>
     public string? WebAppUrl { get; set; }
 
+    /// <summary>
+    /// This api's own public address, for work no request asks for, such as a health check. A request says its own
+    /// (<c>GetBaseUrl()</c>). A deployment sets it; empty elsewhere.
+    /// </summary>
+    public string? ServerApiUrl { get; set; }
+
     /// <summary>Usable as is: most clients identify themselves with a metadata document, which needs no configuration.</summary>
     public OAuthOptions OAuth { get; set; } = new();
 
@@ -242,11 +248,7 @@ public partial class AppIdentityOptions : IdentityOptions
     /// <inheritdoc cref="AuthPolicies.PRIVILEGED_ACCESS"/>
     /// </summary>
     [Range(AppQuotas.UNLIMITED, int.MaxValue)]
-    [EditableSetting(nameof(AppStrings.AppSettingMaxPrivilegedSessionsCount), AppSettingGroup.Security,
-        //#if (multitenant == true)
-        Scope = AppSettingScope.Tenant,
-        //#endif
-        Description = nameof(AppStrings.AppSettingMaxPrivilegedSessionsCountDescription))]
+    [EditableSetting(nameof(AppStrings.AppSettingMaxPrivilegedSessionsCount), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingMaxPrivilegedSessionsCountDescription))]
     public int MaxPrivilegedSessionsCount { get; set; }
 
     //#if (multitenant == true)
@@ -325,11 +327,7 @@ public class OpenAIOptions
 
     /// <summary>Calls are hung up after this; billed per minute.</summary>
     [Range(typeof(TimeSpan), "00:00:30", "1.00:00:00")]
-    [EditableSetting(nameof(AppStrings.AppSettingRealtimeMaxCallDuration), AppSettingGroup.AI,
-        //#if (multitenant == true)
-        Scope = AppSettingScope.Tenant,
-        //#endif
-        Description = nameof(AppStrings.AppSettingRealtimeMaxCallDurationDescription))]
+    [EditableSetting(nameof(AppStrings.AppSettingRealtimeMaxCallDuration), AppSettingGroup.AI, Description = nameof(AppStrings.AppSettingRealtimeMaxCallDurationDescription))]
     public TimeSpan RealtimeMaxCallDuration { get; set; }
     //#endif
 }

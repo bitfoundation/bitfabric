@@ -152,7 +152,7 @@
     <value>De teamnaam '{0}' is al in gebruik.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} moet een geldige subdomeinnaam zijn die bestaat uit kleine letters, cijfers en koppeltekens (bijv. my-team).</value>
+    <value>{0} moet bestaan uit kleine letters, cijfers en koppeltekens (bijv. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>Voer de teamnaam in</value>

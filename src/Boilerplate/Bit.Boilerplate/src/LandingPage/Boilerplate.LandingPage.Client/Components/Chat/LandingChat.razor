@@ -5,21 +5,26 @@
     case LandingChatVariant.Inline:
         <div class="lp-chat-inline @Class">
             @* LandingChatSurface is built on Bit.BlazorUI.AI, so it renders only once EnsureLoaded has loaded that *@
-            @if (isLoaded && question is not null)
+            @if (isLoaded && (question is not null || hasConversation))
             {
                 <div class="lp-chat-inline-conversation">
                     <LandingChatSurface Site="Site" Suggestions="Suggestions" InitialQuestion="@question" />
                 </div>
+                @if (HandoffUrl is not null)
+                {
+                    <a class="lp-chat-handoff" href="@HandoffUrl">@Localizer[nameof(LandingStrings.ChatHandoff)]</a>
+                }
             }
             else
             {
                 <div class="lp-chat-ask" @onfocusin="Prepare" @onpointerenter="Prepare">
                     <BitTextField @bind-Value="draft"
-                                  Label="@(Placeholder ?? Localizer[nameof(LandingStrings.ChatPlaceholder)])"
+                                  Label="@Localizer[nameof(LandingStrings.ChatPlaceholder)]"
                                   Classes="@(new() { Label = "lp-visually-hidden" })"
                                   Placeholder="@(Placeholder ?? Localizer[nameof(LandingStrings.ChatPlaceholder)])"
                                   AriaDescription="@Localizer[nameof(LandingStrings.ChatAiNotice)]"
                                   IconName="@BitIconName.ChatBot"
+                                  MaxLength="LandingChatContext.MaxQuestionLength"
                                   OnEnter="() => Ask(draft)"
                                   Disabled="isLoading"
                                   Class="lp-chat-ask-field" />
@@ -62,6 +67,7 @@
         <BitPanel @bind-IsOpen="isOpen"
                   Placement="@(IsRtl ? BitPlacement.Left : BitPlacement.Right)"
                   Styles="@(new() { Root = "--bit-Panel-size: min(440px, 100vw)" })"
+                  KeepMounted
                   ShowCloseButton
                   CloseButtonTitle="@Localizer[nameof(LandingStrings.ChatClose)]"
                   HeaderText="@ChatTitle">
@@ -84,9 +90,10 @@
 
     default:
         <div class="lp-chat-bubble-root @Class">
-            @if (isOpen)
+            @* Hidden rather than removed when it closes, so an answer still coming in isn't lost *@
+            @if (isOpen || isLoaded)
             {
-                <section class="lp-chat-card" role="dialog" aria-label="@ChatTitle">
+                <section class="lp-chat-card" role="dialog" aria-label="@ChatTitle" tabindex="-1" hidden="@(isOpen is false)" @ref="card" @onkeydown="OnCardKeyDown">
                     <header class="lp-chat-card-header">
                         <div>
                             <h2>@ChatTitle</h2>
@@ -95,7 +102,7 @@
                                 <a href="@HandoffUrl">@Localizer[nameof(LandingStrings.ChatHandoff)]</a>
                             }
                         </div>
-                        <BitButton Variant="BitVariant.Text" Color="BitColor.PrimaryForeground" IconName="@BitIconName.Cancel" Title="@Localizer[nameof(LandingStrings.ChatClose)]" OnClick="() => isOpen = false" />
+                        <BitButton Variant="BitVariant.Text" Color="BitColor.PrimaryForeground" IconName="@BitIconName.Cancel" Title="@Localizer[nameof(LandingStrings.ChatClose)]" OnClick="Close" />
                     </header>
                     <div class="lp-chat-card-body">
                         @if (isLoaded)
@@ -116,14 +123,15 @@
             @* On a phone only the icon shows, and the title names the button. *@
             <BitButton IconName="@(isOpen ? BitIconName.Cancel : BitIconName.ChatBot)"
                        OnClick="Toggle"
-                       Title="@(Label ?? Localizer[nameof(LandingStrings.ChatOpen)])"
+                       Title="@ToggleLabel"
                        Class="lp-chat-bubble"
                        Classes="@(new() { Icon = "lp-chat-trigger-icon", Container = "lp-chat-bubble-label" })"
                        aria-haspopup="dialog"
                        aria-expanded="@(isOpen ? "true" : "false")"
+                       @ref="bubble"
                        @onpointerenter="Prepare"
                        @onfocus="Prepare"
-                       @ontouchstart="Prepare">@(Label ?? Localizer[nameof(LandingStrings.ChatOpen)])</BitButton>
+                       @ontouchstart="Prepare">@ToggleLabel</BitButton>
         </div>
         break;
 }

@@ -92,6 +92,22 @@ public partial class UserController : AppControllerBase, IUserController
         }
     }
 
+    /// <summary>
+    /// After a change that renews the user's security stamp: the other sessions end at once, this one at its next refresh. An
+    /// app connected over OAuth keeps its own rules.
+    /// </summary>
+    private async Task RevokeOtherSessions(CancellationToken cancellationToken)
+    {
+        var userId = User.GetUserId();
+        var currentSessionId = User.GetSessionId();
+
+        var userSessions = await DbContext.RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == userId && us.Id != currentSessionId && us.OAuthGrant == null), cancellationToken);
+
+        await DbContext.SaveChangesAsync(cancellationToken);
+
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Where(us => us.SignalRConnectionId is not null).Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
+    }
+
     [HttpPost]
     public async Task UpdateSession(UpdateUserSessionRequestDto request, CancellationToken cancellationToken)
     {
@@ -184,7 +200,7 @@ public partial class UserController : AppControllerBase, IUserController
         }
 
         DbContext.AuditAccount(AuditAction.PasswordChanged, user!);
-        await DbContext.SaveChangesAsync(cancellationToken);
+        await RevokeOtherSessions(cancellationToken);
     }
 
     /// <summary>
@@ -296,6 +312,8 @@ public partial class UserController : AppControllerBase, IUserController
 
         if (updateResult.Succeeded is false)
             throw new ResourceValidationException(updateResult.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());
+
+        await RevokeOtherSessions(cancellationToken);
     }
 
     /// <inheritdoc cref="ChangeUserName"/>
@@ -364,6 +382,8 @@ public partial class UserController : AppControllerBase, IUserController
 
         if (updateResult.Succeeded is false)
             throw new ResourceValidationException(updateResult.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());
+
+        await RevokeOtherSessions(cancellationToken);
     }
 
     [HttpDelete, Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
@@ -418,6 +438,11 @@ public partial class UserController : AppControllerBase, IUserController
         if (request.ResetSharedKey)
         {
             await userManager.ResetAuthenticatorKeyAsync(user);
+        }
+
+        if (request.Enable is not null || request.ResetSharedKey)
+        {
+            await RevokeOtherSessions(cancellationToken);
         }
 
         string[]? recoveryCodes = null;
@@ -568,7 +593,7 @@ public partial class UserController : AppControllerBase, IUserController
             {
                 Title = Localizer[nameof(AppStrings.TestPushNotificationTitle)],
                 Message = Localizer[nameof(AppStrings.TestPushNotificationMessage)],
-                PageUrl = PageUrls.PrivacyPolicy,
+                PageUrl = PageUrls.Home,
                 UserRelatedPush = true
             }, customSubscriptionFilter: us => us.UserSessionId == userSessionId, cancellationToken: cancellationToken);
             if (userSession.SignalRConnectionId != null)

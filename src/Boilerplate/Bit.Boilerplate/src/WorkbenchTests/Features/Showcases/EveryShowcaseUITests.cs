@@ -18,7 +18,7 @@ public class EveryShowcaseUITests : ShowcaseUITest
         ("ai-chat", InCulture<AppStrings>("fa-IR", nameof(AppStrings.AiChatPanelPrompt2))),
         ("ai-chat-button", InCulture("fa-IR", nameof(WorkbenchStrings.AiChatButtonNeedsAnswer))),
         //#endif
-        ("landing-minimal", InCulture<MinimalStrings>("fa-IR", nameof(MinimalStrings.HeroTitle)))
+        ("landing", InCulture<MinimalStrings>("fa-IR", nameof(MinimalStrings.HeroTitle)))
     ];
 
     [TestMethod]

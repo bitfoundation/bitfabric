@@ -50,6 +50,22 @@ public class HumanFollowUpTests
     }
 
     [TestMethod]
+    public async Task ARequest_Should_BeRefused_WhileTheChatIsOff()
+    {
+        var emails = new HeldEmails();
+        await using var server = await StartServer(emails, configuration => configuration["FeatureSwitches:AiChat"] = "Off");
+        await using var client = server.CreateAppClient();
+
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => client.GetController<IChatbotController>().RequestHumanFollowUp(new()
+        {
+            ConversationSummary = "The export fails.",
+            Email = "jane@contoso.test"
+        }, TestContext.CancellationToken));
+
+        Assert.IsEmpty(emails);
+    }
+
+    [TestMethod]
     public async Task ASignedInUsersRequest_Should_CarryTheirOwnEmail_NotTheOneItNames()
     {
         var emails = new HeldEmails();
@@ -70,7 +86,7 @@ public class HumanFollowUpTests
         Assert.Contains("are their account's", email.Body);
     }
 
-    private async Task<AppTestServer> StartServer(HeldEmails emails)
+    private async Task<AppTestServer> StartServer(HeldEmails emails, Action<ConfigurationManager>? configure = null)
     {
         var server = new AppTestServer();
 
@@ -81,7 +97,7 @@ public class HumanFollowUpTests
             services.Replace(ServiceDescriptor.Singleton<Hangfire.IBackgroundJobClient>(serviceProvider => new EmailsHeldBack((Hangfire.IBackgroundJobClient)(jobClient.ImplementationInstance
                 ?? jobClient.ImplementationFactory?.Invoke(serviceProvider)
                 ?? ActivatorUtilities.CreateInstance(serviceProvider, jobClient.ImplementationType!)), emails)));
-        }).Start(TestContext.CancellationToken);
+        }, configureTestConfiguration: configure).Start(TestContext.CancellationToken);
 
         return server;
     }

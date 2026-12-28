@@ -95,6 +95,16 @@ span.mark {
     gap: 0.75rem;
 }
 
+// For screen readers only.
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
 .ltr {
     direction: ltr;
     unicode-bidi: isolate;

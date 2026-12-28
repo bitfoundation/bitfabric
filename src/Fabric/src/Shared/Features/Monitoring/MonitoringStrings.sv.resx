@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>Godkänt. bit Fabric läser din apps hälsa för första gången…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>Projektet lades inte till</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>Lägg till igen</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>Anslutningen slutfördes inte</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>Din apps adress</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>Adressen som dina kunder öppnar. bit Fabric hittar var dess hälsorapport finns och ber dig sedan godkänna det på din apps egen inloggningssida.</value>
+    <value>Adressen där folk loggar in i din app. bit Fabric hittar dess hälsorapport och ber dig sedan godkänna den där.</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>Hitta min app</value>
@@ -254,7 +251,7 @@
     <value>Dess hälsorapport finns på dess server,</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>Ditt team bevakar den redan; att godkänna igen ansluter den på nytt.</value>
+    <value>Den finns redan i {0}; att godkänna igen ansluter den på nytt.</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Om den redan hör till ett av ditt teams projekt läggs den till i det projektet när du godkänner.</value>
@@ -272,19 +269,19 @@
     <value>Godkänn i din app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Din app ber dig logga in med tvåstegsverifiering och godkänna att dess hälsa läses. Det är byggt så att dess data och dess användare aldrig når bit Fabric.</value>
+    <value>Din app ber dig logga in med tvåstegsverifiering och godkänna det som bit Fabric läser, som står nedan.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Ingen bit Fabric-app svarade där</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>Om den är skapad med bit Fabric men äldre kan den dela sin hälsa efter en uppdatering:</value>
+    <value>Om det är din app, skapad med en äldre bit Fabric, ge detta till din AI-assistent eller till den som byggde den:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} svarade inte</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>Kontrollera att adressen inte har något stavfel och att appen är publicerad och öppnas i din webbläsare. Försök sedan igen.</value>
+    <value>Kontrollera att adressen inte har något stavfel och att appen är publicerad och öppnas i din webbläsare. Gör den det kan en brandvägg eller ett annat skydd framför den blockera bit Fabric. Försök sedan igen.</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>Läser in projektet</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>Anslut igen</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>Anslut {0} igen</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>En cache svarar för din startsida</value>
@@ -446,10 +446,10 @@
     <value>Din apps inloggning tar ännu inte emot godkännanden från andra appar.</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>Det här godkännandet har gått ut. Lägg till projektet igen.</value>
+    <value>Det här godkännandet har gått ut.</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>Det här godkännandet startades av någon annan. Lägg till projektet igen.</value>
+    <value>Det här godkännandet startades av någon annan, eller för ett annat team.</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>Godkännandet nekades i din app.</value>
@@ -542,7 +542,7 @@
     <value>Öppna det igen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} anger inte att det är en app byggd med mallen från bit platform: en sådan app talar om var dess server finns på /.well-known/bit-app/v1.json.</value>
+    <value>Är {0} din webbplats? Prova adressen där folk loggar in i din app, till exempel app.yourcompany.com.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} delar</value>
@@ -2153,7 +2153,7 @@
     <value>Frånkopplad</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric har glömt sitt godkännande och läser ingenting. Historiken sparas tills du ansluter igen.</value>
+    <value>bit Fabric har glömt sitt godkännande och läser ingenting. Historiken finns kvar och fortsätter när du ansluter igen.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Anslut igen som någon annan</value>
@@ -2162,7 +2162,10 @@
     <value>Ja, koppla från {0}</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric glömmer sitt godkännande och slutar kontrollera, larma och skanna, men behåller historiken. Dess inloggning i din app upphör när den går ut; vill du avsluta den nu tar du bort den i appens Inställningar, under Sessioner.</value>
+    <value>bit Fabric glömmer sitt godkännande och slutar kontrollera, larma och skanna, men behåller historiken.</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>bit Fabrics inloggning i din app upphör när den går ut; den som godkände den kan avsluta den direkt i appens Inställningar, under Sessioner.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Kontroller</value>
@@ -2195,7 +2198,10 @@
     <value>De första kontrollerna körs från alla platser som den bevakas från.</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>Alla platser har svarat. bit Fabric kontrollerar din app varje minut från och med nu.</value>
+    <value>De första kontrollerna från alla platser är klara. bit Fabric kontrollerar din app varje minut från och med nu.</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>Alla platser har inte svarat än. Resten visas på projektets flik Platser.</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>Första kontrollerna</value>
@@ -2605,6 +2611,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>Hur lång tid varje del tar på sig att svara</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>Vilka av din apps funktioner och inställningar som är på och av, aldrig en hemlighet</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>Aldrig dina data, dina användare eller din kod</value>
   </data>
@@ -2660,7 +2669,7 @@
     <value>I en timme har din app misslyckats med att ge bit Fabric sin hälsorapport ({0}), trots att den säger att den är uppe.</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>Den kontrollerar fortfarande varje minut att appen är uppe.</value>
+    <value>bit Fabric kontrollerar fortfarande varje minut att appen är uppe och försöker läsa dess rapport igen var 15:e minut.</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>Felsök</value>
@@ -2729,7 +2738,7 @@
     <value>Visa alla delar</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>Lägg till en server i {0}</value>
+    <value>Lägg till en miljö i {0}</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>Varje projekts licens. bit skriver ut länken som förnyar den, gratis, en månad innan den upphör.</value>
@@ -2744,7 +2753,7 @@
     <value>Miljöer</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>Lägg till din server</value>
+    <value>Lägg till en miljö</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>Bevaka dess app</value>

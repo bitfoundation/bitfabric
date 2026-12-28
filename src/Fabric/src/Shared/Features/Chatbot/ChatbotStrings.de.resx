@@ -239,7 +239,7 @@
     <value>Welche Funktionen bringt eine mit bit Fabric erstellte App mit?</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>Wie kann ich die PWA-Version der App installieren?</value>
+    <value>Wie lasse ich bit Fabric mein Projekt überwachen?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
     <value>Ich habe Feedback, das ich teilen möchte!</value>
@@ -348,5 +348,8 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} abgebrochen</value>
+  </data>
+  <data name="AiChatToolReadingDocs" xml:space="preserve">
+    <value>Lesen der Dokumentation</value>
   </data>
 </root>

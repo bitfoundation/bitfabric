@@ -111,7 +111,7 @@ public sealed class ProjectRenamer
 
         foreach (var file in Entries(new DirectoryInfo(root)).OfType<FileInfo>().ToList())
         {
-            if (file.Attributes.HasFlag(FileAttributes.ReparsePoint) || binaryExtensions.Contains(file.Extension))
+            if (file.Attributes.HasFlag(FileAttributes.ReparsePoint) || IsBinary(file.Name))
                 continue;
 
             try
@@ -168,12 +168,14 @@ public sealed class ProjectRenamer
         return (files, folders, failures);
     }
 
-    private bool ReplaceInFile(string path)
-    {
-        var bytes = File.ReadAllBytes(path);
+    public static bool IsBinary(string file) => binaryExtensions.Contains(Path.GetExtension(file));
 
+    /// <summary>A file's content with the new name, in its own encoding, or null when it isn't text or has nothing to replace.</summary>
+    /// <param name="alsoReplace">What else to replace in the text, before the name.</param>
+    public byte[]? Replace(byte[] bytes, Func<string, string>? alsoReplace = null)
+    {
         if (DetectEncoding(bytes) is not { } detected)
-            return false;
+            return null;
 
         var (encoding, preambleLength) = detected;
         string text;
@@ -184,18 +186,26 @@ public sealed class ProjectRenamer
         }
         catch (DecoderFallbackException)
         {
-            return false;
+            return null;
         }
 
-        var replaced = Replace(text);
+        var replaced = Replace(alsoReplace is null ? text : alsoReplace(text));
 
         if (string.Equals(replaced, text, StringComparison.Ordinal))
-            return false;
+            return null;
 
         var body = encoding.GetBytes(replaced);
         var output = new byte[preambleLength + body.Length];
         bytes.AsSpan(0, preambleLength).CopyTo(output);
         body.CopyTo(output, preambleLength);
+
+        return output;
+    }
+
+    private bool ReplaceInFile(string path)
+    {
+        if (Replace(File.ReadAllBytes(path)) is not { } output)
+            return false;
 
         var temp = $"{path}.{Guid.NewGuid():N}.tmp";
 

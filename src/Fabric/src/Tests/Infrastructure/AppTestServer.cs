@@ -229,7 +229,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     }
 
     /// <summary>
-    /// Builds Server.Api the way its own Program.Main does, minus the database initialization
+    /// Builds Server.Api the way its own Program.Main does. Only the shared start's server initializes the database
     /// (See <see cref="TestsAssemblyInitializer"/>).
     /// </summary>
     private WebApplication BuildApi(Action<IServiceCollection>? configureTestServices,
@@ -266,6 +266,12 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         configureTestApiAppServices?.Invoke(apiAppBuilder.Services);
 
         var app = apiAppBuilder.Build();
+
+        // Before the middlewares read the database, as the app's own Program does
+        if (WaitsForSharedStart is false)
+        {
+            TestsAssemblyInitializer.InitializeDatabase(app).GetAwaiter().GetResult();
+        }
 
         Server.Api.Program.ConfigureMiddlewares(app);
 
