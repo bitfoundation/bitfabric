@@ -310,6 +310,23 @@ Renames the project everywhere its name appears: files, folders, namespaces, the
 
 Then review the changes with `git diff`, and run `bit setup` to restore and build.
 
+## bit copy
+
+```bash
+bit copy Contoso.Shop
+```
+
+Starts a new project from a copy of the one it runs in: it cleans this project as `bit clean` does, copies it, renames the copy as `bit rename` does, and gives the copy an id, a license, keys and ports of its own.
+
+- The copy goes beside the project, in a folder with the new name. A folder that exists and isn't empty is refused before anything happens, and so is a name `bit rename` refuses, or the project's own.
+- What comes along is what git tracks and the new files it doesn't ignore, as they are on the disk, so also changes you haven't committed; when there are some, bit says so. `.git`, build outputs, ignored files like `.env`, user secrets, submodules and other repositories inside the project don't. The project has to be in a git repository, which is how bit tells its files from the rest.
+- The copy is a git repository of its own, with a first commit and a trial license like those of a project `bit new` makes.
+- What `bit new` makes at random for each project is new in the copy: the id in `bit.json` and the AI tools' MCP settings, the id of the user secrets, the ports, and the development certificate and web push keys. The database names and the native apps' id follow the new name.
+- Still the first project's, and yours to change, is what you set: the web addresses, the services' keys in the `appsettings` files, and an app id that doesn't end with the project's name. So is the seeded accounts' password, whose hash is in the migrations. The copy has no GitHub repository; once you make one, `bit pipeline` fills in its secrets.
+- The project itself stays as it was, but for what `bit clean` deletes. When something fails before the copy is whole, bit deletes the copy and says why.
+
+Then run `bit setup` in the copy to restore and build.
+
 ## bit remove
 
 ```bash
@@ -580,7 +597,7 @@ bit license --new-app       # ... or a new app, which gets an id of its own
 - The link, `https://app.bitfabric.co/license?...`, opens a page where you sign in and get the project its license, free for your first project. When someone is at the terminal (not in CI, input not redirected), the link of a command that stops also carries a one-time code: bit waits there for up to 10 minutes, saves the license in `bit.json` as soon as it's issued for that code and goes on with the command. Otherwise it only prints the link, and the page shows the `bit license <license>` line to run. Commit `bit.json` then, so your team and CI have the license too.
 - A license says when it is 30 days from its end, with the link to renew it, and once it has ended bit keeps working for 14 more days, saying so with each command.
 - A license that was changed, belongs to another project, or is of a kind only a newer bit knows counts as none, and the commands stop with the link that gets this project its own.
-- A license whose first commit isn't in this repository's history stops them too, and `bit license` asks which it is. The same project in a new repository keeps its id and gets a new license. A new app, made from a copy, gets an id of its own in `bit.json` and the AI tools' MCP settings, and a trial. Where nobody can answer, `--same-project` or `--new-app` does. `git replace` and the old grafts file don't count when bit looks for the commit.
+- A license whose first commit isn't in this repository's history stops them too, and `bit license` asks which it is. The same project in a new repository keeps its id and gets a new license. A new app, made from a copy, gets an id of its own in `bit.json` and the AI tools' MCP settings, and a trial; one made with [bit copy](#bit-copy) has them from the start. Where nobody can answer, `--same-project` or `--new-app` does. `git replace` and the old grafts file don't count when bit looks for the commit.
 - When a license wouldn't help, bit gives no link and says what to do first: install git, commit the project, get the rest of a shallow clone's history, or set this computer's date, when it's before the day the license was issued.
 - In a shallow clone without the first commit, such as most CI checkouts, bit says once per command that `git fetch --unshallow` lets it check, and goes on.
 - A command that stops for the license exits with 1. These never check: `bit new`, `bit setup`, `bit update`, `bit license`, `bit about`, `bit telemetry`, `bit trust`, `bit decode`, `bit remove`, `bit worktree`, `bit share`, `bit hook`, `bit extension`, `--help` and `--version`. A project on bit Boilerplate 11.0.0-pre-24 or later is checked with or without a `projectId`: without one, its commands stop and say that `bit license` gives it one. A project on an older bit Boilerplate, which never had an id, bit Boilerplate's own source folder (the one with `.template.config/template.json`) and a folder without a `bit.json` have nothing to check.
@@ -591,7 +608,7 @@ bit finds a project's parts where bit Boilerplate puts them. A project that rena
 
 | Part | Where bit looks | Option | On |
 |---|---|---|---|
-| The project | The current folder. `migration`, `db`, `api`, `check`, `outdated`, `keys certificate`, `keys android` and `pipeline` take the nearest folder with a `*.Web.slnf` or `*.slnx`, it or one above it | `--project <folder>` | `run`, `doctor`, `migration`, `db`, `api`, `check`, `outdated`, `keys certificate`, `keys android`, `keys apple`, `pipeline`, `diff`. `setup`, `clean` and `rename` take the folder as an argument |
+| The project | The current folder. `copy`, `migration`, `db`, `api`, `check`, `outdated`, `keys certificate`, `keys android` and `pipeline` take the nearest folder with a `*.Web.slnf` or `*.slnx`, it or one above it | `--project <folder>` | `run`, `doctor`, `migration`, `db`, `api`, `check`, `outdated`, `keys certificate`, `keys android`, `keys apple`, `pipeline`, `diff`. `setup`, `clean` and `rename` take the folder as an argument |
 | Server.Api | `src/Server/<name>.Server.Api` | `--server-api <csproj>` | `setup`, `run`, `migration`, `db`, `api`, `check`, `keys certificate`, `pipeline` |
 | Server.Web | `src/Server/<name>.Server.Web` | `--server-web <csproj>`, repeatable | `setup`, `run`, `migration` |
 | The Aspire AppHost | `src/Server/<name>.Server.AppHost` | `--apphost <csproj>` | `setup`, `run`, `doctor`, `db` |

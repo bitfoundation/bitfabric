@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>Omdøber projektet overalt, hvor dets navn optræder: filer, mapper, kode, databasen og appens id.</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>Starter et nyt projekt fra en kopi af dette, med et nyt navn og eget id, egen licens og egne nøgler.</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>Sletter en mappe permanent på højst 10 sekunder og stopper de apps, der holder dens filer i brug.</value>
   </data>

@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>प्रोजेक्ट का नाम हर जगह बदलता है जहाँ वह दिखता है: फ़ाइलें, फ़ोल्डर, कोड, डेटाबेस और ऐप का id।</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>इस प्रोजेक्ट की कॉपी से एक नया प्रोजेक्ट शुरू करता है, नए नाम और अपने id, लाइसेंस और keys के साथ।</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>किसी फ़ोल्डर को अधिकतम 10 सेकंड में हमेशा के लिए हटाता है, उन ऐप को रोककर जो उसकी फ़ाइलें इस्तेमाल में रखते हैं।</value>
   </data>

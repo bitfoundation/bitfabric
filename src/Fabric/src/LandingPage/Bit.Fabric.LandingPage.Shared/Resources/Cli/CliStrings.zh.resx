@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>在项目名称出现的所有地方重命名项目：文件、文件夹、代码、数据库和应用的 id。</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>用此项目的副本开始一个新项目，使用新名称，并有自己的 id、许可证和密钥。</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>最多 10 秒内永久删除一个文件夹，并停止占用其文件的应用。</value>
   </data>
