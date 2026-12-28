@@ -619,4 +619,7 @@
   <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
     <value>Automatische Diashow starten</value>
   </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>Zum Inhalt springen</value>
+  </data>
 </root>

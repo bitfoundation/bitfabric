@@ -178,7 +178,7 @@
         <value>I've done it</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Get on with your day. {0} keeps working, and a chime calls you back when something is yours to decide or do.</value>
+        <value>Get on with your day. {0} keeps working, and this tab's title counts what is yours to decide or do.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Steps</value>
@@ -222,6 +222,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>Delete this task</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>Stop this task</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>This task is over. To go on, write to {0} in its chat.</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>Delete it for good?</value>
     </data>
@@ -233,9 +239,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>This task is gone. Its agent may have finished and removed it.</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>Add a note</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>Your answer</value>
@@ -331,7 +334,7 @@
         <value>It calls you when it needs you</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>A sound plays when an agent asks you something, unless the Workbench is muted, and the tab's title counts what waits for you. Turn on notifications in a page's Review tab to get one even in another app.</value>
+        <value>A sound plays when an agent asks you something, unless the Workbench is muted, and the tab's title counts what waits for you. Turn on notifications in a task's activity or a page's Review tab to get one even in another app.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>This Workbench shows the code of {0}</value>

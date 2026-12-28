@@ -44,6 +44,20 @@ public static partial class Program
             e.SetObserved();
         };
 
+        // The page looks the same without either, so whoever runs the site reads it here
+        if (app.Environment.IsDevelopment() is false)
+        {
+            if (string.IsNullOrEmpty(app.Configuration.GetConnectionString("smtp")))
+            {
+                logger.LogWarning("ConnectionStrings:smtp is not set, so the waitlist's emails go to this log and to nobody's inbox.");
+            }
+
+            if (string.IsNullOrWhiteSpace(app.Services.GetRequiredService<LandingServerSettings>().AI.OpenAI.ChatApiKey))
+            {
+                logger.LogWarning("AI:OpenAI:ChatApiKey is not set, so the chat says that it can't answer questions yet.");
+            }
+        }
+
         app.ConfigureLandingPageMiddlewares();
 
         //-:cnd:noEmit

@@ -1,3 +1,4 @@
+using Bit.Butil;
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
 
 namespace Boilerplate.LandingPage.Client.Components.Chat;
@@ -8,6 +9,7 @@ public partial class LandingChat
     private static readonly string[] lazyAssemblies = ["Bit.BlazorUI.AI.wasm", "Bit.BlazorUI.AI.Core.wasm", "System.Net.WebSockets.Client.wasm", "System.Net.WebSockets.wasm"];
 
     [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
+    [AutoInject] private SessionStorage sessionStorage = default!;
 
     /// <summary>The sample the chat answers about. Without one it's the gallery's chat, which knows every sample.</summary>
     [Parameter] public LandingSite? Site { get; set; }
@@ -34,17 +36,43 @@ public partial class LandingChat
     private bool hasFailed;
     private string? draft;
     private string? question;
+    private bool hasConversation;
     private Task<bool>? loading;
+    private bool shouldMoveFocus;
+    private ElementReference card;
+    private BitButton? bubble;
 
     private string ChatTitle => Title ?? (Site is null
         ? Localizer[nameof(LandingStrings.ChatGalleryTitle)]
         : Localizer[nameof(LandingStrings.ChatTitle), Site.Name]);
 
+    private string ToggleLabel => isOpen ? Localizer[nameof(LandingStrings.ChatClose)] : Label ?? Localizer[nameof(LandingStrings.ChatOpen)];
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // The chat in the page has nothing to open, so a conversation the tab kept shows at once
+        if (firstRender && Variant is LandingChatVariant.Inline && await sessionStorage.GetItem(LandingChatContext.StorageKey(Site)) is { Length: > 0 })
+        {
+            await EnsureLoaded();
+            hasConversation = isLoaded;
+            StateHasChanged();
+        }
+
+        // The panel of the other look moves the focus itself
+        if (shouldMoveFocus)
+        {
+            shouldMoveFocus = false;
+            await (isOpen ? card.FocusAsync() : bubble!.FocusAsync());
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
+    }
+
     private async Task Toggle()
     {
         if (isOpen)
         {
-            isOpen = false;
+            Close();
             return;
         }
 
@@ -54,7 +82,22 @@ public partial class LandingChat
     private async Task Open()
     {
         isOpen = true;
+        shouldMoveFocus = Variant is LandingChatVariant.Bubble;
         await EnsureLoaded();
+    }
+
+    private void Close()
+    {
+        isOpen = false;
+        shouldMoveFocus = true;
+    }
+
+    private void OnCardKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key is "Escape")
+        {
+            Close();
+        }
     }
 
     private async Task Ask(string? text)
@@ -123,7 +166,8 @@ public partial class LandingChat
 
             return true;
         }
-        catch (Exception exp) when (exp is JSException or TaskCanceledException or HttpRequestException or InvalidOperationException)
+        // LazyAssemblyLoader calls JavaScript through the runtime's own interop, whose JSException is another one than Blazor's
+        catch (Exception exp) when (exp is JSException or System.Runtime.InteropServices.JavaScript.JSException or TaskCanceledException or HttpRequestException or InvalidOperationException)
         {
             // Offline, or a deployment the page outlived: the chat says it couldn't open, and opening it again tries again
             return false;

@@ -41,8 +41,12 @@ public static class LandingTourSteps
         {
             Add(tour, "shop-offer", shop.Path, ".lp-announcement", t[nameof(TourStrings.ShopOfferTitle), shop.Name], t[nameof(TourStrings.ShopOfferBody)]);
             Try(Add(tour, "shop-demo", shop.Path, ".shop-demo", t[nameof(TourStrings.DemoTitle)], t[nameof(TourStrings.DemoBody)]));
-            Add(tour, "shop-stores", shop.Path, ".ecommerce-hero .lp-badges", t[nameof(TourStrings.StoresTitle)], t[nameof(TourStrings.StoresBody)]);
-            Add(tour, "shop-rating", shop.Path, ".lp-rating", t[nameof(TourStrings.RatingTitle)], t[nameof(TourStrings.RatingBody)]);
+            Add(tour, "shop-stores", shop.Path, ".ecommerce-hero-download", t[nameof(TourStrings.StoresTitle)], t[nameof(TourStrings.StoresBody)]);
+            if (shop.AppleAppId is not null)
+            {
+                Add(tour, "shop-rating", shop.Path, ".lp-rating", t[nameof(TourStrings.RatingTitle)], t[nameof(TourStrings.RatingBody)]);
+            }
+
             Add(tour, "shop-faq", shop.Path, ".lp-faq", t[nameof(TourStrings.FaqTitle)], t[nameof(TourStrings.FaqBody)]);
             Open(Add(tour, "shop-chat", shop.Path, ".lp-chat-card", t[nameof(TourStrings.ChatTitle)], t[nameof(TourStrings.ChatBody), shop.Name]), ".lp-chat-bubble");
         }

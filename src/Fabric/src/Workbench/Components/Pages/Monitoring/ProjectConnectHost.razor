@@ -8,5 +8,6 @@
 }
 else
 {
-    <AddProjectPage />
+    @* "Try again" loads the page anew in the app, without the approval's state in its address. *@
+    <AddProjectPage @key="@NavigationQuery("state")" />
 }

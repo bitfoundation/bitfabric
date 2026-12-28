@@ -220,10 +220,10 @@
         <value>Dezelfde assistent, dit keer als tabblad aan de rand van de pagina: één klik opent hem in een zijpaneel.</value>
     </data>
     <data name="LanguagesTitle" xml:space="preserve">
-        <value>Twee talen, beide richtingen</value>
+        <value>Veel talen, beide richtingen</value>
     </data>
     <data name="LanguagesBody" xml:space="preserve">
-        <value>Elke pagina is er in het Engels en het Perzisch, van rechts naar links inbegrepen, elk op een eigen adres, en een bezoeker van wie de browser de andere taal verkiest, krijgt die één keer aangeboden. Zet lokalisatie uit, en de site is alleen Engels.</value>
+        <value>Elke pagina is er in elke taal van dit menu, van rechts naar links inbegrepen, elk op een eigen adres, en een bezoeker van wie de browser een andere taal verkiest, krijgt die aangeboden. Zet lokalisatie uit, en de site is alleen Engels.</value>
     </data>
     <data name="ThemeTitle" xml:space="preserve">
         <value>Licht en donker</value>
@@ -271,7 +271,7 @@
         <value>Privacykeuzes</value>
     </data>
     <data name="PrivacyBody" xml:space="preserve">
-        <value>Fouten worden vanaf het eerste moment gemeld; snelheid en gebruiksstatistieken alleen met toestemming, en zonder cookies. Bezoekers passen hun keuze hier op elk moment aan.</value>
+        <value>Fouten en paginasnelheid worden vanaf het eerste moment gemeld; gebruiksstatistieken alleen met toestemming, en zonder cookies. Bezoekers passen hun keuze hier op elk moment aan.</value>
     </data>
     <data name="LegalTitle" xml:space="preserve">
         <value>Juridische pagina's, ingevuld</value>

@@ -17,7 +17,7 @@ public class TourCommentUITests : ReviewPageTest
     private async Task ReachTheLiveReviewStep(string pageKey = "theme")
     {
         await ClearComments(pageKey);
-        await SetAgentLastSeen("Claude Code", null, DateTimeOffset.UtcNow.AddHours(-1));
+        SetAgentLastSeen("Claude Code", null, DateTimeOffset.UtcNow.AddHours(-1));
         await OpenWorkbench(pageKey);
         await AdvanceToTheLiveReviewStep();
     }

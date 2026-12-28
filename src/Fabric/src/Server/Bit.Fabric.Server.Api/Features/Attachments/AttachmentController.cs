@@ -97,12 +97,13 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         tenant.LogoId = logoId;
         await DbContext.SaveChangesAsync(cancellationToken);
 
+        // Before the old logo goes, so no cached page shows one that is gone.
+        await statusPages.PurgeTeam(tenant.Id, cancellationToken);
+
         if (previous is { } previousId)
         {
             await DeleteAttachment(previousId, [AttachmentKind.TeamLogo], cancellationToken);
         }
-
-        await statusPages.PurgeTeam(tenant.Id, cancellationToken);
 
         return Ok(logoId.ToString());
     }
@@ -121,9 +122,9 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         tenant.LogoId = null;
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        await DeleteAttachment(logoId, [AttachmentKind.TeamLogo], cancellationToken);
-
         await statusPages.PurgeTeam(tenant.Id, cancellationToken);
+
+        await DeleteAttachment(logoId, [AttachmentKind.TeamLogo], cancellationToken);
     }
 
     [AllowAnonymous]

@@ -527,9 +527,29 @@ document.addEventListener('bit-theme-change', event => {
     callShell('ShellThemeChanged', theme.includes('dark'));
 });
 
+/** Draws the page as on a device with this setting, which a page can't ask its browser for: the stylesheets' rules for it always apply. */
+function emulateMedia(feature: string) {
+    const visit = (rules: ArrayLike<CSSRule>) => Array.from(rules).forEach(rule => {
+        if (rule instanceof CSSMediaRule) rule.media.mediaText = rule.media.mediaText.replace(feature, 'all');
+        visit((rule as CSSGroupingRule).cssRules ?? []);
+    });
+
+    Array.from(document.styleSheets).forEach(sheet => visit(sheet.cssRules));
+}
+
+if (isPreview) {
+    const query = new URLSearchParams(location.search);
+    if (query.get('contrast') === 'more') emulateMedia('(prefers-contrast: more)');
+    if (query.get('transparency') === 'reduce') emulateMedia('(prefers-reduced-transparency: reduce)');
+}
+
 // Touch emulation runs in handheld views without a backdrop, whose body the server marks with wb-touch.
 if (isPreview && document.body.classList.contains('wb-touch')) {
     emulateTouch();
+    //#if (theme == "Glass")
+    // Phones and tablets don't draw Glass's refraction, which this browser on a computer does (See glass.ts).
+    document.documentElement.removeAttribute('data-glass-refraction');
+    //#endif
 }
 
 // Focuses a pressed map without scrolling, as Leaflet's own focus brings back only the window's scroll, and a page scrolling in a container would jump from under the press.

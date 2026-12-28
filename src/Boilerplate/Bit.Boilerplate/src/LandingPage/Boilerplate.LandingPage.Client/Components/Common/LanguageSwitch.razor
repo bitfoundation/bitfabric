@@ -8,6 +8,7 @@
                    IconName="@BitIconName.Globe"
                    Variant="BitVariant.Text"
                    Color="BitColor.PrimaryForeground"
-                   Title="@Localizer[nameof(LandingStrings.Language)]"
-                   AriaDescription="@Localizer[nameof(LandingStrings.Language)]" />
+                   Title="@Localizer[nameof(LandingStrings.Language)]">
+        <ItemTemplate Context="item"><span lang="@item!.Key">@item.Text</span></ItemTemplate>
+    </BitMenuButton>
 }

@@ -15,13 +15,13 @@ public static partial class MonitoringReads
         => id is not null && TimeZoneInfo.TryFindSystemTimeZoneById(id, out var zone) ? zone : TimeZoneInfo.Utc;
 
     /// <summary>
-    /// As the server has it: one that needs reconnecting is still checked through its public /health, so it has a health
-    /// (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching when the approval breaks); nothing checks a
-    /// disconnected one, and the first checks are still coming in.
+    /// As the server has it: one whose report wasn't read yet, or that needs reconnecting, is checked through its public
+    /// /health, so it has a health (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching when the approval
+    /// breaks); nothing checks a disconnected one.
     /// </summary>
     public static ProjectHealth HealthOf(SampleProject project)
     {
-        if (project.ConnectionStatus is not (ProjectConnectionStatus.Connected or ProjectConnectionStatus.ReconnectNeeded) || project.CheckedAt is null)
+        if (project.ConnectionStatus is ProjectConnectionStatus.Disconnected)
             return ProjectHealth.NoData;
 
         if (OpenIncidents(project).Any(incident => incident.Impact is ProjectHealth.Down))
@@ -31,6 +31,10 @@ public static partial class MonitoringReads
             ? ProjectHealth.Degraded
             : ProjectHealth.Operational;
     }
+
+    /// <summary>Every round moves it, also one that couldn't read the report, whose own time stays the last one read.</summary>
+    private static DateTimeOffset? LastCheckedAtOf(SampleProject project, DateTimeOffset now)
+        => project.ConnectionStatus is ProjectConnectionStatus.FirstChecks or ProjectConnectionStatus.ReconnectNeeded ? now : project.CheckedAt;
 
     public static IEnumerable<SampleIncident> OpenIncidents(SampleProject project)
         => project.Incidents.Where(incident => incident.Kind is ProjectIncidentKind.Incident && incident.EndedAt is null).OrderByDescending(incident => incident.StartedAt);
@@ -57,9 +61,9 @@ public static partial class MonitoringReads
             Health = HealthOf(project),
             ConnectionStatus = project.ConnectionStatus,
             ConnectionProblem = ProjectConnectionProblems.Describe(project.ConnectionProblem),
-            LastCheckedAt = project.CheckedAt,
+            LastCheckedAt = LastCheckedAtOf(project, now),
             CreatedOn = project.CreatedOn,
-            Uptime30Days = project.CheckedAt is null ? null : ProjectHistoryDays.UptimeOf(appDays),
+            Uptime30Days = LastCheckedAtOf(project, now) is null ? null : ProjectHistoryDays.UptimeOf(appDays),
             MedianMs = isRead && hourly.Any(ms => ms > 0) ? Median(hourly.Where(ms => ms > 0)) : null,
             P95Ms = isRead && hourly.Any(ms => ms > 0) ? (int)Math.Round(hourly.Where(ms => ms > 0).Max() * 1.35) : null,
             MedianVisitorMs = isRead && hourly.Any(ms => ms > 0) ? project.VisitorBaseMs : null,
@@ -229,10 +233,12 @@ public static partial class MonitoringReads
     {
         Id = project.Id,
         Name = project.Name,
+        ProjectId = project.ProjectId ?? project.Id,
+        Environment = project.Environment,
         TimeZoneId = project.TimeZoneId,
         ApprovedBy = project.ConnectionStatus is ProjectConnectionStatus.Disconnected ? null : project.ApprovedBy,
         ApprovedOn = project.ConnectionStatus is ProjectConnectionStatus.Disconnected ? null : project.ApprovedOn,
-        Reads = $"{project.ServerAddress ?? project.Address}/bitfabric/v1/health",
+        Reads = project.ConnectionStatus is ProjectConnectionStatus.Disconnected ? null : $"{project.ServerAddress ?? project.Address}/bitfabric",
         Version = project.Version
     };
 }

@@ -239,7 +239,7 @@
     <value>اپی که با bit Fabric ساخته می‌شه چه امکاناتی داره؟</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>چگونه می‌توانم نسخه PWA برنامه رو نصب کنم؟</value>
+    <value>چطور پایش پروژه‌ام رو به bit Fabric بسپرم؟</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
     <value>یه سری فیدبک دارم که بگم!</value>
@@ -348,5 +348,8 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} لغو شد</value>
+  </data>
+  <data name="AiChatToolReadingDocs" xml:space="preserve">
+    <value>خواندن مستندات</value>
   </data>
 </root>

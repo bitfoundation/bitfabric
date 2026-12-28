@@ -18,8 +18,11 @@ public class WorkbenchSecrets(ILogger<WorkbenchSecrets> logger)
     /// <summary>The file a secret question's answer goes into, named after its task and question.</summary>
     public static string FilePath(string taskId, string askId) => Path.Combine(WorkbenchFolders.Secrets, $"{taskId}-{askId}");
 
-    /// <summary>Stores the secret where the question says; returns what went wrong, or null once it is there.</summary>
-    public async Task<string?> Store(string taskId, WorkbenchProgressAsk ask, string secret, CancellationToken cancellationToken)
+    /// <summary>
+    /// Stores the secret where the question says, a user secret in the working tree the task's agent works in; returns what went
+    /// wrong, or null once it is there.
+    /// </summary>
+    public async Task<string?> Store(string taskId, WorkbenchProgressAsk ask, string secret, CancellationToken cancellationToken, string? workingTree = null)
     {
         // An agent may have changed a question's kind after saying where its secret goes, without saying all of it.
         if (ask.Secret is not { } target
@@ -42,7 +45,7 @@ public class WorkbenchSecrets(ILogger<WorkbenchSecrets> logger)
         }
 
         if (target.To is WorkbenchProgressSecretTo.UserSecrets)
-            return await StoreUserSecret(target, secret, cancellationToken);
+            return await StoreUserSecret(target, secret, workingTree, cancellationToken);
 
         string[] arguments = target.Environment is { } environment ? ["secret", "set", target.Name!, "--env", environment] : ["secret", "set", target.Name!];
 
@@ -60,14 +63,12 @@ public class WorkbenchSecrets(ILogger<WorkbenchSecrets> logger)
     /// Sets the secret in the user secrets of a project of the repository, on this computer only: dotnet user-secrets reads it
     /// as JSON from its input, so it stays off the command line too. The project has to have a UserSecretsId.
     /// </summary>
-    private async Task<string?> StoreUserSecret(WorkbenchProgressSecret target, string secret, CancellationToken cancellationToken)
+    private async Task<string?> StoreUserSecret(WorkbenchProgressSecret target, string secret, string? workingTree, CancellationToken cancellationToken)
     {
-        var root = Path.GetFullPath(WorkbenchFolders.WorkingTree ?? WorkbenchFolders.Source ?? Environment.CurrentDirectory);
+        var root = Path.GetFullPath(WorkbenchFolders.WorktreeOf(workingTree) ?? WorkbenchFolders.WorkingTree ?? WorkbenchFolders.Source ?? Environment.CurrentDirectory);
         var project = Path.GetFullPath(Path.Combine(root, target.Project!));
-        // Two folders differ by case alone only where the file system tells them apart.
-        var comparison = OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
 
-        if (project.StartsWith(Path.TrimEndingDirectorySeparator(root) + Path.DirectorySeparatorChar, comparison) is false
+        if (project.StartsWith(Path.TrimEndingDirectorySeparator(root) + Path.DirectorySeparatorChar, WorkbenchFolders.PathComparison) is false
             || (File.Exists(project) || Directory.Exists(project)) is false)
             return $"The project {target.Project} isn't in this repository.";
 

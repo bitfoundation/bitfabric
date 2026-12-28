@@ -23,6 +23,9 @@ public static class AiChatProtocol
     /// <summary>"true" when the chat was opened from the home page's fact-check band, to evaluate bit Fabric for the visitor's business.</summary>
     public const string Evaluation = "evaluation";
 
+    /// <summary>"true" from bitfabric.co's own chat, which can't do what only the app does (See <see cref="Tools.AppOnly"/>).</summary>
+    public const string OnSite = "onSite";
+
     #endregion
 
     #region What the server writes on an answer (BitAiGenerationMetadata.Extra)
@@ -78,6 +81,17 @@ public static class AiChatProtocol
             ClearAppFiles,
         ]);
 
+        /// <summary>The calls the app's own client carries out, or its panel draws the form of: left out of the site's chat and calls.</summary>
+        public static readonly IReadOnlySet<string> AppOnly = new HashSet<string>([
+            NavigateToPage,
+            ShowSignInModal,
+            SetApplicationCulture,
+            SetApplicationTheme,
+            CheckLastError,
+            ClearAppFiles,
+            RequestHumanFollowUp,
+        ]);
+
         /// <summary>
         /// A call the panel shows as a line saying what the assistant did. An answer that makes two or more of them shows
         /// them as its steps instead (See <c>AppChatbot.AnswerSteps</c>).
@@ -85,8 +99,7 @@ public static class AiChatProtocol
         public static bool IsStep(string toolName) => Hidden.Contains(toolName) is false && Cards.Contains(toolName) is false;
 
         /// <summary>
-        /// The AppStrings key of what a call is shown as, a line or a step; null leaves the tool's own name. A text not in
-        /// AppStrings yet is its English itself, which the localizer returns as it is.
+        /// The AppStrings key of what a call is shown as, a line or a step; null leaves the tool's own name.
         /// </summary>
         public static string? TitleKey(string toolName) => toolName switch
         {
@@ -97,7 +110,7 @@ public static class AiChatProtocol
             CheckLastError => nameof(AppStrings.AiChatToolErrorCheck),
             ClearAppFiles => nameof(AppStrings.AiChatApprovalClearAppFilesApprove),
             RequestHumanFollowUp => nameof(AppStrings.AiChatHumanFollowUpPrompt),
-            CallBitLibraryTool => "Reading the docs",
+            CallBitLibraryTool => nameof(AppStrings.AiChatToolReadingDocs),
             _ => null
         };
     }

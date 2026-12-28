@@ -2,8 +2,8 @@
 
 @if (isVisible)
 {
-    <section class="lp-consent" role="dialog" aria-labelledby="lp-consent-title" aria-describedby="lp-consent-body">
-        <h2 id="lp-consent-title">@Localizer[nameof(LandingStrings.ConsentTitle)]</h2>
+    <section class="lp-consent" role="dialog" aria-labelledby="lp-consent-title" aria-describedby="lp-consent-body" @onkeydown="OnKeyDown">
+        <h2 id="lp-consent-title" tabindex="-1" @ref="title">@Localizer[nameof(LandingStrings.ConsentTitle)]</h2>
         <p id="lp-consent-body">
             @Localizer[nameof(LandingStrings.ConsentBody)]
             @if (SitePath is not null)
@@ -24,11 +24,13 @@
             @if (isChoosing)
             {
                 <BitButton OnClick="Save">@Localizer[nameof(LandingStrings.ConsentSave)]</BitButton>
+                <BitButton Variant="BitVariant.Outline" OnClick="Close">@Localizer[nameof(LandingStrings.Dismiss)]</BitButton>
             }
             else
             {
+                @* Both answers look the same, as neither is the one we recommend *@
                 <BitButton OnClick="Accept">@Localizer[nameof(LandingStrings.ConsentAccept)]</BitButton>
-                <BitButton Variant="BitVariant.Outline" OnClick="Reject">@Localizer[nameof(LandingStrings.ConsentReject)]</BitButton>
+                <BitButton OnClick="Reject">@Localizer[nameof(LandingStrings.ConsentReject)]</BitButton>
             }
         </div>
     </section>

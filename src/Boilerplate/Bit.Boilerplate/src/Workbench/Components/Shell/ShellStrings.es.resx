@@ -279,6 +279,12 @@
     <data name="ReduceMotion" xml:space="preserve">
         <value>Reducir movimiento</value>
     </data>
+    <data name="IncreaseContrast" xml:space="preserve">
+        <value>Aumentar contraste</value>
+    </data>
+    <data name="ReduceTransparency" xml:space="preserve">
+        <value>Reducir transparencia</value>
+    </data>
     <data name="ColorVision" xml:space="preserve">
         <value>Visión del color</value>
     </data>
@@ -319,7 +325,10 @@
         <value>Recibido. En cuanto se conecte un agente de IA, se encargará de esto por ti. Para conectarlo, solo pide a la IA que usas que ejecute el proyecto Workbench.</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
-        <value>Esta copia es compartida, así que tu comentario se queda en esta pestaña. En tu propio proyecto, solo pide a la IA que usas que ejecute el proyecto Workbench y se encargará de comentarios como este.</value>
+        <value>Este enlace es solo para ver, así que tu comentario se queda en esta pestaña y desaparece al recargarla. Quien lo compartió puede enviarte un enlace para comentar.</value>
+    </data>
+    <data name="CommentNotSaved" xml:space="preserve">
+        <value>No se pudo guardar tu comentario. Sigue aquí; inténtalo de nuevo en un momento.</value>
     </data>
     <data name="AgentListening" xml:space="preserve">
         <value>{0} está atento a los comentarios</value>
@@ -496,7 +505,7 @@
         <value>Fijar un comentario</value>
     </data>
     <data name="ReplyNotifications" xml:space="preserve">
-        <value>Avisarme cuando el agente responda</value>
+        <value>Avisarme cuando un agente responda o me necesite</value>
     </data>
     <data name="NotificationsBlocked" xml:space="preserve">
         <value>El navegador bloquea las notificaciones de este sitio. Permítelas en la configuración del sitio.</value>
@@ -544,7 +553,7 @@
         <value>Mantén los marcadores entre llaves tal como están en el texto original; de lo contrario, la página no podrá mostrar este texto.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Silenciar el sonido de las respuestas del agente</value>
+        <value>Silenciar los sonidos del banco de trabajo</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Solo para cambios rápidos/sencillos. Escribe cualquier otra cosa en la pestaña Revisión y el agente se encarga.</value>
@@ -646,7 +655,7 @@
         <value>Dictado</value>
     </data>
     <data name="DictateIn" xml:space="preserve">
-        <value>Habla en vez de escribir ({0})</value>
+        <value>Habla en vez de escribir ({0}). Puede que tu navegador envíe lo que oye a su fabricante.</value>
     </data>
     <data name="StopDictation" xml:space="preserve">
         <value>Dejar de escuchar</value>
@@ -678,9 +687,6 @@
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Compartido con {0}</value>
     </data>
-    <data name="ShareNeedsAgent" xml:space="preserve">
-        <value>Para compartir hace falta un agente de IA conectado al banco de trabajo</value>
-    </data>
     <data name="ShareAsking" xml:space="preserve">
         <value>Pidiendo un enlace a tu agente…</value>
     </data>
@@ -692,6 +698,9 @@
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
         <value>Ningún agente la ha tomado todavía. Si el tuyo no lo hace, pídele en el chat que comparta el banco de trabajo con bit share.</value>
+    </data>
+    <data name="ShareNotMade" xml:space="preserve">
+        <value>Tu agente la ha tomado, pero aún no ha enviado el enlace. Pregúntale en el chat, o cancela y pídelo de nuevo.</value>
     </data>
     <data name="ShareQrCode" xml:space="preserve">
         <value>Código QR del enlace</value>
@@ -712,7 +721,7 @@
         <value>Solo {0} puede abrirlo, cada uno tras un código que Cloudflare le envía por correo. Funciona mientras este ordenador, el banco de trabajo y el bit share del agente sigan en marcha.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
-        <value>Qué pueden hacer</value>
+        <value>Con este enlace pueden</value>
     </data>
     <data name="ShareViewOnly" xml:space="preserve">
         <value>Solo ver</value>
@@ -721,7 +730,7 @@
         <value>Ver y comentar</value>
     </data>
     <data name="ShareProgressNote" xml:space="preserve">
-        <value>Un enlace a Progreso les muestra las tareas de los agentes y les permite responder y escribir a los agentes.</value>
+        <value>Este enlace también les muestra las tareas de los agentes y les permite responder y escribir a los agentes.</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Dejar de compartir</value>
@@ -755,6 +764,9 @@
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
         <value>No hay ningún agente de IA conectado al banco de trabajo. Pide al tuyo que lo ejecute.</value>
+    </data>
+    <data name="ShareMayHaveStopped" xml:space="preserve">
+        <value>No hay ningún agente de IA conectado, así que puede que este enlace ya no funcione. Ábrelo para comprobarlo antes de enviarlo.</value>
     </data>
     <data name="ShareTryAgain" xml:space="preserve">
         <value>Intentar de nuevo</value>

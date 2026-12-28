@@ -19,7 +19,8 @@ public static class SeoEndpoints
         .Distinct()
         .Order(StringComparer.Ordinal)];
 
-    public static void MapLandingSeo(this WebApplication app)
+    /// <summary>Goes ahead of the redirects and the files, as a picture is listed by its own address too.</summary>
+    public static void UseLandingNoIndex(this WebApplication app)
     {
         var settings = app.Services.GetRequiredService<LandingServerSettings>();
 
@@ -33,7 +34,10 @@ public static class SeoEndpoints
                 await next.Invoke();
             });
         }
+    }
 
+    public static void MapLandingSeo(this WebApplication app)
+    {
         app.MapGet("/robots.txt", (HttpContext context) =>
         {
             var siteUrl = context.GetSiteUrl();
@@ -58,10 +62,10 @@ public static class SeoEndpoints
                     new XElement(sitemapNamespace + "loc", Absolute(siteUrl, entry.page, entry.culture)),
                     LandingCultures.InvariantGlobalization
                         ? null
-                        : LandingCultures.Supported.Select(s => new XElement(xhtmlNamespace + "link",
+                        : LandingCultures.Alternates.Select(alternate => new XElement(xhtmlNamespace + "link",
                             new XAttribute("rel", "alternate"),
-                            new XAttribute("hreflang", s.Culture.Name),
-                            new XAttribute("href", Absolute(siteUrl, entry.page, s.Culture))))));
+                            new XAttribute("hreflang", alternate.Language),
+                            new XAttribute("href", Absolute(siteUrl, entry.page, alternate.Culture))))));
 
             var document = new XDocument(new XDeclaration("1.0", "utf-8", null), new XElement(sitemapNamespace + "urlset",
                 new XAttribute(XNamespace.Xmlns + "xhtml", xhtmlNamespace),
@@ -75,7 +79,7 @@ public static class SeoEndpoints
             var siteUrl = context.GetSiteUrl();
 
             var llms = new StringBuilder()
-                .AppendLine("# Boilerplate")
+                .AppendLine($"# {LandingSites.All.FirstOrDefault(site => site.Path.Length is 0)?.Name ?? "Boilerplate"}")
                 .AppendLine();
 
             foreach (var site in LandingSites.All)

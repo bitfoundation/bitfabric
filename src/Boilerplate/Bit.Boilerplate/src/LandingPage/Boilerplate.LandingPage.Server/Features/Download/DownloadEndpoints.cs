@@ -32,19 +32,7 @@ public static class DownloadEndpoints
 
     private static IResult Redirect(HttpContext context, LandingSite site)
     {
-        var userAgent = context.Request.Headers.UserAgent.ToString();
-
-        var platform = userAgent switch
-        {
-            _ when userAgent.Contains("iPhone", StringComparison.OrdinalIgnoreCase)
-                || userAgent.Contains("iPad", StringComparison.OrdinalIgnoreCase)
-                || userAgent.Contains("iPod", StringComparison.OrdinalIgnoreCase) => LandingPlatform.iOS,
-            _ when userAgent.Contains("Android", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Android,
-            _ when userAgent.Contains("Windows", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Windows,
-            _ when userAgent.Contains("Macintosh", StringComparison.OrdinalIgnoreCase) => LandingPlatform.macOS,
-            _ when userAgent.Contains("Linux", StringComparison.OrdinalIgnoreCase) && userAgent.Contains("CrOS", StringComparison.OrdinalIgnoreCase) is false => LandingPlatform.Linux,
-            _ => LandingPlatform.Web
-        };
+        var platform = LandingPlatforms.FromUserAgent(context.Request.Headers.UserAgent.ToString()) ?? LandingPlatform.Web;
 
         var query = context.Request.Query;
         var link = site.Find(platform);

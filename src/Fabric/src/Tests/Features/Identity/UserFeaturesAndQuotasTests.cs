@@ -73,15 +73,15 @@ public class UserFeaturesAndQuotasTests
         Assert.AreSequenceEqual(new[] { "2" }, (await users.GetClaims(memberId, cancellationToken)).Claims.Where(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS).Select(c => c.ClaimValue));
 
         var groupId = (await roles.Create(new() { Id = Guid.CreateVersion7(), Name = $"ops-{Guid.NewGuid():N}" }, cancellationToken)).Id;
-        await roles.AddClaims(groupId, [Quota(AppQuotas.MaxPrivilegedSessions, "6"), Feature(AppFeatures.AdminPanel.Dashboard_View)], cancellationToken);
+        await roles.AddClaims(groupId, [Quota(AppQuotas.MaxPrivilegedSessions, "6"), Feature(AppFeatures.Management.Audit_View)], cancellationToken);
         await roles.ToggleUserRole(new() { RoleId = groupId, UserId = memberId }, cancellationToken);
 
         claims = await users.GetClaims(memberId, cancellationToken);
-        Assert.Contains(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == AppFeatures.AdminPanel.Dashboard_View, claims.GroupClaims, "The user page shows what her groups give her.");
+        Assert.Contains(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == AppFeatures.Management.Audit_View, claims.GroupClaims, "The user page shows what her groups give her.");
 
         member = await RefreshedPrincipal(memberClient);
         Assert.AreEqual(6, member.GetQuota(AppQuotas.MaxPrivilegedSessions));
-        Assert.IsTrue(member.HasFeature(AppFeatures.AdminPanel.Dashboard_View));
+        Assert.IsTrue(member.HasFeature(AppFeatures.Management.Audit_View));
 
         await users.DeleteClaims(memberId, [Feature(AppFeatures.Management.Users_View)], cancellationToken);
         Assert.IsFalse((await RefreshedPrincipal(memberClient)).HasFeature(AppFeatures.Management.Users_View));
@@ -99,11 +99,11 @@ public class UserFeaturesAndQuotasTests
         {
             var claim = new ClaimDto { ClaimType = forbidden[0], ClaimValue = forbidden[1] };
 
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => users.AddClaims(memberId, [Feature(AppFeatures.Todo.Todo_Manage_Self), claim], cancellationToken), $"{forbidden[0]} was given.");
+            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => users.AddClaims(memberId, [Feature(AppFeatures.Management.Audit_View), claim], cancellationToken), $"{forbidden[0]} was given.");
             await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => users.UpdateClaims(memberId, [claim], cancellationToken), $"{forbidden[0]} was given.");
         }
 
-        Assert.DoesNotContain(c => c.ClaimValue == AppFeatures.Todo.Todo_Manage_Self, (await users.GetClaims(memberId, cancellationToken)).Claims, "A refused request wrote claims.");
+        Assert.DoesNotContain(c => c.ClaimValue == AppFeatures.Management.Audit_View, (await users.GetClaims(memberId, cancellationToken)).Claims, "A refused request wrote claims.");
 
         // ---- A user group manager, who sees the users, gives them no more than she holds ----
         var managersGroupId = (await roles.Create(new() { Id = Guid.CreateVersion7(), Name = $"ops-{Guid.NewGuid():N}" }, cancellationToken)).Id;

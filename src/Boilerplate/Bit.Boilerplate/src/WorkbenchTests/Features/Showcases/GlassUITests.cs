@@ -20,8 +20,14 @@ public class GlassUITests : ShowcaseUITest
         .Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = component, Level = 3, Exact = true }) })
         .Locator(".state").Filter(new() { Has = Page.GetByText(state, new() { Exact = true }) });
 
-    private Task OpenTheThemePage(string section, string theme, string? accent = null, string query = "")
-        => OpenPreview("theme", $"?sw-section={section}&design=glass&theme={theme}{(accent is null ? null : $"&accent={accent}")}{query}");
+    private async Task OpenTheThemePage(string section, string theme, string? accent = null, string query = "")
+    {
+        // The computer the tests run on may ask for less transparency itself, which the glass would follow.
+        var devTools = await Context.NewCDPSessionAsync(Page);
+        await devTools.SendAsync("Emulation.setEmulatedMedia", new() { ["features"] = new[] { new { name = "prefers-reduced-transparency", value = "no-preference" } } });
+
+        await OpenPreview("theme", $"?sw-section={section}&design=glass&theme={theme}{(accent is null ? null : $"&accent={accent}")}{query}");
+    }
 
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithoutAgent)]
     public async Task TheTabBar_Should_FloatAsGlassOverTheContent(WorkbenchSurface surface)
@@ -93,8 +99,28 @@ public class GlassUITests : ShowcaseUITest
         await Page.EvaluateAsync("() => document.documentElement.setAttribute('data-reduce-transparency', '')");
 
         Assert.AreEqual("rgb(255, 255, 255) | none", await Page.Locator(".app-bottom-bar .glass-tab-bar").EvaluateAsync<string>(Material));
+
+        // And what the Workbench's own switch for it draws.
+        await OpenTheThemePage("buttons", "light", query: "&transparency=reduce");
+
+        Assert.AreEqual("rgb(255, 255, 255) | none", await Page.Locator(".app-bottom-bar .glass-tab-bar").EvaluateAsync<string>(Material));
     }
 
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithoutAgent)]
+    public async Task AnIPhonesView_Should_GrowItsLettersAloneAndDrawNoRefraction(WorkbenchSurface surface)
+    {
+        // The page's rem stays. Body grows from 17 to 22.1, and at 200% to 23, the largest an iPhone gives it (See glass.ts).
+        foreach (var (textScale, body) in new[] { (130, "22.1px"), (200, "23px") })
+        {
+            await OpenTheThemePage("buttons", "light", query: $"&device=iphone-18-pro&text={textScale}");
+
+            Assert.AreEqual("16px", await Page.Locator("html").EvaluateAsync<string>("html => getComputedStyle(html).fontSize"));
+            Assert.AreEqual(body, await StateOf($"BitButton · {BitVariant.Fill}", WorkbenchStrings.ThemeStateDefault).GetByRole(AriaRole.Button)
+                .EvaluateAsync<string>("button => getComputedStyle([...button.querySelectorAll('*')].find(element => element.childElementCount === 0 && element.textContent.trim())).fontSize"));
+        }
+
+        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("data-glass-refraction", "");
+    }
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task ANumberFieldACheckboxAndARadio_Should_BeAStepperAndMarksInTheTint(WorkbenchSurface surface)
     {

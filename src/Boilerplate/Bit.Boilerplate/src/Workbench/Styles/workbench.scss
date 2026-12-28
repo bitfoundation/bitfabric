@@ -25,8 +25,8 @@ body {
     scroll-padding-top: calc(var(--lp-nav-height) + var(--lp-inset-top) + 16px);
 }
 
-// The view's language is picked in the Workbench, so the landing page doesn't offer the browser's.
-.wb-preview-body .lp-site .lp-lang-suggestion {
+// The view's language is picked in the Workbench, so the landing page offers the browser's only when its switch says so.
+.wb-preview-body:not(:has(.wb-lang-suggestion)) .lp-site .lp-lang-suggestion {
     display: none;
 }
 
@@ -83,6 +83,11 @@ html:has(> .wb-body),
 .wb-body {
     --bit-tpg-font-family: var(--app-preset-font-family), "Vazirmatn";
     font-family: var(--bit-tpg-font-family);
+}
+
+// What is being written in the Workbench reads by its own first letter, whatever the Workbench's language.
+.wb-body :is(textarea, .ask-text input) {
+    unicode-bidi: plaintext;
 }
 
 // ---- The frame every section shares (WorkbenchFrame): the header, the section's side panel at the start and its content,

@@ -70,7 +70,7 @@ public partial class ProjectAlerter
     public static ProjectAlertRoute? NextStep(IEnumerable<ProjectAlertRoute> routes, int step)
         => routes.Where(route => route.Step > step).OrderBy(route => route.Step).ThenBy(route => route.DelayMinutes).FirstOrDefault();
 
-    /// <summary>The app stopped accepting bit Fabric's approval: step 0 hears it, since nothing is read until someone reconnects.</summary>
+    /// <summary>The app stopped accepting bit Fabric's approval: step 0 hears it, since only the app's public health is read until it does again.</summary>
     public async Task NotifyConnectionLost(ProjectMonitoring project, CancellationToken cancellationToken)
     {
         var routes = await dbContext.ProjectAlertRoutes.IgnoreQueryFilters()

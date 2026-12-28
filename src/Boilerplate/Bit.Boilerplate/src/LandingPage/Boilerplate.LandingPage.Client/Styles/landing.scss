@@ -45,7 +45,6 @@
 html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--lp-nav-height) + 16px);
 }
 
@@ -104,7 +103,8 @@ button {
     outline: none;
 }
 
-h1:focus {
+// What the page itself moves the focus to, for a screen reader to go on from
+[tabindex="-1"]:focus {
     outline: none;
 }
 
@@ -122,6 +122,15 @@ h1:focus {
 :where(:root:lang(fa) :is(bdi, [dir="ltr"])) {
     --lp-font-mono: "Vazirmatn", var(--lp-font-body), system-ui, sans-serif;
     font-family: var(--lp-font-mono);
+}
+
+// An email address reads left to right on every page, with Latin digits on a Persian one too
+input[type="email"] {
+    direction: ltr;
+
+    :root:lang(fa) & {
+        font-family: "Vazirmatn", var(--lp-font-body), system-ui, sans-serif;
+    }
 }
 
 .lp-container {
@@ -192,10 +201,6 @@ h1:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {

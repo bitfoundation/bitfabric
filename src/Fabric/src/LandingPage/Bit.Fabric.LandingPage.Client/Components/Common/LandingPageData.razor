@@ -7,7 +7,7 @@
 
 <PageTitle>@(PageTitle ?? Title)</PageTitle>
 
-@* The page's heading, under the top bar (See LandingHeader) *@
+@* The page's heading, under the top bar (See SiteLayout) *@
 @if (string.IsNullOrWhiteSpace(Title) is false)
 {
     <SectionContent SectionName="@TitleSectionName">
@@ -26,7 +26,7 @@
     }
 
     @* What a link to this page shows where it is shared, on social networks and in messengers: Open Graph, which most of
-       them read, and X's own card: bit Fabric's card, or the page's own. *@
+       them read, X too but for its card's size: bit Fabric's card, or the page's own. *@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="bit Fabric" />
     <meta property="og:title" content="@ShareTitle" />
@@ -46,9 +46,6 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="@ImageAlt" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="@ShareTitle" />
-    <meta name="twitter:description" content="@MetaDescription" />
-    <meta name="twitter:image" content="@Image" />
     <meta name="twitter:image:alt" content="@ImageAlt" />
     @Head
 </HeadContent>

@@ -56,6 +56,8 @@ public static partial class Program
 
             services.AddRazorComponents()
                 .AddInteractiveServerComponents()
+                // The chat reads the conversation it kept back in one message, which outgrows the default 32 KB. The app's limit is the same.
+                .AddHubOptions(options => options.MaximumReceiveMessageSize = 1024 * 1024)
                 .AddInteractiveWebAssemblyComponents();
             NonExpiringCircuitTickets.Add(services);
 
@@ -108,9 +110,7 @@ public static partial class Program
             services.AddOutputCache(options =>
             {
                 // The addresses in these files come from the request's host
-                options.AddPolicy(LandingOutputCaches.SeoFiles, policy => policy.Expire(TimeSpan.FromHours(1)).SetVaryByHost(true));
-                // A failure isn't stored, so a recovery shows on the next probe, while a healthy mail server isn't signed in to on every probe
-                options.AddPolicy(LandingOutputCaches.Health, policy => policy.Expire(TimeSpan.FromMinutes(5)).SetVaryByQuery([]));
+                options.AddPolicy(LandingOutputCaches.SeoFiles, policy => policy.Expire(TimeSpan.FromHours(1)).SetVaryByHost(true).SetVaryByQuery([]));
             });
 
             services.AddLandingEmail(configuration, settings);

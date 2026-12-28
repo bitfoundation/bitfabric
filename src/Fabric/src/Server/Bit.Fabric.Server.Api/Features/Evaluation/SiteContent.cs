@@ -4,7 +4,7 @@ namespace Bit.Fabric.Server.Api.Features.Evaluation;
 /// What the assistant reads of bit Fabric: every public page as Markdown, from the landing page's own
 /// <c>/llms-full.txt</c> and <c>/{page}.txt</c> (See its PageMarkdown), and the license, from bitfoundation/bitfabric's
 /// LICENSE.md. Each is kept an hour; one that can't be read is asked for again a minute later, and the assistant answers
-/// without it meanwhile.
+/// from the last copy meanwhile, for a day at most, or without it when there is none.
 /// </summary>
 public partial class SiteContent(IHttpClientFactory httpClientFactory, IFusionCache cache, IOptions<ServerApiSettings> settings, ILogger<SiteContent> logger)
 {
@@ -51,14 +51,17 @@ public partial class SiteContent(IHttpClientFactory httpClientFactory, IFusionCa
 
                 logger.LogWarning("{Url} couldn't be read for the assistant: {StatusCode}.", url, (int)response.StatusCode);
             }
-            catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException && ct.IsCancellationRequested is false)
+            catch (Exception exp) when (ct.IsCancellationRequested is false)
             {
                 logger.LogWarning(exp, "{Url} couldn't be read for the assistant.", url);
             }
 
+            if (context.StaleValue.GetValueOrDefault() is not null)
+                return context.Fail("The last copy stays in use.");
+
             context.Options.Duration = TimeSpan.FromMinutes(1);
             return null;
-        }, options => options.SetDuration(TimeSpan.FromHours(1)), cancellationToken);
+        }, options => options.SetDuration(TimeSpan.FromHours(1)).SetFailSafe(true, TimeSpan.FromDays(1), TimeSpan.FromMinutes(1)), cancellationToken);
     }
 
     [System.Text.RegularExpressions.GeneratedRegex(@"^/[a-z0-9\-/]*$")]

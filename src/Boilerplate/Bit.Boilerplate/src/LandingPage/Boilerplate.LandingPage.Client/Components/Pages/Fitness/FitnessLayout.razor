@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 
 <div class="lp-site lp-fitness">
-    <a class="lp-skip" href="#main">@L[nameof(LandingStrings.SkipToContent)]</a>
+    <SkipLink />
 
     <LandingNav Site="FitnessSite.Info" Links="links">
         <Brand><FitnessLogo /><span class="fit-wordmark" lang="en">pulsepath</span></Brand>
@@ -31,5 +31,4 @@
     </LandingFooter>
 
     <ConsentBanner SitePath="@FitnessSite.Path" />
-    <LanguageSuggestion />
 </div>

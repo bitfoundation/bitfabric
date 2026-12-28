@@ -152,7 +152,7 @@
     <value>Teamnavnet '{0}' er allerede i brug.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} skal være et gyldigt underdomænenavn bestående af små bogstaver, cifre og bindestreger (f.eks. my-team).</value>
+    <value>{0} skal bestå af små bogstaver, cifre og bindestreger (f.eks. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>Indtast teamnavn</value>

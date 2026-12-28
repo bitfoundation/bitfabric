@@ -51,7 +51,7 @@ public class ProjectEnvironmentsTests
         Assert.Contains("Test", environments[1].TextContent);
         Assert.AreEqual("page", environments[1].GetAttribute("aria-current"), "The open one is current.");
         Assert.IsNotNull(environments[1].QuerySelector(".environment-dot.tone-degraded"), "Each with its health.");
-        Assert.Contains(link => link.TextContent.Contains("Add your server") && link.GetAttribute("href") == $"{PageUrls.AddProject}?project={projectId}",
+        Assert.Contains(link => link.TextContent.Contains("Add an environment") && link.GetAttribute("href") == $"{PageUrls.AddProject}?project={projectId}",
                         cut.FindAll("nav.environments a"), "A new environment joins this project.");
         Assert.Contains("Licensed until", cut.Markup, "The project's license beside its name.");
         Assert.Contains("test.orbit.example", cut.Find(".head-meta").TextContent, "The open environment's address.");
@@ -151,15 +151,55 @@ public class ProjectEnvironmentsTests
         A.CallTo(() => monitorings.GetMonitoring(A<Guid>._, A<CancellationToken>._)).MustNotHaveHappened();
     }
 
+    /// <summary>
+    /// A project that has every environment the page suggests: the field starts empty, and what the app says it is, which the
+    /// server would take in its place, is taken too.
+    /// </summary>
+    [TestMethod]
+    public async Task AFourthEnvironment_Should_BeNamedBeforeItsAppIsApproved()
+    {
+        var projectId = Guid.NewGuid();
+        var projects = A.Fake<IProjectsController>();
+        A.CallTo(() => projects.GetProject(projectId, A<string?>._, A<CancellationToken>._)).Returns(new ProjectDto
+        {
+            Id = projectId,
+            Name = "Orbit",
+            Monitorings = [.. new[] { "Production", "Test", "Staging" }.Select(environment => new MonitoringDto { Id = Guid.NewGuid(), ProjectId = projectId, Environment = environment })]
+        });
+        var monitorings = A.Fake<IMonitoringsController>();
+        A.CallTo(() => monitorings.ProbeAddress(A<ProbeAddressRequestDto>._, A<CancellationToken>._)).Returns(new AddressProbeResultDto
+        {
+            Outcome = AddressProbeOutcome.Found,
+            Address = "https://preview.orbit.example",
+            ServerAddress = "https://preview.orbit.example",
+            Environment = "Production"
+        });
+
+        await using var server = await StartServer(projects, monitorings);
+        await using var ctx = server.CreateBunitContext();
+        ctx.Services.GetRequiredService<NavigationManager>().NavigateTo($"{PageUrls.AddProject}?project={projectId}&address=preview.orbit.example");
+
+        var cut = RenderSignedIn<AddProjectPage>(ctx);
+
+        cut.WaitForAssertion(() => Assert.AreEqual("true", cut.Find(".result button.inline-action").GetAttribute("aria-disabled"), "Its approval can be asked for without a name."));
+
+        cut.FindAll(".result .name input")[^1].Input("Preview");
+        cut.WaitForAssertion(() => Assert.AreNotEqual("true", cut.Find(".result button.inline-action").GetAttribute("aria-disabled")));
+    }
+
     /// <summary>The page as someone of the project's team sees it: signed in, in a team.</summary>
     private static IRenderedComponent<ProjectPage> RenderSignedIn(BunitContext ctx, Guid projectId, Guid? monitoringId = null)
+        => RenderSignedIn<ProjectPage>(ctx, page => page.Add(p => p.ProjectId, projectId).Add(p => p.MonitoringId, monitoringId));
+
+    private static IRenderedComponent<TPage> RenderSignedIn<TPage>(BunitContext ctx, Action<ComponentParameterCollectionBuilder<TPage>>? parameters = null)
+        where TPage : IComponent
     {
         ClaimsPrincipal user = new(new ClaimsIdentity([new Claim(ClaimTypes.Name, "Ada"), new Claim(AppClaimTypes.TENANT_ID, Guid.NewGuid().ToString())], "Test"));
 
-        return ctx.Render<CascadingValue<Task<AuthenticationState>>>(parameters => parameters
+        return ctx.Render<CascadingValue<Task<AuthenticationState>>>(cascading => cascading
             .Add(p => p.Value, Task.FromResult(new AuthenticationState(user)))
-            .AddChildContent<ProjectPage>(page => page.Add(p => p.ProjectId, projectId).Add(p => p.MonitoringId, monitoringId)))
-            .FindComponent<ProjectPage>();
+            .AddChildContent<TPage>(parameters))
+            .FindComponent<TPage>();
     }
 
     private async Task<AppTestServer> StartServer(IProjectsController projects, IMonitoringsController monitorings)

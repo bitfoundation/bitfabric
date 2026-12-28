@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using System.Resources;
 using System.Xml.Linq;
+using Boilerplate.Workbench.Components.Pages.LandingPages;
 using Boilerplate.WorkbenchTests.Features.Inspect;
 using Microsoft.AspNetCore.Components.Routing;
 
@@ -81,7 +82,8 @@ public class WorkbenchPageCatalogTests
             string?[] keys = [page.TitleKey, page.DescriptionKey, page.CategoryKey, page.CaptionKey,
                               .. page.Variants.Select(v => v.NameKey),
                               .. page.Switches.Select(s => s.NameKey),
-                              .. page.Switches.SelectMany(s => s.Options).Select(o => o.TextKey)];
+                              // The landing page's samples go by their own names, which are the same in every language
+                              .. page.Switches.Where(s => s.Key is not LandingSampleHost.SampleSwitch).SelectMany(s => s.Options).Select(o => o.TextKey)];
 
             foreach (var key in keys.OfType<string>())
             {

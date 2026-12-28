@@ -10,14 +10,15 @@ public static partial class MonitoringSamples
 {
     /// <summary>
     /// The addresses the add flow's cases type: a bit app found at its address, one whose pages are hosted statically and
-    /// whose report is on its server, one that doesn't say its template version, a site that isn't a bit app, and one that
-    /// doesn't answer. Any other address is a bit app named after its host, so typing one works too.
+    /// whose report is on its server, one that doesn't say its template version, the Test of a project watched already, a site
+    /// that isn't a bit app, and one that doesn't answer. Any other address is a bit app named after its host, so typing one works too.
     /// </summary>
     public static readonly AddressSample[] Addresses =
     [
         new("taskbloom.app", AddressProbeOutcome.Found, "Taskbloom"),
         new("shopwave.store", AddressProbeOutcome.Found, "Shopwave", "api.shopwave.store", HasStaticFrontEnd: true, TemplateVersion: "10.7.0"),
         new("menuly.app", AddressProbeOutcome.Found, "Menuly", TemplateVersion: null),
+        new("test.inkpad.so", AddressProbeOutcome.Found, "Inkpad", TemplateVersion: "10.7.0"),
         new("myblog.com", AddressProbeOutcome.NotFound),
         new("staging.taskbloom.app", AddressProbeOutcome.Unreachable)
     ];
@@ -88,12 +89,12 @@ public static partial class MonitoringSamples
     public static SampleProject NewlyConnected(DateTimeOffset now, AddressProbeResultDto found, string? name)
     {
         var host = new Uri(found.Address!).Authority;
-        var key = host.Split('.')[0];
+        // With its subdomain, as the environments of two projects may both be at test.
+        var key = string.Join('-', host.Split('.')[..^1]);
         var serverHost = found.ServerAddress is { } server && server != found.Address ? new Uri(server).Authority : null;
 
         var project = NewProject(now, key, string.IsNullOrWhiteSpace(name) ? found.AppTitle ?? host : name.Trim(), host, "Europe/Berlin", 0, serverHost, templateVersion: found.TemplateVersion ?? "11.0.0");
         project.HasStaticFrontEnd = found.HasStaticFrontEnd;
-        project.ConnectionStatus = ProjectConnectionStatus.FirstChecks;
         project.CheckedAt = now;
         AddParts(project, now, [.. usualParts.Where(part => part is not "backup" and not "cloudflare")]);
         AddNotConfigured(project, "googleSignIn");

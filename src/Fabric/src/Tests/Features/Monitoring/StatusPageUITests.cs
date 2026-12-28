@@ -3,6 +3,7 @@ using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Server.Api.Infrastructure.Data;
 using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Bit.Fabric.Tests.Features.Growth;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
@@ -44,6 +45,24 @@ public partial class StatusPageUITests : AppPageTest
 
         await Page.GotoAsync(new Uri(server.WebAppAddress, "en-US/status/no-such-page").ToString());
         await Expect(Page.GetByText("There is nothing here.")).ToBeVisibleAsync();
+    }
+
+    [TestMethod, DoNotParallelize]
+    public async Task AView_Should_BeCounted_OnlyInABrowser()
+    {
+        using var recorder = new MetricRecorder("status_page.views");
+        await using var server = await StartPrerenderingServer();
+        var address = new Uri(server.WebAppAddress, $"en-US/status/{await PublishAStatusPage(server)}");
+
+        using var http = new HttpClient();
+        Assert.Contains("All systems operational", await http.GetStringAsync(address, TestContext.CancellationToken));
+        Assert.AreEqual(0, recorder.Count("status_page.views"), "A request that runs no script.");
+
+        await Page.GotoAsync(address.ToString());
+        await Page.WaitForBlazorInteractive();
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Get notified" })).ToBeEnabledAsync();
+
+        Assert.AreEqual(1, recorder.Count("status_page.views"), "The one visit.");
     }
 
     [TestMethod]

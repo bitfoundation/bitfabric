@@ -220,10 +220,10 @@
         <value>Samma assistent, den här gången som en flik vid sidans kant: ett klick öppnar den i en sidopanel.</value>
     </data>
     <data name="LanguagesTitle" xml:space="preserve">
-        <value>Två språk, båda riktningarna</value>
+        <value>Många språk, båda riktningarna</value>
     </data>
     <data name="LanguagesBody" xml:space="preserve">
-        <value>Varje sida finns på engelska och persiska, inklusive höger till vänster, var och en på sin egen adress, och en besökare vars webbläsare föredrar det andra språket erbjuds det en gång. Stäng av lokaliseringen, så blir webbplatsen enbart på engelska.</value>
+        <value>Varje sida finns på alla språk i den här menyn, inklusive höger till vänster, var och en på sin egen adress, och en besökare vars webbläsare föredrar ett annat språk erbjuds det. Stäng av lokaliseringen, så blir webbplatsen enbart på engelska.</value>
     </data>
     <data name="ThemeTitle" xml:space="preserve">
         <value>Ljust och mörkt</value>
@@ -271,7 +271,7 @@
         <value>Integritetsval</value>
     </data>
     <data name="PrivacyBody" xml:space="preserve">
-        <value>Fel rapporteras från första stund; hastighet och användningsstatistik bara med samtycke, och utan cookies. Besökarna ändrar sitt val här när som helst.</value>
+        <value>Fel och sidornas hastighet rapporteras från första stund; användningsstatistik bara med samtycke, och utan cookies. Besökarna ändrar sitt val här när som helst.</value>
     </data>
     <data name="LegalTitle" xml:space="preserve">
         <value>Juridiska sidor, ifyllda</value>

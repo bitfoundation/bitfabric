@@ -7,7 +7,7 @@ public partial class ProjectMonitoringMcpTools
     private const int MaxActivityRows = 200;
 
     [McpServerTool(Name = nameof(GetActivity), Title = "Read the team's activity log", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
-    [Description("Reads the activity log of the user's team, as its Activity log page shows it, newest first: who did what and when, from which device and IP, the item it was about and each field's value before and after. A key, a token or a webhook's address shows as changed, never with its value. It covers the team's members and its settings, sign-ins, failed sign-ins, password and two-factor changes, ended sessions, and the team's projects, their environments' settings, alert routes, maintenance windows, the team's posts on incidents, status pages, SLA and scan settings, and licenses; a row without a person is bit Fabric's own work. It needs the View the activity log feature, which a team's admins have. Use it for questions such as \"who changed the alerts of Todo?\" or \"what did Sara do this week?\".")]
+    [Description("Reads the activity log of the user's team, as its Activity log page shows it, newest first: who did what and when, from which device and IP, the item it was about and each field's value before and after. A key, a token or a webhook's address shows as changed, never with its value. It covers the team's members and its settings, sign-ins, failed sign-ins, password and two-factor changes, ended sessions, and the team's projects, their environments' settings, alert routes, maintenance windows, the team's posts on incidents, status pages, SLA and scan settings, and licenses; a row without a person is bit Fabric's own work. It needs the View the activity log feature, which a team's admins have. In bit Fabric's own chat the app may first ask the user to confirm it's them, by itself, so don't ask for that in the conversation. Use it for questions such as \"who changed the alerts of Todo?\" or \"what did Sara do this week?\".")]
     public async Task<JsonElement> GetActivity(
         [Description("The start of the period, in ISO 8601 with its offset, such as 2026-11-01T00:00:00+01:00. 30 days before the end when left out.")] DateTimeOffset? from = null,
         [Description("The end of the period, in ISO 8601 with its offset. Now when left out.")] DateTimeOffset? to = null,
@@ -23,6 +23,9 @@ public partial class ProjectMonitoringMcpTools
 
         if ((await authorizationService.AuthorizeAsync(User, AppFeatures.Management.Audit_View)).Succeeded is false)
             return Result(new Problem("The user can't view their team's activity log: a team admin gives them the View the activity log feature in Users or User groups."));
+
+        if (await ElevatedAccessRefusal(cancellationToken) is { } unconfirmed)
+            return Result(unconfirmed);
 
         var until = to ?? timeProvider.GetUtcNow();
         var since = from ?? until.AddDays(-30);

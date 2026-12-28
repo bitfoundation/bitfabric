@@ -519,7 +519,7 @@
     <value>Las notificaciones están activadas</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>Enviamos esta para que compruebes que las notificaciones llegan a este dispositivo. Tócala para leer nuestra política de privacidad.</value>
+    <value>Enviamos esta para que compruebes que las notificaciones llegan a este dispositivo. Tócala para abrir la aplicación.</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>Versión de la app</value>
@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>Sistema</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>Panel de administración</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>Lista de tareas</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>Editar las instrucciones del chatbot de IA</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>Ver el estado y los detalles de fallo de cada comprobación de estado a través de /bitfabric/v1/health, y permitir que bit Fabric los lea junto con la configuración de la app.</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>Ver el tablero</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>Ver las cifras y los gráficos del tablero sobre productos y categorías.</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>Administrar productos y categorías</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>Añadir, editar y eliminar productos y categorías. Incluye verlos.</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>Llevar una lista de tareas</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>Añadir, editar y eliminar las tareas propias.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Cuántos dispositivos de un usuario pueden abrir a la vez las páginas que requieren una sesión privilegiada, como estas páginas de administración.</value>

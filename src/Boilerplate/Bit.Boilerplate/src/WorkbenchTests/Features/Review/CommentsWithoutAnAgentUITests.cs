@@ -13,7 +13,7 @@ public class CommentsWithoutAnAgentUITests : ReviewPageTest
     private async Task OpenThemeWithNoAgent()
     {
         await ClearComments("theme");
-        await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddHours(-1));
+        SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddHours(-1));
         await OpenWorkbench("theme");
     }
 
@@ -37,7 +37,7 @@ public class CommentsWithoutAnAgentUITests : ReviewPageTest
 
         // Once answered, it isn't told to wait when the agent goes away.
         await Server.Agent.Reply(AgentName, id, Unique("It is"), CancellationToken.None);
-        await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddHours(-1));
+        SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddHours(-1));
 
         await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.NoAgentListening);
         await Expect(ThreadWith(text).Locator(".message.from-agent")).ToBeVisibleAsync();

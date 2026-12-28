@@ -152,7 +152,7 @@
     <value>टीम नाम '{0}' पहले से उपयोग में है।</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} एक मान्य सब-डोमेन नाम होना चाहिए जिसमें छोटे अक्षर, अंक और हाइफ़न हों (जैसे my-team)।</value>
+    <value>{0} में केवल छोटे अक्षर, अंक और हाइफ़न होने चाहिए (जैसे my-team)।</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>टीम का नाम दर्ज करें</value>

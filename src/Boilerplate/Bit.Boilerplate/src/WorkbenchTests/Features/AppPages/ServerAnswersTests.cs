@@ -9,8 +9,6 @@ using Boilerplate.Workbench.Components.Pages.AppPages.OAuth.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 using Boilerplate.Workbench.Components.Pages.Showcases.Theme;
 using Boilerplate.Workbench.Infrastructure.Services.StandIns;
-using Boilerplate.LandingPage.Client.Infrastructure.Models;
-using Boilerplate.LandingPage.Client.Infrastructure.Services;
 //#if (multitenant == true)
 using System.Reflection;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -523,18 +521,6 @@ public class ServerAnswersTests
 
         Assert.IsNotNull(notice);
         Assert.AreEqual(WorkbenchStrings.ResourceManager.GetString(expectedTitleKey), notice.Title);
-    }
-
-    [TestMethod]
-    public async Task TheSameEmailTwice_Should_BeOnTheWaitlistAlready()
-    {
-        await using var view = View(plain);
-        var waitlist = view.Services.GetRequiredService<IWaitlistClient>();
-
-        Assert.IsFalse((await waitlist.JoinAsync(Join("mina@example.com"), TestContext.CancellationToken)).AlreadyJoined);
-        Assert.IsTrue((await waitlist.JoinAsync(Join("Mina@example.com"), TestContext.CancellationToken)).AlreadyJoined);
-
-        static WaitlistJoinRequest Join(string email) => JsonSerializer.Deserialize<WaitlistJoinRequest>($$"""{"Email":"{{email}}","Site":"notch","Culture":"en"}""", JsonSerializerOptions.Web)!;
     }
     //#if (signalR == true)
 

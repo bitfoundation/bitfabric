@@ -3,8 +3,7 @@ using System.Security;
 using System.Globalization;
 using System.Resources;
 using System.Text.RegularExpressions;
-using Boilerplate.LandingPage.Client.Resources;
-using Boilerplate.LandingPage.Client.Components.Pages.Minimal;
+using Boilerplate.LandingPage.Client.Infrastructure;
 
 namespace Boilerplate.Workbench.Infrastructure.Services;
 
@@ -17,13 +16,14 @@ public sealed partial class WorkbenchTextEdits
     private static readonly string landingPageFolder = Path.Combine("..", "LandingPage", "Boilerplate.LandingPage.Client");
 
     // Each resource with its resx folder, from this project's folder
-    private static readonly Dictionary<string, (Type Type, string Folder)> resources = new()
-    {
-        [nameof(WorkbenchStrings)] = (typeof(WorkbenchStrings), "Resources"),
-        [nameof(AppStrings)] = (typeof(AppStrings), Path.Combine("..", "Shared", "Resources")),
-        [nameof(LandingStrings)] = (typeof(LandingStrings), Path.Combine(landingPageFolder, "Resources")),
-        [nameof(MinimalStrings)] = (typeof(MinimalStrings), Path.Combine(landingPageFolder, "Components", "Pages", "Minimal"))
-    };
+    private static readonly Dictionary<string, (Type Type, string Folder)> resources = new((KeyValuePair<string, (Type, string)>[])
+    [
+        new(nameof(WorkbenchStrings), (typeof(WorkbenchStrings), "Resources")),
+        new(nameof(AppStrings), (typeof(AppStrings), Path.Combine("..", "Shared", "Resources"))),
+        new(nameof(LandingStrings), (typeof(LandingStrings), Path.Combine(landingPageFolder, "Resources"))),
+        // Each sample's texts are in the folder its namespace ends with
+        .. LandingSites.All.Select(site => new KeyValuePair<string, (Type, string)>(site.Strings.Name, (site.Strings, Path.Combine(landingPageFolder, "Components", "Pages", site.Strings.Namespace!.Split('.')[^1]))))
+    ]);
 
     [AutoInject] private IConfiguration configuration = default!;
     [AutoInject] private IHttpContextAccessor httpContextAccessor = default!;
@@ -131,7 +131,7 @@ public sealed partial class WorkbenchTextEdits
 
         var folder = Path.GetFullPath(Path.Combine(projectFolder, entry.Folder));
 
-        return resource is nameof(MinimalStrings) ? Path.Combine(folder, $"{resource}.resx") : PartFile(Path.GetDirectoryName(folder)!, entry.Type, key);
+        return LandingSites.All.Any(site => site.Strings == entry.Type) ? Path.Combine(folder, $"{resource}.resx") : PartFile(Path.GetDirectoryName(folder)!, entry.Type, key);
     }
 
     /// <summary>

@@ -279,6 +279,12 @@
     <data name="ReduceMotion" xml:space="preserve">
         <value>تقليل الحركة</value>
     </data>
+    <data name="IncreaseContrast" xml:space="preserve">
+        <value>زيادة التباين</value>
+    </data>
+    <data name="ReduceTransparency" xml:space="preserve">
+        <value>تقليل الشفافية</value>
+    </data>
     <data name="ColorVision" xml:space="preserve">
         <value>رؤية الألوان</value>
     </data>
@@ -319,7 +325,10 @@
         <value>تم الاستلام. بمجرد اتصال وكيل ذكاء اصطناعي، سينجز هذا نيابةً عنك. لتوصيله، اطلب فقط من الذكاء الاصطناعي الذي تستخدمه تشغيل مشروع Workbench.</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
-        <value>هذه النسخة مشتركة، لذا يبقى تعليقك في علامة التبويب هذه فقط. في مشروعك، اطلب فقط من الذكاء الاصطناعي الذي تستخدمه تشغيل مشروع Workbench، وسيتولى تعليقات كهذا.</value>
+        <value>هذا الرابط للعرض فقط، لذا يبقى تعليقك في علامة التبويب هذه ويختفي عند إعادة تحميلها. يمكن لمن شاركه معك أن يرسل إليك رابطًا للتعليق.</value>
+    </data>
+    <data name="CommentNotSaved" xml:space="preserve">
+        <value>تعذّر حفظ تعليقك. ما زال هنا، فحاول مجددًا بعد قليل.</value>
     </data>
     <data name="AgentListening" xml:space="preserve">
         <value>{0} يستمع إلى التعليقات</value>
@@ -496,7 +505,7 @@
         <value>أضف تعليقًا على الصفحة</value>
     </data>
     <data name="ReplyNotifications" xml:space="preserve">
-        <value>نبّهني عندما يرد الوكيل</value>
+        <value>نبّهني عندما يرد وكيل أو يحتاج إليّ</value>
     </data>
     <data name="NotificationsBlocked" xml:space="preserve">
         <value>يحظر المتصفح الإشعارات من هذا الموقع. اسمح بها من إعدادات الموقع.</value>
@@ -544,7 +553,7 @@
         <value>أبقِ العناصر النائبة بين الأقواس المعقوفة كما هي في النص الأصلي، وإلا فلن تتمكن الصفحة من عرض هذا النص.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>كتم صوت ردود الوكيل</value>
+        <value>كتم أصوات منضدة العمل</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>للتغييرات السريعة/البسيطة فقط. اكتب أي شيء آخر في تبويب المراجعة وسيتولّاه الوكيل.</value>
@@ -646,7 +655,7 @@
         <value>الإملاء الصوتي</value>
     </data>
     <data name="DictateIn" xml:space="preserve">
-        <value>تحدّث بدل الكتابة ({0})</value>
+        <value>تحدّث بدل الكتابة ({0}). قد يرسل متصفحك ما يسمعه إلى الشركة التي طوّرته.</value>
     </data>
     <data name="StopDictation" xml:space="preserve">
         <value>إيقاف الاستماع</value>
@@ -678,9 +687,6 @@
     <data name="ShareSharedWith" xml:space="preserve">
         <value>تمت مشاركتها مع {0}</value>
     </data>
-    <data name="ShareNeedsAgent" xml:space="preserve">
-        <value>تحتاج المشاركة إلى وكيل ذكاء اصطناعي متصل بمنضدة العمل</value>
-    </data>
     <data name="ShareAsking" xml:space="preserve">
         <value>جارٍ طلب رابط من وكيلك…</value>
     </data>
@@ -692,6 +698,9 @@
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
         <value>لم يتسلّمه أي وكيل بعد. إن لم يفعل وكيلك، فاطلب منه في المحادثة أن يشارك منضدة العمل باستخدام bit share.</value>
+    </data>
+    <data name="ShareNotMade" xml:space="preserve">
+        <value>تسلّم وكيلك الطلب لكنه لم يرسل الرابط بعد. اسأله في المحادثة، أو ألغِ الطلب واطلبه من جديد.</value>
     </data>
     <data name="ShareQrCode" xml:space="preserve">
         <value>رمز QR للرابط</value>
@@ -712,7 +721,7 @@
         <value>لا يستطيع فتحه إلا {0}، كلٌّ بعد رمز يرسله إليه Cloudflare بالبريد الإلكتروني. ويعمل ما دام هذا الحاسوب ومنضدة العمل و bit share الخاص بالوكيل قيد التشغيل.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
-        <value>ما الذي يمكنهم فعله</value>
+        <value>بهذا الرابط يمكنهم</value>
     </data>
     <data name="ShareViewOnly" xml:space="preserve">
         <value>العرض فقط</value>
@@ -721,7 +730,7 @@
         <value>العرض والتعليق</value>
     </data>
     <data name="ShareProgressNote" xml:space="preserve">
-        <value>الرابط إلى «التقدّم» يُظهر لهم مهام الوكلاء، ويتيح لهم الإجابة عن أسئلة الوكلاء والكتابة إليهم.</value>
+        <value>يُظهر لهم هذا الرابط أيضًا مهام الوكلاء، ويتيح لهم الإجابة عن أسئلة الوكلاء والكتابة إليهم.</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>إيقاف المشاركة</value>
@@ -755,6 +764,9 @@
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
         <value>لا يوجد وكيل ذكاء اصطناعي متصل بمنضدة العمل. اطلب من وكيلك تشغيلها.</value>
+    </data>
+    <data name="ShareMayHaveStopped" xml:space="preserve">
+        <value>لا يوجد وكيل ذكاء اصطناعي متصل، لذا قد يكون هذا الرابط قد توقف. افتحه للتأكد قبل أن ترسله.</value>
     </data>
     <data name="ShareTryAgain" xml:space="preserve">
         <value>حاول مرة أخرى</value>

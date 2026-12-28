@@ -47,8 +47,7 @@ public class BoardSubmitTests
         var taskId = (string)JsonNode.Parse(await created.Content.ReadAsStringAsync(TestContext.CancellationToken))!["id"]!;
 
         await using var ctx = WorkbenchBunit.Create(server: server);
-        var session = ctx.Services.GetRequiredService<WorkbenchReviewSession>();
-        await session.Open("Sarah");
+        var session = await ctx.OpenReview("Sarah");
         await WorkbenchTestReviewer.WaitFor(() => Task.FromResult(session.Tasks), tasks => tasks.Any(t => t.Id == taskId));
 
         // The agent waits on its task, as it does for an answer.

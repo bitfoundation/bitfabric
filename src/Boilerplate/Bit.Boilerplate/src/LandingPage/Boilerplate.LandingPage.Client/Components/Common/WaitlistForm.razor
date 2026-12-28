@@ -1,7 +1,7 @@
 @inherits LandingComponentBase
 
 <div class="lp-waitlist @Class" id="@Id">
-    @if (result is null)
+    @if (isDone is false)
     {
         <div class="lp-waitlist-fields">
             <BitTextField @bind-Value="email"
@@ -14,19 +14,15 @@
                           Disabled="isSubmitting"
                           OnEnter="Submit"
                           Class="lp-waitlist-email" />
-            @if (ShowName)
-            {
-                <BitTextField @bind-Value="name"
-                              Label="@Localizer[nameof(LandingStrings.WaitlistNameLabel)]"
-                              AutoComplete="given-name"
-                              MaxLength="100"
-                              Disabled="isSubmitting"
-                              Class="lp-waitlist-name" />
-            }
             <BitButton Class="lp-waitlist-submit" OnClick="Submit" Loading="isSubmitting" LoadingLabel="@Localizer[nameof(LandingStrings.WaitlistSubmitting)]">
                 @(SubmitText ?? Localizer[nameof(LandingStrings.WaitlistSubmit)])
             </BitButton>
         </div>
+
+        @if (error is not null)
+        {
+            <p class="lp-waitlist-error" role="alert">@error</p>
+        }
 
         @if (offeredPlatforms.Count > 1)
         {
@@ -49,29 +45,23 @@
             <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" @bind="website" /></label>
         </div>
 
-        @if (error is not null)
-        {
-            <p class="lp-waitlist-error" role="alert">@error</p>
-        }
-        else
-        {
-            <p class="lp-waitlist-promise">@Localizer[nameof(LandingStrings.WaitlistPromise)]</p>
-        }
+        <p class="lp-waitlist-promise">
+            @Localizer[nameof(LandingStrings.WaitlistPromise)]
+            @(" ")<a href="@LocalUrl($"{Site.Path}/privacy")">@Localizer[nameof(LandingStrings.Privacy)]</a>
+        </p>
     }
     else
     {
-        <div class="lp-waitlist-done" role="status">
-            <h3>@(result.ConfirmationSent ? Localizer[nameof(LandingStrings.WaitlistDoneTitle)] : Localizer[nameof(LandingStrings.WaitlistConfirmedTitle)])</h3>
+        <div class="lp-waitlist-done">
+            <h3 tabindex="-1" @ref="doneTitle">@Localizer[nameof(LandingStrings.WaitlistDoneTitle)]</h3>
             <p>
-                @if (result.AlreadyJoined && result.ConfirmationSent is false)
-                {
-                    @Localizer[nameof(LandingStrings.WaitlistAlreadyJoined), result.Position.ToString("N0", CurrentCulture)]
+                @{
+                    // The address in a bdi, which keeps it left to right and its digits Latin on a Persian page
+                    var parts = Localizer[nameof(LandingStrings.WaitlistDoneBody), "\n"].Value.Split('\n');
                 }
-                else
-                {
-                    @Localizer[nameof(LandingStrings.WaitlistDoneBody), email ?? string.Empty, result.Position.ToString("N0", CurrentCulture)]
-                }
+                @parts[0]<bdi dir="ltr">@email</bdi>@parts[1]
             </p>
+            <BitButton Class="lp-waitlist-again" Variant="BitVariant.Text" OnClick="() => isDone = false">@Localizer[nameof(LandingStrings.WaitlistOtherAddress)]</BitButton>
             <p class="lp-waitlist-share-prompt">@Localizer[nameof(LandingStrings.WaitlistSharePrompt)]</p>
             <ShareButtons Title="@Site.Name" Url="@NavigationManager.ToAbsoluteUri(LocalUrl(Site.Path)).ToString()" />
         </div>

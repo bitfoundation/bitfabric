@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 
 <div class="lp-site lp-accounting">
-    <a class="lp-skip" href="#main">@L[nameof(LandingStrings.SkipToContent)]</a>
+    <SkipLink />
 
     <LandingNav Site="AccountingSite.Info" Links="links" ShowSignIn>
         <Brand><AccountingLogo /><span>Sumwise</span></Brand>
@@ -38,5 +38,4 @@
                  Class="accounting-chat" />
 
     <ConsentBanner SitePath="@AccountingSite.Path" />
-    <LanguageSuggestion />
 </div>

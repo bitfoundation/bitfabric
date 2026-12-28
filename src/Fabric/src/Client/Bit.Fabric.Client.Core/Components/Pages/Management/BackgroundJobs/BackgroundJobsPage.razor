@@ -41,41 +41,40 @@
             {
                 var count = overview?.CountOf(state);
                 var isAlert = state is BackgroundJobState.Failed && count > 0;
-                <BitButton @key="state" Variant="BitVariant.Outline" Classes="TileClasses"
-                           Class="@($"tile {(selected == state && showRecurring is false ? "selected" : null)} {(isAlert ? "alert" : null)}")"
-                           Style="@($"--tile-accent:var({BackgroundJobsText.StateColorVar(state)})")"
-                           OnClick="WrapHandled(() => SelectState(state))">
+                <BitCard @key="state" FullWidth NoShadow Border="BitColorKind.Secondary" Class="@($"tile {(isAlert ? "alert" : null)}")" Selected="@(selected == state && showRecurring is false)"
+                         Color="@(isAlert ? BitColor.Error : null)" Variant="BitVariant.Text"
+                         Style="@($"--tile-accent:var({BackgroundJobsText.StateColorVar(state)})")"
+                         OnClick="WrapHandled(() => SelectState(state))">
                     <span class="tile-top">
                         <BitIcon IconName="@BackgroundJobsText.StateIcon(state)" Class="tile-icon" />
                         <span class="tile-label">@Text.StateLabel(state)</span>
                     </span>
                     @if (overview is null)
                     {
-                        <BitShimmer Width="3.5rem" Height="2rem" />
+                        <span class="tile-value"><BitShimmer Width="3.5rem" Height="1.1em" /></span>
                     }
                     else
                     {
                         <span class="tile-value">@count?.ToString("N0", CultureInfo.CurrentCulture)</span>
                     }
-                </BitButton>
+                </BitCard>
             }
-            <BitButton Variant="BitVariant.Outline" Classes="TileClasses"
-                       Class="@($"tile {(showRecurring ? "selected" : null)}")"
-                       Style="@($"--tile-accent:var({BackgroundJobsText.RecurringColorVar})")"
-                       OnClick="WrapHandled(SelectRecurring)">
+            <BitCard FullWidth NoShadow Border="BitColorKind.Secondary" Class="tile" Selected="showRecurring"
+                     Style="@($"--tile-accent:var({BackgroundJobsText.RecurringColorVar})")"
+                     OnClick="WrapHandled(SelectRecurring)">
                 <span class="tile-top">
                     <BitIcon IconName="@BitIconName.RecurringTask" Class="tile-icon" />
                     <span class="tile-label">@Localizer[nameof(AppStrings.BackgroundJobsRecurring)]</span>
                 </span>
                 @if (overview is null)
                 {
-                    <BitShimmer Width="3.5rem" Height="2rem" />
+                    <span class="tile-value"><BitShimmer Width="3.5rem" Height="1.1em" /></span>
                 }
                 else
                 {
                     <span class="tile-value">@overview.Recurring.ToString("N0", CultureInfo.CurrentCulture)</span>
                 }
-            </BitButton>
+            </BitCard>
         </div>
 
         <div class="insights">

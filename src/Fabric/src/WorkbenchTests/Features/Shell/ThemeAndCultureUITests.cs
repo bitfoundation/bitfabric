@@ -146,6 +146,23 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         Assert.IsLessThan(0.001, await TransitionOfThePagesOwn());
     }
 
+    [TestMethod]
+    public async Task IncreasedContrast_Should_DrawTheStylesOfADeviceThatAsksForIt()
+    {
+        await OpenWorkbench("theme");
+
+        Assert.AreEqual("0.0625rem", await WidthOfABorder());
+
+        await Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.IncreaseContrast }).ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex("contrast=more"));
+        await WaitForTheViewToReloadWith("contrast=more");
+
+        await WorkbenchTestReviewer.WaitFor(WidthOfABorder, width => width == "0.125rem");
+    }
+
+    private Task<string> WidthOfABorder() => View().Locator("body").EvaluateAsync<string>("body => getComputedStyle(body).getPropertyValue('--bit-shp-brd-width').trim()");
+
     private Task<double> LongestTransitionOfASwitch() => View().GetByRole(AriaRole.Switch).First.EvaluateAsync<double>("element => Math.max(...getComputedStyle(element).transitionDuration.split(',').map(parseFloat))");
 
     /// <summary>How long an element of the page's own, with a transition of 2 seconds, really takes.</summary>

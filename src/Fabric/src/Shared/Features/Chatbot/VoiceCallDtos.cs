@@ -23,6 +23,9 @@ public class StartVoiceCallRequestDto
     /// <summary>The caller's connection to AppHub, where the call shows what its tools show. Read for a visitor, who has no session that names it.</summary>
     [StringLength(maximumLength: 64)]
     public string? SignalRConnectionId { get; set; }
+
+    /// <inheritdoc cref="AiChatProtocol.OnSite"/>
+    public bool OnSite { get; set; }
 }
 
 public class StartVoiceCallResponseDto

@@ -10,10 +10,10 @@ namespace Bit.Fabric.Tests.Features.Identity;
 public class EmailCanonicalFormTests
 {
     [TestMethod]
-    [DataRow("ysmoradi@gmail.com", "YSMORADI@GMAIL.COM", DisplayName = "Gmail as it is")]
-    [DataRow("y.s.moradi@gmail.com", "YSMORADI@GMAIL.COM", DisplayName = "Gmail's dots")]
-    [DataRow("ysmoradi+1@gmail.com", "YSMORADI@GMAIL.COM", DisplayName = "Gmail's +tag")]
-    [DataRow("Y.SMoradi+news@GoogleMail.com", "YSMORADI@GMAIL.COM", DisplayName = "googlemail.com, dots, a tag and case")]
+    [DataRow("someone@gmail.com", "SOMEONE@GMAIL.COM", DisplayName = "Gmail as it is")]
+    [DataRow("some.o.ne@gmail.com", "SOMEONE@GMAIL.COM", DisplayName = "Gmail's dots")]
+    [DataRow("someone+1@gmail.com", "SOMEONE@GMAIL.COM", DisplayName = "Gmail's +tag")]
+    [DataRow("Some.One+news@GoogleMail.com", "SOMEONE@GMAIL.COM", DisplayName = "googlemail.com, dots, a tag and case")]
     [DataRow("me+test@outlook.com", "ME@OUTLOOK.COM", DisplayName = "Outlook's +tag")]
     [DataRow("sales+eu@company.com", "SALES@COMPANY.COM", DisplayName = "A company's +tag")]
     [DataRow("first.last@company.com", "FIRST.LAST@COMPANY.COM", DisplayName = "A company's dots count")]

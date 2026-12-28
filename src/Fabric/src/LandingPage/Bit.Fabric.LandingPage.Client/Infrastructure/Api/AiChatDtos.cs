@@ -21,6 +21,9 @@ public class StartVoiceCallRequestDto
 
     /// <summary>The visitor's connection to AppHub, where the call shows what its tools show.</summary>
     public string? SignalRConnectionId { get; set; }
+
+    /// <summary>The call is made on the site, which has none of what the app's own tools need.</summary>
+    public bool OnSite { get; set; }
 }
 
 public class StartVoiceCallResponseDto

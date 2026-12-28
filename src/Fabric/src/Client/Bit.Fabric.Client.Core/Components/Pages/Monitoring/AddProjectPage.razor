@@ -5,8 +5,7 @@
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 @inherits AppPageBase
 
-<AppPageData Title="@(joining is null ? Localizer[nameof(AppStrings.MonitoringAddAProject)] : Localizer[nameof(AppStrings.MonitoringAddAnEnvironmentTo), joining.Name ?? ""])"
-             PageTitle="@(joining is null ? Localizer[nameof(AppStrings.MonitoringAddAProject)] : Localizer[nameof(AppStrings.MonitoringAddAnEnvironmentTo), joining.Name ?? ""])" />
+<AppPageData Title="@Title" PageTitle="@Title" />
 
 <div class="add-page">
     <div class="back">
@@ -32,10 +31,10 @@
         }
         else
         {
-            <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Multiline Title="@Localizer[nameof(AppStrings.MonitoringProjectWasNotAdded)]">
+            <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Multiline Title="@Localizer[nameof(AppStrings.MonitoringConnectingDidNotFinish)]">
                 <ChildContent>@connectError</ChildContent>
                 <Actions>
-                    <BitButton Variant="BitVariant.Text" NoWrap Href="@PageUrls.AddProject">@Localizer[nameof(AppStrings.MonitoringAddItAgain)]</BitButton>
+                    <BitButton Variant="BitVariant.Text" NoWrap OnClick="TryAgain">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
                 </Actions>
             </BitMessage>
         }
@@ -47,12 +46,15 @@
             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringYourAppAddressHelp)]</BitText>
 
             <div class="address-form">
-                <BitTextField @bind-Value="address" Immediate Placeholder="yourapp.com" InputMode="BitInputMode.Url" Dir="BitDir.Ltr" Class="address"
+                <BitTextField @bind-Value="address" @bind-Value:after="WrapHandled(ForgetResult)" Immediate Placeholder="yourapp.com" InputMode="BitInputMode.Url" Dir="BitDir.Ltr" Class="address"
                               AutoCapitalize="none" AutoCorrect="false" SpellCheck="false" AriaLabel="@Localizer[nameof(AppStrings.MonitoringYourAppAddress)]"
                               OnEnter="WrapHandled(Find)" />
                 @* Once the app is found, its approval is the step that leads. *@
                 <BitButton IconName="@BitIconName.Search" Variant="@(probe?.Outcome is AddressProbeOutcome.Found ? BitVariant.Outline : BitVariant.Fill)" Loading="isProbing" Disabled="@string.IsNullOrWhiteSpace(address)" OnClick="WrapHandled(Find)">@Localizer[nameof(AppStrings.MonitoringFindMyApp)]</BitButton>
             </div>
+
+            @* What Find found and what the page waits for, read out: a live region only is when it was there before its text. *@
+            <div class="sr-only" aria-live="polite">@(isWaitingForApproval ? Localizer[nameof(AppStrings.MonitoringApproveInTheWindow)] : ResultTitle)</div>
 
             @if (probe is not null)
             {
@@ -62,7 +64,7 @@
                         <div class="result tone-ok">
                             <span class="mark" aria-hidden="true"><BitIcon IconName="@BitIconName.CompletedSolid" /></span>
                             <div class="result-text">
-                                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.MonitoringFoundApp), probe.AppTitle ?? Host(probe.Address)]</BitText>
+                                <BitText Typography="BitTypography.Subtitle1">@ResultTitle</BitText>
                                 @* The sentence's only number is the version, so all of it keeps Latin digits *@
                                 <BitText Typography="BitTypography.Body2" Class="app-latin-digits">
                                     @(probe.TemplateVersion is { } version ? Localizer[nameof(AppStrings.MonitoringMadeWithBitFabricVersion), version] : Localizer[nameof(AppStrings.MonitoringMadeWithBitFabricUnknownVersion)])
@@ -73,18 +75,18 @@
                                 </BitText>
                                 @if (probe.IsAlreadyAdded)
                                 {
-                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAlreadyWatched)]</BitText>
+                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAlreadyWatched), probe.WatchedProjectName ?? ""]</BitText>
                                 }
-                                @if (joining is null)
+                                @if (ProjectId is null)
                                 {
                                     <BitTextField @bind-Value="name" Label="@Localizer[nameof(AppStrings.MonitoringProjectName)]" MaxLength="100" Class="name" Disabled="isWaitingForApproval || probe.IsAlreadyAdded" />
                                 }
                                 @* Production, Test, Staging or a name of the team's own; a project has one of each. A reconnect keeps the environment's own. *@
-                                <BitTextField @bind-Value="environment" Label="@Localizer[nameof(AppStrings.MonitoringEnvironment)]" MaxLength="50" Class="name" Disabled="isWaitingForApproval || probe.IsAlreadyAdded" />
-                                @if (probe.IsAlreadyAdded is false)
+                                <BitTextField @bind-Value="environment" Immediate Label="@Localizer[nameof(AppStrings.MonitoringEnvironment)]" MaxLength="50" Class="name" Disabled="isWaitingForApproval || probe.IsAlreadyAdded" />
+                                @if (probe.IsAlreadyAdded is false && environmentChoices.Where(IsFree).ToArray() is { Length: > 0 } freeChoices)
                                 {
                                     <div class="environment-choices" role="group" aria-label="@Localizer[nameof(AppStrings.MonitoringEnvironment)]">
-                                        @foreach (var choice in environmentChoices)
+                                        @foreach (var choice in freeChoices)
                                         {
                                             <BitTag @key="choice" Size="BitSize.Small" Variant="BitVariant.Outline" Shape="BitShape.Pill" Color="BitColor.Primary" Text="@choice"
                                                     Class="environment-choice" Disabled="isWaitingForApproval"
@@ -92,31 +94,34 @@
                                         }
                                     </div>
                                 }
-                                @if (joining is null && probe.IsAlreadyAdded is false)
+                                @if (ProjectId is null && probe.IsAlreadyAdded is false)
                                 {
                                     @* An app that reports the id of one of the team's projects joins it on its first round (See ProjectLinker). *@
                                     <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringJoinsItsProject)]</BitText>
                                 }
+                                @if (connectError is not null)
+                                {
+                                    <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Multiline Title="@Localizer[nameof(AppStrings.MonitoringConnectingDidNotFinish)]">@connectError</BitMessage>
+                                }
                                 @if (isWaitingForApproval)
                                 {
                                     @* The approval runs beside this page; its answer comes back here (See Complete). *@
-                                    <div class="waiting" aria-live="polite">
+                                    <div class="waiting">
                                         <BitRingLoading CustomSize="24" />
                                         <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.MonitoringApproveInTheWindow)]</BitText>
                                     </div>
-                                    <div class="actions">
-                                        <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.OpenInNewWindow" Loading="isStarting" OnClick="WrapHandled(Connect)">@Localizer[nameof(AppStrings.MonitoringOpenItAgain)]</BitButton>
-                                        <BitButton Variant="BitVariant.Text" OnClick="WrapHandled(CancelApproval)">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
-                                    </div>
                                 }
-                                else
+                                @* One button before and while waiting, so whoever pressed it from the keyboard is still on it. *@
+                                <div class="actions">
+                                    <BitButton @ref="approveButton" Variant="@(isWaitingForApproval ? BitVariant.Outline : BitVariant.Fill)" IconName="@(isWaitingForApproval ? BitIconName.OpenInNewWindow : BitIconName.Signin)" Loading="isStarting" Disabled="string.IsNullOrWhiteSpace(environment)" OnClick="WrapHandled(Connect)" Class="inline-action">@(isWaitingForApproval ? Localizer[nameof(AppStrings.MonitoringOpenItAgain)] : Localizer[nameof(AppStrings.MonitoringContinueToApproval)])</BitButton>
+                                    @if (isWaitingForApproval)
+                                    {
+                                        <BitButton Variant="BitVariant.Text" OnClick="WrapHandled(Cancel)">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
+                                    }
+                                </div>
+                                @if (isWaitingForApproval is false)
                                 {
-                                    <BitButton IconName="@BitIconName.Signin" Loading="isStarting" OnClick="WrapHandled(Connect)" Class="inline-action">@Localizer[nameof(AppStrings.MonitoringContinueToApproval)]</BitButton>
                                     <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringApprovalHelp)]</BitText>
-                                }
-                                @if (connectError is not null)
-                                {
-                                    <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Multiline Title="@Localizer[nameof(AppStrings.MonitoringProjectWasNotAdded)]">@connectError</BitMessage>
                                 }
                             </div>
                         </div>
@@ -126,14 +131,14 @@
                         <div class="result tone-degraded">
                             <span class="mark" aria-hidden="true"><BitIcon IconName="@BitIconName.Unknown" /></span>
                             <div class="result-text">
-                                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.MonitoringNoAppAnswered)]</BitText>
+                                <BitText Typography="BitTypography.Subtitle1">@ResultTitle</BitText>
                                 <BitText Typography="BitTypography.Body2" Class="app-latin-digits">
                                     @Localizer[nameof(AppStrings.MonitoringNotABitApp), Isolate(Host(probe.Address))]
                                 </BitText>
                                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAnotherSiteOfYoursSuchAsAWordPress)]</BitText>
                                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringOlderAppUpdate)]</BitText>
                                 <div class="prompt">
-                                    <span class="prompt-text" dir="ltr">@UpgradePrompt</span>
+                                    <span class="prompt-text app-latin-digits" dir="ltr">@UpgradePrompt</span>
                                     <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@(copied == UpgradePrompt ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(UpgradePrompt))">@Localizer[nameof(AppStrings.Copy)]</BitButton>
                                 </div>
                             </div>
@@ -144,7 +149,7 @@
                         <div class="result tone-down">
                             <span class="mark" aria-hidden="true"><BitIcon IconName="@BitIconName.StatusErrorFull" /></span>
                             <div class="result-text">
-                                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.MonitoringAddressDidNotAnswer), Host(probe.Address) is { Length: > 0 } host ? host : address ?? ""]</BitText>
+                                <BitText Typography="BitTypography.Subtitle1">@ResultTitle</BitText>
                                 <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.MonitoringAddressDidNotAnswerHelp)]</BitText>
                             </div>
                         </div>
@@ -159,6 +164,7 @@
             <ul class="reads">
                 <li class="yes"><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Class="mark" />@Localizer[nameof(AppStrings.MonitoringReadsWhetherEachPartWorks)]</li>
                 <li class="yes"><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Class="mark" />@Localizer[nameof(AppStrings.MonitoringReadsHowLongEachPartTakes)]</li>
+                <li class="yes"><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Class="mark" />@Localizer[nameof(AppStrings.MonitoringReadsItsSettings)]</li>
                 <li class="no"><BitIcon IconName="@BitIconName.Cancel" Size="BitSize.Small" Class="mark" />@Localizer[nameof(AppStrings.MonitoringReadsNeverYourData)]</li>
                 <li class="no"><BitIcon IconName="@BitIconName.Cancel" Size="BitSize.Small" Class="mark" />@Localizer[nameof(AppStrings.MonitoringReadsNeverErrorDetails)]</li>
             </ul>

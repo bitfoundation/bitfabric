@@ -35,7 +35,8 @@ public static class HotelSite
             Phone = "+49 4682 555 0177",
             RegistrationNumber = "HRB 15277 FL",
             VatId = "DE318744526",
-            Representative = "Freya Nielsen"
+            Representative = "Freya Nielsen",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }

@@ -1,8 +1,8 @@
 @inherits WorkbenchComponentBase
 
 <ThemeSection Id="navs" Title="@Localizer[nameof(WorkbenchStrings.ThemeNavigation)]">
-    <ComponentStates Name="BitBreadcrumb" Wide>
-        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Take(3))
+    <ComponentStates Name="BitBreadcrumb" CellWidth="22rem">
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
         {
             <StateSample NameKey="@nameKey" Force="@force" Target="a, button" Index="2">
                 <BitBreadcrumb Items="crumbs" AriaLabel="@($"BitBreadcrumb ({Localizer[nameKey]})")" />
@@ -17,7 +17,7 @@
     </ComponentStates>
 
     <ComponentStates Name="BitDropMenu">
-        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Take(3))
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
         {
             <StateSample NameKey="@nameKey" Force="@force">
                 <BitDropMenu Text="@Localizer[nameof(WorkbenchStrings.ThemeNavsFilters)]" IconName="@BitIconName.Filter">
@@ -46,7 +46,7 @@
     </ComponentStates>
 
     <ComponentStates Name="BitNav" Wide>
-        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Take(3))
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
         {
             <StateSample NameKey="@nameKey" Force="@force" Index="2">
                 <BitNav Items="navItems" Mode="BitNavMode.Manual" DefaultSelectedItem="navItems[0]"
@@ -60,7 +60,7 @@
     </ComponentStates>
 
     <ComponentStates Name="BitNavBar" Wide>
-        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Take(3))
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
         {
             <StateSample NameKey="@nameKey" Force="@force" Index="2">
                 <BitNavBar Items="navBarItems" Mode="BitNavMode.Manual" DefaultSelectedItem="navBarItems[0]" FullWidth
@@ -95,7 +95,7 @@
     </ComponentStates>
 
     <ComponentStates Name="BitPivot" Wide>
-        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Take(3))
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
         {
             <StateSample NameKey="@nameKey" Force="@force" Target="[role=tab]" Index="2">
                 <BitPivot>

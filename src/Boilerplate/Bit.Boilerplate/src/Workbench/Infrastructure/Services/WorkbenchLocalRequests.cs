@@ -12,14 +12,28 @@ public static class WorkbenchLocalRequests
     private static readonly string[] forwardingHeaders = ["X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto", "Forwarded", "Cf-Connecting-Ip", "X-Real-IP", "X-Original-For", "True-Client-IP", "Via"];
 
     /// <summary>
-    /// True for a loopback connection to a localhost host name without the forwarding headers that tunnels and proxies add.
+    /// True for a loopback connection to a localhost host name without the forwarding headers that tunnels and proxies add,
+    /// made by the Workbench's own pages or outside a browser, not by a page of another site open in this computer's browser.
     /// </summary>
     public static bool IsLocal(HttpContext context)
     {
         return context.Connection.RemoteIpAddress is { } address
             && IPAddress.IsLoopback(address)
             && forwardingHeaders.Any(context.Request.Headers.ContainsKey) is false
-            && context.Request.Host.Host is "localhost" or "127.0.0.1" or "[::1]";
+            && context.Request.Host.Host is "localhost" or "127.0.0.1" or "[::1]"
+            && IsFromAnotherSite(context.Request) is false;
+    }
+
+    /// <summary>
+    /// Browsers apply no CORS to WebSockets, and Chromium names only the page's origin on their handshake, which is "null" for a
+    /// sandboxed page. What a page only loads carries no origin but Sec-Fetch-Site, as does a link the user follows from another
+    /// site, which is their own visit.
+    /// </summary>
+    private static bool IsFromAnotherSite(HttpRequest request)
+    {
+        return request.Headers.Origin is { Count: > 0 } origin
+            ? string.Equals(origin, $"{request.Scheme}://{request.Host}", StringComparison.OrdinalIgnoreCase) is false
+            : request.Headers["Sec-Fetch-Site"] == "cross-site" && request.Headers["Sec-Fetch-Mode"] != "navigate";
     }
 
     /// <summary>Whether dotnet watch runs the Workbench, as its agent skill starts it: it sets this on the process it starts.</summary>

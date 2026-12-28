@@ -19,6 +19,13 @@ public enum AttachmentKind
     /// Resized to fit within 512*512px, preserving the aspect ratio.
     /// </summary>
     ProductImageMedium = 2,
+    /// <summary>
+    /// Shrunk to fit within 2048*2048px, preserving the aspect ratio.
+    /// </summary>
+    ProductImageLarge = 6,
+    /// <summary>
+    /// Kept as it was uploaded, for sizes and formats a later version may need. No page shows it.
+    /// </summary>
     ProductImageOriginal = 3,
     //#endif
     //#if (signalR == true)

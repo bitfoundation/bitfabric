@@ -1,6 +1,7 @@
 using Boilerplate.LandingPage.Server;
 using Boilerplate.LandingPage.Server.Features.Chat;
 using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Logging;
 
 namespace Boilerplate.LandingPage.Tests.Features;
 
@@ -78,6 +79,58 @@ public class ChatModelTests
         var turns = model.Messages.Where(message => message.Role != ChatRole.System).ToArray();
         Assert.HasCount(LandingChatContext.MaxTurns, turns);
         Assert.AreEqual("And the last one?", turns[^1].Text);
+    }
+
+    /// <summary>The browser sends the conversation, so what it says the model answered is a visitor's text too.</summary>
+    [TestMethod]
+    public async Task AnEarlierAnswerOfAnyLength_Should_SendTheModelABoundedConversation()
+    {
+        await using var scope = server.Services.CreateAsyncScope();
+        var chat = scope.ServiceProvider.GetRequiredService<LandingChatService>();
+
+        var conversation = new BitAiConversation();
+        conversation.AddMessage(BitAiRole.User, "What does it cost?");
+        conversation.AddMessage(BitAiRole.Assistant, new string('a', 50_000));
+        conversation.AddMessage(BitAiRole.User, "And later?");
+
+        await foreach (var evt in chat.StreamAsync(Question(conversation), CancellationToken.None))
+        {
+            Assert.IsNotInstanceOfType<BitAiErrorEvent>(evt);
+        }
+
+        var turns = model.Messages.Where(message => message.Role != ChatRole.System).ToArray();
+        Assert.HasCount(3, turns);
+        Assert.HasCount(LandingChatService.MaxAnswerLength, turns[1].Text);
+        Assert.AreEqual("And later?", turns[2].Text);
+    }
+
+    [TestMethod]
+    public async Task AProviderThatTakesTooLong_Should_BeAFailureTheVisitorSees_AndInTheLog()
+    {
+        var log = new RecordingErrorLog();
+        await using var slow = await new LandingTestServer().Start(builder => builder.Logging.AddProvider(log), services => services.AddSingleton<IChatClient>(new RecordingChatClient { Failure = new TaskCanceledException("The provider took too long.") }));
+        await using var scope = slow.Services.CreateAsyncScope();
+
+        var conversation = new BitAiConversation();
+        conversation.AddMessage(BitAiRole.User, "What does it cost?");
+
+        List<BitAiEvent> events = [];
+        await foreach (var evt in scope.ServiceProvider.GetRequiredService<LandingChatService>().StreamAsync(Question(conversation), CancellationToken.None))
+        {
+            events.Add(evt);
+        }
+
+        Assert.IsTrue(events.OfType<BitAiErrorEvent>().Single().Error.IsRetryable);
+        Assert.Contains("The provider took too long.", log.Errors);
+    }
+
+    [TestMethod]
+    public void EverySample_Should_HaveFactsForItsChat()
+    {
+        foreach (var site in LandingSites.All)
+        {
+            Assert.IsFalse(string.IsNullOrWhiteSpace(LandingChatPrompts.Get(site, LandingCultures.Default)), site.Key);
+        }
     }
 
     [TestMethod]

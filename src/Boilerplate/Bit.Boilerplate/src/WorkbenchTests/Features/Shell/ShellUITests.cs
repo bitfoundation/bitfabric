@@ -66,10 +66,13 @@ public class ShellUITests : ShellPageTest
     /// <summary>Spreads the selected view over one of Compare's choices and waits for the views it makes.</summary>
     private async Task CompareBy(string choice, int views)
     {
+        var before = await PaneIds();
+
         await Button(WorkbenchStrings.Compare).ClickAsync();
         await Page.GetByRole(AriaRole.Menuitem, new() { Name = choice, Exact = true }).ClickAsync();
 
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(views);
+        // The first view keeps its id and the others are new; the page may open with as many, remembered from the one before.
+        await WorkbenchTestReviewer.WaitFor(PaneIds, ids => ids.Length == views && ids.Skip(1).Intersect(before).Any() is false);
         await WaitForViews();
     }
 
@@ -837,7 +840,7 @@ public class ShellUITests : ShellPageTest
         await Expect(Tools.GetByText(WorkbenchStrings.DataStateHint)).ToBeVisibleAsync();
         await Expect(Tools.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.Device })).ToHaveCountAsync(0);
 
-        await Expect(Button(WorkbenchStrings.PinComment)).ToBeVisibleAsync();
+        await Expect(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PinComment })).ToBeVisibleAsync();
 
         await CloseTools();
 
@@ -871,8 +874,7 @@ public class ShellUITests : ShellPageTest
     {
         await OpenWorkbench("theme");
 
-        await OpenTools();
-        await Press(Button(WorkbenchStrings.PinComment));
+        await Press(Page.Locator(".shell-header").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.PinComment }));
 
         var banner = Page.Locator(".pick-banner");
 

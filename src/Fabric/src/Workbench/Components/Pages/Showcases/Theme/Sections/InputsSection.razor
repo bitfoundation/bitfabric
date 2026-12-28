@@ -26,12 +26,12 @@
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateIndeterminate)">
             <BitCheckbox Label="@OptionLabel" Indeterminate="true" />
         </StateSample>
-        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateHover)" Force="hover">
-            <BitCheckbox Label="@OptionLabel" />
-        </StateSample>
-        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateFocused)" Force="focus">
-            <BitCheckbox Label="@OptionLabel" Value="true" />
-        </StateSample>
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Skip(1))
+        {
+            <StateSample NameKey="@nameKey" Force="@force">
+                <BitCheckbox Label="@OptionLabel" Value="@(force is "focus")" />
+            </StateSample>
+        }
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateError)">
             <BitCheckbox Label="@OptionLabel" ErrorMessage="@Localizer[nameof(WorkbenchStrings.ThemeInputsCheckThisToContinue)]" />
         </StateSample>
@@ -50,12 +50,12 @@
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateSelected)">
             <BitChoiceGroup Items="choices" Label="@ChoiceLabel" DefaultValue="@("1")" />
         </StateSample>
-        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateHover)" Force="hover" Target="input[type=radio]" Index="2">
-            <BitChoiceGroup Items="choices" Label="@ChoiceLabel" DefaultValue="@("1")" />
-        </StateSample>
-        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateFocused)" Force="focus">
-            <BitChoiceGroup Items="choices" Label="@ChoiceLabel" DefaultValue="@("1")" />
-        </StateSample>
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Skip(1))
+        {
+            <StateSample NameKey="@nameKey" Force="@force" Target="input[type=radio]" Index="@(force is "focus" ? 1 : 2)">
+                <BitChoiceGroup Items="choices" Label="@ChoiceLabel" DefaultValue="@("1")" />
+            </StateSample>
+        }
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateError)">
             <BitChoiceGroup TItem="BitChoiceGroupItem<string>" TValue="string" Items="choices" Label="@ChoiceLabel" ErrorMessage="@Localizer[nameof(WorkbenchStrings.ThemeChoiceError)]" />
         </StateSample>

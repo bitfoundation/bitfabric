@@ -41,6 +41,8 @@ public static partial class Program
                 app.UseLandingSecurityHeaders();
             }
 
+            app.UseLandingNoIndex();
+
             app.UseLandingCultureUrls();
 
             app.UseRequestLocalization(new RequestLocalizationOptions
@@ -63,7 +65,7 @@ public static partial class Program
             app.UseAntiforgery();
 
             app.MapGet("/alive", () => Results.Ok()).ExcludeFromDescription();
-            app.MapHealthChecks("/health").CacheOutput(LandingOutputCaches.Health);
+            app.MapHealthChecks("/health");
 
             app.MapLandingSeo();
             app.MapLandingWebManifests();

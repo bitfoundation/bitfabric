@@ -61,7 +61,7 @@
                     webAssembly: { ...options?.webAssembly, applicationCulture: '@CultureInfo.CurrentUICulture.Name', configureRuntime: runtime => { options?.webAssembly?.configureRuntime?.(runtime); runtime.withEnvironmentVariables(@((MarkupString)WebAssemblyEnvironmentVariables)); } }
                 });
 
-                @* A first install and an update both start at once: the browser keeps the scroll position, and these pages have little to lose *@
+                @* A first install and an update both start at once: the browser keeps the scroll position, and landing.js keeps an email address typed into the waiting list's form *@
                 window.bitBswupHandler = (message, data) => {
                     if ((message === 'DOWNLOAD_FINISHED' && data?.firstInstall) || message === 'UPDATE_READY') {
                         data.reload();
@@ -77,12 +77,15 @@
         <Script Src="_content/Bit.BlazorUI.AI/scripts/bit.blazorui.ai.js"></Script>
         <Script Src="scripts/landing.js"></Script>
         @* Blazor Auto's download on a first visit leaves out these, which only starting WebAssembly fetches. Prefetched under the
-           ?v= Bswup asks for too, the service worker takes them from the browser's cache on the next visit. *@
+           ?v= Bswup asks for too, the service worker takes them from the browser's cache on the next visit. They stand idle in a
+           template until the page's buttons work (See LandingClientCoordinator), which the downloads would hold up. *@
         if (settings.WebAppRender.RenderMode is InteractiveAutoRenderMode)
         {
-            <Link rel="prefetch" Href="_framework/dotnet.native.wasm" />
-            <Link rel="prefetch" Href="_framework/dotnet.native.js" />
-            <Link rel="prefetch" Href="_framework/dotnet.runtime.js" />
+            <template id="lp-next-visit">
+                <Link rel="prefetch" Href="_framework/dotnet.native.wasm" />
+                <Link rel="prefetch" Href="_framework/dotnet.native.js" />
+                <Link rel="prefetch" Href="_framework/dotnet.runtime.js" />
+            </template>
         }
     }
 </body>

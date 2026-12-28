@@ -24,6 +24,12 @@ public static class WorkbenchFolders
     /// <summary>The root of the git working tree the Workbench runs from, which may be one of several worktrees of the project; null outside git.</summary>
     public static string? WorkingTree => FindGit()?.WorkingTree;
 
+    /// <summary>The root of the working tree a folder is in when it is one of this clone's worktrees, like the one an agent's task works in; null otherwise.</summary>
+    public static string? WorktreeOf(string? folder) => folder is not null && FindGit(folder) is { } git && FindGit() is { } own && Portable(git.CommonDir).Equals(Portable(own.CommonDir), PathComparison) ? git.WorkingTree : null;
+
+    /// <summary>Two folders differ by case alone only where the file system tells them apart.</summary>
+    public static StringComparison PathComparison => OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+
     /// <summary>The branch checked out in that working tree, or null when its HEAD isn't on one.</summary>
     public static string? Branch => FindGit() is { } git && ReadFile(Path.Combine(git.GitDir, "HEAD")) is { } head && head.StartsWith("ref: refs/heads/", StringComparison.Ordinal)
         ? head["ref: refs/heads/".Length..]
@@ -46,8 +52,9 @@ public static class WorkbenchFolders
     /// <summary>
     /// The review document, the page states saved with it and the invite key. Kept in this user's own folder, outside the
     /// repository, under the clone's shared git folder, so every worktree, branch and editor window of the project sees the
-    /// same comments and agents' tasks, and they outlive restarts and a switch to another worktree. A copy outside git,
-    /// like a published one or a test's, keeps them next to its project, or its build output, in a folder git ignores.
+    /// same comments and agents' tasks, and they outlive restarts and a switch to another worktree. A copy outside git keeps
+    /// them next to its project, in a folder git ignores. A published one, or a test's, has no project: its document is in
+    /// memory only, and the rest next to its build output.
     /// </summary>
     public static string Reviews => FindGit() is { } git && Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create) is { Length: > 0 } userData
         ? Path.Combine(userData, "bit-workbench", ProjectKey(git.CommonDir, Path.GetRelativePath(git.WorkingTree, Project!)), ReviewsName)
@@ -104,9 +111,11 @@ public static class WorkbenchFolders
     /// The working tree above the project, its own git folder and the folder its worktrees share: a linked worktree's .git is a
     /// file naming its own folder, which names the shared one in its commondir file.
     /// </summary>
-    private static (string WorkingTree, string GitDir, string CommonDir)? FindGit()
+    private static (string WorkingTree, string GitDir, string CommonDir)? FindGit() => FindGit(Project);
+
+    private static (string WorkingTree, string GitDir, string CommonDir)? FindGit(string? from)
     {
-        for (var folder = Project is null ? null : new DirectoryInfo(Project); folder is not null; folder = folder.Parent)
+        for (var folder = from is null ? null : new DirectoryInfo(from); folder is not null; folder = folder.Parent)
         {
             var dotGit = Path.Combine(folder.FullName, ".git");
 

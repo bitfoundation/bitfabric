@@ -423,6 +423,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>Panneau latéral</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>Boîte de message</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Messages flottants</value>
     </data>
@@ -1003,5 +1006,20 @@ Plus dans [vos paramètres](/settings).</value>
     </data>
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>Recommencer</value>
+    </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>Carte d'erreur</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>Ce que l'app affiche à la place de tout le reste quand une page échoue pendant son affichage.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>L'erreur</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>Inconnue de l'app</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>Avec un message pour l'utilisateur</value>
     </data>
 </root>

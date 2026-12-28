@@ -8,8 +8,6 @@ public sealed record WaitlistEntry
 
     public required string Email { get; init; }
 
-    public string? Name { get; init; }
-
     public string[] Platforms { get; init; } = [];
 
     public bool WantsUpdates { get; init; }
@@ -26,24 +24,27 @@ public sealed record WaitlistEntry
 
     public required string Token { get; init; }
 
-    public int Position { get; init; }
-
     public DateTimeOffset JoinedOn { get; init; }
 
     public DateTimeOffset? ConfirmationSentOn { get; init; }
 
+    public int ConfirmationsSent { get; init; }
+
     public DateTimeOffset? ConfirmedOn { get; init; }
 
-    public DateTimeOffset? UnsubscribedOn { get; init; }
+    public DateTimeOffset? AnnouncedOn { get; init; }
 }
 
 public interface IWaitlistStore
 {
-    Task<(WaitlistEntry Entry, bool AlreadyJoined)> AddAsync(WaitlistEntry entry, CancellationToken cancellationToken);
+    /// <summary>Adds the entry, or gives back the one the list already has for its site and email.</summary>
+    Task<WaitlistEntry> AddAsync(WaitlistEntry entry, CancellationToken cancellationToken);
 
     Task<WaitlistEntry?> FindByTokenAsync(string token, CancellationToken cancellationToken);
 
     Task UpdateAsync(WaitlistEntry entry, CancellationToken cancellationToken);
+
+    Task RemoveAsync(WaitlistEntry entry, CancellationToken cancellationToken);
 }
 
 // The waitlist is kept in memory, so it is gone on every restart. Keep it wherever suits you instead: a table in
@@ -51,19 +52,10 @@ public interface IWaitlistStore
 public sealed class InMemoryWaitlistStore : IWaitlistStore
 {
     private readonly ConcurrentDictionary<string, WaitlistEntry> entries = new(StringComparer.OrdinalIgnoreCase);
-    private readonly ConcurrentDictionary<string, int> counts = new(StringComparer.OrdinalIgnoreCase);
 
-    public Task<(WaitlistEntry Entry, bool AlreadyJoined)> AddAsync(WaitlistEntry entry, CancellationToken cancellationToken)
+    public Task<WaitlistEntry> AddAsync(WaitlistEntry entry, CancellationToken cancellationToken)
     {
-        var key = $"{entry.Site}:{entry.Email}";
-
-        if (entries.TryGetValue(key, out var existing))
-            return Task.FromResult((existing, true));
-
-        var added = entries.GetOrAdd(key, _ => entry with { Position = counts.AddOrUpdate(entry.Site, 1, (_, count) => count + 1) });
-
-        // When two sign-ups race only one entry is stored, and the other learns from its token that it already joined
-        return Task.FromResult((added, added.Token != entry.Token));
+        return Task.FromResult(entries.GetOrAdd($"{entry.Site}:{entry.Email}", entry));
     }
 
     public Task<WaitlistEntry?> FindByTokenAsync(string token, CancellationToken cancellationToken)
@@ -74,6 +66,12 @@ public sealed class InMemoryWaitlistStore : IWaitlistStore
     public Task UpdateAsync(WaitlistEntry entry, CancellationToken cancellationToken)
     {
         entries[$"{entry.Site}:{entry.Email}"] = entry;
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveAsync(WaitlistEntry entry, CancellationToken cancellationToken)
+    {
+        entries.TryRemove($"{entry.Site}:{entry.Email}", out _);
         return Task.CompletedTask;
     }
 }

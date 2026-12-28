@@ -46,15 +46,7 @@ you are not bound by this convention. Use any `RoutePrefix` you prefer, as long 
 **Important**: IAppControllers support pre-render state internally using `IPrerenderStateService`, so you don't need to handle it manually using `PersistentComponentState` or `[PersistentState]`.
 
 **Advanced sample**:
-Explore `IMinimalApiSampleController` for example of ASP.NET Core Minimal API that has the following characteristics:
-
-1- No server-side web api controllers because of ASP.NET Core Minimal API.
-
-2- Receiving output as `JsonElement`.
-
-3- Example of Query String.
-
-Another advanced example is the direct GitHub API call made at client-side by `IStatisticsController.GetGitHubStats`,
+An example is the direct GitHub API call made at client-side by `IStatisticsController.GetGitHubStats`,
 which combines an absolute `[Route]` with `[ExternalApi]` so the client's message handlers skip it (no access token,
 no `X-Origin`, no exception translation).
 

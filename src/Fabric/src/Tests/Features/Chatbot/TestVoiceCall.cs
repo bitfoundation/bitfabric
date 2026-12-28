@@ -66,7 +66,11 @@ public static class TestVoiceCall
     public static async Task<HubConnection> ConnectVisitorTab(AppClient client, CancellationToken cancellationToken)
     {
         var tab = new HubConnectionBuilder()
-            .WithUrl(new Uri(client.Server.ApiAppAddress, "app-hub"), options => options.Transports = HttpTransportType.WebSockets)
+            .WithUrl(new Uri(client.Server.ApiAppAddress, "app-hub"), options =>
+            {
+                options.SkipNegotiation = true; // As the apps connect.
+                options.Transports = HttpTransportType.WebSockets;
+            })
             .Build();
 
         tab.On<string, bool>(SharedAppMessages.CHANGE_THEME, _ => true);
