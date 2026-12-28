@@ -7,15 +7,19 @@ using Spectre.Console;
 
 namespace Bit.Cli.Licensing;
 
-/// <summary>A line the check says; <see cref="Link"/> puts the link that gets the project its license after it.</summary>
-public sealed record LicenseLine(string Text, bool Link = false);
+/// <summary>A line the check says; <paramref name="Link"/> is what the link after it does, such as "Renew it", when it has one.</summary>
+public sealed record LicenseLine(string Text, string? Link = null);
 
 /// <summary>What the check found: the license, when it is one for this project, whether commands stop, and what to say.</summary>
-public sealed record LicenseStatus(ProjectLicense? License, bool Stops, IReadOnlyList<LicenseLine> Lines);
+public sealed record LicenseStatus(ProjectLicense? License, bool Stops, IReadOnlyList<LicenseLine> Lines)
+{
+    /// <summary>The license for this project's id that names another repository's first commit.</summary>
+    public ProjectLicense? Elsewhere { get; init; }
+}
 
 /// <summary>
 /// The project's license, checked before a command with nothing but the project's own files: the signature, the project's
-/// id in bit.json, and that the commit the license names is the first of this repository's history. A trial is silent for
+/// id in bit.json, and that the commit the license names is in this repository's history. A trial is silent for
 /// two weeks, then says when it ends, and once it has ended the commands stop with the link that gets the project its free
 /// license. A free license says when it is about to end, and keeps working for two weeks after.
 /// </summary>
@@ -32,6 +36,13 @@ public sealed class LicenseCheck(CliServices cli)
 
     /// <summary>How far ahead of this computer's clock a license may be dated, for a clock that is a little behind.</summary>
     public static readonly TimeSpan ClockSkew = TimeSpan.FromDays(1);
+
+    /// <summary>What a line's link does, the same few words wherever bit says it.</summary>
+    public const string GetANewOne = "Get this project a new license";
+
+    private const string GetIt = "Get its license";
+
+    private const string RenewIt = "Renew it";
 
     private readonly string code = Base64UrlCode();
 
@@ -64,50 +75,61 @@ public sealed class LicenseCheck(CliServices cli)
         if (bitJson.ProjectId is null)
         {
             // Without an id there is no link to give; bit license makes one.
-            await SayAsync(bitJson, new LicenseStatus(null, true, [new("This project has no id in bit.json, so it has no license yet. Run bit license to give it its id and the link that gets it a license, free.")]), cancellationToken);
+            await SayAsync(bitJson, new LicenseStatus(null, true, [new("This project has no id in bit.json. Run bit license to give it one.")]), cancellationToken);
             return false;
         }
 
-        var status = await EvaluateAsync(bitJson, bitJson.License, cancellationToken);
+        return await SayAndWaitAsync(bitJson, await EvaluateAsync(bitJson, bitJson.License, cancellationToken), cancellationToken);
+    }
 
-        await SayAsync(bitJson, status, cancellationToken);
+    /// <summary>
+    /// Says what the check found and, when commands stop for it, waits for the license its link gets. True when the command
+    /// goes on.
+    /// </summary>
+    public async Task<bool> SayAndWaitAsync(BitJsonFile bitJson, LicenseStatus status, CancellationToken cancellationToken)
+    {
+        var waits = status.Stops && CanWait;
+        var linked = await SayAsync(bitJson, status, cancellationToken, waits);
 
-        return status.Stops is false || await WaitAsync(bitJson, cancellationToken);
+        return status.Stops is false || (waits && linked && await WaitAsync(bitJson, cancellationToken));
     }
 
     /// <summary>
     /// What <paramref name="document"/> is worth as the license of the project <paramref name="bitJson"/> belongs to;
-    /// <paramref name="given"/> for one that isn't in bit.json yet.
+    /// <paramref name="given"/> for one that isn't in bit.json yet. A bit.json without an id takes the license's.
     /// </summary>
     public async Task<LicenseStatus> EvaluateAsync(BitJsonFile bitJson, string? document, CancellationToken cancellationToken, bool given = false)
     {
-        var theLicense = given ? "This license" : "The license in bit.json";
+        var theLicense = given ? "license" : "license in bit.json";
 
         if (document is null)
-            return Stop("This project has no license yet. Get one, free:");
+            return Stop("This project has no license yet.", "Run bit license for its trial, or get its license");
 
         var license = ProjectLicense.Verify(document, Options.PublicKeys);
 
         if (license is null)
-            return Stop($"{theLicense} doesn't check out: it was changed, or bit Fabric didn't issue it. Get this project a new one, free:");
+            return Stop($"The {theLicense} doesn't check out: it was changed, bit Fabric didn't issue it, or it needs a newer bit (bit update).", GetANewOne);
 
-        if (license.Project != bitJson.ProjectId)
-            return Stop($"{theLicense} belongs to another project. Get this project its own, free:");
+        if (license.Project != (bitJson.ProjectId ?? license.Project))
+            return Stop($"The {theLicense} belongs to another project, {license.Name}.", GetANewOne);
 
+        // A new license would be dated by bit Fabric's clock, later still.
         if (license.Issued > Now + ClockSkew)
-            return Stop($"{theLicense} is dated in the future. Check this computer's date, or get a new license, free:");
+            return Stop($"Check this computer's date, {Day(Now)}: the {theLicense} was issued on {Day(license.Issued)}.");
 
         List<LicenseLine> lines = [];
 
         switch (await FindCommitAsync(bitJson.Directory, license.Commit, cancellationToken))
         {
-            case CommitPlace.InHistory:
+            case (_, { } problem):
+                return Stop(problem);
+            case (CommitPlace.InHistory, _):
                 break;
-            case CommitPlace.ShallowClone:
+            case (CommitPlace.ShallowClone, _):
                 lines.Add(new("This is a shallow clone, without the commit the project's license names. Run git fetch --unshallow to check it."));
                 break;
             default:
-                return Stop($"{theLicense} belongs to another project. Get this project its own, free:");
+                return Stop($"The {theLicense} names first commit {license.Commit[..7]}, which isn't in this repository's history. Run bit license.") with { Elsewhere = license };
         }
 
         var expires = Day(license.Expires);
@@ -115,70 +137,96 @@ public sealed class LicenseCheck(CliServices cli)
         if (license.IsTrial)
         {
             if (Now >= license.Expires)
-                return new(license, true, [.. lines, new("The project's trial has ended. Get its license (free for your first project with bit Fabric):", Link: true)]);
+                return new(license, true, [.. lines, new($"The project's trial ended on {expires}, and this computer's date is {Day(Now)}.", GetIt)]);
 
             if (Now - license.Issued >= QuietTrial)
             {
-                lines.Add(new($"The project's trial ends {In(license.Expires)}, on {expires}. Get its license (free for your first project with bit Fabric):", Link: true));
+                lines.Add(new($"The project's trial ends {In(license.Expires)}, on {expires}.", GetIt));
             }
         }
         else if (Now >= license.Expires + Grace)
         {
-            return new(license, true, [.. lines, new($"The project's license ended on {expires}. Renew it (free for your first project with bit Fabric):", Link: true)]);
+            return new(license, true, [.. lines, new($"The project's license ended on {expires}, and this computer's date is {Day(Now)}.", RenewIt)]);
         }
         else if (Now >= license.Expires)
         {
-            lines.Add(new($"The project's license ended on {expires}, and bit keeps working until {Day(license.Expires + Grace)}. Renew it (free for your first project with bit Fabric):", Link: true));
+            lines.Add(new($"The project's license ended on {expires}, and bit keeps working until {Day(license.Expires + Grace)}.", RenewIt));
         }
         else if (Now >= license.Expires - RenewalNotice)
         {
-            lines.Add(new($"The project's license ends {In(license.Expires)}, on {expires}. Renew it (free for your first project with bit Fabric):", Link: true));
+            lines.Add(new($"The project's license ends {In(license.Expires)}, on {expires}.", RenewIt));
         }
 
         return new(license, false, lines);
 
-        LicenseStatus Stop(string text) => new(null, true, [new(text, Link: true)]);
+        static LicenseStatus Stop(string text, string? link = null) => new(null, true, [new(text, link)]);
     }
 
-    /// <summary>One plain sentence on the license <paramref name="status"/> found, for <c>bit license</c>.</summary>
-    public string Describe(LicenseStatus status) => status.License switch
+    /// <summary>One plain sentence on <paramref name="license"/>, for <c>bit license</c>.</summary>
+    public string Describe(ProjectLicense license) => license switch
     {
-        null => "This project has no license that checks out.",
         { IsTrial: true } trial => Now >= trial.Expires ? $"A trial, which ended on {Day(trial.Expires)}." : $"A trial, until {Day(trial.Expires)}.",
         var free => $"A free license{(free.Holder.Length > 0 ? $" for {free.Holder}" : "")}, {(Now >= free.Expires ? "which ended on" : "until")} {Day(free.Expires)}."
     };
 
-    /// <summary>Says the lines of <paramref name="status"/>, the link after those that ask for it.</summary>
-    public async Task SayAsync(BitJsonFile bitJson, LicenseStatus status, CancellationToken cancellationToken)
+    /// <summary>Says that the license, <paramref name="described"/> when nothing else does, is in bit.json now, which only this clone has so far.</summary>
+    public void SaySaved(IAnsiConsole console, ProjectLicense? described = null)
+        => console.MarkupLine($"[green]{cli.Console.OkSymbol}[/] {Markup.Escape($"Saved the license in bit.json. {(described is null ? "" : $"{Describe(described)} ")}Commit bit.json, so your team and CI have it too.")}");
+
+    /// <summary>
+    /// Says the lines of <paramref name="status"/>, and whether one of them had a link; <paramref name="waits"/> when this
+    /// bit then waits for the license.
+    /// </summary>
+    public async Task<bool> SayAsync(BitJsonFile bitJson, LicenseStatus status, CancellationToken cancellationToken, bool waits = false)
     {
-        string? link = null;
+        var linked = false;
 
         foreach (var line in status.Lines)
         {
-            link ??= line.Link ? await LinkAsync(bitJson, status, cancellationToken) : null;
+            var (text, link) = await CompleteAsync(bitJson, status, line, waits, cancellationToken);
+            linked |= link is not null;
 
             cli.Console.Error.Markup($"[yellow]{cli.Console.WarnSymbol}[/] ");
-            cli.Console.Error.Profile.Out.Writer.WriteLine(line.Link ? $"{line.Text} {link}" : line.Text);
+            cli.Console.Error.Profile.Out.Writer.WriteLine(text);
         }
+
+        return linked;
     }
 
     /// <summary>
-    /// The page that gets the project its license, free: <c>https://app.bitfabric.co/license?project=&amp;id=&amp;commit=&amp;code=&amp;cli=&amp;template=&amp;options=</c>,
-    /// with the one-time code this bit waits for the license with, this bit's version, the project's bit Boilerplate version
-    /// and, unless telemetry is off for the project, the options bit.json says it was made with, as <c>name:value,...</c>.
+    /// The whole of <paramref name="line"/> with its link, which names the project's first commit, or, where that isn't
+    /// known, with what to do first.
     /// </summary>
-    public async Task<string> LinkAsync(BitJsonFile bitJson, LicenseStatus status, CancellationToken cancellationToken)
+    public async Task<(string Text, string? Link)> CompleteAsync(BitJsonFile bitJson, LicenseStatus status, LicenseLine line, bool waits, CancellationToken cancellationToken)
     {
-        var commit = await FirstCommitAsync(bitJson.Directory, cancellationToken) ?? (status.License is { } license && license.Project == bitJson.ProjectId ? license.Commit : null);
+        if (line.Link is null || bitJson.ProjectId is null)
+            return (line.Text, null);
 
-        var query = new List<string> { $"project={Uri.EscapeDataString(bitJson.Name)}", $"id={bitJson.ProjectId:D}" };
+        var (commit, doFirst) = await FirstCommitAsync(bitJson.Directory, cancellationToken);
 
-        if (commit is not null)
+        if ((commit ?? status.License?.Commit) is not { } named)
+            return ($"{line.Text} {doFirst}", null);
+
+        var link = Link(bitJson, named, waits);
+
+        return ($"{line.Text} {line.Link} (free for your first project): {link}", link);
+    }
+
+    /// <summary>
+    /// The page that gets the project its license: <c>https://app.bitfabric.co/license?project=&amp;id=&amp;commit=&amp;code=&amp;cli=&amp;template=&amp;options=</c>,
+    /// with the one-time code this bit waits for the license with, when it <paramref name="waits"/>, this bit's version, the
+    /// project's bit Boilerplate version and, unless telemetry is off for the project, the options bit.json says it was
+    /// made with, as <c>name:value,...</c>.
+    /// </summary>
+    private string Link(BitJsonFile bitJson, string commit, bool waits)
+    {
+        var query = new List<string> { $"project={Uri.EscapeDataString(bitJson.Name)}", $"id={bitJson.ProjectId:D}", $"commit={commit}" };
+
+        if (waits)
         {
-            query.Add($"commit={commit}");
+            query.Add($"code={code}");
         }
 
-        query.Add($"code={code}");
         query.Add($"cli={Uri.EscapeDataString(BuildInfo.Version)}");
 
         if (bitJson.TemplateVersion is { } templateVersion)
@@ -199,12 +247,9 @@ public sealed class LicenseCheck(CliServices cli)
     /// Asks bit Fabric for the license issued with this bit's code, every few seconds for up to ten minutes, and saves it
     /// in bit.json once it checks out. Only with someone at the terminal; elsewhere the link is all bit says.
     /// </summary>
-    public async Task<bool> WaitAsync(BitJsonFile bitJson, CancellationToken cancellationToken)
+    private async Task<bool> WaitAsync(BitJsonFile bitJson, CancellationToken cancellationToken)
     {
-        if (CanWait is false)
-            return false;
-
-        cli.Console.Error.MarkupLine("[grey]bit waits here for the license, and goes on once it's issued. Ctrl+C stops it.[/]");
+        cli.Console.Error.MarkupLine("[grey]Sign in or create an account there. bit waits here for the license, and goes on once it's issued. Ctrl+C stops it.[/]");
 
         var waited = Stopwatch.StartNew();
 
@@ -212,21 +257,22 @@ public sealed class LicenseCheck(CliServices cli)
         {
             await Task.Delay(Options.PollInterval, cancellationToken);
 
-            if (await ClaimAsync(bitJson, cancellationToken) is not { } status)
+            // Read again, as something else may have changed it while bit waits.
+            if (BitJsonFile.Read(bitJson.FilePath) is not { } current || await ClaimAsync(current, cancellationToken) is not { } status)
                 continue;
 
             if (status.Stops)
             {
-                await SayAsync(bitJson, status, cancellationToken);
+                await SayAsync(current, status, cancellationToken);
                 return false;
             }
 
-            cli.Console.Error.MarkupLine($"[green]{cli.Console.OkSymbol}[/] {Markup.Escape($"Got the project's license and saved it in bit.json. {Describe(status)}")}");
+            SaySaved(cli.Console.Error, status.License!);
 
             return true;
         }
 
-        cli.Console.Error.MarkupLine(Markup.Escape($"No license came in {(int)Options.WaitLimit.TotalMinutes} minutes. Run the command again once it's issued, or save it with: bit license <license>"));
+        cli.Console.Error.MarkupLine(Markup.Escape($"No license came in {(int)Options.WaitLimit.TotalMinutes} minutes. Once it's issued, save it with bit license <license>, which app.bitfabric.co/licenses gives you."));
 
         return false;
     }
@@ -258,31 +304,54 @@ public sealed class LicenseCheck(CliServices cli)
     }
 
     /// <summary>
-    /// Whether <paramref name="commit"/> is in the history of the repository's HEAD. Replace refs and the old grafts file
-    /// are ignored, so <c>git replace --graft</c> can't give another repository the project's history.
+    /// Whether <paramref name="commit"/> is in the history of the repository's HEAD, or what keeps git from telling. Replace
+    /// refs and the old grafts file are ignored, so <c>git replace --graft</c> can't give another repository the project's
+    /// history.
     /// </summary>
-    private async Task<CommitPlace> FindCommitAsync(string directory, string commit, CancellationToken cancellationToken)
+    private async Task<(CommitPlace Place, string? Problem)> FindCommitAsync(string directory, string commit, CancellationToken cancellationToken)
     {
-        var shallow = await GitAsync(directory, ["rev-parse", "--is-shallow-repository"], cancellationToken);
+        var (isShallow, problem) = await ReadRepositoryAsync(directory, cancellationToken);
 
-        if (shallow.Succeeded is false)
-            return CommitPlace.Elsewhere;
+        if (problem is not null)
+            return (CommitPlace.Elsewhere, problem);
 
         if ((await GitAsync(directory, ["cat-file", "-e", $"{commit}^{{commit}}"], cancellationToken)).Succeeded)
-            return (await GitAsync(directory, ["merge-base", "--is-ancestor", commit, "HEAD"], cancellationToken)).Succeeded ? CommitPlace.InHistory : CommitPlace.Elsewhere;
+            return ((await GitAsync(directory, ["merge-base", "--is-ancestor", commit, "HEAD"], cancellationToken)).Succeeded ? CommitPlace.InHistory : CommitPlace.Elsewhere, null);
 
-        return shallow.OutputLines.Any(line => line.Trim() is "true") ? CommitPlace.ShallowClone : CommitPlace.Elsewhere;
+        return (isShallow ? CommitPlace.ShallowClone : CommitPlace.Elsewhere, null);
     }
 
-    /// <summary>The first commit of the repository's history; null without git, without a commit, or in a shallow clone.</summary>
-    private async Task<string?> FirstCommitAsync(string directory, CancellationToken cancellationToken)
+    /// <summary>The first commit of the repository's history, or what to do before there is one to name.</summary>
+    public async Task<(string? Commit, string? DoFirst)> FirstCommitAsync(string directory, CancellationToken cancellationToken)
     {
-        if ((await GitAsync(directory, ["rev-parse", "--is-shallow-repository"], cancellationToken)).OutputLines.Any(line => line.Trim() is "false") is false)
-            return null;
+        var (isShallow, problem) = await ReadRepositoryAsync(directory, cancellationToken);
+
+        if (problem is not null)
+            return (null, problem);
+
+        if (isShallow)
+            return (null, "Run git fetch --unshallow first: a license names the project's first commit.");
 
         var roots = await GitAsync(directory, ["rev-list", "--max-parents=0", "HEAD"], cancellationToken);
 
-        return roots.Succeeded ? roots.OutputLines.Select(line => line.Trim()).LastOrDefault(ProjectLicense.IsCommit) : null;
+        return roots.Succeeded && roots.OutputLines.Select(line => line.Trim()).LastOrDefault(ProjectLicense.IsCommit) is { } commit
+            ? (commit, null)
+            : (null, "Commit the project to git first: a license names the project's first commit.");
+    }
+
+    /// <summary>Whether the repository is a shallow clone, or why git can't tell its history.</summary>
+    private async Task<(bool IsShallow, string? Problem)> ReadRepositoryAsync(string directory, CancellationToken cancellationToken)
+    {
+        var git = await GitAsync(directory, ["rev-parse", "--is-shallow-repository"], cancellationToken);
+
+        return git.Succeeded
+            ? (git.OutputLines.Any(line => line.Trim() is "true"), null)
+            : (false, "bit needs git and the project's history to check a license. " + (git switch
+            {
+                { NotFound: true } => "Install git.",
+                { TimedOut: true } => "git took too long to answer.",
+                _ => $"git says: {string.Join(' ', git.OutputLines.Select(line => line.Trim()))}"
+            }));
     }
 
     private async Task<ProcessResult> GitAsync(string directory, string[] arguments, CancellationToken cancellationToken)
@@ -307,7 +376,8 @@ public sealed class LicenseCheck(CliServices cli)
 
     private string In(DateTimeOffset end) => Math.Max(1, (int)Math.Ceiling((end - Now).TotalDays)) is var days && days == 1 ? "in a day" : $"in {days} days";
 
-    private static string Day(DateTimeOffset at) => at.UtcDateTime.ToString("d MMMM yyyy", CultureInfo.InvariantCulture);
+    /// <summary>The day it is then in this computer's time zone, as VS Code and the license page show it.</summary>
+    public string Day(DateTimeOffset at) => TimeZoneInfo.ConvertTime(at, Options.Clock.LocalTimeZone).ToString("d MMMM yyyy", CultureInfo.InvariantCulture);
 
     /// <summary>A one-time code: random and URL-safe.</summary>
     private static string Base64UrlCode() => System.Buffers.Text.Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(18));

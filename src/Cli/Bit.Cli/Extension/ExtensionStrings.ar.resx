@@ -154,14 +154,14 @@
   <data name="The project has its license" xml:space="preserve">
     <value>حصل المشروع على ترخيصه</value>
   </data>
-  <data name="bit saved it in the project's bit.json." xml:space="preserve">
-    <value>حفظه bit في ملف bit.json الخاص بالمشروع.</value>
+  <data name="bit saved it in the project's bit.json. Commit that file, so your team and CI have it too." xml:space="preserve">
+    <value>حفظه bit في ملف bit.json الخاص بالمشروع. نفّذ commit لهذا الملف ليصل الترخيص إلى فريقك وإلى CI أيضًا.</value>
   </data>
   <data name="That license doesn't check out" xml:space="preserve">
     <value>هذا الترخيص غير صالح</value>
   </data>
-  <data name="Get a new one on the same page." xml:space="preserve">
-    <value>احصل على ترخيص جديد من الصفحة نفسها.</value>
+  <data name="Run the bit license command from the same page: it says why." xml:space="preserve">
+    <value>شغّل أمر bit license الموجود في الصفحة نفسها، وسيخبرك بالسبب.</value>
   </data>
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>لم يصل أي ترخيص خلال 10 دقائق</value>
@@ -184,8 +184,8 @@
   <data name="Your project's license has ended." xml:space="preserve">
     <value>انتهى ترخيص مشروعك.</value>
   </data>
-  <data name="This project has no license yet." xml:space="preserve">
-    <value>لا يملك هذا المشروع ترخيصًا بعد.</value>
+  <data name="This project has no license that checks out." xml:space="preserve">
+    <value>لا يملك هذا المشروع ترخيصًا صالحًا.</value>
   </data>
   <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
     <value>جدّده قبل ذلك في app.bitfabric.co.</value>

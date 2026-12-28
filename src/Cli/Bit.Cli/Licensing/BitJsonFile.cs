@@ -104,23 +104,17 @@ public sealed class BitJsonFile
         }
     }
 
-    /// <summary>The project's id, made and written now when bit.json has none.</summary>
-    public Guid EnsureProjectId()
-    {
-        if (ProjectId is { } id)
-            return id;
-
-        id = Guid.NewGuid();
-        SetProjectId(id);
-
-        return id;
-    }
-
-    /// <summary>Gives the project <paramref name="id"/>, without a license, which names an id of its own.</summary>
-    public void SetProjectId(Guid id)
+    /// <summary>Gives the project <paramref name="id"/>, and the <paramref name="license"/> that names it, or none.</summary>
+    public void SetProjectId(Guid id, string? license = null)
     {
         Set(ProjectIdProperty, id.ToString("D"), after: "name");
         root.Remove(LicenseProperty);
+
+        if (license is not null)
+        {
+            Set(LicenseProperty, license, after: ProjectIdProperty);
+        }
+
         Save();
     }
 

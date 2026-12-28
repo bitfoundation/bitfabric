@@ -121,14 +121,14 @@
   <data name="LicensePageTitle" xml:space="preserve">
     <value>你项目的许可证</value>
   </data>
-  <data name="LicenseCheckingSignIn" xml:space="preserve">
-    <value>正在检查你的登录状态</value>
+  <data name="LicensePageLoading" xml:space="preserve">
+    <value>正在加载</value>
   </data>
   <data name="LicenseFreeFor" xml:space="preserve">
     <value>{0} 的免费许可证</value>
   </data>
   <data name="LicenseWhatAProjectIs" xml:space="preserve">
-    <value>一个项目是一个拥有自己数据的系统：同一台服务器上的收银台及其后台算一个项目。</value>
+    <value>一个项目是用我们的项目模板制作的一个应用，包括它运行的所有环境。免费许可证用于你账户的第一个项目：请只为你自己的项目获取。</value>
   </data>
   <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
     <value>持有许可证的团队</value>
@@ -141,6 +141,9 @@
   </data>
   <data name="LicenseNameYourTeam" xml:space="preserve">
     <value>许可证属于一个团队。为你的团队命名；之后可以邀请其他人。</value>
+  </data>
+  <data name="LicenseInvitedToATeam" xml:space="preserve">
+    <value>收到团队邀请了？请先接受邀请。</value>
   </data>
   <data name="LicenseTeamNameExample" xml:space="preserve">
     <value>例如 Contoso</value>
@@ -161,7 +164,7 @@
     <value>{0} 已获得许可证</value>
   </data>
   <data name="LicenseFreeForUntil" xml:space="preserve">
-    <value>免费，适用于 {0}，有效期至 {1}。</value>
+    <value>免费，适用于 {0}，有效期至 {1}。续订免费。</value>
   </data>
   <data name="LicenseBitPicksItUp" xml:space="preserve">
     <value>如果 bit 正在你的终端中等待，它会自动获取许可证并继续。</value>
@@ -245,13 +248,16 @@
     <value>当应用升级到最新的 bit Boilerplate，或你的团队获取其许可证后，bit Fabric 就会得知。</value>
   </data>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
-    <value>此项目已经有许可证。</value>
+    <value>此项目已经有许可证，持有它的团队可以在 app.bitfabric.co/licenses 再次获取。</value>
+  </data>
+  <data name="LicenseRepositoryHadItsTrial" xml:space="preserve">
+    <value>每个 git 代码仓库只有一次试用，而此仓库已有试用或许可证。请为此应用单独建一个代码仓库：它的安全部署等都依赖于此，而代码仓库不花钱，数量也没有限制。</value>
   </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
-    <value>您账户的免费许可证已被另一个项目使用。此项目的许可证包含在专业版套餐中。</value>
+    <value>你的账户已将免费许可证用于另一个项目。此项目的许可证包含在专业版套餐中。</value>
   </data>
   <data name="LicenseFreeLicensesUsed" xml:space="preserve">
-    <value>您账户的 {0} 个免费许可证已被其他项目使用。此项目的许可证包含在专业版套餐中。</value>
+    <value>你的账户已将 {0} 个免费许可证用于其他项目。此项目的许可证包含在专业版套餐中。</value>
   </data>
   <data name="LicenseSeeThePlans" xml:space="preserve">
     <value>查看套餐</value>
@@ -266,7 +272,7 @@
     <value>缺少项目的 id。请在项目文件夹中再次运行 bit 命令获取新链接。</value>
   </data>
   <data name="LicenseProjectNameInvalid" xml:space="preserve">
-    <value>此链接中的项目名称不是 bit 会给项目起的名称：只能包含字母、数字、下划线和点。请在项目文件夹中运行 bit license 获取新链接。</value>
+    <value>此链接中的项目名称不是 bit 会给项目起的名称：只能包含字母、数字、下划线和点。请先更正项目 bit.json 中的名称，然后在其文件夹中运行 bit license 获取新链接。</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>缺少项目的首次提交。请将项目提交到 git，然后在其文件夹中再次运行 bit 命令。</value>

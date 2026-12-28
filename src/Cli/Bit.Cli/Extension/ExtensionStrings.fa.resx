@@ -154,14 +154,14 @@
   <data name="The project has its license" xml:space="preserve">
     <value>پروژه لایسنسش را گرفت</value>
   </data>
-  <data name="bit saved it in the project's bit.json." xml:space="preserve">
-    <value>bit آن را در bit.json پروژه ذخیره کرد.</value>
+  <data name="bit saved it in the project's bit.json. Commit that file, so your team and CI have it too." xml:space="preserve">
+    <value>bit آن را در bit.json پروژه ذخیره کرد. این فایل را commit کنید تا تیم شما و CI هم آن را داشته باشند.</value>
   </data>
   <data name="That license doesn't check out" xml:space="preserve">
     <value>این لایسنس معتبر نیست</value>
   </data>
-  <data name="Get a new one on the same page." xml:space="preserve">
-    <value>از همان صفحه یک لایسنس تازه بگیرید.</value>
+  <data name="Run the bit license command from the same page: it says why." xml:space="preserve">
+    <value>دستور bit license را از همان صفحه اجرا کنید؛ دلیلش را می‌گوید.</value>
   </data>
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>در ۱۰ دقیقه هیچ لایسنسی نرسید</value>
@@ -184,8 +184,8 @@
   <data name="Your project's license has ended." xml:space="preserve">
     <value>لایسنس پروژه‌تان تمام شده است.</value>
   </data>
-  <data name="This project has no license yet." xml:space="preserve">
-    <value>این پروژه هنوز لایسنس ندارد.</value>
+  <data name="This project has no license that checks out." xml:space="preserve">
+    <value>این پروژه لایسنس معتبری ندارد.</value>
   </data>
   <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
     <value>پیش از آن، در app.bitfabric.co تمدیدش کنید.</value>

@@ -112,6 +112,9 @@ public abstract partial class MonitoringHost : WorkbenchComponentBase
             ], [("address", address), ("project", joined is null ? null : projectId)]);
         }
 
+        if (path == $"{PageUrls.Projects}/{SampleProjectsController.UnwatchedProjectId}")
+            return Go("project-ops", [(ProjectOpsHost.ProjectSwitch, ProjectOpsHost.UnwatchedProject)], []);
+
         // A project's page, /projects/{project}, or one of its environments', /projects/{project}/{environment}.
         if (path.StartsWith($"{PageUrls.Projects}/", StringComparison.OrdinalIgnoreCase)
             && path[(PageUrls.Projects.Length + 1)..].Split('/') is { Length: 1 or 2 } ids

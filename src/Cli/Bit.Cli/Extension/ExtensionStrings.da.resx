@@ -154,14 +154,14 @@
   <data name="The project has its license" xml:space="preserve">
     <value>Projektet har fået sin licens</value>
   </data>
-  <data name="bit saved it in the project's bit.json." xml:space="preserve">
-    <value>bit har gemt den i projektets bit.json.</value>
+  <data name="bit saved it in the project's bit.json. Commit that file, so your team and CI have it too." xml:space="preserve">
+    <value>bit har gemt den i projektets bit.json. Commit filen, så dit team og CI også har den.</value>
   </data>
   <data name="That license doesn't check out" xml:space="preserve">
     <value>Den licens stemmer ikke</value>
   </data>
-  <data name="Get a new one on the same page." xml:space="preserve">
-    <value>Få en ny på samme side.</value>
+  <data name="Run the bit license command from the same page: it says why." xml:space="preserve">
+    <value>Kør kommandoen bit license fra samme side: Den siger hvorfor.</value>
   </data>
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>Der kom ingen licens inden for 10 minutter</value>
@@ -184,8 +184,8 @@
   <data name="Your project's license has ended." xml:space="preserve">
     <value>Dit projekts licens er udløbet.</value>
   </data>
-  <data name="This project has no license yet." xml:space="preserve">
-    <value>Projektet har ingen licens endnu.</value>
+  <data name="This project has no license that checks out." xml:space="preserve">
+    <value>Projektet har ingen gyldig licens.</value>
   </data>
   <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
     <value>Forny den inden da på app.bitfabric.co.</value>

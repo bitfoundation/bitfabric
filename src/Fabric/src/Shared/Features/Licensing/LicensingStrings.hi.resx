@@ -121,14 +121,14 @@
   <data name="LicensePageTitle" xml:space="preserve">
     <value>आपके प्रोजेक्ट का लाइसेंस</value>
   </data>
-  <data name="LicenseCheckingSignIn" xml:space="preserve">
-    <value>आपका साइन-इन जाँचा जा रहा है</value>
+  <data name="LicensePageLoading" xml:space="preserve">
+    <value>लोड हो रहा है</value>
   </data>
   <data name="LicenseFreeFor" xml:space="preserve">
     <value>{0} के लिए एक मुफ़्त लाइसेंस</value>
   </data>
   <data name="LicenseWhatAProjectIs" xml:space="preserve">
-    <value>एक प्रोजेक्ट अपने डेटा वाला एक सिस्टम है: एक सर्वर पर एक बिलिंग काउंटर और उसका बैक ऑफिस एक प्रोजेक्ट हैं।</value>
+    <value>एक प्रोजेक्ट हमारे प्रोजेक्ट template से बना एक ऐप है, चाहे वह जितने भी environment में चले। मुफ़्त लाइसेंस आपके खाते के पहले प्रोजेक्ट के लिए है: इसे सिर्फ़ अपने प्रोजेक्ट के लिए लें।</value>
   </data>
   <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
     <value>इसे रखने वाली टीम</value>
@@ -141,6 +141,9 @@
   </data>
   <data name="LicenseNameYourTeam" xml:space="preserve">
     <value>लाइसेंस किसी टीम का होता है। अपनी टीम का नाम रखें; बाकी लोगों को आप बाद में आमंत्रित कर सकते हैं।</value>
+  </data>
+  <data name="LicenseInvitedToATeam" xml:space="preserve">
+    <value>किसी टीम में आमंत्रित हैं? पहले आमंत्रण स्वीकार करें।</value>
   </data>
   <data name="LicenseTeamNameExample" xml:space="preserve">
     <value>जैसे Contoso</value>
@@ -161,7 +164,7 @@
     <value>{0} को उसका लाइसेंस मिल गया है</value>
   </data>
   <data name="LicenseFreeForUntil" xml:space="preserve">
-    <value>मुफ़्त, {0} के लिए, {1} तक।</value>
+    <value>मुफ़्त, {0} के लिए, {1} तक। इसे रिन्यू करना मुफ़्त है।</value>
   </data>
   <data name="LicenseBitPicksItUp" xml:space="preserve">
     <value>अगर bit आपके terminal में इंतज़ार कर रहा है, तो वह लाइसेंस खुद उठा लेता है और आगे बढ़ता है।</value>
@@ -245,13 +248,16 @@
     <value>ऐप के सबसे नए bit Boilerplate पर आने के बाद, या आपकी टीम को उसका लाइसेंस मिलने के बाद bit Fabric इसे जान लेता है।</value>
   </data>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
-    <value>इस प्रोजेक्ट के पास पहले से उसका लाइसेंस है।</value>
+    <value>इस प्रोजेक्ट के पास पहले से उसका लाइसेंस है, और जिस टीम के पास यह है वह इसे app.bitfabric.co/licenses से दोबारा ले सकती है।</value>
+  </data>
+  <data name="LicenseRepositoryHadItsTrial" xml:space="preserve">
+    <value>एक git रिपॉज़िटरी को एक ट्रायल मिलता है, और इसके पास पहले से एक ट्रायल या लाइसेंस है। इस ऐप को उसकी अपनी रिपॉज़िटरी दें: इसका सुरक्षित deployment और बहुत कुछ इसी पर निर्भर है, और रिपॉज़िटरी का कोई खर्च नहीं है और उनकी संख्या की कोई सीमा नहीं है।</value>
   </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
-    <value>आपके खाते का मुफ़्त लाइसेंस पहले से किसी दूसरे प्रोजेक्ट में इस्तेमाल हो रहा है। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
+    <value>आपका खाता अपना मुफ़्त लाइसेंस पहले ही किसी दूसरे प्रोजेक्ट के लिए इस्तेमाल कर चुका है। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
   </data>
   <data name="LicenseFreeLicensesUsed" xml:space="preserve">
-    <value>आपके खाते के {0} मुफ़्त लाइसेंस पहले से दूसरे प्रोजेक्ट में इस्तेमाल हो रहे हैं। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
+    <value>आपका खाता अपने {0} मुफ़्त लाइसेंस पहले ही दूसरे प्रोजेक्ट के लिए इस्तेमाल कर चुका है। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
   </data>
   <data name="LicenseSeeThePlans" xml:space="preserve">
     <value>प्लान देखें</value>
@@ -266,7 +272,7 @@
     <value>प्रोजेक्ट का id गायब है। नए लिंक के लिए प्रोजेक्ट के फ़ोल्डर में bit कमांड फिर से चलाएँ।</value>
   </data>
   <data name="LicenseProjectNameInvalid" xml:space="preserve">
-    <value>इस लिंक में प्रोजेक्ट का नाम वैसा नहीं है जैसा bit किसी प्रोजेक्ट को देता है: सिर्फ़ अक्षर, अंक, अंडरस्कोर और डॉट। नए लिंक के लिए प्रोजेक्ट के फ़ोल्डर में bit license चलाएँ।</value>
+    <value>इस लिंक में प्रोजेक्ट का नाम वैसा नहीं है जैसा bit किसी प्रोजेक्ट को देता है: सिर्फ़ अक्षर, अंक, अंडरस्कोर और डॉट। प्रोजेक्ट की bit.json में नाम ठीक करें, फिर नए लिंक के लिए उसके फ़ोल्डर में bit license चलाएँ।</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>प्रोजेक्ट का पहला commit गायब है। प्रोजेक्ट को git में commit करें, फिर उसके फ़ोल्डर में bit कमांड फिर से चलाएँ।</value>

@@ -13,8 +13,9 @@ namespace Bit.Fabric.Workbench.Components.Pages.VsCodeExtension;
 /// <param name="IsDark">VS Code's Dark Modern theme rather than its Light Modern.</param>
 /// <param name="Ais">Which AI extensions VS Code has: <see cref="VsCodeStandIn.AisInstalled"/> or <see cref="VsCodeStandIn.AisNone"/>.</param>
 /// <param name="Workbench">The sample project's Workbench: <see cref="VsCodeStandIn.WorkbenchRunning"/>, <see cref="VsCodeStandIn.WorkbenchBusy"/>, <see cref="VsCodeStandIn.WorkbenchStopped"/> or <see cref="VsCodeStandIn.WorkbenchNone"/>.</param>
+/// <param name="License">The sample project's license: <see cref="VsCodeStandIn.LicenseSilent"/> or <see cref="VsCodeStandIn.LicenseMissing"/>.</param>
 /// <param name="FrameAncestor">The Workbench's origin, which frames the pages besides VS Code.</param>
-public sealed record VsCodeView(string Language, bool IsDark, string Ais, string Workbench, string FrameAncestor);
+public sealed record VsCodeView(string Language, bool IsDark, string Ais, string Workbench, string License, string FrameAncestor);
 
 /// <summary>
 /// Stands in for VS Code, so the Workbench shows bit's VS Code extension as it is rather than a copy (specs/vscode-extension.md
@@ -34,6 +35,10 @@ public static class VsCodeStandIn
     public const string WorkbenchBusy = "busy";
     public const string WorkbenchStopped = "stopped";
     public const string WorkbenchNone = "none";
+
+    public const string LicenseSwitch = "license";
+    public const string LicenseSilent = "silent";
+    public const string LicenseMissing = "missing";
 
     private static readonly JsonSerializerOptions json = new(JsonSerializerDefaults.Web);
     private static readonly SemaphoreSlim building = new(1, 1);
@@ -135,6 +140,15 @@ public static class VsCodeStandIn
             throw new InvalidOperationException($"bit CLI didn't build:{Environment.NewLine}{await output}{await errors}");
     }
 
+    private static async Task GitAsync(string folder, params string[] arguments)
+    {
+        using var git = Process.Start(new ProcessStartInfo("git", ["-C", folder, .. arguments]) { UseShellExecute = false })!;
+        await git.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(30));
+
+        if (git.ExitCode != 0)
+            throw new InvalidOperationException($"git {arguments[0]} failed in the sample project.");
+    }
+
     private static async Task StopAllAsync()
     {
         foreach (var (view, pages) in served.ToArray())
@@ -163,6 +177,12 @@ public static class VsCodeStandIn
 
         if (Directory.Exists(folder))
         {
+            // git writes its objects read-only, which Windows doesn't delete.
+            foreach (var file in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))
+            {
+                File.SetAttributes(file, FileAttributes.Normal);
+            }
+
             Directory.Delete(folder, recursive: true);
         }
 
@@ -170,7 +190,16 @@ public static class VsCodeStandIn
         var project = Directory.CreateDirectory(Path.Combine(folder, "shop")).FullName;
         Directory.CreateDirectory(Path.Combine(project, ".git"));
         await File.WriteAllTextAsync(Path.Combine(project, ".git", "HEAD"), "ref: refs/heads/main\n");
-        await File.WriteAllTextAsync(Path.Combine(project, "bit.json"), """{ "template": "bit-bp", "name": "Shop" }""");
+        await File.WriteAllTextAsync(Path.Combine(project, "bit.json"), view.License is LicenseMissing
+            ? """{ "template": "bit-bp", "name": "Shop", "projectId": "7c1f0b52-3d6e-4a8f-9b21-5e4d8c7a6f10" }"""
+            : """{ "template": "bit-bp", "name": "Shop" }""");
+
+        if (view.License is LicenseMissing)
+        {
+            // The link to a license names the project's first commit.
+            await GitAsync(project, "init", "--quiet");
+            await GitAsync(project, "-c", "user.name=Shop", "-c", "user.email=shop@example.com", "-c", "commit.gpgsign=false", "commit", "--quiet", "--allow-empty", "-m", "Shop");
+        }
 
         var data = view.Workbench is WorkbenchBusy ? SampleData.Busy : SampleData.Few;
         var workbenches = Directory.CreateDirectory(Path.Combine(home, ".bitplatform", "workbenches")).FullName;

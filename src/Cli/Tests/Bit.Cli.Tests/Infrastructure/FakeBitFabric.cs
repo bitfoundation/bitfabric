@@ -49,6 +49,12 @@ public sealed class FakeBitFabric : HttpMessageHandler
     /// <summary>What the next claim gets, whatever its code: the license page issuing it while bit waits.</summary>
     public string? NextClaim { get => nextClaim; set => nextClaim = value; }
 
+    /// <summary>What it answers every trial request with, refusing it with a 409; null gives the trial.</summary>
+    public string? TrialRefusal { get; set; }
+
+    /// <summary>Runs before it answers a claim, which is while bit waits.</summary>
+    public Action? OnClaim { get; set; }
+
     /// <summary>The bodies of the trial requests, and the codes asked for, in order.</summary>
     public ConcurrentQueue<string> Requests { get; } = new();
 
@@ -94,6 +100,9 @@ public sealed class FakeBitFabric : HttpMessageHandler
             var body = await request.Content!.ReadAsStringAsync(cancellationToken);
             Requests.Enqueue(body);
 
+            if (TrialRefusal is { } refusal)
+                return new HttpResponseMessage(HttpStatusCode.Conflict) { Content = new StringContent(JsonSerializer.Serialize(new { title = refusal, status = 409 }), Encoding.UTF8, "application/json") };
+
             using var json = JsonDocument.Parse(body);
             var issued = TrialsIssued ?? DateTimeOffset.UtcNow;
             var project = Guid.Parse(json.RootElement.GetProperty("project").GetString()!);
@@ -123,6 +132,7 @@ public sealed class FakeBitFabric : HttpMessageHandler
         {
             var code = Uri.UnescapeDataString(request.RequestUri.Query.TrimStart('?').Split('&').Single(value => value.StartsWith("code=", StringComparison.Ordinal))["code=".Length..]);
             Requests.Enqueue($"claim {code}");
+            OnClaim?.Invoke();
 
             if (Interlocked.Exchange(ref nextClaim, null) is { } next)
                 return Answer(next);

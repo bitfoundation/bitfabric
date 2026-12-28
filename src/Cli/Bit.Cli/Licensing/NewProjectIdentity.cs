@@ -24,11 +24,16 @@ public static partial class NewProjectIdentity
             return null;
 
         var id = given ?? Guid.NewGuid();
-        bitJson.SetProjectId(id);
-
-        NameInDocsMcp(projectDirectory, id);
+        Give(bitJson, id);
 
         return id;
+    }
+
+    /// <summary>Gives a project <paramref name="id"/>, with the <paramref name="license"/> that names it, if there is one.</summary>
+    public static void Give(BitJsonFile bitJson, Guid id, string? license = null)
+    {
+        bitJson.SetProjectId(id, license);
+        NameInDocsMcp(bitJson.Directory, id);
     }
 
     /// <summary>
@@ -39,12 +44,19 @@ public static partial class NewProjectIdentity
     {
         foreach (var file in SettingsFiles(projectDirectory))
         {
-            var text = File.ReadAllText(file);
-            var named = DocsMcpAddress().Replace(text, address => WithProject(address.Value, projectId));
-
-            if (named != text)
+            try
             {
-                AtomicFile.WriteAllText(file, named);
+                var text = File.ReadAllText(file);
+                var named = DocsMcpAddress().Replace(text, address => WithProject(address.Value, projectId));
+
+                if (named != text)
+                {
+                    AtomicFile.WriteAllText(file, named);
+                }
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+                // One an open IDE holds, such as its own cache, which is no AI tool's settings.
             }
         }
     }
@@ -61,7 +73,7 @@ public static partial class NewProjectIdentity
     {
         var dotFolders = Directory.EnumerateDirectories(projectDirectory)
             .Where(folder => Path.GetFileName(folder) is ['.', ..] and not ".git")
-            .SelectMany(folder => Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories));
+            .SelectMany(folder => Directory.EnumerateFiles(folder, "*", new EnumerationOptions { RecurseSubdirectories = true, AttributesToSkip = 0 }));
 
         return Directory.EnumerateFiles(projectDirectory)
             .Concat(dotFolders)

@@ -121,14 +121,14 @@
   <data name="LicensePageTitle" xml:space="preserve">
     <value>De licentie van je project</value>
   </data>
-  <data name="LicenseCheckingSignIn" xml:space="preserve">
-    <value>Je aanmelding controleren</value>
+  <data name="LicensePageLoading" xml:space="preserve">
+    <value>Laden</value>
   </data>
   <data name="LicenseFreeFor" xml:space="preserve">
     <value>Een gratis licentie voor {0}</value>
   </data>
   <data name="LicenseWhatAProjectIs" xml:space="preserve">
-    <value>Een project is één systeem met eigen gegevens: een kassa en de backoffice ervan op één server zijn één project.</value>
+    <value>Een project is één app gemaakt op basis van ons projectsjabloon, in elke omgeving waarin die draait. Een gratis licentie is voor het eerste project van je account: neem hem alleen voor een project van jezelf.</value>
   </data>
   <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
     <value>Het team dat hem bezit</value>
@@ -141,6 +141,9 @@
   </data>
   <data name="LicenseNameYourTeam" xml:space="preserve">
     <value>Een licentie hoort bij een team. Geef het jouwe een naam; je kunt de anderen later uitnodigen.</value>
+  </data>
+  <data name="LicenseInvitedToATeam" xml:space="preserve">
+    <value>Uitgenodigd voor een team? Accepteer de uitnodiging eerst.</value>
   </data>
   <data name="LicenseTeamNameExample" xml:space="preserve">
     <value>Zoals Contoso</value>
@@ -161,7 +164,7 @@
     <value>{0} heeft zijn licentie</value>
   </data>
   <data name="LicenseFreeForUntil" xml:space="preserve">
-    <value>Gratis, voor {0}, tot {1}.</value>
+    <value>Gratis, voor {0}, tot {1}. Verlengen is gratis.</value>
   </data>
   <data name="LicenseBitPicksItUp" xml:space="preserve">
     <value>Als bit in je terminal wacht, haalt het de licentie vanzelf op en gaat het verder.</value>
@@ -245,13 +248,16 @@
     <value>bit Fabric komt het te weten zodra de app op de nieuwste bit Boilerplate draait, of zodra je team de licentie krijgt.</value>
   </data>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
-    <value>Dit project heeft zijn licentie al.</value>
+    <value>Dit project heeft zijn licentie al. Het team dat deze heeft, krijgt hem opnieuw op app.bitfabric.co/licenses.</value>
+  </data>
+  <data name="LicenseRepositoryHadItsTrial" xml:space="preserve">
+    <value>Een git-repository krijgt één proefperiode, en deze heeft al een proefperiode of een licentie. Geef deze app een eigen repository: de veilige deployment ervan en meer hangen daarvan af, en repositories kosten niets en zijn onbeperkt in aantal.</value>
   </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
-    <value>De gratis licentie van uw account wordt al door een ander project gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
+    <value>Je account heeft zijn gratis licentie al voor een ander project gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
   </data>
   <data name="LicenseFreeLicensesUsed" xml:space="preserve">
-    <value>De {0} gratis licenties van uw account worden al door andere projecten gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
+    <value>Je account heeft zijn {0} gratis licenties al voor andere projecten gebruikt. Een licentie voor dit project hoort bij het Pro-abonnement.</value>
   </data>
   <data name="LicenseSeeThePlans" xml:space="preserve">
     <value>Bekijk de abonnementen</value>
@@ -266,7 +272,7 @@
     <value>De id van het project ontbreekt. Voer de bit-opdracht opnieuw uit in de map van het project voor een nieuwe link.</value>
   </data>
   <data name="LicenseProjectNameInvalid" xml:space="preserve">
-    <value>De projectnaam in deze link is geen naam die bit aan een project geeft: alleen letters, cijfers, underscores en punten. Voer bit license uit in de map van het project voor een nieuwe link.</value>
+    <value>De projectnaam in deze link is geen naam die bit aan een project geeft: alleen letters, cijfers, underscores en punten. Verbeter de naam in de bit.json van het project en voer daarna bit license uit in de map ervan voor een nieuwe link.</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>De eerste commit van het project ontbreekt. Commit het project naar git en voer daarna de bit-opdracht opnieuw uit in de map.</value>

@@ -40,7 +40,8 @@ public partial class ExtensionFrame
         var origin = new Uri(NavigationManager.BaseUri).GetLeftPart(UriPartial.Authority);
         var language = CultureInfo.CurrentUICulture.Name;
         var view = new VsCodeView(language, isDark, Scenario.GetSwitch(VsCodeStandIn.AisSwitch) ?? VsCodeStandIn.AisInstalled,
-                                  Scenario.GetSwitch(VsCodeStandIn.WorkbenchSwitch) ?? VsCodeStandIn.WorkbenchRunning, origin);
+                                  Scenario.GetSwitch(VsCodeStandIn.WorkbenchSwitch) ?? VsCodeStandIn.WorkbenchRunning,
+                                  Scenario.GetSwitch(VsCodeStandIn.LicenseSwitch) ?? VsCodeStandIn.LicenseSilent, origin);
 
         try
         {
