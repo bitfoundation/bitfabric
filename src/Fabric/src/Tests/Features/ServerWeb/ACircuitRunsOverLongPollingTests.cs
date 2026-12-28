@@ -31,6 +31,7 @@ public class ACircuitRunsOverLongPollingTests : AppPageTest
 
         Assert.AreEqual(server.WebAppAddress.Host, await circuitAddress.Task.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken));
         await Page.WaitForBlazorInteractive();
+        Assert.IsTrue(await Page.IsBlazorInteractive(), "The page's circuit started.");
         Assert.AreNotEqual(0, webSockets, "The page tried a WebSocket first.");
     }
 
