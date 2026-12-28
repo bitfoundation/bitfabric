@@ -619,4 +619,7 @@
   <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
     <value>开始自动播放幻灯片</value>
   </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>跳到正文</value>
+  </data>
 </root>

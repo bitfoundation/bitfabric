@@ -46,24 +46,38 @@ public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, S
         return $"{scheme}://{uri.IdnHost.ToLowerInvariant()}{port}";
     }
 
-    public async Task<AddressProbeResultDto> Probe(string? typedAddress, CancellationToken cancellationToken)
+    /// <summary>What is at the address, and the metadata of its server's <c>/bitfabric</c> once an app is found.</summary>
+    public async Task<(AddressProbeResultDto Result, ProtectedResourceMetadata? Metadata)> Probe(string? typedAddress, CancellationToken cancellationToken)
     {
         var address = Normalize(typedAddress);
         if (address is null)
-            return new() { Outcome = AddressProbeOutcome.Unreachable };
+            return (new() { Outcome = AddressProbeOutcome.Unreachable }, null);
 
-        var (answered, document) = await Read(address, BitAppPath, MonitoringJsonContext.Default.BitAppDocument, cancellationToken);
+        var (answered, document, leadsTo) = await Read(address, BitAppPath, MonitoringJsonContext.Default.BitAppDocument, cancellationToken);
+
+        // An address that forwards, as mycompany.com does to www.mycompany.com, is asked once more where it leads.
+        if (leadsTo is not null)
+        {
+            (answered, document, _) = await Read(leadsTo, BitAppPath, MonitoringJsonContext.Default.BitAppDocument, cancellationToken);
+            address = document is null ? address : leadsTo;
+        }
 
         // An address that answers without the document is another kind of site, or a bit app made before the template had it.
         if (document is null || Normalize(document.Server) is not { } server)
-            return new() { Outcome = answered ? AddressProbeOutcome.NotFound : AddressProbeOutcome.Unreachable, Address = address };
+            return (new() { Outcome = answered ? AddressProbeOutcome.NotFound : AddressProbeOutcome.Unreachable, Address = address }, null);
 
-        if (await ReadResourceMetadata(server, cancellationToken) is not { } metadata)
-            return new() { Outcome = AddressProbeOutcome.NotFound, Address = address };
+        var readingMetadata = ReadResourceMetadata(server, cancellationToken);
+        var readingManifest = ReadManifest(address, document, cancellationToken);
+        await Task.WhenAll(readingMetadata, readingManifest);
 
-        var (manifest, _) = await ReadManifest(address, document, cancellationToken);
+        var (serverAnswered, metadata) = await readingMetadata;
+        if (metadata is null)
+            return (serverAnswered ? new() { Outcome = AddressProbeOutcome.NotFound, Address = address }
+                                   : new() { Outcome = AddressProbeOutcome.Unreachable, Address = server }, null);
 
-        return new()
+        var (manifest, _) = await readingManifest;
+
+        return (new()
         {
             Outcome = AddressProbeOutcome.Found,
             Address = address,
@@ -72,7 +86,7 @@ public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, S
             TemplateVersion = metadata.BitTemplateVersion,
             Environment = metadata.BitEnvironment?.Trim() is { Length: > 0 and <= 50 } environment ? environment : null,
             AppTitle = (manifest?.Name ?? manifest?.ShortName)?.Trim() is { Length: > 0 and <= 100 } name ? name : null
-        };
+        }, metadata);
     }
 
     /// <summary>
@@ -81,7 +95,7 @@ public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, S
     /// </summary>
     public async Task<(WebAppManifest? Manifest, Uri? Url)> ReadManifest(string address, CancellationToken cancellationToken)
     {
-        var (_, document) = await Read(address, BitAppPath, MonitoringJsonContext.Default.BitAppDocument, cancellationToken);
+        var (_, document, _) = await Read(address, BitAppPath, MonitoringJsonContext.Default.BitAppDocument, cancellationToken);
 
         return document is null ? (null, null) : await ReadManifest(address, document, cancellationToken);
     }
@@ -97,19 +111,25 @@ public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, S
         return manifest is null ? (null, null) : (manifest, manifestUrl);
     }
 
-    /// <summary>The metadata of the server's <c>/bitfabric</c>, when it names an authorization server and that resource.</summary>
-    public async Task<ProtectedResourceMetadata?> ReadResourceMetadata(string server, CancellationToken cancellationToken)
+    /// <summary>
+    /// The metadata of the server's <c>/bitfabric</c>, when it names an authorization server and that resource, and whether
+    /// the server answered.
+    /// </summary>
+    public async Task<(bool Answered, ProtectedResourceMetadata? Metadata)> ReadResourceMetadata(string server, CancellationToken cancellationToken)
     {
-        var (_, metadata) = await Read(server, ResourceMetadataPath, MonitoringJsonContext.Default.ProtectedResourceMetadata, cancellationToken);
+        var (answered, metadata, _) = await Read(server, ResourceMetadataPath, MonitoringJsonContext.Default.ProtectedResourceMetadata, cancellationToken);
 
-        return metadata?.AuthorizationServers is { Length: > 0 }
-               && metadata.Resource?.TrimEnd('/').EndsWith(ResourcePath, StringComparison.OrdinalIgnoreCase) is true
+        return (answered, metadata?.AuthorizationServers is { Length: > 0 }
+                          && metadata.Resource?.TrimEnd('/').EndsWith(ResourcePath, StringComparison.OrdinalIgnoreCase) is true
             ? metadata
-            : null;
+            : null);
     }
 
-    /// <summary>A JSON document at <paramref name="path"/> of <paramref name="origin"/>, and whether anything answered there at all.</summary>
-    private async Task<(bool Answered, T? Value)> Read<T>(string origin, string path, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken)
+    /// <summary>
+    /// A JSON document at <paramref name="path"/> of <paramref name="origin"/>, whether a site answered there at all, which
+    /// an error or a protection in front of it doesn't tell, and the other origin it forwards to, if it does.
+    /// </summary>
+    private async Task<(bool Answered, T? Value, string? LeadsTo)> Read<T>(string origin, string path, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> typeInfo, CancellationToken cancellationToken)
         where T : class
     {
         var answered = false;
@@ -118,17 +138,17 @@ public partial class ProjectAddressProbe(IHttpClientFactory httpClientFactory, S
         {
             var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
             using var response = await http.GetFollowingSameOriginRedirects($"{origin}{path}", cancellationToken);
-            answered = true;
+            answered = response.StatusCode is not (HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests or >= HttpStatusCode.InternalServerError);
 
             if (response.StatusCode is not HttpStatusCode.OK)
-                return (true, null);
+                return (answered, null, MonitoringHttp.OtherOriginRedirect(new Uri(origin), response) is { } next ? Normalize(next.GetLeftPart(UriPartial.Authority)) : null);
 
-            return (true, await response.Content.ReadFromJsonAsync(typeInfo, cancellationToken));
+            return (true, await response.Content.ReadFromJsonAsync(typeInfo, cancellationToken), null);
         }
         catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException or JsonException or NotSupportedException)
         {
             logger.LogInformation("Nothing to read at {Origin}{Path}: {Reason}", origin, path, exp.Message);
-            return (answered, null);
+            return (answered, null, null);
         }
     }
 }

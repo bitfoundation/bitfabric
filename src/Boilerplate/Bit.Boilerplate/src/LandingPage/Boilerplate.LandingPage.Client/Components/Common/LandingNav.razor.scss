@@ -27,6 +27,10 @@
     font-family: var(--lp-stack-display);
     font-size: 1.125rem;
     font-weight: 600;
+
+    ::deep svg {
+        flex: none;
+    }
 }
 
 .lp-nav-links {
@@ -108,6 +112,11 @@
     // The language button's own padding, less the links', so its icon starts where their text does
     margin-inline-start: -9px;
     padding-block: 8px 20px;
+
+    // From here on the bar itself has them
+    @media (min-width: $breakpoint-sm) {
+        display: none;
+    }
 }
 
 .lp-nav-panel-actions {

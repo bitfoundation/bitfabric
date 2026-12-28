@@ -7,6 +7,9 @@ namespace Boilerplate.Tests.Features.Tenants;
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class ATenantsAdminBrandsTheAppTests : AppPageTest
 {
+    /// <summary>Dark enough for every design system to show it as it is: Glass darkens a lighter one until it reads as text.</summary>
+    private const string tenantColor = "#8a2255";
+
     /// <summary>
     /// From the list of their tenants, the admin edits one they aren't in: the app enters it and opens its own settings. They pick
     /// a color and, before saving it, upload the tenant's logo, which is saved on its own: the app wears the logo at once and
@@ -51,7 +54,7 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         var color = Setting(AppStrings.TenantAccentColorHint);
 
         // ---- The color, not saved yet, then the logo ----
-        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Hex" }).FillEnsuringStable("#AA3366");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Hex" }).FillEnsuringStable(tenantColor.ToUpperInvariant());
         await Page.Keyboard.PressAsync("Tab");
 
         await Page.Locator("input[type=file]").SetInputFilesAsync(new FilePayload { Name = "logo.png", MimeType = "image/png", Buffer = TestImageFactory.Solid(TestImageFactory.Red, 256, 256) });
@@ -61,30 +64,31 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         await Expect(logos).Not.ToHaveCountAsync(0);
         await Expect(logos.Nth(1)).ToBeVisibleAsync();
 
-        Assert.AreNotEqual("#aa3366", await PrimaryColor(), "The color shows before it is saved.");
+        Assert.AreNotEqual(tenantColor, await PrimaryColor(), "The color shows before it is saved.");
 
         await SaveButton(color).ClickAsync();
-        await WaitForPrimaryColor("#aa3366");
+        await WaitForPrimaryColor(tenantColor);
 
         // ---- After a reload: from its first paint, where prerendering knows who is signed in (See RequestHeadersDelegatingHandler) ----
         if (blazorMode is nameof(BlazorWebAppMode.BlazorWebAssembly))
         {
             var html = await (await Page.APIRequest.GetAsync(Page.Url)).TextAsync();
-            Assert.Contains("--bit-clr-pri:#aa3366", html.ToLowerInvariant(), "The prerendered page has the app's own color.");
+            Assert.Contains($"--bit-clr-pri:{tenantColor}", html.ToLowerInvariant(), "The prerendered page has the app's own color.");
             Assert.Contains(nameof(AttachmentKind.TenantLogo), html);
         }
 
         await Page.ReloadAsync();
         await Page.WaitForBlazorInteractive();
-        await WaitForPrimaryColor("#aa3366");
+        await WaitForPrimaryColor(tenantColor);
 
         // ---- The menu's accent colors start with the tenant's, and a blue is beside it ----
         var swatches = Page.Locator(".app-menu-callout .accent-color-switcher").GetByRole(AriaRole.Button);
         await AppMenuUtils.ClickItem(Page, _ => swatches.Nth(1));
-        await Page.WaitForFunctionAsync("() => getComputedStyle(document.body).getPropertyValue('--bit-clr-pri').trim().toLowerCase() === '#0f6cbd'");
-        await Expect(swatches.First).ToHaveCSSAsync("background-color", "rgb(170, 51, 102)");
+        // Each design system makes its own shade of the blue.
+        await Page.WaitForFunctionAsync($"() => {{ const [, red, green, blue] = /^#(..)(..)(..)$/.exec({pickedColor}) ?? []; return red < green && green < blue; }}");
+        await Expect(swatches.First).ToHaveCSSAsync("background-color", "rgb(138, 34, 85)");
         await AppMenuUtils.ClickItem(Page, _ => swatches.First);
-        await Page.WaitForFunctionAsync("() => getComputedStyle(document.body).getPropertyValue('--bit-clr-pri').trim().toLowerCase() === '#aa3366'");
+        await Page.WaitForFunctionAsync($"color => {pickedColor} === color", tenantColor);
         await Page.Keyboard.PressAsync("Escape");
 
         // ---- Taken away again ----
@@ -92,7 +96,7 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         await Expect(logos).ToHaveCountAsync(0);
 
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TenantAccentColorReset, Exact = true }).ClickAsync();
-        await Page.WaitForFunctionAsync($"() => {primaryColor} !== '#aa3366'");
+        await Page.WaitForFunctionAsync($"color => {primaryColor} !== color", tenantColor);
         //#if (signalR == true)
 
         // ---- The assistant answers to the tenant's own name for it ----
@@ -113,6 +117,9 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
     }
 
     private const string primaryColor = "getComputedStyle(document.documentElement).getPropertyValue('--bit-clr-pri').trim().toLowerCase()";
+
+    /// <summary>On the body, where the accent switcher sets it, and through a canvas, as Glass writes its colors as rgb().</summary>
+    private const string pickedColor = "Object.assign(document.createElement('canvas').getContext('2d'), { fillStyle: getComputedStyle(document.body).getPropertyValue('--bit-clr-pri') }).fillStyle";
 
     private Task<string> PrimaryColor() => Page.EvaluateAsync<string>(primaryColor);
 

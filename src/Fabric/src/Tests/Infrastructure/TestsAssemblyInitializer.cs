@@ -3,6 +3,7 @@ using System.Text;
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Testing;
+using Microsoft.AspNetCore.Builder;
 
 namespace Bit.Fabric.Tests.Infrastructure;
 
@@ -52,8 +53,6 @@ public partial class TestsAssemblyInitializer
         await using var testServer = new AppTestServer { WaitsForSharedStart = false };
 
         await testServer.Build().Start(CancellationToken.None);
-
-        await InitializeDatabase(testServer);
 
         ConnectionStrings = testServer.ApiApp.Configuration.GetSection("ConnectionStrings").GetChildren()
             .Where(connectionString => connectionString.Key is not "smtp" && connectionString.Value is not null)
@@ -125,11 +124,11 @@ public partial class TestsAssemblyInitializer
         }
     }
 
-    private static async Task InitializeDatabase(AppTestServer testServer)
+    internal static async Task InitializeDatabase(WebApplication apiApp)
     {
-        if (testServer.ApiApp.Environment.IsDevelopment())
+        if (apiApp.Environment.IsDevelopment())
         {
-            await using var scope = testServer.ApiApp.Services.CreateAsyncScope();
+            await using var scope = apiApp.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await dbContext.Database.MigrateAsync();
         }

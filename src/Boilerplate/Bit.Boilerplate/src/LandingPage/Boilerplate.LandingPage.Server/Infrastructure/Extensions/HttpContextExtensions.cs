@@ -1,6 +1,6 @@
 namespace Microsoft.AspNetCore.Http;
 
-public static class HttpContextExtensions
+public static partial class HttpContextExtensions
 {
     // [mirror] crawler and benchmark detection - keep in sync with:
     // - src/Server/Boilerplate.Server.Shared/Infrastructure/Extensions/HttpRequestExtensions.cs
@@ -49,9 +49,15 @@ public static class HttpContextExtensions
 
             // Any client can write the Host header, so it only becomes a link when TrustedOrigins vouches for it
             if (context.RequestServices.GetRequiredService<LandingServerSettings>().IsTrustedOrigin(siteUrl) is false)
-                throw new BadHttpRequestException($"Untrusted host {siteUrl.Authority}");
+            {
+                LogUntrustedOrigin(context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(HttpContextExtensions)), siteUrl.Authority);
+                throw new BadHttpRequestException($"Untrusted host {siteUrl.Authority}", StatusCodes.Status421MisdirectedRequest);
+            }
 
             return siteUrl;
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "TrustedOrigins doesn't list {Host}, so a request to it was refused. Add it if it is this site's own address")]
+    internal static partial void LogUntrustedOrigin(ILogger logger, string host);
 }

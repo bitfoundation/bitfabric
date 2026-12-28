@@ -12,7 +12,7 @@
             {
                 <figure class="selected">
                     <BitImage @key="selected.Id" StartVisible MaximizeFrame ImageFit="BitImageFit.Contain"
-                              Src="@selected.GetOriginalUrl(AbsoluteServerAddress)"
+                              Src="@selected.GetLargeUrl(AbsoluteServerAddress)"
                               FallbackSrc="@ProductImage.PlaceholderSrc"
                               Alt="@selected.AltText" />
                 </figure>

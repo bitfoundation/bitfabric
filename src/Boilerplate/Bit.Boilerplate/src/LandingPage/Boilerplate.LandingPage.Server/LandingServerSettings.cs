@@ -73,7 +73,7 @@ public partial class LandingServerSettingsValidator : IValidateOptions<LandingSe
 // - src/Server/Boilerplate.Server.Web/ServerWebSettings.cs
 public partial class WebAppRenderOptions
 {
-    public BlazorWebAppMode BlazorMode { get; set; } = BlazorWebAppMode.BlazorWebAssembly;
+    public BlazorWebAppMode BlazorMode { get; set; }
 
     private BlazorWebAppMode EffectiveBlazorMode
     {

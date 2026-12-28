@@ -6,7 +6,7 @@
     <header class="lp-legal-header">
         <h1>@Text("Title")</h1>
         <p class="lp-lede">@Text("Lede")</p>
-        <p class="lp-legal-meta">@Localizer[nameof(LandingStrings.LastUpdated), UpdatedOn.ToString("D", CurrentCulture)]</p>
+        <p class="lp-legal-meta">@Localizer[nameof(LandingStrings.LastUpdated), Site.Company.LegalUpdatedOn.ToString("D", CurrentCulture)]</p>
         <p class="lp-legal-notice" role="note">@Localizer[nameof(LandingStrings.LegalSampleNotice)]</p>
     </header>
 
@@ -37,7 +37,8 @@
     }
     else
     {
-        @foreach (var index in Enumerable.Range(1, SectionCount))
+        @* As many sections as the page has titles, Legal<Kind>1Title and on *@
+        @for (var index = 1; Localizer[$"Legal{kind}{index}Title"].ResourceNotFound is false; index++)
         {
             <section class="lp-legal-section">
                 <h2>@Text($"{index}Title")</h2>

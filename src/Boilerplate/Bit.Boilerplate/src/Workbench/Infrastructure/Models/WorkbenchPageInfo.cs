@@ -19,8 +19,11 @@ public sealed record WorkbenchPageInfo(string Key,
 
     public WorkbenchPageSwitch[] Switches { get; init; } = [];
 
-    /// <summary>False for a page that isn't a page of the app, like a landing page: the app's shell is never drawn around it, and it wears bit's own theme.</summary>
+    /// <summary>False for what the app shows in place of its shell, like its error card, and for a page that isn't a page of the app, like a landing page.</summary>
     public bool HasAppShell { get; init; } = true;
+
+    /// <summary>False for a page that wears bit's own theme, as one without the app's shell does unless it says otherwise.</summary>
+    public bool HasAppTheme { get => field || HasAppShell; init; }
 
     /// <summary>What the app's router would read from the address, such as a product's Id.</summary>
     public IReadOnlyDictionary<string, object?> RouteValues { get; init; } = new Dictionary<string, object?>();

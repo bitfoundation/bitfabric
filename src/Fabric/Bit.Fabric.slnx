@@ -54,9 +54,15 @@
     </Project>
   </Folder>
   <Folder Name="/LandingPage/">
-    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Shared/Bit.Fabric.LandingPage.Shared.csproj" />
-    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Films/Bit.Fabric.LandingPage.Films.csproj" />
-    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Diagrams/Bit.Fabric.LandingPage.Diagrams.csproj" />
+    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Shared/Bit.Fabric.LandingPage.Shared.csproj">
+      <Build Solution="DebugBlazorServer|*" Project="false" />
+    </Project>
+    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Films/Bit.Fabric.LandingPage.Films.csproj">
+      <Build Solution="DebugBlazorServer|*" Project="false" />
+    </Project>
+    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Diagrams/Bit.Fabric.LandingPage.Diagrams.csproj">
+      <Build Solution="DebugBlazorServer|*" Project="false" />
+    </Project>
     <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Client/Bit.Fabric.LandingPage.Client.csproj">
       <Build Solution="DebugBlazorServer|*" Project="false" />
     </Project>

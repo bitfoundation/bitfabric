@@ -6,7 +6,7 @@
 
 <section class="setting">
     <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TeamLogo)]</BitText>
-    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="inputs">
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="setting-inputs">
         <div class="team-logo">
             @if (Tenant.GetLogoUrl(AbsoluteServerAddress) is { } logoUrl)
             {
@@ -46,7 +46,7 @@
 
 <section class="setting">
     <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TeamAccentColor)]</BitText>
-    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.End" Gap="0.5rem 1rem" Class="inputs">
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.End" Gap="0.5rem 1rem" Class="setting-inputs">
         <BitColorPicker @bind-Value="accentColor"
                         Format="BitColorFormat.Hex"
                         ShowInputs ShowPreview
@@ -77,7 +77,7 @@
 
 <section class="setting">
     <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TeamWebsite)]</BitText>
-    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="inputs">
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="setting-inputs">
         <BitTextField @bind-Value="websiteUrl"
                       Immediate
                       Type="BitInputType.Url" InputMode="BitInputMode.Url"

@@ -12,7 +12,7 @@
             <div class="connected-text">
                 <BitText Typography="BitTypography.H5" Element="h2" Id="connected-title">@Localizer[nameof(AppStrings.MonitoringProjectIsConnected), project.Name ?? ""]</BitText>
                 <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" aria-live="polite">
-                    @(AllAnswered ? Localizer[nameof(AppStrings.MonitoringFirstChecksAllIn)] : Localizer[nameof(AppStrings.MonitoringFirstChecksFromEveryLocation)])
+                    @(AllAnswered ? Localizer[nameof(AppStrings.MonitoringFirstChecksAllIn)] : hasStoppedLooking ? Localizer[nameof(AppStrings.MonitoringFirstChecksNotAllIn)] : Localizer[nameof(AppStrings.MonitoringFirstChecksFromEveryLocation)])
                 </BitText>
                 @if (IsNamedAfterItsAddress(project))
                 {
@@ -29,7 +29,11 @@
             @foreach (var location in Locations)
             {
                 <li @key="location.Name" class="@(location.Answered is null ? "tone-nodata" : location.Answered.Value ? "tone-ok" : "tone-down")">
-                    @if (location.Answered is null)
+                    @if (location.Answered is null && hasStoppedLooking)
+                    {
+                        <BitIcon IconName="@BitIconName.Clock" />
+                    }
+                    else if (location.Answered is null)
                     {
                         <BitRingLoading CustomSize="18" AriaLabel="@Localizer[nameof(AppStrings.MonitoringCheckingFrom), location.Name]" />
                     }

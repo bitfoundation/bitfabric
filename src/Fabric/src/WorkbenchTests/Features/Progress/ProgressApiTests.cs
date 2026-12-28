@@ -131,7 +131,7 @@ public class ProgressApiTests
         var task = await Seen(id);
         var stopwatch = Stopwatch.StartNew();
 
-        var wait = client.GetStringAsync($"api/progress/{id}/wait?cursor={(long)(await Read(id))["cursor"]!}&agent=Claude%20Code", TestContext.CancellationToken);
+        var wait = client.GetStringAsync($"api/progress/{id}/wait?cursor={(await Read(id))["newestEvent"]}&agent=Claude%20Code", TestContext.CancellationToken);
 
         await user.Change(session => Assert.IsTrue(session.Answer(task, "domain", [], "test.example.com", "Sarah")));
 
@@ -151,7 +151,7 @@ public class ProgressApiTests
 
         Assert.AreEqual("fa", (string?)(await Read(id))["language"]);
 
-        var wait = client.GetStringAsync($"api/progress/{id}/wait?cursor={(long)(await Read(id))["cursor"]!}&agent=Claude%20Code", TestContext.CancellationToken);
+        var wait = client.GetStringAsync($"api/progress/{id}/wait?cursor={(await Read(id))["newestEvent"]}&agent=Claude%20Code", TestContext.CancellationToken);
 
         await user.Change(session => Assert.IsTrue(session.RemoveNote(task, "keys", "Sarah")));
 
@@ -160,7 +160,7 @@ public class ProgressApiTests
 
         Assert.AreEqual(("removed-note", "keys", "Never paste keys here.", "Sarah"), ((string?)note["kind"], (string?)note["note"], (string?)note["text"], (string?)note["by"]));
 
-        wait = client.GetStringAsync($"api/progress/{id}/wait?cursor={(long)removed["cursor"]!}&agent=Claude%20Code", TestContext.CancellationToken);
+        wait = client.GetStringAsync($"api/progress/{id}/wait?cursor={removed["cursor"]}&agent=Claude%20Code", TestContext.CancellationToken);
 
         await user.Change(session => Assert.IsTrue(session.RemoveEntry(task, task.Feed.Single().Id, "Sarah")));
 
@@ -182,7 +182,7 @@ public class ProgressApiTests
         Assert.AreEqual(("secret", file), ((string?)(await Read(id))["asks"]![0]!["kind"], (string?)(await Read(id))["asks"]![0]!["secret"]!["file"]));
         Assert.IsTrue(user.Session.CanStoreSecrets(task));
 
-        var wait = client.GetStringAsync($"api/progress/{id}/wait?cursor={(long)(await Read(id))["cursor"]!}&agent=Claude%20Code", TestContext.CancellationToken);
+        var wait = client.GetStringAsync($"api/progress/{id}/wait?cursor={(await Read(id))["newestEvent"]}&agent=Claude%20Code", TestContext.CancellationToken);
 
         Assert.IsNull(await user.Change(session => session.StoreSecret(task, task.Asks.Single(), $"  {secret} ", "Sarah", TestContext.CancellationToken)));
 
@@ -203,7 +203,7 @@ public class ProgressApiTests
     {
         var id = await Start(new { agent = "Claude Code", title = "Steps", steps = new object[] { new { id = "token", text = "Create a token", owner = "you", status = "doing" } } });
         var task = await Seen(id);
-        var cursor = (long)(await Read(id))["cursor"]!;
+        var cursor = long.Parse((string)(await Read(id))["newestEvent"]!, CultureInfo.InvariantCulture);
         var agent = server.Services.GetRequiredService<WorkbenchProgressAgent>();
 
         await client.PatchAsJsonAsync($"api/progress/{id}", new { log = "Still here" }, TestContext.CancellationToken);
@@ -253,6 +253,26 @@ public class ProgressApiTests
         var relative = await client.PostAsJsonAsync("api/progress", new { title = "Somewhere", workingTree = "src/Workbench" }, TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.BadRequest, relative.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task ATaskTheUserStops_Should_TellItsAgentAndStayToBeRead()
+    {
+        var id = await Start(new { agent = "Claude Code", title = "Deploy", report = "Half way", asks = new object[] { new { id = "key", question = "The key?", kind = "secret", secret = new { to = "file" } } } });
+        var task = await Seen(id);
+
+        Assert.IsNull(await user.Change(session => session.StoreSecret(task, task.Asks.Single(), "hunter2", "Sarah", TestContext.CancellationToken)));
+        Assert.IsTrue(File.Exists(WorkbenchSecrets.FilePath(id, "key")));
+
+        var waiting = server.Services.GetRequiredService<WorkbenchProgressAgent>().Wait("Claude Code", id, long.MaxValue - 1, TimeSpan.FromMinutes(1), TestContext.CancellationToken);
+
+        await user.Change(session => session.StopTask(task));
+
+        var (_, seen, _, _) = (await waiting.WaitAsync(TimeSpan.FromSeconds(20), TestContext.CancellationToken))!.Value;
+
+        Assert.AreEqual(WorkbenchProgressStatus.Stopped, seen.Status, "The agent's wait ends with it.");
+        Assert.AreEqual("Half way", seen.Report);
+        Assert.IsFalse(File.Exists(WorkbenchSecrets.FilePath(id, "key")), "Nobody uses the key any more.");
     }
 
     [TestMethod]

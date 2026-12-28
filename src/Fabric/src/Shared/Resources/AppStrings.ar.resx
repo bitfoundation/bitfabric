@@ -519,7 +519,7 @@
     <value>تم تفعيل الإشعارات</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>أرسلنا هذا الإشعار لتتأكد من وصول الإشعارات إلى هذا الجهاز. اضغط عليه لقراءة سياسة الخصوصية.</value>
+    <value>أرسلنا هذا الإشعار لتتأكد من وصول الإشعارات إلى هذا الجهاز. اضغط عليه لفتح التطبيق.</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>إصدار التطبيق</value>
@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>النظام</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>لوحة الإدارة</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>قائمة المهام</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>تعديل تعليمات روبوت دردشة الذكاء الاصطناعي</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>عرض حالة كل فحص سلامة وتفاصيل إخفاقه عبر /bitfabric/v1/health، والسماح لـ bit Fabric بقراءتها مع إعدادات التطبيق.</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>عرض لوحة التحكم</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>عرض أرقام لوحة التحكم ومخططات المنتجات والفئات.</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>إدارة المنتجات والفئات</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>إضافة المنتجات والفئات وتعديلها وحذفها. يشمل عرضها.</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>الاحتفاظ بقائمة مهام</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>إضافة المهام الخاصة وتعديلها وحذفها.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>عدد أجهزة المستخدم التي يمكنها فتح الصفحات التي تتطلب جلسة مميزة، مثل صفحات الإدارة هذه، في الوقت نفسه.</value>

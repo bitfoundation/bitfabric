@@ -221,6 +221,37 @@ public partial class ProjectMonitoringTests
         Assert.StartsWith("https://customer.example/oauth/authorize?", (await projects.StartConnect(new() { Address = "customer.example" }, TestContext.CancellationToken)).AuthorizeUrl);
     }
 
+    /// <summary>A document of 8 MB that doesn't say how long it is, is given up on at the client's limit.</summary>
+    [TestMethod]
+    public async Task AnAddressThatAnswersWithMegabytes_Should_BeRefused_WithoutReadingThemAll()
+    {
+        var document = new CountedStream(System.Text.Encoding.UTF8.GetBytes($$"""{"server":"https://customer.example/","padding":"{{new string('a', 8 * 1024 * 1024)}}"}"""));
+        var customerApp = new FakeCustomerApp();
+        customerApp.Streams["/.well-known/bit-app/v1.json"] = document;
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+
+        var found = await client.GetController<IMonitoringsController>().ProbeAddress(new() { Address = "customer.example" }, TestContext.CancellationToken);
+
+        Assert.AreNotEqual(AddressProbeOutcome.Found, found.Outcome, $"{document.BytesRead:N0} bytes were read.");
+        Assert.IsLessThan(2 * 1024 * 1024, document.BytesRead);
+    }
+
+    /// <summary>A stream that counts what is read of it and can't say how long it is, as a body without a Content-Length.</summary>
+    private sealed class CountedStream(byte[] bytes) : MemoryStream(bytes)
+    {
+        public long BytesRead { get; private set; }
+
+        public override bool CanSeek => false;
+
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            var read = await base.ReadAsync(buffer, cancellationToken);
+            BytesRead += read;
+            return read;
+        }
+    }
+
     [TestMethod]
     public async Task AnApiOnAnotherAddress_Should_BeFoundFromWhatTheAppSays()
     {
@@ -311,11 +342,15 @@ public partial class ProjectMonitoringTests
         await using var client = await SignInWithATeamOfTheirOwn(server);
         var projects = client.GetController<IMonitoringsController>();
 
+        customerApp.Address = customerApp.Server = "https://shop.example";
+        var shop = await Connect(projects, customerApp, "shop.example");
+        customerApp.Address = customerApp.Server = "https://customer.example";
+
         using var browser = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
 
         async Task<string> AnswerFor(int? localHttpPort)
         {
-            var start = await projects.StartConnect(new() { Address = "customer.example", LocalHttpPort = localHttpPort, LocalHttpNonce = localHttpPort is null ? null : "nonce" }, TestContext.CancellationToken);
+            var start = await projects.StartConnect(new() { Address = "customer.example", ProjectId = shop.ProjectId, Environment = "Test", LocalHttpPort = localHttpPort, LocalHttpNonce = localHttpPort is null ? null : "nonce" }, TestContext.CancellationToken);
             var authorize = QueryHelpers.ParseQuery(new Uri(start.AuthorizeUrl!).Query);
 
             using var answer = await browser.GetAsync(QueryHelpers.AddQueryString(authorize["redirect_uri"]!, new Dictionary<string, string?> { ["state"] = authorize["state"], ["code"] = "approved", ["iss"] = customerApp.Server }), TestContext.CancellationToken);
@@ -331,6 +366,7 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual("ExternalSignInCallback", interop["actionName"].ToString());
         Assert.StartsWith($"{PageUrls.AddProjectCallback}?state=", interop["url"].ToString(), "The add page's own address, which it recognizes.");
         Assert.Contains("code=approved", interop["url"].ToString());
+        Assert.Contains($"address=https%3A%2F%2Fcustomer.example&project={shop.ProjectId}", interop["url"].ToString(), "So the page can start over with both when the approval was declined.");
 
         // In a native app: to its local server, which hands it to the app.
         var native = new Uri(await AnswerFor(localHttpPort: 41234));

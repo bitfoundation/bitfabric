@@ -1,3 +1,20 @@
+// A browser can refuse storage, which Blazor Auto, and the page's own code, read without asking first: there they get one
+// that lasts as long as the page
+for (const name of ['localStorage', 'sessionStorage']) {
+    try {
+        if (window[name]) continue;
+    } catch { /* Refused */ }
+
+    const items = new Map();
+    Object.defineProperty(window, name, {
+        value: {
+            getItem: key => items.get(key) ?? null,
+            setItem: (key, value) => { items.set(key, `${value}`); },
+            removeItem: key => { items.delete(key); }
+        }
+    });
+}
+
 window.landing = {
     // Each asset's download, so a caller asking while it's under way waits for the same one
     assets: new Map(),
@@ -52,8 +69,60 @@ window.landing = {
             if (!button) return;
             button.click();
         }
+    },
+
+    // What only the next visit needs, which App.razor leaves idle in a template so it doesn't hold up this one
+    prefetchNextVisit() {
+        const links = document.getElementById('lp-next-visit');
+        if (links) document.head.append(links.content.cloneNode(true));
     }
 };
+
+// "Skip to content" takes the focus along, which Blazor's own way with a link inside the page leaves on the link
+document.addEventListener('click', event => {
+    const main = event.target instanceof Element && event.target.closest('.lp-skip') ? document.getElementById('main') : null;
+    if (!main) return;
+
+    event.preventDefault();
+    main.tabIndex = -1;
+    main.focus();
+}, true);
+
+// An email address typed into the waiting list's form, kept in the tab: Blazor draws the fields again, empty, when it starts and
+// when the page reloads, and WaitlistForm takes it back from here
+(() => {
+    const keep = input => {
+        if (input instanceof Element && input.closest('.lp-waitlist-email')) sessionStorage.setItem('lp-waitlist-email', input.value);
+    };
+
+    document.addEventListener('input', event => keep(event.target), true);
+
+    // Typed before this script arrived
+    document.querySelectorAll('.lp-waitlist-email input').forEach(input => { if (input.value) keep(input); });
+})();
+
+// Back and Forward return to where the visitor was: the browser restores the position while the page being left is still
+// shown, and gets no further down than that one is long
+(() => {
+    const positions = new Map();
+
+    addEventListener('scroll', () => positions.set(location.href, scrollY), { passive: true });
+    addEventListener('popstate', () => {
+        const top = positions.get(location.href);
+        if (top === undefined) return;
+
+        const until = performance.now() + 3000;
+        const restore = () => {
+            if (document.documentElement.scrollHeight >= top + innerHeight) {
+                scrollTo(0, top);
+            } else if (performance.now() < until) {
+                requestAnimationFrame(restore);
+            }
+        };
+
+        requestAnimationFrame(restore);
+    });
+})();
 
 // [mirror] the reconnect card's script - keep in sync with:
 // - src/Client/Boilerplate.Client.Core/Scripts/reconnect.ts

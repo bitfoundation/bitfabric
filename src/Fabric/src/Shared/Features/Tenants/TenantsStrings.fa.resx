@@ -152,7 +152,7 @@
     <value>نام تیم '{0}' تکراری است.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} باید یک نام ساب‌دامین معتبر شامل حروف کوچک، اعداد و خط تیره باشد (مثلا my-team).</value>
+    <value>{0} باید از حروف کوچک، اعداد و خط تیره تشکیل شود (مثلا my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>نام تیم را وارد کنید</value>

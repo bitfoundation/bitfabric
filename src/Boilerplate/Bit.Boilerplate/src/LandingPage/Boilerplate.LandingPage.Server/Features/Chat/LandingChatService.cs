@@ -17,11 +17,8 @@ public sealed partial class LandingChatService(IServiceProvider serviceProvider,
     IStringLocalizerFactory localizerFactory,
     ILogger<LandingChatService> logger)
 {
-    /// <summary>The longest question; the chat's text box takes no more (See LandingChatSurface).</summary>
-    public const int MaxTurnLength = 1_000;
-
-    /// <summary>The longest answer sent back as part of the conversation: well over what AI:ChatOptions:MaxOutputTokens lets the model write.</summary>
-    public const int MaxAnswerLength = 8_000;
+    /// <summary>The longest answer sent back as part of the conversation: over what AI:ChatOptions:MaxOutputTokens lets the model write, at about four characters a token.</summary>
+    public const int MaxAnswerLength = 4_000;
 
     /// <summary>
     /// Answers a question once it's within the visitor's allowance (See LandingChatEndpoints.AddLandingChat). The one way in
@@ -97,7 +94,8 @@ public sealed partial class LandingChatService(IServiceProvider serviceProvider,
 
                 evt = events.Current;
             }
-            catch (Exception exp) when (exp is not OperationCanceledException)
+            // A cancellation the visitor didn't ask for is the provider's: it stopped answering
+            catch (Exception exp) when (exp is not OperationCanceledException || cancellationToken.IsCancellationRequested is false)
             {
                 LogModelFailed(logger, exp, siteKey!);
             }
@@ -123,9 +121,9 @@ public sealed partial class LandingChatService(IServiceProvider serviceProvider,
         => [.. keys.Select(LandingSites.Find).OfType<LandingSite>().Select(site => site.Key).Distinct().Take(3)];
 
     /// <summary>
-    /// The newest turns of the conversation, as the model reads them (See LandingChatContext.MaxTurns), or null when one of
-    /// them is too long or the last isn't the visitor's question. Older turns are left out rather than refused, so a long
-    /// conversation goes on.
+    /// The newest turns of the conversation, as the model reads them (See LandingChatContext.MaxTurns), or null when the last
+    /// one is too long or isn't the visitor's question. Older turns are left out, and the ones before the last cut to their
+    /// limit, rather than refused, so the conversation goes on.
     /// </summary>
     private static ChatMessage[]? Turns(BitAiRequest request)
     {
@@ -135,10 +133,12 @@ public sealed partial class LandingChatService(IServiceProvider serviceProvider,
                                                   .Where(turn => turn.Text.Length > 0)
                                                   .TakeLast(LandingChatContext.MaxTurns)];
 
-        if (turns is not { Length: > 0 } || turns[^1].Role != ChatRole.User)
+        if (turns is not { Length: > 0 } || turns[^1].Role != ChatRole.User || turns[^1].Text.Length > LandingChatContext.MaxQuestionLength)
             return null;
 
-        return turns.All(turn => turn.Text.Length <= (turn.Role == ChatRole.User ? MaxTurnLength : MaxAnswerLength)) ? turns : null;
+        return [.. turns.Select(turn => new ChatMessage(turn.Role, Cut(turn.Text, turn.Role == ChatRole.User ? LandingChatContext.MaxQuestionLength : MaxAnswerLength)))];
+
+        static string Cut(string text, int length) => text.Length > length ? text[..length] : text;
     }
 
     private static string? ContextValue(BitAiRequest request, string key)
@@ -227,8 +227,8 @@ public static partial class LandingChatEndpoints
 
             if (settings.AI.OpenAI.ChatUseResponsesApi)
             {
-                // Nothing is kept on the provider's side, as with /v1/chat/completions: the visitor's browser keeps the
-                // conversation and sends it with every question
+                // The provider stores no answer to go on from, as with /v1/chat/completions: the visitor's browser keeps the
+                // conversation and sends it with every question. What it keeps for a while otherwise is in its own terms.
                 chatClient.ConfigureOptions(options => options.RawRepresentationFactory ??= _ => new OpenAI.Responses.CreateResponseOptions { StoredOutputEnabled = false });
             }
 #pragma warning restore OPENAI001
@@ -275,9 +275,10 @@ public static partial class LandingChatEndpoints
 
             endpoint.RequestDelegate = context =>
             {
+                // A sandboxed frame names itself "null", which is no address and so no page of this site
                 if (context.Request.Headers.Origin is [{ } origin, ..]
-                    && Uri.TryCreate(origin, UriKind.Absolute, out var originUri)
-                    && string.Equals(originUri.Authority, context.Request.Host.Value, StringComparison.OrdinalIgnoreCase) is false)
+                    && (Uri.TryCreate(origin, UriKind.Absolute, out var originUri) is false
+                        || string.Equals(originUri.Authority, context.Request.Host.Value, StringComparison.OrdinalIgnoreCase) is false))
                 {
                     context.Response.StatusCode = StatusCodes.Status403Forbidden;
                     return Task.CompletedTask;

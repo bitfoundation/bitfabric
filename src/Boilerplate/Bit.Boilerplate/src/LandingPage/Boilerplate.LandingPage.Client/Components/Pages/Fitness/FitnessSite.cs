@@ -35,7 +35,8 @@ public static class FitnessSite
             Phone = "+45 32 55 01 87",
             RegistrationNumber = "CVR 41234567",
             VatId = "DK41234567",
-            Representative = "Freja Holm"
+            Representative = "Freja Holm",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }

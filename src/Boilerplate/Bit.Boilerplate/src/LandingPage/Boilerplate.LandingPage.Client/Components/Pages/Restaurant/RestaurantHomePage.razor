@@ -15,10 +15,13 @@
             <p class="restaurant-pill"><BitIcon IconName="@BitIconName.Calendar" /> @C[nameof(RestaurantStrings.HeroEyebrow), LaunchDay]</p>
             <h1 id="restaurant-hero-title">@C[nameof(RestaurantStrings.HeroTitleStart)] <em>@C[nameof(RestaurantStrings.HeroTitleEm)]</em> @C[nameof(RestaurantStrings.HeroTitleEnd)]</h1>
             <p class="lp-lede">@C[nameof(RestaurantStrings.HeroLede)]</p>
-            <div class="restaurant-launch">
-                <p class="restaurant-launch-label">@C[nameof(RestaurantStrings.CountdownTitle)]</p>
-                <Countdown Target="RestaurantSite.LaunchDate" Units="units" Label="@C[nameof(RestaurantStrings.CountdownLabel), LaunchDay]" Class="restaurant-countdown" />
-            </div>
+            @if (RestaurantSite.LaunchDate > DateTimeOffset.UtcNow)
+            {
+                <div class="restaurant-launch">
+                    <p class="restaurant-launch-label">@C[nameof(RestaurantStrings.CountdownTitle)]</p>
+                    <Countdown Target="RestaurantSite.LaunchDate" Units="units" Label="@C[nameof(RestaurantStrings.CountdownLabel), LaunchDay]" Class="restaurant-countdown" />
+                </div>
+            }
             <div class="restaurant-hero-cta">
                 <BitButton Href="@Link("#waitlist")" IconName="@BitIconName.Ringer">@C[nameof(RestaurantStrings.HeroCta)]</BitButton>
                 <p class="restaurant-hero-perk"><BitIcon IconName="@BitIconName.Coffee" /> @C[nameof(RestaurantStrings.HeroPerk)]</p>
@@ -47,6 +50,7 @@
                      Variant="LandingChatVariant.Inline"
                      Suggestions="suggestions"
                      Placeholder="@C[nameof(RestaurantStrings.AskPlaceholder)]"
+                     HandoffUrl="@($"mailto:{RestaurantSite.Info.Company.Email}")"
                      Class="restaurant-chat" />
     </div>
 </section>
@@ -89,7 +93,7 @@
         <div class="restaurant-waitlist-form">
             <h2 id="restaurant-waitlist-title">@C[nameof(RestaurantStrings.WaitlistTitle)]</h2>
             <p class="lp-lede">@C[nameof(RestaurantStrings.WaitlistBody), LaunchDay]</p>
-            <WaitlistForm Site="RestaurantSite.Info" Platforms="waitlistPlatforms" ShowName Class="restaurant-form" />
+            <WaitlistForm Site="RestaurantSite.Info" Platforms="waitlistPlatforms" Class="restaurant-form" />
         </div>
     </div>
 </section>

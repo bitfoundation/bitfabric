@@ -1,7 +1,7 @@
 namespace Bit.Fabric.Workbench.Components.Shell;
 
 /// <summary>
-/// Announces the agent's replies in dev mode with a tone and a vibration, and with a system notification when
+/// Announces the agent's replies, in dev mode and to an invited guest, with a tone and a vibration, and with a system notification when
 /// "Notify me" is on. It renders nothing and sits in the Workbench layout, so it works on every shell page.
 /// </summary>
 public partial class ReplyNotifier
@@ -29,7 +29,7 @@ public partial class ReplyNotifier
     /// </summary>
     private async Task Announce()
     {
-        if (session.CanWrite is false)
+        if (session.ReachesAgents is false)
             return;
 
         var replies = session.Threads

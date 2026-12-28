@@ -8,9 +8,10 @@ public partial class WaitlistConfirmationEmail
 
     [Parameter] public string AccentColor { get; set; } = "#17171A";
 
-    [Parameter] public Uri ConfirmUrl { get; set; } = default!;
+    [Parameter] public LandingCompany Company { get; set; } = default!;
+
+    /// <summary>Null for whoever confirmed before and joins again, whose email says that they are on the list.</summary>
+    [Parameter] public Uri? ConfirmUrl { get; set; }
 
     [Parameter] public Uri UnsubscribeUrl { get; set; } = default!;
-
-    [Parameter] public int Position { get; set; }
 }

@@ -15,7 +15,7 @@
         case WorkbenchProgressAskKind.Choice:
             <BitChoiceGroup TItem="BitChoiceGroupItem<string>" TValue="string"
                             Items="choiceItems"
-                            Value="@picked.FirstOrDefault()"
+                            Value="@Picked.FirstOrDefault()"
                             ValueChanged="(string? value) => Pick(value)"
                             AriaLabelledBy="@HeadingId"
                             Dir="@WorkbenchTextDirection.ToBitDir(TaskDirection)"
@@ -23,7 +23,7 @@
                             Class="ask-options">
                 <ItemLabelTemplate Context="item">
                     <span>
-                        <span class="ask-option">@item.Text</span>
+                        <span class="ask-option as-written" dir="@WorkbenchTextDirection.Of(item.Text, TaskDirection)">@item.Text</span>
                         @if (IsRecommended(item.Value))
                         {
                             <BitTag Text="@RecommendedText" Size="BitSize.Small" Color="BitColor.Success" Variant="BitVariant.Outline" Class="ask-recommended" />
@@ -38,12 +38,12 @@
                 @foreach (var option in Ask.Options)
                 {
                     <BitCheckbox @key="option"
-                                 Value="picked.Contains(option)"
+                                 Value="Picked.Contains(option)"
                                  ValueChanged="(bool on) => Toggle(option, on)"
                                  Dir="@WorkbenchTextDirection.ToBitDir(TaskDirection)"
                                  Disabled="CanAnswer is false">
                         <LabelTemplate>
-                            <span class="ask-option">@option</span>
+                            <span class="ask-option as-written" dir="@WorkbenchTextDirection.Of(option, TaskDirection)">@option</span>
                             @if (IsRecommended(option))
                             {
                                 <BitTag Text="@RecommendedText" Size="BitSize.Small" Color="BitColor.Success" Variant="BitVariant.Outline" Class="ask-recommended" />
@@ -64,10 +64,12 @@
             <div class="ask-secret">
                 <BitTextField @bind-Value="secret"
                               Immediate
-                              Type="BitInputType.Password"
-                              CanRevealPassword
+                              Multiline
+                              Rows="3"
+                              Styles="@(new() { Input = "-webkit-text-security:disc" })"
                               AutoComplete="off"
-                              OnEnter="Store"
+                              SpellCheck="false"
+                              OnKeyDown="StoreOnCtrlEnter"
                               Placeholder="@Localizer[nameof(WorkbenchStrings.ProgressSecretPlaceholder)]"
                               AriaLabel="@Ask.Question"
                               Class="ask-secret-field" />
@@ -82,14 +84,15 @@
     else if (CanAnswer)
     {
         <div class="ask-text">
-            <BitTextField @bind-Value="text"
+            <BitTextField Value="@Text"
+                          ValueChanged="(string? text) => Write(text)"
                           Immediate
                           Multiline="Ask.Kind is WorkbenchProgressAskKind.Text || HasSuggestion"
                           Rows="@(Ask.Kind is WorkbenchProgressAskKind.Text ? 3 : 2)"
                           OnKeyDown="SendOnCtrlEnter"
                           Placeholder="@Placeholder"
                           data-suggestion="@ShownSuggestion"
-                          AriaLabel="@(Ask.Kind is WorkbenchProgressAskKind.Text ? Ask.Question : Localizer[nameof(WorkbenchStrings.ProgressAddNote)].Value)"
+                          AriaLabel="@(Ask.Kind is WorkbenchProgressAskKind.Text ? Ask.Question : Localizer[nameof(WorkbenchStrings.ProgressNotePlaceholder)].Value)"
                           MaxLength="WorkbenchProgressDocument.MaxTextLength" />
         </div>
 
@@ -101,9 +104,9 @@
             }
             else
             {
-                <BitButton IconName="@BitIconName.Send" Title="Ctrl+Enter" Disabled="CanSend is false" OnClick="() => Send(picked)">@Localizer[nameof(WorkbenchStrings.ProgressSendAnswer)]</BitButton>
+                <BitButton IconName="@BitIconName.Send" Title="Ctrl+Enter" Disabled="CanSend is false" OnClick="() => Send(Picked)">@Localizer[nameof(WorkbenchStrings.ProgressSendAnswer)]</BitButton>
             }
-            <DictationButton Value="@text" ValueChanged="(string? heard) => text = heard" />
+            <DictationButton Value="@Text" ValueChanged="(string? heard) => Write(heard)" />
             @if (ShownSuggestion is not null)
             {
                 <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Lightbulb" OnClick="TakeSuggestion" Class="ask-suggestion">

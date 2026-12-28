@@ -273,6 +273,9 @@
     <data name="ReduceMotion" xml:space="preserve">
         <value>Bewegung reduzieren</value>
     </data>
+    <data name="IncreaseContrast" xml:space="preserve">
+        <value>Kontrast erhöhen</value>
+    </data>
     <data name="ColorVision" xml:space="preserve">
         <value>Farbsehen</value>
     </data>
@@ -313,7 +316,10 @@
         <value>Verstanden. Sobald sich ein KI-Agent verbindet, erledigt er das für Sie. Dazu bitten Sie einfach die KI, die Sie verwenden, das Projekt Workbench auszuführen.</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
-        <value>Diese Kopie ist geteilt, daher bleibt Ihr Kommentar nur in diesem Tab. Bitten Sie in Ihrem eigenen Projekt einfach die KI, die Sie verwenden, das Projekt Workbench auszuführen, dann kümmert sie sich um Kommentare wie diesen.</value>
+        <value>Dieser Link ist nur zum Ansehen, daher bleibt Ihr Kommentar in diesem Tab und ist nach dem Neuladen weg. Wer ihn geteilt hat, kann Ihnen einen Link zum Kommentieren schicken.</value>
+    </data>
+    <data name="CommentNotSaved" xml:space="preserve">
+        <value>Ihr Kommentar konnte nicht gespeichert werden. Er steht noch hier; versuchen Sie es gleich noch einmal.</value>
     </data>
     <data name="AgentListening" xml:space="preserve">
         <value>{0} wartet auf Kommentare</value>
@@ -451,7 +457,7 @@
         <value>Kommentar anheften</value>
     </data>
     <data name="ReplyNotifications" xml:space="preserve">
-        <value>Benachrichtigen, wenn der Agent antwortet</value>
+        <value>Benachrichtigen, wenn ein Agent antwortet oder mich braucht</value>
     </data>
     <data name="NotificationsBlocked" xml:space="preserve">
         <value>Der Browser blockiert Benachrichtigungen dieser Website. Erlauben Sie sie in den Website-Einstellungen.</value>
@@ -484,7 +490,7 @@
         <value>Behalten Sie die Platzhalter in geschweiften Klammern so bei, wie sie im Originaltext stehen, sonst kann die Seite diesen Text nicht anzeigen.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Ton bei Antworten des Agenten stummschalten</value>
+        <value>Töne der Werkbank stummschalten</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Nur für schnelle/einfache Änderungen. Alles andere schreiben Sie in den Tab „Review“, der Agent kümmert sich darum.</value>
@@ -628,7 +634,7 @@
         <value>Diktieren</value>
     </data>
     <data name="DictateIn" xml:space="preserve">
-        <value>Sprechen statt tippen ({0})</value>
+        <value>Sprechen statt tippen ({0}). Ihr Browser sendet das Gehörte möglicherweise an seinen Hersteller.</value>
     </data>
     <data name="StopDictation" xml:space="preserve">
         <value>Zuhören beenden</value>
@@ -660,9 +666,6 @@
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Geteilt mit {0}</value>
     </data>
-    <data name="ShareNeedsAgent" xml:space="preserve">
-        <value>Zum Teilen muss ein KI-Agent mit der Werkbank verbunden sein</value>
-    </data>
     <data name="ShareAsking" xml:space="preserve">
         <value>Ihr Agent wird um einen Link gebeten…</value>
     </data>
@@ -674,6 +677,9 @@
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
         <value>Noch hat kein Agent die Anfrage übernommen. Falls Ihrer es nicht tut, bitten Sie ihn im Chat, die Werkbank mit bit share zu teilen.</value>
+    </data>
+    <data name="ShareNotMade" xml:space="preserve">
+        <value>Ihr Agent hat die Anfrage übernommen, aber den Link noch nicht geschickt. Fragen Sie ihn im Chat, oder brechen Sie ab und fragen Sie erneut an.</value>
     </data>
     <data name="ShareQrCode" xml:space="preserve">
         <value>QR-Code des Links</value>
@@ -694,7 +700,7 @@
         <value>Nur {0} kann ihn öffnen, jeweils nach einem Code, den Cloudflare per E-Mail schickt. Er funktioniert, solange dieser Computer, die Werkbank und das bit share des Agenten laufen.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
-        <value>Was sie tun können</value>
+        <value>Mit diesem Link können sie</value>
     </data>
     <data name="ShareViewOnly" xml:space="preserve">
         <value>Nur ansehen</value>
@@ -703,7 +709,7 @@
         <value>Ansehen und kommentieren</value>
     </data>
     <data name="ShareProgressNote" xml:space="preserve">
-        <value>Ein Link zu „Fortschritt“ zeigt ihnen die Aufgaben der Agenten und lässt sie den Agenten antworten und schreiben.</value>
+        <value>Dieser Link zeigt ihnen auch die Aufgaben der Agenten und lässt sie den Agenten antworten und schreiben.</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Teilen beenden</value>
@@ -737,6 +743,9 @@
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
         <value>Kein KI-Agent ist mit der Werkbank verbunden. Bitten Sie Ihren, sie zu starten.</value>
+    </data>
+    <data name="ShareMayHaveStopped" xml:space="preserve">
+        <value>Kein KI-Agent ist verbunden, daher funktioniert dieser Link vielleicht nicht mehr. Öffnen Sie ihn zur Probe, bevor Sie ihn verschicken.</value>
     </data>
     <data name="ShareTryAgain" xml:space="preserve">
         <value>Erneut versuchen</value>

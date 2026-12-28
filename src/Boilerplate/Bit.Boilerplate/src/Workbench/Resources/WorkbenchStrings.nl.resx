@@ -612,6 +612,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>Zijpaneel</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>Berichtvenster</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Snackbars</value>
     </data>
@@ -747,13 +750,13 @@
     <data name="CategoryLandingPages" xml:space="preserve">
         <value>Landingspagina's</value>
     </data>
-    <data name="LandingMinimalTitle" xml:space="preserve">
-        <value>Landingspagina: Notch</value>
+    <data name="LandingTitle" xml:space="preserve">
+        <value>Landingspagina</value>
     </data>
-    <data name="LandingMinimalDescription" xml:space="preserve">
-        <value>Een van de voorbeelden van de landingspagina, met een eigen thema en zonder de app-schil eromheen: een wachtlijst, een werkende telefoondemo, licht en donker, en rechts-naar-links.</value>
+    <data name="LandingDescription" xml:space="preserve">
+        <value>De voorbeelden van de landingspagina, elk met een eigen thema en zonder de app-schil eromheen: de startpagina, de juridische pagina's en de wachtlijst met haar e-mails, licht en donker, en rechts-naar-links.</value>
     </data>
-    <data name="LandingMinimalCaption" xml:space="preserve">
+    <data name="LandingCaption" xml:space="preserve">
         <value>Eén regel per dag</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
@@ -785,6 +788,36 @@
     </data>
     <data name="LandingPageNotFound" xml:space="preserve">
         <value>Ontbrekende pagina</value>
+    </data>
+    <data name="LandingSwitchSample" xml:space="preserve">
+        <value>Voorbeeld</value>
+    </data>
+    <data name="LandingPageConfirm" xml:space="preserve">
+        <value>E-mailadres bevestigen</value>
+    </data>
+    <data name="LandingPageUnsubscribe" xml:space="preserve">
+        <value>Van de wachtlijst af</value>
+    </data>
+    <data name="LandingPageError" xml:space="preserve">
+        <value>Foutpagina</value>
+    </data>
+    <data name="LandingPageConfirmationEmail" xml:space="preserve">
+        <value>Bevestigingsmail</value>
+    </data>
+    <data name="LandingPageAlreadyJoinedEmail" xml:space="preserve">
+        <value>E-mail, al op de lijst</value>
+    </data>
+    <data name="LandingPageLaunchEmail" xml:space="preserve">
+        <value>Lanceringsmail</value>
+    </data>
+    <data name="LandingSwitchSuggestion" xml:space="preserve">
+        <value>Taalsuggestie</value>
+    </data>
+    <data name="LandingSuggestionHidden" xml:space="preserve">
+        <value>Verborgen</value>
+    </data>
+    <data name="LandingSuggestionShown" xml:space="preserve">
+        <value>Als de browsertaal anders is</value>
     </data>
     <data name="Progress" xml:space="preserve">
         <value>Voortgang</value>
@@ -1424,5 +1457,20 @@ Meer in [je instellingen](/settings).</value>
     </data>
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>Opnieuw beginnen</value>
+    </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>Foutkaart</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>Wat de app in plaats van al het andere toont als een pagina mislukt terwijl ze wordt opgebouwd.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>De fout</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>Onbekend voor de app</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>Met een bericht voor de gebruiker</value>
     </data>
 </root>

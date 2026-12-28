@@ -13,6 +13,8 @@ public partial class ShareDialog
 {
     // How long a request or a stop waits for an agent before the dialog says what to do.
     private static readonly TimeSpan slowAfter = TimeSpan.FromSeconds(30);
+    // Making a link takes longer than taking the request.
+    private static readonly TimeSpan makingIsSlowAfter = TimeSpan.FromMinutes(2);
     private static readonly TimeSpan checkEvery = TimeSpan.FromSeconds(5);
 
     private const string ViewOnly = "view";
@@ -22,7 +24,6 @@ public partial class ShareDialog
     private bool isWatching;
     private string? access = ViewOnly;
     private string? mail;
-    private string? inviteKey;
     private (string Link, string Image)? qrCode;
     private Timer? slowTimer;
 
@@ -54,6 +55,7 @@ public partial class ShareDialog
     private bool IsTakingLong => Link switch
     {
         { Status: WorkbenchShareStatus.Requested } link => DateTimeOffset.UtcNow - link.RequestedAt > slowAfter,
+        { Status: WorkbenchShareStatus.Preparing } link => DateTimeOffset.UtcNow - link.At > makingIsSlowAfter,
         { Status: WorkbenchShareStatus.Stopping } link => DateTimeOffset.UtcNow - link.At > slowAfter,
         _ => false
     };
@@ -64,14 +66,17 @@ public partial class ShareDialog
     /// </summary>
     private bool IsOnProgress => $"{new Uri(NavigationManager.Uri).AbsolutePath}/".StartsWith($"{WorkbenchUrls.Progress}/", StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>The agent's link to the page the user is on, with the invite key when the people on it can comment or see the tasks.</summary>
+    /// <summary>Whether the link carries the invite key: its people can comment, and see and answer the agents' tasks.</summary>
+    private bool Invites => IsOnProgress || access is ViewAndComment;
+
+    /// <summary>The agent's link to the page the user is on, with the invite key when it invites.</summary>
     private string ShownLink
     {
         get
         {
             var link = $"{Link!.Url!.TrimEnd('/')}/{NavigationManager.ToBaseRelativePath(NavigationManager.Uri)}";
 
-            return IsOnProgress || access is ViewAndComment ? QueryHelpers.AddQueryString(link, WorkbenchReviewers.QueryName, inviteKey ??= WorkbenchReviewers.Key) : link;
+            return Invites ? QueryHelpers.AddQueryString(link, WorkbenchReviewers.QueryName, WorkbenchReviewers.Key) : link;
         }
     }
 
@@ -124,7 +129,7 @@ public partial class ShareDialog
     /// </summary>
     private void WatchTheWait()
     {
-        var waits = Link is { Status: WorkbenchShareStatus.Requested or WorkbenchShareStatus.Stopping };
+        var waits = Link is { Status: WorkbenchShareStatus.Requested or WorkbenchShareStatus.Preparing or WorkbenchShareStatus.Stopping };
 
         if (waits == isWatching)
             return;
@@ -136,12 +141,12 @@ public partial class ShareDialog
 
     private void Forget() => session.ForgetShare();
 
-    private async Task Copy(string link)
+    private async Task Copy()
     {
         // A browser can refuse the clipboard to a copy that arrives after a server round trip; Safari always does.
         try
         {
-            await clipboard.WriteText(link);
+            await clipboard.WriteText(ShownLink);
         }
         catch (JSException)
         {

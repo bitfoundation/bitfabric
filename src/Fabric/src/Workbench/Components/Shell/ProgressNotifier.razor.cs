@@ -1,7 +1,7 @@
 namespace Bit.Fabric.Workbench.Components.Shell;
 
 /// <summary>
-/// Calls the user back when an agent needs them: a new question or a step only they can take plays a chime, unless the
+/// Calls the user, or an invited guest, back when an agent needs them: a new question or a step only they can take plays a chime, unless the
 /// Workbench is muted, vibrates a phone, shows a notification when "Notify me" is on, and the tab's title counts what waits.
 /// A task that ends plays a shorter sound. It renders nothing and sits in the Workbench layout, so it works on every page.
 /// </summary>
@@ -71,10 +71,13 @@ public partial class ProgressNotifier
 
         var ended = session.Tasks.Where(task => task.IsFinished).Select(task => (Task: task, Key: $"{task.Id}/end/{task.Status}")).ToList();
 
-        await ShowCount(waiting.Count);
+        // Settled before anything is awaited, as the next change may come meanwhile. What no longer waits is forgotten, so it rings when it comes back.
+        known.IntersectWith([.. waiting.Select(item => item.Key), .. ended.Select(item => item.Key)]);
 
         var fresh = waiting.Where(item => known.Add(item.Key) && item.At > startedAt).ToList();
         var finished = ended.Where(item => known.Add(item.Key) && item.Task.UpdatedAt > startedAt).ToList();
+
+        await ShowCount(waiting.Count);
 
         if (fresh.Count > 0)
         {

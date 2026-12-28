@@ -190,15 +190,15 @@ public class WorkbenchProgressDocumentTests
 
         Edit(() => WorkbenchProgressDocument.Answer(Progress, "t", "a", [], "test.example.com", "Sarah"));
         Edit(() => WorkbenchProgressDocument.Answer(Progress, "t", "b", ["US"], null, "Sarah"));
-        Edit(() => WorkbenchProgressDocument.RemoveEntry(Progress, "t", Task().Feed.Single(e => e.RefId == "a").Id, "Sarah"));
+        Assert.IsFalse(Edit(() => WorkbenchProgressDocument.RemoveEntry(Progress, "t", Task().Feed.Single(e => e.RefId == "a").Id, "Sarah")), "The agent may not have read the answer yet.");
         Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(asks: [new("c", null, null, null, null, null, Withdraw: true)])));
 
         Assert.AreSequenceEqual(new[] { "a", "b", "c" }, Task().Asks.Select(a => a.Id).ToArray(), "Nothing is dropped until a new question comes.");
 
         Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(asks: [new("d", "Plan?", null, null, null, null)])));
 
-        Assert.AreSequenceEqual(new[] { "b", "d" }, Task().Asks.Select(a => a.Id).ToArray(), "The answer whose line was removed and the withdrawn question go.");
-        Assert.AreEqual(("Region?", "US"), (Task().Asks[0].Question, Task().Asks[0].Answer!.Choices.Single()));
+        Assert.AreSequenceEqual(new[] { "a", "b", "d" }, Task().Asks.Select(a => a.Id).ToArray(), "The withdrawn question goes.");
+        Assert.AreEqual(("Region?", "US"), (Task().Asks[1].Question, Task().Asks[1].Answer!.Choices.Single()));
     }
 
     [TestMethod]
@@ -227,7 +227,7 @@ public class WorkbenchProgressDocumentTests
         Assert.AreEqual(("cheaper", "Sarah"), (task.Asks[1].Answer!.Text, task.Asks[1].Answer!.By));
         Assert.AreSequenceEqual(new[] { "Online", "Gift card" }, task.Asks[2].Answer!.Choices);
         Assert.AreEqual(4, task.Feed.Count(e => e.Kind is WorkbenchProgressEntryKind.Answer));
-        Assert.IsGreaterThan(0L, task.Cursor);
+        Assert.IsGreaterThan(0L, task.NewestEvent);
     }
 
     [TestMethod]
@@ -339,7 +339,7 @@ public class WorkbenchProgressDocumentTests
         Assert.AreEqual((WorkbenchProgressEntryKind.NoteRemoved, "keys", "Never paste keys here.", "Sarah"), (task.Removed[0].Kind, task.Removed[0].RefId, task.Removed[0].Text, task.Removed[0].Author));
         Assert.AreEqual((WorkbenchProgressEntryKind.EntryRemoved, line.Id, "Started"), (task.Removed[1].Kind, task.Removed[1].RefId, task.Removed[1].Text));
         Assert.IsTrue(task.Removed.All(r => r.FromYou));
-        Assert.AreEqual(task.Removed[1].Sequence, task.Cursor, "The agent waits from after what the user removed.");
+        Assert.AreEqual(task.Removed[1].Sequence, task.NewestEvent, "The agent waits from after what the user removed.");
 
         // An agent that sends its notes again doesn't bring back the one the user removed; a new one comes in.
         Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(notes: [new("keys", "warning", "Never paste keys here."), new("keys-2", "info", "Keys go on the Progress page.")])));
@@ -468,9 +468,8 @@ public class WorkbenchProgressDocumentTests
 
         Assert.AreEqual(indented, Task().Plan, "A plan keeps its Markdown as sent, leading spaces included.");
 
-        Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", new(null, null, null, null, null, null, null, null, null, Plan: new string('a', WorkbenchProgressDocument.MaxPlanLength + 10))));
-
-        Assert.AreEqual(WorkbenchProgressDocument.MaxPlanLength, Task().Plan!.Length, "A plan past its limit is cut.");
+        Assert.IsNotNull(WorkbenchProgressDocument.Check(new(null, null, null, null, null, null, null, null, null, Plan: new string('a', WorkbenchProgressDocument.MaxPlanLength + 1)), Task()), "A plan past its limit is refused, not cut.");
+        Assert.IsNull(WorkbenchProgressDocument.Check(new(null, null, null, null, null, null, null, null, null, Plan: new string('a', WorkbenchProgressDocument.MaxPlanLength)), Task()));
 
         Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", new(null, null, null, null, null, null, null, null, null, Plan: " ")));
 
@@ -535,7 +534,7 @@ public class WorkbenchProgressDocumentTests
         Assert.IsTrue(Edit(() => WorkbenchProgressDocument.Touch(Progress, "t", "Codex")));
         Assert.AreEqual(1, updates, "Another agent is recorded at once.");
 
-        document.Transact(_ => Progress.GetMap("t")!.Set("seenAt", (DateTimeOffset.UtcNow - WorkbenchReviewAgentInfo.RecordedEvery).ToString("O")));
+        document.Transact(_ => Progress.GetMap("t")!.Set("seenAt", (DateTimeOffset.UtcNow - WorkbenchProgressDocument.SeenEvery).ToString("O")));
         updates = 0;
 
         Assert.IsTrue(Edit(() => WorkbenchProgressDocument.Touch(Progress, "t", "Codex")));

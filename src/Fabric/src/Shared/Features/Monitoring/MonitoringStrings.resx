@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>Approved. bit Fabric is reading your app's health for the first time…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>The project wasn't added</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>Add it again</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>Connecting didn't finish</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>Your app's address</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>The address your customers open. bit Fabric finds where its health report is, then asks you to approve it in your app's own sign-in page.</value>
+    <value>The address where people sign in to your app. bit Fabric finds its health report, then asks you to approve it there.</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>Find my app</value>
@@ -254,7 +251,7 @@
     <value>Its health report is on its server,</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>Your team already watches it; approving again reconnects it.</value>
+    <value>It's already in {0}; approving again reconnects it.</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>If it's already one of your team's projects, it joins that project once you approve.</value>
@@ -272,19 +269,19 @@
     <value>Approve in your app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Your app asks you to sign in with two-step verification and approve reading its health. By design, its data and its users never reach bit Fabric.</value>
+    <value>Your app asks you to sign in with two-step verification and approve what bit Fabric reads, listed below.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>No bit Fabric app answered there</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>If it's made with bit Fabric but older, an update lets it share its health:</value>
+    <value>If it's your app, made with an older bit Fabric, give this to your AI assistant or to whoever built it:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} didn't answer</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>Check the address for a typo, and that the app is published and opens in your browser. Then try again.</value>
+    <value>Check the address for a typo, and that the app is published and opens in your browser. If it does, a firewall or another protection in front of it may be blocking bit Fabric. Then try again.</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>Loading the project</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>Reconnect</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>Reconnect {0}</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>A cache answers for your home page</value>
@@ -446,10 +446,10 @@
     <value>Your app's sign-in doesn't accept approvals from other apps yet.</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>This approval has expired. Add the project again.</value>
+    <value>This approval has expired.</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>This approval was started by someone else. Add the project again.</value>
+    <value>This approval was started by someone else, or for another team.</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>The approval was declined in your app.</value>
@@ -542,7 +542,7 @@
     <value>Open it again</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} doesn't say it's an app made with bit platform's template: such an app tells where its server is at /.well-known/bit-app/v1.json.</value>
+    <value>Is {0} your website? Try the address where people sign in to your app, such as app.yourcompany.com.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} parts</value>
@@ -2154,7 +2154,7 @@
     <value>Disconnected</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric has forgotten its approval and reads nothing. Its history is kept until you reconnect it.</value>
+    <value>bit Fabric has forgotten its approval and reads nothing. Its history stays, and goes on when you reconnect it.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Reconnect as someone else</value>
@@ -2163,7 +2163,10 @@
     <value>Yes, disconnect {0}</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric forgets its approval and stops checking, alerting and scanning, and keeps the history. Its sign-in in your app ends when it expires; to end it now, remove it from your app's Settings, under Sessions.</value>
+    <value>bit Fabric forgets its approval and stops checking, alerting and scanning, and keeps the history.</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>bit Fabric's sign-in in your app ends when it expires; whoever approved it can end it at once in your app's Settings, under Sessions.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Checking</value>
@@ -2196,7 +2199,10 @@
     <value>The first checks are running from every location it's watched from.</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>Every location has answered. bit Fabric checks your app every minute from now on.</value>
+    <value>The first checks from every location are in. bit Fabric checks your app every minute from now on.</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>Not every location has answered yet. The rest will show on the project's Locations tab.</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>First checks</value>
@@ -2606,6 +2612,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>How long each part takes to answer</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>Which of your app's features and settings are on and off, never a secret</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>Never your data, your users or your code</value>
   </data>
@@ -2661,7 +2670,7 @@
     <value>For an hour, your app has failed to give bit Fabric its health report ({0}), though it says it is up.</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>It still checks every minute that the app is up.</value>
+    <value>bit Fabric still checks every minute that the app is up, and tries to read its report again every 15 minutes.</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>Troubleshoot</value>
@@ -2730,7 +2739,7 @@
     <value>Show every part</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>Add a server to {0}</value>
+    <value>Add an environment to {0}</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>Each project's license. bit prints the link that renews one, free, a month before it ends.</value>
@@ -2745,7 +2754,7 @@
     <value>Environments</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>Add your server</value>
+    <value>Add an environment</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>Watch its app</value>

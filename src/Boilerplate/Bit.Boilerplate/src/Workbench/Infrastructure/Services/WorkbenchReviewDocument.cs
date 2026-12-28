@@ -4,7 +4,7 @@ using Bit.Bcrdt;
 namespace Boilerplate.Workbench.Infrastructure.Services;
 
 /// <summary>
-/// Reads and writes the review's Bcrdt document: threads, page statuses, the agent and its tasks, each in a map of its own.
+/// Reads and writes the review's Bcrdt document: threads, page statuses and the agents' tasks, each in a map of its own.
 /// Texts are trimmed to fixed lengths, so one entry can't make the document grow without bound.
 /// </summary>
 public static class WorkbenchReviewDocument
@@ -16,6 +16,8 @@ public static class WorkbenchReviewDocument
     public const int MaxNameLength = 60;
 
     public const int MaxTasks = 20;
+
+    public const int MaxTaskLength = 300;
 
     private static long lastSequence;
 
@@ -58,7 +60,7 @@ public static class WorkbenchReviewDocument
                            ReadTime(thread, "createdAt") ?? DateTimeOffset.MinValue,
                            ReadLong(thread, "seq"),
                            ReadBool(thread, "state"),
-                           [.. ReadMaps(messages).Select(m => new WorkbenchReviewMessage(ReadBool(m, "agent"), ReadString(m, "author") ?? string.Empty, ReadString(m, "text") ?? string.Empty, ReadTime(m, "at") ?? DateTimeOffset.MinValue))],
+                           [.. ReadMaps(messages).Select(m => new WorkbenchReviewMessage(ReadBool(m, "agent"), ReadString(m, "author") ?? string.Empty, ReadString(m, "text") ?? string.Empty, ReadTime(m, "at") ?? DateTimeOffset.MinValue) { IsGuest = ReadBool(m, "guest") })],
                            [.. ReadMaps(tasks).Select(t => new WorkbenchReviewTask(ReadString(t, "text") ?? string.Empty, ReadBool(t, "done")))]));
         }
 
@@ -85,23 +87,18 @@ public static class WorkbenchReviewDocument
         return result;
     }
 
-    /// <summary>The agent last seen on the review, or null before any agent has called.</summary>
-    public static WorkbenchReviewAgentInfo? ReadAgent(BcrdtMap agent)
-    {
-        return ReadString(agent, "name") is { } name && ReadTime(agent, "at") is { } at
-            ? new(name, ReadString(agent, "thread"), at)
-            : null;
-    }
+    /// <summary>The page a thread is on; null when there is no such thread.</summary>
+    public static string? PageOf(BcrdtMap threads, string id) => threads.GetMap(id) is { } thread ? ReadString(thread, "page") ?? string.Empty : null;
 
-    public static void AddThread(BcrdtMap threads, string id, string pageKey, string query, WorkbenchReviewAnchor anchor, string author, string text, bool hasState)
+    public static void AddThread(BcrdtMap threads, string id, string pageKey, string query, WorkbenchReviewAnchor anchor, string author, string text, bool hasState, bool isGuest = false)
     {
         var thread = new BcrdtMap();
         var messages = new BcrdtArray();
 
         thread.Set("page", pageKey);
-        thread.Set("query", query);
-        thread.Set("selector", anchor.Selector);
-        thread.Set("component", anchor.Component);
+        thread.Set("query", Trim(query, MaxTextLength));
+        thread.Set("selector", Trim(anchor.Selector, MaxTextLength));
+        thread.Set("component", Trim(anchor.Component, 120));
         thread.Set("text", Trim(anchor.Text, 120));
         thread.Set("x", Math.Clamp(anchor.X, 0, 1));
         thread.Set("y", Math.Clamp(anchor.Y, 0, 1));
@@ -112,18 +109,18 @@ public static class WorkbenchReviewDocument
         thread.Set("messages", messages);
         thread.Set("tasks", new BcrdtArray());
 
-        messages.Push(NewMessage(fromAgent: false, author, text));
+        messages.Push(NewMessage(fromAgent: false, author, text, isGuest));
 
         threads.Set(id, thread);
     }
 
     /// <summary>Adds a message to a thread; one from the reviewer raises the thread's sequence and reopens it if it was done.</summary>
-    public static bool AddMessage(BcrdtMap threads, string id, bool fromAgent, string author, string text)
+    public static bool AddMessage(BcrdtMap threads, string id, bool fromAgent, string author, string text, bool isGuest = false)
     {
         if (threads.GetMap(id) is not { } thread || thread.GetArray("messages") is not { } messages)
             return false;
 
-        messages.Push(NewMessage(fromAgent, author, text));
+        messages.Push(NewMessage(fromAgent, author, text, isGuest));
 
         if (fromAgent is false)
         {
@@ -138,7 +135,7 @@ public static class WorkbenchReviewDocument
         return true;
     }
 
-    /// <summary>Sets a thread's status; a reviewer reopening it raises its sequence, so the agent hears of it.</summary>
+    /// <summary>Sets a thread's status; one a reviewer sets raises its sequence, so the agent hears of it.</summary>
     public static bool SetStatus(BcrdtMap threads, string id, WorkbenchReviewStatus status, bool fromAgent)
     {
         if (threads.GetMap(id) is not { } thread)
@@ -146,7 +143,7 @@ public static class WorkbenchReviewDocument
 
         thread.Set("status", status.ToString());
 
-        if (fromAgent is false && status is WorkbenchReviewStatus.Open)
+        if (fromAgent is false)
         {
             thread.Set("seq", NextSequence());
         }
@@ -164,7 +161,7 @@ public static class WorkbenchReviewDocument
         foreach (var task in tasks.Take(MaxTasks))
         {
             var item = new BcrdtMap();
-            item.Set("text", Trim(task.Text, 300));
+            item.Set("text", Trim(task.Text, MaxTaskLength));
             item.Set("done", task.Done);
             list.Push(item);
         }
@@ -185,24 +182,12 @@ public static class WorkbenchReviewDocument
         pages.Set(pageKey, page);
     }
 
-    /// <summary>Records the agent's name, the thread it works on and the time, which the review shows as the agent being online.</summary>
-    public static void SetAgent(BcrdtMap agent, string name, string? threadId)
-    {
-        name = Trim(name, MaxNameLength);
-
-        if (ReadAgent(agent) is { } seen && seen.Name == name && seen.ThreadId == threadId && DateTimeOffset.UtcNow - seen.At < WorkbenchReviewAgentInfo.RecordedEvery)
-            return;
-
-        agent.Set("name", name);
-        agent.Set("thread", threadId);
-        agent.Set("at", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
-    }
-
-    private static BcrdtMap NewMessage(bool fromAgent, string author, string text)
+    private static BcrdtMap NewMessage(bool fromAgent, string author, string text, bool isGuest)
     {
         var message = new BcrdtMap();
 
         message.Set("agent", fromAgent);
+        message.Set("guest", isGuest);
         message.Set("author", Trim(author, MaxNameLength));
         message.Set("text", Trim(text, MaxTextLength));
         message.Set("at", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));

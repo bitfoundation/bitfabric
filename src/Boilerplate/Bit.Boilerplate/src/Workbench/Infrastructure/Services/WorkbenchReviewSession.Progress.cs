@@ -61,23 +61,23 @@ public sealed partial class WorkbenchReviewSession
 
     public bool CanAnswer(WorkbenchProgressTask task) => task.IsFinished is false && (task.IsSample || CanSeeTasks);
 
-    /// <summary>Only this machine removes a task, and never a sample.</summary>
+    /// <summary>Only this machine stops a task or removes it, and never a sample.</summary>
     public bool CanDelete(WorkbenchProgressTask task) => task.IsSample is false && Access.IsLocal;
 
     /// <summary>Answers a question of the task; returns false when the answer doesn't fit it or it was answered meanwhile.</summary>
     public bool Answer(WorkbenchProgressTask task, string askId, IReadOnlyList<string> choices, string? text, string by)
     {
-        return EditProgress(task, progress => WorkbenchProgressDocument.Answer(progress, task.Id, askId, choices, text, by));
+        return EditProgress(task, progress => WorkbenchProgressDocument.Answer(progress, task.Id, askId, choices, text, by, IsGuest));
     }
 
     public bool CompleteStep(WorkbenchProgressTask task, string stepId, string by)
     {
-        return EditProgress(task, progress => WorkbenchProgressDocument.CompleteStep(progress, task.Id, stepId, by));
+        return EditProgress(task, progress => WorkbenchProgressDocument.CompleteStep(progress, task.Id, stepId, by, IsGuest));
     }
 
     public bool SendMessage(WorkbenchProgressTask task, string text, string by)
     {
-        return EditProgress(task, progress => WorkbenchProgressDocument.AddMessage(progress, task.Id, text, by));
+        return EditProgress(task, progress => WorkbenchProgressDocument.AddMessage(progress, task.Id, text, by, IsGuest));
     }
 
     /// <summary>
@@ -86,11 +86,11 @@ public sealed partial class WorkbenchReviewSession
     /// </summary>
     public bool SubmitBoard(WorkbenchProgressTask task, string boardId, string title, string by)
     {
-        return CanAnswer(task) && EditProgress(task, progress => WorkbenchProgressDocument.AddBoardSubmission(progress, task.Id, boardId, title, by));
+        return CanAnswer(task) && EditProgress(task, progress => WorkbenchProgressDocument.AddBoardSubmission(progress, task.Id, boardId, title, by, IsGuest));
     }
 
-    /// <summary>Whether the user may take a note or a line of the activity off a task: wherever they may act on it, a finished one too.</summary>
-    public bool CanRemoveItems(WorkbenchProgressTask task) => task.IsSample || CanSeeTasks;
+    /// <summary>Whether the user may take a note or a line of the activity off a task, a finished one too: a real one's only on this machine, as with the task itself.</summary>
+    public bool CanRemoveItems(WorkbenchProgressTask task) => task.IsSample || Access.IsLocal;
 
     /// <summary>Takes a note off the task; its agent learns of it and doesn't add it again.</summary>
     public bool RemoveNote(WorkbenchProgressTask task, string noteId, string by)
@@ -127,11 +127,20 @@ public sealed partial class WorkbenchReviewSession
             if (Tasks.FirstOrDefault(t => t.Id == task.Id)?.Asks.FirstOrDefault(a => a.Id == ask.Id) is not { IsOpen: true } current)
                 return failed;
 
-            if (await secrets.Store(task.Id, current, secret.Trim(), cancellationToken) is { } problem)
+            if (await secrets.Store(task.Id, current, secret.Trim(), cancellationToken, task.WorkingTree) is { } problem)
                 return localizer[nameof(WorkbenchStrings.ProgressSecretStoreFailed), problem].Value;
         }
 
         return EditProgress(task, progress => WorkbenchProgressDocument.MarkStored(progress, task.Id, ask.Id, by)) ? null : failed;
+    }
+
+    /// <summary>Ends a task whose chat may be gone, with the secrets kept in files for it; everything on it stays to be read.</summary>
+    public void StopTask(WorkbenchProgressTask task)
+    {
+        if (CanDelete(task) && EditProgress(task, progress => WorkbenchProgressDocument.Stop(progress, task.Id)))
+        {
+            WorkbenchSecrets.DeleteFiles(task.Id);
+        }
     }
 
     public void DeleteTask(WorkbenchProgressTask task)

@@ -70,7 +70,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         if (await DbContext.Attachments.AnyAsync(att => att.Id == id, cancellationToken))
             throw new BadRequestException().WithData("Reason", "An attachment with this id exists.");
 
-        return await UploadAttachment(id, [AttachmentKind.ProductImageMedium, AttachmentKind.ProductImageOriginal], file, cancellationToken);
+        return await UploadAttachment(id, [AttachmentKind.ProductImageMedium, AttachmentKind.ProductImageLarge, AttachmentKind.ProductImageOriginal], file, cancellationToken);
     }
     //#endif
 
@@ -284,6 +284,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
                 AttachmentKind.UserProfileImageSmall => (true, 256, 256, false),
                 //#if (module == "Sales" || module == "Admin")
                 AttachmentKind.ProductImageMedium => (true, 512, 512, false),
+                AttachmentKind.ProductImageLarge => (true, 2048, 2048, true),
                 //#endif
                 //#if (signalR == true)
                 // Whatever the user had on screen when they attached it - a crop, a screenshot, a phone photo - so
@@ -458,7 +459,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         var directory = kind switch
         {
             //#if (module == "Sales" || module == "Admin")
-            AttachmentKind.ProductImageMedium or AttachmentKind.ProductImageOriginal => appSettings.ProductImagesDir,
+            AttachmentKind.ProductImageMedium or AttachmentKind.ProductImageLarge or AttachmentKind.ProductImageOriginal => appSettings.ProductImagesDir,
             //#endif
             //#if (signalR == true)
             AttachmentKind.AiChatImage => appSettings.AiChatImagesDir,

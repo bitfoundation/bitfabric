@@ -15,7 +15,7 @@ public partial class AppTopBar
     /// address, so the device's back button walks back through the sheet the way it came: from a section to the cards, then
     /// out of the sheet.
     /// </summary>
-    private const string SheetState = "app-top-bar-sheet";
+    internal const string SheetState = "app-top-bar-sheet";
 
     /// <summary>The sections' buttons: quiet text, and menus that open as the pointer reaches them.</summary>
     private static readonly IBitComponentParams[] sectionDefaults =

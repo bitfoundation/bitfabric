@@ -114,11 +114,18 @@ public partial class ProjectMonitoringTests
                           "Nobody is woken for an app nobody watches.");
         }
 
-        // A round already under way reads nothing, and tells nobody an approval was lost: the team let it go.
+        // The minute's job listed it before it was disconnected, and its moment comes now: the round reads nothing, and tells
+        // nobody an approval was lost, since the team let it go.
+        var rounds = await RoundsOf(server, project.Id);
+        customerApp.Requested.Clear();
         await Probe(server, project.Id);
+
+        Assert.IsEmpty(customerApp.Requested, "The app was asked for something after its team disconnected it.");
+        Assert.AreEqual(rounds, await RoundsOf(server, project.Id));
 
         var card = (await projects.GetMonitorings(null, TestContext.CancellationToken)).Single();
         Assert.AreEqual(ProjectConnectionStatus.Disconnected, card.ConnectionStatus);
+        Assert.AreEqual(ProjectHealth.NoData, card.Health);
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {

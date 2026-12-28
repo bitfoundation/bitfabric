@@ -32,6 +32,12 @@ public static class LandingCultures
             ("dansk", Create("da-DK"))
         ];
 
+    /// <summary>
+    /// What hreflang names: each language with its country, and alone too, so a page in Spanish is offered in Mexico as well
+    /// as in Spain.
+    /// </summary>
+    public static (string Language, CultureInfo Culture)[] Alternates => field ??= [.. Supported.SelectMany(s => new[] { (s.Culture.Name, s.Culture), (s.Culture.TwoLetterISOLanguageName, s.Culture) })];
+
     // Written here, not in resx: each one shows in the other language, whose resources the visitor hasn't downloaded
     public static IReadOnlyDictionary<string, (string Suggestion, string Switch)> Suggestions { get; } = new Dictionary<string, (string, string)>
     {
@@ -67,7 +73,7 @@ public static class LandingCultures
         var segments = path.Split('/', 3);
 
         if (segments.Length > 1 && IsPrefix(segments[1]))
-            return (Find(segments[1])!, segments.Length > 2 ? $"/{segments[2]}" : "/");
+            return (Find(segments[1])!, segments.Length > 2 ? $"/{segments[2].TrimStart('/')}" : "/");
 
         return (Default, path);
     }

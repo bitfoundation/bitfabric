@@ -37,7 +37,7 @@ public partial class PushNotificationController : AppControllerBase, IPushNotifi
         {
             Title = Localizer[nameof(AppStrings.TestPushNotificationTitle)],
             Message = Localizer[nameof(AppStrings.TestPushNotificationMessage)],
-            PageUrl = PageUrls.PrivacyPolicy,
+            PageUrl = PageUrls.Home,
             UserRelatedPush = false
         }, s => s.DeviceId == subscription.DeviceId, cancellationToken);
     }

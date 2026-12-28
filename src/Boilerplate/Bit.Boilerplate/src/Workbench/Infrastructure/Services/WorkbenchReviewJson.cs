@@ -3,11 +3,14 @@ namespace Boilerplate.Workbench.Infrastructure.Services;
 /// <summary>Shapes the review into the JSON the agent reads.</summary>
 public static class WorkbenchReviewJson
 {
+    /// <summary>A cursor as text: it has more digits than JavaScript keeps of a number, and a rounded one brings the same news again and again.</summary>
+    public static string Cursor(long cursor) => cursor.ToString(CultureInfo.InvariantCulture);
+
     public static object Describe(IEnumerable<WorkbenchReviewThread> threads, Dictionary<string, WorkbenchPageReview>? pages, long cursor, WorkbenchShareLink? share)
     {
         return new
         {
-            Cursor = cursor,
+            Cursor = Cursor(cursor),
             Comments = threads.Select(Describe).ToArray(),
             Pages = pages?.Values.Select(page => new { Page = page.PageKey, Status = page.Status.ToString().ToLowerInvariant(), page.By, page.At }).ToArray(),
             Share = DescribeShare(share)
@@ -64,7 +67,7 @@ public static class WorkbenchReviewJson
                 Workbench = $"{WorkbenchUrls.Page(thread.PageKey)}{thread.Query}",
                 Screenshot = $"/api/review/{thread.Id}/screenshot"
             },
-            Messages = thread.Messages.Select(message => new { From = message.FromAgent ? "agent" : "reviewer", message.Author, message.Text, message.At }).ToArray(),
+            Messages = thread.Messages.Select(message => new { From = message.FromAgent ? "agent" : "reviewer", Guest = message.IsGuest, message.Author, message.Text, message.At }).ToArray(),
             Tasks = thread.Tasks.Select(task => new { task.Text, task.Done }).ToArray()
         };
     }

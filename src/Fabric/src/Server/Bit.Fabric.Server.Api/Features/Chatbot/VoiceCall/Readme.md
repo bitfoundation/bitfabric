@@ -17,19 +17,19 @@ The design comes down to one rule: **the audio goes directly between the client 
 
 ## Act 1: Dialing
 
-**The user taps the phone button.** The button is shown only if the platform supports both WebRTC and `mediaDevices`, which requires a secure context. `ToggleVoiceCall` asks the user to sign in if they aren't (a convenience only; the server enforces sign-in in the next step). It then asks for microphone permission and stops dictation and read aloud, because only one of the three runs at a time.
+**The user taps the phone button.** The button is shown only if the platform supports both WebRTC and `mediaDevices`, which requires a secure context. While the `VoiceCalls` switch is `SignedIn`, `ToggleVoiceCall` asks a visitor to sign in (a convenience only; the server enforces the switch in the next step). It then asks for microphone permission and stops dictation and read aloud, because only one of the three runs at a time.
 
 **The client prepares an offer.** Using Butil's `WebRtc`, it opens the microphone, creates a peer connection, adds the microphone track and creates the `oai-events` data channel. Both are added *before* `createOffer`, because the offer describes them. The model's voice will play through a hidden `<audio autoplay>` element. No JavaScript in this project is involved.
 
 **The offer goes to our API, not to OpenAI.** `POST api/v1/Chatbot/StartVoiceCall` carries only the SDP offer, the culture, the time zone, the device platform and the conversation so far. The client never has a key, a prompt or a tool list, not even a short-lived one.
 
-**The controller checks the caller.** `[Authorize]` rejects anonymous callers before anything reaches OpenAI. The `speech` rate limit allows 10 calls per minute per user, and the global limiter allows 100 per minute per IP. The controller then composes the instructions from three parts:
+**The controller checks the caller.** Anyone may call while the `AiChat` and `VoiceCalls` switches are `Everyone`, visitors included; `[FeatureSwitch]` rejects whoever a switch leaves out before anything reaches OpenAI. The `speech` rate limit allows 10 calls per minute per user, or per address for a visitor, and the global limiter allows 100 per minute per IP. The controller then composes the instructions from three parts:
 
 - the tenant's Support system prompt (the same one the text chat uses)
 - a `### Voice call:` section that turns off markdown and links, since nothing spoken is shown as text, and says an approval takes a tap on the screen
 - the variables, which come from the client and are therefore cleaned first: `SanitizeVariable` for the device, `KnownTimeZoneId` for the time zone.
 
-The controller also hashes the user id into the `OpenAI-Safety-Identifier`.
+The controller also hashes the caller's id, which for a visitor is made from their address, into the `OpenAI-Safety-Identifier`.
 
 **The runner creates the call.** It opens a DI scope that lives for the whole call and takes `GetAIFunctions()` from its `AppChatbot`, the same tools the text chat uses. `POST /realtime/calls` sends the offer together with the whole `session`: model, instructions, voice, reasoning effort (when set), transcription model and language (the user's culture), `tool_choice: auto` and each tool's JSON schema. OpenAI returns the SDP answer in the body and the call id in the `Location` header.
 
@@ -37,7 +37,7 @@ The controller also hashes the user id into the `OpenAI-Safety-Identifier`.
 
 **The conversation so far goes in first.** So the model carries on instead of starting over, the runner filters the history with `AppChatbot.BelievableHistory`, exactly as the text chat does: finished messages only, the newest 40, and an assistant answer without a valid signature goes in as the user's. Each message becomes a `conversation.item.create` (`input_text` for the user, `output_text` for the assistant) sent before the answer is returned. Images are skipped. In a call this is consistency rather than protection: the caller can add any item over the data channel anyway.
 
-**The runner starts the call's lifetime.** A `CancellationTokenSource` ends the call after `MaxCallDuration`, or when the app stops. Storing it in `callsByUser` cancels the user's previous call, because every open call is billed by the minute. The event loop then runs on its own, detached from the HTTP request.
+**The runner starts the call's lifetime.** A `CancellationTokenSource` ends the call after `MaxCallDuration`, or when the app stops. Storing it in `callsByCaller` cancels the previous call of the same account, or of the same address for a visitor, because every open call is billed by the minute. The event loop then runs on its own, detached from the HTTP request.
 
 **The answer reaches the client.** The response carries the SDP answer and `MaxDuration`. If the user already hung up while the server was dialing, the answer is ignored. Otherwise `setRemoteDescription` completes the connection, and a countdown shows how much time is left. The server is what hangs up; the countdown running out only ends the client's side.
 
@@ -61,7 +61,7 @@ The user says *"switch to dark mode"*.
 1. OpenAI sends `response.done` on the sideband, with a `function_call { call_id, name, arguments }` in its output. The client receives the same event and ignores it. The runner acts on only two event types: `response.done` and `error`.
 2. `InvokeTool` looks up the name in the server's own list. **A name that isn't there is not run**; the model gets the output `There is no tool named 'X'.` This matters because the client shares the call and could use `session.update` to declare tools of its own.
 3. The tool runs as the caller. The original request is over, so the runner gives the scope a synthetic `HttpContext` with the caller's cloned user, the request's scheme and host, and `X-Origin` only when that origin is trusted.
-4. Tools that act on the running app (`NavigateToPage`, `SetApplicationTheme`, `SetApplicationCulture`, `CheckLastError`, `ClearAppFiles`, `ShowSignInModal`, and the ones showing cards or suggestions) use SignalR to reach the tab. Before each round of calls, the runner reads the session's current connection id, so a tab that reconnected, even to another instance, still gets them. `ClearAppFiles` waits there for the user to tap its approval card, and the call's events wait with it, for at most the call's remaining time. `GetActivity` waits the same way when the app asks the user to confirm it's them. Tools that stay on the server skip this step.
+4. Tools that act on the running app (`NavigateToPage`, `SetApplicationTheme`, `SetApplicationCulture`, `CheckLastError`, `ClearAppFiles`, `ShowSignInModal`, and the ones showing cards or suggestions) use SignalR to reach the tab. Before each round of calls, the runner reads the session's current connection id, so a tab that reconnected, even to another instance, still gets them. A visitor has no session, so theirs go to the connection the call named. `ClearAppFiles` waits there for the user to tap its approval card, and the call's events wait with it, for at most the call's remaining time. `GetActivity` waits the same way when the app asks the user to confirm it's them. Tools that stay on the server skip this step.
 5. Each result goes back as a `conversation.item.create` with a `function_call_output`. After all of them the runner sends a single `response.create`. Without it the model never speaks the result. A response that had already spoken and only called `ShowFollowUpSuggestions` gets none, or the model would talk about the suggestions it just showed. A cancelled response runs none of its calls: the user cut it short, and their arguments may be half written.
 
 If a tool throws, the model hears `The X tool failed.` and a warning is logged. Several calls in one response run one after another over the same socket, whose sends are serialized.
@@ -81,10 +81,10 @@ The last three also show *"The voice call ended."* Closing the panel doesn't end
 
 Closing the connection ends the call at OpenAI, which closes the sideband.
 
-The runner's loop also ends when `MaxCallDuration` is reached, when the same user starts a newer call, or when the app stops, though the app doesn't wait for that hang-up. In every case, the `finally` block does the following:
+The runner's loop also ends when `MaxCallDuration` is reached, when the same caller starts a newer call, or when the app stops, though the app doesn't wait for that hang-up. In every case, the `finally` block does the following:
 
 1. decrements `chatbot.active_voice_calls`
-2. removes the user's entry, but only if it still belongs to this call
+2. removes the caller's entry, but only if it still belongs to this call
 3. **posts `/hangup`**
 4. disposes the sideband, the scope and the token source
 
@@ -93,8 +93,8 @@ Step 3 is what guarantees billing stops, even when a client disappears without c
 ## What the guards don't cover
 
 - **Callers can change their own call.** Over the data channel, the client can change instructions or voice with `session.update`, add fake tool outputs, or ask for more responses. Only which tools actually run is fixed on the server. The effect stays inside the caller's own call and its time limit.
-- **Limits apply per server instance.** Rate-limit counters and `callsByUser` live in process memory. With N instances, one user can hold N calls. To cap the total bill, set a spend limit on the OpenAI key.
-- **App-side tools may reach a different tab.** They go to the session's most recently connected tab, which may not be the tab on the call. If the session has no connection, they report failure.
+- **Limits apply per server instance.** Rate-limit counters and `callsByCaller` live in process memory. With N instances, one caller can hold N calls. To cap the total bill, set a spend limit on the OpenAI key.
+- **App-side tools may reach a different tab.** A signed-in caller's go to the session's most recently connected tab, which may not be the tab on the call; a visitor's go to the connection the call named, even once it is gone. Without a connection, they report failure.
 - **Hanging up at the very end of dialing leaves a call open.** Hanging up cancels the request, and the runner hangs up the call it was creating. But once the runner has answered, an answer the client no longer wants is ignored, and that call runs until OpenAI closes it or the time limit ends it.
 
 ## Configuration

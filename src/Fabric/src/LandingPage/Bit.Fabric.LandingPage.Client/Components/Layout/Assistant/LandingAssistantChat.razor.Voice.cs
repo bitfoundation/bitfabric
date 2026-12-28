@@ -2,6 +2,7 @@
 // - src/Client/Bit.Fabric.Client.Core/Components/Layout/AiChat/AppAiChat.razor.Voice.cs
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.SignalR.Client;
 
 namespace Bit.Fabric.LandingPage.Client.Components.Layout.Assistant;
 
@@ -12,6 +13,9 @@ public partial class LandingAssistantChat
 {
     /// <summary>The app's SharedAppMessages.SHOW_AI_CHAT_EVENTS.</summary>
     private const string ShowAiChatEvents = "SHOW_AI_CHAT_EVENTS";
+
+    /// <summary>The app's SharedAppMessages.GetConnectionId.</summary>
+    private const string GetConnectionId = "GetConnectionId";
 
     /// <summary>The app's AiChatProtocol.MaxHistory.</summary>
     private const int MaxHistory = 40;
@@ -141,7 +145,8 @@ public partial class LandingAssistantChat
                         TimeZoneId = visitor.TimeZone,
                         DeviceInfo = visitor.Device,
                         ChatMessagesHistory = VoiceCallHistory(),
-                        SignalRConnectionId = hubConnection?.ConnectionId
+                        SignalRConnectionId = hubConnection is { State: HubConnectionState.Connected } ? await hubConnection.InvokeAsync<string>(GetConnectionId, callCts.Token) : null,
+                        OnSite = true
                     }, LandingApiJsonContext.Default.StartVoiceCallRequestDto)
                 }, callCts.Token);
 

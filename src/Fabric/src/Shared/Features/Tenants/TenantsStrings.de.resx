@@ -152,7 +152,7 @@
     <value>Der Teamname '{0}' ist bereits vergeben.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} muss ein gültiger Subdomain-Name sein, der aus Kleinbuchstaben, Ziffern und Bindestrichen besteht (z. B. my-team).</value>
+    <value>{0} muss aus Kleinbuchstaben, Ziffern und Bindestrichen bestehen (z. B. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>Teamnamen eingeben</value>

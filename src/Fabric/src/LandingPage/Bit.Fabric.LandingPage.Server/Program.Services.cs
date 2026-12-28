@@ -125,7 +125,7 @@ public static partial class Program
             {
                 // The addresses in these files come from the request's host
                 options.AddPolicy(LandingOutputCaches.SeoFiles, policy => policy.Expire(TimeSpan.FromHours(1)).SetVaryByHost(true));
-                // A failure isn't stored, so a recovery shows on the next probe, while a healthy mail server isn't signed in to on every probe
+                // A failure isn't stored, so a recovery shows on the next probe
                 options.AddPolicy(LandingOutputCaches.Health, policy => policy.Expire(TimeSpan.FromMinutes(5)).SetVaryByQuery([]));
                 options.AddPolicy(LandingOutputCaches.ResponseCache, new LandingResponseCachePolicy());
             });

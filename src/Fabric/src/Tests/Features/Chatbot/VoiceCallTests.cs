@@ -184,8 +184,9 @@ public class VoiceCallTests
 
         await using var client = server.CreateAppClient();
         await using var tab = await ConnectVisitorTab(client, cancellationToken);
+        var connectionId = await tab.InvokeAsync<string>("GetConnectionId", cancellationToken);
 
-        var answer = await Start(client, cancellationToken, signalRConnectionId: tab.ConnectionId);
+        var answer = await Start(client, cancellationToken, signalRConnectionId: connectionId);
         var call = realtime.Calls.Single();
 
         Assert.AreEqual(VoiceCallRunner.GetDefaultMaxCallDuration(server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value), answer.MaxDuration);
@@ -198,7 +199,7 @@ public class VoiceCallTests
         Assert.Contains("changed", (string?)result["item"]!["output"] ?? "", StringComparison.OrdinalIgnoreCase, $"The tool missed the visitor's connection: {result}");
 
         // ---- A second call from the same address hangs up the first ----
-        await Start(client, cancellationToken, signalRConnectionId: tab.ConnectionId);
+        await Start(client, cancellationToken, signalRConnectionId: connectionId);
         await call.HungUp.Task.WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
 
         Assert.HasCount(2, realtime.Calls);

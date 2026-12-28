@@ -12,12 +12,16 @@ public partial class LandingClientCoordinator : LandingComponentBase
 {
     [AutoInject] private Performance performance = default!;
     [AutoInject] private LocalStorage localStorage = default!;
+    [AutoInject] private IJSRuntime jsRuntime = default!;
     [AutoInject] private ILogger<LandingClientCoordinator> logger = default!;
 
     /// <summary>
     /// Set on a device too slow to boot Blazor WebAssembly quickly. landing.js reads it before Blazor Auto picks where a visit runs.
     /// </summary>
     public const string StayOnBlazorServerKey = "stay-on-blazor-server";
+
+    /// <summary>How many visits a marked device stays on Blazor Server before it tries WebAssembly again.</summary>
+    private const int VisitsBeforeRetry = 10;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -27,6 +31,15 @@ public partial class LandingClientCoordinator : LandingComponentBase
             await Task.Delay(1);
 
             await KeepSlowDevicesOnBlazorServer();
+
+            try
+            {
+                await jsRuntime.InvokeVoidAsync("landing.prefetchNextVisit");
+            }
+            catch (Exception exp) when (exp is JSException or JSDisconnectedException or TaskCanceledException)
+            {
+                // The next visit downloads them itself
+            }
         }
 
         await base.OnAfterRenderAsync(firstRender);
@@ -39,10 +52,15 @@ public partial class LandingClientCoordinator : LandingComponentBase
             var scriptMs = (await performance.GetLongAnimationFrames()).SelectMany(f => f.Scripts).Sum(s => s.Duration);
 
             // Blazor WebAssembly takes load off the server, but this device lacks the processing power to boot it quickly,
-            // so it is better off staying on Blazor Server. A later visit that measures it fast enough lets it go back.
+            // so it is better off staying on Blazor Server. On the server every device measures fast, so it takes a number of
+            // visits there before it goes back, in case it was only busy that once.
             if (scriptMs >= 50)
             {
-                await localStorage.SetItem(StayOnBlazorServerKey, "true");
+                await localStorage.SetItem(StayOnBlazorServerKey, VisitsBeforeRetry.ToString(CultureInfo.InvariantCulture));
+            }
+            else if (int.TryParse(await localStorage.GetItem(StayOnBlazorServerKey), CultureInfo.InvariantCulture, out var visitsLeft) && visitsLeft > 1)
+            {
+                await localStorage.SetItem(StayOnBlazorServerKey, (visitsLeft - 1).ToString(CultureInfo.InvariantCulture));
             }
             else
             {

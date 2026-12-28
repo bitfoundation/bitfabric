@@ -72,6 +72,9 @@ public partial class AppHub : BitAiHub // A Hub that also streams the AI chat pa
         return ChangeAuthenticationStateImplementation(user);
     }
 
+    [HubMethodName(SharedAppMessages.GetConnectionId)]
+    public string GetConnectionId() => Context.ConnectionId;
+
     /// <summary>
     /// Every signed-in connection of one tenant. Anything derived from a single tenant's data is published here rather
     /// than to "AuthenticatedClients", which spans all tenants.

@@ -56,6 +56,17 @@ public partial class AppChatbot
 
     private string? signalRConnectionId;
 
+    /// <summary>Set before <see cref="GetAIFunctions"/>, which leaves the site without the tools only the app carries out.</summary>
+    public bool OnSite { get; set; }
+
+    /// <summary>What the site's chat and calls are told on top of the prompt, which is written for the app.</summary>
+    public static string SiteInstructions(ServerApiSettings settings) => $@"
+### On the website:
+This conversation is on bitfabric.co, not in the app: you can't open a page, sign the user in, change the theme or language, read the last error or clear the app's files here, so never offer to.
+Link one of the app's pages by its full address, starting with {{{{WebAppUrl}}}}.
+When you can't resolve an issue, or the user asks for a person, give them this address to write to: {settings.Email.HumanFollowUpTo}
+";
+
     /// <summary>Where the tools show what they show in the conversation (See <see cref="ChatbotUi"/>).</summary>
     private ChatbotUi ui = ChatbotUi.None;
 
@@ -120,15 +131,23 @@ public partial class AppChatbot
                 return;
             }
 
+            OnSite = ContextValue(request, AiChatProtocol.OnSite) is "true";
+
             supportAgent ??= serviceProvider.GetRequiredKeyedService<AIAgent>("SupportAgent");
 
             // The site's pages and the license come first, the same for everyone, so the provider's prompt cache serves them
-            // after the first chat (bitfabric-internal/specs/home-page.md, "The AI evaluation").
+            // after the first chat in the app and the first on the site, whose tools differ (bitfabric-internal/specs/home-page.md, "The AI evaluation").
             var webAppUrl = httpContextAccessor.HttpContext!.Request.GetWebAppUrl();
-            var sources = Features.Evaluation.EvaluationPrompt.Sources(await siteContent.All(webAppUrl, cancellationToken), await siteContent.License(cancellationToken));
+            var (site, license) = (siteContent.All(webAppUrl, cancellationToken), siteContent.License(cancellationToken));
+            var sources = Features.Evaluation.EvaluationPrompt.Sources(await site, await license);
             isEvaluation = ContextValue(request, AiChatProtocol.Evaluation) is "true";
 
             List<ChatMessage> conversation = [new(ChatRole.System, sources), new(ChatRole.System, VariablesPrompt(request, user))];
+
+            if (OnSite)
+            {
+                conversation.Add(new(ChatRole.System, SiteInstructions(appSettings)));
+            }
 
             if (isEvaluation)
             {
@@ -547,6 +566,11 @@ public partial class AppChatbot
 
         // The bit platform libraries' documentation, from the same tools /public-mcp serves (See DocsMcpChatbotTools).
         aiFunctions.AddRange(Features.DocsMcp.DocsMcpChatbotTools.AIFunctions(serviceProvider));
+
+        if (OnSite)
+        {
+            aiFunctions.RemoveAll(function => AiChatProtocol.Tools.AppOnly.Contains(function.Name));
+        }
 
         return aiFunctions;
     }

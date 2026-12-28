@@ -16,7 +16,8 @@ public sealed partial class AppStoreListingService(HttpClient httpClient, IMemor
 
             try
             {
-                using var document = await JsonDocument.ParseAsync(await httpClient.GetStreamAsync($"lookup?id={appleAppId}", cancellationToken), cancellationToken: cancellationToken);
+                // Without the visitor's token: the answer is kept for everyone, so one of them leaving mustn't end it
+                using var document = await JsonDocument.ParseAsync(await httpClient.GetStreamAsync($"lookup?id={appleAppId}", CancellationToken.None), cancellationToken: CancellationToken.None);
 
                 if (document.RootElement.GetProperty("results") is not { ValueKind: JsonValueKind.Array } results || results.GetArrayLength() is 0)
                     return null;
@@ -56,7 +57,8 @@ public static class StoreListingEndpoints
         services.AddHttpClient<AppStoreListingService>(client =>
         {
             client.BaseAddress = new Uri("https://itunes.apple.com/");
-            client.Timeout = TimeSpan.FromSeconds(10);
+            // The page waits for this, and does without a rating when there is none
+            client.Timeout = TimeSpan.FromSeconds(2);
         });
 
         services.AddScoped<IStoreListingClient>(sp => sp.GetRequiredService<AppStoreListingService>());
@@ -70,9 +72,12 @@ public static class StoreListingEndpoints
         {
             var listing = await service.GetAppStoreListingAsync(appleAppId, cancellationToken);
 
+            if (listing is null)
+                return Results.NotFound();
+
             context.Response.GetTypedHeaders().CacheControl = new() { Public = true, MaxAge = TimeSpan.FromHours(1) };
 
-            return listing is null ? Results.NotFound() : Results.Json(listing, LandingJsonContext.Default.StoreListing);
+            return Results.Json(listing, LandingJsonContext.Default.StoreListing);
         }).ExcludeFromDescription();
     }
 }

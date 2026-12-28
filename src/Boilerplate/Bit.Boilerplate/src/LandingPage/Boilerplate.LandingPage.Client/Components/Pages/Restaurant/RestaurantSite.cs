@@ -32,7 +32,8 @@ public static class RestaurantSite
             Phone = "+45 31 55 01 23",
             RegistrationNumber = "CVR 38291745",
             VatId = "DK38291745",
-            Representative = "Ida Mørch"
+            Representative = "Ida Mørch",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }

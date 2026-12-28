@@ -19,7 +19,7 @@ public partial class AppShell
     /// life (a soft restart creates a new one), so ChildContent must not show anything that depends on MainLayout's state.
     /// </summary>
     protected override object? GetParametersRenderKey()
-        => (IsIdentityPage, ShowBars, ChildContent, MenuSections, AuthenticationStateTask);
+        => (IsIdentityPage, ShowBars, ChildContent, MenuSections);
 
     private string GetMainCssClass()
     {

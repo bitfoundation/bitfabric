@@ -104,7 +104,7 @@ public class ShellComponentsTests
         Assert.AreEqual(AppDesignSystems.All.Count > 1, designSystemButtons.Any());
 
         // A landing page wears its site's own theme.
-        cut.Render(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("landing-minimal")));
+        cut.Render(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("landing")));
 
         Assert.DoesNotContain(AppDesignSystems.Current.Name, cut.FindAll("button[aria-pressed]").Select(button => button.TextContent.Trim()));
     }
@@ -148,6 +148,20 @@ public class ShellComponentsTests
 
         cut.FindAll("div.accents button[role='radio']")[0].Click();
         Assert.IsNull(changed!.Accent, "The first swatch is the theme's own primary.");
+    }
+
+    [TestMethod]
+    public async Task TheNotificationSwitch_Should_FollowTheSavedStateOnceItIsBack()
+    {
+        await using var ctx = WorkbenchBunit.Create();
+
+        var cut = ctx.Render<NotifyToggle>();
+
+        Assert.AreEqual("false", cut.Find("[role='switch']").GetAttribute("aria-checked"));
+
+        ctx.Services.GetRequiredService<WorkbenchStore>().SetReplyNotifications(true);
+
+        cut.WaitForAssertion(() => Assert.AreEqual("true", cut.Find("[role='switch']").GetAttribute("aria-checked")));
     }
 
     private static AngleSharp.Dom.IElement ButtonNamed<T>(IRenderedComponent<T> cut, string text) where T : IComponent
