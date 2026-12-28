@@ -71,8 +71,8 @@ public partial class StatusPublicPage
             isLoading = false;
         }
 
-        // Once a visit: this runs again when the page turns interactive.
-        if (InPrerenderSession)
+        // Once a visit, and none for a crawler, whose page never turns interactive.
+        if (InPrerenderSession is false)
         {
             SiteMetrics.StatusPageViewed();
         }
