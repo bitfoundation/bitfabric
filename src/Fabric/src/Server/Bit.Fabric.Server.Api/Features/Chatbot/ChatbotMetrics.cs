@@ -30,8 +30,8 @@ public static class ChatbotMetrics
         => transcribedSeconds.Record(seconds, new KeyValuePair<string, object?>("gen_ai.request.model", model));
 
     /// <summary>The split of one text model call (chat, alt text); its input and output totals are UseOpenTelemetry's.</summary>
-    public static void RecordChatUsage(UsageDetails? usage, string? agentName, string? model, string provider)
-        => RecordSplit(usage, Tags("chat", model, agentName, provider));
+    public static void RecordChatUsage(UsageDetails? usage, string? agentName, string? model)
+        => RecordSplit(usage, Tags("chat", model, agentName));
 
     /// <summary>See <see cref="RecordChatUsage"/>.</summary>
     public static void RecordSpeechToTextUsage(UsageDetails? usage, string? model)
@@ -89,12 +89,12 @@ public static class ChatbotMetrics
     private static long? AdditionalCount(UsageDetails usage, string key)
         => usage.AdditionalCounts?.TryGetValue(key, out var count) is true ? count : null;
 
-    private static TagList Tags(string operation, string? model, string? agentName, string provider = "openai")
+    private static TagList Tags(string operation, string? model, string? agentName)
     {
         TagList tags = new()
         {
             { "gen_ai.operation.name", operation },
-            { "gen_ai.provider.name", provider },
+            { "gen_ai.provider.name", "openai" },
             { "gen_ai.request.model", model }
         };
 

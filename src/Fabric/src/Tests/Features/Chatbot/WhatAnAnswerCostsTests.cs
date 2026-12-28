@@ -1,12 +1,11 @@
 using Anthropic.Models.Messages;
 using Bit.Fabric.Server.Api.Infrastructure.Services;
-using Bit.Fabric.Tests.Features.Growth;
 using Bit.Fabric.Tests.Features.Identity;
 using Microsoft.Extensions.AI;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
 
-/// <summary>What the model is paid for an answer: most of it is read from the provider's cache, and each figure names who is paid.</summary>
+/// <summary>What the model is paid for an answer: most of it is read from the provider's cache.</summary>
 [TestClass]
 public class WhatAnAnswerCostsTests
 {
@@ -39,21 +38,6 @@ public class WhatAnAnswerCostsTests
             var time = kept.Ttl?.Value();
             Assert.AreEqual(Ttl.Ttl1h, time);
         }
-    }
-
-    [TestMethod, DoNotParallelize]
-    public async Task AnAnswersUsage_Should_NameWhoWroteIt()
-    {
-        var chatClient = new TestChatClient
-        {
-            StreamingUpdates = (_, _) => [new(ChatRole.Assistant, "Hi"), new(ChatRole.Assistant, [new UsageContent(new() { InputTokenCount = 100, CachedInputTokenCount = 90, OutputTokenCount = 5 })])]
-        };
-        await using var server = await StartServer(chatClient);
-        using var recorder = new MetricRecorder("gen_ai.client.token.usage");
-
-        await Ask(server, new ClaimsPrincipal(new ClaimsIdentity()));
-
-        Assert.AreEqual(1, recorder.Count("gen_ai.client.token.usage", ("gen_ai.token.type", "input_cached"), ("gen_ai.provider.name", "anthropic")), string.Join(", ", recorder.AllTags));
     }
 
     private async Task<AppTestServer> StartServer(TestChatClient chatClient)

@@ -253,7 +253,7 @@ When you can't resolve an issue, or the user asks for a person, give them this a
         {
             foreach (var usage in update.Contents.OfType<UsageContent>())
             {
-                ChatbotMetrics.RecordChatUsage(usage.Details, supportAgent?.Name, appSettings.AI?.ChatModel, provider: appSettings.AI?.ChatUsesAnthropic is true ? "anthropic" : "openai");
+                ChatbotMetrics.RecordChatUsage(usage.Details, supportAgent?.Name, appSettings.AI?.ChatModel);
             }
 
             yield return update;
