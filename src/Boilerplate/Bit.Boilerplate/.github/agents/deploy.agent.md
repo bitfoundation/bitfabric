@@ -329,6 +329,10 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#if (database == "PostgreSQL" || database == "SqlServer" || database == "MySql")-->
 - **Database**: a container of the Compose project, next to the app, with a volume and a password of its own. A
   managed database instead takes an app host change: the database becomes a connection string rather than a container.
+<!--#if (database == "SqlServer")-->
+  It runs the free Express edition, which holds a database of up to 50 GB and uses 4 cores and 1,410 MB of memory for its
+  data cache. An app that outgrows it needs an edition the user buys: `MSSQL_PID` in the app host's `AddSqlServer` names it.
+<!--#endif-->
 <!--#elif (database == "Sqlite")-->
 - **Database**: the Sqlite file lives in a volume of the app's container, so it survives a redeploy.
 <!--#endif-->
