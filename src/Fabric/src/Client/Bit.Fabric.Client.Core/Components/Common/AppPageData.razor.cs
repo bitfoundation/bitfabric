@@ -24,12 +24,6 @@ public partial class AppPageData
     /// </summary>
     [Parameter] public string? Description { get; set; }
 
-    /// <inheritdoc cref="AppSharePreview.Card"/>
-    [Parameter] public string? ShareCard { get; set; }
-
-    /// <inheritdoc cref="AppSharePreview.CardAlt"/>
-    [Parameter] public string? ShareCardAlt { get; set; }
-
     /// <inheritdoc cref="AppSharePreview.SiteName"/>
     [Parameter] public string? ShareSiteName { get; set; }
 
@@ -40,7 +34,7 @@ public partial class AppPageData
     /// Whatever else this page wants in the document head, such as a schema. It renders into
     /// <see cref="HeadSectionName"/> rather than as a HeadContent of the page's own, which would shadow every other one.
     /// A tag every page needs goes in <see cref="Layout.AppHead"/> instead, and the sharing tags are already rendered
-    /// from <see cref="Title"/>, <see cref="Description"/> and <see cref="ShareCard"/> (See <see cref="AppSharePreview"/>).
+    /// from <see cref="Title"/> and <see cref="Description"/> (See <see cref="AppSharePreview"/>).
     /// </summary>
     [Parameter] public RenderFragment? Head { get; set; }
 
