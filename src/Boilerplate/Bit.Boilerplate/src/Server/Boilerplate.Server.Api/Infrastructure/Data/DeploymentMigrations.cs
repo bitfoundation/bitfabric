@@ -33,6 +33,9 @@ public static class DeploymentMigrations
 
         Console.WriteLine($"ThisImageKeeps={Before(ofThisImage.Except(applied), undoTo)}");
 
+        // The driver's default stops a command after 30 seconds, which an index on a large table takes longer than.
+        dbContext.Database.SetCommandTimeout(TimeSpan.FromHours(2));
+
         await dbContext.Database.MigrateAsync(targetMigration);
     }
 

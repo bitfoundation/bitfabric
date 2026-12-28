@@ -301,6 +301,9 @@ public static class DockerComposePublishingExtensions
                 // Aspire writes WaitFor as `service_started`: wait for health instead wherever the dependency reports it.
                 foreach (var service in composeFile.Services.Values)
                 {
+                    // Docker keeps all of a container's output otherwise, and the database's container stays for months.
+                    service.Logging = new() { Driver = "json-file", Options = new() { ["max-size"] = "10m", ["max-file"] = "3" } };
+
                     foreach (var (name, dependency) in service.DependsOn)
                     {
                         if (dependency.Condition is "service_started" && composeFile.Services.TryGetValue(name, out var target) && target.Healthcheck is not null)
