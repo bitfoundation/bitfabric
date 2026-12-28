@@ -524,7 +524,8 @@ downtime: a new container starts next to the running one, and the old ones stop 
 old version keeps serving while the migrations run, so a migration has to leave the database working for it, and a
 column is dropped one release after the code stops using it. A deployment that fails before any new container starts
 runs the Down of the migrations it applied, so a migration's Down has to really undo it. Once one has started it may
-have taken requests, so a failure from then on leaves the database ahead and undoing it to a person. What is left:
+have taken requests, so a failure from then on leaves the database ahead and undoing it to a person. Whenever the old
+version stays, the database's container, Redis' and the others go back to what it was deployed with. What is left:
 
 - Check that the workflows still do this, since a team may have changed them since the project was created, and that
   the Test CD runs on a `test-<commit>` tag, and the Production CD on a `v<Version>` tag of `main`.
