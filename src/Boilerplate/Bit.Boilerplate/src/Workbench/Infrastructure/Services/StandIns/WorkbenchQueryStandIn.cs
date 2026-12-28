@@ -11,6 +11,9 @@ public abstract class WorkbenchQueryStandIn(WorkbenchScenarioState scenarioState
 
     protected PagedResponse<T> Paged<T>(IEnumerable<T> rows) => WorkbenchODataQuery.Apply(rows, query);
 
+    /// <summary>An option of the query, such as <c>$skip</c>, for a read whose name in the scenario depends on it.</summary>
+    protected string? QueryOption(string key) => query.TryGetValue(key, out var value) ? value?.ToString() : null;
+
     protected static PagedResponse<T> NoRows<T>() => new([], 0);
 
     public void AddQueryString(string key, object? value) => query[key] = value;

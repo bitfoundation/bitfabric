@@ -803,6 +803,9 @@
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>اول باید تأیید دومرحله‌ای روشن شود</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>یک ابزار AI برای dev-mcp</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>دکمه One Tap</value>
     </data>

@@ -27,6 +27,12 @@ public partial class OAuthConsentDto
     public string[] DeniedScopes { get; set; } = [];
 
     /// <summary>
+    /// Whether approving takes a recent confirmation that it's the user (See <c>AuthPolicies.ELEVATED_ACCESS</c>). The
+    /// consent page collects it when they approve, and Approve refuses a session without one.
+    /// </summary>
+    public bool ElevatedAccessRequired { get; set; }
+
+    /// <summary>
     /// The account the grant will be for. The consent page sends it back with its approval, which Approve refuses once
     /// the session is another account's, so the user grants the account they saw.
     /// </summary>

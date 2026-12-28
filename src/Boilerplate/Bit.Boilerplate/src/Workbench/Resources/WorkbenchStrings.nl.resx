@@ -1158,6 +1158,57 @@ Meer in [je instellingen](/settings).</value>
     <data name="AppProductDescription" xml:space="preserve">
         <value>De productpagina van de app zelf, met het eerste product uit de democatalogus.</value>
     </data>
+    <data name="StoreSwitchSearch" xml:space="preserve">
+        <value>Zoeken</value>
+    </data>
+    <data name="StoreSearchNone" xml:space="preserve">
+        <value>Geen</value>
+    </data>
+    <data name="StoreSearchFound" xml:space="preserve">
+        <value>Vindt producten</value>
+    </data>
+    <data name="StoreSearchNothing" xml:space="preserve">
+        <value>Vindt niets</value>
+    </data>
+    <data name="StoreAmountAll" xml:space="preserve">
+        <value>Alle</value>
+    </data>
+    <data name="StoreAmountOne" xml:space="preserve">
+        <value>Eén</value>
+    </data>
+    <data name="StoreAmountTwo" xml:space="preserve">
+        <value>Twee</value>
+    </data>
+    <data name="StoreAmountThree" xml:space="preserve">
+        <value>Drie</value>
+    </data>
+    <data name="StoreAmountFour" xml:space="preserve">
+        <value>Vier</value>
+    </data>
+    <data name="StoreUsual" xml:space="preserve">
+        <value>Gewoon</value>
+    </data>
+    <data name="StoreProductFewLeft" xml:space="preserve">
+        <value>Nog maar een paar</value>
+    </data>
+    <data name="StoreProductSoldOut" xml:space="preserve">
+        <value>Niet op voorraad</value>
+    </data>
+    <data name="StoreProductPlain" xml:space="preserve">
+        <value>Eén afbeelding, geen pluspunten</value>
+    </data>
+    <data name="StoreSwitchTexts" xml:space="preserve">
+        <value>Namen en teksten</value>
+    </data>
+    <data name="StoreTextsLong" xml:space="preserve">
+        <value>Zo lang als mag</value>
+    </data>
+    <data name="StoreAssistantOn" xml:space="preserve">
+        <value>Aan</value>
+    </data>
+    <data name="StoreAssistantOff" xml:space="preserve">
+        <value>Uit</value>
+    </data>
     <data name="AppComingSoonTitle" xml:space="preserve">
         <value>Binnenkort</value>
     </data>
@@ -1247,6 +1298,9 @@ Meer in [je instellingen](/settings).</value>
     </data>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Eerst tweestapsverificatie nodig</value>
+    </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Een AI-tool voor dev-mcp</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>Systeem prompts</value>

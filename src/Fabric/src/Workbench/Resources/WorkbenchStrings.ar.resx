@@ -803,6 +803,9 @@
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>المصادقة الثنائية مطلوبة أولاً</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>أداة ذكاء اصطناعي لـ dev-mcp</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>زر الدخول بلمسة واحدة</value>
     </data>

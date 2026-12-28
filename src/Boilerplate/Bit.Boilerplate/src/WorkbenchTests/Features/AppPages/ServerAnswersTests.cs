@@ -23,6 +23,11 @@ using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 using Boilerplate.Shared.Features.Categories;
 using Boilerplate.Workbench.Components.Pages.AppPages.Categories.Data;
 //#endif
+//#if (module == "Sales")
+using System.ComponentModel.DataAnnotations;
+using Boilerplate.Shared.Features.Products;
+using Boilerplate.Workbench.Components.Pages.AppPages.Sales.Data;
+//#endif
 //#if (sample == true && offlineDb != true)
 using Boilerplate.Shared.Features.Todo;
 //#endif
@@ -135,6 +140,9 @@ public class ServerAnswersTests
 
         Assert.IsNotEmpty((await Review(WorkbenchOAuthController.DeniedScopeCase)).DeniedScopes);
         Assert.IsFalse((await Review(WorkbenchOAuthController.SelfDescribedCase)).IsPreRegistered);
+
+        Assert.IsFalse(known.ElevatedAccessRequired);
+        Assert.IsTrue((await Review(WorkbenchOAuthController.DevMcpCase)).ElevatedAccessRequired);
 
         var refusal = await Assert.ThrowsExactlyAsync<BadRequestException>(() => Review(WorkbenchOAuthController.TwoFactorCase));
         Assert.AreEqual(nameof(AppStrings.OAuthErrorTwoFactorRequired), refusal.Key);
@@ -381,6 +389,76 @@ public class ServerAnswersTests
         var created = await categories.Create(new() { Name = "Garden" }, TestContext.CancellationToken);
 
         Assert.AreEqual(created.Id, (await categories.GetCategories(TestContext.CancellationToken)).Items.Single().Id);
+    }
+    //#endif
+    //#if (module == "Sales")
+
+    [TestMethod]
+    public async Task TheStoresFeaturedProductsItsListAndTheNextPage_Should_EachFailOnceInError()
+    {
+        await using var view = View(plain with { Data = WorkbenchDataState.Error });
+        var store = view.Services.GetRequiredService<IProductViewController>();
+
+        foreach (var query in new ODataQuery[] { new() { OrderBy = $"{nameof(ProductDto.IsFeatured)} desc", Top = 5 }, new() { Top = 12, Skip = 0 }, new() { Top = 12, Skip = 12 } })
+        {
+            await Assert.ThrowsExactlyAsync<TransientException>(() => store.WithQuery(query.ToString()).Get(TestContext.CancellationToken));
+            Assert.IsNotEmpty(await store.WithQuery(query.ToString()).Get(TestContext.CancellationToken));
+        }
+    }
+
+    /// <summary>What a real store can show: a product with a part missing, and a list whose categories didn't come.</summary>
+    [TestMethod]
+    public async Task TheStoreInMixed_Should_MissAPartOfThePageOnly()
+    {
+        await using var productPage = View(plain with { Data = WorkbenchDataState.Mixed });
+        var product = productPage.Services.GetRequiredService<IProductViewController>();
+
+        Assert.AreEqual(1, (await product.Get(1, TestContext.CancellationToken)).ShortId);
+        await Assert.ThrowsExactlyAsync<TransientException>(() => product.GetSimilar(1, TestContext.CancellationToken));
+
+        await using var homePage = View(plain with { Data = WorkbenchDataState.Mixed });
+        var home = homePage.Services.GetRequiredService<IProductViewController>();
+
+        await Assert.ThrowsExactlyAsync<TransientException>(() => home.WithQuery(new ODataQuery { OrderBy = $"{nameof(ProductDto.IsFeatured)} desc" }.ToString()).Get(TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<TransientException>(() => home.GetCategories(TestContext.CancellationToken));
+        Assert.IsNotEmpty(await home.WithQuery(new ODataQuery { Top = 12 }.ToString()).Get(TestContext.CancellationToken));
+    }
+
+    [TestMethod]
+    public async Task AStoreWithTwoProducts_Should_ListTheirCategoriesOnly()
+    {
+        await using var view = View(plain.WithSwitch(StoreSwitches.Amount, "2"));
+        var store = view.Services.GetRequiredService<IProductViewController>();
+
+        var products = await store.Get(TestContext.CancellationToken);
+        var categories = await store.GetCategories(TestContext.CancellationToken);
+
+        Assert.HasCount(2, products);
+        Assert.AreEquivalent(products.Select(product => product.CategoryName), categories.Select(category => category.Name));
+        Assert.AreEqual(2, categories.Sum(category => category.ProductsCount));
+    }
+
+    [TestMethod]
+    public async Task LongTexts_Should_ReachTheLimitsAndStayValid()
+    {
+        await using var view = View(plain.WithSwitch(StoreSwitches.Texts, StoreSwitches.LongTexts));
+        var store = view.Services.GetRequiredService<IProductViewController>();
+
+        var products = await store.Get(TestContext.CancellationToken);
+        var categories = await store.GetCategories(TestContext.CancellationToken);
+        var reviews = (await store.GetReviews(1, TestContext.CancellationToken)).Items;
+
+        foreach (var dto in products.Cast<object>().Concat(categories).Concat(reviews))
+        {
+            Validator.ValidateObject(dto, new(dto), validateAllProperties: true);
+        }
+
+        // A limit can fall on a space, which a text doesn't end with.
+        Assert.IsGreaterThanOrEqualTo(63, products.Min(product => product.Name!.Length));
+        Assert.IsGreaterThanOrEqualTo(159, products.Min(product => product.Summary!.Length));
+        Assert.IsGreaterThanOrEqualTo(63, categories.Min(category => category.Name!.Length));
+        Assert.IsGreaterThanOrEqualTo(999, reviews.Max(review => review.Text!.Length));
+        Assert.IsNotEmpty(await store.GetSiblings(1, TestContext.CancellationToken));
     }
     //#endif
     //#if (sample == true && offlineDb != true)

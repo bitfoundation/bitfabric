@@ -1158,6 +1158,57 @@ More in [your settings](/settings).</value>
     <data name="AppProductDescription" xml:space="preserve">
         <value>The app's own product page, on the first product of the demo catalog.</value>
     </data>
+    <data name="StoreSwitchSearch" xml:space="preserve">
+        <value>Search</value>
+    </data>
+    <data name="StoreSearchNone" xml:space="preserve">
+        <value>None</value>
+    </data>
+    <data name="StoreSearchFound" xml:space="preserve">
+        <value>Finds products</value>
+    </data>
+    <data name="StoreSearchNothing" xml:space="preserve">
+        <value>Finds nothing</value>
+    </data>
+    <data name="StoreAmountAll" xml:space="preserve">
+        <value>All</value>
+    </data>
+    <data name="StoreAmountOne" xml:space="preserve">
+        <value>One</value>
+    </data>
+    <data name="StoreAmountTwo" xml:space="preserve">
+        <value>Two</value>
+    </data>
+    <data name="StoreAmountThree" xml:space="preserve">
+        <value>Three</value>
+    </data>
+    <data name="StoreAmountFour" xml:space="preserve">
+        <value>Four</value>
+    </data>
+    <data name="StoreUsual" xml:space="preserve">
+        <value>Usual</value>
+    </data>
+    <data name="StoreProductFewLeft" xml:space="preserve">
+        <value>A few left</value>
+    </data>
+    <data name="StoreProductSoldOut" xml:space="preserve">
+        <value>Out of stock</value>
+    </data>
+    <data name="StoreProductPlain" xml:space="preserve">
+        <value>One picture, no highlights</value>
+    </data>
+    <data name="StoreSwitchTexts" xml:space="preserve">
+        <value>Names and texts</value>
+    </data>
+    <data name="StoreTextsLong" xml:space="preserve">
+        <value>As long as allowed</value>
+    </data>
+    <data name="StoreAssistantOn" xml:space="preserve">
+        <value>On</value>
+    </data>
+    <data name="StoreAssistantOff" xml:space="preserve">
+        <value>Off</value>
+    </data>
     <data name="AppComingSoonTitle" xml:space="preserve">
         <value>Coming soon</value>
     </data>
@@ -1247,6 +1298,9 @@ More in [your settings](/settings).</value>
     </data>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Two-factor needed first</value>
+    </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>An AI tool for dev-mcp</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>System prompts</value>

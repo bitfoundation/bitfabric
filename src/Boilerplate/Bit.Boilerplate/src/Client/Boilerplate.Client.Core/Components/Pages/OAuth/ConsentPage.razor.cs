@@ -92,7 +92,8 @@ public partial class ConsentPage
 
     /// <summary>
     /// A tenant switch, another account, a sign out: the consent shown is for a session that no longer is, so it is asked
-    /// again. A token refresh changes nothing that is compared (See ClaimsPrincipal.IsTheSame), so it asks nothing.
+    /// again. A token refresh and a confirmation that it's them change nothing that is compared (See IsReviewed), so they
+    /// ask nothing.
     /// </summary>
     private async void AuthManager_AuthenticationStateChanged(Task<AuthenticationState> task)
     {
@@ -102,7 +103,7 @@ public partial class ConsentPage
 
             await InvokeAsync(async () =>
             {
-                if (leftFor is not null || session.IsTheSame(reviewedSession))
+                if (leftFor is not null || IsReviewed(session))
                     return;
 
                 await Review();
@@ -113,6 +114,9 @@ public partial class ConsentPage
             ExceptionHandler.Handle(exp);
         }
     }
+
+    /// <summary>Whether the consent shown is for this session. How long it stays elevated changes nothing a consent shows.</summary>
+    private bool IsReviewed(ClaimsPrincipal session) => session.IsTheSame(reviewedSession, AppClaimTypes.ELEVATED_SESSION);
 
     /// <summary>
     /// Asks the server what an approval would grant the session as it is now, hiding the buttons until it answers. Signed
@@ -195,12 +199,12 @@ public partial class ConsentPage
     private string GetTurnOnTwoFactorUrl()
         => $"{PageUrls.Settings}/{PageUrls.SettingsSections.Tfa}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}";
 
-    private Task Approve() => Submit(oauthController.Approve);
+    private Task Approve() => Submit(oauthController.Approve, elevatedAccessRequired: consent?.ElevatedAccessRequired is true);
 
     private Task Deny() => Submit(oauthController.Deny);
 
     // Either answer is a server call whose reply is where the browser goes next; only the call differs.
-    private async Task Submit(Func<OAuthAuthorizeRequestDto, CancellationToken, Task<OAuthApprovalDto>> answer)
+    private async Task Submit(Func<OAuthAuthorizeRequestDto, CancellationToken, Task<OAuthApprovalDto>> answer, bool elevatedAccessRequired = false)
     {
         if (isSubmitting || consent is null) return;
 
@@ -209,15 +213,19 @@ public partial class ConsentPage
 
         try
         {
+            // Before the session is read, which the confirmation renews. Closing the prompt leaves the request unanswered.
+            if (elevatedAccessRequired && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+                return;
+
             var session = (await AuthManager.GetAuthenticationStateAsync()).User;
 
-            // Reviewed again while the session was read: the consent shown next is answered on its own click.
+            // Reviewed again since the click: the consent shown next is answered on its own click.
             if (consent != clicked)
                 return;
 
             // The event saying the session changed can still be on its way, from another tab for example: the request is
             // reviewed again for the session as it is, rather than answered for the one the page shows.
-            if (session.IsTheSame(reviewedSession) is false)
+            if (IsReviewed(session) is false)
             {
                 await Review();
                 return;

@@ -39,6 +39,7 @@ public partial class OAuthController : AppControllerBase, IOAuthController
             Resource = validated.Resource,
             Scopes = grantedScopes,
             DeniedScopes = deniedScopes,
+            ElevatedAccessRequired = IsElevatedAccessRequired(validated),
             UserId = userId,
             // User.DisplayUserName, which EF can't translate.
             UserName = await DbContext.Users.Where(user => user.Id == userId)
@@ -62,6 +63,9 @@ public partial class OAuthController : AppControllerBase, IOAuthController
             throw new BadRequestException(Localizer[nameof(AppStrings.OAuthErrorAccountChanged)]);
 
         var (validated, grantedScopes, _) = await ValidateForUser(request, cancellationToken);
+
+        if (IsElevatedAccessRequired(validated) && (await authorizationService.AuthorizeAsync(User, AuthPolicies.ELEVATED_ACCESS)).Succeeded is false)
+            throw new ForbiddenException().WithData("Reason", "Approving an application for this resource requires elevated access.");
 
         Guid? tenantId = null;
         //#if (multitenant == true)
@@ -110,6 +114,10 @@ public partial class OAuthController : AppControllerBase, IOAuthController
         // what the resource asks of a grant alone: /bitfabric takes two factor here, but not from the page.
         foreach (var policy in OAuthResources.GrantPoliciesFor(validated.Resource))
         {
+            // Nothing to refuse the request for: Review tells the page to collect the confirmation, which Approve checks.
+            if (policy is AuthPolicies.ELEVATED_OR_OAUTH_TOKEN)
+                continue;
+
             if ((await authorizationService.AuthorizeAsync(User, policy)).Succeeded)
                 continue;
 
@@ -120,6 +128,8 @@ public partial class OAuthController : AppControllerBase, IOAuthController
 
         return (validated, granted, denied);
     }
+
+    private static bool IsElevatedAccessRequired(OAuthValidationResult validated) => OAuthResources.GrantPoliciesFor(validated.Resource!).Contains(AuthPolicies.ELEVATED_OR_OAUTH_TOKEN);
 
     //#if (multitenant == true)
     /// <summary>

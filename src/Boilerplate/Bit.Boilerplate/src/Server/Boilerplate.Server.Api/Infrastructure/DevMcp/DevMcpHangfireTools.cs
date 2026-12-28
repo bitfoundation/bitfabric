@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.ComponentModel;
 using Hangfire.Storage;
 using Hangfire.Storage.Monitoring;
@@ -11,11 +12,7 @@ public partial class DevMcpHangfireTools
 {
     [AutoInject] private JobStorage jobStorage = default!;
     [AutoInject] private ServerApiSettings settings = default!;
-    [AutoInject] private IHttpContextAccessor httpContextAccessor = default!;
-    [AutoInject] private ILogger<DevMcpHangfireTools> logger = default!;
-
-    /// <summary>Unguarded on purpose: nothing reaches a tool here without the endpoint's global-admin + 2FA authorization.</summary>
-    private Guid CallerId => httpContextAccessor.HttpContext!.User.GetUserId();
+    [AutoInject] private AppDbContext db = default!;
 
     [McpServerTool(Name = nameof(GetHangfireStats), Title = "Count the background jobs by state", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Returns Hangfire job counts by state via JobStorage.GetMonitoringApi, not by querying Hangfire tables. Correct whether this deployment stores jobs in the shared database (jobs schema) or in an isolated SQLite file (Hangfire.UseIsolatedStorage). Recurring-job count is included. This is read-only: it cannot enqueue, retry, delete or trigger jobs.")]
@@ -48,15 +45,16 @@ public partial class DevMcpHangfireTools
     }
 
     [McpServerTool(Name = nameof(ListHangfireJobs), Title = "List the background jobs in one state", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
-    [Description("Lists Hangfire jobs in one state with paging, via IMonitoringApi. State must be one of: succeeded, failed, scheduled, processing, enqueued, deleted, any. Optional argumentContains matches any argument as text. Optional fromUtc/toUtc filter on the state's timestamp. A succeeded job disappears after Hangfire.JobExpiration (see GetDeploymentInfo). Failed jobs do not expire. Does not enqueue, retry, delete or trigger jobs. Default queue is used when listing enqueued jobs if queue is omitted. Naming one state with no argumentContains/fromUtc/toUtc is the cheap call: the storage pages it and only that page is read, in the storage's own order. Any filter, and state=any, instead scan the newest 500 of each state and page what matched - so a job older than that window is not found this way; narrow the state, or use GetHangfireJob when you know the id. Scanned in the result says which of the two happened. Job arguments are returned verbatim and are not redacted: a mail job carries its recipient and rendered body, so one-time codes and sign-in links are visible here. That is what this tool is for, and it is why the whole endpoint is global-admin only and every call is logged.")]
-    public string ListHangfireJobs(
+    [Description("Lists Hangfire jobs in one state with paging, via IMonitoringApi. State must be one of: succeeded, failed, scheduled, processing, enqueued, deleted, any. Optional argumentContains matches any argument as text. Optional fromUtc/toUtc filter on the state's timestamp. A succeeded job disappears after Hangfire.JobExpiration (see GetDeploymentInfo). Failed jobs do not expire. Does not enqueue, retry, delete or trigger jobs. Default queue is used when listing enqueued jobs if queue is omitted. Naming one state with no argumentContains/fromUtc/toUtc is the cheap call: the storage pages it and only that page is read, in the storage's own order. Any filter, and state=any, instead scan the newest 500 of each state and page what matched - so a job older than that window is not found this way; narrow the state, or use GetHangfireJob when you know the id. Scanned in the result says which of the two happened. Job arguments are returned verbatim and are not redacted: a mail job carries its recipient and rendered body, so one-time codes and sign-in links are visible here. That is what this tool is for, and it is why the whole endpoint is global-admin only and every read of a job's arguments is in the activity log.")]
+    public async Task<string> ListHangfireJobs(
         [Required, Description("succeeded | failed | scheduled | processing | enqueued | deleted | any")] string state,
         [Description("0-based offset")] int from = 0,
         [Description("Page size, capped at 50")] int take = 25,
         [Description("Substring matched against every job argument")] string? argumentContains = null,
         [Description("Inclusive lower bound on the state's timestamp, UTC")] DateTimeOffset? fromUtc = null,
         [Description("Inclusive upper bound on the state's timestamp, UTC")] DateTimeOffset? toUtc = null,
-        [Description("Hangfire queue name; only used for enqueued")] string? queue = null)
+        [Description("Hangfire queue name; only used for enqueued")] string? queue = null,
+        CancellationToken cancellationToken = default)
     {
         take = Math.Clamp(take, 1, DevMcpLimits.HangfireMaxTake);
         from = Math.Max(from, 0);
@@ -91,9 +89,11 @@ public partial class DevMcpHangfireTools
                     .Take(take)];
             }
 
-            // Job arguments carry one-time codes and sign-in links, so who read which of them is worth a log line.
-            logger.LogInformation("Dev MCP read {Count} {State} Hangfire jobs for {UserId}. ArgumentContains: {ArgumentContains}. JobIds: {JobIds}.",
-                rows.Length, state, CallerId, argumentContains, rows.Select(job => job.Id));
+            if (rows.Length > 0)
+            {
+                await AuditJobsRead(id: null, string.Join(", ", rows.Select(job => HangfireText.NameOf(job.Job, null)).OfType<string>().Distinct()), cancellationToken,
+                    [new("Jobs", null, string.Join(", ", rows.Select(job => job.Id)))]);
+            }
 
             return DevMcpJson.Serialize(new
             {
@@ -122,7 +122,7 @@ public partial class DevMcpHangfireTools
 
     [McpServerTool(Name = nameof(GetHangfireJob), Title = "Show one background job", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     [Description("Fetches one Hangfire job by id, including method, arguments, state history and, for a failed job, the exception. Arguments are returned verbatim and unredacted, so a mail job's recipient and rendered body - one-time codes and sign-in links included - are visible. Returns not-found if the job has expired (Hangfire.JobExpiration) or never existed. Read-only.")]
-    public string GetHangfireJob([Required, Description("Hangfire job id")] string jobId)
+    public async Task<string> GetHangfireJob([Required, Description("Hangfire job id")] string jobId, CancellationToken cancellationToken = default)
     {
         JobDetailsDto? details;
         try
@@ -137,7 +137,7 @@ public partial class DevMcpHangfireTools
         if (details is null)
             return DevMcpJson.Serialize(new { Found = false, jobId });
 
-        logger.LogInformation("Dev MCP read Hangfire job {JobId} for {UserId}.", jobId, CallerId);
+        await AuditJobsRead(jobId, HangfireText.NameOf(details.Job, details.InvocationData), cancellationToken);
 
         string? method = null;
         IEnumerable<string>? arguments = null;
@@ -195,5 +195,19 @@ public partial class DevMcpHangfireTools
             job.CreatedAt,
             job.RetryAttempt
         }));
+    }
+
+    /// <summary>
+    /// The activity log's row about jobs whose arguments were read, as BackgroundJobsController writes it, saved before the
+    /// answer goes out: they carry what a job sends, such as a sign-in code in an email's body. Jobs belong to no tenant.
+    /// </summary>
+    private async Task AuditJobsRead(string? id, string? name, CancellationToken cancellationToken, IEnumerable<AuditChangeDto>? changes = null)
+    {
+        var row = db.Audit(AuditAction.Viewed, AuditItemType.BackgroundJob, id, name, changes: changes);
+        //#if (multitenant == true)
+        row.TenantId = null;
+        //#endif
+
+        await db.SaveChangesAsync(cancellationToken);
     }
 }

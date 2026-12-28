@@ -1158,6 +1158,57 @@ Mehr in [Ihren Einstellungen](/settings).</value>
     <data name="AppProductDescription" xml:space="preserve">
         <value>Die Produktseite der App selbst, mit dem ersten Produkt des Demo-Katalogs.</value>
     </data>
+    <data name="StoreSwitchSearch" xml:space="preserve">
+        <value>Suche</value>
+    </data>
+    <data name="StoreSearchNone" xml:space="preserve">
+        <value>Keine</value>
+    </data>
+    <data name="StoreSearchFound" xml:space="preserve">
+        <value>Findet Produkte</value>
+    </data>
+    <data name="StoreSearchNothing" xml:space="preserve">
+        <value>Findet nichts</value>
+    </data>
+    <data name="StoreAmountAll" xml:space="preserve">
+        <value>Alle</value>
+    </data>
+    <data name="StoreAmountOne" xml:space="preserve">
+        <value>Eines</value>
+    </data>
+    <data name="StoreAmountTwo" xml:space="preserve">
+        <value>Zwei</value>
+    </data>
+    <data name="StoreAmountThree" xml:space="preserve">
+        <value>Drei</value>
+    </data>
+    <data name="StoreAmountFour" xml:space="preserve">
+        <value>Vier</value>
+    </data>
+    <data name="StoreUsual" xml:space="preserve">
+        <value>Üblich</value>
+    </data>
+    <data name="StoreProductFewLeft" xml:space="preserve">
+        <value>Nur noch wenige</value>
+    </data>
+    <data name="StoreProductSoldOut" xml:space="preserve">
+        <value>Nicht auf Lager</value>
+    </data>
+    <data name="StoreProductPlain" xml:space="preserve">
+        <value>Ein Bild, keine Highlights</value>
+    </data>
+    <data name="StoreSwitchTexts" xml:space="preserve">
+        <value>Namen und Texte</value>
+    </data>
+    <data name="StoreTextsLong" xml:space="preserve">
+        <value>So lang wie erlaubt</value>
+    </data>
+    <data name="StoreAssistantOn" xml:space="preserve">
+        <value>An</value>
+    </data>
+    <data name="StoreAssistantOff" xml:space="preserve">
+        <value>Aus</value>
+    </data>
     <data name="AppComingSoonTitle" xml:space="preserve">
         <value>Demnächst</value>
     </data>
@@ -1247,6 +1298,9 @@ Mehr in [Ihren Einstellungen](/settings).</value>
     </data>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Zuerst Zwei-Faktor nötig</value>
+    </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Ein KI-Tool für dev-mcp</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>System-Prompts</value>

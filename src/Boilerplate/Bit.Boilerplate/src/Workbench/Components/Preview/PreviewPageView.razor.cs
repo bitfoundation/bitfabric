@@ -41,7 +41,14 @@ public partial class PreviewPageView
         // A new RouteData only for another page, so a re-render doesn't recreate the page.
         if (routeData?.PageType != Page.ComponentType)
         {
-            routeData = new(Page.ComponentType, new Dictionary<string, object?>(Page.RouteValues));
+            Dictionary<string, object?> routeValues = new(Page.RouteValues);
+
+            foreach (var (name, value) in Page.ResolveOptions(Scenario).SelectMany(option => option.RouteValues))
+            {
+                routeValues[name] = value;
+            }
+
+            routeData = new(Page.ComponentType, routeValues);
         }
     }
 

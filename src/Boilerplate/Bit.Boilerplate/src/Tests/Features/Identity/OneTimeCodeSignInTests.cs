@@ -1,4 +1,6 @@
+//+:cnd:noEmit
 using Bunit;
+using System.Web;
 using Bit.BlazorUI;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -153,6 +155,89 @@ public class OneTimeCodeSignInTests
         }
     }
 
+    /// <summary>
+    /// The email has six digits to type and a link with a token of its own. Whichever is used first uses up the other, and
+    /// the link works in another browser than the one that asked for it.
+    /// </summary>
+    [TestMethod]
+    public async Task AnEmailsLinkAndCode_Should_UseEachOtherUp()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var browser = server.CreateAppClient();
+        await using var anotherBrowser = server.CreateAppClient();
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(browser, cancellationToken);
+
+        foreach (var linkFirst in (bool[])[true, false])
+        {
+            await browser.GetController<IIdentityController>().SendOtp(new() { Email = email }, PageUrls.Settings, cancellationToken);
+            var mailed = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.Otp, cancellationToken);
+            var link = HttpUtility.ParseQueryString(mailed.Link!.Query);
+
+            Assert.MatchesRegex(@"^\d{6}$", mailed.Token);
+            Assert.IsGreaterThan(100, link["otp"]!.Length, $"The link carries {link["otp"]}.");
+            Assert.AreEqual((email, PageUrls.Settings), (link["email"], link["return-url"]));
+
+            var (first, second) = linkFirst ? (link["otp"], mailed.Token) : (mailed.Token, link["otp"]);
+
+            Assert.IsFalse(await anotherBrowser.AuthManager.SignIn(new() { Email = email, Otp = first }, cancellationToken));
+            Assert.AreEqual(email, (await anotherBrowser.GetController<IUserController>().GetCurrentUser(cancellationToken)).Email);
+
+            var usedUp = await Assert.ThrowsExactlyAsync<BadRequestException>(() => browser.GetController<IIdentityController>().SignIn(new() { Email = email, Otp = second }, cancellationToken));
+            Assert.AreEqual(nameof(AppStrings.ExpiredToken), usedUp.Key);
+        }
+    }
+
+    /// <summary>A typed code is compared with the ways its account gets one: a confirmed email, a confirmed phone and a trusted device.</summary>
+    [TestMethod]
+    [DataRow("Email")]
+    [DataRow("Sms")]
+    //#if (signalR == true || notification == true)
+    [DataRow("Email,Sms,Push")]
+    //#endif
+    public async Task ATypedCode_Should_SignInByAWayTheAccountHas(string ways)
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var accountWays = ways.Split(',');
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+        var (email, phoneNumber, userId) = await CreateAccount(server, client, accountWays, cancellationToken);
+        var signInPhoneNumber = email is null ? phoneNumber : null;
+
+        async Task<bool> SignsIn(string code) => string.IsNullOrWhiteSpace((await identityController.SignIn(new() { Email = email, PhoneNumber = signInPhoneNumber, Otp = code }, cancellationToken)).AccessToken) is false;
+
+        await identityController.SendOtp(new() { Email = email, PhoneNumber = signInPhoneNumber }, null, cancellationToken);
+
+        foreach (var way in ((string[])["Email", "Sms", "Push", "External", "WebAuthn"]).Except(accountWays))
+        {
+            var notSent = await SignInCode(server, userId, way);
+
+            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => SignsIn(notSent), $"A code made for {way}, by which the account gets none, signed in.");
+        }
+
+        foreach (var way in accountWays)
+        {
+            var code = way switch
+            {
+                "Email" => (await server.WaitForCapturedEmail(email!, e => e.Kind is CapturedEmailKind.Otp, cancellationToken)).Token!,
+                "Sms" => Regex.Match((await server.WaitForCapturedSms(phoneNumber!, cancellationToken)).MessageText, @"\d{6}").Value,
+                _ => await SignInCode(server, userId, way) // Nothing captures a push.
+            };
+
+            Assert.IsTrue(await SignsIn(code), $"The code sent by {way} didn't sign in.");
+
+            // A code signs in once, so the next way needs a new one.
+            await identityController.SendOtp(new() { Email = email, PhoneNumber = signInPhoneNumber }, null, cancellationToken);
+        }
+    }
+
     private static IRenderedComponent<CascadingAuthenticationState> RenderSignInPanel(BunitContext ctx)
     {
         return ctx.Render<CascadingAuthenticationState>(parameters => parameters
@@ -209,6 +294,41 @@ public class OneTimeCodeSignInTests
         var stockUserManager = ActivatorUtilities.CreateInstance<UserManager<User>>(scope.ServiceProvider);
 
         return await stockUserManager.GenerateUserTokenAsync(user, TokenOptions.DefaultPhoneProvider, FormattableString.Invariant($"Otp_Email,{user.OtpRequestedOn?.ToUniversalTime()}"));
+    }
+
+    /// <summary>An account that gets its codes by the given ways and by no other.</summary>
+    private static async Task<(string? Email, string? PhoneNumber, Guid UserId)> CreateAccount(AppTestServer server, AppClient client, string[] ways, CancellationToken cancellationToken)
+    {
+        var phoneNumber = ways.Contains("Sms") ? $"+1202{Random.Shared.Next(200, 1000)}{Random.Shared.Next(1000, 10000)}" : null;
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        if (ways.Contains("Email") is false)
+        {
+            var identityController = client.GetController<IIdentityController>();
+            await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendOtp(new() { PhoneNumber = phoneNumber }, null, cancellationToken));
+            var confirmation = await server.WaitForCapturedSms(phoneNumber!, cancellationToken);
+            var tokens = await identityController.ConfirmPhone(new() { PhoneNumber = phoneNumber, Token = Regex.Match(confirmation.MessageText, @"\d{6}").Value }, cancellationToken);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(tokens.AccessToken), "Confirming the phone didn't sign in.");
+
+            return (null, phoneNumber, await dbContext.Users.Where(user => user.PhoneNumber == phoneNumber).Select(user => user.Id).SingleAsync(cancellationToken));
+        }
+
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await dbContext.Users.Where(user => user.Id == userId).ExecuteUpdateAsync(setters => setters.SetProperty(user => user.PhoneNumber, phoneNumber).SetProperty(user => user.PhoneNumberConfirmed, phoneNumber != null), cancellationToken);
+        await dbContext.UserSessions.Where(session => session.UserId == userId).ExecuteUpdateAsync(setters => setters.SetProperty(session => session.Trusted, ways.Contains("Push")), cancellationToken);
+
+        return (email, phoneNumber, userId);
+    }
+
+    /// <summary>The code of the account's last request for the given way to send it, made as the server makes it.</summary>
+    private static async Task<string> SignInCode(AppTestServer server, Guid userId, string way)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var user = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.SingleAsync(u => u.Id == userId);
+
+        return await scope.ServiceProvider.GetRequiredService<UserManager<User>>().GenerateUserTokenAsync(user, TokenOptions.DefaultPhoneProvider, FormattableString.Invariant($"Otp_{way},{user.OtpRequestedOn?.ToUniversalTime()}"));
     }
 
     private static async Task<User> ReadUser(AppTestServer server, string email)

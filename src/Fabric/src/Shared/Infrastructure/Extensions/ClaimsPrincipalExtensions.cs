@@ -25,8 +25,9 @@ public static partial class ClaimsPrincipalExtensions
         /// user id alone is not enough: a tenant switch, an elevated-access grant and a role change all issue a new
         /// token for the SAME user, and a handler keyed on the user id treats them as "nothing happened".
         /// </para>
+        /// <paramref name="ignoredClaimTypes"/> leaves out the claims whose change means nothing to the caller.
         /// </summary>
-        public bool IsTheSame(ClaimsPrincipal? other)
+        public bool IsTheSame(ClaimsPrincipal? other, params string[] ignoredClaimTypes)
         {
             if (ReferenceEquals(claimsPrincipal, other)) return true;
 
@@ -36,10 +37,10 @@ public static partial class ClaimsPrincipalExtensions
 
             volatileClaimTypes ??= ["exp", "iat", "nbf", "jti", "auth_time"];
 
-            static Dictionary<(string Type, string Value), int> SignificantClaims(ClaimsPrincipal principal)
+            Dictionary<(string Type, string Value), int> SignificantClaims(ClaimsPrincipal principal)
             {
                 return principal.Claims
-                                .Where(claim => volatileClaimTypes.Contains(claim.Type, StringComparer.OrdinalIgnoreCase) is false)
+                                .Where(claim => volatileClaimTypes.Contains(claim.Type, StringComparer.OrdinalIgnoreCase) is false && ignoredClaimTypes.Contains(claim.Type) is false)
                                 .GroupBy(claim => (claim.Type, claim.Value))
                                 .ToDictionary(group => group.Key, group => group.Count());
             }

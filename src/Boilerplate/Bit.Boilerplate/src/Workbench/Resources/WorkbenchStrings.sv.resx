@@ -1158,6 +1158,57 @@ Mer i [dina inställningar](/settings).</value>
     <data name="AppProductDescription" xml:space="preserve">
         <value>Appens egen produktsida, med den första produkten i demokatalogen.</value>
     </data>
+    <data name="StoreSwitchSearch" xml:space="preserve">
+        <value>Sökning</value>
+    </data>
+    <data name="StoreSearchNone" xml:space="preserve">
+        <value>Ingen</value>
+    </data>
+    <data name="StoreSearchFound" xml:space="preserve">
+        <value>Hittar produkter</value>
+    </data>
+    <data name="StoreSearchNothing" xml:space="preserve">
+        <value>Hittar inget</value>
+    </data>
+    <data name="StoreAmountAll" xml:space="preserve">
+        <value>Alla</value>
+    </data>
+    <data name="StoreAmountOne" xml:space="preserve">
+        <value>En</value>
+    </data>
+    <data name="StoreAmountTwo" xml:space="preserve">
+        <value>Två</value>
+    </data>
+    <data name="StoreAmountThree" xml:space="preserve">
+        <value>Tre</value>
+    </data>
+    <data name="StoreAmountFour" xml:space="preserve">
+        <value>Fyra</value>
+    </data>
+    <data name="StoreUsual" xml:space="preserve">
+        <value>Vanlig</value>
+    </data>
+    <data name="StoreProductFewLeft" xml:space="preserve">
+        <value>Några få kvar</value>
+    </data>
+    <data name="StoreProductSoldOut" xml:space="preserve">
+        <value>Slut i lager</value>
+    </data>
+    <data name="StoreProductPlain" xml:space="preserve">
+        <value>En bild, inga höjdpunkter</value>
+    </data>
+    <data name="StoreSwitchTexts" xml:space="preserve">
+        <value>Namn och texter</value>
+    </data>
+    <data name="StoreTextsLong" xml:space="preserve">
+        <value>Så långa som tillåtet</value>
+    </data>
+    <data name="StoreAssistantOn" xml:space="preserve">
+        <value>På</value>
+    </data>
+    <data name="StoreAssistantOff" xml:space="preserve">
+        <value>Av</value>
+    </data>
     <data name="AppComingSoonTitle" xml:space="preserve">
         <value>Kommer snart</value>
     </data>
@@ -1247,6 +1298,9 @@ Mer i [dina inställningar](/settings).</value>
     </data>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Kräver tvåfaktor först</value>
+    </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Ett AI-verktyg för dev-mcp</value>
     </data>
     <data name="AppSystemPromptsTitle" xml:space="preserve">
         <value>Systemprompts</value>

@@ -803,6 +803,9 @@ Más en [tus ajustes](/settings).</value>
     <data name="OAuthCaseTwoFactor" xml:space="preserve">
         <value>Primero hace falta el doble factor</value>
     </data>
+    <data name="OAuthCaseDevMcp" xml:space="preserve">
+        <value>Una herramienta de IA para dev-mcp</value>
+    </data>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Botón de un toque</value>
     </data>
