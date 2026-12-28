@@ -225,6 +225,16 @@ domain and the services of section 5. Then go through the steps with them.
 - Once the tunnel of section 8 runs and SSH reaches the VM through it, close every inbound port the way section 2
   says, and leave outbound open.
 <!--#endif-->
+- Moving to another server, or renaming the AppHost project or the Compose project: the data is in the Compose project's
+  volumes, whose names start with both projects' names. Take the old deployment down first, its runner included, at an
+  hour the user agrees to: two that run at once each save to a database of their own, and nothing merges them. Copy each
+  volume to the new server, or to its new name, and only then deploy. Remove the old volumes once the user has seen their
+  data. The deploy job stops when it finds the data under another name, but it can't see another server.
+<!--#if (database == "PostgreSQL" || database == "MySql")-->
+  When the new server has another processor, move the database with a dump instead of its volume.
+<!--#elif (database == "Sqlite")-->
+  The database's file name in the app host's `AddSqlite` stays as it is in a rename.
+<!--#endif-->
 - Plan the backups with the user. Every Docker volume of the Compose project that holds data needs a copy off the VM:
   the database's, and the files' if they stay on disk.
 <!--#if (offlineDb == true)-->

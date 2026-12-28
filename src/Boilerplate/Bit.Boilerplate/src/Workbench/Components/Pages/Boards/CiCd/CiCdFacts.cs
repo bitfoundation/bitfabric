@@ -140,6 +140,7 @@ public static class CiCdFacts
     [
         new(BitIconName.Package, "Build and push the images", "build_server, on a GitHub-hosted runner, tags them with the environment and the commit", CiCdServing.Old),
         new(BitIconName.Settings, "Write the Compose project", "its .env, each app's settings file and the AppCertificate, from the environment's secrets", CiCdServing.Old),
+        new(BitIconName.Search, "Look for the data under another name", "after a rename of the app host's project, its volumes would be new and empty: the deployment stops", CiCdServing.Old),
         new(BitIconName.CloudDownload, "Pull the images", "up to three tries", CiCdServing.Old),
         new(BitIconName.Database, "Migrate the database", "a one-shot migrations container, while the old version still serves", CiCdServing.Old),
         new(BitIconName.Play, "Start everything but the apps", "the database and the other services the Compose project has", CiCdServing.Old),

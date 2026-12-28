@@ -533,6 +533,27 @@ jobs:
           chmod 0755 "$certificates"
           chmod 0444 "$certificates"/AppCertificate.*
 
+      # A volume's name starts with the Compose project's name and the AppHost project's. After a rename of either, this version
+      # would start on new, empty volumes and leave the data in those of the old name.
+      - name: Look for the data under another name
+        env:
+          ENV_NAME: ${{ inputs.ENV_NAME }}
+        run: |
+          existing="$(docker volume ls --quiet)"
+          left=()
+          while IFS= read -r volume; do
+            if grep -qxF "${COMPOSE_PROJECT_NAME}_$volume" <<< "$existing"; then
+              exit 0
+            fi
+            if [[ "$volume" =~ -[0-9a-f]{10}-(.+)$ ]]; then
+              mapfile -t -O "${#left[@]}" left < <(grep -E -- "-${ENV_NAME,,}_.+-[0-9a-f]{10}-${BASH_REMATCH[1]}$" <<< "$existing")
+            fi
+          done < <(docker compose config --volumes)
+          if (( ${#left[@]} > 0 )); then
+            echo "::error::This version would start with empty volumes, while the data is in ${left[*]}. Nothing was changed. The AppHost project or the Compose project has another name than in the deployment before: take the rename back, or copy each volume to its new name first (the deploy skill, section 3)."
+            exit 1
+          fi
+
       - name: Pull the images
         timeout-minutes: 20
         run: |
