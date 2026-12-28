@@ -418,6 +418,24 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitText", "BitButton"],
             "Nothing here"),
+        new(ErrorCardHost.PageKey,
+            nameof(WorkbenchStrings.ErrorCardTitle),
+            nameof(WorkbenchStrings.ErrorCardDescription),
+            BitIconName.StatusErrorFull,
+            typeof(ErrorCardHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitErrorBoundary", "BitButton"])
+        {
+            HasAppShell = false,
+            Switches =
+            [
+                new(ErrorCardHost.ErrorSwitch, nameof(WorkbenchStrings.ErrorCardSwitch),
+                [
+                    new(ErrorCardHost.UnknownError, nameof(WorkbenchStrings.ErrorCardUnknown)),
+                    new(ErrorCardHost.KnownError, nameof(WorkbenchStrings.ErrorCardKnown))
+                ])
+            ]
+        },
         new("app-settings",
             "App settings",
             "The app's own App settings page, with one setting already changed",

@@ -1425,4 +1425,19 @@
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>फिर से शुरू करें</value>
     </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>त्रुटि कार्ड</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>जब कोई पेज दिखते समय विफल हो जाता है, तब ऐप बाकी सब की जगह यही दिखाता है।</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>त्रुटि</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>ऐप के लिए अज्ञात</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>उपयोगकर्ता के लिए संदेश के साथ</value>
+    </data>
 </root>

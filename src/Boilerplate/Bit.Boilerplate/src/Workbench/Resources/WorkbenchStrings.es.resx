@@ -1425,4 +1425,19 @@ Más en [tus ajustes](/settings).</value>
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>Empezar de nuevo</value>
     </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>Tarjeta de error</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>Lo que la app muestra en lugar de todo lo demás cuando una página falla al dibujarse.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>El error</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>Desconocido para la app</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>Con un mensaje para el usuario</value>
+    </data>
 </root>

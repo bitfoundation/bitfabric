@@ -1004,4 +1004,19 @@
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>重新开始</value>
     </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>错误卡片</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>页面在呈现过程中出错时，应用用来取代其他所有内容的卡片。</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>错误</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>应用未知的错误</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>带有给用户的消息</value>
+    </data>
 </root>

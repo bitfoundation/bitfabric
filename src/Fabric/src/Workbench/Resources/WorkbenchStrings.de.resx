@@ -1004,4 +1004,19 @@ Mehr in [Ihren Einstellungen](/settings).</value>
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>Von vorn beginnen</value>
     </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>Fehlerkarte</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>Was die App anstelle von allem anderen zeigt, wenn eine Seite beim Aufbau fehlschlägt.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>Der Fehler</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>Der App unbekannt</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>Mit einer Meldung für den Nutzer</value>
+    </data>
 </root>

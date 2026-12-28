@@ -1425,4 +1425,19 @@
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>شروع دوباره</value>
     </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>کارت خطا</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>آنچه اپ به جای همه چیز نشان می‌دهد، وقتی صفحه‌ای هنگام نمایش از کار می‌افتد.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>خطا</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>ناشناخته برای اپ</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>با پیامی برای کاربر</value>
+    </data>
 </root>

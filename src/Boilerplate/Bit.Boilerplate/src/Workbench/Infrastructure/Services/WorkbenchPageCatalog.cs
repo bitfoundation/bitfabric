@@ -612,6 +612,25 @@ public static class WorkbenchPageCatalog
             typeof(ClientPages.NotFoundPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitText", "BitButton"]),
+        new(ErrorCardHost.PageKey,
+            nameof(WorkbenchStrings.ErrorCardTitle),
+            nameof(WorkbenchStrings.ErrorCardDescription),
+            BitIconName.StatusErrorFull,
+            typeof(ErrorCardHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitErrorBoundary", "BitButton"])
+        {
+            HasAppShell = false,
+            HasAppTheme = true,
+            Switches =
+            [
+                new(ErrorCardHost.ErrorSwitch, nameof(WorkbenchStrings.ErrorCardSwitch),
+                [
+                    new(ErrorCardHost.UnknownError, nameof(WorkbenchStrings.ErrorCardUnknown)),
+                    new(ErrorCardHost.KnownError, nameof(WorkbenchStrings.ErrorCardKnown))
+                ])
+            ]
+        },
         new("app-settings",
             nameof(WorkbenchStrings.AppAppSettingsTitle),
             nameof(WorkbenchStrings.AppAppSettingsDescription),

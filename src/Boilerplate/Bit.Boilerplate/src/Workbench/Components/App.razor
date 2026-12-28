@@ -10,7 +10,7 @@
     var isPreview = HttpContext.Request.Path.StartsWithSegments("/preview");
     var scenario = isPreview ? WorkbenchScenario.Parse(HttpContext.Request.QueryString.Value) : null;
     // A landing page wears bit's own theme, a plain "light" or "dark", as its site does, and not the project's.
-    var hasAppTheme = isPreview is false || WorkbenchPageCatalog.Find(HttpContext.Request.Path.Value!.Split('/')[^1])?.HasAppShell is not false;
+    var hasAppTheme = isPreview is false || WorkbenchPageCatalog.Find(HttpContext.Request.Path.Value!.Split('/')[^1])?.HasAppTheme is not false;
     var (lightTheme, darkTheme) = hasAppTheme ? (AppThemePresets.Light, AppThemePresets.Dark) : (BitThemePresets.Light, BitThemePresets.Dark);
     var designSystem = hasAppTheme ? scenario?.DesignSystem ?? AppDesignSystems.Current : null;
     var pickedTheme = HttpContext.Request.Cookies[BitThemeCookie.PreferenceCookieName];
