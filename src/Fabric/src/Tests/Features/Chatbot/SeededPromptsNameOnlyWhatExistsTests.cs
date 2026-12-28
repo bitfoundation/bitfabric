@@ -1,5 +1,8 @@
 using Bit.Fabric.Server.Api.Features.Chatbot;
+using Bit.Fabric.Server.Api.Features.Evaluation;
 using Bit.Fabric.Server.Api.Infrastructure.SignalR;
+using Bit.Fabric.Shared.Features.Chatbot;
+using Microsoft.Extensions.AI;
 using static Bit.Fabric.Tests.Features.Chatbot.TestAiChatPanel;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
@@ -57,5 +60,49 @@ public class SeededPromptsNameOnlyWhatExistsTests
                 Assert.Contains(variable, suppliedVariables, $"The seeded prompt names '{{{{{variable}}}}}', which reaches the model as it is. Supplied: [{string.Join(", ", suppliedVariables)}].");
             }
         }
+    }
+
+    /// <summary>Its links are bit Fabric's own, those of its website and of its app, and none of the apps the template is shown with.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public void TheSeededPrompt_Should_LeadToBitFabricsOwnSiteAndApps()
+    {
+        var prompt = SystemPromptConfiguration.GetInitialSystemPromptMarkdown();
+
+        Assert.IsEmpty(Regex.Matches(prompt, @"https?://[^\s)]*admin-?panel[^\s)]*", RegexOptions.IgnoreCase).Select(match => match.Value));
+
+        foreach (var address in (string[])["https://bitfabric.co", "https://windows.bitfabric.co/co.bitfabric.app-win-Setup.exe", $"https://bitfabric.co{PageUrls.NewProject}", $"https://bitfabric.co{PageUrls.Pricing}"])
+        {
+            Assert.Contains($"({address})", prompt);
+        }
+
+        Assert.DoesNotContain("[website]({{WebAppUrl}})", prompt, "The app's address isn't the website's.");
+    }
+
+    /// <summary>
+    /// The prompt's relative links are right in the app, which opens them inside itself; the site has no such page, so there
+    /// the model is told to write the app's address before them.
+    /// </summary>
+    [TestMethod]
+    public async Task TheSitesAssistant_Should_LinkTheAppsPagesByTheirFullAddress()
+    {
+        var chatClient = new TestChatClient();
+        await using var server = BuildServerWith(chatClient, configureTestApiAppServices: services => services.AddHttpClient(SiteContent.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => new NoSite()));
+        await server.Start(TestContext.CancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var httpContext = SetCurrentHttpContext(scope.ServiceProvider, server.WebAppAddress);
+
+        await using var panel = new TestAiChatPanel(scope.ServiceProvider, httpContext.User, extra: new Dictionary<string, object?> { [AiChatProtocol.OnSite] = "true" });
+        await panel.Ask("How do I sign up?", cancellationToken: TestContext.CancellationToken);
+
+        var told = string.Join("\n", chatClient.ReceivedConversations[^1].Where(message => message.Role == ChatRole.System).Select(message => message.Text));
+
+        Assert.MatchesRegex(new Regex(@"full address[^\n]*\{\{WebAppUrl\}\}"), told, "On the site the model is only told to link a page by its relative url, like /sign-up.");
+    }
+
+    private sealed class NoSite : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound));
     }
 }

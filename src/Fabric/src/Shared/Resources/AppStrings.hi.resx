@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>सिस्टम</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>प्रशासक पैनल</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>कार्य सूची</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>AI चैटबॉट के निर्देश संपादित करें</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>/bitfabric/v1/health के ज़रिए हर हेल्थ चेक की स्थिति और विफलता का विवरण देखें, और bit Fabric को उन्हें और ऐप की सेटिंग्स पढ़ने दें।</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>डैशबोर्ड देखें</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>डैशबोर्ड पर उत्पादों और श्रेणियों के आंकड़े और चार्ट देखें।</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>उत्पाद और श्रेणियां प्रबंधित करें</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>उत्पाद और श्रेणियां जोड़ें, संपादित करें और हटाएं। इसमें उन्हें देखना भी शामिल है।</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>कार्य सूची रखें</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>अपने कार्य जोड़ें, संपादित करें और हटाएं।</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>किसी उपयोगकर्ता के कितने डिवाइस एक साथ वे पेज खोल सकते हैं जिनके लिए विशेषाधिकार सत्र चाहिए, जैसे ये एडमिन पेज।</value>

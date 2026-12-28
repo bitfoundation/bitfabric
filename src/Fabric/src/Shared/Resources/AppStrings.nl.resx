@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>Systeem</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>Admin-paneel</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>Takenlijst</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>Instructies van de AI-chatbot bewerken</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>De status en foutdetails van elke statuscontrole bekijken via /bitfabric/v1/health, en bit Fabric die en de instellingen van de app laten lezen.</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>Het dashboard bekijken</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>De cijfers en grafieken van het dashboard over producten en categorieën bekijken.</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>Producten en categorieën beheren</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>Producten en categorieën toevoegen, bewerken en verwijderen. Omvat ook het bekijken.</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>Een takenlijst bijhouden</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>Eigen taken toevoegen, bewerken en verwijderen.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Hoeveel apparaten van een gebruiker tegelijk de pagina's kunnen openen die een geprivilegieerde sessie vereisen, zoals deze beheerpagina's.</value>

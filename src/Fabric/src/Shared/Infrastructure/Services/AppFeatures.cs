@@ -8,10 +8,10 @@ namespace Bit.Fabric.Shared.Infrastructure.Services;
 /// </summary>
 public class AppFeatures
 {
-    // A feature is named Resource_Action_Scope. The resource is what the action is done on, such as Todo in Todo_Manage_Self.
-    // What every signed-in user may do gets no feature, so there is no Todo_View_Self.
-    // _Self limits the action to the user's own items: Todo_Manage_Self adds, edits and deletes the user's own to-do items.
-    // No scope reaches every item of the tenant the user is signed into: Todo_Manage, given to a user or a group, would manage that tenant's to-do items.
+    // A feature is named Resource_Action_Scope. The resource is what the action is done on, such as Users in Users_Manage.
+    // What every signed-in user may do gets no feature.
+    // _Self limits the action to the user's own items.
+    // No scope reaches every item of the tenant the user is signed into: Users_Manage, given to a user or a group, manages that tenant's users.
     // _Global is for a page that shows every tenant's items together: Tenant_Manage_Global's All tenants page and Users_Manage_Global's Users page. Everywhere
     // else even a global admin switches into a tenant to see its items, so a resource gets a _Global feature only once it has such a page.
     // System features act on the whole deployment, which no tenant owns, so they take no scope and tenant admins don't get them.
@@ -97,21 +97,6 @@ public class AppFeatures
         public const string SystemPrompts_Write = "2.7";
     }
 
-    public class AdminPanel
-    {
-        [Display(Name = nameof(AppStrings.FeatureDashboardView), Description = nameof(AppStrings.FeatureDashboardViewDescription))]
-        public const string Dashboard_View = "3.0";
-
-        [Display(Name = nameof(AppStrings.FeatureProductCatalogManage), Description = nameof(AppStrings.FeatureProductCatalogManageDescription))]
-        public const string ProductCatalog_Manage = "3.1";
-    }
-
-    public class Todo
-    {
-        [Display(Name = nameof(AppStrings.FeatureTodoManageSelf), Description = nameof(AppStrings.FeatureTodoManageSelfDescription))]
-        public const string Todo_Manage_Self = "4.0";
-    }
-
     /// <summary>
     /// What opens the User groups page and lists its groups: notifying them, which <see cref="Management.Roles_Manage"/> includes.
     /// </summary>
@@ -136,8 +121,6 @@ public class AppFeatures
         {
             nameof(Management) => nameof(AppStrings.FeatureGroupManagement),
             nameof(System) => nameof(AppStrings.FeatureGroupSystem),
-            nameof(AdminPanel) => nameof(AppStrings.FeatureGroupAdminPanel),
-            nameof(Todo) => nameof(AppStrings.FeatureGroupTodo),
             _ => group.Name
         };
     }

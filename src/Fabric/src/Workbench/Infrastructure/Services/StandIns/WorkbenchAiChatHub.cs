@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using Bit.Fabric.Shared.Features.Chatbot;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
@@ -11,6 +12,9 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 /// </summary>
 public class WorkbenchAiChatHub(IStringLocalizer<WorkbenchStrings> localizer, IStringLocalizer<AppStrings> appLocalizer, BitAiApprovalBroker approvalBroker) : BitAiHub
 {
+    [HubMethodName(SharedAppMessages.GetConnectionId)]
+    public string GetConnectionId() => Context.ConnectionId;
+
     protected override async IAsyncEnumerable<BitAiEvent> StreamAsync(BitAiRequest request, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         var culture = CultureOf(request) ?? CultureInfo.CurrentUICulture;

@@ -98,6 +98,11 @@ public partial class SharedAppMessages
     /// </summary>
     public const string GetDiagnosticReport = nameof(GetDiagnosticReport);
 
+    /// <summary>
+    /// The client's own connection id, which it can't tell by itself: SignalR gives it in the negotiation the clients skip.
+    /// </summary>
+    public const string GetConnectionId = nameof(GetConnectionId);
+
     #endregion
 
     public const string PUBLISH_MESSAGE = nameof(PUBLISH_MESSAGE);

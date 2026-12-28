@@ -16,7 +16,7 @@ public static class ManagementSamples
     [
         (Role(1, AppRoles.GlobalAdmin), [0], []),
         (Role(2, AppRoles.TenantAdmin), [1], []),
-        (Role(3, AppRoles.Members), [0, 1, 2, 4, 5], [Feature(AppFeatures.Todo.Todo_Manage_Self)]),
+        (Role(3, AppRoles.Members), [0, 1, 2, 4, 5], []),
         (Role(4, "premium"), [2, 4], [Quota(AppQuotas.MaxPrivilegedSessions, 5)]),
         (Role(5, "early-adopters"), [3], [Feature(AppFeatures.System.Growth_View)]),
         (Role(6, WorkbenchDemoUsers.SupportRole), [3], [.. WorkbenchDemoUsers.Find(3).Features!.Select(Feature)])

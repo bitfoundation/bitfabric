@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>System</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>Admin-Panel</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>Todo-Liste</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>Anweisungen des KI-Chatbots bearbeiten</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>Status und Fehlerdetails jeder Zustandsprüfung über /bitfabric/v1/health sehen und bit Fabric diese sowie die Einstellungen der App lesen lassen.</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>Dashboard ansehen</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>Die Kennzahlen und Diagramme des Dashboards zu Produkten und Kategorien ansehen.</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>Produkte und Kategorien verwalten</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>Produkte und Kategorien hinzufügen, bearbeiten und löschen. Schließt das Ansehen ein.</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>Eine Todo-Liste führen</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>Eigene Todos hinzufügen, bearbeiten und löschen.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Wie viele Geräte eines Benutzers gleichzeitig die Seiten öffnen können, die eine privilegierte Sitzung erfordern, etwa diese Admin-Seiten.</value>
