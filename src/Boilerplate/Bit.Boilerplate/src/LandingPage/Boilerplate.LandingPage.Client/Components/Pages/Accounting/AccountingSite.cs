@@ -33,7 +33,8 @@ public static class AccountingSite
             Phone = "+43 1 555 0193",
             RegistrationNumber = "FN 512384 k",
             VatId = "ATU71234567",
-            Representative = "Clara Weninger"
+            Representative = "Clara Weninger",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }

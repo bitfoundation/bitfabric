@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 
 <div class="lp-site lp-hotel">
-    <a class="lp-skip" href="#main">@L[nameof(LandingStrings.SkipToContent)]</a>
+    <SkipLink />
 
     <LandingNav Site="HotelSite.Info" Links="links" ShowSignIn Class="hotel-nav">
         <Brand><HotelLogo /><span>Alder &amp; Salt</span></Brand>
@@ -38,5 +38,4 @@
                  Class="hotel-chat" />
 
     <ConsentBanner SitePath="@HotelSite.Path" />
-    <LanguageSuggestion />
 </div>

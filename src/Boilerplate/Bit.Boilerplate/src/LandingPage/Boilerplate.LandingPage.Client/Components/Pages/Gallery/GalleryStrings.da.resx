@@ -130,7 +130,7 @@
         <value>Landingssider, klar til at blive dine</value>
     </data>
     <data name="GalleryDescription" xml:space="preserve">
-        <value>Eksempler på landingssider til ni slags produkter: ventelister og links til app-butikker, AI-chat, to sprog, mørk tilstand og sider, som en søgemaskine kan læse.</value>
+        <value>Eksempler på landingssider til ni slags produkter: ventelister og links til app-butikker, AI-chat, mange sprog, mørk tilstand og sider, som en søgemaskine kan læse.</value>
     </data>
     <data name="GalleryLede" xml:space="preserve">
         <value>Hvert eksempel er et komplet site til en anden slags produkt, før eller efter lanceringen. Åbn dem, der ligner dit mest, og tag det, du har brug for, fra hvert af dem.</value>
@@ -184,7 +184,7 @@
         <value>Din landingsside</value>
     </data>
     <data name="GalleryHowResultBody" xml:space="preserve">
-        <value>Din agent sætter den sammen med projektets agent-skills, på begge sprog, og den udrulles sammen med resten af projektet.</value>
+        <value>Din agent sætter den sammen med projektets agent-skills, på alle sprog, og den udrulles sammen med resten af projektet.</value>
     </data>
     <data name="GalleryScoresTitle" xml:space="preserve">
         <value>Topscore på en telefon</value>

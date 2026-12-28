@@ -5,7 +5,7 @@ namespace Boilerplate.LandingPage.Tests.Features;
 
 // The samples have no app, so these tests give one an App Store id, which every other class would see
 [TestClass, DoNotParallelize]
-public class ServiceTests
+public partial class ServiceTests
 {
     private const string AppleAppId = "6470912385";
 
@@ -91,25 +91,89 @@ public class ServiceTests
     }
 
     [TestMethod]
-    public async Task AQuestion_Should_BeAnsweredInStreamedEvents()
+    public async Task OneVisitorWhoLeaves_Should_NotCostTheOthersTheRating()
     {
-        foreach (var site in (string[])[LandingSites.All[0].Key, LandingChatContext.Gallery])
-        {
-            var events = await Ask(site, "What does it cost?");
+        await using var store = await StoreWith(new() { Delay = TimeSpan.FromSeconds(1) });
+        using var storeClient = store.CreateClient();
 
-            Assert.IsInstanceOfType<BitAiMessageStartedEvent>(events[0], site);
-            Assert.IsInstanceOfType<BitAiMessageCompletedEvent>(events[^1], site);
-            Assert.IsGreaterThan(1, events.OfType<BitAiTextDeltaEvent>().Count(), $"{site}: the answer streams in pieces.");
-            Assert.IsFalse(string.IsNullOrWhiteSpace(string.Concat(events.OfType<BitAiTextDeltaEvent>().Select(delta => delta.Delta))), site);
+        using (var visit = new CancellationTokenSource(TimeSpan.FromMilliseconds(300)))
+        {
+            await Assert.ThrowsAsync<OperationCanceledException>(() => storeClient.GetAsync($"api/store-listing/{AppleAppId}", visit.Token));
+        }
+
+        using var next = await storeClient.GetAsync($"api/store-listing/{AppleAppId}");
+
+        Assert.AreEqual(HttpStatusCode.OK, next.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task ALookupThatFailed_Should_NotBeKeptByTheBrowser()
+    {
+        await using var store = await StoreWith(new() { StatusCode = HttpStatusCode.ServiceUnavailable });
+        using var storeClient = store.CreateClient();
+
+        using var failed = await storeClient.GetAsync($"api/store-listing/{AppleAppId}");
+
+        Assert.AreEqual(HttpStatusCode.NotFound, failed.StatusCode);
+        Assert.IsNull(failed.Headers.CacheControl?.MaxAge, failed.Headers.CacheControl?.ToString());
+    }
+
+    [TestMethod]
+    public async Task AnAppStoreThatDoesntAnswer_Should_NotHoldThePage()
+    {
+        await using var store = await StoreWith(new() { Delay = TimeSpan.FromMinutes(1) });
+        using var storeClient = store.CreateClient();
+        storeClient.Timeout = TimeSpan.FromSeconds(20);
+
+        using var page = await storeClient.GetAsync(app.Path.Length is 0 ? LandingRoutes.Home : app.Path);
+
+        Assert.AreEqual(HttpStatusCode.OK, page.StatusCode);
+    }
+
+    /// <summary>Apple's campaign parameter means nothing to another store, and to a page of the site's own it is a stray query.</summary>
+    [TestMethod]
+    public async Task OnlyApplesStores_Should_GetApplesCampaign()
+    {
+        var own = app.Platforms;
+        Set(nameof(LandingSite.Platforms), new LandingPlatformLink[]
+        {
+            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/id1"),
+            new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://apps.microsoft.com/detail/abc"),
+            new(LandingPlatform.Linux, LandingPlatformStatus.Live, "https://shop.example/linux")
+        });
+        try
+        {
+            var html = await SampleWithRatings(new());
+            var links = Regex.Matches(html, "href=\"([^\"]*[?&;]ct=[^\"]*)\"").Select(link => link.Groups[1].Value).ToArray();
+
+            Assert.IsNotEmpty(links);
+            Assert.IsTrue(links.All(link => link.StartsWith("https://apps.apple.com/", StringComparison.Ordinal)), string.Join(Environment.NewLine, links));
+        }
+        finally
+        {
+            Set(nameof(LandingSite.Platforms), own);
         }
     }
 
     [TestMethod]
-    [DataRow("ecommerce", 1001)]
-    [DataRow("no-such-sample", 10)]
-    public async Task AQuestionTheServerWontTake_Should_GetAnErrorTheVisitorCanRead(string site, int length)
+    public Task AQuestion_Should_BeAnsweredInStreamedEvents() => AssertAnswered(LandingSites.All[0].Key);
+
+    private static async Task AssertAnswered(string site)
     {
-        var events = await Ask(site, new string('a', length));
+        var events = await Ask(site, "What does it cost?");
+
+        Assert.IsInstanceOfType<BitAiMessageStartedEvent>(events[0], site);
+        Assert.IsInstanceOfType<BitAiMessageCompletedEvent>(events[^1], site);
+        Assert.IsGreaterThan(1, events.OfType<BitAiTextDeltaEvent>().Count(), $"{site}: the answer streams in pieces.");
+        Assert.IsFalse(string.IsNullOrWhiteSpace(string.Concat(events.OfType<BitAiTextDeltaEvent>().Select(delta => delta.Delta))), site);
+    }
+
+    [TestMethod]
+    [DataRow(null, LandingChatContext.MaxQuestionLength + 1)]
+    [DataRow("no-such-sample", 10)]
+    public async Task AQuestionTheServerWontTake_Should_GetAnErrorTheVisitorCanRead(string? site, int length)
+    {
+        var events = await Ask(site ?? LandingSites.All[0].Key, new string('a', length));
 
         var error = (BitAiErrorEvent)events.Single();
         Assert.IsFalse(error.Error.IsRetryable, "Asking the same again gets the same answer.");
@@ -117,16 +181,18 @@ public class ServiceTests
     }
 
     [TestMethod]
-    public async Task AChatFromAnotherSite_Should_BeRefused()
+    [DataRow("https://attacker.example")]
+    [DataRow("null")]
+    public async Task AChatFromAnotherSite_Should_BeRefused(string origin)
     {
-        var refused = await Assert.ThrowsExactlyAsync<HttpRequestException>(() => Ask(LandingSites.All[0].Key, "Hi", origin: "https://attacker.example"));
+        var refused = await Assert.ThrowsExactlyAsync<HttpRequestException>(() => Ask(LandingSites.All[0].Key, "Hi", origin));
         Assert.AreEqual(HttpStatusCode.Forbidden, refused.StatusCode);
     }
 
     [TestMethod]
     [DataRow("robots.txt")]
     [DataRow("sitemap.xml")]
-    public async Task AForgedHost_Should_GetA400InsteadOfLinksToIt(string url)
+    public async Task AHostTheSiteDoesntKnow_Should_GetA421InsteadOfLinksToIt_AndBeNamedInTheLog(string url)
     {
         var log = new RecordingErrorLog();
         await using var production = await new LandingTestServer().Start(builder => builder.Logging.AddProvider(log), environment: "Production");
@@ -136,9 +202,10 @@ public class ServiceTests
 
         using var response = await productionClient.SendAsync(request);
 
-        Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.AreEqual(HttpStatusCode.MisdirectedRequest, response.StatusCode);
         Assert.DoesNotContain("evil.example", await response.Content.ReadAsStringAsync());
         Assert.IsEmpty(log.Errors, string.Join(Environment.NewLine, log.Errors));
+        Assert.Contains(warning => warning.Contains("evil.example", StringComparison.Ordinal), log.Warnings, "Whoever forgets their own domain finds it in the log.");
     }
 
     private static async Task<string> SampleWithRatings(FakeAppStore ratings, Action<WebApplicationBuilder>? before = null)
@@ -149,14 +216,21 @@ public class ServiceTests
             return string.Empty;
         }
 
-        await using var store = await new LandingTestServer().Start(before, services => services.AddHttpClient<AppStoreListingService>().ConfigurePrimaryHttpMessageHandler(() => ratings));
+        await using var store = await StoreWith(ratings, before);
         using var storeClient = store.CreateClient();
 
         return await storeClient.GetStringAsync(sample.Path.Length is 0 ? LandingRoutes.Home : sample.Path);
     }
 
+    private static Task<LandingTestServer> StoreWith(FakeAppStore ratings, Action<WebApplicationBuilder>? before = null)
+    {
+        return new LandingTestServer().Start(before, services => services.AddHttpClient<AppStoreListingService>().ConfigurePrimaryHttpMessageHandler(() => ratings));
+    }
+
     // Set only once, as the sample is made
-    private static void SetAppleAppId(string? id) => typeof(LandingSite).GetProperty(nameof(LandingSite.AppleAppId))!.SetValue(app, id);
+    private static void SetAppleAppId(string? id) => Set(nameof(LandingSite.AppleAppId), id);
+
+    private static void Set(string property, object? value) => typeof(LandingSite).GetProperty(property)!.SetValue(app, value);
 
     private static BitAiRequest Question(string site, string question)
     {

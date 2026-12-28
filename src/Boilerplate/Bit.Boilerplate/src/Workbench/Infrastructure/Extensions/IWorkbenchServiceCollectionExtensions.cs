@@ -111,6 +111,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<LandingConsentPrompt>();
             services.AddScoped<LazyAssemblyLoader>();
             services.AddScoped<IWaitlistClient, WorkbenchWaitlistClient>();
+            services.AddScoped<IStoreListingClient, WorkbenchStoreListingClient>();
             services.AddScoped<ILandingChatBackend, WorkbenchLandingChat>();
             services.AddScoped<IBelemetryConsent, WorkbenchLandingConsent>();
 

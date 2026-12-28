@@ -750,13 +750,13 @@
     <data name="CategoryLandingPages" xml:space="preserve">
         <value>Landingpages</value>
     </data>
-    <data name="LandingMinimalTitle" xml:space="preserve">
-        <value>Landingpage: Notch</value>
+    <data name="LandingTitle" xml:space="preserve">
+        <value>Landingpage</value>
     </data>
-    <data name="LandingMinimalDescription" xml:space="preserve">
-        <value>Eines der Beispiele der Landingpage, mit eigenem Design und ohne die App-Hülle darum: eine Warteliste, eine funktionierende Telefon-Demo, hell und dunkel sowie von rechts nach links.</value>
+    <data name="LandingDescription" xml:space="preserve">
+        <value>Die Beispiele der Landingpage, jedes mit eigenem Design und ohne die App-Hülle darum: die Startseite, die rechtlichen Seiten und die Warteliste mit ihren E-Mails, hell und dunkel sowie von rechts nach links.</value>
     </data>
-    <data name="LandingMinimalCaption" xml:space="preserve">
+    <data name="LandingCaption" xml:space="preserve">
         <value>Eine Zeile am Tag</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
@@ -788,6 +788,36 @@
     </data>
     <data name="LandingPageNotFound" xml:space="preserve">
         <value>Fehlende Seite</value>
+    </data>
+    <data name="LandingSwitchSample" xml:space="preserve">
+        <value>Beispiel</value>
+    </data>
+    <data name="LandingPageConfirm" xml:space="preserve">
+        <value>E-Mail-Adresse bestätigen</value>
+    </data>
+    <data name="LandingPageUnsubscribe" xml:space="preserve">
+        <value>Warteliste verlassen</value>
+    </data>
+    <data name="LandingPageError" xml:space="preserve">
+        <value>Fehlerseite</value>
+    </data>
+    <data name="LandingPageConfirmationEmail" xml:space="preserve">
+        <value>Bestätigungs-E-Mail</value>
+    </data>
+    <data name="LandingPageAlreadyJoinedEmail" xml:space="preserve">
+        <value>E-Mail, schon auf der Liste</value>
+    </data>
+    <data name="LandingPageLaunchEmail" xml:space="preserve">
+        <value>E-Mail zum Start</value>
+    </data>
+    <data name="LandingSwitchSuggestion" xml:space="preserve">
+        <value>Sprachvorschlag</value>
+    </data>
+    <data name="LandingSuggestionHidden" xml:space="preserve">
+        <value>Ausgeblendet</value>
+    </data>
+    <data name="LandingSuggestionShown" xml:space="preserve">
+        <value>Wenn die Browsersprache abweicht</value>
     </data>
     <data name="Progress" xml:space="preserve">
         <value>Fortschritt</value>

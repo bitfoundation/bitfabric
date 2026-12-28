@@ -750,13 +750,13 @@
     <data name="CategoryLandingPages" xml:space="preserve">
         <value>Landningssidor</value>
     </data>
-    <data name="LandingMinimalTitle" xml:space="preserve">
-        <value>Landningssida: Notch</value>
+    <data name="LandingTitle" xml:space="preserve">
+        <value>Landningssida</value>
     </data>
-    <data name="LandingMinimalDescription" xml:space="preserve">
-        <value>Ett av landningssidans exempel, med eget tema och utan appens skal runt sig: en väntelista, en fungerande telefondemo, ljust och mörkt, och höger till vänster.</value>
+    <data name="LandingDescription" xml:space="preserve">
+        <value>Landningssidans exempel, vart och ett med eget tema och utan appens skal runt sig: startsidan, de juridiska sidorna och väntelistan med dess e-postmeddelanden, ljust och mörkt, och höger till vänster.</value>
     </data>
-    <data name="LandingMinimalCaption" xml:space="preserve">
+    <data name="LandingCaption" xml:space="preserve">
         <value>En rad om dagen</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
@@ -788,6 +788,36 @@
     </data>
     <data name="LandingPageNotFound" xml:space="preserve">
         <value>Sida som saknas</value>
+    </data>
+    <data name="LandingSwitchSample" xml:space="preserve">
+        <value>Exempel</value>
+    </data>
+    <data name="LandingPageConfirm" xml:space="preserve">
+        <value>Bekräfta e-postadressen</value>
+    </data>
+    <data name="LandingPageUnsubscribe" xml:space="preserve">
+        <value>Lämna väntelistan</value>
+    </data>
+    <data name="LandingPageError" xml:space="preserve">
+        <value>Felsida</value>
+    </data>
+    <data name="LandingPageConfirmationEmail" xml:space="preserve">
+        <value>Bekräftelsemejl</value>
+    </data>
+    <data name="LandingPageAlreadyJoinedEmail" xml:space="preserve">
+        <value>Mejl, redan på listan</value>
+    </data>
+    <data name="LandingPageLaunchEmail" xml:space="preserve">
+        <value>Lanseringsmejl</value>
+    </data>
+    <data name="LandingSwitchSuggestion" xml:space="preserve">
+        <value>Språkförslag</value>
+    </data>
+    <data name="LandingSuggestionHidden" xml:space="preserve">
+        <value>Dolt</value>
+    </data>
+    <data name="LandingSuggestionShown" xml:space="preserve">
+        <value>När webbläsarens språk är ett annat</value>
     </data>
     <data name="Progress" xml:space="preserve">
         <value>Förlopp</value>

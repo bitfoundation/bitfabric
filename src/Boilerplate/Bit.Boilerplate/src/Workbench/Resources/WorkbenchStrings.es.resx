@@ -750,13 +750,13 @@
     <data name="CategoryLandingPages" xml:space="preserve">
         <value>Páginas de destino</value>
     </data>
-    <data name="LandingMinimalTitle" xml:space="preserve">
-        <value>Página de destino: Notch</value>
+    <data name="LandingTitle" xml:space="preserve">
+        <value>Página de destino</value>
     </data>
-    <data name="LandingMinimalDescription" xml:space="preserve">
-        <value>Una de las muestras de la página de destino, con su propio tema y sin el armazón de la app: lista de espera, una demo de teléfono que funciona, claro y oscuro, y de derecha a izquierda.</value>
+    <data name="LandingDescription" xml:space="preserve">
+        <value>Las muestras de la página de destino, cada una con su propio tema y sin el armazón de la app: la página de inicio, las páginas legales y la lista de espera con sus correos, claro y oscuro, y de derecha a izquierda.</value>
     </data>
-    <data name="LandingMinimalCaption" xml:space="preserve">
+    <data name="LandingCaption" xml:space="preserve">
         <value>Una línea al día</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
@@ -788,6 +788,36 @@
     </data>
     <data name="LandingPageNotFound" xml:space="preserve">
         <value>Página inexistente</value>
+    </data>
+    <data name="LandingSwitchSample" xml:space="preserve">
+        <value>Muestra</value>
+    </data>
+    <data name="LandingPageConfirm" xml:space="preserve">
+        <value>Confirmar el correo</value>
+    </data>
+    <data name="LandingPageUnsubscribe" xml:space="preserve">
+        <value>Salir de la lista de espera</value>
+    </data>
+    <data name="LandingPageError" xml:space="preserve">
+        <value>Página de error</value>
+    </data>
+    <data name="LandingPageConfirmationEmail" xml:space="preserve">
+        <value>Correo de confirmación</value>
+    </data>
+    <data name="LandingPageAlreadyJoinedEmail" xml:space="preserve">
+        <value>Correo, ya en la lista</value>
+    </data>
+    <data name="LandingPageLaunchEmail" xml:space="preserve">
+        <value>Correo de lanzamiento</value>
+    </data>
+    <data name="LandingSwitchSuggestion" xml:space="preserve">
+        <value>Sugerencia de idioma</value>
+    </data>
+    <data name="LandingSuggestionHidden" xml:space="preserve">
+        <value>Oculta</value>
+    </data>
+    <data name="LandingSuggestionShown" xml:space="preserve">
+        <value>Si el idioma del navegador es otro</value>
     </data>
     <data name="Progress" xml:space="preserve">
         <value>Progreso</value>

@@ -29,7 +29,8 @@ public static class EcommerceSite
             Phone = "+31 20 555 0142",
             RegistrationNumber = "KvK 81234567",
             VatId = "NL862345671B01",
-            Representative = "Noor van Dijk"
+            Representative = "Noor van Dijk",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }

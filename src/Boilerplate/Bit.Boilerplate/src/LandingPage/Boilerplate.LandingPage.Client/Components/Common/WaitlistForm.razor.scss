@@ -16,7 +16,6 @@
     }
 
     @include lt-sm {
-        ::deep .lp-waitlist-name,
         ::deep .lp-waitlist-submit {
             flex: 1 1 100%;
         }
@@ -51,6 +50,10 @@
 .lp-waitlist-promise {
     color: var(--lp-fg-muted);
     font-size: .8125rem;
+
+    a {
+        color: var(--lp-accent);
+    }
 }
 
 .lp-waitlist-error {
@@ -67,6 +70,11 @@
 
     h3 {
         font-size: 1.25rem;
+    }
+
+    ::deep .lp-waitlist-again {
+        justify-self: start;
+        --bit-Button-padding: 0;
     }
 }
 

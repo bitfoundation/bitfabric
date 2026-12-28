@@ -750,13 +750,13 @@
     <data name="CategoryLandingPages" xml:space="preserve">
         <value>लैंडिंग पेज</value>
     </data>
-    <data name="LandingMinimalTitle" xml:space="preserve">
-        <value>लैंडिंग पेज: Notch</value>
+    <data name="LandingTitle" xml:space="preserve">
+        <value>लैंडिंग पेज</value>
     </data>
-    <data name="LandingMinimalDescription" xml:space="preserve">
-        <value>लैंडिंग पेज के नमूनों में से एक, अपनी अलग थीम के साथ और बिना ऐप शेल के: प्रतीक्षा सूची, चलता हुआ फ़ोन डेमो, लाइट और डार्क, और दाएँ से बाएँ।</value>
+    <data name="LandingDescription" xml:space="preserve">
+        <value>लैंडिंग पेज के नमूने, हर एक अपनी अलग थीम के साथ और बिना ऐप शेल के: होम पेज, क़ानूनी पेज और ईमेल समेत प्रतीक्षा सूची, लाइट और डार्क, और दाएँ से बाएँ।</value>
     </data>
-    <data name="LandingMinimalCaption" xml:space="preserve">
+    <data name="LandingCaption" xml:space="preserve">
         <value>रोज़ एक पंक्ति</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
@@ -788,6 +788,36 @@
     </data>
     <data name="LandingPageNotFound" xml:space="preserve">
         <value>अनुपलब्ध पेज</value>
+    </data>
+    <data name="LandingSwitchSample" xml:space="preserve">
+        <value>नमूना</value>
+    </data>
+    <data name="LandingPageConfirm" xml:space="preserve">
+        <value>ईमेल पता पक्का करें</value>
+    </data>
+    <data name="LandingPageUnsubscribe" xml:space="preserve">
+        <value>प्रतीक्षा सूची छोड़ें</value>
+    </data>
+    <data name="LandingPageError" xml:space="preserve">
+        <value>त्रुटि पेज</value>
+    </data>
+    <data name="LandingPageConfirmationEmail" xml:space="preserve">
+        <value>पुष्टि ईमेल</value>
+    </data>
+    <data name="LandingPageAlreadyJoinedEmail" xml:space="preserve">
+        <value>ईमेल, पहले से सूची में</value>
+    </data>
+    <data name="LandingPageLaunchEmail" xml:space="preserve">
+        <value>लॉन्च ईमेल</value>
+    </data>
+    <data name="LandingSwitchSuggestion" xml:space="preserve">
+        <value>भाषा का सुझाव</value>
+    </data>
+    <data name="LandingSuggestionHidden" xml:space="preserve">
+        <value>छिपा हुआ</value>
+    </data>
+    <data name="LandingSuggestionShown" xml:space="preserve">
+        <value>जब ब्राउज़र की भाषा अलग हो</value>
     </data>
     <data name="Progress" xml:space="preserve">
         <value>प्रगति</value>

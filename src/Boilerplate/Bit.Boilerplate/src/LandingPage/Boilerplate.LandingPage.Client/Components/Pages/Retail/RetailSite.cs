@@ -35,7 +35,8 @@ public static class RetailSite
             Phone = "+353 1 555 0198",
             RegistrationNumber = "CRO 284517",
             VatId = "IE9688425R",
-            Representative = "Siobhán Byrne"
+            Representative = "Siobhán Byrne",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }

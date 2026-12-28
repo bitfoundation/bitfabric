@@ -750,13 +750,13 @@
     <data name="CategoryLandingPages" xml:space="preserve">
         <value>صفحات الهبوط</value>
     </data>
-    <data name="LandingMinimalTitle" xml:space="preserve">
-        <value>صفحة هبوط: Notch</value>
+    <data name="LandingTitle" xml:space="preserve">
+        <value>صفحة الهبوط</value>
     </data>
-    <data name="LandingMinimalDescription" xml:space="preserve">
-        <value>أحد نماذج صفحة الهبوط، بسمته الخاصة ودون إطار التطبيق حوله: قائمة انتظار، وعرض هاتف يعمل، والوضعان الفاتح والداكن، ومن اليمين إلى اليسار.</value>
+    <data name="LandingDescription" xml:space="preserve">
+        <value>نماذج صفحة الهبوط، لكل منها سمته الخاصة ودون إطار التطبيق حوله: الصفحة الرئيسية والصفحات القانونية وقائمة الانتظار مع رسائلها، والوضعان الفاتح والداكن، ومن اليمين إلى اليسار.</value>
     </data>
-    <data name="LandingMinimalCaption" xml:space="preserve">
+    <data name="LandingCaption" xml:space="preserve">
         <value>سطر كل يوم</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
@@ -788,6 +788,36 @@
     </data>
     <data name="LandingPageNotFound" xml:space="preserve">
         <value>صفحة غير موجودة</value>
+    </data>
+    <data name="LandingSwitchSample" xml:space="preserve">
+        <value>النموذج</value>
+    </data>
+    <data name="LandingPageConfirm" xml:space="preserve">
+        <value>تأكيد البريد الإلكتروني</value>
+    </data>
+    <data name="LandingPageUnsubscribe" xml:space="preserve">
+        <value>مغادرة قائمة الانتظار</value>
+    </data>
+    <data name="LandingPageError" xml:space="preserve">
+        <value>صفحة الخطأ</value>
+    </data>
+    <data name="LandingPageConfirmationEmail" xml:space="preserve">
+        <value>رسالة التأكيد</value>
+    </data>
+    <data name="LandingPageAlreadyJoinedEmail" xml:space="preserve">
+        <value>رسالة لمن انضم من قبل</value>
+    </data>
+    <data name="LandingPageLaunchEmail" xml:space="preserve">
+        <value>رسالة الإطلاق</value>
+    </data>
+    <data name="LandingSwitchSuggestion" xml:space="preserve">
+        <value>اقتراح اللغة</value>
+    </data>
+    <data name="LandingSuggestionHidden" xml:space="preserve">
+        <value>مخفي</value>
+    </data>
+    <data name="LandingSuggestionShown" xml:space="preserve">
+        <value>عندما تختلف لغة المتصفح</value>
     </data>
     <data name="Progress" xml:space="preserve">
         <value>التقدّم</value>

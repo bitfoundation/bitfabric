@@ -38,7 +38,8 @@ public static class HotelSoftwareSite
             Phone = "+351 22 555 0142",
             RegistrationNumber = "NIPC 516234987",
             VatId = "PT516234987",
-            Representative = "Teresa Lobo"
+            Representative = "Teresa Lobo",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }

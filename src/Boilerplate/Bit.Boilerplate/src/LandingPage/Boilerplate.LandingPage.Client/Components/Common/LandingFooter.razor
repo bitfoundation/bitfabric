@@ -33,7 +33,7 @@
             <a href="@LocalUrl($"{Site.Path}/cookies")">@Localizer[nameof(LandingStrings.Cookies)]</a>
             <a href="@LocalUrl($"{Site.Path}/imprint")">@Localizer[nameof(LandingStrings.Imprint)]</a>
             <a href="@LocalUrl($"{Site.Path}/accessibility")">@Localizer[nameof(LandingStrings.AccessibilityStatement)]</a>
-            <button type="button" class="lp-footer-link-button" @onclick="consentPrompt.Open">@Localizer[nameof(LandingStrings.PrivacySettings)]</button>
+            <button type="button" class="lp-footer-link-button" @ref="settingsButton" @onclick="() => consentPrompt.Open(settingsButton)">@Localizer[nameof(LandingStrings.PrivacySettings)]</button>
         </div>
     </div>
 

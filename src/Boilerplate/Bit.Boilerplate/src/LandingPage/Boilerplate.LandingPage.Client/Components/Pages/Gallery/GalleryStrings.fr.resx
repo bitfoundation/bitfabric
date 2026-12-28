@@ -130,7 +130,7 @@
         <value>Des landing pages prêtes à devenir les vôtres</value>
     </data>
     <data name="GalleryDescription" xml:space="preserve">
-        <value>Des exemples de landing pages pour neuf types de produits : listes d’attente et liens vers les boutiques, chat IA, deux langues, mode sombre et pages lisibles par les moteurs de recherche.</value>
+        <value>Des exemples de landing pages pour neuf types de produits : listes d’attente et liens vers les boutiques, chat IA, de nombreuses langues, mode sombre et pages lisibles par les moteurs de recherche.</value>
     </data>
     <data name="GalleryLede" xml:space="preserve">
         <value>Chaque exemple est un site complet pour un type de produit différent, avant ou après son lancement. Ouvrez ceux qui ressemblent le plus au vôtre et prenez ce dont vous avez besoin dans chacun.</value>
@@ -184,7 +184,7 @@
         <value>Votre landing page</value>
     </data>
     <data name="GalleryHowResultBody" xml:space="preserve">
-        <value>Votre agent l’assemble avec les skills d’agent du projet, dans les deux langues, et elle se déploie avec le reste du projet.</value>
+        <value>Votre agent l’assemble avec les skills d’agent du projet, dans toutes les langues, et elle se déploie avec le reste du projet.</value>
     </data>
     <data name="GalleryScoresTitle" xml:space="preserve">
         <value>Un score parfait, sur téléphone</value>

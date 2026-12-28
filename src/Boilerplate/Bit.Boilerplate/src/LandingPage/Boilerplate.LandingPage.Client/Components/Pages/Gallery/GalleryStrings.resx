@@ -130,7 +130,7 @@
         <value>Landing pages, ready to become yours</value>
     </data>
     <data name="GalleryDescription" xml:space="preserve">
-        <value>Sample landing pages for nine kinds of product: waitlists and store links, AI chat, two languages, dark mode and pages a search engine can read.</value>
+        <value>Sample landing pages for nine kinds of product: waitlists and store links, AI chat, many languages, dark mode and pages a search engine can read.</value>
     </data>
     <data name="GalleryLede" xml:space="preserve">
         <value>Each sample is a complete site for a different kind of product, before or after its launch. Open the ones closest to yours and take what you need from each.</value>
@@ -184,7 +184,7 @@
         <value>Your landing page</value>
     </data>
     <data name="GalleryHowResultBody" xml:space="preserve">
-        <value>Your agent puts it together with the project's agent skills, in both languages, and it deploys with the rest of the project.</value>
+        <value>Your agent puts it together with the project's agent skills, in every language, and it deploys with the rest of the project.</value>
     </data>
     <data name="GalleryScoresTitle" xml:space="preserve">
         <value>A perfect score, on a phone</value>

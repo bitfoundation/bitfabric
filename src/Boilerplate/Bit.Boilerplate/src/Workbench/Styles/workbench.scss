@@ -25,8 +25,8 @@ body {
     scroll-padding-top: calc(var(--lp-nav-height) + var(--lp-inset-top) + 16px);
 }
 
-// The view's language is picked in the Workbench, so the landing page doesn't offer the browser's.
-.wb-preview-body .lp-site .lp-lang-suggestion {
+// The view's language is picked in the Workbench, so the landing page offers the browser's only when its switch says so.
+.wb-preview-body:not(:has(.wb-lang-suggestion)) .lp-site .lp-lang-suggestion {
     display: none;
 }
 

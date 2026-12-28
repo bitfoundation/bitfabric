@@ -21,7 +21,7 @@ public partial class LandingHead
     [Parameter] public bool NoIndex { get; set; }
 
     private string? structuredData;
-    private string? previewImage;
+    private string previewImage = default!;
 
     protected override void OnParametersSet()
     {

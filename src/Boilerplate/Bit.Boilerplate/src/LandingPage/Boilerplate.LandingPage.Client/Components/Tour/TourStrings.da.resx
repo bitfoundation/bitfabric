@@ -220,10 +220,10 @@
         <value>Den samme assistent, denne gang som en fane i kanten af siden: Ét klik åbner den i et sidepanel.</value>
     </data>
     <data name="LanguagesTitle" xml:space="preserve">
-        <value>To sprog, begge retninger</value>
+        <value>Mange sprog, begge retninger</value>
     </data>
     <data name="LanguagesBody" xml:space="preserve">
-        <value>Hver side findes på engelsk og persisk, også fra højre mod venstre, hver på sin egen adresse, og en besøgende, hvis browser foretrækker det andet sprog, får det tilbudt én gang. Slå lokalisering fra, så er sitet kun på engelsk.</value>
+        <value>Hver side findes på alle sprog i denne menu, også fra højre mod venstre, hver på sin egen adresse, og en besøgende, hvis browser foretrækker et andet sprog, får det tilbudt. Slå lokalisering fra, så er sitet kun på engelsk.</value>
     </data>
     <data name="ThemeTitle" xml:space="preserve">
         <value>Lys og mørk</value>
@@ -271,7 +271,7 @@
         <value>Valg om privatliv</value>
     </data>
     <data name="PrivacyBody" xml:space="preserve">
-        <value>Fejl rapporteres fra første øjeblik, statistik om hastighed og brug kun med samtykke og uden cookies. Besøgende kan til enhver tid ændre deres valg her.</value>
+        <value>Fejl og sidernes hastighed rapporteres fra første øjeblik, statistik om brug kun med samtykke og uden cookies. Besøgende kan til enhver tid ændre deres valg her.</value>
     </data>
     <data name="LegalTitle" xml:space="preserve">
         <value>Juridiske sider, udfyldt</value>

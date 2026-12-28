@@ -729,29 +729,42 @@ public static class WorkbenchPageCatalog
             typeof(DiagnosticReport),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitButton", "BitSeparator", "BitText"]),
-        new("landing-minimal",
-            nameof(WorkbenchStrings.LandingMinimalTitle),
-            nameof(WorkbenchStrings.LandingMinimalDescription),
+        new("landing",
+            nameof(WorkbenchStrings.LandingTitle),
+            nameof(WorkbenchStrings.LandingDescription),
             BitIconName.Globe,
-            typeof(MinimalHost),
+            typeof(LandingSampleHost),
             nameof(WorkbenchStrings.CategoryLandingPages),
             ["BitTextField", "BitCheckbox", "BitPanel"],
-            nameof(WorkbenchStrings.LandingMinimalCaption))
+            nameof(WorkbenchStrings.LandingCaption))
         {
             HasAppShell = false,
             Switches =
             [
+                // The samples' own names, which are the same in every language
+                new(LandingSampleHost.SampleSwitch, nameof(WorkbenchStrings.LandingSwitchSample), [.. LandingSampleHost.Samples.Select(site => new WorkbenchPageSwitchOption(site.Key, site.Name))]),
                 new(LandingPageHost.PageSwitch, nameof(WorkbenchStrings.LandingSwitchPage),
                 [
                     new("home", nameof(WorkbenchStrings.LandingPageHome)),
-                    new(MinimalHost.PrivacyPage, nameof(WorkbenchStrings.LandingPagePrivacy)),
-                    new(MinimalHost.ImprintPage, nameof(WorkbenchStrings.LandingPageImprint)),
-                    new(MinimalHost.NotFoundPage, nameof(WorkbenchStrings.LandingPageNotFound))
+                    new(LandingSampleHost.PrivacyPage, nameof(WorkbenchStrings.LandingPagePrivacy)),
+                    new(LandingSampleHost.ImprintPage, nameof(WorkbenchStrings.LandingPageImprint)),
+                    new(LandingSampleHost.ConfirmPage, nameof(WorkbenchStrings.LandingPageConfirm)),
+                    new(LandingSampleHost.UnsubscribePage, nameof(WorkbenchStrings.LandingPageUnsubscribe)),
+                    new(LandingSampleHost.NotFoundPage, nameof(WorkbenchStrings.LandingPageNotFound)),
+                    new(LandingSampleHost.ErrorPage, nameof(WorkbenchStrings.LandingPageError)),
+                    new(LandingSampleHost.ConfirmationEmail, nameof(WorkbenchStrings.LandingPageConfirmationEmail)),
+                    new(LandingSampleHost.AlreadyJoinedEmail, nameof(WorkbenchStrings.LandingPageAlreadyJoinedEmail)),
+                    new(LandingSampleHost.LaunchEmail, nameof(WorkbenchStrings.LandingPageLaunchEmail))
                 ]),
                 new(WorkbenchLandingConsent.Switch, nameof(WorkbenchStrings.LandingSwitchConsent),
                 [
                     new("decided", nameof(WorkbenchStrings.LandingConsentDecided)),
                     new(WorkbenchLandingConsent.FirstVisit, nameof(WorkbenchStrings.LandingConsentFirstVisit))
+                ]),
+                new(LandingPageHost.SuggestionSwitch, nameof(WorkbenchStrings.LandingSwitchSuggestion),
+                [
+                    new("hidden", nameof(WorkbenchStrings.LandingSuggestionHidden)),
+                    new(LandingPageHost.SuggestionShown, nameof(WorkbenchStrings.LandingSuggestionShown))
                 ])
             ]
         }
