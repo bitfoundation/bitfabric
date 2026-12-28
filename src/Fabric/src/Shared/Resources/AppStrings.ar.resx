@@ -519,7 +519,7 @@
     <value>تم تفعيل الإشعارات</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>أرسلنا هذا الإشعار لتتأكد من وصول الإشعارات إلى هذا الجهاز. اضغط عليه لقراءة سياسة الخصوصية.</value>
+    <value>أرسلنا هذا الإشعار لتتأكد من وصول الإشعارات إلى هذا الجهاز. اضغط عليه لفتح التطبيق.</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>إصدار التطبيق</value>

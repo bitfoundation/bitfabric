@@ -70,7 +70,7 @@ public class DuplicateAccountsTests
 
         await using var client = server.CreateAppClient();
         await client.AuthManager.SignIn(new() { Email = email, Password = TestUsers.Password }, TestContext.CancellationToken);
-        await EnterElevatedAccess(server, client, email);
+        await TestAccountUtils.Elevate(client, email, TestContext.CancellationToken);
 
         var users = client.GetController<IUserController>();
 
@@ -128,17 +128,6 @@ public class DuplicateAccountsTests
         // The origin the api builds the e-mailed links for (See AppTestServer.BuildAppHttpClient)
         api.DefaultRequestHeaders.Add("X-Origin", server.WebAppAddress.ToString());
         return api;
-    }
-
-    /// <summary>The code the server emails for an elevated session, entered as the app's dialog does.</summary>
-    private async Task EnterElevatedAccess(AppTestServer server, AppClient client, string email)
-    {
-        await client.GetController<IUserController>().SendElevatedAccessToken(TestContext.CancellationToken);
-
-        var token = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured
-            .Last(captured => captured.Kind is CapturedEmailKind.ElevatedAccess && string.Equals(captured.ToEmailAddress, email, StringComparison.OrdinalIgnoreCase)).Token;
-
-        Assert.IsNotNull(await client.AuthManager.RefreshToken(requestedBy: "test", elevatedAccessToken: token));
     }
 
     public TestContext TestContext { get; set; } = default!;

@@ -519,7 +519,7 @@
     <value>推送通知已开启</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>我们发送了这条通知，方便你确认通知能送达此设备。点按可查看我们的隐私政策。</value>
+    <value>我们发送了这条通知，方便你确认通知能送达此设备。点按可打开应用。</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>应用版本</value>

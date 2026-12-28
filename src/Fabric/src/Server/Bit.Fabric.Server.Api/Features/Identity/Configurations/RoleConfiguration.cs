@@ -27,7 +27,7 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
             .HasFilter($"\"{nameof(Role.TenantId)}\" IS NULL")
             .IsUnique();
 
-        // The default store tenant's admin role.
+        // The seeded team's admin role.
         builder.HasData(new Role
         {
             Id = Guid.Parse("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"),

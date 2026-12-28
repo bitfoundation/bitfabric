@@ -7,7 +7,7 @@
 
 <PageTitle>@(PageTitle ?? Title)</PageTitle>
 
-@* The page's heading, under the top bar (See LandingHeader) *@
+@* The page's heading, under the top bar (See SiteLayout) *@
 @if (string.IsNullOrWhiteSpace(Title) is false)
 {
     <SectionContent SectionName="@TitleSectionName">

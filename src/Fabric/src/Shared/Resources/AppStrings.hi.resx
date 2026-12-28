@@ -519,7 +519,7 @@
     <value>सूचनाएँ चालू हैं</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>हमने यह भेजा ताकि आप देख सकें कि सूचनाएँ इस डिवाइस तक पहुँचती हैं। हमारी गोपनीयता नीति पढ़ने के लिए इस पर टैप करें।</value>
+    <value>हमने यह भेजा ताकि आप देख सकें कि सूचनाएँ इस डिवाइस तक पहुँचती हैं। ऐप खोलने के लिए इस पर टैप करें।</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>ऐप संस्करण</value>

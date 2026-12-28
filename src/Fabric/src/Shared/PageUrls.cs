@@ -9,8 +9,7 @@ namespace Bit.Fabric.Shared;
 // GetAppPages tool reads, and only the app's own pages have one: the landing page's are on another host, which the
 // chatbot can't navigate to.
 // Do not describe a page here unless the description is safe for an anonymous reader.
-// [NoIndex] keeps a page out of search engines (See NoIndexAttribute and PageUrls.IsNoIndex), and [NotInSitemap] keeps an
-// indexable page out of sitemap.xml (See NotInSitemapAttribute).
+// [NoIndex] keeps a page out of search engines (See NoIndexAttribute and PageUrls.IsNoIndex).
 public static partial class PageUrls
 {
     public const string Home = "/";
@@ -50,7 +49,7 @@ public static partial class PageUrls
     /// <summary>
     /// bit Fabric side by side with hosted AI builders, an AI agent on an empty project and starter kits, then a page for each
     /// (bitfabric-internal/specs/home-page.md, "The comparison pages", 2026-11-19). Each page is a literal route of
-    /// <c>ComparePage</c>, so each is in the sitemap and an unknown subject answers 404.
+    /// <c>ComparePage</c>, so an unknown subject answers 404.
     /// </summary>
     public const string Compare = "/compare";
 
@@ -71,7 +70,7 @@ public static partial class PageUrls
     /// <summary>
     /// The AI agents a project is ready for, then a page for each and for the models they can run
     /// (bitfabric-internal/specs/home-page.md, "The AI agent pages", 2026-11-21). Each page is a literal route of
-    /// <c>ForPage</c>, so each is in the sitemap and an unknown agent answers 404.
+    /// <c>ForPage</c>, so an unknown agent answers 404.
     /// </summary>
     public const string For = "/for";
 
@@ -173,11 +172,9 @@ public static partial class PageUrls
     public const string Growth = "/growth";
 
     /// <summary>
-    /// Signed out, it only says what signing in gives (bitfabric-internal/specs/monitoring.md), so it isn't in the sitemap
-    /// (bitfabric-internal/specs/home-page.md, 2026-11-19).
+    /// Signed out, it only says what signing in gives (bitfabric-internal/specs/monitoring.md).
     /// </summary>
     [Description("The customer's own apps that bit Fabric watches: how each one is doing, and adding another by its address. Requires sign-in.")]
-    [NotInSitemap]
     public const string Projects = "/projects";
 
     /// <summary>
@@ -191,7 +188,6 @@ public static partial class PageUrls
 
     /// <summary>Every license of each team the signed-in account is in (bitfabric-internal/specs/product.md, Seeing licenses).</summary>
     [Description("The licenses your teams hold for their projects: until when each lasts, and the prompt that puts one into its project. Requires sign-in.")]
-    [NotInSitemap]
     public const string Licenses = "/licenses";
 
     /// <summary>

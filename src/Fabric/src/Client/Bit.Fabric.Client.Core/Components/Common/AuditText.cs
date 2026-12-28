@@ -1,4 +1,5 @@
 using Bit.Fabric.Client.Core.Components.Pages.Management.BackgroundJobs;
+using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Audit.Dtos;
 using Bit.Fabric.Shared.Features.Monitoring;
@@ -329,6 +330,23 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
             },
             // A location is stored by its code, such as enam.
             "Locations" => string.Join(ListSeparator, value.Split(", ").Select(code => NetworkLocations.Find(code) is { } location ? localizer[location.NameKey].Value : code)),
+            "Channel" => value switch
+            {
+                "Push" => localizer[nameof(AppStrings.MonitoringPush)],
+                "Email" => localizer[nameof(AppStrings.Email)],
+                "Sms" => localizer[nameof(AppStrings.MonitoringSms)],
+                "Webhook" => localizer[nameof(AppStrings.MonitoringWebhook)],
+                _ => value
+            },
+            "WebhookFormat" => value switch
+            {
+                "Teams" => "Microsoft Teams",
+                "Json" => "JSON",
+                _ => value
+            },
+            "StartsAt" or "EndsAt" or "ExpiresOn" => Moment(value),
+            "Languages" => string.Join(ListSeparator, value.Split(", ").Select(name => CultureInfoManager.SupportedCultures.FirstOrDefault(sc => sc.Culture.Name == name).DisplayName ?? name)),
+            "Updates" => IncidentUpdate(value),
             // Which picture it is tells the reader nothing; its id's first letters tell one from the next.
             "LogoId" => value.Length > 8 ? value[..8] : value,
             _ when value is "-1" && AppQuotas.All.Any(quota => quota.Name == field) => localizer[nameof(AppStrings.AuditValueUnlimited)],
@@ -340,6 +358,23 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
             }
         };
     }
+
+    /// <summary>A moment, which a row keeps in UTC and without its time at midnight (See AppDbContext.Audit.cs on the server), in the reader's time zone.</summary>
+    private string Moment(string value) => DateTimeOffset.TryParseExact(value, ["yyyy-MM-dd HH:mm 'UTC'", "yyyy-MM-dd"], CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var at)
+        ? ProjectText.Time(Local(at), "g")
+        : value;
+
+    /// <summary>What was posted on an incident, which starts with its phase's own name, such as <c>Identified: We found it</c>.</summary>
+    private string IncidentUpdate(string value) => value.Split(": ", 2) is [var phase, var text]
+        ? phase switch
+        {
+            "Investigating" => $"{localizer[nameof(AppStrings.MonitoringInvestigating)]}: {text}",
+            "Identified" => $"{localizer[nameof(AppStrings.MonitoringIdentified)]}: {text}",
+            "Monitoring" => $"{localizer[nameof(AppStrings.MonitoringMonitoringAFix)]}: {text}",
+            "Resolved" => $"{localizer[nameof(AppStrings.MonitoringResolved)]}: {text}",
+            _ => value
+        }
+        : value;
 
     /// <summary>The first change in a few words, such as "Name: Contoso → Contoso app", for a grid's cell.</summary>
     public string Summary(AuditEntryDto entry)
@@ -370,7 +405,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
             var (before, after) => $"{field}: {before} {Arrow} {after}"
         };
 
-        string? Isolate(string? value) => isolated && value is not null ? $"⁨{value}⁩" : value;
+        string? Isolate(string? value) => isolated && value is not null ? $"\u2068{value}\u2069" : value;
     }
 
     /// <summary>A value too long for a line or of more than one line, such as a description, which a page shows behind "Show changes".</summary>

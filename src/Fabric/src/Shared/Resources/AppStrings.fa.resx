@@ -519,7 +519,7 @@
     <value>اعلان‌ها فعال شد</value>
   </data>
     <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>این اعلان را فرستادیم تا مطمئن شوید اعلان‌ها به این دستگاه می‌رسند. برای مطالعه سیاست حریم خصوصی، روی آن بزنید.</value>
+    <value>این اعلان را فرستادیم تا مطمئن شوید اعلان‌ها به این دستگاه می‌رسند. برای باز کردن برنامه، روی آن بزنید.</value>
   </data>
     <data name="AppVersion" xml:space="preserve">
     <value>ورژن اپ</value>

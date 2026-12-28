@@ -13,8 +13,6 @@ public partial class BackgroundJobsPage
 {
     private static readonly TimeSpan RefreshEvery = TimeSpan.FromSeconds(5);
 
-    private static readonly BitButtonClassStyles TileClasses = new() { Container = "tile-container", Primary = "tile-body" };
-
     [AutoInject] private IBackgroundJobsController backgroundJobsController = default!;
 
     private BackgroundJobsOverviewDto? overview;

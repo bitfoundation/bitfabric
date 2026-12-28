@@ -152,7 +152,7 @@
     <value>团队名称 '{0}' 已被占用。</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} 必须是由小写字母、数字和连字符组成的有效子域名（例如 my-team）。</value>
+    <value>{0} 必须由小写字母、数字和连字符组成（例如 my-team）。</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>输入团队名称</value>

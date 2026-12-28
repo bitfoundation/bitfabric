@@ -519,7 +519,7 @@
     <value>Push notifications are on</value>
   </data>
     <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>We sent this one so you can check that notifications reach this device. Tap to read our privacy policy.</value>
+    <value>We sent this one so you can check that notifications reach this device. Tap to open the app.</value>
   </data>
     <data name="AppVersion" xml:space="preserve">
     <value>App version</value>

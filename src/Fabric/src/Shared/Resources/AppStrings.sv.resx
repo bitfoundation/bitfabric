@@ -519,7 +519,7 @@
     <value>Aviseringar är på</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>Vi skickade den här så att du kan se att aviseringar når den här enheten. Tryck på den för att läsa vår integritetspolicy.</value>
+    <value>Vi skickade den här så att du kan se att aviseringar når den här enheten. Tryck på den för att öppna appen.</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>Appversion</value>

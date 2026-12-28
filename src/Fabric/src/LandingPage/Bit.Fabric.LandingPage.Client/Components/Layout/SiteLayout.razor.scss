@@ -3,7 +3,7 @@
 @import '../../Styles/abstracts/_media-queries.scss';
 @import '../../Styles/abstracts/_bit-css-variables.scss';
 
-main {
+.site {
     width: 100%;
     display: flex;
     min-height: 100%;
@@ -14,6 +14,30 @@ main {
     @include lt-md {
         height: unset;
         min-height: $bit-env-height-available;
+    }
+}
+
+main {
+    width: 100%;
+    display: flex;
+    outline: none;
+    flex-direction: column;
+}
+
+// Out of sight until the Tab key reaches it
+.skip {
+    top: 0.5rem;
+    position: fixed;
+    padding: 0.5rem 1rem;
+    inset-inline-start: 0.5rem;
+    transform: translateY(-200%);
+    color: $bit-color-foreground-primary;
+    border-radius: $bit-shape-radius-control;
+    z-index: calc(#{$bit-zindex-base} + 2);
+    background-color: $bit-color-background-secondary;
+
+    &:focus {
+        transform: none;
     }
 }
 

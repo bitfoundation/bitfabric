@@ -519,7 +519,7 @@
     <value>Benachrichtigungen sind aktiv</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>Diese haben wir gesendet, damit Sie sehen, dass Benachrichtigungen auf diesem Gerät ankommen. Tippen Sie darauf, um unsere Datenschutzerklärung zu lesen.</value>
+    <value>Diese haben wir gesendet, damit Sie sehen, dass Benachrichtigungen auf diesem Gerät ankommen. Tippen Sie darauf, um die App zu öffnen.</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>App-Version</value>

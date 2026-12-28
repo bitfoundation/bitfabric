@@ -324,7 +324,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var maxPrivilegedSessionsClaimValues = await userClaimsService.GetClaimValues<int?>(userId, AppClaimTypes.MAX_PRIVILEGED_SESSIONS, cancellationToken);
 
-        // The session's tenant's: a sign-in is anonymous, so AppSettings has the tenant of the domain it comes from instead.
+        // The session's tenant's: a sign-in is anonymous, so AppSettings has no tenant yet.
         var settings = appSettingsStore.GetSettings(userSession.TenantId);
         var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? settings.Identity.MaxPrivilegedSessionsCount;
 

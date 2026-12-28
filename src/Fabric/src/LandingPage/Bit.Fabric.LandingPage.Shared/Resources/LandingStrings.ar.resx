@@ -619,4 +619,7 @@
   <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
     <value>بدء العرض التلقائي للشرائح</value>
   </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>الانتقال إلى المحتوى</value>
+  </data>
 </root>

@@ -179,7 +179,7 @@ public partial class ProjectMonitoringTests
         await using var colleague = server.CreateAppClient();
         await colleague.AuthManager.SignIn(new() { Email = colleagueEmail, Password = TestUsers.Password }, TestContext.CancellationToken);
         Assert.IsTrue(await colleague.AuthManager.SwitchTenant(team, TestContext.CancellationToken));
-        await EnterElevatedAccess(server, colleague, colleagueEmail);
+        await TestAccountUtils.Elevate(colleague, colleagueEmail, TestContext.CancellationToken);
         await colleague.GetController<IUserController>().LeaveTenant(team, TestContext.CancellationToken);
 
         Assert.DoesNotContain(route => route.UserId == colleagueId, (await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken)).Routes, "Their routes went with them.");
@@ -266,16 +266,5 @@ public partial class ProjectMonitoringTests
         await dbContext.SaveChangesAsync(TestContext.CancellationToken);
 
         return userId;
-    }
-
-    /// <summary>The code the server emails for an elevated session, entered as the app's dialog does.</summary>
-    private async Task EnterElevatedAccess(AppTestServer server, AppClient client, string email)
-    {
-        await client.GetController<IUserController>().SendElevatedAccessToken(TestContext.CancellationToken);
-
-        var token = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured
-            .Last(captured => captured.Kind is CapturedEmailKind.ElevatedAccess && string.Equals(captured.ToEmailAddress, email, StringComparison.OrdinalIgnoreCase)).Token;
-
-        Assert.IsNotNull(await client.AuthManager.RefreshToken(requestedBy: "test", elevatedAccessToken: token));
     }
 }

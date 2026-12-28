@@ -152,7 +152,7 @@
     <value>Le nom d’équipe '{0}' est déjà utilisé.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} doit être un nom de sous-domaine valide composé de lettres minuscules, de chiffres et de tirets (par ex. my-team).</value>
+    <value>{0} doit être composé de lettres minuscules, de chiffres et de tirets (par ex. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>Saisissez le nom de l’équipe</value>
