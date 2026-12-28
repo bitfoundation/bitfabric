@@ -32,7 +32,7 @@ public partial class UserManagementController
 
         user.DisabledOn = TimeProvider.GetUtcNow();
 
-        var userSessions = await RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == userId), cancellationToken);
+        var userSessions = await DbContext.RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == userId), cancellationToken);
 
         AuditAccountState(AuditAction.Disabled, user);
 
@@ -120,7 +120,7 @@ public partial class UserManagementController
 
         membership.DisabledOn = TimeProvider.GetUtcNow();
 
-        var userSessions = await RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == user.Id && us.TenantId == membership.TenantId), cancellationToken);
+        var userSessions = await DbContext.RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == user.Id && us.TenantId == membership.TenantId), cancellationToken);
 
         AuditMembershipState(AuditAction.Disabled, membership, user);
 

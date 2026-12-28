@@ -54,7 +54,21 @@ public partial class AppDbContext
         return row;
     }
 
-    /// <summary>A session ended from a sessions list, the user's own or by an admin. Signing out writes no row.</summary>
+    /// <summary>The next SaveChanges deletes them, each with its row in the activity log.</summary>
+    public async Task<List<UserSession>> RemoveSessions(IQueryable<UserSession> query, CancellationToken cancellationToken)
+    {
+        var userSessions = await query.ToListAsync(cancellationToken);
+
+        foreach (var userSession in userSessions)
+        {
+            UserSessions.Remove(userSession);
+            await AuditSessionRevoked(userSession, cancellationToken);
+        }
+
+        return userSessions;
+    }
+
+    /// <summary>A session ended from a sessions list, the user's own or by an admin, or by a change of the account. Signing out writes no row.</summary>
     public async Task AuditSessionRevoked(UserSession session, CancellationToken cancellationToken)
     {
         var owner = await FindForAudit<User>(session.UserId, async: true, cancellationToken);
@@ -63,6 +77,10 @@ public partial class AppDbContext
         var row = Audit(AuditAction.SessionRevoked, AuditItemType.Account, session.UserId.ToString(), owner?.DisplayName, session.UserId, [new("Session", device, null)]);
         // The session's team: one ended from another team's list belongs in the log of the team it was signed into.
         row.TenantId = session.TenantId;
+
+        // As in AuditAccount, a password reset is its owner's.
+        if (auditActor.IsAnonymousRequest)
+            row.UserId = session.UserId;
     }
 
     private AuditEntry NewAuditEntry(AuditAction action, AuditItemType itemType, string? itemId, string? itemTitle, Guid? aboutUserId, IEnumerable<AuditChangeDto>? changes)
