@@ -43,6 +43,8 @@ public partial class ProjectSettings
     private bool isRemoving;
     private bool isConfirmingDisconnect;
     private bool isDisconnecting;
+    private BitButton removeButton = default!;
+    private BitButton disconnectButton = default!;
 
     private string? windowTitle;
     private BitDateRangePickerValue? windowRange;
@@ -108,6 +110,19 @@ public partial class ProjectSettings
     {
         await incidentsController.DeleteMaintenanceWindow(window.Id, window.Version, CurrentCancellationToken);
         windows = [.. windows.Where(w => w.Id != window.Id)];
+    }
+
+    /// <summary>Back to the button that asked, as the one pressed goes, and the keyboard's place with it.</summary>
+    private async Task CancelDisconnect()
+    {
+        isConfirmingDisconnect = false;
+        await disconnectButton.FocusAsync();
+    }
+
+    private async Task CancelRemove()
+    {
+        isConfirmingRemove = false;
+        await removeButton.FocusAsync();
     }
 
     private async Task Disconnect()

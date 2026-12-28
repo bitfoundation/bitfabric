@@ -54,6 +54,26 @@ public partial class ProjectMonitoringTests
         Assert.DoesNotContain(row => row.ItemType is AuditItemType.Monitoring && row.Action is AuditAction.Updated, mine, "A round of checks wrote a row.");
     }
 
+    /// <summary>Whoever reconnects an app becomes the one whose approval bit Fabric uses, though the app stayed connected all along.</summary>
+    [TestMethod]
+    public async Task Disconnecting_AndEachReconnecting_Should_WriteARow()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var monitorings = client.GetController<IMonitoringsController>();
+        var environment = await Connect(monitorings, customerApp, "customer.example");
+
+        await monitorings.Disconnect(environment.Id, TestContext.CancellationToken);
+        await Connect(monitorings, customerApp, "customer.example");
+        await Connect(monitorings, customerApp, "customer.example");
+
+        var mine = (await client.GetController<IAuditController>().WithQuery(new ODataQuery { OrderBy = "At asc" }.ToString()!).GetMine(TestContext.CancellationToken)).Items!;
+        var rows = mine.Where(row => row.ItemType is AuditItemType.Monitoring && row.Action is AuditAction.Updated && row.ItemId == environment.Id.ToString()).ToArray();
+        Assert.AreSequenceEqual(new[] { "ConnectionStatus: Disconnected", "ConnectionStatus: Connected", "ConnectionStatus: Connected" },
+            rows.Select(row => $"{row.Changes.Single().Field}: {row.Changes.Single().After}").ToArray());
+    }
+
     [TestMethod]
     public async Task GetActivity_Should_GiveATeamAdminTheTeamsRows_AndRefuseAMemberWithoutAuditView()
     {

@@ -6633,7 +6633,7 @@
               "null",
               "string"
             ],
-            "description": "Where the health report is read, `https://host`, as the app's `/.well-known/bit-app/v1.json` names it."
+            "description": "The app's server, `https://host`, as its `/.well-known/bit-app/v1.json` names it; its metadata says where the health report is read."
           },
           "hasStaticFrontEnd": {
             "type": "boolean",
@@ -7880,7 +7880,7 @@
               "null",
               "string"
             ],
-            "description": "RFC 9207's issuer, which must name the app the approval was asked of."
+            "description": "RFC 9207's issuer; when the app's answer names one, it is the app the approval was asked of."
           },
           "timeZoneId": {
             "maxLength": 64,
@@ -13397,7 +13397,7 @@
               "null",
               "string"
             ],
-            "description": "The project the environment joins, from its page's \"Add your server\"; null for a new project named\r\nstring? StartConnectRequestDto.Name. Either way, a project of the team with the id the app reports takes it instead.",
+            "description": "The project the environment joins, from its page's \"Add an environment\"; null for a new project named\r\nstring? StartConnectRequestDto.Name. Either way, a project of the team with the id the app reports takes it instead.",
             "format": "uuid"
           },
           "environment": {

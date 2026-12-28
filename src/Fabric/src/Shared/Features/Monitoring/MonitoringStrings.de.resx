@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>Freigegeben. bit Fabric liest den Zustand deiner App zum ersten Mal …</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>Das Projekt wurde nicht hinzugefügt</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>Erneut hinzufügen</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>Das Verbinden wurde nicht abgeschlossen</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>Adresse deiner App</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>Die Adresse, die deine Kunden öffnen. bit Fabric findet heraus, wo ihr Zustandsbericht liegt, und bittet dich dann, das auf der eigenen Anmeldeseite deiner App freizugeben.</value>
+    <value>Die Adresse, unter der sich Menschen bei deiner App anmelden. bit Fabric findet ihren Zustandsbericht und bittet dich dann, ihn dort freizugeben.</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>Meine App finden</value>
@@ -254,7 +251,7 @@
     <value>Ihr Zustandsbericht liegt auf ihrem Server,</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>Dein Team überwacht sie bereits; eine erneute Freigabe verbindet sie wieder.</value>
+    <value>Sie ist bereits in {0}; eine erneute Freigabe verbindet sie wieder.</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Gehört sie bereits zu einem der Projekte deines Teams, kommt sie zu diesem Projekt hinzu, sobald du sie freigibst.</value>
@@ -272,19 +269,19 @@
     <value>In deiner App freigeben</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Deine App bittet dich, dich mit Zwei-Faktor-Authentifizierung anzumelden und das Lesen ihres Zustands freizugeben. Ihre Daten und ihre Benutzer erreichen bit Fabric grundsätzlich nie.</value>
+    <value>Deine App bittet dich, dich mit Zwei-Faktor-Authentifizierung anzumelden und freizugeben, was bit Fabric liest; es steht unten.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Dort hat keine App von bit Fabric geantwortet</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>Wenn sie mit bit Fabric erstellt, aber älter ist, kann sie nach einem Update ihren Zustand teilen:</value>
+    <value>Wenn es deine App ist, erstellt mit einem älteren bit Fabric, gib das deinem KI-Assistenten oder der Person, die sie gebaut hat:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} hat nicht geantwortet</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>Prüfe die Adresse auf Tippfehler und ob die App veröffentlicht ist und sich in deinem Browser öffnet. Versuche es dann erneut.</value>
+    <value>Prüfe die Adresse auf Tippfehler und ob die App veröffentlicht ist und sich in deinem Browser öffnet. Wenn ja, blockiert vielleicht eine Firewall oder ein anderer Schutz davor bit Fabric. Versuche es dann erneut.</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>Projekt wird geladen</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>Neu verbinden</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>{0} neu verbinden</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>Ein Cache antwortet für deine Startseite</value>
@@ -446,10 +446,10 @@
     <value>Die Anmeldung deiner App akzeptiert noch keine Freigaben von anderen Apps.</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>Diese Freigabe ist abgelaufen. Füge das Projekt erneut hinzu.</value>
+    <value>Diese Freigabe ist abgelaufen.</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>Diese Freigabe hat jemand anderes gestartet. Füge das Projekt erneut hinzu.</value>
+    <value>Diese Freigabe hat jemand anderes gestartet, oder sie war für ein anderes Team.</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>Die Freigabe wurde in deiner App abgelehnt.</value>
@@ -542,7 +542,7 @@
     <value>Erneut öffnen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} gibt nicht an, eine mit der Vorlage von bit platform erstellte App zu sein: Eine solche App nennt unter /.well-known/bit-app/v1.json, wo ihr Server ist.</value>
+    <value>Ist {0} deine Website? Versuche die Adresse, unter der sich Menschen bei deiner App anmelden, etwa app.yourcompany.com.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} Teile</value>
@@ -2153,7 +2153,7 @@
     <value>Getrennt</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric hat seine Freigabe vergessen und liest nichts. Der Verlauf bleibt erhalten, bis du die App wieder verbindest.</value>
+    <value>bit Fabric hat seine Freigabe vergessen und liest nichts. Der Verlauf bleibt und geht weiter, wenn du die App wieder verbindest.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Als jemand anderes neu verbinden</value>
@@ -2162,7 +2162,10 @@
     <value>Ja, {0} trennen</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric vergisst seine Freigabe und hört auf zu prüfen, zu alarmieren und zu scannen, behält aber den Verlauf. Seine Anmeldung in deiner App endet, wenn sie abläuft; um sie sofort zu beenden, entferne sie in den Einstellungen deiner App unter „Sitzungen“.</value>
+    <value>bit Fabric vergisst seine Freigabe und hört auf zu prüfen, zu alarmieren und zu scannen, behält aber den Verlauf.</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>Die Anmeldung von bit Fabric in deiner App endet, wenn sie abläuft; wer sie freigegeben hat, kann sie in den Einstellungen deiner App unter „Sitzungen“ sofort beenden.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Prüfung</value>
@@ -2195,7 +2198,10 @@
     <value>Die ersten Prüfungen laufen von jedem Standort aus, von dem es überwacht wird.</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>Jeder Standort hat geantwortet. bit Fabric prüft deine App ab jetzt jede Minute.</value>
+    <value>Die ersten Prüfungen von allen Standorten sind da. bit Fabric prüft deine App ab jetzt jede Minute.</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>Noch haben nicht alle Standorte geantwortet. Die übrigen erscheinen im Projekt auf dem Tab „Standorte“.</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>Erste Prüfungen</value>
@@ -2605,6 +2611,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>Wie lange jeder Teil zum Antworten braucht</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>Welche Funktionen und Einstellungen deiner App ein- und ausgeschaltet sind, niemals ein Geheimnis</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>Niemals deine Daten, deine Benutzer oder deinen Code</value>
   </data>
@@ -2660,7 +2669,7 @@
     <value>Seit einer Stunde liefert deine App bit Fabric ihren Zustandsbericht nicht ({0}), obwohl sie angibt, erreichbar zu sein.</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>Es prüft weiterhin jede Minute, ob die App erreichbar ist.</value>
+    <value>bit Fabric prüft weiterhin jede Minute, ob die App erreichbar ist, und versucht alle 15 Minuten, ihren Bericht wieder zu lesen.</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>Fehlerbehebung</value>
@@ -2729,7 +2738,7 @@
     <value>Alle Teile anzeigen</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>Einen Server zu {0} hinzufügen</value>
+    <value>Eine Umgebung zu {0} hinzufügen</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>Die Lizenz jedes Projekts. bit gibt einen Monat vor ihrem Ende den Link aus, über den sie sich kostenlos verlängern lässt.</value>
@@ -2744,7 +2753,7 @@
     <value>Umgebungen</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>Deinen Server hinzufügen</value>
+    <value>Eine Umgebung hinzufügen</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>Seine App überwachen</value>

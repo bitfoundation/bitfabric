@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>Aprobado. bit Fabric está leyendo el estado de tu aplicación por primera vez…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>No se añadió el proyecto</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>Volver a añadirlo</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>La conexión no se completó</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>Dirección de tu aplicación</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>La dirección que abren tus clientes. bit Fabric encuentra dónde está su informe de estado y luego te pide que lo apruebes en la propia página de inicio de sesión de tu aplicación.</value>
+    <value>La dirección donde la gente inicia sesión en tu aplicación. bit Fabric encuentra su informe de estado y luego te pide que lo apruebes allí.</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>Buscar mi aplicación</value>
@@ -254,7 +251,7 @@
     <value>Su informe de estado está en su servidor,</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>Tu equipo ya la supervisa; aprobarla de nuevo la vuelve a conectar.</value>
+    <value>Ya está en {0}; aprobarla de nuevo la vuelve a conectar.</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Si ya es uno de los proyectos de tu equipo, se une a ese proyecto en cuanto lo apruebes.</value>
@@ -272,19 +269,19 @@
     <value>Aprobar en tu aplicación</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Tu aplicación te pide iniciar sesión con verificación en dos pasos y aprobar la lectura de su estado. Por diseño, sus datos y sus usuarios nunca llegan a bit Fabric.</value>
+    <value>Tu aplicación te pide iniciar sesión con verificación en dos pasos y aprobar lo que lee bit Fabric, que está más abajo.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Ninguna aplicación de bit Fabric respondió ahí</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>Si está hecha con bit Fabric pero es más antigua, una actualización le permite compartir su estado:</value>
+    <value>Si es tu aplicación, hecha con una versión anterior de bit Fabric, dale esto a tu asistente de IA o a quien la creó:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} no respondió</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>Comprueba que la dirección no tenga errores y que la aplicación esté publicada y se abra en tu navegador. Luego vuelve a intentarlo.</value>
+    <value>Comprueba que la dirección no tenga errores y que la aplicación esté publicada y se abra en tu navegador. Si se abre, puede que un firewall u otra protección delante de ella esté bloqueando a bit Fabric. Luego vuelve a intentarlo.</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>Cargando el proyecto</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>Volver a conectar</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>Volver a conectar {0}</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>Una caché responde por tu página de inicio</value>
@@ -446,10 +446,10 @@
     <value>El inicio de sesión de tu aplicación aún no acepta aprobaciones de otras aplicaciones.</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>Esta aprobación ha caducado. Vuelve a añadir el proyecto.</value>
+    <value>Esta aprobación ha caducado.</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>Otra persona inició esta aprobación. Vuelve a añadir el proyecto.</value>
+    <value>Esta aprobación la inició otra persona, o era para otro equipo.</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>La aprobación se rechazó en tu aplicación.</value>
@@ -542,7 +542,7 @@
     <value>Abrirla de nuevo</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} no indica que sea una aplicación hecha con la plantilla de bit platform: una aplicación así indica dónde está su servidor en /.well-known/bit-app/v1.json.</value>
+    <value>¿Es {0} tu sitio web? Prueba la dirección donde la gente inicia sesión en tu aplicación, como app.yourcompany.com.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} partes</value>
@@ -2153,7 +2153,7 @@
     <value>Desconectado</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric ha olvidado su aprobación y no lee nada. Su historial se conserva hasta que lo vuelvas a conectar.</value>
+    <value>bit Fabric ha olvidado su aprobación y no lee nada. Su historial se mantiene, y continúa cuando lo vuelvas a conectar.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Volver a conectar como otra persona</value>
@@ -2162,7 +2162,10 @@
     <value>Sí, desconectar {0}</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric olvida su aprobación y deja de comprobar, alertar y escanear, y conserva el historial. Su sesión en tu aplicación termina cuando caduca; para terminarla ahora, quítala en los Ajustes de tu aplicación, en Sesiones.</value>
+    <value>bit Fabric olvida su aprobación y deja de comprobar, alertar y escanear, y conserva el historial.</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>La sesión de bit Fabric en tu aplicación termina cuando caduca; quien la aprobó puede terminarla al instante en los Ajustes de tu aplicación, en Sesiones.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Comprobación</value>
@@ -2195,7 +2198,10 @@
     <value>Las primeras comprobaciones se están ejecutando desde cada ubicación desde la que se vigila.</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>Todas las ubicaciones han respondido. A partir de ahora, bit Fabric comprueba tu aplicación cada minuto.</value>
+    <value>Ya están las primeras comprobaciones de todas las ubicaciones. A partir de ahora, bit Fabric comprueba tu aplicación cada minuto.</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>Aún no han respondido todas las ubicaciones. El resto aparecerá en la pestaña Ubicaciones del proyecto.</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>Primeras comprobaciones</value>
@@ -2605,6 +2611,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>Cuánto tarda cada parte en responder</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>Qué funciones y ajustes de tu aplicación están activados y desactivados, nunca un secreto</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>Nunca tus datos, tus usuarios ni tu código</value>
   </data>
@@ -2660,7 +2669,7 @@
     <value>Durante una hora, tu aplicación no ha podido dar a bit Fabric su informe de estado ({0}), aunque dice que está en marcha.</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>Sigue comprobando cada minuto que la aplicación está en marcha.</value>
+    <value>bit Fabric sigue comprobando cada minuto que la aplicación está en marcha, e intenta leer de nuevo su informe cada 15 minutos.</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>Solucionar problemas</value>
@@ -2729,7 +2738,7 @@
     <value>Mostrar todas las partes</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>Añadir un servidor a {0}</value>
+    <value>Añadir un entorno a {0}</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>La licencia de cada proyecto. bit muestra el enlace que la renueva, gratis, un mes antes de que termine.</value>
@@ -2744,7 +2753,7 @@
     <value>Entornos</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>Añadir tu servidor</value>
+    <value>Añadir un entorno</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>Vigilar su aplicación</value>

@@ -5,6 +5,7 @@ using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.WebUtilities;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring;
@@ -17,7 +18,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring;
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"), Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 public partial class MonitoringsController : AppControllerBase, IMonitoringsController
 {
-    /// <summary>Far more than a team watches; it stops a script from making this server check thousands of addresses.</summary>
+    /// <summary>Far more than a team watches; it bounds the rounds one team makes this server run every minute.</summary>
     private const int MaxProjectsPerTenant = 100;
 
     private static readonly TimeSpan pendingConnectionLifetime = TimeSpan.FromMinutes(15);
@@ -31,6 +32,9 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
     [AutoInject] private ProjectHistoryExport historyExport = default!;
     [AutoInject] private ProjectTroubleshootPrompts troubleshootPrompts = default!;
     [AutoInject] private StatusPageService statusPages = default!;
+    [AutoInject] private ProjectIcons icons = default!;
+    [AutoInject] private Projects.ProjectLinker projectLinker = default!;
+    [AutoInject] private ILogger<MonitoringsController> logger = default!;
 
     /// <summary>Read the same way by the AI tools (See MonitoringsService).</summary>
     [HttpGet]
@@ -167,10 +171,10 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
             => new(key, region, start, 1, failed ? 1 : 0, degraded ? 1 : 0, ms is null ? 0 : 1, ms ?? 0, ms ?? 0);
     }
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.APP_ADDRESS)]
     public async Task<AddressProbeResultDto> ProbeAddress(ProbeAddressRequestDto request, CancellationToken cancellationToken)
     {
-        var result = await addressProbe.Probe(request.Address, cancellationToken);
+        var (result, _) = await addressProbe.Probe(request.Address, cancellationToken);
 
         if (result.Address is not null)
         {
@@ -187,17 +191,17 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         return result;
     }
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.APP_ADDRESS)]
     public async Task<StartConnectResponseDto> StartConnect(StartConnectRequestDto request, CancellationToken cancellationToken)
     {
-        var found = await addressProbe.Probe(request.Address, cancellationToken);
+        var (found, resource) = await addressProbe.Probe(request.Address, cancellationToken);
 
-        if (found.Outcome is not AddressProbeOutcome.Found)
+        if (resource is null)
             throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringHealthReportNotFoundAtAddress)]);
 
         var existing = await DbContext.Monitorings.AsNoTracking().FirstOrDefaultAsync(project => project.Address == found.Address, cancellationToken);
 
-        // A new environment of a project of the team's own, by its page's "Add your server".
+        // A new environment of a project of the team's own, by its page's "Add an environment".
         if (request.ProjectId is { } projectId && await DbContext.Projects.AnyAsync(project => project.Id == projectId, cancellationToken) is false)
             throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
 
@@ -210,9 +214,6 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
 
         if (existing is null && await DbContext.Monitorings.CountAsync(cancellationToken) >= MaxProjectsPerTenant)
             throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringProjectsLimit), MaxProjectsPerTenant]);
-
-        var resource = await addressProbe.ReadResourceMetadata(found.ServerAddress!, cancellationToken)
-            ?? throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringHealthReportNotFoundAtAddress)]);
 
         var issuer = resource.AuthorizationServers![0].TrimEnd('/');
         var authorizationServer = await oauthClient.ReadAuthorizationServer(issuer, cancellationToken)
@@ -233,8 +234,8 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
             UserId = User.GetUserId(),
             Address = found.Address,
             ServerAddress = found.ServerAddress,
-            Name = string.IsNullOrWhiteSpace(request.Name) ? found.AppTitle ?? new Uri(found.Address!).Host : request.Name.Trim(),
-            ProjectId = request.ProjectId,
+            Name = string.IsNullOrWhiteSpace(request.Name) ? found.AppTitle ?? ProjectProber.Truncate(new Uri(found.Address!).Host, 100) : request.Name.Trim(),
+            ProjectId = existing is null ? request.ProjectId : null,
             Environment = environment,
             TemplateVersion = found.TemplateVersion,
             HasStaticFrontEnd = found.HasStaticFrontEnd,
@@ -279,13 +280,13 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         if (json is null)
             throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringApprovalExpired)]);
 
-        // Once: a state that comes back twice is a replay.
-        await cache.RemoveAsync(key, token: cancellationToken);
-
         var pending = JsonSerializer.Deserialize(json, MonitoringJsonContext.Default.PendingConnection)!;
 
         if (pending.UserId != User.GetUserId() || pending.TenantId != User.GetTenantId())
             throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringApprovalStartedBySomeoneElse)]);
+
+        // Once: its first answer uses the approval up.
+        await cache.RemoveAsync(key, token: cancellationToken);
 
         if (request.Error is not null || request.Code is null)
             throw new BadRequestException(request.Error is "access_denied"
@@ -377,17 +378,40 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         connection.ClientId = pending.ClientId;
         connection.ConnectedByUserId = pending.UserId;
         connection.ConnectedOn = now;
+        connection.ReportFailingSince = null;
         oauthClient.Store(connection, token.Answer);
+
+        if (isReconnect)
+        {
+            DbContext.AuditChanged(AuditAction.Updated, AuditItemType.Monitoring, project.Id, project.Name, (nameof(ProjectMonitoring.ConnectionStatus), null, ProjectConnectionStatus.Connected));
+        }
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
         GrowthMetrics.Connect(approved: true, isReconnect, joinsProject: pending.ProjectId is not null, project.Environment);
 
-        // The first round right away, so the customer sees their app's parts as soon as they're back.
-        await prober.Probe(project.Id, cancellationToken);
+        // The app is connected by now, so what fails from here on is only logged: the job's next round reads it.
+        try
+        {
+            // The first round right away, so the customer sees their app's parts as soon as they're back.
+            await prober.Probe(project.Id, cancellationToken);
+        }
+        catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
+        {
+            LogFirstRoundFailed(logger, exp, project.Id);
+            // What the round didn't save would fail the scans' save too.
+            DbContext.ChangeTracker.Clear();
+        }
 
-        // And its first scans, once.
-        await scanScheduler.AfterConnecting(project, pending.UserId, cancellationToken);
+        try
+        {
+            // And its first scans, once.
+            await scanScheduler.AfterConnecting(project, pending.UserId, cancellationToken);
+        }
+        catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
+        {
+            LogFirstScansFailed(logger, exp, project.Id);
+        }
 
         return (await DbContext.Monitorings.AsNoTracking().Include(p => p.Project).FirstAsync(p => p.Id == project.Id, cancellationToken)).Map();
     }
@@ -487,17 +511,19 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         // Its connection, rounds, periods, starts and status page go with it (cascade).
         DbContext.Monitorings.Remove(project);
         await DbContext.SaveChangesAsync(cancellationToken);
+        await projectLinker.RemoveIfEmpty(project.TenantId, project.ProjectId, cancellationToken);
         await statusPages.PurgePublic(slug);
 
-        // A project goes with its last environment, unless it holds a license, which names it.
-        if (await DbContext.Projects.FirstOrDefaultAsync(parent => parent.Id == project.ProjectId
-                                                                   && parent.Monitorings.Any() == false
-                                                                   && parent.Licenses.Any() == false, cancellationToken) is { } emptied)
-        {
-            DbContext.Projects.Remove(emptied);
-            await DbContext.SaveChangesAsync(cancellationToken);
-        }
+        // Once the environment is gone, so one whose deletion fails keeps its icon.
+        await icons.Remove(project.IconId, cancellationToken);
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     internal static string PendingKey(string state) => $"monitoring-connect:{state}";
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "The first round of project {MonitoringId} failed.")]
+    private static partial void LogFirstRoundFailed(ILogger logger, Exception exp, Guid monitoringId);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Asking for the first scans of project {MonitoringId} failed.")]
+    private static partial void LogFirstScansFailed(ILogger logger, Exception exp, Guid monitoringId);
 }

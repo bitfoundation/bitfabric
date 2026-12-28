@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>已批准。bit Fabric 正在首次读取您应用的健康状况…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>未添加项目</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>重新添加</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>连接未完成</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>您应用的地址</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>您的客户打开的地址。bit Fabric 会找到其健康报告的位置，然后请您在应用自己的登录页面中批准。</value>
+    <value>人们登录您应用的地址。bit Fabric 会找到其健康报告，然后请您在那里批准。</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>查找我的应用</value>
@@ -254,7 +251,7 @@
     <value>其健康报告位于其服务器上，</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>您的团队已在监控它；再次批准将重新连接它。</value>
+    <value>它已在 {0} 中；再次批准将重新连接它。</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>如果它已经是您团队的项目之一，在您批准后它会加入该项目。</value>
@@ -272,19 +269,19 @@
     <value>在您的应用中批准</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>您的应用会要求您通过双重验证登录，并批准读取其运行状况。按照设计，它的数据和用户绝不会到达 bit Fabric。</value>
+    <value>您的应用会要求您通过双重验证登录，并批准 bit Fabric 读取下面列出的内容。</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>该地址没有 bit Fabric 应用响应</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>如果它是用 bit Fabric 构建的较旧版本，更新后即可共享其健康状况：</value>
+    <value>如果这是您的应用，且是用较旧版本的 bit Fabric 构建的，请把这段话交给您的 AI 助手或构建它的人：</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} 没有响应</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>请检查地址是否有拼写错误，以及应用是否已发布并能在浏览器中打开。然后重试。</value>
+    <value>请检查地址是否有拼写错误，以及应用是否已发布并能在浏览器中打开。如果能打开，可能是应用前面的防火墙或其他防护拦截了 bit Fabric。然后重试。</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>正在加载项目</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>重新连接</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>重新连接 {0}</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>缓存在代替您的首页响应</value>
@@ -446,10 +446,10 @@
     <value>您应用的登录功能尚不接受来自其他应用的批准请求。</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>此批准已过期。请重新添加项目。</value>
+    <value>此批准已过期。</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>此批准由其他人发起。请重新添加项目。</value>
+    <value>此批准由其他人发起，或是为其他团队发起的。</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>已在您的应用中拒绝批准。</value>
@@ -542,7 +542,7 @@
     <value>重新打开</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} 没有表明它是使用 bit platform 模板构建的应用：这样的应用会在 /.well-known/bit-app/v1.json 中说明其服务器所在位置。</value>
+    <value>{0} 是您的网站吗？请尝试人们登录您应用的地址，例如 app.yourcompany.com。</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} 个部分</value>
@@ -2153,7 +2153,7 @@
     <value>已断开连接</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric 已忘记其批准，不再读取任何内容。在您重新连接之前，历史记录会一直保留。</value>
+    <value>bit Fabric 已忘记其批准，不再读取任何内容。其历史记录会保留，重新连接后继续记录。</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>以其他人身份重新连接</value>
@@ -2162,7 +2162,10 @@
     <value>是，断开 {0}</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric 会忘记其批准，停止检查、提醒和扫描，但保留历史记录。它在您应用中的登录会在到期时结束；如需立即结束，请在应用的“设置”中的“会话”下将其移除。</value>
+    <value>bit Fabric 会忘记其批准，停止检查、提醒和扫描，但保留历史记录。</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>bit Fabric 在您应用中的登录会在到期时结束；批准者可以在应用“设置”中的“会话”下立即将其结束。</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>检查</value>
@@ -2195,7 +2198,10 @@
     <value>首次检查正在从所有监控地点进行。</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>所有地点都已响应。从现在起，bit Fabric 每分钟检查一次您的应用。</value>
+    <value>所有地点的首次检查均已完成。从现在起，bit Fabric 每分钟检查一次您的应用。</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>并非所有地点都已响应。其余的会显示在项目的“位置”选项卡上。</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>首次检查</value>
@@ -2605,6 +2611,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>每个部分的响应时间</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>您应用的哪些功能和设置已开启或关闭，绝不包含机密</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>绝不读取您的数据、用户或代码</value>
   </data>
@@ -2660,7 +2669,7 @@
     <value>在过去一小时里，您的应用一直未能向 bit Fabric 提供健康报告（{0}），尽管它显示自己在运行。</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>它仍会每分钟检查应用是否在线。</value>
+    <value>bit Fabric 仍会每分钟检查应用是否在线，并每 15 分钟重新尝试读取其报告。</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>排查问题</value>
@@ -2729,7 +2738,7 @@
     <value>显示所有部分</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>向 {0} 添加服务器</value>
+    <value>向 {0} 添加环境</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>每个项目的许可证。bit 会在许可证到期前一个月打印免费续订的链接。</value>
@@ -2744,7 +2753,7 @@
     <value>环境</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>添加你的服务器</value>
+    <value>添加环境</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>监控它的应用</value>

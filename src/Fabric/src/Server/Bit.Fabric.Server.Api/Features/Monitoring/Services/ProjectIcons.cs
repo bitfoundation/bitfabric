@@ -28,9 +28,6 @@ public partial class ProjectIcons(AppDbContext dbContext,
 {
     public const int Size = 128;
 
-    /// <summary>Far more than an app icon weighs; the template's is 21 KB at 512px.</summary>
-    public const int MaxBytes = 1024 * 1024;
-
     public static readonly TimeSpan ReadEvery = TimeSpan.FromDays(1);
 
     /// <summary>The formats a manifest's icon is taken in: raster ones Bmage decodes. An SVG can carry script, so it isn't.</summary>
@@ -127,21 +124,7 @@ public partial class ProjectIcons(AppDbContext dbContext,
             var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
             using var response = await http.GetFollowingSameOriginRedirects(url.ToString(), cancellationToken);
 
-            if (response.StatusCode is not HttpStatusCode.OK || response.Content.Headers.ContentLength > MaxBytes)
-                return null;
-
-            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-            using var buffer = new MemoryStream();
-            var chunk = new byte[16 * 1024];
-            int read;
-            while ((read = await stream.ReadAsync(chunk, cancellationToken)) > 0)
-            {
-                if (buffer.Length + read > MaxBytes)
-                    return null;
-                buffer.Write(chunk, 0, read);
-            }
-
-            return buffer.ToArray();
+            return response.StatusCode is HttpStatusCode.OK ? await response.Content.ReadAsByteArrayAsync(cancellationToken) : null;
         }
         catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException)
         {
@@ -173,10 +156,16 @@ public partial class ProjectIcons(AppDbContext dbContext,
             project.IconSourceHash = null;
         }
 
-        if (old is { } oldId && await dbContext.Attachments.FirstOrDefaultAsync(attachment => attachment.Id == oldId && attachment.Kind == AttachmentKind.ProjectIcon, cancellationToken) is { } previous)
+        await Remove(old, cancellationToken);
+    }
+
+    /// <summary>Removes an icon no project shows any longer; the caller saves.</summary>
+    public async Task Remove(Guid? iconId, CancellationToken cancellationToken)
+    {
+        if (iconId is not null && await dbContext.Attachments.FirstOrDefaultAsync(attachment => attachment.Id == iconId && attachment.Kind == AttachmentKind.ProjectIcon, cancellationToken) is { } icon)
         {
-            await blobStorage.DeleteSingleObject(previous.Path!, cancellationToken);
-            dbContext.Attachments.Remove(previous);
+            await blobStorage.DeleteSingleObject(icon.Path!, cancellationToken);
+            dbContext.Attachments.Remove(icon);
         }
     }
 }

@@ -39,7 +39,10 @@ public partial class ProjectMonitoring : ITenantAware
     [Required, MaxLength(300)]
     public string? Address { get; set; }
 
-    /// <summary>Where <c>/bitfabric</c> is read, <c>https://host</c>: the address itself or its standalone api's.</summary>
+    /// <summary>
+    /// The app's server, <c>https://host</c>: the address itself or its standalone api's. Its public <c>/health</c> and its
+    /// metadata are read here, the report where that metadata says (See ProjectConnection.Resource).
+    /// </summary>
     [Required, MaxLength(300)]
     public string? ServerAddress { get; set; }
 
@@ -110,7 +113,7 @@ public partial class ProjectMonitoring : ITenantAware
     /// </summary>
     public string? Settings { get; set; }
 
-    /// <summary>When <see cref="Settings"/> was read.</summary>
+    /// <summary>When the app was last asked for <see cref="Settings"/>, which stay as they were when it couldn't give them.</summary>
     public DateTimeOffset? SettingsReadAt { get; set; }
 
     public long Version { get; set; }

@@ -17,7 +17,10 @@
                 {
                     <div><dt>@Localizer[nameof(AppStrings.MonitoringApprovedOn)]</dt><dd>@LocalTime(approvedOn)</dd></div>
                 }
-                <div><dt>@Localizer[nameof(AppStrings.MonitoringReads)]</dt><dd><span class="ltr app-latin-digits">@settings.Reads</span> @Localizer[nameof(AppStrings.MonitoringAndNothingElse)]</dd></div>
+                @if (settings.Reads is { Length: > 0 } reads)
+                {
+                    <div><dt>@Localizer[nameof(AppStrings.MonitoringReads)]</dt><dd><span class="ltr app-latin-digits">@reads</span> @Localizer[nameof(AppStrings.MonitoringAndNothingElse)]</dd></div>
+                }
                 <div><dt>@Localizer[nameof(AppStrings.MonitoringMadeWith)]</dt><dd><span class="ltr app-latin-digits">@(project.TemplateVersion is { } version ? $"bit platform {version}" : "—")</span></dd></div>
                 <div>
                     <dt>@Localizer[nameof(AppStrings.MonitoringRunning)]</dt>
@@ -42,19 +45,16 @@
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringApprovalStopsWorkingHelp)]</BitText>
                 <div class="actions">
                     <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.PlugConnected" Href="@ProjectChecks.ReconnectHref(project)">@Localizer[nameof(AppStrings.MonitoringReconnectAsSomeoneElse)]</BitButton>
-                    @if (isConfirmingDisconnect)
-                    {
-                        <BitButton Color="BitColor.Error" IconName="@BitIconName.PlugDisconnected" Loading="isDisconnecting" OnClick="WrapHandled(Disconnect)">@Localizer[nameof(AppStrings.MonitoringYesDisconnect), project.Name ?? ""]</BitButton>
-                        <BitButton Variant="BitVariant.Text" OnClick="() => isConfirmingDisconnect = false">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
-                    }
-                    else
-                    {
-                        <BitButton Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.PlugDisconnected" Class="disconnect" OnClick="() => isConfirmingDisconnect = true">@Localizer[nameof(AppStrings.MonitoringDisconnect)]</BitButton>
-                    }
+                    <BitButton @ref="disconnectButton" Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.PlugDisconnected" Class="disconnect" Disabled="isConfirmingDisconnect" OnClick="() => isConfirmingDisconnect = true">@Localizer[nameof(AppStrings.MonitoringDisconnect)]</BitButton>
                 </div>
                 @if (isConfirmingDisconnect)
                 {
-                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringDisconnectHelp)]</BitText>
+                    @* Under the button, not in its place, where the second click of a double click would confirm it. *@
+                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringDisconnectHelp)] @Localizer[nameof(AppStrings.MonitoringSignInStays)]</BitText>
+                    <div class="actions">
+                        <BitButton Color="BitColor.Error" IconName="@BitIconName.PlugDisconnected" Loading="isDisconnecting" OnClick="WrapHandled(Disconnect)">@Localizer[nameof(AppStrings.MonitoringYesDisconnect), project.Name ?? ""]</BitButton>
+                        <BitButton Variant="BitVariant.Text" OnClick="WrapHandled(CancelDisconnect)">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
+                    </div>
                 }
             }
         </section>
@@ -137,18 +137,17 @@
 
         <section class="panel danger" aria-labelledby="remove-title">
             <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="remove-title">@Localizer[nameof(AppStrings.MonitoringRemoveThisEnvironment)]</BitText>
-            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringRemoveThisEnvironmentHelp)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringRemoveThisEnvironmentHelp)] @Localizer[nameof(AppStrings.MonitoringSignInStays)]</BitText>
             <div class="actions">
-                @if (isConfirmingRemove)
-                {
-                    <BitButton Color="BitColor.Error" IconName="@BitIconName.Delete" Loading="isRemoving" OnClick="WrapHandled(Remove)">@Localizer[nameof(AppStrings.MonitoringYesRemove), project.Name ?? ""]</BitButton>
-                    <BitButton Variant="BitVariant.Text" OnClick="() => isConfirmingRemove = false">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
-                }
-                else
-                {
-                    <BitButton Variant="BitVariant.Outline" Color="BitColor.Error" IconName="@BitIconName.Delete" OnClick="() => isConfirmingRemove = true">@Localizer[nameof(AppStrings.MonitoringRemove), project.Name ?? ""]</BitButton>
-                }
+                <BitButton @ref="removeButton" Variant="BitVariant.Outline" Color="BitColor.Error" IconName="@BitIconName.Delete" Disabled="isConfirmingRemove" OnClick="() => isConfirmingRemove = true">@Localizer[nameof(AppStrings.MonitoringRemove), project.Name ?? ""]</BitButton>
             </div>
+            @if (isConfirmingRemove)
+            {
+                <div class="actions">
+                    <BitButton Color="BitColor.Error" IconName="@BitIconName.Delete" Loading="isRemoving" OnClick="WrapHandled(Remove)">@Localizer[nameof(AppStrings.MonitoringYesRemove), project.Name ?? ""]</BitButton>
+                    <BitButton Variant="BitVariant.Text" OnClick="WrapHandled(CancelRemove)">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
+                </div>
+            }
         </section>
     }
 </div>

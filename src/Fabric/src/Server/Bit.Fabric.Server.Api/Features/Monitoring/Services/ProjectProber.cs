@@ -58,7 +58,7 @@ public partial class ProjectProber
     /// answers and then saves it, so two at once, as the first round CompleteConnect runs and the job's, would fail the later
     /// save on the project's Version. This one reads the project once the other is saved.
     /// </summary>
-    public async Task<ProjectProbe> Probe(Guid monitoringId, CancellationToken cancellationToken)
+    public async Task<ProjectProbe?> Probe(Guid monitoringId, CancellationToken cancellationToken)
     {
         await using (await RoundLock(monitoringId).AcquireAsync(roundWait, cancellationToken))
         {
@@ -76,11 +76,15 @@ public partial class ProjectProber
 
     private IDistributedLock RoundLock(Guid monitoringId) => distributedLockFactory($"bit-fabric:monitoring-probe:{monitoringId}");
 
-    private async Task<ProjectProbe> Round(Guid monitoringId, CancellationToken cancellationToken)
+    private async Task<ProjectProbe?> Round(Guid monitoringId, CancellationToken cancellationToken)
     {
         var project = await dbContext.Monitorings.IgnoreQueryFilters()
                                               .Include(p => p.Connection)
                                               .FirstAsync(p => p.Id == monitoringId, cancellationToken);
+
+        // Its team disconnected it after the job listed it.
+        if (project.ConnectionStatus is ProjectConnectionStatus.Disconnected)
+            return null;
 
         var probe = new ProjectProbe
         {
@@ -95,20 +99,18 @@ public partial class ProjectProber
         await TimeForVisitors(project, probe, cancellationToken);
         var problem = await ReadReport(project, probe, cancellationToken);
 
-        if (problem is { AppFailed: true })
+        if (problem is not null)
         {
-            // The report failed with the token. The public /health tells a broken report from an app that is down: when it
-            // answers, the round is read from it and the report's failure counts toward its hour; when it doesn't, the
-            // failure stands, as an outage that says nothing of the connection.
-            if (await ReadPublicHealth(project, probe, fallBackOnFrontDoor: false, cancellationToken) is false)
+            // The token didn't read the report, so the round is read from what needs none. A report that failed has already
+            // given its reason, which stands when /health doesn't answer either.
+            await ReadPublicHealth(project, probe, fallBackOnFrontDoor: probe.Problem is null, cancellationToken);
+
+            // The public /health tells an app that is down from one whose report or token endpoint fails: only the
+            // latter counts toward its hour, since an outage says nothing of the connection.
+            if (problem.AppFailed && HealthOf(probe) is ProjectHealth.Down)
             {
                 problem = null;
             }
-        }
-        else if (problem is not null)
-        {
-            // The token can't read the report, so the round falls back on what needs none.
-            await ReadPublicHealth(project, probe, fallBackOnFrontDoor: true, cancellationToken);
         }
 
         await dbContext.ProjectProbes.AddAsync(probe, cancellationToken);
@@ -157,13 +159,6 @@ public partial class ProjectProber
             GrowthMetrics.Disconnected(project.ConnectionProblem, project.Environment);
         }
 
-        // The project the app says it is, once its report names one (bitfabric-internal/specs/monitoring.md, The approval
-        // links an app to a project).
-        if (probe.Outcome is ProjectProbeOutcome.Read && project.ReportedProjectId is { } reportedProjectId)
-        {
-            await linker.Link(project, reportedProjectId, cancellationToken);
-        }
-
         await RollUp(probe, cancellationToken);
 
         // After the round is saved, so an alert never names an incident that isn't.
@@ -196,13 +191,20 @@ public partial class ProjectProber
             await RefreshSettings(project, deployment, cancellationToken);
         }
 
+        // The project the app says it is, once its report names one (bitfabric-internal/specs/monitoring.md, The approval
+        // links an app to a project). Last, since a link that fails lets go of the rows the steps above save.
+        if (probe.Outcome is ProjectProbeOutcome.Read && project.ReportedProjectId is { } reportedProjectId)
+        {
+            await linker.Link(project, reportedProjectId, cancellationToken);
+        }
+
         return probe;
     }
 
     /// <summary>
     /// What the app's <c>/bitfabric/v1/settings</c> says (See BitFabricSettingsDto), read with the token the round just
-    /// read the report with: on the first round, after each deployment and once a day. A round that can't read them is still
-    /// a round, so a failure here is only logged, and the settings read before are kept.
+    /// read the report with: on the first round, after each deployment and once a day, whether or not it can. A round that
+    /// can't read them is still a round, so a failure here is only logged, and the settings read before are kept.
     /// <para>
     /// After a deployment the round saw, the deployment keeps them too, with those bit Fabric held before it, which tell
     /// what it changed (bitfabric-internal/specs/monitoring.md, A project's Deployments tab).
@@ -214,6 +216,9 @@ public partial class ProjectProber
 
         try
         {
+            project.SettingsReadAt = timeProvider.GetUtcNow();
+            await dbContext.SaveChangesAsync(cancellationToken);
+
             var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
             using var request = new HttpRequestMessage(HttpMethod.Get, $"{connection.Resource!.TrimEnd('/')}{SettingsPath}");
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oauthClient.Unprotect(connection.ProtectedAccessToken!));
@@ -238,7 +243,6 @@ public partial class ProjectProber
             }
 
             project.Settings = body;
-            project.SettingsReadAt = timeProvider.GetUtcNow();
             await dbContext.SaveChangesAsync(cancellationToken);
         }
         catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
@@ -426,39 +430,36 @@ public partial class ProjectProber
     /// </summary>
     /// <param name="IsTemporary">It may pass, so it is told only once it has lasted <see cref="TemporaryProblemGrace"/>.</param>
     /// <param name="IsWaiting">The environment needs reconnecting and its next try of the token isn't due yet.</param>
-    /// <param name="AppFailed">The token was fine but the report failed, as the probe already says (See the round).</param>
+    /// <param name="AppFailed">The app's server failed, at its report or at renewing the token, which is no problem of the connection while the app is down (See the round).</param>
     private sealed record ReportProblem(string? Code, bool IsTemporary, bool IsWaiting = false, bool AppFailed = false);
 
     /// <summary>
     /// Moves the environment's connection by the round (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching
     /// when the approval breaks): a report read connects it again, with no click; a refusal needs reconnecting at once, and a
     /// problem that may pass once it has lasted an hour; while it needs reconnecting, the token is tried again every 15
-    /// minutes. One the team disconnected themselves stays so. True when the connection was lost in this round, which the
-    /// team hears once.
+    /// minutes. True when the connection was lost in this round, which the team hears once.
     /// </summary>
     private static bool TrackConnection(ProjectMonitoring project, ProjectProbe probe, ReportProblem? problem)
     {
-        if (project.ConnectionStatus is ProjectConnectionStatus.Disconnected || problem?.IsWaiting is true)
+        if (problem?.IsWaiting is true)
             return false;
 
         var connection = project.Connection;
 
         if (problem is null)
         {
-            // Read with the token. An app that didn't answer says nothing of the approval.
-            if (probe.Outcome is ProjectProbeOutcome.Read)
+            // Read with the token, or the app is down: either ends the hour of nothing but a failing report.
+            if (connection is not null)
             {
-                if (connection is not null)
-                {
-                    connection.ReportFailingSince = null;
-                    connection.NextTokenAttemptAt = null;
-                }
+                connection.ReportFailingSince = null;
+                connection.NextTokenAttemptAt = null;
+            }
 
-                if (project.ConnectionStatus is ProjectConnectionStatus.FirstChecks or ProjectConnectionStatus.ReconnectNeeded)
-                {
-                    project.ConnectionStatus = ProjectConnectionStatus.Connected;
-                    project.ConnectionProblem = null;
-                }
+            // An app that is down says nothing of the approval.
+            if (probe.Outcome is ProjectProbeOutcome.Read && project.ConnectionStatus is ProjectConnectionStatus.FirstChecks or ProjectConnectionStatus.ReconnectNeeded)
+            {
+                project.ConnectionStatus = ProjectConnectionStatus.Connected;
+                project.ConnectionProblem = null;
             }
 
             return false;
@@ -496,10 +497,11 @@ public partial class ProjectProber
     /// The base that needs no token, for a round whose report the token couldn't read: the server's public <c>/health</c>,
     /// which the template answers 200 with Healthy or Degraded and 503 with Unhealthy. An app without one is up as long
     /// as its front door answered (bitfabric-internal/specs/monitoring.md, Monitoring keeps watching when the approval
-    /// breaks). A server error from it is the app failing, not a missing <c>/health</c>. True when it answered a status.
-    /// With <paramref name="fallBackOnFrontDoor"/> false, an answer that isn't one leaves the probe as it is.
+    /// breaks). A server error from it is the app failing, not a missing <c>/health</c>, and so is a 503 that doesn't say
+    /// Unhealthy, which a proxy answers for a server that is down.
+    /// With <paramref name="fallBackOnFrontDoor"/> false, an answer that isn't a status leaves the probe as it is.
     /// </summary>
-    private async Task<bool> ReadPublicHealth(ProjectMonitoring project, ProjectProbe probe, bool fallBackOnFrontDoor, CancellationToken cancellationToken)
+    private async Task ReadPublicHealth(ProjectMonitoring project, ProjectProbe probe, bool fallBackOnFrontDoor, CancellationToken cancellationToken)
     {
         HttpStatusCode? failedWith = null;
 
@@ -513,20 +515,14 @@ public partial class ProjectProber
             var elapsed = (int)stopwatch.ElapsedMilliseconds;
             var said = (await response.Content.ReadAsStringAsync(cancellationToken)).Trim();
 
-            HealthCheckStatus? status = response.StatusCode switch
-            {
-                HttpStatusCode.ServiceUnavailable => HealthCheckStatus.Unhealthy,
-                HttpStatusCode.OK when Enum.TryParse<HealthCheckStatus>(said, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed) => parsed,
-                _ => null
-            };
-
-            if (status is { } known)
+            if (response.StatusCode is HttpStatusCode.OK or HttpStatusCode.ServiceUnavailable
+                && Enum.TryParse<HealthCheckStatus>(said, ignoreCase: true, out var status) && Enum.IsDefined(status))
             {
                 probe.Outcome = ProjectProbeOutcome.PublicHealth;
-                probe.Status = known;
+                probe.Status = status;
                 probe.ReportMs = elapsed;
                 probe.Problem = null;
-                return true;
+                return;
             }
 
             if ((int)response.StatusCode >= 500)
@@ -544,18 +540,17 @@ public partial class ProjectProber
         }
 
         if (fallBackOnFrontDoor is false)
-            return false;
+            return;
 
         if (failedWith is { } failed)
         {
             probe.Outcome = ProjectProbeOutcome.BadResponse;
             probe.Problem = $"Your app's server answered HTTP {(int)failed} to its /health.";
-            return false;
+            return;
         }
 
         probe.Outcome = probe.ResponseMs is null ? ProjectProbeOutcome.Unreachable : ProjectProbeOutcome.Reached;
         probe.Problem = probe.ResponseMs is null ? "Your app's server didn't answer." : null;
-        return false;
     }
 
     /// <summary>
@@ -573,12 +568,12 @@ public partial class ProjectProber
         if (project.ConnectionStatus is ProjectConnectionStatus.ReconnectNeeded && connection.NextTokenAttemptAt > probe.At)
             return new(project.ConnectionProblem, IsTemporary: false, IsWaiting: true);
 
-        var token = await oauthClient.GetAccessToken(connection, connection.ClientId!, forceRefresh: false);
+        var token = await oauthClient.GetAccessToken(connection, forceRefresh: false);
 
         for (var attempt = 0; attempt < 2; attempt++)
         {
             if (token.AccessToken is not { } accessToken)
-                return new(token.Problem, token.IsTemporary);
+                return new(token.Problem, token.IsTemporary, AppFailed: ProjectConnectionProblems.CodeOf(token.Problem) is ProjectConnectionProblems.ServerError);
 
             var stopwatch = Stopwatch.StartNew();
 
@@ -597,18 +592,19 @@ public partial class ProjectProber
                 if (response.StatusCode is HttpStatusCode.Unauthorized && attempt is 0)
                 {
                     // Revoked early, or its clock and ours disagree: one refresh before giving up on it.
-                    token = await oauthClient.GetAccessToken(connection, connection.ClientId!, forceRefresh: true);
+                    token = await oauthClient.GetAccessToken(connection, forceRefresh: true);
                     continue;
                 }
 
-                if (response.StatusCode is HttpStatusCode.Forbidden)
-                    // The token is good, the feature behind /bitfabric/v1/health is gone from whoever approved it.
+                if (response.StatusCode is HttpStatusCode.Forbidden && response.Content.Headers.ContentType?.MediaType is not "text/html")
+                    // The token is good, the feature behind /bitfabric/v1/health is gone from whoever approved it. A web page
+                    // is the answer of a firewall in front of the app instead.
                     return new(ProjectConnectionProblems.Of(ProjectConnectionProblems.ApproverLostAccess), IsTemporary: false);
 
                 if (response.StatusCode is HttpStatusCode.Unauthorized)
                     return new(ProjectConnectionProblems.Of(ProjectConnectionProblems.Refused), IsTemporary: false);
 
-                if (response.StatusCode is HttpStatusCode.NotFound)
+                if (MonitoringHttp.IsGone(response.StatusCode))
                     // No report there: its code changed, or a deployment is on its way.
                     return new(ProjectConnectionProblems.Of(ProjectConnectionProblems.ReportGone), IsTemporary: true);
 
@@ -701,7 +697,8 @@ public partial class ProjectProber
                                    .Min();
     }
 
-    private static string? Truncate(string? value, int length) => value is null || value.Length <= length ? value : value[..length];
+    /// <summary>What an app says, cut to what is kept of it.</summary>
+    public static string? Truncate(string? value, int length) => value is null || value.Length <= length ? value : value[..length];
 
     private static string? NullIfBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
@@ -792,7 +789,7 @@ public partial class ProjectProber
 
         // A deployment can be an upgrade of the template, so the version its metadata names is read again.
         // A failed read keeps the one known.
-        if (isDeploy && await addressProbe.ReadResourceMetadata(project.ServerAddress!, cancellationToken) is { BitTemplateVersion: { Length: > 0 } templateVersion })
+        if (isDeploy && (await addressProbe.ReadResourceMetadata(project.ServerAddress!, cancellationToken)).Metadata is { BitTemplateVersion: { Length: > 0 } templateVersion })
         {
             project.TemplateVersion = templateVersion;
         }
