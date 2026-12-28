@@ -28,10 +28,10 @@ public class HumanFollowUpTests
         }, TestContext.CancellationToken);
 
         var email = emails.Single();
-        Assert.AreEqual("info@bitplatform.dev", email.To);
         Assert.Contains("jane@contoso.test", email.Body);
         Assert.Contains("The export &lt;script&gt;alert(1)&lt;/script&gt; fails.", email.Body);
         Assert.DoesNotContain("<script>", email.Body, "Nothing the person or the model wrote renders.");
+        Assert.Contains("nobody has checked", email.Body, "The team takes what was typed for an account's own details.");
     }
 
     [TestMethod]
@@ -67,6 +67,7 @@ public class HumanFollowUpTests
         var email = emails.Single();
         Assert.Contains(account, email.Body);
         Assert.DoesNotContain("someone-else@contoso.test", email.Body);
+        Assert.Contains("are their account's", email.Body);
     }
 
     private async Task<AppTestServer> StartServer(HeldEmails emails)
@@ -85,7 +86,7 @@ public class HumanFollowUpTests
         return server;
     }
 
-    public sealed record HeldEmail(string To, string Subject, string Body);
+    public sealed record HeldEmail(string Body);
 
     public sealed class HeldEmails : ConcurrentQueue<HeldEmail>;
 
@@ -93,10 +94,9 @@ public class HumanFollowUpTests
     {
         public string Create(Hangfire.Common.Job job, Hangfire.States.IState state)
         {
-            // SendEmailJob(toEmailAddress, toName, subject, body, ...); the sign-up's confirmation email among them.
-            if (job.Type == typeof(EmailServiceJobsRunner) && (string)job.Args[2]! is "A human follow-up from the AI chat")
+            if (job.Method.Name is nameof(EmailServiceJobsRunner.SendHumanFollowUpJob))
             {
-                emails.Enqueue(new((string)job.Args[0]!, (string)job.Args[2]!, (string)job.Args[3]!));
+                emails.Enqueue(new((string)job.Args[1]!));
                 return $"held-{Guid.NewGuid():N}";
             }
 

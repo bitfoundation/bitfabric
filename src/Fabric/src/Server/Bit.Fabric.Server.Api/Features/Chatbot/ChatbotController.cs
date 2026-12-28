@@ -198,13 +198,12 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             {Row("User id", userId?.ToString())}
             {Row("Language", CultureInfo.CurrentUICulture.Name)}
             </table>
-            <p><b>What they asked about, as the chat summed it up:</b></p>
+            <p>{(userId is null ? "They typed the email or phone number, which nobody has checked." : "The email and phone number are their account's.")}</p>
+            <p><b>What they asked about, summed up by the chat and theirs to rewrite before sending:</b></p>
             <p style="white-space: pre-wrap">{WebUtility.HtmlEncode(request.ConversationSummary)}</p>
             """;
 
-        var to = AppSettings.Email.HumanFollowUpTo;
-
-        backgroundJobClient.Enqueue<EmailServiceJobsRunner>(runner => runner.SendEmailJob(to, to, "A human follow-up from the AI chat", body, null!, default));
+        backgroundJobClient.Enqueue<EmailServiceJobsRunner>(runner => runner.SendHumanFollowUpJob("A human follow-up from the AI chat", body, email, default));
     }
 
     /// <summary>

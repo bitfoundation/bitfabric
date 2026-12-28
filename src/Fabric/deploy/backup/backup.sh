@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Backs up the Production database and files to the locked R2 bucket (bitfabric-internal/specs/build-and-ship.md).
-# The server holds only the public half of the encryption key and an R2 key that cannot change the bucket's lock, so
-# someone who takes over the server can neither read the older backups nor delete them.
+# The server holds only the public half of the database copies' encryption key and an R2 key that cannot change the bucket's
+# lock, so someone who takes over the server can neither read the older ones nor delete any backup. The files aren't encrypted.
 set -euo pipefail
 
 : "${BACKUP_AGE_RECIPIENT:?}" "${BACKUP_BUCKET:?}" "${BACKUP_FILES_BUCKET:?}"

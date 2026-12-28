@@ -234,7 +234,7 @@ public partial class AppChatbot
         {
             foreach (var usage in update.Contents.OfType<UsageContent>())
             {
-                ChatbotMetrics.RecordChatUsage(usage.Details, supportAgent?.Name, appSettings.AI?.ChatModel);
+                ChatbotMetrics.RecordChatUsage(usage.Details, supportAgent?.Name, appSettings.AI?.ChatModel, provider: appSettings.AI?.ChatUsesAnthropic is true ? "anthropic" : "openai");
             }
 
             yield return update;
