@@ -19,7 +19,7 @@ public sealed record WorkbenchPageInfo(string Key,
 
     public WorkbenchPageSwitch[] Switches { get; init; } = [];
 
-    /// <summary>False for a page that isn't a page of the app, like a landing page: the app's shell is never drawn around it.</summary>
+    /// <summary>False for what the app shows in place of its shell, like its error card, and for a page that isn't a page of the app, like a landing page.</summary>
     public bool HasAppShell { get; init; } = true;
 
     /// <summary>What the app's router would read from the address, such as a project's Id.</summary>

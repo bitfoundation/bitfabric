@@ -1004,4 +1004,19 @@ More in [your settings](/settings).</value>
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>Start over</value>
     </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>Error card</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>What the app shows in place of everything else when a page fails while it is drawn.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>The error</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>Unknown to the app</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>With a message for the user</value>
+    </data>
 </root>

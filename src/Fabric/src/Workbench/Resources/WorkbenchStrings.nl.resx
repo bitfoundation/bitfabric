@@ -1004,4 +1004,19 @@ Meer in [je instellingen](/settings).</value>
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>Opnieuw beginnen</value>
     </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>Foutkaart</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>Wat de app in plaats van al het andere toont als een pagina mislukt terwijl ze wordt opgebouwd.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>De fout</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>Onbekend voor de app</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>Met een bericht voor de gebruiker</value>
+    </data>
 </root>

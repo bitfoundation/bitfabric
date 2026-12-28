@@ -1425,4 +1425,19 @@ Mer i [dina inställningar](/settings).</value>
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>Börja om</value>
     </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>Felkort</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>Det appen visar i stället för allt annat när en sida misslyckas medan den ritas.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>Felet</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>Okänt för appen</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>Med ett meddelande till användaren</value>
+    </data>
 </root>
