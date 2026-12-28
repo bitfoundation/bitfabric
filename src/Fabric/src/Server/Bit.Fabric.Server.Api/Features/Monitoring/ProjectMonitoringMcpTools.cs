@@ -630,21 +630,26 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
     /// The tools for the in-app assistant, each run in a scope of its own, as the assistant's other tools are: the
     /// conversation outlives any one turn, and a DbContext must not be shared by two of its turns.
     /// </summary>
-    public static IEnumerable<AIFunction> AIFunctions(IServiceProvider services)
+    /// <param name="askForElevatedAccess">Has the user confirm it's them, on the request the tools run on (See <see cref="ElevatedAccessRefusal"/>).</param>
+    public static IEnumerable<AIFunction> AIFunctions(IServiceProvider services, Func<CancellationToken, Task> askForElevatedAccess)
     {
         return typeof(ProjectMonitoringMcpTools).GetMethods(BindingFlags.Instance | BindingFlags.Public)
             .Select(method => (Method: method, Tool: method.GetCustomAttribute<McpServerToolAttribute>()))
             .Where(tool => tool.Tool is not null)
-            .Select(tool => AIFunctionFactory.Create(tool.Method, _ => InScopeOfItsOwn(services), new AIFunctionFactoryOptions { Name = tool.Tool!.Name ?? tool.Method.Name }));
+            .Select(tool => AIFunctionFactory.Create(tool.Method, _ => InScopeOfItsOwn(services, askForElevatedAccess), new AIFunctionFactoryOptions { Name = tool.Tool!.Name ?? tool.Method.Name }));
     }
 
     private AsyncServiceScope? ownScope;
 
-    private static ProjectMonitoringMcpTools InScopeOfItsOwn(IServiceProvider services)
+    /// <summary>Null on <c>/mcp</c>, whose client has no window of the app to ask in.</summary>
+    private Func<CancellationToken, Task>? askForElevatedAccess;
+
+    private static ProjectMonitoringMcpTools InScopeOfItsOwn(IServiceProvider services, Func<CancellationToken, Task> askForElevatedAccess)
     {
         var scope = services.CreateAsyncScope();
         var tools = ActivatorUtilities.CreateInstance<ProjectMonitoringMcpTools>(scope.ServiceProvider);
         tools.ownScope = scope;
+        tools.askForElevatedAccess = askForElevatedAccess;
         return tools;
     }
 
@@ -668,6 +673,25 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             return new("This bit Fabric session has no team, and projects belong to a team. The user makes one, or picks one, on bit Fabric's projects page; an AI app connected to bit Fabric then has to be connected again for that team.");
 
         return null;
+    }
+
+    /// <summary>
+    /// What a page behind <see cref="AuthPolicies.ELEVATED_ACCESS"/> asks, for a tool that reads what it shows: the in-app
+    /// assistant asks in the app's window and goes on once the user confirmed.
+    /// </summary>
+    private async Task<Problem?> ElevatedAccessRefusal(CancellationToken cancellationToken)
+    {
+        if (await IsConfirmed())
+            return null;
+
+        if (askForElevatedAccess is null)
+            return new("This session's user hasn't confirmed lately that it's them, which this needs: they do so on the app's own page for it.");
+
+        await askForElevatedAccess(cancellationToken);
+
+        return await IsConfirmed() ? null : new("The app asked the user to confirm it's them, and they didn't, so nothing was read. Say so, and don't try again on your own.");
+
+        async Task<bool> IsConfirmed() => (await authorizationService.AuthorizeAsync(User, AuthPolicies.ELEVATED_ACCESS)).Succeeded;
     }
 
     /// <summary>The team the request's token is for, so a user in several sees which one answers.</summary>

@@ -423,6 +423,23 @@ public partial class AppClientCoordinator : AppComponentBase
             return await StorageService.GetItem("access_token");
         }));
 
+        hubConnection.Remove(SharedAppMessages.SHOW_ELEVATED_ACCESS_MODAL);
+        signalROnDisposables.Add(hubConnection.On(SharedAppMessages.SHOW_ELEVATED_ACCESS_MODAL, async () =>
+        {
+            string? accessToken = null;
+
+            await InvokeAsync(async () =>
+            {
+                // Not CurrentCancellationToken: the confirmation changes the user's token, and PropagateAuthState then cancels it.
+                if (await AuthManager.TryEnterElevatedAccessMode(CancellationToken.None))
+                {
+                    accessToken = await AuthManager.GetFreshAccessToken(requestedBy: SharedAppMessages.SHOW_ELEVATED_ACCESS_MODAL);
+                }
+            });
+
+            return accessToken;
+        }));
+
         hubConnection.Closed += HubConnectionStateChange;
         hubConnection.Reconnected += HubConnectionConnected;
         hubConnection.Reconnecting += HubConnectionStateChange;

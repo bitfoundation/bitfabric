@@ -561,7 +561,7 @@ When you can't resolve an issue, or the user asks for a person, give them this a
         };
 
         // The same tools /mcp serves, so "are my projects healthy?" gets the same answer here as in grok.com.
-        aiFunctions.AddRange(Features.Monitoring.ProjectMonitoringMcpTools.AIFunctions(serviceProvider));
+        aiFunctions.AddRange(Features.Monitoring.ProjectMonitoringMcpTools.AIFunctions(serviceProvider, AskForElevatedAccess));
         aiFunctions.AddRange(Features.Monitoring.ProjectScansMcpTools.AIFunctions(serviceProvider));
 
         // The bit platform libraries' documentation, from the same tools /public-mcp serves (See DocsMcpChatbotTools).

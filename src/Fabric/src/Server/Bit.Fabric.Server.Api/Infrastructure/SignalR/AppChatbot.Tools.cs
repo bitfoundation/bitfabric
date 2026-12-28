@@ -169,6 +169,39 @@ public partial class AppChatbot
     }
 
     /// <summary>
+    /// Has the user confirm it's them in the window the app's pages ask with, for a tool that reads what such a page shows
+    /// (See <see cref="AuthPolicies.ELEVATED_ACCESS"/>). Once they did, the rest of the answer or the call runs as the
+    /// session that says so; when they didn't, nothing changes and the tool finds the policy still unmet.
+    /// </summary>
+    private async Task AskForElevatedAccess(CancellationToken cancellationToken)
+    {
+        if (signalRConnectionId is null) return;
+
+        try
+        {
+            var accessToken = await hubContext.Clients.Client(signalRConnectionId)
+                .InvokeAsync<string?>(SharedAppMessages.SHOW_ELEVATED_ACCESS_MODAL, cancellationToken);
+
+            if (string.IsNullOrEmpty(accessToken)) return;
+
+            var httpContext = httpContextAccessor.HttpContext!;
+            var confirmed = bearerTokenOptions.Get(IdentityConstants.BearerScheme).BearerTokenProtector.Unprotect(accessToken)?.Principal;
+
+            // The app may have switched to another account or team while the window was open.
+            if (confirmed?.IsAuthenticated() is true
+                && confirmed.GetSessionId() == httpContext.User.GetSessionId()
+                && confirmed.GetTenantId() == httpContext.User.GetTenantId())
+            {
+                httpContext.User = confirmed;
+            }
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            exceptionHandler.Handle(exp);
+        }
+    }
+
+    /// <summary>
     /// Changes the user's culture/language setting.
     /// </summary>
     [Description("Changes the user's culture/language setting. Use this tool only when the user explicitly requests to change the app language. Common LCIDs: 1033=en-US, 1065=fa-IR, 1053=sv-SE, 2057=en-GB, 1043=nl-NL, 1081=hi-IN, 2052=zh-CN, 3082=es-ES, 1036=fr-FR, 1025=ar-SA, 1031=de-DE, 1030=da-DK.")]
