@@ -78,6 +78,19 @@ public class SeededPromptsNameOnlyWhatExistsTests
         Assert.DoesNotContain("[website]({{WebAppUrl}})", prompt, "The app's address isn't the website's.");
     }
 
+    /// <summary>bit Fabric's own app is on fewer platforms than the apps built with it, as the site says too.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public void TheSeededPrompt_Should_TellBitFabricsOwnAppFromTheAppsBuiltWithIt()
+    {
+        var lines = SystemPromptConfiguration.GetInitialSystemPromptMarkdown().Split('\n');
+
+        var itsOwn = lines.Single(line => line.StartsWith("- It runs on"));
+        Assert.Contains("It runs on the web, as a PWA, and on Windows", itsOwn);
+        Assert.Contains("Its Android, iOS and macOS apps are coming soon", itsOwn);
+
+        Assert.Contains("Android, iOS, Windows, macOS and the web", lines.Single(line => line.StartsWith("- An app built with bit Fabric runs on")));
+    }
+
     /// <summary>
     /// The prompt's relative links are right in the app, which opens them inside itself; the site has no such page, so there
     /// the model is told to write the app's address before them.
