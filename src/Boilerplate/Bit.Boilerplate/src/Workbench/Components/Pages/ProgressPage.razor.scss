@@ -308,6 +308,7 @@
 }
 
 .todo-text {
+    margin: 0;
     font-size: 16px;
     font-weight: 600;
     line-height: 1.75rem;
@@ -652,8 +653,16 @@
 }
 
 .danger {
+    gap: 0.5rem;
     display: flex;
     justify-content: flex-end;
+    // Wrapped, Cancel takes the upper line, where Delete stood.
+    flex-wrap: wrap-reverse;
+
+    // As wide as the Delete button it stands in for, so a second press anywhere on that button lands here.
+    ::deep .danger-cancel {
+        min-width: 11rem;
+    }
 }
 
 .gone {

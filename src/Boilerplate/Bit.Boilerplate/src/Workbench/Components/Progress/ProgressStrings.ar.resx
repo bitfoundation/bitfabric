@@ -178,7 +178,7 @@
         <value>أنجزتها</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>تابع يومك براحة. يواصل {0} العمل، وتعيدك نغمة قصيرة إلى هنا حين يكون هناك ما يعود إليك أن تقرره أو تفعله.</value>
+        <value>تابع يومك براحة. يواصل {0} العمل، ويعدّ عنوان هذا التبويب ما يعود إليك أن تقرره أو تفعله.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>الخطوات</value>
@@ -222,6 +222,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>حذف هذه المهمة</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>إيقاف هذه المهمة</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>انتهت هذه المهمة. للمتابعة، اكتب إلى {0} في محادثته.</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>حذفها نهائيًا؟</value>
     </data>
@@ -233,9 +239,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>هذه المهمة لم تعد موجودة. ربما أنهاها وكيلها وحذفها.</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>أضف ملاحظة</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>إجابتك</value>
@@ -331,7 +334,7 @@
         <value>يناديك عندما يحتاجك</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>يُسمع صوت عندما يسألك وكيل عن شيء، ما لم تكن منضدة العمل صامتة، ويعدّ عنوان التبويب ما ينتظرك. فعّل الإشعارات في تبويب المراجعة لأي صفحة لتصلك حتى وأنت في تطبيق آخر.</value>
+        <value>يُسمع صوت عندما يسألك وكيل عن شيء، ما لم تكن منضدة العمل صامتة، ويعدّ عنوان التبويب ما ينتظرك. فعّل الإشعارات في نشاط أي مهمة أو في تبويب المراجعة لأي صفحة لتصلك حتى وأنت في تطبيق آخر.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>تعرض منضدة العمل هذه شيفرة {0}</value>

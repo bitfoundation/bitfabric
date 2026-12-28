@@ -7,8 +7,8 @@ namespace Boilerplate.Workbench.Infrastructure.Services;
 /// <summary>
 /// Reads and writes the agents' tasks in the review's Bcrdt document, one map per task under <c>progress</c>. The agent
 /// changes a task over HTTP; the user answers its questions, finishes their own steps, writes to it and removes its notes and
-/// lines of activity from the page. Texts and lists are cut at fixed sizes, so a chatty agent can't make the document grow
-/// without bound.
+/// lines of activity from the page. Texts and lists have fixed limits, which <see cref="Check"/> tells an agent that passes one, so a
+/// chatty agent can't make the document grow without bound.
 /// </summary>
 public static partial class WorkbenchProgressDocument
 {
@@ -28,6 +28,11 @@ public static partial class WorkbenchProgressDocument
     public const int MaxOptions = 8;
     public const int MaxFeed = 200;
     public const int MaxTasks = 50;
+    public const int MaxStepLength = 240;
+    public const int MaxLabelLength = 80;
+
+    /// <summary>How often a wait writes that its agent is still there.</summary>
+    public static readonly TimeSpan SeenEvery = TimeSpan.FromSeconds(30);
 
     /// <summary>The choices a confirmation is answered with.</summary>
     public const string Yes = "yes";
@@ -85,6 +90,7 @@ public static partial class WorkbenchProgressDocument
                    ReadString(entry, "ref"))
         {
             Id = EntryId(entry),
+            IsGuest = ReadBool(entry, "guest"),
             Tone = ParseTone(ReadString(entry, "tone"))
         };
     }
@@ -95,7 +101,7 @@ public static partial class WorkbenchProgressDocument
     private static WorkbenchProgressAsk ReadAsk(BcrdtMap ask)
     {
         WorkbenchProgressAnswer? answer = ReadTime(ask, "answeredAt") is { } answeredAt
-            ? new([.. ReadStrings(ask.GetArray("choices"))], ReadString(ask, "answer"), ReadString(ask, "answeredBy") ?? string.Empty, answeredAt)
+            ? new([.. ReadStrings(ask.GetArray("choices"))], ReadString(ask, "answer"), ReadString(ask, "answeredBy") ?? string.Empty, answeredAt) { IsGuest = ReadBool(ask, "answeredByGuest") }
             : null;
 
         return new(ReadString(ask, "id") ?? string.Empty,
@@ -122,8 +128,11 @@ public static partial class WorkbenchProgressDocument
         if (existing is null && string.IsNullOrWhiteSpace(update.Title))
             return "Give the task a title.";
 
-        if (WorkbenchLostLetters.Check(Texts(update)) is { } lost)
+        if (WorkbenchLostLetters.Check(Texts(update).Select(t => t.Text)) is { } lost)
             return lost;
+
+        if (Texts(update).FirstOrDefault(t => t.Text?.Trim().Length > t.Max) is { What: { } tooLong } text)
+            return $"{tooLong} has {text.Text!.Trim().Length} characters and may have up to {text.Max}.";
 
         if (update.Status is { } status && TryParse<WorkbenchProgressStatus>(status, out _) is false)
             return $"The status \"{status}\" is none of working, done, failed or stopped.";
@@ -225,12 +234,19 @@ public static partial class WorkbenchProgressDocument
                 return $"The recommended option of the question \"{ask.Id}\" is none of its options.";
         }
 
-        // The steps the task holds once the update is applied: those it keeps, and those the update adds.
-        var removed = (update.Steps ?? []).Where(s => s.Remove).Select(s => s.Id.Trim()).ToHashSet();
-        var steps = (existing?.Steps.Select(s => s.Id) ?? []).Except(removed).Union((update.Steps ?? []).Where(s => s.Remove is false).Select(s => s.Id.Trim())).Count();
+        // What the task holds once the update is applied; a note without an id is a new one.
+        var steps = CountAfter(existing?.Steps.Select(s => s.Id), (update.Steps ?? []).Select(s => (s.Id, s.Remove)));
+        var notes = CountAfter(existing?.Notes.Select(n => n.Id), (update.Notes ?? []).Select((n, index) => (n.Id ?? $"new {index}", n.Remove)));
+        var links = CountAfter(existing?.Links.Select(l => l.Label), (update.Links ?? []).Select(l => (l.Label, l.Remove)));
 
         if (steps > MaxSteps)
             return $"A task holds up to {MaxSteps} steps.";
+
+        if (notes > MaxNotes)
+            return $"A task holds up to {MaxNotes} notes; remove one that no longer matters.";
+
+        if (links > MaxLinks)
+            return $"A task holds up to {MaxLinks} links; remove one that no longer matters.";
 
         // The questions that wait for the user once the update is applied; answered and withdrawn ones leave room for new ones.
         var open = (existing?.Asks.Where(a => a.IsOpen).Select(a => a.Id) ?? []).ToHashSet();
@@ -258,14 +274,31 @@ public static partial class WorkbenchProgressDocument
         return null;
     }
 
-    /// <summary>Every text of an update the agent wrote for the user to read.</summary>
-    private static IEnumerable<string?> Texts(WorkbenchProgressUpdate update) =>
+    private static int CountAfter(IEnumerable<string>? held, IEnumerable<(string Key, bool Remove)> changes)
+    {
+        return (held ?? []).Except(changes.Where(c => c.Remove).Select(c => c.Key.Trim())).Union(changes.Where(c => c.Remove is false).Select(c => c.Key.Trim())).Count();
+    }
+
+    /// <summary>Every text of an update the agent wrote for the user to read, with the most characters each may have.</summary>
+    private static IEnumerable<(string What, string? Text, int Max)> Texts(WorkbenchProgressUpdate update) =>
     [
-        update.Title, update.Summary, update.Log, update.Report, update.Plan,
-        .. (update.Steps ?? []).SelectMany(s => (string?[])[s.Text, s.Detail]),
-        .. (update.Notes ?? []).Select(n => n.Text),
-        .. (update.Links ?? []).Select(l => l.Label),
-        .. (update.Asks ?? []).SelectMany(a => (string?[])[a.Question, a.Detail, a.Placeholder, a.Suggestion, a.Recommended, .. a.Options ?? []])
+        ("The title", update.Title, MaxTitleLength),
+        ("The summary", update.Summary, MaxSummaryLength),
+        ("The log line", update.Log, MaxTextLength),
+        ("The report", update.Report, MaxReportLength),
+        ("The plan", update.Plan, MaxPlanLength),
+        .. (update.Steps ?? []).SelectMany(s => ((string, string?, int)[])[($"The text of the step \"{s.Id}\"", s.Text, MaxStepLength), ($"The detail of the step \"{s.Id}\"", s.Detail, MaxTextLength)]),
+        .. (update.Notes ?? []).Select(n => ($"The text of the note \"{n.Id}\"", n.Text, MaxTextLength)),
+        .. (update.Links ?? []).Select(l => ("The label of a link", (string?)l.Label, MaxLabelLength)),
+        .. (update.Asks ?? []).SelectMany(a => ((string, string?, int)[])
+        [
+            ($"The question \"{a.Id}\"", a.Question, MaxSummaryLength),
+            ($"The detail of the question \"{a.Id}\"", a.Detail, MaxTextLength),
+            ($"The placeholder of the question \"{a.Id}\"", a.Placeholder, MaxTitleLength),
+            ($"The suggestion of the question \"{a.Id}\"", a.Suggestion, MaxTextLength),
+            ($"The recommended option of the question \"{a.Id}\"", a.Recommended, MaxTitleLength),
+            .. (a.Options ?? []).Select(o => ($"An option of the question \"{a.Id}\"", (string?)o, MaxTitleLength))
+        ])
     ];
 
     /// <summary>What is wrong with where a secret question's answer goes, or null when it can go there.</summary>
@@ -320,11 +353,13 @@ public static partial class WorkbenchProgressDocument
         RemoveOldest(progress);
     }
 
-    /// <summary>Applies a checked update to a task; returns whether the task was found.</summary>
-    public static bool Apply(BcrdtMap progress, string id, string agent, WorkbenchProgressUpdate update)
+    /// <summary>Applies a checked update to a task, whose agent keeps its name when the update gives none; returns whether the task was found.</summary>
+    public static bool Apply(BcrdtMap progress, string id, string? agent, WorkbenchProgressUpdate update)
     {
         if (progress.GetMap(id) is not { } task)
             return false;
+
+        SetAgent(task, agent);
 
         if (string.IsNullOrWhiteSpace(update.Title) is false) task.Set("title", Trim(update.Title, MaxTitleLength));
         if (update.Summary is not null) task.Set("summary", Trim(update.Summary, MaxSummaryLength));
@@ -381,10 +416,9 @@ public static partial class WorkbenchProgressDocument
 
         if (string.IsNullOrWhiteSpace(update.Log) is false)
         {
-            AddEntry(task, WorkbenchProgressEntryKind.Update, agent, update.Log, 0, null, ParseTone(update.LogKind));
+            AddEntry(task, WorkbenchProgressEntryKind.Update, ReadString(task, "agent") ?? string.Empty, update.Log, 0, null, ParseTone(update.LogKind));
         }
 
-        task.Set("agent", Trim(agent, WorkbenchReviewDocument.MaxNameLength));
         task.Set("updatedAt", Now());
         task.Set("seenAt", Now());
 
@@ -392,21 +426,41 @@ public static partial class WorkbenchProgressDocument
     }
 
     /// <summary>
-    /// Records that the agent of a task is still there, as a wait for the user does, at most every
-    /// <see cref="WorkbenchReviewAgentInfo.RecordedEvery"/> for the same agent.
+    /// Records that the agent of a task is still there, as a wait for the user does, at most every <see cref="SeenEvery"/>. Only
+    /// the time is written, as the document drops what one key held before, but not what several held in turn.
     /// </summary>
-    public static bool Touch(BcrdtMap progress, string id, string agent)
+    public static bool Touch(BcrdtMap progress, string id, string? agent)
     {
         if (progress.GetMap(id) is not { } task)
             return false;
 
-        agent = Trim(agent, WorkbenchReviewDocument.MaxNameLength);
+        if (SetAgent(task, agent) || ReadTime(task, "seenAt") is not { } seen || DateTimeOffset.UtcNow - seen >= SeenEvery)
+        {
+            task.Set("seenAt", Now());
+        }
 
-        if (ReadString(task, "agent") == agent && ReadTime(task, "seenAt") is { } seen && DateTimeOffset.UtcNow - seen < WorkbenchReviewAgentInfo.RecordedEvery)
-            return true;
+        return true;
+    }
 
-        task.Set("agent", agent);
-        task.Set("seenAt", Now());
+    /// <summary>Names the task's agent, unless the call gave no name; returns whether it is another one now.</summary>
+    private static bool SetAgent(BcrdtMap task, string? agent)
+    {
+        if (Blank(Trim(agent, WorkbenchReviewDocument.MaxNameLength)) is not { } name || ReadString(task, "agent") == name)
+            return false;
+
+        task.Set("agent", name);
+
+        return true;
+    }
+
+    /// <summary>Ends a running task for the user, as its chat may be long gone; the agent finds the status in its next wait.</summary>
+    public static bool Stop(BcrdtMap progress, string id)
+    {
+        if (progress.GetMap(id) is not { } task || ReadString(task, "status") is not nameof(WorkbenchProgressStatus.Working))
+            return false;
+
+        task.Set("status", nameof(WorkbenchProgressStatus.Stopped));
+        task.Set("updatedAt", Now());
 
         return true;
     }
@@ -415,7 +469,7 @@ public static partial class WorkbenchProgressDocument
     /// The user's answer to an open question: the options picked (<see cref="Yes"/> or <see cref="No"/> for a confirmation)
     /// and what they wrote. Returns false when the question is gone, answered or the answer doesn't fit it.
     /// </summary>
-    public static bool Answer(BcrdtMap progress, string taskId, string askId, IReadOnlyList<string> choices, string? text, string by)
+    public static bool Answer(BcrdtMap progress, string taskId, string askId, IReadOnlyList<string> choices, string? text, string by, bool isGuest = false)
     {
         if (FindOpenAsk(progress, taskId, askId) is not var (task, ask))
             return false;
@@ -444,9 +498,10 @@ public static partial class WorkbenchProgressDocument
         list.PushRange(picked.Cast<object>());
         ask.Set("answer", string.IsNullOrWhiteSpace(text) ? null : Trim(text, MaxTextLength));
         ask.Set("answeredBy", Trim(by, WorkbenchReviewDocument.MaxNameLength));
+        ask.Set("answeredByGuest", isGuest);
         ask.Set("answeredAt", Now());
 
-        AddEntry(task, WorkbenchProgressEntryKind.Answer, by, text ?? string.Empty, WorkbenchReviewDocument.NextSequence(), askId);
+        AddEntry(task, WorkbenchProgressEntryKind.Answer, by, text ?? string.Empty, WorkbenchReviewDocument.NextSequence(), askId, isGuest: isGuest);
         task.Set("updatedAt", Now());
 
         return true;
@@ -485,7 +540,7 @@ public static partial class WorkbenchProgressDocument
     }
 
     /// <summary>Marks a step of the user's done, for the agent to go on; returns false when it isn't theirs or is done already.</summary>
-    public static bool CompleteStep(BcrdtMap progress, string taskId, string stepId, string by)
+    public static bool CompleteStep(BcrdtMap progress, string taskId, string stepId, string by, bool isGuest = false)
     {
         if (progress.GetMap(taskId) is not { } task || ReadString(task, "status") is not nameof(WorkbenchProgressStatus.Working))
             return false;
@@ -497,19 +552,19 @@ public static partial class WorkbenchProgressDocument
 
         step.Set("status", nameof(WorkbenchProgressStepStatus.Done));
 
-        AddEntry(task, WorkbenchProgressEntryKind.Step, by, ReadString(step, "text") ?? string.Empty, WorkbenchReviewDocument.NextSequence(), stepId);
+        AddEntry(task, WorkbenchProgressEntryKind.Step, by, ReadString(step, "text") ?? string.Empty, WorkbenchReviewDocument.NextSequence(), stepId, isGuest: isGuest);
         task.Set("updatedAt", Now());
 
         return true;
     }
 
     /// <summary>A message from the user to the task's agent.</summary>
-    public static bool AddMessage(BcrdtMap progress, string taskId, string text, string by)
+    public static bool AddMessage(BcrdtMap progress, string taskId, string text, string by, bool isGuest = false)
     {
         if (string.IsNullOrWhiteSpace(text) || progress.GetMap(taskId) is not { } task)
             return false;
 
-        AddEntry(task, WorkbenchProgressEntryKind.Message, by, text, WorkbenchReviewDocument.NextSequence(), null);
+        AddEntry(task, WorkbenchProgressEntryKind.Message, by, text, WorkbenchReviewDocument.NextSequence(), null, isGuest: isGuest);
         task.Set("updatedAt", Now());
 
         return true;
@@ -519,12 +574,12 @@ public static partial class WorkbenchProgressDocument
     /// Tells the task's agent that the user submitted their picks on a board, named by its title; the picks are in the board's
     /// file (WorkbenchBoardFiles).
     /// </summary>
-    public static bool AddBoardSubmission(BcrdtMap progress, string taskId, string boardId, string title, string by)
+    public static bool AddBoardSubmission(BcrdtMap progress, string taskId, string boardId, string title, string by, bool isGuest = false)
     {
         if (progress.GetMap(taskId) is not { } task)
             return false;
 
-        AddEntry(task, WorkbenchProgressEntryKind.Board, by, title, WorkbenchReviewDocument.NextSequence(), boardId);
+        AddEntry(task, WorkbenchProgressEntryKind.Board, by, title, WorkbenchReviewDocument.NextSequence(), boardId, isGuest: isGuest);
         task.Set("updatedAt", Now());
 
         return true;
@@ -547,7 +602,11 @@ public static partial class WorkbenchProgressDocument
         return true;
     }
 
-    /// <summary>Takes a line off the task's activity for the user, and tells its agent; returns false when it is gone already.</summary>
+    /// <summary>
+    /// Takes a line off the task's activity for the user, and tells its agent, with the text only of a line the agent wrote:
+    /// what the user takes back goes with its line. Returns false when it is gone already, and for the line of an answer, which
+    /// the agent may not have read yet.
+    /// </summary>
     public static bool RemoveEntry(BcrdtMap progress, string taskId, string entryId, string by)
     {
         if (progress.GetMap(taskId) is not { } task || task.GetArray("feed") is not { } feed)
@@ -555,13 +614,11 @@ public static partial class WorkbenchProgressDocument
 
         var index = IndexOf(feed, entry => EntryId(entry) == entryId);
 
-        if (index < 0)
+        if (index < 0 || ReadEntry(feed.GetMap(index)!) is not { CanBeRemoved: true } entry)
             return false;
 
-        var text = ReadString(feed.GetMap(index)!, "text") ?? string.Empty;
-
         feed.Delete(index, 1);
-        AddRemoval(task, WorkbenchProgressEntryKind.EntryRemoved, entryId, text, by);
+        AddRemoval(task, WorkbenchProgressEntryKind.EntryRemoved, entryId, entry.FromYou ? string.Empty : entry.Text, by);
 
         return true;
     }
@@ -653,6 +710,7 @@ public static partial class WorkbenchProgressDocument
                 choices.PushRange(answer.Choices.Cast<object>());
                 item.Set("answer", answer.Text);
                 item.Set("answeredBy", answer.By);
+                item.Set("answeredByGuest", answer.IsGuest);
                 item.Set("answeredAt", Format(answer.At));
             }
         }
@@ -661,7 +719,7 @@ public static partial class WorkbenchProgressDocument
         {
             foreach (var entry in entries)
             {
-                array.Push(NewMap(("id", entry.Id is { Length: > 0 } id ? id : NewId()), ("kind", entry.Kind.ToString()), ("author", entry.Author), ("text", entry.Text), ("at", Format(entry.At)), ("seq", entry.Sequence), ("ref", entry.RefId), ("tone", entry.Tone?.ToString())));
+                array.Push(NewMap(("id", entry.Id is { Length: > 0 } id ? id : NewId()), ("kind", entry.Kind.ToString()), ("author", entry.Author), ("text", entry.Text), ("at", Format(entry.At)), ("seq", entry.Sequence), ("ref", entry.RefId), ("guest", entry.IsGuest), ("tone", entry.Tone?.ToString())));
             }
         }
     }
@@ -678,14 +736,11 @@ public static partial class WorkbenchProgressDocument
 
         if (step is null)
         {
-            if (steps.Count >= MaxSteps)
-                return;
-
             step = NewMap(("id", update.Id.Trim()), ("owner", nameof(WorkbenchProgressOwner.Agent)), ("status", nameof(WorkbenchProgressStepStatus.Todo)));
             steps.Push(step);
         }
 
-        if (string.IsNullOrWhiteSpace(update.Text) is false) step.Set("text", Trim(update.Text, MaxTitleLength * 2));
+        if (string.IsNullOrWhiteSpace(update.Text) is false) step.Set("text", Trim(update.Text, MaxStepLength));
         if (update.Owner is { } owner && TryParse<WorkbenchProgressOwner>(owner, out var parsedOwner)) step.Set("owner", parsedOwner.ToString());
         if (update.Status is { } status && TryParse<WorkbenchProgressStepStatus>(status, out var parsedStatus)) step.Set("status", parsedStatus.ToString());
         if (update.Detail is not null) step.Set("detail", Blank(Trim(update.Detail, MaxTextLength)));
@@ -708,11 +763,6 @@ public static partial class WorkbenchProgressDocument
 
         if (note is null)
         {
-            if (notes.Count >= MaxNotes)
-            {
-                notes.Delete(0, 1);
-            }
-
             note = NewMap(("id", update.Id?.Trim() ?? Guid.NewGuid().ToString("N")[..8]), ("kind", nameof(WorkbenchProgressNoteKind.Info)));
             notes.Push(note);
         }
@@ -723,7 +773,7 @@ public static partial class WorkbenchProgressDocument
 
     private static void ApplyLink(BcrdtArray links, WorkbenchProgressLinkUpdate update)
     {
-        var label = Trim(update.Label, 80)!;
+        var label = Trim(update.Label, MaxLabelLength)!;
         var index = IndexOf(links, link => ReadString(link, "label") == label);
 
         if (update.Remove)
@@ -740,7 +790,7 @@ public static partial class WorkbenchProgressDocument
         {
             links.GetMap(index)!.Set("url", update.Url!.Trim());
         }
-        else if (links.Count < MaxLinks)
+        else
         {
             links.Push(NewMap(("label", label), ("url", update.Url!.Trim())));
         }
@@ -795,7 +845,11 @@ public static partial class WorkbenchProgressDocument
         }
 
         // Asked again, it is new to the user again.
-        ask.Set("withdrawn", false);
+        if (ReadBool(ask, "withdrawn"))
+        {
+            ask.Set("withdrawn", false);
+            ask.Set("at", Now());
+        }
     }
 
     /// <summary>
@@ -818,7 +872,7 @@ public static partial class WorkbenchProgressDocument
     private static bool IsOpen(BcrdtMap ask) => ReadTime(ask, "answeredAt") is null && ReadBool(ask, "withdrawn") is false;
 
     /// <summary>Adds a line to the activity, dropping the oldest once it is full.</summary>
-    private static void AddEntry(BcrdtMap task, WorkbenchProgressEntryKind kind, string author, string text, long sequence, string? refId, WorkbenchProgressNoteKind? tone = null)
+    private static void AddEntry(BcrdtMap task, WorkbenchProgressEntryKind kind, string author, string text, long sequence, string? refId, WorkbenchProgressNoteKind? tone = null, bool isGuest = false)
     {
         if (task.GetArray("feed") is not { } feed)
             return;
@@ -835,13 +889,16 @@ public static partial class WorkbenchProgressDocument
                          ("at", Now()),
                          ("seq", sequence),
                          ("ref", refId),
+                         ("guest", isGuest),
                          ("tone", tone?.ToString())));
     }
 
-    /// <summary>Keeps the number of tasks bounded by dropping the ones not touched for the longest.</summary>
+    /// <summary>Keeps the number of tasks bounded by dropping the finished ones not touched for the longest; one that runs stays.</summary>
     private static void RemoveOldest(BcrdtMap progress)
     {
-        foreach (var task in ReadTasks(progress).Skip(MaxTasks))
+        var tasks = ReadTasks(progress);
+
+        foreach (var task in tasks.Where(t => t.IsFinished).TakeLast(tasks.Count - MaxTasks))
         {
             progress.Delete(task.Id);
         }
@@ -850,7 +907,7 @@ public static partial class WorkbenchProgressDocument
     /// <summary>The trimmed, distinct, non-empty options, or null when none were sent.</summary>
     private static string[]? Options(string[]? options)
     {
-        return options is null ? null : [.. options.Where(o => string.IsNullOrWhiteSpace(o) is false).Select(o => Trim(o, MaxTitleLength)!).Distinct(StringComparer.Ordinal).Take(MaxOptions)];
+        return options is null ? null : [.. options.Where(o => string.IsNullOrWhiteSpace(o) is false).Select(o => Trim(o, MaxTitleLength)!).Distinct(StringComparer.Ordinal)];
     }
 
     /// <summary>An absolute http or https address, or a path of the Workbench itself.</summary>

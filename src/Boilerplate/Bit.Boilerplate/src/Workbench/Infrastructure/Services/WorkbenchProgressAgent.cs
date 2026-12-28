@@ -8,18 +8,10 @@ namespace Boilerplate.Workbench.Infrastructure.Services;
 /// </summary>
 public sealed partial class WorkbenchProgressAgent
 {
-    /// <summary>The longest a wait for the user lasts before it returns empty.</summary>
-    public static readonly TimeSpan MaxWait = TimeSpan.FromSeconds(55);
-
     [AutoInject] private IServiceProvider serviceProvider = default!;
-
-    // Completed and replaced on every update of the document, which wakes the waiters.
-    private TaskCompletionSource changed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    [AutoInject] private WorkbenchReviewSignal signal = default!;
 
     private BcrdtDocumentHost Host => serviceProvider.GetRequiredService<BcrdtDocumentHost>();
-
-    /// <summary>Wakes every waiter; the document host calls it for each update a browser sends.</summary>
-    public void Pulse() => Interlocked.Exchange(ref changed, new(TaskCreationOptions.RunContinuationsAsynchronously)).TrySetResult();
 
     public async Task<List<WorkbenchProgressTask>> GetTasks(CancellationToken cancellationToken)
     {
@@ -44,8 +36,8 @@ public sealed partial class WorkbenchProgressAgent
         return (id, null);
     }
 
-    /// <summary>Changes a task; returns whether it was found and what is wrong with the update.</summary>
-    public async Task<(bool Found, string? Problem)> Update(string agentName, string id, WorkbenchProgressUpdate update, CancellationToken cancellationToken)
+    /// <summary>Changes a task, whose agent keeps its name when the update gives none; returns whether it was found and what is wrong with the update.</summary>
+    public async Task<(bool Found, string? Problem)> Update(string? agentName, string id, WorkbenchProgressUpdate update, CancellationToken cancellationToken)
     {
         if (await GetTask(id, cancellationToken) is not { } task)
             return (false, null);
@@ -87,47 +79,25 @@ public sealed partial class WorkbenchProgressAgent
     /// <summary>
     /// Returns what the user did on the task after the cursor (answers, finished steps, messages, the notes and lines they
     /// removed and the boards they submitted), and a request about the Workbench's public link made after it, as soon as
-    /// there is any, or nothing once the timeout passes; null when the task is gone. Waiting shows the agent as there.
+    /// there is any or the task is over, as when the user stopped it, or nothing once the timeout passes; null when the task is
+    /// gone. Waiting shows the agent as there.
     /// </summary>
-    public async Task<(long Cursor, WorkbenchProgressTask Task, List<WorkbenchProgressEntry> Events, WorkbenchShareLink? Share)?> Wait(string agentName, string id, long since, TimeSpan timeout, CancellationToken cancellationToken)
+    public async Task<(long Cursor, WorkbenchProgressTask Task, List<WorkbenchProgressEntry> Events, WorkbenchShareLink? Share)?> Wait(string? agentName, string id, long since, TimeSpan timeout, CancellationToken cancellationToken)
     {
-        var touched = false;
+        await Host.EditAsync(WorkbenchReviewDocument.Id, document => WorkbenchProgressDocument.Touch(document.GetMap(WorkbenchProgressDocument.MapName), id, agentName), cancellationToken);
 
-        await Host.EditAsync(WorkbenchReviewDocument.Id, document => touched = WorkbenchProgressDocument.Touch(document.GetMap(WorkbenchProgressDocument.MapName), id, agentName), cancellationToken);
-
-        if (touched is false)
-            return null;
-
-        var deadline = DateTimeOffset.UtcNow + (timeout > MaxWait ? MaxWait : timeout);
-
-        while (true)
+        return await signal.WaitFor<(long, WorkbenchProgressTask Task, List<WorkbenchProgressEntry> Events, WorkbenchShareLink? Share)?>(async () =>
         {
-            var signal = Volatile.Read(ref changed).Task;
-            var (found, share) = await Host.ReadAsync(WorkbenchReviewDocument.Id, document => (WorkbenchProgressDocument.ReadTask(document.GetMap(WorkbenchProgressDocument.MapName), id),
-                                                                                               WorkbenchShareDocument.Read(document.GetMap(WorkbenchShareDocument.MapName))), cancellationToken);
+            var (task, share) = await Host.ReadAsync(WorkbenchReviewDocument.Id, document => (WorkbenchProgressDocument.ReadTask(document.GetMap(WorkbenchProgressDocument.MapName), id),
+                                                                                              WorkbenchShareDocument.Read(document.GetMap(WorkbenchShareDocument.MapName))), cancellationToken);
 
-            if (found is not { } task)
+            if (task is null)
                 return null;
 
             var fresh = task.Feed.Concat(task.Removed).Where(e => e.FromYou && e.Sequence > since).OrderBy(e => e.Sequence).ToList();
             var freshShare = WorkbenchReviewAgent.FreshShare(share, since);
 
-            if (fresh.Count > 0 || freshShare is not null)
-                return (fresh.Select(e => e.Sequence).Append(freshShare?.Sequence ?? since).Max(), task, fresh, freshShare);
-
-            var remaining = deadline - DateTimeOffset.UtcNow;
-
-            if (remaining <= TimeSpan.Zero)
-                return (since, task, [], null);
-
-            // The delay's timer is cancelled as soon as the signal wins, so a busy page doesn't pile timers up.
-            using (var delay = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
-            {
-                await Task.WhenAny(signal, Task.Delay(remaining, delay.Token));
-                delay.Cancel();
-            }
-
-            cancellationToken.ThrowIfCancellationRequested();
-        }
+            return (fresh.Select(e => e.Sequence).Append(freshShare?.Sequence ?? since).Max(), task, fresh, freshShare);
+        }, answer => answer is not { Task.IsFinished: false, Events.Count: 0, Share: null }, timeout, cancellationToken);
     }
 }

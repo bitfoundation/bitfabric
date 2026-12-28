@@ -12,14 +12,14 @@ public static class WorkbenchTenantLogos
     public const string SampleFile = "images/tenants/summit.svg";
 
     /// <summary>The upload of each tenant that changed its logo, or null for one that removed it.</summary>
-    private static readonly ConcurrentDictionary<Guid, (Guid Id, byte[] Content, string ContentType)?> changed = [];
+    private static readonly WorkbenchUploads<(Guid Id, byte[] Content, string ContentType)?> changed = new();
 
-    public static Guid? IdOf(Guid tenantId) => changed.TryGetValue(tenantId, out var logo) ? logo?.Id : tenantId == BrandedTenantId ? BrandedTenantId : null;
+    public static Guid? IdOf(Guid tenantId) => changed.TryFind(tenantId, out var logo) ? logo?.Id : tenantId == BrandedTenantId ? BrandedTenantId : null;
 
-    public static void Keep(Guid tenantId, byte[] content, string contentType) => changed[tenantId] = (Guid.NewGuid(), content, contentType);
+    public static void Keep(Guid tenantId, byte[] content, string contentType) => changed.Keep(tenantId, (Guid.NewGuid(), content, contentType));
 
-    public static void Remove(Guid tenantId) => changed[tenantId] = null;
+    public static void Remove(Guid tenantId) => changed.Keep(tenantId, null);
 
     public static (byte[] Content, string ContentType)? Find(Guid logoId)
-        => changed.Values.FirstOrDefault(logo => logo?.Id == logoId) is { } logo ? (logo.Content, logo.ContentType) : null;
+        => changed.All.FirstOrDefault(logo => logo?.Id == logoId) is { } logo ? (logo.Content, logo.ContentType) : null;
 }

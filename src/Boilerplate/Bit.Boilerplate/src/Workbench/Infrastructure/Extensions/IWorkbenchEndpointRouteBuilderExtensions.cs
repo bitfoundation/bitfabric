@@ -58,17 +58,17 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
         }
         //#if (signalR == true)
 
-        /// <summary>What the AI chat sends besides its questions: the pictures attached to them, kept until the Workbench restarts, and a dictated question.</summary>
+        /// <summary>What the AI chat sends besides its questions: the pictures attached to them (See WorkbenchUploads), and a dictated question.</summary>
         public void MapChatSampleEndpoints()
         {
             // Whatever was said, one of the chat's own suggestions was heard.
             endpoints.MapPost("api/v1/Chatbot/TranscribeSpeech", (IStringLocalizer<WorkbenchStrings> localizer) =>
                 Results.Json(new TranscribeSpeechResponseDto { Text = localizer[nameof(WorkbenchStrings.AiChatAskPerson)] }));
 
-            ConcurrentDictionary<Guid, (byte[] Content, string ContentType)> images = [];
+            var images = new WorkbenchUploads<(byte[] Content, string ContentType)>();
 
             endpoints.MapGet($"api/v1/Attachment/GetAttachment/{{id:guid}}/{AttachmentKind.AiChatImage}", (Guid id) =>
-                images.TryGetValue(id, out var image) ? Results.File(image.Content, image.ContentType) : Results.NotFound());
+                images.TryFind(id, out var image) ? Results.File(image.Content, image.ContentType) : Results.NotFound());
 
             endpoints.MapPost("api/v1/Attachment/UploadAiChatImage", async (HttpRequest request, IStringLocalizer<AppStrings> appLocalizer, CancellationToken cancellationToken) =>
             {
@@ -80,7 +80,7 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
                     return problem;
 
                 var id = Guid.NewGuid();
-                images[id] = (content, imageType);
+                images.Keep(id, (content, imageType));
                 return Results.Ok(id.ToString());
             });
         }
@@ -324,19 +324,19 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
                 return Results.Json(await agent.DescribeReview(includeDone is true, PageKeys(pages), cancellationToken));
             });
 
-            // A long poll: answers once a reviewer adds, answers or reopens a comment on one of the pages, or the user asks for the
-            // Workbench's public link or stops it, or with nothing within a minute.
+            // A long poll: answers once a reviewer adds, answers, resolves or reopens a comment on one of the pages, or the user asks for
+            // the Workbench's public link or stops it, or with nothing within a minute.
             review.MapGet("wait", async (long? cursor, string? agent, string? pages, WorkbenchReviewAgent reviewAgent, CancellationToken cancellationToken) =>
             {
-                var (next, threads, share) = await reviewAgent.Wait(AgentName(agent), cursor ?? 0, WorkbenchReviewAgent.MaxWait, cancellationToken, PageKeys(pages));
+                var (next, threads, share) = await reviewAgent.Wait(AgentName(agent), cursor ?? 0, WorkbenchReviewSignal.MaxWait, cancellationToken, PageKeys(pages));
 
                 return Results.Json(WorkbenchReviewJson.Describe(threads, null, next, share));
             });
 
             review.MapPost("{id}/reply", async (string id, WorkbenchReviewReplyRequest request, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
             {
-                if (string.IsNullOrWhiteSpace(request.Text))
-                    return Results.BadRequest();
+                if (string.IsNullOrWhiteSpace(request.Text) || request.Text.Trim().Length > WorkbenchReviewDocument.MaxTextLength)
+                    return Results.BadRequest($"A reply has a text of up to {WorkbenchReviewDocument.MaxTextLength} characters.");
 
                 if (WorkbenchLostLetters.Check([request.Text]) is { } lost)
                     return Results.BadRequest(lost);
@@ -347,23 +347,26 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
             review.MapPost("{id}/status", async (string id, WorkbenchReviewStatusRequest request, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
             {
                 if (Enum.TryParse<WorkbenchReviewStatus>(request.Status, ignoreCase: true, out var status) is false)
-                    return Results.BadRequest();
+                    return Results.BadRequest("A comment's status is open, working or done.");
 
                 return await agent.SetStatus(AgentName(request.Agent), id, status, cancellationToken) ? Results.NoContent() : Results.NotFound();
             });
 
             review.MapPut("{id}/tasks", async (string id, WorkbenchReviewTasksRequest request, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
             {
-                if (WorkbenchLostLetters.Check([.. (request.Tasks ?? []).Select(t => t.Text)]) is { } lost)
+                if (request.Tasks is not { Length: <= WorkbenchReviewDocument.MaxTasks } tasks || tasks.Any(t => string.IsNullOrWhiteSpace(t.Text) || t.Text.Trim().Length > WorkbenchReviewDocument.MaxTaskLength))
+                    return Results.BadRequest($"Send the whole checklist as tasks: up to {WorkbenchReviewDocument.MaxTasks}, each with a text of up to {WorkbenchReviewDocument.MaxTaskLength} characters, or none to clear it.");
+
+                if (WorkbenchLostLetters.Check([.. tasks.Select(t => t.Text)]) is { } lost)
                     return Results.BadRequest(lost);
 
-                return await agent.SetTasks(AgentName(request.Agent), id, request.Tasks ?? [], cancellationToken) ? Results.NoContent() : Results.NotFound();
+                return await agent.SetTasks(AgentName(request.Agent), id, tasks, cancellationToken) ? Results.NoContent() : Results.NotFound();
             });
 
             review.MapPost("pages/{pageKey}/status", async (string pageKey, WorkbenchReviewStatusRequest request, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
             {
                 if (Enum.TryParse<WorkbenchPageStatus>(request.Status, ignoreCase: true, out var status) is false)
-                    return Results.BadRequest();
+                    return Results.BadRequest("A page's status is draft, inreview, approved or built.");
 
                 return await agent.SetPageStatus(AgentName(request.Agent), pageKey, status, cancellationToken) ? Results.NoContent() : Results.NotFound();
             });
@@ -445,23 +448,23 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
 
             progress.MapGet("{id}", async (string id, WorkbenchProgressAgent agent, CancellationToken cancellationToken) =>
             {
-                return await agent.GetTask(id, cancellationToken) is { } task ? Results.Json(WorkbenchProgressJson.Describe(task)) : Results.NotFound();
+                return await agent.GetTask(id, cancellationToken) is { } task ? Results.Json(WorkbenchProgressJson.Describe(task)) : Results.NotFound(TaskIsGone);
             });
 
             progress.MapPatch("{id}", async (string id, WorkbenchProgressUpdate update, WorkbenchProgressAgent agent, CancellationToken cancellationToken) =>
             {
-                var (found, problem) = await agent.Update(AgentName(update.Agent), id, update, cancellationToken);
+                var (found, problem) = await agent.Update(update.Agent, id, update, cancellationToken);
 
-                return found is false ? Results.NotFound() : problem is null ? Results.NoContent() : Results.BadRequest(problem);
+                return found is false ? Results.NotFound(TaskIsGone) : problem is null ? Results.NoContent() : Results.BadRequest(problem);
             });
 
             // A long poll: answers once the user answers, finishes a step of theirs or writes to the agent, or asks for the Workbench's
             // public link or stops it, or with nothing within a minute.
             progress.MapGet("{id}/wait", async (string id, long? cursor, string? agent, WorkbenchProgressAgent progressAgent, CancellationToken cancellationToken) =>
             {
-                return await progressAgent.Wait(AgentName(agent), id, cursor ?? 0, WorkbenchProgressAgent.MaxWait, cancellationToken) is { } result
+                return await progressAgent.Wait(agent, id, cursor ?? 0, WorkbenchReviewSignal.MaxWait, cancellationToken) is { } result
                     ? Results.Json(WorkbenchProgressJson.DescribeWait(result.Cursor, result.Task, result.Events, result.Share))
-                    : Results.NotFound();
+                    : Results.NotFound(TaskIsGone);
             });
 
             progress.MapDelete("{id}", async (string id, WorkbenchProgressAgent agent, CancellationToken cancellationToken) =>
@@ -472,6 +475,8 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
     }
 
     private static readonly DateTimeOffset startedAt = DateTimeOffset.UtcNow;
+
+    private const string TaskIsGone = "This Workbench has no such task. The user may have deleted it, so ask them before you start it again.";
 
     /// <summary>
     /// The picture an app's page posts, as the image editor's result in a form or as BitFileUpload's file in the body, with its

@@ -8,7 +8,7 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services;
 /// </summary>
 public static class WorkbenchTimes
 {
-    public static string Ago(DateTimeOffset at, IStringLocalizer<WorkbenchStrings> localizer)
+    public static string Ago(DateTimeOffset at, TimeZoneInfo zone, IStringLocalizer<WorkbenchStrings> localizer)
     {
         var elapsed = DateTimeOffset.UtcNow - at;
 
@@ -21,8 +21,11 @@ public static class WorkbenchTimes
         if (elapsed < TimeSpan.FromHours(24))
             return localizer[nameof(WorkbenchStrings.TimeHoursAgo), (int)elapsed.TotalHours];
 
-        return at.ToLocalTime().ToString("g", CultureInfo.CurrentUICulture);
+        return Exact(at, zone);
     }
+
+    /// <summary>The date and time a moment has in a time zone.</summary>
+    public static string Exact(DateTimeOffset at, TimeZoneInfo zone) => TimeZoneInfo.ConvertTime(at, zone).ToString("g", CultureInfo.CurrentUICulture);
 
     /// <summary>The culture on the Gregorian calendar, which Persian, for one, doesn't default to: the boards' dates are
     /// written on it.</summary>

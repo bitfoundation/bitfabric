@@ -95,7 +95,7 @@ public class VisitorCommentsUITests : ReviewPageTest
         await OpenWorkbench("theme");
         await OpenReview();
 
-        await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Status).Filter(new() { HasText = WorkbenchStrings.ShareViewOnly })).ToBeVisibleAsync();
         await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.AgentOffline);
         await Expect(ToolsButton(WorkbenchStrings.PageStatusApproved)).ToHaveCountAsync(0);
         await Expect(Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.ReplyNotifications })).ToHaveCountAsync(0);

@@ -12,7 +12,7 @@ public static class SampleProductImages
     private const string Folder = "images/products";
 
     private static readonly ConcurrentDictionary<Guid, string> samples = [];
-    private static readonly ConcurrentDictionary<Guid, (byte[] Content, string ContentType)> uploaded = [];
+    private static readonly WorkbenchUploads<(byte[] Content, string ContentType)> uploaded = new();
 
     /// <summary>The id of a picture in the Workbench's wwwroot, the same on every run.</summary>
     public static Guid IdOf(string file)
@@ -22,9 +22,9 @@ public static class SampleProductImages
         return id;
     }
 
-    public static void Keep(Guid id, byte[] content, string contentType) => uploaded[id] = (content, contentType);
+    public static void Keep(Guid id, byte[] content, string contentType) => uploaded.Keep(id, (content, contentType));
 
-    public static (byte[] Content, string ContentType)? FindUploaded(Guid id) => uploaded.TryGetValue(id, out var picture) ? picture : null;
+    public static (byte[] Content, string ContentType)? FindUploaded(Guid id) => uploaded.TryFind(id, out var picture) ? picture : null;
 
     /// <summary>The picture's path in the Workbench's wwwroot, or null for an id that is no sample's.</summary>
     public static string? SampleOf(Guid id)

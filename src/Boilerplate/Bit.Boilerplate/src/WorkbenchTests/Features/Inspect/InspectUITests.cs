@@ -479,7 +479,7 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
 
         await Press(add);
 
-        await Expect(Page.Locator(".composer")).ToContainTextAsync(nameof(BitButton));
+        await Expect(Page.Locator(".composer")).ToContainTextAsync($"“{WorkbenchStrings.ThemeOverlayModal}”");
         await Expect(modal).ToHaveCountAsync(0);
 
         await SetMode(WorkbenchStrings.ModeBrowse, null);
@@ -498,7 +498,7 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
 
         var composer = Page.Locator(".composer");
 
-        await Expect(composer).ToContainTextAsync(nameof(BitButton));
+        await Expect(composer).ToContainTextAsync($"“{WorkbenchStrings.ThemeIconButton}”");
         await Press(composer.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
         await Expect(composer).ToHaveCountAsync(0);
 
@@ -514,7 +514,7 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(Panel.Locator(".component-name")).ToHaveTextAsync(nameof(BitText));
 
         await OpenTab(WorkbenchModes.ReviewColumn);
-        await Expect(composer).ToContainTextAsync(nameof(BitText));
+        await Expect(composer).ToContainTextAsync($"“{WorkbenchStrings.ThemeButtons}”");
 
         var text = $"Make it larger {Guid.NewGuid():N}";
 

@@ -146,16 +146,17 @@ public abstract class ReviewPageTest : WorkbenchPageTest
         await Server.ReviewHost.EditAsync(WorkbenchReviewDocument.Id, document => document.GetMap("pages").Delete(pageKey));
     }
 
-    /// <summary>Records the agent as last seen at a time, to tell an agent that went away from one that's listening.</summary>
-    protected async Task SetAgentLastSeen(string name, string? threadId, DateTimeOffset at)
+    /// <summary>Records the agent as last seen at a time, and every other one as long gone, to tell an agent that went away from one that's listening.</summary>
+    protected void SetAgentLastSeen(string name, string? threadId, DateTimeOffset at)
     {
-        await Server.ReviewHost.EditAsync(WorkbenchReviewDocument.Id, document =>
-        {
-            var agent = document.GetMap("agent");
+        var presence = Server.Services.GetRequiredService<WorkbenchReviewPresence>();
 
-            WorkbenchReviewDocument.SetAgent(agent, name, threadId);
-            agent.Set("at", at.ToString("O", CultureInfo.InvariantCulture));
-        });
+        foreach (var agent in presence.Agents)
+        {
+            presence.Record(agent with { At = DateTimeOffset.UtcNow.AddHours(-1) });
+        }
+
+        presence.Record(new(name, null, threadId, at));
     }
 
     /// <summary>A finger moving up the screen, which Playwright's own touch can't do.</summary>

@@ -162,11 +162,13 @@ public class ShareUITests : WorkbenchPageTest
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
-    public async Task TheButton_Should_SayWhyItIsDisabledWithoutAnAgent(WorkbenchSurface surface)
+    public async Task WithoutAnAgent_Should_OpenAndSayWhatIsMissing(WorkbenchSurface surface)
     {
         await OpenWorkbench("theme");
+        await Press(ShareButton);
+        await Who.FillAsync("alice@example.com");
 
-        await Expect(ShareButton).ToBeDisabledAsync();
-        await Expect(ShareButton).ToHaveAttributeAsync("aria-label", WorkbenchStrings.ShareNeedsAgent);
+        await Expect(Dialog).ToContainTextAsync(WorkbenchStrings.ShareNoAgent);
+        await Expect(DialogButton(WorkbenchStrings.ShareMake)).ToBeDisabledAsync();
     }
 }

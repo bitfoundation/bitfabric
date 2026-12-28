@@ -135,6 +135,7 @@ public static class IWorkbenchServiceCollectionExtensions
             // The pages' stores, saved per view in IndexedDB, so a reload and a screenshot keep what was done on a page.
             services.AddBitBlexServices(options => options.DevToolsName = "bit Workbench");
             services.AddBitBlexStore<WorkbenchStore>();
+            services.AddBitBlexStore<WorkbenchDraftStore>();
             services.AddBitBlexStore<ChromeStore>();
             services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<SettingsStore>();
@@ -179,7 +180,9 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IComponentActivator, WorkbenchComponentActivator>();
             services.AddSingleton<WorkbenchComponentEdits>();
 
-            // The review: a Bcrdt document kept in WorkbenchFolders.Reviews, synced to every circuit through the relay and served to the agent over HTTP.
+            // The review: a Bcrdt document kept in WorkbenchFolders.Reviews, or in memory in a published copy, synced to every circuit through the relay and served to the agent over HTTP.
+            services.AddSingleton<WorkbenchReviewSignal>();
+            services.AddSingleton<WorkbenchReviewPresence>();
             services.AddSingleton<WorkbenchReviewAgent>();
             services.AddSingleton<WorkbenchProgressAgent>();
             services.AddSingleton<WorkbenchSecrets>();
@@ -189,12 +192,11 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBcrdtServices(collaboration => collaboration.UseTransport<WorkbenchReviewRelay>().UseInMemoryStore());
             services.AddBitBcrdtDocumentHost(sp => new()
             {
-                Store = WorkbenchFolders.Project is null ? new BcrdtInMemoryDocumentStore() : new BcrdtFileSystemDocumentStore(WorkbenchFolders.Reviews),
+                Store = CreateReviewStore(sp.GetRequiredService<ILogger<BcrdtFileSystemDocumentStore>>()),
                 ValidateUpdate = context =>
                 {
                     // Wakes an agent waiting for comments or for an answer on its task; only the review document is accepted.
-                    sp.GetRequiredService<WorkbenchReviewAgent>().Pulse();
-                    sp.GetRequiredService<WorkbenchProgressAgent>().Pulse();
+                    sp.GetRequiredService<WorkbenchReviewSignal>().Pulse();
                     return ValueTask.FromResult(context.DocumentId == WorkbenchReviewDocument.Id);
                 }
             });
@@ -202,5 +204,18 @@ public static class IWorkbenchServiceCollectionExtensions
             // Lists this Workbench in ~/.bitplatform/workbenches while it runs, where bit CLI finds it.
             services.AddHostedService<WorkbenchRegistration>();
         }
+    }
+
+    /// <summary>Where the review is kept. The store repairs a damaged file by itself, so the log is what tells that comments are missing, and where their file is.</summary>
+    private static IBcrdtDocumentStore CreateReviewStore(ILogger logger)
+    {
+        if (WorkbenchFolders.Project is null)
+            return new BcrdtInMemoryDocumentStore();
+
+        var store = new BcrdtFileSystemDocumentStore(WorkbenchFolders.Reviews);
+
+        store.CorruptionDetected += damage => logger.LogError("The file of the Workbench's comments and tasks was damaged, and some of them are gone: {BytesDiscarded} bytes couldn't be read. The file as it was is kept at {QuarantinePath}.", damage.BytesDiscarded, damage.QuarantinePath);
+
+        return store;
     }
 }

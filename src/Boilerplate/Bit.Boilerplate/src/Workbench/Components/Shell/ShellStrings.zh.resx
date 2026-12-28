@@ -319,7 +319,10 @@
         <value>已收到。一旦有 AI 智能体连接，它就会为您处理。要连接智能体，只需让您使用的 AI 运行 Workbench 项目。</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
-        <value>此副本是共享的，因此您的评论只保留在此标签页中。在您自己的项目中，只需让您使用的 AI 运行 Workbench 项目，它就会处理此类评论。</value>
+        <value>此链接仅供查看，因此您的评论只保留在此标签页中，重新加载后就会消失。分享链接的人可以给您发送可评论的链接。</value>
+    </data>
+    <data name="CommentNotSaved" xml:space="preserve">
+        <value>您的评论未能保存。内容还在这里，请稍后重试。</value>
     </data>
     <data name="AgentListening" xml:space="preserve">
         <value>{0} 正在监听评论</value>
@@ -496,7 +499,7 @@
         <value>在页面上添加评论</value>
     </data>
     <data name="ReplyNotifications" xml:space="preserve">
-        <value>智能体回复时通知我</value>
+        <value>智能体回复或需要我时通知我</value>
     </data>
     <data name="NotificationsBlocked" xml:space="preserve">
         <value>浏览器阻止了此网站的通知。请在网站设置中允许通知。</value>
@@ -544,7 +547,7 @@
         <value>请保留原文中花括号内的占位符，否则页面无法显示这段文字。</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>关闭代理回复的提示音</value>
+        <value>关闭工作台的声音</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>仅用于快速/简单的修改。其他需求请写在“评审”标签页，智能体会处理。</value>
@@ -646,7 +649,7 @@
         <value>语音输入</value>
     </data>
     <data name="DictateIn" xml:space="preserve">
-        <value>用说话代替打字（{0}）</value>
+        <value>用说话代替打字（{0}）。您的浏览器可能会把听到的内容发送给其开发商。</value>
     </data>
     <data name="StopDictation" xml:space="preserve">
         <value>停止聆听</value>
@@ -678,9 +681,6 @@
     <data name="ShareSharedWith" xml:space="preserve">
         <value>已与 {0} 分享</value>
     </data>
-    <data name="ShareNeedsAgent" xml:space="preserve">
-        <value>分享需要一个已连接到工作台的 AI 智能体</value>
-    </data>
     <data name="ShareAsking" xml:space="preserve">
         <value>正在向您的智能体请求链接…</value>
     </data>
@@ -692,6 +692,9 @@
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
         <value>还没有智能体接手。如果您的智能体没有接手，请在聊天中让它用 bit share 分享工作台。</value>
+    </data>
+    <data name="ShareNotMade" xml:space="preserve">
+        <value>您的智能体已接手，但还没有发来链接。请在聊天中询问它，或取消后重新请求。</value>
     </data>
     <data name="ShareQrCode" xml:space="preserve">
         <value>链接的二维码</value>
@@ -712,7 +715,7 @@
         <value>只有 {0} 可以打开它，每个人都要先输入 Cloudflare 通过邮件发送的验证码。只要这台电脑、工作台和智能体的 bit share 保持运行，它就可用。</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
-        <value>他们可以做什么</value>
+        <value>通过此链接，他们可以</value>
     </data>
     <data name="ShareViewOnly" xml:space="preserve">
         <value>仅查看</value>
@@ -721,7 +724,7 @@
         <value>查看和评论</value>
     </data>
     <data name="ShareProgressNote" xml:space="preserve">
-        <value>进度页面的链接会向他们显示智能体的任务，并让他们可以回答智能体的问题、给智能体留言。</value>
+        <value>此链接还会向他们显示智能体的任务，并让他们可以回答智能体的问题、给智能体留言。</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>停止分享</value>
@@ -755,6 +758,9 @@
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
         <value>没有 AI 智能体连接到工作台。请让您的智能体运行它。</value>
+    </data>
+    <data name="ShareMayHaveStopped" xml:space="preserve">
+        <value>没有 AI 智能体连接，因此此链接可能已失效。发送之前请先打开确认。</value>
     </data>
     <data name="ShareTryAgain" xml:space="preserve">
         <value>重试</value>

@@ -1,14 +1,14 @@
 namespace Boilerplate.Workbench.Infrastructure.Models;
 
 /// <summary>
-/// The agent last seen on the review, the comment it works on, and when; it counts as online for two minutes. Seeing the
-/// same agent again is written to the document at most every 30 seconds, so an agent that waits often doesn't grow it.
+/// An agent heard from on the review: the pages whose comments it hears, null for every page, the comment it works on, and
+/// when it called last; it counts as online for two minutes.
 /// </summary>
-public sealed record WorkbenchReviewAgentInfo(string Name, string? ThreadId, DateTimeOffset At)
+public sealed record WorkbenchReviewAgentInfo(string Name, IReadOnlySet<string>? Pages, string? ThreadId, DateTimeOffset At)
 {
     public static readonly TimeSpan OnlineFor = TimeSpan.FromMinutes(2);
 
-    public static readonly TimeSpan RecordedEvery = TimeSpan.FromSeconds(30);
-
     public bool IsActive => DateTimeOffset.UtcNow - At < OnlineFor;
+
+    public bool Hears(string pageKey) => Pages?.Contains(pageKey) is not false;
 }

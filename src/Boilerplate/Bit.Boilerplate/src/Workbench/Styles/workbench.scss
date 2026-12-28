@@ -85,6 +85,11 @@ html:has(> .wb-body),
     font-family: var(--bit-tpg-font-family);
 }
 
+// What is being written in the Workbench reads by its own first letter, whatever the Workbench's language.
+.wb-body :is(textarea, .ask-text input) {
+    unicode-bidi: plaintext;
+}
+
 // ---- The frame every section shares (WorkbenchFrame): the header, the section's side panel at the start and its content,
 // which scrolls on its own. A page's own view lays out the same header and side panel (.wb-side) around its views.
 .wb-frame {

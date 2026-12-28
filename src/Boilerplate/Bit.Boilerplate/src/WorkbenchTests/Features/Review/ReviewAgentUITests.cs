@@ -70,7 +70,7 @@ public class ReviewAgentUITests : ReviewPageTest
         var text = Unique("For the agent line");
         var id = await SeedComment("theme", text);
 
-        await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddMinutes(-10));
+        SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddMinutes(-10));
 
         await OpenWorkbench("theme");
         await OpenReview();
@@ -92,7 +92,7 @@ public class ReviewAgentUITests : ReviewPageTest
         await Expect(AgentLine).ToHaveTextAsync(Formatted(WorkbenchStrings.AgentListening, AgentName));
 
         // Its last call was just long enough ago, and nothing changes in the review after that.
-        await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow - WorkbenchReviewAgentInfo.OnlineFor + TimeSpan.FromSeconds(2));
+        SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow - WorkbenchReviewAgentInfo.OnlineFor + TimeSpan.FromSeconds(2));
 
         await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.NoAgentListening);
     }
@@ -137,7 +137,7 @@ public class ReviewAgentUITests : ReviewPageTest
     /// </summary>
     private async Task<(long Cursor, List<WorkbenchReviewThread> Threads)> WaitFor(long since, Func<WorkbenchReviewThread, bool> match)
     {
-        var deadline = DateTimeOffset.UtcNow + WorkbenchReviewAgent.MaxWait;
+        var deadline = DateTimeOffset.UtcNow + WorkbenchReviewSignal.MaxWait;
 
         while (true)
         {
