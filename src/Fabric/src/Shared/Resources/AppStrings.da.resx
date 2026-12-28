@@ -519,7 +519,7 @@
     <value>Pushnotifikationer er slået til</value>
   </data>
     <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>Vi har sendt denne, så du kan tjekke, at notifikationer når frem til denne enhed. Tryk for at læse vores privatlivspolitik.</value>
+    <value>Vi har sendt denne, så du kan tjekke, at notifikationer når frem til denne enhed. Tryk for at åbne appen.</value>
   </data>
     <data name="AppVersion" xml:space="preserve">
     <value>Appversion</value>

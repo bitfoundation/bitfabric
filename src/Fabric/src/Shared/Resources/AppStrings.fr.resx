@@ -519,7 +519,7 @@
     <value>Les notifications sont activées</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>Nous l'avons envoyée pour que vous puissiez vérifier que les notifications arrivent sur cet appareil. Touchez-la pour lire notre politique de confidentialité.</value>
+    <value>Nous l'avons envoyée pour que vous puissiez vérifier que les notifications arrivent sur cet appareil. Touchez-la pour ouvrir l'application.</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>Version de l'application</value>

@@ -519,7 +519,7 @@
     <value>Meldingen staan aan</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>We hebben deze gestuurd zodat je kunt zien dat meldingen dit apparaat bereiken. Tik erop om ons privacybeleid te lezen.</value>
+    <value>We hebben deze gestuurd zodat je kunt zien dat meldingen dit apparaat bereiken. Tik erop om de app te openen.</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>App-versie</value>

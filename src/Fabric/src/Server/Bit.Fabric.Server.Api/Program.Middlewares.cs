@@ -83,12 +83,6 @@ public static partial class Program
             app.ScheduleAppRecurringJobs();
         }
 
-        app.MapGet("/api/minimal-api-sample/{routeParameter}", [AppResponseCache(MaxAge = 3600 * 24)] (string routeParameter, [FromQuery] string queryStringParameter) => new
-        {
-            RouteParameter = routeParameter,
-            QueryStringParameter = queryStringParameter
-        }).WithTags("Test").CacheOutput("AppResponseCachePolicy").ExcludeFromDescription();
-
         app.MapHub<Infrastructure.SignalR.AppHub>("/app-hub", Infrastructure.SignalR.AppHubOptions.Configure);
 
         // Chatbot tools. Isolated from /dev-mcp. Served under the api version the controllers carry as well.

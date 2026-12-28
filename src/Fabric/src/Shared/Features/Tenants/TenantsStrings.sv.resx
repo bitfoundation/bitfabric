@@ -152,7 +152,7 @@
     <value>Teamnamnet '{0}' är redan upptaget.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} måste vara ett giltigt subdomännamn som består av små bokstäver, siffror och bindestreck (t.ex. my-team).</value>
+    <value>{0} måste bestå av små bokstäver, siffror och bindestreck (t.ex. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
     <value>Ange teamnamn</value>

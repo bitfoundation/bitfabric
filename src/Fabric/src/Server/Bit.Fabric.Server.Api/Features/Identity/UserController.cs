@@ -568,7 +568,7 @@ public partial class UserController : AppControllerBase, IUserController
             {
                 Title = Localizer[nameof(AppStrings.TestPushNotificationTitle)],
                 Message = Localizer[nameof(AppStrings.TestPushNotificationMessage)],
-                PageUrl = PageUrls.PrivacyPolicy,
+                PageUrl = PageUrls.Home,
                 UserRelatedPush = true
             }, customSubscriptionFilter: us => us.UserSessionId == userSessionId, cancellationToken: cancellationToken);
             if (userSession.SignalRConnectionId != null)

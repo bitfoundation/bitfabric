@@ -10,5 +10,5 @@ public partial class PreviewLayout
     private readonly BitDir? currentDir = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null;
 
     /// <summary>The app's own (MainLayout.ModalParameters): its modals carry the class the app's styles give them.</summary>
-    private static readonly BitModalParameters modalParameters = new() { Classes = new() { Root = "modal" } };
+    private static readonly BitModalParameters modalParameters = new() { Classes = new() { Root = "modal", Overlay = "modal-overlay" } };
 }

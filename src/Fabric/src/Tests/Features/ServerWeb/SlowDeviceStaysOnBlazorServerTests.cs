@@ -14,6 +14,8 @@ namespace Bit.Fabric.Tests.Features.ServerWeb;
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
 {
+    private const string ResourceHashWritten = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false)";
+
     [TestMethod]
     public async Task SlowDeviceStaysOnBlazorServer()
     {
@@ -66,7 +68,7 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
 
         await Page.GotoAsync(url);
         await Page.WaitForFunctionAsync($"() => localStorage.getItem('{stayOnBlazorServerKey}') !== null");
-        await Page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null, downloadTimeout);
+        await Page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
 
         foreach (var nextVisit in (int[])[2, 3, .. fastVisits ?? []])
         {
@@ -78,7 +80,7 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
             await Page.GotoAsync(url);
             await Page.WaitForBlazorInteractive();
             Assert.Contains(visit, circuits, $"Visit {visit} of a slow device runs on a circuit.");
-            await Page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null, downloadTimeout);
+            await Page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
         }
     }
 }

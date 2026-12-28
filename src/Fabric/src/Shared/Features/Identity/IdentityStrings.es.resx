@@ -627,7 +627,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>El token 2FA ha sido generado y enviado.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Bit.Fabric.</value>
+    <value>{0} es tu código en bit Fabric.</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>Ya has solicitado el correo de confirmación. Intenta de nuevo en {0}</value>
@@ -678,19 +678,19 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Ya has solicitado el correo del token 2FA. Intenta de nuevo en {0}.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Bit.Fabric.</value>
+    <value>{0} es tu código en bit Fabric.</value>
   </data>
   <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Bit.Fabric.</value>
+    <value>{0} es tu código en bit Fabric.</value>
   </data>
   <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Bit.Fabric.</value>
+    <value>{0} es tu código en bit Fabric.</value>
   </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} es tu código en Bit.Fabric.</value>
+    <value>{0} es tu código en bit Fabric.</value>
   </data>
   <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Bit.Fabric.</value>
+    <value>{0} es tu código en bit Fabric.</value>
   </data>
   <data name="Passwordless" xml:space="preserve">
     <value>Sin contraseña</value>
@@ -1029,7 +1029,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>La autenticación en dos pasos está activada en esta cuenta. Introduce un código de tu app autenticadora o uno de tus códigos de recuperación.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>Ya tienes una cuenta de Bit.Fabric con este número de teléfono. Si acabas de intentar registrarte, inicia sesión en su lugar.</value>
+    <value>Ya tienes una cuenta de bit Fabric con este número de teléfono. Si acabas de intentar registrarte, inicia sesión en su lugar.</value>
   </data>
   <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Aplicaciones autorizadas</value>

@@ -211,8 +211,7 @@ public static class WebApplicationExtensions
         }
 
         /// <summary>
-        /// The not-found page answers 404, and an address no endpoint has is sent to it: the router's own not-found render
-        /// would answer an empty 404 while prerendering.
+        /// The not-found page answers 404: the router's own not-found render would answer an empty 404 while prerendering.
         /// </summary>
         public WebApplication UseLandingNotFound()
         {
@@ -231,26 +230,6 @@ public static class WebApplicationExtensions
                 }
 
                 await next(context);
-            });
-
-            app.UseStatusCodePages(new StatusCodePagesOptions
-            {
-                HandleAsync = statusCodeContext =>
-                {
-                    var httpContext = statusCodeContext.HttpContext;
-
-                    if (httpContext.Response.StatusCode is StatusCodes.Status404NotFound
-                        && httpContext.GetEndpoint() is null
-                        && httpContext.Request.Path.StartsWithSegments("/_framework") is false
-                        && httpContext.Request.Path.StartsWithSegments("/_content") is false)
-                    {
-                        // The next deployment may bring the file
-                        httpContext.Response.GetTypedHeaders().CacheControl = new() { NoStore = true, Private = true };
-                        httpContext.Response.Redirect($"{LandingRoutes.NotFound}{QueryString.Create("url", httpContext.Request.GetEncodedPathAndQuery())}");
-                    }
-
-                    return Task.CompletedTask;
-                }
             });
 
             return app;

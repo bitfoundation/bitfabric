@@ -606,7 +606,7 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>2FA-koden er genereret og sendt til dig.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Bit.Fabric.</value>
+    <value>{0} er din kode i bit Fabric.</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>Du har allerede anmodet om bekræftelsesmailen. Prøv igen om {0}</value>
@@ -657,19 +657,19 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Du har allerede anmodet om e-mailen med 2FA-koden. Prøv igen om {0}.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Bit.Fabric.</value>
+    <value>{0} er din kode i bit Fabric.</value>
   </data>
   <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Bit.Fabric.</value>
+    <value>{0} er din kode i bit Fabric.</value>
   </data>
   <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Bit.Fabric.</value>
+    <value>{0} er din kode i bit Fabric.</value>
   </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} er din kode i Bit.Fabric.</value>
+    <value>{0} er din kode i bit Fabric.</value>
   </data>
   <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Bit.Fabric.</value>
+    <value>{0} er din kode i bit Fabric.</value>
   </data>
   <data name="Passwordless" xml:space="preserve">
     <value>Uden adgangskode</value>
@@ -1008,7 +1008,7 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Totrinsgodkendelse er slået til for denne konto. Indtast en kode fra din godkendelsesapp eller en af dine gendannelseskoder.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>Du har allerede en Bit.Fabric-konto med dette telefonnummer. Hvis du lige har prøvet at oprette en konto, så log ind i stedet.</value>
+    <value>Du har allerede en bit Fabric-konto med dette telefonnummer. Hvis du lige har prøvet at oprette en konto, så log ind i stedet.</value>
   </data>
   <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Godkendte applikationer</value>

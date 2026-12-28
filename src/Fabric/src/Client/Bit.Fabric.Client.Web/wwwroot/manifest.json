@@ -39,8 +39,8 @@
     ],
     "shortcuts": [
         {
-            "name": "Terms",
-            "url": "/terms"
+            "name": "Projects",
+            "url": "/projects"
         },
         {
             "name": "Profile",

@@ -74,23 +74,12 @@
 }
 
 ::deep .tile {
-    width: 100%;
+    gap: 0.5rem;
     min-width: 0;
-    text-align: start;
-    justify-content: flex-start;
-    --bit-Button-padding: 0.875rem 1rem;
-    --bit-Button-radius: #{$bit-shape-radius-surface};
-    --bit-Button-text-transform: none;
-    --bit-Button-letter-spacing: normal;
-    --bit-Button-outline-color: #{$bit-color-foreground-primary};
-    --bit-Button-outline-hover-color: #{$bit-color-foreground-primary};
-    --bit-Button-outline-active-color: #{$bit-color-foreground-primary};
-    --bit-Button-outline-background: #{$bit-color-background-primary};
-    --bit-Button-outline-hover-background: #{$bit-color-background-primary-hover};
-    --bit-Button-outline-active-background: #{$bit-color-background-primary-active};
-    --bit-Button-outline-border-color: #{$bit-color-border-secondary};
-    --bit-Button-outline-hover-border-color: var(--tile-accent);
-    --bit-Button-outline-active-border-color: var(--tile-accent);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    --bit-Card-selected-color: var(--tile-accent);
 
     // Seven of them: the last fills the row it would leave open.
     @include lt-lg {
@@ -98,31 +87,6 @@
             grid-column: span 2;
         }
     }
-
-    &.selected {
-        --bit-Button-outline-border-color: var(--tile-accent);
-        --bit-Button-shadow: inset 0 0 0 1px var(--tile-accent);
-        --bit-Button-outline-background: color-mix(in srgb, var(--tile-accent) 8%, #{$bit-color-background-primary});
-        --bit-Button-outline-hover-background: color-mix(in srgb, var(--tile-accent) 12%, #{$bit-color-background-primary});
-    }
-
-    &.alert {
-        --bit-Button-outline-border-color: var(--tile-accent);
-        --bit-Button-outline-background: color-mix(in srgb, var(--tile-accent) 10%, #{$bit-color-background-primary});
-    }
-}
-
-::deep .tile-container,
-::deep .tile-body {
-    width: 100%;
-    min-width: 0;
-}
-
-::deep .tile-body {
-    gap: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
 }
 
 .tile-top {
@@ -146,8 +110,8 @@
     color: $bit-color-foreground-secondary;
 }
 
-// The secondary text is too faint on the tint of a chosen tile or an alert.
-::deep .tile:is(.selected, .alert) .tile-label {
+// The secondary text is too faint on an alert's tint.
+::deep .alert .tile-label {
     color: $bit-color-foreground-primary;
 }
 
