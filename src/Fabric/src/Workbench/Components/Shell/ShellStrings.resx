@@ -273,6 +273,9 @@
     <data name="ReduceMotion" xml:space="preserve">
         <value>Reduce motion</value>
     </data>
+    <data name="IncreaseContrast" xml:space="preserve">
+        <value>Increase contrast</value>
+    </data>
     <data name="ColorVision" xml:space="preserve">
         <value>Color vision</value>
     </data>

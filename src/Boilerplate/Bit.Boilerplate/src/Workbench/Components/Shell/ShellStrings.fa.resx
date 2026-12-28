@@ -279,6 +279,12 @@
     <data name="ReduceMotion" xml:space="preserve">
         <value>کاهش حرکت</value>
     </data>
+    <data name="IncreaseContrast" xml:space="preserve">
+        <value>افزایش کنتراست</value>
+    </data>
+    <data name="ReduceTransparency" xml:space="preserve">
+        <value>کاهش شفافیت</value>
+    </data>
     <data name="ColorVision" xml:space="preserve">
         <value>دید رنگ</value>
     </data>

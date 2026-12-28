@@ -423,6 +423,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>Side panel</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>Message box</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Snack bars</value>
     </data>

@@ -94,6 +94,12 @@ public sealed partial record WorkbenchScenario
 
     public bool ReducedMotion { get; init; }
 
+    /// <summary>Whether the page is drawn as for a device that asks for more contrast (See emulateMedia in Scripts/index.ts).</summary>
+    public bool MoreContrast { get; init; }
+
+    /// <summary>Whether the page is drawn as for a device that asks for less transparency, which only Glass answers.</summary>
+    public bool ReducedTransparency { get; init; }
+
     public WorkbenchVision? Vision { get; init; }
 
     [JsonIgnore] public DevicePreset DevicePreset => Device == DevicePresets.CustomKey ? DevicePresets.Custom(Width, Height) : DevicePresets.Find(Device);
@@ -177,6 +183,8 @@ public sealed partial record WorkbenchScenario
             Accent = ReadAccent(Read("accent")),
             TextScale = int.TryParse(Read("text"), NumberStyles.None, CultureInfo.InvariantCulture, out var text) && TextScales.Contains(text) ? text : defaults.TextScale,
             ReducedMotion = Read("motion") is "reduce",
+            MoreContrast = Read("contrast") is "more",
+            ReducedTransparency = Read("transparency") is "reduce",
             Vision = Member<WorkbenchVision>("vision")
         };
 
@@ -215,6 +223,8 @@ public sealed partial record WorkbenchScenario
         if (Accent is not null) values["accent"] = Accent.TrimStart('#');
         if (TextScale != defaults.TextScale) values["text"] = TextScale.ToString(CultureInfo.InvariantCulture);
         if (ReducedMotion) values["motion"] = "reduce";
+        if (MoreContrast) values["contrast"] = "more";
+        if (ReducedTransparency) values["transparency"] = "reduce";
         if (Vision is not null) values["vision"] = Vision.Value.ToString().ToLowerInvariant();
 
         return QueryHelpers.AddQueryString(string.Empty, values);

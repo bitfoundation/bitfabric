@@ -188,10 +188,10 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
 - The **Theme and components** page (`theme`) shows the theme's tokens and every bit component the app uses, each in its
   states, with hover, focus and pressed drawn without touching the control, so they show on a phone too and no keyboard
   opens. Its Open overlay switch opens a dropdown, a date picker, a menu, a dialog, a side panel, snack bars, the update
-  message, an outage or a maintenance, for links and screenshots. When a page starts using a bit component the Theme
-  page doesn't show, add it there in its states.
-- The user can try another primary color, larger text, reduced motion and color blindness on
-  a view. When they like a theme change, put the value into the app's theme: the Workbench changes only the view.
+  message, a message box, an outage or a maintenance, for links and screenshots. When a page starts using a bit
+  component the Theme page doesn't show, add it there in its states.
+- The user can try another primary color, larger text, reduced motion, increased contrast and color
+  blindness on a view. When they like a theme change, put the value into the app's theme: the Workbench changes only the view.
 - Read the browser console and the Workbench's console output while you look, as the run-app skill describes.
 - The page's address holds every view and its settings, so a link shows the user exactly what you saw on their own
   machine.

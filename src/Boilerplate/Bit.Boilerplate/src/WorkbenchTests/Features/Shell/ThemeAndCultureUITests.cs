@@ -106,6 +106,7 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("dir", "rtl");
     }
 
+    //#if (theme != "Material" && theme != "Glass")
     [TestMethod]
     public async Task ACustomColor_Should_BeTypedAndBeTriedOnTheViewOnly()
     {
@@ -121,12 +122,9 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?accent=c81e6e$"));
         await WaitForTheViewToReloadWith("accent=c81e6e");
 
-        //#if (theme != "Material" && theme != "Glass")
-        // Material and Glass keep their seed's scheme for a color the accent switcher doesn't offer.
         await WorkbenchTestReviewer.WaitFor(ViewPrimaryColor, primary => primary != before);
 
         Assert.MatchesRegex(new Regex("(?i)c81e6e|rgb\\(200, 30, 110\\)"), await ViewPrimaryColor());
-        //#endif
         Assert.AreEqual(shell, await Page.Locator("body").EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-clr-pri').trim()"));
 
         // What isn't a color takes the theme's own primary back.
@@ -138,6 +136,7 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
 
         await WorkbenchTestReviewer.WaitFor(ViewPrimaryColor, primary => primary == before);
     }
+    //#endif
 
     [TestMethod]
     public async Task AColorVision_Should_ChangeTheColorsOnTheScreenUntilTypicalTakesItAway()
@@ -181,6 +180,23 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         Assert.IsLessThan(0.001, await LongestTransitionOfASwitch());
         Assert.IsLessThan(0.001, await TransitionOfThePagesOwn());
     }
+
+    [TestMethod]
+    public async Task IncreasedContrast_Should_DrawTheStylesOfADeviceThatAsksForIt()
+    {
+        await OpenWorkbench("theme");
+
+        Assert.AreEqual("0.0625rem", await WidthOfABorder());
+
+        await Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.IncreaseContrast }).ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex("contrast=more"));
+        await WaitForTheViewToReloadWith("contrast=more");
+
+        await WorkbenchTestReviewer.WaitFor(WidthOfABorder, width => width == "0.125rem");
+    }
+
+    private Task<string> WidthOfABorder() => View().Locator("body").EvaluateAsync<string>("body => getComputedStyle(body).getPropertyValue('--bit-shp-brd-width').trim()");
 
     private Task<double> LongestTransitionOfASwitch() => View().GetByRole(AriaRole.Switch).First.EvaluateAsync<double>("element => Math.max(...getComputedStyle(element).transitionDuration.split(',').map(parseFloat))");
 

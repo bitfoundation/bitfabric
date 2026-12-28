@@ -423,6 +423,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>پنل کناری</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>کادر پیام</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>پیام‌های پایین صفحه</value>
     </data>

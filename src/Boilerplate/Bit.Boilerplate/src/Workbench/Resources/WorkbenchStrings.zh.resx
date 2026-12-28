@@ -612,6 +612,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>侧边面板</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>消息框</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>底部提示条</value>
     </data>

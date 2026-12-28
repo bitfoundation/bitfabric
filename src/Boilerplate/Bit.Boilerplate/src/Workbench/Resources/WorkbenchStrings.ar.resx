@@ -612,6 +612,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>لوحة جانبية</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>مربع رسالة</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>إشعارات منبثقة</value>
     </data>

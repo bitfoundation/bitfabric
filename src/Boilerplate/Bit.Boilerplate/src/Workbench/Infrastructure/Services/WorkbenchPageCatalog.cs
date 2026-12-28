@@ -119,6 +119,7 @@ public static class WorkbenchPageCatalog
                     new("dialog", nameof(WorkbenchStrings.ThemeOverlayDialog)),
                     new("modal", nameof(WorkbenchStrings.ThemeOverlayModal)),
                     new("panel", nameof(WorkbenchStrings.ThemeOverlayPanel)),
+                    new("message-box", nameof(WorkbenchStrings.ThemeOverlayMessageBox)),
                     new(ThemePage.SnackBarOverlay, nameof(WorkbenchStrings.ThemeOverlaySnackBar)),
                     new(ThemePage.UpdateOverlay, nameof(WorkbenchStrings.ThemeOverlayUpdate)),
                     new(WorkbenchStatusPageService.Outage, nameof(WorkbenchStrings.ThemeOverlayOutage)),

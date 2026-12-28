@@ -526,6 +526,20 @@ document.addEventListener('bit-theme-change', event => {
     callShell('ShellThemeChanged', theme.includes('dark'));
 });
 
+/** Draws the page as on a device with this setting, which a page can't ask its browser for: the stylesheets' rules for it always apply. */
+function emulateMedia(feature: string) {
+    const visit = (rules: ArrayLike<CSSRule>) => Array.from(rules).forEach(rule => {
+        if (rule instanceof CSSMediaRule) rule.media.mediaText = rule.media.mediaText.replace(feature, 'all');
+        visit((rule as CSSGroupingRule).cssRules ?? []);
+    });
+
+    Array.from(document.styleSheets).forEach(sheet => visit(sheet.cssRules));
+}
+
+if (isPreview && new URLSearchParams(location.search).get('contrast') === 'more') {
+    emulateMedia('(prefers-contrast: more)');
+}
+
 // Touch emulation runs in handheld views without a backdrop, whose body the server marks with wb-touch.
 if (isPreview && document.body.classList.contains('wb-touch')) {
     emulateTouch();
