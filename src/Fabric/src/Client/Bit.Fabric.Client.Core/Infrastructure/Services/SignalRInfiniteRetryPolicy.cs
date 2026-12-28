@@ -2,7 +2,7 @@ namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
 /// <summary>
 /// Retries forever. An attempt that took seconds was already backed off by RetryDelegatingHandler on its negotiate request;
-/// one that failed fast was not (`SkipNegotiation` true, Development, Blazor Server), so the wait grows here instead.
+/// one that failed fast was not (Development, Blazor Server), so the wait grows here instead.
 /// </summary>
 public class SignalRInfiniteRetryPolicy : IRetryPolicy
 {

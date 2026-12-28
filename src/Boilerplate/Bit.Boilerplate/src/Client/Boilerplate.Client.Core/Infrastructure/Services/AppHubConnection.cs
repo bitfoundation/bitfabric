@@ -31,8 +31,6 @@ public partial class AppHubConnection : IAsyncDisposable
 
     private Connection? connection;
     private Task? starting;
-    private bool reopening;
-    private bool mayBePolling;
     private readonly Task startupDelay = Task.Delay(TimeSpan.FromSeconds(5));
     private readonly List<Handler> handlers = [];
 
@@ -61,33 +59,6 @@ public partial class AppHubConnection : IAsyncDisposable
 
         await Connect().WaitAsync(cancellationToken);
         return true;
-    }
-
-    /// <summary>
-    /// Tells the hub who uses the app now, after a sign-in, a sign-out or a switch of tenant. A connection over long polling
-    /// is opened again instead: each of its requests names its user, and the server refuses another one's.
-    /// </summary>
-    public async Task ChangeAuthenticationState(string? accessToken, CancellationToken cancellationToken = default)
-    {
-        await GetStartedConnection(cancellationToken);
-
-        if (mayBePolling is false)
-        {
-            await InvokeAsync(SharedAppMessages.ChangeAuthenticationState, accessToken, cancellationToken);
-            return;
-        }
-
-        reopening = true;
-
-        try
-        {
-            await connection!.StopAsync(cancellationToken);
-            await Connect().WaitAsync(cancellationToken);
-        }
-        finally
-        {
-            reopening = false;
-        }
     }
 
     public async Task InvokeAsync(string methodName, CancellationToken cancellationToken = default)
@@ -238,8 +209,7 @@ public partial class AppHubConnection : IAsyncDisposable
     }
 
     // Every SignalR type stays in here: one in a field or a signature of AppHubConnection would be loaded before the lazy assemblies are.
-    // So would one in a field of this class, except for those of SignalR.Client.Core, such as HubConnection.
-    private sealed class Connection(HubConnection hubConnection, Action<bool> setLongPolling)
+    private sealed class Connection(HubConnection hubConnection)
     {
         public static Connection Create(AppHubConnection owner)
         {
@@ -252,8 +222,6 @@ public partial class AppHubConnection : IAsyncDisposable
             // The X-Origin is already has been set while Client.Web, Client.Maui, Client.Windows, Client.Linux and Server.Web
             var xOrigin = httpClient.DefaultRequestHeaders.Single(h => h.Key is "X-Origin").Value.Single();
 
-            Action<bool> setLongPolling = default!;
-
             var hubConnection = new HubConnectionBuilder()
                 .WithStatefulReconnect()
                 .AddJsonProtocol(options =>
@@ -263,7 +231,7 @@ public partial class AppHubConnection : IAsyncDisposable
                         options.PayloadSerializerOptions.TypeInfoResolverChain.Add(chain);
                     }
                 })
-                .WithAutomaticReconnect(new TransportRetryPolicy(sp.GetRequiredService<IRetryPolicy>(), longPolling => setLongPolling(longPolling)))
+                .WithAutomaticReconnect(sp.GetRequiredService<IRetryPolicy>())
                 //#if (framework == 'net11.0')
                 .WithAuthenticationRefresh(options =>
                 {
@@ -273,27 +241,9 @@ public partial class AppHubConnection : IAsyncDisposable
                 //#endif
                 .WithUrl(new Uri(httpClient.BaseAddress!, "app-hub?origin=" + Uri.EscapeDataString(xOrigin)), options =>
                 {
-                    //#if (redis == true)
-                    // A WebSocket goes first, with no negotiate request, so several servers behind the Redis backplane need no sticky
-                    // sessions. The attempt after a failed one negotiates, which lets SignalR fall back to long polling: some networks
-                    // let no WebSocket through. Long polling costs a request per message, so a WebSocket the servers or the CDN turn
-                    // off is worth turning on, and with several servers it does need sticky sessions.
-                    //#else
-                    // A WebSocket goes first. The attempt after a failed one lets SignalR fall back to long polling: some networks let
-                    // no WebSocket through. Long polling costs a request per message, so a WebSocket the servers or the CDN turn off
-                    // is worth turning on.
-                    //#endif
-                    setLongPolling = longPolling =>
-                    {
-                        owner.mayBePolling = longPolling;
-                        //#if (redis == true)
-                        options.SkipNegotiation = longPolling is false;
-                        //#else
-                        options.SkipNegotiation = false; // Required for Azure SignalR.
-                        //#endif
-                        options.Transports = longPolling ? HttpTransportType.WebSockets | HttpTransportType.LongPolling : HttpTransportType.WebSockets;
-                    };
-                    setLongPolling(false);
+                    // Long polling is for a network that lets no WebSocket through. It costs a request per message, so where every
+                    // connection falls back to it, turn WebSockets on in the CDN or the web server instead. Several servers need sticky sessions.
+                    options.Transports = HttpTransportType.WebSockets | HttpTransportType.LongPolling;
                     options.HttpMessageHandlerFactory = httpClientHandler => sp.GetRequiredService<HttpMessageHandlersChainFactory>().Invoke(httpClientHandler);
                     // The WebSocket's upgrade doesn't go through those handlers: it carries the headers the HttpClient adds to every
                     // call here, which a browser can't set on a WebSocket.
@@ -317,11 +267,11 @@ public partial class AppHubConnection : IAsyncDisposable
                 })
                 .Build();
 
-            hubConnection.Closed += exception => owner.reopening ? Task.CompletedTask : owner.Closed?.Invoke(exception) ?? Task.CompletedTask;
+            hubConnection.Closed += exception => owner.Closed?.Invoke(exception) ?? Task.CompletedTask;
             hubConnection.Reconnecting += exception => owner.Reconnecting?.Invoke(exception) ?? Task.CompletedTask;
             hubConnection.Reconnected += connectionId => owner.Reconnected?.Invoke(connectionId) ?? Task.CompletedTask;
 
-            var connection = new Connection(hubConnection, setLongPolling);
+            var connection = new Connection(hubConnection);
 
             foreach (var handler in owner.handlers)
             {
@@ -343,23 +293,7 @@ public partial class AppHubConnection : IAsyncDisposable
         [MethodImpl(MethodImplOptions.NoInlining)]
         public bool IsHubException(Exception exception) => exception is HubException;
 
-        public async Task StartAsync(CancellationToken cancellationToken)
-        {
-            setLongPolling(false);
-
-            try
-            {
-                await hubConnection.StartAsync(cancellationToken);
-            }
-            catch (Exception) when (cancellationToken.IsCancellationRequested is false)
-            {
-                setLongPolling(true);
-
-                await hubConnection.StartAsync(cancellationToken);
-            }
-        }
-
-        public Task StopAsync(CancellationToken cancellationToken) => hubConnection.StopAsync(cancellationToken);
+        public Task StartAsync(CancellationToken cancellationToken) => hubConnection.StartAsync(cancellationToken);
 
         // A start the AI chat's transport runs raises no event when it succeeds, so the state is polled.
         public async Task WaitWhileOpening(CancellationToken cancellationToken)
@@ -385,16 +319,5 @@ public partial class AppHubConnection : IAsyncDisposable
         public void Remove(string methodName) => hubConnection.Remove(methodName);
 
         public ValueTask DisposeAsync() => hubConnection.DisposeAsync();
-    }
-
-    // The attempts of a reconnect take turns, as those of a start do (See Connection.StartAsync).
-    private sealed class TransportRetryPolicy(IRetryPolicy retryPolicy, Action<bool> setLongPolling) : IRetryPolicy
-    {
-        public TimeSpan? NextRetryDelay(RetryContext retryContext)
-        {
-            setLongPolling(retryContext.PreviousRetryCount % 2 is 1);
-
-            return retryPolicy.NextRetryDelay(retryContext);
-        }
     }
 }

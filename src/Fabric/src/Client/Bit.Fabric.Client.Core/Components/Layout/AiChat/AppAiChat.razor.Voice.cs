@@ -146,7 +146,7 @@ public partial class AppAiChat
                 TimeZoneId = (await TimeZoneService.GetCurrentTimeZone()).Id,
                 DeviceInfo = TelemetryContext.Platform,
                 ChatMessagesHistory = VoiceCallHistory(),
-                SignalRConnectionId = await hubConnection.GetConnectionId(callCts.Token)
+                SignalRConnectionId = hubConnection.ConnectionId
             }, callCts.Token);
 
             // Hung up while the server was answering.
