@@ -87,7 +87,6 @@
                                    SearchBoxAriaLabel="@Localizer[nameof(AppStrings.FindTimeZone)]"
                                    NoResultsText="@Localizer[nameof(AppStrings.NoTimeZoneMatchesSearchMessage)]"
                                    ResponsiveCloseButtonAriaLabel="@Localizer[nameof(AppStrings.Close)]"
-                                   Styles="ProjectStyles.TimeZone"
                                    Classes="@(new() { Offset = "app-latin-digits" })"
                                    Responsive />
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringTimeZoneHelp)]</BitText>
@@ -121,7 +120,7 @@
 
             <div class="window-form">
                 <BitTextField @bind-Value="windowTitle" Immediate Label="@Localizer[nameof(AppStrings.MonitoringWhatTheWorkIs)]" MaxLength="200" Class="window-title" />
-                <BitDateRangePicker @bind-Value="windowRange" ShowTimePicker TimeZone="TimeZoneService.CurrentTimeZone" Label="@Localizer[nameof(AppStrings.MonitoringWhen)]" Class="window-range" Styles="ProjectStyles.DateRange" />
+                <BitDateRangePicker @bind-Value="windowRange" ShowTimePicker TimeZone="TimeZoneService.CurrentTimeZone" Label="@Localizer[nameof(AppStrings.MonitoringWhen)]" Class="window-range" />
                 <BitCheckbox @bind-Value="windowRepeatsWeekly" Label="@Localizer[nameof(AppStrings.MonitoringEveryWeek)]" Class="window-weekly" />
                 <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Add" Loading="isAddingWindow" Disabled="@(CanAddWindow is false)" OnClick="WrapHandled(AddWindow)">@Localizer[nameof(AppStrings.MonitoringAddAWindow)]</BitButton>
             </div>

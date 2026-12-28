@@ -413,7 +413,8 @@
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.DeleteUser)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUser?.DisplayName ?? "")"
-           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
+           Color="BitColor.Error"
+           Classes="@(new() { Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(DisableUser)"
            @bind-IsOpen="isDisableUserDialogOpen"
@@ -421,7 +422,8 @@
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.DisableUser)]"
            Message="@DisableUserMessage"
-           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
+           Color="BitColor.Error"
+           Classes="@(new() { Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RevokeAllSessions)"
            @bind-IsOpen="isRevokeAllUserSessionsDialogOpen"
@@ -429,12 +431,13 @@
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.RevokeAllSessions)]"
            Message="@Localizer.GetString(nameof(AppStrings.RevokeAllSessionsConfrimMessage), selectedUser?.DisplayName ?? "")"
-           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
+           Color="BitColor.Error"
+           Classes="@(new() { Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RevokeApplication)"
            @bind-IsOpen="isRevokeApplicationDialogOpen"
            OkText="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
-           Classes="@(new() { OkButton = "app-danger-button" })"
+           Color="BitColor.Error"
            Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            Message="@Localizer[nameof(AppStrings.OAuthSessionRevokeConfirmMessage), applicationToRevoke?.ApplicationName ?? ""]" />

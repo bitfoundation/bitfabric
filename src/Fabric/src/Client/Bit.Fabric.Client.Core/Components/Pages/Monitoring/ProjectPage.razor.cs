@@ -17,8 +17,6 @@ public partial class ProjectPage
     private bool isLoadFailed;
     private bool isTroubleshootOpen;
 
-    /// <summary>A banner's text takes the banner's width, with its buttons beside it, or under it on a phone (See ProjectPage.razor.scss).</summary>
-    private static readonly BitMessageClassStyles bannerClasses = new() { Root = "banner", RootContainer = "banner-row", ContentContainer = "banner-content", Actions = "banner-actions" };
     private ProjectDto? parent;
     private MonitoringDetailsDto? details;
 

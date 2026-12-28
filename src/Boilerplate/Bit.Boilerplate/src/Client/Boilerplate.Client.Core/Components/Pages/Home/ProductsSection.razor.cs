@@ -33,9 +33,7 @@ public partial class ProductsSection
     private List<CategoryDto>? categories;
     private List<BitDropdownItem<ProductsSort>> sorts = [];
     private BitInfiniteScrolling<ProductDto>? productsList;
-    private string? loadedSearchText;
-    private Guid? loadedCategoryId;
-    private ProductsSort loadedSort;
+    private string? lastSearchText;
 
     private CategoryDto? SelectedCategory => categories?.FirstOrDefault(c => c.Id == CategoryId);
 
@@ -67,9 +65,7 @@ public partial class ProductsSection
     {
         await base.OnInitAsync();
 
-        loadedSort = Sort;
-        loadedSearchText = SearchText;
-        loadedCategoryId = CategoryId;
+        lastSearchText = SearchText;
 
         sorts =
         [
@@ -97,24 +93,15 @@ public partial class ProductsSection
     {
         await base.OnParamsSetAsync();
 
-        if (SearchText == loadedSearchText && CategoryId == loadedCategoryId && Sort == loadedSort) return;
+        if (SearchText == lastSearchText) return;
+
+        lastSearchText = SearchText;
 
         // The results are further down than the search box; a search cleared or a category picked leaves the shopper where they are.
-        var isNewSearch = SearchText != loadedSearchText && string.IsNullOrEmpty(SearchText) is false;
-
-        loadedSort = Sort;
-        loadedSearchText = SearchText;
-        loadedCategoryId = CategoryId;
-
-        // Rather than the list's ResetKey, which leaves a first page still on its way to the old category or search.
-        var loading = productsList?.RefreshDataAsync() ?? Task.CompletedTask;
-
-        if (isNewSearch)
+        if (string.IsNullOrEmpty(SearchText) is false)
         {
             await ScrollIntoView();
         }
-
-        await loading;
     }
 
     public async Task ScrollIntoView(bool smoothly = true)

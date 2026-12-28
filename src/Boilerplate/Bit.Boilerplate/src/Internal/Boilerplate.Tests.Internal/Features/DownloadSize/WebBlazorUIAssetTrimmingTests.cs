@@ -3,7 +3,6 @@ namespace Boilerplate.Tests.Internal.Features.DownloadSize;
 [TestClass, TestCategory(TestCategories.Web), Retry(2)]
 public partial class WebBlazorUIAssetTrimmingTests
 {
-    // Unused names only components without a default in a design system, which keeps its component (bitplatform#16051).
     private static readonly (string Path, string[] Used, string[] Unused)[] bundles =
     [
         ("_content/Bit.BlazorUI/scripts/bit.blazorui.js", ["Callouts"], ["Splitter", "Swiper"]),

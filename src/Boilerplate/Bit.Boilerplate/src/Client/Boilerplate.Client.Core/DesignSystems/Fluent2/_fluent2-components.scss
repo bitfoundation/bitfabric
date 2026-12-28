@@ -31,8 +31,6 @@
     --bit-ButtonGroup-outline-active-background: var(--bit-clr-bg-pri-active);
     --bit-ButtonGroup-outline-disabled-background: var(--bit-clr-bg-dis);
     --bit-ButtonGroup-outline-disabled-border-color: var(--bit-clr-brd-dis);
-    // The group's own border is outside its buttons.
-    --bit-ButtonGroup-min-height: calc(#{$bit-size-control-md} - 2px);
 
     --bit-ToggleButton-icon-size: #{$bit-size-icon-md};
     @each $variant in (fill, outline) {
@@ -137,6 +135,7 @@
     --bit-SearchBox-icon-color: var(--bit-clr-fg-ter);
     --bit-SearchBox-hover-icon-color: var(--bit-clr-fg-ter);
     --bit-SearchBox-label-color: var(--bit-clr-fg-pri);
+    --bit-SearchBox-footer-font-size: 0.75rem;
     --bit-NumberField-background: var(--bit-clr-bg-pri);
     --bit-NumberField-color: var(--bit-clr-fg-pri);
     --bit-NumberField-placeholder-color: #{fluent2(colorNeutralForeground4)};
@@ -180,6 +179,7 @@
     --bit-DateRangePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
     --bit-DateRangePicker-icon-color: var(--bit-clr-fg-ter);
     --bit-DateRangePicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-DateRangePicker-error-font-size: 0.75rem;
     --bit-TimePicker-border-color: var(--bit-clr-brd-sec);
     --bit-TimePicker-hover-border-color: var(--bit-clr-brd-sec-hover);
     --bit-TimePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
@@ -206,6 +206,7 @@
     --bit-Checkbox-border-color: var(--bit-clr-brd-pri);
     --bit-Checkbox-hover-border-color: var(--bit-clr-brd-pri-hover);
     --bit-Checkbox-check-color: var(--bit-clr-pri-text);
+    --bit-Checkbox-error-color: #{fluent2(colorPaletteRedBorder2)};
     --bit-ChoiceGroup-padding: 0;
     --bit-ChoiceGroup-circle-color: var(--bit-clr-brd-pri);
     --bit-ChoiceGroup-circle-hover-color: var(--bit-clr-brd-pri-hover);
@@ -295,6 +296,8 @@
     --bit-Tag-fill-selected-background: var(--bit-clr-pri);
     --bit-Tag-fill-selected-border-color: transparent;
     --bit-Tag-fill-selected-color: #{fluent2(colorNeutralForegroundOnBrand)};
+    --bit-Tag-fill-selected-hover-background: var(--bit-clr-pri-hover);
+    --bit-Tag-fill-selected-active-background: var(--bit-clr-pri-active);
 
     --bit-Tooltip-background: var(--bit-clr-bg-pri);
     --bit-Tooltip-color: var(--bit-clr-fg-pri);
@@ -447,11 +450,10 @@
     --bit-Carousel-button-size: 1.25rem;
 
     // Fluent's tab list: neutral items, the selected one in semibold over a 3px brand line. Its text stays in the brand
-    // with its icon, as a filled navbar reads the same selected color for the text on its fill.
+    // with its icon, which share one color.
     --bit-NavBar-item-color: var(--bit-clr-fg-sec);
     --bit-NavBar-item-hover-color: var(--bit-clr-fg-sec-hover);
-    // A filled bar's hovered item stays unfilled, as Fluent's tabs do, since it takes the neutral hover text above.
-    --bit-NavBar-item-hover-background: transparent;
+    --bit-NavBar-fill-item-hover-color: var(--bit-clr-pri-text);
     --bit-NavBar-icon-size: 1.25rem;
     --bit-NavBar-indicator-color: var(--bit-clr-pri);
     --bit-NavBar-indicator-thickness: 3px;
@@ -541,6 +543,8 @@
         --bit-Button-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Button-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Tag-fill-selected-background: var(--bit-clr-pri-dark);
+        --bit-Tag-fill-selected-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-Tag-fill-selected-active-background: var(--bit-clr-pri-dark-active);
         --bit-SearchBox-search-button-background: var(--bit-clr-pri-dark);
         --bit-SearchBox-search-button-hover-background: var(--bit-clr-pri-dark-hover);
         --bit-SearchBox-search-button-active-background: var(--bit-clr-pri-dark-active);
@@ -677,17 +681,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
 
     .fluent2-slider:has(input:disabled) {
         --bit-Slider-rail-color: #{fluent2(colorNeutralBackgroundDisabled)};
-    }
-
-    // A month's name is wider than a day.
-    .fluent2-month {
-        flex: 1;
-        max-width: none;
-        font-size: 0.75rem;
-    }
-
-    .fluent2-field-message {
-        font-size: 0.75rem;
     }
 
     // An open date picker draws its field's sides and icon in the brand; Fluent keeps them as at rest.
@@ -836,12 +829,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         background-color: var(--bit-clr-bg-pri-active);
     }
 
-    // A selected tag hovers and presses a step deeper in the brand, as bit draws it, not in an unselected tag's neutral.
-    .fluent2-tag-selected {
-        --bit-Tag-fill-hover-background: initial;
-        --bit-Tag-fill-active-background: initial;
-    }
-
     // Like .fluent2-tab: a neutral line under an unselected item while it is hovered or pressed.
     .fluent2-navbar-item:not(.fluent2-navbar-selected) {
         &:hover::after {
@@ -884,12 +871,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         }
     }
 
-    // As tall over every kind of field.
-    .fluent2-field-label {
-        min-height: 0;
-        line-height: 1.25rem;
-    }
-
     .fluent2-list-title {
         align-items: center;
         padding-inline-start: 0.5625rem;
@@ -898,8 +879,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     .fluent2-list-item {
         border-radius: $bit-shape-radius-sm;
         padding: 0.375rem 0.5rem;
-        // A menu item takes the preset's semibold: https://github.com/bitfoundation/bitplatform/issues/15819
-        font-weight: 400;
     }
 
     // Fluent's selected nav item: a 4x20px brand pill at its start, and semibold text.
@@ -985,7 +964,7 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         --bit-Loading-label-font-weight: initial;
     }
 
-    // Buttons a component colors for what they mean, like a chat's suggestions or a risky Allow, keep their own colors.
+    // Buttons a component colors for what they mean, like a risky Allow, keep their own colors.
     .fluent2-own-colors {
         --bit-Button-fill-background: initial;
         --bit-Button-fill-hover-background: initial;

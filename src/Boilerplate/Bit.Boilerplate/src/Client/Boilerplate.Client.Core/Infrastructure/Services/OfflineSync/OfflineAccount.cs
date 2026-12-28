@@ -133,9 +133,7 @@ public sealed class OfflineAccount : IAsyncDisposable
             await coordinator.DeleteReplicasAsync(UserId.ToString());
             await DisposeAsync();
 
-            await using var notes = await BsyncIndexedDbOrchestrationStore.OpenAsync(jsRuntime, scope);
-            await notes.DeleteAllAsync();
-            await BsyncBrowserBlobStore.DeleteAllAsync(jsRuntime, $"bsync-blobs-{scope.StorageKey}");
+            await BsyncBrowserAttachments.DeleteAsync(jsRuntime, scope);
         }
         else if (AppPlatform.IsBlazorHybrid)
         {

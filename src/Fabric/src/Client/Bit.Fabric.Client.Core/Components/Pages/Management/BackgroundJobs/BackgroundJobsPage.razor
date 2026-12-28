@@ -164,7 +164,7 @@
                     <LoadFailedMessage OnRetry="WrapHandled(SelectRecurring)" />
                 }
                 <div class="grid-container" hidden="@recurringFailed">
-                    <BitDataGrid TItem="RecurringJobDto" Class="jobs-grid" Items="recurring" Loading="recurring is null" KeyField="r => r.Id"
+                    <BitDataGrid TItem="RecurringJobDto" Items="recurring" Loading="recurring is null" KeyField="r => r.Id"
                                  Pageable="false" Filterable="false" Striped="false" Resizable="false" Reorderable="false"
                                  ShowToolbar="false" ShowColumnChooser="false" ShowCsvExport="false" ShowExcelExport="false"
                                  AriaLabel="@Localizer[nameof(AppStrings.BackgroundJobsRecurringJobs)]">
@@ -262,7 +262,6 @@
                 <div class="grid-container" hidden="@jobsFailed">
                     <BitDataGrid @ref="jobsGrid"
                                  TItem="BackgroundJobDto"
-                                 Class="jobs-grid"
                                  OnRead="LoadJobs"
                                  KeyField="j => j.Id"
                                  PageSize="20"
@@ -340,6 +339,6 @@
            @bind-IsOpen="isDeleteDialogOpen"
            OkText="@Localizer[nameof(AppStrings.Delete)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
-           Classes="@(new() { OkButton = "app-danger-button" })"
+           Color="BitColor.Error"
            Title="@Localizer[nameof(AppStrings.BackgroundJobsDeleteTitle)]"
            Message="@(pendingDelete.Length == 1 ? Localizer[nameof(AppStrings.BackgroundJobsDeleteOne), pendingDelete[0]] : Localizer[nameof(AppStrings.BackgroundJobsDeleteMany), pendingDelete.Length])" />

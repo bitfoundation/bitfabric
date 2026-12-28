@@ -71,8 +71,6 @@
     --bit-ButtonGroup-outline-disabled-border-color: #{md-on-surface(12%)};
     --bit-ButtonGroup-selected-background: #{md(primary)};
     --bit-ButtonGroup-selected-hover-background: #{md-layer(md(on-primary), md(primary), 8%)};
-    // The group's own border is outside its buttons.
-    --bit-ButtonGroup-min-height: calc(#{$bit-size-control-md} - 2px);
 
     --bit-MenuButton-outline-border-color: #{md(outline-variant)};
     --bit-MenuButton-outline-color: #{md(on-surface-variant)};
@@ -286,6 +284,10 @@
     --bit-DateRangePicker-day-font-size: 1rem;
     --bit-DateRangePicker-day-radius: #{$bit-shape-radius-full};
     --bit-DateRangePicker-day-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-DateRangePicker-today-background: transparent;
+    --bit-DateRangePicker-today-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-DateRangePicker-today-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-DateRangePicker-today-color: #{md(primary)};
     --bit-DateRangePicker-range-background: #{md(secondary-container)};
     --bit-DateRangePicker-range-radius: #{$bit-shape-radius-full};
     --bit-DateRangePicker-outside-day-color: #{md(on-surface-variant)};
@@ -1247,20 +1249,6 @@ $material-button-corner: 1.75rem;
     // Today is ringed in primary unless it is the selected day.
     .m3-today:not(.m3-day-selected) {
         box-shadow: inset 0 0 0 1px #{md(primary)};
-    }
-
-    // Today's look comes after the selected day's in bit, so the selected one is drawn here for both.
-    .m3-day-selected {
-        color: #{md(on-primary)};
-        background-color: #{md(primary)};
-    }
-
-    // A month's name is wider than a day's circle.
-    .m3-month {
-        flex: 1;
-        max-width: none;
-        border-radius: #{$bit-shape-radius-full};
-        font-size: 0.75rem;
     }
 
     // The checkbox's and the radio button's 40dp state layer: on-surface while unselected, primary once selected.

@@ -182,4 +182,5 @@
                       : IsDecliningInvitation(tenantToLeave)
                         ? Localizer[nameof(AppStrings.DeclineInvitationConfirmMessage), tenantToLeave.DisplayName!]
                         : Localizer[nameof(AppStrings.LeaveTenantConfirmMessage), tenantToLeave.DisplayName!])"
-           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
+           Color="BitColor.Error"
+           Classes="@(new() { Message = "app-latin-digits" })" />
