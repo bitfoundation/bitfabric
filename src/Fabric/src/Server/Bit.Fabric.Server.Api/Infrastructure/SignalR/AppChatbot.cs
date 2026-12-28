@@ -136,7 +136,7 @@ When you can't resolve an issue, or the user asks for a person, give them this a
             supportAgent ??= serviceProvider.GetRequiredKeyedService<AIAgent>("SupportAgent");
 
             // The site's pages and the license come first, the same for everyone, so the provider's prompt cache serves them
-            // after the first chat (bitfabric-internal/specs/home-page.md, "The AI evaluation").
+            // after the first chat in the app and the first on the site, whose tools differ (bitfabric-internal/specs/home-page.md, "The AI evaluation").
             var webAppUrl = httpContextAccessor.HttpContext!.Request.GetWebAppUrl();
             var (site, license) = (siteContent.All(webAppUrl, cancellationToken), siteContent.License(cancellationToken));
             var sources = Features.Evaluation.EvaluationPrompt.Sources(await site, await license);
