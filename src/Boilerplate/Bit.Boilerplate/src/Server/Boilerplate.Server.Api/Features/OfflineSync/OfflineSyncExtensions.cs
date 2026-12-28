@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Data.Common;
 using Bit.Bsync;
 using FluentStorage.Storage;
