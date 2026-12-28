@@ -8,6 +8,11 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 
 - **The web app is a PWA.** The browser offers to install it as an app of its own (`manifest.json`). bit Bswup keeps the app's files on the device, so it starts at once and loads the rest as it needs it. A new version downloads in the background, with a small progress ring, and is applied without interrupting the user: at the app's next start, or when they come back after more than two minutes away.
 - **Online or offline.** The user's picture in the header shows whether the app reaches its server, as its own requests find out; back online, what couldn't load, such as the user's profile, loads without a reload.
+- **Networks that let no WebSocket through.** A page on Blazor Server turns interactive there too, over SignalR's long polling.
+<!--#if (signalR == true)-->
+- **The app's own SignalR connection falls back to long polling as well**, on the web and in the native apps, so messages from the server and the AI chat reach the user on such a network.
+  - Acceptance: with every WebSocket refused, the connection opens, follows a sign-in and a sign-out, and comes back after an outage; with a WebSocket that works, it never polls.
+<!--#endif-->
 - **The native apps** install on Android 8.0, iOS 15 and Mac Catalyst 17 and later. Links outside the app, like the terms, open in the in-app browser on Android and iOS and in the user's browser on Windows and macOS. The Android app checks the phone's Android System WebView, and below version 85 asks the user to update it through Google Play, without blocking them.
 - **One version for the server and every app**, `<Version>` in `src/Directory.Build.props`.
 - **Force update.** Every request an app sends to its own server carries `X-App-Version` and `X-App-Platform`, and the server refuses an app below its platform's minimum in `SupportedAppVersions` in Server.Api's `appsettings.json` (`MinimumSupportedAndroidAppVersion`, `MinimumSupportedIosAppVersion`, `MinimumSupportedMacOSAppVersion`, `MinimumSupportedWindowsAppVersion`, `MinimumSupportedWebAppVersion`) with `ClientNotSupportedException`. A platform with no minimum refuses an app whose major version is behind the server's. The refused app shows Time for an update, which the user can't close, and its Update button updates the app: the web app reloads into the new version, the Windows app downloads it and restarts, and the Android, iOS and macOS apps open their page in the store. Clicking the app's version in the app's shell does the same.
@@ -39,6 +44,9 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 - **`AlwaysPrerender`, not `NoPrerender`.** The store's pages are pre-rendered (`products.md`), so every load takes the page from the server and shows it while the app starts; `NoPrerender` would serve an installed shopper the app's shell without it.
 <!--#else-->
 - **`NoPrerender`, not `FullOffline`.** The web app uses the PWA for installing, updating and push, not for working offline, so it starts at once and loads files as it needs them; `FullOffline`, which downloads everything first, suits an app whose data lives on the device.
+<!--#endif-->
+<!--#if (signalR == true)-->
+- **A WebSocket goes first, and only a failed one leads to long polling**, which costs a request per message. A connection that may be polling is opened again after a sign-in or a sign-out, since the server ties each poll to the user it was opened with. With several servers, long polling needs sticky sessions; a WebSocket behind the Redis backplane doesn't.
 <!--#endif-->
 - **Windows ships from `Boilerplate.Client.Windows`**, not from the MAUI project's Windows build: it reaches more Windows machines than that build's Windows 10 version 1809, runs faster and updates itself, where the MAUI build updates only through a store.
 - **The Windows app hosts Blazor on WebView2Aot and is published with Native AOT** (`PublishAot` in Client.Windows, for a self-contained publish outside Development): one 64-bit executable for Windows 10 and later, which starts fastest and is the only file the CD signs. Microsoft's WinForms BlazorWebView doesn't run on Native AOT, so the app has a host of its own on WebView2Aot (`Infrastructure/WebView`).

@@ -455,7 +455,7 @@ public partial class AppClientCoordinator : AppComponentBase
             }
             else
             {
-                await hubConnection.InvokeAsync(SharedAppMessages.ChangeAuthenticationState, await AuthTokenProvider.GetAccessToken(), CurrentCancellationToken);
+                await hubConnection.ChangeAuthenticationState(await AuthTokenProvider.GetAccessToken(), CurrentCancellationToken);
             }
         }
         catch (Exception exp)
