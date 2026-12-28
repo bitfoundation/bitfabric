@@ -37,6 +37,10 @@
             </div>
         </div>
     }
+    else if (loadFailed)
+    {
+        <LoadFailedMessage OnRetry="Load" />
+    }
     else if (product is null)
     {
         <NotFoundContent />
