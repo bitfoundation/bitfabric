@@ -16,7 +16,7 @@ public partial class ProductImageDto
     public string GetMediumUrl(Uri absoluteServerAddress) => GetUrl(absoluteServerAddress, AttachmentKind.ProductImageMedium);
 
     /// <summary>For the product's own page, where a shopper looks at it closely.</summary>
-    public string GetOriginalUrl(Uri absoluteServerAddress) => GetUrl(absoluteServerAddress, AttachmentKind.ProductImageOriginal);
+    public string GetLargeUrl(Uri absoluteServerAddress) => GetUrl(absoluteServerAddress, AttachmentKind.ProductImageLarge);
 
     private string GetUrl(Uri absoluteServerAddress, AttachmentKind kind) => new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{kind}").ToString();
 }

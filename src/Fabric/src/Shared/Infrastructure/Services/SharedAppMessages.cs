@@ -50,6 +50,12 @@ public partial class SharedAppMessages
     public const string SHOW_SIGN_IN_MODAL = nameof(SHOW_SIGN_IN_MODAL);
 
     /// <summary>
+    /// A publisher that sends this message announces that the subscriber should have the user confirm it's them, unless they
+    /// did lately, and answer with the access token that says so, or with null when they didn't.
+    /// </summary>
+    public const string SHOW_ELEVATED_ACCESS_MODAL = nameof(SHOW_ELEVATED_ACCESS_MODAL);
+
+    /// <summary>
     /// During a voice call, which has no reply streaming to the AI chat panel, a tool sends what it shows with this message
     /// instead: Bit.BlazorUI.AI events in their wire format, which the panel applies to the conversation (See AppChatbot's VoiceCallUi).
     /// </summary>
@@ -97,6 +103,11 @@ public partial class SharedAppMessages
     /// websocket connection it is asking over - so the two paths through the proxy can be compared.
     /// </summary>
     public const string GetDiagnosticReport = nameof(GetDiagnosticReport);
+
+    /// <summary>
+    /// The client's own connection id, which it can't tell by itself: SignalR gives it in the negotiation the clients skip.
+    /// </summary>
+    public const string GetConnectionId = nameof(GetConnectionId);
 
     #endregion
 

@@ -33,9 +33,6 @@ public partial class AppAiChatPanel
     private bool isSmallScreen;
     private Task<bool>? loading;
     private IAppAiChat? chat;
-    private string? initialPrompt;
-    private bool initialEvaluation;
-    private Action? unsubscribeEvaluate;
     private AppAiChatStatus status = new();
 
     /// <summary>
@@ -51,15 +48,6 @@ public partial class AppAiChatPanel
 
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
 
-        // The home page's fact-check band opens the chat on an evaluation of bit Fabric for the visitor's business.
-        unsubscribeEvaluate = PubSubService.Subscribe(ClientAppMessages.EVALUATE_WITH_AI, async payload =>
-        {
-            if (payload is string prompt)
-            {
-                await OpenAndSend(prompt, evaluation: true);
-            }
-        });
-
         return base.OnInitAsync();
     }
 
@@ -68,29 +56,6 @@ public partial class AppAiChatPanel
         isOpen = isPanelRendered = true;
 
         await EnsureLoaded();
-    }
-
-    /// <summary>Opens the chat on a prompt of the app's own, as the user's next message, and as an evaluation when <paramref name="evaluation"/> says so.</summary>
-    private async Task OpenAndSend(string prompt, bool evaluation = false)
-    {
-        var sendNow = false;
-
-        await InvokeAsync(async () =>
-        {
-            // A chat already there sends it now; one about to be created sends it once it has read its conversation back
-            sendNow = chat is not null;
-            initialPrompt = sendNow ? null : prompt;
-            initialEvaluation = evaluation;
-
-            await Open();
-
-            StateHasChanged();
-        });
-
-        if (sendNow)
-        {
-            await (evaluation ? chat!.Evaluate(prompt) : chat!.SendPrompt(prompt));
-        }
     }
 
     /// <summary>Starts the download as the user reaches for the chat, so opening it rarely waits; a visitor who never does downloads none of it.</summary>
@@ -215,7 +180,6 @@ public partial class AppAiChatPanel
 
 
         NavigationManager.LocationChanged -= NavigationManager_LocationChanged;
-        unsubscribeEvaluate?.Invoke();
 
         await base.DisposeAsync(disposing);
     }

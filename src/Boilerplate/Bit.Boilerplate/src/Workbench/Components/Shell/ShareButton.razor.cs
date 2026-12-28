@@ -16,11 +16,8 @@ public partial class ShareButton
     // Until the agent says its bit share stopped, the link still opens.
     private bool IsLive => Link is { Status: WorkbenchShareStatus.Ready or WorkbenchShareStatus.Stopping, Url: not null };
 
-    private bool CanOpen => session.IsAgentConnected || Link is not null;
-
     private string ButtonHint => IsLive ? Localizer[nameof(WorkbenchStrings.ShareSharedWith), Link!.AllowedMailText]
-                               : CanOpen ? Localizer[nameof(WorkbenchStrings.ShareTitle)]
-                               : Localizer[nameof(WorkbenchStrings.ShareNeedsAgent)];
+                                        : Localizer[nameof(WorkbenchStrings.ShareTitle)];
 
     protected override void OnInitialized()
     {
@@ -32,7 +29,7 @@ public partial class ShareButton
         if (firstRender is false || session.IsOnThisMachine is false)
             return;
 
-        // Whether an agent is connected is known once the review document is open, which opening it doesn't announce,
+        // Whether a link is out there is known once the review document is open, which opening it doesn't announce,
         // and the header's own render after it leaves this button as it was.
         try
         {

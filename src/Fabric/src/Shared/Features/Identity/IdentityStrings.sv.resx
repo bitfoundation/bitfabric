@@ -227,8 +227,8 @@
     <value>Nuvarande session</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>Av {0} tillåtna enheter för fulla funktioner har du använt {1}.
-Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</value>
+    <value>Enheter med full åtkomst: {1} av {0}, för hela ditt konto.
+Enheter utöver det loggar in med färre funktioner.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>Andra sessioner</value>
@@ -627,7 +627,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>2FA-token har genererats och skickats till dig.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Bit.Fabric.</value>
+    <value>{0} är din kod i bit Fabric.</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>Du har redan begärt bekräftelsee-posten. Försök igen om {0}</value>
@@ -678,19 +678,19 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Du har redan begärt 2FA-token-e-posten. Försök igen om {0}.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Bit.Fabric.</value>
+    <value>{0} är din kod i bit Fabric.</value>
   </data>
   <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Bit.Fabric.</value>
+    <value>{0} är din kod i bit Fabric.</value>
   </data>
   <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Bit.Fabric.</value>
+    <value>{0} är din kod i bit Fabric.</value>
   </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} är din kod i Bit.Fabric.</value>
+    <value>{0} är din kod i bit Fabric.</value>
   </data>
   <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Bit.Fabric.</value>
+    <value>{0} är din kod i bit Fabric.</value>
   </data>
   <data name="Passwordless" xml:space="preserve">
     <value>Utan lösenord</value>
@@ -1029,7 +1029,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Tvåfaktorsautentisering är aktiverad för det här kontot. Ange en kod från din autentiseringsapp eller en av dina återställningskoder.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>Du har redan ett Bit.Fabric-konto med det här telefonnumret. Om du just försökte registrera dig, logga in i stället.</value>
+    <value>Du har redan ett bit Fabric-konto med det här telefonnumret. Om du just försökte registrera dig, logga in i stället.</value>
   </data>
   <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Auktoriserade applikationer</value>

@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>Goedgekeurd. bit Fabric leest de status van je app voor het eerst…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>Het project is niet toegevoegd</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>Opnieuw toevoegen</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>Het verbinden is niet voltooid</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>Adres van je app</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>Het adres dat je klanten openen. bit Fabric zoekt uit waar het statusrapport staat en vraagt je dan om het goed te keuren op de eigen aanmeldpagina van je app.</value>
+    <value>Het adres waar mensen zich aanmelden bij je app. bit Fabric vindt het statusrapport en vraagt je dan om het daar goed te keuren.</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>Mijn app zoeken</value>
@@ -254,7 +251,7 @@
     <value>Het statusrapport staat op de server ervan,</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>Je team houdt de app al in de gaten; opnieuw goedkeuren verbindt hem opnieuw.</value>
+    <value>De app zit al in {0}; opnieuw goedkeuren verbindt hem opnieuw.</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Als het al een van de projecten van je team is, komt het bij dat project zodra je goedkeurt.</value>
@@ -272,19 +269,19 @@
     <value>Goedkeuren in je app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Je app vraagt je om je aan te melden met tweestapsverificatie en het lezen van de status goed te keuren. Door het ontwerp bereiken de gegevens en gebruikers ervan bit Fabric nooit.</value>
+    <value>Je app vraagt je om je aan te melden met tweestapsverificatie en goed te keuren wat bit Fabric leest; dat staat hieronder.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Daar antwoordde geen bit Fabric-app</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>Is de app gemaakt met bit Fabric maar ouder, dan kan hij na een update zijn status delen:</value>
+    <value>Is het je app, gemaakt met een oudere bit Fabric, geef dit dan aan je AI-assistent of aan degene die hem heeft gebouwd:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} antwoordde niet</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>Controleer het adres op typefouten, en of de app gepubliceerd is en in je browser opent. Probeer het dan opnieuw.</value>
+    <value>Controleer het adres op typefouten, en of de app gepubliceerd is en in je browser opent. Zo ja, dan houdt een firewall of een andere beveiliging ervoor bit Fabric misschien tegen. Probeer het dan opnieuw.</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>Project laden</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>Opnieuw verbinden</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>{0} opnieuw verbinden</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>Een cache antwoordt namens je startpagina</value>
@@ -446,10 +446,10 @@
     <value>De aanmelding van je app accepteert nog geen goedkeuringen van andere apps.</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>Deze goedkeuring is verlopen. Voeg het project opnieuw toe.</value>
+    <value>Deze goedkeuring is verlopen.</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>Deze goedkeuring is door iemand anders gestart. Voeg het project opnieuw toe.</value>
+    <value>Deze goedkeuring is door iemand anders gestart, of voor een ander team.</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>De goedkeuring is geweigerd in je app.</value>
@@ -542,7 +542,7 @@
     <value>Opnieuw openen</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} geeft niet aan dat het een app is die met de template van bit platform is gemaakt: zo'n app vertelt op /.well-known/bit-app/v1.json waar de server staat.</value>
+    <value>Is {0} je website? Probeer het adres waar mensen zich aanmelden bij je app, zoals app.yourcompany.com.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} onderdelen</value>
@@ -2153,7 +2153,7 @@
     <value>Ontkoppeld</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric is zijn goedkeuring vergeten en leest niets. De geschiedenis blijft bewaard totdat je opnieuw koppelt.</value>
+    <value>bit Fabric is zijn goedkeuring vergeten en leest niets. De geschiedenis blijft, en gaat verder wanneer je opnieuw koppelt.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>Opnieuw koppelen als iemand anders</value>
@@ -2162,7 +2162,10 @@
     <value>Ja, {0} ontkoppelen</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric vergeet zijn goedkeuring, stopt met controleren, waarschuwen en scannen, en bewaart de geschiedenis. De aanmelding ervan in je app eindigt wanneer die verloopt; om die nu te beëindigen, verwijder je hem in de Instellingen van je app, onder Sessies.</value>
+    <value>bit Fabric vergeet zijn goedkeuring, stopt met controleren, waarschuwen en scannen, en bewaart de geschiedenis.</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>De aanmelding van bit Fabric in je app eindigt wanneer die verloopt; wie hem heeft goedgekeurd, kan hem meteen beëindigen in de Instellingen van je app, onder Sessies.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Controleren</value>
@@ -2195,7 +2198,10 @@
     <value>De eerste controles lopen vanaf elke locatie waarvandaan het in de gaten wordt gehouden.</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>Elke locatie heeft geantwoord. bit Fabric controleert je app vanaf nu elke minuut.</value>
+    <value>De eerste controles vanaf alle locaties zijn binnen. bit Fabric controleert je app vanaf nu elke minuut.</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>Nog niet elke locatie heeft geantwoord. De rest verschijnt op het tabblad Locaties van het project.</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>Eerste controles</value>
@@ -2605,6 +2611,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>Hoe lang elk onderdeel nodig heeft om te antwoorden</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>Welke functies en instellingen van je app aan en uit staan, nooit een geheim</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>Nooit je gegevens, je gebruikers of je code</value>
   </data>
@@ -2660,7 +2669,7 @@
     <value>Al een uur slaagt je app er niet in bit Fabric zijn statusrapport te geven ({0}), hoewel hij zegt dat hij online is.</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>Het controleert nog steeds elke minuut of de app online is.</value>
+    <value>bit Fabric controleert nog steeds elke minuut of de app online is en probeert elke 15 minuten het rapport opnieuw te lezen.</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>Probleem oplossen</value>
@@ -2729,7 +2738,7 @@
     <value>Elk onderdeel tonen</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>Een server toevoegen aan {0}</value>
+    <value>Een omgeving toevoegen aan {0}</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>De licentie van elk project. bit toont een maand voordat een licentie afloopt de link waarmee je hem gratis verlengt.</value>
@@ -2744,7 +2753,7 @@
     <value>Omgevingen</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>Je server toevoegen</value>
+    <value>Een omgeving toevoegen</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>De app in de gaten houden</value>

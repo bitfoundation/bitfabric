@@ -10,7 +10,6 @@ public partial class OverlaysSection
     private readonly DateTimeOffset? sampleDate = new DateTimeOffset(1990, 5, 17, 0, 0, 0, TimeSpan.Zero);
 
     private List<BitDropdownItem<string>> options = [];
-    private List<BitMenuButtonItem> menuItems = [];
     private ThemeSection? section;
     private bool isDropdownOpen;
     private bool isDatePickerOpen;
@@ -37,12 +36,6 @@ public partial class OverlaysSection
     protected override void OnInitialized()
     {
         options = [.. Enumerable.Range(1, 4).Select(index => new BitDropdownItem<string> { Value = index.ToString(CultureInfo.InvariantCulture), Text = Localizer[nameof(WorkbenchStrings.ThemeOption), index] })];
-
-        menuItems =
-        [
-            new() { Key = "edit", Text = AppLocalizer[nameof(AppStrings.Edit)], IconName = BitIconName.Edit },
-            new() { Key = "delete", Text = AppLocalizer[nameof(AppStrings.Delete)], IconName = BitIconName.Delete }
-        ];
 
         base.OnInitialized();
     }

@@ -2,7 +2,7 @@
 // - src/Client/Bit.Fabric.Client.Core/Components/Layout/Header/Header.razor.cs
 namespace Bit.Fabric.LandingPage.Client.Components.Layout.Header;
 
-/// <summary>The top of every page: the top bar (LandingTopBar), then the page's title.</summary>
+/// <summary>The top of every page, the top bar (LandingTopBar).</summary>
 public partial class LandingHeader
 {
     [AutoInject] private LandingAddresses addresses = default!;

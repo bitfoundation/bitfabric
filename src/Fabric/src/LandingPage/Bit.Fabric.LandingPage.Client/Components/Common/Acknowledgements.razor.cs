@@ -3,12 +3,6 @@ namespace Bit.Fabric.LandingPage.Client.Components.Common;
 /// <summary>
 /// A tip of the hat to the open-source projects, tools, and services this app is built with.
 /// It also doubles as the third-party attribution / license notice required by many of those licenses.
-/// The lists below mirror the actual dependencies of the generated project: entries wrapped in the
-/// template's conditional markers only ship when the matching option is selected. The marker is spelled `//if` in
-/// this sentence on purpose: the template engine scans every line for the literal hash-if text with no idea that it
-/// might be inside a doc comment, so writing it correctly here would open a conditional with no matching endif and
-/// abort generation - which the NoFileMayCarryALiteralHashIf... guard test enforces. Copy the real spelling from any
-/// entry below instead.
 /// No localization on purpose: product names and license identifiers are proper nouns that stay in English.
 /// </summary>
 public partial class Acknowledgements
@@ -51,7 +45,10 @@ public partial class Acknowledgements
         new("Microsoft.Identity.Web", "https://github.com/AzureAD/microsoft-identity-web", "https://github.com/AzureAD/microsoft-identity-web", "MIT"),
         new("SmsBridge", "https://teesofttech.github.io/SMSBridge", "https://github.com/teesofttech/SMSBridge", "MIT"),
         new("QRCoder", "https://github.com/Shane32/QRCoder", "https://github.com/Shane32/QRCoder", "MIT"),
+        new("SkiaSharp", "https://mono.github.io/SkiaSharp", "https://github.com/mono/SkiaSharp", "MIT"),
+        new("HarfBuzzSharp", "https://github.com/mono/SkiaSharp", "https://github.com/mono/SkiaSharp", "MIT"),
         new("HtmlSanitizer", "https://github.com/mganss/HtmlSanitizer", "https://github.com/mganss/HtmlSanitizer", "MIT"),
+        new("ReverseMarkdown", "https://github.com/mysticmind/reversemarkdown-net", "https://github.com/mysticmind/reversemarkdown-net", "MIT"),
         new("Scalar", "https://scalar.com", "https://github.com/scalar/scalar", "MIT"),
         new("ASP.NET API Versioning", "https://github.com/dotnet/aspnet-api-versioning", "https://github.com/dotnet/aspnet-api-versioning", "MIT"),
         new("AspNet.Security.OAuth.Providers", "https://github.com/aspnet-contrib/AspNet.Security.OAuth.Providers", "https://github.com/aspnet-contrib/AspNet.Security.OAuth.Providers", "Apache-2.0"),
@@ -61,6 +58,8 @@ public partial class Acknowledgements
         new("FluentEmail", "https://github.com/lukencode/FluentEmail", "https://github.com/lukencode/FluentEmail", "MIT"),
         new("FluentStorage", "https://github.com/robinrodricks/FluentStorage", "https://github.com/robinrodricks/FluentStorage", "MIT"),
         new("DistributedLock", "https://github.com/madelson/DistributedLock", "https://github.com/madelson/DistributedLock", "MIT"),
+        new("YARP", "https://dotnet.github.io/yarp", "https://github.com/dotnet/yarp", "MIT"),
+        new("DnsClient.NET", "https://dnsclient.michaco.net", "https://github.com/MichaCo/DnsClient.NET", "Apache-2.0"),
         new("Velopack", "https://velopack.io", "https://github.com/velopack/velopack", "MIT"),
         new("Meziantou.Framework", "https://github.com/meziantou/Meziantou.Framework", "https://github.com/meziantou/Meziantou.Framework", "MIT"),
         new("EmbedIO", "https://unosquare.github.io/embedio", "https://github.com/unosquare/embedio", "MIT"),
@@ -72,9 +71,11 @@ public partial class Acknowledgements
         new("RustFS", "https://rustfs.com", "https://github.com/rustfs/rustfs", "Apache-2.0"),
         new("Shirubasoft.Aspire.CloudflareTunnels", "https://github.com/Shirubasoft/aspire-extensions", "https://github.com/Shirubasoft/aspire-extensions", "MIT"),
         new("Model Context Protocol (C# SDK)", "https://modelcontextprotocol.io", "https://github.com/modelcontextprotocol/csharp-sdk", "MIT"),
+        new("Anthropic SDK for C#", "https://github.com/anthropics/anthropic-sdk-csharp", "https://github.com/anthropics/anthropic-sdk-csharp", "MIT"),
         new("Azure SignalR Service", "https://azure.microsoft.com/products/signalr-service", "https://github.com/Azure/azure-signalr", "MIT"),
         new("Vazirmatn", "https://rastikerdar.github.io/vazirmatn", "https://github.com/rastikerdar/vazirmatn", "OFL-1.1"),
-        // Third-party scripts that run in the visitor's own browser, so they belong here rather than in Deployment.
+        new("Inter", "https://rsms.me/inter", "https://github.com/rsms/inter", "OFL-1.1"),
+        new("Noto Sans", "https://fonts.google.com/noto", "https://github.com/notofonts", "OFL-1.1"),
     ];
 
     /// <summary>

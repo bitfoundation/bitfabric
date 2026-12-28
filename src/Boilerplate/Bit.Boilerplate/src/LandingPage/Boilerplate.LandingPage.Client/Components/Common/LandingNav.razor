@@ -4,12 +4,15 @@
     <div class="lp-container lp-nav-bar">
         <a class="lp-nav-brand" href="@LocalUrl(Site.Path)">@Brand</a>
 
-        <nav class="lp-nav-links" aria-label="@Site.Name">
-            @foreach (var link in Links)
-            {
-                <a href="@link.Href">@link.Label</a>
-            }
-        </nav>
+        @if (Links.Count > 0)
+        {
+            <nav class="lp-nav-links" aria-label="@Site.Name">
+                @foreach (var link in Links)
+                {
+                    <a href="@link.Href">@link.Label</a>
+                }
+            </nav>
+        }
 
         <div class="lp-nav-actions">
             <LanguageSwitch Class="lp-nav-tool" />
@@ -24,12 +27,16 @@
                        Color="BitColor.PrimaryForeground"
                        IconName="@BitIconName.GlobalNavButton"
                        Title="@Localizer[nameof(LandingStrings.Menu)]"
+                       aria-haspopup="dialog"
+                       aria-expanded="@(isMenuOpen ? "true" : "false")"
                        OnClick="() => isMenuOpen = true" />
         </div>
     </div>
 </header>
 
-<BitPanel @bind-IsOpen="isMenuOpen" Placement="@(IsRtl ? BitPlacement.Left : BitPlacement.Right)" Styles="@(new() { Root = "--bit-Panel-size: min(360px, 88vw)" })" ShowCloseButton CloseButtonTitle="@Localizer[nameof(LandingStrings.CloseMenu)]">
+<LanguageSuggestion />
+
+<BitPanel @bind-IsOpen="isMenuOpen" AriaLabel="@Localizer[nameof(LandingStrings.Menu)]" Placement="@(IsRtl ? BitPlacement.Left : BitPlacement.Right)" Styles="@(new() { Root = "--bit-Panel-size: min(360px, 88vw)" })" ShowCloseButton CloseButtonTitle="@Localizer[nameof(LandingStrings.CloseMenu)]">
     @if (Links.Count > 0 || ShowSignIn)
     {
         <nav class="lp-nav-panel-links" aria-label="@Site.Name">

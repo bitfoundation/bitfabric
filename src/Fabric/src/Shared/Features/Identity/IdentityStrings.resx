@@ -227,8 +227,8 @@
     <value>Current session</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>From {0} devices allowed for full features, you've used {1}.
-After reaching {0}, extra sign-ins will have reduced functions.</value>
+    <value>Devices with full access: {1} of {0}, across your whole account.
+Any device past {0} signs in with fewer features.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>Other sessions</value>
@@ -627,7 +627,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>The 2FA token has been generated and sent to you.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} is your code in Bit.Fabric.</value>
+    <value>{0} is your code in bit Fabric.</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>You have already requested the confirmation email. Try again in {0}</value>
@@ -678,19 +678,19 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>You have already requested the 2FA token email. Try again in {0}.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} is your code in Bit.Fabric.</value>
+    <value>{0} is your code in bit Fabric.</value>
   </data>
   <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} is your code in Bit.Fabric.</value>
+    <value>{0} is your code in bit Fabric.</value>
   </data>
   <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} is your code in Bit.Fabric.</value>
+    <value>{0} is your code in bit Fabric.</value>
   </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} is your code in Bit.Fabric.</value>
+    <value>{0} is your code in bit Fabric.</value>
   </data>
   <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} is your code in Bit.Fabric.</value>
+    <value>{0} is your code in bit Fabric.</value>
   </data>
   <data name="Passwordless" xml:space="preserve">
     <value>Passwordless</value>
@@ -1029,7 +1029,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Two-factor authentication is on for this account. Enter a code from your authenticator app or one of your recovery codes.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>You already have a Bit.Fabric account with this phone number. If you just tried to sign up, sign in instead.</value>
+    <value>You already have a bit Fabric account with this phone number. If you just tried to sign up, sign in instead.</value>
   </data>
   <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Authorized applications</value>

@@ -220,10 +220,10 @@
         <value>还是同一个助手，这次是页面边缘的一个标签：点一下就会在侧边面板中打开。</value>
     </data>
     <data name="LanguagesTitle" xml:space="preserve">
-        <value>两种语言，两种书写方向</value>
+        <value>多种语言，两种书写方向</value>
     </data>
     <data name="LanguagesBody" xml:space="preserve">
-        <value>每个页面都提供英语和波斯语版本，包括从右到左的排版，各有自己的地址；如果访客的浏览器偏好另一种语言，会提示一次。关闭本地化后，网站就只有英语。</value>
+        <value>每个页面都提供此菜单中的所有语言，包括从右到左的排版，各有自己的地址；如果访客的浏览器偏好另一种语言，会提示访客切换。关闭本地化后，网站就只有英语。</value>
     </data>
     <data name="ThemeTitle" xml:space="preserve">
         <value>浅色和深色</value>
@@ -271,7 +271,7 @@
         <value>隐私选择</value>
     </data>
     <data name="PrivacyBody" xml:space="preserve">
-        <value>错误从一开始就会上报；速度和使用统计只在同意后才收集，并且不使用 Cookie。访客可以随时在这里更改选择。</value>
+        <value>错误和页面速度从一开始就会上报；使用统计只在同意后才收集，并且不使用 Cookie。访客可以随时在这里更改选择。</value>
     </data>
     <data name="LegalTitle" xml:space="preserve">
         <value>已填写好的法律页面</value>

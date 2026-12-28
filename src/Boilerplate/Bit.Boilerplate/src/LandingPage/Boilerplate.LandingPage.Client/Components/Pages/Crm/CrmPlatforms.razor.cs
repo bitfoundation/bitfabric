@@ -24,17 +24,7 @@ public partial class CrmPlatforms
     {
         if (firstRender)
         {
-            var userAgent = await navigator.GetUserAgent();
-
-            visitorPlatform = userAgent switch
-            {
-                _ when userAgent.Contains("iPhone", StringComparison.OrdinalIgnoreCase) || userAgent.Contains("iPad", StringComparison.OrdinalIgnoreCase) => LandingPlatform.iOS,
-                _ when userAgent.Contains("Android", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Android,
-                _ when userAgent.Contains("Windows", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Windows,
-                _ when userAgent.Contains("Macintosh", StringComparison.OrdinalIgnoreCase) => LandingPlatform.macOS,
-                _ when userAgent.Contains("Linux", StringComparison.OrdinalIgnoreCase) && userAgent.Contains("CrOS", StringComparison.OrdinalIgnoreCase) is false => LandingPlatform.Linux,
-                _ => null
-            };
+            visitorPlatform = LandingPlatforms.FromUserAgent(await navigator.GetUserAgent());
 
             if (visitorPlatform is not null)
             {

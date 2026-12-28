@@ -119,6 +119,7 @@ public static class WorkbenchPageCatalog
                     new("dialog", nameof(WorkbenchStrings.ThemeOverlayDialog)),
                     new("modal", nameof(WorkbenchStrings.ThemeOverlayModal)),
                     new("panel", nameof(WorkbenchStrings.ThemeOverlayPanel)),
+                    new("message-box", nameof(WorkbenchStrings.ThemeOverlayMessageBox)),
                     new(ThemePage.SnackBarOverlay, nameof(WorkbenchStrings.ThemeOverlaySnackBar)),
                     new(ThemePage.UpdateOverlay, nameof(WorkbenchStrings.ThemeOverlayUpdate)),
                     new(WorkbenchStatusPageService.Outage, nameof(WorkbenchStrings.ThemeOverlayOutage)),
@@ -612,6 +613,25 @@ public static class WorkbenchPageCatalog
             typeof(ClientPages.NotFoundPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitText", "BitButton"]),
+        new(ErrorCardHost.PageKey,
+            nameof(WorkbenchStrings.ErrorCardTitle),
+            nameof(WorkbenchStrings.ErrorCardDescription),
+            BitIconName.StatusErrorFull,
+            typeof(ErrorCardHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitErrorBoundary", "BitButton"])
+        {
+            HasAppShell = false,
+            HasAppTheme = true,
+            Switches =
+            [
+                new(ErrorCardHost.ErrorSwitch, nameof(WorkbenchStrings.ErrorCardSwitch),
+                [
+                    new(ErrorCardHost.UnknownError, nameof(WorkbenchStrings.ErrorCardUnknown)),
+                    new(ErrorCardHost.KnownError, nameof(WorkbenchStrings.ErrorCardKnown))
+                ])
+            ]
+        },
         new("app-settings",
             nameof(WorkbenchStrings.AppAppSettingsTitle),
             nameof(WorkbenchStrings.AppAppSettingsDescription),
@@ -709,29 +729,42 @@ public static class WorkbenchPageCatalog
             typeof(DiagnosticReport),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitButton", "BitSeparator", "BitText"]),
-        new("landing-minimal",
-            nameof(WorkbenchStrings.LandingMinimalTitle),
-            nameof(WorkbenchStrings.LandingMinimalDescription),
+        new("landing",
+            nameof(WorkbenchStrings.LandingTitle),
+            nameof(WorkbenchStrings.LandingDescription),
             BitIconName.Globe,
-            typeof(MinimalHost),
+            typeof(LandingSampleHost),
             nameof(WorkbenchStrings.CategoryLandingPages),
             ["BitTextField", "BitCheckbox", "BitPanel"],
-            nameof(WorkbenchStrings.LandingMinimalCaption))
+            nameof(WorkbenchStrings.LandingCaption))
         {
             HasAppShell = false,
             Switches =
             [
+                // The samples' own names, which are the same in every language
+                new(LandingSampleHost.SampleSwitch, nameof(WorkbenchStrings.LandingSwitchSample), [.. LandingSampleHost.Samples.Select(site => new WorkbenchPageSwitchOption(site.Key, site.Name))]),
                 new(LandingPageHost.PageSwitch, nameof(WorkbenchStrings.LandingSwitchPage),
                 [
                     new("home", nameof(WorkbenchStrings.LandingPageHome)),
-                    new(MinimalHost.PrivacyPage, nameof(WorkbenchStrings.LandingPagePrivacy)),
-                    new(MinimalHost.ImprintPage, nameof(WorkbenchStrings.LandingPageImprint)),
-                    new(MinimalHost.NotFoundPage, nameof(WorkbenchStrings.LandingPageNotFound))
+                    new(LandingSampleHost.PrivacyPage, nameof(WorkbenchStrings.LandingPagePrivacy)),
+                    new(LandingSampleHost.ImprintPage, nameof(WorkbenchStrings.LandingPageImprint)),
+                    new(LandingSampleHost.ConfirmPage, nameof(WorkbenchStrings.LandingPageConfirm)),
+                    new(LandingSampleHost.UnsubscribePage, nameof(WorkbenchStrings.LandingPageUnsubscribe)),
+                    new(LandingSampleHost.NotFoundPage, nameof(WorkbenchStrings.LandingPageNotFound)),
+                    new(LandingSampleHost.ErrorPage, nameof(WorkbenchStrings.LandingPageError)),
+                    new(LandingSampleHost.ConfirmationEmail, nameof(WorkbenchStrings.LandingPageConfirmationEmail)),
+                    new(LandingSampleHost.AlreadyJoinedEmail, nameof(WorkbenchStrings.LandingPageAlreadyJoinedEmail)),
+                    new(LandingSampleHost.LaunchEmail, nameof(WorkbenchStrings.LandingPageLaunchEmail))
                 ]),
                 new(WorkbenchLandingConsent.Switch, nameof(WorkbenchStrings.LandingSwitchConsent),
                 [
                     new("decided", nameof(WorkbenchStrings.LandingConsentDecided)),
                     new(WorkbenchLandingConsent.FirstVisit, nameof(WorkbenchStrings.LandingConsentFirstVisit))
+                ]),
+                new(LandingPageHost.SuggestionSwitch, nameof(WorkbenchStrings.LandingSwitchSuggestion),
+                [
+                    new("hidden", nameof(WorkbenchStrings.LandingSuggestionHidden)),
+                    new(LandingPageHost.SuggestionShown, nameof(WorkbenchStrings.LandingSuggestionShown))
                 ])
             ]
         }

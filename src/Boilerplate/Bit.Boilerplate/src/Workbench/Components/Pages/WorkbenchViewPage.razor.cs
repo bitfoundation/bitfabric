@@ -15,6 +15,7 @@ public partial class WorkbenchViewPage
     private string? lastAppliedUri;
     // The store holds the views saved in the browser and the ones in the address; until then nothing is drawn.
     private bool isRestored;
+    private bool isReviewOpenFailed;
     private bool isSmallScreen;
     private bool isToolsOpen;
     private bool startsTour;
@@ -22,11 +23,7 @@ public partial class WorkbenchViewPage
     private List<BitMenuButtonItem> compareItems = [];
     private List<BitMenuButtonItem> screenshotItems = [];
     private IReadOnlyList<WorkbenchBreakpoint> breakpoints = [];
-    // A comment being written: the view and spot it was pinned to, and the view's state at that moment.
-    private (string PaneId, WorkbenchReviewAnchor Anchor, string? State)? pendingComment;
     private string? selectedThreadId;
-    // What's typed for a comment or a reply, kept here as the tools close and other tabs open around the review.
-    private readonly WorkbenchReviewDrafts drafts = new();
     // The pins last sent to the frames as JSON, so an unchanged set isn't sent again on every render.
     private string? shownPins;
     // A view to load with a snapshot once the current render is on screen, for showing a comment as it was left.
@@ -67,6 +64,7 @@ public partial class WorkbenchViewPage
     private WorkbenchThemeMode shellTheme = WorkbenchThemeMode.Light;
 
     [AutoInject] private WorkbenchStore store = default!;
+    [AutoInject] private WorkbenchDraftStore draftStore = default!;
     [AutoInject] private BlexManager blexManager = default!;
     [AutoInject] private WorkbenchSnapshots snapshots = default!;
     [AutoInject] private BitThemeManager bitThemeManager = default!;
@@ -129,15 +127,12 @@ public partial class WorkbenchViewPage
             BuildCompareItems();
         }
 
-        // A comment being written, a thread that's open and what was picked belong to the page that was left. Told by its key,
+        // A thread that's open and what was picked belong to the page that was left. Told by its key,
         // as a hot reload builds the catalog again, and with it a new entry for the same page.
         if (pageInfo?.Key != previous?.Key)
         {
             inPageSwitches.Clear();
-            pendingComment = null;
             selectedThreadId = null;
-            drafts.Comment = null;
-            drafts.Reply = null;
             pickedComponent = null;
             pickedText = null;
             draftedAnchor = null;
@@ -191,6 +186,8 @@ public partial class WorkbenchViewPage
         if (IsDisposed)
             return;
 
+        isReviewOpenFailed = reviewSession.IsOpen is false;
+
         Apply();
         StateHasChanged();
 
@@ -233,7 +230,7 @@ public partial class WorkbenchViewPage
         var pins = store.Panes.ToDictionary(pane => pane.Id, pane => reviewSession.ThreadsOf(pageInfo.Key)
             .Where(t => t.Status is not WorkbenchReviewStatus.Done || t.Id == selectedThreadId)
             .Select(t => new { t.Id, Number = t.Number.ToString(CultureInfo.InvariantCulture), t.Anchor.Selector, t.Anchor.Text, t.Anchor.X, t.Anchor.Y, Status = t.Status.ToString().ToLowerInvariant(), Selected = t.Id == selectedThreadId })
-            .Concat(pendingComment is { } pending && pending.PaneId == pane.Id
+            .Concat(PendingPin is { } pending && pending.PaneId == pane.Id
                 ? [new { Id = DraftPinId, Number = "+", pending.Anchor.Selector, pending.Anchor.Text, pending.Anchor.X, pending.Anchor.Y, Status = "draft", Selected = true }]
                 : [])
             .ToArray());
@@ -277,11 +274,8 @@ public partial class WorkbenchViewPage
     {
         var state = await JSRuntime.InvokeAsync<string?>("workbench.captureFrame", paneId);
 
-        if (IsDisposed)
+        if (IsDisposed || Pin(paneId, anchor, state) is false)
             return;
-
-        pendingComment = (paneId, anchor, state);
-        selectedThreadId = null;
 
         store.SelectPane(paneId);
         store.ShowColumn(WorkbenchModes.ReviewColumn);
@@ -351,8 +345,22 @@ public partial class WorkbenchViewPage
         if (IsDisposed)
             return;
 
-        pendingComment = (picked.PaneId, picked.Anchor, state);
+        Pin(picked.PaneId, picked.Anchor, state);
+    }
+
+    /// <summary>
+    /// Pins the page's new comment to a spot, with the settings its view has now; a comment already being written moves there
+    /// with its words. False when the page or the view is gone.
+    /// </summary>
+    private bool Pin(string paneId, WorkbenchReviewAnchor anchor, string? state)
+    {
+        if (pageInfo is null || store.Panes.FirstOrDefault(p => p.Id == paneId) is not { } pane)
+            return false;
+
+        draftStore.Pin(WorkbenchDraft.Comment(pageInfo.Key), new(paneId, AsShown(pane.Scenario).ToQueryString(), anchor) { State = state });
         selectedThreadId = null;
+
+        return true;
     }
 
     /// <summary>Hot reload applied a change: the picked component is read again once the views have drawn it.</summary>
@@ -436,7 +444,6 @@ public partial class WorkbenchViewPage
         if (threadId != DraftPinId)
         {
             selectedThreadId = threadId;
-            pendingComment = null;
         }
 
         store.ShowColumn(WorkbenchModes.ReviewColumn);
@@ -446,43 +453,50 @@ public partial class WorkbenchViewPage
         StateHasChanged();
     }
 
-    /// <summary>The spot of the comment being written: where it was pinned, or the page itself on the tour's live review step.</summary>
-    private WorkbenchReviewAnchor? ComposerAnchor => pendingComment?.Anchor ?? (IsTourAskingForAComment ? PageAnchor : null);
+    /// <summary>The spot of the comment being written on this page, or null when there is none.</summary>
+    private WorkbenchDraftPin? PendingPin => pageInfo is null ? null : draftStore.Find(WorkbenchDraft.Comment(pageInfo.Key))?.Pin;
 
-    private async Task SendComment(string text)
+    /// <summary>The spot the composer writes for: where the comment was pinned, or the page itself on the tour's live review step.</summary>
+    private WorkbenchReviewAnchor? ComposerAnchor => PendingPin?.Anchor ?? (IsTourAskingForAComment ? PageAnchor : null);
+
+    /// <summary>Saves the page's new comment and lets its draft go; false when it couldn't be saved, and then the draft stays.</summary>
+    private async Task<bool> SendComment(string text)
     {
         if (pageInfo is null)
-            return;
-
-        var pageKey = pageInfo.Key;
-        var (paneId, anchor, state) = pendingComment ?? (store.SelectedPane.Id, PageAnchor, null);
-
-        if (store.Panes.FirstOrDefault(p => p.Id == paneId) is not { } pane)
-            return;
+            return false;
 
         // Read before anything is awaited, as the comment belongs to the page and the view it was written on.
-        var query = AsShown(pane.Scenario).ToQueryString();
+        var pageKey = pageInfo.Key;
+        var pin = PendingPin;
+        var query = pin?.Query ?? AsShown(store.SelectedPane.Scenario).ToQueryString();
+        var state = pin is null ? await CaptureSelectedState() : pin.State;
 
-        if (pendingComment is null)
-        {
-            state = await CaptureSelectedState();
-        }
-        else
-        {
-            pendingComment = null;
-        }
+        if (await reviewSession.AddThread(pageKey, query, pin?.Anchor ?? PageAnchor, ReviewerName, text, state) is not { } threadId)
+            return false;
 
-        var threadId = await reviewSession.AddThread(pageKey, query, anchor, ReviewerName, text, state);
+        // Typed on while it was saved, the text stays, as only the user knows what of it is new.
+        if (draftStore.TextOf(WorkbenchDraft.Comment(pageKey)) == text)
+        {
+            draftStore.Forget(WorkbenchDraft.Comment(pageKey));
+        }
 
         if (pageInfo?.Key == pageKey)
         {
             selectedThreadId = threadId;
         }
+
+        StateHasChanged();
+
+        return true;
     }
 
     private void CancelComment()
     {
-        pendingComment = null;
+        if (pageInfo is not null)
+        {
+            draftStore.Forget(WorkbenchDraft.Comment(pageInfo.Key));
+        }
+
         isTourComposerClosed = IsTouring;
     }
 

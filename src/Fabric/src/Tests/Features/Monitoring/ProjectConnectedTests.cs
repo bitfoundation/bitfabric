@@ -1,8 +1,10 @@
+using Bit.BlazorUI;
 using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bunit;
+using Microsoft.Extensions.Time.Testing;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
@@ -71,9 +73,35 @@ public class ProjectConnectedTests
         // Oceania's first reading comes in a minute later: the page looks again on its own.
         current = Details(eastern, oceania);
 
-        cut.WaitForAssertion(() => Assert.Contains("Every location has answered.", cut.Markup), TimeSpan.FromSeconds(20));
+        cut.WaitForAssertion(() => Assert.Contains("The first checks from every location are in.", cut.Markup), TimeSpan.FromSeconds(20));
         Assert.Contains("131 ms, data center SYD", cut.Markup);
         Assert.DoesNotContain("checking…", cut.Markup);
+    }
+
+    /// <summary>A location whose check got no answer has its reading too, so what stands above the locations says only that they are all in.</summary>
+    [TestMethod]
+    public async Task ALocationWithoutAnAnswer_Should_NotBeSaidToHaveAnswered()
+    {
+        var monitoringId = Guid.NewGuid();
+        var now = DateTimeOffset.UtcNow;
+        var controller = A.Fake<IMonitoringsController>();
+        A.CallTo(() => controller.GetMonitoring(monitoringId, A<CancellationToken>._)).Returns(new MonitoringDetailsDto
+        {
+            Monitoring = new() { Id = monitoringId, ProjectId = monitoringId, Name = "Customer app", Address = "https://customer.example", Locations = ["enam", "oc"], ConnectionStatus = ProjectConnectionStatus.Connected, Health = ProjectHealth.Operational },
+            CheckedAt = now,
+            HomePageMs = 212,
+            NetworkReadings = [new() { Location = "enam", Colo = "IAD", At = now, ResponseMs = 96 }, new() { Location = "oc", Colo = "SYD", At = now }]
+        });
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestWebAppServices: services => services.Replace(ServiceDescriptor.Singleton(controller))).Start(TestContext.CancellationToken);
+        await using var ctx = server.CreateBunitContext();
+
+        var cut = ctx.Render<ProjectConnected>(parameters => parameters.Add(p => p.MonitoringId, monitoringId));
+
+        cut.WaitForAssertion(() => Assert.Contains("no answer, data center SYD", cut.Markup));
+        Assert.Contains("The first checks from every location are in.", cut.Markup);
+        Assert.DoesNotContain("has answered", cut.Markup);
     }
 
     /// <summary>
@@ -102,6 +130,60 @@ public class ProjectConnectedTests
         var inItsProject = ctx.Render<ProjectConnected>(parameters => parameters.Add(p => p.MonitoringId, monitoringId).Add(p => p.AddedTo, monitoringId));
         inItsProject.WaitForAssertion(() => Assert.Contains("Todo is connected", inItsProject.Markup));
         Assert.DoesNotContain("names a different project", inItsProject.Markup, "It is in the project it was added to.");
+    }
+
+    /// <summary>
+    /// The page looks for three minutes. One look that fails, such as a phone without a connection for a moment, isn't the
+    /// last, and once it stopped looking nothing on it turns any more.
+    /// </summary>
+    [TestMethod]
+    public async Task TheLastStep_Should_GoOnAfterAFailedLook_AndSayWhenItStoppedLooking()
+    {
+        var monitoringId = Guid.NewGuid();
+        var time = new FakeTimeProvider(DateTimeOffset.UtcNow);
+        var looks = 0;
+        ProjectNetworkReadingDto eastern = new() { Location = "enam", Colo = "IAD", At = time.GetUtcNow(), ResponseMs = 96 };
+
+        var controller = A.Fake<IMonitoringsController>();
+        A.CallTo(() => controller.GetMonitoring(monitoringId, A<CancellationToken>._)).ReturnsLazily(() => ++looks is 2
+            ? throw new TransientException("Can't reach the server.")
+            : new MonitoringDetailsDto
+            {
+                Monitoring = new() { Id = monitoringId, ProjectId = monitoringId, Name = "Customer app", Address = "https://customer.example", Locations = ["enam", "oc"], ConnectionStatus = ProjectConnectionStatus.Connected, Health = ProjectHealth.Operational },
+                CheckedAt = time.GetUtcNow(),
+                HomePageMs = 212,
+                NetworkReadings = looks > 2 ? [eastern] : []
+            });
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+        await using var ctx = server.CreateBunitContext(services =>
+        {
+            services.AddScoped(_ => controller);
+            services.AddSingleton<TimeProvider>(time);
+        });
+
+        var cut = ctx.Render<ProjectConnected>(parameters => parameters.Add(p => p.MonitoringId, monitoringId));
+        cut.WaitForAssertion(() => Assert.HasCount(2, cut.FindComponents<BitRingLoading>()));
+
+        async Task Pass(TimeSpan span)
+        {
+            for (var end = time.GetUtcNow() + span; time.GetUtcNow() < end;)
+            {
+                time.Advance(TimeSpan.FromSeconds(5));
+                await Task.Delay(50, TestContext.CancellationToken);
+            }
+        }
+
+        // The second look fails, the third has Eastern North America's answer.
+        await Pass(TimeSpan.FromSeconds(15));
+        cut.WaitForAssertion(() => Assert.Contains("96 ms, data center IAD", cut.Markup), TimeSpan.FromSeconds(20));
+        Assert.HasCount(1, cut.FindComponents<BitRingLoading>(), "Oceania is still looked for.");
+
+        await Pass(TimeSpan.FromMinutes(3));
+        cut.WaitForAssertion(() => Assert.IsEmpty(cut.FindComponents<BitRingLoading>(), "It stopped looking for Oceania."));
+        Assert.Contains("Not checked yet", cut.Markup);
+        Assert.DoesNotContain("The first checks are running", cut.Markup);
     }
 
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;

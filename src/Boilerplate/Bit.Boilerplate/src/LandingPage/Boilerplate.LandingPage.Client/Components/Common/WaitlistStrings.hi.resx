@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>ईमेल</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>पहला नाम (वैकल्पिक)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>मुझे बताएँ जब यह इन पर उपलब्ध हो</value>
     </data>
@@ -142,10 +139,13 @@
         <value>अपना इनबॉक्स देखें</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>हमने {0} पर पुष्टि लिंक भेजा है। अपनी जगह पक्की रखने के लिए इसे खोलें: नंबर {1}।</value>
+        <value>हमने {0} पर एक ईमेल भेजा है। शामिल होना पूरा करने के लिए इसे खोलें।</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>दूसरा पता इस्तेमाल करें</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>आप पहले से सूची में हैं, नंबर {0} पर।</value>
+        <value>आप पहले से सूची में हैं, और आपको कुछ और करने की ज़रूरत नहीं है। लॉन्च के दिन आपको हमारी ओर से खबर मिलेगी।</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>किसी ऐसे व्यक्ति को जानते हैं जिसे यह भी पसंद आएगा?</value>
@@ -163,7 +163,7 @@
         <value>आप सूची में हैं</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>पुष्टि करने के लिए धन्यवाद। आप नंबर {0} पर हैं, और लॉन्च के दिन आपको हमारी ओर से खबर मिलेगी।</value>
+        <value>पुष्टि करने के लिए धन्यवाद। लॉन्च के दिन आपको हमारी ओर से खबर मिलेगी।</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>वेटलिस्ट छोड़ें?</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>मेरे ईमेल की पुष्टि करें</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>सूची में आप नंबर {0} पर हैं।</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>आपने साइन अप नहीं किया? इस ईमेल को अनदेखा करें, कुछ नहीं होगा।</value>

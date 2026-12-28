@@ -75,7 +75,7 @@ public class ProductImageLifecycleTests
 
             // ---- A picture no product has stays while a form could still be open, then goes with its files ----
             await server.RunRecurringJobNow(AttachmentsRetentionJobRunner.RecurringJobId, cancellationToken);
-            Assert.HasCount(2, await StoredPaths(server, side), "A picture is deleted under the form that has just uploaded it.");
+            Assert.HasCount(3, await StoredPaths(server, side), "A picture is deleted under the form that has just uploaded it.");
 
             await MakeOld(server, [front, side, detail]);
             var sidePaths = await StoredPaths(server, side);
@@ -86,8 +86,8 @@ public class ProductImageLifecycleTests
             Assert.IsEmpty(await StoredPaths(server, side), "The picture the form removed stays.");
             Assert.IsFalse(await AnyFileExists(server, sidePaths), "The removed picture's row is gone and its files stay, where nothing can name them again.");
             Assert.Contains(sideTag, recorder.EvictedTags, "A CDN keeps serving the removed picture.");
-            Assert.HasCount(2, await StoredPaths(server, front), "A picture the product shows is deleted.");
-            Assert.HasCount(2, await StoredPaths(server, detail), "A picture the product shows is deleted.");
+            Assert.HasCount(3, await StoredPaths(server, front), "A picture the product shows is deleted.");
+            Assert.HasCount(3, await StoredPaths(server, detail), "A picture the product shows is deleted.");
 
             await products.Delete(updated.Id, updated.Version, cancellationToken);
             await server.RunRecurringJobNow(AttachmentsRetentionJobRunner.RecurringJobId, cancellationToken);
@@ -140,6 +140,30 @@ public class ProductImageLifecycleTests
         {
             await DeleteProducts(server, [owner.Id]);
         }
+    }
+
+    /// <summary>
+    /// A product's page gets a photo in a size and a compression made for looking at, and the photo itself stays as it was
+    /// uploaded, for a size or a format a later version needs.
+    /// </summary>
+    [TestMethod]
+    public async Task ALargePhotoIsShownSmallerAndKeptWhole()
+    {
+        await using var server = await StartServer(new());
+        await using var client = await SignInAdmin(server);
+
+        var picture = Guid.CreateSequentialGuid();
+        await UploadImage(client.HttpClient, picture, TestImageFactory.Green, 3000, 1500);
+
+        var shown = await client.HttpClient.GetByteArrayAsync(ImageUrl(picture, AttachmentKind.ProductImageLarge), TestContext.CancellationToken);
+        var shownInfo = TestImageFactory.Identify(shown);
+        Assert.AreEqual((2048, 1024), (shownInfo.Width, shownInfo.Height), "A product's page gets the photo larger than it shows it.");
+        Assert.IsTrue(shown.AsSpan(12, 4).SequenceEqual("VP8 "u8), "A product's page gets the photo without loss, at several times its size.");
+
+        var kept = await client.HttpClient.GetByteArrayAsync(ImageUrl(picture, AttachmentKind.ProductImageOriginal), TestContext.CancellationToken);
+        var keptInfo = TestImageFactory.Identify(kept);
+        Assert.AreEqual((3000, 1500), (keptInfo.Width, keptInfo.Height), "The uploaded photo is kept smaller than it was.");
+        Assert.IsTrue(kept.AsSpan(12, 4).SequenceEqual("VP8L"u8), "The uploaded photo lost detail.");
     }
 
     private async Task<string?[]> PendingPurges(AppTestServer server)
@@ -196,10 +220,10 @@ public class ProductImageLifecycleTests
     };
 
     /// <summary>A solid colour, at the 512 pixels the medium kind needs at least.</summary>
-    private async Task UploadImage(HttpClient httpClient, Guid imageId, BmageRgba32 color)
+    private async Task UploadImage(HttpClient httpClient, Guid imageId, BmageRgba32 color, int width = 512, int height = 512)
     {
         using var form = new MultipartFormDataContent();
-        using var fileContent = new ByteArrayContent(TestImageFactory.Solid(color, 512, 512));
+        using var fileContent = new ByteArrayContent(TestImageFactory.Solid(color, width, height));
         fileContent.Headers.ContentType = new MediaTypeHeaderValue("image/png");
         form.Add(fileContent, "file", "product.png");
 
@@ -207,7 +231,7 @@ public class ProductImageLifecycleTests
         response.EnsureSuccessStatusCode();
     }
 
-    private static string ImageUrl(Guid imageId) => $"api/v1/Attachment/GetAttachment/{imageId}/{AttachmentKind.ProductImageMedium}";
+    private static string ImageUrl(Guid imageId, AttachmentKind kind = AttachmentKind.ProductImageMedium) => $"api/v1/Attachment/GetAttachment/{imageId}/{kind}";
 
     private async Task<string> CacheTag(HttpClient visitor, string url)
     {

@@ -130,7 +130,7 @@
         <value>Páginas de destino listas para ser tuyas</value>
     </data>
     <data name="GalleryDescription" xml:space="preserve">
-        <value>Páginas de destino de ejemplo para nueve tipos de producto: listas de espera y enlaces a tiendas, chat con IA, dos idiomas, modo oscuro y páginas que un buscador puede leer.</value>
+        <value>Páginas de destino de ejemplo para nueve tipos de producto: listas de espera y enlaces a tiendas, chat con IA, muchos idiomas, modo oscuro y páginas que un buscador puede leer.</value>
     </data>
     <data name="GalleryLede" xml:space="preserve">
         <value>Cada ejemplo es un sitio completo para un tipo de producto distinto, antes o después de su lanzamiento. Abre los que más se parezcan al tuyo y toma de cada uno lo que necesites.</value>
@@ -184,7 +184,7 @@
         <value>Tu página de destino</value>
     </data>
     <data name="GalleryHowResultBody" xml:space="preserve">
-        <value>Tu agente la monta con las skills de agente del proyecto, en ambos idiomas, y se despliega con el resto del proyecto.</value>
+        <value>Tu agente la monta con las skills de agente del proyecto, en todos los idiomas, y se despliega con el resto del proyecto.</value>
     </data>
     <data name="GalleryScoresTitle" xml:space="preserve">
         <value>Una puntuación perfecta, en un teléfono</value>

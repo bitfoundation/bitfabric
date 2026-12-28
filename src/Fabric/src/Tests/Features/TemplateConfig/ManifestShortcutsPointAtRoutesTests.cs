@@ -56,16 +56,16 @@ public class ManifestShortcutsPointAtRoutesTests
     }
 
     /// <summary>
-    /// Every route constant on <see cref="PageUrls"/>, plus the <c>/settings/{Section}</c> urls that
+    /// Every route of the app's own pages, since <see cref="PageUrls"/> holds the site's too, plus the <c>/settings/{Section}</c> urls that
     /// <c>SettingsPage</c>'s optional route segment serves - which is where the profile, account, two-factor and
     /// session screens actually live.
     /// </summary>
     private static HashSet<string> KnownPageUrls()
     {
-        var urls = typeof(PageUrls)
-            .GetFields(BindingFlags.Public | BindingFlags.Static)
-            .Where(field => field.FieldType == typeof(string))
-            .Select(field => (string)field.GetRawConstantValue()!)
+        var urls = new[] { typeof(Client.Core.Components.Routes).Assembly, typeof(Client.Web.Program).Assembly }
+            .SelectMany(assembly => assembly.GetTypes())
+            .SelectMany(page => page.GetCustomAttributes<RouteAttribute>())
+            .Select(route => route.Template)
             .ToHashSet(StringComparer.Ordinal);
 
         foreach (var section in typeof(PageUrls.SettingsSections).GetFields(BindingFlags.Public | BindingFlags.Static)

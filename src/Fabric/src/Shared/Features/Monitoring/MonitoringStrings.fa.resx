@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>تأیید شد. bit Fabric دارد برای اولین بار سلامت اپ شما را می‌خواند…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>پروژه اضافه نشد</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>دوباره اضافه کنید</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>اتصال کامل نشد</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>آدرس اپ شما</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>آدرسی که مشتری‌هایتان باز می‌کنند. bit Fabric پیدا می‌کند health report آن کجاست، بعد از شما می‌خواهد در صفحهٔ ورود خود اپ‌تان آن را تأیید کنید.</value>
+    <value>آدرسی که کاربران در آن وارد اپ شما می‌شوند. bit Fabric از روی آن گزارش سلامت اپ را پیدا می‌کند، بعد از شما می‌خواهد همان‌جا تأییدش کنید.</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>پیدا کردن اپ من</value>
@@ -251,10 +248,10 @@
     <value>ساخته‌شده با bit Fabric، با نسخه‌ای که مشخص نیست.</value>
   </data>
   <data name="MonitoringHealthReportIsOnItsServer" xml:space="preserve">
-    <value>health report آن روی سرورش است،</value>
+    <value>گزارش سلامت آن روی سرورش است،</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>تیم شما از قبل آن را پایش می‌کند؛ تأیید دوباره، آن را دوباره وصل می‌کند.</value>
+    <value>از قبل در {0} هست؛ تأیید دوباره، آن را دوباره وصل می‌کند.</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>اگر از قبل یکی از پروژه‌های تیم شماست، با تأیید شما به همان پروژه می‌پیوندد.</value>
@@ -272,19 +269,19 @@
     <value>تأیید در اپ شما</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>اپ شما از شما می‌خواهد با تأیید دومرحله‌ای وارد شوید و خواندن سلامتش را تأیید کنید. بنا به طراحی، داده‌ها و کاربرانش هرگز به bit Fabric نمی‌رسند.</value>
+    <value>اپ شما از شما می‌خواهد با تأیید دومرحله‌ای وارد شوید و آنچه را bit Fabric می‌خواند، که پایین آمده، تأیید کنید.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>هیچ اپ bit Fabric آنجا جواب نداد</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>اگر با bit Fabric ساخته شده ولی قدیمی‌تر است، با یک به‌روزرسانی می‌تواند سلامتش را به اشتراک بگذارد:</value>
+    <value>اگر اپ خودتان است و با نسخهٔ قدیمی‌تری از bit Fabric ساخته شده، این را به دستیار AI خود یا به سازندهٔ اپ بدهید:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} جواب نداد</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>آدرس را از نظر غلط تایپی بررسی کنید، و اینکه اپ منتشر شده و در مرورگرتان باز می‌شود. بعد دوباره امتحان کنید.</value>
+    <value>آدرس را از نظر غلط تایپی بررسی کنید، و اینکه اپ منتشر شده و در مرورگرتان باز می‌شود. اگر باز می‌شود، شاید یک firewall یا محافظ دیگری که جلوی آن است راه bit Fabric را بسته باشد. بعد دوباره امتحان کنید.</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>در حال بارگذاری پروژه</value>
@@ -314,10 +311,13 @@
     <value>باز کردن اپ</value>
   </data>
   <data name="MonitoringCannotReadHealth" xml:space="preserve">
-    <value>bit Fabric نمی‌تواند health report این اپ را بخواند</value>
+    <value>bit Fabric نمی‌تواند گزارش سلامت این اپ را بخواند</value>
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>اتصال دوباره</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>اتصال دوبارهٔ {0}</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>یک Cache به جای صفحهٔ اصلی شما جواب می‌دهد</value>
@@ -329,7 +329,7 @@
     <value>نمای کلی</value>
   </data>
   <data name="MonitoringNoHealthReportYet" xml:space="preserve">
-    <value>هنوز هیچ health reportای خوانده نشده است.</value>
+    <value>هنوز هیچ گزارش سلامتی خوانده نشده است.</value>
   </data>
   <data name="MonitoringFailing" xml:space="preserve">
     <value>ناموفق</value>
@@ -380,7 +380,7 @@
     <value>صفحهٔ اصلی بدون Cache درخواست می‌شود، پس زمان‌هایش زمانِ خود سرور شماست.</value>
   </data>
   <data name="MonitoringHealthReport" xml:space="preserve">
-    <value>Health report</value>
+    <value>گزارش سلامت</value>
   </data>
   <data name="MonitoringDeploysAndRestarts" xml:space="preserve">
     <value>راه‌اندازی‌های مجدد و Deployها</value>
@@ -437,7 +437,7 @@
     <value>هر میله {0} ساعت بررسی است.</value>
   </data>
   <data name="MonitoringHealthReportNotFoundAtAddress" xml:space="preserve">
-    <value>bit Fabric نمی‌تواند health report اپ شما را در آن آدرس پیدا کند.</value>
+    <value>bit Fabric نمی‌تواند گزارش سلامت اپ شما را در آن آدرس پیدا کند.</value>
   </data>
   <data name="MonitoringProjectsLimit" xml:space="preserve">
     <value>هر تیم می‌تواند حداکثر {0} پروژه را پایش کند.</value>
@@ -446,10 +446,10 @@
     <value>ورود اپ شما هنوز تأیید از اپ‌های دیگر را نمی‌پذیرد.</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>این تأیید منقضی شده است. پروژه را دوباره اضافه کنید.</value>
+    <value>این تأیید منقضی شده است.</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>این تأیید را کس دیگری شروع کرده است. پروژه را دوباره اضافه کنید.</value>
+    <value>این تأیید را کس دیگری شروع کرده، یا برای تیم دیگری بوده است.</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>تأیید در اپ شما رد شد.</value>
@@ -542,7 +542,7 @@
     <value>باز کردن دوباره</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} نشان نمی‌دهد که اپی ساخته‌شده با template bit platform است: چنین اپی در &#x2066;/.well-known/bit-app/v1.json&#x2069; می‌گوید سرورش کجاست.</value>
+    <value>آیا {0} وب‌سایت شماست؟ آدرسی را امتحان کنید که کاربران در آن وارد اپ شما می‌شوند، مثل app.yourcompany.com.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} بخش</value>
@@ -590,10 +590,10 @@
     <value>کمتر از ۱ میلی‌ثانیه</value>
   </data>
   <data name="MonitoringGroupPlatformAbout" xml:space="preserve">
-    <value>آنچه هر درخواست به آن وابسته است: فضای ذخیره‌سازی، پایگاه داده، jobها و edge.</value>
+    <value>آنچه هر درخواست به آن وابسته است: فضای ذخیره‌سازی، پایگاه داده، کارهای پس‌زمینه و edge.</value>
   </data>
   <data name="MonitoringGroupMessagingAbout" xml:space="preserve">
-    <value>اینکه اپ چطور به افراد می‌رسد: ایمیل، SMS&#x200F;، Push و realtime.</value>
+    <value>اینکه اپ چطور به افراد می‌رسد: ایمیل، پیامک، اعلان و realtime.</value>
   </data>
   <data name="MonitoringGroupIdentityAbout" xml:space="preserve">
     <value>ارائه‌دهنده‌های ورود خارجی و محافظت در برابر ربات‌ها.</value>
@@ -743,10 +743,10 @@
     <value>در حال پایش راه‌حل</value>
   </data>
   <data name="MonitoringPush" xml:space="preserve">
-    <value>Push</value>
+    <value>اعلان</value>
   </data>
   <data name="MonitoringSms" xml:space="preserve">
-    <value>SMS</value>
+    <value>پیامک</value>
   </data>
   <data name="MonitoringWebhook" xml:space="preserve">
     <value>Webhook</value>
@@ -809,13 +809,13 @@
     <value>این فرد شمارهٔ تلفن تأییدشده‌ای ندارد.</value>
   </data>
   <data name="MonitoringAPush" xml:space="preserve">
-    <value>یک Push</value>
+    <value>یک اعلان</value>
   </data>
   <data name="MonitoringAnEmail" xml:space="preserve">
     <value>یک ایمیل</value>
   </data>
   <data name="MonitoringAnSms" xml:space="preserve">
-    <value>یک SMS</value>
+    <value>یک پیامک</value>
   </data>
   <data name="MonitoringAWebhook" xml:space="preserve">
     <value>یک webhook</value>
@@ -845,7 +845,7 @@
     <value>نسخهٔ در حال اجرا</value>
   </data>
   <data name="MonitoringApprovalStopsWorkingHelp" xml:space="preserve">
-    <value>اگر رمز عبور آن فرد تغییر کند یا اجازهٔ دیدن health report اپ شما را از دست بدهد، این تأیید دیگر کار نمی‌کند. در این صورت هشداری دریافت می‌کنید و هر کسی در تیم شما که این اجازه را دارد، می‌تواند آن را دوباره متصل کند.</value>
+    <value>اگر رمز عبور آن فرد تغییر کند یا اجازهٔ دیدن گزارش سلامت اپ شما را از دست بدهد، این تأیید دیگر کار نمی‌کند. در این صورت هشداری دریافت می‌کنید و هر کسی در تیم شما که این اجازه را دارد، می‌تواند آن را دوباره متصل کند.</value>
   </data>
   <data name="MonitoringTheProject" xml:space="preserve">
     <value>پروژه</value>
@@ -896,10 +896,10 @@
     <value>این منطقهٔ زمانی شناخته‌شده نیست.</value>
   </data>
   <data name="MonitoringAlertConnectionLostTitle" xml:space="preserve">
-    <value>bit Fabric دیگر نمی‌تواند health report {0} را بخواند</value>
+    <value>bit Fabric دیگر نمی‌تواند گزارش سلامت {0} را بخواند</value>
   </data>
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
-    <value>کسی که اجازهٔ دیدن health report آن را دارد، باید آن را دوباره متصل کند.</value>
+    <value>کسی که اجازهٔ دیدن گزارش سلامت آن را دارد، باید آن را دوباره متصل کند.</value>
   </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>هشدار آزمایشی برای {0}</value>
@@ -966,13 +966,13 @@
     <value>اپ شما از کجا بررسی می‌شود</value>
   </data>
   <data name="MonitoringNetworkAbout" xml:space="preserve">
-    <value>سرور bit Fabric در آلمان هر دقیقه Health report اپ شما را می‌خواند. bitplatform Network هر دقیقه از هر مکانی که انتخاب کنید، زمان صفحهٔ اصلی شما را همان‌طور می‌سنجد که یک بازدیدکننده در آنجا منتظرش می‌ماند. فقط چیزی را باز می‌کند که هر بازدیدکننده‌ای می‌تواند، پس تأیید اپ شما هیچ‌وقت از bit Fabric بیرون نمی‌رود.</value>
+    <value>سرور bit Fabric در آلمان هر دقیقه گزارش سلامت اپ شما را می‌خواند. bitplatform Network هر دقیقه از هر مکانی که انتخاب کنید، زمان صفحهٔ اصلی شما را همان‌طور می‌سنجد که یک بازدیدکننده در آنجا منتظرش می‌ماند. فقط چیزی را باز می‌کند که هر بازدیدکننده‌ای می‌تواند، پس تأیید اپ شما هیچ‌وقت از bit Fabric بیرون نمی‌رود.</value>
   </data>
   <data name="MonitoringLocationGermany" xml:space="preserve">
     <value>آلمان</value>
   </data>
   <data name="MonitoringGermanyAbout" xml:space="preserve">
-    <value>سرور خود bit Fabric که Health report را می‌خواند. همیشه روشن است.</value>
+    <value>سرور خود bit Fabric که گزارش سلامت را می‌خواند. همیشه روشن است.</value>
   </data>
   <data name="MonitoringOnTheNetwork" xml:space="preserve">
     <value>در bitplatform Network</value>
@@ -1092,7 +1092,7 @@
     <value>بخش‌های اپ، همان‌طور که کاربرانتان می‌شناسند</value>
   </data>
   <data name="MonitoringPartsAsYourUsersKnowThemHelp" xml:space="preserve">
-    <value>هر بخش از بررسی‌های health report تشکیل شده است: رخدادی که به یکی از آن‌ها مربوط باشد، روی همان بخش نشان داده می‌شود.</value>
+    <value>هر بخش از بررسی‌های گزارش سلامت تشکیل شده است: رخدادی که به یکی از آن‌ها مربوط باشد، روی همان بخش نشان داده می‌شود.</value>
   </data>
   <data name="MonitoringNameIn" xml:space="preserve">
     <value>نام به {0}</value>
@@ -1275,7 +1275,7 @@
     <value>ورود</value>
   </data>
   <data name="MonitoringComponentEmailSmsAndNotifications" xml:space="preserve">
-    <value>ایمیل، SMS و اعلان‌ها</value>
+    <value>ایمیل، پیامک و اعلان‌ها</value>
   </data>
   <data name="MonitoringComponentAIAssistant" xml:space="preserve">
     <value>دستیار AI</value>
@@ -1422,7 +1422,7 @@
     <value>{0}: {1} شمرده‌شده، {2} قطعی، {3} قطعی جزئی، {4} کند.</value>
   </data>
   <data name="MonitoringSlaWeightsHelp" xml:space="preserve">
-    <value>Atlassian Statuspage و GitHub قطعی جزئی را ۳۰٪ حساب می‌کنند. Health report اپ شما هنوز نمی‌تواند کند را از سالم تشخیص دهد، پس فعلاً چیزی کند حساب نمی‌شود. هر مقداری انتخاب کنید، روی همهٔ گزارش‌ها چاپ می‌شود.</value>
+    <value>Atlassian Statuspage و GitHub قطعی جزئی را ۳۰٪ حساب می‌کنند. گزارش سلامت اپ شما هنوز نمی‌تواند کند را از سالم تشخیص دهد، پس فعلاً چیزی کند حساب نمی‌شود. هر مقداری انتخاب کنید، روی همهٔ گزارش‌ها چاپ می‌شود.</value>
   </data>
   <data name="MonitoringSlaEachPartIn" xml:space="preserve">
     <value>هر بخش اپ شما در {0}</value>
@@ -1713,7 +1713,7 @@
     <value>bit Fabric چه زمانی اسکن می‌کند</value>
   </data>
   <data name="MonitoringScanAfterDeploymentsHelp" xml:space="preserve">
-    <value>bit Fabric هر Deploy تازهٔ شما را از روی health check که مدام می‌خواندش می‌فهمد. اگر اجازه بدهید، چند دقیقه پس از شروع هر Deploy این اسکن‌ها را روی آن اجرا می‌کند.</value>
+    <value>bit Fabric هر Deploy تازهٔ شما را از روی گزارش سلامت، که مدام می‌خواندش، می‌فهمد. اگر اجازه بدهید، چند دقیقه پس از شروع هر Deploy این اسکن‌ها را روی آن اجرا می‌کند.</value>
   </data>
   <data name="MonitoringScanWeeklyHelp" xml:space="preserve">
     <value>امنیت و SEO بدون Deploy هم کهنه می‌شوند: یک گواهی منقضی می‌شود، صفحه‌ای description خود را از دست می‌دهد.</value>
@@ -2154,7 +2154,7 @@
     <value>قطع‌شده</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric تأیید را فراموش کرده و چیزی نمی‌خواند. تاریخچه‌اش تا وقتی دوباره وصلش کنید، نگه داشته می‌شود.</value>
+    <value>bit Fabric تأیید را فراموش کرده و چیزی نمی‌خواند. تاریخچه‌اش می‌ماند و وقتی دوباره وصلش کنید، ادامه پیدا می‌کند.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>اتصال دوباره با فرد دیگری</value>
@@ -2163,7 +2163,10 @@
     <value>بله، اتصال {0} قطع شود</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric تأیید را فراموش می‌کند و بررسی، هشدار و اسکن را متوقف می‌کند، ولی تاریخچه می‌ماند. ورود bit Fabric در اپ شما وقتی منقضی شود تمام می‌شود؛ برای پایان دادن همین حالا، آن را در تنظیمات اپ خود، بخش نشست‌ها، حذف کنید.</value>
+    <value>bit Fabric تأیید را فراموش می‌کند و بررسی، هشدار و اسکن را متوقف می‌کند، ولی تاریخچه می‌ماند.</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>ورود bit Fabric در اپ شما وقتی منقضی شود تمام می‌شود؛ کسی که تأییدش کرده می‌تواند همین حالا در تنظیمات اپ، بخش نشست‌ها، به آن پایان دهد.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>بررسی</value>
@@ -2178,7 +2181,7 @@
     <value>از کجا</value>
   </data>
   <data name="MonitoringIncidentRuleHelp" xml:space="preserve">
-    <value>وقتی بخشی در دو بررسی پشت سر هم کار نکند، یک incident باز می‌شود و بعد از دو بررسی موفق بسته می‌شود. سرور bit Fabric در آلمان Health report را می‌خواند؛ مکان‌های دیگر زمان صفحهٔ اصلی شما را می‌سنجند.</value>
+    <value>وقتی بخشی در دو بررسی پشت سر هم کار نکند، یک رخداد باز می‌شود و بعد از دو بررسی موفق بسته می‌شود. سرور bit Fabric در آلمان گزارش سلامت را می‌خواند؛ مکان‌های دیگر زمان صفحهٔ اصلی شما را می‌سنجند.</value>
   </data>
   <data name="MonitoringChangeTheLocations" xml:space="preserve">
     <value>تغییر مکان‌ها</value>
@@ -2187,7 +2190,7 @@
     <value>تاریخچهٔ شما</value>
   </data>
   <data name="MonitoringYourHistoryHelp" xml:space="preserve">
-    <value>هر تغییر هر بخش، هر incident با به‌روزرسانی‌هایش، هر Deploy و Restart، و هر بازهٔ نگهداری، تا وقتی bit Fabric نگهشان می‌دارد: ۱۳ ماه. زمان‌ها به وقت منطقهٔ زمانی پروژه است و UTC هم کنارش. این تاریخچه مال شماست: هر وقت خواستید آن را با خود ببرید.</value>
+    <value>هر تغییر هر بخش، هر رخداد با به‌روزرسانی‌هایش، هر Deploy و راه‌اندازی مجدد، و هر بازهٔ نگهداری، تا وقتی bit Fabric نگهشان می‌دارد: ۱۳ ماه. زمان‌ها به وقت منطقهٔ زمانی پروژه است و UTC هم کنارش. این تاریخچه مال شماست: هر وقت خواستید آن را با خود ببرید.</value>
   </data>
   <data name="MonitoringProjectIsConnected" xml:space="preserve">
     <value>{0} متصل شد</value>
@@ -2196,7 +2199,10 @@
     <value>اولین بررسی‌ها از همهٔ مکان‌هایی که از آنجا پایش می‌شود در حال انجام است.</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>همهٔ مکان‌ها جواب دادند. از این به بعد bit Fabric هر دقیقه اپ شما را بررسی می‌کند.</value>
+    <value>اولین بررسی‌ها از همهٔ مکان‌ها انجام شد. از این به بعد bit Fabric هر دقیقه اپ شما را بررسی می‌کند.</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>هنوز همهٔ مکان‌ها جواب نداده‌اند. بقیه در تب مکان‌ها در صفحهٔ پروژه نمایش داده می‌شوند.</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>اولین بررسی‌ها</value>
@@ -2208,7 +2214,7 @@
     <value>در حال بررسی…</value>
   </data>
   <data name="MonitoringReportRead" xml:space="preserve">
-    <value>Health report خوانده شد</value>
+    <value>گزارش سلامت خوانده شد</value>
   </data>
   <data name="MonitoringConnectedReading" xml:space="preserve">
     <value>{0} میلی‌ثانیه، data center {1}</value>
@@ -2226,7 +2232,7 @@
     <value>هشدار روی همین دستگاه</value>
   </data>
   <data name="MonitoringNextAlertsText" xml:space="preserve">
-    <value>وقتی بخشی از اپ شما خراب شود، ظرف یک دقیقه یک push می‌آید. اینکه چه کس دیگری و چطور باخبر شود، در تب هشدارها است.</value>
+    <value>وقتی بخشی از اپ شما خراب شود، ظرف یک دقیقه یک اعلان می‌آید. اینکه چه کس دیگری و چطور باخبر شود، در تب هشدارها است.</value>
   </data>
   <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
     <value>این دستگاه اجازهٔ اعلان‌های bit Fabric را نمی‌دهد. در تنظیمات دستگاه اجازه دهید، یا در تب هشدارها هشدارها را با ایمیل بگیرید.</value>
@@ -2601,10 +2607,13 @@
     <value>bit Fabric چه چیزی را می‌خواند</value>
   </data>
   <data name="MonitoringReadsWhetherEachPartWorks" xml:space="preserve">
-    <value>اینکه هر بخش اپ شما کار می‌کند یا نه: database، ایمیل، SMS&#x200F;، push&#x200F;، background jobها، AI و بقیه</value>
+    <value>اینکه هر بخش اپ شما کار می‌کند یا نه: پایگاه داده، ایمیل، پیامک، اعلان، کارهای پس‌زمینه، AI و بقیه</value>
   </data>
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>اینکه هر بخش چقدر طول می‌کشد تا جواب دهد</value>
+  </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>اینکه کدام امکانات و تنظیمات اپ شما روشن و کدام خاموش‌اند، بدون هیچ مقدار محرمانه‌ای</value>
   </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>هرگز داده‌ها، کاربران یا کد شما را نمی‌خواند</value>
@@ -2640,28 +2649,28 @@
     <value>اپ شما تأیید bit Fabric را نپذیرفت.</value>
   </data>
   <data name="MonitoringConnectionApproverLostAccess" xml:space="preserve">
-    <value>کسی که bit Fabric را تأیید کرده بود دیگر اجازهٔ دیدن health report اپ شما را ندارد.</value>
+    <value>کسی که bit Fabric را تأیید کرده بود دیگر اجازهٔ دیدن گزارش سلامت اپ شما را ندارد.</value>
   </data>
   <data name="MonitoringConnectionRenewRefused" xml:space="preserve">
     <value>اپ شما تمدید تأیید bit Fabric را نپذیرفت ({0}).</value>
   </data>
   <data name="MonitoringConnectionNoLongerAccepted" xml:space="preserve">
-    <value>اپ شما دیگر تأیید bit Fabric را نمی‌پذیرد: {0}</value>
+    <value>اپ شما دیگر تأیید bit Fabric را نمی‌پذیرد: &#x2068;{0}&#x2069;</value>
   </data>
   <data name="MonitoringConnectionApprovalWithdrawn" xml:space="preserve">
     <value>اپ شما دیگر تأیید bit Fabric را نمی‌شناسد: یا پس گرفته شده، یا داده‌های اپ‌تان از نو ساخته شده است.</value>
   </data>
   <data name="MonitoringConnectionReportGone" xml:space="preserve">
-    <value>اپ شما دیگر health reportی را که bit Fabric می‌خواند ارائه نمی‌دهد. شاید کدش تغییر کرده باشد.</value>
+    <value>اپ شما دیگر گزارش سلامتی را که bit Fabric می‌خواند ارائه نمی‌دهد. شاید کدش تغییر کرده باشد.</value>
   </data>
   <data name="MonitoringConnectionServerError" xml:space="preserve">
     <value>یک ساعت است که سرور اپ شما هنگام تمدید تأیید bit Fabric خطا می‌دهد ({0}).</value>
   </data>
   <data name="MonitoringConnectionReportFailing" xml:space="preserve">
-    <value>یک ساعت است که اپ شما health report خود را به bit Fabric نمی‌دهد ({0})، با اینکه می‌گوید بالا و در دسترس است.</value>
+    <value>یک ساعت است که اپ شما گزارش سلامت خود را به bit Fabric نمی‌دهد ({0})، با اینکه می‌گوید بالا و در دسترس است.</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>هنوز هر دقیقه بررسی می‌کند که اپ بالا باشد.</value>
+    <value>bit Fabric هنوز هر دقیقه بررسی می‌کند که اپ بالا باشد و هر ۱۵ دقیقه دوباره سعی می‌کند گزارش آن را بخواند.</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>عیب‌یابی</value>
@@ -2730,13 +2739,13 @@
     <value>نمایش همهٔ بخش‌ها</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>افزودن سرور به {0}</value>
+    <value>افزودن محیط به {0}</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
-    <value>License هر پروژه. bit یک ماه پیش از پایان هر License، لینک تمدید رایگانش را نشان می‌دهد.</value>
+    <value>لایسنس هر پروژه. bit یک ماه پیش از پایان هر لایسنس، لینک تمدید رایگانش را نشان می‌دهد.</value>
   </data>
   <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
-    <value>همهٔ License های Team های شما</value>
+    <value>همهٔ لایسنس‌های تیم‌های شما</value>
   </data>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>هنوز محیطی ندارد</value>
@@ -2745,7 +2754,7 @@
     <value>محیط‌ها</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>افزودن سرور</value>
+    <value>افزودن محیط</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>پایش اپ آن</value>
@@ -2763,7 +2772,7 @@
     <value>حذف این محیط</value>
   </data>
   <data name="MonitoringRemoveThisEnvironmentHelp" xml:space="preserve">
-    <value>bit Fabric پایش آن را متوقف و تاریخچه‌اش را حذف می‌کند. یک پروژه با آخرین محیطش حذف می‌شود، مگر این‌که License داشته باشد.</value>
+    <value>bit Fabric پایش آن را متوقف و تاریخچه‌اش را حذف می‌کند. یک پروژه با آخرین محیطش حذف می‌شود، مگر این‌که لایسنس داشته باشد.</value>
   </data>
   <data name="MonitoringSwitchProject" xml:space="preserve">
     <value>رفتن به پروژهٔ دیگر</value>

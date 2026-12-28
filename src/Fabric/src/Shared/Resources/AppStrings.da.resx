@@ -519,7 +519,7 @@
     <value>Pushnotifikationer er slået til</value>
   </data>
     <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>Vi har sendt denne, så du kan tjekke, at notifikationer når frem til denne enhed. Tryk for at læse vores privatlivspolitik.</value>
+    <value>Vi har sendt denne, så du kan tjekke, at notifikationer når frem til denne enhed. Tryk for at åbne appen.</value>
   </data>
     <data name="AppVersion" xml:space="preserve">
     <value>Appversion</value>
@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>System</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>Adminpanel</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>Opgaveliste</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>Rediger AI-chatbottens instruktioner</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>Se hvert helbredstjeks status og fejldetaljer via /bitfabric/v1/health, og lad bit Fabric læse dem og appens indstillinger.</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>Se dashboardet</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>Se dashboardets tal og diagrammer over produkter og kategorier.</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>Administrer produkter og kategorier</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>Tilføj, rediger og slet produkter og kategorier. Omfatter at se dem.</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>Før en opgaveliste</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>Tilføj, rediger og slet egne opgaver.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Hvor mange af en brugers enheder der på samme tid kan åbne de sider, der kræver en privilegeret session, som disse adminsider.</value>

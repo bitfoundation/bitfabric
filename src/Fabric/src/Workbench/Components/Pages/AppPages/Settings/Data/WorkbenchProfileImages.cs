@@ -10,7 +10,7 @@ public static class WorkbenchProfileImages
     /// <summary>The settings page's own limit (ProfileSection's BitFileUpload).</summary>
     public const int MaxBytes = 10 * 1024 * 1024;
 
-    private static readonly ConcurrentDictionary<Guid, (byte[] Content, string ContentType, string Upload)> uploaded = [];
+    private static readonly WorkbenchUploads<(byte[] Content, string ContentType, string Upload)> uploaded = new();
 
     /// <summary>
     /// The type of an upload by its first bytes, as the server identifies the format rather than trusting what the upload
@@ -31,12 +31,12 @@ public static class WorkbenchProfileImages
     /// The id of this user's latest upload, or null with none since the Workbench started, so a view's account notices one it
     /// hasn't shown, whichever view uploaded it and whatever the view saved before a restart.
     /// </summary>
-    public static string? LastUpload(Guid userId) => uploaded.TryGetValue(userId, out var picture) ? picture.Upload : null;
+    public static string? LastUpload(Guid userId) => uploaded.TryFind(userId, out var picture) ? picture.Upload : null;
 
-    public static void Keep(Guid userId, byte[] content, string contentType) => uploaded[userId] = (content, contentType, Guid.NewGuid().ToString("N"));
+    public static void Keep(Guid userId, byte[] content, string contentType) => uploaded.Keep(userId, (content, contentType, Guid.NewGuid().ToString("N")));
 
     /// <summary>The picture uploaded for this user, if any.</summary>
-    public static (byte[] Content, string ContentType)? Find(Guid userId) => uploaded.TryGetValue(userId, out var picture) ? (picture.Content, picture.ContentType) : null;
+    public static (byte[] Content, string ContentType)? Find(Guid userId) => uploaded.TryFind(userId, out var picture) ? (picture.Content, picture.ContentType) : null;
 
     /// <summary>The demo user's own photo, as a path in the Workbench's wwwroot, or null for an id that is no demo user's.</summary>
     public static string? SampleOf(Guid userId) => WorkbenchClaims.UserOf(userId) is { } user ? WorkbenchPhotos.Find(user.NameKey) : null;

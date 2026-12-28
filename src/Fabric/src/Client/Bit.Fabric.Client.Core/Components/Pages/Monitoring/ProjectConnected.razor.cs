@@ -29,6 +29,7 @@ public partial class ProjectConnected
     [AutoInject] private IUserController userController = default!;
 
     private MonitoringDetailsDto? details;
+    private bool hasStoppedLooking;
     private bool areAlertsOn;
     private bool isPushBlocked;
 
@@ -63,16 +64,26 @@ public partial class ProjectConnected
     {
         try
         {
-            var until = DateTimeOffset.UtcNow + pollFor;
+            var until = TimeProvider.GetUtcNow() + pollFor;
 
-            while (AllAnswered is false && DateTimeOffset.UtcNow < until)
+            while (AllAnswered is false && TimeProvider.GetUtcNow() < until)
             {
-                await Task.Delay(pollEvery, CurrentCancellationToken);
+                await Task.Delay(pollEvery, TimeProvider, CurrentCancellationToken);
 
-                details = await monitoringsController.GetMonitoring(MonitoringId, CurrentCancellationToken);
+                try
+                {
+                    details = await monitoringsController.GetMonitoring(MonitoringId, CurrentCancellationToken);
+                }
+                catch (Exception exp) when (exp is not OperationCanceledException)
+                {
+                    ExceptionHandler.Handle(exp, ExceptionDisplayKind.None); // The next look may get through.
+                }
 
                 await InvokeAsync(StateHasChanged);
             }
+
+            hasStoppedLooking = true;
+            await InvokeAsync(StateHasChanged);
         }
         catch (OperationCanceledException)
         {
@@ -95,7 +106,7 @@ public partial class ProjectConnected
             if (details?.Monitoring is not { } project)
                 return [];
 
-            var checking = Localizer[nameof(AppStrings.MonitoringChecking)].Value;
+            var checking = Localizer[hasStoppedLooking ? nameof(AppStrings.MonitoringNotCheckedYet) : nameof(AppStrings.MonitoringChecking)].Value;
 
             (string, bool?, string) germany = details.CheckedAt is null
                 ? (Localizer[nameof(AppStrings.MonitoringLocationGermany)], null, checking)

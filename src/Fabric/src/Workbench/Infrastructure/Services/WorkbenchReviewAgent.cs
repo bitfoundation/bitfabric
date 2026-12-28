@@ -9,21 +9,14 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services;
 /// </summary>
 public sealed partial class WorkbenchReviewAgent
 {
-    /// <summary>The longest a wait for new comments lasts before it returns empty.</summary>
-    public static readonly TimeSpan MaxWait = TimeSpan.FromSeconds(55);
-
     [AutoInject] private IServiceProvider serviceProvider = default!;
+    [AutoInject] private WorkbenchReviewSignal signal = default!;
+    [AutoInject] private WorkbenchReviewPresence presence = default!;
     [AutoInject] private WorkbenchSnapshots snapshots = default!;
     [AutoInject] private WorkbenchReviewAttachments attachments = default!;
     [AutoInject] private WorkbenchScreenshotService screenshotService = default!;
 
-    // Completed and replaced on every update of the document, which wakes the waiters.
-    private TaskCompletionSource changed = new(TaskCreationOptions.RunContinuationsAsynchronously);
-
     private BcrdtDocumentHost Host => serviceProvider.GetRequiredService<BcrdtDocumentHost>();
-
-    /// <summary>Wakes every waiter; the document host calls it for each update it receives.</summary>
-    public void Pulse() => Interlocked.Exchange(ref changed, new(TaskCreationOptions.RunContinuationsAsynchronously)).TrySetResult();
 
     public async Task<List<WorkbenchReviewThread>> GetThreads(CancellationToken cancellationToken)
     {
@@ -36,7 +29,7 @@ public sealed partial class WorkbenchReviewAgent
     }
 
     /// <summary>
-    /// The review as the agent reads it from get_review and GET /api/review: the comments (done ones too when asked),
+    /// The review as the agent reads it from GET /api/review: the comments (done ones too when asked),
     /// the page statuses, a request about the Workbench's public link that waits for an agent, and the cursor to wait from.
     /// With pages, only the comments on those pages.
     /// </summary>
@@ -55,57 +48,40 @@ public sealed partial class WorkbenchReviewAgent
     }
 
     /// <summary>
-    /// Returns the comments that aren't done and changed after the cursor, and a request about the Workbench's public link
-    /// made after it, as soon as there are any, or none once the timeout passes. With pages, only the comments on those pages,
-    /// so each of several chats hears about its own; the link's request reaches every one of them.
+    /// Returns the comments that changed after the cursor, and a request about the Workbench's public link made after it, as
+    /// soon as there are any, or none once the timeout passes. One that is done meanwhile comes too, as the reviewer closed it
+    /// or wrote to it while the agent worked, but not to an agent that starts from 0. With pages, only the comments on those
+    /// pages, so each of several chats hears about its own; the link's request reaches every one of them.
     /// </summary>
     public async Task<(long Cursor, List<WorkbenchReviewThread> Threads, WorkbenchShareLink? Share)> Wait(string agentName, long since, TimeSpan timeout, CancellationToken cancellationToken, IReadOnlySet<string>? onPages = null)
     {
-        await Touch(agentName, null, cancellationToken);
+        presence.Listens(agentName, onPages);
 
-        var deadline = DateTimeOffset.UtcNow + (timeout > MaxWait ? MaxWait : timeout);
-
-        while (true)
+        return await signal.WaitFor(async () =>
         {
-            var signal = Volatile.Read(ref changed).Task;
             var (threads, share) = await Host.ReadAsync(WorkbenchReviewDocument.Id, document => (WorkbenchReviewDocument.ReadThreads(document.GetMap("threads")),
                                                                                                  WorkbenchShareDocument.Read(document.GetMap(WorkbenchShareDocument.MapName))), cancellationToken);
-            var fresh = threads.Where(t => t.Sequence > since && t.Status is not WorkbenchReviewStatus.Done && (onPages is null || onPages.Contains(t.PageKey))).ToList();
+            var fresh = threads.Where(t => t.Sequence > since && (since > 0 || t.Status is not WorkbenchReviewStatus.Done) && (onPages is null || onPages.Contains(t.PageKey))).ToList();
             var freshShare = FreshShare(share, since);
 
-            if (fresh.Count > 0 || freshShare is not null)
-                return (fresh.Select(t => t.Sequence).Append(freshShare?.Sequence ?? since).Max(), fresh, freshShare);
-
-            var remaining = deadline - DateTimeOffset.UtcNow;
-
-            if (remaining <= TimeSpan.Zero)
-                return (since, [], null);
-
-            // The delay's timer is cancelled as soon as the signal wins, so a busy review doesn't pile timers up.
-            using (var delay = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
-            {
-                await Task.WhenAny(signal, Task.Delay(remaining, delay.Token));
-                delay.Cancel();
-            }
-
-            cancellationToken.ThrowIfCancellationRequested();
-        }
+            return (Cursor: fresh.Select(t => t.Sequence).Append(freshShare?.Sequence ?? since).Max(), Threads: fresh, Share: freshShare);
+        }, answer => answer.Threads.Count > 0 || answer.Share is not null, timeout, cancellationToken);
     }
 
     public Task<bool> Reply(string agentName, string threadId, string text, CancellationToken cancellationToken)
     {
-        return Edit(agentName, threadId, threads => WorkbenchReviewDocument.AddMessage(threads, threadId, fromAgent: true, agentName, text), cancellationToken);
+        return Edit(agentName, threadId, isAtWork: true, threads => WorkbenchReviewDocument.AddMessage(threads, threadId, fromAgent: true, agentName, text), cancellationToken);
     }
 
     /// <summary>Sets a comment's status; while it is working, the review shows the agent on that comment.</summary>
     public Task<bool> SetStatus(string agentName, string threadId, WorkbenchReviewStatus status, CancellationToken cancellationToken)
     {
-        return Edit(agentName, status is WorkbenchReviewStatus.Working ? threadId : null, threads => WorkbenchReviewDocument.SetStatus(threads, threadId, status, fromAgent: true), cancellationToken);
+        return Edit(agentName, threadId, isAtWork: status is WorkbenchReviewStatus.Working, threads => WorkbenchReviewDocument.SetStatus(threads, threadId, status, fromAgent: true), cancellationToken);
     }
 
     public Task<bool> SetTasks(string agentName, string threadId, IEnumerable<WorkbenchReviewTask> tasks, CancellationToken cancellationToken)
     {
-        return Edit(agentName, threadId, threads => WorkbenchReviewDocument.SetTasks(threads, threadId, tasks), cancellationToken);
+        return Edit(agentName, threadId, isAtWork: true, threads => WorkbenchReviewDocument.SetTasks(threads, threadId, tasks), cancellationToken);
     }
 
     public async Task<bool> SetPageStatus(string agentName, string pageKey, WorkbenchPageStatus status, CancellationToken cancellationToken)
@@ -113,11 +89,8 @@ public sealed partial class WorkbenchReviewAgent
         if (WorkbenchPageCatalog.Find(pageKey) is not { } page)
             return false;
 
-        await Host.EditAsync(WorkbenchReviewDocument.Id, document =>
-        {
-            WorkbenchReviewDocument.SetPageStatus(document.GetMap("pages"), page.Key, status, agentName);
-            WorkbenchReviewDocument.SetAgent(document.GetMap("agent"), agentName, null);
-        }, cancellationToken);
+        await Host.EditAsync(WorkbenchReviewDocument.Id, document => WorkbenchReviewDocument.SetPageStatus(document.GetMap("pages"), page.Key, status, agentName), cancellationToken);
+        presence.Listens(agentName, new HashSet<string> { page.Key });
 
         return true;
     }
@@ -136,23 +109,23 @@ public sealed partial class WorkbenchReviewAgent
         return await screenshotService.CapturePage(page, snapshotId is null ? query : QueryHelpers.AddQueryString(query, WorkbenchUrls.SnapshotQueryKey, snapshotId), cancellationToken);
     }
 
-    /// <summary>Records that the agent is online, and the comment it works on.</summary>
-    private async Task Touch(string agentName, string? threadId, CancellationToken cancellationToken)
+    /// <summary>Edits a comment, and shows the agent at work on it or done with it; returns whether the comment was found.</summary>
+    private async Task<bool> Edit(string agentName, string threadId, bool isAtWork, Func<Bit.Bcrdt.BcrdtMap, bool> edit, CancellationToken cancellationToken)
     {
-        await Host.EditAsync(WorkbenchReviewDocument.Id, document => WorkbenchReviewDocument.SetAgent(document.GetMap("agent"), agentName, threadId), cancellationToken);
-    }
-
-    /// <summary>Edits the comments and records the agent in one change; returns whether the comment was found.</summary>
-    private async Task<bool> Edit(string agentName, string? activeThreadId, Func<Bit.Bcrdt.BcrdtMap, bool> edit, CancellationToken cancellationToken)
-    {
-        var done = false;
+        string? pageKey = null;
 
         await Host.EditAsync(WorkbenchReviewDocument.Id, document =>
         {
-            done = edit(document.GetMap("threads"));
-            WorkbenchReviewDocument.SetAgent(document.GetMap("agent"), agentName, activeThreadId);
+            var threads = document.GetMap("threads");
+
+            pageKey = edit(threads) ? WorkbenchReviewDocument.PageOf(threads, threadId) : null;
         }, cancellationToken);
 
-        return done;
+        if (pageKey is null)
+            return false;
+
+        presence.Record(new(agentName, new HashSet<string> { pageKey }, isAtWork ? threadId : null, DateTimeOffset.UtcNow));
+
+        return true;
     }
 }

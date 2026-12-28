@@ -169,7 +169,7 @@
         <value>Jeg har gjort det</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Fortsæt bare med din dag. {0} arbejder videre, og en lyd kalder dig tilbage, når der er noget, du skal beslutte eller gøre.</value>
+        <value>Fortsæt bare med din dag. {0} arbejder videre, og fanens titel tæller det, du skal beslutte eller gøre.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Trin</value>
@@ -213,6 +213,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>Slet denne opgave</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>Stop denne opgave</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>Denne opgave er slut. Skriv til {0} i chatten for at gå videre.</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>Vil du slette den for altid?</value>
     </data>
@@ -224,9 +230,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>Denne opgave findes ikke længere. Dens agent er måske blevet færdig og har fjernet den.</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>Tilføj en note</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>Dit svar</value>
@@ -313,7 +316,7 @@
         <value>Den kalder på dig, når den har brug for dig</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Der afspilles en lyd, når en agent spørger dig om noget, medmindre arbejdsbænken er slået på lydløs, og fanens titel tæller det, der venter på dig. Slå notifikationer til på en sides fane Gennemgang for at få en, selv når du er i en anden app.</value>
+        <value>Der afspilles en lyd, når en agent spørger dig om noget, medmindre arbejdsbænken er slået på lydløs, og fanens titel tæller det, der venter på dig. Slå notifikationer til i en opgaves aktivitet eller på en sides fane Gennemgang for at få en, selv når du er i en anden app.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>Denne arbejdsbænk viser koden fra {0}</value>

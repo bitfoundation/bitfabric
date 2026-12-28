@@ -220,10 +220,10 @@
         <value>The same assistant, this time as a tab at the edge of the page: one click opens it in a side panel.</value>
     </data>
     <data name="LanguagesTitle" xml:space="preserve">
-        <value>Two languages, both directions</value>
+        <value>Many languages, both directions</value>
     </data>
     <data name="LanguagesBody" xml:space="preserve">
-        <value>Every page comes in English and Persian, right to left included, each at its own address, and a visitor whose browser prefers the other language is offered it once. Switch localization off and the site is English only.</value>
+        <value>Every page comes in each language of this menu, right to left included, each at its own address, and a visitor whose browser prefers another one is offered it. Switch localization off and the site is English only.</value>
     </data>
     <data name="ThemeTitle" xml:space="preserve">
         <value>Light and dark</value>
@@ -271,7 +271,7 @@
         <value>Privacy choices</value>
     </data>
     <data name="PrivacyBody" xml:space="preserve">
-        <value>Errors are reported from the first moment; speed and usage statistics only with consent, and without cookies. Visitors change their choice here at any time.</value>
+        <value>Errors and page speed are reported from the first moment; usage statistics only with consent, and without cookies. Visitors change their choice here at any time.</value>
     </data>
     <data name="LegalTitle" xml:space="preserve">
         <value>Legal pages, filled in</value>

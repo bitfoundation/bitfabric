@@ -108,17 +108,9 @@ self.serverHandledUrls = [
     /\/.well-known/,
     /\/sitemap\.xml/,
     /\/sitemap_index\.xml/,
-    // Text only the server writes: robots.txt, llms.txt, llms-full.txt, evaluate.txt and each page's copy for AI readers
-    // (/index.txt, /pricing.txt, ...). Without this a returning visitor opening one got the app instead.
-    /\.txt(\?|$)/,
-    /\/install\.(ps1|sh)(\?|$)/,
+    /\/robots\.txt/,
     /\/deployment-configuration(\?|$)/,
     /\/web-interop-app\.html/
-];
-
-// Pages only the server renders ([ExcludeFromInteractiveRouting]): opening one goes to the server, not to the cached app.
-self.serverRenderedUrls = [
-    /\/llms-full(\?|$)/
 ];
 
 // How the app loads, from the App settings page's Advanced group (WebAppRender:ServiceWorkerMode), which App.razor passes in

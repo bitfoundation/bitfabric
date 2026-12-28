@@ -26,7 +26,8 @@ public static class MinimalSite
             Email = "hello@notch.example",
             RegistrationNumber = "Business ID 3312845-6",
             VatId = "FI33128456",
-            Representative = "Aino Laaksonen"
+            Representative = "Aino Laaksonen",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }

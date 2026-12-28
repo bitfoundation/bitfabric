@@ -50,7 +50,7 @@ public partial class AppDbContext
 
     public DbSet<AppSetting> AppSettings { get; set; } = default!;
 
-    /// <summary>The teams' projects, and who works on each (See Project).</summary>
+    /// <summary>The teams' projects (See Project).</summary>
     public DbSet<Project> Projects { get; set; } = default!;
 
     /// <summary>The environments of projects bit Fabric watches, and what each round of checking them saw.</summary>

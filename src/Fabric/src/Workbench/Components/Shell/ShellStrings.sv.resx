@@ -273,6 +273,9 @@
     <data name="ReduceMotion" xml:space="preserve">
         <value>Minska rörelse</value>
     </data>
+    <data name="IncreaseContrast" xml:space="preserve">
+        <value>Öka kontrast</value>
+    </data>
     <data name="ColorVision" xml:space="preserve">
         <value>Färgseende</value>
     </data>
@@ -313,7 +316,10 @@
         <value>Uppfattat. Så snart en AI-agent ansluter tar den hand om det här åt dig. För att ansluta en ber du bara den AI du använder att köra projektet Workbench.</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
-        <value>Den här kopian är delad, så din kommentar stannar i den här fliken. I ditt eget projekt ber du bara den AI du använder att köra projektet Workbench, så tar den hand om kommentarer som den här.</value>
+        <value>Den här länken är bara för att titta, så din kommentar stannar i den här fliken och försvinner när den läses in på nytt. Den som delade den kan skicka dig en länk för att kommentera.</value>
+    </data>
+    <data name="CommentNotSaved" xml:space="preserve">
+        <value>Din kommentar kunde inte sparas. Den finns kvar här; försök igen om en stund.</value>
     </data>
     <data name="AgentListening" xml:space="preserve">
         <value>{0} lyssnar efter kommentarer</value>
@@ -451,7 +457,7 @@
         <value>Fäst en kommentar</value>
     </data>
     <data name="ReplyNotifications" xml:space="preserve">
-        <value>Meddela mig när agenten svarar</value>
+        <value>Meddela mig när en agent svarar eller behöver mig</value>
     </data>
     <data name="NotificationsBlocked" xml:space="preserve">
         <value>Webbläsaren blockerar aviseringar från den här webbplatsen. Tillåt dem i webbplatsinställningarna.</value>
@@ -484,7 +490,7 @@
         <value>Behåll platshållarna inom klammerparenteser som i originaltexten, annars kan sidan inte visa den här texten.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Stäng av ljudet för agentens svar</value>
+        <value>Stäng av arbetsbänkens ljud</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Bara för snabba/enkla ändringar. Skriv allt annat i fliken Granskning så tar agenten hand om det.</value>
@@ -628,7 +634,7 @@
         <value>Diktering</value>
     </data>
     <data name="DictateIn" xml:space="preserve">
-        <value>Tala i stället för att skriva ({0})</value>
+        <value>Tala i stället för att skriva ({0}). Din webbläsare kan skicka det den hör till sin tillverkare.</value>
     </data>
     <data name="StopDictation" xml:space="preserve">
         <value>Sluta lyssna</value>
@@ -660,9 +666,6 @@
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Delad med {0}</value>
     </data>
-    <data name="ShareNeedsAgent" xml:space="preserve">
-        <value>Delning kräver en AI-agent som är ansluten till arbetsbänken</value>
-    </data>
     <data name="ShareAsking" xml:space="preserve">
         <value>Ber din agent om en länk…</value>
     </data>
@@ -674,6 +677,9 @@
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
         <value>Ingen agent har tagit den än. Om din inte gör det, be den i chatten att dela arbetsbänken med bit share.</value>
+    </data>
+    <data name="ShareNotMade" xml:space="preserve">
+        <value>Din agent har tagit den men inte skickat länken än. Fråga den i chatten, eller avbryt och be om den igen.</value>
     </data>
     <data name="ShareQrCode" xml:space="preserve">
         <value>QR-kod för länken</value>
@@ -694,7 +700,7 @@
         <value>Bara {0} kan öppna den, var och en efter en kod som Cloudflare mejlar. Den fungerar så länge den här datorn, arbetsbänken och agentens bit share är igång.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
-        <value>Vad de kan göra</value>
+        <value>Med den här länken kan de</value>
     </data>
     <data name="ShareViewOnly" xml:space="preserve">
         <value>Bara visa</value>
@@ -703,7 +709,7 @@
         <value>Visa och kommentera</value>
     </data>
     <data name="ShareProgressNote" xml:space="preserve">
-        <value>En länk till Förlopp visar dem agenternas uppgifter och låter dem svara och skriva till agenterna.</value>
+        <value>Den här länken visar dem också agenternas uppgifter och låter dem svara och skriva till agenterna.</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Sluta dela</value>
@@ -737,6 +743,9 @@
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
         <value>Ingen AI-agent är ansluten till arbetsbänken. Be din att köra den.</value>
+    </data>
+    <data name="ShareMayHaveStopped" xml:space="preserve">
+        <value>Ingen AI-agent är ansluten, så den här länken kan ha slutat fungera. Öppna den och kontrollera innan du skickar den.</value>
     </data>
     <data name="ShareTryAgain" xml:space="preserve">
         <value>Försök igen</value>

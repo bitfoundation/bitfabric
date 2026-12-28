@@ -423,6 +423,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>Sidepanel</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>Meddelelsesboks</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Snackbars</value>
     </data>
@@ -1003,5 +1006,20 @@ Mere i [dine indstillinger](/settings).</value>
     </data>
     <data name="NotAuthorizedStartOver" xml:space="preserve">
         <value>Start forfra</value>
+    </data>
+    <data name="ErrorCardTitle" xml:space="preserve">
+        <value>Fejlkort</value>
+    </data>
+    <data name="ErrorCardDescription" xml:space="preserve">
+        <value>Det, appen viser i stedet for alt andet, når en side fejler, mens den tegnes.</value>
+    </data>
+    <data name="ErrorCardSwitch" xml:space="preserve">
+        <value>Fejlen</value>
+    </data>
+    <data name="ErrorCardUnknown" xml:space="preserve">
+        <value>Ukendt for appen</value>
+    </data>
+    <data name="ErrorCardKnown" xml:space="preserve">
+        <value>Med en besked til brugeren</value>
     </data>
 </root>

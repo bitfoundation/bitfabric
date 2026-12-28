@@ -188,6 +188,41 @@ public partial class LandingShellUITests : AppPageTest
         await Expect(Page.Locator(".dep-name").First).ToBeVisibleAsync();
     }
 
+    [TestMethod]
+    public async Task TheSitesHeader_Should_StandOutsideTheMainContent_AndHaveALinkThatSkipsIt()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(new Uri(server.Address, $"en-US{LandingRoutes.Trust}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await Expect(Page.Locator("main")).ToHaveCountAsync(1);
+        await Expect(Page.Locator("main h1")).ToHaveCountAsync(1);
+        await Expect(Page.Locator("main .top-bar, main .bottom-bar")).ToHaveCountAsync(0);
+
+        var address = Page.Url;
+        var skip = Page.Locator("a[href$='#main']");
+        Assert.IsTrue(await skip.EvaluateAsync<bool>("link => { const all = [...document.querySelectorAll('a[href], button')]; return all[0] === link; }"), "It is the first the Tab key reaches.");
+        await Expect(skip).Not.ToBeInViewportAsync();
+
+        await skip.FocusAsync();
+        await Expect(skip).ToBeInViewportAsync();
+        await skip.PressAsync("Enter");
+
+        await Expect(Page).ToHaveURLAsync($"{address}#main");
+        await Expect(Page.Locator("main")).ToBeFocusedAsync();
+        await Page.Keyboard.PressAsync("Tab");
+        Assert.IsTrue(await Page.EvaluateAsync<bool>("() => document.querySelector('main').contains(document.activeElement)"), "The next Tab goes on in the content.");
+
+        // The bar still stays at the top as the page scrolls, and a phone's bottom bar still leaves with the scroll
+        await Page.SetViewportSizeAsync(412, 915);
+        await Expect(LandingShellPage.BottomBar(Page)).ToBeInViewportAsync();
+        await Page.EvaluateAsync("() => document.querySelector('.bit-ash-main').scrollTo({ top: 1500, behavior: 'instant' })");
+        await Expect(LandingShellPage.BottomBar(Page)).Not.ToBeInViewportAsync();
+        await Expect(LandingShellPage.TopBar(Page)).ToBeInViewportAsync();
+    }
+
     /// <summary>
     /// The home page's one h1 is its hero's title, so the header, which names every other page in its h1, has no heading
     /// there (bitfabric-internal/specs/home-page.md, 2026-11-18).

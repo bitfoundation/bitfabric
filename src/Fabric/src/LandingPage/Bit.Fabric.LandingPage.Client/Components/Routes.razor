@@ -9,7 +9,8 @@
                 <CascadingValue Value="routeData">
                     <RouteView RouteData="routeData" DefaultLayout="typeof(SiteLayout)" />
                 </CascadingValue>
-                <FocusOnNavigate RouteData="routeData" Selector="h1" />
+                @* Moves between the addresses of one page, such as two comparisons, count too, so each address gets one of its own *@
+                <FocusOnNavigate @key="navigationManager.ToAbsoluteUri(navigationManager.Uri).AbsolutePath" RouteData="routeData" Selector="h1" />
                 <LandingClientCoordinator RouteData="routeData" />
             </Found>
         </Router>

@@ -90,7 +90,7 @@
                             <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[setting.Description]</BitText>
                         }
 
-                        <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="inputs">
+                        <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="setting-inputs">
                             @switch (setting.Kind)
                             {
                                 case AppSettingKind.Boolean:
@@ -108,10 +108,11 @@
                                                     Max="@setting.Maximum"
                                                     Disabled="input.Unlimited"
                                                     AriaLabel="@name"
+                                                    Class="setting-field"
                                                     Styles="@(new() { Root = "width:12rem" })" />
                                     @if (AllowsUnlimited(setting))
                                     {
-                                        <BitCheckbox @bind-Value="input.Unlimited" Label="@Localizer[nameof(AppStrings.QuotaNoLimit)]" />
+                                        <BitCheckbox @bind-Value="input.Unlimited" Class="no-limit" Label="@Localizer[nameof(AppStrings.QuotaNoLimit)]" />
                                     }
                                     break;
                                 case AppSettingKind.Number:
@@ -121,6 +122,7 @@
                                                     Min="@setting.Minimum"
                                                     Max="@setting.Maximum"
                                                     AriaLabel="@name"
+                                                    Class="setting-field"
                                                     Styles="@(new() { Root = "width:12rem" })" />
                                     break;
                                 case AppSettingKind.Duration:
@@ -129,11 +131,13 @@
                                                     Immediate
                                                     Min="0"
                                                     AriaLabel="@name"
+                                                    Class="setting-field"
                                                     Styles="@(new() { Root = "width:8rem" })" />
                                     <BitDropdown TItem="BitDropdownItem<string>" TValue="string"
                                                  Items="UnitItems()"
                                                  @bind-Value="input.UnitKey"
                                                  AriaLabel="@name"
+                                                 Class="setting-field"
                                                  Styles="@(new() { Root = "width:8rem" })" />
                                     break;
                                 case AppSettingKind.Choice:
@@ -141,6 +145,7 @@
                                                  Items="ChoiceItems(setting)"
                                                  @bind-Value="input.Choice"
                                                  AriaLabel="@name"
+                                                 Class="setting-field"
                                                  Styles="@(new() { Root = "width:min(100%, 26rem)" })" />
                                     break;
                                 default:
@@ -150,6 +155,7 @@
                                                   Rows="3"
                                                   MaxLength="@(setting.MaximumLength ?? -1)"
                                                   AriaLabel="@name"
+                                                  Class="setting-field"
                                                   Styles="@(new() { Root = "width:min(100%, 32rem)" })" />
                                     break;
                             }

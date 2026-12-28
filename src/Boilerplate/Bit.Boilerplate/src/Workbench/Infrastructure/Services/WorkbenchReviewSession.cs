@@ -3,10 +3,11 @@ using Bit.Bcrdt;
 namespace Boilerplate.Workbench.Infrastructure.Services;
 
 /// <summary>
-/// One circuit's copy of the review document, synced through the relay: the threads, page statuses, the agent and its tasks.
-/// Comments can always be written: on this machine, or from a browser an invite link was opened in (WorkbenchReviewers), they
-/// go into the document for the agent that connects, and from anywhere else they stay in the circuit. Everything else writes
-/// only in dev mode, for requests made on this machine.
+/// One circuit's copy of the review document, synced through the relay: the threads, the page statuses and the agents' tasks,
+/// with the agents that are online beside it. Comments can always be written: on this machine, or from a browser an invite link
+/// was opened in (WorkbenchReviewers), they go into the document for the agent that connects, and from anywhere else they stay
+/// in the circuit. Who saves comments also acts on the tasks. Page statuses, secrets and the public link need dev mode, for
+/// requests made on this machine.
 /// </summary>
 public sealed partial class WorkbenchReviewSession : IAsyncDisposable
 {
@@ -14,7 +15,9 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
     [AutoInject] private IConfiguration configuration = default!;
     [AutoInject] private IBcrdtCollaborationService collaboration = default!;
     [AutoInject] private WorkbenchReviewAttachments attachments = default!;
+    [AutoInject] private WorkbenchReviewPresence presence = default!;
     [AutoInject] private IStringLocalizer<WorkbenchStrings> localizer = default!;
+    [AutoInject] private IJSRuntime jsRuntime = default!;
 
     private (bool CanWrite, bool IsLocal, string? InviteCookie)? access;
     private Task? opening;
@@ -38,10 +41,17 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
     public bool SavesComments => Access.IsLocal || IsInvitedReviewer;
 
     /// <summary>
-    /// Whether this circuit is a reviewer elsewhere who opened an invite link: their comments reach the agent, nothing else
-    /// they do is saved. Checked against the current key each time, so deleting its file revokes an open circuit too.
+    /// Whether this circuit is a reviewer elsewhere who opened an invite link: their comments, their answers on the tasks and
+    /// their picks on a board reach the agent, and they delete nothing. Checked against the current key each time, so deleting
+    /// its file revokes an open circuit too.
     /// </summary>
     public bool IsInvitedReviewer => Access is { IsLocal: false, InviteCookie: { } cookie } && WorkbenchReviewers.IsInvited(cookie, configuration);
+
+    /// <summary>Whether an agent hears this circuit and answers it: the user on this machine in dev mode, or a reviewer they invited.</summary>
+    public bool ReachesAgents => CanWrite || IsInvitedReviewer;
+
+    // Whoever writes into the document from elsewhere was invited, also when the key is replaced meanwhile.
+    private bool IsGuest => Access.IsLocal is false;
 
     // Read together, as the request is only there when the circuit starts.
     private (bool CanWrite, bool IsLocal, string? InviteCookie) Access => access ??= httpContextAccessor.HttpContext is { } context
@@ -50,11 +60,15 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
 
     public bool IsOpen => document is not null;
 
+    /// <summary>The time zone the times are shown in: that of whoever views the page, who may be far from this machine, once it is known.</summary>
+    public TimeZoneInfo ViewerTimeZone { get; private set; } = TimeZoneInfo.Local;
+
     public IReadOnlyList<WorkbenchReviewThread> Threads { get; private set; } = [];
 
     public IReadOnlyDictionary<string, WorkbenchPageReview> Pages { get; private set; } = new Dictionary<string, WorkbenchPageReview>();
 
-    public WorkbenchReviewAgentInfo? Agent { get; private set; }
+    /// <summary>The agent that hears a page's comments, first of all one that works on them; null when none is online.</summary>
+    public WorkbenchReviewAgentInfo? AgentOf(string pageKey) => presence.Agents.Where(agent => agent.Hears(pageKey)).OrderByDescending(agent => agent.ThreadId is not null).FirstOrDefault();
 
     /// <summary>
     /// Opens the document once per circuit, under the reviewer's name for presence; calls made meanwhile wait for the same open,
@@ -76,16 +90,26 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
 
         document = await collaboration.OpenAsync(WorkbenchReviewDocument.Id, new() { User = new(id, reviewerName, BcrdtPresenceService.SuggestColor(id), null) }, CancellationToken.None);
         document.Changed += OnDocumentChanged;
+        presence.Changed += OnAgentsChanged;
+        document.Sync?.Synced += OnAgentsChanged;
 
-        Refresh();
+        // Said aloud, as what arrived while it opened is news to whoever listens.
+        OnCommentsChanged();
+
+        ViewerTimeZone = await WorkbenchTimes.ViewerTimeZone(jsRuntime, CancellationToken.None) ?? ViewerTimeZone;
     }
 
     public IEnumerable<WorkbenchReviewThread> ThreadsOf(string pageKey) => Threads.Where(t => t.PageKey == pageKey);
 
     public WorkbenchPageReview? PageOf(string pageKey) => Pages.GetValueOrDefault(pageKey);
 
-    /// <summary>Whether this circuit can answer, finish or delete a comment: on this machine any of them, and from elsewhere only its own.</summary>
-    public bool CanChange(string threadId) => SavesComments || visitorComments.GetMap("threads").GetMap(threadId) is not null;
+    /// <summary>Whether this circuit can answer or finish a comment: any of them where comments go into the document, and from elsewhere only its own.</summary>
+    public bool CanChange(string threadId) => SavesComments || IsKeptHere(threadId);
+
+    /// <summary>Whether this circuit can delete a comment: on this machine any of them, and from elsewhere only one it keeps itself.</summary>
+    public bool CanDelete(string threadId) => Access.IsLocal || IsKeptHere(threadId);
+
+    private bool IsKeptHere(string threadId) => visitorComments.GetMap("threads").GetMap(threadId) is not null;
 
     /// <summary>Adds a comment, with the view's page state when it goes into the document; returns its id, or null when it has no text or the document isn't open.</summary>
     public async Task<string?> AddThread(string pageKey, string query, WorkbenchReviewAnchor anchor, string author, string text, string? state)
@@ -113,17 +137,22 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
 
         var hasState = await attachments.SaveState(id, state);
 
-        document.Transact(_ => WorkbenchReviewDocument.AddThread(document.GetMap("threads"), id, pageKey, query, anchor, author, text, hasState), null);
+        document.Transact(_ => WorkbenchReviewDocument.AddThread(document.GetMap("threads"), id, pageKey, query, anchor, author, text, hasState, IsGuest), null);
 
         return id;
     }
 
-    public void Reply(string threadId, string author, string text)
+    /// <summary>Adds a reply to a comment; false when it has no text, or when the comment or the right to answer it is gone.</summary>
+    public bool Reply(string threadId, string author, string text)
     {
-        if (string.IsNullOrWhiteSpace(text))
-            return;
+        var added = false;
 
-        EditComments(threadId, threads => WorkbenchReviewDocument.AddMessage(threads, threadId, fromAgent: false, author, text));
+        if (string.IsNullOrWhiteSpace(text) is false)
+        {
+            EditComments(threadId, threads => added = WorkbenchReviewDocument.AddMessage(threads, threadId, fromAgent: false, author, text, IsGuest));
+        }
+
+        return added;
     }
 
     public void SetStatus(string threadId, WorkbenchReviewStatus status)
@@ -137,6 +166,9 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
     /// <summary>Deletes a comment and the page state saved with it.</summary>
     public void Delete(string threadId)
     {
+        if (CanDelete(threadId) is false)
+            return;
+
         EditComments(threadId, threads => threads.Delete(threadId));
         visitorStates.Remove(threadId);
 
@@ -170,6 +202,12 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
 
     private void OnDocumentChanged(BcrdtUpdateEventArgs args) => OnCommentsChanged();
 
+    private void OnAgentsChanged()
+    {
+        WatchAgent();
+        Changed?.Invoke();
+    }
+
     // Also when the document never opened, as a visitor's comments don't need it.
     private void OnCommentsChanged()
     {
@@ -189,7 +227,6 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
             return;
 
         Pages = WorkbenchReviewDocument.ReadPages(document.GetMap("pages"));
-        Agent = WorkbenchReviewDocument.ReadAgent(document.GetMap("agent"));
 
         RefreshTasks();
         RefreshShare();
@@ -204,8 +241,8 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
     {
         var now = DateTimeOffset.UtcNow;
         var nextGone = Tasks.Where(task => task.IsFinished is false).Select(task => task.SeenAt)
-                            .Append(Agent?.At)
                             .OfType<DateTimeOffset>()
+                            .Concat(presence.Agents.Select(agent => agent.At))
                             .Select(seen => seen + WorkbenchReviewAgentInfo.OnlineFor)
                             .Where(gone => gone > now)
                             .Select(gone => (DateTimeOffset?)gone)
@@ -239,6 +276,8 @@ public sealed partial class WorkbenchReviewSession : IAsyncDisposable
             return;
 
         document.Changed -= OnDocumentChanged;
+        presence.Changed -= OnAgentsChanged;
+        document.Sync?.Synced -= OnAgentsChanged;
         agentGoneTimer?.Dispose();
         await collaboration.CloseAsync(WorkbenchReviewDocument.Id);
     }

@@ -6,6 +6,9 @@ namespace Bit.Fabric.Tests.Infrastructure.Components;
 /// </summary>
 public static class AppMenuUtils
 {
+    /// <summary>The account menu's button, at the end of the top bar, after the sections' own drop menus.</summary>
+    public static ILocator MenuButton(IPage page) => page.Locator("header section .bit-drm-btn").First;
+
     /// <summary>
     /// Opens the account menu and clicks its entry named <paramref name="itemName"/>, opening the menu again for as long
     /// as the entry cannot be clicked.
@@ -16,14 +19,12 @@ public static class AppMenuUtils
     /// closed, so the entry is only waited for briefly before the menu is opened again.
     /// </para>
     /// </summary>
-    /// <summary>The account menu's button, at the end of the top bar, after the sections' own drop menus.</summary>
-    public static ILocator MenuButton(IPage page) => page.Locator("header section .bit-drm-btn").First;
-
     public static Task ClickItem(IPage page, string itemName)
     {
         return ClickItem(page, callout => callout.GetByRole(AriaRole.Button, new() { Name = itemName, Exact = true }));
     }
 
+    /// <inheritdoc cref="ClickItem(IPage, string)"/>
     public static async Task ClickItem(IPage page, Func<ILocator, ILocator> findItem)
     {
         var menuButton = MenuButton(page);

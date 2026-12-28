@@ -1,4 +1,3 @@
-using Bit.Fabric.Server.Api.Features.AppSettings;
 using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Bit.Fabric.Server.Api.Features.Tenants;
@@ -23,7 +22,6 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     [AutoInject] private IOptionsMonitor<BearerTokenOptions> bearerTokenOptions = default!;
     [AutoInject] private DistributedLockFactory distributedLockFactory = default!;
     [AutoInject] private AppUserClaimsPrincipalFactory userClaimsPrincipalFactory = default!;
-    [AutoInject] private AppSettingsStore appSettingsStore = default!;
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
     [AutoInject] private PushNotificationService pushNotificationService = default!;
 
@@ -324,9 +322,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var maxPrivilegedSessionsClaimValues = await userClaimsService.GetClaimValues<int?>(userId, AppClaimTypes.MAX_PRIVILEGED_SESSIONS, cancellationToken);
 
-        // The session's tenant's: a sign-in is anonymous, so AppSettings has the tenant of the domain it comes from instead.
-        var settings = appSettingsStore.GetSettings(userSession.TenantId);
-        var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? settings.Identity.MaxPrivilegedSessionsCount;
+        var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? AppSettings.Identity.MaxPrivilegedSessionsCount;
 
         var hasUnlimitedPrivilegedSessions = maxPrivilegedSessionsClaimValues.Any(v => v is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS)
             || maxPrivilegedSessionsCount is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS;
@@ -510,11 +506,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             {
                 userSession.TenantId = tenantId;
 
-                // The privileged flag is earned against the claims of ONE tenant: MAX_PRIVILEGED_SESSIONS lives on a
-                // role, and roles are tenant scoped (See UserClaimsService.GetClaims). It is also sticky, so without
-                // clearing it here a session that became privileged under one tenant's claims keeps it under every
-                // other tenant's - so a higher cap in one tenant (a tenant's t-admins are unlimited there) would
-                // lift it in every tenant, once per device. Cleared so it is re-earned below against the tenant the
+                // The privileged flag is earned against the claims of ONE tenant: a global admin may give a tenant's own
+                // user group a higher MAX_PRIVILEGED_SESSIONS (See UserClaimsService.GetClaims). It is also sticky, so
+                // without clearing it here a session that became privileged under one tenant's claims keeps it under every
+                // other tenant's, once per device. Cleared so it is re-earned below against the tenant the
                 // session is actually moving into (See UpdateUserSessionPrivilegeStatus).
                 userSession.Privileged = false;
             }

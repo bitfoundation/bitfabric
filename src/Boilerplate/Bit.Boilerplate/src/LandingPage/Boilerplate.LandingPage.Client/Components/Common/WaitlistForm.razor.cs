@@ -7,12 +7,15 @@ public partial class WaitlistForm
 {
     [AutoInject] private IWaitlistClient waitlistClient = default!;
     [AutoInject] private Document document = default!;
+    [AutoInject] private SessionStorage sessionStorage = default!;
+    [AutoInject] private ILogger<WaitlistForm> logger = default!;
+
+    // Where landing.js keeps what is typed before the form can take it
+    private const string DraftKey = "lp-waitlist-email";
 
     [Parameter, EditorRequired] public LandingSite Site { get; set; } = default!;
 
     [Parameter] public IReadOnlyList<LandingPlatform>? Platforms { get; set; }
-
-    [Parameter] public bool ShowName { get; set; }
 
     [Parameter] public bool ShowUpdates { get; set; } = true;
 
@@ -22,17 +25,34 @@ public partial class WaitlistForm
 
     [Parameter] public string? Class { get; set; }
 
+    [SupplyParameterFromQuery(Name = "utm_source")] public string? UtmSource { get; set; }
+
+    [SupplyParameterFromQuery(Name = "utm_medium")] public string? UtmMedium { get; set; }
+
+    [SupplyParameterFromQuery(Name = "utm_campaign")] public string? UtmCampaign { get; set; }
+
     private string? email;
-    private string? name;
     private string? website;
+    private bool hasDraft;
+    private (string? Source, string? Medium, string? Campaign) campaign;
     private bool wantsUpdates;
     private bool isSubmitting;
     private string? error;
     private bool isEmailInvalid;
-    private WaitlistJoinResult? result;
+    private bool isDone;
+    private bool shouldFocus;
+    private ElementReference doneTitle;
     private List<LandingPlatform> offeredPlatforms = [];
     private readonly HashSet<LandingPlatform> selectedPlatforms = [];
     private readonly Stopwatch stopwatch = new();
+
+    protected override void OnInitialized()
+    {
+        // Read as the form starts, since the page's own buttons lead to its sections without the query
+        campaign = (UtmSource, UtmMedium, UtmCampaign);
+
+        base.OnInitialized();
+    }
 
     protected override void OnParametersSet()
     {
@@ -47,15 +67,28 @@ public partial class WaitlistForm
         base.OnParametersSet();
     }
 
-    protected override void OnAfterRender(bool firstRender)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
             // The fill time counts from when the form can be used; the server turns away one sent too quickly
             stopwatch.Start();
+
+            if (await sessionStorage.GetItem(DraftKey) is { Length: > 0 } draft)
+            {
+                email ??= draft;
+                hasDraft = true;
+                StateHasChanged();
+            }
         }
 
-        base.OnAfterRender(firstRender);
+        if (shouldFocus)
+        {
+            shouldFocus = false;
+            await doneTitle.FocusAsync();
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
     }
 
     private void Toggle(LandingPlatform platform, bool selected)
@@ -88,34 +121,45 @@ public partial class WaitlistForm
 
         try
         {
-            var query = NavigationManager.ToAbsoluteUri(NavigationManager.Uri).Query.TrimStart('?')
-                .Split('&', StringSplitOptions.RemoveEmptyEntries)
-                .Select(pair => pair.Split('=', 2))
-                .ToDictionary(pair => pair[0], pair => pair.Length > 1 ? Uri.UnescapeDataString(pair[1]) : string.Empty, StringComparer.OrdinalIgnoreCase);
-
-            result = await waitlistClient.JoinAsync(new()
+            await waitlistClient.JoinAsync(new()
             {
                 Site = Site.Key,
                 Email = email!.Trim(),
-                Name = name,
                 Platforms = [.. selectedPlatforms.Select(p => p.ToString())],
                 WantsUpdates = wantsUpdates,
                 Culture = CurrentCulture.Name,
-                Source = query.GetValueOrDefault("utm_source"),
-                Medium = query.GetValueOrDefault("utm_medium"),
-                Campaign = query.GetValueOrDefault("utm_campaign"),
+                Source = campaign.Source,
+                Medium = campaign.Medium,
+                Campaign = campaign.Campaign,
                 Referrer = await document.GetReferrer(),
                 Website = website,
-                ElapsedMilliseconds = stopwatch.ElapsedMilliseconds
+                // A draft was typed before the form came alive, so its time isn't on the stopwatch
+                ElapsedMilliseconds = stopwatch.ElapsedMilliseconds + (hasDraft ? 2_000 : 0)
             }, CancellationToken.None);
+
+            await sessionStorage.RemoveItem(DraftKey);
+
+            // The heading takes the focus, as the button that had it is gone and a screen reader would say nothing. Set last,
+            // so the render right after it is the one that brings the heading
+            isDone = true;
+            shouldFocus = true;
         }
         catch (WaitlistException exp)
         {
             error = exp.Message;
+        }
+        catch (Exception exp)
+        {
+            // The mail server is down, or the like: the page and the typed address stay
+            LogJoinFailed(logger, exp, Site.Key);
+            error = Localizer[nameof(LandingStrings.WaitlistFailed)];
         }
         finally
         {
             isSubmitting = false;
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "A sign-up for {Site} failed")]
+    private static partial void LogJoinFailed(ILogger logger, Exception exception, string site);
 }

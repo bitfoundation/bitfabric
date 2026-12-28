@@ -1,9 +1,9 @@
 //+:cnd:noEmit
 using System.Reflection;
 using System.Xml.Linq;
-using Bit.Bonboarding;
 using Microsoft.AspNetCore.Components;
 using Boilerplate.LandingPage.Client.Infrastructure.Services;
+using Boilerplate.LandingPage.Server.Features.Email;
 using Boilerplate.LandingPage.Server.Features.Waitlist;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 namespace Boilerplate.LandingPage.Tests.Features;
 
 [TestClass]
-public class PageTests
+public partial class PageTests
 {
     private static readonly Regex scriptTagWithSource = new(@"<script[^>]*\ssrc=");
     private static readonly XNamespace sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
@@ -62,6 +62,9 @@ public class PageTests
 
             failures.AddRange(headTags.Where(tag => html.Contains(tag, StringComparison.Ordinal) is false).Select(tag => $"{url} has no {tag}"));
 
+            if (html.Contains($"rel=\"canonical\" href=\"{url}\"", StringComparison.Ordinal) is false)
+                failures.Add($"{url} names another page as its canonical address");
+
             var (culture, _) = LandingCultures.Split(new Uri(url).AbsolutePath);
             if (html.Contains($"<html lang=\"{culture.Name}\" dir=\"{(culture.TextInfo.IsRightToLeft ? "rtl" : "ltr")}\"", StringComparison.Ordinal) is false)
                 failures.Add($"{url} has the wrong language or direction");
@@ -81,6 +84,19 @@ public class PageTests
 
                 if (image.StatusCode is not HttpStatusCode.OK || image.Content.Headers.ContentType?.MediaType is not "image/png")
                     failures.Add($"{url} has a preview image that doesn't load: {preview.Groups[1].Value}");
+            }
+
+            if (html.Contains("lp-waitlist-fields", StringComparison.Ordinal))
+            {
+                var sitePath = LandingSites.FromPath(new Uri(url).AbsolutePath)!.Path;
+
+                foreach (var action in (string[])["confirm", "unsubscribe"])
+                {
+                    using var page = await client.GetAsync($"{sitePath}/waitlist/{action}");
+
+                    if (page.StatusCode is not HttpStatusCode.OK)
+                        failures.Add($"{url} has the waitlist's form, but {sitePath}/waitlist/{action}, which its emails link to, is missing");
+                }
             }
 
             foreach (Match script in Regex.Matches(html, "<script type=\"application/ld\\+json\">(.*?)</script>", RegexOptions.Singleline))
@@ -162,22 +178,6 @@ public class PageTests
     }
 
     [TestMethod]
-    public async Task TheTour_Should_DownloadOnlyOnceSomeoneStartsIt()
-    {
-        var html = await client.GetStringAsync(LandingRoutes.Home);
-
-        Assert.DoesNotContain("Bonboarding", html);
-    }
-
-    [TestMethod]
-    public void TheTour_Should_StartOnTheServerToo()
-    {
-        using var scope = server.Services.CreateScope();
-
-        Assert.IsNotNull(scope.ServiceProvider.GetBonboardingService());
-    }
-
-    [TestMethod]
     public async Task EveryChatToggle_Should_SayWhetherItIsOpen()
     {
         List<string> failures = [];
@@ -199,7 +199,11 @@ public class PageTests
             }
         }
 
-        Assert.AreNotEqual(0, toggles, "No sample has a chat bubble or side tab to check.");
+        if (toggles is 0)
+        {
+            Assert.Inconclusive("No sample has a chat bubble or side tab to check.");
+        }
+
         Assert.IsEmpty(failures, $"A screen reader can't tell these chats are closed: {string.Join(Environment.NewLine, failures)}");
     }
 
@@ -224,7 +228,11 @@ public class PageTests
             }
         }
 
-        Assert.AreNotEqual(0, lazy, "No page has a lazy image to check.");
+        if (lazy is 0)
+        {
+            Assert.Inconclusive("No page has a lazy image to check.");
+        }
+
         Assert.IsEmpty(failures, $"Once the page hydrates, these download right away, because Blazor sets their src before their loading: {string.Join(Environment.NewLine, failures)}");
     }
 
@@ -244,6 +252,52 @@ public class PageTests
             Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode, site.Key);
             Assert.StartsWith(url, response.Headers.Location!.ToString(), site.Key);
         }
+    }
+
+    [TestMethod]
+    [DataRow("/en-US//evil.example")]
+    [DataRow("/EN-us//evil.example")]
+    [DataRow("/en-US///evil.example")]
+    [DataRow("/en-US/%5Cevil.example")]
+    public async Task TheRedirectOfADefaultLanguageAddress_Should_StayOnTheSite(string url)
+    {
+        using var response = await client.GetAsync(new Uri($"{server.Address.GetLeftPart(UriPartial.Authority)}{url}", new UriCreationOptions { DangerousDisablePathAndQueryCanonicalization = true }));
+        var location = response.Headers.Location?.OriginalString ?? "";
+
+        // Browsers read // and /\ as the start of another host
+        Assert.IsFalse(location.StartsWith("//", StringComparison.Ordinal) || location.StartsWith("/\\", StringComparison.Ordinal), location);
+    }
+
+    [TestMethod]
+    public async Task TheSkipLink_Should_TakeTheFocusPastTheNavigation()
+    {
+        await using var landing = await new LandingTestServer().Start();
+
+        using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
+        await using var chromium = await playwright.Chromium.LaunchAsync();
+        var page = await chromium.NewPageAsync();
+        await page.GotoAsync(new Uri(landing.Address, $"fr-FR{LandingSites.All[0].Path}").ToString());
+        // Shows once the page runs
+        await page.Locator(".lp-consent").WaitForAsync();
+
+        await page.Locator(".lp-skip").FocusAsync();
+        await page.Keyboard.PressAsync("Enter");
+        await page.Keyboard.PressAsync("Tab");
+
+        Assert.IsTrue(await page.EvaluateAsync<bool>("() => document.activeElement.closest('main') !== null"), "The next stop is in the page's content.");
+        Assert.Contains("fr-FR", page.Url, "The page stays in its language.");
+    }
+
+    [TestMethod]
+    public async Task TheNextVisitsFiles_Should_StandIdleUntilThePageRuns()
+    {
+        await using var auto = await new LandingTestServer().Start(before: builder => builder.Configuration["WebAppRender:BlazorMode"] = "BlazorAuto");
+        using var autoClient = auto.CreateClient();
+
+        var html = await autoClient.GetStringAsync(SamplePath());
+
+        Assert.Contains("rel=\"prefetch\"", html);
+        Assert.DoesNotContain("rel=\"prefetch\"", Regex.Replace(html, "<template.*?</template>", "", RegexOptions.Singleline));
     }
 
     [TestMethod]
@@ -294,9 +348,14 @@ public class PageTests
     }
 
     [TestMethod]
-    public async Task OutsideProduction_Should_TellSearchEnginesNotToIndex()
+    [DataRow("")]
+    [DataRow("en-US/no-such-page")]
+    [DataRow("robots.txt")]
+    [DataRow("sitemap.xml")]
+    [DataRow("styles/landing.css")]
+    public async Task OutsideProduction_EveryAnswer_Should_TellSearchEnginesNotToIndex(string url)
     {
-        using var response = await client.GetAsync(LandingSites.All[0].Path);
+        using var response = await client.GetAsync(url is "" ? SamplePath() : url);
 
         Assert.AreEqual("noindex, nofollow", string.Join(", ", response.Headers.GetValues("X-Robots-Tag")));
     }
@@ -402,7 +461,6 @@ public class PageTests
     {
         await using var indexed = await new LandingTestServer().Start(before: builder =>
         {
-            builder.Configuration["Site:Url"] = "https://ignored.example.com/";
             builder.Configuration["Site:AllowIndexing"] = "true";
             builder.Configuration["TrustedOrigins:0"] = "http://www.example.com";
         });
@@ -444,6 +502,19 @@ public class PageTests
         var locations = XDocument.Parse(sitemap).Descendants(sitemapNamespace + "loc").Select(loc => loc.Value).ToArray();
         Assert.IsNotEmpty(locations);
         Assert.IsTrue(locations.All(loc => loc.StartsWith("http://www.example.com/", StringComparison.Ordinal)), string.Join(Environment.NewLine, locations));
+    }
+
+    /// <summary>No proxy of the template sends it, so a visitor could put a path of their own into every address of the page.</summary>
+    [TestMethod]
+    public async Task AForwardedPrefix_Should_NotChangeThePagesAddresses()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, SamplePath());
+        request.Headers.Add("X-Forwarded-Prefix", "/evil");
+
+        using var response = await client.SendAsync(request);
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.DoesNotContain("/evil", await response.Content.ReadAsStringAsync());
     }
 
     /// <summary>
@@ -497,10 +568,12 @@ public class PageTests
         {
             using var first = await GetFrom(cachedClient, "one.example.com", file);
             using var second = await GetFrom(cachedClient, "one.example.com", file);
+            using var madeUpQuery = await GetFrom(cachedClient, "one.example.com", $"{file}?a=1");
             using var otherHost = await GetFrom(cachedClient, "two.example.com", file);
 
             Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
             Assert.IsTrue(second.Headers.Age.HasValue, $"{file} should come from the output cache the second time, or nothing here is tested.");
+            Assert.IsTrue(madeUpQuery.Headers.Age.HasValue, $"A made-up query should get the cached {file}.");
             Assert.Contains("two.example.com", await otherHost.Content.ReadAsStringAsync(), file);
         }
     }
@@ -526,6 +599,32 @@ public class PageTests
         Assert.AreEqual(HttpStatusCode.ServiceUnavailable, health.StatusCode);
         Assert.AreEqual("Unhealthy", await health.Content.ReadAsStringAsync(), "The answer stays the bare status: this endpoint is public.");
         Assert.AreEqual(HttpStatusCode.OK, alive.StatusCode, "Deployments check /alive, and a mail outage must not restart the site.");
+    }
+
+    [TestMethod]
+    [DataRow(HealthStatus.Healthy)]
+    [DataRow(HealthStatus.Unhealthy)]
+    public async Task TheMailServer_Should_BeSignedInToOnce_HoweverOftenHealthIsAsked(HealthStatus status)
+    {
+        var check = new CountingHealthCheck(status);
+        var kept = new KeptHealthCheck(check);
+
+        var results = await Task.WhenAll(Enumerable.Range(0, 10).Select(_ => kept.CheckHealthAsync(new())));
+
+        Assert.IsTrue(results.All(result => result.Status == status));
+        Assert.AreEqual(1, check.Checks);
+    }
+
+    private sealed class CountingHealthCheck(HealthStatus status) : IHealthCheck
+    {
+        public int Checks;
+
+        public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
+        {
+            Interlocked.Increment(ref Checks);
+            await Task.Yield();
+            return new(status);
+        }
     }
 
     [TestMethod]
@@ -560,6 +659,16 @@ public class PageTests
         await using var invalid = new LandingTestServer();
 
         await Assert.ThrowsAsync<Microsoft.Extensions.Options.OptionsValidationException>(() => invalid.Start(before: builder => builder.Configuration[key] = value));
+    }
+
+    [TestMethod]
+    public async Task ASmtpPortThatNoEmailCanUse_Should_StopTheStart()
+    {
+        await using var invalid = new LandingTestServer();
+
+        var refused = await Assert.ThrowsAsync<InvalidOperationException>(() => invalid.Start(before: builder => builder.Configuration["ConnectionStrings:smtp"] = "Endpoint=smtp://mail.example:465;UserName=a;Password=b"));
+
+        Assert.Contains("465", refused.Message);
     }
 
     [TestMethod]

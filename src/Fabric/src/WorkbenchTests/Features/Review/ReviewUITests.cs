@@ -329,20 +329,24 @@ public class ReviewUITests : ReviewPageTest
 
         var delete = ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DeleteComment });
 
+        var forGood = ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DeleteCommentConfirm });
+
         await Press(delete);
-        await Expect(delete).ToContainTextAsync(WorkbenchStrings.DeleteCommentConfirm);
+        await Expect(forGood).ToBeVisibleAsync();
 
         // Opening another thread takes the question back.
         await OpenThread(other);
         await OpenThread(text);
 
-        await Expect(delete).Not.ToContainTextAsync(WorkbenchStrings.DeleteCommentConfirm);
+        await Expect(forGood).ToHaveCountAsync(0);
+
+        // A double press deletes nothing: its second click lands on Delete again or on Cancel, which stands in its place.
+        await delete.DblClickAsync();
+        await OpenThread(other);
+        await OpenThread(text);
 
         await Press(delete);
-        await Expect(delete).ToContainTextAsync(WorkbenchStrings.DeleteCommentConfirm);
-        await Expect(ThreadWith(text)).ToBeVisibleAsync();
-
-        await Press(delete);
+        await Press(forGood);
 
         await Expect(ThreadWith(text)).ToHaveCountAsync(0);
         await Expect(Pin(id)).ToHaveCountAsync(0);
@@ -387,7 +391,7 @@ public class ReviewUITests : ReviewPageTest
 
         await OpenReview();
 
-        await Expect(ThreadWith(text).Locator(".thread-element")).ToContainTextAsync(SomeSpot.Component!);
+        await Expect(ThreadWith(text).Locator(".thread-element")).ToContainTextAsync(SomeSpot.Text!);
         await Expect(ThreadWith(text).Locator(".thread-view")).ToContainTextAsync(WorkbenchStrings.ThemeDark);
 
         await OpenThread(text);

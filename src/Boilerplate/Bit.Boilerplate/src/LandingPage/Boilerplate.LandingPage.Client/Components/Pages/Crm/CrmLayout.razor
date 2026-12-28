@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 
 <div class="lp-site lp-crm">
-    <a class="lp-skip" href="#main">@L[nameof(LandingStrings.SkipToContent)]</a>
+    <SkipLink />
 
     <LandingNav Site="CrmSite.Info" Links="links" ShowSignIn>
         <Brand><CrmLogo /><span>Brightlane</span></Brand>
@@ -43,5 +43,4 @@
     </LandingChat>
 
     <ConsentBanner SitePath="@CrmSite.Path" />
-    <LanguageSuggestion />
 </div>

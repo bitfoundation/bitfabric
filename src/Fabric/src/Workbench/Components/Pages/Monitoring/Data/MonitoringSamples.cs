@@ -9,9 +9,9 @@ namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 /// of history, incidents, scans, an SLA, a status page and alerts. Everything is placed relative to the current minute
 /// and drawn from a stable hash, so every run tells the same story: an online shop that is down with nobody on it yet,
 /// its Test needing reconnecting and its Staging disconnected, a notes app whose email fails while someone is on it, an
-/// invoicing SaaS in maintenance, a team's tasks app that needs reconnecting, a deliveries app just connected, your own
-/// app healthy, a writing app with a cache in the way and parts not configured, and an inventory app someone
-/// disconnected. An agency watches six more.
+/// invoicing SaaS in maintenance, a team's tasks app that needs reconnecting, a deliveries app just connected with its
+/// Test still without a report, your own app healthy, a writing app with a cache in the way and parts not configured,
+/// and an inventory app someone disconnected. An agency watches six more.
 /// </summary>
 public static partial class MonitoringSamples
 {
@@ -47,6 +47,7 @@ public static partial class MonitoringSamples
         Ledgerline(now),
         Crewboard(now),
         Parcelpoint(now),
+        ParcelpointTest(now),
         YourProject(now),
         YourProjectTest(now),
         Inkpad(now),

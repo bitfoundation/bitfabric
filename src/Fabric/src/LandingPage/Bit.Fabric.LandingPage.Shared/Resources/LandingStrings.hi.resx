@@ -619,4 +619,7 @@
   <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
     <value>स्वचालित स्लाइड शो शुरू करें</value>
   </data>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>सामग्री पर जाएँ</value>
+  </data>
 </root>

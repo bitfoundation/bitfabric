@@ -279,6 +279,12 @@
     <data name="ReduceMotion" xml:space="preserve">
         <value>کاهش حرکت</value>
     </data>
+    <data name="IncreaseContrast" xml:space="preserve">
+        <value>افزایش کنتراست</value>
+    </data>
+    <data name="ReduceTransparency" xml:space="preserve">
+        <value>کاهش شفافیت</value>
+    </data>
     <data name="ColorVision" xml:space="preserve">
         <value>دید رنگ</value>
     </data>
@@ -319,7 +325,10 @@
         <value>دریافت شد. به محض این‌که یک عامل هوش مصنوعی وصل شود، این کار برایتان انجام می‌شود. برای وصل شدنش کافی است به هوش مصنوعی‌ای که استفاده می‌کنید بگویید پروژه Workbench را اجرا کند.</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
-        <value>این نسخه اشتراکی است، پس نظرتان فقط در همین تب می‌ماند. در پروژه خودتان کافی است به هوش مصنوعی‌ای که استفاده می‌کنید بگویید پروژه Workbench را اجرا کند تا به نظرهایی مثل این رسیدگی کند.</value>
+        <value>این لینک فقط برای دیدن است، پس نظرتان فقط در همین تب می‌ماند و با بارگذاری دوباره از بین می‌رود. کسی که لینک را فرستاده می‌تواند لینکی برای نظر دادن به شما بدهد.</value>
+    </data>
+    <data name="CommentNotSaved" xml:space="preserve">
+        <value>نظرتان ذخیره نشد. متن هنوز همین‌جاست؛ کمی بعد دوباره امتحان کنید.</value>
     </data>
     <data name="AgentListening" xml:space="preserve">
         <value>{0} گوش‌به‌زنگ نظرهاست</value>
@@ -496,7 +505,7 @@
         <value>نظر دادن روی صفحه</value>
     </data>
     <data name="ReplyNotifications" xml:space="preserve">
-        <value>وقتی عامل جواب داد خبرم کن</value>
+        <value>وقتی عاملی جواب داد یا کاری با من داشت خبرم کن</value>
     </data>
     <data name="NotificationsBlocked" xml:space="preserve">
         <value>مرورگر اعلان‌های این سایت را مسدود کرده است. در تنظیمات سایت اجازه‌اش را بدهید.</value>
@@ -544,7 +553,7 @@
         <value>جای‌نگهدارهای داخل آکولاد را همان‌طور که در متن اصلی آمده‌اند نگه دارید، وگرنه صفحه نمی‌تواند این متن را نشان دهد.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>بی‌صدا کردن صدای پاسخ‌های عامل</value>
+        <value>بی‌صدا کردن صداهای میز کار</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>فقط برای تغییرهای سریع/ساده. هر چیز دیگری را در زبانه بازبینی بنویسید تا عامل انجامش دهد.</value>
@@ -646,7 +655,7 @@
         <value>تایپ با صدا</value>
     </data>
     <data name="DictateIn" xml:space="preserve">
-        <value>به‌جای تایپ، بگویید ({0})</value>
+        <value>به‌جای تایپ، بگویید ({0}). شاید مرورگرتان چیزی را که می‌شنود برای سازنده‌اش بفرستد.</value>
     </data>
     <data name="StopDictation" xml:space="preserve">
         <value>توقف گوش دادن</value>
@@ -678,9 +687,6 @@
     <data name="ShareSharedWith" xml:space="preserve">
         <value>به اشتراک گذاشته شده با {0}</value>
     </data>
-    <data name="ShareNeedsAgent" xml:space="preserve">
-        <value>برای اشتراک‌گذاری باید عاملی به میز کار وصل باشد</value>
-    </data>
     <data name="ShareAsking" xml:space="preserve">
         <value>در حال درخواست لینک از عامل‌تان…</value>
     </data>
@@ -692,6 +698,9 @@
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
         <value>هنوز هیچ عاملی آن را برنداشته. اگر عامل‌تان برنداشت، در چت از آن بخواهید میز کار را با bit share به اشتراک بگذارد.</value>
+    </data>
+    <data name="ShareNotMade" xml:space="preserve">
+        <value>عامل‌تان این را برداشته ولی هنوز لینک را نفرستاده. در چت از آن بپرسید، یا لغو کنید و دوباره بخواهید.</value>
     </data>
     <data name="ShareQrCode" xml:space="preserve">
         <value>کد QR لینک</value>
@@ -712,7 +721,7 @@
         <value>فقط {0} می‌تواند آن را باز کند، هر کدام پس از کدی که Cloudflare برایش ایمیل می‌کند. تا وقتی این کامپیوتر، میز کار و bit share عامل روشن بمانند کار می‌کند.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
-        <value>چه کاری می‌توانند بکنند</value>
+        <value>با این لینک می‌توانند</value>
     </data>
     <data name="ShareViewOnly" xml:space="preserve">
         <value>فقط دیدن</value>
@@ -721,7 +730,7 @@
         <value>دیدن و نظر دادن</value>
     </data>
     <data name="ShareProgressNote" xml:space="preserve">
-        <value>لینک «پیشرفت کارها» کارهای عامل‌ها را به آن‌ها نشان می‌دهد و می‌گذارد به عامل‌ها جواب بدهند و پیام بفرستند.</value>
+        <value>این لینک کارهای عامل‌ها را هم به آن‌ها نشان می‌دهد و می‌گذارد به عامل‌ها جواب بدهند و پیام بفرستند.</value>
     </data>
     <data name="ShareStop" xml:space="preserve">
         <value>توقف اشتراک‌گذاری</value>
@@ -755,6 +764,9 @@
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
         <value>هیچ عاملی به میز کار وصل نیست. از عامل‌تان بخواهید آن را اجرا کند.</value>
+    </data>
+    <data name="ShareMayHaveStopped" xml:space="preserve">
+        <value>هیچ عاملی وصل نیست، پس شاید این لینک دیگر کار نکند. پیش از فرستادن، یک بار بازش کنید.</value>
     </data>
     <data name="ShareTryAgain" xml:space="preserve">
         <value>دوباره امتحان کنید</value>

@@ -106,15 +106,15 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
    Gallery page has (`/` and `/{culture:nonfile}`) instead of the ones built from `Path`. Its other pages then answer
    at `/about`, `/fa-IR/about` and so on.
 3. Delete `Components/Pages/Gallery/`, every other sample's folder, styles, images and chat facts, and their entries
-   in `LandingSites.cs` and the project file. When Minimal is one of them, give its host in the Workbench
-   (`src/Workbench/Components/Pages/LandingPages/MinimalHost.razor`) the sample you keep instead, with its catalog
-   entry and its strings in `WorkbenchTextEdits` and its test. `Components/Layout/SiteLayout.razor` and the gallery's
-   texts left in `Resources/LandingStrings` and `ChatStrings` go with the gallery when nothing else uses them, and so
-   does its chat (`LandingChatPrompts.GetGallery`, the `ShowSamples` tool in `LandingChatService`,
+   in `LandingSites.cs` and the project file. The Workbench shows whatever samples are left; when Minimal is one of the
+   deleted, give its tests of the landing page (`src/WorkbenchTests`, where they name `MinimalStrings`) the texts of the
+   sample you keep. `Components/Layout/SiteLayout.razor` and the gallery's texts left in `Resources/LandingStrings` and
+   `ChatStrings` go with the gallery when nothing else uses them, and so does its chat
+   (`LandingChatPrompts.GetGallery`, the `ShowSamples` tool in `LandingChatService`,
    `Components/Chat/LandingChatSamples` and the `Gallery` handling in `LandingChatSurface`) and its tour:
    `Components/Tour/`, `<LandingTour />` in `Components/Routes.razor`, `LandingTourLauncher` and its registration, and
    the `Bit.Bonboarding` lines and `Components/Tour/**` in the client's project file. The tests of what is deleted go
-   with it.
+   with it: for the gallery and its tour, `GalleryTests.cs`.
 4. Replace the sample's name, logo, texts, images (its link preview included), company details, store links and chat
    facts with the product's, in every language, and give it the product's brand, or the look of a site the user points
    to, through the palette, fonts and shapes in its `Styles/sites/_<sample>.scss`.
@@ -124,15 +124,16 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 ## 5. Launch and the waitlist
 
 - **Before launch**, platforms are `ComingSoon` or `PreOrder` in `<Sample>Site.cs`, and the page collects a waitlist:
-  the visitor confirms by email, and every email has an unsubscribe link.
+  the visitor confirms by email, and every email has an unsubscribe link, which removes them from the list.
 - **The waitlist is kept in memory** until the project gives it a home: implement `IWaitlistStore` in
   `src/LandingPage/Boilerplate.LandingPage.Server/Features/Waitlist/WaitlistStore.cs` over the app's API, a database
   or the user's mailing list service, and register it. Point this out before launch, since every restart empties the
   list.
 - **To launch**, set each platform that is out to `Live` with its store link, and the App Store app id for the rating.
-  The page then shows the store badges, the QR code and the smart download link instead of the waitlist. Send the
-  launch announcement (`WaitlistService.SendLaunchAnnouncementAsync`) to the confirmed entries from wherever the list
-  is kept, once.
+  Where a page has a `WaitlistForm`, put `StoreBadges` in its place once no platform is coming soon any more, and
+  change the button and the texts that lead to it. Then send the launch announcement
+  (`WaitlistService.SendLaunchAnnouncementAsync`) to every entry from wherever the list is kept: it goes only to who
+  confirmed and waits for a platform that is out, and once to each.
 - Emails go through the `smtp` connection string, the same format as the app's server, and a deployment gives it the
   app's own, `SMTP_CONNECTION_STRING`.
 

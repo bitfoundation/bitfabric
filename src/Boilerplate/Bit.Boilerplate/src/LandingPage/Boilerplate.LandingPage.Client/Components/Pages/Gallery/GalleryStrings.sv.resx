@@ -130,7 +130,7 @@
         <value>Landningssidor, redo att bli dina</value>
     </data>
     <data name="GalleryDescription" xml:space="preserve">
-        <value>Exempel på landningssidor för nio sorters produkter: väntelistor och länkar till appbutiker, AI-chatt, två språk, mörkt läge och sidor som en sökmotor kan läsa.</value>
+        <value>Exempel på landningssidor för nio sorters produkter: väntelistor och länkar till appbutiker, AI-chatt, många språk, mörkt läge och sidor som en sökmotor kan läsa.</value>
     </data>
     <data name="GalleryLede" xml:space="preserve">
         <value>Varje exempel är en komplett webbplats för en annan sorts produkt, före eller efter lanseringen. Öppna dem som ligger närmast din och ta det du behöver från vart och ett.</value>
@@ -184,7 +184,7 @@
         <value>Din landningssida</value>
     </data>
     <data name="GalleryHowResultBody" xml:space="preserve">
-        <value>Din agent sätter ihop den med projektets agent skills, på båda språken, och den driftsätts med resten av projektet.</value>
+        <value>Din agent sätter ihop den med projektets agent skills, på alla språk, och den driftsätts med resten av projektet.</value>
     </data>
     <data name="GalleryScoresTitle" xml:space="preserve">
         <value>Fullt betyg, på en telefon</value>

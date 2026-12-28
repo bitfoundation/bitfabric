@@ -1,11 +1,13 @@
 using System.Text.Json;
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
+using Boilerplate.Workbench.Components.Shell;
 
 namespace Boilerplate.Workbench.Infrastructure.Services;
 
 /// <summary>
 /// Where the pages' stores save their state: the browser's IndexedDB, under a key prefix per view, so a view comes back as it
-/// was left. A preview that restores a snapshot for a screenshot reads and writes nothing. A board's store saved in the
+/// was left. What was typed and not sent is in the tab's own storage instead, as two tabs that share one list of it would
+/// each save theirs over the other's. A preview that restores a snapshot for a screenshot reads and writes nothing. A board's store saved in the
 /// Workbench's own window, by the user the agent works for, is also written to the board's file, where the agent reads it
 /// (WorkbenchBoardFiles).
 /// </summary>
@@ -18,6 +20,7 @@ public sealed partial class WorkbenchStateStorage : IBlexStorage, IAsyncDisposab
 
     [AutoInject] private IJSRuntime jsRuntime = default!;
     [AutoInject] private IndexedDb indexedDb = default!;
+    [AutoInject] private SessionStorage sessionStorage = default!;
     [AutoInject] private NavigationManager navigationManager = default!;
     [AutoInject] private ILogger<WorkbenchStateStorage> logger = default!;
     [AutoInject] private WorkbenchBoardFiles boardFiles = default!;
@@ -37,7 +40,7 @@ public sealed partial class WorkbenchStateStorage : IBlexStorage, IAsyncDisposab
 
         try
         {
-            return await database.Get<string>(StoreName, KeyOf(key)).AsTask().WaitAsync(cancellationToken);
+            return await (IsOfTheTab(key) ? sessionStorage.GetItem(KeyOf(key)) : database.Get<string>(StoreName, KeyOf(key)).AsTask()).WaitAsync(cancellationToken);
         }
         catch (JsonException exp)
         {
@@ -77,7 +80,7 @@ public sealed partial class WorkbenchStateStorage : IBlexStorage, IAsyncDisposab
 
         try
         {
-            await database.Put(StoreName, value, KeyOf(key)).AsTask().WaitAsync(cancellationToken);
+            await (IsOfTheTab(key) ? sessionStorage.SetItem(KeyOf(key), value) : database.Put(StoreName, value, KeyOf(key)).AsTask()).WaitAsync(cancellationToken);
         }
         catch (Exception exp) when (IsStorageFailure(exp, cancellationToken))
         {
@@ -98,7 +101,7 @@ public sealed partial class WorkbenchStateStorage : IBlexStorage, IAsyncDisposab
 
         try
         {
-            await database.Delete(StoreName, KeyOf(key)).AsTask().WaitAsync(cancellationToken);
+            await (IsOfTheTab(key) ? sessionStorage.RemoveItem(KeyOf(key)) : database.Delete(StoreName, KeyOf(key)).AsTask()).WaitAsync(cancellationToken);
         }
         catch (Exception exp) when (IsStorageFailure(exp, cancellationToken))
         {
@@ -125,6 +128,8 @@ public sealed partial class WorkbenchStateStorage : IBlexStorage, IAsyncDisposab
             ? $"{KeyPrefix}user-{WorkbenchUrls.ReadQuery(navigationManager.Uri, "user") ?? "0"}/{key}"
             : $"{KeyPrefix}{key}";
     }
+
+    private static bool IsOfTheTab(string key) => key.EndsWith(WorkbenchDraftStore.StoreName, StringComparison.Ordinal);
 
     /// <summary>Whether this preview restores a snapshot for a screenshot.</summary>
     private bool IsCapture => isCapture ??= WorkbenchUrls.ReadQuery(navigationManager.Uri, WorkbenchUrls.SnapshotQueryKey) is not null;

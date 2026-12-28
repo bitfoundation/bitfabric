@@ -235,9 +235,7 @@ public partial class AppIdentityOptions : IdentityOptions
     /// <inheritdoc cref="AuthPolicies.PRIVILEGED_ACCESS"/>
     /// </summary>
     [Range(AppQuotas.UNLIMITED, int.MaxValue)]
-    [EditableSetting(nameof(AppStrings.AppSettingMaxPrivilegedSessionsCount), AppSettingGroup.Security,
-        Scope = AppSettingScope.Tenant,
-        Description = nameof(AppStrings.AppSettingMaxPrivilegedSessionsCountDescription))]
+    [EditableSetting(nameof(AppStrings.AppSettingMaxPrivilegedSessionsCount), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingMaxPrivilegedSessionsCountDescription))]
     public int MaxPrivilegedSessionsCount { get; set; }
 
     /// <summary>
@@ -330,9 +328,7 @@ public class OpenAIOptions
 
     /// <summary>Calls are hung up after this; billed per minute.</summary>
     [Range(typeof(TimeSpan), "00:00:30", "1.00:00:00")]
-    [EditableSetting(nameof(AppStrings.AppSettingRealtimeMaxCallDuration), AppSettingGroup.AI,
-        Scope = AppSettingScope.Tenant,
-        Description = nameof(AppStrings.AppSettingRealtimeMaxCallDurationDescription))]
+    [EditableSetting(nameof(AppStrings.AppSettingRealtimeMaxCallDuration), AppSettingGroup.AI, Description = nameof(AppStrings.AppSettingRealtimeMaxCallDurationDescription))]
     public TimeSpan RealtimeMaxCallDuration { get; set; }
 }
 

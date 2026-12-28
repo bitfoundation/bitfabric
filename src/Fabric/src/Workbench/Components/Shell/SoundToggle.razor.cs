@@ -1,6 +1,6 @@
 namespace Bit.Fabric.Workbench.Components.Shell;
 
-/// <summary>Mutes or unmutes the tone, and the notification's sound, that announce the agent's replies.</summary>
+/// <summary>Mutes or unmutes the Workbench's sounds: for the agents' replies, for what waits for the user and for a task that ends.</summary>
 public partial class SoundToggle
 {
     [AutoInject] private WorkbenchStore store = default!;

@@ -178,7 +178,7 @@
         <value>Ya está hecho</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Continúa con tu día. {0} sigue trabajando y un aviso sonoro te llamará cuando haya algo que te toque decidir o hacer.</value>
+        <value>Continúa con tu día. {0} sigue trabajando y el título de esta pestaña cuenta lo que te toca decidir o hacer.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Pasos</value>
@@ -222,6 +222,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>Eliminar esta tarea</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>Detener esta tarea</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>Esta tarea ha terminado. Para continuar, escribe a {0} en su chat.</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>¿Eliminarla para siempre?</value>
     </data>
@@ -233,9 +239,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>Esta tarea ya no existe. Puede que su agente la terminara y la quitara.</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>Añadir una nota</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>Tu respuesta</value>
@@ -331,7 +334,7 @@
         <value>Te llama cuando te necesita</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Suena un aviso cuando un agente te pregunta algo, salvo que el banco de trabajo esté en silencio, y el título de la pestaña cuenta lo que te espera. Activa las notificaciones en la pestaña de revisión de una página para recibirlas incluso en otra aplicación.</value>
+        <value>Suena un aviso cuando un agente te pregunta algo, salvo que el banco de trabajo esté en silencio, y el título de la pestaña cuenta lo que te espera. Activa las notificaciones en la actividad de una tarea o en la pestaña de revisión de una página para recibirlas incluso en otra aplicación.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>Este banco de trabajo muestra el código de {0}</value>

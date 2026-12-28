@@ -48,7 +48,7 @@ public class ProgressUITests : ProgressPageTest
             [new("domain", "Which domain should Test use?", null, "text", null, "test.example.com")],
             "Started"), CancellationToken.None);
 
-        var cursor = (await Agent.GetTask(id!, CancellationToken.None))!.Cursor;
+        var cursor = (await Agent.GetTask(id!, CancellationToken.None))!.NewestEvent;
 
         await OpenProgress($"progress/{id}");
 
@@ -131,6 +131,35 @@ public class ProgressUITests : ProgressPageTest
     }
 
     [TestMethod]
+    public async Task TwoTabs_Should_EachKeepWhatIsBeingWrittenThere()
+    {
+        var (id, _) = await Agent.Create("Claude Code", new(null, "Deploy to Test", null, null, null, null, null, null, null), CancellationToken.None);
+        var (other, _) = await Agent.Create("Codex", new(null, "Loyalty points", null, null, null, null, null, null, null), CancellationToken.None);
+
+        await OpenProgress($"progress/{id}");
+        await Page.Locator(".activity").GetByRole(AriaRole.Textbox).FillAsync("Use the cheapest plan.");
+
+        // Opened while the first one's words are there, and written in after them.
+        var tab = await Context.NewPageAsync();
+        await tab.GotoAsync(new Uri(Server.Address, $"progress/{other}").ToString());
+        await Expect(tab.Locator(".progress-content")).ToHaveAttributeAsync("data-guide", "none");
+        await tab.Locator(".activity").GetByRole(AriaRole.Textbox).FillAsync("Points never expire.");
+
+        foreach (var (page, words) in new[] { (Page, "Use the cheapest plan."), (tab, "Points never expire.") })
+        {
+            // Kept a moment after the last key.
+            await page.WaitForFunctionAsync("words => Object.values(sessionStorage).some(value => value.includes(words))", words);
+            await page.ReloadAsync();
+
+            await Expect(page.Locator(".activity").GetByRole(AriaRole.Textbox)).ToHaveValueAsync(words);
+        }
+
+        await tab.GotoAsync(new Uri(Server.Address, $"progress/{id}").ToString());
+        await Expect(tab.Locator(".progress-content")).ToHaveAttributeAsync("data-guide", "none");
+        await Expect(tab.Locator(".activity").GetByRole(AriaRole.Textbox)).ToHaveValueAsync("");
+    }
+
+    [TestMethod]
     public async Task ASecret_Should_BePastedHereGoWhereTheQuestionSaysAndNeverShowAgain()
     {
         const string secret = "cf_ui_secret_93d1";
@@ -142,7 +171,7 @@ public class ProgressUITests : ProgressPageTest
             [new("token", "Your Cloudflare token", "Create it under [API Tokens](https://dash.cloudflare.com/profile/api-tokens).", null, null, null, Secret: new("file", null, null))],
             null), CancellationToken.None);
 
-        var cursor = (await Agent.GetTask(id!, CancellationToken.None))!.Cursor;
+        var cursor = (await Agent.GetTask(id!, CancellationToken.None))!.NewestEvent;
 
         await OpenProgress($"progress/{id}");
 
@@ -151,7 +180,7 @@ public class ProgressUITests : ProgressPageTest
         var store = token.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressSecretStore });
 
         await Expect(token).ToContainTextAsync(string.Format(WorkbenchStrings.ProgressSecretToFile, "Claude Code"));
-        await Expect(field).ToHaveAttributeAsync("type", "password");
+        await Expect(field).ToHaveCSSAsync("-webkit-text-security", "disc");
         await Expect(store).ToBeDisabledAsync();
         await Expect(token.Locator(".dictation")).ToHaveCountAsync(0);
 

@@ -6,8 +6,9 @@ namespace Bit.Fabric.Workbench.Components.Progress;
 /// </summary>
 public partial class ProgressPlan
 {
-    // A plan longer than this many lines shows its start, with a button to show the rest.
+    // A plan longer than this many lines or characters shows its start, with a button to show the rest.
     private const int PreviewLines = 24;
+    private const int PreviewLength = 2000;
 
     private static readonly BitMarkdownPipeline pipeline = new BitMarkdownPipelineBuilder().UseAutoIdentifiers(anchorLinks: false)
                                                                                           .UseAdvanced()
@@ -28,7 +29,7 @@ public partial class ProgressPlan
     /// <summary>The language the task is written in, like <c>fa</c>.</summary>
     [Parameter] public string? Language { get; set; }
 
-    private bool IsLong => Markdown.AsSpan().Count('\n') > PreviewLines;
+    private bool IsLong => Markdown.Length > PreviewLength || Markdown.AsSpan().Count('\n') > PreviewLines;
 
     private string Direction => WorkbenchTextDirection.Of(Markdown, TaskDirection);
 

@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 
 <div class="lp-site lp-minimal">
-    <a class="lp-skip" href="#main">@L[nameof(LandingStrings.SkipToContent)]</a>
+    <SkipLink />
 
     <LandingNav Site="MinimalSite.Info">
         <Brand><MinimalLogo /><span>Notch</span></Brand>
@@ -24,5 +24,4 @@
                  HandoffUrl="@($"mailto:{MinimalSite.Info.Company.Email}")" />
 
     <ConsentBanner SitePath="@MinimalSite.Path" />
-    <LanguageSuggestion />
 </div>

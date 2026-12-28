@@ -68,7 +68,7 @@ public partial class UserConfiguration : IEntityTypeConfiguration<User>
         const string storeAdminUserName = "store-admin";
         const string storeAdminEmail = "store-admin@bitfabric.co";
 
-        // The default store tenant's admin (See TenantMembershipConfiguration and UserRoleConfiguration).
+        // The seeded team's admin (See TenantMembershipConfiguration and UserRoleConfiguration).
         builder.HasData([new User
         {
             Id = Guid.Parse("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5"),
@@ -90,7 +90,7 @@ public partial class UserConfiguration : IEntityTypeConfiguration<User>
         const string storeUserUserName = "store-user";
         const string storeUserEmail = "store-user@bitfabric.co";
 
-        // A regular (non-admin) member of the default store tenant, assigned to the members user-group.
+        // A regular (non-admin) member of the seeded team, assigned to the members user-group.
         // (See UserRoleConfiguration and TenantMembershipConfiguration).
         builder.HasData([new User
         {

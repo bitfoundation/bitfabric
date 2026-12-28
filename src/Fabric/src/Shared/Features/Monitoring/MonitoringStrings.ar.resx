@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>تمت الموافقة. يقرأ bit Fabric حالة تطبيقك لأول مرة…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>لم تتم إضافة المشروع</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>أضفه مرة أخرى</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>لم يكتمل الربط</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>عنوان تطبيقك</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>العنوان الذي يفتحه عملاؤك. يعثر bit Fabric على مكان تقرير الحالة الخاص به، ثم يطلب منك الموافقة عليه في صفحة تسجيل الدخول الخاصة بتطبيقك.</value>
+    <value>العنوان الذي يسجّل فيه الناس الدخول إلى تطبيقك. يعثر bit Fabric على تقرير حالته، ثم يطلب منك الموافقة عليه هناك.</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>ابحث عن تطبيقي</value>
@@ -254,7 +251,7 @@
     <value>تقرير الحالة الخاص به موجود على خادمه،</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>فريقك يراقبه بالفعل؛ والموافقة مرة أخرى تعيد ربطه.</value>
+    <value>إنه موجود بالفعل في {0}؛ والموافقة مرة أخرى تعيد ربطه.</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>إذا كان بالفعل أحد مشاريع فريقك، فسينضم إلى ذلك المشروع بمجرد موافقتك.</value>
@@ -272,19 +269,19 @@
     <value>الموافقة في تطبيقك</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>يطلب منك تطبيقك تسجيل الدخول بالتحقق بخطوتين والموافقة على قراءة سلامته. وبحكم التصميم، لا تصل بياناته ولا مستخدموه أبدًا إلى bit Fabric.</value>
+    <value>يطلب منك تطبيقك تسجيل الدخول بالتحقق بخطوتين والموافقة على ما يقرؤه bit Fabric، وهو مذكور أدناه.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>لم يستجب أي تطبيق bit Fabric هناك</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>إذا كان مصنوعًا باستخدام bit Fabric لكنه أقدم، فإن تحديثه يتيح له مشاركة حالته:</value>
+    <value>إذا كان هذا تطبيقك ومصنوعًا بإصدار أقدم من bit Fabric، فأعطِ هذا لمساعد الذكاء الاصطناعي لديك أو لمن بناه:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>لم يستجب {0}</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>تحقق من عدم وجود خطأ إملائي في العنوان، ومن أن التطبيق منشور ويفتح في متصفحك. ثم حاول مرة أخرى.</value>
+    <value>تحقق من عدم وجود خطأ إملائي في العنوان، ومن أن التطبيق منشور ويفتح في متصفحك. إذا كان يفتح، فقد يكون جدار حماية أو وسيلة حماية أخرى أمامه يحجب bit Fabric. ثم حاول مرة أخرى.</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>جارٍ تحميل المشروع</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>إعادة الربط</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>إعادة ربط {0}</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>ذاكرة تخزين مؤقت تجيب بدلًا من صفحتك الرئيسية</value>
@@ -446,10 +446,10 @@
     <value>لا يقبل تسجيل الدخول في تطبيقك الموافقات من التطبيقات الأخرى بعد.</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>انتهت صلاحية هذه الموافقة. أضف المشروع مرة أخرى.</value>
+    <value>انتهت صلاحية هذه الموافقة.</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>بدأ شخص آخر هذه الموافقة. أضف المشروع مرة أخرى.</value>
+    <value>بدأ شخص آخر هذه الموافقة، أو بدأت لفريق آخر.</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>تم رفض الموافقة في تطبيقك.</value>
@@ -542,7 +542,7 @@
     <value>افتحها مرة أخرى</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>لا يذكر {0} أنه تطبيق مصنوع باستخدام قالب bit platform: فمثل هذا التطبيق يخبر بمكان خادمه في &#x2066;/.well-known/bit-app/v1.json&#x2069;.</value>
+    <value>هل {0} هو موقعك الإلكتروني؟ جرّب العنوان الذي يسجّل فيه الناس الدخول إلى تطبيقك، مثل app.yourcompany.com.</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} أجزاء</value>
@@ -2153,7 +2153,7 @@
     <value>غير متصل</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>نسي bit Fabric موافقته ولا يقرأ شيئًا. ويُحتفظ بسجله حتى تعيد توصيله.</value>
+    <value>نسي bit Fabric موافقته ولا يقرأ شيئًا. يبقى سجله، ويستمر عندما تعيد ربطه.</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>أعد التوصيل كشخص آخر</value>
@@ -2162,7 +2162,10 @@
     <value>نعم، افصل {0}</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>ينسى bit Fabric موافقته ويتوقف عن الفحص والتنبيه والمسح، ويحتفظ بالسجل. وتنتهي جلسة تسجيل دخوله في تطبيقك عند انتهاء صلاحيتها؛ ولإنهائها الآن، أزلها من إعدادات تطبيقك، ضمن الجلسات.</value>
+    <value>ينسى bit Fabric موافقته ويتوقف عن الفحص والتنبيه والمسح، ويحتفظ بالسجل.</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>تنتهي جلسة تسجيل دخول bit Fabric في تطبيقك عند انتهاء صلاحيتها؛ ويمكن لمن وافق عليها إنهاؤها فورًا من إعدادات تطبيقك، ضمن الجلسات.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>الفحص</value>
@@ -2195,7 +2198,10 @@
     <value>تجري الفحوصات الأولى من كل موقع يُراقَب منه.</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>استجابت كل المواقع. سيفحص bit Fabric تطبيقك كل دقيقة من الآن فصاعدًا.</value>
+    <value>اكتملت الفحوصات الأولى من كل المواقع. سيفحص bit Fabric تطبيقك كل دقيقة من الآن فصاعدًا.</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>لم تستجب كل المواقع بعد. ستظهر البقية في علامة التبويب «المواقع» في المشروع.</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>الفحوصات الأولى</value>
@@ -2605,6 +2611,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>كم يستغرق كل جزء ليستجيب</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>ما هو مفعّل وما هو معطّل من ميزات تطبيقك وإعداداته، دون أي سر</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>لا يقرأ أبدًا بياناتك أو مستخدميك أو كودك</value>
   </data>
@@ -2645,7 +2654,7 @@
     <value>رفض تطبيقك تجديد موافقة bit Fabric ({0}).</value>
   </data>
   <data name="MonitoringConnectionNoLongerAccepted" xml:space="preserve">
-    <value>لم يعد تطبيقك يقبل موافقة bit Fabric: {0}</value>
+    <value>لم يعد تطبيقك يقبل موافقة bit Fabric: &#x2068;{0}&#x2069;</value>
   </data>
   <data name="MonitoringConnectionApprovalWithdrawn" xml:space="preserve">
     <value>لم يعد تطبيقك يعرف موافقة bit Fabric: فقد سُحبت، أو أُعيد تعيين بيانات تطبيقك.</value>
@@ -2660,7 +2669,7 @@
     <value>منذ ساعة، يفشل تطبيقك في تقديم تقرير السلامة إلى bit Fabric ({0})، رغم أنه يقول إنه يعمل.</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>لا يزال يتحقق كل دقيقة من أن التطبيق يعمل.</value>
+    <value>لا يزال bit Fabric يتحقق كل دقيقة من أن التطبيق يعمل، ويحاول قراءة تقريره مجددًا كل 15 دقيقة.</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>استكشاف الأخطاء وإصلاحها</value>
@@ -2729,7 +2738,7 @@
     <value>اعرض كل جزء</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>أضف خادمًا إلى {0}</value>
+    <value>أضف بيئة إلى {0}</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>ترخيص كل مشروع. يطبع bit الرابط الذي يجدده، مجانًا، قبل انتهائه بشهر.</value>
@@ -2744,7 +2753,7 @@
     <value>البيئات</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>أضف خادمك</value>
+    <value>أضف بيئة</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>راقب تطبيقه</value>

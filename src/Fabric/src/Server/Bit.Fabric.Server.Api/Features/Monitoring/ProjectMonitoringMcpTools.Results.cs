@@ -233,7 +233,7 @@ public partial class ProjectMonitoringMcpTools
 
     /// <summary>
     /// <c>Note</c>: Why no new deployment shows right now, when bit Fabric can't read the app.<br/>
-    /// <c>SettingsNow</c>: The app's settings as it reported them last, at <c>SettingsReadAt</c>: right after its last deployment, or in the daily read since.<br/>
+    /// <c>SettingsNow</c>: The app's settings as it reported them last. <c>SettingsReadAt</c>: When it was last asked for them: right after its last deployment, or in the daily read since.<br/>
     /// <c>HasOlder</c>: Older deployments are left out; ask for more.
     /// </summary>
     public sealed record DeploymentList(ProjectRef Project, string? Note, DateTimeOffset? SettingsReadAt, JsonElement? SettingsNow, Deployment[] Deployments, bool HasOlder);

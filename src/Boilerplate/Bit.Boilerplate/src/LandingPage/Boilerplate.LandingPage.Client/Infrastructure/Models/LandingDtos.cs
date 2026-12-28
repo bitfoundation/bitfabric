@@ -6,8 +6,6 @@ public sealed record WaitlistJoinRequest
 
     public string Email { get; init; } = string.Empty;
 
-    public string? Name { get; init; }
-
     public string[] Platforms { get; init; } = [];
 
     public bool WantsUpdates { get; init; }
@@ -27,12 +25,6 @@ public sealed record WaitlistJoinRequest
     public long ElapsedMilliseconds { get; init; }
 }
 
-public sealed record WaitlistJoinResult(int Position, bool AlreadyJoined, bool ConfirmationSent);
-
-public sealed record WaitlistTokenRequest(string Token);
-
-public sealed record WaitlistConfirmResult(bool Confirmed, int Position);
-
 public sealed record StoreListing
 {
     public string? Name { get; init; }
@@ -50,9 +42,6 @@ public sealed record StoreListing
 
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(WaitlistJoinRequest))]
-[JsonSerializable(typeof(WaitlistJoinResult))]
-[JsonSerializable(typeof(WaitlistTokenRequest))]
-[JsonSerializable(typeof(WaitlistConfirmResult))]
 [JsonSerializable(typeof(StoreListing))]
 public partial class LandingJsonContext : JsonSerializerContext
 {

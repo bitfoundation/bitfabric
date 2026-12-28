@@ -305,6 +305,8 @@ public partial class WorkbenchStore
             Accent = previous.Accent != current.Accent ? current.Accent : target.Accent,
             TextScale = previous.TextScale != current.TextScale ? current.TextScale : target.TextScale,
             ReducedMotion = previous.ReducedMotion != current.ReducedMotion ? current.ReducedMotion : target.ReducedMotion,
+            MoreContrast = previous.MoreContrast != current.MoreContrast ? current.MoreContrast : target.MoreContrast,
+            ReducedTransparency = previous.ReducedTransparency != current.ReducedTransparency ? current.ReducedTransparency : target.ReducedTransparency,
             Vision = previous.Vision != current.Vision ? current.Vision : target.Vision
         };
 

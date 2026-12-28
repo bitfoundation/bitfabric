@@ -22,6 +22,7 @@ public partial class AddProjectPage
     private string? connectError;
     private AddressProbeResultDto? probe;
     private Action? unsubscribe;
+    private BitButton approveButton = default!;
 
     [AutoInject] private IMonitoringsController monitoringsController = default!;
     [AutoInject] private Clipboard clipboard = default!;
@@ -42,7 +43,7 @@ public partial class AddProjectPage
     /// <summary>The app's address, from Settings' "Reconnect as someone else", looked for at once.</summary>
     [Parameter, SupplyParameterFromQuery(Name = "address")] public string? Address { get; set; }
 
-    /// <summary>The project the environment joins, from its page's "Add your server"; empty for a new project.</summary>
+    /// <summary>The project the environment joins, from its page's "Add an environment"; empty for a new project.</summary>
     [Parameter, SupplyParameterFromQuery(Name = "project")] public Guid? ProjectId { get; set; }
 
     [AutoInject] private Bit.Fabric.Shared.Features.Projects.IProjectsController projectsController = default!;
@@ -54,7 +55,7 @@ public partial class AddProjectPage
     /// The one the app says it is, once found; before that, and for an app that doesn't say, Production, unless the project
     /// has it: then Test, then Staging (bitfabric-internal/specs/monitoring.md).
     /// </summary>
-    private string environment = "Production";
+    private string? environment;
 
     private static readonly string[] environmentChoices = ["Production", "Test", "Staging"];
 
@@ -62,7 +63,20 @@ public partial class AddProjectPage
 
     private static string BackIcon => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitIconName.Forward : BitIconName.Back;
 
-    private const string UpgradePrompt = "Upgrade this project to the newest bit platform release with the template-diff skill, then run the build and the tests.";
+    private const string UpgradePrompt = "Upgrade this project to the newest bit platform release with the template-diff skill, then run the build and the tests, and check that the app answers at /.well-known/bit-app/v1.json.";
+
+    /// <summary>A reconnect and a new environment aren't new projects, and are called what they are.</summary>
+    private string Title => probe is { IsAlreadyAdded: true } ? Localizer[nameof(AppStrings.MonitoringReconnectProject), probe.WatchedProjectName ?? ""]
+        : joining is not null ? Localizer[nameof(AppStrings.MonitoringAddAnEnvironmentTo), joining.Name ?? ""]
+        : Localizer[nameof(AppStrings.MonitoringAddAProject)];
+
+    private string? ResultTitle => probe?.Outcome switch
+    {
+        null => null,
+        AddressProbeOutcome.Found => Localizer[nameof(AppStrings.MonitoringFoundApp), probe.AppTitle ?? Host(probe.Address)].Value,
+        AddressProbeOutcome.NotFound => Localizer[nameof(AppStrings.MonitoringNoAppAnswered)].Value,
+        _ => Localizer[nameof(AppStrings.MonitoringAddressDidNotAnswer), Host(probe.Address) is { Length: > 0 } host ? host : address ?? ""].Value
+    };
 
     protected override async Task OnInitAsync()
     {
@@ -73,7 +87,6 @@ public partial class AddProjectPage
         if (ProjectId is { } projectId && Connected is null && IsCallback is false)
         {
             joining = await projectsController.GetProject(projectId, null, CurrentCancellationToken);
-            environment = environmentChoices.FirstOrDefault(choice => joining.Monitorings.Any(taken => string.Equals(taken.Environment, choice, StringComparison.OrdinalIgnoreCase)) is false) ?? "";
         }
     }
 
@@ -86,24 +99,21 @@ public partial class AddProjectPage
             // Reconnecting from Settings: the app's address is known, so it is looked for right away.
             if (Connected is null && string.IsNullOrWhiteSpace(Address) is false)
             {
-                await Find();
-                StateHasChanged();
+                try
+                {
+                    await Find();
+                }
+                finally
+                {
+                    StateHasChanged(); // The button's turning too, when the address couldn't be asked about.
+                }
             }
 
             return;
         }
 
         // Once, in the browser: the code can be exchanged only once, so a prerender must not spend it.
-        try
-        {
-            var project = await monitoringsController.CompleteConnect(new() { State = State, Code = Code, Error = Error, Iss = Iss, TimeZoneId = TimeZoneService.CurrentTimeZone.Id }, CurrentCancellationToken);
-            ShowConnected(project);
-        }
-        catch (KnownException exp)
-        {
-            connectError = exp.Message;
-            StateHasChanged();
-        }
+        await Finish(State, Code, Error, Iss);
     }
 
     private async Task Find()
@@ -111,31 +121,46 @@ public partial class AddProjectPage
         if (isProbing || string.IsNullOrWhiteSpace(address))
             return;
 
+        var asked = address;
         isProbing = true;
-        CancelApproval();
+        ForgetResult();
 
         try
         {
-            probe = await monitoringsController.ProbeAddress(new() { Address = address }, CurrentCancellationToken);
-            name = probe.WatchedProjectName ?? probe.AppTitle ?? Host(probe.Address);
+            var found = await monitoringsController.ProbeAddress(new() { Address = asked }, CurrentCancellationToken);
 
-            // Approving an address already watched reconnects that environment and keeps its name, so the page shows it.
-            if (probe.IsAlreadyAdded)
-            {
-                environment = probe.WatchedEnvironment ?? "Production";
-            }
-            // Otherwise the one the app says it is, unless the project it joins already has that one.
-            else if (probe.Environment is { } reported
-                     && joining?.Monitorings.Any(taken => string.Equals(taken.Environment, reported, StringComparison.OrdinalIgnoreCase)) is not true)
-            {
-                environment = reported;
-            }
+            if (address != asked)
+                return; // Another address was typed meanwhile.
+
+            probe = found;
+            name = found.WatchedProjectName ?? found.AppTitle ?? (Host(found.Address) is { Length: > 100 } host ? host[..100] : Host(found.Address));
+            environment = EnvironmentOf(found);
         }
         finally
         {
             isProbing = false;
         }
     }
+
+    /// <summary>What the page shows is about the address in its field, so another address starts over.</summary>
+    private void ForgetResult()
+    {
+        probe = null;
+        connectError = null;
+        CancelApproval();
+    }
+
+    private string EnvironmentOf(AddressProbeResultDto found)
+    {
+        // Approving an address already watched reconnects that environment and keeps its name, so the page shows it.
+        if (found.IsAlreadyAdded)
+            return found.WatchedEnvironment ?? "Production";
+
+        return found.Environment is { } reported && IsFree(reported) ? reported : environmentChoices.FirstOrDefault(IsFree) ?? "";
+    }
+
+    /// <summary>Whether the project the environment joins, if any, has none of that name yet.</summary>
+    private bool IsFree(string choice) => joining?.Monitorings.Any(taken => string.Equals(taken.Environment, choice, StringComparison.OrdinalIgnoreCase)) is not true;
 
     private async Task Connect()
     {
@@ -157,16 +182,23 @@ public partial class AddProjectPage
             {
                 Address = probe.Address,
                 Name = name,
-                ProjectId = joining?.Id,
+                ProjectId = ProjectId,
                 Environment = string.IsNullOrWhiteSpace(environment) ? null : environment.Trim(),
                 LocalHttpPort = port is -1 ? null : port,
                 LocalHttpNonce = localHttpServer.CreateExternalSignInNonce()
             }, CurrentCancellationToken);
 
+            if (unsubscribe is null)
+                return; // Cancelled, or another address was typed, meanwhile.
+
             isWaitingForApproval = true;
 
             // The customer's own app, where they sign in and approve.
             await externalNavigationService.NavigateTo(start.AuthorizeUrl!);
+        }
+        catch (Exception exp)
+        {
+            ShowError(exp);
         }
         finally
         {
@@ -190,26 +222,52 @@ public partial class AddProjectPage
         var query = AppQueryStringCollection.Parse(url[queryIndex..]);
         string? Value(string key) => query.TryGetValue(key, out var value) && value?.ToString() is { Length: > 0 } text ? text : null;
 
+        await Finish(Value("state"), Value("code"), Value("error"), Value("iss"));
+    }
+
+    private async Task Finish(string? state, string? code, string? error, string? iss)
+    {
         try
         {
-            var project = await monitoringsController.CompleteConnect(new() { State = Value("state"), Code = Value("code"), Error = Value("error"), Iss = Value("iss"), TimeZoneId = TimeZoneService.CurrentTimeZone.Id }, CurrentCancellationToken);
+            var project = await monitoringsController.CompleteConnect(new() { State = state, Code = code, Error = error, Iss = iss, TimeZoneId = TimeZoneService.CurrentTimeZone.Id }, CurrentCancellationToken);
             isWaitingForApproval = false;
             ShowConnected(project);
         }
-        catch (KnownException exp)
+        catch (Exception exp)
         {
-            connectError = exp.Message;
-            isWaitingForApproval = false;
-            StateHasChanged();
+            ShowError(exp);
         }
     }
+
+    /// <summary>On the page, where it stays beside what to change, rather than in a box that is gone once closed.</summary>
+    private void ShowError(Exception exp)
+    {
+        if (exp is not KnownException)
+        {
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
+
+        connectError = exp is KnownException ? exp.Message : Localizer[nameof(AppStrings.UnknownException)];
+        CancelApproval();
+        StateHasChanged();
+    }
+
+    /// <summary>The form again, as a new page: this one stays the same component, which looks for the address only as it opens.</summary>
+    private void TryAgain()
+        => NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameters(PageUrls.AddProject, new Dictionary<string, object?> { ["address"] = Address, ["project"] = ProjectId }), forceLoad: true);
 
     /// <summary>
     /// The last step, in place of the approval's answer in the address, which can't be spent twice. It gets the project a new
     /// environment was added to, so it can say when the app's report put it in another; a reconnect keeps its own project.
     /// </summary>
     private void ShowConnected(MonitoringDto project)
-        => NavigationManager.NavigateTo($"{PageUrls.AddProject}?connected={project.Id}{(ProjectId is { } addedTo && probe is { IsAlreadyAdded: false } ? $"&project={addedTo}" : "")}", replace: true);
+        => NavigationManager.NavigateTo($"{PageUrls.AddProject}?connected={project.Id}{(ProjectId is { } addedTo && probe is not { IsAlreadyAdded: true } ? $"&project={addedTo}" : "")}", replace: true);
+
+    private async Task Cancel()
+    {
+        CancelApproval();
+        await approveButton.FocusAsync(); // The button pressed goes, and the keyboard's place with it.
+    }
 
     private void CancelApproval()
     {

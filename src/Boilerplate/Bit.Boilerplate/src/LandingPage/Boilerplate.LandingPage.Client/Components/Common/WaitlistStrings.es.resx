@@ -120,9 +120,6 @@
     <data name="WaitlistEmailLabel" xml:space="preserve">
         <value>Correo electrónico</value>
     </data>
-    <data name="WaitlistNameLabel" xml:space="preserve">
-        <value>Nombre (opcional)</value>
-    </data>
     <data name="WaitlistPlatformsLabel" xml:space="preserve">
         <value>Avísame cuando salga para</value>
     </data>
@@ -142,10 +139,13 @@
         <value>Revisa tu bandeja de entrada</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>Hemos enviado un enlace de confirmación a {0}. Ábrelo para conservar tu puesto: el número {1}.</value>
+        <value>Hemos enviado un correo a {0}. Ábrelo para completar tu inscripción.</value>
+    </data>
+    <data name="WaitlistOtherAddress" xml:space="preserve">
+        <value>Usar otra dirección</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>Ya estás en la lista, con el número {0}.</value>
+        <value>Ya estás en la lista, así que no tienes que hacer nada más. Tendrás noticias nuestras el día del lanzamiento.</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>¿Conoces a alguien a quien también le interese?</value>
@@ -163,7 +163,7 @@
         <value>Ya estás en la lista</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>Gracias por confirmar. Tienes el número {0} y tendrás noticias nuestras el día del lanzamiento.</value>
+        <value>Gracias por confirmar. Tendrás noticias nuestras el día del lanzamiento.</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>¿Salir de la lista de espera?</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>Confirmar mi correo</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>Tienes el número {0} de la lista.</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>¿No te has apuntado? Ignora este correo y no pasará nada.</value>

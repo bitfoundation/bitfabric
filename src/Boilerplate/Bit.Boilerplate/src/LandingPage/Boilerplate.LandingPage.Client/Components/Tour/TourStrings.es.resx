@@ -220,10 +220,10 @@
         <value>El mismo asistente, esta vez como una pestaña en el borde de la página: un clic lo abre en un panel lateral.</value>
     </data>
     <data name="LanguagesTitle" xml:space="preserve">
-        <value>Dos idiomas, en ambas direcciones</value>
+        <value>Muchos idiomas, en ambas direcciones</value>
     </data>
     <data name="LanguagesBody" xml:space="preserve">
-        <value>Cada página está en inglés y en persa, de derecha a izquierda incluido, cada una en su propia dirección, y a un visitante cuyo navegador prefiere el otro idioma se le ofrece una vez. Desactiva la localización y el sitio queda solo en inglés.</value>
+        <value>Cada página está en todos los idiomas de este menú, de derecha a izquierda incluido, cada una en su propia dirección, y a un visitante cuyo navegador prefiere otro idioma se le ofrece. Desactiva la localización y el sitio queda solo en inglés.</value>
     </data>
     <data name="ThemeTitle" xml:space="preserve">
         <value>Claro y oscuro</value>
@@ -271,7 +271,7 @@
         <value>Opciones de privacidad</value>
     </data>
     <data name="PrivacyBody" xml:space="preserve">
-        <value>Los errores se notifican desde el primer momento; las estadísticas de velocidad y uso, solo con consentimiento y sin cookies. Los visitantes pueden cambiar su elección aquí en cualquier momento.</value>
+        <value>Los errores y la velocidad de las páginas se notifican desde el primer momento; las estadísticas de uso, solo con consentimiento y sin cookies. Los visitantes pueden cambiar su elección aquí en cualquier momento.</value>
     </data>
     <data name="LegalTitle" xml:space="preserve">
         <value>Páginas legales, ya redactadas</value>

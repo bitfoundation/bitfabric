@@ -1,19 +1,30 @@
 @* [mirror] the page around every page - keep in sync with: *@
 @* - src/Client/Bit.Fabric.Client.Core/Components/Layout/AppShell.razor *@
 @inherits LayoutComponentBase
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<LandingStrings> Localizer
 
 @* TrackScrollState lifts the top bar and, where the browser can't follow the scroll in CSS, takes the bottom bar away
    once the page leaves its top; the named scroll timeline lets the bottom bar follow the scroll (See LandingNavBar.razor.scss). *@
 <BitAppShell PersistScroll TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
-    <main id="main">
+    <div class="site">
+        @* The page's own address, since the document's base is the home page. Blazor only scrolls to the anchor. *@
+        <a class="skip" href="@($"{new Uri(NavigationManager.Uri).AbsolutePath}#main")" onclick="document.getElementById('main').focus()">@Localizer[nameof(LandingStrings.SkipToContent)]</a>
+
         <LandingHeader />
 
-        <div class="body">
-            @Body
-        </div>
+        <main id="main" tabindex="-1">
+            @* The page's title, which LandingPageData puts here; a page that gives none has a heading of its own, such as the
+               home page's hero *@
+            <SectionOutlet SectionName="@LandingPageData.TitleSectionName" />
+
+            <div class="body">
+                @Body
+            </div>
+        </main>
 
         <LandingNavBar />
-    </main>
+    </div>
 </BitAppShell>
 
 <LandingAssistantPanel />

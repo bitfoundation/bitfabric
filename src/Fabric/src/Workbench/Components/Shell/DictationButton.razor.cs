@@ -15,6 +15,11 @@ public partial class DictationButton
     private string before = string.Empty;
     private string heard = string.Empty;
     private string hearing = string.Empty;
+    // Whether the sentence being heard was corrected or sent before its end, so the rest of it is left out: each result brings
+    // the whole sentence again.
+    private bool isSentenceTaken;
+    // What dictation last put in the field; anything else there was typed, or cleared by Send, since.
+    private string? written;
 
     [AutoInject] private SpeechRecognition speechRecognition = default!;
     [AutoInject] private WorkbenchStore store = default!;
@@ -86,6 +91,8 @@ public partial class DictationButton
         before = string.IsNullOrWhiteSpace(Value) ? string.Empty : Value.TrimEnd();
         heard = string.Empty;
         hearing = string.Empty;
+        isSentenceTaken = false;
+        written = Value;
         isListening = true;
 
         var start = ++starts;
@@ -115,6 +122,22 @@ public partial class DictationButton
         if (isListening is false)
             return;
 
+        // Somebody corrected the text, or sent it: go on from what stands there now.
+        if (Value != written)
+        {
+            before = string.IsNullOrWhiteSpace(Value) ? string.Empty : Value.TrimEnd();
+            heard = string.Empty;
+            isSentenceTaken |= hearing.Length > 0;
+            hearing = string.Empty;
+            written = Value;
+        }
+
+        if (isSentenceTaken)
+        {
+            isSentenceTaken = result.IsFinal is false;
+            return;
+        }
+
         if (result.IsFinal)
         {
             heard = Join(heard, result.Transcript.Trim());
@@ -125,7 +148,9 @@ public partial class DictationButton
             hearing = result.Transcript.Trim();
         }
 
-        await ValueChanged.InvokeAsync(Join(Join(before, heard), hearing));
+        written = Join(Join(before, heard), hearing);
+
+        await ValueChanged.InvokeAsync(written);
     });
 
     /// <summary>A refused microphone and a missing connection say so; silence and a stop just end it.</summary>

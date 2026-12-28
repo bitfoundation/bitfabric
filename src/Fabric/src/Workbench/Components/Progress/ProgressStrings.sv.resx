@@ -169,7 +169,7 @@
         <value>Klart</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Fortsätt med din dag. {0} jobbar vidare, och en ljudsignal kallar tillbaka dig när det finns något du behöver bestämma eller göra.</value>
+        <value>Fortsätt med din dag. {0} jobbar vidare, och flikens titel räknar det du behöver bestämma eller göra.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Steg</value>
@@ -213,6 +213,12 @@
     <data name="ProgressDelete" xml:space="preserve">
         <value>Ta bort uppgiften</value>
     </data>
+    <data name="ProgressStop" xml:space="preserve">
+        <value>Stoppa uppgiften</value>
+    </data>
+    <data name="ProgressTaskOver" xml:space="preserve">
+        <value>Den här uppgiften är avslutad. Skriv till {0} i dess chatt för att fortsätta.</value>
+    </data>
     <data name="ProgressDeleteConfirm" xml:space="preserve">
         <value>Ta bort för gott?</value>
     </data>
@@ -224,9 +230,6 @@
     </data>
     <data name="ProgressTaskGone" xml:space="preserve">
         <value>Uppgiften finns inte längre. Agenten kan ha avslutat och tagit bort den.</value>
-    </data>
-    <data name="ProgressAddNote" xml:space="preserve">
-        <value>Lägg till en notering</value>
     </data>
     <data name="ProgressAnswerPlaceholder" xml:space="preserve">
         <value>Ditt svar</value>
@@ -313,7 +316,7 @@
         <value>Den kallar på dig när den behöver dig</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Ett ljud spelas när en agent frågar dig något, om inte arbetsbänken är ljudlös, och flikens titel räknar det som väntar på dig. Slå på aviseringar på en sidas granskningsflik för att få en även i en annan app.</value>
+        <value>Ett ljud spelas när en agent frågar dig något, om inte arbetsbänken är ljudlös, och flikens titel räknar det som väntar på dig. Slå på aviseringar i en uppgifts aktivitet eller på en sidas granskningsflik för att få en även i en annan app.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
         <value>Den här arbetsbänken visar koden i {0}</value>

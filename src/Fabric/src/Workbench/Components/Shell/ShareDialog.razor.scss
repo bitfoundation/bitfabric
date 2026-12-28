@@ -8,6 +8,11 @@
     flex-direction: column;
 }
 
+// Addresses read left to right in every language; their labels and hints read as the page does.
+.share-dialog ::deep input {
+    direction: ltr;
+}
+
 .share-head {
     gap: 0.5rem;
     display: flex;

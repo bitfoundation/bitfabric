@@ -2,15 +2,22 @@ using Bit.Butil;
 
 namespace Boilerplate.LandingPage.Client.Components.Common;
 
-public partial class LanguageSuggestion
+public partial class LanguageSuggestion : IDisposable
 {
-    private const string DismissedKey = "lp-language-suggestion-dismissed";
+    /// <summary>Set once the visitor closed the suggestion, or picked a language themselves (See Routes).</summary>
+    public const string DismissedKey = "lp-language-suggestion-dismissed";
 
     [AutoInject] private Navigator navigator = default!;
     [AutoInject] private LocalStorage localStorage = default!;
 
     private CultureInfo? suggested;
-    private string? target;
+
+    protected override void OnInitialized()
+    {
+        NavigationManager.LocationChanged += OnLocationChanged;
+
+        base.OnInitialized();
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -22,11 +29,7 @@ public partial class LanguageSuggestion
 
             if (preferred is not null && preferred.Name != CurrentCulture.Name)
             {
-                var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
-                var (_, path) = LandingCultures.Split(uri.AbsolutePath);
-
                 suggested = preferred;
-                target = $"{LandingCultures.Localize(path, preferred)}{uri.Query}";
                 StateHasChanged();
             }
         }
@@ -34,9 +37,24 @@ public partial class LanguageSuggestion
         await base.OnAfterRenderAsync(firstRender);
     }
 
+    // The page the visitor is on, so the link follows every move within the site
+    private string Target(CultureInfo culture)
+    {
+        var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
+
+        return $"{LandingCultures.Localize(LandingCultures.Split(uri.AbsolutePath).Path, culture)}{uri.Query}";
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args) => InvokeAsync(StateHasChanged);
+
     private async Task Dismiss()
     {
         suggested = null;
         await localStorage.SetItem(DismissedKey, "true");
+    }
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
     }
 }

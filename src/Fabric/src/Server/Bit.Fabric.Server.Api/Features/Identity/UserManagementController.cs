@@ -155,27 +155,12 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
             sessionsToRevokeQuery = sessionsToRevokeQuery.Where(us => us.TenantId == tenantId);
         }
 
-        var userSessionsToRevoke = await RemoveSessions(sessionsToRevokeQuery, cancellationToken);
+        var userSessionsToRevoke = await DbContext.RemoveSessions(sessionsToRevokeQuery, cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
         await RevokeSessions(userSessionsToRevoke, cancellationToken);
     }
-
-    /// <summary>The next SaveChanges deletes them, each with its row in the activity log.</summary>
-    private async Task<List<UserSession>> RemoveSessions(IQueryable<UserSession> query, CancellationToken cancellationToken)
-    {
-        var userSessions = await query.ToListAsync(cancellationToken);
-
-        foreach (var userSession in userSessions)
-        {
-            DbContext.UserSessions.Remove(userSession);
-            await DbContext.AuditSessionRevoked(userSession, cancellationToken);
-        }
-
-        return userSessions;
-    }
-
 
     /// <summary>
     /// Only a global admin may act on another global admin - the rule <see cref="Delete"/> already applies, extended to

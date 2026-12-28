@@ -34,7 +34,7 @@ public partial class AppChatbot
     /// Shows the user a form in the chat for leaving their contact details, so a human operator can follow up. The panel
     /// draws it from this call's arguments (See HumanFollowUpCard). No [McpServerTool]: the form needs the app's chat panel.
     /// </summary>
-    [Description("Shows the user a form inside the chat for leaving their contact details, so a human operator can follow up on an issue you could not resolve. Use it instead of asking for an email address or phone number yourself.")]
+    [Description("Shows the user a form inside the chat for leaving their contact details, so a human operator can follow up on an issue you could not resolve, or when the user asks for a person or wants to give the team feedback. Use it instead of asking for an email address or phone number yourself.")]
     private async Task<string?> RequestHumanFollowUp(
         [Required, Description("A summary of the conversation so far in at most three sentences, written in the user's language")] string conversationSummary,
         CancellationToken cancellationToken = default)
@@ -165,6 +165,39 @@ public partial class AppChatbot
         {
             serviceProvider.GetRequiredService<ApiServerExceptionHandler>().Handle(exp);
             return null;
+        }
+    }
+
+    /// <summary>
+    /// Has the user confirm it's them in the window the app's pages ask with, for a tool that reads what such a page shows
+    /// (See <see cref="AuthPolicies.ELEVATED_ACCESS"/>). Once they did, the rest of the answer or the call runs as the
+    /// session that says so; when they didn't, nothing changes and the tool finds the policy still unmet.
+    /// </summary>
+    private async Task AskForElevatedAccess(CancellationToken cancellationToken)
+    {
+        if (signalRConnectionId is null) return;
+
+        try
+        {
+            var accessToken = await hubContext.Clients.Client(signalRConnectionId)
+                .InvokeAsync<string?>(SharedAppMessages.SHOW_ELEVATED_ACCESS_MODAL, cancellationToken);
+
+            if (string.IsNullOrEmpty(accessToken)) return;
+
+            var httpContext = httpContextAccessor.HttpContext!;
+            var confirmed = bearerTokenOptions.Get(IdentityConstants.BearerScheme).BearerTokenProtector.Unprotect(accessToken)?.Principal;
+
+            // The app may have switched to another account or team while the window was open.
+            if (confirmed?.IsAuthenticated() is true
+                && confirmed.GetSessionId() == httpContext.User.GetSessionId()
+                && confirmed.GetTenantId() == httpContext.User.GetTenantId())
+            {
+                httpContext.User = confirmed;
+            }
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            exceptionHandler.Handle(exp);
         }
     }
 

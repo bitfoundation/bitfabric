@@ -36,7 +36,8 @@ public static class CrmSite
             Phone = "+353 1 555 0187",
             RegistrationNumber = "CRO 712345",
             VatId = "IE3712345LH",
-            Representative = "Aoife Brennan"
+            Representative = "Aoife Brennan",
+            LegalUpdatedOn = new(2026, 12, 28)
         }
     };
 }
