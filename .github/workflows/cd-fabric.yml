@@ -334,8 +334,8 @@ jobs:
             src/Fabric/aspire-output/.env
             src/Fabric/aspire-output/commit
           include-hidden-files: true # Required for .env, the list of values the deploy job has to supply
-          # The deployment takes it from this run: a week leaves room to run that deployment again by hand.
-          retention-days: 7
+          # The deployment takes it from this run, and so does going back to this version later, without building it again.
+          retention-days: 90
 
       # Still to do: find each pushed image's digest, attest it with actions/attest-build-provenance, and push the attestation to GHCR.
 

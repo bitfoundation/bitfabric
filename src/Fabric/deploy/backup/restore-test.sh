@@ -14,7 +14,8 @@ trap '$engine rm -f "$name" >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
 listing=$(rclone lsf --format "sp" --separator " " --files-only "backup:$BACKUP_BUCKET/db/" | sort -k2)
 newest=$(printf '%s\n' "$listing" | tail -n 1 | cut -d' ' -f2)
 newest_size=$(printf '%s\n' "$listing" | tail -n 1 | cut -d' ' -f1)
-previous_size=$(printf '%s\n' "$listing" | tail -n 2 | head -n 1 | cut -d' ' -f1)
+# Of the last three days: a database that was emptied is soon the one before the newest too.
+largest_size=$(printf '%s\n' "$listing" | tail -n 12 | cut -d' ' -f1 | sort -n | tail -n 1)
 
 if [ -z "$newest" ]; then
     echo "::error::The bucket has no database backup"
@@ -26,13 +27,20 @@ taken=$(date -u -d "${stamp:0:10} ${stamp:11:2}:${stamp:13:2}" +%s)
 age_hours=$(( ($(date -u +%s) - taken) / 3600 ))
 echo "Newest backup: $newest, $newest_size bytes, $age_hours hours old"
 
-if [ "$age_hours" -ge "$max_age_hours" ]; then
+if [ "$age_hours" -lt 0 ] || [ "$age_hours" -ge "$max_age_hours" ]; then
     echo "::error::The newest backup is $age_hours hours old"
     exit 1
 fi
 
-if [ "$((newest_size * 2))" -lt "$previous_size" ]; then
-    echo "::error::The newest backup is less than half the size of the one before it"
+if [ "$((newest_size * 2))" -lt "$largest_size" ]; then
+    echo "::error::The newest backup is less than half the size of the largest one of the last three days"
+    exit 1
+fi
+
+files=$(rclone lsf --recursive --files-only "backup:$BACKUP_BUCKET/files/${stamp:0:10}/" | wc -l)
+echo "Files copied that day: $files"
+if [ "$files" -lt 1 ]; then
+    echo "::error::The backup has none of the app's files"
     exit 1
 fi
 
@@ -75,4 +83,4 @@ if [ "$tables" -lt "$min_tables" ] || [ "$users" -lt 1 ] || [ -z "$migration" ];
     exit 1
 fi
 
-echo "The backup restores"
+echo "The database restores, and the files are there"

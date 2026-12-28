@@ -37,8 +37,8 @@ fi
 rm -f "$marker.tmp"
 
 if [[ ! -f "$pending" ]]; then
-    if [[ -s "$previous/PG_VERSION" ]]; then
-        say "The earlier volume holds a PostgreSQL $(cat "$previous/PG_VERSION") database, but postgresserver-export left no dump of it. PostgreSQL $new_major won't start empty next to it."
+    if [[ -n "$(ls -A "$previous")" ]]; then
+        say "The earlier volume isn't empty, but postgresserver-export left no dump of it. PostgreSQL $new_major won't start empty next to it."
         exit 1
     fi
     if [[ -s "$new_data/PG_VERSION" ]]; then

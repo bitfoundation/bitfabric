@@ -8,7 +8,7 @@ namespace Aspire.Hosting;
 
 /// <summary>
 /// Shapes the Docker Compose project that <c>aspire publish</c> writes and the CD deploys to the server
-/// (See bitfabric-internal/.github/workflows/cd-template.yml). Nothing here changes run mode.
+/// (See bitfabric-internal/.github/workflows/cd-fabric.yml). Nothing here changes run mode.
 /// </summary>
 public static class DockerComposePublishingExtensions
 {
@@ -18,9 +18,8 @@ public static class DockerComposePublishingExtensions
         /// Publish mode only. Builds the images for the server's processor and sends them to the registry the CD names,
         /// fixes the apps on port 8080 with no host port, runs them in the environment they are published for, gives every
         /// long-running service a restart policy and a health check, adds the one-shot <c>migrations</c> service, keeps the
-        /// Aspire dashboard and DbGate on the server's loopback, puts Caddy on ports 80 and 443 when there is no Cloudflare
-        /// Tunnel, and wires in the settings the deploy job supplies: the connection strings and parameters of
-        /// the generated <c>.env</c>, the <c>serverweb.env</c> (and <c>serverapi.env</c>) files, and the environment's own
+        /// Aspire dashboard and DbGate on the server's loopback, and wires in the settings the deploy job supplies: the
+        /// connection strings and parameters of the generated <c>.env</c>, each app's own <c>.env</c> file, and the environment's
         /// <c>AppCertificate</c>. The Lighthouse service's image goes to the registry with the apps', and the service runs
         /// locked down on a network of its own that only the api joins. The api keeps the source code index of its /public-mcp
         /// on a <c>docs-mcp</c> volume.
@@ -57,12 +56,9 @@ public static class DockerComposePublishingExtensions
                 var architecture => throw new InvalidOperationException($"SERVER_ARCHITECTURE is '{architecture}': the server's images are built for x64 or arm64.")
             };
 
-            // The project that hosts the api: Server.Web itself, unless the api is standalone.
-            var apiProject = serverWebProject;
-            apiProject = serverApiProject;
+            var apiProject = serverApiProject;
 
-            List<IResourceBuilder<ProjectResource>> projects = [serverWebProject, landingPageProject];
-            projects.Add(serverApiProject);
+            List<IResourceBuilder<ProjectResource>> projects = [serverWebProject, landingPageProject, serverApiProject];
             // The Workbench, on Test only: served like the apps, with no settings of its own and no part in their swap.
             if (workbench is not null)
             {

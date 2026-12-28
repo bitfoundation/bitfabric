@@ -73,7 +73,7 @@ if (builder.Environment.IsDevelopment())
 if (builder.ExecutionContext.IsRunMode)
 {
     // An OAuth client arrives at /oauth/authorize without an origin, so without WebAppUrl the api sends it to a consent
-    // page on its own host, which has none (404). A deployment sets it in cd-template.yml.
+    // page on its own host, which has none (404). A deployment sets it in cd-fabric.yml.
     serverApiProject.WithEnvironment("WebAppUrl", serverWebProject.GetEndpoint("http"));
     // The pages the AI evaluation reads are the landing page's. A deployment sets it in cd-fabric.yml.
     serverApiProject.WithEnvironment("LandingPageUrl", landingPageProject.GetEndpoint("http"));

@@ -25,7 +25,8 @@
         2104,
         4225,
         5000,
-        5023
+        5023,
+        7076
     ],
     "features": {
         "ghcr.io/devcontainers/features/docker-in-docker:4": {},
