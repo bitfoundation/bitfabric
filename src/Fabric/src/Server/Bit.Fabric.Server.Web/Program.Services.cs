@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using Microsoft.AspNetCore.DataProtection.StackExchangeRedis;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Net.Http.Headers;
@@ -278,7 +279,11 @@ public static partial class Program
         var razorComponentsBuilder = services.AddRazorComponents();
         // The circuit has hub options of its own, separate from the AddSignalR ones in Bit.Fabric.Server.Api.
         razorComponentsBuilder.AddInteractiveServerComponents()
-                              .AddHubOptions(options => configuration.GetRequiredSection("CircuitHubOptions").Bind(options));
+                              .AddHubOptions(options =>
+                              {
+                                  configuration.GetRequiredSection("CircuitHubOptions").Bind(options);
+                                  options.AddFilter<CircuitHttpContextFilter>();
+                              });
         razorComponentsBuilder.AddInteractiveWebAssemblyComponents();
     }
 
