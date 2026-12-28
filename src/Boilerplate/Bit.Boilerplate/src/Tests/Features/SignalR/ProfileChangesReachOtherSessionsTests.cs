@@ -36,7 +36,7 @@ public partial class ProfileChangesReachOtherSessionsTests : AppPageTest
         // ---- A changes her name, and B's header shows it ----
         await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.Settings}/{PageUrls.SettingsSections.Profile}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        // A name typed into the pre-rendered field is thrown away by hydration, and Save would send the old one.
+        // Until then Save does nothing.
         await Page.WaitForBlazorInteractive();
 
         var newFullName = $"Realtime Update {Guid.NewGuid():N}";

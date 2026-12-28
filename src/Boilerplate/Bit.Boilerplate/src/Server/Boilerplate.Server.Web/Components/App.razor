@@ -88,6 +88,14 @@
             (document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover');
     </Script>
 
+    @if (renderMode is not null)
+    {
+        <Script>
+            // The app takes a form's submit. Until it has started, the browser would post the form to a page that only answers a GET.
+            addEventListener('submit', e => e.preventDefault());
+        </Script>
+    }
+
     @*#if (captcha == "reCaptcha")*@
     <Link rel="preconnect" Href="https://www.google.com" />
     <Link rel="preconnect" Href="https://www.gstatic.com" crossorigin />

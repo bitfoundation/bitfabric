@@ -4,6 +4,7 @@
 /// <reference path="typings.d.ts" />
 
 import { setAsideSuffix, stayOnBlazorServerKey } from './reconnect';
+import { keepTypedText } from './typedEarly';
 
 // The app's cultures, which the page passes on this script's own tag.
 const cultures = (document.currentScript as HTMLScriptElement | null)?.dataset.cultures?.split(',') ?? [];
@@ -25,6 +26,8 @@ if (start) {
         ) {
             keepOnBlazorServer();
         }
+
+        keepTypedText();
 
         return start(withCulture(options));
     };

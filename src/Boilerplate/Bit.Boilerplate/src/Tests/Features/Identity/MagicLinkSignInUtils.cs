@@ -28,9 +28,8 @@ public static class MagicLinkSignInUtils
     }
 
     /// <summary>
-    /// Shows once the sign in panel's model, not just its input, holds <paramref name="email"/>, which a value typed into
-    /// the pre-rendered panel never reaches: with the password showing, its forgot password link then takes the address
-    /// along.
+    /// Shows once the sign in panel's model, not just its input, holds <paramref name="email"/>: with the password showing, its forgot
+    /// password link then takes the address along.
     /// </summary>
     public static ILocator AddressAccepted(IPage page, string email) =>
         page.Locator($"a[href*='email={Uri.EscapeDataString(email)}']").First;
@@ -43,8 +42,8 @@ public static class MagicLinkSignInUtils
     /// </summary>
     public static async Task RequestMagicLinkAndOtpOnCurrentPanel(IPage page, string email)
     {
-        // With pre-rendering on, this panel is on screen before the app is interactive: a value typed into the pre-rendered
-        // input is discarded when hydration swaps that subtree out.
+        // With pre-rendering on, this panel is on screen before the app is interactive, and until then a press on its
+        // button does nothing.
         await page.WaitForBlazorInteractive();
 
         // Pressing the button commits the field, so its debounce needs no waiting out.

@@ -207,7 +207,7 @@ public partial class FeatureGrantsTests : AppPageTest
         var userGroupsCard = page.Locator(".list-pane");
 
         // A group that is always there leaving the list is what says the search ran; seeing it first is what makes its
-        // absence mean anything, and a value typed before hydration is discarded.
+        // absence mean anything.
         var membersUserGroup = userGroupsCard.GetByText(AppRoles.Members, new() { Exact = true });
 
         await page.WaitForBlazorInteractive();
