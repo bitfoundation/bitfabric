@@ -13491,6 +13491,9 @@
               "string"
             ],
             "description": "The caller's connection to AppHub, where the call shows what its tools show. Read for a visitor, who has no session that names it."
+          },
+          "onSite": {
+            "type": "boolean"
           }
         },
         "description": "See `ChatbotController.StartVoiceCall`."

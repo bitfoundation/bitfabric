@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>System</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>Adminpanel</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>Uppgiftslista</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>Redigera AI-chattbotens instruktioner</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>Se varje hälsokontrolls status och feldetaljer via /bitfabric/v1/health, och låt bit Fabric läsa dem och appens inställningar.</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>Se översikten</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>Se översiktens siffror och diagram över produkter och kategorier.</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>Hantera produkter och kategorier</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>Lägg till, redigera och ta bort produkter och kategorier. Inkluderar att se dem.</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>Ha en uppgiftslista</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>Lägg till, redigera och ta bort egna uppgifter.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Hur många av en användares enheter som samtidigt kan öppna sidorna som kräver en privilegierad session, som de här adminsidorna.</value>

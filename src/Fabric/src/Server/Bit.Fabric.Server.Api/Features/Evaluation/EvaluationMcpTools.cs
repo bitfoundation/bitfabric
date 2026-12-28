@@ -204,8 +204,8 @@ public class EvaluationMcpTools(IConfiguration configuration)
         var siteContent = services.GetRequiredService<SiteContent>();
         var recorder = services.GetRequiredService<EvaluationRecorder>();
 
-        var site = await siteContent.All(webAppUrl, cancellationToken);
-        var license = await siteContent.License(cancellationToken);
+        var (siteTask, licenseTask) = (siteContent.All(webAppUrl, cancellationToken), siteContent.License(cancellationToken));
+        var (site, license) = (await siteTask, await licenseTask);
 
         var isRecorded = false;
 

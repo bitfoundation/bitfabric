@@ -87,7 +87,7 @@ public static partial class Program
         services.AddSingleton<Features.Evaluation.EvaluationMcpTools>();
         services.AddHttpClient(Features.Evaluation.SiteContent.HttpClientName, client =>
         {
-            client.Timeout = TimeSpan.FromSeconds(60);
+            client.Timeout = TimeSpan.FromSeconds(10);
             client.DefaultRequestHeaders.UserAgent.ParseAdd("bitFabric-SiteContent/1.0 (+https://bitfabric.co)");
         });
 
@@ -514,7 +514,7 @@ public static partial class Program
             {
                 RPID = webAppUrl.Host,
                 TimestampDriftTolerance = 1000,
-                RPName = "Bit.Fabric WebAuthn",
+                RPName = "bit Fabric WebAuthn",
                 Origins = sp.GetRequiredService<WebAuthnOrigins>().For(webAppUrl, env.IsDevelopment()),
                 ServerIcon = new Uri(webAppUrl, "images/icons/bit-logo.png").ToString()
             };

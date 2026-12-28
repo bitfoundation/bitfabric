@@ -239,7 +239,7 @@
     <value>Vilka funktioner har en app som är gjord med bit Fabric?</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>Hur installerar jag PWA-versionen av appen?</value>
+    <value>Hur får jag bit Fabric att bevaka mitt projekt?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
     <value>Jag har lite feedback jag vill dela med mig av!</value>
@@ -348,5 +348,8 @@
   </data>
   <data name="AiChatToolCancelled" xml:space="preserve">
     <value>{0} avbröts</value>
+  </data>
+  <data name="AiChatToolReadingDocs" xml:space="preserve">
+    <value>Läsning av dokumentationen</value>
   </data>
 </root>

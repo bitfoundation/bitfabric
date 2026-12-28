@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>系统</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>管理面板</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>待办事项列表</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>编辑 AI 聊天机器人的指令</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>通过 /bitfabric/v1/health 查看每项健康检查的状态和失败详情，并允许 bit Fabric 读取这些信息及应用的设置。</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>查看仪表板</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>查看仪表板上产品和类别的数据与图表。</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>管理产品和类别</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>添加、编辑和删除产品和类别。包括查看它们。</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>维护待办事项列表</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>添加、编辑和删除自己的待办事项。</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>一个用户最多有多少台设备可以同时打开需要特权会话的页面，例如这些管理页面。</value>

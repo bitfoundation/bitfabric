@@ -1118,12 +1118,6 @@
   <data name="FeatureGroupSystem" xml:space="preserve">
     <value>Système</value>
   </data>
-  <data name="FeatureGroupAdminPanel" xml:space="preserve">
-    <value>Panneau d'administration</value>
-  </data>
-  <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>Liste de tâches</value>
-  </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>Modifier les instructions du chatbot IA</value>
   </data>
@@ -1207,24 +1201,6 @@
   </data>
   <data name="FeatureOperationsViewDescription" xml:space="preserve">
     <value>Voir l'état et les détails d'échec de chaque contrôle de santé via /bitfabric/v1/health, et permettre à bit Fabric de les lire, ainsi que les paramètres de l'application.</value>
-  </data>
-  <data name="FeatureDashboardView" xml:space="preserve">
-    <value>Voir le tableau de bord</value>
-  </data>
-  <data name="FeatureDashboardViewDescription" xml:space="preserve">
-    <value>Voir les chiffres et les graphiques du tableau de bord sur les produits et les catégories.</value>
-  </data>
-  <data name="FeatureProductCatalogManage" xml:space="preserve">
-    <value>Gérer les produits et les catégories</value>
-  </data>
-  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
-    <value>Ajouter, modifier et supprimer des produits et des catégories. Inclut leur consultation.</value>
-  </data>
-  <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>Tenir une liste de tâches</value>
-  </data>
-  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>Ajouter, modifier et supprimer ses propres tâches.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Combien d'appareils d'un utilisateur peuvent ouvrir en même temps les pages qui demandent une session privilégiée, comme ces pages d'administration.</value>

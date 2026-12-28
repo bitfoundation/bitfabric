@@ -34,7 +34,7 @@ public partial class AppChatbot
     /// Shows the user a form in the chat for leaving their contact details, so a human operator can follow up. The panel
     /// draws it from this call's arguments (See HumanFollowUpCard). No [McpServerTool]: the form needs the app's chat panel.
     /// </summary>
-    [Description("Shows the user a form inside the chat for leaving their contact details, so a human operator can follow up on an issue you could not resolve. Use it instead of asking for an email address or phone number yourself.")]
+    [Description("Shows the user a form inside the chat for leaving their contact details, so a human operator can follow up on an issue you could not resolve, or when the user asks for a person or wants to give the team feedback. Use it instead of asking for an email address or phone number yourself.")]
     private async Task<string?> RequestHumanFollowUp(
         [Required, Description("A summary of the conversation so far in at most three sentences, written in the user's language")] string conversationSummary,
         CancellationToken cancellationToken = default)

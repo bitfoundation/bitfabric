@@ -144,10 +144,10 @@ public static partial class PageUrls
     [Description("Manage the AI assistant's system prompts. Requires sign-in.")]
     public const string SystemPrompts = "/system-prompts";
 
-    [Description("Manage the tenants you own. Requires sign-in.")]
+    [Description("Manage the teams you own. Requires sign-in.")]
     public const string ManageMyTenants = "/manage-my-tenants";
 
-    [Description("Administer all tenants. Requires sign-in.")]
+    [Description("Administer all teams. Requires sign-in.")]
     public const string ManageAllTenants = "/manage-all-tenants";
 
     [Description("Manage user groups and roles. Requires sign-in.")]
