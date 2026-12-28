@@ -22,6 +22,15 @@ public sealed class WorkbenchReviewPresence
 
         agents[KeyOf(name, pages)] = new(name, pages, seen?.ThreadId, DateTimeOffset.UtcNow);
 
+        // A comment it took was recorded under that comment's page alone, and work on it often takes longer than an agent counts as online.
+        foreach (var (key, agent) in agents)
+        {
+            if (agent.ThreadId is not null && agent.Name == name && agent.Pages?.All(page => pages?.Contains(page) is not false) is true)
+            {
+                agents[key] = agent with { At = DateTimeOffset.UtcNow };
+            }
+        }
+
         if (seen is not { IsActive: true })
         {
             Changed?.Invoke();

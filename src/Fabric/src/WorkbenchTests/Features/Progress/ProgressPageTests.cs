@@ -51,6 +51,28 @@ public class ProgressPageTests
     }
 
     [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task AMessageOfSomeoneWithoutAName_Should_BeYoursOnThisComputerOnly(bool isGuest)
+    {
+        var server = await WorkbenchTestsInitializer.SharedServer;
+        var agent = server.Services.GetRequiredService<WorkbenchProgressAgent>();
+        var (id, _) = await agent.Create("Claude Code", new(null, "Deploy", null, null, [new("vm", "Get a server", "you", "doing", null, null)], null, null, null, null), CancellationToken.None);
+
+        await using var ctx = WorkbenchBunit.Create(isLocal: isGuest is false, server: server, isInvited: isGuest);
+        var cut = ctx.Render<ProgressPage>(p => p.Add(x => x.TaskId, id));
+
+        cut.WaitForState(() => DidIt() is { } button && button.HasAttribute("disabled") is false, TimeSpan.FromSeconds(20));
+        DidIt()!.Click();
+
+        var task = await WorkbenchTestReviewer.WaitFor(() => agent.GetTask(id!, CancellationToken.None), t => t!.Feed.Length > 0);
+
+        Assert.AreEqual(isGuest ? WorkbenchStrings.Reviewer : WorkbenchStrings.ProgressYou, task!.Feed.Single().Author);
+
+        AngleSharp.Dom.IElement? DidIt() => cut.FindAll("button").SingleOrDefault(b => b.TextContent.Trim() == WorkbenchStrings.ProgressDidIt);
+    }
+
+    [TestMethod]
     public async Task ASecretThatCouldNotBeStored_Should_StayInItsFieldUntilItIs()
     {
         var (server, agent, id) = await AskForASecret();

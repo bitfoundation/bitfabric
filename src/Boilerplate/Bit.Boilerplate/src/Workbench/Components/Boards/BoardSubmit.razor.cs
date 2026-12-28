@@ -98,7 +98,7 @@ public partial class BoardSubmit
 
         isSubmitting = true;
 
-        var by = WorkbenchStore.ReviewerName ?? Localizer[nameof(WorkbenchStrings.ProgressYou)];
+        var by = WorkbenchStore.ReviewerName ?? Localizer[reviewSession.IsInvitedReviewer ? nameof(WorkbenchStrings.Reviewer) : nameof(WorkbenchStrings.ProgressYou)];
 
         try
         {

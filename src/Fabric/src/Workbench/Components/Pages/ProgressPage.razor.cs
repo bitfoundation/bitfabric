@@ -48,7 +48,7 @@ public partial class ProgressPage
         : null;
 
     /// <summary>The name the user's answers and messages carry: the one they gave on a comment, or "You".</summary>
-    private string Author => store.ReviewerName ?? Localizer[nameof(WorkbenchStrings.ProgressYou)];
+    private string Author => store.ReviewerName ?? Localizer[reviewSession.IsInvitedReviewer ? nameof(WorkbenchStrings.Reviewer) : nameof(WorkbenchStrings.ProgressYou)];
 
     protected override void OnInitialized()
     {

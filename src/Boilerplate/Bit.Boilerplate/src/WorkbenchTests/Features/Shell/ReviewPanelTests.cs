@@ -225,6 +225,8 @@ public class ReviewPanelTests
         Assert.HasCount(1, session.ThreadsOf(page.Key));
         Assert.IsEmpty(cut.FindAll($"button[aria-label='{WorkbenchStrings.DeleteComment}']"), "Its place is Cancel's now, so a double press deletes nothing.");
 
+        Assert.IsNotNull(ButtonWith(WorkbenchStrings.DeleteCommentConfirm).Closest("[aria-live]"), "A screen reader is told of the question, as the pressed button is gone.");
+
         ButtonWith(WorkbenchStrings.Cancel).Click();
         cut.Find($"button[aria-label='{WorkbenchStrings.DeleteComment}']").Click();
         ButtonWith(WorkbenchStrings.DeleteCommentConfirm).Click();

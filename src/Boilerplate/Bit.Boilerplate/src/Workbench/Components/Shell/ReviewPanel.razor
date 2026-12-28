@@ -176,18 +176,20 @@
                             <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.CheckMark" OnClick="() => session.SetStatus(thread.Id, WorkbenchReviewStatus.Done)">@Localizer[nameof(WorkbenchStrings.Resolve)]</BitButton>
                         }
                         <BitButton Size="BitSize.Small" Variant="BitVariant.Text" IconName="@BitIconName.View" OnClick="() => OnShow.InvokeAsync(thread)">@Localizer[nameof(WorkbenchStrings.ShowView)]</BitButton>
-                        @* The question's Cancel stands where Delete stood, so a double press deletes nothing *@
-                        @if (session.CanDelete(thread.Id) && confirmingDeleteId == thread.Id)
-                        {
-                            <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" OnClick="() => confirmingDeleteId = null">@Localizer[nameof(WorkbenchStrings.Cancel)]</BitButton>
-                            <BitButton Size="BitSize.Small" Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.Delete" OnClick="() => Delete(thread)">@Localizer[nameof(WorkbenchStrings.DeleteCommentConfirm)]</BitButton>
-                        }
-                        else if (session.CanDelete(thread.Id))
-                        {
-                            <BitButton Size="BitSize.Small" Variant="BitVariant.Text" Color="BitColor.Error" IconOnly IconName="@BitIconName.Delete"
-                                       Title="@Localizer[nameof(WorkbenchStrings.DeleteComment)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.DeleteComment)]"
-                                       OnClick="() => confirmingDeleteId = thread.Id" />
-                        }
+                        @* The question's Cancel stands where Delete stood, so a double press deletes nothing, and a screen reader is told of it *@
+                        <span class="delete-question" aria-live="polite">
+                            @if (session.CanDelete(thread.Id) && confirmingDeleteId == thread.Id)
+                            {
+                                <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" OnClick="() => confirmingDeleteId = null">@Localizer[nameof(WorkbenchStrings.Cancel)]</BitButton>
+                                <BitButton Size="BitSize.Small" Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.Delete" OnClick="() => Delete(thread)">@Localizer[nameof(WorkbenchStrings.DeleteCommentConfirm)]</BitButton>
+                            }
+                            else if (session.CanDelete(thread.Id))
+                            {
+                                <BitButton Size="BitSize.Small" Variant="BitVariant.Text" Color="BitColor.Error" IconOnly IconName="@BitIconName.Delete"
+                                           Title="@Localizer[nameof(WorkbenchStrings.DeleteComment)]" AriaLabel="@Localizer[nameof(WorkbenchStrings.DeleteComment)]"
+                                           OnClick="() => confirmingDeleteId = thread.Id" />
+                            }
+                        </span>
                     </div>
                 }
             </article>

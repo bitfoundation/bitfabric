@@ -324,7 +324,7 @@
 
                                 @if (reviewSession.CanDelete(task))
                                 {
-                                    <div class="danger">
+                                    <div class="danger" aria-live="polite">
                                         @if (confirmingDeleteId == task.Id)
                                         {
                                             @* Cancel stands where Delete stood, so a double press deletes nothing. *@
