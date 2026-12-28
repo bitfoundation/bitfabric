@@ -21,7 +21,9 @@ public partial class ServerSideAuthTokenProvider : IAuthTokenProvider
             return await storageService.GetItem("access_token");
         }
 
-        // The user AppResponseCachePolicy sees, as it decides who else may get the page.
+        // In the browser the app takes its access token as it is, since the api checks it on every call. While prerendering, the
+        // server can check it right here, so only a token it accepts gives the page a user. The response cache goes by the same
+        // check, so a page kept for everyone is never rendered for one person.
         return httpContextAccessor.HttpContext is { } httpContext && httpContext.User.IsAuthenticated() ? httpContext.GetAccessToken() : null;
     }
 }
