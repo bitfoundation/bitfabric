@@ -227,8 +227,8 @@
     <value>Huidige sessie</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>Van {0} apparaten toegestaan voor volledige functies, hebt u {1} gebruikt.
-Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</value>
+    <value>Apparaten met volledige toegang: {1} van {0}, voor uw hele account.
+Elk extra apparaat meldt zich aan met minder functies.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>Andere sessies</value>

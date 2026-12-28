@@ -40,7 +40,7 @@ public class FeatureSwitchesTests
 
     /// <summary>
     /// Of the whole app's value and a team's, the stricter applies to a feature: a team closes what the whole app opens, and
-    /// opens nothing it closes. A setting that is no feature has no stricter value, so the team's own applies.
+    /// opens nothing it closes. A setting that is no feature has no stricter value.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
     [DataRow("FeatureSwitches:VoiceCalls", "SignedIn", "Off", true)]

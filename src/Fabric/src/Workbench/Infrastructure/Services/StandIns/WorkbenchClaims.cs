@@ -9,7 +9,7 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 
 /// <summary>
 /// The claims the app's server issues the view's demo user, with the role's features and the session's own claims (the
-/// server's IdentityController adds those, and the admin groups have unlimited privileged sessions by their name), and the
+/// server's IdentityController adds those, and a global admin has unlimited privileged sessions by their group's name), and the
 /// access token that carries them. The ids are fixed, so they come out the same on every run.
 /// </summary>
 public static class WorkbenchClaims
@@ -35,8 +35,8 @@ public static class WorkbenchClaims
         var user = WorkbenchDemoUsers.Find(scenario.User);
         string[] features = user.Features ?? [.. (user.Role is AppRoles.Members ? AppFeatures.GetMembersFeatures() : AppFeatures.GetRoleImpliedFeatures(role => role == user.Role)).Select(feature => feature.Value)];
 
-        // The admin groups have unlimited privileged sessions (AppQuotas.GetRoleImpliedQuotas); anyone else gets the server's MaxPrivilegedSessionsCount.
-        var maxPrivilegedSessions = user.Role is AppRoles.GlobalAdmin or AppRoles.TenantAdmin ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;
+        // A global admin has unlimited privileged sessions (AppQuotas.GetRoleImpliedQuotas); anyone else gets the server's MaxPrivilegedSessionsCount.
+        var maxPrivilegedSessions = user.Role is AppRoles.GlobalAdmin ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;
 
         return
         [

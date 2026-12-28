@@ -231,15 +231,18 @@
                                             OnGrant="AddClaims"
                                             OnRevoke="DeleteClaims" />
                         </BitPivotItem>
-                        <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
-                            <QuotasEditor Claims="@(isAdminRole ? AdminRoleQuotas(selectedRole.Name) : selectedRoleClaims)"
-                                          Defaults="quotaDefaults"
-                                          Disabled="@(IsSelectedRoleLoaded is false || isAdminRole)"
-                                          Hint="@Localizer[nameof(AppStrings.UserGroupQuotaHint)]"
-                                          OnAdd="AddClaims"
-                                          OnUpdate="UpdateClaims"
-                                          OnDelete="DeleteClaims" />
-                        </BitPivotItem>
+                        @if (canSetQuotas)
+                        {
+                            <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
+                                <QuotasEditor Claims="@(isAdminRole ? AdminRoleQuotas(selectedRole.Name) : selectedRoleClaims)"
+                                              Defaults="quotaDefaults"
+                                              Disabled="@(IsSelectedRoleLoaded is false || isAdminRole)"
+                                              Hint="@Localizer[nameof(AppStrings.UserGroupQuotaHint)]"
+                                              OnAdd="AddClaims"
+                                              OnUpdate="UpdateClaims"
+                                              OnDelete="DeleteClaims" />
+                            </BitPivotItem>
+                        }
                     }
                     @*#if (notification == true || signalR == true)*@
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Notify)]" Key="notify">

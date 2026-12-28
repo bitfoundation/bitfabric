@@ -34,11 +34,12 @@ public partial class UsersPage
     private ButilSubscription[] searchShortcuts = [];
     private bool canManageUsers;
     //#if (multitenant == true)
-    /// <summary>With Users_Manage_Global the list holds every tenant's users, while a user's features and quota are still the current tenant's.</summary>
+    /// <summary>With Users_Manage_Global the list holds every tenant's users, while a user's features are still the current tenant's.</summary>
     private bool showsAllTenants;
     //#endif
     private bool canDisableAccounts;
     private bool canManageRoles;
+    private bool canSetQuotas;
     private bool canExportPersonalData;
     private List<ClaimDto> quotaDefaults = [];
     private UserClaimsDto userClaims = new();
@@ -70,6 +71,7 @@ public partial class UsersPage
             //#endif
             ;
         canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
+        canSetQuotas = canManageRoles && AppQuotas.SettableBy(user).Length > 0;
         // Under multitenancy an export spans every tenant of the account, so only Users_Manage_Global may take one.
         canExportPersonalData = user.HasFeature(AppFeatures.Management.PersonalData_Export)
             //#if (multitenant == true)
@@ -108,7 +110,7 @@ public partial class UsersPage
 
     private async Task LoadQuotaDefaults()
     {
-        if (canManageRoles is false) return;
+        if (canSetQuotas is false) return;
 
         quotaDefaults = await roleManagementController.GetQuotaDefaults(CurrentCancellationToken);
     }

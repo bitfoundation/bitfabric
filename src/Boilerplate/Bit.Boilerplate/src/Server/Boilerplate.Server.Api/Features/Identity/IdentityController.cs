@@ -6,7 +6,6 @@ using Boilerplate.Server.Api.Features.PushNotification;
 //#endif
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
-using Boilerplate.Server.Api.Features.AppSettings;
 //#endif
 
 namespace Boilerplate.Server.Api.Features.Identity;
@@ -27,9 +26,6 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     [AutoInject] private IOptionsMonitor<BearerTokenOptions> bearerTokenOptions = default!;
     [AutoInject] private DistributedLockFactory distributedLockFactory = default!;
     [AutoInject] private AppUserClaimsPrincipalFactory userClaimsPrincipalFactory = default!;
-    //#if (multitenant == true)
-    [AutoInject] private AppSettingsStore appSettingsStore = default!;
-    //#endif
     //#if (signalR == true)
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
     //#endif
@@ -354,12 +350,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var maxPrivilegedSessionsClaimValues = await userClaimsService.GetClaimValues<int?>(userId, AppClaimTypes.MAX_PRIVILEGED_SESSIONS, cancellationToken);
 
-        var settings = AppSettings;
-        //#if (multitenant == true)
-        // The session's tenant's: a sign-in is anonymous, so AppSettings has the tenant of the domain it comes from instead.
-        settings = appSettingsStore.GetSettings(userSession.TenantId);
-        //#endif
-        var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? settings.Identity.MaxPrivilegedSessionsCount;
+        var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? AppSettings.Identity.MaxPrivilegedSessionsCount;
 
         var hasUnlimitedPrivilegedSessions = maxPrivilegedSessionsClaimValues.Any(v => v is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS)
             || maxPrivilegedSessionsCount is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS;
@@ -544,11 +535,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             {
                 userSession.TenantId = tenantId;
 
-                // The privileged flag is earned against the claims of ONE tenant: MAX_PRIVILEGED_SESSIONS lives on a
-                // role, and roles are tenant scoped (See UserClaimsService.GetClaims). It is also sticky, so without
-                // clearing it here a session that became privileged under one tenant's claims keeps it under every
-                // other tenant's - so a higher cap in one tenant (a tenant's t-admins are unlimited there) would
-                // lift it in every tenant, once per device. Cleared so it is re-earned below against the tenant the
+                // The privileged flag is earned against the claims of ONE tenant: a global admin may give a tenant's own
+                // user group a higher MAX_PRIVILEGED_SESSIONS (See UserClaimsService.GetClaims). It is also sticky, so
+                // without clearing it here a session that became privileged under one tenant's claims keeps it under every
+                // other tenant's, once per device. Cleared so it is re-earned below against the tenant the
                 // session is actually moving into (See UpdateUserSessionPrivilegeStatus).
                 userSession.Privileged = false;
             }

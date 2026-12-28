@@ -10,7 +10,7 @@ namespace Boilerplate.Workbench.Infrastructure.Services.StandIns;
 
 /// <summary>
 /// The claims the app's server issues the view's demo user, with the role's features and the session's own claims (the
-/// server's IdentityController adds those, and the admin groups have unlimited privileged sessions by their name), and the
+/// server's IdentityController adds those, and a global admin has unlimited privileged sessions by their group's name), and the
 /// access token that carries them. The ids are fixed, so they come out the same on every run.
 /// </summary>
 public static class WorkbenchClaims
@@ -52,18 +52,8 @@ public static class WorkbenchClaims
         }
         //#endif
 
-        // The admin groups have unlimited privileged sessions (AppQuotas.GetRoleImpliedQuotas); anyone else gets the server's MaxPrivilegedSessionsCount.
-        //#if (multitenant == true)
-        var maxPrivilegedSessions = groups is [AppRoles.GlobalAdmin or AppRoles.TenantAdmin] ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;
-        //#else
-        //#if (IsInsideProjectTemplate == true)
-        /*
-        //#endif
+        // A global admin has unlimited privileged sessions (AppQuotas.GetRoleImpliedQuotas); anyone else gets the server's MaxPrivilegedSessionsCount.
         var maxPrivilegedSessions = user.Role is AppRoles.GlobalAdmin ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;
-        //#if (IsInsideProjectTemplate == true)
-        */
-        //#endif
-        //#endif
 
         return
         [

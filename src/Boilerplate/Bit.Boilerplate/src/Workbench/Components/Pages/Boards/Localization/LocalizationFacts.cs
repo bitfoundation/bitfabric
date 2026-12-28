@@ -129,8 +129,8 @@ public static class LocalizationFacts
     public static readonly GuideExcerpt Parameters = new("AppStrings.resx and its call sites", """
         <!-- AppStrings.resx -->
         <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-          <value>From {0} devices allowed for full features, you've used {1}.
-        After reaching {0}, extra sign-ins will have reduced functions.</value>
+          <value>Devices with full access: {1} of {0}, across your whole account.
+        Any device past {0} signs in with fewer features.</value>
         </data>
 
         // SessionsSection.razor

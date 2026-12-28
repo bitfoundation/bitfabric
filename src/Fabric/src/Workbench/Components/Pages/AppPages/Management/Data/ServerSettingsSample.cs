@@ -21,9 +21,7 @@ public sealed class ServerSettingsSample : SharedSettings
         public TimeSpan OtpTokenLifetime { get; set; } = TimeSpan.FromMinutes(2);
 
         [Range(AppQuotas.UNLIMITED, int.MaxValue)]
-        [EditableSetting(nameof(AppStrings.AppSettingMaxPrivilegedSessionsCount), AppSettingGroup.Security,
-            Scope = AppSettingScope.Tenant,
-            Description = nameof(AppStrings.AppSettingMaxPrivilegedSessionsCountDescription))]
+        [EditableSetting(nameof(AppStrings.AppSettingMaxPrivilegedSessionsCount), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingMaxPrivilegedSessionsCountDescription))]
         public int MaxPrivilegedSessionsCount { get; set; } = 3;
 
         public PasswordSample Password { get; set; } = new();

@@ -227,8 +227,8 @@
     <value>वर्तमान सत्र</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>पूर्ण सुविधाओं के लिए {0} उपकरणों की अनुमति है, आपने {1} का उपयोग किया है।
-{0} तक पहुँचने के बाद, अतिरिक्त साइन-इन में कम कार्य होंगे।</value>
+    <value>पूर्ण पहुँच वाले उपकरण: {0} में से {1}, आपके पूरे खाते में।
+इससे ज़्यादा उपकरण कम सुविधाओं के साथ साइन इन होते हैं।</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>अन्य सत्र</value>
