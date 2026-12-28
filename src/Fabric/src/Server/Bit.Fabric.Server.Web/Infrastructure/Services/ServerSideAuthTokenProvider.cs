@@ -21,6 +21,7 @@ public partial class ServerSideAuthTokenProvider : IAuthTokenProvider
             return await storageService.GetItem("access_token");
         }
 
-        return httpContextAccessor.HttpContext?.Request.Cookies["access_token"];
+        // The user AppResponseCachePolicy sees, as it decides who else may get the page.
+        return httpContextAccessor.HttpContext is { } httpContext && httpContext.User.IsAuthenticated() ? httpContext.GetAccessToken() : null;
     }
 }
