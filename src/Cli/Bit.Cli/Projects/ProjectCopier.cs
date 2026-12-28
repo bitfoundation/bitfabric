@@ -64,7 +64,8 @@ public static partial class ProjectCopier
 
             if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
             {
-                options.UnixCreateMode = File.GetUnixFileMode(source);
+                // git can hold a script as executable that isn't on the disk, as on one shared with Windows
+                options.UnixCreateMode = File.GetUnixFileMode(source) | (file.IsExecutable ? UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute : UnixFileMode.None);
             }
 
             using var copy = new FileStream(target, options);
