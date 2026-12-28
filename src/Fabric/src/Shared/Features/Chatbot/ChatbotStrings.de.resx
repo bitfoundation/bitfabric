@@ -158,7 +158,7 @@
     <value>Angemeldet als</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Ihre Anfrage wurde erfolgreich gesendet. Ein Mitarbeiter meldet sich in Kürze bei Ihnen.</value>
+    <value>Ihre Anfrage wurde erfolgreich gesendet. Ein Mitarbeiter meldet sich innerhalb von zwei Arbeitstagen bei Ihnen.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Was passiert</value>

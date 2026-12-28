@@ -158,7 +158,7 @@
     <value>Inloggad som</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Din begäran har skickats. En handläggare hör snart av sig till dig.</value>
+    <value>Din begäran har skickats. En handläggare hör av sig till dig inom två arbetsdagar.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Vad som händer</value>

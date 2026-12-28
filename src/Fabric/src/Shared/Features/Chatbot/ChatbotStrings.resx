@@ -158,7 +158,7 @@
     <value>Signed in as</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Your request was sent successfully. A human operator will follow up with you soon.</value>
+    <value>Your request was sent successfully. A human operator will follow up with you within two working days.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>What happens</value>

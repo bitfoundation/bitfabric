@@ -158,7 +158,7 @@
     <value>Sesión iniciada como</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Tu solicitud se envió correctamente. Un operador se pondrá en contacto contigo pronto.</value>
+    <value>Tu solicitud se envió correctamente. Un operador se pondrá en contacto contigo en un plazo de dos días hábiles.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Qué pasará</value>

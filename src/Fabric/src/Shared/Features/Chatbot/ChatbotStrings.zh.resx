@@ -158,7 +158,7 @@
     <value>当前登录身份</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>你的请求已成功发送。人工客服很快会与你联系。</value>
+    <value>你的请求已成功发送。人工客服会在两个工作日内与你联系。</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>将会发生什么</value>

@@ -158,7 +158,7 @@
     <value>Connecté en tant que</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Votre demande a bien été envoyée. Un conseiller vous recontactera bientôt.</value>
+    <value>Votre demande a bien été envoyée. Un conseiller vous recontactera sous deux jours ouvrés.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Ce qui va se passer</value>

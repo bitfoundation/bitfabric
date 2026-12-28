@@ -158,7 +158,7 @@
     <value>Logget ind som</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Din anmodning er sendt. En medarbejder vender snart tilbage til dig.</value>
+    <value>Din anmodning er sendt. En medarbejder vender tilbage til dig inden for to arbejdsdage.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Hvad sker der</value>
