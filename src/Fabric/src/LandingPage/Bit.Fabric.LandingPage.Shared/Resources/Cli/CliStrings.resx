@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>Renames the project everywhere its name appears: files, folders, code, the database and the app's id.</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>Starts a new project from a copy of this one, with a new name and an id, a license and keys of its own.</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>Deletes a folder for good in 10 seconds at most, stopping the apps that keep its files in use.</value>
   </data>

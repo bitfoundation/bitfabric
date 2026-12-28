@@ -37,26 +37,11 @@ public static class RenameCommand
                 return cli.UsageError("not-a-project", $"{folder} isn't a bit Boilerplate project folder (no *.Web.slnf or *.slnx). Run bit rename in the project's folder.");
             }
 
-            var typeNames = TypeNames.FromFolder(folder);
-            var namespaceNames = NamespaceNames.FromFolder(folder, oldName);
-
-            if (ProjectName.Validate(newName, typeNames, namespaceNames) is { } nameError)
-            {
-                return cli.UsageError("name-invalid", $"{nameError} Try: bit rename {ProjectName.Suggest(newName, typeNames, namespaceNames)}");
-            }
-
             if (string.Equals(oldName, newName, StringComparison.Ordinal))
             {
                 cli.Console.Out.MarkupLine($"The project is already named [bold]{Markup.Escape(oldName)}[/].");
                 return CliApp.ExitOk;
             }
-
-            if (TypeNames.FindFile(folder, oldName) is { } typeFile)
-            {
-                return cli.UsageError("name-is-a-type", $"The project's name, {oldName}, is also the name of a type in its code, as in {Path.GetRelativePath(folder, typeFile)}, so bit rename can't tell which {oldName} to change. Rename that type first, or create the project again with bit new and another name.");
-            }
-
-            var renamer = new ProjectRenamer(oldName, newName);
 
             var (parts, partsError) = projectOptions.Read(parseResult, cli, folder);
 
@@ -67,10 +52,12 @@ public static class RenameCommand
 
             var project = ProjectContext.At(folder, oldName, parts);
 
-            if (project.AppId is { } appId && ProjectName.IsValidAppId(appId) && ProjectName.IsValidAppId(renamer.Replace(appId)) is false)
+            if (Refusal(project, newName, "bit rename") is { } refusal)
             {
-                return cli.UsageError("app-id-invalid", $"The rename would give the native apps the app id {renamer.Replace(appId)}, and each part of an app id must start with a Latin letter. Use Latin letters in the name, or set <ApplicationId> in {project.MauiProject} first.");
+                return cli.UsageError(refusal.Code, refusal.Message);
             }
+
+            var renamer = new ProjectRenamer(oldName, newName);
 
             var inGit = false;
             var gitRoot = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["rev-parse", "--show-toplevel"], WorkingDirectory = folder, Timeout = TimeSpan.FromMinutes(1) }, cancellationToken);
@@ -188,7 +175,28 @@ public static class RenameCommand
         return command;
     }
 
-    private static string Count(int count, string noun) => $"{count} {noun}{(count == 1 ? "" : "s")}";
+    /// <summary>Why the project can't get this name, or null when it can.</summary>
+    /// <param name="command">The command that gives it the name, bit rename or bit copy.</param>
+    public static (string Code, string Message)? Refusal(ProjectContext project, string newName, string command)
+    {
+        var typeNames = TypeNames.FromFolder(project.Directory);
+        var namespaceNames = NamespaceNames.FromFolder(project.Directory, project.Name);
+
+        if (ProjectName.Validate(newName, typeNames, namespaceNames) is { } nameError)
+            return ("name-invalid", $"{nameError} Try: {command} {ProjectName.Suggest(newName, typeNames, namespaceNames)}");
+
+        if (TypeNames.FindFile(project.Directory, project.Name) is { } typeFile)
+            return ("name-is-a-type", $"The project's name, {project.Name}, is also the name of a type in its code, as in {Path.GetRelativePath(project.Directory, typeFile)}, so {command} can't tell which {project.Name} to change. Rename that type first, or create the project again with bit new and another name.");
+
+        var renamer = new ProjectRenamer(project.Name, newName);
+
+        if (project.AppId is { } appId && ProjectName.IsValidAppId(appId) && ProjectName.IsValidAppId(renamer.Replace(appId)) is false)
+            return ("app-id-invalid", $"The rename would give the native apps the app id {renamer.Replace(appId)}, and each part of an app id must start with a Latin letter. Use Latin letters in the name, or set <ApplicationId> in {project.MauiProject} first.");
+
+        return null;
+    }
+
+    public static string Count(int count, string noun) => $"{count} {noun}{(count == 1 ? "" : "s")}";
 
     private static string Describe(PathFailure failure) => $"{failure.Path}: {failure.Reason}";
 

@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>Benennt das Projekt überall um, wo sein Name vorkommt: Dateien, Ordner, Code, die Datenbank und die ID der App.</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>Startet ein neues Projekt aus einer Kopie von diesem, mit neuem Namen, eigener ID, eigener Lizenz und eigenen Schlüsseln.</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>Löscht einen Ordner endgültig in höchstens 10 Sekunden und beendet dabei die Apps, die seine Dateien in Benutzung halten.</value>
   </data>

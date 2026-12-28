@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>Renomme le projet partout où son nom apparaît : fichiers, dossiers, code, base de données et identifiant de l’application.</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>Démarre un nouveau projet à partir d’une copie de celui-ci, avec un nouveau nom et un identifiant, une licence et des clés qui lui sont propres.</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>Supprime définitivement un dossier en 10 secondes au maximum, en arrêtant les applications qui utilisent ses fichiers.</value>
   </data>

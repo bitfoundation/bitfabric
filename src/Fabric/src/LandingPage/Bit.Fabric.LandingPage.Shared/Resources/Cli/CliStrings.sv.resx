@@ -307,6 +307,9 @@
   <data name="CliRefRename" xml:space="preserve">
     <value>Byter namn på projektet överallt där dess namn förekommer: filer, mappar, kod, databasen och appens id.</value>
   </data>
+  <data name="CliRefCopy" xml:space="preserve">
+    <value>Startar ett nytt projekt från en kopia av det här, med ett nytt namn och eget id, egen licens och egna nycklar.</value>
+  </data>
   <data name="CliRefRemove" xml:space="preserve">
     <value>Tar bort en mapp permanent på högst 10 sekunder och stoppar apparna som håller dess filer i bruk.</value>
   </data>
