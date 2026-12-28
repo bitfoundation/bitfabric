@@ -40,7 +40,7 @@ public class BitFabricReadsTheAppTests
                 configuration["WebAppRender:PrerenderEnabled"] = "true";
                 configuration["ResponseCaching:EnableOutputCaching"] = "true";
                 configuration["ResponseCaching:EnableCdnEdgeCaching"] = "false";
-                configuration["HealthChecks:AppHubAddress"] = server.ApiAppAddress.ToString();
+                configuration["ServerApiUrl"] = server.ApiAppAddress.ToString();
                 configuration["Cloudflare:ApiToken"] = cloudflareToken;
                 configuration["Cloudflare:ZoneIds:0"] = cloudflareZone;
                 configuration["AppStores:AppStoreId"] = "6450611349";

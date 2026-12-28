@@ -1297,10 +1297,10 @@ public static partial class Program
                 // The connection string's endpoint only: its access key stays out.
                 .TalksTo("azureSignalR", "Azure SignalR Service", HealthCheckDependency.HostOf(GetConnectionStringValue(configuration["Azure:SignalR:ConnectionString"]!, "Endpoint", "")));
         }
-        else if (configuration["HealthChecks:AppHubAddress"] is { Length: > 0 } appHubAddress)
+        else if (appSettings.ServerApiUrl is { Length: > 0 } serverApiUrl)
         {
             // The check bounds itself; the registration's timeout only backs that up, as the report would lose what went wrong.
-            healthChecksBuilder.AddCachedCheck("appHub", HealthCheckCategories.Messaging, _ => new Infrastructure.SignalR.AppHubHealthCheck(appHubAddress),
+            healthChecksBuilder.AddCachedCheck("appHub", HealthCheckCategories.Messaging, _ => new Infrastructure.SignalR.AppHubHealthCheck(serverApiUrl),
                 cacheDuration: TimeSpan.FromMinutes(5), timeout: Infrastructure.SignalR.AppHubHealthCheck.CheckTimeout + TimeSpan.FromSeconds(2));
         }
         //#endif

@@ -339,7 +339,7 @@ public static class LoggingTourFacts
                 "If your project doesn't use one of them, remove its code, check included.",
                 //#if (signalR == true)
                 "`azureSignalR` is registered only when `Azure:SignalR:ConnectionString` is set, in every environment: without it the app serves SignalR itself and live updates keep working, so it's a choice rather than a gap.",
-                "`appHub` is registered only when `HealthChecks:AppHubAddress` is set, which the deployment does, and Azure SignalR isn't used.",
+                "`appHub` is registered only when `ServerApiUrl` is set, which the deployment does, and Azure SignalR isn't used.",
                 //#endif
                 "`otlp` and `aspireDashboard` are registered only when their settings are set, in every environment: a deployment may send its telemetry only to Application Insights or Sentry, and only a Docker Compose deployment has an Aspire dashboard next to it."),
             new GuideText("Almost every check that calls a third party is registered with `AddCachedCheck`, which reuses a healthy result for a while. That keeps load balancer probes from turning into paid calls or repeated sign-ins:"),

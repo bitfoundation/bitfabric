@@ -9,18 +9,18 @@ using Boilerplate.Server.Api.Infrastructure.HealthChecks;
 namespace Boilerplate.Server.Api.Infrastructure.SignalR;
 
 /// <summary>
-/// Connects to the app's own hub at its public address (See <c>HealthChecks:AppHubAddress</c> in appsettings.json) over a
+/// Connects to the app's own hub at its public address (See <see cref="ServerApiSettings.ServerApiUrl"/>) over a
 /// WebSocket, as the app does. A CDN or a reverse proxy with WebSockets turned off lets every other request through, so
 /// nothing else reports it.
 /// </summary>
-public class AppHubHealthCheck(string apiAddress) : IHealthCheck
+public class AppHubHealthCheck(string serverApiUrl) : IHealthCheck
 {
     public static readonly TimeSpan CheckTimeout = TimeSpan.FromSeconds(10);
 
     public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
     {
-        if (WebsiteHealthCheck.TryGetAddress(apiAddress, out var address) is false)
-            return new HealthCheckResult(context.Registration.FailureStatus, "HealthChecks:AppHubAddress is not an http or https address.");
+        if (WebsiteHealthCheck.TryGetAddress(serverApiUrl, out var address) is false)
+            return new HealthCheckResult(context.Registration.FailureStatus, "ServerApiUrl is not an http or https address.");
 
         var hubAddress = new UriBuilder(address)
         {

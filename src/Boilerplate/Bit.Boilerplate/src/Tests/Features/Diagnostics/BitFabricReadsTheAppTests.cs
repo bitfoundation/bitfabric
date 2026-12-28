@@ -42,7 +42,7 @@ public class BitFabricReadsTheAppTests
                 configuration["ResponseCaching:EnableOutputCaching"] = "true";
                 configuration["ResponseCaching:EnableCdnEdgeCaching"] = "false";
                 //#if (signalR == true)
-                configuration["HealthChecks:AppHubAddress"] = server.ApiAppAddress.ToString();
+                configuration["ServerApiUrl"] = server.ApiAppAddress.ToString();
                 //#endif
                 configuration["Cloudflare:ApiToken"] = cloudflareToken;
                 configuration["Cloudflare:ZoneIds:0"] = cloudflareZone;

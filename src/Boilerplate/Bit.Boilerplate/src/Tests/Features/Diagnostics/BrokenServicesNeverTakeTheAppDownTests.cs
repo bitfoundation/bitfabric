@@ -110,7 +110,7 @@ public class BrokenServicesNeverTakeTheAppDownTests
                 configuration["AI:OpenAI:EmbeddingApiKey"] = "not-a-real-key";
                 //#endif
                 //#if (signalR == true)
-                configuration["HealthChecks:AppHubAddress"] = "https://api.invalid";
+                configuration["ServerApiUrl"] = "https://api.invalid";
                 configuration["AI:OpenAI:SpeechToTextApiKey"] = "not-a-real-key";
                 configuration["AI:OpenAI:TextToSpeechApiKey"] = "not-a-real-key";
                 configuration["AI:OpenAI:RealtimeApiKey"] = "not-a-real-key";
