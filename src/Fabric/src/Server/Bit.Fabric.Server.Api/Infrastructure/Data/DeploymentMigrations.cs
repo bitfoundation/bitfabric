@@ -2,8 +2,8 @@ namespace Bit.Fabric.Server.Api.Infrastructure.Data;
 
 /// <summary>
 /// What a deployment's one-shot <c>migrations</c> service does. It prints where the database stands for the deploy job, which
-/// needs that to take the database back when the deployment fails, or when an older commit or another branch is deployed
-/// (See cd-fabric.yml).
+/// needs that to take the database back when the deployment fails, or when an older commit or another branch is deployed to
+/// Test (See cd-fabric.yml).
 /// </summary>
 public static class DeploymentMigrations
 {
@@ -54,7 +54,7 @@ public static class DeploymentMigrations
     /// the way."
     /// </item>
     /// <item>
-    /// It succeeds, and Production is then rolled back to the commit before it. That commit's image doesn't have
+    /// On Test it succeeds, and the commit before it is then deployed. That commit's image doesn't have
     /// 20261102_AddInvoices, the last migration both have is 20261103_AddProductTags, and the deployment prints
     /// <c>RunningImageKeeps=20261102_AddInvoices</c>. The running image goes back to 20261103_AddProductTags, which undoes
     /// nothing, and the pipeline logs:

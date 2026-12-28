@@ -157,7 +157,8 @@ public static class EfCoreTourFacts
             new GuideList(
                 "A deployment that fails before any new container starts runs the `Down` of the migrations it applied.",
                 "Once a new container has started it may have taken requests, so a later failure leaves the running version on the newer schema. Each migration has to keep the previous version working, and undoing it is a person's call.",
-                "Deploying an older commit, or another branch to Test, runs the `Down` of the applied migrations it doesn't have, back to the last one both know."),
+                "Deploying an older version to Production keeps the newer one's migrations, with what was saved in their columns and tables.",
+                "Deploying an older commit or another branch to Test runs the `Down` of the applied migrations it doesn't have, back to the last one both know."),
             new GuideCallout(true, "Ids decide the order, not merges", "EF Core undoes migrations in the order of their ids, which is the order they were added, not the order they reached `main`. A migration only one image has, before the one they go back to, stays applied, and the deployment warns about it: on Production when two branches reach `main` in another order than they added their migrations, and on Test also when two branches each add one and then merge a newer `main`. `DeploymentMigrations` has an example."),
             new GuideText("To apply them by hand, build a migrations bundle:"),
         //#else

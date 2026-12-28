@@ -73,7 +73,7 @@ public static class CiCdTourFacts
                 "Test runs the commit of the tag deployed to it last, from whichever branch.",
                 "To go back, run it by hand on an older tag: `gh workflow run cd-test.yml --ref test-1a2b3c4`.",
                 //#if (aspire == true)
-                "When the commit Test ran has migrations the one deployed next doesn't, the deployment undoes them with the image that was running, the way it does for an older commit (`DeploymentMigrations.cs`, stop 8).",
+                "When the commit Test ran has migrations the one deployed next doesn't, the deployment undoes them with the image that was running, the way it does for an older commit (`DeploymentMigrations.cs`, stop 8); Production never undoes them.",
                 //#endif
                 "Test's Android, iOS, Windows and Linux apps take the run's number as their build number, so each Test deployment installs as an update."
             ])
@@ -200,9 +200,10 @@ public static class CiCdTourFacts
             [
                 ["a deployment fails before any new container starts", "the deployment runs the `Down` of the migrations it applied, so a migration's `Down` has to really undo it"],
                 ["it fails once a new container has started", "stays ahead: it may have taken requests, so the old version runs on the newer database, and undoing the migrations is left to a person"],
-                ["you deploy an earlier commit to roll back", "once it is up, the deployment runs the `Down` of the migrations that commit doesn't have, with the image that was running"]
+                ["you deploy an earlier version to Production to roll back", "keeps the newer version's migrations and what was saved since, so publishing the newer version again finds it there"],
+                ["you deploy an earlier commit to Test", "once it is up, the deployment runs the `Down` of the migrations that commit doesn't have, with the image that was running"]
             ]),
-            new GuideText("To roll back, deploy an earlier commit again, by its tag; its images are still in the registry. Only the image that was running knows the `Down` of the migrations the earlier one lacks, which is why the deployment uses it. `DeploymentMigrations` prints where the database stands for the deploy job:"),
+            new GuideText("To roll back, deploy an earlier commit again, by its tag; its images are still in the registry. Only the image that was running knows the `Down` of the migrations the earlier one lacks, which is why Test's deployment uses it. `DeploymentMigrations` prints where the database stands for the deploy job:"),
             new GuideCode(CiCdFacts.Migrations),
             new GuideCallout(true, "Some migrations stay applied", "EF Core runs the `Down` of the migrations after the one it goes back to, in the order of their ids, which is the order they were added in and not always the one they reached `main` in. A migration that only one image has before that one stays applied, and the deployment names it in a warning; `DeploymentMigrations` has an example."),
             new GuideList(
