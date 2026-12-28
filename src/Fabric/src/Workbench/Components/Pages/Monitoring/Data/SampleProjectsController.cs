@@ -41,7 +41,7 @@ public sealed class SampleProjectsController(IMonitoringSampleScenario scenario,
     {
         await Save(() =>
         {
-            foreach (var environment in World.Projects.Where(project => (project.ProjectId ?? project.Id) == request.Id))
+            foreach (var environment in World.EnvironmentsOf(request.Id))
             {
                 environment.Name = request.Name!;
             }

@@ -25,9 +25,10 @@ public sealed class FakeCustomerApp
     {
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            var response = await app.Answer(request, cancellationToken);
+            var asked = app.Others.FirstOrDefault(other => other.Address == request.RequestUri!.GetLeftPart(UriPartial.Authority)) ?? app;
+            var response = await asked.Answer(request, cancellationToken);
 
-            if (app.BeforeSending is { } beforeSending)
+            if (asked.BeforeSending is { } beforeSending)
             {
                 await beforeSending(request.RequestUri!.AbsolutePath);
                 // As the socket would, for a caller that gave up meanwhile.
@@ -37,6 +38,9 @@ public sealed class FakeCustomerApp
             return response;
         }
     }
+
+    /// <summary>The apps of other customers, each at an address of its own.</summary>
+    public List<FakeCustomerApp> Others { get; } = [];
 
     /// <summary>The app's own address.</summary>
     public string Address { get; set; } = "https://customer.example";
@@ -75,6 +79,15 @@ public sealed class FakeCustomerApp
     public List<Uri> HomeRequested { get; } = [];
 
     public bool RefusesRefresh { get; set; }
+
+    /// <summary>The OAuth error it refuses a refresh with.</summary>
+    public string RefreshError { get; set; } = "invalid_grant";
+
+    /// <summary>The scope it says it granted, instead of the one it was asked for.</summary>
+    public string? Scope { get; set; }
+
+    /// <summary>Whoever approved bit Fabric lost the feature behind the report: a good token gets a 403, without a page.</summary>
+    public bool ApproverLostAccess { get; set; }
 
     /// <summary>
     /// What its token endpoint answers a refresh with instead of a token, as a server failing, or a proxy in front of it
@@ -119,6 +132,12 @@ public sealed class FakeCustomerApp
     /// <summary>The paths it answers with the headers of a document whose body doesn't end.</summary>
     public HashSet<string> EndlessPaths { get; } = [];
 
+    /// <summary>The paths it answers with an error's page, as a server that fails or a protection in front of it does.</summary>
+    public Dictionary<string, HttpStatusCode> FailsAt { get; } = [];
+
+    /// <summary>Where it sends every visitor on to, the path included, as mycompany.com does to www.mycompany.com.</summary>
+    public string? ForwardsTo { get; set; }
+
     /// <summary>What its OAuth metadata names instead of its own addresses, by field, such as <c>token_endpoint</c>.</summary>
     public Dictionary<string, object?> NamesInstead { get; } = [];
 
@@ -135,6 +154,9 @@ public sealed class FakeCustomerApp
 
     /// <summary>Files the app serves by path, such as its icons, with their content type.</summary>
     public Dictionary<string, (byte[] Bytes, string ContentType)> Files { get; } = [];
+
+    /// <summary>What the app streams by path, without saying how long it is.</summary>
+    public Dictionary<string, Stream> Streams { get; } = [];
 
     /// <summary>The home page as its server renders it.</summary>
     public string HomeHtml { get; set; } = "<html><head><title>Home</title></head><body></body></html>";
@@ -322,8 +344,17 @@ public sealed class FakeCustomerApp
         if (Answers is false || (origin != Address && origin != Server))
             throw new HttpRequestException(HttpRequestError.ConnectionError, $"{origin} didn't answer.");
 
+        if (ForwardsTo is not null)
+            return new(HttpStatusCode.MovedPermanently) { Headers = { Location = new Uri($"{ForwardsTo}{url.PathAndQuery}") } };
+
+        if (FailsAt.TryGetValue(url.AbsolutePath, out var failsWith))
+            return ErrorPage(failsWith);
+
         if (EndlessPaths.Contains(url.AbsolutePath))
             return new(HttpStatusCode.OK) { Content = new StreamContent(new Pipe().Reader.AsStream()) { Headers = { ContentType = new("application/json") } } };
+
+        if (Streams.TryGetValue(url.AbsolutePath, out var stream))
+            return new(HttpStatusCode.OK) { Content = new StreamContent(stream) { Headers = { ContentType = new("application/json") } } };
 
         if (request.Method == HttpMethod.Get && origin == Server && OpenPaths.Contains(url.AbsolutePath))
             return OpenEndpoint(url.AbsolutePath);
@@ -359,6 +390,7 @@ public sealed class FakeCustomerApp
             ("POST", "/oauth/token") when origin == Server => await Token(request, cancellationToken),
             ("GET", BitFabricPaths.HealthV1) when origin == Server && ServesHealthz is false => new HttpResponseMessage(HttpStatusCode.NotFound),
             ("GET", BitFabricPaths.HealthV1) when origin == Server && HealthzFailsWith is { } healthzStatus => ErrorPage(healthzStatus),
+            ("GET", BitFabricPaths.HealthV1) when origin == Server && ApproverLostAccess => new HttpResponseMessage(HttpStatusCode.Forbidden),
             ("GET", "/health") when origin == Server && HealthFailsWith is { } healthStatus => ErrorPage(healthStatus),
             ("GET", BitFabricPaths.HealthV1) when origin == Server => request.Headers.Authorization?.Parameter is { } token && token == AccessToken
                 ? HealthReport()
@@ -402,7 +434,7 @@ public sealed class FakeCustomerApp
         }
         else if (RefusesRefresh)
         {
-            return TokenError("invalid_grant", "The user's security changed since the approval, such as a new password.");
+            return TokenError(RefreshError, "The user's security changed since the approval, such as a new password.");
         }
         else if (replacedRefreshTokens.Add(form["refresh_token"].ToString()) is false)
         {
@@ -422,7 +454,7 @@ public sealed class FakeCustomerApp
             ["refresh_token"] = $"refresh-{Guid.NewGuid():N}",
             ["token_type"] = "Bearer",
             ["expires_in"] = 300,
-            ["scope"] = form.TryGetValue("scope", out var scope) && scope.Count > 0 ? scope.ToString() : "bitfabric"
+            ["scope"] = Scope ?? (form.TryGetValue("scope", out var scope) && scope.Count > 0 ? scope.ToString() : "bitfabric")
         });
     }
 

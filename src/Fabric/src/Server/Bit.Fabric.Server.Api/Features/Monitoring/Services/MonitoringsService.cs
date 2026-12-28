@@ -27,13 +27,15 @@ public partial class MonitoringsService(AppDbContext dbContext,
     /// Every project of the tenant as its card shows it, failing ones first, its last 30 days drawn in
     /// <paramref name="zone"/>, the viewer's.
     /// </summary>
-    public async Task<List<MonitoringDto>> GetMonitorings(TimeZoneInfo zone, CancellationToken cancellationToken)
+    public async Task<List<MonitoringDto>> GetMonitorings(TimeZoneInfo zone, CancellationToken cancellationToken, Guid? projectId = null)
     {
         var now = timeProvider.GetUtcNow();
         var since24Hours = now.AddHours(-24);
         var recently = now.AddMinutes(-10);
 
-        var projects = await dbContext.Monitorings.AsNoTracking().Include(project => project.Project).ToListAsync(cancellationToken);
+        var projects = await dbContext.Monitorings.AsNoTracking().Include(project => project.Project)
+                                                  .Where(project => projectId == null || project.ProjectId == projectId)
+                                                  .ToListAsync(cancellationToken);
         Guid[] monitoringIds = [.. projects.Select(project => project.Id)];
 
         // The 30 days from the report's rollups, summed up a day at a time by the database: the same few thousand rows a

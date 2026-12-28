@@ -99,7 +99,20 @@ public sealed class SampleMonitoringsController(IMonitoringSampleScenario scenar
         if (found.Outcome is not AddressProbeOutcome.Found)
             throw new BadRequestException(AppStrings.MonitoringHealthReportNotFoundAtAddress);
 
-        return new StartConnectResponseDto { AuthorizeUrl = World.BeginApproval(found, request.Name) };
+        if (request.ProjectId is { } projectId)
+        {
+            var environments = World.EnvironmentsOf(projectId).ToArray();
+
+            if (environments.Length is 0)
+                throw new ResourceNotFoundException(AppStrings.ResourceNotFoundException);
+
+            var name = request.Environment ?? found.Environment;
+
+            if (found.IsAlreadyAdded is false && environments.Select(environment => environment.Environment).Append(World.NameTakenMeanwhile).Contains(name, StringComparer.OrdinalIgnoreCase))
+                throw new BadRequestException(string.Format(CultureInfo.CurrentCulture, AppStrings.MonitoringEnvironmentTaken, name));
+        }
+
+        return new StartConnectResponseDto { AuthorizeUrl = World.BeginApproval(found, request) };
     }, cancellationToken);
 
     public Task<MonitoringDto> CompleteConnect(CompleteConnectRequestDto request, CancellationToken cancellationToken)
@@ -112,7 +125,7 @@ public sealed class SampleMonitoringsController(IMonitoringSampleScenario scenar
                     ? AppStrings.MonitoringApprovalDeclined
                     : string.Format(CultureInfo.CurrentCulture, AppStrings.MonitoringAppDidNotApprove, request.Error ?? "no code"));
 
-            return MonitoringReads.Project(World.CompleteApproval(request.State, null), Scenario.TimeZone, World.Now);
+            return MonitoringReads.Project(World.CompleteApproval(request.State), Scenario.TimeZone, World.Now);
         }, () => throw new BadRequestException(AppStrings.MonitoringApprovalExpired), cancellationToken);
     }
 

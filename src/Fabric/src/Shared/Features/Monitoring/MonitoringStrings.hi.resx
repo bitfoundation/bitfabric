@@ -226,17 +226,14 @@
   <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
     <value>स्वीकृत। bit Fabric पहली बार आपके ऐप की हेल्थ पढ़ रहा है…</value>
   </data>
-  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
-    <value>प्रोजेक्ट नहीं जोड़ा गया</value>
-  </data>
-  <data name="MonitoringAddItAgain" xml:space="preserve">
-    <value>फिर से जोड़ें</value>
+  <data name="MonitoringConnectingDidNotFinish" xml:space="preserve">
+    <value>जोड़ना पूरा नहीं हुआ</value>
   </data>
   <data name="MonitoringYourAppAddress" xml:space="preserve">
     <value>आपके ऐप का पता</value>
   </data>
   <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
-    <value>वह पता जिसे आपके ग्राहक खोलते हैं। bit Fabric पता लगाता है कि उसकी हेल्थ रिपोर्ट कहाँ है, फिर आपसे आपके ऐप के अपने साइन-इन पेज पर इसे स्वीकृत करने को कहता है।</value>
+    <value>वह पता जहाँ लोग आपके ऐप में साइन इन करते हैं। bit Fabric उसकी हेल्थ रिपोर्ट ढूँढता है, फिर आपसे वहीं उसे स्वीकृत करने को कहता है।</value>
   </data>
   <data name="MonitoringFindMyApp" xml:space="preserve">
     <value>मेरा ऐप खोजें</value>
@@ -254,7 +251,7 @@
     <value>इसकी हेल्थ रिपोर्ट इसके सर्वर पर है,</value>
   </data>
   <data name="MonitoringAlreadyWatched" xml:space="preserve">
-    <value>आपकी टीम पहले से इस पर नज़र रखती है; फिर से स्वीकृत करने पर यह दोबारा जुड़ जाता है।</value>
+    <value>यह पहले से {0} में है; फिर से स्वीकृत करने पर यह दोबारा जुड़ जाता है।</value>
   </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>अगर यह पहले से आपकी टीम का कोई प्रोजेक्ट है, तो आपके मंज़ूर करते ही यह उसी प्रोजेक्ट में जुड़ जाता है।</value>
@@ -272,19 +269,19 @@
     <value>अपने ऐप में मंज़ूरी दें</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>आपका ऐप आपसे दो-चरणीय सत्यापन के साथ साइन इन करने और उसकी हेल्थ पढ़ने की मंज़ूरी देने के लिए कहता है। डिज़ाइन के अनुसार, उसका डेटा और उसके उपयोगकर्ता कभी bit Fabric तक नहीं पहुँचते।</value>
+    <value>आपका ऐप आपसे दो-चरणीय सत्यापन के साथ साइन इन करने और नीचे दी गई वे चीज़ें स्वीकृत करने को कहता है जिन्हें bit Fabric पढ़ता है।</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>वहाँ किसी bit Fabric ऐप ने जवाब नहीं दिया</value>
   </data>
   <data name="MonitoringOlderAppUpdate" xml:space="preserve">
-    <value>अगर यह bit Fabric से बना है पर पुराना है, तो एक अपडेट से यह अपनी हेल्थ साझा कर सकेगा:</value>
+    <value>अगर यह आपका ऐप है और bit Fabric के पुराने संस्करण से बना है, तो इसे अपने AI असिस्टेंट को या ऐप बनाने वाले को दें:</value>
   </data>
   <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
     <value>{0} ने जवाब नहीं दिया</value>
   </data>
   <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
-    <value>पते में टाइपो जाँचें, और यह भी कि ऐप प्रकाशित है और आपके ब्राउज़र में खुलता है। फिर दोबारा कोशिश करें।</value>
+    <value>पते में टाइपो जाँचें, और यह भी कि ऐप प्रकाशित है और आपके ब्राउज़र में खुलता है। अगर खुलता है, तो हो सकता है कि उसके आगे लगा कोई फ़ायरवॉल या दूसरी सुरक्षा bit Fabric को रोक रही हो। फिर दोबारा कोशिश करें।</value>
   </data>
   <data name="MonitoringLoadingTheProject" xml:space="preserve">
     <value>प्रोजेक्ट लोड हो रहा है</value>
@@ -318,6 +315,9 @@
   </data>
   <data name="MonitoringReconnect" xml:space="preserve">
     <value>फिर से जोड़ें</value>
+  </data>
+  <data name="MonitoringReconnectProject" xml:space="preserve">
+    <value>{0} को फिर से जोड़ें</value>
   </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>आपके होम पेज की जगह एक कैश जवाब देता है</value>
@@ -446,10 +446,10 @@
     <value>आपके ऐप का साइन-इन अभी दूसरे ऐप्स से स्वीकृतियाँ स्वीकार नहीं करता।</value>
   </data>
   <data name="MonitoringApprovalExpired" xml:space="preserve">
-    <value>यह स्वीकृति समाप्त हो गई है। प्रोजेक्ट फिर से जोड़ें।</value>
+    <value>यह स्वीकृति समाप्त हो गई है।</value>
   </data>
   <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
-    <value>यह स्वीकृति किसी और ने शुरू की थी। प्रोजेक्ट फिर से जोड़ें।</value>
+    <value>यह स्वीकृति किसी और ने शुरू की थी, या यह किसी दूसरी टीम के लिए थी।</value>
   </data>
   <data name="MonitoringApprovalDeclined" xml:space="preserve">
     <value>आपके ऐप में स्वीकृति अस्वीकार कर दी गई।</value>
@@ -542,7 +542,7 @@
     <value>इसे फिर से खोलें</value>
   </data>
   <data name="MonitoringNotABitApp" xml:space="preserve">
-    <value>{0} यह नहीं बताता कि यह bit platform के टेम्पलेट से बना ऐप है: ऐसा ऐप /.well-known/bit-app/v1.json पर बताता है कि उसका सर्वर कहाँ है।</value>
+    <value>क्या {0} आपकी वेबसाइट है? वह पता आज़माएँ जहाँ लोग आपके ऐप में साइन इन करते हैं, जैसे app.yourcompany.com।</value>
   </data>
   <data name="MonitoringPartsCount" xml:space="preserve">
     <value>{0} हिस्से</value>
@@ -2153,7 +2153,7 @@
     <value>डिस्कनेक्ट है</value>
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
-    <value>bit Fabric अपनी मंज़ूरी भूल गया है और कुछ नहीं पढ़ता। इसका इतिहास तब तक रखा जाता है जब तक आप इसे फिर से कनेक्ट नहीं करते।</value>
+    <value>bit Fabric अपनी मंज़ूरी भूल गया है और कुछ नहीं पढ़ता। इसका इतिहास बना रहता है, और फिर से कनेक्ट करने पर आगे बढ़ता है।</value>
   </data>
   <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
     <value>किसी और के रूप में फिर से कनेक्ट करें</value>
@@ -2162,7 +2162,10 @@
     <value>हाँ, {0} डिस्कनेक्ट करें</value>
   </data>
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
-    <value>bit Fabric अपनी मंज़ूरी भूल जाता है और जाँच, अलर्ट और स्कैन करना बंद कर देता है, और इतिहास रखता है। आपके ऐप में इसका साइन-इन उसकी अवधि समाप्त होने पर खत्म होता है; इसे अभी खत्म करने के लिए, अपने ऐप की Settings में, Sessions के अंतर्गत इसे हटाएँ।</value>
+    <value>bit Fabric अपनी मंज़ूरी भूल जाता है और जाँच, अलर्ट और स्कैन करना बंद कर देता है, और इतिहास रखता है।</value>
+  </data>
+  <data name="MonitoringSignInStays" xml:space="preserve">
+    <value>आपके ऐप में bit Fabric का साइन-इन उसकी अवधि समाप्त होने पर खत्म होता है; जिसने इसे स्वीकृत किया था, वह इसे आपके ऐप की Settings में, Sessions के अंतर्गत, तुरंत खत्म कर सकता है।</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>जाँच</value>
@@ -2195,7 +2198,10 @@
     <value>पहली जाँचें उन सभी जगहों से चल रही हैं जहाँ से इस पर नज़र रखी जाती है।</value>
   </data>
   <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
-    <value>हर जगह ने जवाब दे दिया है। अब से bit Fabric हर मिनट आपके ऐप की जाँच करता है।</value>
+    <value>हर जगह से पहली जाँच पूरी हो गई है। अब से bit Fabric हर मिनट आपके ऐप की जाँच करता है।</value>
+  </data>
+  <data name="MonitoringFirstChecksNotAllIn" xml:space="preserve">
+    <value>अभी हर जगह ने जवाब नहीं दिया है। बाकी प्रोजेक्ट के स्थान टैब पर दिखेंगी।</value>
   </data>
   <data name="MonitoringFirstChecks" xml:space="preserve">
     <value>पहली जाँचें</value>
@@ -2605,6 +2611,9 @@
   <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
     <value>हर हिस्से को जवाब देने में कितना समय लगता है</value>
   </data>
+  <data name="MonitoringReadsItsSettings" xml:space="preserve">
+    <value>आपके ऐप की कौन-सी सुविधाएँ और सेटिंग्स चालू और बंद हैं, कोई भी गोपनीय जानकारी नहीं</value>
+  </data>
   <data name="MonitoringReadsNeverYourData" xml:space="preserve">
     <value>आपका डेटा, आपके उपयोगकर्ता या आपका कोड कभी नहीं</value>
   </data>
@@ -2660,7 +2669,7 @@
     <value>एक घंटे से, आपका ऐप bit Fabric को अपनी हेल्थ रिपोर्ट देने में विफल रहा है ({0}), हालाँकि वह कहता है कि वह चालू है।</value>
   </data>
   <data name="MonitoringStillCheckingUp" xml:space="preserve">
-    <value>यह अब भी हर मिनट जाँचता है कि ऐप चालू है।</value>
+    <value>bit Fabric अब भी हर मिनट जाँचता है कि ऐप चालू है, और हर 15 मिनट में उसकी रिपोर्ट फिर से पढ़ने की कोशिश करता है।</value>
   </data>
   <data name="MonitoringTroubleshoot" xml:space="preserve">
     <value>समस्या हल करें</value>
@@ -2729,7 +2738,7 @@
     <value>हर हिस्सा दिखाएँ</value>
   </data>
   <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
-    <value>{0} में एक सर्वर जोड़ें</value>
+    <value>{0} में एक environment जोड़ें</value>
   </data>
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>हर प्रोजेक्ट का लाइसेंस। bit समाप्त होने से एक महीने पहले वह लिंक प्रिंट करता है जो उसे मुफ़्त में रिन्यू करता है।</value>
@@ -2744,7 +2753,7 @@
     <value>Environments</value>
   </data>
   <data name="MonitoringAddAnEnvironment" xml:space="preserve">
-    <value>अपना सर्वर जोड़ें</value>
+    <value>Environment जोड़ें</value>
   </data>
   <data name="MonitoringWatchItsApp" xml:space="preserve">
     <value>इसके ऐप पर नज़र रखें</value>

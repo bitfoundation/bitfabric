@@ -58,8 +58,8 @@ public static partial class MonitoringSamples
     }
 
     /// <summary>
-    /// Brightcart's other environments: its Test, whose data was reset this morning and took bit Fabric's approval with it
-    /// while its home page and public /health still say it works, and its Staging, which the team disconnected.
+    /// Brightcart's other environments: its Test, where whoever approved bit Fabric changed their password this morning, which
+    /// ended the approval while its home page and public /health still say it works, and its Staging, which the team disconnected.
     /// </summary>
     private static IEnumerable<SampleProject> BrightcartEnvironments(DateTimeOffset now)
     {
@@ -69,7 +69,9 @@ public static partial class MonitoringSamples
         AddParts(test, now, [.. usualParts, "paymentGateway"]);
         Route(test, 0, 0, ProjectAlertChannel.Email, Member("Daniel"));
         test.ConnectionStatus = ProjectConnectionStatus.ReconnectNeeded;
-        test.ConnectionProblem = ProjectConnectionProblems.Of(ProjectConnectionProblems.ApprovalWithdrawn);
+        // A sentence of the template's own (OAuthTokenService), in English whatever the reader's language is.
+        test.ConnectionProblem = ProjectConnectionProblems.Of(ProjectConnectionProblems.NoLongerAccepted, "The user's security changed since the approval, such as a new password.");
+        test.CheckedAt = now.AddHours(-2).AddMinutes(-40);
         Deploy(test, DaysAgo(now, 2, 13, 20), 2);
         test.ApplicationVersion = test.Starts[^1].ApplicationVersion;
         AddBlips(test, now, 2, "paymentGateway");
@@ -231,8 +233,6 @@ public static partial class MonitoringSamples
 
         Route(project, 0, 0, ProjectAlertChannel.Push, Member("Maya"));
 
-        project.ConnectionStatus = ProjectConnectionStatus.FirstChecks;
-        project.CheckedAt = now.AddMinutes(-2);
         AddReadings(project, now);
         project.ReadingsIn = 1;
 
@@ -249,6 +249,26 @@ public static partial class MonitoringSamples
         project.ScanProfile = new("A", 95, 89, 92, 94, 87);
 
         return Finish(project, now);
+    }
+
+    /// <summary>
+    /// Parcelpoint's Test, added right after it while its server restarts: its public /health answers and its report doesn't
+    /// yet, so there are no parts and no app version.
+    /// </summary>
+    private static SampleProject ParcelpointTest(DateTimeOffset now)
+    {
+        var test = NewProject(now, "parcelpoint-test", "Parcelpoint", "test.parcelpoint.io", "Australia/Sydney", 0, baseMs: 230);
+        test.ProjectId = MonitoringNoise.IdOf("project:parcelpoint");
+        test.Environment = "Test";
+        test.ConnectionStatus = ProjectConnectionStatus.FirstChecks;
+        test.CheckedAt = null;
+        test.ApplicationVersion = null;
+        Route(test, 0, 0, ProjectAlertChannel.Push, Member("Maya"));
+        AddReadings(test, now);
+        test.ReadingsIn = 1;
+        AddPendingScans(test, now, now.AddMinutes(-2), ProjectScanTrigger.Connected, running: 1);
+
+        return Finish(test, now);
     }
 
     /// <summary>The parts of your project's app as its users know them, on the status pages of its Production and its Test.</summary>
@@ -505,7 +525,7 @@ public static partial class MonitoringSamples
     private static SampleProject Finish(SampleProject project, DateTimeOffset now)
     {
         var lastRound = project.CheckedAt ?? now;
-        var rounds = project.ConnectionStatus is ProjectConnectionStatus.FirstChecks ? 2 : 20;
+        var rounds = project.ReadingsIn is null ? 20 : 2;
 
         // A report read hours ago reused results measured before it, not before now.
         foreach (var check in project.Checks.Where(check => check.VerifiedAt is not null && lastRound < now))

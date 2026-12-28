@@ -71,16 +71,14 @@ public partial class ProjectLinker(AppDbContext dbContext, ProjectAddressProbe a
             .Select(other => new { other.Id, other.Environment })
             .ToListAsync(cancellationToken);
 
-        // A project made on the license page has only bit.json's name; the team's own name for the app is better.
-        if (environments.Count is 0)
-        {
-            to.Name = from.Name;
-        }
+        bool IsTaken(string? name) => environments.Any(other => string.Equals(other.Environment, name, StringComparison.OrdinalIgnoreCase));
 
-        // One of each environment in a project: a second Production takes its address's host as its name.
-        if (environments.Any(other => string.Equals(other.Environment, monitoring.Environment, StringComparison.OrdinalIgnoreCase)))
+        // One of each environment in a project: a second Production takes its address's host as its name, as far as a name
+        // holds it, or the end of its id when that is taken too, as by the same host on another port.
+        if (IsTaken(monitoring.Environment))
         {
-            monitoring.Environment = Uri.TryCreate(monitoring.Address, UriKind.Absolute, out var address) ? address.Host : monitoring.Id.ToString("N")[..8];
+            var host = ProjectProber.Truncate(new Uri(monitoring.Address!).Host, 50);
+            monitoring.Environment = IsTaken(host) ? monitoring.Id.ToString("N")[^8..] : host;
         }
 
         monitoring.ProjectId = to.Id;
@@ -89,15 +87,29 @@ public partial class ProjectLinker(AppDbContext dbContext, ProjectAddressProbe a
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        var isLeftEmpty = await dbContext.Monitorings.IgnoreQueryFilters().AnyAsync(other => other.TenantId == tenantId && other.ProjectId == from.Id, cancellationToken) is false
-                          && await dbContext.IssuedLicenses.IgnoreQueryFilters().AnyAsync(license => license.TenantId == tenantId && license.ProjectId == from.Id, cancellationToken) is false;
-
-        if (isLeftEmpty)
+        // A project made on the license page has only bit.json's name; the name the team gave the app is better, unless it is
+        // another app's, whose project stays.
+        if (await RemoveIfEmpty(tenantId, from.Id, cancellationToken) && environments.Count is 0)
         {
-            await dbContext.Projects.IgnoreQueryFilters().Where(project => project.TenantId == tenantId && project.Id == from.Id).ExecuteDeleteAsync(cancellationToken);
+            to.Name = from.Name;
+            monitoring.Name = ProjectMonitoring.NameOf(to.Name, monitoring.Environment);
+            await dbContext.SaveChangesAsync(cancellationToken);
         }
 
         LogMoved(logger, monitoring.Id, from.Id, to.Id);
+    }
+
+    /// <summary>A project goes with its last environment, unless it holds a license, which names it. True when it went.</summary>
+    public async Task<bool> RemoveIfEmpty(Guid tenantId, Guid projectId, CancellationToken cancellationToken)
+    {
+        if (await dbContext.Projects.IgnoreQueryFilters()
+                .FirstOrDefaultAsync(project => project.TenantId == tenantId && project.Id == projectId
+                                                && project.Monitorings.Any() == false && project.Licenses.Any() == false, cancellationToken) is not { } emptied)
+            return false;
+
+        dbContext.Projects.Remove(emptied);
+        await dbContext.SaveChangesAsync(cancellationToken);
+        return true;
     }
 
     /// <summary>
@@ -107,13 +119,13 @@ public partial class ProjectLinker(AppDbContext dbContext, ProjectAddressProbe a
     /// </summary>
     private async Task SplitOff(ProjectMonitoring monitoring, Project from, Guid reportedProjectId, CancellationToken cancellationToken)
     {
-        var app = await addressProbe.Probe(monitoring.Address, cancellationToken);
+        var (app, _) = await addressProbe.Probe(monitoring.Address, cancellationToken);
 
         Project to = new()
         {
             Id = Guid.CreateSequentialGuid(),
             TenantId = monitoring.TenantId,
-            Name = app.AppTitle ?? new Uri(monitoring.Address!).Host,
+            Name = app.AppTitle ?? ProjectProber.Truncate(new Uri(monitoring.Address!).Host, 100),
             BitProjectId = reportedProjectId,
             CreatedOn = timeProvider.GetUtcNow()
         };

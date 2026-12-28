@@ -756,20 +756,23 @@ public static class WorkbenchPageCatalog
                 new(ProjectConnectHost.CaseSwitch, "Case",
                 [
                     new("start", "Typing the address"),
-                    new("found", "Found at the address"),
+                    new(ProjectConnectHost.FoundCase, "Found at the address"),
                     new("static", "Found, its report on its server"),
                     new("unknown-version", "Found, version unknown"),
-                    new("already", "Found, watched already"),
+                    new(ProjectConnectHost.JoiningCase, "Adding an environment to a project"),
+                    new(ProjectConnectHost.TakenCase, "Adding an environment, its name taken"),
                     new("not-bit", "No bit app there"),
                     new("unreachable", "The address doesn't answer"),
                     new(WorkbenchApprovalNavigation.ApprovingCase, "Approving in the app"),
                     new(WorkbenchApprovalNavigation.DeclinedCase, "The approval was declined"),
                     new("callback", "Back from the approval, approved"),
-                    new("callback-declined", "Back from the approval, declined"),
+                    new(ProjectConnectHost.DeclinedCallbackCase, "Back from the approval, declined"),
                     new(ProjectConnectHost.ReconnectCase, "Reconnecting an app"),
                     new(ProjectConnectHost.ConnectedCase, "Connected, readings arriving"),
                     new(ProjectConnectHost.AllInCase, "Connected, every location in"),
-                    new(ProjectConnectHost.BlockedCase, "Connected, notifications blocked")
+                    new(ProjectConnectHost.BlockedCase, "Connected, notifications blocked"),
+                    new(ProjectConnectHost.ProblemsCase, "Connected, a part and locations failing"),
+                    new(ProjectConnectHost.NoReportCase, "Connected, no report read yet")
                 ])
             ]
         },
@@ -794,6 +797,7 @@ public static class WorkbenchPageCatalog
                     new("crewboard", "Needs reconnecting"),
                     new("brightcart-test", "Its Test needs reconnecting, its health still read"),
                     new("parcelpoint", "Just connected"),
+                    new("parcelpoint-test", "Its Test just connected, no report read yet"),
                     new("inkpad", "Cache warning, parts not configured"),
                     new("stockroom", "Disconnected")
                 ]),

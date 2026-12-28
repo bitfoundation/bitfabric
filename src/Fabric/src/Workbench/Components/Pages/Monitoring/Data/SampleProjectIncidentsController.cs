@@ -117,7 +117,18 @@ public sealed class SampleProjectIncidentsController(IMonitoringSampleScenario s
     public Task<ProjectSettingsDto> SaveSettings(ProjectSettingsDto settings, CancellationToken cancellationToken) => Save(() =>
     {
         var project = World.Get(settings.Id);
-        project.Name = settings.Name?.Trim() ?? project.Name;
+        var environments = World.EnvironmentsOf(project.ProjectId ?? project.Id).ToArray();
+        var name = settings.Environment!.Trim();
+
+        if (environments.Any(other => other != project && string.Equals(other.Environment, name, StringComparison.OrdinalIgnoreCase)))
+            throw new BadRequestException(string.Format(CultureInfo.CurrentCulture, AppStrings.MonitoringEnvironmentTaken, name));
+
+        foreach (var environment in environments)
+        {
+            environment.Name = settings.Name!.Trim();
+        }
+
+        project.Environment = name;
         project.TimeZoneId = settings.TimeZoneId ?? project.TimeZoneId;
         project.Version++;
 

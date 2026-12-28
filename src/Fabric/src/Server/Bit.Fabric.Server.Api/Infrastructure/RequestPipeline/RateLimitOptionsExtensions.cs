@@ -45,6 +45,12 @@ public static class RateLimitOptionsExtensions
     /// </summary>
     public const string HUMAN_FOLLOW_UP = "humanFollowUp";
 
+    /// <summary>
+    /// Applied to <c>MonitoringsController.ProbeAddress</c> and <c>StartConnect</c>, which call whatever address a person
+    /// types: more than anyone adds by hand in a minute.
+    /// </summary>
+    public const string APP_ADDRESS = "appAddress";
+
     extension(RateLimiterOptions options)
     {
         /// <summary>
@@ -107,6 +113,15 @@ public static class RateLimitOptionsExtensions
                     {
                         PermitLimit = 5,
                         Window = TimeSpan.FromHours(1)
+                    }));
+
+            options.AddPolicy(APP_ADDRESS, context =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey: GetPartitionKey(context),
+                    factory: _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = 30,
+                        Window = TimeSpan.FromMinutes(1)
                     }));
 
             options.AddPolicy(LICENSE_CLAIM, context =>
