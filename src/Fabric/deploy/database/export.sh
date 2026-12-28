@@ -24,7 +24,15 @@ if [[ -f "$new_marker" ]]; then
 fi
 
 rm -f "$dumps/pending" "$dumps/pending.tmp"
+# The data folder: the volume's root for 18, and <major>/docker in it from 19 on, whose volume is mounted a level up.
+for folder in "$previous"/*/docker; do
+    [[ ! -s "$folder/PG_VERSION" ]] || previous="$folder"
+done
 if [[ ! -s "$previous/PG_VERSION" ]]; then
+    if [[ -n "$(ls -A "$previous")" ]]; then
+        say "The earlier volume isn't empty, but no PostgreSQL data was found in it."
+        exit 1
+    fi
     say "there is no earlier database to export"
     exit 0
 fi

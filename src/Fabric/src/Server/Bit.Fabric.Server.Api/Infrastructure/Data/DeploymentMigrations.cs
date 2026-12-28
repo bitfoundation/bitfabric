@@ -3,7 +3,7 @@ namespace Bit.Fabric.Server.Api.Infrastructure.Data;
 /// <summary>
 /// What a deployment's one-shot <c>migrations</c> service does. It prints where the database stands for the deploy job, which
 /// needs that to take the database back when the deployment fails, or when an older commit or another branch is deployed
-/// (See cd-template.yml).
+/// (See cd-fabric.yml).
 /// </summary>
 public static class DeploymentMigrations
 {

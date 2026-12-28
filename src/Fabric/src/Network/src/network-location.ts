@@ -5,7 +5,7 @@ export interface Env {
     LOCATIONS: DurableObjectNamespace<NetworkLocation>;
     /** bit Fabric's api, such as https://api.bitfabric.co; the deployment sets it with --var. */
     FABRIC_URL: string;
-    /** The api's Monitoring:NetworkSecret; the deployment sets it with wrangler secret put. */
+    /** The api's Monitoring:NetworkSecret; the deployment sends it with each version. */
     NETWORK_SECRET?: string;
 }
 
