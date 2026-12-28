@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.SignalR;
 using Boilerplate.Server.Api.Infrastructure.SignalR;
 using Boilerplate.Shared.Infrastructure.Services;
@@ -16,12 +17,30 @@ public partial class ShowMessageNotificationUITests : AppPageTest
     /// The browser's Notification is replaced by a stand-in that keeps each one shown, because Playwright can't click
     /// the operating system's notification; the test calls its <c>onclick</c> the way the browser does on a click.
     /// </para>
+    /// <para>
+    /// In WebAssembly the browser itself holds the connection, so there the message arrives on a network that lets no
+    /// WebSocket through too, over long polling.
+    /// </para>
     /// </summary>
     [TestMethod]
-    public async Task ANotificationsPageUrl_Should_OpenWhenTheNotificationIsClicked()
+    [DataRow(nameof(BlazorWebAppMode.BlazorServer), true)]
+    [DataRow(nameof(BlazorWebAppMode.BlazorWebAssembly), false)]
+    public async Task ANotificationsPageUrl_Should_OpenWhenTheNotificationIsClicked(string blazorMode, bool webSockets)
     {
         await using var server = new AppTestServer(Context);
-        await server.Build().Start(TestContext.CancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = blazorMode)
+            .Start(TestContext.CancellationToken);
+
+        var closedWebSockets = 0;
+
+        if (webSockets is false)
+        {
+            await Page.RouteWebSocketAsync(new Regex("/app-hub"), socket =>
+            {
+                Interlocked.Increment(ref closedWebSockets);
+                _ = socket.CloseAsync();
+            });
+        }
 
         await Context.AddInitScriptAsync("""
             window.shownNotifications = [];
@@ -45,6 +64,8 @@ public partial class ShowMessageNotificationUITests : AppPageTest
         Assert.IsTrue(shown, "The app didn't show the message as a notification.");
 
         await Page.EvaluateAsync("window.shownNotifications.at(-1).onclick?.()");
+
+        Assert.AreEqual(webSockets, closedWebSockets is 0, "The browser's connection tries a WebSocket first.");
 
         await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString());
     }

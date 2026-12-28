@@ -41,10 +41,6 @@ public partial class AppHubConnection : IAsyncDisposable
 
     public string? ConnectionId => connection?.ConnectionId;
 
-    /// <summary>The server's answer, as <see cref="ConnectionId"/> is null for a client that skips the negotiation. Null while not connected.</summary>
-    public async Task<string?> GetConnectionId(CancellationToken cancellationToken = default)
-        => IsConnected ? await InvokeAsync<string>(SharedAppMessages.GetConnectionId, cancellationToken) : null;
-
     public bool IsHubException(Exception exception) => connection?.IsHubException(exception) is true;
 
     // Never connects sooner than 5 seconds after the app started, so SignalR stays out of the app's startup.
@@ -242,10 +238,9 @@ public partial class AppHubConnection : IAsyncDisposable
                 })
                 .WithUrl(new Uri(httpClient.BaseAddress!, "app-hub?origin=" + Uri.EscapeDataString(xOrigin)), options =>
                 {
-                    options.SkipNegotiation = true; // No negotiate request, so no sticky sessions behind the Redis backplane.
-                    options.Transports = HttpTransportType.WebSockets;
-                    // Avoid enabling long polling or Server-Sent Events. Focus on resolving the issue with WebSockets instead.
-                    // WebSockets should be enabled on services like IIS or Cloudflare CDN, offering significantly better performance.
+                    // Long polling is for a network that lets no WebSocket through. It costs a request per message, so where every
+                    // connection falls back to it, turn WebSockets on in the CDN or the web server instead. Several servers need sticky sessions.
+                    options.Transports = HttpTransportType.WebSockets | HttpTransportType.LongPolling;
                     options.HttpMessageHandlerFactory = httpClientHandler => sp.GetRequiredService<HttpMessageHandlersChainFactory>().Invoke(httpClientHandler);
                     // [mirror] the server's hub connection to the api - keep in sync with:
                     // - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Assistant/LandingAssistantChat.razor.cs
@@ -261,6 +256,9 @@ public partial class AppHubConnection : IAsyncDisposable
                     options.AccessTokenProvider = async () =>
                     {
                         return await authManager.GetFreshAccessToken(requestedBy: nameof(HubConnection),
+                            // The refresh a minute before the token expires has to bring a renewed one, or the server closes the connection.
+                            // The other minute is for a device whose clock is behind.
+                            minimumLifetime: TimeSpan.FromMinutes(2),
                             ignoreTransientException: true); // ignoreTransientException: If the client is disconnected and the access token is expired, this code will execute repeatedly every few seconds, causing an annoying error message to be displayed to the user.
                     };
                 })

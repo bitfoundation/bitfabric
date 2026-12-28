@@ -41,7 +41,7 @@ An object that is evicted mid-minute starts that minute over, and what is left o
 | Where | Name | What |
 | --- | --- | --- |
 | Worker variable | `FABRIC_URL` | bit Fabric's api, such as `https://api.bitfabric.co`. Set with `--var` by the deployment. |
-| Worker secret | `NETWORK_SECRET` | The same value as the api's `Monitoring:NetworkSecret`. Set with `wrangler secret put` by the deployment. |
+| Worker secret | `NETWORK_SECRET` | The same value as the api's `Monitoring:NetworkSecret`. The deployment sends it with each version. |
 | bit Fabric's api | `Monitoring:NetworkSecret` | Empty turns the Network's endpoints off. |
 | bit Fabric's api | `Monitoring:NetworkTargetsPerLocation` | 50 on the free plan. |
 

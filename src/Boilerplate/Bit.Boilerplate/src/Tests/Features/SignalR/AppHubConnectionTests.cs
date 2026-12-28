@@ -47,7 +47,7 @@ public class AppHubConnectionTests
         Assert.IsTrue(hubConnection.IsConnected, "The start returned before the reconnect.");
     }
 
-    //#if (framework == 'net11.0' && redis != true)
+    //#if (framework == 'net11.0')
     /// <summary>
     /// The server closes the connection as its access token expires, so the refresh the app makes a minute before that has
     /// to bring a renewed token: with the current one sent again, an open tab lost its connection, and the AI chat its
@@ -81,6 +81,84 @@ public class AppHubConnectionTests
     //#endif
 
     /// <summary>
+    /// Some networks let no WebSocket through. The connection opens over long polling there, comes back over it after an
+    /// outage, and follows a sign-in and a sign-out.
+    /// </summary>
+    [TestMethod]
+    public async Task WhereNoWebSocketGetsThrough_Should_ConnectOverLongPolling()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var network = new HubOutage { RefusesWebSockets = true };
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: services => services.AddSingleton<IStartupFilter>(network)).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var hubConnection = client.Services.GetRequiredService<AppHubConnection>();
+
+        Assert.IsTrue(await hubConnection.StartAsync(cancellationToken), "The connection didn't open.");
+        await AssertUser(null);
+
+        await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        var accessToken = await client.Services.GetRequiredService<IAuthTokenProvider>().GetAccessToken();
+        var sessionId = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false).GetSessionId();
+
+        await ChangeUser(accessToken);
+        await AssertUser(sessionId);
+
+        var reconnected = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        hubConnection.Reconnected += _ =>
+        {
+            reconnected.TrySetResult();
+            return Task.CompletedTask;
+        };
+
+        network.Begin();
+        await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken);
+        network.End();
+        await reconnected.Task.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken);
+        await AssertUser(sessionId);
+
+        await client.AuthManager.SignOut(cancellationToken);
+        await ChangeUser(null);
+        await AssertUser(null);
+
+        // What AppClientCoordinator does. The server refuses the poll of another user, and the connection opens again as that user.
+        async Task ChangeUser(string? token)
+        {
+            try
+            {
+                await hubConnection.InvokeAsync(SharedAppMessages.ChangeAuthenticationState, token, cancellationToken);
+            }
+            catch (Exception) when (cancellationToken.IsCancellationRequested is false) { }
+        }
+
+        // Three answers in a row, as the first one ends the poll it waits on, and the next poll names the user again.
+        async Task AssertUser(Guid? userSessionId)
+        {
+            var expected = userSessionId is null ? "IsAuthenticated: false" : $"UserSessionId: {userSessionId}";
+            var report = "";
+
+            for (var (answers, start) = (0, Stopwatch.GetTimestamp()); answers < 3;)
+            {
+                Assert.IsLessThan(30, Stopwatch.GetElapsedTime(start).TotalSeconds, $"Expected {expected}, but got: {report}");
+
+                try
+                {
+                    report = string.Join(Environment.NewLine, await hubConnection.InvokeAsync<string[]>(SharedAppMessages.GetDiagnosticReport, cancellationToken));
+                    answers = report.Contains(expected, StringComparison.Ordinal) ? answers + 1 : 0;
+                }
+                catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
+                {
+                    report = exp.Message;
+                    answers = 0;
+                    await Task.Delay(200, cancellationToken);
+                }
+            }
+        }
+    }
+
+    /// <summary>
     /// A hub method of one argument gets the call's token as its token: bound to the two-argument overload, the token went
     /// to the hub as a second argument, and the call failed there.
     /// </summary>
@@ -98,7 +176,7 @@ public class AppHubConnectionTests
         }
     }
 
-    //#if (framework == 'net11.0' && redis != true)
+    //#if (framework == 'net11.0')
     /// <summary>The access tokens the hub gets: the one the connection opens with, and the one its first refresh brings.</summary>
     private sealed class HubRequests : IStartupFilter
     {
@@ -135,12 +213,14 @@ public class AppHubConnectionTests
     //#endif
 
     /// <summary>
-    /// The hub out of reach: its open connections drop, and new ones are refused until it ends.
+    /// The hub out of reach: its open connections drop, and new ones are refused until it ends. Or only its WebSockets are.
     /// </summary>
     private sealed class HubOutage : IStartupFilter
     {
         private readonly ConcurrentDictionary<HttpContext, byte> open = [];
         private volatile bool down;
+
+        public bool RefusesWebSockets { get; init; }
 
         public void Begin()
         {
@@ -161,6 +241,12 @@ public class AppHubConnectionTests
                 if (context.Request.Path.StartsWithSegments("/app-hub") is false)
                 {
                     await nextMiddleware();
+                    return;
+                }
+
+                if (RefusesWebSockets && context.Request.Headers.Upgrade == "websocket")
+                {
+                    context.Response.StatusCode = StatusCodes.Status403Forbidden;
                     return;
                 }
 

@@ -95,7 +95,8 @@ public static class IResourceBuilderExtensions
 /// <c>&lt;app host&gt;-postgresserver-data-pg&lt;major&gt;</c>. The older one is left as it was, for a rollback. Deployed,
 /// the Compose project's <c>postgresserver-export</c> and <c>postgresserver-upgrade</c> services copy the database into the
 /// new volume first (<c>deploy/database</c>). In development and in the tests the new volume starts empty and the app seeds
-/// it. The next major moves all four values together, and <c>deploy/backup/restore-test.sh</c>'s image with them.
+/// it. The next major moves all four values together, and with them <c>deploy/backup/restore-test.sh</c>'s image and the
+/// version the api tells EF Core (<c>SetPostgresVersion</c>).
 /// </summary>
 public static class PostgresMajor
 {

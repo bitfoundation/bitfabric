@@ -241,14 +241,9 @@ public partial class AppHubConnection : IAsyncDisposable
                 //#endif
                 .WithUrl(new Uri(httpClient.BaseAddress!, "app-hub?origin=" + Uri.EscapeDataString(xOrigin)), options =>
                 {
-                    //#if (redis == true)
-                    options.SkipNegotiation = true; // No negotiate request, so no sticky sessions behind the Redis backplane.
-                    //#else
-                    options.SkipNegotiation = false; // Required for Azure SignalR.
-                    //#endif
-                    options.Transports = HttpTransportType.WebSockets;
-                    // Avoid enabling long polling or Server-Sent Events. Focus on resolving the issue with WebSockets instead.
-                    // WebSockets should be enabled on services like IIS or Cloudflare CDN, offering significantly better performance.
+                    // Long polling is for a network that lets no WebSocket through. It costs a request per message, so where every
+                    // connection falls back to it, turn WebSockets on in the CDN or the web server instead. Several servers need sticky sessions.
+                    options.Transports = HttpTransportType.WebSockets | HttpTransportType.LongPolling;
                     options.HttpMessageHandlerFactory = httpClientHandler => sp.GetRequiredService<HttpMessageHandlersChainFactory>().Invoke(httpClientHandler);
                     // The WebSocket's upgrade doesn't go through those handlers: it carries the headers the HttpClient adds to every
                     // call here, which a browser can't set on a WebSocket.
@@ -262,7 +257,7 @@ public partial class AppHubConnection : IAsyncDisposable
                     options.AccessTokenProvider = async () =>
                     {
                         return await authManager.GetFreshAccessToken(requestedBy: nameof(HubConnection),
-                            //#if (framework == 'net11.0' && redis != true)
+                            //#if (framework == 'net11.0')
                             // The refresh a minute before the token expires has to bring a renewed one, or the server closes the connection.
                             // The other minute is for a device whose clock is behind.
                             minimumLifetime: TimeSpan.FromMinutes(2),

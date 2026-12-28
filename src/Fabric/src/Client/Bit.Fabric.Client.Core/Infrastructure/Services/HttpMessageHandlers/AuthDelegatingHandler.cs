@@ -18,7 +18,8 @@ public partial class AuthDelegatingHandler(IJSRuntime jsRuntime,
         try
         {
             if (isInternalRequest && /* The access token will be sent exclusively to the application's own server. */
-                request.Headers.Authorization is null)
+                // SignalR repeats the token it connected with on every long poll, even after a sign-out or in another tenant.
+                (request.Headers.Authorization is null || request.RequestUri?.AbsolutePath.EndsWith("/app-hub", StringComparison.Ordinal) is true))
             {
                 var accessToken = await tokenProvider.GetAccessToken();
                 if (string.IsNullOrWhiteSpace(accessToken) is false && request.HasAuthorizedApiAttribute())
