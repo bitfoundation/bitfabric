@@ -14,6 +14,10 @@ public class WebsiteHealthCheck(IHttpClientFactory httpClientFactory, string sit
 {
     public const string HttpClientName = "Websites";
 
+    public const string UserAgent = "Mozilla/5.0 (compatible; Boilerplate-HealthCheck)";
+
+    public const string CloudflareChallenge = "Cloudflare challenged the request. Let this server's requests through in the zone's security rules.";
+
     /// <summary>
     /// A monitor waits about 15 seconds for /health, so the check stays within this however long the site hangs.
     /// </summary>
@@ -44,7 +48,7 @@ public class WebsiteHealthCheck(IHttpClientFactory httpClientFactory, string sit
     /// <see cref="Uri"/>, and the path and the query as they were written. A bare host, such as blog.example.com, is
     /// requested over https.
     /// </summary>
-    private static bool TryGetAddress(string site, [NotNullWhen(true)] out Uri? address)
+    public static bool TryGetAddress(string site, [NotNullWhen(true)] out Uri? address)
     {
         return Uri.TryCreate(site.Contains("://", StringComparison.Ordinal) ? site : $"https://{site}", UriKind.Absolute, out address)
             && address.Scheme is "http" or "https";
@@ -89,7 +93,7 @@ public class WebsiteHealthCheck(IHttpClientFactory httpClientFactory, string sit
 
             // Cloudflare's security rules answer a request they challenge with this header, whatever state the site is in.
             if (response.Headers.TryGetValues("cf-mitigated", out var mitigated) && mitigated.Contains("challenge"))
-                return $"{status}: Cloudflare challenged the request. Let this server's requests through in the zone's security rules.";
+                return $"{status}: {CloudflareChallenge}";
 
             return $"{status}.";
         }
@@ -99,15 +103,20 @@ public class WebsiteHealthCheck(IHttpClientFactory httpClientFactory, string sit
         }
         catch (HttpRequestException exception)
         {
-            var reason = exception.InnerException?.Message ?? exception.Message;
-
-            return exception.HttpRequestError switch
-            {
-                HttpRequestError.NameResolutionError => "Its name doesn't resolve.",
-                HttpRequestError.SecureConnectionError => $"The TLS connection failed: {reason}",
-                HttpRequestError.ConnectionError => $"The connection failed: {reason}",
-                _ => reason
-            };
+            return ReasonOf(exception);
         }
+    }
+
+    public static string ReasonOf(HttpRequestException exception)
+    {
+        var reason = exception.InnerException?.Message ?? exception.Message;
+
+        return exception.HttpRequestError switch
+        {
+            HttpRequestError.NameResolutionError => "Its name doesn't resolve.",
+            HttpRequestError.SecureConnectionError => $"The TLS connection failed: {reason}",
+            HttpRequestError.ConnectionError => $"The connection failed: {reason}",
+            _ => reason
+        };
     }
 }

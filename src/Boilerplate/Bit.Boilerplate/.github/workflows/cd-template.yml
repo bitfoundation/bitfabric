@@ -421,6 +421,14 @@ jobs:
             if [[ "$file" == "serverapi.env" ]]; then
               setting "$file" WebAppUrl "$origin" "this deployment"
               setting "$file" TrustedOrigins__101 "$api_origin" "this deployment"
+              #if (signalR == true)
+              setting "$file" HealthChecks__AppHubAddress "$api_origin" "this deployment"
+              #endif
+            fi
+            #endif
+            #if (api != "Standalone" && signalR == true)
+            if [[ "$file" == "serverweb.env" ]]; then
+              setting "$file" HealthChecks__AppHubAddress "$origin" "this deployment"
             fi
             #endif
             #if (cloudflare == true)
