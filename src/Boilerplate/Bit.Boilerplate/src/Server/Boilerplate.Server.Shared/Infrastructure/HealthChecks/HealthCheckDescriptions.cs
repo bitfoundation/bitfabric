@@ -45,6 +45,7 @@ public class HealthCheckDescriptions : Dictionary<string, HealthCheckDescription
         this["firebase"] = new("Android push", "Ringer", "Firebase Cloud Messaging accepts the credentials.");
         this["apns"] = new("Apple push", "Ringer", "APNs accepts the credentials, on its production environment outside Development.");
         this["azureSignalR"] = new("Azure SignalR", "Streaming", "The service is healthy and accepts the access key.");
+        this["appHub"] = new("Live updates", "Streaming", "The app's hub answers over a WebSocket at its public address, through the CDN and the reverse proxy.");
 
         this["keycloakIdentity"] = new("Keycloak", "Permissions", "The realm's discovery document answers.");
         this["entraId"] = new("Microsoft Entra ID", "AuthenticatorApp", "The tenant answers and accepts the app's credentials.");

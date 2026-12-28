@@ -25,6 +25,12 @@ public partial class ServerApiSettings : ServerSharedSettings
     /// </summary>
     public string? WebAppUrl { get; set; }
 
+    /// <summary>
+    /// This api's own public address, for work no request asks for, such as a health check. A request says its own
+    /// (<c>GetBaseUrl()</c>). A deployment sets it; empty elsewhere.
+    /// </summary>
+    public string? ServerApiUrl { get; set; }
+
     /// <summary>Usable as is: most clients identify themselves with a metadata document, which needs no configuration.</summary>
     public OAuthOptions OAuth { get; set; } = new();
 
