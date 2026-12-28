@@ -92,12 +92,12 @@
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateSelected)">
             <BitButtonGroup Items="periods" Toggle DefaultToggleKey="week" />
         </StateSample>
-        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateHover)" Force="hover" Target="button" Index="2">
-            <BitButtonGroup Items="periods" Variant="BitVariant.Outline" />
-        </StateSample>
-        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateFocused)" Force="focus" Target="button" Index="2">
-            <BitButtonGroup Items="periods" Variant="BitVariant.Outline" />
-        </StateSample>
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Skip(1))
+        {
+            <StateSample NameKey="@nameKey" Force="@force" Target="button" Index="2">
+                <BitButtonGroup Items="periods" Variant="BitVariant.Outline" />
+            </StateSample>
+        }
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeButtonsIconsOnly)]">
             <BitButtonGroup Items="alignments" IconOnly Variant="BitVariant.Outline" />
         </StateSample>
@@ -107,7 +107,7 @@
     </ComponentStates>
 
     <ComponentStates Name="BitMenuButton">
-        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates.Take(3))
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
         {
             <StateSample NameKey="@nameKey" Force="@force">
                 <BitMenuButton Text="@ActionsText" Items="menuItems" />

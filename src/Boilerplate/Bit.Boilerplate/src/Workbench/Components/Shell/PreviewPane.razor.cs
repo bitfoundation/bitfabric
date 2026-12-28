@@ -195,6 +195,12 @@ public partial class PreviewPane
         if (scenario.ReducedMotion)
             yield return (Localizer[nameof(WorkbenchStrings.ReduceMotion)], false);
 
+        if (scenario.MoreContrast)
+            yield return (Localizer[nameof(WorkbenchStrings.IncreaseContrast)], false);
+
+        if (scenario.ReducedTransparency)
+            yield return (Localizer[nameof(WorkbenchStrings.ReduceTransparency)], false);
+
         if (scenario.Vision is { } vision)
             yield return (Localizer[$"Vision{vision}"], false);
     }

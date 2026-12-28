@@ -273,6 +273,9 @@
     <data name="ReduceMotion" xml:space="preserve">
         <value>减弱动态效果</value>
     </data>
+    <data name="IncreaseContrast" xml:space="preserve">
+        <value>增强对比度</value>
+    </data>
     <data name="ColorVision" xml:space="preserve">
         <value>色觉</value>
     </data>

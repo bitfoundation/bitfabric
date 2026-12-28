@@ -612,6 +612,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>Panneau latéral</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>Boîte de message</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Messages flottants</value>
     </data>

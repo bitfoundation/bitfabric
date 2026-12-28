@@ -612,6 +612,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>साइड पैनल</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>संदेश बॉक्स</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>स्नैकबार</value>
     </data>

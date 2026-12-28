@@ -612,6 +612,9 @@
     <data name="ThemeOverlayPanel" xml:space="preserve">
         <value>Zijpaneel</value>
     </data>
+    <data name="ThemeOverlayMessageBox" xml:space="preserve">
+        <value>Berichtvenster</value>
+    </data>
     <data name="ThemeOverlaySnackBar" xml:space="preserve">
         <value>Snackbars</value>
     </data>

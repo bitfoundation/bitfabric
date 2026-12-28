@@ -211,11 +211,15 @@
                         @onclick="() => Update(Value with { Accent = isDefault ? null : WorkbenchScenario.ReadAccent(accent.Color) })"></button>
             }
         </div>
-        <BitTextField Label="@Localizer[nameof(WorkbenchStrings.CustomColor)]"
-                      Value="@Value.Accent"
-                      ValueChanged="(string? accent) => Update(Value with { Accent = WorkbenchScenario.ReadAccent(accent) })"
-                      Placeholder="#2f6fde"
-                      MaxLength="7" />
+        @* Material and Glass draw only the accents they have a scheme of. *@
+        @if (Value.DesignSystem.Key is "fluent2" or "basic")
+        {
+            <BitTextField Label="@Localizer[nameof(WorkbenchStrings.CustomColor)]"
+                          Value="@Value.Accent"
+                          ValueChanged="(string? accent) => Update(Value with { Accent = WorkbenchScenario.ReadAccent(accent) })"
+                          Placeholder="#2f6fde"
+                          MaxLength="7" />
+        }
         <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.ThemeTweaksHint)]</BitText>
     </section>
 
@@ -229,6 +233,11 @@
             }
         </div>
         <BitToggle Text="@Localizer[nameof(WorkbenchStrings.ReduceMotion)]" Value="Value.ReducedMotion" ValueChanged="(bool reduce) => Update(Value with { ReducedMotion = reduce })" />
+        <BitToggle Text="@Localizer[nameof(WorkbenchStrings.IncreaseContrast)]" Value="Value.MoreContrast" ValueChanged="(bool more) => Update(Value with { MoreContrast = more })" />
+        @if (Value.DesignSystem.Key is "glass")
+        {
+            <BitToggle Text="@Localizer[nameof(WorkbenchStrings.ReduceTransparency)]" Value="Value.ReducedTransparency" ValueChanged="(bool reduce) => Update(Value with { ReducedTransparency = reduce })" />
+        }
         <BitDropdown Items="visionItems"
                      Label="@Localizer[nameof(WorkbenchStrings.ColorVision)]"
                      Value="@(Value.Vision?.ToString() ?? string.Empty)"

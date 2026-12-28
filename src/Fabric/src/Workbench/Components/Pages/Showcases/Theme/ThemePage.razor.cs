@@ -36,6 +36,7 @@ public partial class ThemePage
     private bool isPanelOpen;
 
     [AutoInject] private PubSubService pubSubService = default!;
+    [AutoInject] private BitMessageBoxService messageBoxService = default!;
     [AutoInject] private BitAccentColorService accentColorService = default!;
 
     private string SampleText => Localizer[nameof(WorkbenchStrings.ThemeSampleText)];
@@ -94,6 +95,10 @@ public partial class ThemePage
                     break;
                 case SnackBarOverlay:
                     ShowSnackBars();
+                    break;
+                case "message-box":
+                    // The app's own for an error a page doesn't handle (See ClientExceptionHandlerBase).
+                    _ = messageBoxService.Show(AppLocalizer[nameof(AppStrings.Error)], AppLocalizer[nameof(AppStrings.UnknownException)]);
                     break;
                 case UpdateOverlay:
                     pubSubService.Publish(ClientAppMessages.FORCE_UPDATE, persistent: true);

@@ -190,6 +190,7 @@
             }
         </div>
         <BitToggle Text="@Localizer[nameof(WorkbenchStrings.ReduceMotion)]" Value="Value.ReducedMotion" ValueChanged="(bool reduce) => Update(Value with { ReducedMotion = reduce })" />
+        <BitToggle Text="@Localizer[nameof(WorkbenchStrings.IncreaseContrast)]" Value="Value.MoreContrast" ValueChanged="(bool more) => Update(Value with { MoreContrast = more })" />
         <BitDropdown Items="visionItems"
                      Label="@Localizer[nameof(WorkbenchStrings.ColorVision)]"
                      Value="@(Value.Vision?.ToString() ?? string.Empty)"

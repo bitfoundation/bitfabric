@@ -64,7 +64,7 @@ Chromium when it is installed, otherwise Microsoft Edge or Google Chrome. To ins
 - **This page**: a page can offer design options to compare (a table or cards, say) and switches for its own cases, like
   how many items there are or how long the names are.
 - **Try the theme**: another primary color on this view only.
-  Text size, reduced motion and color blindness are a switch away too.
+  Text size, reduced motion, increased contrast and color blindness are a switch away too.
 - **Modes**: Comment pins a note on any spot of the page, Inspect names the component under the pointer with its size,
   spacing, font and the theme colors it uses, and Edit text changes a text in every language, straight into the
   translation files. A click in Inspect mode opens the component's parameters, the ones it inherits too, its styles
