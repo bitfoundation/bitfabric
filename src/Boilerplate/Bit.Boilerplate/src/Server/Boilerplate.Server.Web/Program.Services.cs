@@ -17,6 +17,7 @@ using StackExchange.Redis;
 using Boilerplate.Client.Web;
 using Boilerplate.Client.Core;
 using Boilerplate.Server.Shared;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Boilerplate.Server.Web.Infrastructure.Services;
@@ -315,7 +316,11 @@ public static partial class Program
         var razorComponentsBuilder = services.AddRazorComponents();
         // The circuit has hub options of its own, separate from the AddSignalR ones in Boilerplate.Server.Api.
         razorComponentsBuilder.AddInteractiveServerComponents()
-                              .AddHubOptions(options => configuration.GetRequiredSection("CircuitHubOptions").Bind(options));
+                              .AddHubOptions(options =>
+                              {
+                                  configuration.GetRequiredSection("CircuitHubOptions").Bind(options);
+                                  options.AddFilter<CircuitHttpContextFilter>();
+                              });
         razorComponentsBuilder.AddInteractiveWebAssemblyComponents();
     }
 
