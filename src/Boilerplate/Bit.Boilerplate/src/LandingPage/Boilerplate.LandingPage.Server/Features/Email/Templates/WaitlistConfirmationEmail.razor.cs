@@ -10,9 +10,8 @@ public partial class WaitlistConfirmationEmail
 
     [Parameter] public LandingCompany Company { get; set; } = default!;
 
-    [Parameter] public Uri ConfirmUrl { get; set; } = default!;
+    /// <summary>Null for whoever confirmed before and joins again, whose email says that they are on the list.</summary>
+    [Parameter] public Uri? ConfirmUrl { get; set; }
 
     [Parameter] public Uri UnsubscribeUrl { get; set; } = default!;
-
-    [Parameter] public int Position { get; set; }
 }

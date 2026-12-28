@@ -139,7 +139,7 @@
         <value>Qué recogemos</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Cuando te unes a la lista de espera: tu dirección de correo, las plataformas que elegiste, si quieres novedades del producto, tu idioma, la página y la campaña que te trajeron aquí, y cuándo te uniste y confirmaste. Cuando usas el chat: tus preguntas, que se envían a un proveedor de IA para que las responda y no se guardan por nuestra parte. Tu navegador conserva la conversación hasta que cierras la pestaña. Solo con tu consentimiento: qué páginas se leen y qué botones se pulsan, sin cookies y sin revelar quién eres. Siempre: lo rápido que cargan las páginas y los errores que el sitio encuentra en tu navegador, sin revelar quién eres, y los registros de solicitudes del servidor, incluidas las direcciones IP, que se conservan poco tiempo por seguridad.</value>
+        <value>Cuando te unes a la lista de espera: tu dirección de correo, las plataformas que elegiste, si quieres novedades del producto, tu idioma, la página y la campaña que te trajeron aquí, y cuándo te uniste y confirmaste. Cuando usas el chat: tus preguntas, que se envían a un proveedor de IA para que las responda y no se guardan por nuestra parte. Tu navegador conserva la conversación hasta que cierras la pestaña. Si preguntas por voz, tu navegador la convierte en texto, y algunos navegadores envían el audio a su fabricante para ello. Solo con tu consentimiento: qué páginas se leen y qué botones se pulsan, sin cookies y sin revelar quién eres. Siempre: lo rápido que cargan las páginas y los errores que el sitio encuentra en tu navegador, sin revelar quién eres, y los registros de solicitudes del servidor, incluidas las direcciones IP, que se conservan poco tiempo por seguridad.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Por qué podemos usarlos</value>
@@ -157,7 +157,7 @@
         <value>Cuánto tiempo los conservamos</value>
     </data>
     <data name="LegalPrivacy5Body" xml:space="preserve">
-        <value>Los datos de la lista de espera, hasta que te des de baja o lancemos y enviemos el último correo. Los registros del servidor y los informes de errores, 30 días. Las preguntas del chat, nada en absoluto: solo tu navegador conserva la conversación, hasta que cierras la pestaña.</value>
+        <value>Los datos de la lista de espera, hasta que te des de baja o lancemos y enviemos el último correo. Los registros del servidor y los informes de errores, 30 días. Las preguntas del chat no las guardamos: solo tu navegador conserva la conversación, hasta que cierras la pestaña. El proveedor de IA que las responde también puede guardarlas un tiempo, según sus propias condiciones.</value>
     </data>
     <data name="LegalPrivacy6Title" xml:space="preserve">
         <value>Tus derechos</value>

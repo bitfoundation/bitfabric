@@ -139,7 +139,7 @@
         <value>Wat we verzamelen</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Als je je aanmeldt voor de wachtlijst: je e-mailadres, de platforms die je hebt gekozen, of je productupdates wilt, je taal, de pagina en de campagne die je hierheen brachten, en wanneer je je aanmeldde en dat bevestigde. Als je de chat gebruikt: je vragen, die naar een AI-provider worden gestuurd om te worden beantwoord en bij ons niet worden bewaard. Je browser bewaart het gesprek totdat je het tabblad sluit. Alleen met je toestemming: welke pagina's worden gelezen en op welke knoppen wordt gedrukt, zonder cookies en zonder te laten zien wie je bent. Altijd: hoe snel pagina's laden en de fouten die de site in je browser tegenkomt, zonder te laten zien wie je bent, en de serverlogs van verzoeken, inclusief IP-adressen, die kort worden bewaard voor de beveiliging.</value>
+        <value>Als je je aanmeldt voor de wachtlijst: je e-mailadres, de platforms die je hebt gekozen, of je productupdates wilt, je taal, de pagina en de campagne die je hierheen brachten, en wanneer je je aanmeldde en dat bevestigde. Als je de chat gebruikt: je vragen, die naar een AI-provider worden gestuurd om te worden beantwoord en bij ons niet worden bewaard. Je browser bewaart het gesprek totdat je het tabblad sluit. Als je met je stem vraagt, zet je browser dat om in tekst, en sommige browsers sturen het geluid daarvoor naar hun maker. Alleen met je toestemming: welke pagina's worden gelezen en op welke knoppen wordt gedrukt, zonder cookies en zonder te laten zien wie je bent. Altijd: hoe snel pagina's laden en de fouten die de site in je browser tegenkomt, zonder te laten zien wie je bent, en de serverlogs van verzoeken, inclusief IP-adressen, die kort worden bewaard voor de beveiliging.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Waarom we het mogen gebruiken</value>
@@ -157,7 +157,7 @@
         <value>Hoe lang we het bewaren</value>
     </data>
     <data name="LegalPrivacy5Body" xml:space="preserve">
-        <value>Gegevens van de wachtlijst totdat je je afmeldt of totdat we lanceren en de laatste e-mail versturen. Serverlogs en foutrapporten 30 dagen. Vragen aan de chat helemaal niet: alleen je browser bewaart het gesprek, totdat je het tabblad sluit.</value>
+        <value>Gegevens van de wachtlijst totdat je je afmeldt of totdat we lanceren en de laatste e-mail versturen. Serverlogs en foutrapporten 30 dagen. Vragen aan de chat bewaren wij niet: alleen je browser bewaart het gesprek, totdat je het tabblad sluit. De AI-provider die ze beantwoordt, kan ze ook een tijd bewaren, zoals in zijn eigen voorwaarden staat.</value>
     </data>
     <data name="LegalPrivacy6Title" xml:space="preserve">
         <value>Jouw rechten</value>

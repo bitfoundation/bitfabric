@@ -139,13 +139,13 @@
         <value>صندوق ایمیلتان را ببینید</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>یک پیوند تأیید به {0} فرستادیم. بازش کنید تا جایتان حفظ شود: نفر {1}.</value>
+        <value>یک ایمیل به {0} فرستادیم. بازش کنید تا عضویتتان کامل شود.</value>
     </data>
     <data name="WaitlistOtherAddress" xml:space="preserve">
         <value>ایمیل دیگری وارد کنید</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>شما از قبل در فهرست هستید، نفر {0}.</value>
+        <value>شما از قبل در فهرست هستید و لازم نیست کار دیگری بکنید. روز انتشار خبرتان می‌کنیم.</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>کسی را می‌شناسید که این را بخواهد؟</value>
@@ -163,7 +163,7 @@
         <value>در فهرست هستید</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>ممنون از تأیید. شما نفر {0} هستید و روز انتشار خبرتان می‌کنیم.</value>
+        <value>ممنون از تأیید. روز انتشار خبرتان می‌کنیم.</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>از فهرست انتظار خارج می‌شوید؟</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>تأیید ایمیل</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>شما نفر {0} فهرست هستید.</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>ثبت‌نام نکرده‌اید؟ این ایمیل را نادیده بگیرید؛ اتفاقی نمی‌افتد.</value>

@@ -39,7 +39,7 @@ public partial class WaitlistForm
     private bool isSubmitting;
     private string? error;
     private bool isEmailInvalid;
-    private WaitlistJoinResult? result;
+    private bool isDone;
     private bool shouldFocus;
     private ElementReference doneTitle;
     private List<LandingPlatform> offeredPlatforms = [];
@@ -121,7 +121,7 @@ public partial class WaitlistForm
 
         try
         {
-            result = await waitlistClient.JoinAsync(new()
+            await waitlistClient.JoinAsync(new()
             {
                 Site = Site.Key,
                 Email = email!.Trim(),
@@ -141,6 +141,7 @@ public partial class WaitlistForm
 
             // The heading takes the focus, as the button that had it is gone and a screen reader would say nothing. Set last,
             // so the render right after it is the one that brings the heading
+            isDone = true;
             shouldFocus = true;
         }
         catch (WaitlistException exp)

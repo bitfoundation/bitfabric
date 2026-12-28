@@ -15,6 +15,7 @@ public partial class LandingSampleHost
     public const string NotFoundPage = "not-found";
     public const string ErrorPage = "error";
     public const string ConfirmationEmail = "confirmation-email";
+    public const string AlreadyJoinedEmail = "already-joined-email";
     public const string LaunchEmail = "launch-email";
 
     /// <summary>The samples the project has, the plainest one first, which a view shows unless the switch picks another.</summary>

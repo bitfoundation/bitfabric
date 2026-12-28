@@ -139,7 +139,7 @@
         <value>Was wir erfassen</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Wenn Sie sich auf die Warteliste eintragen: Ihre E-Mail-Adresse, die gewählten Plattformen, ob Sie Neuigkeiten zum Produkt möchten, Ihre Sprache, die Seite und die Kampagne, über die Sie hierher gekommen sind, und wann Sie sich eingetragen und bestätigt haben. Wenn Sie den Chat nutzen: Ihre Fragen, die zur Beantwortung an einen KI-Anbieter gesendet und bei uns nicht gespeichert werden. Ihr Browser behält das Gespräch, bis Sie den Tab schließen. Nur mit Ihrer Einwilligung: welche Seiten gelesen und welche Schaltflächen gedrückt werden, ohne Cookies und ohne dass erkennbar ist, wer Sie sind. Immer: wie schnell Seiten laden und die Fehler, auf die die Website in Ihrem Browser stößt, ohne dass erkennbar ist, wer Sie sind, sowie die Anfrageprotokolle des Servers einschließlich IP-Adressen, die aus Sicherheitsgründen kurz aufbewahrt werden.</value>
+        <value>Wenn Sie sich auf die Warteliste eintragen: Ihre E-Mail-Adresse, die gewählten Plattformen, ob Sie Neuigkeiten zum Produkt möchten, Ihre Sprache, die Seite und die Kampagne, über die Sie hierher gekommen sind, und wann Sie sich eingetragen und bestätigt haben. Wenn Sie den Chat nutzen: Ihre Fragen, die zur Beantwortung an einen KI-Anbieter gesendet und bei uns nicht gespeichert werden. Ihr Browser behält das Gespräch, bis Sie den Tab schließen. Wenn Sie per Sprache fragen, wandelt Ihr Browser das in Text um, und manche Browser senden die Aufnahme dafür an ihren Hersteller. Nur mit Ihrer Einwilligung: welche Seiten gelesen und welche Schaltflächen gedrückt werden, ohne Cookies und ohne dass erkennbar ist, wer Sie sind. Immer: wie schnell Seiten laden und die Fehler, auf die die Website in Ihrem Browser stößt, ohne dass erkennbar ist, wer Sie sind, sowie die Anfrageprotokolle des Servers einschließlich IP-Adressen, die aus Sicherheitsgründen kurz aufbewahrt werden.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Warum wir sie verwenden dürfen</value>
@@ -157,7 +157,7 @@
         <value>Wie lange wir sie aufbewahren</value>
     </data>
     <data name="LegalPrivacy5Body" xml:space="preserve">
-        <value>Angaben zur Warteliste, bis Sie sich abmelden oder wir starten und die letzte E-Mail senden. Serverprotokolle und Fehlerberichte 30 Tage lang. Chatfragen überhaupt nicht: Nur Ihr Browser behält das Gespräch, bis Sie den Tab schließen.</value>
+        <value>Angaben zur Warteliste, bis Sie sich abmelden oder wir starten und die letzte E-Mail senden. Serverprotokolle und Fehlerberichte 30 Tage lang. Die Chatfragen speichern wir nicht: Nur Ihr Browser behält das Gespräch, bis Sie den Tab schließen. Auch der KI-Anbieter, der sie beantwortet, kann sie eine Zeit lang aufbewahren, wie es in seinen eigenen Bedingungen steht.</value>
     </data>
     <data name="LegalPrivacy6Title" xml:space="preserve">
         <value>Ihre Rechte</value>

@@ -139,7 +139,7 @@
         <value>Hvad vi indsamler</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Når du skriver dig op på ventelisten: din e-mailadresse, de platforme, du valgte, om du vil have produktnyheder, dit sprog, den side og den kampagne, der bragte dig hertil, og hvornår du skrev dig op og bekræftede. Når du bruger chatten: dine spørgsmål, som sendes til en AI-udbyder for at blive besvaret og ikke gemmes hos os. Din browser gemmer samtalen, indtil du lukker fanen. Kun med dit samtykke: hvilke sider der læses, og hvilke knapper der trykkes på, uden cookies og uden at det fremgår, hvem du er. Altid: hvor hurtigt siderne indlæses, og de fejl, sitet støder på i din browser, uden at det fremgår, hvem du er, og serverens logfiler over forespørgsler, herunder IP-adresser, som gemmes kortvarigt af hensyn til sikkerheden.</value>
+        <value>Når du skriver dig op på ventelisten: din e-mailadresse, de platforme, du valgte, om du vil have produktnyheder, dit sprog, den side og den kampagne, der bragte dig hertil, og hvornår du skrev dig op og bekræftede. Når du bruger chatten: dine spørgsmål, som sendes til en AI-udbyder for at blive besvaret og ikke gemmes hos os. Din browser gemmer samtalen, indtil du lukker fanen. Hvis du spørger med stemmen, laver din browser det om til tekst, og nogle browsere sender lyden til deres producent for at gøre det. Kun med dit samtykke: hvilke sider der læses, og hvilke knapper der trykkes på, uden cookies og uden at det fremgår, hvem du er. Altid: hvor hurtigt siderne indlæses, og de fejl, sitet støder på i din browser, uden at det fremgår, hvem du er, og serverens logfiler over forespørgsler, herunder IP-adresser, som gemmes kortvarigt af hensyn til sikkerheden.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Hvorfor vi må bruge dem</value>
@@ -157,7 +157,7 @@
         <value>Hvor længe vi gemmer dem</value>
     </data>
     <data name="LegalPrivacy5Body" xml:space="preserve">
-        <value>Oplysningerne på ventelisten, indtil du afmelder dig, eller vi lancerer og sender den sidste e-mail. Serverlogfiler og fejlrapporter i 30 dage. Spørgsmål i chatten slet ikke: Kun din browser gemmer samtalen, indtil du lukker fanen.</value>
+        <value>Oplysningerne på ventelisten, indtil du afmelder dig, eller vi lancerer og sender den sidste e-mail. Serverlogfiler og fejlrapporter i 30 dage. Vi gemmer ikke spørgsmål i chatten: Kun din browser gemmer samtalen, indtil du lukker fanen. Den AI-udbyder, der besvarer dem, kan også gemme dem i en periode, som det fremgår af udbyderens egne vilkår.</value>
     </data>
     <data name="LegalPrivacy6Title" xml:space="preserve">
         <value>Dine rettigheder</value>

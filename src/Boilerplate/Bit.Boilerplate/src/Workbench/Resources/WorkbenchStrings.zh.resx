@@ -801,6 +801,9 @@
     <data name="LandingPageConfirmationEmail" xml:space="preserve">
         <value>确认邮件</value>
     </data>
+    <data name="LandingPageAlreadyJoinedEmail" xml:space="preserve">
+        <value>邮件，已在名单上</value>
+    </data>
     <data name="LandingPageLaunchEmail" xml:space="preserve">
         <value>发布邮件</value>
     </data>

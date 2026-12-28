@@ -227,8 +227,8 @@ public static partial class LandingChatEndpoints
 
             if (settings.AI.OpenAI.ChatUseResponsesApi)
             {
-                // Nothing is kept on the provider's side, as with /v1/chat/completions: the visitor's browser keeps the
-                // conversation and sends it with every question
+                // The provider stores no answer to go on from, as with /v1/chat/completions: the visitor's browser keeps the
+                // conversation and sends it with every question. What it keeps for a while otherwise is in its own terms.
                 chatClient.ConfigureOptions(options => options.RawRepresentationFactory ??= _ => new OpenAI.Responses.CreateResponseOptions { StoredOutputEnabled = false });
             }
 #pragma warning restore OPENAI001

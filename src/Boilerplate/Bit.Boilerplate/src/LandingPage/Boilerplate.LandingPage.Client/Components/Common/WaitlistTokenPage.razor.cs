@@ -17,7 +17,6 @@ public partial class WaitlistTokenPage
     private bool isConfirm;
     private bool isSubmitting;
     private bool isDone;
-    private int position;
     private string? token;
     private string? error;
     private bool shouldFocus;
@@ -56,7 +55,7 @@ public partial class WaitlistTokenPage
         {
             if (isConfirm)
             {
-                position = (await waitlistClient.ConfirmAsync(token, CancellationToken.None)).Position;
+                await waitlistClient.ConfirmAsync(token, CancellationToken.None);
             }
             else
             {

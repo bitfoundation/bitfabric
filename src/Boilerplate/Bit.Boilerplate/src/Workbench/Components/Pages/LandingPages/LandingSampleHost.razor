@@ -3,9 +3,9 @@
 @using Boilerplate.LandingPage.Client.Components
 @using Boilerplate.LandingPage.Client.Components.Common
 
-@if (Page is ConfirmationEmail or LaunchEmail)
+@if (Page is ConfirmationEmail or AlreadyJoinedEmail or LaunchEmail)
 {
-    <LandingEmailView Site="Site" IsLaunch="Page is LaunchEmail" />
+    <LandingEmailView Site="Site" IsLaunch="Page is LaunchEmail" IsAlreadyJoined="Page is AlreadyJoinedEmail" />
 }
 else
 {

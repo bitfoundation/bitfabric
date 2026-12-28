@@ -4,7 +4,7 @@ using Boilerplate.LandingPage.Server.Features.Email.Templates;
 
 namespace Boilerplate.Workbench.Components.Pages.LandingPages;
 
-/// <summary>One of the two emails of a landing page's waitlist: the real template of its server, with a sample's values (See WaitlistService).</summary>
+/// <summary>One of the emails of a landing page's waitlist: the real template of its server, with a sample's values (See WaitlistService).</summary>
 public partial class LandingEmailView
 {
     private static readonly Uri sampleLink = new("https://example.com/");
@@ -17,6 +17,9 @@ public partial class LandingEmailView
 
     /// <summary>The email that says the app is out, rather than the one that asks to confirm the address.</summary>
     [Parameter] public bool IsLaunch { get; set; }
+
+    /// <summary>The email of somebody who confirmed before and joins again, which has nothing to confirm.</summary>
+    [Parameter] public bool IsAlreadyJoined { get; set; }
 
     private string? html;
 
@@ -34,10 +37,9 @@ public partial class LandingEmailView
         {
             parameters[nameof(LaunchAnnouncementEmail.Links)] = Site.Platforms.Select(platform => (landingLocalizer[$"Platform{platform.Platform}"].Value, sampleLink.ToString())).ToArray();
         }
-        else
+        else if (IsAlreadyJoined is false)
         {
             parameters[nameof(WaitlistConfirmationEmail.ConfirmUrl)] = sampleLink;
-            parameters[nameof(WaitlistConfirmationEmail.Position)] = WorkbenchWaitlistClient.SamplePosition;
         }
 
         await using var renderer = new HtmlRenderer(serviceProvider, loggerFactory);

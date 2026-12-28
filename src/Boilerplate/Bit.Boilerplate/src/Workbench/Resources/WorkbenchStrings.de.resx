@@ -801,6 +801,9 @@
     <data name="LandingPageConfirmationEmail" xml:space="preserve">
         <value>Bestätigungs-E-Mail</value>
     </data>
+    <data name="LandingPageAlreadyJoinedEmail" xml:space="preserve">
+        <value>E-Mail, schon auf der Liste</value>
+    </data>
     <data name="LandingPageLaunchEmail" xml:space="preserve">
         <value>E-Mail zum Start</value>
     </data>

@@ -139,7 +139,7 @@
         <value>Vad vi samlar in</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>När du går med i väntelistan: din e-postadress, plattformarna du valde, om du vill ha produktnyheter, ditt språk, sidan och kampanjen som ledde dig hit, och när du gick med och bekräftade. När du använder chatten: dina frågor, som skickas till en AI-leverantör för att besvaras och inte sparas hos oss. Din webbläsare behåller konversationen tills du stänger fliken. Endast med ditt samtycke: vilka sidor som läses och vilka knappar som trycks, utan cookies och utan att avslöja vem du är. Alltid: hur snabbt sidorna laddas och felen som webbplatsen stöter på i din webbläsare, utan att avslöja vem du är, och serverns loggar över förfrågningar, inklusive IP-adresser, som sparas en kort tid av säkerhetsskäl.</value>
+        <value>När du går med i väntelistan: din e-postadress, plattformarna du valde, om du vill ha produktnyheter, ditt språk, sidan och kampanjen som ledde dig hit, och när du gick med och bekräftade. När du använder chatten: dina frågor, som skickas till en AI-leverantör för att besvaras och inte sparas hos oss. Din webbläsare behåller konversationen tills du stänger fliken. Om du frågar med rösten gör din webbläsare om det till text, och vissa webbläsare skickar då ljudet till sin tillverkare. Endast med ditt samtycke: vilka sidor som läses och vilka knappar som trycks, utan cookies och utan att avslöja vem du är. Alltid: hur snabbt sidorna laddas och felen som webbplatsen stöter på i din webbläsare, utan att avslöja vem du är, och serverns loggar över förfrågningar, inklusive IP-adresser, som sparas en kort tid av säkerhetsskäl.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Varför vi får använda dem</value>
@@ -157,7 +157,7 @@
         <value>Hur länge vi sparar dem</value>
     </data>
     <data name="LegalPrivacy5Body" xml:space="preserve">
-        <value>Uppgifter i väntelistan tills du avregistrerar dig eller vi lanserar och skickar det sista mejlet. Serverloggar och felrapporter i 30 dagar. Chattfrågor inte alls: bara din webbläsare behåller konversationen, tills du stänger fliken.</value>
+        <value>Uppgifter i väntelistan tills du avregistrerar dig eller vi lanserar och skickar det sista mejlet. Serverloggar och felrapporter i 30 dagar. Chattfrågor sparar vi inte: bara din webbläsare behåller konversationen, tills du stänger fliken. AI-leverantören som besvarar dem kan också spara dem en tid, enligt sina egna villkor.</value>
     </data>
     <data name="LegalPrivacy6Title" xml:space="preserve">
         <value>Dina rättigheter</value>

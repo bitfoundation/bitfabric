@@ -733,6 +733,7 @@ public static class WorkbenchPageCatalog
                     new(LandingSampleHost.NotFoundPage, nameof(WorkbenchStrings.LandingPageNotFound)),
                     new(LandingSampleHost.ErrorPage, nameof(WorkbenchStrings.LandingPageError)),
                     new(LandingSampleHost.ConfirmationEmail, nameof(WorkbenchStrings.LandingPageConfirmationEmail)),
+                    new(LandingSampleHost.AlreadyJoinedEmail, nameof(WorkbenchStrings.LandingPageAlreadyJoinedEmail)),
                     new(LandingSampleHost.LaunchEmail, nameof(WorkbenchStrings.LandingPageLaunchEmail))
                 ]),
                 new(WorkbenchLandingConsent.Switch, nameof(WorkbenchStrings.LandingSwitchConsent),

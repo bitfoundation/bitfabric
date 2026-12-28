@@ -139,13 +139,13 @@
         <value>Check your inbox</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>We sent a confirmation link to {0}. Open it to keep your place: number {1}.</value>
+        <value>We sent an email to {0}. Open it to finish joining.</value>
     </data>
     <data name="WaitlistOtherAddress" xml:space="preserve">
         <value>Use another address</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>You're already on the list, as number {0}.</value>
+        <value>You're already on the list, so there's nothing left to do. You'll hear from us on launch day.</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>Know someone who'd want this too?</value>
@@ -163,7 +163,7 @@
         <value>You're on the list</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>Thanks for confirming. You're number {0}, and you'll hear from us on launch day.</value>
+        <value>Thanks for confirming. You'll hear from us on launch day.</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>Leave the waitlist?</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>Confirm my email</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>You're number {0} on the list.</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>Didn't sign up? Ignore this email and nothing happens.</value>

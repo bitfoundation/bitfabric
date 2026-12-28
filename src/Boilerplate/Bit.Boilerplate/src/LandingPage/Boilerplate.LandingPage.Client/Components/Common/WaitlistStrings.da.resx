@@ -139,13 +139,13 @@
         <value>Tjek din indbakke</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>Vi har sendt et bekræftelseslink til {0}. Åbn det for at beholde din plads: nummer {1}.</value>
+        <value>Vi har sendt en e-mail til {0}. Åbn den for at fuldføre din tilmelding.</value>
     </data>
     <data name="WaitlistOtherAddress" xml:space="preserve">
         <value>Brug en anden adresse</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>Du står allerede på listen som nummer {0}.</value>
+        <value>Du står allerede på listen, så du skal ikke gøre mere. Du hører fra os på lanceringsdagen.</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>Kender du nogen, der også ville have lyst til det her?</value>
@@ -163,7 +163,7 @@
         <value>Du står på listen</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>Tak, fordi du bekræftede. Du er nummer {0}, og du hører fra os på lanceringsdagen.</value>
+        <value>Tak, fordi du bekræftede. Du hører fra os på lanceringsdagen.</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>Vil du forlade ventelisten?</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>Bekræft min e-mail</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>Du er nummer {0} på listen.</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>Har du ikke skrevet dig op? Så ignorer denne e-mail, og der sker ingenting.</value>

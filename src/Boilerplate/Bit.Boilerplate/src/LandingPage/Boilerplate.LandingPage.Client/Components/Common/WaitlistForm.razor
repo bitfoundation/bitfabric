@@ -1,7 +1,7 @@
 @inherits LandingComponentBase
 
 <div class="lp-waitlist @Class" id="@Id">
-    @if (result is null)
+    @if (isDone is false)
     {
         <div class="lp-waitlist-fields">
             <BitTextField @bind-Value="email"
@@ -53,20 +53,15 @@
     else
     {
         <div class="lp-waitlist-done">
-            <h3 tabindex="-1" @ref="doneTitle">@(result.ConfirmationSent ? Localizer[nameof(LandingStrings.WaitlistDoneTitle)] : Localizer[nameof(LandingStrings.WaitlistConfirmedTitle)])</h3>
+            <h3 tabindex="-1" @ref="doneTitle">@Localizer[nameof(LandingStrings.WaitlistDoneTitle)]</h3>
             <p>
-                @if (result.AlreadyJoined && result.ConfirmationSent is false)
-                {
-                    @Localizer[nameof(LandingStrings.WaitlistAlreadyJoined), result.Position.ToString("N0", CurrentCulture)]
-                }
-                else
-                {
+                @{
                     // The address in a bdi, which keeps it left to right and its digits Latin on a Persian page
-                    var parts = Localizer[nameof(LandingStrings.WaitlistDoneBody), "\n", result.Position.ToString("N0", CurrentCulture)].Value.Split('\n');
-                    @parts[0]<bdi dir="ltr">@email</bdi>@parts[1]
+                    var parts = Localizer[nameof(LandingStrings.WaitlistDoneBody), "\n"].Value.Split('\n');
                 }
+                @parts[0]<bdi dir="ltr">@email</bdi>@parts[1]
             </p>
-            <BitButton Class="lp-waitlist-again" Variant="BitVariant.Text" OnClick="() => result = null">@Localizer[nameof(LandingStrings.WaitlistOtherAddress)]</BitButton>
+            <BitButton Class="lp-waitlist-again" Variant="BitVariant.Text" OnClick="() => isDone = false">@Localizer[nameof(LandingStrings.WaitlistOtherAddress)]</BitButton>
             <p class="lp-waitlist-share-prompt">@Localizer[nameof(LandingStrings.WaitlistSharePrompt)]</p>
             <ShareButtons Title="@Site.Name" Url="@NavigationManager.ToAbsoluteUri(LocalUrl(Site.Path)).ToString()" />
         </div>

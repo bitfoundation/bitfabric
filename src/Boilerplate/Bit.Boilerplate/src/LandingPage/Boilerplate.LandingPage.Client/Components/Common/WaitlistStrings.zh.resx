@@ -139,13 +139,13 @@
         <value>请查收邮件</value>
     </data>
     <data name="WaitlistDoneBody" xml:space="preserve">
-        <value>我们已向 {0} 发送了确认链接。打开它即可保留你的位置：第 {1} 位。</value>
+        <value>我们已向 {0} 发送了一封邮件。打开它即可完成加入。</value>
     </data>
     <data name="WaitlistOtherAddress" xml:space="preserve">
         <value>换一个邮箱地址</value>
     </data>
     <data name="WaitlistAlreadyJoined" xml:space="preserve">
-        <value>你已在名单上，排在第 {0} 位。</value>
+        <value>你已在名单上，无需再做任何事。上线当天我们会通知你。</value>
     </data>
     <data name="WaitlistSharePrompt" xml:space="preserve">
         <value>认识也会想要它的人吗？</value>
@@ -163,7 +163,7 @@
         <value>你已加入名单</value>
     </data>
     <data name="WaitlistConfirmedBody" xml:space="preserve">
-        <value>感谢确认。你排在第 {0} 位，上线当天我们会通知你。</value>
+        <value>感谢确认。上线当天我们会通知你。</value>
     </data>
     <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
         <value>退出候补名单？</value>
@@ -206,9 +206,6 @@
     </data>
     <data name="WaitlistEmailButton" xml:space="preserve">
         <value>确认我的邮箱</value>
-    </data>
-    <data name="WaitlistEmailPosition" xml:space="preserve">
-        <value>你在名单上排第 {0} 位。</value>
     </data>
     <data name="WaitlistEmailIgnore" xml:space="preserve">
         <value>没有注册过？忽略这封邮件即可，什么都不会发生。</value>

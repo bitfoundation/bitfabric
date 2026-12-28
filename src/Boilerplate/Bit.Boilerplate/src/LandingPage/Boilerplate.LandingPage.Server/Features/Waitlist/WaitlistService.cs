@@ -18,13 +18,14 @@ public sealed partial class WaitlistService(
     private static readonly TimeSpan confirmationResendInterval = TimeSpan.FromMinutes(10);
     private const int maxConfirmations = 3;
 
-    public async Task<WaitlistJoinResult> JoinAsync(WaitlistJoinRequest request, Uri siteUrl, CancellationToken cancellationToken)
+    /// <summary>Adds an address to the list. Nothing tells the caller whether it was there before, as anyone can type anyone's: its owner reads that in the email.</summary>
+    public async Task JoinAsync(WaitlistJoinRequest request, Uri siteUrl, CancellationToken cancellationToken)
     {
         // A bot that filled in the honeypot or sent the form too fast gets a believable success, not a reason to retry
         if (string.IsNullOrEmpty(request.Website) is false || request.ElapsedMilliseconds < minimumFillTime.TotalMilliseconds)
         {
             LogBotRejected(logger, LandingSites.Find(request.Site)?.Key ?? "unknown");
-            return new(Position: Random.Shared.Next(200, 900), AlreadyJoined: false, ConfirmationSent: true);
+            return;
         }
 
         var culture = LandingCultures.Find(request.Culture) ?? LandingCultures.Default;
@@ -35,7 +36,7 @@ public sealed partial class WaitlistService(
         if (site is null || MailAddress.TryCreate(request.Email?.Trim(), out var address) is false || address.Address.Length > 254 || address.Host.Contains('.') is false)
             throw new WaitlistException(localizer.In(culture, nameof(LandingStrings.WaitlistInvalidEmail)));
 
-        var (entry, alreadyJoined) = await store.AddAsync(new()
+        var entry = await store.AddAsync(new()
         {
             Site = site.Key,
             Email = address.Address,
@@ -53,8 +54,8 @@ public sealed partial class WaitlistService(
 
         var now = timeProvider.GetUtcNow();
 
-        // Joining again resends the confirmation, but at most every ten minutes and three times in all, so the form can't flood an inbox
-        if (entry.ConfirmedOn is null && entry.ConfirmationsSent < maxConfirmations && (entry.ConfirmationSentOn is not { } sentOn || now - sentOn >= confirmationResendInterval))
+        // Joining again sends another email, but at most every ten minutes and three times in all, so the form can't flood an inbox
+        if (entry.ConfirmationsSent < maxConfirmations && (entry.ConfirmationSentOn is not { } sentOn || now - sentOn >= confirmationResendInterval))
         {
             // Noted before the email goes out, so a sign-up that arrives meanwhile sends no second one, and finished even when the visitor leaves
             await store.UpdateAsync(entry with { ConfirmationSentOn = now, ConfirmationsSent = entry.ConfirmationsSent + 1 }, CancellationToken.None);
@@ -74,21 +75,16 @@ public sealed partial class WaitlistService(
                 throw;
             }
         }
-
-        return new(entry.Position, alreadyJoined, ConfirmationSent: entry.ConfirmedOn is null);
     }
 
-    public async Task<WaitlistConfirmResult> ConfirmAsync(string token, CancellationToken cancellationToken)
+    public async Task ConfirmAsync(string token, CancellationToken cancellationToken)
     {
         var entry = await store.FindByTokenAsync(token, cancellationToken) ?? throw new KeyNotFoundException();
 
         if (entry.ConfirmedOn is null)
         {
-            entry = entry with { ConfirmedOn = timeProvider.GetUtcNow() };
-            await store.UpdateAsync(entry, cancellationToken);
+            await store.UpdateAsync(entry with { ConfirmedOn = timeProvider.GetUtcNow() }, cancellationToken);
         }
-
-        return new(Confirmed: true, entry.Position);
     }
 
     public async Task UnsubscribeAsync(string token, CancellationToken cancellationToken)
@@ -127,13 +123,16 @@ public sealed partial class WaitlistService(
 
     private async Task SendConfirmationAsync(WaitlistEntry entry, LandingSite site, CultureInfo culture, Uri siteUrl, CancellationToken cancellationToken)
     {
-        await emailService.SendAsync<WaitlistConfirmationEmail>(entry.Email, localizer.In(culture, nameof(LandingStrings.WaitlistEmailSubject), site.Name), culture, new()
+        var subject = entry.ConfirmedOn is null
+            ? localizer.In(culture, nameof(LandingStrings.WaitlistEmailSubject), site.Name)
+            : $"{site.Name}: {localizer.In(culture, nameof(LandingStrings.WaitlistConfirmedTitle))}";
+
+        await emailService.SendAsync<WaitlistConfirmationEmail>(entry.Email, subject, culture, new()
         {
             [nameof(WaitlistConfirmationEmail.SiteName)] = site.Name,
             [nameof(WaitlistConfirmationEmail.AccentColor)] = site.AccentColor,
-            [nameof(WaitlistConfirmationEmail.Position)] = entry.Position,
             [nameof(WaitlistConfirmationEmail.Company)] = site.Company,
-            [nameof(WaitlistConfirmationEmail.ConfirmUrl)] = Link(siteUrl, site, culture, "confirm", entry.Token),
+            [nameof(WaitlistConfirmationEmail.ConfirmUrl)] = entry.ConfirmedOn is null ? Link(siteUrl, site, culture, "confirm", entry.Token) : null,
             [nameof(WaitlistConfirmationEmail.UnsubscribeUrl)] = Link(siteUrl, site, culture, "unsubscribe", entry.Token)
         }, OneClickUnsubscribeUrl(siteUrl, entry), cancellationToken);
     }
@@ -182,7 +181,8 @@ public static class WaitlistEndpoints
         {
             try
             {
-                return Results.Json(await service.JoinAsync(request, context.GetSiteUrl(), cancellationToken), LandingJsonContext.Default.WaitlistJoinResult);
+                await service.JoinAsync(request, context.GetSiteUrl(), cancellationToken);
+                return Results.NoContent();
             }
             catch (WaitlistException)
             {
@@ -200,7 +200,8 @@ public static class WaitlistEndpoints
         {
             try
             {
-                return Results.Json(await service.ConfirmAsync(token, cancellationToken), LandingJsonContext.Default.WaitlistConfirmResult);
+                await service.ConfirmAsync(token, cancellationToken);
+                return Results.NoContent();
             }
             catch (KeyNotFoundException)
             {
@@ -232,7 +233,7 @@ public sealed partial class DirectWaitlistClient(WaitlistService service,
 {
     private readonly string visitor = httpContextAccessor.HttpContext?.GetClientIp() ?? $"circuit-{Guid.NewGuid():N}";
 
-    public Task<WaitlistJoinResult> JoinAsync(WaitlistJoinRequest request, CancellationToken cancellationToken)
+    public Task JoinAsync(WaitlistJoinRequest request, CancellationToken cancellationToken)
     {
         using var lease = limiter.Limiter.AttemptAcquire(visitor);
         if (lease.IsAcquired is false)
@@ -249,11 +250,11 @@ public sealed partial class DirectWaitlistClient(WaitlistService service,
         return service.JoinAsync(request, siteUrl, cancellationToken);
     }
 
-    public async Task<WaitlistConfirmResult> ConfirmAsync(string token, CancellationToken cancellationToken)
+    public async Task ConfirmAsync(string token, CancellationToken cancellationToken)
     {
         try
         {
-            return await service.ConfirmAsync(token, cancellationToken);
+            await service.ConfirmAsync(token, cancellationToken);
         }
         catch (KeyNotFoundException)
         {

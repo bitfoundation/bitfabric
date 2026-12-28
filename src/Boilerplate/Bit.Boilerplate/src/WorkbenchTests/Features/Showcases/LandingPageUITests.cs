@@ -66,6 +66,10 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(email.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
         await Expect(email.GetByRole(AriaRole.Heading, new() { Name = InCulture<LandingStrings>("fa-IR", nameof(LandingStrings.WaitlistEmailTitle)) })).ToBeVisibleAsync();
 
+        await OpenWorkbench(PageKey, $"?sw-page={LandingSampleHost.AlreadyJoinedEmail}");
+        await Expect(email.GetByRole(AriaRole.Heading, new() { Name = LandingStrings.WaitlistConfirmedTitle })).ToBeVisibleAsync();
+        await Expect(email.GetByRole(AriaRole.Link, new() { Name = LandingStrings.WaitlistEmailButton })).ToHaveCountAsync(0);
+
         await OpenWorkbench(PageKey, $"?sw-page={LandingSampleHost.LaunchEmail}");
         await Expect(email.GetByRole(AriaRole.Link, new() { Name = LandingStrings.EmailUnsubscribe })).ToBeVisibleAsync();
     }

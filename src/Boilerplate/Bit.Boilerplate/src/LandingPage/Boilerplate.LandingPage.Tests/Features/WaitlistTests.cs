@@ -54,10 +54,7 @@ public class WaitlistTests
     public async Task AVisitor_Should_JoinConfirmAndLeave()
     {
         using var joined = await Join("ana@example.com");
-        var result = await joined.Content.ReadFromJsonAsync(LandingJsonContext.Default.WaitlistJoinResult);
-
-        Assert.AreEqual(HttpStatusCode.OK, joined.StatusCode);
-        Assert.IsTrue(result!.ConfirmationSent);
+        Assert.AreEqual(HttpStatusCode.NoContent, joined.StatusCode);
 
         var email = emails.To("ana@example.com").Single();
         var confirm = Regex.Match(email.Body, "href=\"([^\"]+/waitlist/confirm\\?token=([0-9a-f]+))\"");
@@ -69,7 +66,7 @@ public class WaitlistTests
 
         var token = confirm.Groups[2].Value;
         using var confirmed = await Post($"api/waitlist/confirm?token={token}");
-        Assert.IsTrue((await confirmed.Content.ReadFromJsonAsync(LandingJsonContext.Default.WaitlistConfirmResult))!.Confirmed);
+        Assert.AreEqual(HttpStatusCode.NoContent, confirmed.StatusCode);
 
         // The mail app's own Unsubscribe button posts to the address in the email's header
         var oneClick = new Uri(email.Headers["List-Unsubscribe"].Trim('<', '>'));
@@ -178,6 +175,26 @@ public class WaitlistTests
         Assert.HasCount(3, emails.To("ben@example.com"));
     }
 
+    /// <summary>Whoever types another person's address learns nothing from the answer. Its owner reads in their email that they are on the list.</summary>
+    [TestMethod]
+    public async Task AnAddressOnTheListAlready_Should_GetTheSameAnswer_AndAnEmailThatSaysSo()
+    {
+        using var first = await Join("mia@example.com");
+        using var confirmed = await Post($"api/waitlist/confirm?token={Token(emails.To("mia@example.com").Single())}");
+
+        clock.Now += TimeSpan.FromMinutes(11);
+        using var again = await Join("mia@example.com");
+
+        Assert.AreEqual(first.StatusCode, again.StatusCode);
+        Assert.AreEqual(await first.Content.ReadAsStringAsync(), await again.Content.ReadAsStringAsync());
+
+        Assert.HasCount(2, emails.To("mia@example.com"));
+        var email = WebUtility.HtmlDecode(emails.To("mia@example.com").Last().Body);
+        Assert.Contains(LandingStrings.WaitlistAlreadyJoined, email);
+        Assert.DoesNotContain("/waitlist/confirm?token=", email);
+        Assert.Contains("/waitlist/unsubscribe?token=", email);
+    }
+
     [TestMethod]
     public async Task ASignUp_Should_KeepOnlyThePlatformsTheSiteKnows()
     {
@@ -185,7 +202,7 @@ public class WaitlistTests
 
         using var response = await client.SendAsync(LandingTestServer.From(NextVisitor(), HttpMethod.Post, "api/waitlist", JsonContent.Create(request, LandingJsonContext.Default.WaitlistJoinRequest)));
 
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NoContent, response.StatusCode);
         Assert.AreSequenceEqual(["Android"], (await Entry(Token(emails.To("platforms@example.com").Single())))!.Platforms);
     }
 
@@ -239,8 +256,8 @@ public class WaitlistTests
         using var honeypot = await Join("bot@example.com", website: "https://spam.example");
         using var tooFast = await Join("fast@example.com", elapsedMilliseconds: 300);
 
-        Assert.IsTrue((await honeypot.Content.ReadFromJsonAsync(LandingJsonContext.Default.WaitlistJoinResult))!.ConfirmationSent);
-        Assert.IsTrue((await tooFast.Content.ReadFromJsonAsync(LandingJsonContext.Default.WaitlistJoinResult))!.ConfirmationSent);
+        Assert.AreEqual(HttpStatusCode.NoContent, honeypot.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NoContent, tooFast.StatusCode);
         Assert.IsEmpty(emails.To("bot@example.com"));
         Assert.IsEmpty(emails.To("fast@example.com"));
     }
@@ -278,7 +295,7 @@ public class WaitlistTests
 
         using var response = await Join(address, host: host);
 
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NoContent, response.StatusCode);
         Assert.Contains($"href=\"http://{host}/", emails.To(address).Single().Body);
     }
 
@@ -298,7 +315,7 @@ public class WaitlistTests
         for (var i = 0; i < 5; i++)
         {
             using var allowed = await Join($"try{i}@example.com", visitor);
-            Assert.AreEqual(HttpStatusCode.OK, allowed.StatusCode, $"try {i + 1}");
+            Assert.AreEqual(HttpStatusCode.NoContent, allowed.StatusCode, $"try {i + 1}");
         }
 
         using var refused = await Join("try5@example.com", visitor);
@@ -306,7 +323,7 @@ public class WaitlistTests
 
         // A whole office can share one address, and its people still open the links in their emails
         using var confirmed = await Post($"api/waitlist/confirm?token={Token(emails.To("try0@example.com").Single())}", visitor: visitor);
-        Assert.AreEqual(HttpStatusCode.OK, confirmed.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NoContent, confirmed.StatusCode);
     }
 
     [TestMethod]
@@ -315,7 +332,7 @@ public class WaitlistTests
         for (var i = 0; i < 5; i++)
         {
             using var allowed = await Join($"network{i}@example.com", $"2001:db8::{i + 1}");
-            Assert.AreEqual(HttpStatusCode.OK, allowed.StatusCode, $"try {i + 1}");
+            Assert.AreEqual(HttpStatusCode.NoContent, allowed.StatusCode, $"try {i + 1}");
         }
 
         using var refused = await Join("network5@example.com", "2001:db8::6");
@@ -334,7 +351,7 @@ public class WaitlistTests
         for (var i = 0; i < 3; i++)
         {
             using var allowed = await Join($"both{i}@example.com", visitor);
-            Assert.AreEqual(HttpStatusCode.OK, allowed.StatusCode, $"try {i + 1}");
+            Assert.AreEqual(HttpStatusCode.NoContent, allowed.StatusCode, $"try {i + 1}");
         }
 
         await using var scope = server.Services.CreateAsyncScope();
