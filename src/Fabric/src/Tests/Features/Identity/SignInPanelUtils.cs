@@ -7,8 +7,8 @@ namespace Bit.Fabric.Tests.Features.Identity;
 /// survives pre-rendering.
 /// <para>
 /// With pre-rendering on, the panel is on screen well before the app is interactive, and everything in it is markup
-/// nobody is listening to: a value typed into it is discarded the moment hydration swaps that subtree out, and the
-/// test goes on to click a button whose model never received anything. The symptom is never "the fill failed" - it is
+/// nobody is listening to: what is typed reaches the model only once the app runs (See typedEarly.ts), and a test that
+/// doesn't wait goes on to click a button whose model has received nothing yet. The symptom is never "the fill failed" - it is
 /// the Continue click bouncing back to the sign in page with "Either provide username, email or phone number", or the
 /// send button asking for the address that was typed.
 /// </para>
