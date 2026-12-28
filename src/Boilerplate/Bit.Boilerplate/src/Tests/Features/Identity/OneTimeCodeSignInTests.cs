@@ -156,6 +156,61 @@ public class OneTimeCodeSignInTests
     }
 
     /// <summary>
+    /// An address gets its first code whatever a user name may hold, and whoever has it as theirs. Nobody typed a user name, so
+    /// nobody can be told to change it.
+    /// </summary>
+    [TestMethod]
+    public async Task ANewAddress_Should_GetItsCode()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+
+        var takenAsUserName = MagicLinkSignInUtils.NewTestEmail();
+        await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendOtp(new() { Email = MagicLinkSignInUtils.NewTestEmail(), UserName = takenAsUserName }, null, cancellationToken));
+
+        foreach (var email in (string[])[$"o'brien-{MagicLinkSignInUtils.NewTestEmail()}", $"jürgen-{MagicLinkSignInUtils.NewTestEmail()}", takenAsUserName])
+        {
+            await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendOtp(new() { Email = email }, null, cancellationToken), email);
+            var confirmation = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
+
+            Assert.IsFalse(string.IsNullOrWhiteSpace((await identityController.ConfirmEmail(new() { Email = email, Token = confirmation.Token }, cancellationToken)).AccessToken), email);
+        }
+    }
+
+    /// <summary>
+    /// Someone new who asks for a code, leaves the page and asks again too soon is told how long to wait for another, and the
+    /// code she already has signs her in.
+    /// </summary>
+    [TestMethod]
+    public async Task ANewAddressAskedForTwice_Should_SignInWithItsFirstCode()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var email = MagicLinkSignInUtils.NewTestEmail();
+        await Assert.ThrowsExactlyAsync<BadRequestException>(() => client.GetController<IIdentityController>().SendOtp(new() { Email = email }, null, cancellationToken));
+        var confirmation = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
+
+        await using var ctx = server.CreateBunitContext();
+        ctx.Services.GetRequiredService<NavigationManager>().NavigateTo($"{PageUrls.SignIn}?email={Uri.EscapeDataString(email)}");
+        var cut = RenderSignInPanel(ctx);
+
+        await cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.SendMagicLinkButtonText).ClickAsync(new());
+        cut.WaitForAssertion(() => cut.Find(".bit-otp-inp"), timeout: TimeSpan.FromSeconds(30));
+        await BitOtpInputUtils.FillOtpInputs(cut, confirmation.Token!);
+
+        await AssertSignedIn(ctx, cut, email);
+    }
+
+    /// <summary>
     /// The email has six digits to type and a link with a token of its own. Whichever is used first uses up the other, and
     /// the link works in another browser than the one that asked for it.
     /// </summary>

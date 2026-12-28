@@ -41,8 +41,7 @@ public static partial class UserManagerExtensions
         public async Task<User> CreateUserWithMembersRole(IdentityRequestDto request, string? password = null)
         {
             // Auto-provisioning needs an identifier the confirmation can be delivered to. A userName-only request
-            // would otherwise commit a row that can never be confirmed or contacted, while permanently taking that
-            // user name - which also blocks the later auto-create for whoever owns that email or phone number.
+            // would otherwise commit a row that can never be confirmed or contacted, while permanently taking that user name.
             if (string.IsNullOrWhiteSpace(request.Email) && string.IsNullOrWhiteSpace(request.PhoneNumber))
                 throw new ResourceNotFoundException(nameof(AppStrings.UserNotFound));
 
@@ -67,7 +66,7 @@ public static partial class UserManagerExtensions
 
             if (string.IsNullOrWhiteSpace(userToAdd.UserName))
             {
-                userToAdd.UserName = userToAdd.Email ?? userToAdd.PhoneNumber ?? Guid.CreateVersion7().ToString("N");
+                userToAdd.UserName = Guid.CreateVersion7().ToString("N"); // An email can hold characters a user name can't, or be someone else's user name.
             }
 
             userToAdd.CreatedOn = userManager.ServiceProvider.GetRequiredService<TimeProvider>().GetUtcNow();

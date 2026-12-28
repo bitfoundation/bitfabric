@@ -97,7 +97,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
                 license.Plan,
                 license.IssuedOn,
                 license.ExpiresOn,
-                IssuedBy = license.IssuedBy == null ? null : license.IssuedBy.FullName ?? license.IssuedBy.UserName
+                IssuedBy = license.IssuedBy == null ? null : license.IssuedBy.FullName ?? license.IssuedBy.Email ?? license.IssuedBy.PhoneNumber ?? license.IssuedBy.UserName
             })
             .ToListAsync(cancellationToken);
 
