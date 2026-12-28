@@ -1058,7 +1058,7 @@
                     ]
                 },
                 {
-                    // Signs in as willow-admin@bitfabric.co, which UserConfiguration only seeds under `multitenant`.
+                    // Signs in as willow-admin@bitfabric.co, which FirstAccounts only adds under `multitenant`.
                     "condition": "(module != Admin || multitenant != true)",
                     "exclude": [
                         "src/Tests/Features/Categories/**",

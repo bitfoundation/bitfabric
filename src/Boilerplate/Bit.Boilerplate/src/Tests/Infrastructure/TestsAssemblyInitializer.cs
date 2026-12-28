@@ -155,6 +155,7 @@ public partial class TestsAssemblyInitializer
             //#endif
             //#endif
             await dbContext.Database.MigrateAsync();
+            await FirstAccounts.Add(scope.ServiceProvider);
             //#if (database  == 'Sqlite')
             //#if (IsInsideProjectTemplate == true)
             if (dbContext.Database.ProviderName!.EndsWith("Sqlite", StringComparison.InvariantCulture))

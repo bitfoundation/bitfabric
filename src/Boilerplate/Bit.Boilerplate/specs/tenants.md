@@ -51,7 +51,7 @@ Several companies or stores share one app and one database, each seeing only its
 <!--#if (signalR == true)-->
   - A session that is online signs out at once.
 <!--#endif-->
-- **A new database has two tenants**: `willow` (Willow Home), the fallback, and `summit` (Summit Outdoor), with a color of its own. Each has an admin in its `t-admin` group and a member in its `members` group: `willow-admin@bitfabric.co` and `willow-user@bitfabric.co`, and the same two of `summit`.
+- **A new database has two tenants**: `willow` (Willow Home), the fallback, and `summit` (Summit Outdoor), with a color of its own. On a developer's computer, each has an admin in its `t-admin` group and a member in its `members` group: `willow-admin@bitfabric.co` and `willow-user@bitfabric.co`, and the same two of `summit`.
 <!--#if (module == "Admin" || module == "Sales")-->
   - Each has a catalog of its own (`products.md`).
 <!--#endif-->

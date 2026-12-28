@@ -462,6 +462,8 @@ row with its own link.
 - Set the variables with `gh variable set --env <name>`, and ask for each secret only the user's accounts can give with a
   secret question that stores it in the environment (section 2). The names are what the
   workflows read (`vars.*`, `secrets.*`).
+- `FIRST_ADMIN_EMAIL` is the email of the app's first global admin, the user's own or whoever they name. They sign in with a
+  code sent to it, so check that it is spelled right; the deployment stops without it.
 <!--#if (api == "Standalone")-->
 - Every other setting is a secret or a variable of its own, named after the app and the setting's key: `SERVERAPI__`,
   `SERVERWEB__` or `LANDINGPAGE__`, then the key with `__` between its parts, such as
@@ -672,15 +674,10 @@ have taken requests, so a failure from then on leaves the database ahead and und
   that container's logs (`docker compose logs` in the deploy folder) before you change anything. Then check the environment at its public
   address: the home page, signing up with its email, and a file upload. Read whatever can't be seen from outside through that environment's
   dev-mcp.
-- The migrations seed `test@bitfabric.co`, a global admin, and an admin and a member of each sample tenant
-  (`willow-admin@`, `willow-user@`, `summit-admin@` and `summit-user@bitfabric.co`), all with a password that is in this
-  repository, in every environment, and anyone can sign in with them until that changes. As soon as the environment's
-  first deployment is up, before the checks above, change the global admin's password in the app and give the new one to
-  the user to keep, and delete the others or change theirs.
-  Then open
-  `<the web app's address>/settings/tfa` for them to turn two-factor sign-in on, since dev-mcp takes an account with
-  it, have them put their own email and phone number on the account, where its reset links and codes go, and connect
-  that environment's dev-mcp with this account.
+- A new environment has one account: a global admin with the email of its `FIRST_ADMIN_EMAIL` secret (section 6) and no
+  password. As soon as the first deployment is up, have the user sign in with the code sent to it, before the checks
+  above, and open `<the web app's address>/settings/tfa` to turn two-factor sign-in on, since dev-mcp takes an account
+  with it. Connect that environment's dev-mcp with this account.
 - Then ask that environment's dev-mcp for its health (`GetHealth`), after the sign-in the troubleshoot skill
   describes. It runs every health check the server has and returns each one that isn't Healthy with its reason, which
   the deploy job's own check doesn't see, since a Degraded check still answers 200. Outside Development, every service

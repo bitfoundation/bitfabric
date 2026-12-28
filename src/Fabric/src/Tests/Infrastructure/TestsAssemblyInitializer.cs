@@ -131,6 +131,7 @@ public partial class TestsAssemblyInitializer
             await using var scope = apiApp.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await dbContext.Database.MigrateAsync();
+            await FirstAccounts.Add(scope.ServiceProvider);
         }
     }
 

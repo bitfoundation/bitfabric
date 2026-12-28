@@ -863,119 +863,6 @@ partial class _20261116101143_Initial
                     .HasFilter("[PhoneNumber] IS NOT NULL");
 
                 b.ToTable("Users");
-
-                b.HasData(
-                    new
-                    {
-                        Id = new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"),
-                        AccessFailedCount = 0,
-                        BirthDate = 1306790461440000000L,
-                        ConcurrencyStamp = "315e1a26-5b3a-4544-8e91-2760cd28e231",
-                        CreatedOn = 0L,
-                        Email = "test@bitfabric.co",
-                        EmailConfirmed = true,
-                        EmailTokenRequestedOn = 1306790461440000000L,
-                        FullName = "Boilerplate test account",
-                        Gender = 0,
-                        HasProfileImage = false,
-                        LockoutEnabled = true,
-                        NormalizedEmail = "TEST@BITFABRIC.CO",
-                        NormalizedUserName = "TEST",
-                        PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
-                        PhoneNumber = "+31684207362",
-                        PhoneNumberConfirmed = true,
-                        SecurityStamp = "959ff4a9-4b07-4cc1-8141-c5fc033daf83",
-                        TwoFactorEnabled = false,
-                        UserName = "test"
-                    },
-                    new
-                    {
-                        Id = new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5"),
-                        AccessFailedCount = 0,
-                        BirthDate = 1306790461440000000L,
-                        ConcurrencyStamp = "425e1a26-5b3a-4544-8e91-2760cd28e230",
-                        CreatedOn = 0L,
-                        Email = "willow-admin@bitfabric.co",
-                        EmailConfirmed = true,
-                        EmailTokenRequestedOn = 1306790461440000000L,
-                        FullName = "Willow Home admin",
-                        Gender = 0,
-                        HasProfileImage = false,
-                        LockoutEnabled = true,
-                        NormalizedEmail = "WILLOW-ADMIN@BITFABRIC.CO",
-                        NormalizedUserName = "WILLOW-ADMIN",
-                        PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
-                        PhoneNumberConfirmed = false,
-                        SecurityStamp = "869ff4a9-4b07-4cc1-8141-c5fc033daf82",
-                        TwoFactorEnabled = false,
-                        UserName = "willow-admin"
-                    },
-                    new
-                    {
-                        Id = new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4"),
-                        AccessFailedCount = 0,
-                        BirthDate = 1306790461440000000L,
-                        ConcurrencyStamp = "435e1a26-5b3a-4544-8e91-2760cd28e229",
-                        CreatedOn = 0L,
-                        Email = "willow-user@bitfabric.co",
-                        EmailConfirmed = true,
-                        EmailTokenRequestedOn = 1306790461440000000L,
-                        FullName = "Willow Home member",
-                        Gender = 0,
-                        HasProfileImage = false,
-                        LockoutEnabled = true,
-                        NormalizedEmail = "WILLOW-USER@BITFABRIC.CO",
-                        NormalizedUserName = "WILLOW-USER",
-                        PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
-                        PhoneNumberConfirmed = false,
-                        SecurityStamp = "469ff4a9-4b07-4cc1-8141-c5fc033daf84",
-                        TwoFactorEnabled = false,
-                        UserName = "willow-user"
-                    },
-                    new
-                    {
-                        Id = new Guid("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6"),
-                        AccessFailedCount = 0,
-                        BirthDate = 1306790461440000000L,
-                        ConcurrencyStamp = "445e1a26-5b3a-4544-8e91-2760cd28e228",
-                        CreatedOn = 0L,
-                        Email = "summit-admin@bitfabric.co",
-                        EmailConfirmed = true,
-                        EmailTokenRequestedOn = 1306790461440000000L,
-                        FullName = "Summit Outdoor admin",
-                        Gender = 0,
-                        HasProfileImage = false,
-                        LockoutEnabled = true,
-                        NormalizedEmail = "SUMMIT-ADMIN@BITFABRIC.CO",
-                        NormalizedUserName = "SUMMIT-ADMIN",
-                        PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
-                        PhoneNumberConfirmed = false,
-                        SecurityStamp = "769ff4a9-4b07-4cc1-8141-c5fc033daf85",
-                        TwoFactorEnabled = false,
-                        UserName = "summit-admin"
-                    },
-                    new
-                    {
-                        Id = new Guid("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8"),
-                        AccessFailedCount = 0,
-                        BirthDate = 1306790461440000000L,
-                        ConcurrencyStamp = "455e1a26-5b3a-4544-8e91-2760cd28e227",
-                        CreatedOn = 0L,
-                        Email = "summit-user@bitfabric.co",
-                        EmailConfirmed = true,
-                        EmailTokenRequestedOn = 1306790461440000000L,
-                        FullName = "Summit Outdoor member",
-                        Gender = 0,
-                        HasProfileImage = false,
-                        LockoutEnabled = true,
-                        NormalizedEmail = "SUMMIT-USER@BITFABRIC.CO",
-                        NormalizedUserName = "SUMMIT-USER",
-                        PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
-                        PhoneNumberConfirmed = false,
-                        SecurityStamp = "569ff4a9-4b07-4cc1-8141-c5fc033daf86",
-                        TwoFactorEnabled = false,
-                        UserName = "summit-user"
-                    });
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Identity.Models.UserClaim", b =>
@@ -1053,37 +940,6 @@ partial class _20261116101143_Initial
                     .IsUnique();
 
                 b.ToTable("UserRoles");
-
-                b.HasData(
-                    new
-                    {
-                        UserId = new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"),
-                        RoleId = new Guid("8ff71671-a1d6-5f97-abb9-d87d7b47d6e7")
-                    },
-                    new
-                    {
-                        UserId = new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5"),
-                        RoleId = new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"),
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
-                    },
-                    new
-                    {
-                        UserId = new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4"),
-                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"),
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
-                    },
-                    new
-                    {
-                        UserId = new Guid("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6"),
-                        RoleId = new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6ea"),
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
-                    },
-                    new
-                    {
-                        UserId = new Guid("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8"),
-                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9"),
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2")
-                    });
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Identity.Models.UserSession", b =>
@@ -9468,43 +9324,6 @@ partial class _20261116101143_Initial
                     .HasFilter("[AcceptedOn] IS NOT NULL");
 
                 b.ToTable("TenantMemberships");
-
-                b.HasData(
-                    new
-                    {
-                        Id = new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"),
-                        AcceptedOn = 1306790461440000000L,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        UserId = new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5")
-                    },
-                    new
-                    {
-                        Id = new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"),
-                        AcceptedOn = 1306790461440000000L,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        UserId = new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7")
-                    },
-                    new
-                    {
-                        Id = new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        AcceptedOn = 1306790461440000000L,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-                        UserId = new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4")
-                    },
-                    new
-                    {
-                        Id = new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e4"),
-                        AcceptedOn = 1306790461440000000L,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
-                        UserId = new Guid("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6")
-                    },
-                    new
-                    {
-                        Id = new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e5"),
-                        AcceptedOn = 1306790461440000000L,
-                        TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
-                        UserId = new Guid("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8")
-                    });
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Todo.TodoItem", b =>

@@ -288,6 +288,7 @@ jobs:
           SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
           LANDING_PAGE_ADDRESS: ${{ vars.LANDING_PAGE_ADDRESS }}
           SMTP: ${{ secrets.SMTP_CONNECTION_STRING }}
+          FIRST_ADMIN_EMAIL: ${{ secrets.FIRST_ADMIN_EMAIL }}
           APP_CERTIFICATE: ${{ secrets.APP_CERTIFICATE }}
           APP_CERTIFICATE_RETIRED: ${{ secrets.APP_CERTIFICATE_RETIRED }}
           # Every variable and secret of the environment, for the settings no parameter carries: one each (see below).

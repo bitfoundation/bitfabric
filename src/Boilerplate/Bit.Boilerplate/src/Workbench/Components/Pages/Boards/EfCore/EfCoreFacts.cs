@@ -207,12 +207,10 @@ public static class EfCoreFacts
                     .WithOne(ur => ur.User)
                     .HasForeignKey(ur => ur.UserId);
 
-                builder.HasData([new User { Id = Guid.Parse("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"), UserName = "test", ... }]);
-
                 builder.HasUniqueIndexOnNullable(b => b.NormalizedEmail);
             }
         }
-        """, [5, 9, 11]);
+        """, [5, 9]);
 
     public const string DbSetExample = "`dbContext.UserSessions`";
     public const string DtoExample = "`UserDto` in `Shared/Features/Identity/Dtos`";
@@ -258,6 +256,7 @@ public static class EfCoreFacts
             await using var scope = app.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await dbContext.Database.MigrateAsync();
+            await FirstAccounts.Add(scope.ServiceProvider);
         }
         """, [4]);
     //#if (IsInsideProjectTemplate == true)
@@ -270,6 +269,7 @@ public static class EfCoreFacts
             await using var scope = app.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await dbContext.Database.MigrateAsync();
+            await FirstAccounts.Add(scope.ServiceProvider);
         }
         """, [1, 5]);
     //#endif

@@ -1,4 +1,5 @@
 using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Bit.Fabric.Tests.Features.Identity;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.OData.Query;
 
@@ -27,7 +28,11 @@ public partial class OpenApiDocumentTests : AppPageTest
         Assert.IsNotNull(documentResponse.Content.Headers.ContentType);
         Assert.AreEqual("application/json", documentResponse.Content.Headers.ContentType.MediaType);
 
-        using var document = JsonDocument.Parse(await documentResponse.Content.ReadAsStringAsync(TestContext.CancellationToken));
+        var documentText = await documentResponse.Content.ReadAsStringAsync(TestContext.CancellationToken);
+        Assert.DoesNotContain(TestData.DefaultTestEmail, documentText, "An example names a sample account.");
+        Assert.DoesNotContain(TestData.DefaultTestPassword, documentText, "An example names the sample accounts' password.");
+
+        using var document = JsonDocument.Parse(documentText);
         var root = document.RootElement;
 
         Assert.StartsWith("3.", root.GetProperty("openapi").GetString() ?? "", "The document isn't OpenAPI 3.");

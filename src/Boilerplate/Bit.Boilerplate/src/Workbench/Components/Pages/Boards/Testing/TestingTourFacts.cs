@@ -89,7 +89,7 @@ public static class TestingTourFacts
             */
             //#endif
             //#endif
-            new GuideText("Then it starts one test server, whose `Build` applies the migrations before it configures the middlewares, as the app's own `Program` does, in the Development environment only. The seeded data, the test account among it, comes with them."),
+            new GuideText("Then it starts one test server, whose `Build` applies the migrations before it configures the middlewares, as the app's own `Program` does, in the Development environment only. The seeded data comes with them, and `FirstAccounts` adds the sample accounts, the test account among them."),
             new GuideCode(TestingFacts.InitializeDatabase),
             //#if (aspire == true)
             new GuideText("After the last test, `[AssemblyCleanup]` stops the AppHost, if a test server started it."),
@@ -157,7 +157,7 @@ public static class TestingTourFacts
                 ["what runs in Server.Api: `AppDbContext`, Hangfire, the captured e-mails", "`server.ApiApp.Services`"]
             ]),
             new GuideText("A method that holds more than one DI scope names each after its host, `scopeWebApp` and `scopeApiApp`. An `AppClient` is `client`, or named after its user's role when a test has several, such as `adminClient`."),
-            new GuideText("Every test shares one database and they run at once, so a test that changes data makes an account of its own, as `TestAccountUtils.CreateAndSignIn` does above. The seeded test account, the global admin, is for a test that needs one: its values live in `TestData`, and the account itself is seeded with `HasData` in the user's configuration, so every migrated database has it:"),
+            new GuideText("Every test shares one database and they run at once, so a test that changes data makes an account of its own, as `TestAccountUtils.CreateAndSignIn` does above. The seeded test account, the global admin, is for a test that needs one: its values live in `TestData`, and `FirstAccounts` adds the account itself to every new database in Development:"),
             new GuideCode(TestingFacts.TestData),
             new GuideCode(TestingFacts.Seed)
         ],

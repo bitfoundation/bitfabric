@@ -40,6 +40,8 @@ public static partial class Program
                 await DeploymentMigrations.Run(dbContext, app.Configuration["MigrateDatabaseTo"]);
             else
                 await dbContext.Database.MigrateAsync();
+
+            await FirstAccounts.Add(scope.ServiceProvider);
         }
 
         if (migrateDatabaseAndExit)

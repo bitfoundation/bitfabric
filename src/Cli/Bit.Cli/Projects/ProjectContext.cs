@@ -64,7 +64,7 @@ public sealed partial class ProjectContext
         ? string.Equals(Template["api"], "Standalone", StringComparison.OrdinalIgnoreCase)
         : System.IO.Directory.Exists(ServerApiDirectory) && ServerWebReferencesServerApi() is false;
 
-    public string? SeedPassword { get; set; }
+    public string? SamplePassword { get; set; }
 
     public string MauiProject => Parts.Maui is { } given ? Relative(given) : FindMauiProject(Directory, Name);
 

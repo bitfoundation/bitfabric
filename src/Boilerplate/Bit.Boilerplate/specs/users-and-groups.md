@@ -33,6 +33,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - Acceptance: a feature given to a user reaches their token at its next refresh; a second number for a quota is refused, and a new one replaces it.
 - **Built-in groups**, which can't be renamed or deleted, and whose features and quotas, for the admin groups, can't be changed:
   - `g-admin`, the global admins, holds every feature.
+    - A deployed app starts with one account, a global admin with the email of `Identity:FirstAdminEmail` and no password, who signs in with a code sent to it. While its database has no account and the setting has no email address, its deployment stops and names the setting. The sample accounts in `README.md` exist only in Development.
 <!--#if (multitenant == true)-->
   - Each tenant's `t-admin` holds every feature but the `System` ones and managing every tenant.
 <!--#endif-->

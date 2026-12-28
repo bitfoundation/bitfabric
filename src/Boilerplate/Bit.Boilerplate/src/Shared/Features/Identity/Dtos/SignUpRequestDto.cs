@@ -9,7 +9,7 @@ public partial class SignUpRequestDto : IdentityRequestDto
     [Display(Name = nameof(AppStrings.UserName))]
     public override string? UserName { get; set; }
 
-    /// <example>"12345678"</example>
+    /// <example>"your-password"</example>
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
     [MinLength(8, ErrorMessage = nameof(AppStrings.MinLengthAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.Password))]

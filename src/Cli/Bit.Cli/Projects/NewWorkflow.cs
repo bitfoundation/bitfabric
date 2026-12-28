@@ -530,8 +530,8 @@ public sealed partial class NewWorkflow(CliServices cli)
             if (result.Succeeded && context.Exists is false)
                 return StepResult.Failed($"Couldn't create {context.Name}", "dotnet new finished without creating the solution", hint: DiagnosticCodes.FirstErrorLine(result.Output)) with { Attempt = result.Spec?.Attempt };
 
-            var readme = Path.Combine(context.Directory, "README.md");
-            context.SeedPassword = File.Exists(readme) ? ReadSeedPassword(File.ReadAllText(readme)) : null;
+            var firstAccounts = Path.Combine(context.Directory, "src", "Server", $"{context.Name}.Server.Api", "Infrastructure", "Data", "FirstAccounts.cs");
+            context.SamplePassword = File.Exists(firstAccounts) ? ReadSamplePassword(File.ReadAllText(firstAccounts)) : null;
 
             if (result.Succeeded && context.Exists)
             {
@@ -655,7 +655,7 @@ public sealed partial class NewWorkflow(CliServices cli)
             }
 
             cli.Console.Out.MarkupLine($"  [bold]Run it[/]     cd {Markup.Escape(ProcessSpec.Quote(relative))}  [grey]then[/]  {Markup.Escape(run)}");
-            cli.Console.Out.MarkupLine($"  [bold]Sign in[/]    test@bitfabric.co / {Markup.Escape(context.SeedPassword ?? "123456")}  [grey]seeded accounts, remove them before you deploy[/]");
+            cli.Console.Out.MarkupLine($"  [bold]Sign in[/]    test@bitfabric.co / {Markup.Escape(context.SamplePassword ?? "the password in FirstAccounts.cs")}  [grey]a sample account, only in development[/]");
             cli.Console.Out.MarkupLine("  [bold]Docs[/]       https://bitfabric.co");
         }
 
@@ -690,8 +690,8 @@ public sealed partial class NewWorkflow(CliServices cli)
         cli.Console.Out.WriteLine();
     }
 
-    public static string? ReadSeedPassword(string readme) => SeedPasswordRegex().Match(readme) is { Success: true } match ? match.Groups["password"].Value : null;
+    public static string? ReadSamplePassword(string firstAccounts) => SamplePasswordRegex().Match(firstAccounts) is { Success: true } match ? match.Groups["password"].Value : null;
 
-    [System.Text.RegularExpressions.GeneratedRegex(@"password is \*\*`(?<password>[^`]+)`\*\*", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
-    private static partial System.Text.RegularExpressions.Regex SeedPasswordRegex();
+    [System.Text.RegularExpressions.GeneratedRegex(@"SamplePassword = ""(?<password>[^""]+)""")]
+    private static partial System.Text.RegularExpressions.Regex SamplePasswordRegex();
 }

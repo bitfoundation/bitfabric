@@ -41,7 +41,7 @@ public static class TestingFacts
     public const string PlaywrightExampleFile = "src/Tests/Features/Identity/TwoFactorSignInInTheBrowserTests.cs";
     public const string LayoutTestFile = "src/Tests/Features/Layout/LifelinesSurviveTheLayoutTests.cs";
     public const string TestDataFile = "src/Tests/Features/Identity/TestData.cs";
-    public const string UserConfigurationFile = "src/Server/Boilerplate.Server.Api/Features/Identity/Configurations/UserConfiguration.cs";
+    public const string FirstAccountsFile = "src/Server/Boilerplate.Server.Api/Infrastructure/Data/FirstAccounts.cs";
     public const string CiFile = ".github/workflows/ci.yml";
     public const string WriteTestsSkillFile = ".github/agents/write-tests.agent.md";
 
@@ -192,9 +192,10 @@ public static class TestingFacts
                 var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
                 // ...
                 await dbContext.Database.MigrateAsync();
+                await FirstAccounts.Add(scope.ServiceProvider);
             }
         }
-        """, [3, 8]);
+        """, [3, 8, 9]);
 
     public static readonly GuideExcerpt Build = new(AppTestServerFile, """
         public AppTestServer Build(Action<IServiceCollection>? configureTestServices = null,
@@ -343,17 +344,11 @@ public static class TestingFacts
         }
         """, [3, 4, 5]);
 
-    public static readonly GuideExcerpt Seed = new(UserConfigurationFile, """
-        builder.HasData([new User
-        {
-            Id = Guid.Parse("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7"),
-            EmailConfirmed = true,
-            FullName = "Boilerplate test account",
-            Email = email,
-            // ...
-            PasswordHash = seedPasswordHash,
-        }]);
-        """, [1, 3, 5, 6, 8]);
+    public static readonly GuideExcerpt Seed = new(FirstAccountsFile, """
+        var test = NewSample("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7", "test", "Boilerplate test account", globalAdmin);
+        // ...
+        await dbContext.Users.AddAsync(test);
+        """, [1, 3]);
 
     public static readonly GuideExcerpt Fake = new(TestServiceCollectionFile, """
         public IServiceCollection FakeExternalStatistics()
@@ -660,7 +655,7 @@ public static class TestingFacts
         new(PlaywrightExampleFile),
         new(LayoutTestFile),
         new(TestDataFile),
-        new(UserConfigurationFile),
+        new(FirstAccountsFile),
         new(CiFile),
         new(WriteTestsSkillFile),
         new("dotnet test with Microsoft.Testing.Platform", "https://learn.microsoft.com/dotnet/core/tools/dotnet-test-mtp", "2026-12-05"),

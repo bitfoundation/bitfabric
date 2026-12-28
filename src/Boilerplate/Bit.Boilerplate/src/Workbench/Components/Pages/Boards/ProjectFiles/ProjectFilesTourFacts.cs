@@ -241,12 +241,12 @@ public static class ProjectFilesTourFacts
         "The welcome page, how the project was made, and what the product does and why.",
         [
             //#if (multitenant == true)
-            new GuideText("`README.md` is what GitHub shows on the repository's page: how to set the project up on another computer through bitfabric.co/setup, the accounts the database seeds (a global admin, and the `store` tenant's admin and member) with their password, which is random for every project, and how to monitor the project on bit Fabric."),
+            new GuideText("`README.md` is what GitHub shows on the repository's page: how to set the project up on another computer through bitfabric.co/setup, the sample accounts a development database starts with (a global admin, and each sample tenant's admin and member), and how to monitor the project on bit Fabric."),
             //#else
             //#if (IsInsideProjectTemplate == true)
             /*
             //#endif
-            new GuideText("`README.md` is what GitHub shows on the repository's page: how to set the project up on another computer through bitfabric.co/setup, the global admin account the database seeds with its password, which is random for every project, and how to monitor the project on bit Fabric."),
+            new GuideText("`README.md` is what GitHub shows on the repository's page: how to set the project up on another computer through bitfabric.co/setup, the sample global admin account a development database starts with, and how to monitor the project on bit Fabric."),
             //#if (IsInsideProjectTemplate == true)
             */
             //#endif

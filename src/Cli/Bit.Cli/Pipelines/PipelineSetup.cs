@@ -66,6 +66,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         [VapidSubject] = "a mailto: address or https URL the browsers' push services can reach you at",
         ["DATABASE_CONNECTION_STRING"] = "the connection string of this environment's database, with the rights to change its schema",
         ["SMTP_CONNECTION_STRING"] = "the SMTP server the app sends email through, as Endpoint=smtp://host:587;UserName=...;Password=...",
+        ["FIRST_ADMIN_EMAIL"] = "the email of the app's first global admin, who signs in with a code sent to it",
         ["S3_CONNECTION_STRING"] = "the S3-compatible storage the files go to, such as Cloudflare R2; appsettings.json has samples",
         ["AZURE_BLOB_STORAGE_CONNECTION_STRING"] = "the connection string of the Azure Storage account the files go to",
         ["CLOUDFLARE_TUNNEL_TOKEN"] = "the connector token of this environment's Cloudflare Tunnel",

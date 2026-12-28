@@ -152,7 +152,7 @@ public static class EfCoreTourFacts
         //#if (aspire == true)
         "The deployment applies them, before the new version starts.",
         [
-            new GuideText("Before each deployment starts the new version, a one-shot `migrations` container runs the api's own image with `MigrateDatabaseAndExit=true`, against the database that deployment uses. The CI/CD guide shows the deployment around it."),
+            new GuideText("Before each deployment starts the new version, a one-shot `migrations` container runs the api's own image with `MigrateDatabaseAndExit=true`, against the database that deployment uses. In a new database it also adds the first global admin, with the email of the `FIRST_ADMIN_EMAIL` secret. The CI/CD guide shows the deployment around it."),
             new GuideVisual(EfCoreVisuals.Deploy),
             new GuideList(
                 "A deployment that fails before any new container starts runs the `Down` of the migrations it applied.",
@@ -177,7 +177,8 @@ public static class EfCoreTourFacts
             new GuideList(
                 "It builds `efbundle` (`efbundle.exe` for a Windows runtime) in the `Boilerplate.Server.Api` folder. `--runtime` is the machine it will run on, `linux-x64` when you leave it out.",
                 "Copy it into the deployed app's folder, where it finds the app's settings and certificate, and run it there before the new version starts.",
-                "When the settings don't hold the production connection string, give it in the `ConnectionStrings__<name>` environment variable the app reads it from.")
+                "When the settings don't hold the production connection string, give it in the `ConnectionStrings__<name>` environment variable the app reads it from.",
+                "It applies migrations only. A new database also needs its first global admin: set `Identity:FirstAdminEmail` and start the api once with `MigrateDatabaseAndExit=true`, which applies the migrations, adds them and exits.")
         ],
         new("deploy", "Your AddBrands migration is merged. How does it reach a deployed database?",
         [

@@ -4,7 +4,7 @@ namespace Bit.Fabric.Shared.Features.Identity.Dtos;
 [DtoResourceType(typeof(AppStrings))]
 public partial class SignInRequestDto : IdentityRequestDto
 {
-    /// <example>"40918412"</example>
+    /// <example>"your-password"</example>
     [Display(Name = nameof(AppStrings.Password))]
     public string? Password { get; set; }
 

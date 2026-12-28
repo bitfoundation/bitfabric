@@ -3,16 +3,16 @@ namespace Boilerplate.Shared.Features.Identity.Dtos;
 [DtoResourceType(typeof(AppStrings))]
 public partial class IdentityRequestDto : IValidatableObject
 {
-    /// <example>"test"</example>
+    /// <example>"your-user-name"</example>
     [Display(Name = nameof(AppStrings.UserName))]
     public virtual string? UserName { get; set; }
 
-    /// <example>"test@bitfabric.co"</example>
+    /// <example>"you@example.com"</example>
     [EmailAddress(ErrorMessage = nameof(AppStrings.EmailAddressAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.Email))]
     public virtual string? Email { get; set; }
 
-    /// <example>"+31684207362"</example>
+    /// <example>"+12025550123"</example>
     [Phone(ErrorMessage = nameof(AppStrings.PhoneAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.PhoneNumber))]
     public virtual string? PhoneNumber { get; set; }

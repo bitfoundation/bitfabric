@@ -53,9 +53,9 @@ public class DiffTests
     }
 
     [TestMethod]
-    public void TheSummary_Should_ShowThePasswordTheReadmeNames()
+    public void TheSummary_Should_ShowTheSampleAccountsPassword()
     {
-        Assert.IsNotNull(NewWorkflow.ReadSeedPassword(File.ReadAllText(Infrastructure.TestHost.RepositoryFile("src", "Boilerplate", "Bit.Boilerplate", "README.md"))));
+        Assert.IsNotNull(NewWorkflow.ReadSamplePassword(File.ReadAllText(Infrastructure.TestHost.RepositoryFile("src", "Boilerplate", "Bit.Boilerplate", "src", "Server", "Boilerplate.Server.Api", "Infrastructure", "Data", "FirstAccounts.cs"))));
     }
 
     [TestMethod]

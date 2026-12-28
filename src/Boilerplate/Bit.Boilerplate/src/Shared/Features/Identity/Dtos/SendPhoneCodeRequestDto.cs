@@ -9,7 +9,7 @@ public partial class SendPhoneCodeRequestDto
     public PhoneCodePurpose Purpose { get; set; }
 
     /// <summary>The number the code was texted to. A signed-in user leaves it out for their own number.</summary>
-    /// <example>"+31684207362"</example>
+    /// <example>"+12025550123"</example>
     [Phone(ErrorMessage = nameof(AppStrings.PhoneAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.PhoneNumber))]
     public string? PhoneNumber { get; set; }

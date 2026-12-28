@@ -8874,7 +8874,7 @@
         "properties": {
           "userName": {
             "examples": [
-              "test"
+              "your-user-name"
             ],
             "type": [
               "null",
@@ -8883,7 +8883,7 @@
           },
           "email": {
             "examples": [
-              "test@bitfabric.co"
+              "you@example.com"
             ],
             "type": [
               "null",
@@ -8892,7 +8892,7 @@
           },
           "phoneNumber": {
             "examples": [
-              "+31684207362"
+              "+12025550123"
             ],
             "type": [
               "null",
@@ -12990,7 +12990,7 @@
           },
           "userName": {
             "examples": [
-              "test"
+              "your-user-name"
             ],
             "type": [
               "null",
@@ -12999,7 +12999,7 @@
           },
           "email": {
             "examples": [
-              "test@bitfabric.co"
+              "you@example.com"
             ],
             "type": [
               "null",
@@ -13008,7 +13008,7 @@
           },
           "phoneNumber": {
             "examples": [
-              "+31684207362"
+              "+12025550123"
             ],
             "type": [
               "null",
@@ -13140,7 +13140,7 @@
           },
           "phoneNumber": {
             "examples": [
-              "+31684207362"
+              "+12025550123"
             ],
             "type": [
               "null",
@@ -13170,7 +13170,7 @@
         "properties": {
           "userName": {
             "examples": [
-              "test"
+              "your-user-name"
             ],
             "type": [
               "null",
@@ -13179,7 +13179,7 @@
           },
           "email": {
             "examples": [
-              "test@bitfabric.co"
+              "you@example.com"
             ],
             "type": [
               "null",
@@ -13188,7 +13188,7 @@
           },
           "phoneNumber": {
             "examples": [
-              "+31684207362"
+              "+12025550123"
             ],
             "type": [
               "null",
@@ -13229,7 +13229,7 @@
         "properties": {
           "password": {
             "examples": [
-              "40918412"
+              "your-password"
             ],
             "type": [
               "null",
@@ -13260,7 +13260,7 @@
           },
           "userName": {
             "examples": [
-              "test"
+              "your-user-name"
             ],
             "type": [
               "null",
@@ -13269,7 +13269,7 @@
           },
           "email": {
             "examples": [
-              "test@bitfabric.co"
+              "you@example.com"
             ],
             "type": [
               "null",
@@ -13278,7 +13278,7 @@
           },
           "phoneNumber": {
             "examples": [
-              "+31684207362"
+              "+12025550123"
             ],
             "type": [
               "null",
@@ -13347,7 +13347,7 @@
           },
           "password": {
             "examples": [
-              "40918412"
+              "your-password"
             ],
             "minLength": 8,
             "type": [
@@ -13357,7 +13357,7 @@
           },
           "email": {
             "examples": [
-              "test@bitfabric.co"
+              "you@example.com"
             ],
             "type": [
               "null",
@@ -13366,7 +13366,7 @@
           },
           "phoneNumber": {
             "examples": [
-              "+31684207362"
+              "+12025550123"
             ],
             "type": [
               "null",

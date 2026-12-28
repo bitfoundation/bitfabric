@@ -45,6 +45,8 @@ public static partial class Program
                 await DeploymentMigrations.Run(dbContext, app.Configuration["MigrateDatabaseTo"]);
             else
                 await dbContext.Database.MigrateAsync();
+
+            await FirstAccounts.Add(scope.ServiceProvider);
             //#if (database == "Sqlite")
             // Several readers and one writer at a time without losing a write: under the default rollback journal,
             // concurrent requests lost updates that had reported success.

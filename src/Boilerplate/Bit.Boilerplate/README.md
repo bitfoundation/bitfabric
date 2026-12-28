@@ -8,25 +8,23 @@ Open [bitfabric.co/setup](https://bitfabric.co/setup), paste this repository's a
 computer into a terminal there. It installs what's missing, clones the project, signs in to GitHub in the browser when the
 repository is private, gets the project ready and opens it in VS Code.
 
-## Seeded accounts
+## Sample accounts
 
-So that the app is usable and testable the moment it is generated, the database seed
-(`src/Server/Boilerplate.Server.Api/Features/Identity/Configurations/UserConfiguration.cs`) creates
-pre-confirmed accounts whose password is **`12345678`**:
+So that the app is usable and testable the moment it is generated, a new database on a developer's computer starts with
+these accounts. Their password is in `src/Server/Boilerplate.Server.Api/Infrastructure/Data/FirstAccounts.cs`, which adds them:
 
-| E-mail | Password | Role |
-|---|---|---|
-| `test@bitfabric.co` | `12345678` | `g-admin` - global administrator |
+| E-mail | Role |
+|---|---|
+| `test@bitfabric.co` | `g-admin` - global administrator |
 <!--#if (multitenant == true)-->
-| `willow-admin@bitfabric.co` | `12345678` | `t-admin` of the seeded `willow` tenant, which every host shows that is no other tenant's |
-| `willow-user@bitfabric.co` | `12345678` | member of the seeded `willow` tenant, in its `members` group |
-| `summit-admin@bitfabric.co` | `12345678` | `t-admin` of the seeded `summit` tenant |
-| `summit-user@bitfabric.co` | `12345678` | member of the seeded `summit` tenant, in its `members` group |
+| `willow-admin@bitfabric.co` | `t-admin` of the sample `willow` tenant, which every host shows that is no other tenant's |
+| `willow-user@bitfabric.co` | member of the sample `willow` tenant, in its `members` group |
+| `summit-admin@bitfabric.co` | `t-admin` of the sample `summit` tenant |
+| `summit-user@bitfabric.co` | member of the sample `summit` tenant, in its `members` group |
 <!--#endif-->
 
-These passwords are for development and are not for Production: the first deployment still creates the accounts, so
-change the passwords right after it.
-
+A deployed app has none of them. It starts with one global administrator, who signs in with a code sent to the email you
+set in `Identity:FirstAdminEmail`.
 
 ## Monitoring your project
 

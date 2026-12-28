@@ -119,6 +119,8 @@ public static class DockerComposePublishingExtensions
             apiProject.WithEnvironment("AdsPushVapid__PrivateKey", builder.AddParameter("vapid-private-key", secret: true))
                 .WithEnvironment("AdsPushVapid__Subject", builder.AddParameter("vapid-subject"));
             //#endif
+            // Whom a new database's only account belongs to (See FirstAccounts).
+            apiProject.WithEnvironment("Identity__FirstAdminEmail", builder.AddParameter("first-admin-email"));
             // Pre-rendering and Blazor Server call the api over the Docker Compose network rather than through its public
             // address, where the api would take this server for the visitor.
             serverWebProject.WithEnvironment("ServerSideHttpClientBaseAddress", apiProject.GetEndpoint("http"));

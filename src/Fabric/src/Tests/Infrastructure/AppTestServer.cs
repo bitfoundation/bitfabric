@@ -55,7 +55,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /// appsettings.Development.json no longer sets it and a deployment sets its own. Both hosts and the browser's
     /// WebAssembly app get them (See <see cref="ConfigureBrowserApp"/>).
     /// </summary>
-    private static IEnumerable<KeyValuePair<string, string?>> DeploymentSettings =>
+    internal static IEnumerable<KeyValuePair<string, string?>> DeploymentSettings =>
     [
         // Client.Web's appsettings.json asks for the public half of web push's key pair, and outside Development the app
         // refuses the template's.

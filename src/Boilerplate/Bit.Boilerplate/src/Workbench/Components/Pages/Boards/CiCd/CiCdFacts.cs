@@ -361,6 +361,7 @@ public static class CiCdFacts
         ["`OPENAI_APIKEY`", "secret, optional", "The key `bit translate` fills missing translations with, at the endpoint `OPENAI_ENDPOINT` names; without it a missing translation fails the deploy"],
         //#if (aspire == true)
         ["`SMTP_CONNECTION_STRING`", "secret", "The SMTP server the app and the landing page send email through"],
+        ["`FIRST_ADMIN_EMAIL`", "secret", "The email of the app's first global admin, who signs in with a code sent to it: the only account a new environment starts with"],
         ["`APP_CERTIFICATE`", "secret", "The environment's own `AppCertificate`, its `.crt` and `.key` in one PEM, never the development one"],
         ["`APP_CERTIFICATE_RETIRED`", "secret, optional", "The certificate it replaced, while tokens it signed are still alive (`src/Server/Boilerplate.Server.Api/AppCertificate.md`)"],
         //#if (api == "Standalone")

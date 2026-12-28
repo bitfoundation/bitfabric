@@ -165,6 +165,7 @@ public static class DeployFacts
         //#if (aspire == true)
         new("LANDING_PAGE_ADDRESS", IsSecret: false),
         new("SMTP_CONNECTION_STRING", IsSecret: true),
+        new("FIRST_ADMIN_EMAIL", IsSecret: true),
         new("APP_CERTIFICATE", IsSecret: true),
         //#if (database == "SqlServer" || database == "PostgreSQL" || database == "MySql")
         //#if (IsInsideProjectTemplate == true)
