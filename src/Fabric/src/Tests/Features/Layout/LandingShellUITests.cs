@@ -20,6 +20,7 @@ public partial class LandingShellUITests : AppPageTest
         await Expect(Page).ToHaveTitleAsync(LandingStrings.HomePageTitle);
         await ExpectTheHomePagesHeading();
         await Page.WaitForBlazorInteractive();
+        await AppShellPage.ExpectTheThemesIcons(Page);
 
         await (await LandingShellPage.MenuPage(Page, LandingStrings.AppMenuCompany, LandingStrings.About)).ClickAsync();
 

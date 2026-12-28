@@ -377,7 +377,7 @@ public partial class BackgroundJobsPage
             Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom } },
             Scales =
             {
-                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = new BitChartTickOptions { MaxRotation = 0, AutoSkip = true, MaxTicksLimit = 7 } },
+                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Grid = new BitChartGridOptions { Display = false }, Ticks = new BitChartTickOptions { AutoSkip = true, MaxTicksLimit = 7 } },
                 ["y"] = new BitChartScaleOptions { Id = "y", Type = BitChartScaleType.Linear, BeginAtZero = true, SuggestedMax = 4, Ticks = new BitChartTickOptions { MaxTicksLimit = 5, Precision = 0 } },
                 ["failed"] = new BitChartScaleOptions
                 {

@@ -148,7 +148,7 @@
 }
 
 // The accent switcher sets bit's tokens from its own palette, inline on the body and in a stylesheet that outranks this
-// one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/15825
+// one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/16159
 @mixin glass-bit-color-family($name, $fill, $on, $fg, $shade: glass(shade)) {
     --bit-clr-#{$name}: #{$fill} !important;
     --bit-clr-#{$name}-hover: color-mix(in srgb, #{$fill} 92%, #{$shade}) !important;

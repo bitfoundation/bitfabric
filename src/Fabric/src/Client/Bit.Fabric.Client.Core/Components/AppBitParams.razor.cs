@@ -7,7 +7,7 @@ public partial class AppBitParams
     private IBitComponentParams[] parameters = [];
 
     // The search box and the rows of the pickers' lists: a hairline between the two, one height for Latin and Persian text, and
-    // names cut at their own end in either direction, a time zone's country before its city.
+    // names cut at their own end in either direction.
     private static readonly string pickerSearchBoxStyle = $"border-block-end-color:var({BitCss.Var.Color.Border.Tertiary.Main})";
     private const string PickerTextStyle = "line-height:1.5";
     private const string PickerNameStyle = "unicode-bidi:plaintext";
@@ -44,18 +44,17 @@ public partial class AppBitParams
                 SearchButtonAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSearchButtonAriaLabel)],
                 SuggestItemsAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSuggestItemsAriaLabel)]
             }),
-            // A dial code reads left to right, its plus first, in Persian and Arabic too
             new BitDeferredParams(BitPhoneInputParams.ParamName, () => new BitPhoneInputParams
             {
                 FullWidth = true,
                 Class = "app-latin-digits",
                 DefaultCountry = BitCountries.Current,
                 SearchBoxPlaceholder = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSearchButtonAriaLabel)],
-                Styles = new() { DropdownText = "direction:ltr", ItemCode = PickerNameStyle, SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = PickerNameStyle }
+                Styles = new() { SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = PickerNameStyle }
             }),
             new BitDeferredParams(BitTimeZonePickerParams.ParamName, () => new BitTimeZonePickerParams
             {
-                Styles = new() { Text = PickerTextStyle, SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = $"{PickerNameStyle};flex-shrink:0.01", ItemCountry = PickerNameStyle }
+                Styles = new() { Text = PickerTextStyle, SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = "flex-shrink:0.01" }
             }),
             new BitDeferredParams(BitMarkdownViewerParams.ParamName, () => new BitMarkdownViewerParams
             {
@@ -69,9 +68,7 @@ public partial class AppBitParams
             {
                 CollapseAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageCollapseAriaLabel)],
                 DismissAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageDismissAriaLabel)],
-                ExpandAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageExpandAriaLabel)],
-                // The icon beside the middle of the first line
-                Styles = new() { IconContainer = "height:1lh;align-items:center;margin-block:0.5rem" }
+                ExpandAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.MessageExpandAriaLabel)]
             }),
             // Left to wrap, a long title pushes its description under it while a short one keeps it beside
             new BitDeferredParams(BitAccordionListParams.ParamName, () => new BitAccordionListParams
@@ -181,7 +178,7 @@ public partial class AppBitParams
             new BitDeferredParams(BitSnackBarParams.ParamName, () => new BitSnackBarParams { DismissAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
             new BitDeferredParams(BitDataGridParams.ParamName, () => new BitDataGridParams
             {
-                Classes = new() { Row = "app-grid-row", Pager = "app-grid-pager", Empty = "app-grid-message", Loading = "app-grid-message", ReadError = "app-grid-message" },
+                Classes = new() { Row = "app-grid-row", Empty = "app-grid-message", Loading = "app-grid-message", ReadError = "app-grid-message" },
                 Pageable = true,
                 Filterable = true,
                 Resizable = true,

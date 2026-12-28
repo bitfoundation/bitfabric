@@ -1,8 +1,7 @@
+//+:cnd:noEmit
 using System.Data.Common;
 using Bit.Bsync;
 using FluentStorage.Storage;
-using Microsoft.EntityFrameworkCore.Storage;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Boilerplate.Shared.Features.Todo;
 using Boilerplate.Shared.Features.OfflineSync;
 using Boilerplate.Server.Api.Features.Todo;
@@ -21,6 +20,16 @@ public static class OfflineSyncExtensions
 
         services.AddBitBsyncServerServices(bsync => bsync
             .UseEntityFrameworkCore<AppDbContext>(sp => createDbContext = GetDbContextFactory(sp.GetRequiredService<DbContextOptions<AppDbContext>>()))
+            //#if (database == "PostgreSQL")
+            //#if (IsInsideProjectTemplate == true)
+            /*
+            //#endif
+            // Tells the devices connected to the app's other servers at once.
+            .UsePostgreSqlCommitHints(sp => sp.GetRequiredService<Npgsql.NpgsqlDataSource>())
+            //#if (IsInsideProjectTemplate == true)
+            */
+            //#endif
+            //#endif
             .AddUserItems<OfflineTodoItemDto, TodoItem>(OfflineSyncRoutes.TodoItems, AppFeatures.Todo.Todo_Manage_Self, UseConnection,
                 item => item.UserId, (item, userId) => item.UserId = userId,
                 items => items with { WriteHandler = new OfflineTodoItemPhotosWriteHandler(items.WriteHandler!, UseConnection) }));
@@ -92,19 +101,8 @@ public static class OfflineSyncExtensions
         return item.Deleted || Validator.TryValidateObject(item, new ValidationContext(item), validationResults: null, validateAllProperties: true);
     }
 
-    /// <summary>
-    /// The sync's contexts share one connection and transaction, so they aren't pooled ones, which would keep it. They don't
-    /// retry either: a device sends again what failed (See specs/workarounds.md).
-    /// </summary>
-    private static Func<AppDbContext> GetDbContextFactory(DbContextOptions<AppDbContext> options)
-    {
-        var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>(options);
-
-        ((IDbContextOptionsBuilderInfrastructure)optionsBuilder).AddOrUpdateExtension(RelationalOptionsExtension.Extract(options)
-            .WithExecutionStrategyFactory(dependencies => new NonRetryingExecutionStrategy(dependencies)));
-
-        return () => new AppDbContext(optionsBuilder.Options);
-    }
+    /// <summary>The sync's contexts share one connection and transaction, so they aren't pooled ones, which would keep it.</summary>
+    private static Func<AppDbContext> GetDbContextFactory(DbContextOptions<AppDbContext> options) => () => new AppDbContext(options);
 
     public static IEndpointRouteBuilder MapOfflineSync(this IEndpointRouteBuilder app)
     {

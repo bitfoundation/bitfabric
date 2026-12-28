@@ -42,7 +42,7 @@
                      @bind-Items="widgets"
                      @bind-Items:after="SaveWidgets"
                      Disabled="isEditing is false"
-                     Direction="@(isOneColumn ? BitSortableDirection.Vertical : BitSortableDirection.Horizontal)"
+                     Direction="BitSortableDirection.Horizontal"
                      AriaLabel="@Localizer[nameof(AppStrings.Dashboard)]"
                      Class="@(isEditing ? "widgets editing" : "widgets")"
                      ItemClass="@(w => w.Hidden ? $"span-{w.Span} hidden-widget" : $"span-{w.Span}")">

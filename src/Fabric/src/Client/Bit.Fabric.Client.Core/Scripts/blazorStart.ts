@@ -16,18 +16,13 @@ if (start) {
         // A page that calls NotFound() after its html started streaming leaves this message, on which Blazor.start fails (See bitfabric-internal/specs/workarounds.md).
         document.querySelector('blazor-ssr template[type="not-found"]')?.remove();
 
-        if (localStorage.getItem(stayOnBlazorServerKey) !== null || canRunWebAssembly() === false) {
+        // .NET's WebAssembly runtime needs exnref: Chrome and Edge 137, Firefox 131, Safari 18.4.
+        if (localStorage.getItem(stayOnBlazorServerKey) !== null || BitButil.webAssembly.isFeatureSupported('exnref') === false) {
             keepOnBlazorServer();
         }
 
         return start(withCulture(options));
     };
-}
-
-/** Whether the browser has the exception handling .NET's WebAssembly runtime needs. */
-function canRunWebAssembly() {
-    // No browser API names it, so this asks with a tiny module that uses it, as .NET's dotnet.js does: Chrome and Edge 137, Firefox 131, Safari 18.4.
-    return typeof WebAssembly === 'object' && WebAssembly.validate(Uint8Array.from(atob('AGFzbQEAAAABBAFgAAADAgEAChABDgACaR9AAQMAAAsACxoL'), c => c.charCodeAt(0)));
 }
 
 /**

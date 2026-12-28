@@ -71,13 +71,6 @@ section {
     min-width: 0;
 }
 
-::deep .description-toolbar {
-    @include lt-sm {
-        overflow-x: auto;
-        flex-wrap: nowrap;
-    }
-}
-
 .actions {
     gap: 0.5rem;
     display: flex;

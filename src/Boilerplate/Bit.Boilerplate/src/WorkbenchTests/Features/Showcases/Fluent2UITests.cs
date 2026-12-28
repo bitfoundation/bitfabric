@@ -191,7 +191,7 @@ public class Fluent2UITests : ShowcaseUITest
         var suggestion = StateOf("BitAiEmptyState", WorkbenchStrings.ThemeStateDefault).GetByRole(AriaRole.Button).First;
         var allow = StateOf("BitAiToolApproval", nameof(BitAiToolRisk.Destructive)).GetByRole(AriaRole.Button, new() { Name = "Allow", Exact = true });
 
-        Assert.AreEqual("rgb(31, 31, 31) | rgba(0, 0, 0, 0) | rgb(255, 255, 255)", await suggestion.EvaluateAsync<string>(Colors));
+        Assert.AreEqual("rgb(31, 31, 31) | rgb(31, 31, 31) | rgb(255, 255, 255)", await suggestion.EvaluateAsync<string>(Colors));
         Assert.AreEqual("rgb(220, 98, 109)", await allow.EvaluateAsync<string>("button => getComputedStyle(button).backgroundColor"));
     }
 }

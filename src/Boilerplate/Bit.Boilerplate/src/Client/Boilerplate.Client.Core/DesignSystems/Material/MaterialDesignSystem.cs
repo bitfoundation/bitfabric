@@ -56,17 +56,15 @@ public static class MaterialDesignSystem
                     ErrorMessageContainer = Support,
                     DescriptionContainer = Support,
                     TodayDayButton = "m3-today",
-                    SelectedDayButton = "m3-day-selected",
-                    MonthButton = "m3-month"
+                    SelectedDayButton = "m3-day-selected"
                 }
             },
-            new BitDateRangePickerParams { Classes = new() { Root = "m3-float", Label = "m3-float-label", InputContainer = "m3-field-box m3-date-field", ErrorMessageContainer = Support, MonthButton = "m3-month" } },
-            new BitCalendarParams { Classes = new() { TodayDayButton = "m3-today", SelectedDayButton = "m3-day-selected", MonthButton = "m3-month" } },
+            new BitDateRangePickerParams { Classes = new() { Root = "m3-float", Label = "m3-float-label", InputContainer = "m3-field-box m3-date-field", ErrorMessageContainer = Support, TodayDayButton = "m3-today", StartDayButton = "m3-day-selected", EndDayButton = "m3-day-selected" } },
+            new BitCalendarParams { Classes = new() { TodayDayButton = "m3-today", SelectedDayButton = "m3-day-selected" } },
             new BitTimePickerParams { Classes = new() { Root = "m3-float", Label = "m3-float-label", InputContainer = "m3-field-box m3-date-field", ErrorMessageContainer = Support, DescriptionContainer = Support } },
             new BitCircularTimePickerParams { Classes = new() { Root = "m3-float", Label = "m3-float-label", InputContainer = "m3-field-box m3-date-field" } },
             new BitTagsInputParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", InputContainer = "m3-field-box m3-tags", InvalidMessage = Support, Description = Support } },
-            DropdownParameters<BitDropdownItem<string>, string>(),
-            DropdownParameters<BitDropdownOption<string>, string>(),
+            new BitDropdownParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", Container = "m3-field-box", TextContainer = "m3-dropdown-text", ErrorMessageContainer = Support, DescriptionContainer = Support, Callout = "m3-menu", ResponsiveLabelContainer = "m3-menu-title", ItemButton = "m3-menu-item" } },
             new BitOtpInputParams { Classes = new() { Input = "m3-otp-cell" } },
             new BitPhoneInputParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", FieldGroup = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, ResponsiveLabel = "m3-menu-inset", SearchBox = "m3-menu-inset", List = "m3-menu", Item = "m3-menu-item" } },
             new BitTimeZonePickerParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", Field = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, ResponsiveLabel = "m3-menu-inset", SearchBox = "m3-menu-inset", List = "m3-menu", Item = "m3-menu-item" } },
@@ -74,7 +72,7 @@ public static class MaterialDesignSystem
             new BitCheckboxParams { Classes = new() { Root = "m3-checkbox", Container = "m3-checkbox-layer", Indeterminate = "m3-checkbox-indeterminate", Box = "m3-checkbox-box", Icon = "m3-checkbox-icon" } },
             new BitChoiceGroupParams { Classes = new() { ItemContainer = "m3-radio-item", ItemChecked = "m3-radio-checked", ItemDisabled = "m3-radio-disabled", ItemRadioButton = "m3-radio" } },
             new BitCarouselParams { Classes = new() { Buttons = "m3-carousel-button", ButtonIcons = "m3-carousel-button-icon" } },
-            new BitDataGridParams { Classes = new() { Root = "m3-grid", Toolbar = "m3-grid-toolbar", FilterRow = "m3-grid-filters", Row = "app-grid-row", Pager = "m3-grid-pager app-grid-pager", Empty = "app-grid-message", Loading = "app-grid-message", ReadError = "app-grid-message" } },
+            new BitDataGridParams { Classes = new() { Root = "m3-grid", Toolbar = "m3-grid-toolbar", FilterRow = "m3-grid-filters", Row = "app-grid-row", Pager = "m3-grid-pager", Empty = "app-grid-message", Loading = "app-grid-message", ReadError = "app-grid-message" } },
             new BitMenuButtonParams { Classes = new() { Text = "m3-control-text", OperatorButtonText = "m3-control-text", Callout = "m3-menu-popup", ItemButton = "m3-menu-item" } },
             new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked", Thumb = "m3-switch-thumb" } },
             new BitMessageParams { Variant = BitVariant.Text, Tinted = true, Classes = new() { Root = "m3-message" } },
@@ -88,9 +86,9 @@ public static class MaterialDesignSystem
             new BitCardParams { Classes = new() { Root = "m3-surface-low" } },
             new BitAccordionListParams { Classes = new() { Root = "m3-accordion-list" } },
             new BitPanelParams { Classes = new() { Root = "m3-surface-low" } },
-            new BitDialogParams { Classes = new() { Root = "m3-surface-high", Header = "m3-dialog-header", Title = "m3-dialog-title", Body = "m3-dialog-body", ButtonsContainer = "m3-dialog-actions" } },
-            new BitModalParams { Classes = new() { Root = "m3-surface-high" } },
             // Material puts a dialog's confirming action last.
+            new BitDialogParams { Reversed = true, Classes = new() { Root = "m3-surface-high", Header = "m3-dialog-header", Title = "m3-dialog-title", Body = "m3-dialog-body", ButtonsContainer = "m3-dialog-actions" } },
+            new BitModalParams { Classes = new() { Root = "m3-surface-high" } },
             new BitMessageBoxParams { Reversed = true, Classes = new() { Root = "m3-message-box", Footer = "m3-message-box-actions", ActionButton = new() { Root = "m3-button" }, CloseButton = new() { Root = "m3-button" } } },
             new BitMarkdownEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", TextArea = "m3-editor-input" } },
             new BitRichTextEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", Editor = "m3-editor-input" } }
@@ -111,8 +109,4 @@ public static class MaterialDesignSystem
         new BitAiErrorViewParams { Classes = new() { Root = "m3-ai" } }
     ];
     //#endif
-
-    // A dropdown takes the params of its own item and value types, so only the string ones the template's dropdowns use get these.
-    private static BitDropdownParams<TItem, TValue> DropdownParameters<TItem, TValue>() where TItem : class, new()
-        => new() { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", Container = "m3-field-box", TextContainer = "m3-dropdown-text", ErrorMessageContainer = Support, DescriptionContainer = Support, Callout = "m3-menu", ResponsiveLabelContainer = "m3-menu-title", ItemButton = "m3-menu-item" } };
 }

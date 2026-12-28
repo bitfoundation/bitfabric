@@ -67,6 +67,11 @@
         <BitBlazorUITrimIcons>true</BitBlazorUITrimIcons>
     </PropertyGroup>
 
+    <ItemGroup>
+        <!-- Only blazorStart.ts and landing.js call it, which the trimming doesn't read. -->
+        <BitButilScriptModule Include="webAssembly" />
+    </ItemGroup>
+
     <PropertyGroup>
         <LangVersion>14.0</LangVersion>
         <SupportedOSPlatformVersion Condition="$(TargetFramework.Contains('-ios'))">15.0</SupportedOSPlatformVersion>

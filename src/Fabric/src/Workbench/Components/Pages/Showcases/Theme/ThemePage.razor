@@ -54,7 +54,7 @@
     <BitDialog @bind-IsOpen="isDialogOpen"
                Title="@Localizer[nameof(WorkbenchStrings.ThemeDialogTitle)]"
                Message="@Localizer[nameof(WorkbenchStrings.ThemeDialogMessage)]"
-               Classes="@(new() { OkButton = "app-danger-button" })"
+               Color="BitColor.Error"
                OkText="@AppLocalizer[nameof(AppStrings.Delete)]"
                CancelText="@AppLocalizer[nameof(AppStrings.Cancel)]" />
 

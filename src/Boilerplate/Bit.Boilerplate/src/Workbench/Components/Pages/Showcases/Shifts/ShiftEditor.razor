@@ -28,9 +28,9 @@
                                   Placeholder="@Localizer[nameof(WorkbenchStrings.ShiftsNamePlaceholder)]" />
                 </div>
                 <div class="field full">
-                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.ShiftsRoleLabel)]" Items="roleItems" Value="@role.ToString()" ValueChanged="(string? value) => Update(() => role = Enum.Parse<ShiftRole>(value!))" Responsive>
+                    <BitDropdown Label="@Localizer[nameof(WorkbenchStrings.ShiftsRoleLabel)]" Items="roleItems" Value="role" ValueChanged="(ShiftRole value) => Update(() => role = value)" Responsive>
                         <ItemTemplate Context="item">
-                            <span class="role-item"><span class="role-dot" style="--data-color:@(ShiftsPage.RoleColor(Enum.Parse<ShiftRole>(item.Value!)))"></span>@item.Text</span>
+                            <span class="role-item"><span class="role-dot" style="--data-color:@(ShiftsPage.RoleColor(item.Value))"></span>@item.Text</span>
                         </ItemTemplate>
                     </BitDropdown>
                 </div>

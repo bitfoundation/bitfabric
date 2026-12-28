@@ -100,7 +100,7 @@
            @bind-IsOpen="isRevokeDialogOpen"
            OkText="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
-           Classes="@(new() { OkButton = "app-danger-button" })"
+           Color="BitColor.Error"
            Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            Message="@Localizer[nameof(AppStrings.OAuthClientRevokeConfirmMessage),
                               pendingClient?.ClientName ?? "", (pendingClient?.ActiveGrants ?? 0).ToString("N0")]" />

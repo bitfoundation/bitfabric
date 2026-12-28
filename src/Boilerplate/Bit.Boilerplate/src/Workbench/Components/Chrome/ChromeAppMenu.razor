@@ -190,7 +190,6 @@
                                                NoBorder
                                                Background="BitColorKind.Transparent"
                                                Class="time-zone-picker"
-                                               Classes="@(new() { Caret = "time-zone-caret" })"
                                                Label="@AppLocalizer[nameof(AppStrings.TimeZone)]"
                                                Styles="@(new() { Field = "min-height:var(--bit-TimeZonePicker-min-height);box-shadow:none", Label = "display:none" })"
                                                Value="@(chromeStore.TimeZoneId ?? TimeZoneInfo.Local.Id)"

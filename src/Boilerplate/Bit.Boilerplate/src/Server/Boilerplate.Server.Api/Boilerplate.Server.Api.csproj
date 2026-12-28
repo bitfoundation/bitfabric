@@ -98,6 +98,7 @@
         <PackageReference Include="System.Linq.Dynamic.Core" />
         <PackageReference Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="Bit.Bsync.Server.AspNetCore" />
         <PackageReference Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="Bit.Bsync.Server.EntityFrameworkCore" />
+        <PackageReference Condition=" ('$(offlineDb)' == 'true' OR '$(offlineDb)' == '') AND ('$(database)' == 'PostgreSQL' OR '$(database)' == '') " Include="Bit.Bsync.Server.PostgreSql" />
         <PackageReference Include="Bit.Belemetry.EntityFrameworkCore" />
         <PackageReference Include="Bit.Belemetry.Hangfire" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" PrivateAssets="all" />

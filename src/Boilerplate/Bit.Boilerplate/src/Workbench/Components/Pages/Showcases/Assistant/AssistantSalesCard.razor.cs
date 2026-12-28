@@ -12,7 +12,7 @@ public partial class AssistantSalesCard
         Plugins = new() { Legend = new() { Display = false } },
         Scales = new()
         {
-            ["x"] = new() { Id = "x", Type = BitChartScaleType.Category, Ticks = new() { MaxRotation = 0 } },
+            ["x"] = new() { Id = "x", Type = BitChartScaleType.Category },
             ["y"] = new() { BeginAtZero = true }
         }
     };

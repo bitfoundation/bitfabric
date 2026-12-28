@@ -25,8 +25,7 @@ public partial class ReplyNotifier
     private void OnSessionChanged() => InvokeAsync(Announce);
 
     /// <summary>
-    /// Shows a notification for the latest of the new agent replies, then plays the cue once for the batch. Each step is
-    /// tried on its own, since a browser may lack one of them, as Safari lacks vibration.
+    /// Shows a notification for the latest of the new agent replies, then plays the cue once for the batch.
     /// </summary>
     private async Task Announce()
     {
@@ -61,7 +60,7 @@ public partial class ReplyNotifier
             await TryAsync(async () => await webAudio.PlayTone(880, 180));
         }
 
-        await TryAsync(async () => await navigator.Vibrate([60, 40, 60]));
+        await navigator.Vibrate([60, 40, 60]);
     }
 
     /// <summary>Runs a browser call, ignoring the error it raises where the browser can't do it.</summary>

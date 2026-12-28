@@ -4,15 +4,8 @@
 
 ::deep {
     .app-menu-callout {
-        // Under the bar and inside a window shorter than the menu, where bit leaves a responsive menu past its end
-        @include gt-xs {
-            overflow-y: auto;
-            max-height: calc(100dvh - 5rem);
-        }
-
         @include lt-sm {
             height: auto;
-            overflow-y: auto;
             box-shadow: none;
             width: min(20rem, 75vw);
             inset-block: 0 !important;
@@ -86,16 +79,6 @@
         min-width: 0;
         flex-grow: 1;
         margin-inline: 0.25rem;
-    }
-
-    // The chevron of the rows around it, not a field's triangle.
-    .time-zone-caret {
-        width: 0.4375rem;
-        height: 0.4375rem;
-        margin: 0 0.25rem 0.1875rem;
-        border-width: 0 1px 1px 0;
-        border-color: $bit-color-foreground-secondary;
-        rotate: 45deg;
     }
 
     .app-menu-choices {

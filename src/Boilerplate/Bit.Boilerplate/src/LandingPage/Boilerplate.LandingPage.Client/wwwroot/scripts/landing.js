@@ -276,20 +276,14 @@ document.addEventListener('click', event => {
     const start = window.Blazor?.start;
     if (!start) return;
 
-    //#if (framework == 'net11.0')
-    // Whether the browser has the exception handling .NET's WebAssembly runtime needs. No browser API names it, so this asks
-    // with a tiny module that uses it, as .NET's dotnet.js does: Chrome and Edge 137, Firefox 131, Safari 18.4
-    const canRunWebAssembly = () =>
-        typeof WebAssembly === 'object' && WebAssembly.validate(Uint8Array.from(atob('AGFzbQEAAAABBAFgAAADAgEAChABDgACaR9AAQMAAAsACxoL'), c => c.charCodeAt(0)));
-
-    //#endif
     // Bswup calls Blazor.start itself. Blazor Auto starts WebAssembly when it finds its blazor-resource-hash keys, so they are
     // set aside before every start: the download Auto still runs on such a visit writes them back.
     Blazor.start = options => {
         // LandingClientCoordinator.StayOnBlazorServerKey
         if (localStorage.getItem('stay-on-blazor-server')
             //#if (framework == 'net11.0')
-            || canRunWebAssembly() === false
+            // .NET's WebAssembly runtime needs exnref: Chrome and Edge 137, Firefox 131, Safari 18.4.
+            || BitButil.webAssembly.isFeatureSupported('exnref') === false
             //#endif
         ) {
             for (const key of Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash') && key.endsWith('.bak') === false)) {

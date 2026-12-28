@@ -38,6 +38,16 @@ declare namespace BitBswup {
     }
 }
 
+//#if (framework == 'net11.0')
+// Bit.Butil types (bit-butil.js, see Scripts/webAssembly.ts in Bit.Butil):
+declare namespace BitButil {
+    const webAssembly: {
+        /** Whether the browser has a WebAssembly feature, named as in Bit.Butil's WebAssemblyFeature but in camelCase. */
+        isFeatureSupported(feature: string): boolean;
+    };
+}
+//#endif
+
 // Bit.BlazorUI types (bit.blazorui.js, see Utils/Theme/BitTheme.ts in Bit.BlazorUI):
 declare namespace BitBlazorUI {
     type ThemeChangeHandler = (newThemeName: string, oldThemeName: string) => void;

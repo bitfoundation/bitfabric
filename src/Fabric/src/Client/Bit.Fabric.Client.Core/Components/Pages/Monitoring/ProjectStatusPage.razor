@@ -11,7 +11,7 @@
             <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="post-title">@Localizer[nameof(AppStrings.MonitoringPostOnThePage)]</BitText>
 
             <div class="row">
-                <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Label="@Localizer[nameof(AppStrings.MonitoringWhat)]" FitWidth Styles="ProjectStyles.FitDropdown"
+                <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Label="@Localizer[nameof(AppStrings.MonitoringWhat)]" FitWidth
                              Value="@(updatingIncidentId?.ToString() ?? (postKind is ProjectIncidentKind.Announcement ? "announcement" : "incident"))"
                              ValueChanged="@((string? value) => { if (value is "incident" or "announcement") { postKind = value is "announcement" ? ProjectIncidentKind.Announcement : ProjectIncidentKind.Incident; StartUpdate(null); } else StartUpdate(Guid.Parse(value!)); })"
                              Items="@([new() { Text = Localizer[nameof(AppStrings.MonitoringANewIncident)], Value = "incident" },
@@ -20,20 +20,20 @@
 
                 @if (updatingIncidentId is null && postKind is ProjectIncidentKind.Incident)
                 {
-                    <BitDropdown TItem="BitDropdownItem<ProjectHealth>" TValue="ProjectHealth" @bind-Value="postImpact" Label="@Localizer[nameof(AppStrings.MonitoringImpact)]" FitWidth Styles="ProjectStyles.FitDropdown"
+                    <BitDropdown TItem="BitDropdownItem<ProjectHealth>" TValue="ProjectHealth" @bind-Value="postImpact" Label="@Localizer[nameof(AppStrings.MonitoringImpact)]" FitWidth
                                  Items="@([new() { Text = Localizer[nameof(AppStrings.MonitoringDegraded)], Value = ProjectHealth.Degraded }, new() { Text = Localizer[nameof(AppStrings.MonitoringOutage)], Value = ProjectHealth.Down }])" />
                 }
 
                 @if (updatingIncidentId is null)
                 {
                     <BitDropdown TItem="BitDropdownItem<Guid>" TValue="Guid" MultiSelect MultiSelectDelimiter="@Localizer[nameof(AppStrings.MonitoringPartsSeparator)]" Values="@(postComponents)" ValuesChanged="@((IEnumerable<Guid> values) => postComponents = values)"
-                                 Label="@Localizer[nameof(AppStrings.MonitoringWhichParts)]" Placeholder="@Localizer[nameof(AppStrings.MonitoringNoneInParticular)]" FitWidth Styles="ProjectStyles.FitDropdown"
+                                 Label="@Localizer[nameof(AppStrings.MonitoringWhichParts)]" Placeholder="@Localizer[nameof(AppStrings.MonitoringNoneInParticular)]" FitWidth
                                  Items="@([.. statusPage.Components.Where(component => component.Id != Guid.Empty).Select(component => new BitDropdownItem<Guid> { Text = MonitoringWords.Isolated(component.Name.GetValueOrDefault(MainLanguage)), Value = component.Id })])" />
                 }
 
                 @if (postKind is ProjectIncidentKind.Incident || updatingIncidentId is not null)
                 {
-                    <BitDropdown TItem="BitDropdownItem<ProjectIncidentPhase>" TValue="ProjectIncidentPhase" @bind-Value="postPhase" Label="@Localizer[nameof(AppStrings.MonitoringWhereYouAre)]" FitWidth Styles="ProjectStyles.FitDropdown"
+                    <BitDropdown TItem="BitDropdownItem<ProjectIncidentPhase>" TValue="ProjectIncidentPhase" @bind-Value="postPhase" Label="@Localizer[nameof(AppStrings.MonitoringWhereYouAre)]" FitWidth
                                  Items="@([.. Enum.GetValues<ProjectIncidentPhase>().Select(phase => new BitDropdownItem<ProjectIncidentPhase> { Text = PhaseText(phase), Value = phase })])" />
                 }
             </div>
@@ -75,10 +75,10 @@
             <div class="fields">
                 <BitToggle @bind-Value="statusPage.IsPublished" Label="@Localizer[nameof(AppStrings.MonitoringPublished)]" OnText="@Localizer[nameof(AppStrings.MonitoringVisitorsSeeIt)]" OffText="@Localizer[nameof(AppStrings.MonitoringOnlyYourTeamSeesIt)]" Classes="fieldToggle" />
                 <BitTextField @bind-Value="statusPage.Slug" Label="@Localizer[nameof(AppStrings.MonitoringItsAddressOnBitFabric)]" Prefix="/status/" Styles="ProjectStyles.LeftToRight" MaxLength="60" />
-                <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Value="@MainLanguage" ValueChanged="@((string? culture) => SetMainLanguage(culture))" Label="@Localizer[nameof(AppStrings.MonitoringMainLanguage)]" Styles="ProjectStyles.Dropdown"
+                <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Value="@MainLanguage" ValueChanged="@((string? culture) => SetMainLanguage(culture))" Label="@Localizer[nameof(AppStrings.MonitoringMainLanguage)]"
                              Items="@([.. cultures.Select(culture => new BitDropdownItem<string> { Text = culture.DisplayName, Value = culture.Name })])" />
                 <BitDropdown TItem="BitDropdownItem<string>" TValue="string" MultiSelect MultiSelectDelimiter="@Localizer[nameof(AppStrings.MonitoringPartsSeparator)]" Values="@(statusPage.Languages.Skip(1))" ValuesChanged="@((IEnumerable<string> values) => SetOtherLanguages(values))"
-                             Label="@Localizer[nameof(AppStrings.MonitoringAlsoWrittenIn)]" Placeholder="@Localizer[nameof(AppStrings.MonitoringNoOtherLanguage)]" Styles="ProjectStyles.Dropdown"
+                             Label="@Localizer[nameof(AppStrings.MonitoringAlsoWrittenIn)]" Placeholder="@Localizer[nameof(AppStrings.MonitoringNoOtherLanguage)]"
                              Items="@([.. cultures.Where(culture => culture.Name != MainLanguage).Select(culture => new BitDropdownItem<string> { Text = culture.DisplayName, Value = culture.Name })])" />
                 <BitToggle @bind-Value="statusPage.ShowsResponseTime" Label="@Localizer[nameof(AppStrings.MonitoringShowTypicalResponseTime)]" Classes="fieldToggle" />
                 <BitTextField @bind-Value="statusPage.SupportAddress" Label="@Localizer[nameof(AppStrings.MonitoringWhereVisitorsReachSupport)]" Placeholder="support@yourapp.com" Styles="ProjectStyles.LeftToRight" MaxLength="200" />
@@ -101,7 +101,7 @@
                             }
                             @* As wide as its cell, never wider, so a long list of checks doesn't run over the toggle beside it. *@
                             <BitDropdown TItem="BitDropdownItem<string>" TValue="string" MultiSelect MultiSelectDelimiter="@Localizer[nameof(AppStrings.MonitoringPartsSeparator)]" Values="@component.CheckKeys" ValuesChanged="@((IEnumerable<string> keys) => component.CheckKeys = [.. keys])"
-                                         Label="@Localizer[nameof(AppStrings.MonitoringMadeOf)]" Placeholder="@Localizer[nameof(AppStrings.MonitoringNoCheck)]" Styles="ProjectStyles.Dropdown"
+                                         Label="@Localizer[nameof(AppStrings.MonitoringMadeOf)]" Placeholder="@Localizer[nameof(AppStrings.MonitoringNoCheck)]"
                                          Items="@([.. statusPage.Checks.Select(check => new BitDropdownItem<string> { Text = MonitoringWords.Isolated(check.Title ?? check.Key), Value = check.Key })])" />
                             <BitToggle @bind-Value="component.IsShown" Label="@Localizer[nameof(AppStrings.MonitoringShown)]" Classes="fieldToggle" />
                         </div>

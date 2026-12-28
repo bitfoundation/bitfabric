@@ -373,7 +373,8 @@
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.DeleteRole)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedRole?.Name ?? "")"
-           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
+           Color="BitColor.Error"
+           Classes="@(new() { Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RemoveAllUsersFromRole)"
            @bind-IsOpen="isRemoveRoleFromAllUsersDialogOpen"
@@ -381,4 +382,5 @@
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]"
            Message="@Localizer.GetString(nameof(AppStrings.RemoveRoleFromAllUsersConfrimMessage), selectedRole?.Name ?? "")"
-           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
+           Color="BitColor.Error"
+           Classes="@(new() { Message = "app-latin-digits" })" />

@@ -19,7 +19,7 @@
                              Items="@Choices(targets, settings.TargetPercent)"
                              Value="@settings.TargetPercent"
                              ValueChanged="@(WrapHandled((double value) => Save(edited => edited.TargetPercent = value)))"
-                             FitWidth Styles="ProjectStyles.FitDropdown" />
+                             FitWidth />
             </div>
             <div class="exports">
                 <BitButton AutoLoading Variant="BitVariant.Outline" IconName="@BitIconName.PDF" OnClick="WrapHandled(ExportPdf)">@Localizer[nameof(AppStrings.MonitoringSlaPdfOf), monthName]</BitButton>
@@ -104,13 +104,13 @@
                         <span class="rule-mark tone-partial"></span>
                         <span class="rule-text">@Localizer[nameof(AppStrings.MonitoringSlaPartFailingCountsAs)]</span>
                         <BitDropdown TItem="BitDropdownItem<double>" TValue="double" Items="@Choices(partialWeights, settings.PartialWeight, weight: true)" Value="@settings.PartialWeight"
-                                     ValueChanged="@(WrapHandled((double value) => Save(edited => edited.PartialWeight = value)))" FitWidth Styles="ProjectStyles.FitDropdown" AriaLabel="@Localizer[nameof(AppStrings.MonitoringSlaPartialWeightAriaLabel)]" />
+                                     ValueChanged="@(WrapHandled((double value) => Save(edited => edited.PartialWeight = value)))" FitWidth AriaLabel="@Localizer[nameof(AppStrings.MonitoringSlaPartialWeightAriaLabel)]" />
                     </li>
                     <li>
                         <span class="rule-mark tone-degraded"></span>
                         <span class="rule-text">@Localizer[nameof(AppStrings.MonitoringSlaSlowCountsAs)]</span>
                         <BitDropdown TItem="BitDropdownItem<double>" TValue="double" Items="@Choices(degradedWeights, settings.DegradedWeight, weight: true)" Value="@settings.DegradedWeight"
-                                     ValueChanged="@(WrapHandled((double value) => Save(edited => edited.DegradedWeight = value)))" FitWidth Styles="ProjectStyles.FitDropdown" AriaLabel="@Localizer[nameof(AppStrings.MonitoringSlaDegradedWeightAriaLabel)]" />
+                                     ValueChanged="@(WrapHandled((double value) => Save(edited => edited.DegradedWeight = value)))" FitWidth AriaLabel="@Localizer[nameof(AppStrings.MonitoringSlaDegradedWeightAriaLabel)]" />
                     </li>
                     <li><span class="rule-mark tone-maintenance"></span><span class="rule-text">@Localizer[nameof(AppStrings.MonitoringSlaMaintenanceDoesntCount)]</span></li>
                 </ul>

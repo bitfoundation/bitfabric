@@ -19,7 +19,7 @@ public static class DesignSystemCompleteness
 
     private const string Fluent2ApiIssue = "https://github.com/bitfoundation/bitplatform/issues/15818";
 
-    private const string MaterialAccentIssue = "https://github.com/bitfoundation/bitplatform/issues/15825";
+    private const string MaterialAccentIssue = "https://github.com/bitfoundation/bitplatform/issues/16159";
 
     private const string MaterialFloatingLabelIssue = "https://github.com/bitfoundation/bitplatform/issues/15826";
 
@@ -33,7 +33,7 @@ public static class DesignSystemCompleteness
 
     private const string MaterialApiIssue = "https://github.com/bitfoundation/bitplatform/issues/15831";
 
-    private const string GlassAccentIssue = "https://github.com/bitfoundation/bitplatform/issues/15825";
+    private const string GlassAccentIssue = "https://github.com/bitfoundation/bitplatform/issues/16159";
 
     private const string GlassApiIssue = "https://github.com/bitfoundation/bitplatform/issues/15833";
 

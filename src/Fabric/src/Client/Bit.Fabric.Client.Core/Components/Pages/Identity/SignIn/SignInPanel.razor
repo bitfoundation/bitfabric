@@ -23,14 +23,13 @@
                                 @* With sign-up closed the code signs in only the accounts there are, so the page says no more than sign in. *@
                                 @if (FeatureSwitches.SignUp)
                                 {
-                                    @* Toggled by a press on the line, as a tap's hover never lets go of it, and set under the line's start, where it fits a phone in every language. *@
-                                    <BitTooltip ShowOnClick ShowOnHover="false" Placement="BitPlacement.Bottom" Alignment="BitPlacement.Start" MaxWidth="16rem"
+                                    @* Under the line's start, where it fits a phone in every language. *@
+                                    <BitTooltip ShowOnClick Placement="BitPlacement.Bottom" Alignment="BitPlacement.Start" MaxWidth="16rem"
                                                 Text="@Localizer[nameof(AppStrings.SignInCreatesAccountHint)]">
                                         <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">
                                             @Localizer[nameof(AppStrings.SignInOrCreateAccount)]
-                                            @* At the line's top and at the icon's own height: the baseline and the middle move as the fonts load (bitfabric-internal/specs/workarounds.md). *@
+                                            @* At the line's top: the baseline and the middle move as the line's font loads. *@
                                             <BitButton IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" Size="BitSize.Small" ButtonType="BitButtonType.Button" Class="sign-in-info"
-                                                       Styles="@(new() { Icon = "height:1em" })"
                                                        IconName="@BitIconName.Info" AriaLabel="@Localizer[nameof(AppStrings.HowToCreateAccount)]" />
                                         </BitText>
                                     </BitTooltip>

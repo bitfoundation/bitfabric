@@ -104,8 +104,6 @@
     --bit-ButtonGroup-radius: 9999px;
     --bit-ButtonGroup-font-size: #{glass-pt(17)};
     --bit-ButtonGroup-font-weight: 500;
-    // The group's own border is outside its buttons.
-    --bit-ButtonGroup-min-height: calc(var(--bit-siz-ctrl-md) - 2px);
     // A group that toggles is a segmented control (.glass-group).
     --bit-ButtonGroup-selected-background: var(--glass-segment-selected);
     --bit-ButtonGroup-selected-hover-background: var(--glass-segment-selected);
@@ -189,8 +187,7 @@
     --bit-DropMenu-callout-shadow: none;
     --bit-DropMenu-callout-padding: 0.625rem;
     --bit-DropMenu-callout-color: var(--glass-on-glass);
-    // GlassDesignSystem's classes reach only the string dropdowns, so any other lists on opaque glass, as Reduce Transparency draws it.
-    --bit-Dropdown-callout-background: var(--glass-opaque-sm);
+    --bit-Dropdown-callout-background: transparent;
     --bit-Dropdown-callout-radius: var(--glass-radius-menu);
     --bit-Dropdown-callout-shadow: var(--glass-md-highlight), var(--glass-md-shadow);
     --bit-Dropdown-item-height: 2.625rem;
@@ -269,6 +266,7 @@
     --bit-TagsInput-tag-hover-background: #{glass(fill-2)};
     --bit-TagsInput-tag-focus-color: var(--bit-clr-pri-focus);
     --bit-TagsInput-label-color: #{glass(label-2)};
+    --bit-TagsInput-label-font-size: #{glass-pt(15)};
     --bit-TagsInput-placeholder-color: #{glass(label-2)};
     --bit-TimePicker-height: 2.75rem;
     --bit-TimePicker-font-size: #{glass-pt(17)};
@@ -321,6 +319,7 @@
     --bit-DateRangePicker-input-height: 2.75rem;
     --bit-DateRangePicker-label-color: #{glass(label-2)};
     --bit-DateRangePicker-label-font-size: #{glass-pt(15)};
+    --bit-DateRangePicker-error-font-size: #{glass-pt(13)};
     --bit-DateRangePicker-input-font-size: #{glass-pt(17)};
     --bit-DateRangePicker-input-background: #{glass(field)};
     --bit-DateRangePicker-input-border-color: #{glass(field-border)};
@@ -331,6 +330,10 @@
     --bit-DateRangePicker-day-font-size: #{glass-pt(20)};
     --bit-DateRangePicker-day-radius: 50%;
     --bit-DateRangePicker-today-radius: 50%;
+    --bit-DateRangePicker-today-background: transparent;
+    --bit-DateRangePicker-today-hover-background: #{glass(fill-4)};
+    --bit-DateRangePicker-today-active-background: #{glass(fill-3)};
+    --bit-DateRangePicker-today-color: #{glass(tint)};
     --bit-DateRangePicker-day-hover-background: #{glass(fill-4)};
     --bit-DateRangePicker-color: #{glass(tint-fill)};
     --bit-DateRangePicker-hover-color: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
@@ -874,6 +877,7 @@
     --bit-SearchBox-disabled-color: #{glass(label-3)};
     --bit-SearchBox-description-color: #{glass(label-2)};
     --bit-SearchBox-label-color: #{glass(label-2)};
+    --bit-SearchBox-footer-font-size: #{glass-pt(13)};
     --bit-SearchBox-callout-radius: var(--glass-radius-menu);
     --bit-SearchBox-callout-shadow: none;
     --bit-SearchBox-callout-border-color: transparent;
@@ -1055,7 +1059,7 @@
     @each $input in DatePicker, DateRangePicker, TimePicker, CircularTimePicker, TagsInput, Rating, Slider, FileInput {
         --bit-#{$input}-invalid-color: #{glass(red-text)};
     }
-    @each $component in FileInput, Toggle {
+    @each $component in FileInput, Toggle, Checkbox, ListBox {
         --bit-#{$component}-error-color: #{glass(red-text)};
     }
     --bit-FileUpload-success-color: #{glass(green-text)};
@@ -1225,10 +1229,10 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
     // A bordered button is a fill without an edge, whatever its color.
     .glass-button {
-        border-color: var(--bit-Button-outline-border-color);
+        border-color: var(--bit-Button-outline-border-color, transparent);
 
         &:hover {
-            border-color: var(--bit-Button-outline-hover-border-color);
+            border-color: var(--bit-Button-outline-hover-border-color, transparent);
         }
     }
 
@@ -1312,30 +1316,6 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         background-color: transparent;
     }
 
-    // A label over its field takes a line, not the height of the field, and as tall a line over every kind of field.
-    .glass-field-label {
-        min-height: 0;
-        line-height: 1.25rem;
-    }
-
-    .glass-field-message {
-        font-size: #{glass-pt(13)};
-    }
-
-    // Today's look comes after the selected day's in bit, so the selected one is drawn here for both.
-    .glass-day-selected {
-        color: #{glass(on-fill)};
-        background-color: #{glass(tint-fill)};
-    }
-
-    // A month's name is wider than a day's circle.
-    .glass-month {
-        flex: 1;
-        max-width: none;
-        border-radius: 9999px;
-        font-size: #{glass-pt(13)};
-    }
-
     .glass-search {
         border-width: 1px;
         border-radius: 9999px;
@@ -1367,10 +1347,6 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         @include gt-xs {
             border-block-start: none;
         }
-    }
-
-    .glass-menu {
-        --bit-Dropdown-callout-background: transparent;
     }
 
     .glass-menu-item {

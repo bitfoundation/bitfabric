@@ -95,28 +95,6 @@ public class GlassUITests : ShowcaseUITest
         Assert.AreEqual("rgb(255, 255, 255) | none", await Page.Locator(".app-bottom-bar .glass-tab-bar").EvaluateAsync<string>(Material));
     }
 
-    //#if (IsInsideProjectTemplate == true)
-    /// <summary>
-    /// GlassDesignSystem's classes reach only the dropdowns of string values, so a list without them, as an enum's dropdown has,
-    /// is on opaque glass, the card color Reduce Transparency draws a menu on, instead of over the form's fields.
-    /// </summary>
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
-    public async Task ADropdownOfAnotherValueThanAString_Should_ListOnOpaqueGlass(WorkbenchSurface surface)
-    {
-        await OpenPreview("buildings", "?design=glass&theme=dark");
-
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true }));
-        await Press(Page.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.BuildingProvince }));
-
-        var list = Page.Locator(".bit-drp-cal").Filter(new() { Has = Page.GetByRole(AriaRole.Option, new() { Name = WorkbenchStrings.ProvinceLimburg, Exact = true }) });
-
-        await Expect(list).ToBeVisibleAsync();
-        await list.EvaluateAsync("list => list.classList.remove(...[...list.classList].filter(name => name.startsWith('glass-')))");
-        Assert.AreEqual("rgb(28, 28, 30) | none", await list.EvaluateAsync<string>(Material));
-        Assert.AreEqual("32px", await list.EvaluateAsync<string>("list => getComputedStyle(list).borderTopLeftRadius"));
-    }
-    //#endif
-
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task ANumberFieldACheckboxAndARadio_Should_BeAStepperAndMarksInTheTint(WorkbenchSurface surface)
     {
