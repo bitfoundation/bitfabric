@@ -80,7 +80,7 @@ public partial class ProjectMonitoringTests
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
         await using var owner = await SignInWithATeamOfTheirOwn(server);
-        var team = (await owner.GetController<ILicenseController>().GetTeams(TestContext.CancellationToken)).Single().Id;
+        var team = (await owner.GetController<ILicenseController>().GetTeams(null, TestContext.CancellationToken)).Single().Id;
         var environment = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
         await owner.GetController<IProjectsController>().Rename(new() { Id = environment.ProjectId, Name = "Contoso" }, TestContext.CancellationToken);
 

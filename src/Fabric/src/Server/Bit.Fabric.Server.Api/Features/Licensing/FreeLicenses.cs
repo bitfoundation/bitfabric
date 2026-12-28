@@ -34,18 +34,19 @@ public partial class FreeLicenses
         return values.Length is 0 ? settings.Licensing.FreeLicenses : values.Max();
     }
 
-    /// <summary>The projects whose first free license <paramref name="userId"/> got.</summary>
-    public Task<int> Used(Guid userId, CancellationToken cancellationToken)
+    /// <summary>The projects, by the id in their bit.json, whose first free license in a team <paramref name="userId"/> got.</summary>
+    public Task<Guid?[]> Used(Guid userId, CancellationToken cancellationToken)
     {
         var free = dbContext.IssuedLicenses.IgnoreQueryFilters().Where(license => license.Plan == LicenseSigner.FreePlan);
 
         return free.Where(license => license.IssuedByUserId == userId)
-                   .Select(license => license.ProjectId)
+                   .Where(license => free.Where(other => other.ProjectId == license.ProjectId)
+                                         .OrderBy(other => other.IssuedOn)
+                                         .ThenBy(other => other.Id)
+                                         .Select(other => other.IssuedByUserId)
+                                         .FirstOrDefault() == userId)
+                   .Select(license => license.Project!.BitProjectId)
                    .Distinct()
-                   .CountAsync(project => free.Where(license => license.ProjectId == project)
-                                              .OrderBy(license => license.IssuedOn)
-                                              .ThenBy(license => license.Id)
-                                              .Select(license => license.IssuedByUserId)
-                                              .FirstOrDefault() == userId, cancellationToken);
+                   .ToArrayAsync(cancellationToken);
     }
 }

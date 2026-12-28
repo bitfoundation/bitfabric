@@ -8,6 +8,10 @@
             {
                 <span class="waiting">@L["Waiting for the license from app.bitfabric.co. bit saves it in the project as soon as it's made."]</span>
             }
+            else if (notice.Reason is { } reason)
+            {
+                <span lang="en" dir="ltr">@reason</span>
+            }
             else
             {
                 <span>@BodyOf(notice)</span>
@@ -15,10 +19,13 @@
             }
         </ChildContent>
         <Actions>
-            <BitButton Variant="@(License.IsWaiting ? BitVariant.Outline : BitVariant.Fill)" IconName="@BitIconName.OpenInNewWindow"
-                       OnClick="() => GetAsync(notice)">
-                @(License.IsWaiting ? L["Open the page again"] : ButtonOf(notice))
-            </BitButton>
+            @if (notice.Link is { } link)
+            {
+                <BitButton Variant="@(License.IsWaiting ? BitVariant.Outline : BitVariant.Fill)" IconName="@BitIconName.OpenInNewWindow"
+                           OnClick="() => GetAsync(link)">
+                    @(License.IsWaiting ? L["Open the page again"] : ButtonOf(notice))
+                </BitButton>
+            }
         </Actions>
     </BitMessage>
 }

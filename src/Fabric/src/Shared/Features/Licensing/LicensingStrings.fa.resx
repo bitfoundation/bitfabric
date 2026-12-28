@@ -121,14 +121,14 @@
   <data name="LicensePageTitle" xml:space="preserve">
     <value>License پروژه‌ی شما</value>
   </data>
-  <data name="LicenseCheckingSignIn" xml:space="preserve">
-    <value>در حال بررسی ورود شما</value>
+  <data name="LicensePageLoading" xml:space="preserve">
+    <value>در حال بارگذاری</value>
   </data>
   <data name="LicenseFreeFor" xml:space="preserve">
     <value>یک License رایگان برای {0}</value>
   </data>
   <data name="LicenseWhatAProjectIs" xml:space="preserve">
-    <value>یک Project یک سامانه با داده‌های خودش است: صندوق فروش و پنل مدیریتش روی یک سرور، یک Project هستند.</value>
+    <value>هر پروژه یک اپ است که از project template ما ساخته شده، در هر محیطی که اجرا شود. License رایگان برای اولین پروژه‌ی حساب شماست: آن را فقط برای پروژه‌ی خودتان بگیرید.</value>
   </data>
   <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
     <value>Team ای که آن را نگه می‌دارد</value>
@@ -141,6 +141,9 @@
   </data>
   <data name="LicenseNameYourTeam" xml:space="preserve">
     <value>هر License مال یک Team است. نام Team خود را بنویسید؛ دیگران را بعداً می‌توانید دعوت کنید.</value>
+  </data>
+  <data name="LicenseInvitedToATeam" xml:space="preserve">
+    <value>به Team ای دعوت شده‌اید؟ اول دعوت را بپذیرید.</value>
   </data>
   <data name="LicenseTeamNameExample" xml:space="preserve">
     <value>مثلاً Contoso</value>
@@ -161,7 +164,7 @@
     <value>{0} License خود را دارد</value>
   </data>
   <data name="LicenseFreeForUntil" xml:space="preserve">
-    <value>رایگان، برای {0}، تا {1}.</value>
+    <value>رایگان، برای {0}، تا {1}. تمدیدش هم رایگان است.</value>
   </data>
   <data name="LicenseBitPicksItUp" xml:space="preserve">
     <value>اگر bit در ترمینال شما منتظر است، License را خودش برمی‌دارد و ادامه می‌دهد.</value>
@@ -245,13 +248,16 @@
     <value>bit Fabric وقتی آن را می‌فهمد که اپ روی تازه‌ترین bit Boilerplate باشد، یا Team شما License آن را بگیرد.</value>
   </data>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
-    <value>این پروژه License خود را دارد.</value>
+    <value>این پروژه License خود را دارد و Team دارنده‌ی آن می‌تواند دوباره آن را از app.bitfabric.co/licenses بگیرد.</value>
+  </data>
+  <data name="LicenseRepositoryHadItsTrial" xml:space="preserve">
+    <value>هر مخزن git یک Trial می‌گیرد و این یکی از قبل Trial یا License دارد. به این اپ مخزن خودش را بدهید: استقرار امن آن و چیزهای دیگر به این وابسته است، و مخزن‌ها هزینه‌ای ندارند و تعدادشان محدود نیست.</value>
   </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
-    <value>License رایگان حسابتان را پروژه‌ی دیگری گرفته است. License این پروژه با پلن Pro می‌آید.</value>
+    <value>حساب شما License رایگانش را پیش‌تر برای پروژه‌ی دیگری استفاده کرده است. License این پروژه با پلن Pro می‌آید.</value>
   </data>
   <data name="LicenseFreeLicensesUsed" xml:space="preserve">
-    <value>{0} License رایگان حسابتان را پروژه‌های دیگری گرفته‌اند. License این پروژه با پلن Pro می‌آید.</value>
+    <value>حساب شما {0} License رایگانش را پیش‌تر برای پروژه‌های دیگری استفاده کرده است. License این پروژه با پلن Pro می‌آید.</value>
   </data>
   <data name="LicenseSeeThePlans" xml:space="preserve">
     <value>دیدن پلن‌ها</value>
@@ -266,7 +272,7 @@
     <value>شناسه‌ی پروژه نیست. برای لینک تازه، فرمان bit را دوباره در پوشه‌ی پروژه اجرا کنید.</value>
   </data>
   <data name="LicenseProjectNameInvalid" xml:space="preserve">
-    <value>نام پروژه در این لینک نامی نیست که bit به پروژه بدهد: فقط حرف، رقم، زیرخط و نقطه. برای لینک تازه، bit license را در پوشه‌ی پروژه اجرا کنید.</value>
+    <value>نام پروژه در این لینک نامی نیست که bit به پروژه بدهد: فقط حرف، رقم، زیرخط و نقطه. نام را در bit.json پروژه درست کنید و بعد، برای لینک تازه، bit license را در پوشه‌ی آن اجرا کنید.</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>اولین commit پروژه نیست. پروژه را در گیت commit کنید، سپس فرمان bit را دوباره در پوشه‌اش اجرا کنید.</value>

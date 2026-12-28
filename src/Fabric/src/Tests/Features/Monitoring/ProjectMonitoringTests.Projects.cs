@@ -27,7 +27,7 @@ public partial class ProjectMonitoringTests
         customerApp.Report.ProjectId = bitProjectId;
         await using var server = await StartServer(customerApp);
         await using var client = await SignInWithATeamOfTheirOwn(server);
-        var team = (await client.GetController<ILicenseController>().GetTeams(TestContext.CancellationToken)).Single().Id;
+        var team = (await client.GetController<ILicenseController>().GetTeams(null, TestContext.CancellationToken)).Single().Id;
 
         // The team licensed the codebase first, on the license page: a project named as bit.json names it.
         var license = await client.GetController<ILicenseController>().Issue(new() { Project = bitProjectId, Name = "Contoso", Commit = new string('a', 40), TeamId = team }, TestContext.CancellationToken);
@@ -61,7 +61,7 @@ public partial class ProjectMonitoringTests
         await using var client = await SignInWithATeamOfTheirOwn(server);
         var monitorings = client.GetController<IMonitoringsController>();
         var licenses = client.GetController<ILicenseController>();
-        var team = (await licenses.GetTeams(TestContext.CancellationToken)).Single().Id;
+        var team = (await licenses.GetTeams(null, TestContext.CancellationToken)).Single().Id;
 
         var admin = await Connect(monitorings, customerApp, "customer.example");
 
@@ -95,7 +95,7 @@ public partial class ProjectMonitoringTests
         var monitorings = client.GetController<IMonitoringsController>();
         var projects = client.GetController<IProjectsController>();
         var licenses = client.GetController<ILicenseController>();
-        var team = (await licenses.GetTeams(TestContext.CancellationToken)).Single().Id;
+        var team = (await licenses.GetTeams(null, TestContext.CancellationToken)).Single().Id;
         var environment = await Connect(monitorings, customerApp, "customer.example");
 
         var second = Guid.NewGuid();
@@ -351,7 +351,7 @@ public partial class ProjectMonitoringTests
         customerApp.Files["/icon.png"] = (Png(192, Teal), "image/png");
         await using var server = await StartServer(customerApp);
         await using var client = await SignInWithATeamOfTheirOwn(server);
-        var team = (await client.GetController<ILicenseController>().GetTeams(TestContext.CancellationToken)).Single().Id;
+        var team = (await client.GetController<ILicenseController>().GetTeams(null, TestContext.CancellationToken)).Single().Id;
         var monitorings = client.GetController<IMonitoringsController>();
         var first = await Connect(monitorings, customerApp, "customer.example");
 
@@ -395,7 +395,7 @@ public partial class ProjectMonitoringTests
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
         await using var owner = await SignInWithATeamOfTheirOwn(server);
-        var team = (await owner.GetController<ILicenseController>().GetTeams(TestContext.CancellationToken)).Single().Id;
+        var team = (await owner.GetController<ILicenseController>().GetTeams(null, TestContext.CancellationToken)).Single().Id;
         var environment = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
 
         var colleagueEmail = await TestUsers.SignUp(server, TestContext.CancellationToken);
@@ -442,7 +442,7 @@ public partial class ProjectMonitoringTests
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
         await using var owner = await SignInWithATeamOfTheirOwn(server);
-        var team = (await owner.GetController<ILicenseController>().GetTeams(TestContext.CancellationToken)).Single().Id;
+        var team = (await owner.GetController<ILicenseController>().GetTeams(null, TestContext.CancellationToken)).Single().Id;
         var environment = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
 
         var colleagueEmail = await TestUsers.SignUp(server, TestContext.CancellationToken);
@@ -450,7 +450,7 @@ public partial class ProjectMonitoringTests
         await using var colleague = server.CreateAppClient();
         await colleague.AuthManager.SignIn(new() { Email = colleagueEmail, Password = TestUsers.Password }, TestContext.CancellationToken);
         var licenses = colleague.GetController<ILicenseController>();
-        Assert.Contains(license => license.Id == team, await licenses.GetTeams(TestContext.CancellationToken), "The control: the team's licenses are theirs to see.");
+        Assert.Contains(license => license.Id == team, await licenses.GetTeams(null, TestContext.CancellationToken), "The control: the team's licenses are theirs to see.");
 
         var incidents = owner.GetController<IProjectIncidentsController>();
         var alertSettings = await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken);
@@ -468,7 +468,7 @@ public partial class ProjectMonitoringTests
 
         if (account is false)
         {
-            Assert.DoesNotContain(license => license.Id == team, await licenses.GetTeams(TestContext.CancellationToken), "A team that disabled them still gives them its licenses.");
+            Assert.DoesNotContain(license => license.Id == team, await licenses.GetTeams(null, TestContext.CancellationToken), "A team that disabled them still gives them its licenses.");
         }
 
         // Saving the others' routes keeps theirs.

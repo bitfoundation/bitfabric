@@ -24,6 +24,11 @@ public class LicenseTests
 
     private const int CommandRan = CliApp.ExitUsage;
 
+    /// <summary>The two refusals of a trial, as bit Fabric words them (its LicensingStrings.resx).</summary>
+    private const string RepositoryHadItsTrial = "A git repository gets one trial, and this one already has a trial or a license. Give this app a repository of its own: its safe deployment and more depend on it, and repositories cost nothing and have no limit in number.";
+
+    private const string ProjectHasItsLicense = "This project already has its license, which app.bitfabric.co/licenses gives again to the team that holds it.";
+
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
@@ -73,7 +78,8 @@ public class LicenseTests
         using var project = await LicensedProject.CreateAsync();
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
+        StringAssert.Contains(project.Host.Output, $"(free for your first project): https://app.bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&cli=");
+        StringAssert.Contains(project.Host.Output, "Run bit license for its trial", "The check itself asks no server for one.");
     }
 
     /// <summary>
@@ -93,7 +99,7 @@ public class LicenseTests
             "\"template\": \"bit-bp\", \"version\": \"11.0.0\", \"options\": { \"database\": \"PostgreSQL\", \"module\": \"Admin\", \"aspire\": true, \"sentry\": \"bit-option-sentry\" },"));
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Matches(project.Host.FlatOutput, new System.Text.RegularExpressions.Regex($"&code=[A-Za-z0-9_-]+&cli={System.Text.RegularExpressions.Regex.Escape(Uri.EscapeDataString(BuildInfo.Version))}&template=11\\.0\\.0"));
+        StringAssert.Matches(project.Host.FlatOutput, new System.Text.RegularExpressions.Regex($"&commit=[0-9a-f]+&cli={System.Text.RegularExpressions.Regex.Escape(Uri.EscapeDataString(BuildInfo.Version))}&template=11\\.0\\.0"));
         Assert.AreEqual(carries, project.Host.FlatOutput.Contains("&options=database:PostgreSQL,module:Admin,aspire:true ", StringComparison.Ordinal), project.Host.FlatOutput);
         Assert.IsFalse(project.Host.FlatOutput.Contains("bit-option-", StringComparison.Ordinal), "A placeholder is no option.");
     }
@@ -135,15 +141,122 @@ public class LicenseTests
             return;
 
         using var project = await LicensedProject.CreateAsync();
-        project.SaveLicense(project.Host.BitFabric.Sign(Guid.NewGuid(), project.FirstCommit, "free", issued, issued.AddDays(365)));
+        project.SaveLicense(project.Host.BitFabric.Sign(Guid.NewGuid(), project.FirstCommit, "free", issued, issued.AddDays(365), name: "Fabrikam"));
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
+        StringAssert.Contains(project.Host.Output, "another project, Fabrikam.");
         StringAssert.Contains(project.Host.Output, "https://app.bitfabric.co/license?");
+    }
+
+    /// <summary>Signed by bit Fabric, with a plan only a newer bit knows.</summary>
+    [TestMethod]
+    public async Task ALicenseWithAPlanBitDoesntKnow_Should_NameBitUpdate()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync();
+        project.SaveLicense(project.Sign("pro", issued, issued.AddDays(365)));
+
+        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
+        StringAssert.Contains(project.Host.Output, "bit update");
+    }
+
+    /// <summary>bit accepts a license signed with any of the keys it carries, so bit Fabric can go over to its spare one.</summary>
+    [TestMethod]
+    public async Task ALicenseSignedWithTheSpareKey_Should_LetTheCommandRun()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync();
+        using var spare = new FakeBitFabric();
+        project.Host.Services.License.PublicKeys = [project.Host.BitFabric.PublicKey, spare.PublicKey];
+        project.SaveLicense(spare.Sign(project.Id, project.FirstCommit, "free", issued, issued.AddDays(365)));
+
+        Assert.AreEqual(CommandRan, await project.Host.RunAsync(aCommand), project.Host.Output);
+
+        project.SaveLicense(project.Sign("free", issued, issued.AddDays(365)));
+
+        Assert.AreEqual(CommandRan, await project.Host.RunAsync(aCommand), project.Host.Output);
+    }
+
+    /// <summary>A license that can't be checked without git's history, which another license wouldn't change.</summary>
+    [TestMethod]
+    [DataRow(true, "Install git")]
+    [DataRow(false, "not a git repository")]
+    public async Task ALicenseGitCantBeAskedAbout_Should_NameGit_WithNoLinkAndNoWait(bool gitIsMissing, string reason)
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync(prompter: new ScriptedPrompter());
+        project.SaveLicense(project.Sign("free", issued, issued.AddDays(365)));
+        project.Host.BitFabric.Online = true;
+
+        if (gitIsMissing)
+        {
+            ((IDictionary<string, string>)project.Host.Environment.Variables)["PATH"] = "";
+        }
+        else
+        {
+            project.LoseGitFolder();
+        }
+
+        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
+        StringAssert.Contains(project.Host.Output, reason);
+        Assert.DoesNotContain("another project", project.Host.Output);
+        Assert.DoesNotContain("https://app.bitfabric.co/license?", project.Host.Output);
+        Assert.IsEmpty(project.Host.BitFabric.Requests);
+    }
+
+    /// <summary>The license page refuses a link without the first commit, so bit says what gets the project one.</summary>
+    [TestMethod]
+    [DataRow(false, "Commit the project to git")]
+    [DataRow(true, "git fetch --unshallow")]
+    public async Task AProjectWithoutItsFirstCommit_Should_BeToldWhatToDo_WithNoLinkAndNoWait(bool shallowClone, string cure)
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var original = await LicensedProject.CreateAsync(prompter: new ScriptedPrompter());
+        await original.GitAsync("commit", "-q", "--allow-empty", "-m", "A second commit");
+        using var clone = shallowClone ? await LicensedProject.CloneAsync(original, depth: 1, new ScriptedPrompter()) : null;
+        var project = clone ?? original;
+
+        if (shallowClone is false)
+        {
+            project.LoseGitFolder();
+            await project.GitAsync("init", "-q", "-b", "main");
+        }
+
+        project.Host.BitFabric.Online = true;
+
+        foreach (var command in new[] { aCommand, ["license"] })
+        {
+            Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(command), project.Host.Output);
+            StringAssert.Contains(project.Host.Output, cure);
+            Assert.DoesNotContain("https://app.bitfabric.co/license?", project.Host.Output);
+            Assert.IsEmpty(project.Host.BitFabric.Requests, "Neither a trial nor a license can name a commit bit doesn't know.");
+        }
+    }
+
+    [TestMethod]
+    public async Task ABitJsonWithConflictMarks_Should_BeNamedAsOneBitCantRead()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync();
+        File.WriteAllText(project.BitJsonPath, "<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> theirs\n");
+
+        Assert.AreEqual(CliApp.ExitUsage, await project.Host.RunAsync("license"), project.Host.Output);
+        StringAssert.Contains(project.Host.Output, "conflict marks");
     }
 
     /// <summary>bit.json copied into another repository, with the project's id and license: its first commit isn't there.</summary>
     [TestMethod]
-    public async Task ACopiedBitJsonInAnotherRepository_Should_BelongToAnotherProject()
+    public async Task ACopiedBitJsonInAnotherRepository_Should_PointToBitLicense()
     {
         if (await GitIdentity.GitAvailableAsync() is false)
             return;
@@ -151,12 +264,65 @@ public class LicenseTests
         using var original = await LicensedProject.CreateAsync();
         var license = original.Sign("free", issued, issued.AddDays(365));
 
-        using var copy = await LicensedProject.CreateAsync(id: original.Id);
+        using var copy = await LicensedProject.CreateAsync(id: original.Id, prompter: new ScriptedPrompter());
         copy.Host.Services.License.PublicKeys = [original.Host.BitFabric.PublicKey];
         copy.SaveLicense(license);
 
         Assert.AreEqual(CliApp.ExitFailed, await copy.Host.RunAsync(aCommand), copy.Host.Output);
-        StringAssert.Contains(copy.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={original.Id:D}&commit={copy.FirstCommit}&code=");
+        StringAssert.Contains(copy.Host.Output, $"first commit {original.FirstCommit[..7]}, which isn't in this repository's history. Run bit license");
+        Assert.DoesNotContain("https://app.bitfabric.co/license?", copy.Host.Output, "Its id may be another project's, which bit license asks about.");
+    }
+
+    /// <summary>
+    /// A license that names another repository's first commit is either the same project in a new repository, which keeps
+    /// its id, or a new app made from a copy, which gets one of its own, with a trial and a link that name it.
+    /// </summary>
+    [TestMethod]
+    [DataRow(true, true)]
+    [DataRow(true, false)]
+    [DataRow(false, true)]
+    [DataRow(false, false)]
+    public async Task BitLicenseInAnotherRepository_Should_GiveANewAppAnIdOfItsOwn_AndKeepTheSameProjects(bool isNewApp, bool asks)
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var original = await LicensedProject.CreateAsync();
+        var prompter = asks ? new ScriptedPrompter().On("same project", isNewApp ? "A new app" : "The same project") : null;
+        using var copy = await LicensedProject.CreateAsync(id: original.Id, prompter: prompter);
+        copy.Host.Services.License.PublicKeys = [original.Host.BitFabric.PublicKey, copy.Host.BitFabric.PublicKey];
+        copy.Host.Services.License.WaitLimit = TimeSpan.Zero;
+        copy.Host.BitFabric.Online = true;
+        copy.Host.BitFabric.TrialsIssued = issued;
+        copy.SaveLicense(original.Sign("free", issued, issued.AddDays(365)));
+        copy.WriteDocsMcpSettings();
+
+        string[] answer = asks ? [] : [isNewApp ? "--new-app" : "--same-project"];
+        Assert.AreEqual(isNewApp ? CliApp.ExitOk : CliApp.ExitFailed, await copy.Host.RunAsync(["license", .. answer]), copy.Host.Output);
+
+        var id = Guid.Parse(copy.ReadBitJson()["projectId"]!.GetValue<string>());
+        Assert.AreEqual(isNewApp, id != original.Id, copy.Host.Output);
+        StringAssert.Contains(copy.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={id:D}&commit={copy.FirstCommit}&");
+        StringAssert.Contains(File.ReadAllText(Path.Combine(copy.Directory, ".mcp.json")), isNewApp ? $"/public-mcp?project={id:D}\"" : "/public-mcp\"");
+        Assert.HasCount(isNewApp ? 1 : 0, copy.Host.BitFabric.Requests, "Only a new app has a trial to ask for.");
+    }
+
+    [TestMethod]
+    public async Task BitLicenseInAnotherRepository_Should_NameAnOptionForEachAnswer_WhenItCantAsk()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var original = await LicensedProject.CreateAsync();
+        using var copy = await LicensedProject.CreateAsync(id: original.Id);
+        copy.Host.Services.License.PublicKeys = [original.Host.BitFabric.PublicKey];
+        copy.SaveLicense(original.Sign("free", issued, issued.AddDays(365)));
+        var before = File.ReadAllText(copy.BitJsonPath);
+
+        Assert.AreEqual(CliApp.ExitUsage, await copy.Host.RunAsync("license"), copy.Host.Output);
+        StringAssert.Contains(copy.Host.FlatOutput, "bit license --same-project");
+        StringAssert.Contains(copy.Host.FlatOutput, "bit license --new-app");
+        Assert.AreEqual(before, File.ReadAllText(copy.BitJsonPath));
     }
 
     /// <summary>The original's history fetched into the copy and grafted under its first commit, by a replace ref or the old grafts file.</summary>
@@ -233,6 +399,27 @@ public class LicenseTests
         {
             Assert.DoesNotContain("license", project.Host.Output);
         }
+
+        if (exitCode is CliApp.ExitFailed)
+        {
+            StringAssert.Contains(project.Host.Output, "ended on 1 December 2026, and this computer's date is 1 December 2026.");
+        }
+    }
+
+    /// <summary>The day the license page and VS Code show, which is this computer's, not UTC's.</summary>
+    [TestMethod]
+    public async Task TheLastDay_Should_BeInTheComputersTimeZone()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        var ends = new DateTimeOffset(2026, 12, 28, 2, 0, 0, TimeSpan.Zero);
+        using var project = await LicensedProject.CreateAsync();
+        project.Host.Services.License.Clock = new Clock(ends.AddDays(-5), TimeZoneInfo.CreateCustomTimeZone("New York", TimeSpan.FromHours(-5), null, null));
+        project.SaveLicense(project.Sign("trial", ends.AddDays(-30), ends));
+
+        Assert.AreEqual(CommandRan, await project.Host.RunAsync(aCommand), project.Host.Output);
+        StringAssert.Contains(project.Host.Output, "on 27 December 2026");
     }
 
     [TestMethod]
@@ -267,11 +454,14 @@ public class LicenseTests
         if (await GitIdentity.GitAvailableAsync() is false)
             return;
 
-        using var project = await LicensedProject.CreateAsync(now: issued.AddDays(-10));
+        using var project = await LicensedProject.CreateAsync(now: issued.AddDays(-10), prompter: new ScriptedPrompter());
         project.SaveLicense(project.Sign("free", issued, issued.AddDays(365)));
+        project.Host.BitFabric.Online = true;
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, "computer's date");
+        StringAssert.Contains(project.Host.Output, "computer's date, 22 October 2026");
+        Assert.DoesNotContain("https://app.bitfabric.co/license?", project.Host.Output, "A new license would be dated later still.");
+        Assert.IsEmpty(project.Host.BitFabric.Requests);
     }
 
     [TestMethod]
@@ -285,6 +475,7 @@ public class LicenseTests
 
         Assert.AreEqual(0, await project.Host.RunAsync("license", license), project.Host.Output);
         Assert.AreEqual(license, project.ReadBitJson()["license"]?.GetValue<string>());
+        StringAssert.Contains(project.Host.FlatOutput, "Commit bit.json, so your team and CI have it too.");
 
         Assert.AreEqual(CommandRan, await project.Host.RunAsync(aCommand), project.Host.Output);
     }
@@ -302,6 +493,76 @@ public class LicenseTests
         Assert.AreEqual(before, File.ReadAllText(project.BitJsonPath));
     }
 
+    /// <summary>A bit.json that lost its projectId gets it back from the project's own license, given or already there.</summary>
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task BitLicense_Should_TakeTheIdFromTheProjectsLicense_WhenBitJsonHasNone(bool given)
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync();
+        var license = project.Sign("free", issued, issued.AddDays(365));
+        File.WriteAllText(project.BitJsonPath, given ? """{ "name": "Contoso" }""" : $$"""{ "name": "Contoso", "license": "{{license}}" }""");
+        project.WriteDocsMcpSettings();
+
+        Assert.AreEqual(0, await project.Host.RunAsync(given ? ["license", license] : ["license"]), project.Host.Output);
+        Assert.AreEqual($"{project.Id:D}", project.ReadBitJson()["projectId"]?.GetValue<string>());
+        Assert.AreEqual(license, project.ReadBitJson()["license"]?.GetValue<string>());
+        StringAssert.Contains(File.ReadAllText(Path.Combine(project.Directory, ".mcp.json")), $"/public-mcp?project={project.Id:D}\"");
+    }
+
+    [TestMethod]
+    public async Task BitLicense_Should_LeaveBitJsonAlone_WhenItRefusesALicenseAndThereIsNoId()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync();
+        const string bitJson = """{ "name": "Contoso" }""";
+        File.WriteAllText(project.BitJsonPath, bitJson);
+
+        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync("license", "not-a-license"), project.Host.Output);
+        Assert.AreEqual(bitJson, File.ReadAllText(project.BitJsonPath));
+    }
+
+    /// <summary>The trial bit new asked for in vain, offline for example, comes from bit license.</summary>
+    [TestMethod]
+    public async Task BitLicense_Should_GetTheTrialOfAProjectThatHasNone()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync();
+        project.Host.BitFabric.Online = true;
+        project.Host.BitFabric.TrialsIssued = issued;
+
+        Assert.AreEqual(0, await project.Host.RunAsync("license"), project.Host.Output);
+        Assert.AreEqual("trial", ProjectLicense.Verify(project.ReadBitJson()["license"]?.GetValue<string>(), [project.Host.BitFabric.PublicKey])?.Plan);
+        StringAssert.Contains(project.Host.FlatOutput, "Commit bit.json, so your team and CI have it too.");
+        Assert.HasCount(1, project.Host.BitFabric.Requests);
+    }
+
+    [TestMethod]
+    [DataRow(null, "bit Fabric gave no trial.")]
+    [DataRow(RepositoryHadItsTrial, RepositoryHadItsTrial)]
+    [DataRow(ProjectHasItsLicense, ProjectHasItsLicense)]
+    public async Task BitLicense_Should_SayWhyThereIsNoTrial_AndGiveTheLink(string? refusal, string said)
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync();
+        project.Host.BitFabric.Online = refusal is not null;
+        project.Host.BitFabric.TrialRefusal = refusal;
+
+        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync("license"), project.Host.Output);
+        StringAssert.Contains(project.Host.Output, said);
+        StringAssert.Contains(project.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&cli=");
+        Assert.IsNull(project.ReadBitJson()["license"]);
+    }
+
     [TestMethod]
     public async Task BitLicenseAlone_Should_ShowTheLicenseAndTheLink()
     {
@@ -312,7 +573,8 @@ public class LicenseTests
         project.SaveLicense(project.Sign("trial", issued, issued.AddDays(30)));
 
         Assert.AreEqual(0, await project.Host.RunAsync("license"), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
+        StringAssert.Contains(project.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&cli=");
+        Assert.DoesNotContain("Renew", project.Host.Output, "A trial isn't renewed: the link gets the project its license.");
     }
 
     /// <summary>At a terminal, bit waits for the license the link's page issues, saves it, and the command goes on.</summary>
@@ -332,6 +594,93 @@ public class LicenseTests
 
         var code = System.Text.RegularExpressions.Regex.Match(project.Host.Output, "&code=([A-Za-z0-9_-]+)").Groups[1].Value;
         Assert.AreEqual($"claim {code}", project.Host.BitFabric.Requests.Single(), "It asks with the code of the link it printed.");
+        StringAssert.Contains(project.Host.FlatOutput, "Sign in or create an account there.");
+        StringAssert.Contains(project.Host.FlatOutput, "Commit bit.json, so your team and CI have it too.");
+    }
+
+    [TestMethod]
+    public async Task AWaitingBit_Should_KeepWhatChangedInBitJsonMeanwhile()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync(prompter: new ScriptedPrompter());
+        var license = project.Sign("free", issued, issued.AddDays(365));
+        project.Host.BitFabric.Online = true;
+        project.Host.BitFabric.OnClaim = () =>
+        {
+            project.Host.BitFabric.OnClaim = null;
+
+            var bitJson = project.ReadBitJson();
+            bitJson["cli"] = new JsonObject { ["version"] = "12.0.0" };
+            File.WriteAllText(project.BitJsonPath, bitJson.ToJsonString());
+            project.Host.BitFabric.OnClaim = () => project.Host.BitFabric.NextClaim = license;
+        };
+
+        Assert.AreEqual(CommandRan, await project.Host.RunAsync(aCommand), project.Host.Output);
+        Assert.AreEqual(license, project.ReadBitJson()["license"]?.GetValue<string>());
+        Assert.AreEqual("12.0.0", project.ReadBitJson()["cli"]?["version"]?.GetValue<string>());
+    }
+
+    /// <summary>A new run has another code, so running the command again doesn't fetch a license issued for this one's.</summary>
+    [TestMethod]
+    public async Task AWaitThatRanOut_Should_SayHowToSaveTheLicense()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync(prompter: new ScriptedPrompter());
+        project.Host.Services.License.WaitLimit = TimeSpan.Zero;
+
+        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
+        StringAssert.Contains(project.Host.FlatOutput, "bit license <license>");
+        StringAssert.Contains(project.Host.FlatOutput, "app.bitfabric.co/licenses");
+        Assert.DoesNotContain("Run the command again", project.Host.FlatOutput);
+    }
+
+    /// <summary>The banner is drawn again as the wait ends, so by then it mustn't say that bit waits.</summary>
+    [TestMethod]
+    public async Task TheVsCodePagesWait_Should_BeOver_WhenItSaysHowItEnded()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync(now: issued.AddDays(31));
+        project.SaveLicense(project.Sign("trial", issued, issued.AddDays(30)));
+        var cli = project.Host.Services;
+        cli.License.WaitLimit = TimeSpan.Zero;
+        using var license = new Extension.ExtensionLicense(cli, new Extension.ExtensionProject(cli, project.Directory));
+        var ended = new TaskCompletionSource<(Extension.LicenseWait Outcome, bool IsWaiting)>();
+        license.Changed += outcome =>
+        {
+            if (outcome is { } how)
+            {
+                ended.TrySetResult((how, license.IsWaiting));
+            }
+        };
+
+        license.WaitForLicense();
+
+        Assert.AreEqual((Extension.LicenseWait.NoneCame, false), await ended.Task.WaitAsync(TimeSpan.FromSeconds(60), TestContext.CancellationToken));
+    }
+
+    /// <summary>With no link that would help, the page still says why bit's commands stop.</summary>
+    [TestMethod]
+    public async Task TheVsCodePagesNotice_Should_HaveNoLink_WhenALicenseWouldntHelp()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync(now: issued.AddDays(-10));
+        project.SaveLicense(project.Sign("free", issued, issued.AddDays(365)));
+        var cli = project.Host.Services;
+        using var license = new Extension.ExtensionLicense(cli, new Extension.ExtensionProject(cli, project.Directory));
+
+        await license.RefreshAsync();
+
+        Assert.AreEqual(Extension.LicenseNoticeKind.NoLicense, license.Notice?.Kind);
+        Assert.IsNull(license.Notice!.Link);
+        StringAssert.Contains(license.Notice.Reason, "computer's date");
     }
 
     [TestMethod]
@@ -346,6 +695,7 @@ public class LicenseTests
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
         StringAssert.Contains(project.Host.Output, "https://app.bitfabric.co/license?");
+        Assert.DoesNotContain("&code=", project.Host.Output, "Nothing here waits for the license with it.");
         Assert.IsEmpty(project.Host.BitFabric.Requests);
         Assert.IsNull(project.ReadBitJson()["license"]);
     }
@@ -394,10 +744,12 @@ public class LicenseTests
         StringAssert.Contains(project.Host.FlatOutput, "bit license");
         Assert.AreEqual(bitJson, File.ReadAllText(project.BitJsonPath), "Only bit license writes the id.");
 
+        project.WriteDocsMcpSettings();
         await project.Host.RunAsync("license");
 
         var id = Guid.Parse(project.ReadBitJson()["projectId"]!.GetValue<string>());
         StringAssert.Contains(project.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={id:D}&commit=");
+        StringAssert.Contains(File.ReadAllText(Path.Combine(project.Directory, ".mcp.json")), $"/public-mcp?project={id:D}\"", "The documentation server knows the project by its id.");
     }
 
     /// <summary>A project made before licenses never had an id.</summary>
@@ -435,10 +787,24 @@ public class LicenseTests
     public void ARelease_Should_AcceptBitFabricsProductionKeyAlone()
     {
 #if DEBUG
-        CollectionAssert.AreEqual(new[] { LicenseKeys.Production, LicenseKeys.Test }, LicenseKeys.Accepted.ToArray());
+        CollectionAssert.AreEqual(LicenseKeys.Production.Append(LicenseKeys.Test).ToArray(), LicenseKeys.Accepted.ToArray());
 #else
-        CollectionAssert.AreEqual(new[] { LicenseKeys.Production }, LicenseKeys.Accepted.ToArray());
+        CollectionAssert.AreEqual(LicenseKeys.Production, LicenseKeys.Accepted.ToArray());
 #endif
+    }
+
+    /// <summary>A key pasted in part, or a private one, would fail here rather than in every project.</summary>
+    [TestMethod]
+    public void EveryAcceptedKey_Should_BeAPublicKeyOfItsOwn()
+    {
+        foreach (var key in LicenseKeys.Accepted)
+        {
+            using var ecdsa = System.Security.Cryptography.ECDsa.Create();
+            ecdsa.ImportSubjectPublicKeyInfo(Convert.FromBase64String(key), out _);
+            Assert.AreEqual(256, ecdsa.KeySize);
+        }
+
+        Assert.HasCount(LicenseKeys.Accepted.Count, LicenseKeys.Accepted.Distinct());
     }
 
     [TestMethod]
@@ -503,12 +869,32 @@ public class LicenseTests
         host.Runner.Executables["git"] = "git";
         host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
         host.Runner.On("git", "rev-list --max-parents=0 HEAD", 0, "0123456789abcdef0123456789abcdef01234567");
+        host.Out.Profile.Width = 80;
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup", "--no-trust"), host.Output);
 
         var bitJson = JsonNode.Parse(File.ReadAllText(Path.Combine(host.WorkingDirectory, "Contoso", "bit.json")))!.AsObject();
         Assert.IsTrue(Guid.TryParse(bitJson["projectId"]?.GetValue<string>(), out _));
         Assert.IsNull(bitJson["license"]);
+        StringAssert.Contains(host.Out.Output, "run bit license ", "An 80-column terminal has room for the command.");
+    }
+
+    /// <summary>A second app in a repository whose first commit has had its trial, for example.</summary>
+    [TestMethod]
+    public async Task BitNewRefusedATrial_Should_SayWhyInBitFabricsWords()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.BitFabric.Online = true;
+        host.BitFabric.TrialRefusal = RepositoryHadItsTrial;
+
+        GeneratesAProject(host);
+        host.Runner.Executables["git"] = "git";
+        host.Runner.On("git", "rev-parse", 0, host.WorkingDirectory);
+        host.Runner.On("git", "rev-list --max-parents=0 HEAD", 0, "0123456789abcdef0123456789abcdef01234567");
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup", "--no-trust"), host.Output);
+        StringAssert.Contains(host.FlatOutput, host.BitFabric.TrialRefusal);
+        Assert.DoesNotContain("didn't answer", host.FlatOutput);
     }
 
     [TestMethod]
@@ -700,7 +1086,7 @@ public class LicenseTests
         Assert.AreEqual(CommandRan, await demo.Host.RunAsync(aCommand), demo.Host.Output);
 
         Assert.AreEqual(CliApp.ExitFailed, await reproduced.Host.RunAsync(aCommand), reproduced.Host.Output);
-        StringAssert.Contains(reproduced.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={demoId:D}&commit={reproduced.FirstCommit}&code=");
+        StringAssert.Contains(reproduced.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={demoId:D}&commit={reproduced.FirstCommit}&cli=");
     }
 
     /// <summary>
@@ -811,9 +1197,9 @@ public class LicenseTests
             return project;
         }
 
-        public static async Task<LicensedProject> CloneAsync(LicensedProject original, int depth)
+        public static async Task<LicensedProject> CloneAsync(LicensedProject original, int depth, IPrompter? prompter = null)
         {
-            var project = Start(null, null, null);
+            var project = Start(null, prompter, null);
 
             System.IO.Directory.Delete(project.Directory);
             await project.GitAsync("clone", "-q", "--depth", $"{depth}", new Uri(original.Directory).AbsoluteUri, project.Directory);
@@ -856,6 +1242,12 @@ public class LicenseTests
             File.WriteAllText(BitJsonPath, bitJson.ToJsonString());
         }
 
+        /// <summary>Takes the project out of its repository, as a downloaded ZIP of it is.</summary>
+        public void LoseGitFolder() => System.IO.Directory.Move(Path.Combine(Directory, ".git"), Path.Combine(Host.Root, "lost.git"));
+
+        /// <summary>An AI tool's settings with the public MCP server's address, which names no project yet.</summary>
+        public void WriteDocsMcpSettings() => File.WriteAllText(Path.Combine(Directory, ".mcp.json"), """{ "mcpServers": { "bitplatform": { "type": "http", "url": "https://api.bitfabric.co/public-mcp" } } }""");
+
         public JsonObject ReadBitJson() => JsonNode.Parse(File.ReadAllText(BitJsonPath))!.AsObject();
 
         public Task<ProcessResult> GitAsync(params string[] arguments)
@@ -868,8 +1260,10 @@ public class LicenseTests
         }
     }
 
-    private sealed class Clock(DateTimeOffset now) : TimeProvider
+    private sealed class Clock(DateTimeOffset now, TimeZoneInfo? zone = null) : TimeProvider
     {
+        public override TimeZoneInfo LocalTimeZone => zone ?? TimeZoneInfo.Utc;
+
         public override DateTimeOffset GetUtcNow() => now;
     }
 }

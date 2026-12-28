@@ -12,8 +12,9 @@ namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 /// <summary>
 /// The stand-in for the app's <see cref="ITenantController"/>: for the projects page's first step, creating a team, whose new
 /// team has no project yet and which the page's host shows; the app would then switch into it with a new token, which the
-/// Workbench has no server to issue, so the call ends when the host replaces the page. For the My tenants and App settings
-/// pages, the team of <see cref="TenantSamples"/> the view is in, changed and invited to without sending anything.
+/// Workbench has no server to issue, so the call ends when the host replaces the page. The license page, which creates one
+/// too, goes on with the new team. For the My tenants and App settings pages, the team of <see cref="TenantSamples"/> the
+/// view is in, changed and invited to without sending anything.
 /// </summary>
 public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario, MonitoringSampleWorld world, AuthenticationStateProvider authenticationStateProvider, IStringLocalizer<WorkbenchStrings> localizer)
     : MonitoringSampleController(scenario, world, authenticationStateProvider), ITenantController
@@ -22,12 +23,13 @@ public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario
     {
         await Scenario.Save(cancellationToken);
 
-        World.CreateTeam();
+        if (World.CreateTeam(request.Title))
+        {
+            // The page that asked is replaced by the new team's, which cancels this.
+            await Task.Delay(Timeout.Infinite, cancellationToken);
+        }
 
-        // The page that asked is replaced by the new team's, which cancels this.
-        await Task.Delay(Timeout.Infinite, cancellationToken);
-
-        return request;
+        return new() { Id = Guid.NewGuid(), Name = request.Name, Title = request.Title };
     }
 
     public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)

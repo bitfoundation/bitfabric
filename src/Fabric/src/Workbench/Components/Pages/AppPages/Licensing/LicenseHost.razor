@@ -1,0 +1,12 @@
+@* The app's own license page (src/Client/Bit.Fabric.Client.Core/Components/Pages/Licensing/LicensePage.razor), at the link bit prints for a sample project. *@
+@using global::Bit.Fabric.Client.Core.Components.Pages.Licensing
+@inherits MonitoringHost
+
+@if (IsReady is false)
+{
+    <AppPagePlaceholder />
+}
+else
+{
+    <LicensePage />
+}

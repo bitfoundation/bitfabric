@@ -46,7 +46,7 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             if (await DbContext.ProjectTrials.AsNoTracking().FirstOrDefaultAsync(trial => trial.Id == request.Project, cancellationToken) is { } saved)
                 return new() { License = saved.Document };
 
-            throw new ConflictException(Localizer[nameof(AppStrings.LicenseProjectAlreadyLicensed)]);
+            throw new ConflictException(Localizer[nameof(AppStrings.LicenseRepositoryHadItsTrial)]);
         }
 
         var now = LicenseSigner.ToSeconds(TimeProvider.GetUtcNow());
@@ -125,8 +125,10 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         if (licensedBefore is false)
         {
             var licenses = await freeLicenses.Allowed(userId, cancellationToken);
+            var used = await freeLicenses.Used(userId, cancellationToken);
 
-            if (licenses is not AppClaimTypes.UNLIMITED_FREE_LICENSES && await freeLicenses.Used(userId, cancellationToken) >= licenses)
+            // The account's own project in another of its teams is no second one.
+            if (licenses is not AppClaimTypes.UNLIMITED_FREE_LICENSES && used.Length >= licenses && used.Contains(request.Project) is false)
                 throw new ConflictException(licenses is 1
                     ? Localizer[nameof(AppStrings.LicenseFreeLicenseUsed)]
                     : Localizer[nameof(AppStrings.LicenseFreeLicensesUsed), licenses]);
@@ -187,26 +189,23 @@ public partial class LicenseController : AppControllerBase, ILicenseController
     }
 
     [HttpGet, Authorize]
-    public Task<List<LicenseTeamDto>> GetTeams(CancellationToken cancellationToken)
-        => TeamsOf(User.GetUserId()).ToListAsync(cancellationToken);
+    public Task<List<LicenseTeamDto>> GetTeams([FromQuery] Guid? project, CancellationToken cancellationToken)
+        => TeamsOf(User.GetUserId(), project).ToListAsync(cancellationToken);
 
     [HttpGet, Authorize]
     public async Task<List<LicenseDto>> GetLicenses(CancellationToken cancellationToken)
     {
-        var userId = User.GetUserId();
         var now = TimeProvider.GetUtcNow();
-
-        var teams = DbContext.TenantMemberships.Where(membership => membership.UserId == userId && membership.AcceptedOn != null && membership.DisabledOn == null && membership.Tenant!.IsActive)
-                                               .Select(membership => membership.TenantId);
+        var teams = await TeamsOf(User.GetUserId()).ToDictionaryAsync(team => team.Id, team => team.Title, cancellationToken);
+        Guid[] teamIds = [.. teams.Keys];
 
         var licenses = await DbContext.IssuedLicenses.IgnoreQueryFilters().AsNoTracking()
-            .Where(license => teams.Contains(license.TenantId))
+            .Where(license => teamIds.Contains(license.TenantId))
             .OrderByDescending(license => license.IssuedOn)
             .Select(license => new
             {
                 license.Id,
                 license.TenantId,
-                TeamTitle = license.Tenant!.Title ?? license.Tenant.Name,
                 license.ProjectId,
                 ProjectName = license.Project!.Name,
                 BitProjectId = license.Project.BitProjectId,
@@ -223,7 +222,7 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         {
             Id = license.Id,
             TeamId = license.TenantId,
-            TeamTitle = license.TeamTitle,
+            TeamTitle = teams[license.TenantId],
             ProjectId = license.ProjectId,
             ProjectName = license.ProjectName,
             BitProjectId = license.BitProjectId ?? Guid.Empty,
@@ -267,11 +266,15 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         return new() { License = license?.Document };
     }
 
-    /// <summary>The active teams <paramref name="userId"/> has joined, the one joined first first, with what a license names them by.</summary>
-    private IQueryable<LicenseTeamDto> TeamsOf(Guid userId)
+    /// <summary>
+    /// The active teams <paramref name="userId"/> has joined, with what a license names them by: the ones that already hold a
+    /// license for <paramref name="project"/> first, then by when they were joined.
+    /// </summary>
+    private IQueryable<LicenseTeamDto> TeamsOf(Guid userId, Guid? project = null)
         => DbContext.TenantMemberships
             .Where(membership => membership.UserId == userId && membership.AcceptedOn != null && membership.DisabledOn == null && membership.Tenant!.IsActive)
-            .OrderBy(membership => membership.AcceptedOn)
+            .OrderByDescending(membership => project != null && DbContext.IssuedLicenses.IgnoreQueryFilters().Any(license => license.TenantId == membership.TenantId && license.Project!.BitProjectId == project))
+            .ThenBy(membership => membership.AcceptedOn)
             .ThenBy(membership => membership.Tenant!.Name)
             .Select(membership => new LicenseTeamDto
             {

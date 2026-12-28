@@ -121,14 +121,14 @@
   <data name="LicensePageTitle" xml:space="preserve">
     <value>Ditt projekts licens</value>
   </data>
-  <data name="LicenseCheckingSignIn" xml:space="preserve">
-    <value>Kontrollerar din inloggning</value>
+  <data name="LicensePageLoading" xml:space="preserve">
+    <value>Läser in</value>
   </data>
   <data name="LicenseFreeFor" xml:space="preserve">
     <value>En kostnadsfri licens för {0}</value>
   </data>
   <data name="LicenseWhatAProjectIs" xml:space="preserve">
-    <value>Ett projekt är ett system med egna data: en kassa och dess backoffice på en och samma server är ett projekt.</value>
+    <value>Ett projekt är en app som skapats från vår projektmall, i alla miljöer den körs i. En kostnadsfri licens är för ditt kontos första projekt: hämta den bara för ett eget projekt.</value>
   </data>
   <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
     <value>Teamet som innehar den</value>
@@ -141,6 +141,9 @@
   </data>
   <data name="LicenseNameYourTeam" xml:space="preserve">
     <value>En licens tillhör ett team. Namnge ditt; du kan bjuda in de andra senare.</value>
+  </data>
+  <data name="LicenseInvitedToATeam" xml:space="preserve">
+    <value>Inbjuden till ett team? Acceptera inbjudan först.</value>
   </data>
   <data name="LicenseTeamNameExample" xml:space="preserve">
     <value>Till exempel Contoso</value>
@@ -161,7 +164,7 @@
     <value>{0} har sin licens</value>
   </data>
   <data name="LicenseFreeForUntil" xml:space="preserve">
-    <value>Gratis, för {0}, till och med {1}.</value>
+    <value>Gratis, för {0}, till och med {1}. Det är gratis att förnya den.</value>
   </data>
   <data name="LicenseBitPicksItUp" xml:space="preserve">
     <value>Om bit väntar i din terminal hämtar den licensen av sig själv och fortsätter.</value>
@@ -245,13 +248,16 @@
     <value>bit Fabric får veta det när appen kör den senaste bit Boilerplate, eller när ditt team hämtar dess licens.</value>
   </data>
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
-    <value>Det här projektet har redan sin licens.</value>
+    <value>Det här projektet har redan sin licens, som teamet som har den kan få igen på app.bitfabric.co/licenses.</value>
+  </data>
+  <data name="LicenseRepositoryHadItsTrial" xml:space="preserve">
+    <value>Ett git-repository får en provperiod, och det här har redan en provperiod eller en licens. Ge den här appen ett eget repository: dess säkra driftsättning och mer beror på det, och repositories kostar ingenting och har ingen gräns för antalet.</value>
   </data>
   <data name="LicenseFreeLicenseUsed" xml:space="preserve">
-    <value>Ditt kontos kostnadsfria licens används redan av ett annat projekt. En licens för det här projektet ingår i Pro-planen.</value>
+    <value>Ditt konto har redan använt sin kostnadsfria licens till ett annat projekt. En licens för det här projektet ingår i Pro-planen.</value>
   </data>
   <data name="LicenseFreeLicensesUsed" xml:space="preserve">
-    <value>Ditt kontos {0} kostnadsfria licenser används redan av andra projekt. En licens för det här projektet ingår i Pro-planen.</value>
+    <value>Ditt konto har redan använt sina {0} kostnadsfria licenser till andra projekt. En licens för det här projektet ingår i Pro-planen.</value>
   </data>
   <data name="LicenseSeeThePlans" xml:space="preserve">
     <value>Se planerna</value>
@@ -266,7 +272,7 @@
     <value>Projektets id saknas. Kör bit-kommandot i projektets mapp igen för en ny länk.</value>
   </data>
   <data name="LicenseProjectNameInvalid" xml:space="preserve">
-    <value>Projektnamnet i den här länken är inte ett som bit ger ett projekt: bara bokstäver, siffror, understreck och punkter. Kör bit license i projektets mapp för en ny länk.</value>
+    <value>Projektnamnet i den här länken är inte ett som bit ger ett projekt: bara bokstäver, siffror, understreck och punkter. Rätta namnet i projektets bit.json och kör sedan bit license i dess mapp för en ny länk.</value>
   </data>
   <data name="LicenseFirstCommitMissing" xml:space="preserve">
     <value>Projektets första commit saknas. Checka in projektet i git och kör sedan bit-kommandot i dess mapp igen.</value>

@@ -25,9 +25,12 @@ public interface ILicenseController : IAppController
     [HttpPost, AuthorizedApi]
     Task<IssuedLicenseDto> Issue(IssueLicenseRequestDto request, CancellationToken cancellationToken);
 
-    /// <summary>The teams the signed-in account may get a license for, the one it accepted first first.</summary>
-    [HttpGet, AuthorizedApi]
-    Task<List<LicenseTeamDto>> GetTeams(CancellationToken cancellationToken);
+    /// <summary>
+    /// The teams the signed-in account may get a license for: the ones that already hold one for <paramref name="project"/>,
+    /// the id in its bit.json, first, then the one it accepted first.
+    /// </summary>
+    [HttpGet("{?project}"), AuthorizedApi]
+    Task<List<LicenseTeamDto>> GetTeams(Guid? project, CancellationToken cancellationToken);
 
     /// <summary>Every license of each team the signed-in account is a member of, newest first.</summary>
     [HttpGet, AuthorizedApi]

@@ -14,6 +14,8 @@ using Bit.Fabric.Workbench.Components.Pages.AppPages.AiChat;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Licensing;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Licensing.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.OAuth.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 using ClientPages = Bit.Fabric.Client.Core.Components.Pages;
@@ -57,6 +59,11 @@ public static class WorkbenchPageCatalog
         [
             new(Components.Pages.VsCodeExtension.VsCodeStandIn.AisInstalled, "Claude Code and Codex, as bit new installs them"),
             new(Components.Pages.VsCodeExtension.VsCodeStandIn.AisNone, "Only VS Code's own Copilot")
+        ]),
+        new(Components.Pages.VsCodeExtension.VsCodeStandIn.LicenseSwitch, "License",
+        [
+            new(Components.Pages.VsCodeExtension.VsCodeStandIn.LicenseSilent, "Nothing to say about it"),
+            new(Components.Pages.VsCodeExtension.VsCodeStandIn.LicenseMissing, "None yet")
         ])
     ];
 
@@ -401,16 +408,46 @@ public static class WorkbenchPageCatalog
             BitIconName.Certificate,
             typeof(LicensesPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitDataGrid", "BitTag", "BitButton"],
+            ["BitShimmer", "BitTag", "BitButton"],
             "Every license, in one place"),
         new("license",
             "License",
-            "The app's page a link of bit CLI opens to license a project, here without the link's details",
+            "The app's page a link of bit CLI opens to license a project: for the user's team, one of several or a new one, licensed, refused, and at a link that can't work",
             BitIconName.Ribbon,
-            typeof(LicensePage),
+            typeof(LicenseHost),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitDropdown", "BitTextField", "BitButton", "BitMessage"],
-            "A license in a click"),
+            "A license in a click")
+        {
+            AppPageType = typeof(LicensePage),
+            Switches =
+            [
+                new(WorkbenchLicenseController.TeamsSwitch, "Teams",
+                [
+                    new("one", "In one team"),
+                    new(WorkbenchLicenseController.SeveralTeams, "In several teams"),
+                    new(WorkbenchLicenseController.NoTeam, "In no team yet")
+                ]),
+                new(WorkbenchLicenseController.FreeLicenseSwitch, "Free license",
+                [
+                    new("left", "Not used yet"),
+                    new(WorkbenchLicenseController.FreeLicenseUsed, "Used for another project")
+                ]),
+                new(LicenseHost.PressSwitch, "Pressed",
+                [
+                    new("nothing", "Nothing"),
+                    new(LicenseHost.Pressed, "Get the free license")
+                ]),
+                new(LicenseHost.LinkSwitch, "Link",
+                [
+                    new("whole", "From a bit that waits"),
+                    new(LicenseHost.LinkWithoutCode, "Nothing waits for the license"),
+                    new(LicenseHost.LinkWithoutCommit, "Without a first commit"),
+                    new(LicenseHost.LinkWithAnotherName, "With a name bit never gives"),
+                    new(LicenseHost.NoLink, "Opened without the link")
+                ])
+            ]
+        },
         new("not-found",
             "Not found",
             "The app's own page for an address it doesn't have",
@@ -750,8 +787,13 @@ public static class WorkbenchPageCatalog
             [
                 new(ProjectsHost.AmountSwitch, "Projects",
                 [
-                    new("some", "Eight, in every state"),
-                    new("many", "Fourteen, as an agency has")
+                    new("some", "Eight, in every state, and one not watched yet"),
+                    new("many", "Fourteen, as an agency has, and one not watched yet")
+                ]),
+                new(ProjectsHost.TabSwitch, "Tab",
+                [
+                    new("projects", "Projects"),
+                    new(ProjectsHost.LicensesTab, "Licenses")
                 ]),
                 new(ProjectsHost.TeamSwitch, "Team",
                 [
@@ -818,7 +860,8 @@ public static class WorkbenchPageCatalog
                     new("parcelpoint", "Just connected"),
                     new("parcelpoint-test", "Its Test just connected, no report read yet"),
                     new("inkpad", "Cache warning, parts not configured"),
-                    new("stockroom", "Disconnected")
+                    new("stockroom", "Disconnected"),
+                    new(ProjectOpsHost.UnwatchedProject, "Licensed, not watched yet")
                 ]),
                 new(ProjectOpsHost.TabSwitch, "Tab",
                 [

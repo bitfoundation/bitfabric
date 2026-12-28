@@ -25,7 +25,7 @@
                     {
                         <span class="part">@Dot@Localizer[nameof(AppStrings.LicenseFirstCommit)] <bdi class="mono">@commit[..7]</bdi></span>
                     }
-                    <span class="part">@Dot@EnvironmentsOf(project)</span>
+                    <span class="part">@(project.BitProjectId is null ? null : Dot)@EnvironmentsOf(project)</span>
                 </BitText>
             </li>
         }

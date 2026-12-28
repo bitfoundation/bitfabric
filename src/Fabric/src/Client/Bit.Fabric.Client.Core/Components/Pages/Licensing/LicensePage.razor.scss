@@ -18,6 +18,13 @@
     }
 }
 
+// The page's own rhythm, around the team and the button
+::deep .license-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: inherit;
+}
+
 .license-intro,
 .license-step {
     display: grid;
@@ -76,9 +83,6 @@
 
 .license-text {
     min-width: 0;
-    // Eight whole lines, so a long license never shows half a line before it scrolls.
-    max-height: calc(1.6em * 8);
-    overflow-y: auto;
     margin-top: 4px;
     color: $bit-color-foreground-primary;
     font-family: $bit-typography-font-family-mono;

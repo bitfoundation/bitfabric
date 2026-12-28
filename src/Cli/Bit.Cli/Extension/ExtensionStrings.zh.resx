@@ -154,14 +154,14 @@
   <data name="The project has its license" xml:space="preserve">
     <value>项目已获得许可证</value>
   </data>
-  <data name="bit saved it in the project's bit.json." xml:space="preserve">
-    <value>bit 已将它保存到项目的 bit.json 中。</value>
+  <data name="bit saved it in the project's bit.json. Commit that file, so your team and CI have it too." xml:space="preserve">
+    <value>bit 已将它保存到项目的 bit.json 中。请提交该文件，让你的团队和 CI 也能用上它。</value>
   </data>
   <data name="That license doesn't check out" xml:space="preserve">
     <value>该许可证无效</value>
   </data>
-  <data name="Get a new one on the same page." xml:space="preserve">
-    <value>请在同一页面获取新的许可证。</value>
+  <data name="Run the bit license command from the same page: it says why." xml:space="preserve">
+    <value>运行同一页面上的 bit license 命令，它会说明原因。</value>
   </data>
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>10 分钟内没有收到许可证</value>
@@ -184,8 +184,8 @@
   <data name="Your project's license has ended." xml:space="preserve">
     <value>你的项目的许可证已到期。</value>
   </data>
-  <data name="This project has no license yet." xml:space="preserve">
-    <value>这个项目还没有许可证。</value>
+  <data name="This project has no license that checks out." xml:space="preserve">
+    <value>这个项目没有有效的许可证。</value>
   </data>
   <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
     <value>请在此之前到 app.bitfabric.co 续期。</value>

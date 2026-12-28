@@ -29,15 +29,21 @@ public partial class LicensingPersonalDataSource : IPersonalDataSource
             {
                 ProjectId = license.Project!.BitProjectId,
                 ProjectName = license.Project.Name,
-                Team = license.Tenant!.Title ?? license.Tenant.Name,
+                Team = string.IsNullOrEmpty(license.Tenant!.Title) ? license.Tenant.Name : license.Tenant.Title,
                 license.FirstCommit,
                 license.Plan,
                 license.IssuedOn,
                 license.ExpiresOn,
+                license.CliVersion,
+                license.TemplateVersion,
+                Options = Parse(license.Options),
+                license.Country,
                 license.Document
             })
             .ToArrayAsync(cancellationToken);
 
         return JsonSerializer.SerializeToNode(licenses, IPersonalDataSource.SerializerOptions);
     }
+
+    private static JsonNode? Parse(string? options) => options is null ? null : JsonNode.Parse(options);
 }

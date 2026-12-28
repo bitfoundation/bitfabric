@@ -27,6 +27,9 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
     /// <summary>The environment's name a colleague gives to another app of the project while the add page is open.</summary>
     public string NameTakenMeanwhile { get; set; } = "";
 
+    /// <summary>What the created team is called, which a license issued to it names.</summary>
+    public string? NewTeamTitle { get; private set; }
+
     /// <summary>Raised when the projects page creates a team, so its host shows the new team.</summary>
     public event Action? TeamCreated;
 
@@ -56,10 +59,14 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
         throw new ResourceNotFoundException(AppStrings.ResourceNotFoundException);
     }
 
-    public void CreateTeam()
+    /// <returns>Whether a host shows the new team, in place of the page that created it.</returns>
+    public bool CreateTeam(string? title)
     {
         IsNewTeam = true;
+        NewTeamTitle = title;
         TeamCreated?.Invoke();
+
+        return TeamCreated is not null;
     }
 
     /// <summary>Starts an approval in the customer's app: the address of its sample approval page, with the state it comes back with.</summary>

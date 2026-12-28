@@ -154,14 +154,14 @@
   <data name="The project has its license" xml:space="preserve">
     <value>Le projet a sa licence</value>
   </data>
-  <data name="bit saved it in the project's bit.json." xml:space="preserve">
-    <value>bit l'a enregistrée dans le bit.json du projet.</value>
+  <data name="bit saved it in the project's bit.json. Commit that file, so your team and CI have it too." xml:space="preserve">
+    <value>bit l'a enregistrée dans le bit.json du projet. Commitez ce fichier pour que votre équipe et la CI l'aient aussi.</value>
   </data>
   <data name="That license doesn't check out" xml:space="preserve">
     <value>Cette licence n'est pas valide</value>
   </data>
-  <data name="Get a new one on the same page." xml:space="preserve">
-    <value>Obtenez-en une nouvelle sur la même page.</value>
+  <data name="Run the bit license command from the same page: it says why." xml:space="preserve">
+    <value>Exécutez la commande bit license de la même page : elle dit pourquoi.</value>
   </data>
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>Aucune licence n'est arrivée en 10 minutes</value>
@@ -184,8 +184,8 @@
   <data name="Your project's license has ended." xml:space="preserve">
     <value>La licence de votre projet a pris fin.</value>
   </data>
-  <data name="This project has no license yet." xml:space="preserve">
-    <value>Ce projet n'a pas encore de licence.</value>
+  <data name="This project has no license that checks out." xml:space="preserve">
+    <value>Ce projet n'a pas de licence valide.</value>
   </data>
   <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
     <value>Renouvelez-la d'ici là sur app.bitfabric.co.</value>

@@ -1,4 +1,5 @@
 using System.Buffers.Text;
+using System.IO.Compression;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text;
@@ -7,10 +8,12 @@ using Bit.Fabric.Server.Api.Features.DocsMcp;
 using Bit.Fabric.Server.Api.Features.Licensing;
 using Bit.Fabric.Server.Api.Features.Licensing.Models;
 using Bit.Fabric.Server.Api.Features.Projects.Models;
+using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Licensing;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Tests.Features.Growth;
+using Bit.Fabric.Tests.Features.Identity;
 using Microsoft.AspNetCore.Identity;
 
 namespace Bit.Fabric.Tests.Features.Licensing;
@@ -97,12 +100,18 @@ public partial class LicenseTests
 
         var trial = await licenses.Trial(new() { Project = project, Name = "Contoso", Commit = commit }, TestContext.CancellationToken);
         Assert.AreEqual(trial.License, (await licenses.Trial(new() { Project = project, Name = "Contoso", Commit = commit }, TestContext.CancellationToken)).License);
-        await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Trial(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = commit }, TestContext.CancellationToken));
+        var refused = await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Trial(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = commit }, TestContext.CancellationToken));
+        Assert.AreEqual(nameof(AppStrings.LicenseRepositoryHadItsTrial), refused.Key, "bit prints the answer's text, which says it is about the repository.");
 
         var licensedCommit = NewCommit();
         var team = await CreateTeam(client, "Contoso Labs");
-        await licenses.Issue(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = licensedCommit, TeamId = team }, TestContext.CancellationToken);
-        await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Trial(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = licensedCommit }, TestContext.CancellationToken));
+        var licensed = Guid.NewGuid();
+        await licenses.Issue(new() { Project = licensed, Name = "Contoso", Commit = licensedCommit, TeamId = team }, TestContext.CancellationToken);
+        refused = await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Trial(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = licensedCommit }, TestContext.CancellationToken));
+        Assert.AreEqual(nameof(AppStrings.LicenseRepositoryHadItsTrial), refused.Key);
+
+        refused = await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Trial(new() { Project = licensed, Name = "Contoso", Commit = NewCommit() }, TestContext.CancellationToken));
+        Assert.AreEqual(nameof(AppStrings.LicenseProjectAlreadyLicensed), refused.Key, "The project has a license to get again, whatever its repository.");
     }
 
     /// <summary>A CI matrix's first run asks for the same project's trial from every job at once, and each gets that one trial.</summary>
@@ -259,10 +268,10 @@ public partial class LicenseTests
         await using var server = await StartServer();
         using var api = server.CreateRawHttpClient();
 
-        for (var i = 0; i < 10; i++)
+        for (var i = 0; i < 60; i++)
         {
             using var allowed = await api.PostAsJsonAsync("api/v1/License/Trial", new TrialLicenseRequestDto { Project = Guid.NewGuid(), Name = "Contoso", Commit = NewCommit() }, TestContext.CancellationToken);
-            Assert.AreEqual(HttpStatusCode.OK, allowed.StatusCode);
+            Assert.AreEqual(HttpStatusCode.OK, allowed.StatusCode, $"Trial {i + 1}: a classroom or an office shares one address.");
         }
 
         using var refused = await api.PostAsJsonAsync("api/v1/License/Trial", new TrialLicenseRequestDto { Project = Guid.NewGuid(), Name = "Contoso", Commit = NewCommit() }, TestContext.CancellationToken);
@@ -334,7 +343,7 @@ public partial class LicenseTests
 
         await licenses.Trial(new() { Project = project, Name = "Contoso", Commit = commit }, TestContext.CancellationToken);
         Assert.IsNull((await licenses.Claim(code, TestContext.CancellationToken)).License, "Nothing is issued with the code yet.");
-        Assert.IsEmpty(await licenses.GetTeams(TestContext.CancellationToken), "A new account is in no team.");
+        Assert.IsEmpty(await licenses.GetTeams(null, TestContext.CancellationToken), "A new account is in no team.");
 
         var team = await CreateTeam(client, "Contoso Labs");
         var issued = await licenses.Issue(new() { Project = project, Name = "Contoso", Commit = commit, Code = code, TeamId = team }, TestContext.CancellationToken);
@@ -356,7 +365,7 @@ public partial class LicenseTests
         var teamsProject = await dbContext.Projects.IgnoreQueryFilters().SingleAsync(row => row.TenantId == team && row.BitProjectId == project, TestContext.CancellationToken);
         Assert.AreEqual(issued.ProjectId, teamsProject.Id);
         var issuedRow = await dbContext.IssuedLicenses.IgnoreQueryFilters().SingleAsync(row => row.ProjectId == teamsProject.Id, TestContext.CancellationToken);
-        Assert.AreEqual(await UserIdOf(server, email), issuedRow.IssuedByUserId, "The license names whoever got it.");
+        Assert.AreEqual(await UserIdOf(server, email), issuedRow.IssuedByUserId, "bit Fabric keeps who got it.");
 
         var listed = (await licenses.GetLicenses(TestContext.CancellationToken)).Single();
         Assert.AreEqual("Contoso Labs", listed.TeamTitle);
@@ -438,7 +447,112 @@ public partial class LicenseTests
         var first = await CreateTeam(client, "First");
         var second = await CreateTeam(client, "Second");
 
-        Assert.AreSequenceEqual(new[] { first, second }, (await licenses.GetTeams(TestContext.CancellationToken)).Select(team => team.Id).ToArray());
+        Assert.AreSequenceEqual(new[] { first, second }, (await licenses.GetTeams(null, TestContext.CancellationToken)).Select(team => team.Id).ToArray());
+    }
+
+    /// <summary>
+    /// A link opened again to renew finds the team that holds the project's license picked. The project's id is no secret, so
+    /// only the account's own teams are named, whoever else holds a license for it.
+    /// </summary>
+    [TestMethod]
+    public async Task TheTeamPicker_Should_OfferTheTeamThatHoldsTheProjectsLicense_BeforeTheOthers()
+    {
+        await using var server = await StartServer();
+        await using var client = await SignIn(server, await TestUsers.SignUp(server, TestContext.CancellationToken));
+        await using var other = await SignIn(server, await TestUsers.SignUp(server, TestContext.CancellationToken));
+        var licenses = client.GetController<ILicenseController>();
+        var project = Guid.NewGuid();
+
+        var first = await CreateTeam(client, "First");
+        var second = await CreateTeam(client, "Second");
+        await licenses.Issue(new() { Project = project, Name = "Contoso", Commit = NewCommit(), TeamId = second }, TestContext.CancellationToken);
+        var others = await CreateTeam(other, "Others");
+
+        Assert.AreSequenceEqual(new[] { second, first }, (await licenses.GetTeams(project, TestContext.CancellationToken)).Select(team => team.Id).ToArray());
+        Assert.AreSequenceEqual(new[] { others }, (await other.GetController<ILicenseController>().GetTeams(project, TestContext.CancellationToken)).Select(team => team.Id).ToArray());
+    }
+
+    /// <summary>A member disabled in a team, and every member of a deactivated one, sees neither the team nor its licenses.</summary>
+    [TestMethod]
+    [DataRow(true, DisplayName = "The membership is disabled")]
+    [DataRow(false, DisplayName = "The team is deactivated")]
+    public async Task ATeamTheAccountCanNoLongerUse_Should_ShowNeitherItselfNorItsLicenses(bool membership)
+    {
+        await using var server = await StartServer();
+        await using var client = await SignIn(server, await TestUsers.SignUp(server, TestContext.CancellationToken));
+        var licenses = client.GetController<ILicenseController>();
+        var team = await CreateTeam(client, "Contoso");
+        await licenses.Issue(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        if (membership)
+        {
+            await dbContext.TenantMemberships.Where(row => row.TenantId == team).ExecuteUpdateAsync(setters => setters.SetProperty(row => row.DisabledOn, DateTimeOffset.UtcNow), TestContext.CancellationToken);
+        }
+        else
+        {
+            await dbContext.Tenants.Where(row => row.Id == team).ExecuteUpdateAsync(setters => setters.SetProperty(row => row.IsActive, false), TestContext.CancellationToken);
+        }
+
+        Assert.IsEmpty(await licenses.GetTeams(null, TestContext.CancellationToken));
+        Assert.IsEmpty(await licenses.GetLicenses(TestContext.CancellationToken));
+    }
+
+    [TestMethod]
+    public async Task ATeamWithABlankTitle_Should_BeNamedByItsShortName_OnItsLicenses()
+    {
+        await using var server = await StartServer();
+        await using var client = await SignIn(server, await TestUsers.SignUp(server, TestContext.CancellationToken));
+        var licenses = client.GetController<ILicenseController>();
+
+        var team = await client.GetController<ITenantController>().Create(new() { Name = $"t{Guid.NewGuid():N}"[..20], Title = "" }, TestContext.CancellationToken);
+        await licenses.Issue(new() { Project = Guid.NewGuid(), Name = "Contoso", Commit = NewCommit(), TeamId = team.Id }, TestContext.CancellationToken);
+
+        Assert.AreEqual(team.Name, (await licenses.GetLicenses(TestContext.CancellationToken)).Single().TeamTitle);
+    }
+
+    /// <summary>
+    /// The download of one's own data has everything a license keeps of the request it was issued for: the versions, the
+    /// template options and the country.
+    /// </summary>
+    [TestMethod]
+    public async Task ThePersonalDataExport_Should_HaveWhatALicenseKeepsOfItsRequest()
+    {
+        await using var server = await StartServer();
+        await using var client = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+        var team = await CreateTeam(client, "Contoso");
+
+        using var request = new HttpRequestMessage(HttpMethod.Post, "api/v1/License/Issue")
+        {
+            Content = JsonContent.Create(new IssueLicenseRequestDto
+            {
+                Project = Guid.NewGuid(),
+                Name = "Contoso",
+                Commit = NewCommit(),
+                TeamId = team,
+                CliVersion = "11.0.0",
+                TemplateVersion = "11.0.0-pre-24",
+                Options = new() { ["database"] = "PostgreSQL" }
+            }, AppJsonContext.Default.IssueLicenseRequestDto)
+        };
+        request.Headers.Add("cf-ipcountry", "NL");
+        using var response = await client.HttpClient.SendAsync(request, TestContext.CancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        using var export = await client.HttpClient.GetAsync(IUserController.ExportPersonalDataUri, TestContext.CancellationToken);
+        export.EnsureSuccessStatusCode();
+        using var archive = new ZipArchive(new MemoryStream(await export.Content.ReadAsByteArrayAsync(TestContext.CancellationToken)), ZipArchiveMode.Read);
+        await using var dataJson = await archive.GetEntry("data.json")!.OpenAsync(TestContext.CancellationToken);
+        using var data = await JsonDocument.ParseAsync(dataJson, cancellationToken: TestContext.CancellationToken);
+
+        var license = data.RootElement.GetProperty("sections").GetProperty("licenses").GetProperty("data").EnumerateArray().Single();
+        Assert.AreEqual("NL", license.GetProperty("country").GetString());
+        Assert.AreEqual("11.0.0", license.GetProperty("cliVersion").GetString());
+        Assert.AreEqual("11.0.0-pre-24", license.GetProperty("templateVersion").GetString());
+        Assert.AreEqual("PostgreSQL", license.GetProperty("options").GetProperty("database").GetString());
     }
 
     [TestMethod]

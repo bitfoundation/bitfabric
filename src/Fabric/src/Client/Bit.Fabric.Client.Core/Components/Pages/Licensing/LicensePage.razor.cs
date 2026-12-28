@@ -1,6 +1,7 @@
 using Bit.Fabric.Shared.Features.Licensing;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
 using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Licensing;
 
@@ -59,14 +60,16 @@ public partial class LicensePage
 
     private List<LicenseTeamDto> teams = [];
     private string? selectedTeamId;
-    private string? teamTitle;
-    private string? teamName;
+    private readonly TenantDto newTeam = new();
+
+    private BitText? issuedTitle;
+    private bool focusIssuedTitle;
 
     private BitDropdownItem<string>[] TeamItems => [.. teams.Select(team => new BitDropdownItem<string> { Text = team.Title, Value = team.Id.ToString() })];
 
     private bool CanIssue => teams.Count > 0
         ? Guid.TryParse(selectedTeamId, out _)
-        : string.IsNullOrWhiteSpace(teamTitle) is false && string.IsNullOrWhiteSpace(teamName) is false;
+        : string.IsNullOrWhiteSpace(newTeam.Title) is false && string.IsNullOrWhiteSpace(newTeam.Name) is false;
 
     private string Prompt => LicensePrompt.For(issued?.ProjectName, issued?.License ?? "");
 
@@ -105,8 +108,8 @@ public partial class LicensePage
     {
         try
         {
-            // The first team the account joined is picked; with one there is nothing to ask.
-            teams = await licenseController.GetTeams(CurrentCancellationToken);
+            // The first is picked, a team that already holds the project's license before the others; with one there is nothing to ask.
+            teams = await licenseController.GetTeams(Guid.Parse(Id!), CurrentCancellationToken);
             selectedTeamId = teams.FirstOrDefault()?.Id.ToString();
             loadFailed = false;
         }
@@ -132,6 +135,18 @@ public partial class LicensePage
         }
     }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        // The button that was pressed is gone with its form, and the focus with it.
+        if (focusIssuedTitle && issuedTitle is not null)
+        {
+            focusIssuedTitle = false;
+            await issuedTitle.RootElement.FocusAsync();
+        }
+    }
+
     private static Dictionary<string, string>? OptionsOf(string? options)
     {
         var pairs = (options ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -143,20 +158,30 @@ public partial class LicensePage
         return pairs.Count > 0 ? pairs : null;
     }
 
-    /// <summary>The short name follows the team's name until someone edits it: lowercase letters, digits and dashes.</summary>
+    /// <summary>
+    /// The short name follows the team's name until someone edits it: lowercase letters, digits and dashes, or the project's
+    /// name when the team's has none of them, as in Persian or Chinese.
+    /// </summary>
     private void TitleChanged(string? title)
     {
-        if (string.IsNullOrEmpty(teamName) || teamName == ShortNameOf(teamTitle))
+        if (string.IsNullOrEmpty(newTeam.Name) || newTeam.Name == ShortNameOf(newTeam.Title))
         {
-            teamName = ShortNameOf(title);
+            newTeam.Name = ShortNameOf(title);
         }
 
-        teamTitle = title;
+        newTeam.Title = title;
     }
 
-    private static string ShortNameOf(string? title)
+    private string ShortNameOf(string? title)
     {
-        var letters = string.Join('-', (title ?? "").ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        var letters = ShortNameLetters(title);
+
+        return letters.Length is 0 && string.IsNullOrWhiteSpace(title) is false ? ShortNameLetters(ProjectName) : letters;
+    }
+
+    private static string ShortNameLetters(string? name)
+    {
+        var letters = string.Join('-', (name ?? "").ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries)
             .Select(word => new string([.. word.Where(c => c is (>= 'a' and <= 'z') or (>= '0' and <= '9')).Take(30)]))
             .Where(word => word.Length > 0));
 
@@ -176,7 +201,7 @@ public partial class LicensePage
             if (teams.Count is 0)
             {
                 // Making a team asks for no elevated session (bitfabric-internal/specs/monitoring.md, Decisions).
-                var team = await tenantController.Create(new() { Name = teamName!.Trim(), Title = teamTitle!.Trim() }, CurrentCancellationToken);
+                var team = await tenantController.Create(new() { Name = newTeam.Name!.Trim(), Title = newTeam.Title!.Trim() }, CurrentCancellationToken);
                 teams = [new() { Id = team.Id, Title = team.Title ?? team.Name }];
                 selectedTeamId = team.Id.ToString();
             }
@@ -192,6 +217,7 @@ public partial class LicensePage
                 TemplateVersion = TemplateVersion,
                 Options = OptionsOf(Options)
             }, CurrentCancellationToken);
+            focusIssuedTitle = true;
         }
         catch (ConflictException exception) when (exception.Key is nameof(AppStrings.LicenseFreeLicenseUsed) or nameof(AppStrings.LicenseFreeLicensesUsed))
         {

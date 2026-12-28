@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -5,7 +6,7 @@ using Bit.Cli.Infrastructure;
 
 namespace Bit.Cli.Licensing;
 
-/// <summary>bit Fabric's two endpoints bit calls for a license. Either answers null when bit Fabric can't be reached.</summary>
+/// <summary>bit Fabric's two endpoints bit calls for a license. Neither gives one when bit Fabric can't be reached.</summary>
 public sealed class LicenseServer(LicenseOptions options, CliLog log)
 {
     public const string TrialPath = "api/v1/License/Trial";
@@ -18,9 +19,9 @@ public sealed class LicenseServer(LicenseOptions options, CliLog log)
     /// in CI out of its figures. <paramref name="options"/> are the template options the project was made with, left out
     /// while telemetry is off (See ProjectSteps.TrialLicenseAsync), so bit Fabric learns which parts of bit Boilerplate
     /// projects use. The trial, and what it allows, is the same either way. It also names this bit's version and the
-    /// project's bit Boilerplate version.
+    /// project's bit Boilerplate version. When bit Fabric refuses one, its reason comes instead.
     /// </summary>
-    public Task<string?> TrialAsync(Guid project, string name, string commit, string? ci, string? templateVersion, IReadOnlyDictionary<string, string>? options, CancellationToken cancellationToken)
+    public Task<(string? License, string? Refusal)> TrialAsync(Guid project, string name, string commit, string? ci, string? templateVersion, IReadOnlyDictionary<string, string>? options, CancellationToken cancellationToken)
     {
         var request = new JsonObject { ["project"] = project.ToString("D"), ["name"] = name, ["commit"] = commit, ["cliVersion"] = BuildInfo.Version };
 
@@ -45,12 +46,12 @@ public sealed class LicenseServer(LicenseOptions options, CliLog log)
     }
 
     /// <summary>The license the license page issued with <paramref name="code"/>; null until then.</summary>
-    public Task<string?> ClaimAsync(string code, CancellationToken cancellationToken)
+    public async Task<string?> ClaimAsync(string code, CancellationToken cancellationToken)
     {
-        return SendAsync(new HttpRequestMessage(HttpMethod.Get, $"{ClaimPath}?code={Uri.EscapeDataString(code)}"), cancellationToken);
+        return (await SendAsync(new HttpRequestMessage(HttpMethod.Get, $"{ClaimPath}?code={Uri.EscapeDataString(code)}"), cancellationToken)).License;
     }
 
-    private async Task<string?> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    private async Task<(string? License, string? Refusal)> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         using var ownHandler = options.Http is null ? new HttpClientHandler() : null;
         using var http = new HttpClient(options.Http ?? ownHandler!, disposeHandler: false) { BaseAddress = new Uri(LicenseOptions.ApiAddress), Timeout = TimeSpan.FromSeconds(15) };
@@ -64,20 +65,22 @@ public sealed class LicenseServer(LicenseOptions options, CliLog log)
                 if (response.IsSuccessStatusCode is false)
                 {
                     log.Write($"bit Fabric answered {request.RequestUri} with {(int)response.StatusCode}.");
-                    return null;
+
+                    if (response.StatusCode is not HttpStatusCode.Conflict)
+                        return default;
                 }
 
                 using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
 
-                return json.RootElement.ValueKind is JsonValueKind.Object && json.RootElement.TryGetProperty("license", out var license) && license.ValueKind is JsonValueKind.String
-                    ? license.GetString()
-                    : null;
+                return response.IsSuccessStatusCode ? (Text("license"), null) : (null, Text("title"));
+
+                string? Text(string name) => json.RootElement.ValueKind is JsonValueKind.Object && json.RootElement.TryGetProperty(name, out var value) && value.ValueKind is JsonValueKind.String ? value.GetString() : null;
             }
         }
         catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException or JsonException or InvalidOperationException && cancellationToken.IsCancellationRequested is false)
         {
             log.Write($"bit Fabric couldn't be reached for {request.RequestUri}: {exp.Message}");
-            return null;
+            return default;
         }
     }
 }
