@@ -1,3 +1,4 @@
+using System.Data.Common;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -33,16 +34,19 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
     public string? DbGateResource => DbGateResourceRegex().Match(AppHostCode) is { Success: true } match ? match.Groups["name"].Value
         : AppHostCode.Contains("WithDbGate(", StringComparison.Ordinal) ? "dbgate" : null;
 
-    /// <summary>The SQLite file the AppHost keeps the database in, in the temp folder, with the files SQLite keeps next to it.</summary>
+    /// <summary>
+    /// The SQLite file the AppHost keeps the database in, in the temp folder, or the one the settings name, which each server that
+    /// starts has in its own folder; with the files SQLite keeps next to it.
+    /// </summary>
     public IReadOnlyList<string> SqliteFiles
     {
         get
         {
-            if (SqliteFileRegex().Match(AppHostCode) is not { Success: true } match)
-                return [];
+            string[] files = HasAppHost
+                ? SqliteFileRegex().Match(AppHostCode) is { Success: true } match ? [Path.Combine(TempDirectory, match.Groups["file"].Value)] : []
+                : project.Database is "Sqlite" && SettingsDatabase() is { Server: { } source } ? [.. project.ServerWebProjects.Select(web => Path.GetDirectoryName(web)!).Append(project.ServerApiDirectory).Select(server => Path.GetFullPath(source, server)).Distinct().OrderByDescending(File.Exists)] : [];
 
-            var file = Path.Combine(TempDirectory, match.Groups["file"].Value);
-            return [file, $"{file}-wal", $"{file}-shm", $"{file}-journal"];
+            return [.. files.SelectMany(file => new[] { file, $"{file}-wal", $"{file}-shm", $"{file}-journal" })];
         }
     }
 
@@ -59,8 +63,8 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
         : cli.Environment.GetVariable("TMPDIR") ?? "/tmp";
 
     public string Describe() => ServerResource is { } server ? $"{project.Database ?? "the"} database of the {server} container"
-        : SqliteFiles is [var file, ..] ? $"the SQLite file {file}"
-        : $"the {project.Database ?? ""} database its settings name".Replace("  ", " ", StringComparison.Ordinal);
+        : SqliteFiles is [var file, ..] ? $"the SQLite file {file}{(HasAppHost ? $", which every clone and worktree of {project.Name} on this computer uses" : "")}"
+        : $"the database its settings name{(SettingsDatabase() is { Name: { } name, Server: { } on } ? $", {name} on {on}" : "")}";
 
     /// <summary>Whether this project's AppHost runs now, as aspire ps tells.</summary>
     public async Task<bool> AppHostRunsAsync(CancellationToken cancellationToken)
@@ -73,7 +77,7 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
         try
         {
             using var document = JsonDocument.Parse(string.IsNullOrWhiteSpace(ps.Output) ? "[]" : ps.Output[ps.Output.IndexOfAny(['[', '{'])..]);
-            return Strings(document.RootElement).Any(value => value.StartsWith(project.AppHostDirectory, StringComparison.OrdinalIgnoreCase));
+            return Strings(document.RootElement).Any(value => string.Equals(value, project.AppHostDirectory, StringComparison.OrdinalIgnoreCase) || ProjectProcesses.IsUnder(value, project.AppHostDirectory));
         }
         catch (Exception exp) when (exp is JsonException or ArgumentOutOfRangeException)
         {
@@ -116,7 +120,7 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
         var ours = volumes.OutputLines.Select(v => v.Trim()).Where(v => IsDataVolume(v, resource)).ToList();
 
         if (ours.Count == 0)
-            return StepResult.Succeeded("Nothing to reset", $"{resource} has no data volume yet");
+            return StepResult.Skipped("Nothing to reset", $"{runtime} has no volume with this AppHost's {resource} data");
 
         var removedContainers = new List<string>();
 
@@ -149,20 +153,21 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
         var there = files.Where(File.Exists).ToList();
 
         if (there.Count == 0)
-            return StepResult.Succeeded("Nothing to reset", $"{files[0]} isn't there yet");
+            return StepResult.Skipped("Nothing to reset", $"{files[0]} isn't there");
 
         var left = Delete(there);
+        var freed = FreedFiles.None;
 
         if (left.Count > 0)
         {
-            var freed = ProjectProcesses.Free(cli, left);
+            freed = ProjectProcesses.Free(cli, left);
             left = Delete(left);
 
             if (left.Count > 0)
                 return StepResult.Failed("Couldn't delete the database", $"{(freed.Holders.Count > 0 ? string.Join(", ", freed.Holders) : "another app")} has it open", "Stop the app that uses it, then run bit db reset again.", hint: string.Join('\n', left));
         }
 
-        return StepResult.Succeeded("Deleted the database", files[0]);
+        return StepResult.Succeeded("Deleted the database", freed.Stopped.Count > 0 ? $"{there[0]}, after stopping {string.Join(", ", freed.Stopped)}" : there[0]);
 
         static List<string> Delete(IEnumerable<string> paths)
         {
@@ -209,10 +214,40 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
             var text = ProjectContext.ReadText(file);
 
             if (ConnectionStringRegex().Match(text) is { Success: true } match)
-                return match.Groups["value"].Value;
+                return JsonText(match.Groups["value"].Value);
         }
 
         return null;
+    }
+
+    private static string JsonText(string value)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse($"\"{value}\"");
+            return document.RootElement.GetString()!;
+        }
+        catch (JsonException)
+        {
+            return value;
+        }
+    }
+
+    /// <summary>The database the settings name and its server, or no name and the file for SQLite. Never the user or the password.</summary>
+    private (string? Name, string? Server)? SettingsDatabase()
+    {
+        try
+        {
+            var settings = new DbConnectionStringBuilder { ConnectionString = SettingsConnectionString() };
+
+            return (Value("Database", "Initial Catalog"), Value("Server", "Host", "Data Source"));
+
+            string? Value(params string[] names) => names.Select(name => settings.TryGetValue(name, out var value) ? value.ToString() : null).FirstOrDefault(value => string.IsNullOrEmpty(value) is false);
+        }
+        catch (ArgumentException)
+        {
+            return null;
+        }
     }
 
     public static IReadOnlyList<string> Urls(string describeJson, string resource)

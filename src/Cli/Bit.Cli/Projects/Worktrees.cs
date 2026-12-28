@@ -18,6 +18,12 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
 {
     private static readonly TimeSpan GitTimeout = TimeSpan.FromMinutes(2);
 
+    /// <summary>As long as bit setup gives a clone: a big repository's checkout, with Git LFS, takes minutes.</summary>
+    private static readonly TimeSpan CheckoutTimeout = TimeSpan.FromMinutes(30);
+
+    /// <summary>git's question for a sign-in is lost under the spinner, and waits for an answer until the time is over.</summary>
+    private static readonly Dictionary<string, string?> noQuestions = new() { ["GIT_TERMINAL_PROMPT"] = "0" };
+
     /// <summary>The git-ignored files of the main working tree that a new worktree gets a copy of: local settings the app and the AI tools read.</summary>
     public static readonly string[] LocalFiles = [".env", ".env.*", "*.local.json", "google-services.json", "GoogleService-Info.plist"];
 
@@ -66,7 +72,7 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
                 head,
                 IsMain: worktrees.Count == 0,
                 IsLocked: lines.Any(l => l == "locked" || l.StartsWith("locked ", StringComparison.Ordinal)),
-                FolderIsGone: lines.Any(l => l == "prunable" || l.StartsWith("prunable ", StringComparison.Ordinal)) || Directory.Exists(folder) is false));
+                FolderIsGone: Directory.Exists(folder) is false));
         }
 
         return worktrees;
@@ -76,7 +82,7 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
     /// The worktree a name means: its folder, the folder's name or its branch. Folders are compared as
     /// <see cref="ProjectKey.Normalize"/> writes them, links followed: git lists them at the path the links lead to, so
     /// on macOS a folder under <c>/var</c> is listed under <c>/private/var</c>. Case is ignored, as macOS's and Windows'
-    /// volumes ignore it.
+    /// volumes ignore it. A folder's name that two worktrees share means neither.
     /// </summary>
     public static Worktree? Find(IReadOnlyList<Worktree> worktrees, string name, string currentDirectory)
     {
@@ -84,7 +90,7 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
 
         return worktrees.FirstOrDefault(w => string.Equals(ProjectKey.Normalize(w.Folder), path, StringComparison.OrdinalIgnoreCase))
             ?? worktrees.FirstOrDefault(w => string.Equals(w.Branch, name, StringComparison.Ordinal))
-            ?? worktrees.FirstOrDefault(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase));
+            ?? (worktrees.Where(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase)).ToList() is [var only] ? only : null);
     }
 
     public async Task<bool> IsValidBranchNameAsync(string branch, CancellationToken cancellationToken) =>
@@ -93,7 +99,7 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
     public async Task<bool> HasRemoteAsync(string remote, CancellationToken cancellationToken) =>
         (await GitAsync(cli, MainFolder, ["remote"], cancellationToken)).OutputLines.Any(r => r.Trim() == remote);
 
-    public Task<ProcessResult> FetchAsync(CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["fetch", "origin", "--quiet"], cancellationToken);
+    public Task<ProcessResult> FetchAsync(CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["fetch", "origin", "--quiet"], cancellationToken, environment: noQuestions);
 
     public async Task<bool> RefExistsAsync(string reference, CancellationToken cancellationToken) =>
         (await GitAsync(cli, MainFolder, ["show-ref", "--verify", "--quiet", reference], cancellationToken)).Succeeded;
@@ -119,12 +125,12 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
     public async Task<(ProcessResult Result, string How)> AddAsync(string folder, string branch, string from, CancellationToken cancellationToken)
     {
         if (await RefExistsAsync($"refs/heads/{branch}", cancellationToken))
-            return (await GitAsync(cli, MainFolder, ["worktree", "add", folder, branch], cancellationToken), "on the existing branch");
+            return (await GitAsync(cli, MainFolder, ["worktree", "add", folder, branch], cancellationToken, CheckoutTimeout), "on the existing branch");
 
         if (await RefExistsAsync($"refs/remotes/origin/{branch}", cancellationToken))
-            return (await GitAsync(cli, MainFolder, ["worktree", "add", "--track", "-b", branch, folder, $"origin/{branch}"], cancellationToken), $"tracking origin/{branch}");
+            return (await GitAsync(cli, MainFolder, ["worktree", "add", "--track", "-b", branch, folder, $"origin/{branch}"], cancellationToken, CheckoutTimeout), $"tracking origin/{branch}");
 
-        return (await GitAsync(cli, MainFolder, ["worktree", "add", "--no-track", "-b", branch, folder, from], cancellationToken), $"off {from}");
+        return (await GitAsync(cli, MainFolder, ["worktree", "add", "--no-track", "-b", branch, folder, from], cancellationToken, CheckoutTimeout), $"off {from}");
     }
 
     /// <summary>
@@ -133,7 +139,7 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
     /// </summary>
     public async Task<IReadOnlyList<string>> CopyLocalFilesAsync(string folder, CancellationToken cancellationToken)
     {
-        var ignored = await GitAsync(cli, MainFolder, ["ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "--no-empty-directory"], cancellationToken);
+        var ignored = await GitAsync(cli, MainFolder, ["ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory", "--no-empty-directory"], cancellationToken);
 
         if (ignored.Succeeded is false)
             return [];
@@ -144,7 +150,7 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
         var copied = new List<string>();
 
         // git names a folder whose files it all ignores, like .claude/ with only settings.local.json in it, as that folder alone
-        var entries = ignored.OutputLines.Select(l => l.Trim().Replace('\\', '/')).Where(l => l.Length > 0).SelectMany(entry => entry.EndsWith('/')
+        var entries = ignored.Output.Split('\0').Select(l => l.Trim('\r', '\n')).Where(l => l.Length > 0).SelectMany(entry => entry.EndsWith('/')
             ? entry.TrimEnd('/').Split('/').Any(part => skippedFolders.Contains(part, StringComparer.OrdinalIgnoreCase)) || ProjectContext.IsWorkingTree(Path.Combine(MainFolder, entry))
                 ? []
                 : ProjectContext.FilesUnder(Path.Combine(MainFolder, entry), "*").Select(file => Path.GetRelativePath(MainFolder, file).Replace('\\', '/'))
@@ -182,42 +188,35 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
         if (worktree.FolderIsGone)
             return (null, null);
 
-        var status = await GitAsync(cli, worktree.Folder, ["status", "--porcelain"], cancellationToken);
+        var status = await GitAsync(cli, worktree.Folder, ["status", "--porcelain", "--untracked-files=normal"], cancellationToken);
         var upstream = await GitAsync(cli, worktree.Folder, ["rev-list", "--count", "@{u}..HEAD"], cancellationToken);
         var notPushed = upstream.Succeeded ? upstream : await GitAsync(cli, worktree.Folder, ["rev-list", "--count", "HEAD", "--not", "--remotes"], cancellationToken);
 
         return (status.Succeeded ? status.OutputLines.Count() : null, notPushed.Succeeded && int.TryParse(notPushed.Output.Trim(), out var count) ? count : null);
     }
 
-    /// <summary>The newest pull request of each branch on GitHub, when the GitHub CLI is there and signed in: its number and state.</summary>
-    public async Task<IReadOnlyDictionary<string, (int Number, string State)>> PullRequestsAsync(CancellationToken cancellationToken)
+    /// <summary>The newest pull request of a branch on GitHub, when the GitHub CLI is there and signed in: its number and state.</summary>
+    public async Task<string?> PullRequestAsync(string branch, CancellationToken cancellationToken)
     {
         if (cli.Runner.FindExecutable("gh") is null)
-            return new Dictionary<string, (int, string)>();
+            return null;
 
-        var list = await cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["pr", "list", "--state", "all", "--limit", "200", "--json", "number,state,headRefName"], WorkingDirectory = MainFolder, Timeout = TimeSpan.FromSeconds(30) }, cancellationToken);
-        var found = new Dictionary<string, (int Number, string State)>(StringComparer.Ordinal);
+        var list = await cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["pr", "list", "--state", "all", "--head", branch, "--limit", "1", "--json", "number,state"], WorkingDirectory = MainFolder, Timeout = TimeSpan.FromSeconds(30) }, cancellationToken);
 
         if (list.Succeeded is false)
-            return found;
+            return null;
 
         try
         {
             using var document = JsonDocument.Parse(list.Output);
+            var pullRequest = document.RootElement.EnumerateArray().FirstOrDefault();
 
-            foreach (var pr in document.RootElement.EnumerateArray())
-            {
-                if (pr.TryGetProperty("headRefName", out var head) && head.GetString() is { } branch && pr.TryGetProperty("number", out var number) && found.ContainsKey(branch) is false)
-                {
-                    found[branch] = (number.GetInt32(), pr.TryGetProperty("state", out var state) ? state.GetString()?.ToLowerInvariant() ?? "" : "");
-                }
-            }
+            return pullRequest.ValueKind is JsonValueKind.Object ? $"#{pullRequest.GetProperty("number").GetInt32()} {pullRequest.GetProperty("state").GetString()?.ToLowerInvariant()}" : null;
         }
-        catch (Exception exp) when (exp is JsonException or InvalidOperationException)
+        catch (Exception exp) when (exp is JsonException or InvalidOperationException or KeyNotFoundException)
         {
+            return null;
         }
-
-        return found;
     }
 
     /// <summary>The branch the main working tree is on; null when it is detached or git can't tell.</summary>
@@ -227,11 +226,11 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
         return current.Succeeded && current.Output.Trim() is { Length: > 0 } branch ? branch : null;
     }
 
-    /// <summary>How many commits a range such as <c>HEAD..origin/main</c> holds; null when git can't tell.</summary>
-    public async Task<int?> CountAsync(string range, CancellationToken cancellationToken)
+    /// <summary>How many commits git rev-list finds, such as in <c>HEAD..origin/main</c>; null when git can't tell.</summary>
+    public async Task<int?> CountAsync(string[] commits, CancellationToken cancellationToken)
     {
-        var count = await GitAsync(cli, MainFolder, ["rev-list", "--count", range], cancellationToken);
-        return count.Succeeded && int.TryParse(count.Output.Trim(), out var commits) ? commits : null;
+        var count = await GitAsync(cli, MainFolder, ["rev-list", "--count", .. commits], cancellationToken);
+        return count.Succeeded && int.TryParse(count.Output.Trim(), out var found) ? found : null;
     }
 
     /// <summary>
@@ -242,9 +241,9 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
 
     public Task<ProcessResult> DeleteBranchAsync(string branch, CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["branch", "-D", branch], cancellationToken);
 
-    /// <summary>Takes a worktree whose folder is gone off the repository's worktrees, that one alone.</summary>
-    public Task<ProcessResult> ForgetAsync(Worktree worktree, CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["worktree", "remove", "--force", "--force", worktree.Folder], cancellationToken);
+    /// <summary>Takes a worktree whose folder is gone off the repository's worktrees, that one alone. git refuses a locked one, such as one on a drive that isn't connected.</summary>
+    public Task<ProcessResult> ForgetAsync(Worktree worktree, CancellationToken cancellationToken) => GitAsync(cli, MainFolder, ["worktree", "remove", "--force", worktree.Folder], cancellationToken);
 
-    private static Task<ProcessResult> GitAsync(CliServices cli, string folder, string[] arguments, CancellationToken cancellationToken) =>
-        cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = arguments, WorkingDirectory = folder, Timeout = GitTimeout }, cancellationToken);
+    private static Task<ProcessResult> GitAsync(CliServices cli, string folder, string[] arguments, CancellationToken cancellationToken, TimeSpan? timeout = null, Dictionary<string, string?>? environment = null) =>
+        cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = arguments, WorkingDirectory = folder, Environment = environment, Timeout = timeout ?? GitTimeout }, cancellationToken);
 }

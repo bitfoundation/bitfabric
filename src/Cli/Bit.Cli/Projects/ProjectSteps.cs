@@ -477,9 +477,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return StepResult.Succeeded("Formatted the code", await CommitAllAsync("Format the code with dotnet format", cancellationToken));
     }
 
-    private string MigrationsDirectory => Path.Combine(project.ServerApiDirectory, "Infrastructure", "Data", "Migrations");
-
-    private bool HasMigrations => System.IO.Directory.Exists(MigrationsDirectory) && System.IO.Directory.EnumerateFiles(MigrationsDirectory, "*.cs").Any();
+    private bool HasMigrations => new ProjectMigrations(cli, project).MigrationFiles().Count > 0;
 
     public bool LacksInitialMigration => project.Database is not "Other" && System.IO.Directory.Exists(project.ServerApiDirectory) && HasMigrations is false;
 
@@ -490,8 +488,6 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         if (System.IO.Directory.Exists(project.ServerApiDirectory) is false)
             return StepResult.Skipped("Skipped the initial migration", "the project has no Server.Api folder");
-
-        var migrations = MigrationsDirectory;
 
         if (HasMigrations)
             return StepResult.Skipped("Skipped the initial migration", "the project already has migrations");
@@ -506,7 +502,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         migrationAdded = true;
         var formatted = await efTool.FormatAsync(before, progress, cancellationToken);
-        var committed = await CommitPathAsync(migrations, "Add the Initial EF Core migration", cancellationToken);
+        var committed = await CommitPathAsync(Path.Combine(project.ServerApiDirectory, ProjectMigrations.MigrationsFolder), "Add the Initial EF Core migration", cancellationToken);
         var detail = $"{project.Database}{(committed is null ? "" : ", committed")}";
 
         return formatted.Status is StepStatus.Warning

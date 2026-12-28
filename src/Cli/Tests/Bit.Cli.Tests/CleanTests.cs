@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Text;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Bit.Cli.Tests.Infrastructure;
@@ -113,7 +114,7 @@ public class CleanTests
         using var identity = new GitIdentity(host.Root);
         var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
 
-        Write(folder, ".gitignore", "node_modules/\ndist/\nout/\ntarget/\n__pycache__/\nbin/\n*.css\n*.local.js\n/scratch/\n");
+        Write(folder, ".gitignore", "node_modules/\ndist/\nout/\ntarget/\n__pycache__/\nbin/\n*.css\n*.local.js\n/scratch/\n/data/\n");
         Write(folder, "web/package.json", "{}");
         Write(folder, "build/release.sh", "");
         Write(folder, "apps/Contoso/Contoso.slnx", "<Solution />");
@@ -131,12 +132,14 @@ public class CleanTests
 
         Directory.CreateDirectory(Path.Combine(folder, "web", "empty", "deeper"));
         Directory.CreateDirectory(Path.Combine(folder, "libs", "theme"));
+        Write(folder, "data/pg/PG_VERSION", "18");
+        Directory.CreateDirectory(Path.Combine(folder, "data", "pg", "pg_notify"));
         await GitAsync(folder, "update-index", "--add", "--cacheinfo", "160000,1234567890123456789012345678901234567890,libs/theme");
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
 
         CollectionAssert.AreEqual(Array.Empty<string>(), gone.Append("web/empty").Append("service").Where(path => Path.Exists(Path.Combine(folder, path))).ToArray(), "Still there.");
-        CollectionAssert.AreEqual(Array.Empty<string>(), kept.Append("libs/theme").Where(path => Path.Exists(Path.Combine(folder, path)) is false).ToArray(), "Deleted.");
+        CollectionAssert.AreEqual(Array.Empty<string>(), kept.Append("libs/theme").Append("data/pg/pg_notify").Where(path => Path.Exists(Path.Combine(folder, path)) is false).ToArray(), "Deleted.");
     }
 
     [TestMethod]
@@ -149,16 +152,25 @@ public class CleanTests
         Write(folder, "web/node_modules/react/index.js", "");
         host.Runner.On("git", "check-ignore", 128, "");
 
-        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("clean", folder), host.Output);
 
         Assert.IsTrue(File.Exists(Path.Combine(folder, "web", "node_modules", "react", "index.js")));
         StringAssert.Contains(host.FlatOutput, "git didn't answer");
+        Assert.DoesNotContain("Found no build outputs", host.FlatOutput);
     }
 
     [TestMethod]
-    public async Task Clean_Should_LeaveTheHomeFolderAlone()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task Clean_Should_LeaveTheHomeFolderAlone(bool withASolution)
     {
         using var host = new TestHost(HostOs.Linux);
+
+        if (withASolution)
+        {
+            Write(host.Home, "Contoso.slnx", "<Solution />");
+        }
+
         Write(host.Home, "app/package.json", "{}");
         Write(host.Home, "app/node_modules/react/index.js", "");
 
@@ -178,6 +190,7 @@ public class CleanTests
         var folder = CreateProject(host);
         var app = Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Server", "Contoso.Server.Api", "bin", "Debug")).FullName, "Contoso.Server.Api.exe");
         File.Copy(Path.Combine(Environment.SystemDirectory, "cmd.exe"), app);
+        host.Runner.On("git", "check-ignore", 0, "src/Server/Contoso.Server.Api/bin\0");
 
         using var process = Process.Start(new ProcessStartInfo(app) { UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, CreateNoWindow = true })!;
 
@@ -193,6 +206,141 @@ public class CleanTests
                 process.Kill();
             }
         }
+    }
+
+    [TestMethod]
+    [DataRow("tools", "")]
+    [DataRow(".claude/worktrees/cart/bin", ".claude/worktrees/cart/.git")]
+    public async Task Clean_Should_LeaveAnAppRunning_WhenItsFilesStay(string appFolder, string gitFile)
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows);
+        var folder = CreateProject(host);
+        var app = Path.Combine(Directory.CreateDirectory(Path.Combine(folder, appFolder)).FullName, "Contoso.Server.Api.exe");
+        File.Copy(Path.Combine(Environment.SystemDirectory, "cmd.exe"), app);
+
+        if (gitFile.Length > 0)
+        {
+            Write(folder, gitFile, "gitdir: ../../../.git/worktrees/cart");
+            Write(folder, "src/obj/project.assets.json", "{}");
+            host.Runner.On("git", "check-ignore", 0, "src/obj\0");
+        }
+
+        using var process = Process.Start(new ProcessStartInfo(app) { UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, CreateNoWindow = true })!;
+
+        try
+        {
+            Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
+            Assert.IsFalse(process.WaitForExit(TimeSpan.FromSeconds(1)), host.Output);
+            Assert.IsFalse(Directory.Exists(Path.Combine(folder, "src", "obj")));
+        }
+        finally
+        {
+            if (process.HasExited is false)
+            {
+                process.Kill();
+            }
+
+            process.WaitForExit();
+        }
+    }
+
+    [TestMethod]
+    public async Task Clean_Should_NameAnEditorThatHoldsAnOutput()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows);
+        var folder = CreateProject(host);
+        Write(folder, "src/Contoso.csproj", "<Project />");
+        var library = Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "bin")).FullName, "version.dll");
+        File.Copy(Path.Combine(Environment.SystemDirectory, "version.dll"), library);
+        host.Runner.On("git", "check-ignore", 0, "src/bin\0");
+
+        // Windows PowerShell stands in for an editor that loads one of the project's libraries
+        var editor = Path.Combine(host.Root, "notepad++.exe");
+        File.Copy(Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe"), editor);
+        var load = $"$kernel = Add-Type -PassThru -Name Kernel -MemberDefinition '[DllImport(\"kernel32\", CharSet = CharSet.Unicode)] public static extern IntPtr LoadLibrary(string path);'; $kernel::LoadLibrary('{library}'); Start-Sleep 120";
+        using var process = Process.Start(new ProcessStartInfo(editor, ["-NoProfile", "-EncodedCommand", Convert.ToBase64String(Encoding.Unicode.GetBytes(load))]) { UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true })!;
+
+        try
+        {
+            Assert.AreNotEqual("0", await process.StandardOutput.ReadLineAsync());
+
+            Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("clean", folder), host.Output);
+
+            Assert.IsFalse(process.HasExited, host.Output);
+            StringAssert.Contains(host.FlatOutput, $"notepad++ ({process.Id})");
+        }
+        finally
+        {
+            process.Kill();
+            process.WaitForExit();
+        }
+    }
+
+    [TestMethod]
+    public async Task Clean_Should_DeleteTheOutputsUnderAFolderWithAnyName()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var folder = CreateProject(host);
+        Write(folder, ".gitignore", "obj/\n");
+        await GitAsync(folder, "init", "-b", "main");
+        Write(folder, "src/Café/obj/project.assets.json", "{}");
+        Write(folder, "src/فروشگاه/obj/project.assets.json", "{}");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
+
+        Assert.IsFalse(Directory.Exists(Path.Combine(folder, "src", "Café", "obj")), host.Output);
+        Assert.IsFalse(Directory.Exists(Path.Combine(folder, "src", "فروشگاه", "obj")), host.Output);
+    }
+
+    [TestMethod]
+    public async Task Clean_Should_KeepTheRepositorysFilesOutOfItsLog()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.On("git", "check-ignore", 1);
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", CreateProject(host)), host.Output);
+
+        Assert.IsTrue(host.Runner.Calls.Single(call => call.Arguments[0] is "ls-files").Quiet);
+    }
+
+    [TestMethod]
+    public async Task Clean_Should_EndSoon_WhenManyFilesAreInUse()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows);
+        var folder = CreateProject(host);
+
+        for (var i = 0; i < 1000; i++)
+        {
+            Write(folder, $"src/obj/{i}.dll", "x");
+        }
+
+        host.Runner.On("git", "check-ignore", 0, "src/obj\0");
+        var held = Directory.GetFiles(Path.Combine(folder, "src", "obj")).Select(file => new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read)).ToList();
+        var stopwatch = Stopwatch.StartNew();
+
+        try
+        {
+            Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("clean", folder), host.Output);
+        }
+        finally
+        {
+            held.ForEach(file => file.Dispose());
+        }
+
+        Assert.IsLessThan(TimeSpan.FromSeconds(20), stopwatch.Elapsed);
     }
 
     [TestMethod]
