@@ -14,11 +14,18 @@ public partial class WebPushNotificationService : PushNotificationServiceBase
     {
         await WaitForActiveServiceWorker(cancellationToken);
 
+        var publicKey = clientWebSettings.AdsPushVapid!.PublicKey;
         var subscription = await push.GetSubscription();
+
+        // One made with a key the app has replaced gets no push, and the browser refuses another key while it is there.
+        if (subscription.ApplicationServerKey is { } key && key != publicKey.TrimEnd('=') && await push.Unsubscribe())
+        {
+            subscription = new();
+        }
 
         if (subscription.IsActive is false)
         {
-            subscription = await push.Subscribe(clientWebSettings.AdsPushVapid!.PublicKey);
+            subscription = await push.Subscribe(publicKey);
         }
 
         if (subscription.IsActive is false)

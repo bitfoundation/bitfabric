@@ -59,7 +59,7 @@ public static class MaterialDesignSystem
                     SelectedDayButton = "m3-day-selected"
                 }
             },
-            new BitDateRangePickerParams { Classes = new() { Root = "m3-float", Label = "m3-float-label", InputContainer = "m3-field-box m3-date-field", ErrorMessageContainer = Support } },
+            new BitDateRangePickerParams { Classes = new() { Root = "m3-float", Label = "m3-float-label", InputContainer = "m3-field-box m3-date-field", ErrorMessageContainer = Support, TodayDayButton = "m3-today", StartDayButton = "m3-day-selected", EndDayButton = "m3-day-selected" } },
             new BitCalendarParams { Classes = new() { TodayDayButton = "m3-today", SelectedDayButton = "m3-day-selected" } },
             new BitTimePickerParams { Classes = new() { Root = "m3-float", Label = "m3-float-label", InputContainer = "m3-field-box m3-date-field", ErrorMessageContainer = Support, DescriptionContainer = Support } },
             new BitCircularTimePickerParams { Classes = new() { Root = "m3-float", Label = "m3-float-label", InputContainer = "m3-field-box m3-date-field" } },
@@ -86,9 +86,9 @@ public static class MaterialDesignSystem
             new BitCardParams { Classes = new() { Root = "m3-surface-low" } },
             new BitAccordionListParams { Classes = new() { Root = "m3-accordion-list" } },
             new BitPanelParams { Classes = new() { Root = "m3-surface-low" } },
-            new BitDialogParams { Classes = new() { Root = "m3-surface-high", Header = "m3-dialog-header", Title = "m3-dialog-title", Body = "m3-dialog-body", ButtonsContainer = "m3-dialog-actions" } },
-            new BitModalParams { Classes = new() { Root = "m3-surface-high" } },
             // Material puts a dialog's confirming action last.
+            new BitDialogParams { Reversed = true, Classes = new() { Root = "m3-surface-high", Header = "m3-dialog-header", Title = "m3-dialog-title", Body = "m3-dialog-body", ButtonsContainer = "m3-dialog-actions" } },
+            new BitModalParams { Classes = new() { Root = "m3-surface-high" } },
             new BitMessageBoxParams { Reversed = true, Classes = new() { Root = "m3-message-box", Footer = "m3-message-box-actions", ActionButton = new() { Root = "m3-button" }, CloseButton = new() { Root = "m3-button" } } },
             new BitMarkdownEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", TextArea = "m3-editor-input" } },
             new BitRichTextEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", Editor = "m3-editor-input" } }

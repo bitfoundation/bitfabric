@@ -392,14 +392,7 @@ p {
     border-bottom: none;
 }
 
-// What stands in for a data grid's rows: in the middle of the screen, not of the wider grid under it, and closed as they are.
-.app-grid-message {
-    position: sticky;
-    box-sizing: border-box;
-    inset-inline-start: 0;
-    width: min(100%, 100vw - 2rem);
-}
-
+// And what stands in for its rows.
 [role="row"]:has(> .app-grid-message) {
     border-bottom: none;
 }

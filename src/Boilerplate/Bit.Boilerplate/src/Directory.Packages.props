@@ -91,6 +91,7 @@
         <PackageVersion Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="Bit.Bsync.Maui" Version="12.0.0-pre-03" />
         <PackageVersion Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="Bit.Bsync.Server.AspNetCore" Version="12.0.0-pre-03" />
         <PackageVersion Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="Bit.Bsync.Server.EntityFrameworkCore" Version="12.0.0-pre-03" />
+        <PackageVersion Condition=" ('$(offlineDb)' == 'true' OR '$(offlineDb)' == '') AND ('$(database)' == 'PostgreSQL' OR '$(database)' == '') " Include="Bit.Bsync.Server.PostgreSql" Version="12.0.0-pre-03" />
         <PackageVersion Condition=" '$(offlineDb)' == 'true' OR '$(offlineDb)' == ''" Include="Bit.Bsync.Storage.BlazeDb" Version="12.0.0-pre-03" />
         <PackageVersion Condition=" '$(signalR)' == 'true' OR '$(signalR)' == ''" Include="Microsoft.Azure.SignalR" Version="1.34.1" />
         <PackageVersion Condition=" ('$(signalR)' == 'true' OR '$(signalR)' == '') OR ('$(database)' == 'PostgreSQL' OR '$(database)' == '') OR ('$(database)' == 'SqlServer' OR '$(database)' == '') " Include="Microsoft.SemanticKernel.Connectors.HuggingFace" Version="1.83.0-preview" />

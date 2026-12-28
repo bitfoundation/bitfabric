@@ -19,6 +19,16 @@ public static class OfflineSyncExtensions
 
         services.AddBitBsyncServerServices(bsync => bsync
             .UseEntityFrameworkCore<AppDbContext>(sp => createDbContext = GetDbContextFactory(sp.GetRequiredService<DbContextOptions<AppDbContext>>()))
+            //#if (database == "PostgreSQL")
+            //#if (IsInsideProjectTemplate == true)
+            /*
+            //#endif
+            // Tells the devices connected to the app's other servers at once.
+            .UsePostgreSqlCommitHints(sp => sp.GetRequiredService<Npgsql.NpgsqlDataSource>())
+            //#if (IsInsideProjectTemplate == true)
+            */
+            //#endif
+            //#endif
             .AddUserItems<OfflineTodoItemDto, TodoItem>(OfflineSyncRoutes.TodoItems, AppFeatures.Todo.Todo_Manage_Self, UseConnection,
                 item => item.UserId, (item, userId) => item.UserId = userId,
                 items => items with { WriteHandler = new OfflineTodoItemPhotosWriteHandler(items.WriteHandler!, UseConnection) }));

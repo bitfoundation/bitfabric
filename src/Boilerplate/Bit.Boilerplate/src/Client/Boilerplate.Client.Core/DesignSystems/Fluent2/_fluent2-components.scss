@@ -31,8 +31,6 @@
     --bit-ButtonGroup-outline-active-background: var(--bit-clr-bg-pri-active);
     --bit-ButtonGroup-outline-disabled-background: var(--bit-clr-bg-dis);
     --bit-ButtonGroup-outline-disabled-border-color: var(--bit-clr-brd-dis);
-    // The group's own border is outside its buttons.
-    --bit-ButtonGroup-min-height: calc(#{$bit-size-control-md} - 2px);
 
     --bit-ToggleButton-icon-size: #{$bit-size-icon-md};
     @each $variant in (fill, outline) {
@@ -137,6 +135,7 @@
     --bit-SearchBox-icon-color: var(--bit-clr-fg-ter);
     --bit-SearchBox-hover-icon-color: var(--bit-clr-fg-ter);
     --bit-SearchBox-label-color: var(--bit-clr-fg-pri);
+    --bit-SearchBox-footer-font-size: 0.75rem;
     --bit-NumberField-background: var(--bit-clr-bg-pri);
     --bit-NumberField-color: var(--bit-clr-fg-pri);
     --bit-NumberField-placeholder-color: #{fluent2(colorNeutralForeground4)};
@@ -180,6 +179,7 @@
     --bit-DateRangePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
     --bit-DateRangePicker-icon-color: var(--bit-clr-fg-ter);
     --bit-DateRangePicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-DateRangePicker-error-font-size: 0.75rem;
     --bit-TimePicker-border-color: var(--bit-clr-brd-sec);
     --bit-TimePicker-hover-border-color: var(--bit-clr-brd-sec-hover);
     --bit-TimePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
@@ -206,6 +206,7 @@
     --bit-Checkbox-border-color: var(--bit-clr-brd-pri);
     --bit-Checkbox-hover-border-color: var(--bit-clr-brd-pri-hover);
     --bit-Checkbox-check-color: var(--bit-clr-pri-text);
+    --bit-Checkbox-error-color: #{fluent2(colorPaletteRedBorder2)};
     --bit-ChoiceGroup-padding: 0;
     --bit-ChoiceGroup-circle-color: var(--bit-clr-brd-pri);
     --bit-ChoiceGroup-circle-hover-color: var(--bit-clr-brd-pri-hover);
@@ -680,10 +681,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
 
     .fluent2-slider:has(input:disabled) {
         --bit-Slider-rail-color: #{fluent2(colorNeutralBackgroundDisabled)};
-    }
-
-    .fluent2-field-message {
-        font-size: 0.75rem;
     }
 
     // An open date picker draws its field's sides and icon in the brand; Fluent keeps them as at rest.

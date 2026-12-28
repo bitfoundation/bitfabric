@@ -220,7 +220,6 @@ public partial class GrowthPage
         {
             MaintainAspectRatio = false,
             Culture = culture,
-            Layout = new BitChartLayoutOptions { Padding = new BitChartPadding(4, 28, 4, 4) }, // The last month's label is centered on the curve's end
             Interaction = new BitChartInteractionOptions { Mode = BitChartInteractionMode.Index, Intersect = false },
             Plugins = new BitChartPluginOptions { Legend = new BitChartLegendOptions { Placement = BitPlacement.Bottom } },
             Scales =

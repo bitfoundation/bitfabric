@@ -71,8 +71,6 @@
     --bit-ButtonGroup-outline-disabled-border-color: #{md-on-surface(12%)};
     --bit-ButtonGroup-selected-background: #{md(primary)};
     --bit-ButtonGroup-selected-hover-background: #{md-layer(md(on-primary), md(primary), 8%)};
-    // The group's own border is outside its buttons.
-    --bit-ButtonGroup-min-height: calc(#{$bit-size-control-md} - 2px);
 
     --bit-MenuButton-outline-border-color: #{md(outline-variant)};
     --bit-MenuButton-outline-color: #{md(on-surface-variant)};
@@ -286,6 +284,10 @@
     --bit-DateRangePicker-day-font-size: 1rem;
     --bit-DateRangePicker-day-radius: #{$bit-shape-radius-full};
     --bit-DateRangePicker-day-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-DateRangePicker-today-background: transparent;
+    --bit-DateRangePicker-today-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-DateRangePicker-today-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-DateRangePicker-today-color: #{md(primary)};
     --bit-DateRangePicker-range-background: #{md(secondary-container)};
     --bit-DateRangePicker-range-radius: #{$bit-shape-radius-full};
     --bit-DateRangePicker-outside-day-color: #{md(on-surface-variant)};

@@ -69,6 +69,13 @@
     </PropertyGroup>
 <!--/+:msbuild-conditional:noEmit -->
 
+    <!--#if (framework == 'net11.0')-->
+    <ItemGroup>
+        <!-- Only blazorStart.ts and landing.js call it, which the trimming doesn't read. -->
+        <BitButilScriptModule Include="webAssembly" />
+    </ItemGroup>
+    <!--#endif-->
+
     <PropertyGroup>
         <LangVersion>14.0</LangVersion>
         <SupportedOSPlatformVersion Condition="$(TargetFramework.Contains('-ios'))">15.0</SupportedOSPlatformVersion>

@@ -69,7 +69,7 @@
 
 //#endif
 // The accent switcher sets bit's tokens from its own palette, inline on the body and in a stylesheet that outranks this
-// one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/15825
+// one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/16159
 @mixin material-bit-color-family($name, $fill, $on, $fg, $tint) {
     --bit-clr-#{$name}: #{$fill} !important;
     --bit-clr-#{$name}-hover: #{md-layer($on, $fill, 8%)} !important;

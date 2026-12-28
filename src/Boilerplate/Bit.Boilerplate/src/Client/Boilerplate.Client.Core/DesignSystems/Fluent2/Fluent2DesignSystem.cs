@@ -26,9 +26,6 @@ public static class Fluent2DesignSystem
     };
 
     //#endif
-    // The message under a field, for the components without a variable for its size.
-    private const string Message = "fluent2-field-message";
-
     public static IEnumerable<IBitComponentParams> CreateParameters()
     {
         BitNavClassStyles navClasses = new() { SelectedItemContainer = "fluent2-nav-selected bit-icon-filled", SelectedItem = "fluent2-nav-selected-text" };
@@ -40,10 +37,10 @@ public static class Fluent2DesignSystem
             new BitToggleButtonParams { Classes = new() { Root = "fluent2-button", Text = "fluent2-control-text" } },
             new BitButtonGroupParams { Classes = new() { Root = "fluent2-group", Text = "fluent2-control-text", ToggledButton = "fluent2-group-selected" } },
             new BitTextFieldParams { Classes = new() { FieldGroup = "fluent2-field" } },
-            new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "fluent2-field", ErrorMessageContainer = Message, DescriptionContainer = Message } },
+            new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "fluent2-field" } },
             new BitNumberFieldParams { Classes = new() { InputContainer = "fluent2-field" } },
             new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear" } },
-            new BitDateRangePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear", ErrorMessageContainer = Message } },
+            new BitDateRangePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear" } },
             new BitTimePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", InputClearButton = "fluent2-date-clear" } },
             new BitCircularTimePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon" } },
             new BitTagsInputParams { Classes = new() { InputContainer = "fluent2-field" } },
