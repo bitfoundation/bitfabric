@@ -88,11 +88,6 @@
             (document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover');
     </Script>
 
-    @*#if (captcha == "reCaptcha")*@
-    <Link rel="preconnect" Href="https://www.google.com" />
-    <Link rel="preconnect" Href="https://www.gstatic.com" crossorigin />
-    @*#endif*@
-
     <Link rel="preconnect" Href="@absoluteServerAddress.ToString()" />@* for PWA *@
 
     <Link rel="icon" Href="favicon.ico" type="image/x-icon" />
