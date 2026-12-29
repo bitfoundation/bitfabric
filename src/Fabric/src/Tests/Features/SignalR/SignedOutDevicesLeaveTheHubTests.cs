@@ -67,14 +67,7 @@ public class SignedOutDevicesLeaveTheHubTests
 
             pubSubService.Publish(SharedAppMessages.SESSION_REVOKED, JsonSerializer.SerializeToElement(sessionId));
 
-            var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(15);
-
-            while (await storageService.GetItem("refresh_token") is not null)
-            {
-                Assert.IsLessThan(deadline, DateTimeOffset.UtcNow, "The revocation of this very session didn't sign it out.");
-
-                await Task.Delay(TimeSpan.FromMilliseconds(50), cancellationToken);
-            }
+            await WaitUntilSignedOut(storageService, cancellationToken);
         }
 
         // ---- The device of a session that ended says so ----
@@ -90,7 +83,7 @@ public class SignedOutDevicesLeaveTheHubTests
             }
 
             Assert.AreEqual(AppStrings.SessionNoLongerValidMessage, await MessageOnceRevoked(client, sessionId, cancellationToken));
-            Assert.IsNull(await client.Services.GetRequiredService<IStorageService>().GetItem("refresh_token"));
+            await WaitUntilSignedOut(client.Services.GetRequiredService<IStorageService>(), cancellationToken); // The message comes first.
         }
 
         // ---- A signed-out device's token connects to the hub no more, nor does an open connection switch to it ----
@@ -130,6 +123,18 @@ public class SignedOutDevicesLeaveTheHubTests
         await closed.Task.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken);
 
         Assert.AreEqual(HubConnectionState.Disconnected, anonymousConnection.State, "An open connection switched to a signed-out session's token.");
+    }
+
+    private static async Task WaitUntilSignedOut(IStorageService storageService, CancellationToken cancellationToken)
+    {
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(15);
+
+        while (await storageService.GetItem("refresh_token") is not null)
+        {
+            Assert.IsLessThan(deadline, DateTimeOffset.UtcNow, "The revocation of this very session didn't sign it out.");
+
+            await Task.Delay(TimeSpan.FromMilliseconds(50), cancellationToken);
+        }
     }
 
     /// <summary>What the app on <paramref name="client"/> shows once it hears that its session ended.</summary>
