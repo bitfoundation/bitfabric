@@ -4234,6 +4234,24 @@
         ]
       }
     },
+    "/api/v1/User/RevokeOtherSessions": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "The user's own button in Settings, and every change that renews their security stamp, after which this session ends at\r\nits next refresh. An app connected over OAuth keeps its own rules.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/User/UpdateSession": {
       "post": {
         "tags": [

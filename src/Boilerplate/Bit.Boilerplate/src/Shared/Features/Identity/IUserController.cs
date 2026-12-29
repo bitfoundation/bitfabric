@@ -21,6 +21,9 @@ public interface IUserController : IAppController
     Task RevokeSession(Guid id, CancellationToken cancellationToken);
 
     [HttpPost]
+    Task RevokeOtherSessions(CancellationToken cancellationToken);
+
+    [HttpPost]
     Task UpdateSession(UpdateUserSessionRequestDto request, CancellationToken cancellationToken);
 
     [HttpPut]

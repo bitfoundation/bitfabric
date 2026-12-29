@@ -18,6 +18,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 <!--#if (signalR == true)-->
   - A revoked device that is online signs out at once, saying the same, and its realtime connection is dropped.
 <!--#endif-->
+  - **Sign out of all other devices**, above the other sessions, asks first and ends them all at once. It takes elevated access too, and keeps this device and the authorized apps.
   - Acceptance: `/pages/settings?sw-section=sessions` shows the list, and `&sw-confirm=ask` the prompt that revoking opens first.
 - **A new password, a reset, turning two-factor on or off, a new authenticator key or a new email or phone number signs out every device.** Every other session ends at once, as if it were revoked; this one ends at its next refresh, and so do the connected apps' (`connected-apps.md`).
 - **Disabling a user ends every session of theirs** (`users-and-groups.md`), their connected apps' included. Their devices say that the account is disabled as they sign out.
