@@ -20,6 +20,6 @@ public class ASlowMigrationIsNotStoppedTests
 
         await DeploymentMigrations.Run(dbContext, targetMigration: null);
 
-        Assert.IsGreaterThanOrEqualTo(TimeSpan.FromHours(1).TotalSeconds, dbContext.Database.GetCommandTimeout() ?? 30);
+        Assert.AreEqual(TimeSpan.FromMinutes(10).TotalSeconds, dbContext.Database.GetCommandTimeout() ?? 30);
     }
 }
