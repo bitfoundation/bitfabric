@@ -81,6 +81,48 @@ public class PrerenderedPagesDontCallTheApiTwiceTests
     }
 
     /// <summary>
+    /// A service worker that works offline too keeps a pre-rendered page on the device, with the answers of the day it was
+    /// kept. Opened later, the app asks the api again, and keeps to those answers without a connection.
+    /// </summary>
+    [TestMethod]
+    [DataRow(0, true, "from the page")]
+    [DataRow(1, true, "from the api")]
+    [DataRow(1, false, "from the page")]
+    public async Task AKeptPagesAnswers_Should_BeAskedForAgain(int daysKept, bool isOnline, string expected)
+    {
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly);
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
+            configuration["WebAppRender:ServiceWorkerMode"] = nameof(ServiceWorkerMode.FullOffline);
+        }).Start(TestContext.CancellationToken);
+
+        var store = new InMemoryStateStore();
+
+        await using (var scope = server.WebApp.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<IPrerenderStateService>().GetValue("user", () => Task.FromResult<UserDto?>(new() { UserName = "from the page" }));
+
+            await using var bunit = new Bunit.BunitContext();
+            await scope.ServiceProvider.GetRequiredService<ComponentStatePersistenceManager>().PersistStateAsync(store, bunit.Renderer);
+        }
+
+        var page = await store.GetPersistedStateAsync();
+        const string timeKey = WebClientPrerenderStateService.PageTimeKey;
+        page[timeKey] = JsonSerializer.SerializeToUtf8Bytes(JsonSerializer.Deserialize<long>(page[timeKey]) - (long)TimeSpan.FromDays(daysKept).TotalSeconds);
+
+        var clientStateManager = new ComponentStatePersistenceManager(NullLogger<ComponentStatePersistenceManager>.Instance);
+        await clientStateManager.RestoreStateAsync(store);
+
+        var clientPrerenderState = new WebClientPrerenderStateService(server.WebApp.Services.GetRequiredService<JsonSerializerOptions>(), A.Fake<IAuthTokenProvider>(), clientStateManager.State);
+        var user = await clientPrerenderState.GetValue("user", () => isOnline ? Task.FromResult<UserDto?>(new() { UserName = "from the api" }) : throw new TransientException("offline"));
+
+        Assert.IsNotNull(user);
+        Assert.AreEqual(expected, user.UserName);
+    }
+
+    /// <summary>
     /// A circuit takes what the prerender left and keeps nothing more. It kept every api answer until it ended, and pausing
     /// it persisted them all, so the resumed page read answers saved hours before instead of asking the api.
     /// </summary>

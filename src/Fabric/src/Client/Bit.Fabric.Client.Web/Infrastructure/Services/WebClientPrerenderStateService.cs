@@ -11,6 +11,11 @@ namespace Bit.Fabric.Client.Web.Infrastructure.Services;
 public partial class WebClientPrerenderStateService(JsonSerializerOptions jsonSerializerOptions, IAuthTokenProvider authTokenProvider,
     PersistentComponentState? persistentComponentState = null) : IPrerenderStateService
 {
+    /// <summary>Where WebServerPrerenderStateService says when a page that is kept on the device was made.</summary>
+    public const string PageTimeKey = "time";
+
+    private bool? isOutdated;
+
     public async Task<T?> GetValue<T>(Func<Task<T?>> factory,
         [CallerLineNumber] int lineNumber = 0,
         [CallerMemberName] string memberName = "",
@@ -23,11 +28,21 @@ public partial class WebClientPrerenderStateService(JsonSerializerOptions jsonSe
 
     public async Task<T?> GetValue<T>(string key, Func<Task<T?>> factory)
     {
-        if (persistentComponentState!.TryTakeFromJson(await KeyForCaller(authTokenProvider, key), out JsonElement value)) return value.Deserialize(jsonSerializerOptions.GetTypeInfo<T>());
+        key = await KeyForCaller(authTokenProvider, key);
 
-        var result = await factory();
+        // A page the service worker kept on the device can carry answers of days ago.
+        isOutdated ??= persistentComponentState!.TryTakeFromJson(PageTimeKey, out JsonElement time)
+            && DateTimeOffset.UtcNow.ToUnixTimeSeconds() - time.GetInt64() > 5 * 60;
 
-        return result;
+        if (persistentComponentState!.TryTakeFromJson(key, out JsonElement value) is false) return await factory();
+
+        try
+        {
+            if (isOutdated is true) return await factory();
+        }
+        catch (TransientException) { } // Without a connection, the kept answer still shows.
+
+        return value.Deserialize(jsonSerializerOptions.GetTypeInfo<T>());
     }
 
     /// <summary>
