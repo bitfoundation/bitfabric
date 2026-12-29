@@ -213,7 +213,7 @@ public partial class LicenseController : AppControllerBase, ILicenseController
                 license.FirstCommit,
                 license.IssuedOn,
                 license.ExpiresOn,
-                IssuedBy = license.IssuedBy == null ? null : license.IssuedBy.FullName ?? license.IssuedBy.UserName,
+                IssuedBy = license.IssuedBy == null ? null : license.IssuedBy.FullName ?? license.IssuedBy.Email ?? license.IssuedBy.PhoneNumber ?? license.IssuedBy.UserName,
                 license.Document
             })
             .ToListAsync(cancellationToken);
