@@ -4279,19 +4279,6 @@
         ]
       }
     },
-    "/api/v1/User/DeleteAccessTokenCookie": {
-      "post": {
-        "tags": [
-          "User"
-        ],
-        "summary": "For a browser nobody is signed in to any more, such as after a lock. The session goes on.",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/v1/User/Update": {
       "put": {
         "tags": [
