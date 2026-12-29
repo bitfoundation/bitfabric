@@ -36,10 +36,32 @@ public class AiChatPanelStatesTests : AiChatPanelTestBase
         await Page.WaitForBlazorInteractive();
         Assert.IsTrue(await IsKeptOnTheDevice(Question));
 
-        await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
-        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
+        await SignOut();
 
         await WaitUntilErasedFromTheDevice();
+    }
+
+    /// <summary>The next person at an open chat starts with an empty one, which the device keeps for them as it did before.</summary>
+    [TestMethod]
+    public async Task AnOpenChat_Should_KeepTheNextPersonsConversation()
+    {
+        var chatClient = new TestChatClient();
+        await using var server = await StartServer(chatClient);
+        await (await TestUser.Create(server, TestContext.CancellationToken)).SignIn(Page, server);
+
+        var panel = await OpenChatPanel();
+        await SendChatMessage(panel, Question, chatClient);
+        await WaitUntilKeptOnTheDevice(Question);
+        await Page.Keyboard.PressAsync("Escape");
+
+        await SignOut();
+        await WaitUntilErasedFromTheDevice();
+
+        const string nextQuestion = "Where are my devices?";
+        panel = await OpenChatPanel();
+        await SendChatMessage(panel, nextQuestion, chatClient);
+        await WaitUntilKeptOnTheDevice(nextQuestion);
+        Assert.IsFalse(await IsKeptOnTheDevice(Question));
     }
 
     /// <summary>In WebAssembly the chat's own files are downloaded as the panel opens.</summary>
@@ -78,6 +100,12 @@ public class AiChatPanelStatesTests : AiChatPanelTestBase
             }).Start(TestContext.CancellationToken);
 
         return server;
+    }
+
+    private async Task SignOut()
+    {
+        await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
+        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
     }
 
     private async Task WaitUntilErasedFromTheDevice()

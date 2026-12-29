@@ -20,7 +20,6 @@ public partial class AppAiChatPanel
 
     [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
-    [AutoInject] private IndexedDb indexedDb = default!;
 
     //#if (multitenant == true)
     [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
@@ -50,7 +49,6 @@ public partial class AppAiChatPanel
     private IAppAiChat? chat;
     private string? initialPrompt;
     private AppAiChatStatus status = new();
-    private Guid? lastUserId;
 
     /// <summary>
     /// The panel is widened to the whole viewport, for a long answer or a wide code block. It outlives a close and a
@@ -99,21 +97,6 @@ public partial class AppAiChatPanel
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
 
         return base.OnInitAsync();
-    }
-
-    protected override async Task OnParamsSetAsync()
-    {
-        await base.OnParamsSetAsync();
-
-        var user = (await AuthenticationStateTask).User;
-        var previousUserId = lastUserId;
-        lastUserId = user.IsAuthenticated() ? user.GetUserId() : null;
-
-        // An open chat erases the previous user's conversation itself (See AppAiChat.SyncHistoryOwner)
-        if (chat is null && previousUserId is not null && previousUserId != lastUserId && await indexedDb.IsSupported())
-        {
-            await indexedDb.DeleteDatabase(AppAiChat.HistoryDatabase);
-        }
     }
 
     private async Task Open()

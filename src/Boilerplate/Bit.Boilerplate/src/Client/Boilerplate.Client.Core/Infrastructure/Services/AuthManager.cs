@@ -389,25 +389,32 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
             await WriteActiveTokens(nextUserSession.AccessToken, nextUserSession.RefreshToken, persistent);
 
             activeAccountProfile = nextUserSession;
-
-            //#if (signalR == true)
-            // The next account's pages are built anew, so its AppAiChatPanel can't tell that the user changed
-            try
-            {
-                if (await indexedDb.IsSupported())
-                {
-                    await indexedDb.DeleteDatabase(AppAiChat.HistoryDatabase);
-                }
-            }
-            catch (Exception exp)
-            {
-                exceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None); // Signing out goes on
-            }
-            //#endif
         }
+
+        //#if (signalR == true)
+        await EraseAiChatConversation();
+        //#endif
 
         await NotifyActiveAccountChanged(softRestartOnSwitch: nextUserSession is not null);
     }
+
+    //#if (signalR == true)
+    /// <summary>The conversation the AI chat keeps on this device goes with the account that wrote it, even when the chat isn't open.</summary>
+    private async Task EraseAiChatConversation()
+    {
+        try
+        {
+            if (await indexedDb.IsSupported())
+            {
+                await indexedDb.DeleteDatabase(AppAiChat.HistoryDatabase);
+            }
+        }
+        catch (Exception exp)
+        {
+            exceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None); // Signing out goes on
+        }
+    }
+    //#endif
 
     private async Task<bool> IsCurrentSession(string? accessToken)
     {
