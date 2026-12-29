@@ -298,6 +298,12 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>Melden Sie sich an, um ein Bild mit Ihrer Nachricht zu senden.</value>
   </data>
+  <data name="AiChatPanelAiAssistant" xml:space="preserve">
+    <value>KI-Assistent</value>
+  </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>Die Antwort wurde zu lang und endet hier. Fragen Sie nach dem Rest.</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hallo{0}! Ich bin {1}. Wobei kann ich Ihnen helfen?</value>
   </data>

@@ -298,6 +298,12 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>برای ارسال تصویر همراه پیام خود وارد شوید.</value>
   </data>
+  <data name="AiChatPanelAiAssistant" xml:space="preserve">
+    <value>دستیار AI</value>
+  </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>پاسخ خیلی طولانی شد و همین‌جا قطع شد. بقیه‌اش را بخواهید.</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>سلام{0}! من {1} هستم. چه کمکی از دستم برمی‌آید؟</value>
   </data>

@@ -298,6 +298,12 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>登录后即可在消息中附带图片。</value>
   </data>
+  <data name="AiChatPanelAiAssistant" xml:space="preserve">
+    <value>AI 助手</value>
+  </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>回答过长，到此为止。你可以让它继续。</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>您好{0}！我是 {1}。有什么可以帮您？</value>
   </data>

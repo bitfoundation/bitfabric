@@ -280,6 +280,9 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>Connectez-vous pour envoyer une image avec votre message.</value>
   </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>La réponse est devenue trop longue et s’arrête ici. Demandez la suite.</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Salutations{0}! Je suis là pour rendre votre expérience d'application géniale ! Une question ou besoin d'aide ?</value>
   </data>

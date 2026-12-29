@@ -150,7 +150,15 @@ public partial class AppChatbot
                         await events.WriteAsync(new BitAiToolResultEvent(result.ToolCallId, BitAiToolOutcome.Success(shown)), cancellationToken);
                         continue;
 
-                    case BitAiMessageCompletedEvent when Signed(answer.ToString(), turn.Shown, startedAt) is { } signed:
+                    case BitAiMessageCompletedEvent when string.IsNullOrWhiteSpace(answer.ToString()) && turn.ToolRanSinceText is false:
+                        await events.WriteAsync(Failure(string.Empty, retryable: true), cancellationToken);
+                        return;
+
+                    case BitAiMessageCompletedEvent completed when Signed(answer.ToString(), turn.Shown, startedAt) is { } signed:
+                        if (completed.FinishReason is BitAiFinishReason.Length)
+                        {
+                            await events.WriteAsync(new BitAiTextDeltaEvent($"\n\n*{localizer[nameof(AppStrings.AiChatAnswerCutOff)]}*"), cancellationToken);
+                        }
                         await events.WriteAsync(signed, cancellationToken);
                         break;
                 }
@@ -219,6 +227,14 @@ public partial class AppChatbot
             {
                 ChatbotMetrics.RecordChatUsage(usage.Details, supportAgent?.Name, appSettings.AI?.OpenAI?.ChatModel);
             }
+
+#pragma warning disable OPENAI001 // The Responses api's updates are still marked experimental.
+            // Microsoft.Extensions.AI gives an answer the Responses api cut short no finish reason
+            if (update.RawRepresentation is OpenAI.Responses.StreamingResponseIncompleteUpdate { Response.IncompleteStatusDetails.Reason: var reason } && reason == OpenAI.Responses.ResponseIncompleteStatusReason.MaxOutputTokens)
+            {
+                update.FinishReason = ChatFinishReason.Length;
+            }
+#pragma warning restore OPENAI001
 
             yield return update;
         }

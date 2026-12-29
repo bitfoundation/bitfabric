@@ -197,7 +197,11 @@ public partial class AppAiChat : IAppAiChat
 
         await RefreshRequestContext();
 
-        await session.SubmitAsync(prompt);
+        var answering = session.SubmitAsync(prompt);
+
+        await SaveHistory();
+
+        await answering;
     }
 
     /// <summary>Starts over: stops the answer, the reading and the call, and forgets the conversation on this device too.</summary>
@@ -259,7 +263,11 @@ public partial class AppAiChat : IAppAiChat
             await RefreshRequestContext();
 
             // The images went up as they were picked (See UploadImage), so the message carries only their ids
-            if (await session!.SubmitAsync(submission.Text, submission.Attachments) is null)
+            var answering = session!.SubmitAsync(submission.Text, submission.Attachments);
+
+            await SaveHistory(); // A reload before the answer is complete keeps the question
+
+            if (await answering is null)
             {
                 submission.Reject();
             }
