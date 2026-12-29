@@ -74,9 +74,11 @@ public class RemoveTests
 
         host.Runner.On("git", "status --porcelain", 0, "");
         host.Runner.On("git", "rev-list --count @{u}", 128, "fatal: no upstream configured for branch 'develop'");
+        host.Runner.On("git", "rev-list --count HEAD --not --remotes", 0, "3\n");
 
         Assert.AreEqual(0, await host.RunAsync("remove", folder));
-        Assert.HasCount(2, Lines(prompter.Prompts[^1].Question), "A branch with no upstream, then the question.");
+        Assert.HasCount(2, Lines(prompter.Prompts[^1].Question), "The commits of a branch with no upstream, then the question.");
+        StringAssert.Contains(prompter.Prompts[^1].Question, "3 commits");
 
         foreach (var file in Directory.EnumerateFiles(Path.Combine(folder, ".git"), "*", SearchOption.AllDirectories))
         {
@@ -98,7 +100,7 @@ public class RemoveTests
         var prompter = new ScriptedPrompter().On("Delete", false);
         using var host = new TestHost(HostOs.Linux, prompter: prompter);
         var folder = CreateProject(host);
-        var cart = Path.Combine(host.WorkingDirectory, "Contoso-cart");
+        var cart = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso-cart")).FullName;
         InARepository(host, folder);
         host.Runner.On("git", "rev-list --count @{u}", 0, "0\n");
         host.Runner.On("git", "rev-list --count --branches", 0, "3\n");
@@ -117,6 +119,11 @@ public class RemoveTests
             branch refs/heads/gone
             prunable gitdir file points to non-existent location
 
+            worktree {Path.Combine(host.WorkingDirectory, "Contoso-unplugged").Replace('\\', '/')}
+            HEAD 2b3c4d5e
+            branch refs/heads/unplugged
+            locked
+
             """);
 
         Assert.AreEqual(0, await host.RunAsync("remove", folder));
@@ -126,6 +133,7 @@ public class RemoveTests
         StringAssert.Contains(question, "3 commits");
         StringAssert.Contains(question, cart);
         Assert.DoesNotContain("Contoso-gone", question, "A worktree git can prune loses nothing.");
+        Assert.DoesNotContain("Contoso-unplugged", question, "Nor does one whose folder isn't there.");
         Assert.IsTrue(File.Exists(Path.Combine(folder, "Contoso.Web.slnf")));
     }
 
@@ -266,8 +274,15 @@ public class RemoveTests
         Assert.AreEqual(0, await host.RunAsync("remove", worktrees[0]), host.Output);
 
         question = prompter.Prompts[^1].Question;
-        Assert.HasCount(2, Lines(question), "A branch with no upstream, then the question.");
+        Assert.HasCount(1, Lines(question), "A new branch without commits loses nothing.");
+
+        await GitAsync(worktrees[0], "commit", "--allow-empty", "-m", "Local work");
+        Assert.AreEqual(0, await host.RunAsync("remove", worktrees[0]), host.Output);
+
+        question = prompter.Prompts[^1].Question;
+        Assert.HasCount(2, Lines(question), "The commit no remote has, then the question.");
         StringAssert.Contains(Lines(question)[0], "local");
+        StringAssert.Contains(Lines(question)[0], "1 commit");
 
         Assert.IsTrue(Directory.Exists(ahead));
         Assert.IsTrue(Directory.Exists(worktrees[0]));
@@ -831,6 +846,138 @@ public class RemoveTests
     /// <summary>
     /// The home folder's Documents, through a link whose target is itself through a link: links/view leads to links/parents/home, and links/parents to the folder that holds home.
     /// </summary>
+    [TestMethod]
+    [DataRow("remove", "--yes")]
+    [DataRow("remove", "", "--yes")]
+    [DataRow("remove", "")]
+    public async Task Remove_Should_NeedTheFoldersNameWithYes(params string[] arguments)
+    {
+        // An empty name is a script's variable that isn't set: bit remove "$FOLDER" --yes
+        using var host = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter().On("Delete", true));
+        var file = Path.Combine(host.WorkingDirectory, "notes.txt");
+        File.WriteAllText(file, "x");
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync(arguments), host.Output);
+
+        Assert.IsTrue(File.Exists(file), "It deleted the current folder.");
+    }
+
+    [TestMethod]
+    public async Task Remove_Should_NameTheRepositoriesInTheFolder()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var folder = Path.Combine(host.WorkingDirectory, "Contoso.Worktrees");
+        Write(Path.Combine(folder, "cart", ".git"), "gitdir: ../../Contoso/.git/worktrees/cart");
+        Write(Path.Combine(folder, "orders", ".git"), "gitdir: ../../Contoso/.git/worktrees/orders");
+        Write(Path.Combine(folder, "notes", "todo.md"), "");
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("remove", folder));
+
+        StringAssert.Contains(host.FlatOutput, "cart, orders");
+    }
+
+    [TestMethod]
+    public async Task Remove_Should_SayThatItCouldntCheck_WhenGitRefusesTheRepository()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var folder = CreateProject(host);
+        host.Runner.On("git", "rev-parse", 128, "fatal: detected dubious ownership in repository at '/work/Contoso'");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("remove", folder));
+
+        StringAssert.Contains(host.FlatOutput, "bit couldn't check everything deleting it would lose");
+    }
+
+    [TestMethod]
+    public async Task Remove_Should_SeeANewFile_WhenGitIsSetToHideThem()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var (main, _) = await CreateRepositoryAsync(host);
+        await GitAsync(main, "config", "status.showUntrackedFiles", "no");
+        Write(Path.Combine(main, "cart.md"), "# Cart");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("remove", main), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "changes that aren't committed");
+    }
+
+    [TestMethod]
+    public async Task Remove_Should_SayThatTheFilesGitIgnoresGoToo()
+    {
+        var prompter = new ScriptedPrompter().On("Delete", false);
+        using var host = new TestHost(HostOs.Linux, prompter: prompter);
+        var folder = CreateProject(host);
+        InARepository(host, folder);
+        host.Runner.On("git", "rev-list", 0, "0\n");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("remove", folder));
+
+        StringAssert.Contains(prompter.Prompts.Single().Question, "git ignores");
+
+        using var unattended = new TestHost(HostOs.Linux);
+        folder = CreateProject(unattended);
+        InARepository(unattended, folder);
+
+        Assert.AreEqual(CliApp.ExitUsage, await unattended.RunAsync("remove", folder));
+
+        StringAssert.Contains(unattended.FlatOutput, "git ignores");
+    }
+
+    [TestMethod]
+    public async Task Remove_Should_NameTheStash_WhenGitStatusIsSlow()
+    {
+        var prompter = new ScriptedPrompter().On("Delete", false);
+        using var host = new TestHost(HostOs.Linux, prompter: prompter, variables: new Dictionary<string, string> { [RemoveCommand.WaitLimitVariable] = "2" });
+        var folder = CreateProject(host);
+        InARepository(host, folder);
+        host.Runner.On("git", "rev-list", 0, "0\n");
+        host.Runner.On("git", "stash list", 0, "stash@{0}: WIP on develop\n");
+        host.Runner.OnAsync("git", "status --porcelain", async (spec, token) =>
+        {
+            await Task.Delay(spec.Timeout!.Value, token);
+            return new ProcessResult { ExitCode = -1, TimedOut = true };
+        });
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("remove", folder));
+
+        StringAssert.Contains(prompter.Prompts.Single().Question, "stashed changes");
+        StringAssert.Contains(prompter.Prompts.Single().Question, "couldn't check everything");
+    }
+
+    [TestMethod]
+    public void Remove_Should_KeepAMountedDrive()
+    {
+        if (OperatingSystem.IsWindows())
+            return;
+
+        using var host = new TestHost();
+
+        foreach (var drive in new[] { "/mnt/c", "/Volumes/Backup" })
+        {
+            Assert.IsNotNull(RemoveCommand.KeptFolder(host.Services, drive, drive), drive);
+        }
+
+        Assert.IsNotNull(RemoveCommand.KeptFolder(host.Services, "/app", "/app"));
+        Assert.IsNull(RemoveCommand.KeptFolder(host.Services, "/app", "/app", isProject: true));
+    }
+
+    [TestMethod]
+    public void FolderRemover_Should_StopWhenItsCanceled()
+    {
+        using var host = new TestHost();
+        var folder = CreateFiles(host, 10);
+
+        Assert.ThrowsExactly<OperationCanceledException>(() => FolderRemover.Delete(folder, null, new CancellationToken(canceled: true)));
+
+        Assert.HasCount(10, Directory.GetFiles(folder));
+    }
+
     private static string ThroughLinks(TestHost host, string links)
     {
         Directory.CreateDirectory(Path.Combine(host.Home, "Documents"));
@@ -942,7 +1089,7 @@ public class RemoveTests
             held.ForEach(file => file.Dispose());
         }
 
-        StringAssert.Contains(host.FlatOutput, "Close the apps that use these files");
+        StringAssert.Contains(host.FlatOutput, $"Close the apps that use these files, then run bit remove {folder} again.");
         Assert.IsLessThan(TimeSpan.FromSeconds(8), stopwatch.Elapsed, "bit remove waited more than its 3 seconds, with some time for itself.");
     }
 

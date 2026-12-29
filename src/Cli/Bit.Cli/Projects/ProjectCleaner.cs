@@ -124,44 +124,51 @@ public static class ProjectCleaner
     /// </summary>
     public static async Task<BuildOutputs> ChooseAsync(CliServices cli, string root, IReadOnlyList<BuildOutput> found, CancellationToken cancellationToken)
     {
-        var paths = found.SelectMany(output => new[] { output.Path, Path.GetDirectoryName(output.Path)! }).Append(root).Select(FromRoot).Distinct();
+        var (ignored, said) = await IgnoredAsync(cli, root, found.SelectMany(output => new[] { output.Path, Path.GetDirectoryName(output.Path)! }).Append(root), cancellationToken);
 
+        if (ignored is null)
+            return new(IsInRepository(root) ? [] : [.. found.Where(output => output.IsCertain)], null, said);
+
+        var chosen = found.Where(output => ignored.Contains(FromRoot(root, output.Path)) && (output.IsCertain || ignored.Contains(FromRoot(root, Path.GetDirectoryName(output.Path)!)) is false)).ToList();
+        var whole = chosen.Where(output => output.IsFolder).Select(output => output.Path).ToList();
+
+        return new([.. chosen.Where(output => whole.Any(folder => ProjectProcesses.IsUnder(output.Path, folder)) is false)], ignored.Contains(".") ? null : await SubmodulesAsync(cli, root, cancellationToken));
+    }
+
+    /// <summary>Those of the paths that git ignores, relative to the root, or what git said when it can't tell.</summary>
+    private static async Task<(IReadOnlySet<string>? Ignored, string? GitSaid)> IgnoredAsync(CliServices cli, string root, IEnumerable<string> paths, CancellationToken cancellationToken)
+    {
         var result = await cli.Runner.RunAsync(new ProcessSpec
         {
             FileName = "git",
             Arguments = ["check-ignore", "-z", "--stdin"],
             WorkingDirectory = root,
-            StandardInput = string.Join('\0', paths) + '\0',
+            StandardInput = string.Join('\0', paths.Select(path => FromRoot(root, path)).Distinct()) + '\0',
             Timeout = TimeSpan.FromMinutes(2)
         }, cancellationToken);
 
         // check-ignore exits with 1 when it ignores none of them
-        if (result.NotFound || result.TimedOut || result.ExitCode is not (0 or 1))
-        {
-            var said = result.NotFound ? "git isn't installed" : result.OutputLines.FirstOrDefault()?.Replace("fatal: ", "", StringComparison.Ordinal) ?? "git didn't answer";
-            return new(IsInRepository(root) ? [] : [.. found.Where(output => output.IsCertain)], null, said);
-        }
-
-        var ignored = result.Output.Split('\0').Select(path => path.Trim('\r', '\n')).ToHashSet(StringComparer.Ordinal);
-        var chosen = found.Where(output => ignored.Contains(FromRoot(output.Path)) && (output.IsCertain || ignored.Contains(FromRoot(Path.GetDirectoryName(output.Path)!)) is false)).ToList();
-        var whole = chosen.Where(output => output.IsFolder).Select(output => output.Path).ToList();
-
-        return new([.. chosen.Where(output => whole.Any(folder => ProjectProcesses.IsUnder(output.Path, folder)) is false)], ignored.Contains(".") ? null : await SubmodulesAsync(cli, root, cancellationToken));
-
-        string FromRoot(string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
+        return result.NotFound || result.TimedOut || result.ExitCode is not (0 or 1)
+            ? (null, GitSaid(result))
+            : (result.Output.Split('\0').Select(path => path.Trim('\r', '\n')).ToHashSet(StringComparer.Ordinal), null);
     }
+
+    private static string FromRoot(string root, string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
+
+    /// <summary>Why git didn't answer.</summary>
+    public static string GitSaid(ProcessResult result) => result.NotFound ? "git isn't installed" : result.OutputLines.FirstOrDefault()?.Replace("fatal: ", "", StringComparison.Ordinal) ?? "git didn't answer";
 
     private static async Task<IReadOnlySet<string>?> SubmodulesAsync(CliServices cli, string root, CancellationToken cancellationToken)
     {
         const string submoduleMode = "160000 ";
 
-        var result = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["ls-files", "--stage", "-z"], WorkingDirectory = root, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
+        var result = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["ls-files", "--stage", "-z"], WorkingDirectory = root, Quiet = true, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
 
         return result.Succeeded is false ? null : result.Output.Split('\0').Select(line => line.Trim('\r', '\n')).Where(line => line.StartsWith(submoduleMode, StringComparison.Ordinal))
             .Select(line => Path.GetFullPath(line[(line.IndexOf('\t') + 1)..], root)).ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 
-    private static bool IsInRepository(string folder)
+    public static bool IsInRepository(string folder)
     {
         for (var current = new DirectoryInfo(folder); current is not null; current = current.Parent)
         {
@@ -235,22 +242,27 @@ public static class ProjectCleaner
         _ => $"{bytes} bytes"
     };
 
-    /// <summary>Deletes the empty folders under <paramref name="root"/>, which git keeps none of but a submodule's, and says how many.</summary>
-    public static int DeleteEmptyFolders(string root, IReadOnlySet<string> submodules)
+    /// <summary>
+    /// Deletes the empty folders under <paramref name="root"/>, which git keeps none of but a submodule's, and says how many. One
+    /// that git ignores stays, as in the data folder of a database, which doesn't start without its empty folders.
+    /// </summary>
+    public static async Task<int> DeleteEmptyFoldersAsync(CliServices cli, string root, IReadOnlySet<string> submodules, CancellationToken cancellationToken)
     {
+        // A folder comes after the ones in it
+        var empty = new List<string>();
+        AddEmpty(new DirectoryInfo(root));
+
+        if (empty.Count == 0 || (await IgnoredAsync(cli, root, empty, cancellationToken)).Ignored is not { } ignored)
+            return 0;
+
         var count = 0;
 
-        foreach (var folder in Children())
+        foreach (var folder in empty.Where(folder => folder != root && ignored.Contains(FromRoot(root, folder)) is false))
         {
-            count += DeleteEmptyFolders(folder.FullName, submodules);
-
             try
             {
-                if (folder.EnumerateFileSystemInfos().Any() is false)
-                {
-                    folder.Delete();
-                    count++;
-                }
+                Directory.Delete(folder);
+                count++;
             }
             catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
             {
@@ -259,19 +271,32 @@ public static class ProjectCleaner
 
         return count;
 
-        IEnumerable<DirectoryInfo> Children()
+        bool AddEmpty(DirectoryInfo folder)
         {
+            var isEmpty = true;
+
             try
             {
-                return [.. new DirectoryInfo(root).EnumerateDirectories().Where(folder => folder.Name.Equals(".git", StringComparison.OrdinalIgnoreCase) is false
-                    && folder.Attributes.HasFlag(FileAttributes.ReparsePoint) is false
-                    && ProjectContext.IsWorkingTree(folder.FullName) is false
-                    && submodules.Contains(folder.FullName) is false)];
+                foreach (var entry in folder.EnumerateFileSystemInfos())
+                {
+                    isEmpty &= entry is DirectoryInfo child && child.Name.Equals(".git", StringComparison.OrdinalIgnoreCase) is false
+                        && child.Attributes.HasFlag(FileAttributes.ReparsePoint) is false
+                        && ProjectContext.IsWorkingTree(child.FullName) is false
+                        && submodules.Contains(child.FullName) is false
+                        && AddEmpty(child);
+                }
             }
             catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
             {
-                return [];
+                return false;
             }
+
+            if (isEmpty)
+            {
+                empty.Add(folder.FullName);
+            }
+
+            return isEmpty;
         }
     }
 }

@@ -36,7 +36,7 @@ public static class RemoveCommand
 
     public static Command Create(Func<CliServices> services)
     {
-        var pathArgument = new Argument<string?>("path") { Description = "The folder to delete, any folder. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
+        var pathArgument = new Argument<string?>("path") { Description = "The folder to delete, any folder. Default: the current folder, but not with --yes.", Arity = ArgumentArity.ZeroOrOne };
         var yesOption = new Option<bool>("--yes", "-y") { Description = "Delete it without asking." };
 
         var command = new Command("remove", "Delete any folder for good, in 10 seconds at most: it stops the apps that keep its files in use, and once it's done waiting, whatever still holds them. A git worktree is taken off its repository's worktrees too.")
@@ -48,9 +48,16 @@ public static class RemoveCommand
         command.SetAction((parseResult, cancellationToken) =>
         {
             var cli = services();
-            var folder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(parseResult.GetValue(pathArgument) ?? ".", cli.Environment.CurrentDirectory));
+            var path = parseResult.GetValue(pathArgument);
+            var yes = parseResult.GetValue(yesOption);
 
-            return RemoveAsync(cli, folder, parseResult.GetValue(yesOption), "bit remove", cancellationToken);
+            // An empty name is a script's variable that isn't set
+            if (path is null ? yes : string.IsNullOrWhiteSpace(path))
+                return Task.FromResult(cli.UsageError("folder-not-named", "Name the folder to delete. bit remove . --yes deletes the current one."));
+
+            var folder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path ?? ".", cli.Environment.CurrentDirectory));
+
+            return RemoveAsync(cli, folder, yes, "bit remove", cancellationToken);
         });
 
         return command;
@@ -60,7 +67,8 @@ public static class RemoveCommand
     /// Deletes the folder for good, the way bit remove does, which bit worktree remove does too, under its own name
     /// (<paramref name="command"/>) in what it says.
     /// </summary>
-    public static async Task<int> RemoveAsync(CliServices cli, string folder, bool yes, string command, CancellationToken cancellationToken)
+    /// <param name="deletedBranch">The branch that is deleted once the folder is.</param>
+    public static async Task<int> RemoveAsync(CliServices cli, string folder, bool yes, string command, CancellationToken cancellationToken, string? deletedBranch = null)
     {
         var limit = WaitLimitOf(cli);
         var wait = Deadline.After(limit);
@@ -85,13 +93,16 @@ public static class RemoveCommand
         }
 
         // Deleting a symbolic link or a junction deletes the link alone, which loses nothing of the folder it leads to.
-        var git = new DirectoryInfo(folder).LinkTarget is null ? await FindGitAsync(checks, folder, realFolder, cancellationToken) : null;
-        var losses = await FindLossesAsync(checks, folder, git, cancellationToken);
+        var isLink = new DirectoryInfo(folder).LinkTarget is not null;
+        var git = isLink ? null : await FindGitAsync(checks, folder, realFolder, cancellationToken);
+        var losses = isLink ? [] : await FindLossesAsync(checks, folder, git, deletedBranch is not null, cancellationToken);
 
-        if (checks.TimedOut)
+        if (checks.TimedOut || (git is null && isLink is false && ProjectCleaner.IsInRepository(folder)))
         {
-            losses.Add("git didn't answer in time, so bit couldn't check everything deleting it would lose.");
+            losses.Add($"git didn't answer{(checks.TimedOut ? " in time" : "")}, so bit couldn't check everything deleting it would lose.");
         }
+
+        var everything = git is null ? "everything in it" : "everything in it, also what git ignores, such as .env files and local databases";
 
         if (yes)
         {
@@ -100,7 +111,7 @@ public static class RemoveCommand
         else if (cli.IsInteractive is false || cli.Prompter.CanPrompt is false)
         {
             WriteLosses(cli, losses);
-            return cli.UsageError("needs-yes", $"Deleting {folder} can't be undone. Pass --yes to delete it.");
+            return cli.UsageError("needs-yes", $"Deleting {folder} and {everything} can't be undone. Pass --yes to delete it.");
         }
         else
         {
@@ -109,7 +120,8 @@ public static class RemoveCommand
             // The time someone takes to answer isn't bit's own waiting
             using (wait.Pause())
             {
-                confirmed = cli.Prompter.Confirm(string.Join('\n', losses.Append(git is { IsLinkedWorktree: true, IsRoot: true } ? $"Delete {folder} and everything in it, and remove it from its repository's worktrees?" : $"Delete {folder} and everything in it?")), false);
+                var question = $"Delete {folder} and {everything}{(git is { IsLinkedWorktree: true, IsRoot: true } ? ", and remove it from its repository's worktrees" : "")}{(deletedBranch is null ? "" : $", and delete its branch {deletedBranch}")}?";
+                confirmed = cli.Prompter.Confirm(string.Join('\n', losses.Append(question)), false);
             }
 
             if (confirmed is false)
@@ -171,7 +183,7 @@ public static class RemoveCommand
         if (result.Status is StepStatus.Failed)
         {
             cli.Console.Out.MarkupLine($"  [yellow bold]Some of {Markup.Escape(name)} is left[/]");
-            cli.Console.Out.MarkupLine($"    {Markup.Escape(Advice(cli, removal?.Left ?? [], removal?.Holders ?? [], command, removal is { AsAdministrator: true }))}");
+            cli.Console.Out.MarkupLine($"    {Markup.Escape(Advice(cli, removal?.Left ?? [], removal?.Holders ?? [], $"bit remove {ProcessSpec.ShellQuote(folder, cli.Environment.Os)}", removal is { AsAdministrator: true }))}");
 
             if (cli.Log.FilePath is { } logPath)
             {
@@ -244,7 +256,7 @@ public static class RemoveCommand
     /// <summary>
     /// Deletes the folder. Until <paramref name="polite"/> is over, it stops only the build processes that hold its files, as
     /// bit clean does, and while another app holds them it waits, trying again, for the app to let go. Then it stops whatever
-    /// still holds them, but bit itself, the terminal it runs in and what <see cref="SparedApps"/> spares, and deletes what's left in the time
+    /// still holds them, but bit itself, the terminal it runs in and what <see cref="SparedApps"/> never stops, and deletes what's left in the time
     /// <paramref name="wait"/> leaves. When even that isn't enough, the folder is moved aside at once and the rest is deleted
     /// in the background, so bit never waits for a big folder longer than it waits for anything else.
     /// </summary>
@@ -256,7 +268,7 @@ public static class RemoveCommand
 
         while (true)
         {
-            deletion = FolderRemover.Delete(folder, polite);
+            deletion = FolderRemover.Delete(folder, polite, cancellationToken);
 
             if (deletion.Failures.Count > 0)
             {
@@ -283,7 +295,7 @@ public static class RemoveCommand
                 break;
 
             var seconds = (int)Math.Ceiling(polite.Left.TotalSeconds);
-            progress($"Waiting for {Describe(holders)} to let go of the folder, or bit stops {(holders.Count > 1 ? "them" : "it")} in {seconds}s");
+            progress($"In {seconds}s bit stops {Describe(holders)}, unless {(holders.Count > 1 ? "they let" : "it lets")} go of the folder");
             cancellationToken.WaitHandle.WaitOne(polite.AtMost(RetryInterval));
             cancellationToken.ThrowIfCancellationRequested();
         }
@@ -295,7 +307,7 @@ public static class RemoveCommand
             // The files that were held when bit last got to them, or, when it never did, the folder's own, as many as Windows checks at once
             forced = ProjectProcesses.ForceFree(cli, folder, held.Count > 0 ? held.Select(f => f.Path) : [folder], wait);
             stopped.AddRange(forced.Stopped);
-            deletion = FolderRemover.Delete(folder, wait);
+            deletion = FolderRemover.Delete(folder, wait, cancellationToken);
 
             if (deletion.Failures.Count > 0)
             {
@@ -503,21 +515,33 @@ public static class RemoveCommand
         _ => string.Join(", ", holders)
     };
 
+    private const string OwnFolder = "bit's own folder";
+
+    private const string OwnDotnet = "the .NET that bit runs on";
+
     /// <summary>
-    /// The folders bit remove never deletes and bit clean never cleans, with the folders that hold one: a drive's root, the home folder and the account's own folders,
+    /// The folders bit remove never deletes and bit clean and bit rename leave alone, with the folders that hold one: a drive's root, the home folder and the account's own folders,
     /// the system's folders, and bit itself with the .NET it runs on, whose processes it would stop.
     /// </summary>
-    internal static string? KeptFolder(CliServices cli, string folder, string realFolder)
+    /// <param name="isProject">A project can hold them, such as bit's own.</param>
+    internal static string? KeptFolder(CliServices cli, string folder, string realFolder, bool isProject = false)
     {
         if (Path.GetDirectoryName(folder) is null || Path.GetDirectoryName(realFolder) is null)
             return "is a drive's root";
 
         // A folder at the top of the file system, like /usr or /home, and on macOS one in /private, where /tmp, /var and /etc lead.
-        if (OperatingSystem.IsWindows() is false && Path.GetDirectoryName(realFolder) is "/" or "/private")
+        // A project in a container is often in one, like /app.
+        if (isProject is false && OperatingSystem.IsWindows() is false && Path.GetDirectoryName(realFolder) is "/" or "/private")
             return "is a system folder";
+
+        if (OperatingSystem.IsWindows() is false && Path.GetDirectoryName(realFolder) is "/mnt" or "/Volumes")
+            return "is a drive's root";
 
         foreach (var (path, what) in KeptFolders(cli))
         {
+            if (isProject && what is OwnFolder or OwnDotnet)
+                continue;
+
             string kept;
 
             try
@@ -544,7 +568,6 @@ public static class RemoveCommand
         const string home = "your home folder";
         const string account = "one of your account's own folders";
         const string system = "a system folder";
-        const string dotnet = "the .NET that bit runs on";
 
         yield return (cli.Environment.HomeDirectory, home);
         yield return (Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), home);
@@ -564,7 +587,7 @@ public static class RemoveCommand
             yield return (Environment.GetFolderPath(special), system);
         }
 
-        foreach (var (variable, what) in new[] { ("APPDATA", account), ("LOCALAPPDATA", account), ("SystemRoot", system), ("ProgramFiles", system), ("ProgramFiles(x86)", system), ("ProgramW6432", system), ("ProgramData", system), ("DOTNET_ROOT", dotnet) })
+        foreach (var (variable, what) in new[] { ("APPDATA", account), ("LOCALAPPDATA", account), ("SystemRoot", system), ("ProgramFiles", system), ("ProgramFiles(x86)", system), ("ProgramW6432", system), ("ProgramData", system), ("DOTNET_ROOT", OwnDotnet) })
         {
             if (cli.Environment.IsWindows || variable is "DOTNET_ROOT")
             {
@@ -572,8 +595,8 @@ public static class RemoveCommand
             }
         }
 
-        yield return (AppContext.BaseDirectory, "bit's own folder");
-        yield return (RuntimeEnvironment.GetRuntimeDirectory(), dotnet);
+        yield return (AppContext.BaseDirectory, OwnFolder);
+        yield return (RuntimeEnvironment.GetRuntimeDirectory(), OwnDotnet);
     }
 
     private static async Task<string?> RepositoryOfTheCurrentFolderAsync(GitChecks git, string realFolder, CancellationToken cancellationToken)
@@ -617,24 +640,51 @@ public static class RemoveCommand
         }
     }
 
-    private static async Task<List<string>> FindLossesAsync(GitChecks checks, string folder, GitPlace? git, CancellationToken cancellationToken)
+    private static async Task<List<string>> FindLossesAsync(GitChecks checks, string folder, GitPlace? git, bool deletesBranch, CancellationToken cancellationToken)
     {
         var losses = new List<string>();
+
+        if (git is not { IsRoot: true } && WorkingTreesIn(folder) is { Count: > 0 } inside)
+        {
+            losses.Add($"It holds {(inside.Count == 1 ? "a git repository or worktree" : $"{inside.Count} git repositories or worktrees")}, which bit doesn't check: {Shown(inside)}.");
+        }
 
         if (git is null)
             return losses;
 
-        var status = await checks.RunAsync(folder, ["status", "--porcelain", "--", "."], cancellationToken);
+        if (git.IsRoot && (git.HoldsRepository || git.IsLinkedWorktree))
+        {
+            await FindRepositoryLossesAsync(checks, folder, git, deletesBranch, losses, cancellationToken);
+        }
+
+        // Last, since it's the slowest, and the time for all of them is short
+        var status = await checks.RunAsync(folder, ["status", "--porcelain", "--untracked-files=normal", "--", "."], cancellationToken);
 
         if (status.Succeeded && string.IsNullOrWhiteSpace(status.Output) is false)
         {
-            losses.Add("It has changes that aren't committed.");
+            losses.Insert(0, "It has changes that aren't committed.");
         }
 
-        if (git.IsRoot is false || (git.HoldsRepository is false && git.IsLinkedWorktree is false))
-            return losses;
+        return losses;
+    }
 
-        await FindBranchLossesAsync(checks, folder, git, losses, cancellationToken);
+    private static List<string> WorkingTreesIn(string folder)
+    {
+        try
+        {
+            return [.. Directory.EnumerateDirectories(folder).Where(ProjectContext.IsWorkingTree).Select(child => Path.GetFileName(child)).Order(StringComparer.OrdinalIgnoreCase)];
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+            return [];
+        }
+    }
+
+    private static string Shown(IReadOnlyCollection<string> names) => string.Join(", ", names.Take(ShownFailures)) + (names.Count > ShownFailures ? $" and {names.Count - ShownFailures} more" : "");
+
+    private static async Task FindRepositoryLossesAsync(GitChecks checks, string folder, GitPlace git, bool deletesBranch, List<string> losses, CancellationToken cancellationToken)
+    {
+        await FindBranchLossesAsync(checks, folder, git, deletesBranch, losses, cancellationToken);
 
         if (git.IsLinkedWorktree)
         {
@@ -644,7 +694,7 @@ public static class RemoveCommand
                 losses.Add($"It's a locked git worktree{(string.IsNullOrEmpty(reason) ? "" : $": {reason}")}.");
             }
 
-            return losses;
+            return;
         }
 
         var others = await checks.RunAsync(folder, ["rev-list", "--count", "--branches", "--not", "--remotes", "HEAD"], cancellationToken);
@@ -662,18 +712,15 @@ public static class RemoveCommand
         }
 
         var worktrees = await checks.RunAsync(folder, ["worktree", "list", "--porcelain"], cancellationToken);
-        var linked = worktrees.Succeeded ? LinkedWorktrees(worktrees.Output) : [];
+        List<string> linked = worktrees.Succeeded ? [.. Worktrees.Parse(worktrees.Output).Where(w => w is { IsMain: false, FolderIsGone: false }).Select(w => w.Folder)] : [];
 
         if (linked.Count > 0)
         {
-            var shown = string.Join(", ", linked.Take(ShownFailures)) + (linked.Count > ShownFailures ? $" and {linked.Count - ShownFailures} more" : "");
-            losses.Add(linked.Count == 1 ? $"Its repository has another worktree, {shown}, which stops working without it." : $"Its repository has {linked.Count} other worktrees, {shown}, which stop working without it.");
+            losses.Add(linked.Count == 1 ? $"Its repository has another worktree, {Shown(linked)}, which stops working without it." : $"Its repository has {linked.Count} other worktrees, {Shown(linked)}, which stop working without it.");
         }
-
-        return losses;
     }
 
-    private static async Task FindBranchLossesAsync(GitChecks checks, string folder, GitPlace git, List<string> losses, CancellationToken cancellationToken)
+    private static async Task FindBranchLossesAsync(GitChecks checks, string folder, GitPlace git, bool deletesBranch, List<string> losses, CancellationToken cancellationToken)
     {
         var head = await checks.RunAsync(folder, ["symbolic-ref", "--quiet", "--short", "HEAD"], cancellationToken);
 
@@ -690,35 +737,18 @@ public static class RemoveCommand
         }
 
         var branch = git.IsLinkedWorktree && head.OutputLines.FirstOrDefault() is { Length: > 0 } name ? $"Its branch {name}" : "Its branch";
-        var stays = git.IsLinkedWorktree ? $" The branch stays in the repository in {git.Repository}." : "";
+        var stays = git.IsLinkedWorktree && deletesBranch is false ? $" The branch stays in the repository in {git.Repository}." : "";
         var ahead = await checks.RunAsync(folder, ["rev-list", "--count", "@{u}..HEAD"], cancellationToken);
 
         if (ahead.Succeeded is false)
         {
-            losses.Add(git.IsLinkedWorktree ? $"{branch} has no upstream, so its commits may exist only in the repository in {git.Repository}, where the branch stays." : $"{branch} has no upstream, so its commits may exist only here.");
+            ahead = await checks.RunAsync(folder, ["rev-list", "--count", "HEAD", "--not", "--remotes"], cancellationToken);
         }
-        else if (int.TryParse(ahead.Output.Trim(), out var count) && count > 0)
+
+        if (ahead.Succeeded && int.TryParse(ahead.Output.Trim(), out var count) && count > 0)
         {
             losses.Add((count == 1 ? $"{branch} has 1 commit that isn't pushed." : $"{branch} has {count} commits that aren't pushed.") + stays);
         }
-    }
-
-    private static List<string> LinkedWorktrees(string porcelain)
-    {
-        var linked = new List<string>();
-        var blocks = porcelain.Replace("\r", "", StringComparison.Ordinal).Split("\n\n", StringSplitOptions.RemoveEmptyEntries);
-
-        foreach (var block in blocks.Skip(1))
-        {
-            var lines = block.Split('\n', StringSplitOptions.RemoveEmptyEntries);
-
-            if (lines.FirstOrDefault(l => l.StartsWith("worktree ", StringComparison.Ordinal)) is { } worktree && lines.Any(l => l == "prunable" || l.StartsWith("prunable ", StringComparison.Ordinal)) is false)
-            {
-                linked.Add(Path.GetFullPath(worktree["worktree ".Length..]));
-            }
-        }
-
-        return linked;
     }
 
     private static string? ReadLockReason(GitPlace git)

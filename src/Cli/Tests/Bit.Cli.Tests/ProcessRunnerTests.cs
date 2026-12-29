@@ -49,6 +49,29 @@ public class ProcessRunnerTests
     }
 
     [TestMethod]
+    public async Task ALongOutput_Should_KeepItsStartAndItsEnd()
+    {
+        // dotnet ef --verbose writes more than bit keeps, and its errors and warnings come last
+        var file = Path.GetTempFileName();
+
+        try
+        {
+            var list = string.Join('\0', Enumerable.Range(1, 60_000).Select(number => $"100644 src/file {number}.cs"));
+            File.WriteAllLines(file, Enumerable.Range(1, 60_000).Select(line => $"verbose: line {line} of the build").Prepend(list).Append("warn: the last line"));
+            var spec = OperatingSystem.IsWindows() ? new ProcessSpec { FileName = "cmd.exe", Arguments = ["/d", "/c", "type", file] } : new ProcessSpec { FileName = "cat", Arguments = [file] };
+
+            var result = await new ProcessRunner(CliEnvironment.FromProcess(), CliLog.None).RunAsync(spec);
+
+            Assert.AreEqual(list, result.OutputLines.First());
+            Assert.AreEqual("warn: the last line", result.OutputLines.Last());
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
+    [TestMethod]
     public void ColoredOutput_Should_ShowAsPlainTextNextToTheSpinner()
     {
         Assert.AreEqual("[18:02] Compiled App.razor.scss to App.razor.css.", CliConsole.PlainText("\u001b[90m[18:02] \u001b[32mCompiled App.razor.scss to App.razor.css.\u001b[0m"));
