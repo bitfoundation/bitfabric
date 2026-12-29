@@ -143,16 +143,8 @@ public partial class LandingChat
         }
     }
 
-    // One download however many times it's asked for, and one that failed or broke off is tried again the next time
-    private Task<bool> Load()
-    {
-        if (loading is null || (loading.IsCompleted && loading is not { IsCompletedSuccessfully: true, Result: true }))
-        {
-            loading = LoadAssemblies();
-        }
-
-        return loading;
-    }
+    // The runtime keeps a download that failed, so only the page loaded anew can try again
+    private Task<bool> Load() => loading ??= LoadAssemblies();
 
     // Its stylesheet and script are on every page (See App.razor); its assemblies are what's left to download
     private async Task<bool> LoadAssemblies()
@@ -169,7 +161,7 @@ public partial class LandingChat
         // LazyAssemblyLoader calls JavaScript through the runtime's own interop, whose JSException is another one than Blazor's
         catch (Exception exp) when (exp is JSException or System.Runtime.InteropServices.JavaScript.JSException or TaskCanceledException or HttpRequestException or InvalidOperationException)
         {
-            // Offline, or a deployment the page outlived: the chat says it couldn't open, and opening it again tries again
+            // Offline, or a deployment the page outlived: the chat says so
             return false;
         }
     }

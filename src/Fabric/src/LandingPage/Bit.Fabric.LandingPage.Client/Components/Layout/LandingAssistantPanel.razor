@@ -65,7 +65,7 @@
                     {
                         <BitStack Alignment="BitAlignment.Center" Class="load-failed" role="alert">
                             <BitText Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">@Localizer[nameof(LandingStrings.AiChatPanelNotOpened)]</BitText>
-                            <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(EnsureLoaded)">@Localizer[nameof(LandingStrings.AiChatRetry)]</BitButton>
+                            <BitButton Variant="BitVariant.Outline" OnClick="@(() => NavigationManager.Refresh(forceReload: true))">@Localizer[nameof(LandingStrings.AiChatRetry)]</BitButton>
                         </BitStack>
                     }
                 </div>

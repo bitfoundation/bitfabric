@@ -1,3 +1,4 @@
+using Bit.Fabric.Client.Core.Components.Layout.AiChat;
 
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
@@ -17,6 +18,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     [AutoInject] private IAuthorizationService authorizationService = default!;
     [AutoInject] private ElevatedAccessService elevatedAccessService = default!;
     [AutoInject] private AccountPinCipher pinCipher = default!;
+    [AutoInject] private IndexedDb indexedDb = default!;
 
     public void OnInit()
     {
@@ -376,7 +378,25 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
             activeAccountProfile = nextUserSession;
         }
 
+        await EraseAiChatConversation();
+
         await NotifyActiveAccountChanged(softRestartOnSwitch: nextUserSession is not null);
+    }
+
+    /// <summary>The conversation the AI chat keeps on this device goes with the account that wrote it, even when the chat isn't open.</summary>
+    private async Task EraseAiChatConversation()
+    {
+        try
+        {
+            if (await indexedDb.IsSupported())
+            {
+                await indexedDb.DeleteDatabase(AppAiChat.HistoryDatabase);
+            }
+        }
+        catch (Exception exp)
+        {
+            exceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None); // Signing out goes on
+        }
     }
 
     private async Task<bool> IsCurrentSession(string? accessToken)
