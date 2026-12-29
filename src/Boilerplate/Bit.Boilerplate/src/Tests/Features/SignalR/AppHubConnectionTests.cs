@@ -3,6 +3,8 @@ using System.Linq.Expressions;
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http.Connections;
+using Microsoft.AspNetCore.SignalR.Client;
 
 namespace Boilerplate.Tests.Features.SignalR;
 
@@ -156,6 +158,33 @@ public class AppHubConnectionTests
                 }
             }
         }
+    }
+
+    /// <summary>The browser sends the cookie for a WebSocket a page of another sub-domain opens too, so without the token the connection is nobody's.</summary>
+    [TestMethod]
+    public async Task TheCookieAlone_Should_OpenNobodysConnection()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        var accessToken = await client.Services.GetRequiredService<IAuthTokenProvider>().GetAccessToken();
+
+        await using var hubConnection = new HubConnectionBuilder()
+            .WithUrl(new Uri(server.ApiAppAddress, "app-hub"), options =>
+            {
+                options.Transports = HttpTransportType.WebSockets;
+                options.Headers["Cookie"] = $"access_token={accessToken}";
+            })
+            .Build();
+        await hubConnection.StartAsync(cancellationToken);
+
+        var report = string.Join(Environment.NewLine, await hubConnection.InvokeAsync<string[]>(SharedAppMessages.GetDiagnosticReport, cancellationToken));
+
+        Assert.Contains("IsAuthenticated: false", report, "The hub signed the connection in by its cookie.");
     }
 
     /// <summary>

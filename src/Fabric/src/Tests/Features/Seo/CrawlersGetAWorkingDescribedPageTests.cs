@@ -115,7 +115,9 @@ public partial class CrawlersGetAWorkingDescribedPageTests
                     ($"/{defaultCulture}{PageUrls.About}", $"{origin}/{defaultCulture}{PageUrls.About}", PageUrls.About),
                 })
                 {
-                    using var response = await httpClient.GetAsync(path, TestContext.CancellationToken);
+                    using var request = new HttpRequestMessage(HttpMethod.Get, path);
+                    request.Headers.Add("X-Forwarded-Prefix", "/elsewhere"); // Anyone can send it, so it names no address of the app's.
+                    using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
                     Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{path} answered {(int)response.StatusCode} {response.Headers.Location}.");
                     var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync(TestContext.CancellationToken));
 
