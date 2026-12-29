@@ -410,7 +410,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             // Refresh token rotation detection: If the refresh token is used more than once, then it means the token has been compromised, so we should reject the request.
             // The first tolerance absorbs the gap between RenewedOn being written here and the replacement token being
             // stamped by AppJwtSecureDataFormat.Protect afterwards. The second one covers a lost rotation response:
-            // that client still holds the superseded token, and RetryDelegatingHandler re-sends the request within
+            // that client still holds the superseded token, and AuthManager.RefreshToken re-sends the request within
             // seconds, so a rotation that just happened is not yet treated as reuse.
             long issuedAtClaimValue = refreshTicket.Principal.GetClaimValue<long>("iat");
             long lastRotatedOn = userSession.RenewedOn ?? userSession.StartedOn;
