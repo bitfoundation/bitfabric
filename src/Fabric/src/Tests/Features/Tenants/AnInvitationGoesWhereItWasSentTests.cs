@@ -8,9 +8,11 @@ public class AnInvitationGoesWhereItWasSentTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
-    /// <summary>Someone invited by email isn't texted too, on a number the inviter never typed.</summary>
+    /// <summary>Someone found by her email isn't texted too, whether the inviter typed no number or one that isn't hers.</summary>
     [TestMethod]
-    public async Task AnInvitationByEmail_Should_NotBeTextedToo()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task AnInvitationByEmail_Should_NotBeTextedToo(bool typesAnotherNumber)
     {
         var cancellationToken = TestContext.CancellationToken;
 
@@ -20,6 +22,7 @@ public class AnInvitationGoesWhereItWasSentTests
         await using var inviteeClient = server.CreateAppClient();
         var (inviteeEmail, inviteeId) = await TestAccountUtils.CreateAndSignIn(inviteeClient, cancellationToken);
         var phoneNumber = $"+1{Random.Shared.Next(200, 1000)}{Random.Shared.Next(200, 1000)}{Random.Shared.Next(1000, 9000)}";
+        var typedNumber = typesAnotherNumber ? $"+1{Random.Shared.Next(200, 1000)}{Random.Shared.Next(200, 1000)}{Random.Shared.Next(1000, 9000)}" : null;
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
@@ -35,10 +38,10 @@ public class AnInvitationGoesWhereItWasSentTests
         Assert.IsTrue(await adminClient.AuthManager.SwitchTenant(tenant.Id, cancellationToken));
         await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
 
-        await tenants.InviteUser(new() { Email = inviteeEmail }, cancellationToken);
+        await tenants.InviteUser(new() { Email = inviteeEmail, PhoneNumber = typedNumber }, cancellationToken);
 
         await server.WaitForCapturedEmail(inviteeEmail, email => email.Kind is CapturedEmailKind.TenantInvitation, cancellationToken);
-        Assert.IsEmpty(server.ApiApp.Services.GetRequiredService<SmsCaptureStore>().Captured.Where(sms => sms.PhoneNumber == phoneNumber));
+        Assert.IsEmpty(server.ApiApp.Services.GetRequiredService<SmsCaptureStore>().Captured.Where(sms => sms.PhoneNumber == phoneNumber || sms.PhoneNumber == typedNumber));
     }
 
     /// <summary>Saving a tenant that is already off ends the sessions still in it, as when the first save stopped before it got to them.</summary>
