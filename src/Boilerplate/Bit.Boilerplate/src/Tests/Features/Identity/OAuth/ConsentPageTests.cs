@@ -127,7 +127,7 @@ public class ConsentPageTests
 
         A.CallTo(() => oauth.Approve(A<OAuthAuthorizeRequestDto>._, A<CancellationToken>._)).MustNotHaveHappened();
         Assert.Contains(UserName(userId), cut.Find(".consent-facts").TextContent, "The request isn't there to be answered any more.");
-        Assert.IsFalse(AuthorizeButton(cut).HasAttribute("disabled"));
+        await cut.WaitForAssertionAsync(() => Assert.AreNotEqual("true", AuthorizeButton(cut).GetAttribute("aria-disabled"), "Authorize is still busy."));
     }
 
     private static IOAuthController ConsentAskingForAConfirmation(Guid userId)

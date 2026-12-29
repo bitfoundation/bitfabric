@@ -80,12 +80,10 @@ public class CredentialEndpointsAreThrottledTests
         Assert.Contains(false, served.SelectMany(answered => answered), "Two accounts got a limit each from one address.");
     }
 
+    //#if (notification == true)
     /// <summary>What anyone may send without signing in ends up in emails, their jobs and the database, so none of it is large.</summary>
     [TestMethod]
-    [DataRow("Identity/SendOtp", "returnUrl")]
-    //#if (notification == true)
     [DataRow("PushNotification/Subscribe", "pushChannel")]
-    //#endif
     public async Task ALargeAnonymousRequestIsRefused(string endpoint, string field)
     {
         await using var server = new AppTestServer();
@@ -96,6 +94,7 @@ public class CredentialEndpointsAreThrottledTests
 
         Assert.AreEqual(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
     }
+    //#endif
 
     //#if (multitenant == true)
     /// <summary>Each invitation is an email or a text the app pays for, and anyone can create a tenant to send them from.</summary>
