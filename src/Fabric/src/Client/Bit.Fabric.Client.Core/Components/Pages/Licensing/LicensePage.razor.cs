@@ -224,10 +224,6 @@ public partial class LicensePage
             error = exception.Message;
             freeLicensesUsed = true;
         }
-        catch (ResourceValidationException exception)
-        {
-            error = string.Join(" ", exception.Payload.Details.SelectMany(detail => detail.Errors).Select(validation => validation.Message));
-        }
         catch (KnownException exception)
         {
             error = exception.Message;
