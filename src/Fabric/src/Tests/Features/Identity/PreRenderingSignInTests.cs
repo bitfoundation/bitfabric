@@ -74,7 +74,7 @@ public class PreRenderingSignInTests : AppPageTest
         var userSession = await dbContext.UserSessions.IgnoreQueryFilters().SingleAsync(us => us.SignalRConnectionId == connectionId, cancellationToken);
         dbContext.UserSessions.Remove(userSession);
         await dbContext.SaveChangesAsync(cancellationToken);
-        await scope.ServiceProvider.GetRequiredService<IHubContext<AppHub>>().Clients.PublishSessionRevoked([(userSession.Id, connectionId)], cancellationToken);
+        await scope.ServiceProvider.GetRequiredService<IHubContext<AppHub>>().Clients.PublishSessionRevoked([userSession.Id], cancellationToken);
 
         await AccessTokenCookie(server, expected: false);
     }
