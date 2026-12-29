@@ -24,11 +24,21 @@ public partial class WebClientPrerenderStateService(JsonSerializerOptions jsonSe
 
     public async Task<T?> GetValue<T>(string key, Func<Task<T?>> factory)
     {
-        if (persistentComponentState!.TryTakeFromJson(await KeyForCaller(authTokenProvider, key), out JsonElement value)) return value.Deserialize(jsonSerializerOptions.GetTypeInfo<T>());
+        key = await KeyForCaller(authTokenProvider, key);
 
-        var result = await factory();
+        // A page the service worker kept on the device can carry answers of days ago.
+        var isOutdated = persistentComponentState!.TryTakeFromJson(TimeKey(key), out JsonElement time)
+            && DateTimeOffset.UtcNow.ToUnixTimeSeconds() - time.GetInt64() > 5 * 60;
 
-        return result;
+        if (persistentComponentState.TryTakeFromJson(key, out JsonElement value) is false) return await factory();
+
+        try
+        {
+            if (isOutdated) return await factory();
+        }
+        catch (TransientException) { } // Without a connection, the kept answer still shows.
+
+        return value.Deserialize(jsonSerializerOptions.GetTypeInfo<T>());
     }
 
     /// <summary>
@@ -43,6 +53,9 @@ public partial class WebClientPrerenderStateService(JsonSerializerOptions jsonSe
 
         return user.IsAuthenticated() ? FormattableString.Invariant($"{user.GetUserId()} {key}") : key;
     }
+
+    /// <summary>Where WebServerPrerenderStateService says when a value was read, in a page that is kept on the device.</summary>
+    public static string TimeKey(string key) => $"{key} time";
 
     public ValueTask DisposeAsync() => ValueTask.CompletedTask;
 }
