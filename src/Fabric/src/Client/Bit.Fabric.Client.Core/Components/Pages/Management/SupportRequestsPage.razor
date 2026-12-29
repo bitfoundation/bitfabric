@@ -29,7 +29,7 @@
                      Loading="status is AuditListStatus.Loading"
                      Filterable="false"
                      Striped="false"
-                     ShowToolbar="false"
+                     ShowToolbar="false" ShowColumnChooser="false" ShowCsvExport="false" ShowExcelExport="false"
                      OnRowClick="WrapHandled((SupportRequestDto request) => selected = request)"
                      AriaLabel="@Localizer[nameof(AppStrings.SupportRequestsTitle)]">
             <BitDataGridColumn ColumnId="@nameof(SupportRequestDto.Code)" Title="@Localizer[nameof(AppStrings.SupportRequestCode)]" Width="130px" Sortable="false">
