@@ -3,7 +3,7 @@ namespace Boilerplate.Tests.Features.Identity;
 /// <summary>
 /// The sign-in page starts, as the sign-in dialog does, with the emailed link and code, so a visitor without a password
 /// sees a way in before typing anything; pressed while the field is empty, it asks for the address and puts the cursor in
-/// its field. The password is behind Use Password.
+/// its field. The password is behind Use Password. Enter sends the code too.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SignInOffersAWayInWithoutAPasswordTests : AppPageTest
@@ -35,5 +35,15 @@ public class SignInOffersAWayInWithoutAPasswordTests : AppPageTest
         await Page.GetByText(AppStrings.SignInByPassword, new() { Exact = true }).ClickAsync();
         await Expect(passwordField).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true })).ToBeVisibleAsync();
+        await Page.GetByText(AppStrings.SignInByOtp, new() { Exact = true }).ClickAsync();
+
+        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Phone, Exact = true }).ClickAsync();
+        await Page.GetByPlaceholder(AppStrings.PhoneNumberPlaceholder).PressAsync("Enter");
+        await Expect(Page.Locator(".validation-message", new() { HasText = string.Format(AppStrings.RequiredAttribute_ValidationError, AppStrings.PhoneNumber) })).ToBeVisibleAsync();
+
+        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Email, Exact = true }).ClickAsync();
+        await emailField.PressSequentiallyAsync(MagicLinkSignInUtils.NewTestEmail());
+        await emailField.PressAsync("Enter");
+        await Expect(Page.Locator(".bit-otp-inp")).ToHaveCountAsync(6);
     }
 }

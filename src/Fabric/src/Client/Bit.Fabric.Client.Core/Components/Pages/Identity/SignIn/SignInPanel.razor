@@ -8,7 +8,7 @@
 
 <section class="identity-form">
     <BitStack HorizontalAlign="BitAlignment.Center" FillContent>
-        <EditForm Model="model" OnSubmit="WrapHandled(DoSignIn)" novalidate>
+        <EditForm Model="model" OnSubmit="WrapHandled(Submit)" novalidate>
             <AppDataAnnotationsValidator @ref="validatorRef" />
 
             <BitStack HorizontalAlign="BitAlignment.Center">
@@ -115,8 +115,7 @@
                                         @* Pressable before anything is typed, so someone without a password sees a way in; with the field empty it asks for the address. *@
                                         <BitButton Loading="isWaiting"
                                                    FullWidth
-                                                   ButtonType="BitButtonType.Button"
-                                                   OnClick="WrapHandled(() => SendOtp(resend: true))">
+                                                   ButtonType="BitButtonType.Submit">
                                             @(currentTab == SignInPanelTab.Email ? Localizer[nameof(AppStrings.SendMagicLinkButtonText)] : Localizer[nameof(AppStrings.SendOtpButtonText)])
                                         </BitButton>
                                     }
@@ -134,13 +133,20 @@
                                 </BitStack>
 
                                 <OneTapSignInButton Providers="externalProviders" IsWaiting="isWaiting" ReturnUrl="@GetSafeReturnUrl()" OnSignInPage="WrapHandled((string uri) => ApplySignInPage(uri))" />
+
+                                @if (FeatureSwitches.SignUp)
+                                {
+                                    <BitText Typography="BitTypography.Body2">
+                                        @Localizer[nameof(AppStrings.AgreeToTermsMessage)] <BitLink Underlined Href="@PageUrls.Terms">@Localizer[nameof(AppStrings.Terms)]</BitLink>
+                                    </BitText>
+                                }
                             </BitStack>
                         </BitStack>
                     }
                     else
                     {
                         <OtpPanel Model="model"
-                                  OnSignIn="DoSignIn"
+                                  OnSignIn="Submit"
                                   IsWaiting="isWaiting"
                                   CodeSentCount="otpSentCount"
                                   CodePurpose="@(isNewUser ? PhoneCodePurpose.ConfirmPhoneNumber : PhoneCodePurpose.SignIn)"
@@ -153,7 +159,7 @@
                               IsWaiting="isWaiting"
                               CodeSentCount="tfaCodeSentCount"
                               CodeSentToPhoneNumber="@tfaCodeSentToPhoneNumber"
-                              OnTokenProvided="DoSignIn"
+                              OnTokenProvided="Submit"
                               OnSendTfaToken="WrapHandled(SendTfaToken)" />
                 }
             </BitStack>

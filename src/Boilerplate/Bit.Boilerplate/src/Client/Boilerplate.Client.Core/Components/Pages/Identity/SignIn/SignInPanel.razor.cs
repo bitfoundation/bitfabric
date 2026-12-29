@@ -145,6 +145,20 @@ public partial class SignInPanel
         tfaCodeSentToPhoneNumber = null;
     }
 
+    private async Task Submit()
+    {
+        if (isWaiting) return; // The code's last digit submits, and so does an Enter right after it.
+
+        if (internalSignInPanelType is SignInPanelType.Otp && isOtpSent is false && requiresTwoFactor is false)
+        {
+            await SendOtp(resend: true);
+        }
+        else
+        {
+            await DoSignIn();
+        }
+    }
+
     private async Task DoSignIn()
     {
         if (isOtpSent && string.IsNullOrWhiteSpace(model.Otp)) return;
@@ -160,11 +174,21 @@ public partial class SignInPanel
 
             if (webAuthnAssertion.HasValue)
             {
-                var response = await identityController.VerifyWebAuthAndSignIn(new VerifyWebAuthnAndSignInRequestDto
+                SignInResponseDto response;
+
+                try
                 {
-                    ClientResponse = webAuthnAssertion.Value,
-                    TfaCode = model.TwoFactorCode
-                }, CurrentCancellationToken);
+                    response = await identityController.VerifyWebAuthAndSignIn(new VerifyWebAuthnAndSignInRequestDto
+                    {
+                        ClientResponse = webAuthnAssertion.Value,
+                        TfaCode = model.TwoFactorCode
+                    }, CurrentCancellationToken);
+                }
+                catch
+                {
+                    CloseTfaAndOtpPanels(); // A passkey's answer works once, so the next try starts from the first form.
+                    throw;
+                }
 
                 requiresTwoFactor = response.RequiresTwoFactor;
 
@@ -232,7 +256,6 @@ public partial class SignInPanel
         catch (KnownException e)
         {
             // To disable the sign-in button until a specific time after a user lockout, use the value of `e.TryGetExtensionDataValue<TimeSpan>("TryAgainIn", out var tryAgainIn)`.
-            webAuthnAssertion = null;
             SnackBarService.Error(e.Message);
         }
         finally
