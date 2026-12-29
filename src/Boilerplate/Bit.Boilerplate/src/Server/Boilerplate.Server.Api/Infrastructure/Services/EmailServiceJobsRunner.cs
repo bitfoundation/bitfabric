@@ -45,30 +45,4 @@ public partial class EmailServiceJobsRunner
                 throw; // To retry the job
         }
     }
-
-    //#if (signalR == true)
-    /// <summary>
-    /// Sends the team a person's request for a human (See <c>ChatbotController.RequestHumanFollowUp</c>), which nothing but
-    /// this job keeps: it is retried for hours, Hangfire's default, and then stays among the failed jobs.
-    /// </summary>
-    public async Task SendHumanFollowUpJob(string subject, string body, string? replyTo, CancellationToken cancellationToken = default)
-    {
-        var email = fluentEmail
-            .To(appSettings.Email!.HumanFollowUpTo)
-            .Subject(subject)
-            .SetFrom(appSettings.Email.DefaultFromEmail, emailLocalizer[nameof(ApiStrings.DefaultFromName)])
-            .Body(body, isHtml: true);
-
-        // An address with a typing mistake can't be answered, but the email still has to go.
-        if (System.Net.Mail.MailAddress.TryCreate(replyTo, out var address) && address.Address == replyTo)
-        {
-            email.ReplyTo(replyTo);
-        }
-
-        var emailResult = await email.SendAsync(cancellationToken);
-
-        if (emailResult.Successful is false)
-            throw new ResourceValidationException(emailResult.ErrorMessages.Select(err => localizer[err]).ToArray());
-    }
-    //#endif
 }

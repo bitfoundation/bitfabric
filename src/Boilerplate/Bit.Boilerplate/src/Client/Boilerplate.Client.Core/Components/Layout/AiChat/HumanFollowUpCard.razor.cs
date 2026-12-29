@@ -1,5 +1,3 @@
-using Boilerplate.Shared.Features.Chatbot;
-
 namespace Boilerplate.Client.Core.Components.Layout.AiChat;
 
 /// <summary>
@@ -11,7 +9,7 @@ public partial class HumanFollowUpCard
 {
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
-    [AutoInject] private IChatbotController chatbotController = default!;
+    [AutoInject] private ILogger<HumanFollowUpCard> logger = default!;
 
     /// <summary>The model's draft, in the user's language.</summary>
     [Parameter] public string? ConversationSummary { get; set; }
@@ -26,8 +24,6 @@ public partial class HumanFollowUpCard
 
     /// <summary>Sent from this card just now, ahead of <see cref="IsSent"/> coming back from the conversation.</summary>
     private bool sent;
-
-    private bool isSending;
 
     protected override async Task OnInitAsync()
     {
@@ -44,31 +40,16 @@ public partial class HumanFollowUpCard
         await base.OnParamsSetAsync();
     }
 
-    /// <summary>
-    /// The server emails the request to the team (See <c>ChatbotController.RequestHumanFollowUp</c>), and only once it has
-    /// taken it does the card say it was sent. A signed-in user's own details are the server's to read.
-    /// </summary>
     private async Task Send()
     {
-        if (isSending) return;
+        // Starter code: replace the log with your own delivery, e.g. an http call that stores the request in your CRM.
+        logger.LogWarning("Human follow-up requested. User id: {UserId}, Email: {Email}, Phone number: {PhoneNumber}, Conversation summary: {ConversationSummary}",
+                          CurrentUser?.Id,
+                          CurrentUser is null ? request.Email : CurrentUser.Email,
+                          CurrentUser is null ? request.PhoneNumber : CurrentUser.PhoneNumber,
+                          request.ConversationSummary);
 
-        isSending = true;
-
-        try
-        {
-            await chatbotController.RequestHumanFollowUp(new()
-            {
-                ConversationSummary = request.ConversationSummary,
-                Email = CurrentUser is null ? request.Email : null,
-                PhoneNumber = CurrentUser is null ? request.PhoneNumber : null
-            }, CurrentCancellationToken);
-
-            sent = true;
-        }
-        finally
-        {
-            isSending = false;
-        }
+        sent = true;
 
         await OnSent.InvokeAsync();
     }

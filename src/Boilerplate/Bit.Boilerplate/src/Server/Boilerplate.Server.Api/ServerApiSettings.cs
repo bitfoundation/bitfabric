@@ -345,11 +345,6 @@ public partial class EmailOptions
 {
     [Required]
     public string DefaultFromEmail { get; set; } = default!;
-    //#if (signalR == true)
-
-    /// <summary>Where the AI chat sends a person's request for a human (See <c>ChatbotController.RequestHumanFollowUp</c>). Empty, the chat never shows the form.</summary>
-    public string? HumanFollowUpTo { get; set; }
-    //#endif
 }
 
 /// <summary>

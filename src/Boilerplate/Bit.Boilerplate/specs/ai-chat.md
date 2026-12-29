@@ -14,7 +14,7 @@ An assistant on every page of the app, behind a floating button, that answers qu
   - Acceptance: declined, or passed over for another question, nothing is cleared and the model is told so. Approved, the conversation is gone from the device and the app restarts.
 - **The floating button is a small dot display** in the app's accent color, and says what the chat is doing while its panel is closed: a speech bubble at rest, a ripple while an answer is on its way, and in a voice call a wider display with the voices' wave and the call's time. It can be dragged anywhere, stays there, and widens towards the page from either side.
   - Acceptance: an answer still streaming when the panel is closed shows on the button until it has come, and a call's time reads right in every language. The Workbench shows each state at `/pages/ai-chat-button`, and the chat with an answer of each kind at `/pages/ai-chat`.
-- **It hands over to a person.** When it can't resolve an issue, it shows a contact form drafted with its summary of the conversation. A signed-in user is reached at their account; a signed-out one leaves an email or a phone number. The request is emailed to `Email:HumanFollowUpTo`, whose reply goes to the person, and while that is empty the form isn't shown and the chat says it can't hand over to anyone. One caller sends 5 an hour.
+- **It hands over to a person.** When it can't resolve an issue, it shows a contact form drafted with its summary of the conversation. A signed-in user is reached at their account; a signed-out one leaves an email or a phone number.
   - Acceptance: a form nobody sent comes back after a reload still to be sent, and once sent it stays sent.
 - **Its switches** on the App settings page (`app-settings.md`) turn the chat off, or keep it to signed-in users, and turn voice calls off, the moment its cost needs it. The server refuses what a switch turns off, and the panel and its button aren't shown.
 <!--#if (multitenant == true)-->
@@ -70,6 +70,6 @@ An assistant on every page of the app, behind a floating button, that answers qu
 
 ## Open questions
 
-- An answer's rating is only logged: storing the ratings is left to the project.
+- A sent contact form and an answer's rating are only logged: delivering the request, to a CRM say, and storing the ratings are left to the project.
 - One agent answers everything, with one long prompt and every tool; separate agents for search, support and app guidance, with a coordinator picking one, aren't built.
 - In a voice call, a tool that acts on the app reaches the session's most recently connected tab, which may not be the tab on the call.

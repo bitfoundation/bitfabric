@@ -113,7 +113,6 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(TranscribeSpeechResponseDto))]
 [JsonSerializable(typeof(StartVoiceCallRequestDto))]
 [JsonSerializable(typeof(StartVoiceCallResponseDto))]
-[JsonSerializable(typeof(HumanFollowUpRequestDto))]
 //#endif
 public partial class AppJsonContext : JsonSerializerContext
 {

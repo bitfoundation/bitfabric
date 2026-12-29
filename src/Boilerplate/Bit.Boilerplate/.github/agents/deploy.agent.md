@@ -365,10 +365,6 @@ there, and the setting or secret that carries it. Every environment gets its own
   (`SERVERWEB__EMAIL__DEFAULTFROMEMAIL`) has to be an address that provider has verified. Left at its default, the
 <!--#endif-->
   provider rejects the mail or it lands in spam.
-<!--#if (signalR == true)-->
-  `Email:HumanFollowUpTo` is the team's own address, where the AI chat sends the people it couldn't help. Until it is set,
-  the chat tells them it can't hand them over to a person.
-<!--#endif-->
 - **SMS**: a Twilio account, or another provider SmsBridge supports, only if the app sends text messages.
 - **WhatsApp and Telegram**, optional: a page that texted a code offers to send it by WhatsApp or Telegram too, each only
   once its settings are filled in. WhatsApp needs a WhatsApp Business Platform number with an Authentication template
