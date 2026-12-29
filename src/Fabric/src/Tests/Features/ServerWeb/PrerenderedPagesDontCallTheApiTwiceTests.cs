@@ -109,7 +109,7 @@ public class PrerenderedPagesDontCallTheApiTwiceTests
         }
 
         var page = await store.GetPersistedStateAsync();
-        var timeKey = WebClientPrerenderStateService.TimeKey("user");
+        const string timeKey = WebClientPrerenderStateService.PageTimeKey;
         page[timeKey] = JsonSerializer.SerializeToUtf8Bytes(JsonSerializer.Deserialize<long>(page[timeKey]) - (long)TimeSpan.FromDays(daysKept).TotalSeconds);
 
         var clientStateManager = new ComponentStatePersistenceManager(NullLogger<ComponentStatePersistenceManager>.Instance);

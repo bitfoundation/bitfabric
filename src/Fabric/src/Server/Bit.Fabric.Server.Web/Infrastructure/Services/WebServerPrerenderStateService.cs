@@ -75,11 +75,11 @@ public partial class WebServerPrerenderStateService : IPrerenderStateService, IA
         foreach (var item in values)
         {
             persistentComponentState!.PersistAsJson(item.Key, JsonSerializer.SerializeToElement(item.Value.Value, item.Value.TypeInfo));
+        }
 
-            if (serverWebSettings.WebAppRender.ServiceWorkerMode is ServiceWorkerMode.FullOffline)
-            {
-                persistentComponentState.PersistAsJson(WebClientPrerenderStateService.TimeKey(item.Key), DateTimeOffset.UtcNow.ToUnixTimeSeconds());
-            }
+        if (values.IsEmpty is false && serverWebSettings.WebAppRender.ServiceWorkerMode is ServiceWorkerMode.FullOffline)
+        {
+            persistentComponentState!.PersistAsJson(WebClientPrerenderStateService.PageTimeKey, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
         }
 
         values.Clear();

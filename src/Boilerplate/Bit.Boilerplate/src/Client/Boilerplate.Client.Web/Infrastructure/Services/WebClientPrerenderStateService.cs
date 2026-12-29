@@ -12,6 +12,11 @@ namespace Boilerplate.Client.Web.Infrastructure.Services;
 public partial class WebClientPrerenderStateService(JsonSerializerOptions jsonSerializerOptions, IAuthTokenProvider authTokenProvider,
     PersistentComponentState? persistentComponentState = null) : IPrerenderStateService
 {
+    /// <summary>Where WebServerPrerenderStateService says when a page that is kept on the device was made.</summary>
+    public const string PageTimeKey = "time";
+
+    private bool? isOutdated;
+
     public async Task<T?> GetValue<T>(Func<Task<T?>> factory,
         [CallerLineNumber] int lineNumber = 0,
         [CallerMemberName] string memberName = "",
@@ -27,14 +32,14 @@ public partial class WebClientPrerenderStateService(JsonSerializerOptions jsonSe
         key = await KeyForCaller(authTokenProvider, key);
 
         // A page the service worker kept on the device can carry answers of days ago.
-        var isOutdated = persistentComponentState!.TryTakeFromJson(TimeKey(key), out JsonElement time)
+        isOutdated ??= persistentComponentState!.TryTakeFromJson(PageTimeKey, out JsonElement time)
             && DateTimeOffset.UtcNow.ToUnixTimeSeconds() - time.GetInt64() > 5 * 60;
 
-        if (persistentComponentState.TryTakeFromJson(key, out JsonElement value) is false) return await factory();
+        if (persistentComponentState!.TryTakeFromJson(key, out JsonElement value) is false) return await factory();
 
         try
         {
-            if (isOutdated) return await factory();
+            if (isOutdated is true) return await factory();
         }
         catch (TransientException) { } // Without a connection, the kept answer still shows.
 
@@ -53,9 +58,6 @@ public partial class WebClientPrerenderStateService(JsonSerializerOptions jsonSe
 
         return user.IsAuthenticated() ? FormattableString.Invariant($"{user.GetUserId()} {key}") : key;
     }
-
-    /// <summary>Where WebServerPrerenderStateService says when a value was read, in a page that is kept on the device.</summary>
-    public static string TimeKey(string key) => $"{key} time";
 
     public ValueTask DisposeAsync() => ValueTask.CompletedTask;
 }
