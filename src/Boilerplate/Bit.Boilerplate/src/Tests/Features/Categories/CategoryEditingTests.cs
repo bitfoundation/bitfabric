@@ -17,6 +17,46 @@ public class CategoryEditingTests
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
     /// <summary>
+    /// Two people edit a category: the second save is refused, what was typed stays, the list is read
+    /// again, and saving once more goes through.
+    /// </summary>
+    [TestMethod]
+    public async Task ACategoryChangedMeanwhile_CanBeSavedAgain()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        CategoryDto stored = new() { Id = Guid.NewGuid(), Name = "Kitchen", Color = "#FFCD56", Version = 2 };
+        var categories = A.Fake<ICategoryController>();
+        A.CallTo(() => categories.Get(stored.Id, A<CancellationToken>._)).Returns(stored);
+        List<(string? Name, long Version)> saves = [];
+        A.CallTo(() => categories.Update(A<CategoryDto>._, A<CancellationToken>._)).ReturnsLazily((CategoryDto dto, CancellationToken _) =>
+        {
+            saves.Add((dto.Name, dto.Version));
+            return dto.Version == stored.Version ? dto : throw new ConflictException();
+        });
+
+        await using var ctx = server.CreateBunitContext(services => services.AddSingleton(categories));
+
+        var listReads = 0;
+        var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<AddOrEditCategoryModal>(modal => modal.Add(m => m.OnSave, () => { listReads++; })));
+        await cut.InvokeAsync(() => cut.FindComponent<AddOrEditCategoryModal>().Instance.ShowModal(new() { Id = stored.Id, Name = "Kitchen", Color = "#FFCD56", Version = 1 }));
+
+        var name = $"input[placeholder='{AppStrings.EnterCategoryName}']";
+        await cut.WaitForElement(name, TimeSpan.FromSeconds(10)).InputAsync(new() { Value = "Kitchen and dining" });
+
+        await cut.Find("form").SubmitAsync();
+
+        Assert.AreEqual("Kitchen and dining", cut.Find(name).GetAttribute("value"), "What was typed is lost.");
+        Assert.AreEqual(1, listReads, "The list still shows the category as it was.");
+
+        await cut.Find("form").SubmitAsync();
+
+        Assert.AreSequenceEqual([("Kitchen and dining", 1), ("Kitchen and dining", 2)], saves);
+        cut.WaitForAssertion(() => Assert.IsEmpty(cut.FindAll(name), "The form stays open after it was saved."), timeout: TimeSpan.FromSeconds(10));
+    }
+
+    /// <summary>
     /// An admin who typed a category name and then clicks away, or presses back, keeps the modal and what she typed, even
     /// before the field lost focus. A category that still has products can't be deleted - refused with a reason through
     /// the api, and by the database itself when a product arrives between the api's check and its delete - so deleting it

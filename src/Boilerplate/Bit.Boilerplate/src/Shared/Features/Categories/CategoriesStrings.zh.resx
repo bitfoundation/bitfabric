@@ -139,6 +139,9 @@
   <data name="CategoryNotEmpty" xml:space="preserve">
     <value>此类别包含一些产品，因此无法删除</value>
   </data>
+  <data name="CategoryChangedMeanwhile" xml:space="preserve">
+    <value>您编辑此类别时，其他人更改了它。再次保存以保留您的版本，或取消以查看对方的版本。</value>
+  </data>
   <data name="DuplicateCategoryName" xml:space="preserve">
     <value>重复类别 {0}</value>
   </data>

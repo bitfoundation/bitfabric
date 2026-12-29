@@ -139,6 +139,9 @@
   <data name="CategoryNotEmpty" xml:space="preserve">
     <value>Diese Kategorie enthält Produkte, daher können Sie sie nicht löschen</value>
   </data>
+  <data name="CategoryChangedMeanwhile" xml:space="preserve">
+    <value>Jemand anderes hat diese Kategorie geändert, während Sie sie bearbeitet haben. Speichern Sie erneut, um Ihre Version zu behalten, oder brechen Sie ab, um die andere zu sehen.</value>
+  </data>
   <data name="DuplicateCategoryName" xml:space="preserve">
     <value>Doppelte Kategorie {0}</value>
   </data>

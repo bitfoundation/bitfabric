@@ -93,8 +93,6 @@ public partial class CategoriesPage
         try
         {
             await categoryController.Delete(deletingCategory.Id, deletingCategory.Version, CurrentCancellationToken);
-
-            await RefreshData();
         }
         catch (KnownException exp)
         {
@@ -104,5 +102,7 @@ public partial class CategoriesPage
         {
             deletingCategory = null;
         }
+
+        await RefreshData();
     }
 }

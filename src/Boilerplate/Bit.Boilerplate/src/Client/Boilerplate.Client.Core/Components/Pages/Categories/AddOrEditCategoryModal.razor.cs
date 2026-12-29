@@ -53,6 +53,12 @@ public partial class AddOrEditCategoryModal
         {
             validatorRef.DisplayErrors(e);
         }
+        catch (ConflictException)
+        {
+            await OnSave.InvokeAsync(); // Cancel shows the other change in the list.
+            category.Version = (await categoryController.Get(category.Id, CurrentCancellationToken)).Version;
+            SnackBarService.Error(Localizer[nameof(AppStrings.CategoryChangedMeanwhile)]);
+        }
         catch (KnownException e)
         {
             SnackBarService.Error(e.Message);

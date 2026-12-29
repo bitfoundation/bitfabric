@@ -139,6 +139,9 @@
   <data name="CategoryNotEmpty" xml:space="preserve">
     <value>این دسته دارای محصول است، بنابراین نمی‌توانید آن را حذف کنید</value>
   </data>
+  <data name="CategoryChangedMeanwhile" xml:space="preserve">
+    <value>هنگام ویرایش شما، شخص دیگری این دسته را تغییر داده است. برای نگه داشتن نسخه خودتان دوباره ذخیره کنید، یا برای دیدن نسخه او لغو کنید.</value>
+  </data>
   <data name="DuplicateCategoryName" xml:space="preserve">
     <value>نام دسته {0} تکراری است</value>
   </data>

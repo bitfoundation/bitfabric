@@ -139,6 +139,9 @@
   <data name="CategoryNotEmpty" xml:space="preserve">
     <value>تحتوي هذه الفئة على بعض المنتجات، لذا لا يمكنك حذفها</value>
   </data>
+  <data name="CategoryChangedMeanwhile" xml:space="preserve">
+    <value>غيّر شخص آخر هذه الفئة أثناء تعديلك لها. احفظ مرة أخرى للاحتفاظ بنسختك، أو ألغِ لرؤية نسخته.</value>
+  </data>
   <data name="DuplicateCategoryName" xml:space="preserve">
     <value>فئة مكررة {0}</value>
   </data>

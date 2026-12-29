@@ -23,6 +23,7 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#endif-->
 - **The Categories page** lists the categories with their color and how many products each has, adds and edits them in a dialog, with a preset color or any other, and deletes them after confirmation.
   - Acceptance: deleting a category that still has products is refused with a message saying why, and the database refuses it too, so its products never go with it. A name typed in the dialog stays when the admin clicks outside it or presses back. After an edit the list shows the real product count.
+  - Two people edit one category: the second save is refused with a message, and what was typed stays. Saving again puts it in place of the other change, and Cancel shows that change in the list.
 - **The Products page** lists the products by name with their category and price, sorts and filters by column, and deletes a product after confirmation.
 <!--#if (database == "PostgreSQL" || database == "SqlServer")-->
   - Its search box finds products by meaning (`search.md`).
