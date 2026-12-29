@@ -348,9 +348,19 @@ public partial class SignInPanel
 
             if (validatorRef is not null && await IsIdentifierValid(validatorRef) is false) return;
 
-            var request = new IdentityRequestDto { Email = model.Email, PhoneNumber = model.PhoneNumber };
-
-            await identityController.SendOtp(request, GetSafeReturnUrl(), CurrentCancellationToken);
+            if (isNewUser is false)
+            {
+                await identityController.SendOtp(new() { Email = model.Email, PhoneNumber = model.PhoneNumber }, GetSafeReturnUrl(), CurrentCancellationToken);
+            }
+            else if (string.IsNullOrWhiteSpace(model.Email) is false)
+            {
+                // SendOtp would remove the password just typed for the new account.
+                await identityController.SendConfirmEmailToken(new() { Email = model.Email, ReturnUrl = GetSafeReturnUrl() }, CurrentCancellationToken);
+            }
+            else
+            {
+                await identityController.SendConfirmPhoneToken(new() { PhoneNumber = model.PhoneNumber }, CurrentCancellationToken);
+            }
 
             isOtpSent = true;
             otpSentCount++;
