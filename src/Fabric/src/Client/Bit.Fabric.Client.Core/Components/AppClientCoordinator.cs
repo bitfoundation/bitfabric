@@ -86,7 +86,8 @@ public partial class AppClientCoordinator : AppComponentBase
             }
             if (AppPlatform.IsBlazorHybridOrBrowser)
             {
-                _ = savedAppSettingsService.Refresh(CurrentCancellationToken);
+                // PropagateAuthState below cancels the component's own token.
+                _ = savedAppSettingsService.Refresh(CancellationToken.None);
             }
             await TimeZoneService.ApplyPreferredTimeZone();
             TelemetryContext.PageUrl = new Uri(NavigationManager.Uri).GetUrlWithMaskedQueryValues();
