@@ -31,7 +31,7 @@ public class ANewVersionWaitsForWhoIsTypingTests : AppPageTest
         await ComeBackAfterThreeMinutes();
         Assert.AreEqual(1, await Asked(), "A new version reloads the page with what is typed on it.");
 
-        await Page.GoToInApp(PageUrls.Terms);
+        await Page.GoToInApp(PageUrls.About);
         await ComeBackAfterThreeMinutes();
         Assert.AreEqual(2, await Asked(), "What was typed on another page still holds a new version back.");
 
