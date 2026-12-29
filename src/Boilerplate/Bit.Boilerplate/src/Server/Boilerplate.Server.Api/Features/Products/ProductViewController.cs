@@ -37,7 +37,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
     // This method needs to be implemented based on the logic required in each business.
     // EnsureStableOrdering off: OData's stable order by key would replace the random one.
     [AllowAnonymous]
-    [EnableQuery(PageSize = 100, EnsureStableOrdering = false), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
+    [EnableQuery(PageSize = 100, EnsureStableOrdering = false), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
     public IQueryable<ProductDto> GetSimilar(int id)
     {
         var similarProducts = Get()
@@ -48,7 +48,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
     }
 
     [AllowAnonymous]
-    [EnableQuery(PageSize = 100), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
+    [EnableQuery(PageSize = 100), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
     public async Task<IQueryable<ProductDto>> GetSiblings(int id, CancellationToken cancellationToken)
     {
         var categoryId = await DbContext.Products
@@ -106,7 +106,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
     {
         await SetRating(await GetPublishedProductId(id, cancellationToken), dto.Stars, dto.VisitorId, cancellationToken);
 
-        await DbContext.PurgeProductCacheOnceSaved([id], cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([id], cancellationToken, isRating: true);
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
@@ -135,7 +135,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
             CreatedOn = TimeProvider.GetUtcNow()
         }, cancellationToken);
 
-        await DbContext.PurgeProductCacheOnceSaved([id], cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([id], cancellationToken, isRating: true);
 
         await DbContext.SaveChangesAsync(cancellationToken);
     }
