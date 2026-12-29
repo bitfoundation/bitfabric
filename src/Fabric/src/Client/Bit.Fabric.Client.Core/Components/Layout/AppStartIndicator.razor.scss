@@ -1,0 +1,35 @@
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+.app-starting {
+    position: fixed;
+    z-index: $bit-zindex-snackbar;
+    bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem) + var(--app-bottom-dock, 0rem));
+    inset-inline-start: calc(1rem + #{$bit-env-inset-inline-start});
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    color: $bit-color-foreground-primary;
+    background-color: $bit-color-background-primary;
+    border: 1px solid $bit-color-border-tertiary;
+    border-radius: $bit-shape-radius-popup;
+    box-shadow: $bit-box-shadow-callout;
+    // A start that takes less than a second says nothing.
+    animation: app-starting 1s step-end;
+
+    &.failed ::deep .when-starting,
+    &:not(.failed) ::deep .when-failed {
+        display: none;
+    }
+
+    // Blazor's own card, for a circuit that can't start, comes up in the same corner.
+    &:has(~ #blazor-error-ui[style*="block"]) {
+        display: none;
+    }
+}
+
+@keyframes app-starting {
+    from {
+        opacity: 0;
+    }
+}

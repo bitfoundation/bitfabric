@@ -276,6 +276,9 @@
     <data name="SomethingWentWrong" xml:space="preserve">
     <value>Oops, something went wrong...</value>
   </data>
+    <data name="GettingPageReady" xml:space="preserve">
+    <value>Getting the page ready...</value>
+  </data>
     <data name="BackToHome" xml:space="preserve">
     <value>Back to home</value>
   </data>

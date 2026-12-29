@@ -278,6 +278,9 @@
   <data name="SomethingWentWrong" xml:space="preserve">
     <value>عفوًا، حدث خطأ ما...</value>
   </data>
+  <data name="GettingPageReady" xml:space="preserve">
+    <value>جارٍ تجهيز الصفحة...</value>
+  </data>
   <data name="BackToHome" xml:space="preserve">
     <value>العودة إلى الرئيسية</value>
   </data>
