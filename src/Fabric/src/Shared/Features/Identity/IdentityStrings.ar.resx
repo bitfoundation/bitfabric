@@ -233,6 +233,12 @@
   <data name="OtherSessions" xml:space="preserve">
     <value>جلسات أخرى</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>تسجيل الخروج من جميع الأجهزة الأخرى</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>سيتم تسجيل خروجك من جميع أجهزتك الأخرى. يبقى هذا الجهاز مسجلاً للدخول، وتبقى التطبيقات المصرّح لها.</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>تم إزالة الجلسة بنجاح</value>
   </data>

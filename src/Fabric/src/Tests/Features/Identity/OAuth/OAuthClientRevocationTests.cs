@@ -80,6 +80,10 @@ public class OAuthClientRevocationTests
         // ---- Revoking all of her sessions takes her devices and leaves the applications, revoked one by one ----
         await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
 
+        await userClient.GetController<IUserController>().RevokeOtherSessions(cancellationToken);
+        Assert.Contains(session => session.Id == applicationSessionId, await userManagement.GetUserSessions(userId, cancellationToken),
+            "Signing out of all her other devices took the application too.");
+
         Assert.Contains(session => session.OAuthClientId is null, await userManagement.GetUserSessions(userId, cancellationToken),
             "The control: her own device is there for Revoke all sessions to take.");
 

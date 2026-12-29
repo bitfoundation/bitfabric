@@ -93,10 +93,11 @@ public partial class UserController : AppControllerBase, IUserController
     }
 
     /// <summary>
-    /// After a change that renews the user's security stamp: the other sessions end at once, this one at its next refresh. An
-    /// app connected over OAuth keeps its own rules.
+    /// The user's own button in Settings, and every change that renews their security stamp, after which this session ends at
+    /// its next refresh. An app connected over OAuth keeps its own rules.
     /// </summary>
-    private async Task RevokeOtherSessions(CancellationToken cancellationToken)
+    [HttpPost, Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    public async Task RevokeOtherSessions(CancellationToken cancellationToken)
     {
         var userId = User.GetUserId();
         var currentSessionId = User.GetSessionId();

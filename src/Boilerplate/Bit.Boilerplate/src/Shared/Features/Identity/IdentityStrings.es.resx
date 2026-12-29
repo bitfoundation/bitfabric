@@ -233,6 +233,12 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="OtherSessions" xml:space="preserve">
     <value>Otras sesiones</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>Cerrar sesión en todos los demás dispositivos</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>Se cerrará la sesión en todos tus demás dispositivos. Este dispositivo mantiene la sesión iniciada y las aplicaciones autorizadas se conservan.</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>Sesión eliminada exitosamente</value>
   </data>
