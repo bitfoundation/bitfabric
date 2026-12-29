@@ -729,8 +729,10 @@ jobs:
           fi
 
       # After the swap, because the version just stopped needed them, and this version works on that database meanwhile.
+      # For Test, whose branches differ in their migrations. A Down deletes what was saved since, so in Production the older
+      # version stays on the newer database, and publishing the newer one again finds everything there.
       - name: Undo the migrations this version doesn't have
-        if: steps.migrate.outputs.rollback_image != ''
+        if: steps.migrate.outputs.rollback_image != '' && inputs.ENV_NAME != 'Production'
         env:
           ROLLBACK_TO: ${{ steps.migrate.outputs.rollback_to }}
           ROLLBACK_IMAGE: ${{ steps.migrate.outputs.rollback_image }}
