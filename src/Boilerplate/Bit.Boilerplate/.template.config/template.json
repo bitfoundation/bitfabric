@@ -1077,7 +1077,8 @@
                     "condition": "(cloudflare != true)",
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Infrastructure/Services/CloudflarePurgeResponse.cs",
-                        "src/Server/Boilerplate.Server.Api/Infrastructure/HealthChecks/CloudflareHealthCheck.cs"
+                        "src/Server/Boilerplate.Server.Api/Infrastructure/HealthChecks/CloudflareHealthCheck.cs",
+                        "src/Tests/Features/Caching/ARefusedPurgeIsRetriedAsLongAsACopyLivesTests.cs"
                     ]
                 },
                 {

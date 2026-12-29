@@ -209,7 +209,7 @@ public static class ResponseCachingTourFacts
             new GuideText("That last row matters on the Free plan, whose purge limit is 5 requests per minute per account."),
             new GuideCode(ResponseCachingFacts.CloudflareEnqueue),
             new GuideList(
-                "The Cloudflare purge is a Hangfire job: a failed purge doesn't fail a save that already happened, and it retries 5 times over about 45 minutes, outlasting the rate limit.",
+                "The Cloudflare purge is a Hangfire job: a failed purge doesn't fail a save that already happened, and it is retried for 7 days, as long as the edge may keep a copy.",
                 "It runs only once `Cloudflare:ApiToken` and `ZoneIds` are set. One zone covers all of its hostnames: list several only for domains in different Cloudflare zones.",
                 "It reads Cloudflare's `success` flag, not only the status code: a purge that quietly did nothing would leave the page stale until it expires.",
                 "The `cloudflare` health check purges a tag nothing carries, proving the token may purge; `/health` reports it Degraded until the token and zone are set."),

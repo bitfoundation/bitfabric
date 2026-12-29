@@ -78,7 +78,7 @@ public partial class ResponseCacheService
     /// which a purge by URL could do, since the edge keeps a separate entry per full URL.
     /// Purge by tag is available on all Cloudflare plans, including the free one.
     /// </summary>
-    [AutomaticRetry(Attempts = 5, DelaysInSeconds = [15, 60, 180, 600, 1800] /*Outlasts Cloudflare's purge rate limit; a purge hours later is pointless.*/)]
+    [AutomaticRetry(Attempts = 34, DelaysInSeconds = [15, 60, 180, 600, 1800, 21600] /*For the 7 days the edge may keep a picture: Hangfire repeats the last delay.*/)]
     public async Task PurgeCloudflareCache(string[] tags,
         PerformContext context = null!,
         CancellationToken cancellationToken = default)

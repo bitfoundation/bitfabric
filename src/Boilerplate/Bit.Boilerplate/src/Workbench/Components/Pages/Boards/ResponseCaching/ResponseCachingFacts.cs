@@ -632,7 +632,7 @@ public static class ResponseCachingFacts
             backgroundJobClient.Enqueue<ResponseCacheService>(x => x.PurgeCloudflareCache(tags));
         }
 
-        [AutomaticRetry(Attempts = 5, DelaysInSeconds = [15, 60, 180, 600, 1800])]
+        [AutomaticRetry(Attempts = 34, DelaysInSeconds = [15, 60, 180, 600, 1800, 21600])]
         public async Task PurgeCloudflareCache(string[] tags, PerformContext context = null!, CancellationToken cancellationToken = default)
 
         public virtual async Task PurgeCloudflareTags(string[] tags, CancellationToken cancellationToken)

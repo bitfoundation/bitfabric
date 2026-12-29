@@ -56,14 +56,14 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
-
-        await responseCacheService.PurgeTenantResponses(entityToUpdate.Id, [previousName, entityToUpdate.Name], [previousDomain, entityToUpdate.Domain]);
-
         if (entityToUpdate.IsActive is false)
         {
             await KickOutTenantUsers(entityToUpdate.Id, CancellationToken.None); // The tenant is already saved as inactive.
         }
+
+        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
+
+        await responseCacheService.PurgeTenantResponses(entityToUpdate.Id, [previousName, entityToUpdate.Name], [previousDomain, entityToUpdate.Domain]);
 
         return entityToUpdate.Map();
     }

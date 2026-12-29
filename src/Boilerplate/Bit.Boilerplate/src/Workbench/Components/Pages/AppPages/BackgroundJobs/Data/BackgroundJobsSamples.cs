@@ -81,7 +81,7 @@ public sealed class BackgroundJobsSamples
 
     //#if (cloudflare == true)
     private static readonly Kind CachePurge = new("ResponseCacheService", "Infrastructure/Services", "PurgeCloudflareCache", 380, CachePurgeArgs,
-        Attempts: 5, Delays: [15, 60, 180, 600, 1800],
+        Attempts: 34, Delays: [15, 60, 180, 600, 1800, 21600],
         Failure: ("System.InvalidOperationException", """Cloudflare cache purge of zone '023e105f4ecef8ad9ca31a8372d0c353' failed with 403: {"success":false,"errors":[{"code":10000,"message":"Authentication error"}],"messages":[],"result":null}"""));
     //#endif
 

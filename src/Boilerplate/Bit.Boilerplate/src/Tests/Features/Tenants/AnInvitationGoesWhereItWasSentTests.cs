@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants;
 
@@ -44,14 +46,14 @@ public class AnInvitationGoesWhereItWasSentTests
         Assert.IsEmpty(server.ApiApp.Services.GetRequiredService<SmsCaptureStore>().Captured.Where(sms => sms.PhoneNumber == phoneNumber || sms.PhoneNumber == typedNumber));
     }
 
-    /// <summary>Saving a tenant that is already off ends the sessions still in it, as when the first save stopped before it got to them.</summary>
+    /// <summary>Saving a tenant that is already off ends the sessions still in it, as when the first save stopped before it got to them, and a cache that doesn't answer keeps none of them alive.</summary>
     [TestMethod]
     public async Task SavingAnInactiveTenant_Should_EndTheSessionsLeftInIt()
     {
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build().Start(cancellationToken);
+        await server.Build(configureTestServices: services => services.Replace(ServiceDescriptor.Singleton<IOutputCacheStore, CacheThatDoesntAnswer>())).Start(cancellationToken);
 
         await using var memberClient = server.CreateAppClient();
         var (_, memberId) = await TestAccountUtils.CreateAndSignIn(memberClient, cancellationToken);
@@ -73,11 +75,20 @@ public class AnInvitationGoesWhereItWasSentTests
 
         var tenants = adminClient.GetController<ITenantManagementController>();
         var saved = (await tenants.WithQuery(new ODataQuery { Filter = $"Id eq {tenant.Id}" }.ToString()).GetTenants(cancellationToken)).Items.Single();
-        await tenants.Update(saved, cancellationToken);
+        await Assert.ThrowsAsync<Exception>(() => tenants.Update(saved, cancellationToken));
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             Assert.IsFalse(await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions.AnyAsync(session => session.UserId == memberId, cancellationToken));
         }
+    }
+
+    private sealed class CacheThatDoesntAnswer : IOutputCacheStore
+    {
+        public ValueTask EvictByTagAsync(string tag, CancellationToken cancellationToken) => throw new TimeoutException();
+
+        public ValueTask<byte[]?> GetAsync(string key, CancellationToken cancellationToken) => ValueTask.FromResult<byte[]?>(null);
+
+        public ValueTask SetAsync(string key, byte[] value, string[]? tags, TimeSpan validFor, CancellationToken cancellationToken) => ValueTask.CompletedTask;
     }
 }
