@@ -104,10 +104,7 @@ public partial class ManageMyTenantsPage
     {
         if (IsSelected(tenant)) return;
 
-        if (await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken))
-        {
-            Refresh();
-        }
+        await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken);
     }
 
     /// <summary>Opens the tenant's own tab of App settings, after entering the tenant when it isn't the current one.</summary>
@@ -119,16 +116,9 @@ public partial class ManageMyTenantsPage
 
         try
         {
-            var isSelected = IsSelected(tenant);
-
-            if (isSelected is false && await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken) is false) return;
+            if (IsSelected(tenant) is false && await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken) is false) return;
 
             NavigationManager.NavigateTo($"{PageUrls.AppSettings}?{AppSettingsPage.ViewQueryKey}={AppSettingsPage.TenantView}");
-
-            if (isSelected is false)
-            {
-                Refresh();
-            }
         }
         finally
         {
@@ -149,13 +139,10 @@ public partial class ManageMyTenantsPage
             var createdTenant = await tenantController.Create(newTenant, CurrentCancellationToken);
             newTenant = new();
 
-            if (await AuthManager.SwitchTenant(createdTenant.Id, CurrentCancellationToken))
+            if (await AuthManager.SwitchTenant(createdTenant.Id, CurrentCancellationToken) is false)
             {
-                Refresh();
-                return;
+                await LoadTenants();
             }
-
-            await LoadTenants();
         }
         catch (ResourceValidationException e)
         {
@@ -201,7 +188,11 @@ public partial class ManageMyTenantsPage
             // Refreshing the token makes the server re-evaluate the tenant claim (falling back to another accepted tenant or none).
             await AuthManager.RefreshToken(requestedBy: "LeaveTenant");
 
-            Refresh();
+            // Leaving the current one restarted the app.
+            if (IsSelected(tenant) is false)
+            {
+                await LoadTenants();
+            }
         }
         catch (KnownException e)
         {
@@ -242,15 +233,5 @@ public partial class ManageMyTenantsPage
         {
             isInviting = false;
         }
-    }
-
-    /// <summary>
-    /// Soft restarts the app after an operation that changed the current tenant (switched, created, renamed, left),
-    /// so everything showing tenant scoped data is rebuilt - including this page, whose <see cref="LoadTenants"/>
-    /// runs again as it is created.
-    /// </summary>
-    private void Refresh()
-    {
-        PubSubService.Publish(ClientAppMessages.SOFT_RESTART);
     }
 }
