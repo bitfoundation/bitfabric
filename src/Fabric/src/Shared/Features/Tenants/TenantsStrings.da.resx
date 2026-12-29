@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>Er du sikker på, at du vil forlade teamet {0}?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>Deaktiver</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>Er du sikker på, at du vil deaktivere {0}? Alle i den logges ud nu, og ingen kan åbne den, før den er aktiv igen.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Inviter bruger til {0}</value>
   </data>

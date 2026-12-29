@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>您确定要离开 {0} 租户吗？</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>确定要停用 {0} 吗？其中的所有人会立即退出登录，重新启用之前任何人都无法打开它。</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>邀请用户加入 {0}</value>
   </data>

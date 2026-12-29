@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>¿Estás seguro de que quieres abandonar el equipo {0}?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>Desactivar</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>¿Seguro que quieres desactivar {0}? Se cerrará ahora la sesión de todas las personas que lo usan y nadie podrá abrirlo hasta que vuelva a estar activo.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Invitar usuario a {0}</value>
   </data>

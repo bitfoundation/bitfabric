@@ -9,6 +9,9 @@ public partial class UnconfirmedUsersRetentionJobRunner
 {
     public const string RecurringJobId = nameof(UnconfirmedUsersRetentionJobRunner);
 
+    /// <summary>An account a tenant's invitation made waits this long for its owner, since the invitation goes with it.</summary>
+    private static readonly TimeSpan InvitedUsersRetention = TimeSpan.FromDays(30);
+
     /// <summary>Bounds the work of one run; the job is daily, so a backlog drains over successive runs.</summary>
     private const int MaxDeletionsPerRun = 500;
 
@@ -27,6 +30,7 @@ public partial class UnconfirmedUsersRetentionJobRunner
             throw new InvalidOperationException($"{nameof(AppIdentityOptions.UnconfirmedUsersRetention)} must be greater than zero.");
 
         var createdBefore = timeProvider.GetUtcNow() - retention;
+        var invitedBefore = timeProvider.GetUtcNow() - InvitedUsersRetention;
 
         // The three conditions mirror AppUserConfirmation.IsConfirmedAsync, plus "never signed in": a session means the
         // account is in use, and an external login is a confirmation in itself even with no e-mail or phone confirmed.
@@ -35,6 +39,7 @@ public partial class UnconfirmedUsersRetentionJobRunner
                         && user.PhoneNumberConfirmed == false
                         && user.Logins.Any() == false
                         && user.Sessions.Any() == false
+                        && (user.CreatedOn < invitedBefore || user.TenantMemberships.Any() == false)
                         && user.CreatedOn < createdBefore)
             .OrderBy(user => user.CreatedOn)
             .Take(MaxDeletionsPerRun)

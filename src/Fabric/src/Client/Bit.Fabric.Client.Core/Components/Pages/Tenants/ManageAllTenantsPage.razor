@@ -48,11 +48,10 @@
                                        Filterable="false">
                         <Template Context="tenant">
                             <BitStack Horizontal HorizontalAlign="BitAlignment.Center" VerticalAlign="BitAlignment.Center">
-                                @* Deactivating a tenant kicks out all of its accepted users immediately. *@
                                 <BitToggle AutoLoading
                                            Value="tenant.IsActive"
                                            AriaLabel="@($"{Localizer[nameof(AppStrings.Active)]}: {tenant.Name}")"
-                                           OnChange="WrapHandled(() => ToggleIsActive(tenant))" />
+                                           OnChange="WrapHandled(() => tenant.IsActive ? ConfirmDeactivation(tenant) : ToggleIsActive(tenant))" />
                                 <BitButton Variant="BitVariant.Text"
                                            IconName="@BitIconName.Edit"
                                            Title="@Localizer[(nameof(AppStrings.Edit))]"
@@ -68,3 +67,11 @@
 </section>
 
 <AddOrEditTenantModal @ref="modal" OnSave="WrapHandled(async (TenantDto _) => await RefreshData())" />
+
+<BitDialog OnOk="WrapHandled(() => ToggleIsActive(tenantToDeactivate!))"
+           @bind-IsOpen="isDeactivationDialogOpen"
+           Title="@Localizer[nameof(AppStrings.DeactivateTenant)]"
+           OkText="@Localizer[nameof(AppStrings.DeactivateTenant)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Message="@Localizer[nameof(AppStrings.DeactivateTenantConfirmMessage), tenantToDeactivate?.DisplayName ?? ""]"
+           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />

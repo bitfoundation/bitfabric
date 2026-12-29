@@ -178,12 +178,13 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         List<Task> sendMessagesTasks = [];
 
-        if (string.IsNullOrWhiteSpace(user.Email) is false)
+        // Only where the inviter typed, whatever else the account has.
+        if (string.IsNullOrWhiteSpace(request.Email) is false)
         {
             sendMessagesTasks.Add(emailService.SendTenantInvitation(user, inviterDisplayName, tenantTitle, invitationLink, cancellationToken));
         }
 
-        if (string.IsNullOrWhiteSpace(user.PhoneNumber) is false)
+        if (string.IsNullOrWhiteSpace(request.PhoneNumber) is false)
         {
             var smsMessage = Localizer[nameof(AppStrings.TenantInvitationShortText), inviterDisplayName, tenantTitle, invitationLink.ToString()].ToString();
             sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber!));
