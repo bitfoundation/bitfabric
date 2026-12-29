@@ -110,6 +110,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         user ??= await CreateUser(request, request.Password); // Check out SignInModalService for more details
 
+        await using var turn = await WaitForTurn(user, cancellationToken);
+
         await SignIn(request, user, cancellationToken);
     }
 
@@ -128,7 +130,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             throw new BadRequestException(Localizer[nameof(AppStrings.SignUpClosed)]);
     }
 
-    /// <summary>Codes of one account are checked one after the other, each on the account as the one before left it.</summary>
+    /// <summary>Passwords and codes of one account are checked one after the other, each on the account as the one before left it.</summary>
     private async Task<IAsyncDisposable> WaitForTurn(User user, CancellationToken cancellationToken)
     {
         var turn = await distributedLockFactory($"Boilerplate-Locks-SignIn-{user.Id}").AcquireAsync(TimeSpan.FromSeconds(10), cancellationToken);
@@ -456,6 +458,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
             if (string.IsNullOrWhiteSpace(request.ElevatedAccessToken) is false)
             {
+                await using var turn = await WaitForTurn(user, cancellationToken);
+
                 if (await userManager.IsLockedOutAsync(user))
                     throw UserLockedOutException(user);
 
@@ -694,6 +698,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var user = await userManager.FindUser(request)
                     ?? throw new BadRequestException().WithData("Identifier", request.ToString());
+
+        await using var turn = await WaitForTurn(user, cancellationToken);
 
         await SendTwoFactorToken(request, user, cancellationToken);
     }

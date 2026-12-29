@@ -59,7 +59,7 @@ public partial class IdentityController
 
         var (token, _) = await GenerateAutomaticSignInLink(user, returnUrl: null, originalAuthenticationMethod: "Email");
 
-        await SignIn(new() { Email = request.Email, Otp = token }, cancellationToken);
+        await SignIn(new() { Email = request.Email, Otp = token }, user, cancellationToken);
     }
 
 
