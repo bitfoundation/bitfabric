@@ -1,6 +1,8 @@
 //+:cnd:noEmit
-//#if (multitenant == true && signalR == true && (database == "PostgreSQL" || database == "SqlServer"))
+//#if (multitenant == true)
+//#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 //#endif
 
 namespace Boilerplate.Client.Core.Components.Pages.Home;
@@ -10,7 +12,7 @@ public partial class StoreHome
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
-    //#if (multitenant == true && signalR == true && (database == "PostgreSQL" || database == "SqlServer"))
+    //#if ((database == "PostgreSQL" || database == "SqlServer") && multitenant == true && signalR == true)
     [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
 
     //#endif
