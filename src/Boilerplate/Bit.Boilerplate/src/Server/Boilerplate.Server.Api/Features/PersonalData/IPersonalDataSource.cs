@@ -8,7 +8,7 @@ namespace Boilerplate.Server.Api.Features.PersonalData;
 /// One feature's answer to "what do you hold about this person, and what happens to it when they leave".
 /// <para>
 /// Articles 15, 20 and 17 enumerate the same stores, so they are answered from one list rather than two that agree by
-/// habit: a feature with a personal-data table and no source here is a visible omission in review.
+/// habit. A table about a person with no source fails <c>EveryTableAboutAPersonIsInTheirExportTests</c>.
 /// <see cref="Identity.Services.UserErasureService"/> still owns the transaction, the retry and the <c>Users</c> row
 /// itself, which has to be last by construction rather than by an integer.
 /// </para>

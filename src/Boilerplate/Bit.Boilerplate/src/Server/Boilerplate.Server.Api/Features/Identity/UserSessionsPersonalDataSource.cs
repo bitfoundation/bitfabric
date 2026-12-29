@@ -16,7 +16,7 @@ public partial class UserSessionsPersonalDataSource : IPersonalDataSource
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
 
     /// <summary>Read by <see cref="PrepareErase"/>, because after the delete there is no row to find them from.</summary>
-    private (Guid UserSessionId, string SignalRConnectionId)[] userSessionsToRevoke = [];
+    private Guid[] userSessionsToRevoke = [];
     //#endif
 
     public string Key => "sessions";
@@ -94,13 +94,11 @@ public partial class UserSessionsPersonalDataSource : IPersonalDataSource
     public async Task PrepareErase(PersonalDataErasureContext context, CancellationToken cancellationToken)
     {
         // WhereIf rather than an inline comparison: a null there is SQL NULL, which matches no rows.
-        var userSessions = await dbContext.UserSessions
-            .Where(userSession => userSession.UserId == context.UserId && userSession.SignalRConnectionId != null)
+        userSessionsToRevoke = await dbContext.UserSessions
+            .Where(userSession => userSession.UserId == context.UserId)
             .WhereIf(context.ExceptSessionId is not null, userSession => userSession.Id != context.ExceptSessionId)
-            .Select(userSession => new { userSession.Id, userSession.SignalRConnectionId })
+            .Select(userSession => userSession.Id)
             .ToArrayAsync(cancellationToken);
-
-        userSessionsToRevoke = [.. userSessions.Select(userSession => (userSession.Id, userSession.SignalRConnectionId!))];
     }
     //#endif
 

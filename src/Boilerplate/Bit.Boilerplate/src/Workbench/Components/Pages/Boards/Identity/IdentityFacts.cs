@@ -332,7 +332,7 @@ public static class IdentityFacts
         private void ConfigureTenantAwareEntity<TEntity>(ModelBuilder modelBuilder)
             where TEntity : class, ITenantAware
         {
-            modelBuilder.Entity<TEntity>().HasQueryFilter(x => x.TenantId == CurrentTenantId);
+            modelBuilder.Entity<TEntity>().HasQueryFilter("Tenant", x => x.TenantId == CurrentTenantId);
 
             modelBuilder.Entity<TEntity>()
                 .HasOne(x => x.Tenant)

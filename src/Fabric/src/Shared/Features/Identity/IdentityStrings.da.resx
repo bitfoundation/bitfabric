@@ -641,6 +641,12 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>Har du ikke fået koden?</value>
   </data>
+  <data name="UseAnotherEmailOrPhone" xml:space="preserve">
+    <value>Brug en anden e-mail eller et andet telefonnummer</value>
+  </data>
+  <data name="SignInTookTooLong" xml:space="preserve">
+    <value>Det tog for lang tid at logge ind. Start forfra.</value>
+  </data>
   <data name="Resend" xml:space="preserve">
     <value>Send igen</value>
   </data>

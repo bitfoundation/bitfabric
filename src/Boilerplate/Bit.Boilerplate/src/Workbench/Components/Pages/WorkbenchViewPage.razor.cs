@@ -592,7 +592,8 @@ public partial class WorkbenchViewPage
         if (WorkbenchPageCatalog.Find(pageKey) is not { } page || page.Key == pageInfo?.Key)
             return;
 
-        NavigationManager.NavigateTo($"{WorkbenchUrls.Page(page.Key)}{store.OtherPageQueryString}");
+        // The view has added the step to the browser's history already, and closes what was open over its page by going back one.
+        NavigationManager.NavigateTo($"{WorkbenchUrls.Page(page.Key)}{store.OtherPageQueryString}", replace: true);
     }
 
     /// <summary>

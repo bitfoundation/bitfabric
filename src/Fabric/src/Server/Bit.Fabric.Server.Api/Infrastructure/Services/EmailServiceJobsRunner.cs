@@ -23,9 +23,9 @@ public partial class EmailServiceJobsRunner
         }
         catch (Exception exp)
         {
+            // The subject stays out of the log: it holds the code of a sign-in email.
             serverExceptionHandler.Handle(exp, new()
             {
-                { "Subject", subject },
                 { "ToEmailAddress", toEmailAddress },
                 { "JobId", context.BackgroundJob.Id }
             });

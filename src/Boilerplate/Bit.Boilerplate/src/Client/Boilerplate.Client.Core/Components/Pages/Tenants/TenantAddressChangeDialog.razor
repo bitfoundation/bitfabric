@@ -1,0 +1,9 @@
+@inherits AppComponentBase
+
+@* Asked before a tenant's name or verified domain changes, since its present address stops opening it at once. *@
+<BitDialog @ref="dialogRef"
+           Message="@message"
+           Title="@Localizer[nameof(AppStrings.ChangeTenantAddress)]"
+           OkText="@Localizer[nameof(AppStrings.ChangeTenantAddress)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })" />

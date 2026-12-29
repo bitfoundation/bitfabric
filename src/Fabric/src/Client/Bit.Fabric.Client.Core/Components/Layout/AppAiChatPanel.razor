@@ -20,6 +20,7 @@
                   ShowCloseButton
                   ModeFull="isSmallScreen is true"
                   Modeless="isSmallScreen is false"
+                  CloseOnBack="isSmallScreen is true"
                   OnDismiss="WrapHandled(HandleOnDismissPanel)"
                   Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
             <Header>

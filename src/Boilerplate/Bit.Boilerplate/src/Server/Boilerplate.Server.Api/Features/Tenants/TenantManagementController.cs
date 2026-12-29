@@ -1,8 +1,6 @@
 //+:cnd:noEmit
-using Boilerplate.Server.Shared;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
-using ZiggyCreatures.Caching.Fusion;
 
 namespace Boilerplate.Server.Api.Features.Tenants;
 
@@ -19,7 +17,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     //#if (signalR == true)
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
     //#endif
-    [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
 
@@ -81,20 +78,18 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     private async Task KickOutTenantUsers(Guid tenantId, CancellationToken cancellationToken)
     {
         //#if (signalR == true)
-        var userSessions = await DbContext.UserSessions.Where(us => us.TenantId == tenantId && us.SignalRConnectionId != null)
-                                                       .Select(us => new { us.Id, us.SignalRConnectionId })
-                                                       .ToListAsync(cancellationToken);
+        var userSessionIds = await DbContext.UserSessions.Where(us => us.TenantId == tenantId)
+                                                         .Select(us => us.Id)
+                                                         .ToListAsync(cancellationToken);
         //#endif
 
         await DbContext.UserSessions.Where(us => us.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
 
         //#if (signalR == true)
         // Check out AppHub's comments for more info.
-        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessionIds, cancellationToken);
         //#endif
     }
-
-    private string? ConfiguredWebAppHost => Uri.TryCreate(AppSettings.WebAppUrl, UriKind.Absolute, out var webAppUrl) ? webAppUrl.Host : null;
 
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {
@@ -105,7 +100,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         var entry = DbContext.Entry(tenant);
 
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
-            && ReservedTenantNames.IsReserved(tenant.Name, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
+            && ReservedTenantNames.IsReserved(tenant.Name, tenantDomains.GetAppHosts(Request)))
             throw new ResourceValidationException((nameof(TenantDto.Name), [Localizer[nameof(AppStrings.ReservedTenantName), tenant.Name!]]));
 
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
@@ -114,7 +109,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         if (tenant.Domain is not null
             && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && ReservedTenantNames.IsReservedDomain(tenant.Domain, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
+            && ReservedTenantNames.IsReservedDomain(tenant.Domain, tenantDomains.GetAppHosts(Request)))
             throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.ReservedTenantDomain), tenant.Domain]]));
 
         if (tenant.Domain is not null

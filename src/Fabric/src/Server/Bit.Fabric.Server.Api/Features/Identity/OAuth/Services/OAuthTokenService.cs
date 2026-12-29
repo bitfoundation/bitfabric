@@ -81,8 +81,7 @@ public partial class OAuthTokenService(AppDbContext dbContext,
             UserId = user.Id,
             StartedOn = timeProvider.GetUtcNow().ToUnixTimeSeconds(),
             IP = HttpContext.Connection.RemoteIpAddress?.ToString(),
-            // Same source CreateUserSession uses, so a grant reads like every other row in the sessions list.
-            Address = $"{HttpContext.Request.Headers["cf-ipcountry"]}, {HttpContext.Request.Headers["cf-ipcity"]}",
+            Address = HttpContext.Request.GetVisitorLocation(),
             TenantId = stored.TenantId,
             // DeviceInfo stays empty: this is not a device, and the application's name belongs on the grant.
             OAuthGrant = new OAuthGrant

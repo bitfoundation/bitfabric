@@ -605,10 +605,10 @@ jobs:
           done < <(docker compose config --services)
           docker compose up --detach --wait --wait-timeout 600 --no-deps --remove-orphans "${others[@]}" || { docker compose logs --tail 200; exit 1; }
 
-      # No downtime: each new container starts next to the running one, whatever routes to the service's name finds both and
-      # skips the one that isn't listening yet. The old ones are stopped only once every new one is healthy, so all the apps
-      # change together or none does, and stopping lets the requests in flight finish. Healthy is Docker's health check of
-      # the container, its /alive.
+      # No downtime: each new container starts next to the running one under no name, so no visitor reaches it. Once every new
+      # one is healthy, they all take their services' names and the old ones stop, which lets the requests in flight finish: the
+      # apps change together or none does, to a newer version or an older one. Healthy is Docker's health check of the
+      # container, its /alive.
       - name: Replace the apps
         id: apps
         timeout-minutes: 20
@@ -620,6 +620,8 @@ jobs:
             esac
           done < <(docker compose config --services)
           containers() { docker ps "$@" --quiet --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" --filter "label=com.docker.compose.service=$service"; }
+          service_of() { docker inspect --format '{{index .Config.Labels "com.docker.compose.service"}}' "$1"; }
+          network() { docker network ls --quiet --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME" --filter "label=com.docker.compose.network=$1"; }
 
           old=()
           new=()
@@ -648,14 +650,20 @@ jobs:
             fi
 
             mapfile -t running < <(containers)
-            docker compose up --detach --no-deps --no-recreate --scale "$service=$(( ${#running[@]} + 1 ))" "$service"
-            mapfile -t started < <(containers | grep --invert-match --line-regexp --fixed-strings --file <(printf '%s\n' "${running[@]}"))
-            if (( ${#started[@]} == 0 )); then
-              echo "::error::No new container of $service started."
+            docker compose up --no-start --no-deps --no-recreate --scale "$service=$(( ${#running[@]} + 1 ))" "$service"
+            created="$(containers --all --filter status=created)"
+            if [[ -z "$created" ]]; then
+              echo "::error::No new container of $service was created."
               exit 1
             fi
+            # Compose names the container on every network it joins. Joining again without --alias leaves the name out.
+            for joined in "$(network aspire)" "$(network entrance)"; do
+              docker network disconnect "$joined" "$created"
+              docker network connect "$joined" "$created"
+            done
+            docker start "$created" > /dev/null
             old+=("${running[@]}")
-            new+=("${started[@]}")
+            new+=("$created")
           done
 
           deadline=$(( SECONDS + 600 ))
@@ -667,7 +675,7 @@ jobs:
               fi
               if [[ "$health" == unhealthy ]] || (( SECONDS > deadline )); then
                 docker logs --tail 200 "$container" || true
-                echo "::error::A new container never got healthy ($health). The running version keeps serving, on the new database schema. Undoing the migrations is left to a person, as the new containers may have taken requests."
+                echo "::error::A new container never got healthy ($health). The running version keeps serving, on the new database schema. Undoing the migrations is left to a person, as the new version's background jobs may have saved something."
                 exit 1
               fi
               sleep 5
@@ -678,14 +686,18 @@ jobs:
           # version can't reach one. It doesn't stop the swap: a dependency both versions share, such as an outside service
           # that is down, would then also block the deployment that fixes it.
           for container in "${new[@]}"; do
-            name="$(docker inspect --format '{{index .Config.Labels "com.docker.compose.service"}}' "$container")"
             status="$(timeout 40 docker exec "$container" bash -c "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && head -n 1 <&3" || true)"
             read -r _ code _ <<< "$status"
             if [[ "$code" != 200 ]]; then
-              echo "::warning::/health of the new $name answered ${code:-nothing}. The swap goes on. /bitfabric/v1/health, signed in with Operations_View, or GetHealth on dev-mcp for the api, says which check fails."
+              echo "::warning::/health of the new $(service_of "$container") answered ${code:-nothing}. The swap goes on. /bitfabric/v1/health, signed in with Operations_View, or GetHealth on dev-mcp for the api, says which check fails."
             fi
           done
 
+          # The apps' calls to the database, Redis and the internet go over the other network, so this cuts none of them.
+          for container in "${new[@]}"; do
+            docker network disconnect "$(network entrance)" "$container"
+            docker network connect --alias "$(service_of "$container")" "$(network entrance)" "$container"
+          done
           replaced=true
           echo "replaced=true" >> "$GITHUB_OUTPUT"
           if (( ${#old[@]} > 0 )); then
@@ -701,7 +713,7 @@ jobs:
           #endif
 
       # The deployment failed before any new container started, so nobody has used the new schema and the database goes
-      # back to where it stood. Once one has started it may have taken requests, and a Down would delete what they wrote:
+      # back to where it stood. Once one has started its background jobs may have run, and a Down would delete what they wrote:
       # the database then stays ahead, which the running version works on. It doesn't run on the first deployment, which
       # has nothing to go back to.
       - name: Undo this deployment's migrations

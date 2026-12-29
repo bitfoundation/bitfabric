@@ -39,7 +39,7 @@ public partial class UserManagementController
         await SaveAccountState(user);
 
         //#if (signalR == true)
-        await RevokeSessions(userSessions, cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => us.Id), cancellationToken);
         //#endif
     }
 
@@ -129,7 +129,7 @@ public partial class UserManagementController
         await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
-        await RevokeSessions(userSessions, cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => us.Id), cancellationToken);
         //#endif
     }
 

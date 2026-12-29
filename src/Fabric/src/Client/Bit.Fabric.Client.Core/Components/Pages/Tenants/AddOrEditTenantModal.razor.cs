@@ -71,11 +71,4 @@ public partial class AddOrEditTenantModal
             isSaving = false;
         }
     }
-
-    private void OnNavigation(LocationChangingContext args)
-    {
-        args.PreventNavigation();
-        if (isChanged) return;
-        isOpen = false;
-    }
 }

@@ -72,6 +72,13 @@ public class TenantDomainsServeOnlyOnceVerifiedTests
         Assert.Contains("--bit-clr-pri:#aa3366", (await OpenPage(server, domain, cancellationToken)).ToLowerInvariant(), "The domain doesn't show its tenant.");
         Assert.StartsWith($"{origin}oauth-consent", (await ConnectAgent(server, domain, cancellationToken)).Location, "An agent can't connect on the domain.");
 
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            DefaultHttpContext onTheDomain = new() { RequestServices = scope.ServiceProvider, Request = { Scheme = "https", Host = new(domain) } };
+            Assert.IsFalse(ReservedTenantNames.IsReservedDomain($"www.{domain}", scope.ServiceProvider.GetRequiredService<TenantDomains>().GetAppHosts(onTheDomain.Request)),
+                "An admin working on their own domain can't move it to its www.");
+        }
+
         dns.Publish(squatter.GetDomainVerificationRecordName()!, squatter.DomainVerificationToken!);
         await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => squatterClient.GetController<ITenantController>().VerifyDomain(cancellationToken),
             "A second tenant took a domain another had verified.");

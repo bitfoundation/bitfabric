@@ -9611,6 +9611,10 @@ partial class _20261116101143_Initial
                 b.Property<Guid>("UserId")
                     .HasColumnType("TEXT");
 
+                b.Property<long>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("INTEGER");
+
                 b.HasKey("Id");
 
                 b.HasIndex("UserId", "UpdatedAt");

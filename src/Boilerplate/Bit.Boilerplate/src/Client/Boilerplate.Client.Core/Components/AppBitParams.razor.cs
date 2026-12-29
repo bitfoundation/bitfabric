@@ -202,8 +202,10 @@ public partial class AppBitParams
                     ContrastFailLabel = bitBlazorUILocalizer[nameof(AppStrings.ColorPickerContrastFailLabel)]
                 }
             }),
+            // The back button of a phone or the browser closes what is open over the page before it leaves the page
             new BitDeferredParams(BitDialogParams.ParamName, () => new BitDialogParams
             {
+                CloseOnBack = true,
                 ShowCloseButton = false,
                 AutoFocusButton = BitDialogButton.Cancel,
                 OkText = bitBlazorUILocalizer[nameof(AppStrings.DialogOkText)],
@@ -219,8 +221,8 @@ public partial class AppBitParams
                 NoText = bitBlazorUILocalizer[nameof(AppStrings.DialogCancelText)],
                 CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)]
             }),
-            new BitDeferredParams(BitModalParams.ParamName, () => new BitModalParams { ModeFull = true, NoBorder = true, CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
-            new BitDeferredParams(BitPanelParams.ParamName, () => new BitPanelParams { CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
+            new BitDeferredParams(BitModalParams.ParamName, () => new BitModalParams { CloseOnBack = true, ModeFull = true, NoBorder = true, CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
+            new BitDeferredParams(BitPanelParams.ParamName, () => new BitPanelParams { CloseOnBack = true, CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
             new BitDeferredParams(BitSnackBarParams.ParamName, () => new BitSnackBarParams
             {
                 ShowIcon = true,

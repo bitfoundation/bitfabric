@@ -364,4 +364,25 @@
   <data name="TenantAccentColorHint" xml:space="preserve">
     <value>Van de knoppen, de links en wat geselecteerd is. Wie zelf een accentkleur heeft gekozen, houdt die.</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>Openstaande uitnodigingen</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>Intrekken</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>Is vertrokken en kan terugkomen</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>Deze uitnodiging staat niet meer open.</value>
+  </data>
+  <data name="ChangeTenantAddress" xml:space="preserve">
+    <value>Adres wijzigen</value>
+  </data>
+  <data name="TenantNameChangeMessage" xml:space="preserve">
+    <value>De naam {0} opent deze tenant niet meer zodra je opslaat. Links die er al mee zijn verstuurd werken niet meer, en een andere tenant kan de naam overnemen.</value>
+  </data>
+  <data name="TenantDomainChangeMessage" xml:space="preserve">
+    <value>{0} opent deze tenant niet meer zodra je opslaat. Een nieuw domein opent de tenant pas als het is geverifieerd.</value>
+  </data>
 </root>

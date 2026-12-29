@@ -1,3 +1,4 @@
+using Boilerplate.Server.Shared;
 using Boilerplate.Server.Api.Features.Identity.Services;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 
@@ -11,12 +12,27 @@ public partial class TenantDomains
 {
     [AutoInject] private AppDbContext dbContext = default!;
     [AutoInject] private TimeProvider timeProvider = default!;
+    [AutoInject] private TenantProvider tenantProvider = default!;
     [AutoInject] private ServerApiSettings serverApiSettings = default!;
+    [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
     [AutoInject] private DomainVerification domainVerification = default!;
     [AutoInject] private IdentityEmailService identityEmailService = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
     [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
     [AutoInject] private ILogger<TenantDomains> logger = default!;
+
+    /// <summary>
+    /// The hosts the app itself answers on, whose names and zones no tenant may take (See <see cref="ReservedTenantNames"/>).
+    /// A request that comes by a tenant's own domain names none of them.
+    /// </summary>
+    public string?[] GetAppHosts(HttpRequest request)
+    {
+        Uri[] requestAddresses = [request.GetBaseUrl(), request.GetWebAppUrl()];
+
+        return [.. requestAddresses.Where(address => tenantProvider.IsVerifiedDomain(address) is false).Select(address => address.Host),
+                Uri.TryCreate(serverApiSettings.WebAppUrl, UriKind.Absolute, out var webAppUrl) ? webAppUrl.Host : null,
+                .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)];
+    }
 
     /// <summary>
     /// A new or changed domain gets a new token and waits for its TXT record again; a removed one takes its token along.

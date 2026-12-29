@@ -680,6 +680,12 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>¿No recibiste el código?</value>
   </data>
+  <data name="UseAnotherEmailOrPhone" xml:space="preserve">
+    <value>Usar otro correo o número de teléfono</value>
+  </data>
+  <data name="SignInTookTooLong" xml:space="preserve">
+    <value>El inicio de sesión tardó demasiado. Empieza de nuevo.</value>
+  </data>
   <data name="Resend" xml:space="preserve">
     <value>Reenviar</value>
   </data>

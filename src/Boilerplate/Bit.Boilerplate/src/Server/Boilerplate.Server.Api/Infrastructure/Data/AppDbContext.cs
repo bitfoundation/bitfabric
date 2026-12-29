@@ -370,7 +370,8 @@ public partial class AppDbContext
         where TEntity : class, ITenantAware
     {
         // Referencing CurrentTenantId (an AppDbContext's instance property) makes EF Core evaluate the filter per context instance.
-        modelBuilder.Entity<TEntity>().HasQueryFilter(x => x.TenantId == CurrentTenantId);
+        // Named, as EF Core keeps one unnamed filter: an entity's own one has to be named too, or the app doesn't start.
+        modelBuilder.Entity<TEntity>().HasQueryFilter("Tenant", x => x.TenantId == CurrentTenantId);
 
         modelBuilder.Entity<TEntity>()
             .HasOne(x => x.Tenant)

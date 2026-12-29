@@ -59,7 +59,7 @@ Technical settings, such as connection strings, keys and the email and SMS servi
 <!--#if (multitenant == true)-->
   - A tenant's value purges that tenant's cached responses alone, at the same two moments (`tenants.md`).
 <!--#endif-->
-- **Turning Prerender pages on or off** changes the pages at once, but whether the server checks sign-in before it renders a protected page follows it only from the server's next start (`Program.Middlewares`). In between, the page's own check (`AppRoutes`) still refuses a visitor who isn't signed in.
+- **Turning Prerender pages on or off** changes the pages at once, and with them whether the server checks sign-in before it answers with a protected page: while it renders pages it does, and while it renders none the app shows its own sign-in.
 
 ## Decisions
 

@@ -16,7 +16,8 @@ public partial class Routes
         new BitDeferredParams(BitLinkParams.ParamName, () => new BitLinkParams { NewTabHint = localizer[nameof(LandingStrings.LinkNewTabHint)] }),
         // A tag's own size leaves its text almost at its border
         new BitDeferredParams(BitTagParams.ParamName, () => new BitTagParams { Styles = new() { Content = "padding-inline:0.5rem" } }),
-        new BitDeferredParams(BitPanelParams.ParamName, () => new BitPanelParams { CloseButtonTitle = localizer[nameof(LandingStrings.Close)] }),
+        new BitDeferredParams(BitPanelParams.ParamName, () => new BitPanelParams { CloseOnBack = true, CloseButtonTitle = localizer[nameof(LandingStrings.Close)] }),
+        new BitDeferredParams(BitModalParams.ParamName, () => new BitModalParams { CloseOnBack = true }),
         new BitDeferredParams(BitSnackBarParams.ParamName, () => new BitSnackBarParams { DismissAriaLabel = localizer[nameof(LandingStrings.Close)] }),
         new BitDeferredParams(BitCarouselParams.ParamName, () => new BitCarouselParams
         {

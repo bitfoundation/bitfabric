@@ -178,19 +178,11 @@ public static partial class Program
             app.MapAppSettingsCatalog();
 
             // Handle the rest of requests with blazor
-            var blazorApp = app.MapRazorComponents<Components.App>()
+            app.MapRazorComponents<Components.App>()
                 .CacheOutput("AppResponseCachePolicy")
                 .AddInteractiveServerRenderMode()
                 .AddInteractiveWebAssemblyRenderMode()
                 .AddAdditionalAssemblies(AssemblyLoadContext.Default.Assemblies.Where(asm => asm.GetName().Name?.Contains("Bit.Fabric.Client") is true).ToArray());
-
-            if (settings.WebAppRender.RenderMode is not null && settings.WebAppRender.PrerenderEnabled is false)
-            {
-                // In the interactive modes with pre-rendering off, nothing of the page is produced on the server -
-                // blazor emits only a marker comment and the client renders everything - so endpoint authorization has
-                // nothing to protect here and the client handles it.
-                blazorApp.AllowAnonymous();
-            }
         }
 
         /// <summary>

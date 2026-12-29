@@ -164,18 +164,19 @@ public partial class IdentityEmailService
         await SendEmail(body, user.Email!, user.DisplayName!, subject);
     }
 
-    public virtual async Task SendTenantInvitation(User user, string inviterDisplayName, string tenantTitle, Uri link, CancellationToken cancellationToken)
+    /// <summary>Sends a message the recipient didn't ask for in their own language.</summary>
+    public async Task InRecipientCulture(User user, Func<Task> send, CancellationToken cancellationToken)
     {
-        // The invitation's recipient is NOT the caller: CurrentUICulture belongs to the INVITER's request, so prefer
-        // the culture the recipient's most recent session reported (See UserController.UpdateSession; sessions that
-        // never reported one are skipped). No session culture -> the inviter's language stays the best guess.
+        // The recipient is NOT the caller: CurrentUICulture belongs to the INVITER's request, or to whoever just
+        // signed in, so prefer the culture the recipient's most recent session reported (See UserController.UpdateSession;
+        // sessions that never reported one are skipped). No session culture -> the current one stays the best guess.
         var recipientCulture = CultureInfoManager.GetCultureInfo(await dbContext.UserSessions
             .Where(session => session.UserId == user.Id && session.CultureName != null)
             .OrderByDescending(session => session.RenewedOn ?? session.StartedOn)
             .Select(session => session.CultureName)
             .FirstOrDefaultAsync(cancellationToken));
 
-        // Flow-scoped and restored below, so the rest of the inviter's request stays in their own culture.
+        // Flow-scoped and restored below, so the rest of the caller's request stays in their own culture.
         var (originalCulture, originalUICulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
 
         if (recipientCulture is not null)
@@ -186,13 +187,18 @@ public partial class IdentityEmailService
 
         try
         {
-            await SendTenantInvitationCore(user, inviterDisplayName, tenantTitle, link);
+            await send();
         }
         finally
         {
             CultureInfo.CurrentCulture = originalCulture;
             CultureInfo.CurrentUICulture = originalUICulture;
         }
+    }
+
+    public virtual Task SendTenantInvitation(User user, string inviterDisplayName, string tenantTitle, Uri link, CancellationToken cancellationToken)
+    {
+        return InRecipientCulture(user, () => SendTenantInvitationCore(user, inviterDisplayName, tenantTitle, link), cancellationToken);
     }
 
     private async Task SendTenantInvitationCore(User user, string inviterDisplayName, string tenantTitle, Uri link)

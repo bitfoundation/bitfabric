@@ -47,10 +47,11 @@ public static class HttpContextExtensions
             // 2. Priority: Query string, for the app hub only.
             // Browsers can't set headers on a WebSocket, so SignalR's browser client (e.g. Blazor WebAssembly) sends the token
             // as access_token. Only the hub accepts it: a token in a url ends up in server and proxy logs.
-            string? queryToken = context.Request.Query["access_token"];
-            if (string.IsNullOrWhiteSpace(queryToken) is false && context.Request.Path.StartsWithSegments("/app-hub"))
+            // The hub takes no cookie, which the browser sends for a WebSocket any page of a neighbouring sub-domain opens.
+            if (context.Request.Path.StartsWithSegments("/app-hub"))
             {
-                return queryToken;
+                string? queryToken = context.Request.Query["access_token"];
+                return string.IsNullOrWhiteSpace(queryToken) ? null : queryToken;
             }
 
             // 3. Priority: Cookie (Implicit & requires CSRF checks)

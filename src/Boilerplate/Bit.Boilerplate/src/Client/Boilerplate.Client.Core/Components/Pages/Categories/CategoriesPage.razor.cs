@@ -92,7 +92,7 @@ public partial class CategoriesPage
 
         try
         {
-            await categoryController.Delete(deletingCategory.Id, deletingCategory.Version, CurrentCancellationToken);
+            await categoryController.Delete(deletingCategory.Id, deletingCategory.Version, CancellationToken.None); // Leaving the page doesn't take it back.
 
             await RefreshData();
         }
