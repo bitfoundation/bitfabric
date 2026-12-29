@@ -678,4 +678,28 @@
     <value>Quitter le plein écran</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>Appliquer la couleur d'accentuation {0}</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>Bleu canard</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>Rose</value>
+  </data>
 </root>

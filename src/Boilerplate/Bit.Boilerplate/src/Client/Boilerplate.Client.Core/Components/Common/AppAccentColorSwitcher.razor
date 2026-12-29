@@ -1,4 +1,6 @@
 @inherits AppComponentBase
 
 @* The accent colors of the app's menu. *@
-<BitAccentColorSwitcher Class="@Class" Style="@FirstSwatchStyle" Config="Config" Styles="@(new() { Swatch = "width:20px;height:20px" })" />
+<BitAccentColorSwitcher Class="@Class" Style="@FirstSwatchStyle" Config="Config"
+                        ItemLabel="ColorName" ItemAriaLabelFormat="@Localizer[nameof(AppStrings.AccentColorApply)]"
+                        Styles="@(new() { Swatch = "width:20px;height:20px" })" />

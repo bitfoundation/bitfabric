@@ -65,6 +65,7 @@
                        @ontouchstart="Prepare">@(Label ?? Localizer[nameof(LandingStrings.ChatOpen)])</BitButton>
         </div>
         <BitPanel @bind-IsOpen="isOpen"
+                  CloseOnBack
                   Placement="@(IsRtl ? BitPlacement.Left : BitPlacement.Right)"
                   Styles="@(new() { Root = "--bit-Panel-size: min(440px, 100vw)" })"
                   KeepMounted

@@ -678,4 +678,28 @@
     <value>Vollbild beenden</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>Akzentfarbe {0} anwenden</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>Lila</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>Grün</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>Blaugrün</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>Rosé</value>
+  </data>
 </root>

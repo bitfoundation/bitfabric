@@ -125,9 +125,3 @@
     --bit-Icon-color: #{$bit-color-success};
     background-color: color-mix(in srgb, #{$bit-color-success} 12%, transparent);
 }
-
-// Two buttons stand apart, and one sits in the middle of a text of one line (See bitfabric-internal/specs/workarounds.md).
-::deep .banner-actions {
-    gap: 0.5rem;
-    align-self: center;
-}
