@@ -525,11 +525,12 @@ row with its own link.
 The template's CD already works this way (`.github/workflows/cd-template.yml`): `build_server` builds the images on a
 GitHub-hosted runner and pushes them to GHCR, and `deploy_server` runs on the environment's own runner, migrates the database, brings the Compose
 project up, and fails unless every container is healthy and the public addresses answer. It replaces the apps with no
-downtime: a new container starts next to the running one, and the old ones stop only once every new one is healthy. The
+downtime: a new container starts next to the running one with no visitor reaching it, and once every new one is healthy,
+they take over together and the old ones stop. Going back to an older version works the same way. The
 old version keeps serving while the migrations run, so a migration has to leave the database working for it, and a
 column is dropped one release after the code stops using it. A deployment that fails before any new container starts
-runs the Down of the migrations it applied, so a migration's Down has to really undo it. Once one has started it may
-have taken requests, so a failure from then on leaves the database ahead and undoing it to a person. Whenever the old
+runs the Down of the migrations it applied, so a migration's Down has to really undo it. Once one has started, its
+background jobs may have saved something, so a failure from then on leaves the database ahead and undoing it to a person. Whenever the old
 version stays, the database's container, Redis' and the others go back to what it was deployed with. What is left:
 
 - Check that the workflows still do this, since a team may have changed them since the project was created, and that
