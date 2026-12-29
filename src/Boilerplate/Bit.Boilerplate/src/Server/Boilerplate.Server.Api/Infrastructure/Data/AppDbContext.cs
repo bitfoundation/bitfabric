@@ -74,6 +74,7 @@ public partial class AppDbContext
 
     //#if (signalR == true)
     public DbSet<SystemPrompt> SystemPrompts { get; set; } = default!;
+    public DbSet<SupportRequest> SupportRequests { get; set; } = default!;
     //#endif
 
     public DbSet<Attachment> Attachments { get; set; } = default!;

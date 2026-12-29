@@ -259,6 +259,26 @@
   <data name="AccountExistsWhy" xml:space="preserve">
     <value>If it wasn't you, you can ignore this email. Nothing changed on your account.</value>
   </data>
+  <!--#if (signalR == true) -->
+  <data name="SupportRequestAnsweredSubject" xml:space="preserve">
+    <value>Your request {0} has an answer</value>
+  </data>
+  <data name="SupportRequestAnsweredHeading" xml:space="preserve">
+    <value>Your request has an answer</value>
+  </data>
+  <data name="SupportRequestAnsweredPreheader" xml:space="preserve">
+    <value>Read it in the chat with your code.</value>
+  </data>
+  <data name="SupportRequestAnsweredBody" xml:space="preserve">
+    <value>Our team has answered the request you sent from the chat. To read the answer, open the app and give the assistant this code. If you were signed in when you sent it, sign in first.</value>
+  </data>
+  <data name="SupportRequestAnsweredButton" xml:space="preserve">
+    <value>Open the app</value>
+  </data>
+  <data name="SupportRequestAnsweredWhy" xml:space="preserve">
+    <value>You're receiving this because this email address was given with a request sent from our chat.</value>
+  </data>
+  <!--#endif -->
   <!--#if (multitenant == true) -->
   <data name="TenantInvitationSubject" xml:space="preserve">
     <value>{0} invited you to join {1} on Boilerplate</value>

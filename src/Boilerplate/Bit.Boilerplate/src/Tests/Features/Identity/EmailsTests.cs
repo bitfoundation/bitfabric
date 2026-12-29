@@ -1,4 +1,10 @@
 //+:cnd:noEmit
+//#if (signalR == true)
+using Hangfire;
+using Hangfire.Common;
+using Hangfire.States;
+using Boilerplate.Server.Api.Features.Identity.Services;
+//#endif
 using Boilerplate.Server.Api.Features.Identity.Components;
 using Boilerplate.Server.Api.Resources;
 using Microsoft.AspNetCore.Components.Web;
@@ -41,6 +47,9 @@ public class EmailsTests
                 ("two-factor", await Render<TwoFactorTokenTemplate>(renderer, new TwoFactorTokenTemplateModel { DisplayName = "Sara", Token = Code, ValidFor = TimeSpan.FromMinutes(2) }, httpContext), true, null),
                 ("elevated-access", await Render<ElevatedAccessTokenTemplate>(renderer, new ElevatedAccessTokenTemplateModel { DisplayName = "Sara", Token = Code, ValidFor = TimeSpan.FromMinutes(5) }, httpContext), true, null),
                 ("account-exists", await Render<AccountAlreadyExistsTemplate>(renderer, new AccountAlreadyExistsTemplateModel { DisplayName = "Sara", SignInLink = link, ForgotPasswordLink = link }, httpContext), false, link),
+                //#if (signalR == true)
+                ("support-request-answered", await Render<SupportRequestAnsweredTemplate>(renderer, new SupportRequestAnsweredTemplateModel { Code = Code, WebAppUrl = server.WebAppAddress }, httpContext: null), true, server.WebAppAddress),
+                //#endif
                 //#if (multitenant == true)
                 ("tenant-invitation", await Render<TenantInvitationTemplate>(renderer, new TenantInvitationTemplateModel { DisplayName = "Sara", InviterDisplayName = "Daan", TenantTitle = "Bluebird", Link = link }, httpContext), false, link),
                 ("tenant-domain-record-missing", await Render<TenantDomainRecordMissingTemplate>(renderer, new TenantDomainRecordMissingTemplateModel { DisplayName = "Sara", TenantTitle = "Bluebird", Domain = "bluebird.example.com", ServesUntil = new DateTime(2027, 1, 3).ToString("D", CultureInfo.CurrentUICulture), WebAppUrl = server.WebAppAddress, Link = link }, httpContext: null), false, link),
@@ -72,6 +81,42 @@ public class EmailsTests
         }
     }
 
+    //#if (signalR == true)
+    /// <summary>The email about an answer is in the language the person asked in, not the language of whoever answers.</summary>
+    [TestMethod]
+    public async Task TheEmailAboutAnAnsweredRequest_Should_BeInThePersonsLanguage()
+    {
+        await using var server = new AppTestServer();
+        server.Build();
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        var jobs = new RecordingJobClient();
+        var emails = ActivatorUtilities.CreateInstance<IdentityEmailService>(scope.ServiceProvider, jobs);
+
+        await emails.SendSupportRequestAnswered("sara@example.com", toName: null, "AFC-23B", "fa-IR", server.WebAppAddress, TestContext.CancellationToken);
+
+        var (to, subject, body) = ((string)jobs.Created!.Args[0], (string)jobs.Created.Args[2], (string)jobs.Created.Args[3]);
+        var persian = CultureInfo.GetCultureInfo("fa-IR");
+        Assert.AreEqual("sara@example.com", to);
+        Assert.AreEqual(string.Format(persian, ApiStrings.ResourceManager.GetString(nameof(ApiStrings.SupportRequestAnsweredSubject), persian)!, "AFC-23B"), subject);
+        Assert.Contains("dir=\"rtl\"", body);
+        Assert.Contains(">AFC-23B<", body);
+    }
+
+    private sealed class RecordingJobClient : IBackgroundJobClient
+    {
+        public Job? Created { get; private set; }
+
+        public string Create(Job job, IState state)
+        {
+            Created = job;
+            return "1";
+        }
+
+        public bool ChangeState(string jobId, IState state, string expectedState) => throw new NotSupportedException();
+    }
+
+    //#endif
     private static Task<string> Render<TTemplate>(HtmlRenderer renderer, object model, HttpContext? httpContext)
         where TTemplate : IComponent
     {

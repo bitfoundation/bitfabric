@@ -28,6 +28,8 @@ public partial class MainLayout
 
         var manageAiPrompt = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.SystemPrompts_Write);
 
+        var answerSupportRequests = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.SupportRequests_Manage);
+
         var manageTenantsGlobally = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Tenant_Manage_Global);
 
         // The bar shows Management only when there is one (See AppMenuSections)
@@ -71,6 +73,11 @@ public partial class MainLayout
         if (manageAiPrompt)
         {
             management.Add(Link(localizer[nameof(AppStrings.SystemPromptsTitle)], BitIconName.TextDocumentSettings, PageUrls.SystemPrompts));
+        }
+
+        if (answerSupportRequests)
+        {
+            management.Add(Link(localizer[nameof(AppStrings.SupportRequestsTitle)], BitIconName.Contact, PageUrls.SupportRequests));
         }
 
         if (manageTenantsGlobally)

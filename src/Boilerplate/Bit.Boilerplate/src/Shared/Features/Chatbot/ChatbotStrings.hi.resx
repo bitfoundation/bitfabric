@@ -161,7 +161,58 @@
     <value>इस रूप में साइन इन किया गया</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>आपका अनुरोध सफलतापूर्वक भेज दिया गया। एक सहायता प्रतिनिधि जल्द ही आपसे संपर्क करेगा।</value>
+    <value>भेज दिया गया। आपका कोड {0} है। इसे संभाल कर रखें: हमारी टीम का जवाब पढ़ने के लिए इसे यहीं चैट में लिखें। अगर हमारे पास आपका ईमेल है, तो जवाब तैयार होने पर हम आपको लिखेंगे।</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>सहायता अनुरोध</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>लोगों ने AI चैट में आपकी टीम से क्या पूछा। वे अनुरोध के कोड से आपका जवाब वहीं पढ़ते हैं।</value>
+  </data>
+  <data name="NavMenuSupportRequestsLine" xml:space="preserve">
+    <value>उन लोगों को जवाब दें जिनकी AI चैटबॉट मदद नहीं कर सका</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>सहायता अनुरोधों का जवाब देना</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>देखें कि लोगों ने AI चैट में टीम से क्या पूछा, उन्हें जवाब दें और उनके अनुरोध हटाएँ।</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>कोड</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>जवाब दिया गया</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>जवाब नहीं दिया गया</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>जवाब</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>जवाब भेजें</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>{0} पर आपका जवाब भेज दिया गया।</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>हम उन्हें ईमेल करेंगे कि जवाब तैयार है। जवाब ईमेल में नहीं होता: वे उसे कोड से चैट में पढ़ते हैं।</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>उन्होंने ईमेल नहीं दिया, इसलिए हम उन्हें नहीं बता सकते कि जवाब तैयार है। वे चैट में कोड देकर पूछने पर उसे पढ़ेंगे।</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>अभी कोई अनुरोध नहीं</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>जब AI चैट किसी की मदद नहीं कर पाता और वे किसी व्यक्ति से मदद माँगते हैं, तो उनका अनुरोध यहाँ दिखता है।</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>अनुरोध हटाएँ</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>अनुरोध {0} और उसका जवाब हटाएँ? उसके बाद उसका कोड कुछ नहीं खोलेगा।</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>क्या होगा</value>

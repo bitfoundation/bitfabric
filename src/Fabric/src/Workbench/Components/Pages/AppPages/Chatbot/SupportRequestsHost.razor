@@ -1,0 +1,11 @@
+@* The app's own Support requests page (src/Client/Bit.Fabric.Client.Core/Components/Pages/Management/SupportRequestsPage.razor) on sample requests, *@
+@* authorized as the app's page is, so a user without SupportRequests_Manage gets the not-authorized page. *@
+@attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+@attribute [Authorize(Policy = AppFeatures.System.SupportRequests_Manage)]
+@inherits WorkbenchComponentBase
+
+<Bit.Fabric.Client.Core.Components.Pages.Management.SupportRequestsPage />
+
+@* The panel a click on a row opens, for the Open request switch. *@
+<Bit.Fabric.Client.Core.Components.Pages.Management.SupportRequestPanel Request="OpenRequest" RequestChanged="CloseRequest" />

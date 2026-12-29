@@ -1,0 +1,10 @@
+<EmailLayout Title="@EmailLocalizer[nameof(ApiStrings.SupportRequestAnsweredSubject), Model.Code]"
+             Preheader="@EmailLocalizer[nameof(ApiStrings.SupportRequestAnsweredPreheader)]"
+             Heading="@EmailLocalizer[nameof(ApiStrings.SupportRequestAnsweredHeading)]"
+             WebAppUrl="@Model.WebAppUrl"
+             Why="@EmailLocalizer[nameof(ApiStrings.SupportRequestAnsweredWhy)]">
+    <EmailGreeting Name="@Model.DisplayName" />
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.SupportRequestAnsweredBody)]</EmailParagraph>
+    <EmailCode Code="@Model.Code" />
+    <EmailButton Href="@Model.WebAppUrl" Text="@EmailLocalizer[nameof(ApiStrings.SupportRequestAnsweredButton)]" />
+</EmailLayout>

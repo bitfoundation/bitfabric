@@ -158,7 +158,55 @@
     <value>Aangemeld als</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Uw verzoek is verzonden. Een medewerker neemt binnen twee werkdagen contact met u op.</value>
+    <value>Verzonden. Uw code is {0}. Ons team antwoordt binnen twee werkdagen: geef de code hier in de chat om het antwoord te lezen. Als we uw e-mailadres hebben, schrijven we u zodra het klaar is.</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>Supportverzoeken</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>Wat mensen je team in de AI-chat hebben gevraagd. Ze lezen je antwoord daar, met de code van het verzoek.</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>Supportverzoeken beantwoorden</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>Zien wat mensen in de AI-chat aan een persoon vroegen, hen antwoorden en hun verzoeken verwijderen.</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>Beantwoord</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>Niet beantwoord</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>Antwoord</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>Antwoord versturen</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>Je antwoord op {0} is verstuurd.</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>We mailen dat het antwoord klaar is. Het antwoord zelf staat niet in de e-mail: dat is met de code in de chat te lezen.</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>Er is geen e-mailadres achtergelaten, dus we kunnen niet laten weten dat het antwoord klaar is. Het is te lezen door er met de code in de chat naar te vragen.</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>Nog geen verzoeken</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>Als de AI-chat iemand niet kan helpen en die om een persoon vraagt, verschijnt het verzoek hier.</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>Verzoek verwijderen</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>Verzoek {0} en het antwoord verwijderen? De code opent daarna niets meer.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Wat er gebeurt</value>

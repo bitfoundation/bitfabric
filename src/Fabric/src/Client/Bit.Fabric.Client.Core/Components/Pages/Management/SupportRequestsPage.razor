@@ -1,0 +1,71 @@
+@using Bit.Fabric.Shared.Features.Chatbot
+@attribute [Route(PageUrls.SupportRequests)]
+@attribute [Route("{culture?}" + PageUrls.SupportRequests)]
+@attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+@attribute [Authorize(Policy = AppFeatures.System.SupportRequests_Manage)]
+@inherits AppPageBase
+
+<AppPageData Title="@Localizer[nameof(AppStrings.SupportRequestsTitle)]"
+             PageTitle="@Localizer[nameof(AppStrings.SupportRequestsTitle)]" />
+
+<section class="support-requests">
+    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.SupportRequestsSubtitle)]</BitText>
+
+    @if (status is AuditListStatus.Failed)
+    {
+        <LoadFailedMessage OnRetry="WrapHandled(Refresh)" />
+    }
+    else if (status is AuditListStatus.Empty)
+    {
+        <BitEmptyState IconName="@BitIconName.Contact" Title="@Localizer[nameof(AppStrings.SupportRequestsEmpty)]" Description="@Localizer[nameof(AppStrings.SupportRequestsEmptyDescription)]" />
+    }
+
+    @* Kept while a message stands in its place, so Try again reads the rows again. *@
+    <div class="grid-container @(status is AuditListStatus.Failed or AuditListStatus.Empty ? "hidden" : null)">
+        <BitDataGrid @ref="dataGrid"
+                     TItem="SupportRequestDto"
+                     OnRead="LoadRequests"
+                     Loading="status is AuditListStatus.Loading"
+                     Filterable="false"
+                     Striped="false"
+                     ShowToolbar="false"
+                     OnRowClick="WrapHandled((SupportRequestDto request) => selected = request)"
+                     AriaLabel="@Localizer[nameof(AppStrings.SupportRequestsTitle)]">
+            <BitDataGridColumn ColumnId="@nameof(SupportRequestDto.Code)" Title="@Localizer[nameof(AppStrings.SupportRequestCode)]" Width="130px" Sortable="false">
+                <Template Context="request">
+                    <div class="cell">
+                        <strong dir="ltr" class="app-latin-digits">@request.Code</strong>
+                        <small class="@(request.IsAnswered ? null : "waiting")">@StatusText(request)</small>
+                    </div>
+                </Template>
+            </BitDataGridColumn>
+            <BitDataGridColumn ColumnId="@nameof(SupportRequestDto.CreatedOn)" Title="@Localizer[nameof(AppStrings.AuditWhen)]" Width="110px" Sortable="false">
+                <Template Context="request">
+                    <div class="cell">
+                        <span>@Text.Time(request.CreatedOn)</span>
+                        <small>@Text.Day(request.CreatedOn, brief: true)</small>
+                    </div>
+                </Template>
+            </BitDataGridColumn>
+            <BitDataGridColumn ColumnId="@nameof(SupportRequestDto.Name)" Title="@Localizer[nameof(AppStrings.AuditWho)]" Width="220px" Sortable="false">
+                <Template Context="request">
+                    <div class="cell app-latin-digits">
+                        <span dir="auto">@(request.Name ?? request.Email ?? request.PhoneNumber)</span>
+                        @if (request.Name is not null)
+                        {
+                            <small dir="ltr">@(request.Email ?? request.PhoneNumber)</small>
+                        }
+                    </div>
+                </Template>
+            </BitDataGridColumn>
+            <BitDataGridColumn ColumnId="@nameof(SupportRequestDto.Summary)" Title="@Localizer[nameof(AppStrings.AiChatHumanFollowUpConversationSummary)]" Sortable="false">
+                <Template Context="request">
+                    <div class="cell"><span dir="auto" title="@request.Summary">@request.Summary</span></div>
+                </Template>
+            </BitDataGridColumn>
+        </BitDataGrid>
+    </div>
+</section>
+
+<SupportRequestPanel @bind-Request="selected" OnChanged="WrapHandled(Refresh)" />

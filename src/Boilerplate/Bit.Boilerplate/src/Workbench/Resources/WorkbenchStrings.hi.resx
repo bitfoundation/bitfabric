@@ -1341,6 +1341,36 @@
     <data name="AppSystemPromptsDescription" xml:space="preserve">
         <value>ऐप का अपना सिस्टम प्रॉम्प्ट्स पेज, उन प्रॉम्प्ट्स के साथ जिन्हें AI चैट और उत्पाद चित्र इस्तेमाल करते हैं।</value>
     </data>
+    <data name="AppSupportRequestsTitle" xml:space="preserve">
+        <value>सहायता अनुरोध</value>
+    </data>
+    <data name="AppSupportRequestsDescription" xml:space="preserve">
+        <value>ऐप का अपना पेज, जहाँ टीम उन लोगों को जवाब देती है जिनकी AI चैट मदद नहीं कर सकी।</value>
+    </data>
+    <data name="SupportRequestsOpen" xml:space="preserve">
+        <value>खुला अनुरोध</value>
+    </data>
+    <data name="SupportRequestsOpenWaiting" xml:space="preserve">
+        <value>जवाब नहीं दिया गया</value>
+    </data>
+    <data name="SupportRequestsOpenAnswered" xml:space="preserve">
+        <value>जवाब दिया गया</value>
+    </data>
+    <data name="SupportRequestsOpenPhone" xml:space="preserve">
+        <value>केवल फ़ोन</value>
+    </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>एक ही ऑर्डर के लिए दो बार भुगतान किया और एक भुगतान वापस चाहते हैं। ऐप में एक ही इनवॉइस दिखता है।</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>पूछते हैं कि भुगतान के बाद क्या ऑर्डर किसी दूसरे पते पर भेजा जा सकता है।</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>पुराने ईमेल का एक्सेस खो दिया है और नए ईमेल से साइन इन करना चाहते हैं।</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>हाँ, जब तक पार्सल हमारे यहाँ से न निकले। हमें **नया पता** भेजें और हम उसे आज ही बदल देंगे।</value>
+    </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
         <value>सभी टेनेंट्स</value>
     </data>

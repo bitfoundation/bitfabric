@@ -259,6 +259,26 @@
   <data name="AccountExistsWhy" xml:space="preserve">
     <value>Falls Sie das nicht waren, können Sie diese E-Mail ignorieren. An Ihrem Konto wurde nichts geändert.</value>
   </data>
+  <!--#if (signalR == true) -->
+  <data name="SupportRequestAnsweredSubject" xml:space="preserve">
+    <value>Ihre Anfrage {0} wurde beantwortet</value>
+  </data>
+  <data name="SupportRequestAnsweredHeading" xml:space="preserve">
+    <value>Ihre Anfrage wurde beantwortet</value>
+  </data>
+  <data name="SupportRequestAnsweredPreheader" xml:space="preserve">
+    <value>Lesen Sie die Antwort im Chat mit Ihrem Code.</value>
+  </data>
+  <data name="SupportRequestAnsweredBody" xml:space="preserve">
+    <value>Unser Team hat die Anfrage beantwortet, die Sie aus dem Chat gesendet haben. Öffnen Sie die App und geben Sie dem Assistenten diesen Code, um die Antwort zu lesen. Wenn Sie beim Senden angemeldet waren, melden Sie sich zuerst an.</value>
+  </data>
+  <data name="SupportRequestAnsweredButton" xml:space="preserve">
+    <value>App öffnen</value>
+  </data>
+  <data name="SupportRequestAnsweredWhy" xml:space="preserve">
+    <value>Sie erhalten diese E-Mail, weil diese Adresse zu einer Anfrage aus unserem Chat gehört.</value>
+  </data>
+  <!--#endif -->
   <!--#if (multitenant == true) -->
   <data name="TenantInvitationSubject" xml:space="preserve">
     <value>{0} hat Sie eingeladen, {1} auf Boilerplate beizutreten</value>

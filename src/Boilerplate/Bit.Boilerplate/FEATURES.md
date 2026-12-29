@@ -252,11 +252,11 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **AI checks of uploaded images**: An uploaded image is checked to be what it should be. This project was created without it: the `template-diff` skill brings it in with `signalR == true && (module == "Admin" || module == "Sales")`.
 <!--#endif-->
 <!--#if (signalR == true)-->
-- **Handoff to a person** (`specs/ai-chat.md`): The assistant passes a conversation to your team when it can't help.
+- **Handoff to a person** (`specs/ai-chat.md`): The assistant passes a conversation to your team when it can't help. Your team answers on a page of the app, and the assistant gives the answer back.
 - **AI calls traced** (`specs/ai-chat.md`): Each AI call is traced with its tokens, duration and errors.
 - **Your app inside your users' AI** (`specs/connected-apps.md`): Users connect ChatGPT, Claude or Copilot to your app and use it from there (MCP).
 <!--#else-->
-- **Handoff to a person**: The assistant passes a conversation to your team when it can't help. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Handoff to a person**: The assistant passes a conversation to your team when it can't help. Your team answers on a page of the app, and the assistant gives the answer back. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 - **AI calls traced**: Each AI call is traced with its tokens, duration and errors. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 - **Your app inside your users' AI**: Users connect ChatGPT, Claude or Copilot to your app and use it from there (MCP). This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 <!--#endif-->

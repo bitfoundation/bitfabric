@@ -20,6 +20,7 @@ public class TopBarUITests : AppViewPageTest
         (AppStrings.GrowthTitle, "growth"),
         (AppStrings.BackgroundJobsTitle, "background-jobs"),
         (AppStrings.SystemPromptsTitle, "system-prompts"),
+        (AppStrings.SupportRequestsTitle, "support-requests"),
         (AppStrings.ManageAllTenants, "all-tenants")
     ];
 
@@ -55,7 +56,7 @@ public class TopBarUITests : AppViewPageTest
             await Expect(SheetCard(name)).ToBeVisibleAsync();
         }
 
-        foreach (var name in new[] { AppStrings.OAuthClients, AppStrings.GrowthTitle, AppStrings.BackgroundJobsTitle, AppStrings.SystemPromptsTitle, AppStrings.ManageAllTenants })
+        foreach (var name in new[] { AppStrings.OAuthClients, AppStrings.GrowthTitle, AppStrings.BackgroundJobsTitle, AppStrings.SystemPromptsTitle, AppStrings.SupportRequestsTitle, AppStrings.ManageAllTenants })
         {
             await Expect(SheetCard(name)).ToHaveCountAsync(0);
         }

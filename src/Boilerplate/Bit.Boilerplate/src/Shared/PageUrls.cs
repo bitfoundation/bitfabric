@@ -76,6 +76,9 @@ public static partial class PageUrls
     //#if (signalR == true)
     [Description("Manage the AI assistant's system prompts. Requires sign-in.")]
     public const string SystemPrompts = "/system-prompts";
+
+    [Description("Answer the people who asked for a person in the AI chat. Requires sign-in.")]
+    public const string SupportRequests = "/support-requests";
     //#endif
 
     //#if (multitenant == true)

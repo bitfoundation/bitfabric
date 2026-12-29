@@ -262,6 +262,24 @@
   <data name="AccountExistsWhy" xml:space="preserve">
     <value>Als jij het niet was, kun je deze e-mail negeren. Er is niets aan je account gewijzigd.</value>
   </data>
+  <data name="SupportRequestAnsweredSubject" xml:space="preserve">
+    <value>Er is antwoord op je verzoek {0}</value>
+  </data>
+  <data name="SupportRequestAnsweredHeading" xml:space="preserve">
+    <value>Er is antwoord op je verzoek</value>
+  </data>
+  <data name="SupportRequestAnsweredPreheader" xml:space="preserve">
+    <value>Lees het in de chat met je code.</value>
+  </data>
+  <data name="SupportRequestAnsweredBody" xml:space="preserve">
+    <value>Ons team heeft het verzoek beantwoord dat je vanuit de chat stuurde. Open de app en geef de assistent deze code om het antwoord te lezen. Was je ingelogd toen je het stuurde, log dan eerst in.</value>
+  </data>
+  <data name="SupportRequestAnsweredButton" xml:space="preserve">
+    <value>App openen</value>
+  </data>
+  <data name="SupportRequestAnsweredWhy" xml:space="preserve">
+    <value>Je ontvangt deze e-mail omdat dit adres hoort bij een verzoek dat vanuit onze chat is gestuurd.</value>
+  </data>
   <data name="TeamInvitationSubject" xml:space="preserve">
     <value>{0} heeft je uitgenodigd voor het team {1} op bit Fabric</value>
   </data>

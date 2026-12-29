@@ -1107,6 +1107,8 @@
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AppAiChatButton.*",
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AiChat/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/SystemPromptsPage.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/Management/SupportRequest*",
+                        "src/Server/Boilerplate.Server.Api/Features/Identity/Components/SupportRequestAnsweredTemplate.*",
                         "src/Workbench/Components/Pages/AppPages/Chatbot/**",
                         "src/Workbench/Components/Pages/AppPages/AiChat/**",
                         "src/Workbench/Components/Pages/AppPages/AiChatButton/**",

@@ -129,13 +129,14 @@ public partial class AppAiChat : IAppAiChat
         session = new BitAiChatSession(transport, await RestoreHistory(), new()
         {
             Strings = strings,
-            RequestOptions = new() { Extra = await RequestContext() },
             AutoTitle = false,
             // The server runs every tool: the panel only shows them, and asks for the approval ClearAppFiles waits on
             ExecuteTools = false,
             // A message sent while an answer is still coming stops that answer and is answered instead
             InterruptOnSubmit = true
         });
+
+        await RefreshRequestContext();
 
         foreach (var call in session.Conversation.Messages.SelectMany(message => message.PartsOf<BitAiToolCallPart>()))
         {
@@ -271,7 +272,7 @@ public partial class AppAiChat : IAppAiChat
         }
     }
 
-    /// <summary>The user may pick another time zone between two questions (See TimeZoneService).</summary>
+    /// <summary>The user may pick another time zone (See TimeZoneService) or ask for a person between two questions.</summary>
     private async Task RefreshRequestContext()
     {
         session!.Options = session.Options with { RequestOptions = new() { Extra = await RequestContext() } };
@@ -282,7 +283,8 @@ public partial class AppAiChat : IAppAiChat
     {
         [AiChatProtocol.CultureId] = CultureInfo.CurrentCulture.LCID.ToString(CultureInfo.InvariantCulture),
         [AiChatProtocol.TimeZoneId] = (await TimeZoneService.GetCurrentTimeZone()).Id,
-        [AiChatProtocol.DeviceInfo] = TelemetryContext.Platform
+        [AiChatProtocol.DeviceInfo] = TelemetryContext.Platform,
+        [AiChatProtocol.SupportRequestCodes] = SupportRequestCodes()
     };
 
     /// <summary>
@@ -408,24 +410,32 @@ public partial class AppAiChat : IAppAiChat
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static IBitAiTransport CreateTransport(object hubConnection) => new BitAiSignalRTransport((HubConnection)hubConnection);
 
-    private static string FollowUpSentKey(BitAiToolCallPart call) => $"followUpSent:{call.ToolCallId}";
+    private const string FollowUpCodeKey = "followUpCode:";
 
-    private static bool IsFollowUpSent(BitAiToolCallContext context)
-        => context.Message.Extensions.GetValueOrDefault(FollowUpSentKey(context.Call)) is true or JsonElement { ValueKind: JsonValueKind.True };
+    private static string? FollowUpCode(BitAiToolCallContext context) => AsText(context.Message.Extensions.GetValueOrDefault(FollowUpCodeKey + context.Call.ToolCallId));
 
-    /// <summary>Kept with the conversation, so a form already sent isn't offered again when the app opens it next time.</summary>
-    private async Task MarkFollowUpSent(BitAiToolCallContext context)
+    /// <summary>Kept with the conversation, so its code is still there when the app opens it next time.</summary>
+    private async Task KeepFollowUpCode(BitAiToolCallContext context, string code)
     {
-        context.Message.Extensions[FollowUpSentKey(context.Call)] = true;
+        context.Message.Extensions[FollowUpCodeKey + context.Call.ToolCallId] = code;
         await SaveHistory();
     }
+
+    /// <summary>See <see cref="AiChatProtocol.SupportRequestCodes"/>: the newest ones, as many as the server reads.</summary>
+    private string SupportRequestCodes() => string.Join(' ', session!.Conversation.Messages
+        .SelectMany(message => message.Extensions)
+        .Where(extension => extension.Key.StartsWith(FollowUpCodeKey, StringComparison.Ordinal))
+        .Select(extension => AsText(extension.Value))
+        .TakeLast(8));
 
 
     private static string? Argument(BitAiToolCallPart call, string name)
         => call.Arguments is { ValueKind: JsonValueKind.Object } arguments && arguments.TryGetProperty(name, out var value) && value.ValueKind is JsonValueKind.String ? value.GetString() : null;
 
     /// <summary>A value the server wrote on an answer (See <see cref="AiChatProtocol"/>), as it streamed in or as it came back from the device.</summary>
-    private static string? ExtraValue(BitAiMessage message, string key) => message.Metadata?.Extra?.GetValueOrDefault(key) switch
+    private static string? ExtraValue(BitAiMessage message, string key) => AsText(message.Metadata?.Extra?.GetValueOrDefault(key));
+
+    private static string? AsText(object? value) => value switch
     {
         string text => text,
         JsonElement { ValueKind: JsonValueKind.String } json => json.GetString(),

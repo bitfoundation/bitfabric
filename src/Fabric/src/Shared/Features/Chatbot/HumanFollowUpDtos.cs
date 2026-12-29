@@ -23,3 +23,9 @@ public partial class HumanFollowUpRequestDto
     [Display(Name = nameof(AppStrings.PhoneNumber))]
     public string? PhoneNumber { get; set; }
 }
+
+public partial class HumanFollowUpResponseDto
+{
+    /// <summary>What the person reads the team's answer with in the chat, such as AFC-23B.</summary>
+    public string? Code { get; set; }
+}

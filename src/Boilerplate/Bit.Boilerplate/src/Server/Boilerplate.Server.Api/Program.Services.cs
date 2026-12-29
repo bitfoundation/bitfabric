@@ -1072,6 +1072,9 @@ public static partial class Program
         services.AddScoped<IPersonalDataSource, UserSessionsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, AttachmentsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, Features.Audit.AuditEntriesPersonalDataSource>();
+        //#if (signalR == true)
+        services.AddScoped<IPersonalDataSource, Features.Chatbot.SupportRequestsPersonalDataSource>();
+        //#endif
         //#if (notification == true)
         services.AddScoped<IPersonalDataSource, PushNotificationsPersonalDataSource>();
         //#endif

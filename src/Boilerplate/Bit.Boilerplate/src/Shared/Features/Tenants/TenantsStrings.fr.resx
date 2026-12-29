@@ -337,6 +337,9 @@
   <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
     <value>Comment l'IA travaille dans {0}</value>
   </data>
+  <data name="SupportRequestsOfTenantSubtitle" xml:space="preserve">
+    <value>Ce que les gens ont demandé à {0} dans le chat IA. Ils y lisent votre réponse avec le code de la demande.</value>
+  </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
     <value>Changez le fonctionnement de {0}, sans nouveau déploiement</value>
   </data>

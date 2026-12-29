@@ -4,6 +4,7 @@ using System.Security.Claims;
 using Bit.Fabric.Client.Core.Components.Layout.Header;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Chatbot;
 using Bit.Fabric.Workbench.Components.Pages.Site;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -142,6 +143,7 @@ public partial class ChromeShell
         PageUrls.OAuthClients => PageUrl("oauth-clients", "#oauth-clients"),
         PageUrls.AppSettings => PageUrl("app-settings", "#app-settings"),
         PageUrls.SystemPrompts => PageUrl("system-prompts", "#system-prompts"),
+        PageUrls.SupportRequests => PageUrl(SupportRequestsHost.PageKey, "#support-requests"),
         PageUrls.ManageAllTenants => PageUrl("all-tenants", "#manage-all-tenants"),
         PageUrls.ManageMyTenants => PageUrl("my-tenants", "#manage-my-tenants"),
         PageUrls.Licenses => PageUrl("licenses", "#licenses"),
@@ -163,6 +165,8 @@ public partial class ChromeShell
         var manageJobs = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Jobs_Manage);
 
         var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.SystemPrompts_Write);
+
+        var answerSupportRequests = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.SupportRequests_Manage);
 
         var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
 
@@ -206,6 +210,11 @@ public partial class ChromeShell
         if (manageAiPrompt)
         {
             management.Add(new(AppLocalizer[nameof(AppStrings.SystemPromptsTitle)], LinkTo(PageUrls.SystemPrompts), IconName: BitIconName.TextDocumentSettings));
+        }
+
+        if (answerSupportRequests)
+        {
+            management.Add(new(AppLocalizer[nameof(AppStrings.SupportRequestsTitle)], LinkTo(PageUrls.SupportRequests), IconName: BitIconName.Contact));
         }
 
         if (manageTenantsGlobally)

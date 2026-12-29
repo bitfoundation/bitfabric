@@ -17,6 +17,10 @@ public class StartVoiceCallRequestDto
     [StringLength(maximumLength: 64)]
     public string? DeviceInfo { get; set; }
 
+    /// <summary>See <see cref="AiChatProtocol.SupportRequestCodes"/>.</summary>
+    [StringLength(maximumLength: 64)]
+    public string? SupportRequestCodes { get; set; }
+
     /// <summary>The conversation so far, trusted and trimmed as the text chat's is (See <c>AppChatbot.BelievableHistory</c>).</summary>
     public List<AiChatMessage> ChatMessagesHistory { get; set; } = [];
 

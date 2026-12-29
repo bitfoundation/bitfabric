@@ -337,6 +337,9 @@
   <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
     <value>كيف يعمل الذكاء الاصطناعي في {0}</value>
   </data>
+  <data name="SupportRequestsOfTenantSubtitle" xml:space="preserve">
+    <value>ما طلبه الناس من {0} في دردشة الذكاء الاصطناعي. يقرؤون ردّك هناك باستخدام رمز الطلب.</value>
+  </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
     <value>غيّر طريقة عمل {0}، دون نشر جديد</value>
   </data>

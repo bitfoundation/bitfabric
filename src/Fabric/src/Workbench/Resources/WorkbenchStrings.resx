@@ -717,6 +717,18 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>This is a sample answer. In the app, the answer comes from the server's AI model, which can also open pages and switch the theme or language.</value>
     </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>They paid twice for the same order and want one of the payments back. The app shows one invoice.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>They ask whether an order can go to another address after it was paid.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>They lost access to their old email address and want to sign in with a new one.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>Yes, until the parcel leaves us. Send us the **new address** and we'll change it today.</value>
+    </data>
     <data name="AiChatAskPerson" xml:space="preserve">
         <value>I want to talk to a person</value>
     </data>

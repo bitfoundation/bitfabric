@@ -278,6 +278,7 @@ public partial class AppChatbot
 {{{{DeviceInfo}}}}: ""{SystemPromptProvider.SanitizeVariable(ContextValue(request, AiChatProtocol.DeviceInfo)) ?? "Generic Device"}""
 {{{{UserTimeZoneId}}}}: ""{SystemPromptProvider.KnownTimeZoneId(ContextValue(request, AiChatProtocol.TimeZoneId)) ?? "Unknown"}""
 {{{{IsAuthenticated}}}}: ""{user.IsAuthenticated()}"",
+{{{{SupportRequestCodes}}}}: ""{SystemPromptProvider.SanitizeVariable(ContextValue(request, AiChatProtocol.SupportRequestCodes)) ?? "None"}"",
 {{{{WebAppUrl}}}}: ""{SystemPromptProvider.EscapeVariable(httpContextAccessor.HttpContext!.Request.GetWebAppUrl().ToString())}"",
 ";
 
@@ -514,6 +515,7 @@ public partial class AppChatbot
         {
             AIFunctionFactory.Create(GetCurrentDateTime),
             AIFunctionFactory.Create(RequestHumanFollowUp),
+            AIFunctionFactory.Create(GetSupportRequestAnswer),
             AIFunctionFactory.Create(ShowFollowUpSuggestions),
             AIFunctionFactory.Create(GetAppPages),
             AIFunctionFactory.Create(NavigateToPage),

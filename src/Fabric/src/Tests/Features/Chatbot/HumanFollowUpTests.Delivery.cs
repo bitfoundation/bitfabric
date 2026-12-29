@@ -9,7 +9,7 @@ using Hangfire.States;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
 
-/// <summary>A person's request for a human as the email that carries it is sent: nothing else keeps it.</summary>
+/// <summary>A person's request for a human as the email that carries it is sent.</summary>
 [TestClass]
 public class HumanFollowUpDeliveryTests
 {
@@ -34,7 +34,7 @@ public class HumanFollowUpDeliveryTests
 
         job = await WaitForState(server, FailedState.StateName, DeletedState.StateName);
 
-        Assert.AreEqual(FailedState.StateName, job.State, "The only copy of the person's request is deleted.");
+        Assert.AreEqual(FailedState.StateName, job.State, "Nobody sees that the team wasn't told.");
     }
 
     [TestMethod]

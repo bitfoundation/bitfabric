@@ -262,6 +262,24 @@
   <data name="AccountExistsWhy" xml:space="preserve">
     <value>اگر شما نبوده‌اید، می‌توانید این ایمیل را نادیده بگیرید. چیزی در حساب شما تغییر نکرده است.</value>
   </data>
+  <data name="SupportRequestAnsweredSubject" xml:space="preserve">
+    <value>درخواست {0} شما پاسخ دارد</value>
+  </data>
+  <data name="SupportRequestAnsweredHeading" xml:space="preserve">
+    <value>درخواست شما پاسخ دارد</value>
+  </data>
+  <data name="SupportRequestAnsweredPreheader" xml:space="preserve">
+    <value>آن را با کدتان در چت بخوانید.</value>
+  </data>
+  <data name="SupportRequestAnsweredBody" xml:space="preserve">
+    <value>تیم ما به درخواستی که از چت فرستادید پاسخ داده است. برای خواندن پاسخ، اپ را باز کنید و این کد را به دستیار بدهید. اگر هنگام فرستادن وارد حسابتان بودید، اول وارد شوید.</value>
+  </data>
+  <data name="SupportRequestAnsweredButton" xml:space="preserve">
+    <value>باز کردن اپ</value>
+  </data>
+  <data name="SupportRequestAnsweredWhy" xml:space="preserve">
+    <value>این ایمیل را می‌گیرید چون این نشانی همراه درخواستی از چت ما ثبت شده است.</value>
+  </data>
   <data name="TeamInvitationSubject" xml:space="preserve">
     <value>{0} شما را به تیم {1} در bit Fabric دعوت کرده است</value>
   </data>

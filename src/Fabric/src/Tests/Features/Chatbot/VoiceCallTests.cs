@@ -47,7 +47,7 @@ public class VoiceCallTests
         Assert.AreEqual(OfferSdp, call.OfferSdp);
         Assert.IsFalse(string.IsNullOrWhiteSpace((string?)call.Session["instructions"]), "The call gets the store's system prompt, which never leaves the server.");
 
-        CollectionAssert.IsSubsetOf(new[] { "SetApplicationTheme", "SetApplicationCulture", "GetCurrentDateTime", "NavigateToPage", "ClearAppFiles", "RequestHumanFollowUp", "ShowFollowUpSuggestions" },
+        CollectionAssert.IsSubsetOf(new[] { "SetApplicationTheme", "SetApplicationCulture", "GetCurrentDateTime", "NavigateToPage", "ClearAppFiles", "RequestHumanFollowUp", "GetSupportRequestAnswer", "ShowFollowUpSuggestions" },
             call.Session["tools"]!.AsArray().Select(tool => (string?)tool!["name"]).ToArray(),
             "The call offers the text chat's tools, the ones that show cards and suggestions on the screen included.");
 

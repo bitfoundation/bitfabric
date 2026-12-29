@@ -348,6 +348,9 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
     {
         var context = new DefaultHttpContext { User = start.User, RequestServices = scope.ServiceProvider };
 
+        // What a visitor's wrong codes are counted by (See ChatbotRateLimiter)
+        context.Connection.RemoteIpAddress = start.RemoteIpAddress;
+
         context.Request.Scheme = start.BaseUrl.Scheme;
         context.Request.Host = HostString.FromUriComponent(start.BaseUrl);
 
@@ -391,6 +394,7 @@ public record VoiceCallStart(Guid CallerId,
     string SafetyIdentifier,
     string? Language,
     IReadOnlyList<AiChatMessage> History,
+    System.Net.IPAddress? RemoteIpAddress,
     TimeSpan MaxDuration,
     string? SignalRConnectionId,
     bool OnSite);

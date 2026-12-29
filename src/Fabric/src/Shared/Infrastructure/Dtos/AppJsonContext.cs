@@ -137,6 +137,9 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(TranscribeSpeechResponseDto))]
 [JsonSerializable(typeof(StartVoiceCallRequestDto))]
 [JsonSerializable(typeof(HumanFollowUpRequestDto))]
+[JsonSerializable(typeof(HumanFollowUpResponseDto))]
+[JsonSerializable(typeof(PagedResponse<SupportRequestDto>))]
+[JsonSerializable(typeof(AnswerSupportRequestDto))]
 [JsonSerializable(typeof(StartVoiceCallResponseDto))]
 public partial class AppJsonContext : JsonSerializerContext
 {

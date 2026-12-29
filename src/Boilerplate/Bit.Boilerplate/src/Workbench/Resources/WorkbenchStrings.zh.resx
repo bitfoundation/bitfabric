@@ -1341,6 +1341,36 @@
     <data name="AppSystemPromptsDescription" xml:space="preserve">
         <value>应用自己的系统提示页，包含 AI 聊天和产品图片使用的提示。</value>
     </data>
+    <data name="AppSupportRequestsTitle" xml:space="preserve">
+        <value>支持请求</value>
+    </data>
+    <data name="AppSupportRequestsDescription" xml:space="preserve">
+        <value>应用自带的页面，团队在此答复 AI 聊天未能帮到的用户。</value>
+    </data>
+    <data name="SupportRequestsOpen" xml:space="preserve">
+        <value>打开的请求</value>
+    </data>
+    <data name="SupportRequestsOpenWaiting" xml:space="preserve">
+        <value>未答复</value>
+    </data>
+    <data name="SupportRequestsOpenAnswered" xml:space="preserve">
+        <value>已答复</value>
+    </data>
+    <data name="SupportRequestsOpenPhone" xml:space="preserve">
+        <value>仅电话</value>
+    </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>同一订单付了两次款，希望退回其中一笔。应用中只显示一张发票。</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>询问付款后的订单能否改寄到其他地址。</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>无法再访问旧邮箱，希望用新邮箱登录。</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>可以，只要包裹尚未寄出。请把**新地址**发给我们，我们今天就更改。</value>
+    </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
         <value>所有租户</value>
     </data>

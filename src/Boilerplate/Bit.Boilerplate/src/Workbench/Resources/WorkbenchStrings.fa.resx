@@ -1341,6 +1341,36 @@
     <data name="AppSystemPromptsDescription" xml:space="preserve">
         <value>صفحه پرامپت‌های سیستمی خود اپ، با پرامپت‌هایی که چت AI و تصاویر محصولات از آن‌ها استفاده می‌کنند.</value>
     </data>
+    <data name="AppSupportRequestsTitle" xml:space="preserve">
+        <value>درخواست‌های پشتیبانی</value>
+    </data>
+    <data name="AppSupportRequestsDescription" xml:space="preserve">
+        <value>صفحهٔ خود اپ که تیم در آن به کسانی پاسخ می‌دهد که چت AI نتوانسته کمکشان کند.</value>
+    </data>
+    <data name="SupportRequestsOpen" xml:space="preserve">
+        <value>درخواست باز</value>
+    </data>
+    <data name="SupportRequestsOpenWaiting" xml:space="preserve">
+        <value>بی‌پاسخ</value>
+    </data>
+    <data name="SupportRequestsOpenAnswered" xml:space="preserve">
+        <value>پاسخ داده‌شده</value>
+    </data>
+    <data name="SupportRequestsOpenPhone" xml:space="preserve">
+        <value>فقط تلفن</value>
+    </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>برای یک سفارش دو بار پول داده و می‌خواهد یکی از پرداخت‌ها برگردد. اپ فقط یک فاکتور نشان می‌دهد.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>می‌پرسد آیا سفارشی که پولش داده شده می‌تواند به نشانی دیگری فرستاده شود.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>به ایمیل قدیمی‌اش دسترسی ندارد و می‌خواهد با ایمیل تازه وارد شود.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>بله، تا وقتی بسته از پیش ما نرفته باشد. **نشانی تازه** را بفرستید تا همین امروز عوضش کنیم.</value>
+    </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
         <value>همه مستأجرها</value>
     </data>

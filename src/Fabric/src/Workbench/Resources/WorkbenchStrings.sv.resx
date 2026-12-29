@@ -717,6 +717,18 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Det här är ett exempelsvar. I appen kommer svaret från serverns AI-modell, som också kan öppna sidor och byta tema eller språk.</value>
     </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>Har betalat två gånger för samma order och vill ha tillbaka den ena betalningen. Appen visar en faktura.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>Undrar om en order kan skickas till en annan adress efter att den betalats.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>Har förlorat åtkomsten till sin gamla e-post och vill logga in med en ny.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>Ja, tills paketet lämnar oss. Skicka oss den **nya adressen** så ändrar vi den i dag.</value>
+    </data>
     <data name="AiChatAskPerson" xml:space="preserve">
         <value>Jag vill prata med en människa</value>
     </data>

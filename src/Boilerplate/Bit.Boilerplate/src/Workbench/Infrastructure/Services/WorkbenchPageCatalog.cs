@@ -21,6 +21,7 @@ using Boilerplate.Client.Core.Components.Pages.Tenants;
 //#endif
 //#if (signalR == true)
 using Boilerplate.Workbench.Components.Pages.AppPages.AiChat;
+using Boilerplate.Workbench.Components.Pages.AppPages.Chatbot;
 //#endif
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs;
@@ -695,6 +696,27 @@ public static class WorkbenchPageCatalog
             typeof(ClientPages.SystemPromptsPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitMarkdownEditor", "BitPivot", "BitSticky", "BitButton"]),
+        new(SupportRequestsHost.PageKey,
+            nameof(WorkbenchStrings.AppSupportRequestsTitle),
+            nameof(WorkbenchStrings.AppSupportRequestsDescription),
+            BitIconName.Contact,
+            // The app's own page, on the sample requests (See SupportRequestsHost).
+            typeof(SupportRequestsHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitPanel", "BitMarkdownEditor", "BitDialog"])
+        {
+            AppPageType = typeof(SupportRequestsPage),
+            Switches =
+            [
+                new(SupportRequestsHost.OpenSwitch, nameof(WorkbenchStrings.SupportRequestsOpen),
+                [
+                    new("closed", nameof(WorkbenchStrings.AuditPanelClosed)),
+                    new(SupportRequestsHost.Waiting, nameof(WorkbenchStrings.SupportRequestsOpenWaiting)),
+                    new(SupportRequestsHost.PhoneOnly, nameof(WorkbenchStrings.SupportRequestsOpenPhone)),
+                    new(SupportRequestsHost.Answered, nameof(WorkbenchStrings.SupportRequestsOpenAnswered))
+                ])
+            ]
+        },
         //#endif
         //#if (multitenant == true)
         new("all-tenants",

@@ -12,4 +12,16 @@ public interface IChatbotController : IAppController
 
     [HttpPost]
     Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken);
+
+    [HttpPost]
+    Task<HumanFollowUpResponseDto> RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken);
+
+    [HttpGet]
+    Task<PagedResponse<SupportRequestDto>> GetSupportRequests(CancellationToken cancellationToken) => default!;
+
+    [HttpPost]
+    Task<SupportRequestDto> AnswerSupportRequest(AnswerSupportRequestDto dto, CancellationToken cancellationToken);
+
+    [HttpDelete("{id}/{version}")]
+    Task DeleteSupportRequest(Guid id, long version, CancellationToken cancellationToken);
 }

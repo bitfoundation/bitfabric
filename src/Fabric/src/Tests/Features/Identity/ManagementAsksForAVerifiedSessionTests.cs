@@ -85,6 +85,7 @@ public class ManagementAsksForAVerifiedSessionTests
             ["the user groups"] = () => groups.WithQuery("$top=1").GetRoles(cancellationToken),
             ["the settings"] = () => client.GetController<IAppSettingsController>().GetSettings(cancellationToken),
             ["the system prompts"] = () => client.GetController<IChatbotController>().GetSystemPrompts(cancellationToken),
+            ["the support requests"] = () => client.GetController<IChatbotController>().WithQuery("$top=1").GetSupportRequests(cancellationToken),
             ["the activity log"] = () => audit.WithQuery("$top=1").GetLog(cancellationToken),
             ["the activity log's people"] = () => audit.GetPeople(cancellationToken),
             ["an item's history"] = () => audit.WithQuery("$top=1").GetItemHistory(AuditItemType.User, userId.ToString(), cancellationToken),

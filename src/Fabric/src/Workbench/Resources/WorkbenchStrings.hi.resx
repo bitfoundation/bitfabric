@@ -717,6 +717,18 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>यह एक नमूना उत्तर है। ऐप में उत्तर सर्वर के AI मॉडल से आता है, जो पेज खोल सकता है और थीम या भाषा बदल सकता है।</value>
     </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>एक ही ऑर्डर के लिए दो बार भुगतान किया और एक भुगतान वापस चाहते हैं। ऐप में एक ही इनवॉइस दिखता है।</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>पूछते हैं कि भुगतान के बाद क्या ऑर्डर किसी दूसरे पते पर भेजा जा सकता है।</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>पुराने ईमेल का एक्सेस खो दिया है और नए ईमेल से साइन इन करना चाहते हैं।</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>हाँ, जब तक पार्सल हमारे यहाँ से न निकले। हमें **नया पता** भेजें और हम उसे आज ही बदल देंगे।</value>
+    </data>
     <data name="AiChatAskPerson" xml:space="preserve">
         <value>मुझे किसी व्यक्ति से बात करनी है</value>
     </data>

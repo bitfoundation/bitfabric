@@ -200,6 +200,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             {{DeviceInfo}}: "{{{SystemPromptProvider.SanitizeVariable(request.DeviceInfo) ?? "Generic Device"}}}"
             {{UserTimeZoneId}}: "{{{SystemPromptProvider.KnownTimeZoneId(request.TimeZoneId) ?? "Unknown"}}}"
             {{IsAuthenticated}}: "True"
+            {{SupportRequestCodes}}: "{{{SystemPromptProvider.SanitizeVariable(request.SupportRequestCodes) ?? "None"}}}"
             {{WebAppUrl}}: "{{{SystemPromptProvider.EscapeVariable(webAppUrl.ToString())}}}"
             """;
 

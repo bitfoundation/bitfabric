@@ -161,7 +161,58 @@
     <value>Connecté en tant que</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Votre demande a bien été envoyée. Un conseiller vous recontactera bientôt.</value>
+    <value>Envoyé. Votre code est {0}. Conservez-le : donnez-le ici dans le chat pour lire la réponse de notre équipe. Si nous avons votre e-mail, nous vous écrirons dès que la réponse sera prête.</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>Demandes d'assistance</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>Ce que les gens ont demandé à votre équipe dans le chat IA. Ils y lisent votre réponse avec le code de la demande.</value>
+  </data>
+  <data name="NavMenuSupportRequestsLine" xml:space="preserve">
+    <value>Répondre à ceux que le chatbot IA n'a pas pu aider</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>Répondre aux demandes d'assistance</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>Voir ce que les gens ont demandé à une personne dans le chat AI, leur répondre et supprimer leurs demandes.</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>Répondue</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>Sans réponse</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>Réponse</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>Envoyer la réponse</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>Votre réponse à {0} a été envoyée.</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>Nous l'avertirons par e-mail que la réponse est prête. La réponse n'est pas dans l'e-mail : elle se lit dans le chat avec le code.</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>Aucun e-mail n'a été laissé, nous ne pouvons donc pas prévenir que la réponse est prête. Elle se lit en la demandant dans le chat avec le code.</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>Aucune demande pour l'instant</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>Quand le chat IA ne peut pas aider quelqu'un et qu'il demande une personne, sa demande apparaît ici.</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>Supprimer la demande</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>Supprimer la demande {0} et sa réponse ? Son code n'ouvrira plus rien ensuite.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Ce qui va se passer</value>

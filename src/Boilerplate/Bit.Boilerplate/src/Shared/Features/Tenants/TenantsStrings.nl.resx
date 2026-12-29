@@ -337,6 +337,9 @@
   <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
     <value>Hoe de AI werkt in {0}</value>
   </data>
+  <data name="SupportRequestsOfTenantSubtitle" xml:space="preserve">
+    <value>Wat mensen {0} in de AI-chat hebben gevraagd. Ze lezen je antwoord daar, met de code van het verzoek.</value>
+  </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
     <value>Verander hoe {0} werkt, zonder nieuwe deployment</value>
   </data>

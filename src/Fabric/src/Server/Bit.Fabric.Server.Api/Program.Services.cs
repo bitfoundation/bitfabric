@@ -889,6 +889,7 @@ public static partial class Program
         services.AddScoped<IPersonalDataSource, UserSessionsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, AttachmentsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, Features.Audit.AuditEntriesPersonalDataSource>();
+        services.AddScoped<IPersonalDataSource, Features.Chatbot.SupportRequestsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, PushNotificationsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, TenantsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, LicensingPersonalDataSource>();
