@@ -78,7 +78,7 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>The skill's folder, found from the tests' own folder up to the repository's root.</summary>
-    private static string FeatureAuditSkill()
+    internal static string FeatureAuditSkill()
     {
         for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
         {
