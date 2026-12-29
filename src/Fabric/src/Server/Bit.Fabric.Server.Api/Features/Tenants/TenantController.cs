@@ -1,7 +1,9 @@
 using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
+using Bit.Fabric.Server.Api.Infrastructure.RequestPipeline;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Bit.Fabric.Server.Api.Features.Tenants;
 
@@ -132,7 +134,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         return entityToUpdate.Map();
     }
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
     {
