@@ -40,7 +40,8 @@ public static class RateLimitOptionsExtensions
 
             options.AddPolicy(IDENTITY, context =>
                 RateLimitPartition.GetFixedWindowLimiter(
-                    partitionKey: GetPartitionKey(context),
+                    // What anyone may call is counted by address, signed in or not: accounts are free to make.
+                    partitionKey: context.GetEndpoint()?.Metadata.GetMetadata<IAllowAnonymous>() is null ? GetPartitionKey(context) : GetAddressKey(context),
                     factory: _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 30,

@@ -62,7 +62,7 @@ public partial class IdentityController
 
         var (token, _) = await GenerateAutomaticSignInLink(user, returnUrl: null, originalAuthenticationMethod: "Sms");
 
-        await SignIn(new() { PhoneNumber = request.PhoneNumber, Otp = token }, cancellationToken);
+        await SignIn(new() { PhoneNumber = request.PhoneNumber, Otp = token }, user, cancellationToken);
     }
 
 

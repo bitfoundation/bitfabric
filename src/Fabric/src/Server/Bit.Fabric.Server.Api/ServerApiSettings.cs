@@ -235,7 +235,7 @@ public partial class AppIdentityOptions : IdentityOptions
 
     /// <summary>A code an email or a text message carries lasts long enough to arrive, and not long enough to be guessed.</summary>
     private const string TOKEN_LIFETIME_MINIMUM = "00:00:30";
-    private const string TOKEN_LIFETIME_MAXIMUM = "1.00:00:00";
+    private const string TOKEN_LIFETIME_MAXIMUM = "00:06:00"; // Identity's own six-digit codes work for six to nine minutes.
 
     /// <summary>
     /// <inheritdoc cref="AuthPolicies.PRIVILEGED_ACCESS"/>
