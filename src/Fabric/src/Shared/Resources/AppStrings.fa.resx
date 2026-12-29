@@ -1357,7 +1357,7 @@
     <value>چت AI</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>چه کسانی با AI چت کنند. ارائه‌دهنده‌ی AI برای هر پاسخ هزینه می‌گیرد، پس محدود کردن چت به کاربران واردشده، یا خاموش کردنش، این هزینه را همان لحظه کم می‌کند.</value>
+    <value>چه کسانی با AI چت کنند. ارائه‌دهنده‌ی AI برای هر پاسخ هزینه می‌گیرد، پس محدود کردن چت به کاربران واردشده، یا خاموش کردنش، این هزینه را همان لحظه کم می‌کند. تا وقتی کلید ارائه‌دهنده‌ی AI تنظیم نشده، چت خاموش می‌ماند.</value>
   </data>
   <data name="AppSettingAiChatImages" xml:space="preserve">
     <value>تصویر در چت AI</value>

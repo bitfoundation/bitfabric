@@ -25,7 +25,11 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
         await using var server = new AppTestServer(Context);
         var statusPage = new FakeStatusPage(server);
         statusPage.AnswerWithIncident();
-        await server.Build(configureTestConfiguration: statusPage.PointAppAtIt, configureTestEndpoints: statusPage.Map).Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            statusPage.PointAppAtIt(configuration);
+            configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
+        }, configureTestEndpoints: statusPage.Map).Start(cancellationToken);
 
         // An account whose password the test gets wrong: an address without one gets a confirmation instead.
         var user = await TestUser.Create(server, cancellationToken);

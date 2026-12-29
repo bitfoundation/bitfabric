@@ -1580,7 +1580,7 @@
     <value>KI-Chat</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>Wer mit der KI chatten kann. Der KI-Anbieter berechnet jede Antwort, daher senkt es diese Kosten sofort, den Chat auf angemeldete Benutzer zu beschränken oder ihn auszuschalten.</value>
+    <value>Wer mit der KI chatten kann. Der KI-Anbieter berechnet jede Antwort, daher senkt es diese Kosten sofort, den Chat auf angemeldete Benutzer zu beschränken oder ihn auszuschalten. Er bleibt aus, bis der Schlüssel des KI-Anbieters hinterlegt ist.</value>
   </data>
   <data name="AppSettingAssistantName" xml:space="preserve">
     <value>Name des Assistenten</value>

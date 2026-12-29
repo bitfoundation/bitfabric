@@ -88,7 +88,11 @@ public class FeatureSwitchesTests
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestConfiguration: configuration => configuration["FeatureSwitches:AiChat"] = nameof(FeatureAccess.Off)).Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
+            configuration["FeatureSwitches:AiChat"] = nameof(FeatureAccess.Off);
+        }).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
@@ -220,7 +224,11 @@ public class FeatureSwitchesTests
 
         await using var server = new AppTestServer();
         await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime),
-                           configureTestConfiguration: configuration => configuration[switchKey] = nameof(FeatureAccess.Off)).Start(cancellationToken);
+                           configureTestConfiguration: configuration =>
+                           {
+                               configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
+                               configuration[switchKey] = nameof(FeatureAccess.Off);
+                           }).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         await TestAccountUtils.CreateAndSignIn(client, cancellationToken);

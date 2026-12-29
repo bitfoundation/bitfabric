@@ -17,7 +17,7 @@ public partial class AppSettingsStore
 
     private readonly SemaphoreSlim reloadLock = new(1, 1);
 
-    /// <summary>The whole app's values, every key included, as saved: the clients and Server.Web pick theirs from them.</summary>
+    /// <summary>The whole app's values, every key included, as saved but for a chat with no key: the clients and Server.Web pick theirs from them.</summary>
     public IReadOnlyDictionary<string, string?> WholeAppValues { get; private set; } = new Dictionary<string, string?>();
 
     private volatile TenantsSnapshot tenants = new([], Base: null, new());
@@ -39,6 +39,12 @@ public partial class AppSettingsStore
             foreach (var row in wholeAppRows)
             {
                 wholeAppValues[row.Key!] = row.Value;
+            }
+
+            // Without a key the chat can't answer, so it's off everywhere, whatever is saved
+            if (settingsMonitor.CurrentValue.AI?.ChatConfigured is not true)
+            {
+                wholeAppValues[$"{nameof(FeatureSwitches)}:{nameof(FeatureSwitches.AiChat)}"] = nameof(FeatureAccess.Off);
             }
 
             WholeAppValues = wholeAppValues;

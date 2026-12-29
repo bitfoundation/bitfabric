@@ -30,7 +30,7 @@ public class NoDefaultTeamTests
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build().Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(cancellationToken);
 
         var storesProject = new Project { Id = Guid.NewGuid(), TenantId = TenantConfiguration.SeededTenantId, Name = "Store's", CreatedOn = DateTimeOffset.UtcNow };
         var storesValue = new AppSetting { Key = AiChat, Value = nameof(FeatureAccess.Off), TenantId = TenantConfiguration.SeededTenantId };

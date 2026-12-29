@@ -1357,7 +1357,7 @@
     <value>AI chat</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>Who can chat with the AI. The AI provider bills every answer, so keeping the chat to signed-in users, or turning it off, cuts that cost at once.</value>
+    <value>Who can chat with the AI. The AI provider bills every answer, so keeping the chat to signed-in users, or turning it off, cuts that cost at once. It stays off until the AI provider's key is set.</value>
   </data>
   <data name="AppSettingAiChatImages" xml:space="preserve">
     <value>Pictures in the AI chat</value>

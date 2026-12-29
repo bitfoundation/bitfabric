@@ -27,6 +27,9 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         {
             configuration["WebAppRender:BlazorMode"] = blazorMode;
             configuration["WebAppRender:PrerenderEnabled"] = "true";
+            //#if (signalR == true)
+            configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
+            //#endif
         }).Start(cancellationToken);
 
         // Signed in with a code, she needs no other one to save for the next minutes.

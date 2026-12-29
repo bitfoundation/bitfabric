@@ -98,7 +98,8 @@ public class HumanFollowUpDeliveryTests
     {
         var server = new AppTestServer();
 
-        await server.Build(configureTestApiAppServices: services => services.Replace(ServiceDescriptor.Singleton<ISender>(sender))).Start(TestContext.CancellationToken);
+        await server.Build(configureTestApiAppServices: services => services.Replace(ServiceDescriptor.Singleton<ISender>(sender)),
+            configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(TestContext.CancellationToken);
 
         return server;
     }

@@ -1356,7 +1356,7 @@
     <value>AI 聊天</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>谁可以与 AI 聊天。AI 提供商按每条回答收费，因此将聊天限于已登录用户或将其关闭，可立即降低这项费用。</value>
+    <value>谁可以与 AI 聊天。AI 提供商按每条回答收费，因此将聊天限于已登录用户或将其关闭，可立即降低这项费用。在设置 AI 提供商的密钥之前，聊天保持关闭。</value>
   </data>
   <data name="AppSettingAiChatImages" xml:space="preserve">
     <value>AI 聊天中的图片</value>

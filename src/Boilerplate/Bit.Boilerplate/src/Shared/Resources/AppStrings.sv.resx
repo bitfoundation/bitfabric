@@ -1580,7 +1580,7 @@
     <value>AI-chatt</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>Vem som kan chatta med AI:n. AI-leverantören tar betalt för varje svar, så att begränsa chatten till inloggade användare, eller stänga av den, sänker den kostnaden direkt.</value>
+    <value>Vem som kan chatta med AI:n. AI-leverantören tar betalt för varje svar, så att begränsa chatten till inloggade användare, eller stänga av den, sänker den kostnaden direkt. Den är avstängd tills AI-leverantörens nyckel har angetts.</value>
   </data>
   <data name="AppSettingAssistantName" xml:space="preserve">
     <value>Assistentens namn</value>

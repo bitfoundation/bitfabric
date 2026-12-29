@@ -1580,7 +1580,7 @@
     <value>Chat con IA</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>Quién puede chatear con la IA. El proveedor de IA cobra cada respuesta, así que limitar el chat a los usuarios con sesión iniciada, o desactivarlo, reduce ese costo al instante.</value>
+    <value>Quién puede chatear con la IA. El proveedor de IA cobra cada respuesta, así que limitar el chat a los usuarios con sesión iniciada, o desactivarlo, reduce ese costo al instante. Permanece desactivado hasta que se configure la clave del proveedor de IA.</value>
   </data>
   <data name="AppSettingAssistantName" xml:space="preserve">
     <value>Nombre del asistente</value>

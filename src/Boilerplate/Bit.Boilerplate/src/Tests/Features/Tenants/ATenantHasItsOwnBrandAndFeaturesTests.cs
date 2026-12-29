@@ -189,6 +189,7 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         await using var server = new AppTestServer();
         await server.Build(configureTestConfiguration: configuration =>
         {
+            configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
             configuration[aiChat] = nameof(FeatureAccess.SignedIn);
             configuration[nameof(SharedSettings.AssistantName)] = "Nova";
             configuration["TrustedOrigins:0"] = $"http://*.shops.localhost:{server.WebAppAddress.Port}";
