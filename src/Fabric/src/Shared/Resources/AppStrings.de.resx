@@ -153,7 +153,7 @@
     <value>Ressource nicht gefunden</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
-    <value>Zu viele Anfragen</value>
+    <value>Zu viele Anfragen. Bitte warten Sie eine Minute und versuchen Sie es erneut.</value>
   </data>
   <data name="TransientException" xml:space="preserve">
     <value>Verbindung zum Server nicht möglich.</value>

@@ -153,7 +153,7 @@
     <value>资源未找到</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
-    <value>请求过多</value>
+    <value>请求过多。请等待一分钟后再试。</value>
   </data>
   <data name="TransientException" xml:space="preserve">
     <value>无法连接到服务器。</value>

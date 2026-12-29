@@ -77,7 +77,7 @@ public static class LandingTourFacts
             new GuideCode(LandingFacts.LaunchMode),
             new GuideVisual(LandingVisuals.Launch),
             new GuideText("Before launch, the waitlist: the visitor leaves an email address, confirms it from an email, and can leave with the unsubscribe link every email carries. Joining again resends the confirmation, at most every ten minutes and three times in all, so the form can't flood an inbox."),
-            new GuideText("A hidden field and a minimum fill time keep bots out, and a bot gets a believable success rather than a reason to try again. On top of that, the server lets one visitor try five times in ten minutes."),
+            new GuideText("A hidden field and a minimum fill time keep bots out, and a bot gets a believable success rather than a reason to try again. On top of that, the server lets one address try five times a minute."),
             new GuideCode(LandingFacts.BotCheck),
             new GuideCallout(true, "The waitlist lives in memory", "Every restart empties it, until you implement `IWaitlistStore` over your API, your database or your mailing list service, and register yours in place of `InMemoryWaitlistStore` (in `AddLandingWaitlist`, `WaitlistService.cs`). Until then `/health` answers `Degraded` outside Development."),
             new GuideCode(LandingFacts.WaitlistStore),

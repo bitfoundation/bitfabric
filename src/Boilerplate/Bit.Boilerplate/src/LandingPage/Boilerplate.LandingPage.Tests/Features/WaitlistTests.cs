@@ -293,7 +293,7 @@ public class WaitlistTests
     }
 
     [TestMethod]
-    public async Task OneVisitor_Should_GetFiveTriesInTenMinutes()
+    public async Task OneVisitor_Should_GetFiveTriesAMinute()
     {
         var visitor = NextVisitor();
 
@@ -312,7 +312,7 @@ public class WaitlistTests
     }
 
     [TestMethod]
-    public async Task OneIPv6Network_Should_GetFiveTriesInTenMinutes()
+    public async Task OneIPv6Network_Should_GetFiveTriesAMinute()
     {
         for (var i = 0; i < 5; i++)
         {
@@ -329,7 +329,7 @@ public class WaitlistTests
     /// endpoints, and both take from one allowance: an address that uses both still gets five tries.
     /// </summary>
     [TestMethod]
-    public async Task OneVisitor_OnBothPaths_Should_GetFiveTriesInTenMinutes()
+    public async Task OneVisitor_OnBothPaths_Should_GetFiveTriesAMinute()
     {
         var visitor = NextVisitor();
 

@@ -153,7 +153,7 @@
     <value>منبع یافت نشد</value>
   </data>
     <data name="TooManyRequestsException" xml:space="preserve">
-    <value>درخواست‌های بیش از حد</value>
+    <value>تعداد درخواست‌ها زیاد است. لطفاً یک دقیقه صبر کنید و دوباره امتحان کنید.</value>
   </data>
     <data name="TransientException" xml:space="preserve">
     <value>قادر به اتصال به سرور نیست.</value>
