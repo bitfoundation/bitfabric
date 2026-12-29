@@ -38,6 +38,12 @@ export class App {
         return matchMedia('(max-width: 959px)').matches;
     }
 
+    /** What only the next visit needs, which App.razor leaves idle in a template so it doesn't hold up this one. */
+    public static prefetchNextVisit() {
+        const links = document.querySelector<HTMLTemplateElement>('#next-visit');
+        if (links) document.head.append(links.content.cloneNode(true));
+    }
+
     /* Checks for and applies updates if available.
        Called by `WebAppUpdateService.cs` when the user clicks the app version in `AppShell.razor`
        or when `ForceUpdateSnackbar.razor` appears after a forced update. */

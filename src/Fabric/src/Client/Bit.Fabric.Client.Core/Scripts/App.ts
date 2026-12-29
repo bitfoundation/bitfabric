@@ -37,6 +37,12 @@ export class App {
         return matchMedia('(max-width: 959px)').matches;
     }
 
+    /** What only the next visit needs, which App.razor leaves idle in a template so it doesn't hold up this one. */
+    public static prefetchNextVisit() {
+        const links = document.querySelector<HTMLTemplateElement>('#next-visit');
+        if (links) document.head.append(links.content.cloneNode(true));
+    }
+
     /** The channel a sign-in or approval window hands its answer over when its opener was cut (See WebInteropApp.handOver). */
     public static readonly externalCallbackChannel = 'bit-external-callback';
 
