@@ -232,6 +232,9 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>अपने संदेश के साथ छवि भेजने के लिए साइन इन करें।</value>
   </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>उत्तर बहुत लंबा हो गया और यहीं रुक गया। बाकी हिस्सा पूछें।</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>नमस्ते{0}! मैं यहां आपके ऐप अनुभव को शानदार बनाने के लिए हूं! कोई प्रश्न है या मदद चाहिए?</value>
   </data>

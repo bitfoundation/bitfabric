@@ -232,6 +232,9 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>Inicia sesión para enviar una imagen junto con tu mensaje.</value>
   </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>La respuesta era demasiado larga y termina aquí. Pide el resto.</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>¡Saludos{0}! Estoy aquí para hacer que tu experiencia en la app sea genial. ¿Tienes una pregunta o necesitas ayuda?</value>
   </data>

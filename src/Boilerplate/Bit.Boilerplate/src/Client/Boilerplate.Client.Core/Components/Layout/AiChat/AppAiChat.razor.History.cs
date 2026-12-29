@@ -56,13 +56,9 @@ public partial class AppAiChat
         {
             if (await indexedDb.IsSupported() is false) return;
 
-            historyDb = await indexedDb.Open(HistoryDatabase, version: 1, stores:
-            [
-                new() { Name = ConversationStore },
-                new() { Name = OwnerStore }
-            ], onVersionChange: CloseHistory);
+            await OpenHistory();
 
-            historyOwner = await historyDb.Get<string>(OwnerStore, OwnerKey);
+            historyOwner = await historyDb!.Get<string>(OwnerStore, OwnerKey);
 
             if (historyOwner is null)
             {
@@ -87,6 +83,15 @@ public partial class AppAiChat
         conversationOwner = historyOwner ?? await CurrentHistoryOwner();
 
         return conversation;
+    }
+
+    private async Task OpenHistory()
+    {
+        historyDb = await indexedDb.Open(HistoryDatabase, version: 1, stores:
+        [
+            new() { Name = ConversationStore },
+            new() { Name = OwnerStore }
+        ], onVersionChange: CloseHistory);
     }
 
     /// <summary>
@@ -160,13 +165,15 @@ public partial class AppAiChat
     /// <summary>Throws the stored conversation away, leaving it owned by whoever is at the device now.</summary>
     private Task ForgetHistory() => TryHistory("forget", async () =>
     {
-        if (historyDb is null) return;
+        if (historyOwner is null) return;
+
+        if (historyDb is null) await OpenHistory(); // Signing out deleted it (See AuthManager.ClearTokens)
 
         historyOwner = await CurrentHistoryOwner();
 
         // One batch, so the conversation can never outlive the name it was stored under.
-        await historyDb.Transact([IndexedDbOperation.Clear(ConversationStore),
-                                  IndexedDbOperation.Put(OwnerStore, historyOwner, OwnerKey)]);
+        await historyDb!.Transact([IndexedDbOperation.Clear(ConversationStore),
+                                   IndexedDbOperation.Put(OwnerStore, historyOwner, OwnerKey)]);
     });
 
     /// <summary>
