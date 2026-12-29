@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.RateLimiting;
 namespace Bit.Fabric.Server.Api.Features.Identity;
 
 [ApiVersion(1)]
-[ApiController, AllowAnonymous]
+[ApiController, AllowAnonymous, RequestSizeLimit(16 * 1024)]
 [Route("api/v{v:apiVersion}/[controller]/[action]")]
 public partial class IdentityController : AppControllerBase, IIdentityController
 {

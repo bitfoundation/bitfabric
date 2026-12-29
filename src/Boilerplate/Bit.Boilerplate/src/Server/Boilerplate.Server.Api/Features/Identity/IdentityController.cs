@@ -11,7 +11,7 @@ using Boilerplate.Server.Api.Features.Tenants;
 namespace Boilerplate.Server.Api.Features.Identity;
 
 [ApiVersion(1)]
-[ApiController, AllowAnonymous]
+[ApiController, AllowAnonymous, RequestSizeLimit(16 * 1024)]
 [Route("api/v{v:apiVersion}/[controller]/[action]")]
 public partial class IdentityController : AppControllerBase, IIdentityController
 {

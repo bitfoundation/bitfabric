@@ -1,7 +1,6 @@
 using System.Text;
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 using Bit.Fabric.Server.Api.Infrastructure.Services;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
 
 namespace Bit.Fabric.Tests.Features.ErrorHandling;
 
@@ -21,8 +20,7 @@ public class ApiErrorsReachTheUserReadableTests
     public async Task ApiErrorsReachTheUserReadable()
     {
         await using var server = new AppTestServer();
-        await server.Build(configureTestApiAppServices: services => services.Configure<KestrelServerOptions>(options => options.Limits.MaxRequestBodySize = 1024))
-            .Start(TestContext.CancellationToken);
+        await server.Build().Start(TestContext.CancellationToken);
 
         // The raw wire, which every client of the api reads - generated ones included - and which the app's own client hides.
         using (var httpClient = server.CreateRawHttpClient())
@@ -47,7 +45,7 @@ public class ApiErrorsReachTheUserReadableTests
                     $"The form can't say which fields are wrong. Body: {body}");
             }
 
-            using (var tooLarge = await httpClient.PostAsync("api/v1/Identity/SignIn", new StringContent($$"""{"userName":"{{new string('a', 2048)}}"}""", Encoding.UTF8, "application/json"), TestContext.CancellationToken))
+            using (var tooLarge = await httpClient.PostAsync("api/v1/Identity/SignIn", new StringContent($$"""{"userName":"{{new string('a', 17 * 1024)}}"}""", Encoding.UTF8, "application/json"), TestContext.CancellationToken))
             {
                 Assert.AreEqual(HttpStatusCode.RequestEntityTooLarge, tooLarge.StatusCode, "A too-large upload gets a dropped connection rather than \"too large\".");
                 Assert.AreEqual(413, JsonDocument.Parse(await tooLarge.Content.ReadAsStringAsync(TestContext.CancellationToken)).RootElement.GetProperty("status").GetInt32());
