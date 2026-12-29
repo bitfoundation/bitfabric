@@ -165,6 +165,11 @@ public partial class EvaluationTests
         var refused = await mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "One more?" }, cancellationToken: TestContext.CancellationToken);
         Assert.IsTrue(refused.IsError ?? false, "A caller gets its calls an hour, of either tool, and no more: each runs a model this server pays for.");
         Assert.Contains("calls this hour", Text(refused));
+
+        using var http = new HttpClient();
+        using var everyPage = await http.GetAsync(SiteTextAddress().Match(Text(refused)).Value, TestContext.CancellationToken);
+        Assert.AreEqual((HttpStatusCode.OK, "text/plain"), (everyPage.StatusCode, everyPage.Content.Headers.ContentType?.MediaType), "The address it is sent to has the site's text.");
+
         Assert.AreEqual(EvaluationMcpTools.CallsPerHour, model.Calls);
     }
 
@@ -277,6 +282,9 @@ public partial class EvaluationTests
 
         return text;
     }
+
+    [GeneratedRegex(@"https?://\S+/llms-full\.txt")]
+    private static partial Regex SiteTextAddress();
 
     private static string Text(CallToolResult result) => string.Join("\n", result.Content.OfType<TextContentBlock>().Select(block => block.Text));
 

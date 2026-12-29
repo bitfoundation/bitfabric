@@ -160,7 +160,7 @@ public class EvaluationMcpTools(IConfiguration configuration)
 
         var httpContext = requestServices.GetRequiredService<IHttpContextAccessor>().HttpContext!;
         var webAppUrl = httpContext.Request.GetWebAppUrl();
-        var everyPage = new Uri(webAppUrl, "/llms-full.txt");
+        var everyPage = requestServices.GetRequiredService<SiteContent>().EveryPage(webAppUrl);
 
         using (var lease = perCaller.AttemptAcquire(httpContext))
         {
