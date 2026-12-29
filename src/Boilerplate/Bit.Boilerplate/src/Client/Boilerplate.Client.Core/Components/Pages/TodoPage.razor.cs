@@ -98,7 +98,7 @@ public partial class TodoPage
 
     private void SearchTodoItems(string text)
     {
-        searchText = text;
+        searchText = text.Trim();
 
         FilterViewTodoItems();
     }
