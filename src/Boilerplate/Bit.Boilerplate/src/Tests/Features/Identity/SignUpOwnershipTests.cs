@@ -40,12 +40,7 @@ public class SignUpOwnershipTests
         await using var client = server.CreateAppClient();
         var identityController = client.GetController<IIdentityController>();
 
-        async Task Confirm(string email, bool byLink = false)
-        {
-            var confirmation = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
-            var token = byLink ? HttpUtility.ParseQueryString(confirmation.Link!.Query)["emailToken"] : confirmation.Token;
-            await identityController.ConfirmEmail(new() { Email = email, Token = token }, cancellationToken);
-        }
+        Task Confirm(string email) => ConfirmEmail(server, identityController, email, byLink: false, cancellationToken);
 
         Task<bool> SignIn(string email, string password) => client.AuthManager.SignIn(new() { Email = email, Password = password }, cancellationToken);
 
@@ -136,9 +131,31 @@ public class SignUpOwnershipTests
         }
 
         Assert.IsFalse(await SignIn(signsInOnThePage, OwnersPassword), "Signed in on the sign-in page and confirmed by its code, her password doesn't sign her in.");
+    }
 
-        // Opening the link keeps it too, whoever typed it: a stranger's password typed there for her address stays when all
-        // she does is open the link, as her own would.
+    /// <summary>Its own server, as one address gets only so many sign-in requests a minute.</summary>
+    [TestMethod]
+    public async Task APasswordTypedOnTheSignInPage()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: services =>
+        {
+            //#if (captcha == "reCaptcha")
+            RecaptchaStandIn.AcceptEveryAnswer(services);
+            //#endif
+        }).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+
+        Task Confirm(string email, bool byLink = false) => ConfirmEmail(server, identityController, email, byLink, cancellationToken);
+
+        Task<bool> SignIn(string email, string password) => client.AuthManager.SignIn(new() { Email = email, Password = password }, cancellationToken);
+
+        // Opening the link keeps the password, whoever typed it: a stranger's password typed there for her address
+        // stays when all she does is open the link, as her own would.
         var strangerSignsInOnThePage = MagicLinkSignInUtils.NewTestEmail();
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => SignIn(strangerSignsInOnThePage, StrangersPassword));
         await Confirm(strangerSignsInOnThePage, byLink: true);
@@ -171,6 +188,13 @@ public class SignUpOwnershipTests
         var withBoth = NewSignUp(MagicLinkSignInUtils.NewTestEmail(), OwnersPassword);
         withBoth.PhoneNumber = "+31684207362";
         await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => identityController.SignUp(withBoth, cancellationToken));
+    }
+
+    private static async Task ConfirmEmail(AppTestServer server, IIdentityController identityController, string email, bool byLink, CancellationToken cancellationToken)
+    {
+        var confirmation = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
+        var token = byLink ? HttpUtility.ParseQueryString(confirmation.Link!.Query)["emailToken"] : confirmation.Token;
+        await identityController.ConfirmEmail(new() { Email = email, Token = token }, cancellationToken);
     }
 
     private static SignUpRequestDto NewSignUp(string email, string password) => new()
