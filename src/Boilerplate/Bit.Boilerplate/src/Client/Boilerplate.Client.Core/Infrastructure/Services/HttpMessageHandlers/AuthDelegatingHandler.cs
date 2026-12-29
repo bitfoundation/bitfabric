@@ -55,10 +55,9 @@ public partial class AuthDelegatingHandler(IJSRuntime jsRuntime,
             if (AppPlatform.IsBlazorHybrid is false && jsRuntime.IsInitialized() is false)
                 throw; // The `refreshToken` is not accessible during the pre-rendering phase.
 
-            var isRefreshTokenRequest = request.RequestUri?.LocalPath?.Contains(IIdentityController.RefreshUri, StringComparison.InvariantCultureIgnoreCase) is true;
-
-            if (isRefreshTokenRequest)
-                throw; // To prevent refresh token loop
+            // A refresh can't refresh itself, and a sign-in is refused for its own password or code: sent again, one mistake would count twice.
+            if (request.Options.GetValueOrDefault(RequestOptionNames.IControllerType) as Type == typeof(IIdentityController))
+                throw;
 
             var refreshToken = await storageService.GetItem("refresh_token");
             if (string.IsNullOrWhiteSpace(refreshToken)) throw;

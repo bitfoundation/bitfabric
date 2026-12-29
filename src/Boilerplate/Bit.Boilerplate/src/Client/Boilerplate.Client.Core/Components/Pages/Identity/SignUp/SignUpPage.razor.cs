@@ -87,11 +87,6 @@ public partial class SignUpPage
         {
             NavigateToConfirmPage();
         }
-        catch (TooManyRequestsException e)
-        {
-            SnackBarService.Error(e.Message);
-            NavigateToConfirmPage();
-        }
         catch (KnownException e)
         {
             SnackBarService.Error(e.Message);

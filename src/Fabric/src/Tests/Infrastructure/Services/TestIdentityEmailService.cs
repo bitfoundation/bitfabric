@@ -75,7 +75,7 @@ public partial class TestIdentityEmailService : IdentityEmailService
 
     public override Task SendNewSignIn(User user, string device, string ip, DateTimeOffset at, Uri sessionsLink, CancellationToken cancellationToken)
     {
-        captureStore.Add(new() { Kind = CapturedEmailKind.NewSignIn, ToEmailAddress = user.Email!, Link = sessionsLink });
+        captureStore.Add(new() { Kind = CapturedEmailKind.NewSignIn, ToEmailAddress = user.Email!, Link = sessionsLink, Device = device, Ip = ip });
         return Task.CompletedTask;
     }
 

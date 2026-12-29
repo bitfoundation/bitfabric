@@ -265,4 +265,16 @@
   <data name="TenantSaved" xml:space="preserve">
     <value>تم الحفظ.</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>الدعوات المفتوحة</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>سحب الدعوة</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>غادر ويمكنه العودة</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>لم تعد هذه الدعوة مفتوحة.</value>
+  </data>
 </root>

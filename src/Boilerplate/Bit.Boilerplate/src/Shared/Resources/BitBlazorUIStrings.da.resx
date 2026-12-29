@@ -678,4 +678,28 @@
     <value>Afslut fuld skærm</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>Anvend accentfarven {0}</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>Blå</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>Lilla</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>Grøn</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>Blågrøn</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
 </root>

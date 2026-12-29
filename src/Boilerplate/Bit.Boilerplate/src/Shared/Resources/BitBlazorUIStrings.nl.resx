@@ -678,4 +678,28 @@
     <value>Volledig scherm sluiten</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>Accentkleur {0} toepassen</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>Blauw</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>Paars</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>Groen</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>Oranje</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>Blauwgroen</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>Roze</value>
+  </data>
 </root>

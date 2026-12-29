@@ -605,7 +605,8 @@ public partial class WorkbenchViewPage
 
         var switches = string.IsNullOrEmpty(query) ? null : WorkbenchScenario.Parse(query).Switches;
 
-        NavigationManager.NavigateTo($"{WorkbenchUrls.Page(page.Key)}{store.PageQueryString(switches)}");
+        // The view has added the step to the browser's history already, and closes what was open over its page by going back one.
+        NavigationManager.NavigateTo($"{WorkbenchUrls.Page(page.Key)}{store.PageQueryString(switches)}", replace: true);
     }
 
     /// <summary>

@@ -16,7 +16,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - Each session also shows whether its device lets the app notify it.
 <!--#endif-->
 <!--#if (signalR == true)-->
-  - A revoked device that is online signs out at once, saying the same, and its realtime connection is dropped.
+  - A revoked device that is online signs out at once, in every open tab and window, saying the same, and its realtime connection is dropped.
 <!--#endif-->
   - **Sign out of all other devices**, above the other sessions, asks first and ends them all at once. It takes elevated access too, and keeps this device and the authorized apps.
   - Acceptance: `/pages/settings?sw-section=sessions` shows the list, and `&sw-confirm=ask` the prompt that revoking opens first.
@@ -72,7 +72,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - Acceptance: online and allowed to notify, a trusted phone gets the code a laptop asks for, and the answer says so; the session kept from before two-factor, opened with a mailed code, never gets it; muted or offline, the phone isn't named.
 <!--#endif-->
 - **Two-factor sessions** (`TFA_ENABLED`) are the ones that signed in with the second factor, and stay so across refreshes; turning two-factor on doesn't make the current session one. Paired with a feature, it keeps a long-held capability, like an OAuth grant to `/dev-mcp`, from users without two-factor (`connected-apps.md`); giving that grant takes elevated access too.
-- **Pages render on the server for the signed-in user** from a cookie that script on the page can't read. Signing out removes it, so the next person at the computer gets no pages rendered for the previous one.
+- **Pages render on the server for the signed-in user** from a cookie that script on the page can't read. Signing out removes it, so the next person at the computer gets no pages rendered for the previous one. The cookie serves the pages alone: the app's real-time connection is signed in only by the token the app sends with it.
 - **Sessions not used** within `Identity:RefreshTokenExpiration` are deleted by a daily job; an app's OAuth grant follows `OAuth:RefreshTokenExpiration` instead (`connected-apps.md`).
 
 ## Decisions

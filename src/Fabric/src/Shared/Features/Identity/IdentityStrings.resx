@@ -662,6 +662,12 @@ Any device past {0} signs in with fewer features.</value>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>Didn't get the code?</value>
   </data>
+  <data name="UseAnotherEmailOrPhone" xml:space="preserve">
+    <value>Use another email or phone number</value>
+  </data>
+  <data name="SignInTookTooLong" xml:space="preserve">
+    <value>Signing in took too long. Please start again.</value>
+  </data>
   <data name="Resend" xml:space="preserve">
     <value>Resend</value>
   </data>

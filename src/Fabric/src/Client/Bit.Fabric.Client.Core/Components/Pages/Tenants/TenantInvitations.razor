@@ -1,0 +1,30 @@
+@using Bit.Fabric.Shared.Features.Tenants.Dtos
+@inherits AppComponentBase
+
+@* Who may enter the current tenant and isn't in it: each invitation can be taken back. *@
+@if (invitations.Count > 0)
+{
+    <BitStack Gap="0.5rem" FitHeight>
+        <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TenantOpenInvitations)]</BitText>
+        <BitBasicList Items="invitations" FullWidth FitHeight Style="overflow:visible">
+            <RowTemplate Context="invitation">
+                <BitStack role="listitem" @key="invitation.UserId" Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem" FitHeight>
+                    <BitStack Gap="0" Grows>
+                        <BitText Typography="BitTypography.Body2" Style="overflow-wrap:anywhere">@invitation.DisplayName</BitText>
+                        @if (invitation.HasLeft)
+                        {
+                            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TenantLeftAndCanComeBack)]</BitText>
+                        }
+                    </BitStack>
+                    <BitButton Variant="BitVariant.Text"
+                               Color="BitColor.Error"
+                               Loading="takingBackUserId == invitation.UserId"
+                               AriaLabel="@($"{Localizer[nameof(AppStrings.TakeInvitationBack)]}: {invitation.DisplayName}")"
+                               OnClick="WrapHandled(() => TakeBack(invitation))">
+                        @Localizer[nameof(AppStrings.TakeInvitationBack)]
+                    </BitButton>
+                </BitStack>
+            </RowTemplate>
+        </BitBasicList>
+    </BitStack>
+}

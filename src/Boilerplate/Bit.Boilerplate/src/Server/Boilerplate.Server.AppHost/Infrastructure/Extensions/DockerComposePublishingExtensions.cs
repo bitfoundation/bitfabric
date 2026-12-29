@@ -266,6 +266,26 @@ public static class DockerComposePublishingExtensions
                 composeFile.AddVolume(new Volume { Name = landingPageHome, Driver = "local" });
                 composeFile.Services[landingPageProject.Resource.Name].AddVolume(new Volume { Name = landingPageHome, Type = "volume", Source = landingPageHome, Target = "/home/app", ReadOnly = false });
 
+                // The network the apps are reached on. The deploy job gives an app's new container its name here, and only here,
+                // once all the new ones are healthy ("Replace the apps").
+                composeFile.Networks["entrance"] = new Network { Name = "entrance", Driver = "bridge" };
+                foreach (var service in (string[])
+                [
+                    //#if (cloudflare == true)
+                    "cloudflare-tunnel",
+                    //#else
+                    "reverse-proxy",
+                    //#endif
+                    //#if (api == "Standalone")
+                    serverApiProject.Resource.Name,
+                    //#endif
+                    serverWebProject.Resource.Name,
+                    landingPageProject.Resource.Name
+                ])
+                {
+                    composeFile.Services[service].Networks.Add("entrance");
+                }
+
                 // Aspire writes WaitFor as `service_started`: wait for health instead wherever the dependency reports it.
                 foreach (var service in composeFile.Services.Values)
                 {

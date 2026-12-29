@@ -17,7 +17,7 @@ public sealed class ServerSettingsSample : SharedSettings
 
     public sealed class IdentitySample
     {
-        [Range(typeof(TimeSpan), "00:00:30", "1.00:00:00")]
+        [Range(typeof(TimeSpan), "00:00:30", "00:06:00")]
         [EditableSetting(nameof(AppStrings.AppSettingOtpTokenLifetime), AppSettingGroup.Security)]
         public TimeSpan OtpTokenLifetime { get; set; } = TimeSpan.FromMinutes(2);
 

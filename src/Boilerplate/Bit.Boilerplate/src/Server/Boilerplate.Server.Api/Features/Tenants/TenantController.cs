@@ -1,6 +1,5 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.RateLimiting;
-using Boilerplate.Server.Shared;
 using Boilerplate.Server.Api.Infrastructure.RequestPipeline;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
@@ -21,7 +20,6 @@ public partial class TenantController : AppControllerBase, ITenantController
     [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private UserManager<User> userManager = default!;
     [AutoInject] private IdentityEmailService emailService = default!;
-    [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
 
@@ -243,7 +241,34 @@ public partial class TenantController : AppControllerBase, ITenantController
         await Task.WhenAll(sendMessagesTasks);
     }
 
-    private string? ConfiguredWebAppHost => Uri.TryCreate(AppSettings.WebAppUrl, UriKind.Absolute, out var webAppUrl) ? webAppUrl.Host : null;
+    [HttpGet, Authorize(Policy = AppFeatures.Management.Tenant_Invite)]
+    public async Task<List<TenantInvitationDto>> GetInvitations(CancellationToken cancellationToken)
+    {
+        var tenantId = User.GetTenantId();
+
+        var invitations = await DbContext.TenantMemberships.AsNoTracking()
+            .Where(tm => tm.TenantId == tenantId && tm.AcceptedOn == null)
+            .Include(tm => tm.User)
+            .ToListAsync(cancellationToken);
+
+        return [.. invitations.Select(tm => new TenantInvitationDto { UserId = tm.UserId, DisplayName = tm.User!.DisplayName, HasLeft = tm.LastUsedOn is not null })
+                              .OrderBy(invitation => invitation.DisplayName)];
+    }
+
+    [HttpDelete("{userId}")]
+    [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    public async Task TakeInvitationBack(Guid userId, CancellationToken cancellationToken)
+    {
+        var tenantId = User.GetTenantId();
+
+        var invitation = await DbContext.TenantMemberships.FirstOrDefaultAsync(tm => tm.TenantId == tenantId && tm.UserId == userId && tm.AcceptedOn == null, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantInvitationCouldNotBeFound)]);
+
+        DbContext.TenantMemberships.Remove(invitation);
+        DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId).ToListAsync(cancellationToken));
+
+        await DbContext.SaveChangesAsync(cancellationToken);
+    }
 
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {
@@ -255,7 +280,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         var entry = DbContext.Entry(tenant);
 
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
-            && ReservedTenantNames.IsReserved(tenant.Name, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
+            && ReservedTenantNames.IsReserved(tenant.Name, tenantDomains.GetAppHosts(Request)))
             throw new ResourceValidationException((nameof(TenantDto.Name), [Localizer[nameof(AppStrings.ReservedTenantName), tenant.Name!]]));
 
         // Remote validation example: Any errors thrown here will be displayed in the client's edit form component.
@@ -265,7 +290,7 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         if (tenant.Domain is not null
             && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && ReservedTenantNames.IsReservedDomain(tenant.Domain, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
+            && ReservedTenantNames.IsReservedDomain(tenant.Domain, tenantDomains.GetAppHosts(Request)))
             throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.ReservedTenantDomain), tenant.Domain]]));
 
         if (tenant.Domain is not null

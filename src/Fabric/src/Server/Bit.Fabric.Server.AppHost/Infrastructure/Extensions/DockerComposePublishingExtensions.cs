@@ -298,6 +298,14 @@ public static class DockerComposePublishingExtensions
                 composeFile.Services[lighthouse.Resource.Name].Networks = ["lighthouse"];
                 api.Networks.Add("lighthouse");
 
+                // The network the tunnel finds the apps on. The deploy job gives an app's new container its name here, and only
+                // here, once all the new ones are healthy ("Replace the apps").
+                composeFile.Networks["entrance"] = new Network { Name = "entrance", Driver = "bridge" };
+                foreach (var service in (string[])["cloudflare-tunnel", serverWebProject.Resource.Name, landingPageProject.Resource.Name, serverApiProject.Resource.Name])
+                {
+                    composeFile.Services[service].Networks.Add("entrance");
+                }
+
                 // Aspire writes WaitFor as `service_started`: wait for health instead wherever the dependency reports it.
                 foreach (var service in composeFile.Services.Values)
                 {

@@ -678,4 +678,28 @@
     <value>إنهاء ملء الشاشة</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>تطبيق لون التمييز {0}</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>الافتراضي</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>الأزرق</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>البنفسجي</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>الأخضر</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>البرتقالي</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>الأخضر المزرق</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>الوردي</value>
+  </data>
 </root>

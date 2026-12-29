@@ -96,10 +96,12 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         user ??= await CreateAtSignIn(request, request.Password);
 
+        await using var turn = await WaitForTurn(user, cancellationToken);
+
         await SignIn(request, user, cancellationToken);
     }
 
-    /// <summary>Codes of one account are checked one after the other, each on the account as the one before left it.</summary>
+    /// <summary>Passwords and codes of one account are checked one after the other, each on the account as the one before left it.</summary>
     private async Task<IAsyncDisposable> WaitForTurn(User user, CancellationToken cancellationToken)
     {
         var turn = await distributedLockFactory($"bit-fabric:sign-in:{user.Id}").AcquireAsync(TimeSpan.FromSeconds(10), cancellationToken);
@@ -207,7 +209,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         await DbContext.SaveChangesAsync(cancellationToken);
 
         if (signInRow.Alerted)
-            await SendNewSignInAlert(user, signInRow, cancellationToken);
+            await emailService.InRecipientCulture(user, () => SendNewSignInAlert(user, signInRow, cancellationToken), cancellationToken);
 
         GrowthMetrics.SignedIn(firstStepAuthenticationMethod, user.TwoFactorEnabled);
 
@@ -309,9 +311,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             StartedOn = TimeProvider.GetUtcNow().ToUnixTimeSeconds(),
             IP = HttpContext.Connection.RemoteIpAddress?.ToString(),
             DeviceInfo = Request.GetDeviceInfo(),
-            // Relying on Cloudflare cdn to retrieve address.
-            // https://developers.cloudflare.com/rules/transform/managed-transforms/reference/#add-visitor-location-headers
-            Address = $"{Request.Headers["cf-ipcountry"]}, {Request.Headers["cf-ipcity"]}"
+            Address = Request.GetVisitorLocation()
         };
 
         await UpdateUserSessionPrivilegeStatus(userSession, cancellationToken);
@@ -429,6 +429,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
             if (string.IsNullOrWhiteSpace(request.ElevatedAccessToken) is false)
             {
+                await using var turn = await WaitForTurn(user, cancellationToken);
+
                 if (await userManager.IsLockedOutAsync(user))
                     throw UserLockedOutException(user);
 
@@ -459,38 +461,42 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 elevatedSessionExpiresOn = await ElevateByWebAuthn(user, request.WebAuthnClientResponse.Value, cancellationToken);
             }
 
-            // The tenant claim gets read from the user session (not from the passed refresh token), which is kept in sync
-            // by the sign-in, tenant switches and UserController.LeaveTenant, so there's no need to re-check here that the
-            // user is still a member. Note: There's also no need to check the tenant's IsActive, because deactivating a tenant
+            // The tenant claim gets read from the user session (not from the passed refresh token). Being a member is asked for
+            // again, as a global admin's session may be in a tenant they are no member of until that right is taken away.
+            // Note: There's no need to check the IsActive of the tenant the session is in, because deactivating a tenant
             // revokes all of its signed-in sessions immediately (See TenantManagementController.Update).
             var tenantId = userSession.TenantId;
+            TenantMembership? membership = null;
 
-            if ((request.RequestedTenantId ?? tenantId) is Guid tenantToEnter && refreshTicket.Principal.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
+            if ((request.RequestedTenantId ?? tenantId) is Guid tenantToEnter)
             {
-                var disabledIn = await DbContext.TenantMemberships
-                    .Where(tm => tm.UserId == user.Id && tm.TenantId == tenantToEnter && tm.DisabledOn != null)
-                    .Select(tm => tm.Tenant!.Title ?? tm.Tenant.Name)
-                    .FirstOrDefaultAsync(cancellationToken);
+                membership = await DbContext.TenantMemberships.Include(tm => tm.Tenant)
+                    .FirstOrDefaultAsync(tm => tm.UserId == user.Id && tm.TenantId == tenantToEnter, cancellationToken);
 
-                if (disabledIn is not null)
+                // An invitation is enough to switch, which accepts it, and not to stay.
+                var isMember = membership is { DisabledOn: null } && (membership.AcceptedOn is not null || request.RequestedTenantId is not null);
+
+                if (isMember is false && await ManagesEveryTenant(user.Id, cancellationToken) is false)
                 {
-                    var message = Localizer[nameof(AppStrings.UserDisabledInTenant), disabledIn];
+                    if (membership?.DisabledOn is not null)
+                    {
+                        var message = Localizer[nameof(AppStrings.UserDisabledInTenant), membership.Tenant!.Title ?? membership.Tenant.Name!];
 
-                    // Someone asking to switch keeps the session they are in. Otherwise this session is in the tenant itself, saved
-                    // by a sign-in or a switch while the tenant was disabling them, so it ends like the others did.
-                    throw request.RequestedTenantId is null ? new UnauthorizedException(message) : new BadRequestException(message);
+                        // Someone asking to switch keeps the session they are in. Otherwise this session is in the tenant itself, saved
+                        // by a sign-in or a switch while the tenant was disabling them, so it ends like the others did.
+                        throw request.RequestedTenantId is null ? new UnauthorizedException(message) : new BadRequestException(message);
+                    }
+
+                    if (request.RequestedTenantId is not null)
+                        throw new BadRequestException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]).WithData("Reason", "User doesn't have access to the requested tenant");
+
+                    tenantId = null;
                 }
             }
 
             if (request.RequestedTenantId is Guid requestedTenantId)
             {
                 // The user is trying to switch into another tenant.
-                var membership = await DbContext.TenantMemberships
-                    .FirstOrDefaultAsync(tm => tm.UserId == user.Id && tm.TenantId == requestedTenantId, cancellationToken);
-
-                if (membership is null && refreshTicket.Principal.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
-                    throw new BadRequestException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]).WithData("Reason", "User doesn't have access to the requested tenant");
-
                 if (await DbContext.Tenants.AnyAsync(t => t.Id == requestedTenantId && t.IsActive, cancellationToken) is false)
                     throw new BadRequestException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]).WithData("Reason", "Inactive (or nonexistent) tenants can't be switched into");
 
@@ -504,7 +510,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             }
             else
             {
-                // A session opened before its user had any tenant.
+                // A session opened before its user had any tenant, or in one they may not stay in.
                 tenantId ??= await GetTenantId(user.Id, cancellationToken);
             }
 
@@ -543,9 +549,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 userSession.PreviousRenewedOn = lastRotatedOn;
                 userSession.RenewedOn = TimeProvider.GetUtcNow().ToUnixTimeSeconds();
             }
-            // Relying on Cloudflare cdn to retrieve address.
-            // https://developers.cloudflare.com/rules/transform/managed-transforms/reference/#add-visitor-location-headers
-            (userSession.IP, userSession.Address) = (HttpContext.Connection.RemoteIpAddress?.ToString(), $"{Request.Headers["cf-ipcountry"]}, {Request.Headers["cf-ipcity"]}");
+            (userSession.IP, userSession.Address) = (HttpContext.Connection.RemoteIpAddress?.ToString(), Request.GetVisitorLocation());
 
             userClaimsPrincipalFactory.SessionClaims.Add(new(AppClaimTypes.SESSION_ID, currentSessionId.ToString()));
 
@@ -565,6 +569,16 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             await DbContext.SaveChangesAsync(cancellationToken);
             throw;
         }
+    }
+
+    /// <summary>Asked of the database, as the features in a refresh token are the ones the user had when it was issued.</summary>
+    private async Task<bool> ManagesEveryTenant(Guid userId, CancellationToken cancellationToken)
+    {
+        var claims = await userClaimsService.GetClaims(userId, cancellationToken);
+
+        return claims.Any(claim => claim.Type is AppClaimTypes.FEATURES && claim.Value is AppFeatures.Management.Tenant_Manage_Global)
+            || AppFeatures.GetRoleImpliedFeatures(role => claims.Any(claim => claim.Type is ClaimTypes.Role && claim.Value == role))
+                .Any(feature => feature.Value is AppFeatures.Management.Tenant_Manage_Global);
     }
 
     [HttpPost]
@@ -654,6 +668,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var user = await userManager.FindUser(request)
                     ?? throw new BadRequestException().WithData("Identifier", request.ToString());
+
+        await using var turn = await WaitForTurn(user, cancellationToken);
 
         await SendTwoFactorToken(request, user, cancellationToken);
     }

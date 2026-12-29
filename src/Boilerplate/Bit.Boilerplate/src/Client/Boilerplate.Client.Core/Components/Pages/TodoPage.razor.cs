@@ -98,7 +98,7 @@ public partial class TodoPage
 
     private void SearchTodoItems(string text)
     {
-        searchText = text;
+        searchText = text.Trim();
 
         FilterViewTodoItems();
     }
@@ -144,7 +144,7 @@ public partial class TodoPage
             {
                 Id = Guid.CreateVersion7().ToString(),
                 Title = title
-            }, CurrentCancellationToken);
+            }, CancellationToken.None); // Leaving the page doesn't take a change back.
         }
         catch
         {
@@ -160,6 +160,7 @@ public partial class TodoPage
 
         FilterViewTodoItems();
 
+        CurrentCancellationToken.ThrowIfCancellationRequested(); // The page may be left by now.
         await newTodoInput.FocusAsync();
     }
 
@@ -171,7 +172,7 @@ public partial class TodoPage
 
         try
         {
-            await todoItemController.Delete(deletingTodoItem.Id, CurrentCancellationToken);
+            await todoItemController.Delete(deletingTodoItem.Id, CancellationToken.None);
 
             allTodoItems.Remove(deletingTodoItem);
             viewTodoItems.Remove(deletingTodoItem);
@@ -201,6 +202,13 @@ public partial class TodoPage
         catch
         {
             todoItem.Title = previousTitle;
+
+            // After a conflict the list is a new one, and what the user typed stays in the field.
+            if (allTodoItems.Find(t => t.Id == todoItem.Id) is { } shownTodoItem)
+            {
+                shownTodoItem.IsInEditMode = true;
+            }
+
             throw;
         }
         finally
@@ -224,7 +232,15 @@ public partial class TodoPage
 
     private async Task UpdateTodoItem(TodoItemDto todoItem)
     {
-        (await todoItemController.Update(todoItem, CurrentCancellationToken)).Patch(todoItem);
+        try
+        {
+            (await todoItemController.Update(todoItem, CancellationToken.None)).Patch(todoItem);
+        }
+        catch (ConflictException)
+        {
+            await LoadTodoItems(showLoading: false); // It was changed in another tab or on another device.
+            throw;
+        }
 
         todoItem.IsInEditMode = false;
 

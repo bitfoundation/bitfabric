@@ -94,11 +94,7 @@ public partial class UserController : AppControllerBase, IUserController
 
         //#if (signalR == true)
         // Check out AppHub's comments for more info.
-        if (userSession.SignalRConnectionId is not null)
-        {
-            await appHubContext.Clients.Client(userSession.SignalRConnectionId)
-                .Publish(SharedAppMessages.SESSION_REVOKED, userSession.Id, cancellationToken);
-        }
+        await appHubContext.Clients.PublishSessionRevoked([userSession.Id], cancellationToken);
         //#endif
     }
 
@@ -117,7 +113,7 @@ public partial class UserController : AppControllerBase, IUserController
         await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
-        await appHubContext.Clients.PublishSessionRevoked(userSessions.Where(us => us.SignalRConnectionId is not null).Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => us.Id), cancellationToken);
         //#endif
     }
 

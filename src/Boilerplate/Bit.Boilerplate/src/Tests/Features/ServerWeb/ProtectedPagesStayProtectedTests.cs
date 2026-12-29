@@ -43,6 +43,13 @@ public class ProtectedPagesStayProtectedTests
             using var response = await GetSettingsPage(server, accessToken: null);
 
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, "With nothing rendered on the server, an anonymous visitor following a link to a protected page gets a 401 instead of the app's sign-in.");
+
+            // As when an admin turns it on in the App settings page.
+            server.WebApp.Configuration.SavedAppSettings!.Set([new("WebAppRender:PrerenderEnabled", "true")]);
+
+            using var prerendered = await GetSettingsPage(server, forgedAccessToken);
+
+            Assert.AreNotEqual(HttpStatusCode.OK, prerendered.StatusCode, "With pre-rendering turned on while the server runs, a forged access_token cookie gets a protected page.");
         }
     }
 

@@ -130,6 +130,11 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         await NotifyActiveAccountChanged(softRestartOnSwitch);
     }
 
+    /// <summary>The sign-in page's choice, kept on the device so the link it emails, which opens a page of its own, follows it too.</summary>
+    public async Task<bool> GetRememberMe() => await storageService.GetItem("remember_me") is not "false";
+
+    public async Task SetRememberMe(bool rememberMe) => await storageService.SetItem("remember_me", rememberMe ? null : "false");
+
     public Task SignOut(CancellationToken cancellationToken) => SignOut(activateNextAccount: true, cancellationToken);
 
     private async Task SignOut(bool activateNextAccount, CancellationToken cancellationToken)

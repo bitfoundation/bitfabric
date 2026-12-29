@@ -977,6 +977,7 @@
                         "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs",
                         "src/Tests/Features/Products/ShoppersRateAndReviewProductsTests.cs",
                         "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs",
+                        "src/Tests/Features/Products/TheStoresListTakesAProductTwiceTests.cs",
                         "src/Tests/Features/Products/ProductPageTests.cs"
                     ]
                 },
@@ -1042,6 +1043,7 @@
                     "exclude": [
                         "src/Tests/Features/Tenants/**",
                         "src/Tests/Features/Data/AnEntityOfATenantIsMarkedTests.cs",
+                        "src/Tests/Features/Data/AnEntityOfATenantKeepsItsOwnFilterTests.cs",
                         "src/Tests/Features/Data/StaleEditIsRefusedTests.cs"
                     ]
                 },
@@ -1077,7 +1079,8 @@
                     "condition": "(cloudflare != true)",
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Infrastructure/Services/CloudflarePurgeResponse.cs",
-                        "src/Server/Boilerplate.Server.Api/Infrastructure/HealthChecks/CloudflareHealthCheck.cs"
+                        "src/Server/Boilerplate.Server.Api/Infrastructure/HealthChecks/CloudflareHealthCheck.cs",
+                        "src/Tests/Features/Identity/ASessionShowsWhereItIsTests.cs"
                     ]
                 },
                 {

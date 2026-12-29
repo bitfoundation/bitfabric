@@ -63,12 +63,12 @@ public partial class UserSession
     /// several browser tabs of the same profile, or the Windows exe started more than once. Each of those builds
     /// its own SignalR connection while reading the same access token, so they all report the same session id and
     /// each one overwrites this column as it connects. The last writer wins, and the earlier tabs stay open and
-    /// signed in with no way for the server to address them through this column.
+    /// signed in, out of this column's reach.
     /// </para>
     /// <para>
     /// So anything sent here reaches ONE tab or app. That is fine for what it is used for - a device-level action
     /// the user is watching for (an AI chatbot tool acting on the device) - but do not treat it as "notify this
-    /// session". For that, target all the sessions of the user instead.
+    /// session". For that, send to <see cref="AppHub.SessionGroupName"/>.
     /// </para>
     /// </summary>
     public string? SignalRConnectionId { get; set; }
