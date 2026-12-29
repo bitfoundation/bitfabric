@@ -6,7 +6,7 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 
 ## Requirements
 
-- **The web app is a PWA.** The browser offers to install it as an app of its own (`manifest.json`). bit Bswup keeps the app's files on the device, so it starts at once and loads the rest as it needs it. A new version downloads in the background, with a small progress ring, and is applied without interrupting the user: at the app's next start, or when they come back after more than two minutes away.
+- **The web app is a PWA.** The browser offers to install it as an app of its own (`manifest.json`). bit Bswup keeps the app's files on the device, so it starts at once and loads the rest as it needs it. A new version downloads in the background, with a small progress ring, and is applied without interrupting the user: at the app's next start, or when they come back after more than two minutes away with nothing typed on the page.
 - **Online or offline.** The user's picture in the header shows whether the app reaches its server, as its own requests find out; back online, what couldn't load, such as the user's profile, loads without a reload.
 - **Networks that let no WebSocket through.** A page on Blazor Server turns interactive there too, over SignalR's long polling.
 <!--#if (signalR == true)-->
@@ -38,7 +38,7 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 - **The Android, iOS and macOS apps run on Native AOT** (`PublishAot` in Client.Maui, outside Development). The Android app shows its first screen in about half the time, and the macOS app starts a little sooner at less than a third of the size on disk. On iOS and macOS only `dotnet publish` compiles with Native AOT; `dotnet build` runs the app on CoreCLR. An enum or a struct passed to JavaScript then fails only in a Release build, so the build warns of it.
 - **The Android, iOS and macOS apps are kept small.** Everything but the project's own assemblies is trimmed, so a new project with pages joins `TrimmerRootAssembly` in Client.Maui. The Android app's native library is compressed, which more than halves the size Google Play shows and takes more space on the phone.
 <!--#endif-->
-- **The web app updates when the user is away.** A reload on a short switch away, to another tab or a notification, is the interruption this avoids; after two minutes away it costs them nothing they were looking at.
+- **The web app updates when the user is away.** A reload on a short switch away, to another tab or a notification, is the interruption this avoids; after two minutes away it costs them nothing they were looking at. A page they typed something on stays as it is, and a version that is still downloading waits for their next return or the app's next start.
 <!--#if (offlineDb == true)-->
 - **`FullOffline`, not `NoPrerender`.** The app's data and files live on the device, so the service worker downloads every file before the app first starts, and no page breaks offline for a file it never fetched. The first load takes longer for it. A pre-rendered home page is kept with them: it shows at once on later visits, and once its lists are more than five minutes old the app asks the server for them again, or keeps them without a connection.
 <!--#elif (module == "Sales")-->

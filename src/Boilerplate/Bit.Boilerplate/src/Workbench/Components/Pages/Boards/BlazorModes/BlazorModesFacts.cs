@@ -395,9 +395,13 @@ public static class BlazorModesFacts
         // interruption this whole policy exists to avoid.
         if (awayFor < 2 * 60 * 1000) return;
 
-        // autoReload: the user has been gone long enough that reloading costs them nothing they were looking at.
-        App.tryUpdatePwa(true);
-        """, [1, 8, 11]);
+        // A reload would empty what they typed on this page.
+        if (typedAt === location.href) return;
+
+        // The user has been gone long enough that reloading costs them nothing they were looking at.
+        // Only a version that is downloaded already: one that comes later would reload the page while they use it.
+        bswup.skipWaiting();
+        """, [1, 8, 11, 15]);
 
     //#if (notification == true)
     public static readonly GuideExcerpt Push = new(ServiceWorkerFile, """
