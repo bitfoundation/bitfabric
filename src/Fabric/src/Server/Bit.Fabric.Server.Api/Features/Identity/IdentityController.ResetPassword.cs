@@ -142,7 +142,7 @@ public partial class IdentityController
         if (updateResult.Succeeded is false)
             throw new ResourceValidationException(updateResult.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray()).WithData("UserId", user.Id);
 
-        await appHubContext.Clients.PublishSessionRevoked(userSessions.Where(us => us.SignalRConnectionId is not null).Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => us.Id), cancellationToken);
     }
 
     private async Task RequestUnknownAccountResetPasswordToken(IdentityRequestDto request, CancellationToken cancellationToken)

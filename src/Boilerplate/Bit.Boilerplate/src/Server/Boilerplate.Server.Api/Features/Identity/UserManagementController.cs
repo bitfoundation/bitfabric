@@ -160,10 +160,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
-        if (entityToDelete.SignalRConnectionId is not null)
-        {
-            await RevokeSessions([(entityToDelete.Id, entityToDelete.SignalRConnectionId)], cancellationToken);
-        }
+        await appHubContext.Clients.PublishSessionRevoked([entityToDelete.Id], cancellationToken);
         //#endif
     }
 
@@ -198,7 +195,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
-        await RevokeSessions(userSessionsToRevoke, cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessionsToRevoke.Select(us => us.Id), cancellationToken);
         //#endif
     }
 
@@ -259,8 +256,8 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
 
         //#if (signalR == true)
         var userSessionsInTenant = await DbContext.UserSessions
-            .Where(us => us.UserId == userId && us.TenantId == tenantId && us.SignalRConnectionId != null)
-            .Select(us => new { us.Id, us.SignalRConnectionId })
+            .Where(us => us.UserId == userId && us.TenantId == tenantId)
+            .Select(us => us.Id)
             .ToListAsync(cancellationToken);
         //#endif
 
@@ -280,21 +277,8 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         DbContext.ChangeTracker.AcceptAllChanges();
 
         //#if (signalR == true)
-        await RevokeSessions(userSessionsInTenant.Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessionsInTenant, cancellationToken);
         //#endif
-    }
-    //#endif
-
-    //#if (signalR == true)
-    private Task RevokeSessions(List<UserSession> userSessions, CancellationToken cancellationToken)
-    {
-        return RevokeSessions(userSessions.Where(us => us.SignalRConnectionId is not null).Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
-    }
-
-    private async Task RevokeSessions(IEnumerable<(Guid UserSessionId, string SignalRConnectionId)> userSessions, CancellationToken cancellationToken)
-    {
-        // Check out AppHub's comments for more info.
-        await appHubContext.Clients.PublishSessionRevoked(userSessions, cancellationToken);
     }
     //#endif
 }
