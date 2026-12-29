@@ -11,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// Switching from one project's page straight to another's, like GitHub's repository switcher (bitfabric-internal/specs/
 /// monitoring.md, A project's page switches to another project directly), rendered in memory.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class ProjectSwitcherTests
 {
     [TestMethod]

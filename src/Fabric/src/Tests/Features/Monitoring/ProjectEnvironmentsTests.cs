@@ -14,7 +14,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// A project's page and its environments (bitfabric-internal/specs/monitoring.md, Projects and environments), rendered in
 /// memory against stand-ins of the projects and monitorings apis.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class ProjectEnvironmentsTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;

@@ -24,7 +24,7 @@ public class FeatureSwitchesTests
     /// The chat and each of its pictures, dictation, read aloud and calls can be kept from everyone, kept to signed-in users
     /// or given to visitors too (bitfabric-internal/specs/app-settings.md), all in the Features group.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     [DataRow("FeatureSwitches:AiChat")]
     [DataRow("FeatureSwitches:AiChatImages")]
     [DataRow("FeatureSwitches:AiChatDictation")]

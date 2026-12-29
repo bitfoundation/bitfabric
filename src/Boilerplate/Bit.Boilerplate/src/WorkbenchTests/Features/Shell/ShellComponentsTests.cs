@@ -4,7 +4,7 @@ using Bunit;
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
 /// <summary>The page list and the View tab, rendered in memory.</summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("UnitTest")]
 public class ShellComponentsTests
 {
     private static string[] PageLinks(IRenderedComponent<PageNavigator> cut) =>

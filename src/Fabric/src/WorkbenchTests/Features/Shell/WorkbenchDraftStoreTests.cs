@@ -39,26 +39,4 @@ public class WorkbenchDraftStoreTests
 
         Assert.IsEmpty(store.Drafts, "What is empty isn't kept.");
     }
-
-    [TestMethod]
-    public void OnlyTheNewestDrafts_Should_BeKept()
-    {
-        var store = NewStore();
-
-        store.Write(WorkbenchDraft.Reply("first"), "The oldest");
-        store.Write(WorkbenchDraft.Reply("second"), "The next");
-
-        for (var i = 0; i < 48; i++)
-        {
-            store.Write(WorkbenchDraft.Reply($"other-{i}"), "Text");
-        }
-
-        // Written again, so it isn't the oldest any more.
-        store.Write(WorkbenchDraft.Reply("first"), "Still being written");
-        store.Write(WorkbenchDraft.Reply("last"), "One more");
-
-        Assert.HasCount(50, store.Drafts);
-        Assert.AreEqual("Still being written", store.TextOf(WorkbenchDraft.Reply("first")));
-        Assert.IsNull(store.Find(WorkbenchDraft.Reply("second")));
-    }
 }

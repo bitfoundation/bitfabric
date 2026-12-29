@@ -16,18 +16,6 @@ public class AVisitorsAssistantUITests : AppPageTest
     private static readonly string[] appOnlyTools = ["NavigateToPage", "ShowSignInModal", "SetApplicationCulture", "SetApplicationTheme", "CheckLastError", "ClearAppFiles", "RequestHumanFollowUp"];
 
     [TestMethod]
-    public async Task AVisitorsCallOnTheSite_Should_ShowWhatItsToolsShow()
-    {
-        var realtime = new TestRealtimeCallClient();
-        await using var server = await StartSite(new TestChatClient(), realtime);
-        await using var context = await NewBrowserContextWithMicrophone(server.AppServer, TimeSpan.FromSeconds(1));
-
-        var panel = await OpenPanel(await context.NewPageAsync(), new Uri(server.Address, LandingRoutes.Features));
-
-        await AssertTheCallShowsSuggestions(panel, LandingStrings.AiChatPanelStartVoiceCall, realtime);
-    }
-
-    [TestMethod]
     public async Task AVisitorsCallInTheApp_Should_ShowWhatItsToolsShow()
     {
         var realtime = new TestRealtimeCallClient();
@@ -40,12 +28,13 @@ public class AVisitorsAssistantUITests : AppPageTest
 
         var panel = await OpenPanel(await context.NewPageAsync(), new Uri(server.WebAppAddress, PageUrls.About));
 
-        await AssertTheCallShowsSuggestions(panel, AppStrings.AiChatPanelStartVoiceCall, realtime);
+        await AssertTheCallShowsSuggestions(panel, await StartCall(panel, AppStrings.AiChatPanelStartVoiceCall, realtime));
     }
 
     /// <summary>
     /// Neither the site's chat nor its voice call offers a tool only the app carries out, and both tell the model where a
-    /// person is reached instead.
+    /// person is reached instead. What the call's tools show reaches the visitor, and a link to one of the app's pages, which
+    /// the site doesn't have, has the app's address.
     /// </summary>
     [TestMethod]
     public async Task TheSitesAssistant_Should_BeOfferedOnlyWhatTheSiteCanDo()
@@ -60,7 +49,8 @@ public class AVisitorsAssistantUITests : AppPageTest
         await Ask(panel, "I want to talk to a person");
         await Expect(panel.GetByText("Hi, how can I help?")).ToBeVisibleAsync();
 
-        var session = (await StartCall(panel, LandingStrings.AiChatPanelStartVoiceCall, realtime)).Session;
+        var call = await StartCall(panel, LandingStrings.AiChatPanelStartVoiceCall, realtime);
+        var session = call.Session;
 
         var inTheChat = chatClient.LastStreamingOptions!.Tools!.Select(tool => tool.Name).Intersect(appOnlyTools).ToArray();
         var inTheCall = session["tools"]!.AsArray().Select(tool => (string)tool!["name"]!).Intersect(appOnlyTools).ToArray();
@@ -70,12 +60,13 @@ public class AVisitorsAssistantUITests : AppPageTest
         Assert.IsTrue(inTheChat.Length is 0 && inTheCall.Length is 0, $"Offered on the site, in the chat: [{string.Join(", ", inTheChat)}], in the call: [{string.Join(", ", inTheCall)}].");
         Assert.Contains("info@bitplatform.dev", toldInTheChat, "The chat isn't told where a person is reached.");
         Assert.Contains("info@bitplatform.dev", (string)session["instructions"]!, "The call isn't told where a person is reached.");
+        Assert.MatchesRegex(new Regex(@"full address[^\n]*\{\{WebAppUrl\}\}"), toldInTheChat, "On the site the model is only told to link a page by its relative url, like /sign-up.");
+
+        await AssertTheCallShowsSuggestions(panel, call);
     }
 
-    private async Task AssertTheCallShowsSuggestions(ILocator panel, string startVoiceCall, TestRealtimeCallClient realtime)
+    private async Task AssertTheCallShowsSuggestions(ILocator panel, TestRealtimeCall call)
     {
-        var call = await StartCall(panel, startVoiceCall, realtime);
-
         await call.Sideband.Receive(ResponseDone(FunctionCall("call-1", "ShowFollowUpSuggestions", """{"suggestions":["What does it cost?","Is it open source?","Can I self-host it?"]}""")));
 
         var result = await call.Sideband.NextToolResult(TestContext.CancellationToken);

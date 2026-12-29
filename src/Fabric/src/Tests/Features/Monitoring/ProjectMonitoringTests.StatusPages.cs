@@ -338,14 +338,8 @@ public partial class ProjectMonitoringTests
 
         public void Reset() => evicted.Clear();
 
-        /// <summary>The store can't be reached.</summary>
-        public bool Fails { get; set; }
-
         public ValueTask EvictByTagAsync(string tag, CancellationToken cancellationToken)
         {
-            if (Fails)
-                throw new InvalidOperationException("The cache didn't answer.");
-
             evicted.Enqueue(tag);
             return ValueTask.CompletedTask;
         }

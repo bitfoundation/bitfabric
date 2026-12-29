@@ -162,8 +162,34 @@ public partial class TestsAssemblyInitializer
                 // As the app does after it migrates (See Server.Api's Program): the tests write in parallel.
                 await dbContext.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;");
             //#endif
+            //#if (multitenant == true)
+            await LiftTheSessionLimitOfTheSeededAdmins(dbContext);
+            //#endif
         }
     }
+
+    //#if (multitenant == true)
+    /// <summary>
+    /// A tenant's admin holds privileged access on a few devices at once, and each test that signs in as a seeded one is
+    /// another device.
+    /// </summary>
+    private static async Task LiftTheSessionLimitOfTheSeededAdmins(AppDbContext dbContext)
+    {
+        var admins = await dbContext.Users
+            .Where(user => (user.UserName == "willow-admin" || user.UserName == "summit-admin") && user.Claims.Any(claim => claim.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS) == false)
+            .Select(user => user.Id)
+            .ToArrayAsync();
+
+        await dbContext.UserClaims.AddRangeAsync(admins.Select(adminId => new UserClaim
+        {
+            UserId = adminId,
+            ClaimType = AppClaimTypes.MAX_PRIVILEGED_SESSIONS,
+            ClaimValue = AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture)
+        }));
+
+        await dbContext.SaveChangesAsync();
+    }
+    //#endif
 
     //#if (aspire == true)
     /// <summary>

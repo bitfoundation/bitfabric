@@ -14,7 +14,7 @@ public static class FileHolders
 
     /// <summary>
     /// Finds the apps that hold the files. Windows is slow to answer for many files, so it's asked about a few at a time until the
-    /// deadline, or for 5 seconds: first the ones that are surely in use, and never the ones the account has no rights to delete.
+    /// deadline, or for 5 seconds, and at least once: first the ones that are surely in use, and never the ones the account has no rights to delete.
     /// </summary>
     public static IReadOnlyList<int> Find(IEnumerable<string> files, Deadline? deadline = null)
     {
@@ -30,10 +30,10 @@ public static class FileHolders
 
         foreach (var some in paths.Chunk(FilesAtOnce))
         {
+            ids.UnionWith(HoldersOf(some));
+
             if (deadline.IsOver)
                 break;
-
-            ids.UnionWith(HoldersOf(some));
         }
 
         return [.. ids];

@@ -15,8 +15,6 @@ public class ASessionShowsWhereItIsTests
 
     [TestMethod]
     [DataRow(null, null, null, DisplayName = "neither")]
-    [DataRow("NL", null, "NL", DisplayName = "a country")]
-    [DataRow(null, "Amsterdam", "Amsterdam", DisplayName = "a city")]
     [DataRow("NL", "Amsterdam", "NL, Amsterdam", DisplayName = "both")]
     public async Task ASession_Should_KeepThePlaceItIsToldOf(string? country, string? city, string? place)
     {

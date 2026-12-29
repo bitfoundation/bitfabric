@@ -8,7 +8,7 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 /// shown as code and as a link that opens apart, code with its file and the lines that matter lit, and a visual drawn by the
 /// guide's own template, or left out by a guide that has none.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("UnitTest")]
 public class GuideProseTests
 {
     private static readonly GuidePart[] parts =

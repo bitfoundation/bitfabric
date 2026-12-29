@@ -51,6 +51,7 @@ public class RenameTests
 
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "dotnet" && c.Arguments.FirstOrDefault() is "build-server"));
         StringAssert.Contains(host.FlatOutput, "bit setup");
+        StringAssert.Contains(host.FlatOutput, "new development database");
     }
 
     [TestMethod]
@@ -384,19 +385,6 @@ public class RenameTests
     }
 
     [TestMethod]
-    public async Task Rename_Should_SayThatTheAppStartsWithANewDatabase()
-    {
-        using var host = new TestHost(HostOs.Linux);
-        var folder = CreateProject(host);
-        host.Runner.On("git", "rev-parse", 0, folder);
-        Write(Path.Combine(folder, "src", "Server", "Old.Server.AppHost", "Old.Server.AppHost.csproj"), "<Project />");
-
-        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("rename", "Contoso.Shop", folder), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "new development database");
-    }
-
-    [TestMethod]
     public async Task Rename_Should_SayNothingOfANewDatabase_WhenItsFileIsInTheProject()
     {
         using var host = new TestHost(HostOs.Linux);
@@ -450,18 +438,6 @@ public class RenameTests
         {
             File.SetUnixFileMode(data, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
         }
-    }
-
-    [TestMethod]
-    public async Task Rename_Should_SayThatANameHasNoSpaces()
-    {
-        using var host = new TestHost();
-        CreateProject(host);
-
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("rename", "My", "App"));
-
-        StringAssert.Contains(host.FlatOutput, "App doesn't exist");
-        StringAssert.Contains(host.FlatOutput, "no spaces");
     }
 
     /// <summary>The project, committed to a repository of its own, with a script git tracks in tools/bin.</summary>

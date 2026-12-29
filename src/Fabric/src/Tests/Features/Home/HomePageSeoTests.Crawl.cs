@@ -102,20 +102,6 @@ public partial class HomePageSeoTests
         }
     }
 
-    /// <summary>Every public page names its text copy in its head, for an AI that reads the page first.</summary>
-    [TestMethod]
-    public async Task EveryPublicPage_Should_NameItsTextCopy()
-    {
-        await using var server = await StartPrerenderingServer();
-
-        foreach (var page in PublicPages)
-        {
-            var head = Head(await GetPage(server, Googlebot, page is "/" ? "/en-US/" : $"/en-US{page}"));
-
-            Assert.AreEqual(new Uri(server.Address, PageMarkdown.MarkdownUrl(page)).ToString(), Match(head, "<link rel=\"alternate\" type=\"text/plain\" href=\"([^\"]*)\""), page);
-        }
-    }
-
     [TestMethod]
     public async Task SecurityTxt_Should_NameTheSitesContact_AndExpireWithinAYear()
     {
@@ -167,6 +153,11 @@ public partial class HomePageSeoTests
                     .Distinct()
                     .ToArray();
                 Assert.IsGreaterThan(0, links.Length, $"{path} has links of the site's own.");
+
+                if (culture is "en-US")
+                {
+                    Assert.AreEqual(new Uri(server.Address, PageMarkdown.MarkdownUrl(page)).ToString(), Match(Head(html), "<link rel=\"alternate\" type=\"text/plain\" href=\"([^\"]*)\""), $"{path} names its text copy, for an AI that reads the page first.");
+                }
 
                 foreach (var link in links)
                 {

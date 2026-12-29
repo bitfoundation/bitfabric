@@ -9,7 +9,7 @@ namespace Bit.Fabric.WorkbenchTests.Features.Showcases;
 /// Every showcase in every data state, rendered in memory the way a view renders it: each state shows what the real
 /// page will show, a message and a way forward when empty, and a retry that works on error.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("UnitTest")]
 public class ShowcaseStatesTests
 {
     private static IRenderedComponent<BlexProvider> Render(BunitContext ctx, string pageKey, WorkbenchScenario scenario)

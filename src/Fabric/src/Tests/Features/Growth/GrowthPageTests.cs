@@ -13,7 +13,7 @@ namespace Bit.Fabric.Tests.Features.Growth;
 /// another period built from the same counts with no second request, the one line on automated runs, an empty start, a
 /// failed load, and the Projects tab's cards. GrowthPageUITests opens it in a browser.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class GrowthPageTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;

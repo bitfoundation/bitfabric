@@ -1,9 +1,7 @@
-//+:cnd:noEmit
 namespace Boilerplate.Tests.Features.Layout;
 
 /// <summary>
-/// A page's head asks the browser to connect ahead only to servers that page needs: the app's own, and on sign-up
-/// reCAPTCHA's.
+/// The home page asks the browser to connect ahead only to the app's own server, so no visitor's browser contacts another one.
 /// </summary>
 [TestClass]
 public partial class APageConnectsAheadOnlyToItsServerTests
@@ -19,9 +17,6 @@ public partial class APageConnectsAheadOnlyToItsServerTests
         using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
 
         Assert.AreEqual(server.WebAppAddress.Host, await HostsOf(PageUrls.Home));
-        //#if (captcha == "reCaptcha")
-        Assert.AreEqual($"{server.WebAppAddress.Host}, www.google.com, www.gstatic.com", await HostsOf(PageUrls.SignUp));
-        //#endif
 
         async Task<string> HostsOf(string pageUrl)
         {

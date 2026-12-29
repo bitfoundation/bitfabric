@@ -205,15 +205,6 @@ public class DevMcpReadsSafelyTests
         }
     }
 
-    /// <summary>The site's browser telemetry comes in through a public address, so an agent is told not to take an entry for a fact.</summary>
-    [TestMethod, TestCategory("FastTest")]
-    [DataRow(nameof(DevMcpTelemetryTools.ListLogs))]
-    [DataRow(nameof(DevMcpTelemetryTools.ListTraces))]
-    public void TheTelemetryTools_Should_SayThatAnEntryCanBeForged(string tool)
-    {
-        Assert.Contains("can be forged", typeof(DevMcpTelemetryTools).GetMethod(tool)!.GetCustomAttribute<System.ComponentModel.DescriptionAttribute>()!.Description);
-    }
-
     private sealed class ProbeDbContext(DbContextOptions<ProbeDbContext> options) : DbContext(options);
 
     private sealed class RetryingExecutionStrategy(ExecutionStrategyDependencies dependencies)

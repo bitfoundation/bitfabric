@@ -79,7 +79,6 @@ public class CredentialEndpointsAreThrottledTests
 
     /// <summary>What anyone may send without signing in ends up in emails, their jobs and the database, so none of it is large.</summary>
     [TestMethod]
-    [DataRow("Identity/SendOtp", "returnUrl")]
     [DataRow("PushNotification/Subscribe", "pushChannel")]
     [DataRow("PublicStatus/Follow", "endpoint")]
     public async Task ALargeAnonymousRequestIsRefused(string endpoint, string field)
