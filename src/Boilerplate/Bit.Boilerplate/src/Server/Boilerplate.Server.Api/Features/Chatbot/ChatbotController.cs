@@ -1,4 +1,5 @@
 //+:cnd:noEmit
+using System.Net;
 using Microsoft.AspNetCore.RateLimiting;
 using Boilerplate.Shared.Features.Chatbot;
 using Boilerplate.Server.Api.Features.Chatbot.VoiceCall;
@@ -11,6 +12,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 {
     [AutoInject] private IFusionCache cache = default!;
     [AutoInject] private IServiceProvider serviceProvider = default!;
+    [AutoInject] private IBackgroundJobClient backgroundJobClient = default!;
     [AutoInject] private ChatbotAnswerSigner answerSigner = default!;
 
     /// <summary>The largest recording the speech endpoints accept; the Dev MCP reports this value rather than a copy of it.</summary>
@@ -161,6 +163,56 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 #pragma warning restore MEAI001
 
         return File(Join(spoken), mediaType!);
+    }
+
+    /// <summary>
+    /// A person asks for a human after the AI chat couldn't help them (See HumanFollowUpCard): the request goes by email to
+    /// the team (Email:HumanFollowUpTo), who answer it from there. A signed-in user's own email and phone number are used
+    /// rather than any the request names; an anonymous person gives at least one of them.
+    /// </summary>
+    [HttpPost]
+    [AllowAnonymous]
+    [EnableRateLimiting(RateLimitOptionsExtensions.HUMAN_FOLLOW_UP)]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
+    public async Task RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(AppSettings.Email!.HumanFollowUpTo))
+            throw new InvalidOperationException("Set Email:HumanFollowUpTo to receive the requests for a person.");
+
+        string? name = null, email = request.Email?.Trim(), phoneNumber = request.PhoneNumber?.Trim();
+        Guid? userId = null;
+
+        if (User.IsAuthenticated())
+        {
+            userId = User.GetUserId();
+
+            var user = await DbContext.Users.AsNoTracking().FirstOrDefaultAsync(user => user.Id == userId, cancellationToken)
+                ?? throw new UnauthorizedException();
+
+            (name, email, phoneNumber) = (user.DisplayName, user.Email, user.PhoneNumber);
+        }
+
+        if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phoneNumber))
+            throw new BadRequestException(Localizer[nameof(AppStrings.EitherProvideEmailOrPhoneNumber)]);
+
+        // Written for the team, in English, with everything the person or the model wrote encoded.
+        static string Row(string label, string? value) => $"<tr><th align=\"left\">{label}</th><td>{WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(value) ? "-" : value)}</td></tr>";
+
+        var body = $"""
+            <p>Someone asked for a human in the AI chat, which couldn't help them.</p>
+            <table>
+            {Row("Name", name)}
+            {Row("Email", email)}
+            {Row("Phone number", phoneNumber)}
+            {Row("User id", userId?.ToString())}
+            {Row("Language", CultureInfo.CurrentUICulture.Name)}
+            </table>
+            <p>{(userId is null ? "They typed the email or phone number, which nobody has checked." : "The email and phone number are their account's.")}</p>
+            <p><b>What they asked about, summed up by the chat and theirs to rewrite before sending:</b></p>
+            <p style="white-space: pre-wrap">{WebUtility.HtmlEncode(request.ConversationSummary)}</p>
+            """;
+
+        backgroundJobClient.Enqueue<EmailServiceJobsRunner>(runner => runner.SendHumanFollowUpJob("A human follow-up from the AI chat", body, email, default));
     }
 
     /// <summary>

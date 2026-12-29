@@ -47,6 +47,10 @@ public partial class AppChatbot
         [Required, Description("A summary of the conversation so far in at most three sentences, written in the user's language")] string conversationSummary,
         CancellationToken cancellationToken = default)
     {
+        // With nowhere to send it, a form would promise an answer nobody gives
+        if (string.IsNullOrWhiteSpace(appSettings.Email!.HumanFollowUpTo))
+            return "The form wasn't shown: nobody takes requests from this chat. Tell the user you can't hand them over to a person.";
+
         var shown = await ui.Show(AiChatProtocol.Tools.RequestHumanFollowUp,
                                   arguments: JsonSerializer.SerializeToElement(new Dictionary<string, string?> { ["conversationSummary"] = conversationSummary }, AppJsonContext.Default.DictionaryStringString),
                                   shown: null,

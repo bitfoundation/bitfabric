@@ -12,4 +12,7 @@ public interface IChatbotController : IAppController
 
     [HttpPost]
     Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken);
+
+    [HttpPost]
+    Task RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken);
 }

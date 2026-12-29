@@ -81,4 +81,6 @@ public sealed class WorkbenchChatbotController(WorkbenchScenarioState scenarioSt
 
     public Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken)
         => Save<StartVoiceCallResponseDto>(() => throw new BadRequestException(localizer[nameof(WorkbenchStrings.AiChatVoiceCallNote)]), cancellationToken);
+
+    public Task RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 }
