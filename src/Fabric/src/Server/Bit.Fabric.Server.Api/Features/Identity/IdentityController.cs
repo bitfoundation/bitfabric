@@ -396,10 +396,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 throw new UnauthorizedException(Localizer[nameof(AppStrings.UserDisabled)]).WithData("UserId", user.Id);
 
             if (userSession is null || user is null)
-                throw new UnauthorizedException().WithData("UserSessionId", currentSessionId); // User session has been deleted.
+                throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("UserSessionId", currentSessionId); // User session has been deleted.
 
             if ((refreshTicket.Properties.ExpiresUtc ?? DateTimeOffset.MinValue) < TimeProvider.GetUtcNow())
-                throw new UnauthorizedException().WithData("Reason", "Refresh token is expired.");
+                throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("Reason", "Refresh token is expired.");
 
             // Refresh token rotation detection: If the refresh token is used more than once, then it means the token has been compromised, so we should reject the request.
             // The first tolerance absorbs the gap between RenewedOn being written here and the replacement token being
@@ -414,10 +414,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 && Math.Abs(issuedAtClaimValue - previousRotatedOn) <= 30
                 && (TimeProvider.GetUtcNow().ToUnixTimeSeconds() - lastRotatedOn) <= 10;
             if (difference > 30 && isRetryOfPreviousToken is false)
-                throw new UnauthorizedException().WithData("Reason", "Refresh token rotation detected.");
+                throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("Reason", "Refresh token rotation detected.");
 
             if (await signInManager.ValidateSecurityStampAsync(user, securityStamp) is false)
-                throw new UnauthorizedException().WithData("Reason", "Security stamp has been updated (for example after 2fa configuration)");
+                throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("Reason", "Security stamp has been updated (for example after 2fa configuration)");
 
             var elevatedSessionExpiresOn = refreshTicket.Principal.GetElevatedSessionExpiresOn();
 
@@ -483,10 +483,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                     .FirstOrDefaultAsync(tm => tm.UserId == user.Id && tm.TenantId == requestedTenantId, cancellationToken);
 
                 if (membership is null && refreshTicket.Principal.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
-                    throw new UnauthorizedException().WithData("Reason", "User doesn't have access to the requested tenant");
+                    throw new BadRequestException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]).WithData("Reason", "User doesn't have access to the requested tenant");
 
                 if (await DbContext.Tenants.AnyAsync(t => t.Id == requestedTenantId && t.IsActive, cancellationToken) is false)
-                    throw new UnauthorizedException().WithData("Reason", "Inactive (or nonexistent) tenants can't be switched into");
+                    throw new BadRequestException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]).WithData("Reason", "Inactive (or nonexistent) tenants can't be switched into");
 
                 if (membership is not null)
                 {

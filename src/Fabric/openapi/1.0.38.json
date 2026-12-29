@@ -12770,7 +12770,7 @@
               "null",
               "string"
             ],
-            "description": "The id of the tenant the user is trying to switch into.\r\nIf it has a value and the user has such an active tenant, then that id will be stored as the string AppClaimTypes.TENANT_ID claim,\r\notherwise the user gets kicked out. When it's null, the tenant id of the passed refresh token remains unchanged.",
+            "description": "The id of the tenant the user is trying to switch into.\r\nIf it has a value and the user has such an active tenant, then that id will be stored as the string AppClaimTypes.TENANT_ID claim,\r\notherwise the switch is refused and the session stays as it is. When it's null, the tenant id of the passed refresh token remains unchanged.",
             "format": "uuid"
           }
         }
