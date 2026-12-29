@@ -196,7 +196,7 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
         var isEnabled = account.IsTwoFactorEnabled;
         // As the server's: the key goes only to a session that lately confirmed it's the user.
         var showsKey = isEnabled is false && elevation.ElevatedUntil is not null;
-        var uri = showsKey is false ? "" : $"otpauth://totp/{Uri.EscapeDataString("bit platform Bit.Fabric")}:{Uri.EscapeDataString(account.User.DisplayName ?? "")}?secret={account.AuthenticatorKey}&issuer={Uri.EscapeDataString("bit platform Bit.Fabric")}&digits=6";
+        var uri = showsKey is false ? "" : $"otpauth://totp/{Uri.EscapeDataString("bit Fabric")}:{Uri.EscapeDataString(account.User.DisplayName ?? "")}?secret={account.AuthenticatorKey}&issuer={Uri.EscapeDataString("bit Fabric")}&digits=6";
 
         return new()
         {

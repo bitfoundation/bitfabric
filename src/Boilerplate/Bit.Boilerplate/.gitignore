@@ -240,6 +240,8 @@ custom.aprof
 /src/Client/Boilerplate.Client.Maui/Platforms/Android/google-services.json
 
 .env
+# A person's own settings, such as an AI tool's .claude/settings.local.json. `bit worktree add` copies them into a new worktree.
+*.local.json
 # `aspire publish` and `aspire do` output, which `aspire do prepare-compose` fills with resolved secrets.
 aspire-output/
 .playwright-mcp/

@@ -97,7 +97,7 @@ public static class ConfigurationFacts
         //#endif
     ];
 
-    private const string SharedAdds = "what every app and server shares: logging, telemetry, the memory cache";
+    private const string SharedAdds = "what every app and server shares: your company, logging, telemetry, the memory cache";
     private const string ClientCoreAdds = "what every client reads: ServerAddress, the status page";
     private const string EnvironmentAdds = "this environment's overrides of the file above it";
     private const string UserSecretsAdds = "in Development only: values only your machine has, kept outside the repository";
@@ -325,7 +325,8 @@ public static class ConfigurationFacts
                 // ...
             },
             "Email": {
-                "DefaultFromEmail": "DoNotReply@bitfabric.co"
+                "DefaultFromEmail": null,
+                "DefaultFromEmail_Comment": "The address the app's emails are sent from. It is required, and your SMTP provider has to have verified it."
             },
             // ... AI, Sms, Hangfire, the sign-in providers, TrustedOrigins, ForwardedHeaders and the rest
         }
@@ -339,6 +340,9 @@ public static class ConfigurationFacts
                 "smtp_Comment": "A sample that shows the format rather than a working mailbox: ethereal.email deletes its accounts after a while, and this one no longer signs in. Create your own at https://ethereal.email/create. When the app host runs, its Mailpit catches every email instead. The server refuses ethereal.email outside Development."
             },
             "DetailedErrors": true,
+            "Email": {
+                "DefaultFromEmail": "DoNotReply@example.com"
+            },
             "Authentication": {
                 "Keycloak": {
                     "Realm": "dev",
@@ -426,7 +430,7 @@ public static class ConfigurationFacts
 
         public partial class EmailOptions
         {
-            [Required]
+            [Required, EmailAddress]
             public string DefaultFromEmail { get; set; } = default!;
         }
         """, [1, 4, 5, 8, 9, 21]);
@@ -498,7 +502,7 @@ public static class ConfigurationFacts
     /// <summary>What each of a project's appsettings.Development.json holds, in this project's options.</summary>
     public static readonly string[][] DevelopmentValues =
     [
-        ["`Server.Api`", "local connection strings, with the passwords of the local containers; a sample ethereal.email login; the Keycloak realm's client; `DetailedErrors`"],
+        ["`Server.Api`", "local connection strings, with the passwords of the local containers; a sample ethereal.email login and sender; the Keycloak realm's client; `DetailedErrors`"],
         //#if (captcha == "reCaptcha")
         ["`Server.Api` and `Client.Core`", "the reCAPTCHA secret and site keys that work on `localhost`"],
         //#endif

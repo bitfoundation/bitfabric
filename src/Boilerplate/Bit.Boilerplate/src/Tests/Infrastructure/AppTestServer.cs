@@ -92,6 +92,11 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     /// </summary>
     private static IEnumerable<KeyValuePair<string, string?>> DeploymentSettings =>
     [
+        new("Email:DefaultFromEmail", "DoNotReply@example.com"),
+        new("Company:LegalName", "Test company"),
+        new("Company:Address", "1 Test street"),
+        new("Company:Email", "company@example.com"),
+        new("Company:Phone", "+1 555 010 0101"),
         //#if (notification == true)
         // Client.Web's appsettings.json asks for the public half of web push's key pair, and outside Development the app
         // refuses the template's.

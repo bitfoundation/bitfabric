@@ -54,10 +54,17 @@ runs:
           done
         }
 
+        # bit platform runs the demos, so their terms page names it.
+        name_the_company() {
+          jq '.Company = { LegalName: "bit platform", Address: "Sixmastraat 15, 8932 PA Leeuwarden, Netherlands", Email: "info@bitplatform.dev", Phone: "+31684207362" }' "$folder/src/Shared/appsettings.json" > "$folder/appsettings.tmp"
+          mv "$folder/appsettings.tmp" "$folder/src/Shared/appsettings.json"
+        }
+
         if [ -z "$DEMO_LICENSE" ]; then
           echo "The demo has no License yet, so bit new gives the project a new id and asks for its trial, as for any project."
           bit new "$@"
           share_passkeys_with_sample_apps
+          name_the_company
           exit 0
         fi
 
@@ -65,6 +72,7 @@ runs:
         # and the License takes the trial's place.
         bit new "$@" --project-id "$DEMO_PROJECT_ID" --no-git
         share_passkeys_with_sample_apps
+        name_the_company
         cd "$folder"
 
         git init -q -b main --object-format=sha1

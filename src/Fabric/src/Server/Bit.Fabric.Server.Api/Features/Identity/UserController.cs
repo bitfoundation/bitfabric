@@ -783,7 +783,7 @@ public partial class UserController : AppControllerBase, IUserController
     {
         return string.Format(CultureInfo.InvariantCulture,
         AUTHENTICATOR_URI_FORMAT,
-        urlEncoder.Encode("bit platform Bit.Fabric"),
+        urlEncoder.Encode("bit Fabric"),
                              urlEncoder.Encode(user),
                              unformattedKey);
     }

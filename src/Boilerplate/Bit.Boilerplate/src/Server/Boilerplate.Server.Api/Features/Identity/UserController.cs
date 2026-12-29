@@ -809,7 +809,7 @@ public partial class UserController : AppControllerBase, IUserController
     {
         return string.Format(CultureInfo.InvariantCulture,
         AUTHENTICATOR_URI_FORMAT,
-        urlEncoder.Encode("bit platform Boilerplate"),
+        urlEncoder.Encode("Boilerplate"),
                              urlEncoder.Encode(user),
                              unformattedKey);
     }

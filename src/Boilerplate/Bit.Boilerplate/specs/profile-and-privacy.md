@@ -31,7 +31,7 @@ What users keep about themselves, and what they control about their data. In Set
 <!--#else-->
 - **No consent banner.** None of the project's options needs the user's consent, so nothing asks for it and the Privacy section holds only the export.
 <!--#endif-->
-- **The terms page** (`/terms`, and `/privacy-policy` for the same page) holds the privacy notice and the end-user license agreement: who is responsible for the data, what the app holds, why and for how long, who else receives it, what it stores on the device, and the user's rights, each pointing to the Settings section that carries it out. Its lists follow the options the project was made with, and it reads in English in every language of the app.
+- **The terms page** (`/terms`, and `/privacy-policy` for the same page) holds the privacy notice and the end-user license agreement: who is responsible for the data (the `Company` setting in Shared's `appsettings.json`, whose sample values the server refuses outside Development), what the app holds, why and for how long, who else receives it, what it stores on the device, and the user's rights, each pointing to the Settings section that carries it out. Its lists follow the options the project was made with, and it reads in English in every language of the app.
 
 ## Decisions
 
@@ -55,6 +55,6 @@ What users keep about themselves, and what they control about their data. In Set
 
 ## Open questions
 
-- The terms page names bit platform as the controller, with its address, phone and email, and leaves the retention of technical logs unstated. A project replaces both before it ships.
+- The terms page leaves the retention of technical logs unstated. A project states its own before it ships.
 - An admin's export of a user's data is recorded only as a warning in the logs. A record of it that deleting the account doesn't erase doesn't exist yet.
 - **Can a user remove a birth date or gender they saved while the switch is off?** The profile no longer shows them and the server keeps them, so today only deleting the account removes them.

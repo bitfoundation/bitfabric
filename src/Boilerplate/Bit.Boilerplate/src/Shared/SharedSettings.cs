@@ -8,6 +8,10 @@ public partial class SharedSettings : IValidatableObject
     [ValidateObjectMembers]
     public FeatureSwitches FeatureSwitches { get; set; } = new();
 
+    /// <summary>The company that runs the app, which the terms page names as responsible for its users' data.</summary>
+    [Required, ValidateObjectMembers]
+    public CompanyOptions Company { get; set; } = default!;
+
     //#if (signalR == true)
     /// <summary>What the AI chat is called, in the app's texts and by itself. One name in every language, as typed.</summary>
     [Required, StringLength(32)]
@@ -33,6 +37,21 @@ public partial class SharedSettings : IValidatableObject
 
         return validationResults;
     }
+}
+
+public partial class CompanyOptions
+{
+    [Required]
+    public string LegalName { get; set; } = default!;
+
+    [Required]
+    public string Address { get; set; } = default!;
+
+    [Required, EmailAddress]
+    public string Email { get; set; } = default!;
+
+    [Required]
+    public string Phone { get; set; } = default!;
 }
 
 /// <summary>

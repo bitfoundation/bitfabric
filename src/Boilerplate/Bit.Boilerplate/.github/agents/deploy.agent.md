@@ -355,11 +355,11 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#endif-->
 - **Email**: a real SMTP provider. Mailpit is for development only. `Email:DefaultFromEmail`
 <!--#if (api == "Standalone")-->
-  (`SERVERAPI__EMAIL__DEFAULTFROMEMAIL`) has to be an address that provider has verified. Left at its default, the
+  (`SERVERAPI__EMAIL__DEFAULTFROMEMAIL`) has to be an address that provider has verified, and
 <!--#else-->
-  (`SERVERWEB__EMAIL__DEFAULTFROMEMAIL`) has to be an address that provider has verified. Left at its default, the
+  (`SERVERWEB__EMAIL__DEFAULTFROMEMAIL`) has to be an address that provider has verified, and
 <!--#endif-->
-  provider rejects the mail or it lands in spam.
+  the server doesn't start without it.
 - **SMS**: a Twilio account, or another provider SmsBridge supports, only if the app sends text messages.
 - **WhatsApp and Telegram**, optional: a page that texted a code offers to send it by WhatsApp or Telegram too, each only
   once its settings are filled in. WhatsApp needs a WhatsApp Business Platform number with an Authentication template
@@ -405,6 +405,9 @@ there, and the setting or secret that carries it. Every environment gets its own
   Sign in with Apple for the same App ID, its `AuthKey_<key id>.p8`.
 - **App certificate**: a new `AppCertificate` for each environment, never the development one (see `AppCertificate.md`
   in the server project). Generate it yourself.
+- **The company** that runs the app: its legal name, address, email and phone, which the terms page names as responsible
+  for the users' data. They go into `Company` in `src/Shared/appsettings.json`, never into a secret or a variable, since
+  the apps carry that file too. The server doesn't start with the sample ones.
 - **Client apps**: the Android, iOS, macOS and Windows signing keys, only for the apps the user ships:
   Android's keystore, which `bit pipeline` makes and which every update on Google Play needs (on the app's first upload,
   before a release reaches open testing or production, give Google Play a copy of it as the app signing key, under Play
@@ -697,6 +700,7 @@ have taken requests, so a failure from then on leaves the database ahead and und
 - Once Test works, tell the user how a change gets there from now on: ai-dlc's phase 7 pushes the `test-` tag of the
   change's commit, and Test keeps running that commit until another `test-` tag is deployed. Only such a tag starts the
   Test CD, so a push to a branch or a merge deploys nothing there.
+- Before Production, go through *Before you go live* in `README.md` with the user, and replace what is still a sample.
 - Production follows, once the user wants it live: merge the settings branch into `main` and push the tag of the
   version `src/Directory.Build.props` holds on that merge's commit (`git tag v0.0.1 && git push origin v0.0.1` for a new
   project), which deploys it. Watch the run, fix whatever it shows, and check Production the way you checked Test.

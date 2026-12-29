@@ -165,6 +165,11 @@ public partial class ServerApiSettings : ServerSharedSettings
                 throw new InvalidOperationException("The smtp connection string still points at the shared ethereal.email test mailbox. Please set it in the server's appsettings.json file.");
             }
 
+            if (Company is { LegalName: "Your company" } or { Address: "Your company's address" } or { Email: "you@example.com" } or { Phone: "+1 555 010 0100" })
+            {
+                throw new InvalidOperationException("The Company is still the sample one, and the terms page names it as responsible for your users' data. Please set your own in Shared's appsettings.json file.");
+            }
+
             //#if (captcha == "reCaptcha")
             if (GoogleRecaptchaSecretKey is "6LdMKr4pAAAAANvngWNam_nlHzEDJ2t6SfV6L_DS")
             {
@@ -343,7 +348,7 @@ public class HuggingFaceOptions
 
 public partial class EmailOptions
 {
-    [Required]
+    [Required, EmailAddress]
     public string DefaultFromEmail { get; set; } = default!;
 }
 

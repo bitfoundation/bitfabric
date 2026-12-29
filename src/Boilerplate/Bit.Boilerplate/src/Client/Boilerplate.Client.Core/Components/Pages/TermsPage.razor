@@ -19,20 +19,18 @@
             <BitStack>
                 <BitCard FullSize Class="app-page-card">
 
-                    @* Ships as-is to the app stores for the template's own demo, so it names bit platform. Before you
-                       ship your own: replace the entity, address, phone and e-mail, state the log retention left open
-                       below, and keep "Who else receives your data" in step with what you switch on and with the AI tools
-                       your team connects to /dev-mcp or gives your logs. *@
+                    @* The company is the Company setting. Before you ship your own: state the technical logs' retention left
+                       open below, keep the activity log's in step with AuditRetention, and "Who else receives your data"
+                       with what you switch on and with the AI tools your team connects to /dev-mcp or gives your logs. *@
 
                     <BitText Typography="BitTypography.H3" Element="h2">Privacy Notice and Terms of Use</BitText>
-                    <BitText Typography="BitTypography.Body2">Last updated: 27 December 2026</BitText>
+                    <BitText Typography="BitTypography.Body2">Last updated: 29 December 2026</BitText>
 
                     <BitText Typography="BitTypography.H5" Element="h3">Who is responsible for your data</BitText>
                     <BitText Typography="BitTypography.Body1">
-                        The controller of the personal data described here is bit platform, Sixmastraat 15, 8932 PA
-                        Leeuwarden, Netherlands, reachable at
-                        <BitLink Href="mailto:info@bitplatform.dev">info@bitplatform.dev</BitLink> or
-                        <BitLink Href="tel:+31684207362">+31684207362</BitLink>.
+                        The controller of the personal data described here is @Company.LegalName, @Company.Address,
+                        reachable at <BitLink Href="@($"mailto:{Company.Email}")">@Company.Email</BitLink> or
+                        <BitLink Href="@PhoneLink">@Company.Phone</BitLink>.
                         If you have a question or a concern about how we handle your data, contact us and we will look into
                         it. You also have the right to lodge a complaint with your data protection supervisory authority.
                     </BitText>
@@ -127,6 +125,15 @@
                                 language and app version. We hold these to keep the service working and secure (legitimate
                                 interests). We keep them only as long as they are useful for diagnosing problems and
                                 keeping the service secure, and they are not used to build a profile of you.
+                            </BitText>
+                        </li>
+                        <li>
+                            <BitText Typography="BitTypography.Body1">
+                                <b>Your activity in the app</b> - who changed what, and when: the changes you make, your
+                                sign-ins and other security events, and what others do to your account, each with the IP
+                                address and the device it came from. We hold this so that you, and the people who run the
+                                app, can see what happened, and to investigate abuse (legitimate interests). Each entry is
+                                deleted after 365 days.
                             </BitText>
                         </li>
                         @*#if (signalR == true)*@
@@ -244,9 +251,10 @@
                             <BitText Typography="BitTypography.Body1">
                                 Delete it. Deleting your account from
                                 <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}")">Account settings</BitLink>
-                                removes your account and everything held under it. Two things survive it for a while:
-                                messages already queued for delivery, and technical logs, both of which age out on the
-                                schedules above.
+                                removes your account and everything held under it. Three things survive it for a while and
+                                age out on the schedules above: messages already queued for delivery, technical logs, and
+                                the entries of your activity, which stay without your name and the values that were yours,
+                                and those of your own changes without your IP address and device too.
                             </BitText>
                         </li>
                         <li><BitText Typography="BitTypography.Body1">Object, or ask us to restrict what we do with data we hold on the basis of legitimate interests. Write to us and we will answer.</BitText></li>
@@ -266,9 +274,8 @@
 
                     <BitText Typography="BitTypography.H3" Element="h2">End-User License Agreement</BitText>
                     <BitText Typography="BitTypography.Body1">
-                        This agreement is between you (the "user") and bit platform, Sixmastraat 15, 8932 PA Leeuwarden,
-                        Netherlands, phone <BitLink Href="tel:+31684207362">+31684207362</BitLink>, for the use of this
-                        application (the "Software"). By using the Software you agree to it.
+                        This agreement is between you (the "user") and @Company.LegalName, @Company.Address, phone
+                        <BitLink Href="@PhoneLink">@Company.Phone</BitLink>, for the use of this application (the "Software"). By using the Software you agree to it.
                     </BitText>
 
                     <BitText Typography="BitTypography.H5" Element="h3">License grant</BitText>
@@ -279,7 +286,7 @@
 
                     <BitText Typography="BitTypography.H5" Element="h3">Ownership</BitText>
                     <BitText Typography="BitTypography.Body1">
-                        bit platform retains all rights, title and interest in the Software, including all intellectual
+                        @Company.LegalName retains all rights, title and interest in the Software, including all intellectual
                         property rights in it.
                     </BitText>
 
@@ -314,10 +321,9 @@
                     <BitText Typography="BitTypography.H5" Element="h3">Contact</BitText>
                     <BitText Typography="BitTypography.Body1">
                         Questions about this notice, this agreement, or your data:
-                        <BitLink Href="mailto:info@bitplatform.dev">info@bitplatform.dev</BitLink>,
-                        <BitLink Href="tel:+31684207362">+31684207362</BitLink>,
-                        <BitLink Href="https://bitplatform.dev/contact-us" Target="_blank">bitplatform.dev/contact-us</BitLink>,
-                        or write to bit platform, Sixmastraat 15, 8932 PA Leeuwarden, Netherlands.
+                        <BitLink Href="@($"mailto:{Company.Email}")">@Company.Email</BitLink>,
+                        <BitLink Href="@PhoneLink">@Company.Phone</BitLink>,
+                        or write to @Company.LegalName, @Company.Address.
                     </BitText>
 
                 </BitCard>
