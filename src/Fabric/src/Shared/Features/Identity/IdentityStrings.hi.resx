@@ -662,6 +662,12 @@
   <data name="OtpResendMessage" xml:space="preserve">
     <value>कोड नहीं मिला?</value>
   </data>
+  <data name="UseAnotherEmailOrPhone" xml:space="preserve">
+    <value>कोई दूसरा ईमेल या फ़ोन नंबर इस्तेमाल करें</value>
+  </data>
+  <data name="SignInTookTooLong" xml:space="preserve">
+    <value>साइन इन में बहुत समय लग गया। कृपया फिर से शुरू करें।</value>
+  </data>
   <data name="Resend" xml:space="preserve">
     <value>पुनः भेजें</value>
   </data>

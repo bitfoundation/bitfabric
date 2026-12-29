@@ -50,5 +50,9 @@
                 </BitStack>
             </BitStack>
         </BitCard>
+
+        <BitText Typography="BitTypography.Body2">
+            <BitLink Disabled="IsWaiting" OnClick="WrapHandled(async () => await OnStartOver.InvokeAsync())">@Localizer[nameof(AppStrings.UseAnotherEmailOrPhone)]</BitLink>
+        </BitText>
     </BitStack>
 </section>

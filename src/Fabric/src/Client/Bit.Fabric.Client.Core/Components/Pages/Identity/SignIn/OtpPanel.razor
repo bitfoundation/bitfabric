@@ -38,6 +38,10 @@
                 <BitLink Underlined Disabled="IsWaiting" OnClick="WrapHandled(async () => await OnResendOtp.InvokeAsync())">@Localizer[nameof(AppStrings.Resend)]</BitLink>
             </BitText>
 
+            <BitText Typography="BitTypography.Body2">
+                <BitLink Disabled="IsWaiting" OnClick="WrapHandled(async () => await OnStartOver.InvokeAsync())">@Localizer[nameof(AppStrings.UseAnotherEmailOrPhone)]</BitLink>
+            </BitText>
+
             @if (hasEmail)
             {
                 <BitStack Horizontal Size="BitSize.Large" HorizontalAlign="BitAlignment.Center">

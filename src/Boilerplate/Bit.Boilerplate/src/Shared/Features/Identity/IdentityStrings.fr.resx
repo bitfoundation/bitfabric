@@ -680,6 +680,12 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="OtpResendMessage" xml:space="preserve">
     <value>Vous n'avez pas reçu le code ?</value>
   </data>
+  <data name="UseAnotherEmailOrPhone" xml:space="preserve">
+    <value>Utiliser une autre adresse e-mail ou un autre numéro</value>
+  </data>
+  <data name="SignInTookTooLong" xml:space="preserve">
+    <value>La connexion a pris trop de temps. Recommencez.</value>
+  </data>
   <data name="Resend" xml:space="preserve">
     <value>Renvoyer</value>
   </data>
