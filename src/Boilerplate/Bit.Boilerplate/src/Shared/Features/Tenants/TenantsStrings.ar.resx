@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>هل أنت متأكد أنك تريد مغادرة المستأجر {0}؟</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>إلغاء التنشيط</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد إلغاء تنشيط {0}؟ سيتم تسجيل خروج جميع من فيه الآن، ولن يتمكن أحد من فتحه حتى يصبح نشطًا مرة أخرى.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>دعوة مستخدم إلى {0}</value>
   </data>

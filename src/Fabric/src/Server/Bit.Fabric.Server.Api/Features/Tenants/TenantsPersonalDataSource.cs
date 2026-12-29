@@ -17,7 +17,7 @@ public partial class TenantsPersonalDataSource : IPersonalDataSource
 
     public string Purpose => "Deciding which organisation's data you can see, and which you have been invited to.";
 
-    public string Retention => "For as long as the membership exists. Leaving an organisation clears the acceptance; deleting your account removes the membership row.";
+    public string Retention => "For as long as the membership exists. An account made by an invitation nobody answers is deleted, with the invitation, 30 days after it was created. Leaving an organisation clears the acceptance; deleting your account removes the membership row.";
 
     public PersonalDataErasure Erasure => PersonalDataErasure.CascadeFromUser;
 

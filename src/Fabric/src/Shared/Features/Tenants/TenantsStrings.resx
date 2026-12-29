@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>Are you sure you want to leave the {0} team?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>Deactivate</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>Are you sure you want to deactivate {0}? Everyone in it is signed out now, and nobody can open it until it is active again.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Invite user to {0}</value>
   </data>

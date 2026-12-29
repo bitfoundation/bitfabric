@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید تیم {0} را ترک کنید؟</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>غیرفعال کردن</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید {0} را غیرفعال کنید؟ همهٔ اعضای آن همین حالا خارج می‌شوند و تا دوباره فعال نشود کسی نمی‌تواند بازش کند.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>دعوت کاربر به {0}</value>
   </data>

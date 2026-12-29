@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>Sind Sie sicher, dass Sie den Mandanten {0} verlassen möchten?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie {0} deaktivieren möchten? Alle darin werden sofort abgemeldet, und niemand kann {0} öffnen, bis es wieder aktiv ist.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Benutzer zu {0} einladen</value>
   </data>
