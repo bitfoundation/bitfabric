@@ -16,6 +16,17 @@ public static class PlaywrightPageExtensions
         /// </summary>
         public async Task GoToInApp(string path, string? culture = null)
         {
+            await page.RouteInApp(path, culture);
+            await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        }
+
+        /// <summary>
+        /// <see cref="GoToInApp"/> without its wait for a quiet network, which a page holding another site's frame, such as
+        /// Google's sign-in button, may never have.
+        /// </summary>
+        /// <param name="timeout">How long the address may take to change, in milliseconds.</param>
+        public async Task RouteInApp(string path, string? culture = null, float? timeout = null)
+        {
             // App relative, or AppClientCoordinator ignores it; culture in front, as the route templates expect it.
             var route = culture is null ? path : $"/{culture}{path}";
             var target = new Uri(new Uri(page.Url), route).ToString();
@@ -28,8 +39,7 @@ public static class PlaywrightPageExtensions
 
             // Poll the url instead of using WaitForURLAsync: client side routing never reloads the document, so the
             // load event that method waits for never fires (chromium lets it pass, webkit times out).
-            await Assertions.Expect(page).ToHaveURLAsync(target);
-            await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+            await Assertions.Expect(page).ToHaveURLAsync(target, new() { Timeout = timeout });
         }
 
         /// <summary>
