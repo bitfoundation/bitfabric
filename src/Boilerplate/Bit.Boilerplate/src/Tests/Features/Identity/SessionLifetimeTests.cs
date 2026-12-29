@@ -76,7 +76,8 @@ public class SessionLifetimeTests
             await Refresh(replayed.Device, replayed.RefreshToken);
             clock.Advance(RefreshInterval);
 
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(replayed.Device, replayed.RefreshToken));
+            var refused = await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(replayed.Device, replayed.RefreshToken));
+            Assert.AreEqual(AppStrings.SessionNoLongerValidMessage, refused.Message);
             Assert.IsNull(await ReadSession(server, replayed.SessionId), "A replayed refresh token left its session alive.");
 
             // A device whose answer to a refresh was lost retries a few seconds later with the token it still has, and stays signed in...
@@ -107,7 +108,15 @@ public class SessionLifetimeTests
 
             await identityController.RevokeRefreshToken(new() { RefreshToken = signingOut.RefreshToken }, cancellationToken);
             Assert.IsNull(await ReadSession(server, signingOut.SessionId));
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(signingOut.Device, signingOut.RefreshToken));
+            refused = await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(signingOut.Device, signingOut.RefreshToken));
+            Assert.AreEqual(AppStrings.SessionNoLongerValidMessage, refused.Message);
+
+            // A device that wasn't used for as long as a session lasts reads the same.
+            var unused = await SignInOnANewDevice();
+            clock.Advance(TimeSpan.FromDays(15));
+
+            refused = await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(unused.Device, unused.RefreshToken));
+            Assert.AreEqual(AppStrings.SessionNoLongerValidMessage, refused.Message);
 
             // A leaked five-minute access token doesn't buy a two-week session, and doesn't sign the real user out either...
             var leaked = await SignInOnANewDevice();

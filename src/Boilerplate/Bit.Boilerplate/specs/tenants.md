@@ -84,6 +84,7 @@ Several companies or stores share one app and one database, each seeing only its
 
 - **A sign-in goes back to the tenant used last** (2026-12-25, the founder's call, bitfoundation/bitfabric#1147). Someone who works in their second tenant would otherwise start in the first at every sign-in and find pages missing.
 - **A signed-in user's tenant comes from their token, not from the address.** The server issues the claim, so it can be trusted; the host picks a tenant only for a request without one. A signed-in user without a tenant falls through to the host's, so tenant data requires `TENANT_SELECTED`.
+- **A switch that can't be made leaves the session where it is.** A tenant closed or left after its list was opened is refused as not found, since nothing is wrong with the session itself.
 - **Switching drops the session's privileged status**, to be earned again in the new tenant. A tenant's group may have a higher cap, so carrying the status over would let it lift the cap in every tenant.
 - **Leaving keeps the membership; declining deletes it.** A tenant admin can't remove a pending invitation, so without that, anyone who can invite could pin a tenant card with text of their choosing in a stranger's list for good.
 - **A disabled member can't leave** (2026-12-23, follows from the founder's call in `users-and-groups.md`). Leaving would take them off the Users page that enables them, and accepting the invitation it leaves behind, or a new one, would let them back in by themselves.

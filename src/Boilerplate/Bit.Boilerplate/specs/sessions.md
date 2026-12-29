@@ -11,16 +11,16 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - It also keeps the city and country Cloudflare reports for it.
 <!--#endif-->
   - Acceptance: a refresh replaces the refresh token and records when the session was last used, and Remember me holds after it. A replaced refresh token used again is refused and ends the session, unless it is the one just replaced, retried within seconds after its answer was lost. Signing out ends the session on the server. A refresh token can't call the api, and an access token can't refresh.
-- **The Sessions section of Settings** shows the current session, then the others by last use: where it is, when it was last seen (Online within 5 minutes, Recently within 15), the device, and whether it is privileged. Apps signed in over OAuth are listed apart (`connected-apps.md`). Revoking a session takes elevated access; the current one ends by signing out instead. A revoked device is out at its next refresh, within 5 minutes.
+- **The Sessions section of Settings** shows the current session, then the others by last use: where it is, when it was last seen (Online within 5 minutes, Recently within 15), the device, and whether it is privileged. Apps signed in over OAuth are listed apart (`connected-apps.md`). Revoking a session takes elevated access; the current one ends by signing out instead. A revoked device is out at its next refresh, within 5 minutes, and says "This session is no longer valid. Please sign in again."
 <!--#if (signalR == true || notification == true)-->
   - Each session also shows whether its device lets the app notify it.
 <!--#endif-->
 <!--#if (signalR == true)-->
-  - A revoked device that is online signs out at once, and its realtime connection is dropped.
+  - A revoked device that is online signs out at once, saying the same, and its realtime connection is dropped.
 <!--#endif-->
   - Acceptance: `/pages/settings?sw-section=sessions` shows the list, and `&sw-confirm=ask` the prompt that revoking opens first.
 - **A new password, a reset, turning two-factor on or off, a new authenticator key or a new email or phone number signs out every device.** Every other session ends at once, as if it were revoked; this one ends at its next refresh, and so do the connected apps' (`connected-apps.md`).
-- **Disabling a user ends every session of theirs** (`users-and-groups.md`), their connected apps' included. Where a revoked device is signed out without a word, a disabled user's says why as it asks for its next token.
+- **Disabling a user ends every session of theirs** (`users-and-groups.md`), their connected apps' included. Their devices say that the account is disabled as they sign out.
 <!--#if (multitenant == true)-->
   - Disabled in one tenant, the user loses only the sessions signed into it (`tenants.md`).
 <!--#endif-->

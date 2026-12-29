@@ -5,7 +5,7 @@ namespace Bit.Fabric.Tests.Features.Tenants;
 /// <summary>
 /// A sign-in enters the tenant the user was in last, or the one they accepted first when they were in none yet. A session
 /// that started before the user had a tenant enters theirs at its next refresh, while an invitation nobody accepted yet
-/// gives it none.
+/// gives it none. Choosing a tenant that was closed or left meanwhile keeps the session where it is.
 /// </summary>
 [TestClass]
 public class ASessionEntersTheTenantUsedLastTests
@@ -45,15 +45,28 @@ public class ASessionEntersTheTenantUsedLastTests
         Assert.IsTrue(await second.AuthManager.SwitchTenant(acceptedFirst, cancellationToken));
         await first.AuthManager.RefreshToken(requestedBy: nameof(ASessionEntersTheTenantUsedLast));
         Assert.AreEqual(acceptedSecond, await CurrentTenantId(first), "Switching on one device moved the other one.");
+
+        var closed = await AddTenant(server, userId, acceptedOn: DateTimeOffset.UtcNow, isActive: false);
+        var notTheirs = await AddTenant(server, (await TestAccountUtils.CreateAndSignIn(second, cancellationToken)).userId, acceptedOn: DateTimeOffset.UtcNow);
+
+        foreach (var tenantId in new[] { closed, notTheirs })
+        {
+            var refreshToken = await first.Services.GetRequiredService<IStorageService>().GetItem("refresh_token");
+            var refused = await Assert.ThrowsExactlyAsync<BadRequestException>(() => first.GetController<IIdentityController>().Refresh(new() { RefreshToken = refreshToken, RequestedTenantId = tenantId }, cancellationToken));
+            Assert.AreEqual(AppStrings.TenantCouldNotBeFound, refused.Message);
+
+            Assert.IsNotNull(await first.AuthManager.RefreshToken(requestedBy: nameof(ASessionEntersTheTenantUsedLast)), "The refused switch ended the session.");
+            Assert.AreEqual(acceptedSecond, await CurrentTenantId(first));
+        }
     }
 
-    private static async Task<Guid> AddTenant(AppTestServer server, Guid userId, DateTimeOffset? acceptedOn)
+    private static async Task<Guid> AddTenant(AppTestServer server, Guid userId, DateTimeOffset? acceptedOn, bool isActive = true)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
         var name = $"t{Guid.NewGuid():N}";
-        var tenant = new Tenant { Id = Guid.NewGuid(), Name = name, Title = name };
+        var tenant = new Tenant { Id = Guid.NewGuid(), Name = name, Title = name, IsActive = isActive };
 
         await dbContext.Tenants.AddAsync(tenant);
         await dbContext.TenantMemberships.AddAsync(new() { TenantId = tenant.Id, UserId = userId, AcceptedOn = acceptedOn });
