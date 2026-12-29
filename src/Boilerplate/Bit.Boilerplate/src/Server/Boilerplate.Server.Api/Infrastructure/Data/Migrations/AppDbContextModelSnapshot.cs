@@ -659,98 +659,98 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasData(
                     new
                     {
-                        Id = -1,
+                        Id = -1778464150,
                         ClaimType = "features",
                         ClaimValue = "3.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -2,
+                        Id = -2015339100,
                         ClaimType = "features",
                         ClaimValue = "3.1",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -3,
+                        Id = -400691465,
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -4,
+                        Id = -1195065313,
                         ClaimType = "features",
                         ClaimValue = "3.3",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -5,
+                        Id = -1436897786,
                         ClaimType = "features",
                         ClaimValue = "4.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -6,
+                        Id = -102410710,
                         ClaimType = "mx-p-s",
                         ClaimValue = "5",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -7,
+                        Id = -200764586,
                         ClaimType = "mx-v-c",
                         ClaimValue = "10",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -8,
+                        Id = -256950147,
                         ClaimType = "mx-t",
                         ClaimValue = "-1",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -9,
+                        Id = -2090495275,
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea")
                     },
                     new
                     {
-                        Id = -10,
+                        Id = -289085816,
                         ClaimType = "features",
                         ClaimValue = "3.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -11,
+                        Id = -164301158,
                         ClaimType = "features",
                         ClaimValue = "3.1",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -12,
+                        Id = -1265410091,
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -13,
+                        Id = -1899034957,
                         ClaimType = "features",
                         ClaimValue = "3.3",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -14,
+                        Id = -859471538,
                         ClaimType = "features",
                         ClaimValue = "4.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")

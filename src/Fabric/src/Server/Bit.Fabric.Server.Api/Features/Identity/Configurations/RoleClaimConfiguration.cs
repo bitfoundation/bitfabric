@@ -1,3 +1,6 @@
+using System.Buffers.Binary;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Bit.Fabric.Server.Api.Features.Identity.Configurations;
 
@@ -7,27 +10,31 @@ public partial class RoleClaimConfiguration : IEntityTypeConfiguration<RoleClaim
     {
         builder.HasIndex(roleClaim => new { roleClaim.RoleId, roleClaim.ClaimType, roleClaim.ClaimValue }).IsUnique();
 
-        // Seeded ids run DOWNWARDS from -1, and that is load-bearing. RoleClaim.Id is an auto-increment int that
-        // runtime inserts also draw from (TenantController.Create, RoleManagementController.AddClaims), so numbering the
-        // seed 1..N would put the seeded rows inside the range the database hands out: adding one AppFeatures members
-        // feature later grows the seeded set and emits an InsertData for an id production already used, and the
-        // migration fails half-applied. The auto-increment counter never produces negatives, so this range is private
-        // to the seed. (PostgreSQL is safe too - Npgsql's sequence bumping uses GREATEST(max + 1, nextval()).)
-        // A seeded row keeps its id for good, since renumbering moves rows onto values others still hold, which the unique
-        // index refuses. So -1 and -2 stay unused.
-        var id = -3;
-
         // The members group gets every feature that is neither a System nor a Management one
         var membersRoleId = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8");
         foreach (var feature in AppFeatures.GetMembersFeatures())
         {
-            builder.HasData(new
-            {
-                Id = id--,
-                ClaimType = AppClaimTypes.FEATURES,
-                ClaimValue = feature.Value,
-                RoleId = membersRoleId
-            });
+            Seed(membersRoleId, AppClaimTypes.FEATURES, feature.Value);
         }
+
+        void Seed(Guid roleId, string claimType, string claimValue) => builder.HasData(new RoleClaim
+        {
+            Id = GetSeedId(roleId, claimType, claimValue),
+            ClaimType = claimType,
+            ClaimValue = claimValue,
+            RoleId = roleId
+        });
+    }
+
+    /// <summary>
+    /// Made from the group and what it gives, never from the row's place in the list: admins change and delete these rows, so a
+    /// migration that adds one may only insert it. A quota keeps its id when its number changes, as a group has one row of it.
+    /// Negative, which the ids the database gives the rows the app adds never are.
+    /// </summary>
+    public static int GetSeedId(Guid roleId, string claimType, string claimValue)
+    {
+        var seed = ClaimGrantRules.IsSingleValued(claimType) ? $"{roleId}/{claimType}" : $"{roleId}/{claimType}/{claimValue}";
+
+        return BinaryPrimitives.ReadInt32LittleEndian(SHA256.HashData(Encoding.UTF8.GetBytes(seed))) | int.MinValue;
     }
 }

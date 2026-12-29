@@ -145,6 +145,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>تمت دعوة المستخدم بنجاح.</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>عيّن مسؤولًا آخر أولًا، إذ يجب أن يكون هناك دائمًا مسؤول نشط واحد على الأقل.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>هذا المستخدم عضو بالفعل في الفريق.</value>
   </data>

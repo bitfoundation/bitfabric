@@ -148,6 +148,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>El usuario ha sido invitado correctamente.</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Nombra primero a otro administrador, porque siempre debe haber al menos uno activo.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Este usuario ya es miembro del inquilino.</value>
   </data>

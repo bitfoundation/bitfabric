@@ -37,9 +37,9 @@ public static class OfflineSyncExtensions
         services.AddSingleton<SyncedFilesAccess>();
         services.AddSingleton<IBsyncBlobStore>(sp =>
         {
-            var isRunningInsideDocker = Directory.Exists("/container_volume");
+            // Only a project with SQLite or local files has the volume, and the container's user can't write next to the app.
             return new SyncedFilesStore(sp.GetRequiredService<IStore>(),
-                uploadsInProgressFolder: Path.Combine(isRunningInsideDocker ? "/container_volume" : Directory.GetCurrentDirectory(), "App_Data", "offline-sync-uploads"));
+                uploadsInProgressFolder: Path.Combine(Directory.Exists("/container_volume") ? "/container_volume/App_Data" : Path.GetTempPath(), "offline-sync-uploads"));
         });
 
         services.AddScoped<OfflineSyncRetentionJobRunner>();

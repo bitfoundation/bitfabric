@@ -525,7 +525,8 @@ downtime: a new container starts next to the running one, and the old ones stop 
 old version keeps serving while the migrations run, so a migration has to leave the database working for it, and a
 column is dropped one release after the code stops using it. A deployment that fails before any new container starts
 runs the Down of the migrations it applied, so a migration's Down has to really undo it. Once one has started it may
-have taken requests, so a failure from then on leaves the database ahead and undoing it to a person. What is left:
+have taken requests, so a failure from then on leaves the database ahead and undoing it to a person. Whenever the old
+version stays, the database's container, Redis' and the others go back to what it was deployed with. What is left:
 
 - Check that the workflows still do this, since a team may have changed them since the project was created, and that
   the Test CD runs on a `test-<commit>` tag, and the Production CD on a `v<Version>` tag of `main`.
@@ -707,8 +708,9 @@ have taken requests, so a failure from then on leaves the database ahead and und
   request, merge it and push the tag of that version on `main`, which deploys it. A merge into `main` deploys nothing.
 - Hand back a short list: what runs where, the public addresses, how to open the dashboards, where each secret lives,
   what is backed up, and how to roll back (run the Production CD by hand on the last good tag, `gh workflow run
-  cd-production.yml --ref v1.2.2`, and Test's on an older `test-` tag; the Down of the migrations that commit doesn't have
-  runs once it is up).
+  cd-production.yml --ref v1.2.2`, and Test's on an older `test-` tag). Production keeps the newer version's migrations
+  and what was saved since, and a migration leaves only the version before it working, so go back one version. Test runs
+  their Down once the older commit is up.
 - After the first deployment to Production, unless the database already has a backup kept off its machine, tell the
   user plainly that nothing backs it up yet, so a lost disk or a bad migration can lose every record, and offer to set
   backups up with them before real users arrive.

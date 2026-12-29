@@ -18,4 +18,34 @@ public static class TenantMembershipExtensions
                 .Select(tm => (Guid?)tm.TenantId);
         }
     }
+
+    extension(AppDbContext dbContext)
+    {
+        /// <summary>
+        /// Refuses to take the tenant's last admin who can act (joined and not disabled) away, unless a global admin asks. Call it
+        /// before the change, and save both together.
+        /// </summary>
+        public async Task EnsureTenantKeepsAnAdmin(Guid tenantId, Guid userId, ClaimsPrincipal caller, CancellationToken cancellationToken)
+        {
+            if (caller.IsInRole(AppRoles.GlobalAdmin))
+                return;
+
+            var adminRole = await dbContext.Roles.FirstAsync(role => role.TenantId == tenantId && role.Name == AppRoles.TenantAdmin, cancellationToken);
+
+            var adminIds = await dbContext.UserRoles
+                .Where(ur => ur.RoleId == adminRole.Id && ur.User!.DisabledOn == null
+                    && ur.User.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null && tm.DisabledOn == null))
+                .Select(ur => ur.UserId)
+                .ToListAsync(cancellationToken);
+
+            if (adminIds.Contains(userId) is false)
+                return;
+
+            if (adminIds.Count == 1)
+                throw new BadRequestException(nameof(AppStrings.TenantNeedsAnAdminErrorMessage));
+
+            // The group's concurrency token: of two admins who leave at the same moment, the second one's save is refused.
+            adminRole.ConcurrencyStamp = Guid.NewGuid().ToString();
+        }
+    }
 }
