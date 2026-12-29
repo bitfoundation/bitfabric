@@ -85,6 +85,23 @@ public class ExternalSignInTests : AppPageTest
         }
     }
 
+    /// <summary>The provider's answer comes to the api, which can have an address of its own, with no sign-in page on it.</summary>
+    [TestMethod]
+    public async Task ACancelledSignInAtTheProvider_Should_ReturnToTheWebAppsSignInPage()
+    {
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["Authentication:Google:ClientId"] = "test";
+            configuration["Authentication:Google:ClientSecret"] = "test";
+        }).Start(TestContext.CancellationToken);
+
+        using var httpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.ApiAppAddress };
+        using var response = await httpClient.GetAsync("signin-google?error=access_denied", TestContext.CancellationToken);
+
+        Assert.AreEqual(new Uri(server.WebAppAddress, $"{PageUrls.SignIn}?error={nameof(AppStrings.ExternalSignInUnknownError)}"), response.Headers.Location);
+    }
+
     private static List<string> CaptureSnackBars(BunitContext ctx, out Func<object?, Task> keepAlive)
     {
         var shownMessages = new List<string>();

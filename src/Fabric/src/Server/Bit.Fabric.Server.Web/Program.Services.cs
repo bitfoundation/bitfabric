@@ -7,6 +7,7 @@ using Bit.Fabric.Server.Web.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
@@ -141,6 +142,8 @@ public static partial class Program
         services.AddScoped<ClientWebSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
         services.AddScoped<ClientCoreSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
         services.AddScoped<SharedSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
+
+        services.AddSingleton<IAuthorizationMiddlewareResultHandler, PageAuthorizationResultHandler>();
 
         AddBlazor(builder);
     }

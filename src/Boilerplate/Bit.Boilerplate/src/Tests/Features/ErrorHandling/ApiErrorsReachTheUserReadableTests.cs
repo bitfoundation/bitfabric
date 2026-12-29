@@ -35,6 +35,14 @@ public class ApiErrorsReachTheUserReadableTests
                 Assert.IsTrue(notFound.Headers.TryGetValues("Request-Id", out var requestId) && string.IsNullOrWhiteSpace(requestId.Single()) is false, "The user has no id to quote to support.");
             }
 
+            using (var withASecret = await httpClient.GetAsync($"api/v1/Attachment/GetAttachment/{Guid.NewGuid()}/UserProfileImageSmall?access_token=secret", TestContext.CancellationToken))
+            {
+                var instance = JsonDocument.Parse(await withASecret.Content.ReadAsStringAsync(TestContext.CancellationToken)).RootElement.GetProperty("instance").GetString()!;
+
+                // The error's log record carries the same address.
+                Assert.EndsWith("/UserProfileImageSmall?access_token=***", instance, "The address keeps the values of its parameters.");
+            }
+
             using (var validationFailure = await httpClient.PostAsync("api/v1/Identity/SignIn", new StringContent("{}", Encoding.UTF8, "application/json"), TestContext.CancellationToken))
             {
                 var body = await validationFailure.Content.ReadAsStringAsync(TestContext.CancellationToken);

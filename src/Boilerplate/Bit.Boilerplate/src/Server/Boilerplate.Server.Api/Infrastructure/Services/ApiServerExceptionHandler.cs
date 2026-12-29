@@ -32,7 +32,7 @@ public partial class ApiServerExceptionHandler : SharedExceptionHandler, IProble
 
         if (exception is AuthenticationFailureException)
         {
-            httpContext.Response.Redirect($"{PageUrls.SignIn}?error={nameof(AppStrings.ExternalSignInUnknownError)}");
+            httpContext.Response.Redirect(new Uri(httpContext.Request.GetWebAppUrl(), $"{PageUrls.SignIn}?error={nameof(AppStrings.ExternalSignInUnknownError)}").ToString());
             return;
         }
 
@@ -64,7 +64,7 @@ public partial class ApiServerExceptionHandler : SharedExceptionHandler, IProble
             if (httpContext is not null)
             {
                 traceIdentifier = httpContext.TraceIdentifier;
-                instance = $"{httpContext.Request.Method} {httpContext.Request.GetUri().PathAndQuery}";
+                instance = $"{httpContext.Request.Method} {httpContext.Request.GetUri().GetUrlWithMaskedQueryValues()}";
 
                 if (httpContext.Request.Headers.TryGetValue("X-App-Version", out var appVersionHeaderValue) && appVersionHeaderValue.Any())
                 {
