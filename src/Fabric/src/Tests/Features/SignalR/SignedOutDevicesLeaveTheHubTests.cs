@@ -163,6 +163,73 @@ public class SignedOutDevicesLeaveTheHubTests
         }
     }
 
+    /// <summary>
+    /// She has the app open in two tabs, and both sign out the moment another device revokes their session: the older tab
+    /// would otherwise keep showing her account until its next refresh. A tab that moved on to another account stays in it.
+    /// </summary>
+    [TestMethod]
+    public async Task ARevocation_Should_ReachEveryTabOfItsSession()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var device = server.CreateAppClient();
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(device, cancellationToken);
+        await TestAccountUtils.SetPassword(server, userId, cancellationToken);
+        var accessToken = await AccessToken(device);
+        var sessionId = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false).GetSessionId();
+
+        await using var someoneElse = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(someoneElse, cancellationToken);
+
+        await using var olderTab = await OpenTab(server, accessToken);
+        await using var newerTab = await OpenTab(server, accessToken);
+        await using var movedOnTab = await OpenTab(server, accessToken);
+        await movedOnTab.InvokeAsync(SharedAppMessages.ChangeAuthenticationState, await AccessToken(someoneElse), cancellationToken);
+
+        var (olderIsTold, newerIsTold, movedOnIsTold) = (WhenRevoked(olderTab), WhenRevoked(newerTab), WhenRevoked(movedOnTab));
+
+        await using var otherDevice = server.CreateAppClient();
+        await otherDevice.AuthManager.SignIn(new() { Email = email, Password = TestAccountUtils.Password }, cancellationToken);
+        await TestAccountUtils.Elevate(otherDevice, email, cancellationToken);
+        await otherDevice.GetController<IUserController>().RevokeSession(sessionId, cancellationToken);
+
+        var told = Task.WhenAll(olderIsTold, newerIsTold);
+        await Task.WhenAny(told, Task.Delay(TimeSpan.FromSeconds(10), cancellationToken));
+
+        Assert.AreEqual((true, true), (olderIsTold.IsCompletedSuccessfully, newerIsTold.IsCompletedSuccessfully), "(older tab, newer tab) is told its session was revoked.");
+        Assert.AreEqual(sessionId, await olderIsTold);
+        Assert.IsFalse(movedOnIsTold.IsCompleted, "The tab that moved on to another account is told as well.");
+    }
+
+    private async Task<HubConnection> OpenTab(AppTestServer server, string accessToken)
+    {
+        var tab = CreateHubConnection(server, accessToken);
+
+        await tab.StartAsync(TestContext.CancellationToken);
+        await tab.InvokeAsync(SharedAppMessages.ChangeAuthenticationState, accessToken, TestContext.CancellationToken);
+
+        return tab;
+    }
+
+    /// <summary>The session named by the first <see cref="SharedAppMessages.SESSION_REVOKED"/> that reaches the connection.</summary>
+    private static Task<Guid> WhenRevoked(HubConnection hubConnection)
+    {
+        var revoked = new TaskCompletionSource<Guid>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        hubConnection.On<string, JsonElement?>(SharedAppMessages.PUBLISH_MESSAGE, (message, payload) =>
+        {
+            if (message is SharedAppMessages.SESSION_REVOKED)
+            {
+                revoked.TrySetResult(payload!.Value.GetGuid());
+            }
+        });
+
+        return revoked.Task;
+    }
+
     private static async Task<string> AccessToken(AppClient client)
     {
         var accessToken = await client.Services.GetRequiredService<IAuthTokenProvider>().GetAccessToken();

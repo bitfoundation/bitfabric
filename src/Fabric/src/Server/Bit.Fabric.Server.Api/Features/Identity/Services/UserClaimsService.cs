@@ -2,7 +2,7 @@ namespace Bit.Fabric.Server.Api.Features.Identity.Services;
 
 public partial class UserClaimsService
 {
-    private Dictionary<Guid, Claim[]> _cachedClaims = [];
+    private Dictionary<(Guid UserId, Guid TenantId), Claim[]> _cachedClaims = [];
 
     [AutoInject]
     private AppDbContext dbContext = default!;
@@ -53,11 +53,11 @@ public partial class UserClaimsService
     /// </summary>
     public async Task<Claim[]> GetClaims(Guid userId, CancellationToken cancellationToken)
     {
-        if (_cachedClaims.TryGetValue(userId, out var cachedClaims))
-            return cachedClaims;
-
         Guid tenantId = httpContextAccessor.HttpContext!.Items.ContainsKey(AppClaimTypes.TENANT_ID) ?
             (Guid)httpContextAccessor.HttpContext!.Items[AppClaimTypes.TENANT_ID]! : Guid.Empty;
+
+        if (_cachedClaims.TryGetValue((userId, tenantId), out var cachedClaims))
+            return cachedClaims;
 
         var userClaimsQuery = dbContext.UserClaims.Where(uc => uc.UserId == userId)
             .Where(uc => uc.TenantId == null || uc.TenantId == tenantId)
@@ -77,8 +77,6 @@ public partial class UserClaimsService
         var impliedQuotas = AppQuotas.GetRoleImpliedQuotas(role => claims.Any(c => c.Type == ClaimTypes.Role && c.Value == role), settings)
             .Select(implied => new Claim(implied.Quota.ClaimType, implied.Value.ToString(CultureInfo.InvariantCulture)));
 
-        _cachedClaims.Add(userId, [.. claims, .. impliedQuotas]);
-
-        return _cachedClaims[userId];
+        return _cachedClaims[(userId, tenantId)] = [.. claims, .. impliedQuotas];
     }
 }

@@ -111,12 +111,13 @@ public static class MessagingTourFacts
                 //#if (multitenant == true)
                 ["`Clients.Group(AppHub.TenantGroupName(tenantId))`", "every signed-in tab and app of one tenant: use it for a tenant's data, since `AuthenticatedClients` spans every tenant"],
                 //#endif
+                ["`Clients.Group(AppHub.SessionGroupName(sessionId))`", "every tab and app of one session, as when it is revoked"],
                 ["`Clients.User(userId)`", "the connections that belonged to the user when they connected"],
                 ["`Clients.Client(connectionId)`", "one connection: one tab or one app"],
                 ["`Clients.Clients(connectionIds)`", "several connections, like the `SignalRConnectionId` of each of a user's sessions"]
             ]),
             new GuideText("To reach a user wherever they're signed in, the project reads the connection of each of their sessions, one per device they signed in on, and uses `Clients.Clients`, as the profile update does, never `Clients.User`. SignalR matches a connection to a user once, when it connects: a tab that signs in afterwards isn't reached, and one that signs out still is. The hub follows sign-in and sign-out itself, through `ChangeAuthenticationState`, when it moves a connection in and out of `AuthenticatedClients` and writes it on the user's session."),
-            new GuideCallout(true, "One session, one connection", "`UserSession.SignalRConnectionId` holds the tab or app that connected most recently on that session. Two tabs of one browser share a session and overwrite it in turn, so a message to it reaches only one of them. Read its comments before treating it as \"notify this session\"."),
+            new GuideCallout(true, "One session, one connection", "`UserSession.SignalRConnectionId` holds the tab or app that connected most recently on that session. Two tabs of one browser share a session and overwrite it in turn, so a message to it reaches only one of them. `AppHub.SessionGroupName` reaches them all."),
             new GuideText("In-app messages (`SHOW_MESSAGE`) go only to sessions whose notifications are on, with the switch in the app menu.")
         ],
         new("paid", "When an invoice is paid, the app should refresh the invoices on every device its owner is signed in on. How does the server reach them?",

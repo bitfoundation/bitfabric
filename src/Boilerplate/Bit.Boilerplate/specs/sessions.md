@@ -16,7 +16,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - Each session also shows whether its device lets the app notify it.
 <!--#endif-->
 <!--#if (signalR == true)-->
-  - A revoked device that is online signs out at once, saying the same, and its realtime connection is dropped.
+  - A revoked device that is online signs out at once, in every open tab and window, saying the same, and its realtime connection is dropped.
 <!--#endif-->
   - **Sign out of all other devices**, above the other sessions, asks first and ends them all at once. It takes elevated access too, and keeps this device and the authorized apps.
   - Acceptance: `/pages/settings?sw-section=sessions` shows the list, and `&sw-confirm=ask` the prompt that revoking opens first.

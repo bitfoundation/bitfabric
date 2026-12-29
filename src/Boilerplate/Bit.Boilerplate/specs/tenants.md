@@ -48,6 +48,7 @@ Several companies or stores share one app and one database, each seeing only its
 - **A tenant admin** changes the current tenant's name, title and domain on App settings and manages its users and groups (`users-and-groups.md`), never another tenant's. Deleting a user there removes them from the tenant (membership, groups, sessions in it), and disabling one keeps them out of it; only a global admin, or whoever holds `Users_Manage_Global`, deletes or disables an account.
   - Acceptance: a tenant admin deleting, disabling or revoking the sessions of a user outside their tenant gets not found, whether that user is a global admin or not.
 - **A global admin** (`Tenant_Manage_Global`) sees every active tenant and switches into any of them without joining; no invitation is offered to them. The Manage all tenants page (`/manage-all-tenants`, elevated access) lists every tenant, adds one and edits any one's name, title, domain and Active state.
+  - Once they are no longer a global admin, their next refresh takes a session in a tenant they never joined to one of their own, or to none.
   - Acceptance: a global admin's tenant list offers every tenant to switch into and none to accept.
 - **Deactivating a tenant** ends every session signed into it, each out at its next refresh, within 5 minutes (`sessions.md`), stops its sub-domain and domain from serving it, and keeps anyone from signing or switching into it. Manage all tenants asks before it does, naming the tenant. The seeded tenant `willow` can't be deactivated.
 <!--#if (signalR == true)-->

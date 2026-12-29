@@ -33,7 +33,7 @@ public partial class UserManagementController
 
         await SaveAccountState(user);
 
-        await RevokeSessions(userSessions, cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => us.Id), cancellationToken);
     }
 
     /// <summary>Lets a user <see cref="Disable"/> kept out back in. Their ended sessions stay ended.</summary>
@@ -114,7 +114,7 @@ public partial class UserManagementController
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        await RevokeSessions(userSessions, cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => us.Id), cancellationToken);
     }
 
     private async Task EnableInCurrentTenant(User user, CancellationToken cancellationToken)

@@ -121,7 +121,7 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
     /// </summary>
     [TestMethod]
     [DataRow("198.51.100.21", "FR", "Lyon", "FR, Lyon", DisplayName = "An ascii city")]
-    [DataRow("198.51.100.22", "CH", "Zürich", "CH, ", DisplayName = "A city whose name isn't ascii")]
+    [DataRow("198.51.100.22", "CH", "Zürich", "CH", DisplayName = "A city whose name isn't ascii")]
     public async Task AServerSideSignInAndRefreshRecordTheVisitorsIpAndLocation(string ip, string country, string city, string expectedAddress)
     {
         await using var server = new AppTestServer();

@@ -81,13 +81,24 @@ public static partial class HttpRequestExtensions
         {
             var userAgent = request.Headers.UserAgent.ToString().Trim();
 
-            if (request.GetAppPlatform() is { } platform && platform is not AppPlatformType.Web)
-                return Shorten(userAgent.Length is 0
-                    ? $"{platform switch { AppPlatformType.Ios => "iOS", AppPlatformType.MacOS => "macOS", _ => platform.ToString() }} app"
-                    : $"App on {userAgent}");
-
             if (userAgent.Length is 0)
-                return null;
+                return request.GetKnownDevice();
+
+            return request.GetAppPlatform() is null or AppPlatformType.Web
+                ? request.GetKnownDevice() ?? Shorten(userAgent)
+                : Shorten($"App on {userAgent}");
+        }
+
+        /// <summary>
+        /// <see cref="GetDeviceInfo"/> without a word the caller wrote, for a message to somebody else: the app's platform,
+        /// or a browser and a system it recognises. Null for any other.
+        /// </summary>
+        public string? GetKnownDevice()
+        {
+            if (request.GetAppPlatform() is { } platform && platform is not AppPlatformType.Web)
+                return $"{platform switch { AppPlatformType.Ios => "iOS", AppPlatformType.MacOS => "macOS", _ => platform.ToString() }} app";
+
+            var userAgent = request.Headers.UserAgent.ToString();
 
             string? browser = userAgent switch
             {
@@ -115,10 +126,22 @@ public static partial class HttpRequestExtensions
             {
                 (not null, not null) => $"{browser} on {system}",
                 (not null, null) => browser,
-                (null, not null) => system,
-                _ => Shorten(userAgent)
+                _ => system
             };
         }
+        //#if (cloudflare == true)
+
+        /// <summary>
+        /// The country and the city Cloudflare says the caller is in, or the one of them it knows; null without either.
+        /// https://developers.cloudflare.com/rules/transform/managed-transforms/reference/#add-visitor-location-headers
+        /// </summary>
+        public string? GetVisitorLocation()
+        {
+            var location = string.Join(", ", new[] { request.Headers["cf-ipcountry"].ToString(), request.Headers["cf-ipcity"].ToString() }.Where(part => part.Length > 0));
+
+            return location.Length is 0 ? null : location;
+        }
+        //#endif
     }
 
     // With WebAppUrl https://app.example.com: https://app.example.com and https://t1.app.example.com are true, while
