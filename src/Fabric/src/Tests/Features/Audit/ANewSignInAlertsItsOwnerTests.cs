@@ -1,6 +1,6 @@
+using Bit.Fabric.Server.Api.Resources;
 using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
-using Bit.Fabric.Server.Api.Resources;
 using Bit.Fabric.Shared.Features.PushNotification;
 
 namespace Bit.Fabric.Tests.Features.Audit;
