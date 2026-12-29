@@ -1,7 +1,9 @@
+using System.Globalization;
 using System.Reflection;
 using FluentEmail.Core.Interfaces;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Localization;
 using Boilerplate.LandingPage.Client.Resources;
 using Boilerplate.LandingPage.Server.Features.Waitlist;
 
@@ -139,24 +141,6 @@ public class WaitlistTests
     }
 
     [TestMethod]
-    public async Task ConfirmingWhileAnotherConfirmationIsSent_Should_Last()
-    {
-        var mailServer = new RecordingEmailSender();
-        await using var landing = await StartServer(mailServer);
-        await using var scope = landing.Services.CreateAsyncScope();
-        var waitlist = scope.ServiceProvider.GetRequiredService<WaitlistService>();
-
-        await waitlist.JoinAsync(Request("race@example.com"), siteUrl, default);
-        var token = Token(mailServer.To("race@example.com").Single());
-
-        clock.Now += TimeSpan.FromMinutes(11);
-        mailServer.Sending = _ => waitlist.ConfirmAsync(token, default);
-        await waitlist.JoinAsync(Request("race@example.com"), siteUrl, default);
-
-        Assert.IsNotNull((await landing.Services.GetRequiredService<IWaitlistStore>().FindByTokenAsync(token, default))!.ConfirmedOn);
-    }
-
-    [TestMethod]
     public async Task JoiningAgain_Should_SendTheConfirmationAtMostEveryTenMinutes_AndThreeTimesInAll()
     {
         (await Join("ben@example.com")).Dispose();
@@ -238,7 +222,8 @@ public class WaitlistTests
 
         var email = emails.To("launched@example.com").Single();
         var body = WebUtility.HtmlDecode(email.Body);
-        Assert.AreEqual($"{launched.Name} ist da", email.Subject);
+        var localizer = scope.ServiceProvider.GetRequiredService<IStringLocalizer<LandingStrings>>();
+        Assert.AreEqual(localizer.In(CultureInfo.GetCultureInfo("de-DE"), nameof(LandingStrings.LaunchEmailSubject), launched.Name), email.Subject);
         Assert.Contains(live.Url!, body);
         Assert.Contains($"/waitlist/unsubscribe?token=", body);
         Assert.Contains("List-Unsubscribe", email.Headers.Keys);

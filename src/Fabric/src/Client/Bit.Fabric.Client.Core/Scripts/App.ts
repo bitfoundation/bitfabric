@@ -8,6 +8,8 @@ export class App {
 
     public static registerJsBridge(dotnetObj: DotNetObject, hasAndroidAppWebOtp: boolean, hasAndroidAppPhoneNumberHint: boolean) {
         App.jsBridgeObj = dotnetObj;
+        // The page answers now. Hidden, not removed: Blazor adds what comes at the page's end before this element (See AppStartIndicator.razor).
+        document.getElementById('app-starting')?.style.setProperty('display', 'none');
 
         if (hasAndroidAppWebOtp) {
             AndroidAppWebOtp.provide(dotnetObj);
@@ -35,6 +37,12 @@ export class App {
     /** Below 960px, the styles' md breakpoint, the menu stays closed until it is opened (See IJSRuntimeExtensions.IsNarrowWindow). */
     public static isNarrowWindow() {
         return matchMedia('(max-width: 959px)').matches;
+    }
+
+    /** What only the next visit needs, which App.razor leaves idle in a template so it doesn't hold up this one. */
+    public static prefetchNextVisit() {
+        const links = document.querySelector<HTMLTemplateElement>('#next-visit');
+        if (links) document.head.append(links.content.cloneNode(true));
     }
 
     /** The channel a sign-in or approval window hands its answer over when its opener was cut (See WebInteropApp.handOver). */

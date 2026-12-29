@@ -130,6 +130,11 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         await NotifyActiveAccountChanged(softRestartOnSwitch);
     }
 
+    /// <summary>The sign-in page's choice, kept on the device so the link it emails, which opens a page of its own, follows it too.</summary>
+    public async Task<bool> GetRememberMe() => await storageService.GetItem("remember_me") is not "false";
+
+    public async Task SetRememberMe(bool rememberMe) => await storageService.SetItem("remember_me", rememberMe ? null : "false");
+
     public Task SignOut(CancellationToken cancellationToken) => SignOut(activateNextAccount: true, cancellationToken);
 
     private async Task SignOut(bool activateNextAccount, CancellationToken cancellationToken)
@@ -229,7 +234,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
                     if (string.IsNullOrWhiteSpace(refreshToken))
                         throw new UnauthorizedException(localizer[nameof(AppStrings.YouNeedToSignIn)]);
 
-                    var refreshTokenResponse = await identityController.Refresh(new()
+                    RefreshTokenRequestDto request = new()
                     {
                         RefreshToken = refreshToken,
                         ElevatedAccessToken = elevatedAccessToken,
@@ -237,7 +242,19 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
                         //#if (multitenant == true)
                         RequestedTenantId = requestedTenantId,
                         //#endif
-                    }, default);
+                    };
+
+                    TokenResponseDto refreshTokenResponse;
+                    try
+                    {
+                        refreshTokenResponse = await identityController.Refresh(request, default);
+                    }
+                    catch (TransientException) when (hasRequestOfItsOwn is false)
+                    {
+                        // The server may have done it and only its answer got lost: for ten seconds it takes the same token again.
+                        await Task.Delay(TimeSpan.FromSeconds(2));
+                        refreshTokenResponse = await identityController.Refresh(request, default);
+                    }
 
                     // A sign-out or another sign-in happened meanwhile: storing this answer would bring the old session back.
                     if (await StoreRefreshedTokens(refreshToken, refreshTokenResponse) is false)
@@ -264,7 +281,8 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
 
                     if (exp is UnauthorizedException && await storageService.GetItem("refresh_token") == refreshToken) // refresh token is also invalid
                     {
-                        await ClearTokens();
+                        // Without a token there was nothing to renew, such as just after a lock, which leaves the other accounts closed.
+                        await ClearTokens(activateNextAccount: string.IsNullOrWhiteSpace(refreshToken) is false);
                     }
                     else if (exp is UnauthorizedException)
                     {
@@ -400,6 +418,19 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         //#endif
 
         await NotifyActiveAccountChanged(softRestartOnSwitch: nextUserSession is not null);
+
+        // Until the cookie ends, a reload is pre-rendered for whoever just left (See UserController.UpdateSession).
+        if (nextUserSession is null && AppPlatform.IsBrowser && AppPlatform.IsWasmStandalone is false)
+        {
+            try
+            {
+                await userController.DeleteAccessTokenCookie(default);
+            }
+            catch (Exception exp)
+            {
+                authLogger.LogWarning(exp, "Failed to delete the access token cookie.");
+            }
+        }
     }
 
     //#if (signalR == true)

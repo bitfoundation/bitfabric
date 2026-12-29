@@ -367,4 +367,25 @@
   <data name="TenantAccentColorHint" xml:space="preserve">
     <value>बटनों, लिंक और चुनी हुई चीज़ों का रंग। जिसने अपना मुख्य रंग चुना है, उसके लिए वही रहता है।</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>खुले निमंत्रण</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>वापस लें</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>छोड़ चुके हैं और वापस आ सकते हैं</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>यह निमंत्रण अब खुला नहीं है।</value>
+  </data>
+  <data name="ChangeTenantAddress" xml:space="preserve">
+    <value>पता बदलें</value>
+  </data>
+  <data name="TenantNameChangeMessage" xml:space="preserve">
+    <value>सहेजते ही {0} नाम से यह टेनेंट नहीं खुलेगा। इससे भेजे गए लिंक काम करना बंद कर देंगे, और कोई दूसरा टेनेंट यह नाम ले सकता है।</value>
+  </data>
+  <data name="TenantDomainChangeMessage" xml:space="preserve">
+    <value>सहेजते ही {0} से यह टेनेंट नहीं खुलेगा। नया डोमेन सत्यापित होने के बाद ही इसे खोलता है।</value>
+  </data>
 </root>

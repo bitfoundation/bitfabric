@@ -147,7 +147,7 @@
     <value>使用外部账号登录时发生未知错误</value>
   </data>
   <data name="UpdateConcurrencyException" xml:space="preserve">
-    <value>在您获取原始数据后，记录已被其他用户修改。操作已取消。</value>
+    <value>您打开后，此内容已在别处被更改，因此您的更改未保存。</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
     <value>资源未找到</value>
@@ -277,6 +277,9 @@
   </data>
   <data name="SomethingWentWrong" xml:space="preserve">
     <value>哎呀，出错了...</value>
+  </data>
+  <data name="GettingPageReady" xml:space="preserve">
+    <value>正在准备页面...</value>
   </data>
   <data name="BackToHome" xml:space="preserve">
     <value>返回首页</value>

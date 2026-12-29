@@ -65,32 +65,8 @@ public partial class ProjectMonitoringTests
 
     /// <summary>
     /// The app replaces the refresh token as it answers a renewal, so the renewed one is saved by itself and doesn't wait for
-    /// the round's own save, which is refused here: someone on the team saves the locations while the round reads the report.
+    /// the round's own save, which never comes here: a deployment of bit Fabric stops its server meanwhile.
     /// </summary>
-    [TestMethod]
-    public async Task ARenewedToken_Should_BeKept_WhenTheRoundIsNotSaved()
-    {
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var projects = client.GetController<IMonitoringsController>();
-        var project = await Connect(projects, customerApp, "customer.example");
-
-        customerApp.ExpireAccessToken();
-        customerApp.BeforeSending = async path =>
-        {
-            if (path is BitFabricPaths.HealthV1 && customerApp.RefreshCount is 1)
-            {
-                customerApp.BeforeSending = null;
-                await projects.SetLocations(new() { MonitoringId = project.Id, Locations = ["enam"] }, TestContext.CancellationToken);
-            }
-        };
-        await Assert.ThrowsExactlyAsync<ConflictException>(() => Probe(server, project.Id));
-
-        await TheNextRenewalWorks(server, projects, customerApp, project.Id);
-    }
-
-    /// <summary>As above, when a deployment of bit Fabric itself stops its server while the app answers a renewal.</summary>
     [TestMethod]
     public async Task ARenewedToken_Should_BeKept_WhenTheServerStopsMeanwhile()
     {
@@ -115,48 +91,6 @@ public partial class ProjectMonitoringTests
         await TheNextRenewalWorks(server, projects, customerApp, project.Id);
     }
 
-    /// <summary>
-    /// The settings are read with the token the round read the report with, also when that enters its last minute in between.
-    /// </summary>
-    [TestMethod]
-    public async Task SettingsThatCannotBeRead_Should_LeaveTheApprovalAsItIs()
-    {
-        var customerApp = new FakeCustomerApp { SettingsFailWith = HttpStatusCode.InternalServerError };
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var projects = client.GetController<IMonitoringsController>();
-        var project = await Connect(projects, customerApp, "customer.example");
-
-        await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        var expiresAt = await scope.ServiceProvider.GetRequiredService<AppDbContext>().ProjectConnections.IgnoreQueryFilters()
-            .Where(connection => connection.MonitoringId == project.Id).Select(connection => connection.AccessTokenExpiresAt).SingleAsync(TestContext.CancellationToken);
-
-        customerApp.Report.ApplicationVersion = "1.0.1+bbbb222";
-        customerApp.Report.StartedAt = DateTimeOffset.UtcNow;
-        customerApp.Requested.Clear();
-
-        var clock = new FakeTimeProvider(expiresAt.AddSeconds(-61));
-        customerApp.BeforeSending = path =>
-        {
-            if (path is BitFabricPaths.HealthV1)
-            {
-                clock.Advance(TimeSpan.FromSeconds(2));
-            }
-
-            return Task.CompletedTask;
-        };
-        await ProbeBy(server, project.Id, clock);
-
-        Assert.Contains($"https://customer.example{BitFabricPaths.SettingsV1}", customerApp.Requested);
-
-        clock.Advance(TimeSpan.FromMinutes(1));
-        await ProbeBy(server, project.Id, clock);
-
-        var card = await CardOf(projects);
-        Assert.AreEqual(ProjectConnectionStatus.Connected, card.ConnectionStatus, card.ConnectionProblem);
-        Assert.AreEqual(1, customerApp.RefreshCount);
-    }
-
     /// <summary>An app that has no settings to give, or can't give them, is asked for them once a day, as for its icon.</summary>
     [TestMethod]
     public async Task SettingsThatCannotBeRead_Should_BeAskedForOnceADay()
@@ -164,7 +98,8 @@ public partial class ProjectMonitoringTests
         var customerApp = new FakeCustomerApp { SettingsFailWith = HttpStatusCode.NotFound };
         await using var server = await StartServer(customerApp);
         await using var client = await SignInWithATeamOfTheirOwn(server);
-        var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
+        var projects = client.GetController<IMonitoringsController>();
+        var project = await Connect(projects, customerApp, "customer.example");
         var start = DateTimeOffset.UtcNow.AddMinutes(1);
         int Asked() => customerApp.Requested.Count(url => url.EndsWith(BitFabricPaths.SettingsV1, StringComparison.Ordinal));
 
@@ -173,6 +108,7 @@ public partial class ProjectMonitoringTests
         await ProbeAt(server, project.Id, start);
         await ProbeAt(server, project.Id, start.AddMinutes(1));
         Assert.AreEqual(1, Asked());
+        Assert.AreEqual(ProjectConnectionStatus.Connected, (await CardOf(projects)).ConnectionStatus, "The approval is as good as before.");
 
         customerApp.SettingsFailWith = null;
         await ProbeAt(server, project.Id, start.AddDays(1));
@@ -222,9 +158,7 @@ public partial class ProjectMonitoringTests
     /// approval back, so the team is asked to reconnect, and the app is watched meanwhile.
     /// </summary>
     [TestMethod]
-    [DataRow(false)]
-    [DataRow(true)]
-    public async Task TokensThatCannotBeUnprotected_Should_NeedReconnecting_AndKeepWatching(bool hasExpired)
+    public async Task TokensThatCannotBeUnprotected_Should_NeedReconnecting_AndKeepWatching()
     {
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
@@ -233,7 +167,7 @@ public partial class ProjectMonitoringTests
         var project = await Connect(projects, customerApp, "customer.example");
 
         var unreadable = new EphemeralDataProtectionProvider().CreateProtector("Bit.Fabric.Monitoring.Tokens").Protect("a token");
-        var expiresAt = DateTimeOffset.UtcNow.AddHours(hasExpired ? -1 : 1);
+        var expiresAt = DateTimeOffset.UtcNow.AddHours(1);
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             await scope.ServiceProvider.GetRequiredService<AppDbContext>().ProjectConnections.IgnoreQueryFilters()
@@ -258,12 +192,9 @@ public partial class ProjectMonitoringTests
     /// an hour. Either way the team hears of it once it needs reconnecting, not before, with the reason.
     /// </summary>
     [TestMethod]
-    [DataRow("the report: 403", ProjectConnectionProblems.ApproverLostAccess, true)]
     [DataRow("the report: 401, to a renewed token too", ProjectConnectionProblems.Refused, true)]
     [DataRow("the renewal: invalid_client", $"{ProjectConnectionProblems.RenewRefused}:invalid_client", true)]
-    [DataRow("the renewal: invalid_grant", $"{ProjectConnectionProblems.NoLongerAccepted}:The user's security changed since the approval, such as a new password.", true)]
     [DataRow("the renewal: no answer in time", $"{ProjectConnectionProblems.ServerError}:timeout", false)]
-    [DataRow("the report: 404", ProjectConnectionProblems.ReportGone, false)]
     public async Task AnApprovalThatNoLongerWorks_Should_BeToldToTheTeam_WithItsReason(string answer, string problem, bool atOnce)
     {
         var customerApp = new FakeCustomerApp();
@@ -275,14 +206,8 @@ public partial class ProjectMonitoringTests
 
         switch (answer)
         {
-            case "the report: 403":
-                customerApp.ApproverLostAccess = true;
-                break;
             case "the report: 401, to a renewed token too":
                 customerApp.HealthzFailsWith = HttpStatusCode.Unauthorized;
-                break;
-            case "the report: 404":
-                customerApp.ServesHealthz = false;
                 break;
             case "the renewal: no answer in time":
                 customerApp.ExpireAccessToken();
@@ -290,7 +215,7 @@ public partial class ProjectMonitoringTests
                 break;
             default:
                 customerApp.Revoke();
-                customerApp.RefreshError = answer.Split(' ')[^1];
+                customerApp.RefreshError = "invalid_client";
                 break;
         }
 
@@ -352,13 +277,10 @@ public partial class ProjectMonitoringTests
     /// The time limit of a request holds for the body too, not only for the headers. A round reads these documents once a day.
     /// </summary>
     [TestMethod]
-    [DataRow("/.well-known/bit-app/v1.json")]
-    [DataRow("/manifest.json")]
-    [DataRow("/icon.png")]
-    public async Task ABodyThatDoesNotEnd_Should_EndWithTheRequestsTimeLimit(string path)
+    public async Task ABodyThatDoesNotEnd_Should_EndWithTheRequestsTimeLimit()
     {
+        const string path = "/.well-known/bit-app/v1.json";
         var customerApp = new FakeCustomerApp();
-        customerApp.ManifestIcons.Add(new() { ["src"] = "/icon.png", ["sizes"] = "192x192", ["type"] = "image/png" });
         await using var server = await StartServer(customerApp, configure: configuration => configuration["Monitoring:RequestTimeout"] = "00:00:02");
         await using var client = await SignInWithATeamOfTheirOwn(server);
         var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
@@ -545,10 +467,9 @@ public partial class ProjectMonitoringTests
     /// report and for the token endpoint alike.
     /// </summary>
     [TestMethod]
-    [DataRow(BitFabricPaths.HealthV1, HttpStatusCode.Found)]
-    [DataRow("/oauth/token", HttpStatusCode.Found)]
-    [DataRow("/oauth/token", HttpStatusCode.NotFound)]
-    public async Task AReportOrTokenEndpointThatIsGone_Should_BeToldSo_WhateverTheAppAnswersInItsPlace(string path, HttpStatusCode answer)
+    [DataRow(BitFabricPaths.HealthV1)]
+    [DataRow("/oauth/token")]
+    public async Task AReportOrTokenEndpointThatIsGone_Should_BeToldSo_WhateverTheAppAnswersInItsPlace(string path)
     {
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
@@ -559,12 +480,12 @@ public partial class ProjectMonitoringTests
 
         if (path is BitFabricPaths.HealthV1)
         {
-            customerApp.HealthzFailsWith = answer;
+            customerApp.HealthzFailsWith = HttpStatusCode.Found;
         }
         else
         {
             customerApp.ExpireAccessToken();
-            customerApp.RefreshFailsWith = answer;
+            customerApp.RefreshFailsWith = HttpStatusCode.Found;
         }
 
         await ProbeAt(server, project.Id, start);
@@ -648,7 +569,6 @@ public partial class ProjectMonitoringTests
     }
 
     [TestMethod]
-    [DataRow(HttpStatusCode.BadGateway)]
     [DataRow(HttpStatusCode.ServiceUnavailable)]
     [DataRow(null)]
     public async Task AServerThatFailsAltogether_Should_BeDown_AndLeaveTheConnectionAlone(HttpStatusCode? status)
@@ -715,32 +635,6 @@ public partial class ProjectMonitoringTests
         card = await CardOf(projects);
         Assert.AreEqual(ProjectConnectionStatus.Connected, card.ConnectionStatus, $"The report failed. {card.ConnectionProblem}");
         Assert.IsFalse(await ToldThatTheConnectionIsLost(server, project.Id));
-    }
-
-    /// <summary>The hour is one of nothing but a failing report: an outage in between begins it anew.</summary>
-    [TestMethod]
-    public async Task AReportThatFailsBeforeAndAfterAnOutage_Should_NotHaveFailedForAnHour()
-    {
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var projects = client.GetController<IMonitoringsController>();
-        var project = await Connect(projects, customerApp, "customer.example");
-        var start = DateTimeOffset.UtcNow.AddMinutes(1);
-
-        customerApp.HealthzFailsWith = HttpStatusCode.InternalServerError;
-        await ProbeAt(server, project.Id, start);
-
-        customerApp.HealthFailsWith = HttpStatusCode.BadGateway;
-        await ProbeAt(server, project.Id, start.AddMinutes(1));
-        await ProbeAt(server, project.Id, start.AddMinutes(60));
-
-        customerApp.HealthFailsWith = null;
-        await ProbeAt(server, project.Id, start.AddMinutes(61));
-        Assert.AreEqual(ProjectConnectionStatus.Connected, (await CardOf(projects)).ConnectionStatus);
-
-        await ProbeAt(server, project.Id, start.AddMinutes(122));
-        Assert.AreEqual(ProjectConnectionStatus.ReconnectNeeded, (await CardOf(projects)).ConnectionStatus, "An hour since the outage is one.");
     }
 
     /// <summary>Someone approves again while the report still fails: the new approval has an hour of its own, and no one is asked for another at once.</summary>

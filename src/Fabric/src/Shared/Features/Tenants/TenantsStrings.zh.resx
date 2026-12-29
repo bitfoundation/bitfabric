@@ -265,4 +265,16 @@
   <data name="TenantSaved" xml:space="preserve">
     <value>已保存。</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>未接受的邀请</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>撤回</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>已离开，可以返回</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>此邀请已失效。</value>
+  </data>
 </root>

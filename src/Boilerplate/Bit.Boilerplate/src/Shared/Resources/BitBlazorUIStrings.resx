@@ -678,4 +678,28 @@
     <value>Exit full screen</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>Apply the {0} accent color</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>Rose</value>
+  </data>
 </root>

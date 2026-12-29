@@ -10,6 +10,8 @@ public partial class OtpPanel
 
     [Parameter] public EventCallback OnResendOtp { get; set; }
 
+    [Parameter] public EventCallback OnStartOver { get; set; }
+
     /// <summary>A new account's first code confirms its phone, the rest sign in.</summary>
     [Parameter] public PhoneCodePurpose CodePurpose { get; set; }
 

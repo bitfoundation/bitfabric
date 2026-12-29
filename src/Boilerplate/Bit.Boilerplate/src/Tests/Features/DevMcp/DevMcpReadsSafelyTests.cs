@@ -186,6 +186,20 @@ public class DevMcpReadsSafelyTests
         //#endif
     }
 
+    /// <summary>What a developer calls a secret of the app's own keeps it from the AI, without <c>[AuditSecret]</c> too.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow("WebhookSecret")]
+    [DataRow("ClientSecretValue")]
+    [DataRow("StorageAccessKey")]
+    [DataRow("SigningKey")]
+    [DataRow("EncryptionKey")]
+    [DataRow("SmtpPassword")]
+    public void AColumnNamedAsASecret_Should_StayClosed(string column)
+    {
+        Assert.IsTrue(DevMcpForbiddenColumns.LooksLikeCredential("Shop", column));
+        Assert.IsFalse(DevMcpForbiddenColumns.LooksLikeCredential("Shop", "Key"), "An ordinary key, such as a setting's name, is readable.");
+    }
+
     private async Task<JsonNode> QueryEntity(ModelContextProtocol.Client.McpClient mcp, string entity, string[] select, string? filter = null, int? take = null)
     {
         Dictionary<string, object?> arguments = new() { ["entity"] = entity, ["select"] = select };

@@ -12,7 +12,7 @@ namespace Bit.Fabric.Tests.Features.Licensing;
 /// license api: every license of each team the account is in, under its team, and the prompt that puts one into the
 /// project again.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class LicensesPageTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;

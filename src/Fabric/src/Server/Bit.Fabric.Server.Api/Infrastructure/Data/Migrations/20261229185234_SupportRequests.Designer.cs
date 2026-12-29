@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Bit.Fabric.Server.Api.Infrastructure.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261229142658_SupportRequests")]
-partial class _20261229142658_SupportRequests
+[Migration("20261229185234_SupportRequests")]
+partial class _20261229185234_SupportRequests
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -154,6 +154,28 @@ partial class _20261229142658_SupportRequests
                 b.HasIndex("ItemType", "ItemId", "At");
 
                 b.ToTable("AuditEntries");
+            });
+
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Caching.PendingCachePurge", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasDefaultValueSql("uuidv7()");
+
+                b.Property<Guid?>("RunId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Tag")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("character varying(512)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Tag");
+
+                b.ToTable("PendingCachePurges");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Chatbot.SupportRequest", b =>

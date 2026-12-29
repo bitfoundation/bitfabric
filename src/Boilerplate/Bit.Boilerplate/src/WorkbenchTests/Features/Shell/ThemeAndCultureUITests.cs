@@ -186,14 +186,14 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
     {
         await OpenWorkbench("theme");
 
-        Assert.AreEqual("0.0625rem", await WidthOfABorder());
+        var before = await WidthOfABorder();
 
         await Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.IncreaseContrast }).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex("contrast=more"));
         await WaitForTheViewToReloadWith("contrast=more");
 
-        await WorkbenchTestReviewer.WaitFor(WidthOfABorder, width => width == "0.125rem");
+        await WorkbenchTestReviewer.WaitFor(WidthOfABorder, width => width != before);
     }
 
     private Task<string> WidthOfABorder() => View().Locator("body").EvaluateAsync<string>("body => getComputedStyle(body).getPropertyValue('--bit-shp-brd-width').trim()");

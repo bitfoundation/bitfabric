@@ -11,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// "This is wrong", the prompt that fixes everything, past runs and the two settings in the home page's words. What the
 /// api returns is ProjectMonitoringTests.Scans's to check; this checks what the tab makes of it.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class ProjectScansTabTests
 {
     [TestMethod]

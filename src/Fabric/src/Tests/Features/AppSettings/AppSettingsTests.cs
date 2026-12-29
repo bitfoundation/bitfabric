@@ -49,6 +49,7 @@ public class AppSettingsTests
             // ---- The property's attributes refuse a value, on the server too ----
             await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => appSettings.Save(new() { Key = PasswordLength, Value = "5" }, cancellationToken), "Below its range.");
             await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => appSettings.Save(new() { Key = PasswordLength, Value = "twelve" }, cancellationToken), "Not a number.");
+            await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => appSettings.Save(new() { Key = "Identity:OtpTokenLifetime", Value = "00:10:00" }, cancellationToken), "Longer than a code works.");
 
             // ---- A saved value changes how the server works, at once ----
             var saved = await appSettings.Save(new() { Key = PasswordLength, Value = "12" }, cancellationToken);

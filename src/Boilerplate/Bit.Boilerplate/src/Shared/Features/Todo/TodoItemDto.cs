@@ -12,6 +12,8 @@ public partial class TodoItemDto
 
     public bool IsDone { get; set; }
 
+    public long Version { get; set; }
+
     [JsonIgnore, NotMapped]
     public bool IsInEditMode { get; set; }
 }

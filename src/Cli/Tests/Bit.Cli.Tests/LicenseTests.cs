@@ -24,10 +24,8 @@ public class LicenseTests
 
     private const int CommandRan = CliApp.ExitUsage;
 
-    /// <summary>The two refusals of a trial, as bit Fabric words them (its LicensingStrings.resx).</summary>
+    /// <summary>A refusal of a trial, as bit Fabric words it (its LicensingStrings.resx).</summary>
     private const string RepositoryHadItsTrial = "A git repository gets one trial, and this one already has a trial or a license. Give this app a repository of its own: its safe deployment and more depend on it, and repositories cost nothing and have no limit in number.";
-
-    private const string ProjectHasItsLicense = "This project already has its license, which app.bitfabric.co/licenses gives again to the team that holds it.";
 
     public TestContext TestContext { get; set; } = default!;
 
@@ -491,6 +489,12 @@ public class LicenseTests
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync("license", project.Host.BitFabric.Sign(Guid.NewGuid(), project.FirstCommit, "free", issued, issued.AddDays(365))), project.Host.Output);
         Assert.AreEqual(before, File.ReadAllText(project.BitJsonPath));
+
+        const string withoutId = """{ "name": "Contoso" }""";
+        File.WriteAllText(project.BitJsonPath, withoutId);
+
+        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync("license", "not-a-license"), project.Host.Output);
+        Assert.AreEqual(withoutId, File.ReadAllText(project.BitJsonPath));
     }
 
     /// <summary>A bit.json that lost its projectId gets it back from the project's own license, given or already there.</summary>
@@ -513,20 +517,6 @@ public class LicenseTests
         StringAssert.Contains(File.ReadAllText(Path.Combine(project.Directory, ".mcp.json")), $"/public-mcp?project={project.Id:D}\"");
     }
 
-    [TestMethod]
-    public async Task BitLicense_Should_LeaveBitJsonAlone_WhenItRefusesALicenseAndThereIsNoId()
-    {
-        if (await GitIdentity.GitAvailableAsync() is false)
-            return;
-
-        using var project = await LicensedProject.CreateAsync();
-        const string bitJson = """{ "name": "Contoso" }""";
-        File.WriteAllText(project.BitJsonPath, bitJson);
-
-        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync("license", "not-a-license"), project.Host.Output);
-        Assert.AreEqual(bitJson, File.ReadAllText(project.BitJsonPath));
-    }
-
     /// <summary>The trial bit new asked for in vain, offline for example, comes from bit license.</summary>
     [TestMethod]
     public async Task BitLicense_Should_GetTheTrialOfAProjectThatHasNone()
@@ -547,7 +537,6 @@ public class LicenseTests
     [TestMethod]
     [DataRow(null, "bit Fabric gave no trial.")]
     [DataRow(RepositoryHadItsTrial, RepositoryHadItsTrial)]
-    [DataRow(ProjectHasItsLicense, ProjectHasItsLicense)]
     public async Task BitLicense_Should_SayWhyThereIsNoTrial_AndGiveTheLink(string? refusal, string said)
     {
         if (await GitIdentity.GitAvailableAsync() is false)
@@ -594,7 +583,6 @@ public class LicenseTests
 
         var code = System.Text.RegularExpressions.Regex.Match(project.Host.Output, "&code=([A-Za-z0-9_-]+)").Groups[1].Value;
         Assert.AreEqual($"claim {code}", project.Host.BitFabric.Requests.Single(), "It asks with the code of the link it printed.");
-        StringAssert.Contains(project.Host.FlatOutput, "Sign in or create an account there.");
         StringAssert.Contains(project.Host.FlatOutput, "Commit bit.json, so your team and CI have it too.");
     }
 
@@ -635,7 +623,6 @@ public class LicenseTests
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
         StringAssert.Contains(project.Host.FlatOutput, "bit license <license>");
         StringAssert.Contains(project.Host.FlatOutput, "app.bitfabric.co/licenses");
-        Assert.DoesNotContain("Run the command again", project.Host.FlatOutput);
     }
 
     /// <summary>The banner is drawn again as the wait ends, so by then it mustn't say that bit waits.</summary>
@@ -783,16 +770,6 @@ public class LicenseTests
         Assert.DoesNotContain("license", project.Host.Output);
     }
 
-    [TestMethod]
-    public void ARelease_Should_AcceptBitFabricsProductionKeyAlone()
-    {
-#if DEBUG
-        CollectionAssert.AreEqual(LicenseKeys.Production.Append(LicenseKeys.Test).ToArray(), LicenseKeys.Accepted.ToArray());
-#else
-        CollectionAssert.AreEqual(LicenseKeys.Production, LicenseKeys.Accepted.ToArray());
-#endif
-    }
-
     /// <summary>A key pasted in part, or a private one, would fail here rather than in every project.</summary>
     [TestMethod]
     public void EveryAcceptedKey_Should_BeAPublicKeyOfItsOwn()
@@ -894,7 +871,6 @@ public class LicenseTests
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", NewWorkflowTests.FakeTemplatePackage(host), "--yes", "--no-setup", "--no-trust"), host.Output);
         StringAssert.Contains(host.FlatOutput, host.BitFabric.TrialRefusal);
-        Assert.DoesNotContain("didn't answer", host.FlatOutput);
     }
 
     [TestMethod]

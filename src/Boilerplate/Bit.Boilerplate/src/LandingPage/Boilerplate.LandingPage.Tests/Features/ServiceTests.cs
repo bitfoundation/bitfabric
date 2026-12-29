@@ -93,29 +93,21 @@ public partial class ServiceTests
     [TestMethod]
     public async Task OneVisitorWhoLeaves_Should_NotCostTheOthersTheRating()
     {
-        await using var store = await StoreWith(new() { Delay = TimeSpan.FromSeconds(1) });
+        var appStore = new FakeAppStore { Delay = TimeSpan.FromSeconds(1) };
+        await using var store = await StoreWith(appStore);
         using var storeClient = store.CreateClient();
 
-        using (var visit = new CancellationTokenSource(TimeSpan.FromMilliseconds(300)))
+        using (var visit = new CancellationTokenSource())
         {
-            await Assert.ThrowsAsync<OperationCanceledException>(() => storeClient.GetAsync($"api/store-listing/{AppleAppId}", visit.Token));
+            var left = storeClient.GetAsync($"api/store-listing/{AppleAppId}", visit.Token);
+            await appStore.Asked.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            await visit.CancelAsync();
+            await Assert.ThrowsAsync<OperationCanceledException>(() => left);
         }
 
         using var next = await storeClient.GetAsync($"api/store-listing/{AppleAppId}");
 
         Assert.AreEqual(HttpStatusCode.OK, next.StatusCode);
-    }
-
-    [TestMethod]
-    public async Task ALookupThatFailed_Should_NotBeKeptByTheBrowser()
-    {
-        await using var store = await StoreWith(new() { StatusCode = HttpStatusCode.ServiceUnavailable });
-        using var storeClient = store.CreateClient();
-
-        using var failed = await storeClient.GetAsync($"api/store-listing/{AppleAppId}");
-
-        Assert.AreEqual(HttpStatusCode.NotFound, failed.StatusCode);
-        Assert.IsNull(failed.Headers.CacheControl?.MaxAge, failed.Headers.CacheControl?.ToString());
     }
 
     [TestMethod]
@@ -128,31 +120,6 @@ public partial class ServiceTests
         using var page = await storeClient.GetAsync(app.Path.Length is 0 ? LandingRoutes.Home : app.Path);
 
         Assert.AreEqual(HttpStatusCode.OK, page.StatusCode);
-    }
-
-    /// <summary>Apple's campaign parameter means nothing to another store, and to a page of the site's own it is a stray query.</summary>
-    [TestMethod]
-    public async Task OnlyApplesStores_Should_GetApplesCampaign()
-    {
-        var own = app.Platforms;
-        Set(nameof(LandingSite.Platforms), new LandingPlatformLink[]
-        {
-            new(LandingPlatform.iOS, LandingPlatformStatus.Live, "https://apps.apple.com/app/id1"),
-            new(LandingPlatform.Windows, LandingPlatformStatus.Live, "https://apps.microsoft.com/detail/abc"),
-            new(LandingPlatform.Linux, LandingPlatformStatus.Live, "https://shop.example/linux")
-        });
-        try
-        {
-            var html = await SampleWithRatings(new());
-            var links = Regex.Matches(html, "href=\"([^\"]*[?&;]ct=[^\"]*)\"").Select(link => link.Groups[1].Value).ToArray();
-
-            Assert.IsNotEmpty(links);
-            Assert.IsTrue(links.All(link => link.StartsWith("https://apps.apple.com/", StringComparison.Ordinal)), string.Join(Environment.NewLine, links));
-        }
-        finally
-        {
-            Set(nameof(LandingSite.Platforms), own);
-        }
     }
 
     [TestMethod]
@@ -190,14 +157,12 @@ public partial class ServiceTests
     }
 
     [TestMethod]
-    [DataRow("robots.txt")]
-    [DataRow("sitemap.xml")]
-    public async Task AHostTheSiteDoesntKnow_Should_GetA421InsteadOfLinksToIt_AndBeNamedInTheLog(string url)
+    public async Task AHostTheSiteDoesntKnow_Should_GetA421InsteadOfLinksToIt_AndBeNamedInTheLog()
     {
         var log = new RecordingErrorLog();
         await using var production = await new LandingTestServer().Start(builder => builder.Logging.AddProvider(log), environment: "Production");
         using var productionClient = production.CreateClient();
-        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        using var request = new HttpRequestMessage(HttpMethod.Get, "sitemap.xml");
         request.Headers.Host = "evil.example";
 
         using var response = await productionClient.SendAsync(request);

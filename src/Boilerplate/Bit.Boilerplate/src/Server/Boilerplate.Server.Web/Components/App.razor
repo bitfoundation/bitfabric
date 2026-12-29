@@ -141,6 +141,10 @@
        actually carries pre-rendered html - otherwise the caller gets a page with no content AND no way to fetch any. *@
     @if ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent)
     {
+        if (renderMode is not null)
+        {
+            <AppStartIndicator />
+        }
         @* Only a Blazor Server circuit drops and reconnects, so the WebAssembly and native hosts' index.html have none, and a
            visit Blazor Auto runs on WebAssembly keeps them hidden (See Client.Web's Program.cs). *@
         if (renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
@@ -162,12 +166,15 @@
         <Script Src="_content/Bit.BlazorUI.AI/scripts/bit.blazorui.ai.js"></Script>
         @*#endif*@
         @* Blazor Auto's download on a first visit leaves out these, which only starting WebAssembly fetches. Prefetched under the
-           ?v= Bswup asks for too, the service worker takes them from the browser's cache on the next visit. *@
+           ?v= Bswup asks for too, the service worker takes them from the browser's cache on the next visit. They stand idle in a
+           template until the page's buttons work (See AppClientCoordinator), which the downloads would hold up. *@
         if (renderMode is InteractiveAutoRenderMode)
         {
-            <Link rel="prefetch" Href="_framework/dotnet.native.wasm" />
-            <Link rel="prefetch" Href="_framework/dotnet.native.js" />
-            <Link rel="prefetch" Href="_framework/dotnet.runtime.js" />
+            <template id="next-visit">
+                <Link rel="prefetch" Href="_framework/dotnet.native.wasm" />
+                <Link rel="prefetch" Href="_framework/dotnet.native.js" />
+                <Link rel="prefetch" Href="_framework/dotnet.runtime.js" />
+            </template>
         }
     }
 </body>

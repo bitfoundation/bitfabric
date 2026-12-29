@@ -367,4 +367,25 @@
   <data name="TenantAccentColorHint" xml:space="preserve">
     <value>Celle des boutons, des liens et de ce qui est sélectionné. Qui a choisi sa propre couleur d'accent la garde.</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>Invitations en cours</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>A quitté et peut revenir</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>Cette invitation n'est plus ouverte.</value>
+  </data>
+  <data name="ChangeTenantAddress" xml:space="preserve">
+    <value>Changer l'adresse</value>
+  </data>
+  <data name="TenantNameChangeMessage" xml:space="preserve">
+    <value>Le nom {0} n'ouvre plus ce locataire dès que vous enregistrez. Les liens déjà envoyés avec ce nom ne fonctionnent plus, et un autre locataire peut le prendre.</value>
+  </data>
+  <data name="TenantDomainChangeMessage" xml:space="preserve">
+    <value>{0} n'ouvre plus ce locataire dès que vous enregistrez. Un nouveau domaine ne l'ouvre qu'une fois vérifié.</value>
+  </data>
 </root>

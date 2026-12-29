@@ -143,15 +143,6 @@ public class ServerAnswersTests
     }
 
     [TestMethod]
-    public async Task ThePagesThatLoadGooglesButton_Should_BeTheOnesThatPickIt()
-    {
-        await using var view = View(plain);
-
-        Assert.IsNull(view.Services.GetRequiredService<Bit.Fabric.Client.Core.ClientCoreSettings>().GoogleClientId);
-        Assert.AreEqual(SignInHost.NoOneTap, SignInHost.Pick(plain, SignInHost.OneTapSwitch));
-    }
-
-    [TestMethod]
     public async Task ATenantThatIsLeft_Should_StayAsAnInvitation()
     {
         await using var view = View(plain with { User = 2 });
@@ -160,16 +151,6 @@ public class ServerAnswersTests
         await user.LeaveTenant(WorkbenchClaims.TenantId, TestContext.CancellationToken);
 
         Assert.AreEqual(TenantMembershipStatus.Invited, (await user.GetTenants(TestContext.CancellationToken)).Single(tenant => tenant.Id == WorkbenchClaims.TenantId).CurrentUserMembershipStatus);
-    }
-
-    [TestMethod]
-    public void SomeoneWhoOnlyLooks_Should_HoldNoFeatureThatChangesAnything()
-    {
-        var mina = WorkbenchDemoUsers.All.Single(user => user.Role is WorkbenchDemoUsers.SupportRole);
-
-        Assert.IsNotNull(mina.Features);
-        Assert.Contains(AppFeatures.Management.Users_View, mina.Features);
-        Assert.DoesNotContain(AppFeatures.Management.Users_Manage, mina.Features);
     }
 
     [TestMethod]

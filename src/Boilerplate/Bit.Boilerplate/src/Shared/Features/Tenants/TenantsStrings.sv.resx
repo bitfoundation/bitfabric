@@ -367,4 +367,25 @@
   <data name="TenantAccentColorHint" xml:space="preserve">
     <value>På knapparna, länkarna och det som är valt. Den som har valt en egen accentfärg behåller den.</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>Öppna inbjudningar</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>Dra tillbaka</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>Har lämnat och kan komma tillbaka</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>Inbjudan är inte längre öppen.</value>
+  </data>
+  <data name="ChangeTenantAddress" xml:space="preserve">
+    <value>Ändra adress</value>
+  </data>
+  <data name="TenantNameChangeMessage" xml:space="preserve">
+    <value>Namnet {0} öppnar inte längre den här tenanten så snart du sparar. Länkar som redan skickats med det slutar fungera, och en annan tenant kan ta det.</value>
+  </data>
+  <data name="TenantDomainChangeMessage" xml:space="preserve">
+    <value>{0} öppnar inte längre den här tenanten så snart du sparar. En ny domän öppnar den först när den är verifierad.</value>
+  </data>
 </root>

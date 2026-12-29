@@ -662,6 +662,12 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>Code nicht erhalten?</value>
   </data>
+  <data name="UseAnotherEmailOrPhone" xml:space="preserve">
+    <value>Andere Adresse oder Nummer verwenden</value>
+  </data>
+  <data name="SignInTookTooLong" xml:space="preserve">
+    <value>Die Anmeldung hat zu lange gedauert. Bitte beginnen Sie von vorn.</value>
+  </data>
   <data name="Resend" xml:space="preserve">
     <value>Erneut senden</value>
   </data>

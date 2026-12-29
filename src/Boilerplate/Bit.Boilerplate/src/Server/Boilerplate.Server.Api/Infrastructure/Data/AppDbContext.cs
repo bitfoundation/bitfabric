@@ -24,6 +24,7 @@ using Hangfire.EntityFrameworkCore;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Models;
 using Boilerplate.Server.Api.Features.Attachments;
 using Boilerplate.Server.Api.Features.AppSettings;
+using Boilerplate.Server.Api.Features.Caching;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 //#if (offlineDb == true)
 using Bit.Bsync;
@@ -64,7 +65,6 @@ public partial class AppDbContext
     public DbSet<ProductImage> ProductImages { get; set; } = default!;
     public DbSet<ProductRating> ProductRatings { get; set; } = default!;
     public DbSet<ProductReview> ProductReviews { get; set; } = default!;
-    public DbSet<PendingCachePurge> PendingCachePurges { get; set; } = default!;
     //#endif
     //#if (notification == true)
     public DbSet<PushNotificationSubscription> PushNotificationSubscriptions { get; set; } = default!;
@@ -88,6 +88,8 @@ public partial class AppDbContext
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = default!;
 
     public DbSet<AppSetting> AppSettings { get; set; } = default!;
+
+    public DbSet<PendingCachePurge> PendingCachePurges { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -369,7 +371,8 @@ public partial class AppDbContext
         where TEntity : class, ITenantAware
     {
         // Referencing CurrentTenantId (an AppDbContext's instance property) makes EF Core evaluate the filter per context instance.
-        modelBuilder.Entity<TEntity>().HasQueryFilter(x => x.TenantId == CurrentTenantId);
+        // Named, as EF Core keeps one unnamed filter: an entity's own one has to be named too, or the app doesn't start.
+        modelBuilder.Entity<TEntity>().HasQueryFilter("Tenant", x => x.TenantId == CurrentTenantId);
 
         modelBuilder.Entity<TEntity>()
             .HasOne(x => x.Tenant)

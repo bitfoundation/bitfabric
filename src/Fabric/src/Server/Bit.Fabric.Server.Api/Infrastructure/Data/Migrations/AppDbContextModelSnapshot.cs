@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229142658_SupportRequests";
+    public override string LastMigrationId => "20261229185234_SupportRequests";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -156,6 +156,28 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ItemType", "ItemId", "At");
 
                 b.ToTable("AuditEntries");
+            });
+
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Caching.PendingCachePurge", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasDefaultValueSql("uuidv7()");
+
+                b.Property<Guid?>("RunId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Tag")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("character varying(512)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Tag");
+
+                b.ToTable("PendingCachePurges");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Chatbot.SupportRequest", b =>

@@ -85,6 +85,13 @@ public class TopBarUITests : AppViewPageTest
 
             await ExpectTheViewOn(pageKey);
         }
+
+        // Each page is one step in the browser's history.
+        await Page.GoBackAsync();
+        await ExpectTheViewOn(managementPages[^2].PageKey);
+
+        await Page.GoBackAsync();
+        await ExpectTheViewOn(managementPages[^3].PageKey);
     }
 
     [TestMethod]

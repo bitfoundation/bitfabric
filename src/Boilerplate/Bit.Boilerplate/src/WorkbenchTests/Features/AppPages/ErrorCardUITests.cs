@@ -14,7 +14,7 @@ public class ErrorCardUITests : AppViewPageTest
     private ILocator ExceptionDetails => View().GetByText(new Regex(@"(InvalidOperation|Transient)Exception: "));
 
     [TestMethod]
-    public async Task AnErrorTheAppDoesNotKnow_Should_ShowTheCardAloneWithoutItsDetails()
+    public async Task AKnownError_Should_ShowItsMessageUntilTheVisitorGoesHome()
     {
         await OpenWorkbench(ErrorCardHost.PageKey);
 
@@ -22,12 +22,6 @@ public class ErrorCardUITests : AppViewPageTest
         await Expect(Header).ToHaveCountAsync(0);
         await Expect(Message).ToHaveCountAsync(0);
         await Expect(ExceptionDetails).ToBeHiddenAsync();
-    }
-
-    [TestMethod]
-    public async Task AKnownError_Should_ShowItsMessageUntilTheVisitorGoesHome()
-    {
-        await OpenWorkbench(ErrorCardHost.PageKey);
 
         await PressInTheTools(WorkbenchStrings.ErrorCardKnown);
         await WaitForTheViewToReloadWith($"{WorkbenchScenario.SwitchQueryPrefix}{ErrorCardHost.ErrorSwitch}={ErrorCardHost.KnownError}");

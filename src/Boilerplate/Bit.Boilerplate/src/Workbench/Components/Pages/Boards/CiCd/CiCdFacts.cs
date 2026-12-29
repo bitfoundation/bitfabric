@@ -17,7 +17,7 @@ public sealed record CiCdLane(string Title, string IconName, CiCdStep[] Steps, b
 public enum CiCdServing
 {
     Old,
-    Both,
+    OldThenNew,
     New
 }
 
@@ -143,7 +143,7 @@ public static class CiCdFacts
         new(BitIconName.CloudDownload, "Pull the images", "up to three tries", CiCdServing.Old),
         new(BitIconName.Database, "Migrate the database", "a one-shot migrations container, while the old version still serves", CiCdServing.Old),
         new(BitIconName.Play, "Start everything but the apps", "the database and the other services the Compose project has", CiCdServing.Old),
-        new(BitIconName.Sync, "Replace the apps", "each new container starts beside the old one; the old ones stop once every new one is healthy", CiCdServing.Both),
+        new(BitIconName.Sync, "Replace the apps", "each new container starts beside the old one; once every new one is healthy, they take over together and the old ones stop", CiCdServing.OldThenNew),
         new(BitIconName.Undo, "Undo what this version lacks", "on Test, deploying an older commit: the Down of the migrations it doesn't have, with the image that was running", CiCdServing.New),
         new(BitIconName.Broom, "Remove old images", "older than 72 hours; the running ones stay", CiCdServing.New),
         new(BitIconName.Globe, "Check the public addresses", "once the swap is done, each address's /alive must answer within five minutes; /health is reported", CiCdServing.New),
@@ -290,12 +290,12 @@ public static class CiCdFacts
 
     //#if (aspire == true)
     public static readonly GuideExcerpt Swap = new(CdTemplateFile, """
-        # No downtime: each new container starts next to the running one ...
-        mapfile -t running < <(containers)
-        docker compose up --detach --no-deps --no-recreate --scale "$service=$(( ${#running[@]} + 1 ))" "$service"
-        # ... once every new container is healthy, the old ones stop, finishing the requests in flight:
+        # No downtime: each new container is made next to the running one and starts under no name ...
+        docker compose up --no-start --no-deps --no-recreate --scale "$service=$(( ${#running[@]} + 1 ))" "$service"
+        # ... once every new container is healthy, each takes its service's name, and the old ones stop:
+        docker network connect --alias "$(service_of "$container")" "$(network entrance)" "$container"
         docker stop --time 30 "${old[@]}" > /dev/null
-        """, [3, 5]);
+        """, [2, 4, 5]);
 
     public static readonly GuideExcerpt Migrations = new(DeploymentMigrationsFile, """
         var applied = (await dbContext.Database.GetAppliedMigrationsAsync()).ToArray();

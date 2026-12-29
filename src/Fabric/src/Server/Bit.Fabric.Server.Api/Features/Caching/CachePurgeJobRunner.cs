@@ -1,10 +1,11 @@
 using Hangfire;
 
-namespace Boilerplate.Server.Api.Features.Products;
+namespace Bit.Fabric.Server.Api.Features.Caching;
 
 /// <summary>
-/// Purges what the changes to products since its last run made stale, all in as few requests as the CDN takes: a purge for
-/// each change would pass Cloudflare's limit of requests on a busy day.
+/// Purges what the changes since its last run made stale, all in as few requests as the CDN takes: a purge for each change
+/// would pass Cloudflare's limit of requests on a busy day. <see cref="ResponseCacheService.PurgeNow"/> starts a run at once
+/// for what must not wait, and the recurring one takes over whatever is left, a purge the CDN refused among it.
 /// </summary>
 public partial class CachePurgeJobRunner
 {
@@ -33,15 +34,11 @@ public partial class CachePurgeJobRunner
 
         foreach (var chunk in tags.Chunk(ResponseCacheService.MaxTagsPerRequest))
         {
-            await responseCacheService.PurgeCacheTagsAndWait(chunk, cancellationToken);
+            await responseCacheService.PurgeAndWait(chunk, cancellationToken);
 
-            // One tag per statement: MySQL's provider can't map a Contains over a list.
-            foreach (var tag in chunk)
-            {
-                await dbContext.PendingCachePurges.Where(purge => purge.RunId == runId && purge.Tag == tag).ExecuteDeleteAsync(cancellationToken);
-            }
+            await dbContext.PendingCachePurges.Where(purge => purge.RunId == runId && chunk.Contains(purge.Tag)).ExecuteDeleteAsync(cancellationToken);
         }
 
-        logger.LogInformation("Purged {TagsCount} cache tag(s) of changed products.", tags.Length);
+        logger.LogInformation("Purged {TagsCount} cache tag(s).", tags.Length);
     }
 }

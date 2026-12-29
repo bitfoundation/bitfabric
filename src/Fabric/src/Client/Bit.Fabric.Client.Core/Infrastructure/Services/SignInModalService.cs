@@ -36,12 +36,14 @@ public partial class SignInModalService : IAsyncDisposable
         // Blazor click handler on the second click (which tears down the circuit in Blazor Server).
         var currentTcs = new TaskCompletionSource<bool>();
         BitModalReference? currentModalReference = null;
+        SignInModal? signInModal = null;
 
         signInModalTcs = currentTcs;
 
         Dictionary<string, object> signInParameters = new()
         {
             { nameof(SignInModal.ReturnUrl), returnUrl ?? navigationManager.GetRelativePath() },
+            { nameof(SignInModal.OnShown), (SignInModal modal) => { signInModal = modal; } },
             { nameof(SignInModal.OnClose), () => { currentTcs.TrySetResult(false); currentModalReference?.Close(); } },
             { nameof(SignInModal.OnSuccess), () => { currentTcs.TrySetResult(true); currentModalReference?.Close(); } },
         };
@@ -50,6 +52,7 @@ public partial class SignInModalService : IAsyncDisposable
             AriaLabel = localizer[nameof(AppStrings.SignIn)],
             Draggable = true,
             DragElementSelector = ".header-stack",
+            CanClose = () => Task.FromResult(signInModal?.GoBack() is not true),
             OnDismiss = EventCallback.Factory.Create<MouseEventArgs>(this, () => currentTcs.TrySetResult(false))
         };
 

@@ -1,6 +1,3 @@
-
-import { App } from './App';
-
 (function () {
     const bswup = window.BitBswup; // https://bitplatform.dev/bswup
     if (!bswup) return;
@@ -8,6 +5,9 @@ import { App } from './App';
     bswup.skipWaiting(); // If update is downloaded, activate it now while the app is not started yet.
 
     let hiddenAt: number | null = null;
+    let typedAt: string | null = null;
+
+    document.addEventListener('input', () => typedAt = location.href);
 
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
@@ -22,7 +22,11 @@ import { App } from './App';
         // interruption this whole policy exists to avoid.
         if (awayFor < 2 * 60 * 1000) return;
 
-        // autoReload: the user has been gone long enough that reloading costs them nothing they were looking at.
-        App.tryUpdatePwa(true);
+        // A reload would empty what they typed on this page.
+        if (typedAt === location.href) return;
+
+        // The user has been gone long enough that reloading costs them nothing they were looking at.
+        // Only a version that is downloaded already: one that comes later would reload the page while they use it.
+        bswup.skipWaiting();
     });
 }());

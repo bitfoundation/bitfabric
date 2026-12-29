@@ -75,7 +75,7 @@ public partial class ShowMessageNotificationUITests : AppPageTest
     /// AppHub.ChangeAuthenticationStateImplementation). SignalR traffic is invisible to Playwright, so the database is
     /// read until it's there.
     /// </summary>
-    private static async Task<string> WaitForSignalRConnection(AppTestServer server, string email, CancellationToken cancellationToken)
+    public static async Task<string> WaitForSignalRConnection(AppTestServer server, string email, CancellationToken cancellationToken)
     {
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
 

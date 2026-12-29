@@ -286,6 +286,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hallo{0}! Ik ben hier om je app-ervaring geweldig te maken! Heb je een vraag of heb je hulp nodig?</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>Deze assistent is nog niet ingesteld en kan dus geen vragen beantwoorden. Dat kan zodra de AI-sleutel is toegevoegd.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Welke functies heeft een app die met bit Fabric is gemaakt?</value>
   </data>

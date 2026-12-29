@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Bit.Fabric.Server.Api.Infrastructure.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261229142658_SupportRequests : Migration
+public partial class _20261229185234_SupportRequests : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

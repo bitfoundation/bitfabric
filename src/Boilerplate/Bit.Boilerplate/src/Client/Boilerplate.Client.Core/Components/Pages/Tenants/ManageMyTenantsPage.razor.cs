@@ -7,6 +7,7 @@ namespace Boilerplate.Client.Core.Components.Pages.Tenants;
 public partial class ManageMyTenantsPage
 {
     private const string CreateSection = "create";
+    private const string InviteSection = "invite";
 
     private string? expandedSection;
     private bool isLoading;
@@ -24,6 +25,7 @@ public partial class ManageMyTenantsPage
     private InviteUserToTenantRequestDto inviteRequest = new();
     private AppDataAnnotationsValidator createValidatorRef = default!;
     private AppDataAnnotationsValidator inviteValidatorRef = default!;
+    private TenantInvitations? invitationsRef;
 
 
     [AutoInject] IUserController userController = default!;
@@ -222,6 +224,8 @@ public partial class ManageMyTenantsPage
             inviteRequest = new();
 
             SnackBarService.Success(Localizer[nameof(AppStrings.UserInvitedSuccessfullyMessage)]);
+
+            await (invitationsRef?.Load() ?? Task.CompletedTask);
         }
         catch (ResourceValidationException e)
         {

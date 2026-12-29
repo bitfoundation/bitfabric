@@ -367,4 +367,25 @@
   <data name="TenantAccentColorHint" xml:space="preserve">
     <value>Farven på knapper, links og det valgte. Den, der har valgt sin egen accentfarve, beholder den.</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>Åbne invitationer</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>Træk tilbage</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>Har forladt og kan vende tilbage</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>Invitationen er ikke længere åben.</value>
+  </data>
+  <data name="ChangeTenantAddress" xml:space="preserve">
+    <value>Skift adresse</value>
+  </data>
+  <data name="TenantNameChangeMessage" xml:space="preserve">
+    <value>Navnet {0} åbner ikke længere denne tenant, så snart du gemmer. Links, der er sendt med det, holder op med at virke, og en anden tenant kan tage det.</value>
+  </data>
+  <data name="TenantDomainChangeMessage" xml:space="preserve">
+    <value>{0} åbner ikke længere denne tenant, så snart du gemmer. Et nyt domæne åbner den først, når det er bekræftet.</value>
+  </data>
 </root>

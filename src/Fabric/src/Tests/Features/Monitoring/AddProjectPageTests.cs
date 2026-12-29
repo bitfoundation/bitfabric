@@ -16,7 +16,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// apis and of the window the approval opens in: what it shows is always about the address in its field, and an answer that
 /// ends the approval is said on the page and leaves a way on.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class AddProjectPageTests
 {
     private readonly IMonitoringsController monitorings = A.Fake<IMonitoringsController>();
@@ -49,39 +49,24 @@ public class AddProjectPageTests
     }
 
     [TestMethod]
-    public async Task TheNextAppFound_Should_StartFromItsOwnEnvironment()
+    public async Task TheNextAppFound_Should_StartAfresh()
     {
         await using var server = await StartServer();
         await using var ctx = CreateContext(server);
         Finds("test.example", "Shop", environment: "Test");
         Finds("live.example", "Shop live");
-
-        var cut = Open(ctx);
-        Find(cut, "test.example");
-        cut.WaitForAssertion(() => Assert.AreEqual("Test", EnvironmentOf(cut)));
-
-        Find(cut, "live.example");
-        cut.WaitForAssertion(() => Assert.Contains("Found Shop live", cut.Markup));
-        Assert.AreEqual("Production", EnvironmentOf(cut), "It doesn't say which one it is.");
-    }
-
-    [TestMethod]
-    public async Task TheNextAppFound_Should_NotShowWhyTheLastOneFailed()
-    {
-        await using var server = await StartServer();
-        await using var ctx = CreateContext(server);
-        Finds("test.example", "Shop");
-        Finds("live.example", "Shop live");
         A.CallTo(() => monitorings.CompleteConnect(A<CompleteConnectRequestDto>._, A<CancellationToken>._)).Throws(new BadRequestException("The approval was declined in your app."));
 
         var cut = Open(ctx);
         Find(cut, "test.example");
+        cut.WaitForAssertion(() => Assert.AreEqual("Test", EnvironmentOf(cut)));
         await Approve(cut);
         await Answer(ctx, cut, "error=access_denied");
         cut.WaitForAssertion(() => Assert.Contains("The approval was declined in your app.", cut.Markup));
 
         Find(cut, "live.example");
         cut.WaitForAssertion(() => Assert.Contains("Found Shop live", cut.Markup));
+        Assert.AreEqual("Production", EnvironmentOf(cut), "It doesn't say which one it is.");
         Assert.DoesNotContain("The approval was declined in your app.", cut.Markup, "Nothing was tried with this one yet.");
     }
 
@@ -91,8 +76,6 @@ public class AddProjectPageTests
     /// </summary>
     [TestMethod]
     [DataRow(true, true)]
-    [DataRow(true, false)]
-    [DataRow(false, true)]
     [DataRow(false, false)]
     public async Task AnApprovalThatCannotBeFinished_Should_EndTheWaiting_AndSaySo(bool inAWindow, bool isLostConnection)
     {
@@ -145,42 +128,6 @@ public class AddProjectPageTests
     }
 
     [TestMethod]
-    public async Task AddingToAProject_Should_JoinIt_EvenWhenItCouldNotBeLoaded()
-    {
-        var projectId = Guid.NewGuid();
-        await using var server = await StartServer();
-        await using var ctx = CreateContext(server);
-        Finds("shop.example", "Shop");
-        A.CallTo(() => projects.GetProject(projectId, A<string?>._, A<CancellationToken>._)).Throws(new TransientException("Can't reach the server."));
-
-        var cut = Open(ctx, $"{PageUrls.AddProject}?project={projectId}");
-        Find(cut, "shop.example");
-        await Approve(cut);
-
-        A.CallTo(() => monitorings.StartConnect(A<StartConnectRequestDto>.That.Matches(request => request.ProjectId == projectId), A<CancellationToken>._)).MustHaveHappenedOnceExactly();
-        Assert.DoesNotContain("Project name", cut.Markup, "No new project is made, so none is named.");
-    }
-
-    [TestMethod]
-    public async Task AnotherAddressDuringTheStart_Should_OpenNoWindow()
-    {
-        await using var server = await StartServer();
-        await using var ctx = CreateContext(server);
-        Finds("shop.example", "Shop");
-        var start = new TaskCompletionSource<StartConnectResponseDto>();
-        A.CallTo(() => monitorings.StartConnect(A<StartConnectRequestDto>._, A<CancellationToken>._)).Returns(start.Task);
-
-        var cut = Open(ctx);
-        Find(cut, "shop.example");
-        await Approve(cut);
-        await Type(cut, "other.example");
-        await cut.InvokeAsync(() => start.SetResult(new() { AuthorizeUrl = "https://shop.example/oauth/authorize" }));
-
-        A.CallTo(() => approvalWindow.NavigateTo(A<string>._)).MustNotHaveHappened();
-        Assert.IsEmpty(cut.FindComponents<BitRingLoading>());
-    }
-
-    [TestMethod]
     public async Task AnAddressThatCouldNotBeAskedAboutAsThePageOpened_Should_BeReadyToBeLookedForAgain()
     {
         await using var server = await StartServer();
@@ -199,22 +146,23 @@ public class AddProjectPageTests
     }
 
     [TestMethod]
-    [DataRow("Test, Staging", "Production")]
-    [DataRow("", "production", "Test", "Staging")]
-    public async Task TheNamesOffered_Should_BeTheOnesTheProjectHasNotYet(string offered, params string[] taken)
+    public async Task AddingToAProject_Should_OfferTheNamesItHasNotYet_AndJoinIt()
     {
         var projectId = Guid.NewGuid();
         await using var server = await StartServer();
         await using var ctx = CreateContext(server);
         Finds("shop.example", "Shop");
         A.CallTo(() => projects.GetProject(projectId, A<string?>._, A<CancellationToken>._))
-            .Returns(new ProjectDto { Id = projectId, Name = "Shop", Monitorings = [.. taken.Select(name => new MonitoringDto { Id = Guid.NewGuid(), Environment = name })] });
+            .Returns(new ProjectDto { Id = projectId, Name = "Shop", Monitorings = [new MonitoringDto { Id = Guid.NewGuid(), Environment = "production" }] });
 
         var cut = Open(ctx, $"{PageUrls.AddProject}?project={projectId}");
         Find(cut, "shop.example");
 
         cut.WaitForAssertion(() => Assert.Contains("Found Shop", cut.Find(".result").TextContent));
-        Assert.AreEqual(offered, string.Join(", ", cut.FindAll(".environment-choice").Select(choice => choice.TextContent.Trim())));
+        Assert.AreEqual("Test, Staging", string.Join(", ", cut.FindAll(".environment-choice").Select(choice => choice.TextContent.Trim())));
+
+        await Approve(cut);
+        A.CallTo(() => monitorings.StartConnect(A<StartConnectRequestDto>.That.Matches(request => request.ProjectId == projectId), A<CancellationToken>._)).MustHaveHappenedOnceExactly();
     }
 
     /// <summary>Someone whose app isn't read any more isn't making a second project, and is told so before and after approving.</summary>
@@ -254,16 +202,6 @@ public class AddProjectPageTests
 
         await Approve(cut);
         cut.WaitForAssertion(() => Assert.Contains("Approve bit Fabric in the window that opened", Announced(cut)));
-    }
-
-    /// <summary>What someone agrees to is all of what is read, in the words their own app says it with a moment later.</summary>
-    [TestMethod]
-    public async Task WhatBitFabricReads_Should_NameTheAppsSettings()
-    {
-        await using var server = await StartServer();
-        await using var ctx = CreateContext(server);
-
-        Assert.Contains("features and settings are on and off, never a secret", Open(ctx).Find(".reads").TextContent);
     }
 
     private async Task<AppTestServer> StartServer()

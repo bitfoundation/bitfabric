@@ -58,12 +58,32 @@ public class CredentialEndpointsAreThrottledTests
         }
     }
 
+    /// <summary>Accounts are free to make, so signing in to several gives one address no more tries.</summary>
+    [TestMethod]
+    public async Task AccountsOfOneAddressShareItsLimit()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var firstAccount = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(firstAccount, cancellationToken);
+        await using var secondAccount = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(secondAccount, cancellationToken);
+
+        // Fewer from each account than one caller may send in a minute, and together nearly twice as many.
+        var served = await Task.WhenAll(new[] { firstAccount, secondAccount }.Select(account =>
+            SendBurst(() => account.GetController<IIdentityController>().SendConfirmEmailToken(new() { Email = $"{Guid.NewGuid()}@example.com" }, cancellationToken), 29)));
+
+        Assert.Contains(true, served.SelectMany(answered => answered));
+        Assert.Contains(false, served.SelectMany(answered => answered), "Two accounts got a limit each from one address.");
+    }
+
+    //#if (notification == true)
     /// <summary>What anyone may send without signing in ends up in emails, their jobs and the database, so none of it is large.</summary>
     [TestMethod]
-    [DataRow("Identity/SendOtp", "returnUrl")]
-    //#if (notification == true)
     [DataRow("PushNotification/Subscribe", "pushChannel")]
-    //#endif
     public async Task ALargeAnonymousRequestIsRefused(string endpoint, string field)
     {
         await using var server = new AppTestServer();
@@ -74,6 +94,7 @@ public class CredentialEndpointsAreThrottledTests
 
         Assert.AreEqual(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
     }
+    //#endif
 
     //#if (multitenant == true)
     /// <summary>Each invitation is an email or a text the app pays for, and anyone can create a tenant to send them from.</summary>
@@ -100,8 +121,8 @@ public class CredentialEndpointsAreThrottledTests
     }
     //#endif
 
-    /// <summary>Makes the call <see cref="BurstSize"/> times at once, and returns for each whether it got past the limit.</summary>
-    private static Task<bool[]> SendBurst(Func<Task> call) => Task.WhenAll(Enumerable.Range(0, BurstSize).Select(async _ =>
+    /// <summary>Makes the call <paramref name="size"/> times at once, and returns for each whether it got past the limit.</summary>
+    private static Task<bool[]> SendBurst(Func<Task> call, int size = BurstSize) => Task.WhenAll(Enumerable.Range(0, size).Select(async _ =>
     {
         try
         {

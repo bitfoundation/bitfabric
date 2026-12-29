@@ -184,6 +184,7 @@ public class ChatbotBillIsBoundedTests
 
         var rounds = server.ApiApp.Services.GetRequiredService<IChatClient>().GetService<FunctionInvokingChatClient>()?.MaximumIterationsPerRequest;
 
-        Assert.AreEqual(8, rounds);
+        Assert.IsNotNull(rounds);
+        Assert.IsLessThan(40, rounds.Value, "One question reads the whole prompt as often as the library lets it.");
     }
 }

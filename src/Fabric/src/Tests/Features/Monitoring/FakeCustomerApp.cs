@@ -83,9 +83,6 @@ public sealed class FakeCustomerApp
     /// <summary>The OAuth error it refuses a refresh with.</summary>
     public string RefreshError { get; set; } = "invalid_grant";
 
-    /// <summary>The scope it says it granted, instead of the one it was asked for.</summary>
-    public string? Scope { get; set; }
-
     /// <summary>Whoever approved bit Fabric lost the feature behind the report: a good token gets a 403, without a page.</summary>
     public bool ApproverLostAccess { get; set; }
 
@@ -454,7 +451,7 @@ public sealed class FakeCustomerApp
             ["refresh_token"] = $"refresh-{Guid.NewGuid():N}",
             ["token_type"] = "Bearer",
             ["expires_in"] = 300,
-            ["scope"] = Scope ?? (form.TryGetValue("scope", out var scope) && scope.Count > 0 ? scope.ToString() : "bitfabric")
+            ["scope"] = form.TryGetValue("scope", out var scope) && scope.Count > 0 ? scope.ToString() : "bitfabric"
         });
     }
 

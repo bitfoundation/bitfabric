@@ -42,14 +42,14 @@ public partial class App
 
     /// <summary>
     /// Stores the whole app's values the web client reads, as <see cref="SavedAppSettingsService"/> does. Written even when
-    /// there are none, so a value reset since the last visit is gone.
+    /// there are none, so a value reset since the last visit is gone, unless the app fetched them since this page was rendered.
     /// </summary>
     private string SavedClientValuesScript()
     {
         var values = configuration.SavedAppSettings?.ValuesOf<ClientWebSettings>() ?? [];
         var json = JsonSerializer.Serialize(values, AppJsonContext.Default.DictionaryStringString);
 
-        return $"localStorage.setItem('{SavedAppSettingsService.StorageKey}', '{JavaScriptEncoder.Default.Encode(json)}');";
+        return $"if (!(localStorage.getItem('{SavedAppSettingsService.FetchedOnStorageKey}') > {DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()})) localStorage.setItem('{SavedAppSettingsService.StorageKey}', '{JavaScriptEncoder.Default.Encode(json)}');";
     }
 }
 

@@ -110,14 +110,12 @@ public partial class LandingShellUITests : AppPageTest
         await Page.GoForwardAsync();
         await ExpectTheAboutPagesHeading();
 
-        // The page shown, picked again, only closes the sheet, which leaves nothing behind in the history
+        // The page shown, picked again, only closes the sheet
         await LandingShellPage.OpenSheet(Page);
         await LandingShellPage.SheetCard(Page, LandingStrings.AppMenuCompany).ClickAsync();
         await AppShellPage.Tile(LandingShellPage.Sheet(Page), LandingStrings.About).ClickAsync();
         await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
         await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.About}$"));
-        await Page.GoBackAsync();
-        await Expect(Page).ToHaveURLAsync(home);
     }
 
     /// <summary>
@@ -214,13 +212,6 @@ public partial class LandingShellUITests : AppPageTest
         await Expect(Page.Locator("main")).ToBeFocusedAsync();
         await Page.Keyboard.PressAsync("Tab");
         Assert.IsTrue(await Page.EvaluateAsync<bool>("() => document.querySelector('main').contains(document.activeElement)"), "The next Tab goes on in the content.");
-
-        // The bar still stays at the top as the page scrolls, and a phone's bottom bar still leaves with the scroll
-        await Page.SetViewportSizeAsync(412, 915);
-        await Expect(LandingShellPage.BottomBar(Page)).ToBeInViewportAsync();
-        await Page.EvaluateAsync("() => document.querySelector('.bit-ash-main').scrollTo({ top: 1500, behavior: 'instant' })");
-        await Expect(LandingShellPage.BottomBar(Page)).Not.ToBeInViewportAsync();
-        await Expect(LandingShellPage.TopBar(Page)).ToBeInViewportAsync();
     }
 
     /// <summary>

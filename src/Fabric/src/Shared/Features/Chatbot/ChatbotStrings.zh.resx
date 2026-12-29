@@ -286,6 +286,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>您好{0}！我是来让您的应用体验更棒的！有问题或需要帮助吗？</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>这个助手还没有配置好，暂时不能回答问题。添加它的 AI 密钥后就可以回答了。</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>用 bit Fabric 制作的应用有哪些功能？</value>
   </data>

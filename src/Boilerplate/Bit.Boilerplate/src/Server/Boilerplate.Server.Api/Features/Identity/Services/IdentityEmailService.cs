@@ -188,22 +188,11 @@ public partial class IdentityEmailService
     }
     //#endif
 
-    //#if (multitenant == true)
-    public virtual Task SendTenantInvitation(User user, string inviterDisplayName, string tenantTitle, Uri link, CancellationToken cancellationToken)
+    /// <summary>Sends a message the recipient didn't ask for in their own language.</summary>
+    public async Task InRecipientCulture(User user, Func<Task> send, CancellationToken cancellationToken)
     {
-        return InRecipientCulture(user, () => SendTenantInvitationCore(user, inviterDisplayName, tenantTitle, link), cancellationToken);
-    }
-
-    /// <summary>The tenant's domain has lost its TXT record, and stops serving the tenant at <paramref name="servesUntil"/>.</summary>
-    public virtual Task SendTenantDomainRecordMissing(User user, string tenantTitle, string domain, DateTimeOffset servesUntil, Uri webAppUrl, CancellationToken cancellationToken)
-    {
-        return InRecipientCulture(user, () => SendTenantDomainRecordMissingCore(user, tenantTitle, domain, servesUntil, webAppUrl), cancellationToken);
-    }
-
-    private async Task InRecipientCulture(User user, Func<Task> send, CancellationToken cancellationToken)
-    {
-        // The recipient is NOT the caller: CurrentUICulture belongs to the INVITER's request, or to the server in a
-        // background job, so prefer the culture the recipient's most recent session reported (See UserController.UpdateSession;
+        // The recipient is NOT the caller: CurrentUICulture belongs to the INVITER's request, to whoever just signed in, or to
+        // the server in a background job, so prefer the culture the recipient's most recent session reported (See UserController.UpdateSession;
         // sessions that never reported one are skipped). No session culture -> the current one stays the best guess.
         var recipientCulture = CultureInfoManager.GetCultureInfo(await dbContext.UserSessions
             .Where(session => session.UserId == user.Id && session.CultureName != null)
@@ -213,9 +202,7 @@ public partial class IdentityEmailService
 
         await InCulture(recipientCulture, send);
     }
-    //#endif
 
-    //#if (signalR == true || multitenant == true)
     private static async Task InCulture(CultureInfo? recipientCulture, Func<Task> send)
     {
         // Flow-scoped and restored below, so the rest of the caller's request stays in their own culture.
@@ -238,9 +225,18 @@ public partial class IdentityEmailService
         }
     }
 
-    //#endif
-
     //#if (multitenant == true)
+    public virtual Task SendTenantInvitation(User user, string inviterDisplayName, string tenantTitle, Uri link, CancellationToken cancellationToken)
+    {
+        return InRecipientCulture(user, () => SendTenantInvitationCore(user, inviterDisplayName, tenantTitle, link), cancellationToken);
+    }
+
+    /// <summary>The tenant's domain has lost its TXT record, and stops serving the tenant at <paramref name="servesUntil"/>.</summary>
+    public virtual Task SendTenantDomainRecordMissing(User user, string tenantTitle, string domain, DateTimeOffset servesUntil, Uri webAppUrl, CancellationToken cancellationToken)
+    {
+        return InRecipientCulture(user, () => SendTenantDomainRecordMissingCore(user, tenantTitle, domain, servesUntil, webAppUrl), cancellationToken);
+    }
+
     private async Task SendTenantInvitationCore(User user, string inviterDisplayName, string tenantTitle, Uri link)
     {
         var subject = emailLocalizer[nameof(ApiStrings.TenantInvitationSubject), inviterDisplayName, tenantTitle];

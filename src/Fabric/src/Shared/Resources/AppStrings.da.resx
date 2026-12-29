@@ -147,7 +147,7 @@
     <value>Der opstod en ukendt fejl under eksternt login</value>
   </data>
     <data name="UpdateConcurrencyException" xml:space="preserve">
-    <value>Posten blev ændret af en anden bruger, efter du hentede de oprindelige data. Handlingen blev annulleret.</value>
+    <value>Dette blev ændret et andet sted, efter at du åbnede det, så din ændring blev ikke gemt.</value>
   </data>
     <data name="ResourceNotFoundException" xml:space="preserve">
     <value>Ressourcen blev ikke fundet</value>
@@ -277,6 +277,9 @@
   </data>
     <data name="SomethingWentWrong" xml:space="preserve">
     <value>Ups, noget gik galt...</value>
+  </data>
+    <data name="GettingPageReady" xml:space="preserve">
+    <value>Siden gøres klar...</value>
   </data>
     <data name="BackToHome" xml:space="preserve">
     <value>Tilbage til forsiden</value>

@@ -678,4 +678,28 @@
     <value>पूर्ण स्क्रीन से बाहर निकलें</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>{0} एक्सेंट रंग लागू करें</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>डिफ़ॉल्ट</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>नीला</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>बैंगनी</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>हरा</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>नारंगी</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>नीला-हरा</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>गुलाबी</value>
+  </data>
 </root>

@@ -19,6 +19,7 @@ using Boilerplate.Client.Core;
 using Boilerplate.Server.Shared;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Boilerplate.Server.Web.Infrastructure.Services;
 using Boilerplate.Client.Core.Infrastructure.Services.Contracts;
@@ -169,6 +170,8 @@ public static partial class Program
         services.AddScoped<ClientWebSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
         services.AddScoped<ClientCoreSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
         services.AddScoped<SharedSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
+
+        services.AddSingleton<IAuthorizationMiddlewareResultHandler, PageAuthorizationResultHandler>();
 
         AddBlazor(builder);
     }

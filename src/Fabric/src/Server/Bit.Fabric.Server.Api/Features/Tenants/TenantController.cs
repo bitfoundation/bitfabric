@@ -194,6 +194,35 @@ public partial class TenantController : AppControllerBase, ITenantController
         await Task.WhenAll(sendMessagesTasks);
     }
 
+    [HttpGet, Authorize(Policy = AppFeatures.Management.Tenant_Invite)]
+    public async Task<List<TenantInvitationDto>> GetInvitations(CancellationToken cancellationToken)
+    {
+        var tenantId = User.GetTenantId();
+
+        var invitations = await DbContext.TenantMemberships.AsNoTracking()
+            .Where(tm => tm.TenantId == tenantId && tm.AcceptedOn == null)
+            .Include(tm => tm.User)
+            .ToListAsync(cancellationToken);
+
+        return [.. invitations.Select(tm => new TenantInvitationDto { UserId = tm.UserId, DisplayName = tm.User!.DisplayName, HasLeft = tm.LastUsedOn is not null })
+                              .OrderBy(invitation => invitation.DisplayName)];
+    }
+
+    [HttpDelete("{userId}")]
+    [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    public async Task TakeInvitationBack(Guid userId, CancellationToken cancellationToken)
+    {
+        var tenantId = User.GetTenantId();
+
+        var invitation = await DbContext.TenantMemberships.FirstOrDefaultAsync(tm => tm.TenantId == tenantId && tm.UserId == userId && tm.AcceptedOn == null, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantInvitationCouldNotBeFound)]);
+
+        DbContext.TenantMemberships.Remove(invitation);
+        DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId).ToListAsync(cancellationToken));
+
+        await DbContext.SaveChangesAsync(cancellationToken);
+    }
+
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {
         tenant.AccentColor = string.IsNullOrWhiteSpace(tenant.AccentColor) ? null : tenant.AccentColor.Trim().ToLowerInvariant();

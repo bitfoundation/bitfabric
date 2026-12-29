@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Identity;
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
-/// The codes that confirm an email or a phone number, or reset a password, are checked one after the other for each
-/// account, also when they arrive together.
+/// The passwords and codes of one account are checked one after the other, also when they arrive together, so five wrong
+/// ones lock it however they are sent.
 /// </summary>
 [TestClass]
 public class CodesOfOneAccountAreCheckedInTurnTests
@@ -16,6 +16,8 @@ public class CodesOfOneAccountAreCheckedInTurnTests
     [DataRow(nameof(IIdentityController.ConfirmEmail))]
     [DataRow(nameof(IIdentityController.ConfirmPhone))]
     [DataRow(nameof(IIdentityController.ResetPassword))]
+    [DataRow(nameof(IIdentityController.SignIn))]
+    [DataRow(nameof(IIdentityController.Refresh))]
     public async Task CodesOfOneAccountAreCheckedInTurn(string action)
     {
         var cancellationToken = TestContext.CancellationToken;
@@ -25,7 +27,7 @@ public class CodesOfOneAccountAreCheckedInTurnTests
         await server.Build(configureTestServices: services => services.PostConfigure<IdentityOptions>(codeProvider.Replace)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
-        var (send, sentCode, userId) = await AskForCode(server, client.GetController<IIdentityController>(), action, cancellationToken);
+        var (send, sentCode, userId) = await AskForCode(server, client, action, cancellationToken);
         var anotherCode = sentCode == "000000" ? "000001" : "000000";
 
         codeProvider.Checked = 0;
@@ -33,16 +35,53 @@ public class CodesOfOneAccountAreCheckedInTurnTests
         var summary = string.Join(", ", answers.CountBy(answer => answer).Select(answer => $"{answer.Value} {answer.Key}"));
 
         Assert.AreEqual(5, codeProvider.Checked, $"Of 20 codes sent together, five are checked before the account is locked. Answers: {summary}.");
-        Assert.AreEqual(15, answers.Count(answer => answer is "locked"), $"Answers: {summary}.");
+        // Sign-in's fifth answer says so already.
+        Assert.AreEqual(action is nameof(IIdentityController.SignIn) ? 16 : 15, answers.Count(answer => answer is "locked"), $"Answers: {summary}.");
         Assert.AreEqual("locked", await Answer(send, sentCode), "A locked account takes no code.");
 
         await EndLock(server, userId);
         Assert.AreEqual("accepted", await Answer(send, sentCode), "The code that was sent works once the lock is over.");
     }
 
-    /// <summary>Has a code sent to a new account, and returns how to send one back, the code itself and whose it is.</summary>
-    private static async Task<(Func<string, Task> Send, string SentCode, Guid UserId)> AskForCode(AppTestServer server, IIdentityController identityController, string action, CancellationToken cancellationToken)
+    [TestMethod]
+    [DataRow(nameof(IIdentityController.SignIn))]
+    [DataRow(nameof(IIdentityController.SendTwoFactorToken))]
+    public async Task PasswordsOfOneAccountAreCheckedInTurn(string action)
     {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+        var account = await TestUser.Create(server, cancellationToken);
+
+        if (action is nameof(IIdentityController.SendTwoFactorToken))
+        {
+            await using var scope = server.ApiApp.Services.CreateAsyncScope();
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.Where(user => user.Id == account.Id)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(user => user.TwoFactorEnabled, true), cancellationToken);
+        }
+
+        Task Send(string password) => action is nameof(IIdentityController.SignIn)
+            ? identityController.SignIn(new() { Email = account.Email, Password = password }, cancellationToken)
+            : identityController.SendTwoFactorToken(new() { Email = account.Email, Password = password }, cancellationToken);
+
+        var answers = await Task.WhenAll(Enumerable.Range(0, 20).Select(i => Answer(Send, $"Wrong-P@ssw0rd-{i}")));
+
+        Assert.AreEqual(16, answers.Count(answer => answer is "locked"), $"Of 20 wrong passwords sent together, the fifth locks the account. Answers: {string.Join(", ", answers)}.");
+        Assert.AreEqual("locked", await Answer(Send, account.Password), "A locked account takes no password.");
+
+        await EndLock(server, account.Id);
+        Assert.AreEqual("accepted", await Answer(Send, account.Password));
+    }
+
+    /// <summary>Has a code sent to a new account, and returns how to send one back, the code itself and whose it is.</summary>
+    private static async Task<(Func<string, Task> Send, string SentCode, Guid UserId)> AskForCode(AppTestServer server, AppClient client, string action, CancellationToken cancellationToken)
+    {
+        var identityController = client.GetController<IIdentityController>();
+
         if (action is nameof(IIdentityController.ConfirmPhone))
         {
             var phoneNumber = $"+1202{Random.Shared.Next(200, 1000)}{Random.Shared.Next(1000, 10000)}";
@@ -63,7 +102,26 @@ public class CodesOfOneAccountAreCheckedInTurnTests
                 mailed.Token!, await UserIdOf(server, user => user.Email == newEmail, cancellationToken));
         }
 
+        if (action is nameof(IIdentityController.Refresh))
+        {
+            var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+            await client.GetController<IUserController>().SendElevatedAccessToken(cancellationToken);
+            var stepUp = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);
+            var refreshToken = await client.Services.GetRequiredService<IStorageService>().GetItem("refresh_token");
+
+            return (code => identityController.Refresh(new() { RefreshToken = refreshToken, ElevatedAccessToken = code }, cancellationToken), stepUp.Token!, userId);
+        }
+
         var account = await TestUser.Create(server, cancellationToken);
+
+        if (action is nameof(IIdentityController.SignIn))
+        {
+            await identityController.SendOtp(new() { Email = account.Email }, null, cancellationToken);
+            var signIn = await server.WaitForCapturedEmail(account.Email, e => e.Kind is CapturedEmailKind.Otp, cancellationToken);
+
+            return (code => identityController.SignIn(new() { Email = account.Email, Otp = code }, cancellationToken), signIn.Token!, account.Id);
+        }
+
         await identityController.SendResetPasswordToken(new() { Email = account.Email }, cancellationToken);
         var reset = await server.WaitForCapturedEmail(account.Email, e => e.Kind is CapturedEmailKind.ResetPassword, cancellationToken);
 

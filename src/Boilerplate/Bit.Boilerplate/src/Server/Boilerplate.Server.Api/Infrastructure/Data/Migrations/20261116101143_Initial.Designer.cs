@@ -372,6 +372,27 @@ partial class _20261116101143_Initial
                 b.ToTable("AuditEntries");
             });
 
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Caching.PendingCachePurge", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("RunId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Tag")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Tag");
+
+                b.ToTable("PendingCachePurges");
+            });
+
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Categories.Category", b =>
             {
                 b.Property<Guid>("Id")
@@ -1433,27 +1454,6 @@ partial class _20261116101143_Initial
                 b.HasIndex("Sha256");
 
                 b.ToTable("SyncedFiles");
-            });
-
-        modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.PendingCachePurge", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("TEXT");
-
-                b.Property<Guid?>("RunId")
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("Tag")
-                    .IsRequired()
-                    .HasMaxLength(256)
-                    .HasColumnType("TEXT");
-
-                b.HasKey("Id");
-
-                b.HasIndex("Tag");
-
-                b.ToTable("PendingCachePurges");
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Products.Product", b =>
@@ -9675,6 +9675,10 @@ partial class _20261116101143_Initial
 
                 b.Property<Guid>("UserId")
                     .HasColumnType("TEXT");
+
+                b.Property<long>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("INTEGER");
 
                 b.HasKey("Id");
 

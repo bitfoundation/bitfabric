@@ -73,6 +73,11 @@ public partial class SignInPanel
         model.Email = EmailQueryString;
         model.PhoneNumber = PhoneNumberQueryString;
 
+        if (InPrerenderSession is false)
+        {
+            model.RememberMe = await AuthManager.GetRememberMe();
+        }
+
         if (string.IsNullOrWhiteSpace(OtpQueryString) is false)
         {
             CloseTfaAndOtpPanels(); // An open code box would cut the long token to six digits.
@@ -131,6 +136,16 @@ public partial class SignInPanel
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>What SignInModal does as the user goes back: its dialog, not the router, hears of it (See HideTfaAndOtpPanels).</summary>
+    public bool GoBack()
+    {
+        if (isOtpSent is false && requiresTwoFactor is false) return false;
+
+        CloseTfaAndOtpPanels();
+        StateHasChanged();
+        return true;
+    }
+
     private void CloseTfaAndOtpPanels()
     {
         webAuthnAssertion = null;
@@ -143,6 +158,13 @@ public partial class SignInPanel
         requiresTwoFactor = false;
         model.TwoFactorCode = null;
         tfaCodeSentToPhoneNumber = null;
+    }
+
+    /// <summary>The second step sends the first step's code again, which can run out meanwhile.</summary>
+    private void StartOverAfterExpiredCode()
+    {
+        CloseTfaAndOtpPanels();
+        SnackBarService.Error(Localizer[nameof(AppStrings.SignInTookTooLong)]);
     }
 
     private async Task Submit()
@@ -253,6 +275,10 @@ public partial class SignInPanel
         {
             ShowOtpForNewUsers();
         }
+        catch (BadRequestException e) when (requiresTwoFactor && e.Key == nameof(AppStrings.ExpiredToken))
+        {
+            StartOverAfterExpiredCode();
+        }
         catch (KnownException e)
         {
             // To disable the sign-in button until a specific time after a user lockout, use the value of `e.TryGetExtensionDataValue<TimeSpan>("TryAgainIn", out var tryAgainIn)`.
@@ -303,6 +329,14 @@ public partial class SignInPanel
             return string.IsNullOrWhiteSpace(valueAsString) ? null : valueAsString;
         }
 
+        // An error comes without the page the user was going to or the email they typed, so the form stays as it is.
+        if (queryParams.TryGetValue("error", out var error) && GetValue(error) is string errorKey)
+        {
+            var message = Localizer[errorKey];
+            await InvokeAsync(() => SnackBarService.Error(message.ResourceNotFound ? Localizer[nameof(AppStrings.ExternalSignInUnknownError)] : message));
+            return;
+        }
+
         queryParams.TryGetValue("return-url", out var returnUrl);
         var returnUrlValue = GetValue(returnUrl);
         ReturnUrlQueryString = Uri.IsAppRelativeUrl(returnUrlValue, requireLeadingSlash: false) ? returnUrlValue : PageUrls.Home;
@@ -312,16 +346,9 @@ public partial class SignInPanel
         PhoneNumberQueryString = GetValue(phoneNumber);
         queryParams.TryGetValue("otp", out var otp);
         OtpQueryString = GetValue(otp);
-        queryParams.TryGetValue("error", out var error);
         ErrorQueryString = null;
 
         await InvokeAsync(OnInitAsync);
-
-        if (GetValue(error) is string errorKey)
-        {
-            var message = Localizer[errorKey];
-            await InvokeAsync(() => SnackBarService.Error(message.ResourceNotFound ? Localizer[nameof(AppStrings.ExternalSignInUnknownError)] : message));
-        }
     }
 
     private async Task PasswordlessSignIn()
@@ -386,7 +413,7 @@ public partial class SignInPanel
             isOtpSent = true;
             otpSentCount++;
         }
-        catch (TooManyRequestsException e)
+        catch (TooManyRequestsException e) when (e.TryGetExtensionDataValue<TimeSpan>("TryAgainIn", out _)) // The rate limiter's own refusal names no wait: no code was sent.
         {
             isOtpSent = true;
             isNewUser |= e.Key is nameof(AppStrings.WaitForEmailTokenRequestResendDelay) or nameof(AppStrings.WaitForPhoneNumberTokenRequestResendDelay); // The code already sent confirms the account.
@@ -459,6 +486,10 @@ public partial class SignInPanel
             }
 
             SnackBarService.Success(Localizer[nameof(AppStrings.TfaTokenSentMessage)]);
+        }
+        catch (BadRequestException e) when (e.Key == nameof(AppStrings.ExpiredToken))
+        {
+            StartOverAfterExpiredCode();
         }
         catch (KnownException e)
         {

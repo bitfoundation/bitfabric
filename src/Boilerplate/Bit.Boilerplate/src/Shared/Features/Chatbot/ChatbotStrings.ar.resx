@@ -307,6 +307,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>مرحبًا{0}! أنا {1}. كيف يمكنني مساعدتك؟</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>لم يتم إعداد هذا المساعد بعد، لذلك لا يمكنه الإجابة عن الأسئلة. سيجيب بعد إضافة مفتاح الذكاء الاصطناعي الخاص به.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>افتح صفحة إعادة تعيين كلمة المرور وأخبرني كيف تعمل</value>
   </data>

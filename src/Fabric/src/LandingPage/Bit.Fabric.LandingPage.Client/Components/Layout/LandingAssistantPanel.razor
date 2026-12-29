@@ -20,6 +20,7 @@
                   OnDismiss="WrapHandled(HandleOnDismissPanel)"
                   ModeFull="isSmallScreen is true"
                   Modeless="isSmallScreen is false"
+                  CloseOnBack="isSmallScreen is true"
                   Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
             <Header>
                 <BitStack Horizontal Alignment="BitAlignment.Center" Gap="0.5rem">

@@ -21,6 +21,7 @@ public partial class AddOrEditTenantModal
     private TenantDto savedTenant = new();
     private EditForm editForm = default!;
     private AppDataAnnotationsValidator validatorRef = default!;
+    private TenantAddressChangeDialog addressChangeDialogRef = default!;
 
     private bool isChanged => editForm?.EditContext?.IsModified() is true;
 
@@ -39,6 +40,8 @@ public partial class AddOrEditTenantModal
     private async Task Save()
     {
         if (isSaving) return;
+
+        if (tenant.Id != default && await addressChangeDialogRef.Confirm(savedTenant, tenant) is false) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
@@ -81,12 +84,5 @@ public partial class AddOrEditTenantModal
         tenant.Version = verified.Version;
 
         await OnSave.InvokeAsync(verified);
-    }
-
-    private void OnNavigation(LocationChangingContext args)
-    {
-        args.PreventNavigation();
-        if (isChanged) return;
-        isOpen = false;
     }
 }

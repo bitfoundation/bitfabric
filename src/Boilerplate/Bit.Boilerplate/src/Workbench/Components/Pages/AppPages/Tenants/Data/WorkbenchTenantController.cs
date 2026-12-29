@@ -31,5 +31,13 @@ public sealed class WorkbenchTenantController(WorkbenchScenarioState scenarioSta
 
     public Task<TenantDto> VerifyDomain(CancellationToken cancellationToken) => Save(() => tenants.VerifyDomain(tenants.Current!.Id), cancellationToken);
 
-    public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
+    public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
+        => Save(() => invitations.Insert(0, new() { UserId = Guid.NewGuid(), DisplayName = request.Email ?? request.PhoneNumber }), cancellationToken);
+
+    public Task<List<TenantInvitationDto>> GetInvitations(CancellationToken cancellationToken) => Load("invitations", () => invitations, () => [], cancellationToken);
+
+    public Task TakeInvitationBack(Guid userId, CancellationToken cancellationToken)
+        => Save(() => { invitations.RemoveAll(invitation => invitation.UserId == userId); }, cancellationToken);
+
+    private readonly List<TenantInvitationDto> invitations = TenantSamples.Invitations();
 }

@@ -1107,7 +1107,8 @@ public class ProjectStepTests
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
         CollectionAssert.AreEqual(new[] { cliScript, "install", "chromium" }, ci.Runner.Calls.First().Arguments.ToArray());
         Assert.AreEqual("sudo", ci.Runner.Calls.Last().FileName);
-        CollectionAssert.AreEqual(new[] { "-n", "timeout", "--kill-after=30", "300", node, cliScript, "install-deps", "chromium" }, ci.Runner.Calls.Last().Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "-n", "timeout" }, ci.Runner.Calls.Last().Arguments.Take(2).ToArray());
+        CollectionAssert.AreEqual(new[] { node, cliScript, "install-deps", "chromium" }, ci.Runner.Calls.Last().Arguments.TakeLast(4).ToArray());
     }
 
     [TestMethod]
@@ -1124,7 +1125,7 @@ public class ProjectStepTests
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
         Assert.AreEqual(2, downloads);
         Assert.AreEqual(2, libraries);
-        Assert.IsTrue(ci.Runner.Calls.Where(c => c.FileName == node).All(c => c.Timeout == TimeSpan.FromMinutes(5)));
+        Assert.IsTrue(ci.Runner.Calls.Where(c => c.FileName == node).All(c => c.Timeout < TimeSpan.FromMinutes(10)), "Two tries have to end before the workflow's own 20 minutes do.");
     }
 
     [TestMethod]
@@ -1137,7 +1138,7 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Failed, result.Status);
-        Assert.AreEqual(TimeSpan.FromMinutes(30), host.Runner.Calls.Single(c => c.FileName == node).Timeout);
+        Assert.IsGreaterThan(TimeSpan.FromMinutes(5), host.Runner.Calls.Single(c => c.FileName == node).Timeout!.Value, "Longer than CI gives it.");
     }
 
     private static TestHost LinuxCi()

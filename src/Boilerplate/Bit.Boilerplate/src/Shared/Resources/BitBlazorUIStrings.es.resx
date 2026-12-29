@@ -678,4 +678,28 @@
     <value>Salir de pantalla completa</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>Aplicar el color de énfasis {0}</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>Predeterminado</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>Morado</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>Verde</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>Naranja</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>Verde azulado</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
 </root>

@@ -16,11 +16,11 @@ namespace Boilerplate.Server.Api.Infrastructure.SignalR;
 /// In addition to these, the following enhanced scenarios are supported:
 /// 1. `Clients.Group("AuthenticatedClients")`: Sends a message to all browser tabs and apps that are signed in.
 ///    It spans every tenant; for one tenant's data use `TenantGroupName`.
-/// 2. Each user session knows its own <see cref="UserSession.SignalRConnectionId"/>. The application
-///    already uses this approach in the `<see cref="UserController.RevokeSession(Guid, CancellationToken)"/>` method by sending a SignalR message to 
-///    `Clients.Client(userSession.SignalRConnectionId)`. This ensures that the corresponding browser tab or app clears 
-///    its access/refresh tokens from storage and navigates to the sign-in page automatically.
-///    Read <see cref="UserSession.SignalRConnectionId"/>'s comments for which tab or app that is.
+/// 2. `Clients.Group(SessionGroupName(sessionId))`: Sends a message to every tab and app of one session, as
+///    `<see cref="UserController.RevokeSession(Guid, CancellationToken)"/>` does, so each of them clears its access/refresh
+///    tokens from storage and navigates to the sign-in page automatically.
+/// 3. `Clients.Client(userSession.SignalRConnectionId)`: Sends a message to one tab or app of a session. Read
+///    <see cref="UserSession.SignalRConnectionId"/>'s comments for which one that is.
 /// </summary>
 [AllowAnonymous]
 public partial class AppHub : BitAiHub // A Hub that also streams the AI chat panel's answers (See AppHub.Chatbot.cs)
@@ -73,6 +73,14 @@ public partial class AppHub : BitAiHub // A Hub that also streams the AI chat pa
         return ChangeAuthenticationStateImplementation(user);
     }
 
+    /// <summary>Every connection of one session: the tabs of a browser share one, and so do an app's windows.</summary>
+    public static string SessionGroupName(Guid sessionId) => $"Session_{sessionId}";
+
+    private static string? GetSessionGroupName(ClaimsPrincipal? user)
+    {
+        return user?.IsAuthenticated() is true ? SessionGroupName(user.GetSessionId()) : null;
+    }
+
     //#if (multitenant == true)
     /// <summary>
     /// Every signed-in connection of one tenant. Anything derived from a single tenant's data is published here rather
@@ -94,9 +102,10 @@ public partial class AppHub : BitAiHub // A Hub that also streams the AI chat pa
 
         var httpContext = Context.GetHttpContext()!;
 
-        //#if (multitenant == true)
         // Read before the principal is overwritten: a connection outlives sign-out and tenant switches, and the
         // lifetime manager only drops its groups when the connection itself ends.
+        var previousSessionGroup = isNewConnection ? null : GetSessionGroupName(httpContext.User);
+        //#if (multitenant == true)
         var previousTenantGroup = isNewConnection ? null : GetTenantGroupName(httpContext.User);
         //#endif
 
@@ -118,6 +127,15 @@ public partial class AppHub : BitAiHub // A Hub that also streams the AI chat pa
                                         .ExecuteUpdateAsync(us => us.SetProperty(x => x.SignalRConnectionId, x => x.Id == userSessionId ? connectionId : null), Context.ConnectionAborted);
             await Groups.AddToGroupAsync(Context.ConnectionId, "AuthenticatedClients", Context.ConnectionAborted);
 
+            var sessionGroup = SessionGroupName(userSessionId);
+
+            if (previousSessionGroup is not null && previousSessionGroup != sessionGroup)
+            {
+                await Groups.RemoveFromGroupAsync(Context.ConnectionId, previousSessionGroup, Context.ConnectionAborted);
+            }
+
+            await Groups.AddToGroupAsync(Context.ConnectionId, sessionGroup, Context.ConnectionAborted);
+
             //#if (multitenant == true)
             var tenantGroup = GetTenantGroupName(user);
 
@@ -135,6 +153,11 @@ public partial class AppHub : BitAiHub // A Hub that also streams the AI chat pa
         else
         {
             await Groups.RemoveFromGroupAsync(Context.ConnectionId, "AuthenticatedClients", Context.ConnectionAborted);
+
+            if (previousSessionGroup is not null)
+            {
+                await Groups.RemoveFromGroupAsync(Context.ConnectionId, previousSessionGroup, Context.ConnectionAborted);
+            }
 
             //#if (multitenant == true)
             if (previousTenantGroup is not null)

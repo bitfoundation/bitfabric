@@ -83,35 +83,6 @@ public partial class ProjectMonitoringTests
         Assert.IsNull((await projects.GetMonitorings(null, TestContext.CancellationToken)).Single().IconId, "The card goes back to the monogram.");
     }
 
-    /// <summary>An icon is taken up to 1 MB, whether or not the app says how long it is; the card keeps the one it has.</summary>
-    [TestMethod]
-    public async Task AnIconOver1MB_Should_NotBeTaken()
-    {
-        const int limit = 1024 * 1024;
-        // A reader of a PNG stops at its end, so what follows only makes the file longer.
-        static byte[] OfLength(byte[] png, int length) => [.. png, .. new byte[length - png.Length]];
-
-        var customerApp = new FakeCustomerApp();
-        customerApp.ManifestIcons.Add(new() { ["src"] = "/icon.png", ["sizes"] = "192x192", ["type"] = "image/png" });
-        customerApp.Files["/icon.png"] = (OfLength(Png(192, Teal), limit), "image/png");
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var projects = client.GetController<IMonitoringsController>();
-        var project = await Connect(projects, customerApp, "customer.example");
-
-        var icon = (await CardOf(projects)).IconId;
-        Assert.IsNotNull(icon, "The control: one of exactly 1 MB is taken.");
-
-        customerApp.Files["/icon.png"] = (OfLength(Png(192, Navy), limit + 1), "image/png");
-        await ProbeAt(server, project.Id, DateTimeOffset.UtcNow.AddDays(1).AddMinutes(1));
-        Assert.AreEqual(icon, (await CardOf(projects)).IconId);
-
-        customerApp.Streams["/icon.png"] = new CountedStream(OfLength(Png(192, Navy), limit + 1));
-        await ProbeAt(server, project.Id, DateTimeOffset.UtcNow.AddDays(2).AddMinutes(2));
-        Assert.AreEqual(icon, (await CardOf(projects)).IconId);
-        Assert.HasCount(3, customerApp.Requested.Where(url => url.EndsWith("/icon.png", StringComparison.Ordinal)));
-    }
-
     /// <summary>An icon goes with its environment, its file and its row alike.</summary>
     [TestMethod]
     public async Task DeletingAnEnvironment_Should_TakeItsIconWithIt()

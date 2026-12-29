@@ -6,6 +6,8 @@
      [mirror] loading indicator markup and css - keep in sync with:
      - src/Client/Boilerplate.Client.Core/Components/Common/LoadingComponent.razor
      - src/Client/Boilerplate.Client.Maui/wwwroot/index.html
+     [mirror] the script that hears of a start that failed - keep in sync with:
+     - src/Client/Boilerplate.Client.Core/Components/Layout/AppStartIndicator.razor
      [mirror] bswup progress bar markup and css - keep in sync with:
      - src/Client/Boilerplate.Client.Web/Components/AppBswupProgressBar.razor
 -->
@@ -194,6 +196,16 @@
                 }
 
 
+        #app-starting {
+            left: 1rem;
+            bottom: 1rem;
+            position: fixed;
+        }
+
+            #app-starting:not(.failed) {
+                display: none;
+            }
+
         @keyframes bit-lds-grid {
             0%, 100% {
                 opacity: 1;
@@ -213,6 +225,10 @@
             </div>
         </div>
 
+        <div id="app-starting" role="status">
+            Oops, something went wrong... <button type="button">Reload</button>
+        </div>
+
         <div id="bit-bswup">
             <div class="bswup-progress-text"></div>
             <svg class="bswup-container">
@@ -222,6 +238,19 @@
         </div>
     </div>
 
+    <script>
+        {
+            const card = document.getElementById('app-starting');
+            // One of the page's own scripts, or a file of .NET, didn't arrive.
+            const listen = e => {
+                const isOwnScript = e.target.tagName === 'SCRIPT' && e.target.src.startsWith(document.baseURI);
+                if (isOwnScript || e.reason?.stack?.includes('/_framework/')) card.classList.add('failed');
+            };
+            addEventListener('error', listen, true);
+            addEventListener('unhandledrejection', listen);
+            card.querySelector('button').onclick = () => location.reload();
+        }
+    </script>
     <script src="_framework/blazor.webassembly.js" autostart="false"></script>
     <script src="_content/Bit.Bswup/bit-bswup.js" blazorScript="_framework/blazor.webassembly.js" updateInterval="60" updateOnVisibility="true"></script>
     <script src="_content/Bit.Bswup/bit-bswup.progress.js"></script>

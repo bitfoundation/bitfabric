@@ -131,6 +131,15 @@ When you can't resolve an issue, or the user asks for a person, give them this a
                 return;
             }
 
+            // A checkout starts without an AI key
+            if (serviceProvider.GetService<IChatClient>() is null)
+            {
+                await events.WriteAsync(new BitAiMessageStartedEvent(), cancellationToken);
+                await events.WriteAsync(new BitAiTextDeltaEvent(localizer[nameof(AppStrings.AiChatNoModelAnswer)]), cancellationToken);
+                await events.WriteAsync(new BitAiMessageCompletedEvent(), cancellationToken);
+                return;
+            }
+
             OnSite = ContextValue(request, AiChatProtocol.OnSite) is "true";
 
             supportAgent ??= serviceProvider.GetRequiredKeyedService<AIAgent>("SupportAgent");

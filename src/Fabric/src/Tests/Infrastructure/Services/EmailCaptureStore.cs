@@ -16,6 +16,13 @@ public sealed record CapturedEmail
     public string? Token { get; init; }
     public Uri? Link { get; init; }
 
+    /// <summary>The device and the IP a <see cref="CapturedEmailKind.NewSignIn"/> names.</summary>
+    public string? Device { get; init; }
+    public string? Ip { get; init; }
+
+    /// <summary>The language it was asked for in.</summary>
+    public string Culture { get; init; } = CultureInfo.CurrentUICulture.Name;
+
     /// <summary>True when this e-mail was addressed to <paramref name="email"/> (case-insensitive).</summary>
     public bool IsTo(string email) => string.Equals(ToEmailAddress, email, StringComparison.OrdinalIgnoreCase);
 }

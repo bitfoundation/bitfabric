@@ -90,7 +90,7 @@
                                 </BitStack>
 
                                 <BitStack Horizontal Wrap HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center" Size="BitSize.Small" Class="sign-in-options">
-                                    <BitCheckbox @bind-Value="model.RememberMe" Label="@Localizer[nameof(AppStrings.RememberMe)]" Classes="@(new() { Label = "sign-in-option" })" />
+                                    <BitCheckbox @bind-Value="model.RememberMe" OnChange="WrapHandled((bool rememberMe) => AuthManager.SetRememberMe(rememberMe))" Label="@Localizer[nameof(AppStrings.RememberMe)]" Classes="@(new() { Label = "sign-in-option" })" />
                                     @if (internalSignInPanelType is SignInPanelType.Otp)
                                     {
                                         <BitLink Class="sign-in-option" OnClick="() => ChangeSignInPanelType(SignInPanelType.Password)">@Localizer[nameof(AppStrings.SignInByPassword)]</BitLink>
@@ -150,7 +150,8 @@
                                   IsWaiting="isWaiting"
                                   CodeSentCount="otpSentCount"
                                   CodePurpose="@(isNewUser ? PhoneCodePurpose.ConfirmPhoneNumber : PhoneCodePurpose.SignIn)"
-                                  OnResendOtp="WrapHandled(() => SendOtp(resend:true))" />
+                                  OnResendOtp="WrapHandled(() => SendOtp(resend:true))"
+                                  OnStartOver="CloseTfaAndOtpPanels" />
                     }
                 }
                 else
@@ -160,7 +161,8 @@
                               CodeSentCount="tfaCodeSentCount"
                               CodeSentToPhoneNumber="@tfaCodeSentToPhoneNumber"
                               OnTokenProvided="Submit"
-                              OnSendTfaToken="WrapHandled(SendTfaToken)" />
+                              OnSendTfaToken="WrapHandled(SendTfaToken)"
+                              OnStartOver="CloseTfaAndOtpPanels" />
                 }
             </BitStack>
         </EditForm>

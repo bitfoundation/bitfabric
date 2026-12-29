@@ -307,6 +307,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>您好{0}！我是 {1}。有什么可以帮您？</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>这个助手还没有配置好，暂时不能回答问题。添加它的 AI 密钥后就可以回答了。</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>打开重置密码页面并告诉我它是如何工作的</value>
   </data>
