@@ -317,17 +317,38 @@ public static class ResponseCachingFacts
 
         public async Task PurgeCacheTags(params string[] cacheTags)
         {
-            var tags = cacheTags.Distinct().ToArray();
+            await dbContext.PurgeOnceSaved(cacheTags, default); // Adds a row for each tag
+            await dbContext.SaveChangesAsync();
+            await PurgeNow(cacheTags);
+        }
 
-            foreach (var tag in tags)
-            {
-                await outputCacheStore.EvictByTagAsync(tag, default);
-            }
-            // ... and the CDN, when one is wired up
+        public async Task PurgeNow(string[] cacheTags)
+        {
+            // ... in a try, since the change and its tags are saved, so the job's next run does it
+            await EvictFromOutputCache(cacheTags, default);
+
+            backgroundJobClient.Enqueue<CachePurgeJobRunner>(runner => runner.PurgePending(CancellationToken.None));
         }
 
         public const string AttachmentCacheTagTemplate = "Attachment-{attachmentId}";
-        """, [3, 12, 17]);
+        """, [3, 8, 10, 16, 18]);
+
+    public const string CachePurgeJobFile = "src/Server/Boilerplate.Server.Api/Features/Caching/CachePurgeJobRunner.cs";
+
+    public static readonly GuideExcerpt PurgeBatch = new(CachePurgeJobFile, """
+        [AutomaticRetry(Attempts = 0) /*The next run takes over the rows a refused request leaves.*/]
+        public async Task PurgePending(CancellationToken cancellationToken)
+        {
+            // ... take the rows saved so far, and read their distinct tags
+
+            foreach (var chunk in tags.Chunk(ResponseCacheService.MaxTagsPerRequest))
+            {
+                await responseCacheService.PurgeAndWait(chunk, cancellationToken);
+
+                // ... delete this chunk's rows
+            }
+        }
+        """, [1, 6, 8, 10]);
 
     public static readonly GuideExcerpt AttachmentGet = new(AttachmentControllerFile, """
         [AllowAnonymous]
@@ -482,8 +503,6 @@ public static class ResponseCachingFacts
 
     public const string ProductCacheFile = "src/Server/Boilerplate.Server.Api/Features/Products/ProductCache.cs";
 
-    public const string CachePurgeJobFile = "src/Server/Boilerplate.Server.Api/Features/Products/CachePurgeJobRunner.cs";
-
     public static readonly GuideExcerpt ProductTags = new(ProductCacheFile, """
         // On ProductPage and ProductViewController: CacheTagTemplate = ProductDto.CacheTagTemplate, "Product-{id}",
         // and SharedCacheTag = ProductDto.OtherProductsCacheTag where it shows other products
@@ -492,24 +511,9 @@ public static class ResponseCachingFacts
 
         public static async Task PurgeProductCacheOnceSaved(this AppDbContext dbContext, int[] shortIds, CancellationToken cancellationToken, bool isRating = false)
         {
-            await dbContext.PendingCachePurges.AddRangeAsync(CreateTags(shortIds, isRating).Select(tag => new PendingCachePurge { Tag = tag }), cancellationToken);
+            await dbContext.PurgeOnceSaved(CreateTags(shortIds, isRating), cancellationToken);
         }
         """, [1, 4, 8]);
-
-    public static readonly GuideExcerpt PurgeBatch = new(CachePurgeJobFile, """
-        [AutomaticRetry(Attempts = 0) /*The next run takes over the rows a refused request leaves.*/]
-        public async Task PurgePending(CancellationToken cancellationToken)
-        {
-            // ... take the rows saved so far, and read their distinct tags
-
-            foreach (var chunk in tags.Chunk(ResponseCacheService.MaxTagsPerRequest))
-            {
-                await responseCacheService.PurgeCacheTagsAndWait(chunk, cancellationToken);
-
-                // ... delete this chunk's rows
-            }
-        }
-        """, [6, 8, 10]);
 
     public static readonly GuideExcerpt ProductImageUrl = new(ProductImageDtoFile, """
         private string GetUrl(Uri absoluteServerAddress, AttachmentKind kind) => new Uri(absoluteServerAddress, $"/api/v1/Attachment/GetAttachment/{Id}/{kind}").ToString();
@@ -565,24 +569,22 @@ public static class ResponseCachingFacts
         """, [4, 10, 11, 14, 15]);
 
     public static readonly GuideExcerpt PurgeTenant = new(ServiceFile, """
-        public async Task PurgeTenantResponses(Guid tenantId, string?[] names, string?[] domains)
+        public static string[] CreateTenantCacheTags(Guid tenantId, string?[] names, string?[] domains)
         {
+            // The fallback tenant's visitors come by any host that is no other tenant's (See TenantProvider).
             if (tenantId == TenantConfiguration.FallbackTenantId)
-            {
-                // Its visitors come by any host that is no other tenant's (See TenantProvider).
-                await PurgeAllResponses();
-                return;
-            }
+                return [AppResponseCachePolicy.AllResponsesCacheTag];
 
             // The profile goes first, so a page rendered meanwhile can't show the old one.
-            await PurgeCacheTags([
+            return
+            [
                 AppResponseCachePolicy.CreateCacheTag("/api/v1/Tenant/GetProfile"),
                 AppResponseCachePolicy.CreateTenantCacheTag(tenantId),
                 .. names.OfType<string>().Select(AppResponseCachePolicy.CreateSubDomainCacheTag),
                 .. domains.OfType<string>().Select(AppResponseCachePolicy.CreateHostCacheTag)
-            ]);
+            ];
         }
-        """, [6, 13, 14, 15]);
+        """, [5, 11, 12, 13]);
 
     public static readonly GuideExcerpt TenantInUrl = new(AuthDelegatingHandlerFile, """
             if (isInternalRequest)
@@ -625,28 +627,19 @@ public static class ResponseCachingFacts
     public const string ServerApiSettingsFile = "src/Server/Boilerplate.Server.Api/ServerApiSettings.cs";
     public const string CloudflareHealthCheckFile = "src/Server/Boilerplate.Server.Api/Infrastructure/HealthChecks/CloudflareHealthCheck.cs";
 
-    public static readonly GuideExcerpt CloudflareEnqueue = new(ServiceFile, """
-        if (serverApiSettings.Cloudflare?.Configured is true)
-        {
-            // A failed purge must not fail a change that is already saved; the job retries it instead.
-            backgroundJobClient.Enqueue<ResponseCacheService>(x => x.PurgeCloudflareCache(tags));
-        }
-
-        [AutomaticRetry(Attempts = 34, DelaysInSeconds = [15, 60, 180, 600, 1800, 21600])]
-        public async Task PurgeCloudflareCache(string[] tags, PerformContext context = null!, CancellationToken cancellationToken = default)
-
+    public static readonly GuideExcerpt CloudflarePurge = new(ServiceFile, """
         public virtual async Task PurgeCloudflareTags(string[] tags, CancellationToken cancellationToken)
         {
             foreach (var zoneId in serverApiSettings.Cloudflare.ZoneIds)
             {
                 // Cloudflare accepts at most 100 tags per purge call.
-                foreach (var tagsChunk in tags.Chunk(100))
+                foreach (var tagsChunk in tags.Chunk(MaxTagsPerRequest))
                 {
                     // POST {zoneId}/purge_cache with { tags }, then check the body's success flag, not only the status
                 }
             }
         }
-        """, [4, 7, 12, 15]);
+        """, [3, 6]);
 
     public static readonly GuideExcerpt CloudflareSettings = new(ApiAppSettingsFile, """
         "Cloudflare": {

@@ -1,4 +1,5 @@
 using Boilerplate.Shared.Features.Products;
+using Boilerplate.Server.Api.Features.Caching;
 using Boilerplate.Server.Shared.Infrastructure.Services;
 
 namespace Boilerplate.Server.Api.Features.Products;
@@ -22,11 +23,11 @@ public static class ProductCache
     ];
 
     /// <summary>
-    /// Leaves the purge to <see cref="CachePurgeJobRunner"/>, in the same save as the change, so neither happens without the
-    /// other. A product that is only being created needs no id, since nothing shows it by its own address yet.
+    /// <inheritdoc cref="PendingCachePurgeExtensions.PurgeOnceSaved"/>
+    /// A product that is only being created needs no id, since nothing shows it by its own address yet.
     /// </summary>
     public static async Task PurgeProductCacheOnceSaved(this AppDbContext dbContext, int[] shortIds, CancellationToken cancellationToken, bool isRating = false)
     {
-        await dbContext.PendingCachePurges.AddRangeAsync(CreateTags(shortIds, isRating).Select(tag => new PendingCachePurge { Tag = tag }), cancellationToken);
+        await dbContext.PurgeOnceSaved(CreateTags(shortIds, isRating), cancellationToken);
     }
 }

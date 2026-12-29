@@ -43,13 +43,13 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
+        // Its status pages show the team's logo, accent color and website.
+        await statusPages.PurgeTeam(entityToUpdate.Id, cancellationToken);
+
         if (entityToUpdate.IsActive is false)
         {
             await KickOutTenantUsers(entityToUpdate.Id, CancellationToken.None); // The tenant is already saved as inactive.
         }
-
-        // Its status pages show the team's logo, accent color and website.
-        await statusPages.PurgeTeam(entityToUpdate.Id, cancellationToken);
 
         return entityToUpdate.Map();
     }

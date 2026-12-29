@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Http;
 using Boilerplate.Shared.Features.Products;
+using Boilerplate.Server.Api.Features.Caching;
 using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Server.Api.Features.Products;
 using Boilerplate.Server.Api.Infrastructure.Services;

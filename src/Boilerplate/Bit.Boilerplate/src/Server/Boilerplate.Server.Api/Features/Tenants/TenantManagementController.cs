@@ -19,7 +19,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     //#if (signalR == true)
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
     //#endif
-    [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
@@ -54,16 +53,12 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         await Validate(entityToUpdate, cancellationToken);
 
-        await DbContext.SaveChangesAsync(cancellationToken);
+        await responseCacheService.SaveAndPurgeTenant(entityToUpdate, previousName, previousDomain, cancellationToken);
 
         if (entityToUpdate.IsActive is false)
         {
             await KickOutTenantUsers(entityToUpdate.Id, CancellationToken.None); // The tenant is already saved as inactive.
         }
-
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
-
-        await responseCacheService.PurgeTenantResponses(entityToUpdate.Id, [previousName, entityToUpdate.Name], [previousDomain, entityToUpdate.Domain]);
 
         return entityToUpdate.Map();
     }

@@ -2,7 +2,9 @@
 using System.Text.RegularExpressions;
 using Boilerplate.Shared.Features.AppSettings;
 using Boilerplate.Shared.Features.AppSettings.Dtos;
+using Boilerplate.Server.Api.Features.Caching;
 using Boilerplate.Server.Shared;
+using Boilerplate.Server.Shared.Infrastructure.Services;
 
 namespace Boilerplate.Server.Api.Features.AppSettings;
 
@@ -105,9 +107,7 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
 
         row.Value = request.Value;
 
-        await DbContext.SaveChangesAsync(cancellationToken);
-
-        await Applied(request, cancellationToken);
+        await SaveAndApply(request, cancellationToken);
 
         return new()
         {
@@ -138,9 +138,7 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
 
         DbContext.AppSettings.Remove(row);
 
-        await DbContext.SaveChangesAsync(cancellationToken);
-
-        await Applied(request, cancellationToken);
+        await SaveAndApply(request, cancellationToken);
     }
 
     [HttpGet, AllowAnonymous]
@@ -203,29 +201,27 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
     /// A tenant's value shows in its own pages alone, so only those are.
     //#endif
     /// </summary>
-    private async Task Applied(AppSettingRowDto request, CancellationToken cancellationToken)
+    private async Task SaveAndApply(AppSettingRowDto request, CancellationToken cancellationToken)
     {
-        await store.Reload(cancellationToken);
-
-        var everyServerHasIt = 2 * AppSettingsRefresher.Interval + TimeSpan.FromMinutes(1);
+        string[] tags = [AppResponseCachePolicy.AllResponsesCacheTag];
 
         //#if (multitenant == true)
         if (request.IsTenantValue)
         {
             var tenantId = TenantProvider.GetCurrentTenantId();
             var tenant = await DbContext.Tenants.Where(t => t.Id == tenantId).Select(t => new { t.Name, t.Domain }).FirstAsync(cancellationToken);
-            string?[] names = [tenant.Name], domains = [tenant.Domain];
 
-            await responseCacheService.PurgeTenantResponses(tenantId, names, domains);
-
-            backgroundJobClient.Schedule<ResponseCacheService>(service => service.PurgeTenantResponses(tenantId, names, domains), everyServerHasIt);
-            return;
+            tags = ResponseCacheService.CreateTenantCacheTags(tenantId, [tenant.Name], [tenant.Domain]);
         }
 
         //#endif
-        await responseCacheService.PurgeAllResponses();
+        await DbContext.PurgeOnceSaved(tags, cancellationToken);
+        await DbContext.SaveChangesAsync(cancellationToken);
 
-        backgroundJobClient.Schedule<ResponseCacheService>(service => service.PurgeAllResponses(), everyServerHasIt);
+        await store.Reload(cancellationToken);
+        await responseCacheService.PurgeNow(tags);
+
+        backgroundJobClient.Schedule<ResponseCacheService>(service => service.PurgeCacheTags(tags), 2 * AppSettingsRefresher.Interval + TimeSpan.FromMinutes(1));
     }
 
     //#if (multitenant == true)

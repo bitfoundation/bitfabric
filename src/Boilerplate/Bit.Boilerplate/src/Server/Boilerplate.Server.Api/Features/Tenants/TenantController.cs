@@ -18,7 +18,6 @@ namespace Boilerplate.Server.Api.Features.Tenants;
 public partial class TenantController : AppControllerBase, ITenantController
 {
     [AutoInject] private PhoneService phoneService = default!;
-    [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private UserManager<User> userManager = default!;
     [AutoInject] private IdentityEmailService emailService = default!;
     [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
@@ -38,7 +37,7 @@ public partial class TenantController : AppControllerBase, ITenantController
 
     /// <summary>
     /// <inheritdoc cref="ITenantController.GetProfile"/>
-    /// Kept by the shared caches alone: a browser's copy couldn't be purged (See ResponseCacheService.PurgeTenantResponses).
+    /// Kept by the shared caches alone: a browser's copy couldn't be purged (See ResponseCacheService.SaveAndPurgeTenant).
     /// </summary>
     [HttpGet, AllowAnonymous]
     [AppResponseCache(SharedMaxAge = 60 * 5, UserAgnostic = true)]
@@ -128,12 +127,8 @@ public partial class TenantController : AppControllerBase, ITenantController
         ], cancellationToken);
         //#endif
 
-        await DbContext.SaveChangesAsync(cancellationToken);
-
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
-
         // Until now its sub domain showed the fallback tenant's pages.
-        await responseCacheService.PurgeTenantResponses(tenantToAdd);
+        await responseCacheService.SaveAndPurgeTenant(tenantToAdd, cancellationToken);
 
         return tenantToAdd.Map();
     }
@@ -160,11 +155,7 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         await Validate(entityToUpdate, cancellationToken);
 
-        await DbContext.SaveChangesAsync(cancellationToken);
-
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
-
-        await responseCacheService.PurgeTenantResponses(entityToUpdate.Id, [previousName, entityToUpdate.Name], [previousDomain, entityToUpdate.Domain]);
+        await responseCacheService.SaveAndPurgeTenant(entityToUpdate, previousName, previousDomain, cancellationToken);
 
         return entityToUpdate.Map();
     }

@@ -11,7 +11,6 @@ public partial class TenantDomains
 {
     [AutoInject] private AppDbContext dbContext = default!;
     [AutoInject] private TimeProvider timeProvider = default!;
-    [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private ServerApiSettings serverApiSettings = default!;
     [AutoInject] private DomainVerification domainVerification = default!;
     [AutoInject] private IdentityEmailService identityEmailService = default!;
@@ -58,7 +57,7 @@ public partial class TenantDomains
         tenant.DomainVerifiedOn ??= timeProvider.GetUtcNow();
         tenant.DomainRecordMissingSince = null;
 
-        await SaveAndPurge(tenant, cancellationToken);
+        await responseCacheService.SaveAndPurgeTenant(tenant, cancellationToken);
     }
 
     /// <summary>
@@ -85,7 +84,7 @@ public partial class TenantDomains
         {
             tenant.DomainVerifiedOn = null;
             tenant.DomainRecordMissingSince = null;
-            await SaveAndPurge(tenant, cancellationToken);
+            await responseCacheService.SaveAndPurgeTenant(tenant, cancellationToken);
 
             logger.LogWarning("The domain {Domain} no longer serves tenant {TenantId}: its TXT record is gone.", tenant.Domain, tenant.Id);
         }
@@ -109,14 +108,5 @@ public partial class TenantDomains
         {
             await identityEmailService.SendTenantDomainRecordMissing(admin, tenant.DisplayName!, tenant.Domain!, tenant.DomainRecordMissingSince!.Value + TenantDto.DomainRecordGracePeriod, webAppUrl, cancellationToken);
         }
-    }
-
-    private async Task SaveAndPurge(Tenant tenant, CancellationToken cancellationToken)
-    {
-        await dbContext.SaveChangesAsync(cancellationToken);
-
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
-
-        await responseCacheService.PurgeTenantResponses(tenant);
     }
 }

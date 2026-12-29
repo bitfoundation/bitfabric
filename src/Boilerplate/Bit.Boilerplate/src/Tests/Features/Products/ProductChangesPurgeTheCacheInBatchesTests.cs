@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using Boilerplate.Shared.Features.Products;
+using Boilerplate.Server.Api.Features.Caching;
 using Boilerplate.Server.Api.Features.Products;
 using Boilerplate.Server.Api.Features.Categories;
 //#if (module == "Admin")
@@ -9,7 +10,6 @@ using Boilerplate.Shared.Features.Categories;
 using Boilerplate.Server.Api.Features.Tenants;
 //#endif
 //#if (cloudflare == true)
-using System.Text.Json.Nodes;
 using Boilerplate.Server.Api.Infrastructure.Services;
 //#endif
 
@@ -35,15 +35,11 @@ public class ProductChangesPurgeTheCacheInBatchesTests
 
         await using var server = new AppTestServer();
         await server.Build(
-            configureTestServices: services => services.AddHttpClient<ResponseCacheService>().ConfigurePrimaryHttpMessageHandler(() => cloudflare),
-            configureTestConfiguration: configuration =>
-            {
-                configuration["Cloudflare:ApiToken"] = "a-test-token";
-                configuration["Cloudflare:ZoneIds:0"] = "a-test-zone";
-            }).Start(TestContext.CancellationToken);
+            configureTestServices: cloudflare.Use,
+            configureTestConfiguration: FakeCloudflare.Configure).Start(TestContext.CancellationToken);
 
         await RunJob(server);
-        cloudflare.Requests.Clear();
+        cloudflare.Forget();
 
         int[] products = [.. Enumerable.Range(900_001, 150)];
 
@@ -70,28 +66,6 @@ public class ProductChangesPurgeTheCacheInBatchesTests
         await RunJob(server);
 
         Assert.HasCount(3, cloudflare.Requests, "A run with nothing to purge still sent a request.");
-    }
-
-    /// <summary>Answers a purge as Cloudflare does, and keeps the tags of each.</summary>
-    private sealed class FakeCloudflare : HttpMessageHandler
-    {
-        public List<string[]> Requests { get; } = [];
-
-        /// <summary>The request, counted from 1, that is refused for coming too soon, with every one after it.</summary>
-        public int? RefusesFrom { get; set; }
-
-        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-        {
-            var body = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!;
-            Requests.Add([.. body["tags"]!.AsArray().Select(tag => tag!.GetValue<string>())]);
-
-            var refused = Requests.Count >= RefusesFrom;
-
-            return new(refused ? HttpStatusCode.TooManyRequests : HttpStatusCode.OK)
-            {
-                Content = JsonContent.Create(new { success = refused is false })
-            };
-        }
     }
     //#endif
 

@@ -24,6 +24,7 @@ using Hangfire.EntityFrameworkCore;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Models;
 using Boilerplate.Server.Api.Features.Attachments;
 using Boilerplate.Server.Api.Features.AppSettings;
+using Boilerplate.Server.Api.Features.Caching;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 //#if (offlineDb == true)
 using Bit.Bsync;
@@ -64,7 +65,6 @@ public partial class AppDbContext
     public DbSet<ProductImage> ProductImages { get; set; } = default!;
     public DbSet<ProductRating> ProductRatings { get; set; } = default!;
     public DbSet<ProductReview> ProductReviews { get; set; } = default!;
-    public DbSet<PendingCachePurge> PendingCachePurges { get; set; } = default!;
     //#endif
     //#if (notification == true)
     public DbSet<PushNotificationSubscription> PushNotificationSubscriptions { get; set; } = default!;
@@ -87,6 +87,8 @@ public partial class AppDbContext
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = default!;
 
     public DbSet<AppSetting> AppSettings { get; set; } = default!;
+
+    public DbSet<PendingCachePurge> PendingCachePurges { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

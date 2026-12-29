@@ -127,7 +127,7 @@ public partial class ProjectMonitoringTests
         await client.GetController<IStatusPagesController>().GetStatusPage(environment.Id, TestContext.CancellationToken);
 
         purges.Fails = true;
-        await Assert.ThrowsAsync<Exception>(() => monitorings.Delete(environment.Id, TestContext.CancellationToken));
+        await monitorings.Delete(environment.Id, TestContext.CancellationToken);
 
         Assert.IsEmpty(await client.GetController<IProjectsController>().GetProjects(null, TestContext.CancellationToken));
     }
