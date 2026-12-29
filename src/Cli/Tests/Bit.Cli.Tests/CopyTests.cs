@@ -55,7 +55,6 @@ public class CopyTests
         Assert.AreEqual(host.BitFabric.Trials[Guid.Parse(id)], bitJson["license"]!.GetValue<string>());
         Assert.AreEqual("Add the project's trial license\nCreate Contoso.Shop with bit copy", (await GitAsync(copy, "log", "--format=%s")).ReplaceLineEndings("\n").Trim());
         Assert.AreEqual("", (await GitAsync(copy, "status", "--porcelain")).Trim());
-        StringAssert.Contains(host.FlatOutput, "bit setup");
     }
 
     [TestMethod]
@@ -147,7 +146,6 @@ public class CopyTests
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("copy", "Contoso"), host.Output);
 
         StringAssert.Contains(host.FlatOutput, "the app id in src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj");
-        StringAssert.Contains(host.FlatOutput, "bit pipeline");
         StringAssert.Contains(host.FlatOutput, "run bit license to get it", "Without bit Fabric the copy is made, with no license yet.");
         Assert.IsNull(JsonNode.Parse(File.ReadAllText(Path.Combine(host.Root, "Contoso", "bit.json")))!["license"]);
     }

@@ -843,9 +843,6 @@ public class RemoveTests
         Assert.IsFalse(Directory.Exists(folder));
     }
 
-    /// <summary>
-    /// The home folder's Documents, through a link whose target is itself through a link: links/view leads to links/parents/home, and links/parents to the folder that holds home.
-    /// </summary>
     [TestMethod]
     [DataRow("remove", "--yes")]
     [DataRow("remove", "", "--yes")]
@@ -978,6 +975,9 @@ public class RemoveTests
         Assert.HasCount(10, Directory.GetFiles(folder));
     }
 
+    /// <summary>
+    /// The home folder's Documents, through a link whose target is itself through a link: links/view leads to links/parents/home, and links/parents to the folder that holds home.
+    /// </summary>
     private static string ThroughLinks(TestHost host, string links)
     {
         Directory.CreateDirectory(Path.Combine(host.Home, "Documents"));
@@ -1148,6 +1148,8 @@ public class RemoveTests
         {
             Thread.Sleep(100);
         }
+
+        Assert.IsTrue(File.Exists(file), $"{shell} didn't start in time.");
 
         return process;
     }

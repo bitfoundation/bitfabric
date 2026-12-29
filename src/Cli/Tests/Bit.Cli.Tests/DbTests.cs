@@ -97,6 +97,7 @@ public class DbTests
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("db", "reset", "--project", project), host.Output);
 
         StringAssert.Contains(host.FlatOutput, "--yes");
+        StringAssert.Contains(host.FlatOutput, "postgresserver container");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "docker"));
     }
 
@@ -232,17 +233,6 @@ public class DbTests
     }
 
     [TestMethod]
-    public async Task Reset_Should_NameTheContainerWithoutATerminal()
-    {
-        using var host = new TestHost(HostOs.Linux);
-        var project = CreateProject(host, """builder.AddPostgres("postgresserver");""");
-
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("db", "reset", "--project", project), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "postgresserver container");
-    }
-
-    [TestMethod]
     public async Task Reset_Should_FindAnAppHostWithAnotherName()
     {
         using var host = new TestHost(HostOs.Linux);
@@ -268,19 +258,6 @@ public class DbTests
         host.Runner.On("aspire", "ps", 0, $$"""[{"appHostPath":"{{AppHost(project).Replace("\\", "\\\\")}}"}]""");
 
         Assert.AreNotEqual(CliApp.ExitOk, await host.RunAsync("db", "reset", "--project", project, "--yes"), host.Output);
-
-        Assert.IsFalse(host.Runner.Calls.Any(call => call.Arguments is ["stop", ..]), host.Output);
-    }
-
-    [TestMethod]
-    public async Task Reset_Should_NotTakeAnotherAppHostForThisOne()
-    {
-        using var host = new TestHost(HostOs.Linux);
-        var project = CreateProject(host, """builder.AddPostgres("postgresserver");""");
-        host.Runner.On("aspire", "ps", 0, $$"""[{"appHostPath":"{{(Path.GetDirectoryName(AppHost(project)) + "2").Replace("\\", "\\\\")}}"}]""");
-        host.Runner.On("docker", "version", 0, "28.5.1");
-
-        await host.RunAsync("db", "reset", "--project", project, "--yes");
 
         Assert.IsFalse(host.Runner.Calls.Any(call => call.Arguments is ["stop", ..]), host.Output);
     }

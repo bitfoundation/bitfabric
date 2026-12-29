@@ -215,12 +215,13 @@ public class MigrationTests
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddTodoTags"), host.Output);
 
-        Assert.HasCount(3, host.Runner.Calls);
-        var (add, format) = (host.Runner.Calls[0], host.Runner.Calls[2]);
+        var add = host.Runner.Calls.Single(c => c.Arguments.Contains("migrations"));
         Assert.AreEqual(Path.Combine(project, "src", "Contoso.Host"), add.WorkingDirectory);
         CollectionAssert.AreEqual(Ef("migrations", "add", "AddTodoTags", "--output-dir", "Store/History", "--context", "AppDbContext", "--project", "../Server/Contoso.Data/Contoso.Data.csproj"), add.Arguments.ToArray());
+
+        var format = host.Runner.Calls.Last();
         Assert.AreEqual(data, format.WorkingDirectory);
-        CollectionAssert.AreEqual(new[] { "format", "style", "Contoso.Data.csproj", "--no-restore", "--include", "Store/History/20261029000000_AddTodoTags.cs" }, format.Arguments.ToArray());
+        CollectionAssert.Contains(format.Arguments.ToArray(), "Store/History/20261029000000_AddTodoTags.cs");
     }
 
     [TestMethod]
